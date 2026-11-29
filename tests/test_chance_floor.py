@@ -37,3 +37,14 @@ def test_size_one_floor_matches_the_hand_expectation():
     measured = chance.random_floor_scores(gaps, size=1, draws=20000, seed=0).mean()
     assert measured == pytest.approx(expected, abs=0.01)
     assert measured == pytest.approx(expected, abs=0.002)
+
+
+def test_mixed_size_axes_are_disjoint_and_sized_within_range():
+    rng = np.random.default_rng(0)
+    for n in (837, 250):
+        for _ in range(300):
+            axes = chance.mixed_size_axes(n, rng)
+            sizes = axes.sum(axis=1)
+            assert axes.shape == (10, n)
+            assert axes.sum(axis=0).max() <= 1
+            assert sizes.min() >= 4 and sizes.max() <= 120

@@ -8,7 +8,11 @@ Axis sizes and overlaps survive; the link to Fail2Drive types does not. p = (1 +
 
 Null 2, method-free floor: 10 disjoint random axes of s failing routes each. Sizes with 10 * s above the failing
 pool cannot be drawn and are listed as skipped. The max over s ("best-size random") is a generous floor: it picks
-the size after seeing the scores.
+the size after seeing the scores. On UniAD it is also run on each unit alone.
+
+Null 3, mixed sizes: 10 disjoint random axes of failing routes whose sizes are drawn independently, log-uniform on
+[4, 120] and rounded, redrawn if they sum above the pool. Real rows have unequal groups, and ten groups of different
+sizes get more looks than ten of one size. UniAD only, per unit and joint.
 
     python results/h21/chance-floor/chance.py --output results/h21/chance-floor/chance.json
 """
@@ -37,6 +41,13 @@ H21B_ROWS = {"m23": "m23", "m40": "m40", "j09": "j09", "B3_behaviour": "b3_behav
              "B3_infraction": "b3_infraction"}
 UNIAD_FAILING = 837
 UNIAD_UNITS = {"F2D_PedestriansOnRoad": 16, "F2D_RightConstruction": 11}
+UNIAD_UNIT_COLUMNS = ("F2D_PedestriansOnRoad", "F2D_RightConstruction", "F2D_Wall")
+UNIAD_UNIT_ROWS = ("caption", "query-mean", "img-mean", "B3-behaviour")
+UNIT_SCORE_TRIPLE = re.compile(r"(caption|`query-mean`|`img-mean`|B3-behaviour)\s+(\d\.\d\d) / (\d\.\d\d) / (\d\.\d\d)")
+UNIT_ROUNDING = 0.005
+JOINT_ROUNDING = 0.001
+MIXED_SIZE_RANGE = (4, 120)
+BONFERRONI_ALPHA = 0.05
 
 
 def row_score(axes: np.ndarray, gaps: np.ndarray) -> float:
@@ -72,17 +83,22 @@ def random_floor_scores(gaps: np.ndarray, size: int, draws: int, seed: int) -> n
     return scores
 
 
+def floor_sizes(n: int) -> tuple[list[int], list[int]]:
+    """Null 2's sizes on a pool of n failing routes: the drawable ones, and the ones skipped because 10 * s > n."""
+    sizes = sorted(set(SIZES) | {n // AXIS_BUDGET})
+    return [s for s in sizes if AXIS_BUDGET * s <= n], [s for s in sizes if AXIS_BUDGET * s > n]
+
+
 def method_free_floor(gaps: np.ndarray, draws: int, seed: int, against: dict[str, float] | None = None) -> dict:
     """Mean and 97.5th percentile per size; with `against`, the share of draws scoring at or above each value."""
     n = gaps.shape[1]
-    sizes = sorted(set(SIZES) | {n // AXIS_BUDGET})
-    drawable = [s for s in sizes if AXIS_BUDGET * s <= n]
+    drawable, skipped = floor_sizes(n)
     scores = {s: random_floor_scores(gaps, s, draws, seed) for s in drawable}
     means = {s: float(x.mean()) for s, x in scores.items()}
     best = max(means, key=means.get)
     out = {"failing_pool": n, "mean_by_size": means,
            "p97.5_by_size": {s: float(np.percentile(x, 97.5)) for s, x in scores.items()},
-           "skipped_sizes": [s for s in sizes if s not in drawable], "best_size": best,
+           "skipped_sizes": skipped, "best_size": best,
            "best_size_mean": means[best], "draws": draws, "seed": seed,
            "note": "max over s is a generous floor: the size is chosen after seeing the scores"}
     if against:
@@ -175,17 +191,130 @@ def uniad_table_rows() -> dict:
     return rows
 
 
-def uniad(draws: int, seed: int) -> dict:
-    ids = [f"u{i:03d}" for i in range(UNIAD_FAILING)]
+def uniad_unit_scores() -> dict:
+    """Per-unit UniAD-final scores (Ped / RightConstr / Wall), 2 decimals, read from the table's Reading bullets."""
+    lines = (REPO / "docs/research/comparison-table.md").read_text().splitlines()
+    start = lines.index("Reading:")
+    block = lines[start:lines.index("", start)]
+    assert "(Ped / RightConstr / Wall)" in " ".join(block)
+    rows = {}
+    for name, *values in UNIT_SCORE_TRIPLE.findall(" ".join(block)):
+        quoted = " / ".join(values)
+        line = start + 1 + next(n for n, text in enumerate(block) if quoted in text)
+        rows[name.strip("`")] = {"line": line, "quoted": f"{name} {quoted}",
+                                 **dict(zip(UNIAD_UNIT_COLUMNS, map(float, values)))}
+    assert tuple(rows) == UNIAD_UNIT_ROWS, rows
+    return rows
+
+
+def share_at_or_above(scores: np.ndarray, value: float) -> float:
+    return float(np.mean(scores >= value - 1e-12))
+
+
+def tail_summary(scores: np.ndarray, against: dict[str, float], rounding: float) -> dict:
+    """Mean, 2.5/97.5 percentiles, and each row's share at its value and at value - rounding (the conservative one)."""
+    return {"mean": float(scores.mean()), "p2.5": float(np.percentile(scores, 2.5)),
+            "p97.5": float(np.percentile(scores, 97.5)),
+            "share_at_score": {row: share_at_or_above(scores, v) for row, v in against.items()},
+            "share_at_rounding_low": {row: share_at_or_above(scores, v - rounding) for row, v in against.items()}}
+
+
+def max_over_sizes(by_size: dict[int, dict], key: str) -> dict:
+    rows = next(iter(by_size.values()))[key]
+    return {row: max(({"share": cell[key][row], "size": s} for s, cell in by_size.items()),
+                     key=lambda c: c["share"]) for row in rows}
+
+
+def per_unit_null2(unit_gaps: np.ndarray, against: dict[str, float], draws: int, seed: int) -> dict:
+    """Null 2 on one unit alone, at every drawable size, against each row's 2-decimal score on that unit."""
+    by_size = {s: tail_summary(random_floor_scores(unit_gaps, s, draws, seed), against, UNIT_ROUNDING)
+               for s in floor_sizes(unit_gaps.shape[1])[0]}
+    return {"by_size": by_size, "max_share_at_score": max_over_sizes(by_size, "share_at_score"),
+            "max_share_at_rounding_low": max_over_sizes(by_size, "share_at_rounding_low")}
+
+
+def mixed_sizes(n: int, rng: np.random.Generator) -> np.ndarray:
+    """10 sizes, log-uniform on MIXED_SIZE_RANGE and rounded, redrawn until they sum to at most n."""
+    low, high = MIXED_SIZE_RANGE
+    if AXIS_BUDGET * low > n:
+        raise ValueError(f"a pool of {n} cannot hold {AXIS_BUDGET} axes of {low}")
+    while True:
+        sizes = np.rint(np.exp(rng.uniform(np.log(low), np.log(high), AXIS_BUDGET))).astype(int)
+        if sizes.sum() <= n:
+            return sizes
+
+
+def mixed_size_axes(n: int, rng: np.random.Generator) -> np.ndarray:
+    """One null-3 draw: 10 disjoint random axes over n routes, of mixed sizes."""
+    sizes = mixed_sizes(n, rng)
+    axes = np.zeros((AXIS_BUDGET, n), dtype=bool)
+    axes[np.repeat(np.arange(AXIS_BUDGET), sizes), rng.permutation(n)[:sizes.sum()]] = True
+    return axes
+
+
+def mixed_floor_scores(gaps: np.ndarray, draws: int, seed: int) -> np.ndarray:
+    """Null 3, shape (draws, units + 1): each unit's score alone, then the joint score, on the same axes."""
+    rng = np.random.default_rng(seed)
+    scores = np.empty((draws, len(gaps) + 1))
+    for i in range(draws):
+        axes = mixed_size_axes(gaps.shape[1], rng)
+        scores[i] = [*(row_score(axes, gaps[u:u + 1]) for u in range(len(gaps))), row_score(axes, gaps)]
+    return scores
+
+
+def mixed_size_null(gaps: np.ndarray, unit_against: dict[str, dict[str, float]], joint_against: dict[str, float],
+                    draws: int, seed: int) -> dict:
+    scores = mixed_floor_scores(gaps, draws, seed)
+    per_unit = {unit: tail_summary(scores[:, u], unit_against[unit], UNIT_ROUNDING)
+                for u, unit in enumerate(UNIAD_UNITS)}
+    return {"size_range": list(MIXED_SIZE_RANGE), "draws": draws, "seed": seed, "per_unit": per_unit,
+            "joint": tail_summary(scores[:, -1], joint_against, JOINT_ROUNDING),
+            "joint_rounding_note": "joint absolutes are B3-behaviour plus a delta, each printed to 3 decimals"}
+
+
+def multiplicity(null2_units: dict, null3: dict, unit_scores: dict) -> dict:
+    """Every row-unit cell tested, with its max share over s (null 2) and its share (null 3) beside alpha / cells."""
+    cells = [(row, unit) for row in UNIAD_UNIT_ROWS for unit in UNIAD_UNITS]
+    bar = BONFERRONI_ALPHA / len(cells)
+    out = []
+    for row, unit in cells:
+        n2 = null2_units[unit]["max_share_at_rounding_low"][row]
+        n3 = null3["per_unit"][unit]["share_at_rounding_low"][row]
+        out.append({"row": row, "unit": unit, "score": unit_scores[row][unit],
+                    "null2_max_share": null2_units[unit]["max_share_at_score"][row]["share"],
+                    "null2_max_share_rounding_low": n2["share"], "null2_size": n2["size"],
+                    "null3_share": null3["per_unit"][unit]["share_at_score"][row],
+                    "null3_share_rounding_low": n3, "clears_bar_null2": n2["share"] <= bar,
+                    "clears_bar_null3": n3 <= bar})
+    return {"cells_tested": len(cells), "alpha": BONFERRONI_ALPHA, "bonferroni_bar": bar,
+            "rule": "a cell clears the bar when its conservative (rounding-low) share is at most alpha / cells",
+            "cells": out}
+
+
+def uniad_synthetic_gaps() -> np.ndarray:
     bounds = np.cumsum([0, *UNIAD_UNITS.values()])
-    unit_members = [frozenset(ids[a:b]) for a, b in zip(bounds[:-1], bounds[1:])]
+    gaps = np.zeros((len(UNIAD_UNITS), UNIAD_FAILING), dtype=bool)
+    for u, (a, b) in enumerate(zip(bounds[:-1], bounds[1:])):
+        gaps[u, a:b] = True
+    return gaps
+
+
+def uniad(draws: int, seed: int) -> dict:
+    gaps = uniad_synthetic_gaps()
     rows = uniad_table_rows()
-    floor = method_free_floor(membership(unit_members, {r: i for i, r in enumerate(ids)}), draws, seed,
-                              against={name: cell["score"] for name, cell in rows.items()})
+    floor = method_free_floor(gaps, draws, seed, against={name: cell["score"] for name, cell in rows.items()})
     for cell in rows.values():
         cell["minus_best_size_floor"] = cell["score"] - floor["best_size_mean"]
         cell["above_best_size_floor"] = cell["score"] > floor["best_size_mean"]
-    return {"synthetic_pool": {"failing": UNIAD_FAILING, "units": UNIAD_UNITS}, "null2": floor, "table_rows": rows}
+    unit_scores = uniad_unit_scores()
+    unit_against = {unit: {row: s[unit] for row, s in unit_scores.items()} for unit in UNIAD_UNITS}
+    null2_units = {unit: per_unit_null2(gaps[u:u + 1], unit_against[unit], draws, seed)
+                   for u, unit in enumerate(UNIAD_UNITS)}
+    joint_against = {row: rows[row]["score"] for row in UNIAD_UNIT_ROWS}
+    null3 = mixed_size_null(gaps, unit_against, joint_against, draws, seed)
+    return {"synthetic_pool": {"failing": UNIAD_FAILING, "units": UNIAD_UNITS}, "null2": floor, "table_rows": rows,
+            "unit_scores": unit_scores, "unit_floor_note": "F2D_Wall gets no floor: its failing count is not printed",
+            "null2_per_unit": null2_units, "null3": null3, "multiplicity": multiplicity(null2_units, null3, unit_scores)}
 
 
 def main(argv=None) -> None:
