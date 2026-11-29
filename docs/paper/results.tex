@@ -190,8 +190,35 @@ on the blind model the primary rival is at chance. The caption row (0.077) and
 \code{query-mean} (0.078) are reached by at most 0.6\% of random draws at any
 size, and \code{img-mean} (0.069) by about 1\%. B3-infraction (0.044) is
 reached by up to 12\%. m23 (0.020), m40 (0.027) and B7-pool (0.013) are at or
-below the floor. So ``above behaviour'' on UniAD means ``above chance''. The
-three new views clear that bar, and the two finalists do not.
+below the floor. So ``above behaviour'' on UniAD means ``above chance''. On
+the two-unit mean the three new views score above what random groups reach,
+and the two finalists do not. These shares describe this pool only. They are
+not the rows' own label-shuffle tests, which need the rows' groups, and they do
+not speak to another draw of routes, which the bootstrap intervals in
+Table~\ref{tab:final} measure.
+
+% measured, post hoc: per-unit shares at (score - 0.005), max over group sizes, 2,000 draws; Bonferroni bar 0.05 / 8 = 0.00625 (results/h21/chance-floor/report.md, section C, "Per-unit floors")
+% measured, post hoc: caption Ped 0.11 -> 0.0045, RightConstr 0.03 -> 0.652; query-mean 0.07 -> 0.049, 0.09 -> 0.0235; img-mean 0.03 -> 0.798, 0.11 -> 0.0110; B3-behaviour 0.04 -> 0.398, 0.02 -> 0.987 (same section)
+% measured: per-unit scores (comparison-table.md, Final UniAD read, Reading, first and fourth items)
+Unit by unit the result is narrower. The same floor was computed for each
+primary unit alone and compared with the four rows whose per-unit scores the
+table prints. That makes eight comparisons, so a cell counts only if at most
+$0.05/8 = 0.6\%$ of random draws reach it, at the group size that favours
+chance most and at the low end of the score's rounding. One cell passes: the
+caption row on PedestriansOnRoad, which scores 0.11 and is reached by 0.45\% of
+draws. On RightConstruction the caption row scores 0.03, which 65\% of draws
+reach. \code{query-mean} and \code{img-mean} score 0.09 and 0.11 on
+RightConstruction, reached by 2.4\% and 1.1\% of draws, and 0.07 and 0.03 on
+PedestriansOnRoad, reached by 4.9\% and 80\%. None of those four cells passes.
+B3-behaviour is at chance on both units (40\% and 99\%).
+% measured, post hoc: null 3 shares are at or below null 2's max share in all 8 cells (results/h21/chance-floor/report.md, section C)
+A second floor, with groups of mixed sizes from 4 to 120 routes, gives a
+smaller share in every cell, so the fixed-size floor is the stricter test.
+The caption row's lead on the blind model therefore comes from one unit.
+Pedestrians in the road are visible in the frames that row describes, which
+would explain it, but that reading was not tested. Whatever the activation
+views find is on the other unit, and it is not established.
+% unverified: caption's per-unit scores (0.11, 0.03) average to at most 0.075, below its joint 0.077; likely the median over 6 runs, to be checked in the rescore (results/h21/chance-floor/report.md)
 % measured, post hoc: SimLingo floor 0.0625 at s = 35, 357 failing routes, 7 units; B2 oracle 0.312; B3-infraction label-permutation p = 0.0005 (results/h21/chance-floor/report.md, section A)
 On SimLingo the floor is 0.063 and the label oracle B2 reaches 0.312, so all
 rows except B7-pool sit well above chance there. B3-behaviour scores 0.131. On

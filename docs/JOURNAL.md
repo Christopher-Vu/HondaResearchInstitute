@@ -5,6 +5,41 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-11-29 — The chance floor unit by unit, and the paper now states the result
+
+This follows the entry below and narrows one of its sentences. That entry said the three new views clear the chance
+floor on UniAD. That holds for the mean over the two primary units. Unit by unit it does not
+(`results/h21/chance-floor/report.md`, "Per-unit floors"; post hoc, not pre-registered).
+
+A worker computed the floor for each UniAD primary unit alone, again from the table's counts only, and compared it
+with the per-unit scores the table prints for four rows. That is eight comparisons, so a cell counts only if at most
+0.05/8 = 0.6% of random draws reach it. Each share is taken at the group size that favours chance most and at the
+low end of the score's rounding. Measured:
+
+| Row | PedestriansOnRoad (16 failing) | RightConstruction (11 failing) |
+|---|---|---|
+| caption | 0.11, reached by 0.45% (passes) | 0.03, reached by 65% |
+| `query-mean` | 0.07, reached by 4.9% | 0.09, reached by 2.4% |
+| `img-mean` | 0.03, reached by 80% | 0.11, reached by 1.1% |
+| B3-behaviour | 0.04, reached by 40% | 0.02, reached by 99% |
+
+One cell of eight passes: the caption row on PedestriansOnRoad. A second floor with groups of mixed sizes (4 to 120
+routes) gives a smaller share in every cell, so it changes nothing. So the caption row's lead on the blind model comes
+from one unit. The activation views' scores on RightConstruction are suggestive but not established.
+
+Also measured, from the local SimLingo test pool: SimLingo fails 357 of 1,185 routes and its seven primary units hold
+135 of the failing ones (38%). UniAD fails 837 of 1,198 and its two primary units hold 27 (3%). This is why the UniAD
+scores all sit between 0.01 and 0.08: the blind test runs at the bottom of the metric's range.
+
+The paper now says all of this. The abstract states the result, the introduction notes that "above behaviour" and
+"above chance" turned out to be the same question on UniAD, the results section has the per-unit paragraph, and the
+limitations section opens with the failure-rate paragraph (`docs/paper/`). The paper builds with `tectonic`.
+
+Left open: the caption row's per-unit scores (0.11 and 0.03) average to at most 0.075, below its two-unit score of
+0.077. The likely cause is that its score is a median over six runs. The rescore will check it once Chris's files arrive.
+
+---
+
 ## 2026-11-29 — A chance floor for the metric, and the rescorer ready for Chris's files
 
 **Rescorer (main e9235e2).** A laptop worker wrote `results/h21/rescore-final/score_views.py` from the prereg text,

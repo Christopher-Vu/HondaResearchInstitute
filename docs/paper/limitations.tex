@@ -1,8 +1,24 @@
 \section{Limitations}
 \label{sec:limitations}
 
-These limits follow from the design and from what went wrong on the way. None
-of them depends on a held-out outcome.
+These limits follow from the design and from what went wrong on the way. Only
+the first depends on a held-out outcome.
+
+\paragraph{Most of the blind model's failures belong to no unit.}
+% measured: UniAD 837 failing of 1,198 routes; primary units 16 + 11 = 27 failing routes (docs/research/comparison-table.md, Final UniAD read)
+% measured: SimLingo test pool 357 failing of 1,185; 7 primary units hold 135 failing routes (24, 46, 17, 7, 6, 22, 13), computed with results/h21/rescore-final/score_views.py on results/savio/f2d-test-simlingo/routes.jsonl
+UniAD fails 837 of its 1{,}198 routes, and its two primary units hold 27 of
+those failing routes, about 3\%. SimLingo fails 357 of 1{,}185, and its seven
+primary units hold 135 of them, about 38\%. A method on UniAD must therefore
+pick 16 or 11 routes out of 837 that mostly fail for reasons no unit names.
+% measured, post hoc: UniAD floor 0.031, SimLingo floor 0.063 (results/h21/chance-floor/report.md)
+The score that random groups reach is 0.031 on UniAD and 0.063 on SimLingo
+(\S\ref{sec:results}), and every row's score on UniAD's primary units lies
+between 0.01 and 0.08. The blind test is thus a test at the bottom of the
+metric's range, on two units. The intervals in Table~\ref{tab:final} are
+several hundredths wide there, so the test can show that a row finds
+something, but it cannot order rows that differ by less. A benchmark model that
+fails less often outside its gaps would give the same comparison more room.
 
 \paragraph{One simulator.}
 % source: upstream-99p/docs/CITATION_AUDIT.md:235 (Fail2Drive runs on CARLA 0.9.15)

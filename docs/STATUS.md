@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-11-29 (post hoc chance floor: B3-behaviour is at chance on UniAD; rescorer waits on Chris's files)
+Last updated: 2026-11-29 (post hoc chance floor, joint and per unit; paper states the result; rescorer waits on Chris's files)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -29,7 +29,15 @@ Last updated: 2026-11-29 (post hoc chance floor: B3-behaviour is at chance on Un
 - On UniAD primary units, ten random groups of failures score 0.031 (a generous floor). B3-behaviour's 0.029 is at
   chance. Caption 0.077, `query-mean` 0.078 and `img-mean` 0.069 clear it; m23, m40 and B7-pool do not. In the paper:
   `docs/paper/results.tex`, "Against chance".
+- **Unit by unit (8 cells, corrected for 8 looks), one cell passes:** caption on PedestriansOnRoad (0.11, reached by
+  0.45% of random draws). Caption is at chance on RightConstruction. `query-mean` and `img-mean` on RightConstruction
+  (2.4% and 1.1%) do not pass. So the caption lead on UniAD comes from one unit.
+- UniAD's two primary units hold 27 of its 837 failing routes (3%); SimLingo's seven hold 135 of 357 (38%). The blind
+  test sits at the bottom of the metric's range (`docs/paper/limitations.tex`, first paragraph).
+- The paper's abstract and introduction now state the result (draft, pending the rescore and review).
 - On SimLingo the floor is 0.063 against the B2 oracle's 0.312, and every row except B7-pool is well above it.
+- Open: caption's per-unit scores average to at most 0.075, below its two-unit 0.077 (median over runs?). Check in
+  the rescore.
 - **Blocked:** phase 2 (`results/h21/rescore-final/report.md` holds the commands) needs Chris's copy to
   `share-imhaohao/f2d-views-final/`. The 11-29 issue 9 amendment adds the SimLingo/TF++ rival axes the pooled columns
   need. Chris has not posted since 11-22.
