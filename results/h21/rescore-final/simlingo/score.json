@@ -1,0 +1,216 @@
+{
+ "coverage": {
+  "simlingo": {
+   "routes": 1185,
+   "failing": 357
+  }
+ },
+ "pairs_resampled": 100,
+ "draws": 2000,
+ "seed": 0,
+ "units_rule": {
+  "simlingo": {
+   "admitted": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestrianCrowd",
+    "F2D_PedestrianOtherBlocker",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction",
+    "F2D_Wall"
+   ],
+   "ratio_edge": [],
+   "count_edge": [
+    "F2D_RightOfWay"
+   ],
+   "counts": {
+    "F2D_Animals": {
+     "fail_slice": 18,
+     "slice": 60,
+     "fail_twin": 14,
+     "twin": 59
+    },
+    "F2D_BadParking": {
+     "fail_slice": 24,
+     "slice": 58,
+     "fail_twin": 6,
+     "twin": 60
+    },
+    "F2D_ConstructionPedestrian": {
+     "fail_slice": 20,
+     "slice": 30,
+     "fail_twin": 16,
+     "twin": 29
+    },
+    "F2D_ConstructionPermutations": {
+     "fail_slice": 22,
+     "slice": 30,
+     "fail_twin": 21,
+     "twin": 30
+    },
+    "F2D_CustomObstacles": {
+     "fail_slice": 46,
+     "slice": 57,
+     "fail_twin": 27,
+     "twin": 60
+    },
+    "F2D_FullyBlocked": {
+     "fail_slice": 17,
+     "slice": 30,
+     "fail_twin": 5,
+     "twin": 30
+    },
+    "F2D_HardBrake": {
+     "fail_slice": 11,
+     "slice": 28,
+     "fail_twin": 9,
+     "twin": 30
+    },
+    "F2D_ImageOnObject": {
+     "fail_slice": 0,
+     "slice": 29,
+     "fail_twin": 0,
+     "twin": 29
+    },
+    "F2D_ObscuredStop": {
+     "fail_slice": 0,
+     "slice": 30,
+     "fail_twin": 1,
+     "twin": 30
+    },
+    "F2D_OppositeConstruction": {
+     "fail_slice": 4,
+     "slice": 30,
+     "fail_twin": 0,
+     "twin": 30
+    },
+    "F2D_PassableObstacles": {
+     "fail_slice": 0,
+     "slice": 30,
+     "fail_twin": 0,
+     "twin": 30
+    },
+    "F2D_PedestrianCrowd": {
+     "fail_slice": 7,
+     "slice": 30,
+     "fail_twin": 0,
+     "twin": 30
+    },
+    "F2D_PedestrianOtherBlocker": {
+     "fail_slice": 6,
+     "slice": 30,
+     "fail_twin": 0,
+     "twin": 30
+    },
+    "F2D_PedestriansOnRoad": {
+     "fail_slice": 22,
+     "slice": 30,
+     "fail_twin": 1,
+     "twin": 30
+    },
+    "F2D_RightConstruction": {
+     "fail_slice": 13,
+     "slice": 30,
+     "fail_twin": 4,
+     "twin": 29
+    },
+    "F2D_RightOfWay": {
+     "fail_slice": 5,
+     "slice": 28,
+     "fail_twin": 7,
+     "twin": 29
+    },
+    "F2D_Wall": {
+     "fail_slice": 30,
+     "slice": 30,
+     "fail_twin": 1,
+     "twin": 30
+    }
+   }
+  }
+ },
+ "unit_sets": {
+  "primary": {
+   "units": {
+    "simlingo": [
+     "F2D_BadParking",
+     "F2D_CustomObstacles",
+     "F2D_FullyBlocked",
+     "F2D_PedestrianCrowd",
+     "F2D_PedestrianOtherBlocker",
+     "F2D_PedestriansOnRoad",
+     "F2D_RightConstruction"
+    ]
+   },
+   "n_units": 7,
+   "rows": {
+    "B3_infraction": {
+     "rank_averaged": 0.14742326191116087,
+     "top10": 0.18075230109360213,
+     "per_unit": {
+      "simlingo:F2D_BadParking": 0.1344173982442139,
+      "simlingo:F2D_CustomObstacles": 0.29425925925925933,
+      "simlingo:F2D_FullyBlocked": 0.06179775280898876,
+      "simlingo:F2D_PedestrianCrowd": 0.07428721587176454,
+      "simlingo:F2D_PedestrianOtherBlocker": 0.07741935483870968,
+      "simlingo:F2D_PedestriansOnRoad": 0.28701232899848006,
+      "simlingo:F2D_RightConstruction": 0.10276952335670986
+     }
+    }
+   }
+  },
+  "all_rule": {
+   "units": {
+    "simlingo": [
+     "F2D_BadParking",
+     "F2D_CustomObstacles",
+     "F2D_FullyBlocked",
+     "F2D_PedestrianCrowd",
+     "F2D_PedestrianOtherBlocker",
+     "F2D_PedestriansOnRoad",
+     "F2D_RightConstruction",
+     "F2D_Wall"
+    ]
+   },
+   "n_units": 8,
+   "rows": {
+    "B3_infraction": {
+     "rank_averaged": 0.1544334830766162,
+     "top10": 0.18635375217870637,
+     "per_unit": {
+      "simlingo:F2D_BadParking": 0.1344173982442139,
+      "simlingo:F2D_CustomObstacles": 0.29425925925925933,
+      "simlingo:F2D_FullyBlocked": 0.06179775280898876,
+      "simlingo:F2D_PedestrianCrowd": 0.07428721587176454,
+      "simlingo:F2D_PedestrianOtherBlocker": 0.07741935483870968,
+      "simlingo:F2D_PedestriansOnRoad": 0.28701232899848006,
+      "simlingo:F2D_RightConstruction": 0.10276952335670986,
+      "simlingo:F2D_Wall": 0.20350503123480337
+     }
+    }
+   }
+  },
+  "named": {
+   "units": {
+    "simlingo": [
+     "F2D_BadParking",
+     "F2D_FullyBlocked",
+     "F2D_PedestriansOnRoad"
+    ]
+   },
+   "n_units": 3,
+   "rows": {
+    "B3_infraction": {
+     "rank_averaged": 0.16107582668389422,
+     "top10": 0.19245024940023128,
+     "per_unit": {
+      "simlingo:F2D_BadParking": 0.1344173982442139,
+      "simlingo:F2D_FullyBlocked": 0.06179775280898876,
+      "simlingo:F2D_PedestriansOnRoad": 0.28701232899848006
+     }
+    }
+   }
+  }
+ }
+}
