@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-11-25 (final UniAD read done, caption row included; `docs/research/comparison-table.md`)
+Last updated: 2026-11-29 (post hoc chance floor: B3-behaviour is at chance on UniAD; rescorer waits on Chris's files)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -24,6 +24,15 @@ Last updated: 2026-11-25 (final UniAD read done, caption row included; `docs/res
 ---
 
 ## Current position
+
+**2026-11-29: chance floor (post hoc) and rescorer ready.** Measured; `results/h21/chance-floor/report.md`.
+- On UniAD primary units, ten random groups of failures score 0.031 (a generous floor). B3-behaviour's 0.029 is at
+  chance. Caption 0.077, `query-mean` 0.078 and `img-mean` 0.069 clear it; m23, m40 and B7-pool do not. In the paper:
+  `docs/paper/results.tex`, "Against chance".
+- On SimLingo the floor is 0.063 against the B2 oracle's 0.312, and every row except B7-pool is well above it.
+- **Blocked:** phase 2 (`results/h21/rescore-final/report.md` holds the commands) needs Chris's copy to
+  `share-imhaohao/f2d-views-final/`. The 11-29 issue 9 amendment adds the SimLingo/TF++ rival axes the pooled columns
+  need. Chris has not posted since 11-22.
 
 **2026-11-25: final blind UniAD read done (result of record).** Measured; `docs/research/comparison-table.md`.
 - **Coverage:** 1,198 of 1,200 routes, 598 of 600 pairs, 837 failing, all with frames (job 41710304). The rule admits

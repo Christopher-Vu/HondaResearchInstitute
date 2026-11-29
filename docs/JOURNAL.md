@@ -5,6 +5,39 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-11-29 — A chance floor for the metric, and the rescorer ready for Chris's files
+
+**Rescorer (main e9235e2).** A laptop worker wrote `results/h21/rescore-final/score_views.py` from the prereg text,
+without opening `view_score.py`. It reproduces the SimLingo test-pool cells that local files allow: 1,185 routes,
+357 failing, 7 primary units, and B3-infraction 0.1474 against 0.147 recorded. On the H21b pool it matches the
+earlier independent scorer to 6 decimals. It handles the 1.5x unit edge in integers. The worker also found that the
+11-28 copy request to Chris left out the SimLingo and TF++ rival axes that the pooled columns need. That amendment was
+posted on issue 9 today. Savio was connected again, but `share-imhaohao/` still holds only `f2d-sprint-simlingo/`.
+
+**Chance floor (post hoc, not pre-registered; `results/h21/chance-floor/report.md`).** Every result in the table is a
+difference from B3-behaviour. Nothing showed whether B3-behaviour itself beats a grouping that knows nothing. So a
+worker scored ten disjoint random groups of failing routes with the same metric. It took the best mean over group sizes
+as a generous floor. It also ran a label shuffle (a permutation test: shuffle which failing routes belong to which
+type, and score again) on the real axes that are on the laptop. Measured:
+
+- **UniAD primary units, from the table's counts only (no UniAD file read):** the floor is 0.031. B3-behaviour scores
+  0.029, which up to 57% of random draws reach, so on the blind model the primary rival is at chance. Caption (0.077)
+  and `query-mean` (0.078) are reached by at most 0.6% of random draws, and `img-mean` (0.069) by about 1%.
+  B3-infraction (0.044) is reached by up to 12%. m23 (0.020), m40 (0.027) and B7-pool (0.013) are at or below chance.
+  A quick, separate Monte Carlo in the session gave the same floor (0.0308).
+- **SimLingo test pool:** the floor is 0.063 and the B2 label oracle is 0.312. B3-behaviour (0.131) and every other row
+  except B7-pool (0.076) are well above chance. B3-infraction's label shuffle gives p = 0.0005.
+- **H21b dev pool:** m23, m40, j09 and B3-infraction all give p = 0.0005 on both unit sets. B3-behaviour gives p = 0.18
+  on the reports' units (with Wall) but 0.0005 on the rule units without Wall.
+
+What it means: on UniAD, "ranks above behaviour" amounts to "ranks above chance". The three new views clear that bar
+by about 0.04 to 0.05, and the two activation finalists do not. The paper's results section now has a paragraph saying
+so, labelled post hoc (`docs/paper/results.tex`, "Against chance"). Still open: the floor assumes UniAD rows' groups
+hold only failing routes. That holds for every development-pool row file checked, but it can be checked on UniAD only
+once Chris's files arrive.
+
+---
+
 ## 2026-11-28 — Two independent checks of the final UniAD table
 
 Two laptop workers checked the "Final UniAD read" section of `docs/research/comparison-table.md` separately, from

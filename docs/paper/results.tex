@@ -172,6 +172,36 @@ of the driving model's internals. So the rows that rank above behaviour on the
 blind model are a description of the camera image and the infraction log, and
 no row that reads the model's activations.
 
+\paragraph{Against chance (post hoc).}
+The table compares every row with behaviour, so it cannot show whether
+behaviour itself does better than a grouping that knows nothing. This check
+was added after the read and was not pre-registered. It scores ten disjoint
+groups of failing routes, drawn at random, with the same metric. The draw is
+made 2{,}000 times for each group size, and the best mean over sizes is taken
+as the floor. Choosing the size after seeing the scores makes the floor
+generous to chance.
+% measured, post hoc: floor 0.0309 at s = 32 on a synthetic pool of 837 failing routes with units of 16 and 11 (results/h21/chance-floor/report.md, section C)
+On UniAD's primary units the floor is 0.031. It is computed from the read's
+counts alone (837 failing routes, units of 16 and 11 failing routes), so no
+UniAD file was opened for it.
+% measured, post hoc: B3-behaviour 0.029, random draws reaching it up to 0.565; caption 0.077 and query-mean 0.078 reached by at most 0.0055; img-mean 0.069 by 0.0105; B3-infraction 0.044 by 0.12; m23 0.020, m40 0.027, B7-pool 0.013 (results/h21/chance-floor/report.md, section C)
+B3-behaviour scores 0.029 there, and up to 57\% of random draws reach it, so
+on the blind model the primary rival is at chance. The caption row (0.077) and
+\code{query-mean} (0.078) are reached by at most 0.6\% of random draws at any
+size, and \code{img-mean} (0.069) by about 1\%. B3-infraction (0.044) is
+reached by up to 12\%. m23 (0.020), m40 (0.027) and B7-pool (0.013) are at or
+below the floor. So ``above behaviour'' on UniAD means ``above chance''. The
+three new views clear that bar, and the two finalists do not.
+% measured, post hoc: SimLingo floor 0.0625 at s = 35, 357 failing routes, 7 units; B2 oracle 0.312; B3-infraction label-permutation p = 0.0005 (results/h21/chance-floor/report.md, section A)
+On SimLingo the floor is 0.063 and the label oracle B2 reaches 0.312, so all
+rows except B7-pool sit well above chance there. B3-behaviour scores 0.131. On
+a scale where the floor is 0 and the oracle is 1, the rows cover 0.24 to 0.43,
+and B7-pool scores 0.05.
+The UniAD floor treats the caption row as one grouping, whereas its score is a
+median over six runs, and it assumes the rows' groups hold only failing routes.
+That holds for every row file checked on the development pools, but no UniAD
+row was checked.
+
 \paragraph{The interim lead of \code{query-mean} did not hold.}
 % measured: interim UniAD alone primary query-mean 0.208, +0.169 [0.047, 0.206]; 869 routes, 552 failing, 3 units (comparison-table.md, Primary units table, column "UniAD alone (blind, interim)")
 On the interim read, 869 routes of which 552 failed, \code{query-mean} scored
