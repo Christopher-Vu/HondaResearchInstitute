@@ -1,10 +1,11 @@
 \section{Pre-registration history}
 \label{sec:prereg}
 
-The study changed its rules several times. Each change was written down, dated
-% wrong: A4 has no tag (commit c3c3046, as the table caption says) and the items recorded after views-prereg-v1 are untagged (docs/prereg-views.md "Recorded after the tag")
-and tagged in git before the data it governs was read, and each change made
-after some data had been seen is labelled \emph{post hoc}. This section lists
+The study changed its rules several times. Each change was written down and
+% source: A4 has no tag (commit c3c3046, as the table caption says); the items recorded after views-prereg-v1 are untagged (docs/prereg-views.md "Recorded after the tag")
+dated before the data it governs was read, and most were tagged in git. A4 and
+the items recorded after \code{views-prereg-v1} have no tag of their own. Each
+change made after some data had been seen is labelled \emph{post hoc}. This section lists
 them in order, because a reader can only weigh a result against the rules that
 were fixed before it. The texts are \code{docs/prereg-fail2drive.md} (the base
 and amendments A1--A4) and \code{docs/prereg-views.md}; the reasoning for each is
@@ -164,11 +165,21 @@ and whether any beats the car's behaviour, as a ranking across all three models.
         synonym list and flagged.
 \end{itemize}
 
-\paragraph{Recorded after the tag, before any UniAD outcome.}
-% wrong: docs/prereg-views.md "Recorded after the tag" lists four items: last layer per site, UniAD frames upscaled 256 to 640 px, captioning by subagents, then the move to the Batch API
-Two things were decided after \code{views-prereg-v1} and written into the same
-file before UniAD was read. The tag fixed sites but not layers for TransFuser++
-and UniAD; the last layer is used at every such site. And captioning moved from
-agent sessions to a batch API with the same model and the same prompt text, with
-each request's frames listed by hash as the audit record. SimLingo was captioned
-again in full that way so each pool has one captioner.
+\paragraph{Recorded after the tag.}
+% source: docs/prereg-views.md, amendments "Recorded after the tag, before any UniAD outcome is read" (2026-11-19), "Captioning moved to the Messages Batch API" (2026-11-19), "Rulings and a late interim" (2026-11-22 ~03:10), "The pooled caption row" (2026-11-22 ~05:45)
+Four things were decided on 2026-11-19, after \code{views-prereg-v1} and before
+any UniAD outcome was read, and were written into the same file. The tag fixed
+sites but not layers for TransFuser++ and UniAD; the last layer is used at
+every such site. UniAD's saved front frames are 256 pixels wide and are
+upscaled to 640. Captioning first ran as agent sessions. It then moved to a
+batch API with the same model and the same prompt text, with each request's
+frames listed by hash as the audit record, and SimLingo was captioned again in
+full that way so each pool has one captioner.
+Rulings followed on 2026-11-22, still before any UniAD outcome was read. The
+interim read ran late, on the routes driven by the planned time. The tokens
+that \code{img-mean} averages on SimLingo and that \code{query-mean} averages
+on TransFuser++ were fixed. The read's scoring was made to match the text.
+One rule came after the interim UniAD read and before any pooled caption
+score: in every draw, each model's caption score is the median over its own
+six runs. That rule is the agent's reading of the text and is marked for Chris
+to confirm.

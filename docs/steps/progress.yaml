@@ -2,7 +2,7 @@
 # dashboard (dashboard/). Update it whenever docs/STATUS.md changes the answer.
 # Measured numbers are not copied here: `source` points at the config that holds them.
 
-updated: 2026-11-29
+updated: 2026-11-30
 # The step the team is working toward now. Earlier steps can still have open checks.
 current: 5
 
@@ -16,7 +16,7 @@ week:
     - {text: "Two independent checks: all 42 bold cells in the final table match their intervals", who: Imhaohao}
     - {text: "Paper results section drafted; abstract and limitations now state the measured result", who: Imhaohao}
     - {text: "Post hoc chance floor: behaviour scores at chance on UniAD, 0.029 against 0.031", who: Imhaohao}
-    - {text: "Unit by unit, only the caption row on PedestriansOnRoad beats chance on UniAD", who: Imhaohao}
+    - {text: "Chance check redone with 16 comparisons: no row is clearly above chance on UniAD", who: Imhaohao}
   next:
     - {text: "Copy the final-read files to share-imhaohao for the independent rescore (issue 9)", who: Christopher-Vu}
     - {text: "Confirm the pooled-caption reading and decide what to present", who: Christopher-Vu}

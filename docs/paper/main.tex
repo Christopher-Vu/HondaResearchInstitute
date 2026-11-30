@@ -57,16 +57,20 @@ internal activations, read without any scenario label, sort its failures into th
 groups a benchmark already knows. We use Fail2Drive's paired routes, develop
 methods on SimLingo, and score frozen methods on TransFuser++ and UniAD against
 rivals built only from what a vehicle fleet logs.
-% measured: caption +0.048 [0.010, 0.114], m23 -0.009 [-0.025, -0.002], query-mean +0.049 [-0.006, 0.138] on UniAD primary units (docs/research/comparison-table.md, Final UniAD read)
+% measured: caption +0.048 [0.010, 0.114], m23 -0.009 [-0.025, -0.002], m40 -0.002 [-0.012, 0.003], query-mean +0.049 [-0.006, 0.138], img-mean +0.040 [-0.019, 0.160], query-mean minus caption +0.001 [-0.082, 0.082] on UniAD primary units (docs/research/comparison-table.md, Final UniAD read)
 On UniAD, the one model whose outcomes no method had seen, no method that reads
-activations ranks above grouping failures by logged behaviour. Two new
-activation views tie it, and the two frozen finalists tie it or fall below it.
-A row that describes camera frames with an external vision-language model does
-rank above it, by $+0.048$ (95\% interval $[0.010, 0.114]$), and so does
-grouping by the infraction log, by a smaller margin.
-% measured, post hoc: B3-behaviour 0.029 against a random floor of 0.031; 837 of 1,198 routes fail (results/h21/chance-floor/report.md, section C; comparison-table.md, Final UniAD read, Coverage)
-A check added after the read shows that logged behaviour itself scores no
-better than random groups on UniAD, where 837 of 1{,}198 routes fail. This
+activations is shown to rank above grouping failures by logged behaviour. The
+intervals of two new activation views against behaviour include 0 and reach up
+to $+0.138$ and $+0.160$, so the test cannot exclude a lead of that size. One
+frozen finalist falls below behaviour and the other's interval includes 0. A
+row that describes camera frames with an external vision-language model ranks
+above behaviour, by $+0.048$ (95\% interval $[0.010, 0.114]$), but it cannot
+be told apart from the better activation view.
+% measured, post hoc: B3-behaviour 0.029 against a random floor of 0.031; 837 of 1,198 routes fail; the two primary units hold 27 failing routes; no comparison is clearly past 0.05/16 (results/h21/chance-floor/report.md, section C; comparison-table.md, Final UniAD read, Coverage)
+A check added after the read shows why the test is weak. UniAD fails 837 of
+its 1{,}198 routes and the two scored failure types hold 27 of them. Logged
+behaviour cannot be told apart from random groups there, and no row clearly
+beats random groups once 16 comparisons are allowed for. This
 draft also describes the data, the methods, the scoring rules and their
 pre-registration history, and what went wrong on the way. The results are a
 draft pending an independent rescore and review.

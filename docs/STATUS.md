@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-11-29 (post hoc chance floor, joint and per unit; paper states the result; rescorer waits on Chris's files)
+Last updated: 2026-11-30 (chance check redone with 100,000 draws and one bar over 16 comparisons; paper reviewed and corrected; rescorer waits on Chris's files)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -25,17 +25,31 @@ Last updated: 2026-11-29 (post hoc chance floor, joint and per unit; paper state
 
 ## Current position
 
+**2026-11-30: chance check redone after a fresh review of the paper.** Measured, post hoc;
+`results/h21/chance-floor/report.md`, `docs/paper/results.tex` "Against chance", figure `docs/paper/fig-chance.tex`.
+- 100,000 draws; one set of 16 comparisons with chance; bar 0.05/16 = 0.31%. **Nothing is clearly above chance on
+  UniAD.** Three comparisons sit at the bar: `query-mean` (0.30%) and caption (0.33%) on the two-unit mean, and
+  caption on PedestriansOnRoad (0.37%). All others are at 0.9% or more. This replaces "one cell passes" below.
+- B3-behaviour is reached by 54% to 59% of random draws. B3-infraction ranks above behaviour and is reached by 12% to
+  14%, so "above behaviour" does not mean "above chance".
+- The random groups are disjoint and of one size; rows' groups are nested and of mixed sizes. The matching tests (the
+  pre-registered rival B1, and each row's own label shuffle) need the rows' groups, so they wait for Chris's copy.
+- The paper's abstract now says "not shown to rank above behaviour", with the ties' upper ends (+0.138, +0.160).
+- Three pre-registration sentences that fact checks had marked wrong are corrected in `data.tex` and `prereg.tex`.
+- The outside reviewers were not available (Gemini client refused, Codex at its limit until 12-01, Cursor login
+  expired). A fresh Claude worker did the review; a review by another model family is still owed.
+
 **2026-11-29: chance floor (post hoc) and rescorer ready.** Measured; `results/h21/chance-floor/report.md`.
 - On UniAD primary units, ten random groups of failures score 0.031 (a generous floor). B3-behaviour's 0.029 is at
   chance. Caption 0.077, `query-mean` 0.078 and `img-mean` 0.069 clear it; m23, m40 and B7-pool do not. In the paper:
   `docs/paper/results.tex`, "Against chance".
-- **Unit by unit (8 cells, corrected for 8 looks), one cell passes:** caption on PedestriansOnRoad (0.11, reached by
+- (Superseded 11-30.) **Unit by unit (8 cells, corrected for 8 looks), one cell passes:** caption on PedestriansOnRoad (0.11, reached by
   0.45% of random draws). Caption is at chance on RightConstruction. `query-mean` and `img-mean` on RightConstruction
   (2.4% and 1.1%) do not pass. So the caption lead on UniAD comes from one unit.
 - UniAD's two primary units hold 27 of its 837 failing routes (3%); SimLingo's seven hold 135 of 357 (38%). The blind
   test sits at the bottom of the metric's range (`docs/paper/limitations.tex`, first paragraph).
 - The paper's abstract and introduction now state the result (draft, pending the rescore and review).
-- On SimLingo the floor is 0.063 against the B2 oracle's 0.312, and every row except B7-pool is well above it.
+- On SimLingo the floor is 0.062 against the B2 oracle's 0.312, and every row except B7-pool is above its mean.
 - Open: caption's per-unit scores average to at most 0.075, below its two-unit 0.077 (median over runs?). Check in
   the rescore.
 - **Blocked:** phase 2 (`results/h21/rescore-final/report.md` holds the commands) needs Chris's copy to

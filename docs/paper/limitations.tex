@@ -11,13 +11,22 @@ UniAD fails 837 of its 1{,}198 routes, and its two primary units hold 27 of
 those failing routes, about 3\%. SimLingo fails 357 of 1{,}185, and its seven
 primary units hold 135 of them, about 38\%. A method on UniAD must therefore
 pick 16 or 11 routes out of 837 that mostly fail for reasons no unit names.
-% measured, post hoc: UniAD floor 0.031, SimLingo floor 0.063 (results/h21/chance-floor/report.md)
-The score that random groups reach is 0.031 on UniAD and 0.063 on SimLingo
+% measured, post hoc: UniAD floor 0.0306, SimLingo floor 0.0625 (results/h21/chance-floor/chance.json)
+The score that random groups reach is 0.031 on UniAD and 0.062 on SimLingo
 (\S\ref{sec:results}), and every row's score on UniAD's primary units lies
 between 0.01 and 0.08. The blind test is thus a test at the bottom of the
-metric's range, on two units. The intervals in Table~\ref{tab:final} are
-several hundredths wide there, so the test can show that a row finds
-something, but it cannot order rows that differ by less. A benchmark model that
+metric's range, on two units.
+% measured: interval widths on UniAD primary: caption 0.104, query-mean 0.144, img-mean 0.179 (Table tab:final)
+The three new views' intervals against behaviour are 0.10 to 0.18 wide there,
+so the test cannot order rows that differ by less, and a tie leaves a large
+lead possible. The smallest lead over behaviour that the pair bootstrap could
+detect was not estimated.
+% measured, post hoc: 0.05/16 thresholds 0.0764 (two-unit mean), 0.1053 (PedestriansOnRoad), 0.1286 (RightConstruction) (chance.json, uniad/null2_joint_tail and null2_per_unit)
+% arithmetic: Jaccard of a 15-route group holding 3 of a 16-route unit = 3 / (16 + 15 - 3) = 0.107
+Against random groups the bar is a two-unit score of 0.076, or 0.105 on
+PedestriansOnRoad alone (\S\ref{sec:results}). A first-ranked group of 15
+routes that holds 3 of that unit's 16 failing routes would score 0.107. The
+bar is low, and no row is clearly past it. A benchmark model that
 fails less often outside its gaps would give the same comparison more room.
 
 \paragraph{One simulator.}
@@ -63,9 +72,9 @@ gap's best axis changes.
 % source: docs/prd-discovery-sprint.md:89-93; docs/prereg-fail2drive.md:153 (dev p values are exploratory; the held-out score is the result)
 % measured: 232 methods tried (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1495)
 A dev $p$ value read after many tries marks a candidate, not a result. The try
-% unsupported: prereg :153 makes it a rule; VARIANTS.md score tables at :613, :669, :844, :975, :1015 have no count column (the count is in the paragraph above them)
-count stands at 232 methods, and every dev table states the running count
-beside its $p$ values. The design treats only the held-out score of a frozen
+% source: VARIANTS.md score tables at :613, :669, :844, :975, :1015 have no count column; the count is in the paragraph above them
+count stands at 232 methods, and \code{VARIANTS.md} states the running count
+in the paragraph above each dev table. The design treats only the held-out score of a frozen
 finalist as a result.
 % source: docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:125, :360 (H21 can rank and kill, not make a candidate)
 % source: CONFLICTS.md:847 (C42: round 2's search stops with no new finalist)

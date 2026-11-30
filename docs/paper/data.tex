@@ -49,8 +49,11 @@ ceiling control before the sprint.
 
 Table~\ref{tab:pools} lists every pool and its role. A pool is a set of driven
 routes with per-step activations and logged state. Dev pools may be read freely.
-% wrong: UniAD, a held-out pool, is read twice (interim and final) after views-prereg-v1, not once after a freeze tag (CONFLICTS.md C43; docs/prereg-views.md "UniAD reads")
-A held-out pool is read once, after a freeze tag.
+% source: docs/prereg-views.md, "UniAD reads" and "Rulings and a late interim"; CONFLICTS.md C43
+A held-out pool is read only after its rules are tagged. UniAD was read twice
+after \code{views-prereg-v1}: an interim read on the routes driven by a fixed
+time, and the final read on the full pool, with the same rows, units rule and
+metric (\S\ref{sec:prereg}).
 
 \begin{table}[t]
 \centering

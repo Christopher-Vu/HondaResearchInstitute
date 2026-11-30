@@ -9,6 +9,31 @@ did. Dead ends count. "Turned out to be my typo" counts.
 ---
 
 
+## 2026-11-30 — The per-unit chance result rested on 2,000 draws and a set of 8 chosen after the read
+
+**Expected:**
+- The 2026-11-29 per-unit chance check ("one cell of eight passes: caption on PedestriansOnRoad, 0.45%") was a
+  settled, conservative result.
+- Three reviewers from other model families (Gemini, Codex, Cursor) would review the paper.
+- A laptop worker's clone holds the files at the commit it was cloned from.
+
+**Actual:**
+- A fresh reviewer showed three faults. The share of 0.45% was 9 draws of 2,000, whose 95% interval (0.21% to 0.85%)
+  holds the bar of 0.625%. The set of 8 left out the eight comparisons on the two-unit mean made in the paragraph
+  above it. And the paper said "above behaviour means above chance", which its own B3-infraction numbers contradict.
+- None of the three outside tools ran: Gemini's client refused the account tier, Codex was at its usage limit, and
+  Cursor's login had expired.
+- `worker.sh` copies `~/autoresearch-local/data/results/h21/` over each new clone. That folder held an older copy of
+  `chance-floor/`, which is tracked in git, so two workers started with stale tracked files and one nearly reviewed
+  the wrong version.
+
+**Did:**
+- Reran the UniAD floors with 100,000 draws and one bar over all 16 comparisons (0.05/16). Three comparisons sit at
+  the bar and none is clearly past it. The paper, journal and status say so.
+- A fresh Claude worker did the review. A review by another model family is still owed.
+- Removed the stale `chance-floor/` copy from the data folder. Rule: nothing tracked in git belongs in that folder.
+
+
 ## 2026-11-22 — `scontrol update ExcNodeList` replaces the list; moved jobs keep their CPU count
 
 **Expected:**

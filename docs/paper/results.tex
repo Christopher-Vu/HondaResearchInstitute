@@ -121,7 +121,8 @@ RightConstruction.}
 % measured: query-mean +0.049 [-0.006, 0.138], img-mean +0.040 [-0.019, 0.160] (comparison-table.md, Final UniAD read, rows query-mean and img-mean, UniAD primary)
 On UniAD's primary units the two new activation views come closest, with
 \code{query-mean} at $+0.049$ $[-0.006, 0.138]$ and \code{img-mean} at $+0.040$
-$[-0.019, 0.160]$. Both intervals include 0, so both tie behaviour.
+$[-0.019, 0.160]$. Both intervals include 0, so both tie behaviour. A tie is
+not a finding of no difference: the upper ends allow leads of 0.138 and 0.160.
 % measured: best new view without caption re-selected per draw, query-mean in 59%, +0.049 [-0.003, 0.163]; vs m23 +0.058 [0.008, 0.173] (comparison-table.md, Final UniAD read, Reading, third item)
 When the best activation view is chosen again in every draw, it is
 \code{query-mean} in 59\% of draws, and it still ties: $+0.049$ $[-0.003,
@@ -174,60 +175,89 @@ no row that reads the model's activations.
 
 \paragraph{Against chance (post hoc).}
 The table compares every row with behaviour, so it cannot show whether
-behaviour itself does better than a grouping that knows nothing. This check
-was added after the read and was not pre-registered. It scores ten disjoint
-groups of failing routes, drawn at random, with the same metric. The draw is
-made 2{,}000 times for each group size, and the best mean over sizes is taken
-as the floor. Choosing the size after seeing the scores makes the floor
-generous to chance.
-% measured, post hoc: floor 0.0309 at s = 32 on a synthetic pool of 837 failing routes with units of 16 and 11 (results/h21/chance-floor/report.md, section C)
+behaviour itself does better than a grouping that knows nothing.
+% design: B1 (methods.tex, Rivals); measured: comparison-table.md, Final UniAD read, has no B1 row
+The design has a rival for that question, B1, which draws random groups of
+the same sizes as a row's own (\S\ref{sec:rivals}). The final read's table has
+no B1 row, and B1 needs each row's groups, so it waits for the rescore. The
+check below was added after the read and was not pre-registered. It scores ten
+disjoint groups of failing routes, all of one size and drawn at random, with
+the same metric. The draw is made 100{,}000 times for each group size, and the
+best mean over sizes is taken as the floor.
+% measured, post hoc: floor 0.0306 at s = 32 on a synthetic pool of 837 failing routes with units of 16 and 11 (results/h21/chance-floor/chance.json, uniad/null2; report.md, section C)
 On UniAD's primary units the floor is 0.031. It is computed from the read's
 counts alone (837 failing routes, units of 16 and 11 failing routes), so no
 UniAD file was opened for it.
-% measured, post hoc: B3-behaviour 0.029, random draws reaching it up to 0.565; caption 0.077 and query-mean 0.078 reached by at most 0.0055; img-mean 0.069 by 0.0105; B3-infraction 0.044 by 0.12; m23 0.020, m40 0.027, B7-pool 0.013 (results/h21/chance-floor/report.md, section C)
-B3-behaviour scores 0.029 there, and up to 57\% of random draws reach it, so
-on the blind model the primary rival is at chance. The caption row (0.077) and
-\code{query-mean} (0.078) are reached by at most 0.6\% of random draws at any
-size, and \code{img-mean} (0.069) by about 1\%. B3-infraction (0.044) is
-reached by up to 12\%. m23 (0.020), m40 (0.027) and B7-pool (0.013) are at or
-below the floor. So ``above behaviour'' on UniAD means ``above chance''. On
-the two-unit mean the three new views score above what random groups reach,
-and the two finalists do not. These shares describe this pool only. They are
-not the rows' own label-shuffle tests, which need the rows' groups, and they do
-not speak to another draw of routes, which the bootstrap intervals in
-Table~\ref{tab:final} measure.
+% measured, post hoc: shares at the printed score and at its rounding low, max over sizes: B3-behaviour 0.029 -> 0.543 / 0.586; B3-infraction 0.044 -> 0.124 / 0.138; m23 0.020, m40 0.027, B7-pool 0.013 (chance.json, uniad/multiplicity)
+B3-behaviour scores 0.029 there, and 54\% to 59\% of random draws reach it, so
+on the blind model the primary rival cannot be told apart from random groups
+of one size. m23 (0.020), m40 (0.027) and B7-pool (0.013) are at or below the
+floor. B3-infraction (0.044) is reached by 12\% to 14\% of draws. Its interval
+against behaviour lies above 0, yet it is not clearly above chance, so a row
+can rank above behaviour on UniAD without beating chance.
 
-% measured, post hoc: per-unit shares at (score - 0.005), max over group sizes, 2,000 draws; Bonferroni bar 0.05 / 8 = 0.00625 (results/h21/chance-floor/report.md, section C, "Per-unit floors")
-% measured, post hoc: caption Ped 0.11 -> 0.0045, RightConstr 0.03 -> 0.652; query-mean 0.07 -> 0.049, 0.09 -> 0.0235; img-mean 0.03 -> 0.798, 0.11 -> 0.0110; B3-behaviour 0.04 -> 0.398, 0.02 -> 0.987 (same section)
+% measured, post hoc: 16 comparisons, bar 0.05 / 16 = 0.003125; conservative shares (rounding low, max over sizes) with exact binomial 95% intervals: query-mean joint 0.00304 [0.00271, 0.00340]; caption joint 0.00325 [0.00291, 0.00362]; caption Ped 0.00371 [0.00334, 0.00411], 0.00153 at the printed 0.11 (chance.json, uniad/multiplicity)
+% measured, post hoc: img-mean joint 0.00995, RightConstr 0.00911; query-mean RightConstr 0.0218, Ped 0.0511; caption RightConstr 0.620; B3-behaviour Ped 0.392, RightConstr 0.986 (same)
 % measured: per-unit scores (comparison-table.md, Final UniAD read, Reading, first and fourth items)
-Unit by unit the result is narrower. The same floor was computed for each
-primary unit alone and compared with the four rows whose per-unit scores the
-table prints. That makes eight comparisons, so a cell counts only if at most
-$0.05/8 = 0.6\%$ of random draws reach it, at the group size that favours
-chance most and at the low end of the score's rounding. One cell passes: the
-caption row on PedestriansOnRoad, which scores 0.11 and is reached by 0.45\% of
-draws. On RightConstruction the caption row scores 0.03, which 65\% of draws
-reach. \code{query-mean} and \code{img-mean} score 0.09 and 0.11 on
-RightConstruction, reached by 2.4\% and 1.1\% of draws, and 0.07 and 0.03 on
-PedestriansOnRoad, reached by 4.9\% and 80\%. None of those four cells passes.
-B3-behaviour is at chance on both units (40\% and 99\%).
-% measured, post hoc: null 3 shares are at or below null 2's max share in all 8 cells (results/h21/chance-floor/report.md, section C)
-A second floor, with groups of mixed sizes from 4 to 120 routes, gives a
-smaller share in every cell, so the fixed-size floor is the stricter test.
-The caption row's lead on the blind model therefore comes from one unit.
-Pedestrians in the road are visible in the frames that row describes, which
-would explain it, but that reading was not tested. Whatever the activation
-views find is on the other unit, and it is not established.
+The check makes 16 comparisons with chance: the eight rows on the two-unit
+mean, and four rows on each primary unit, which are the rows whose per-unit
+scores the read prints. This set was fixed after the read. With 16 comparisons
+a row counts only if at most $0.05/16 = 0.31\%$ of random draws reach its
+score, at the group size that favours chance most and at the low end of the
+score's rounding. Figure~\ref{fig:chance} shows every score against that bar.
+Three comparisons sit at the bar and none is clearly past it. On the two-unit
+mean, \code{query-mean} (0.078) is reached by 0.30\% of draws and the caption
+row (0.077) by 0.33\%; the sampling interval of each share includes the bar.
+On PedestriansOnRoad the caption row scores 0.11, which 0.37\% of draws reach
+at the low end of its rounding and 0.15\% at the printed value. If the
+two-unit mean and the single units were corrected as two separate sets of
+eight, the bar would be 0.63\% and all three would pass. Which correction
+applies was not fixed in advance, so the three are candidates and not results.
+\code{img-mean} is reached by 1.0\% of draws on the two-unit mean and by
+0.9\% on RightConstruction, where it scores 0.11. \code{query-mean} scores
+0.09 on RightConstruction (2.2\%) and 0.07 on PedestriansOnRoad (5.1\%).
+B3-behaviour is reached by 39\% of draws on PedestriansOnRoad and by 99\% on
+RightConstruction.
+
 % unverified: caption's per-unit scores (0.11, 0.03) average to at most 0.075, below its joint 0.077; likely the median over 6 runs, to be checked in the rescore (results/h21/chance-floor/report.md)
-% measured, post hoc: SimLingo floor 0.0625 at s = 35, 357 failing routes, 7 units; B2 oracle 0.312; B3-infraction label-permutation p = 0.0005 (results/h21/chance-floor/report.md, section A)
-On SimLingo the floor is 0.063 and the label oracle B2 reaches 0.312, so all
-rows except B7-pool sit well above chance there. B3-behaviour scores 0.131. On
-a scale where the floor is 0 and the oracle is 1, the rows cover 0.24 to 0.43,
-and B7-pool scores 0.05.
-The UniAD floor treats the caption row as one grouping, whereas its score is a
-median over six runs, and it assumes the rows' groups hold only failing routes.
-That holds for every row file checked on the development pools, but no UniAD
-row was checked.
+The caption row scores 0.03 on RightConstruction, which 62\% of draws reach,
+so its lead on the blind model appears to come from PedestriansOnRoad alone.
+That reading is provisional. The row's printed unit scores, 0.11 and 0.03,
+average to at most 0.075, which is below its two-unit score of 0.077. Its
+score is a median over six runs, which may explain the gap, and the rescore
+will check it. Pedestrians in the road are visible in the frames that row
+describes, which would explain a lead on that unit, but that reading was not
+tested.
+
+% design: m03 lists clusters of one Ward tree cut at 2, 3 and 5 (methods.tex, sec:m03)
+% measured, post hoc: null 3 conservative shares are below null 2's in all 16 comparisons (chance.json, uniad/multiplicity)
+The random groups are disjoint and all of one size, and a row's groups are
+neither. m03 lists the clusters of one tree cut at 2, 3 and 5, so its groups
+are nested and of mixed sizes (\S\ref{sec:m03}). Taking the best size is
+therefore generous to chance only among groupings of one size. A second floor,
+with disjoint groups of mixed sizes from 4 to 120 routes, gives a smaller
+share in all 16 comparisons, but no floor here has nested groups. The test
+that matches a row's own shape shuffles the route labels under that row's
+groups. It needs the rows' groups and waits for the rescore. The floor also
+treats the caption row as one grouping, whereas its score is a median over six
+runs, and it assumes the rows' groups hold only failing routes. That holds for
+every row file checked on the development pools, but no UniAD row was checked.
+These shares describe this pool only. They do not speak to another draw of
+routes, which the bootstrap intervals in Table~\ref{tab:final} measure.
+
+% measured, post hoc: SimLingo floor 0.0625 at s = 35, 357 failing routes, 7 units; B2 oracle 0.312; normalised scores 0.235 to 0.427, B7-pool 0.054; B3-infraction label-permutation p = 0.0005 (results/h21/chance-floor/report.md, section A)
+% measured, post hoc: H21b label permutation for B3-behaviour: p = 0.0005 on the rescore's six primary units, p = 0.18 on CustomObstacles, PedestriansOnRoad and Wall (chance.json, h21b/unit_sets)
+On SimLingo the floor is 0.062 and the label oracle B2 reaches 0.312. Every
+row except B7-pool scores above the floor's mean, and B3-behaviour scores
+0.131. On a scale where the floor is 0 and the oracle is 1, the rows cover
+0.23 to 0.43, and B7-pool scores 0.05. Only B3-infraction's own label shuffle
+was run there ($p = 0.0005$). The methods were selected on this pool, so
+scores above chance are expected on it. On the three-seed development pool the
+label shuffle was run for B3-behaviour. It gives $p = 0.0005$ on the six
+primary units the rescore's rule admits and $p = 0.18$ on the three units the
+reports used, which include Wall.
+
+\input{fig-chance}
 
 \paragraph{The interim lead of \code{query-mean} did not hold.}
 % measured: interim UniAD alone primary query-mean 0.208, +0.169 [0.047, 0.206]; 869 routes, 552 failing, 3 units (comparison-table.md, Primary units table, column "UniAD alone (blind, interim)")
@@ -253,7 +283,12 @@ is the result of record (\S\ref{sec:prereg-views}).
 \paragraph{What the table does not show.}
 % measured: 219 tries at the views tag (docs/prereg-views.md; comparison-table.md, Caveats)
 The three new views are 3 of 219 tries counted at the views tag. Selection
-among them is paid for by choosing again in every draw. Only UniAD is blind;
+among them is paid for by choosing again in every draw.
+% measured: 7 rows x 6 columns of intervals in Table tab:final; B3-infraction lower end 0.002, m23 upper end -0.002 on UniAD primary (comparison-table.md, Final UniAD read)
+The table holds 42 intervals, and none is corrected for the others. Two cells
+on UniAD's primary units exclude 0 by 0.002: B3-infraction's lower end and
+m23's upper end. How far those ends move between bootstrap runs was not
+measured. Only UniAD is blind;
 SimLingo's and TransFuser++'s outcomes were read before these rows were scored.
 UniAD's primary score is a mean over two units, so intervals are wide and one
 unit can move it a long way, as the interim lead showed. Recovery of known
