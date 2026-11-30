@@ -1,5 +1,7 @@
 """Post hoc chance floors (results/h21/chance-floor/chance.py), checked on hand pools."""
 import importlib.util
+import json
+import re
 import sys
 from math import comb
 from pathlib import Path
@@ -48,3 +50,33 @@ def test_mixed_size_axes_are_disjoint_and_sized_within_range():
             assert axes.shape == (10, n)
             assert axes.sum(axis=0).max() <= 1
             assert sizes.min() >= 4 and sizes.max() <= 120
+
+
+CHANCE_JSON = SCRIPT.parent / "chance.json"
+FIGURE = SCRIPT.parent / "figure.py"
+fig_spec = importlib.util.spec_from_file_location("chance_figure", FIGURE)
+figure = importlib.util.module_from_spec(fig_spec)
+fig_spec.loader.exec_module(figure)
+
+
+def test_unit_bonferroni_thresholds_agree_with_the_pass_flags():
+    uniad = json.loads(CHANCE_JSON.read_text())["uniad"]
+    cells = uniad["multiplicity"]["cells"]
+    assert len(cells) == 8
+    passing = [(c["row"], c["unit"]) for c in cells if c["clears_bar_null2"]]
+    assert passing == [("caption", "F2D_PedestriansOnRoad")]
+    for cell in cells:
+        threshold = uniad["null2_per_unit"][cell["unit"]]["bonferroni_threshold"]
+        conservative = cell["score"] - chance.UNIT_ROUNDING
+        assert (conservative >= threshold) == cell["clears_bar_null2"], cell
+
+
+def test_figure_has_one_dot_per_row_inside_the_axis():
+    text = figure.render(json.loads(CHANCE_JSON.read_text()))
+    panels = re.split(r"% panel ", text)[1:]
+    assert [p[0] for p in panels] == ["A", "B", "C"]
+    assert [p.count(r"\fill[dot]") for p in panels] == [8, 4, 4]
+    assert text.count(r"\draw[ring]") == 1
+    for x, _ in re.findall(r"\((-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\)", text):
+        assert 0 <= float(x) <= figure.X_MAX
+    assert text == (chance.REPO / "docs/paper/fig-chance.tex").read_text()

@@ -96,11 +96,12 @@ def method_free_floor(gaps: np.ndarray, draws: int, seed: int, against: dict[str
     scores = {s: random_floor_scores(gaps, s, draws, seed) for s in drawable}
     means = {s: float(x.mean()) for s, x in scores.items()}
     best = max(means, key=means.get)
-    out = {"failing_pool": n, "mean_by_size": means,
-           "p97.5_by_size": {s: float(np.percentile(x, 97.5)) for s, x in scores.items()},
+    upper = {s: float(np.percentile(x, 97.5)) for s, x in scores.items()}
+    out = {"failing_pool": n, "mean_by_size": means, "p97.5_by_size": upper,
            "skipped_sizes": skipped, "best_size": best,
            "best_size_mean": means[best], "draws": draws, "seed": seed,
-           "note": "max over s is a generous floor: the size is chosen after seeing the scores"}
+           "note": "max over s is a generous floor: the size is chosen after seeing the scores",
+           "p97.5_max": max(upper.values())}
     if against:
         out["share_at_or_above"] = {name: {s: float(np.mean(x >= v - 1e-12)) for s, x in scores.items()}
                                     for name, v in against.items()}
@@ -225,12 +226,24 @@ def max_over_sizes(by_size: dict[int, dict], key: str) -> dict:
                      key=lambda c: c["share"]) for row in rows}
 
 
+def bonferroni_bar() -> float:
+    return BONFERRONI_ALPHA / (len(UNIAD_UNIT_ROWS) * len(UNIAD_UNITS))
+
+
 def per_unit_null2(unit_gaps: np.ndarray, against: dict[str, float], draws: int, seed: int) -> dict:
-    """Null 2 on one unit alone, at every drawable size, against each row's 2-decimal score on that unit."""
-    by_size = {s: tail_summary(random_floor_scores(unit_gaps, s, draws, seed), against, UNIT_ROUNDING)
-               for s in floor_sizes(unit_gaps.shape[1])[0]}
+    """Null 2 on one unit alone, at every drawable size, against each row's 2-decimal score on that unit.
+
+    The Bonferroni threshold at a size is the score that only alpha / cells of draws exceed; a cell's conservative
+    score at or above its max over sizes is the same statement as clearing the bar in `multiplicity`."""
+    scores = {s: random_floor_scores(unit_gaps, s, draws, seed) for s in floor_sizes(unit_gaps.shape[1])[0]}
+    by_size = {s: tail_summary(x, against, UNIT_ROUNDING) for s, x in scores.items()}
+    thresholds = {s: float(np.quantile(x, 1 - bonferroni_bar())) for s, x in scores.items()}
+    best = max(by_size, key=lambda s: by_size[s]["mean"])
     return {"by_size": by_size, "max_share_at_score": max_over_sizes(by_size, "share_at_score"),
-            "max_share_at_rounding_low": max_over_sizes(by_size, "share_at_rounding_low")}
+            "max_share_at_rounding_low": max_over_sizes(by_size, "share_at_rounding_low"),
+            "bonferroni_threshold_by_size": thresholds, "bonferroni_threshold": max(thresholds.values()),
+            "p97.5_max": max(cell["p97.5"] for cell in by_size.values()),
+            "best_size": best, "best_size_mean": by_size[best]["mean"]}
 
 
 def mixed_sizes(n: int, rng: np.random.Generator) -> np.ndarray:
@@ -275,7 +288,7 @@ def mixed_size_null(gaps: np.ndarray, unit_against: dict[str, dict[str, float]],
 def multiplicity(null2_units: dict, null3: dict, unit_scores: dict) -> dict:
     """Every row-unit cell tested, with its max share over s (null 2) and its share (null 3) beside alpha / cells."""
     cells = [(row, unit) for row in UNIAD_UNIT_ROWS for unit in UNIAD_UNITS]
-    bar = BONFERRONI_ALPHA / len(cells)
+    bar = bonferroni_bar()
     out = []
     for row, unit in cells:
         n2 = null2_units[unit]["max_share_at_rounding_low"][row]
