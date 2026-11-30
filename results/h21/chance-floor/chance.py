@@ -14,7 +14,7 @@ Null 3, mixed sizes: 10 disjoint random axes of failing routes whose sizes are d
 [4, 120] and rounded, redrawn if they sum above the pool. Real rows have unequal groups, and ten groups of different
 sizes get more looks than ten of one size. UniAD only, per unit and joint.
 
-    python results/h21/chance-floor/chance.py --output results/h21/chance-floor/chance.json
+    python results/h21/chance-floor/chance.py --uniad-draws 100000 --output results/h21/chance-floor/chance.json
 """
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import beta
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rescore-final"))
 from score_views import (AXIS_BUDGET, first_distinct, load_model, membership, read_axes,  # noqa: E402
@@ -48,6 +49,7 @@ UNIT_ROUNDING = 0.005
 JOINT_ROUNDING = 0.001
 MIXED_SIZE_RANGE = (4, 120)
 BONFERRONI_ALPHA = 0.05
+JOINT = "two-unit mean"
 
 
 def row_score(axes: np.ndarray, gaps: np.ndarray) -> float:
@@ -226,24 +228,29 @@ def max_over_sizes(by_size: dict[int, dict], key: str) -> dict:
                      key=lambda c: c["share"]) for row in rows}
 
 
-def bonferroni_bar() -> float:
-    return BONFERRONI_ALPHA / (len(UNIAD_UNIT_ROWS) * len(UNIAD_UNITS))
+def binomial_ci(share: float, draws: int) -> list[float]:
+    """Exact (Clopper-Pearson) 95% interval for a share estimated from `draws` random draws."""
+    hits = round(share * draws)
+    low = float(beta.ppf(0.025, hits, draws - hits + 1)) if hits else 0.0
+    high = float(beta.ppf(0.975, hits + 1, draws - hits)) if hits < draws else 1.0
+    return [low, high]
 
 
-def per_unit_null2(unit_gaps: np.ndarray, against: dict[str, float], draws: int, seed: int) -> dict:
-    """Null 2 on one unit alone, at every drawable size, against each row's 2-decimal score on that unit.
+def tail_null2(gaps: np.ndarray, against: dict[str, float], rounding: float, bar: float, draws: int,
+               seed: int) -> dict:
+    """Null 2 on `gaps` (one unit, or both for the joint score) at every drawable size, against each row's score.
 
-    The Bonferroni threshold at a size is the score that only alpha / cells of draws exceed; a cell's conservative
-    score at or above its max over sizes is the same statement as clearing the bar in `multiplicity`."""
-    scores = {s: random_floor_scores(unit_gaps, s, draws, seed) for s in floor_sizes(unit_gaps.shape[1])[0]}
-    by_size = {s: tail_summary(x, against, UNIT_ROUNDING) for s, x in scores.items()}
-    thresholds = {s: float(np.quantile(x, 1 - bonferroni_bar())) for s, x in scores.items()}
+    The Bonferroni threshold at a size is the score that only `bar` of draws exceed; a cell's conservative score at
+    or above its max over sizes is the same statement as clearing the bar in `multiplicity`."""
+    scores = {s: random_floor_scores(gaps, s, draws, seed) for s in floor_sizes(gaps.shape[1])[0]}
+    by_size = {s: tail_summary(x, against, rounding) for s, x in scores.items()}
+    thresholds = {s: float(np.quantile(x, 1 - bar)) for s, x in scores.items()}
     best = max(by_size, key=lambda s: by_size[s]["mean"])
     return {"by_size": by_size, "max_share_at_score": max_over_sizes(by_size, "share_at_score"),
             "max_share_at_rounding_low": max_over_sizes(by_size, "share_at_rounding_low"),
             "bonferroni_threshold_by_size": thresholds, "bonferroni_threshold": max(thresholds.values()),
             "p97.5_max": max(cell["p97.5"] for cell in by_size.values()),
-            "best_size": best, "best_size_mean": by_size[best]["mean"]}
+            "best_size": best, "best_size_mean": by_size[best]["mean"], "draws": draws, "rounding": rounding}
 
 
 def mixed_sizes(n: int, rng: np.random.Generator) -> np.ndarray:
@@ -285,21 +292,22 @@ def mixed_size_null(gaps: np.ndarray, unit_against: dict[str, dict[str, float]],
             "joint_rounding_note": "joint absolutes are B3-behaviour plus a delta, each printed to 3 decimals"}
 
 
-def multiplicity(null2_units: dict, null3: dict, unit_scores: dict) -> dict:
-    """Every row-unit cell tested, with its max share over s (null 2) and its share (null 3) beside alpha / cells."""
-    cells = [(row, unit) for row in UNIAD_UNIT_ROWS for unit in UNIAD_UNITS]
-    bar = bonferroni_bar()
+def multiplicity(null2: dict, null3: dict, against: dict[str, dict[str, float]], bar: float) -> dict:
+    """Every comparison with chance: each table row on the two-unit mean, then each printed row-unit cell."""
     out = []
-    for row, unit in cells:
-        n2 = null2_units[unit]["max_share_at_rounding_low"][row]
-        n3 = null3["per_unit"][unit]["share_at_rounding_low"][row]
-        out.append({"row": row, "unit": unit, "score": unit_scores[row][unit],
-                    "null2_max_share": null2_units[unit]["max_share_at_score"][row]["share"],
-                    "null2_max_share_rounding_low": n2["share"], "null2_size": n2["size"],
-                    "null3_share": null3["per_unit"][unit]["share_at_score"][row],
-                    "null3_share_rounding_low": n3, "clears_bar_null2": n2["share"] <= bar,
-                    "clears_bar_null3": n3 <= bar})
-    return {"cells_tested": len(cells), "alpha": BONFERRONI_ALPHA, "bonferroni_bar": bar,
+    for target, rows in against.items():
+        tail3 = null3["joint"] if target == JOINT else null3["per_unit"][target]
+        for row, score in rows.items():
+            n2 = null2[target]["max_share_at_rounding_low"][row]
+            n3 = tail3["share_at_rounding_low"][row]
+            out.append({"row": row, "unit": target, "score": score, "rounding": null2[target]["rounding"],
+                        "null2_max_share": null2[target]["max_share_at_score"][row]["share"],
+                        "null2_max_share_rounding_low": n2["share"], "null2_size": n2["size"],
+                        "null2_share_ci95": binomial_ci(n2["share"], null2[target]["draws"]),
+                        "null3_share": tail3["share_at_score"][row],
+                        "null3_share_rounding_low": n3, "clears_bar_null2": n2["share"] <= bar,
+                        "clears_bar_null3": n3 <= bar})
+    return {"cells_tested": len(out), "alpha": BONFERRONI_ALPHA, "bonferroni_bar": bar,
             "rule": "a cell clears the bar when its conservative (rounding-low) share is at most alpha / cells",
             "cells": out}
 
@@ -315,30 +323,36 @@ def uniad_synthetic_gaps() -> np.ndarray:
 def uniad(draws: int, seed: int) -> dict:
     gaps = uniad_synthetic_gaps()
     rows = uniad_table_rows()
-    floor = method_free_floor(gaps, draws, seed, against={name: cell["score"] for name, cell in rows.items()})
+    joint_against = {name: cell["score"] for name, cell in rows.items()}
+    floor = method_free_floor(gaps, draws, seed, against=joint_against)
     for cell in rows.values():
         cell["minus_best_size_floor"] = cell["score"] - floor["best_size_mean"]
         cell["above_best_size_floor"] = cell["score"] > floor["best_size_mean"]
     unit_scores = uniad_unit_scores()
     unit_against = {unit: {row: s[unit] for row, s in unit_scores.items()} for unit in UNIAD_UNITS}
-    null2_units = {unit: per_unit_null2(gaps[u:u + 1], unit_against[unit], draws, seed)
-                   for u, unit in enumerate(UNIAD_UNITS)}
-    joint_against = {row: rows[row]["score"] for row in UNIAD_UNIT_ROWS}
+    against = {JOINT: joint_against, **unit_against}
+    bar = BONFERRONI_ALPHA / sum(map(len, against.values()))
+    targets = {JOINT: (gaps, JOINT_ROUNDING),
+               **{unit: (gaps[u:u + 1], UNIT_ROUNDING) for u, unit in enumerate(UNIAD_UNITS)}}
+    null2 = {target: tail_null2(g, against[target], rounding, bar, draws, seed)
+             for target, (g, rounding) in targets.items()}
     null3 = mixed_size_null(gaps, unit_against, joint_against, draws, seed)
     return {"synthetic_pool": {"failing": UNIAD_FAILING, "units": UNIAD_UNITS}, "null2": floor, "table_rows": rows,
             "unit_scores": unit_scores, "unit_floor_note": "F2D_Wall gets no floor: its failing count is not printed",
-            "null2_per_unit": null2_units, "null3": null3, "multiplicity": multiplicity(null2_units, null3, unit_scores)}
+            "null2_joint_tail": null2[JOINT], "null2_per_unit": {unit: null2[unit] for unit in UNIAD_UNITS},
+            "null3": null3, "multiplicity": multiplicity(null2, null3, against, bar)}
 
 
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--draws", type=int, default=2000)
+    parser.add_argument("--uniad-draws", type=int, help="draws for the UniAD floors only; default --draws")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     report = {"label": LABEL, "metric": "rank-averaged best match, from rescore-final/score_views.py",
               "simlingo": simlingo(args.draws, args.seed), "h21b": h21b(args.draws, args.seed),
-              "uniad": uniad(args.draws, args.seed)}
+              "uniad": uniad(args.uniad_draws or args.draws, args.seed)}
     text = json.dumps(report, indent=1)
     if args.output:
         args.output.write_text(text + "\n")

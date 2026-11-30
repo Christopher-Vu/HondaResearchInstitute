@@ -59,16 +59,23 @@ figure = importlib.util.module_from_spec(fig_spec)
 fig_spec.loader.exec_module(figure)
 
 
-def test_unit_bonferroni_thresholds_agree_with_the_pass_flags():
+def test_bonferroni_thresholds_agree_with_the_pass_flags():
     uniad = json.loads(CHANCE_JSON.read_text())["uniad"]
     cells = uniad["multiplicity"]["cells"]
-    assert len(cells) == 8
-    passing = [(c["row"], c["unit"]) for c in cells if c["clears_bar_null2"]]
-    assert passing == [("caption", "F2D_PedestriansOnRoad")]
+    assert len(cells) == 16
+    assert uniad["multiplicity"]["bonferroni_bar"] == pytest.approx(0.05 / 16)
+    tails = {chance.JOINT: uniad["null2_joint_tail"], **uniad["null2_per_unit"]}
     for cell in cells:
-        threshold = uniad["null2_per_unit"][cell["unit"]]["bonferroni_threshold"]
-        conservative = cell["score"] - chance.UNIT_ROUNDING
-        assert (conservative >= threshold) == cell["clears_bar_null2"], cell
+        low, high = cell["null2_share_ci95"]
+        assert low <= cell["null2_max_share_rounding_low"] <= high
+        conservative = cell["score"] - cell["rounding"]
+        assert (conservative >= tails[cell["unit"]]["bonferroni_threshold"]) == cell["clears_bar_null2"], cell
+
+
+def test_binomial_interval_of_a_share():
+    low, high = chance.binomial_ci(9 / 2000, 2000)
+    assert low == pytest.approx(0.0021, abs=1e-4) and high == pytest.approx(0.0085, abs=1e-4)
+    assert chance.binomial_ci(0.0, 2000)[0] == 0.0 and chance.binomial_ci(1.0, 2000)[1] == 1.0
 
 
 def test_figure_has_one_dot_per_row_inside_the_axis():
@@ -76,7 +83,8 @@ def test_figure_has_one_dot_per_row_inside_the_axis():
     panels = re.split(r"% panel ", text)[1:]
     assert [p[0] for p in panels] == ["A", "B", "C"]
     assert [p.count(r"\fill[dot]") for p in panels] == [8, 4, 4]
-    assert text.count(r"\draw[ring]") == 1
+    assert [p.count(r"\draw[rounding]") for p in panels] == [0, 4, 4]
+    assert [p.count(r"\draw[threshold]") for p in panels[:2]] == [1, 1]
     for x, _ in re.findall(r"\((-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\)", text):
         assert 0 <= float(x) <= figure.X_MAX
     assert text == (chance.REPO / "docs/paper/fig-chance.tex").read_text()

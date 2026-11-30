@@ -4,37 +4,38 @@
 \centering
 \footnotesize
 \begin{tikzpicture}[
-    x=70cm, y=1cm,
+    x=62cm, y=1cm,
     row/.style={anchor=east, inner sep=0pt, xshift=-2mm},
     guide/.style={draw=black!25, very thin, densely dotted},
     band/.style={fill=black!12},
     floor/.style={draw=black!75, line width=0.5pt},
     threshold/.style={draw=black, line width=0.5pt, dash pattern=on 2pt off 1.5pt},
     dot/.style={fill=black},
-    ring/.style={draw=black, line width=0.7pt},
+    rounding/.style={draw=black, line width=0.5pt},
     axis/.style={draw=black!70, line width=0.4pt},
     keytext/.style={anchor=west, inner sep=0pt},
   ]
   % panel A
   \node[anchor=base west, inner sep=0pt] at (0,-0.12) {\textbf{A}\enspace Two primary units, mean};
-  \fill[band] (0,-0.28) rectangle (0.0599,-3.88);
-  \draw[guide] (0,-0.50) -- (0.1200,-0.50);
+  \fill[band] (0,-0.28) rectangle (0.0587,-3.88);
+  \draw[guide] (0,-0.50) -- (0.1400,-0.50);
   \node[row] at (0,-0.50) {\code{caption}};
-  \draw[guide] (0,-0.95) -- (0.1200,-0.95);
+  \draw[guide] (0,-0.95) -- (0.1400,-0.95);
   \node[row] at (0,-0.95) {\code{query-mean}};
-  \draw[guide] (0,-1.40) -- (0.1200,-1.40);
+  \draw[guide] (0,-1.40) -- (0.1400,-1.40);
   \node[row] at (0,-1.40) {\code{img-mean}};
-  \draw[guide] (0,-1.85) -- (0.1200,-1.85);
+  \draw[guide] (0,-1.85) -- (0.1400,-1.85);
   \node[row] at (0,-1.85) {m23};
-  \draw[guide] (0,-2.30) -- (0.1200,-2.30);
+  \draw[guide] (0,-2.30) -- (0.1400,-2.30);
   \node[row] at (0,-2.30) {m40};
-  \draw[guide] (0,-2.75) -- (0.1200,-2.75);
+  \draw[guide] (0,-2.75) -- (0.1400,-2.75);
   \node[row] at (0,-2.75) {B3-infraction};
-  \draw[guide] (0,-3.20) -- (0.1200,-3.20);
+  \draw[guide] (0,-3.20) -- (0.1400,-3.20);
   \node[row] at (0,-3.20) {B7-pool};
-  \draw[guide] (0,-3.65) -- (0.1200,-3.65);
+  \draw[guide] (0,-3.65) -- (0.1400,-3.65);
   \node[row] at (0,-3.65) {B3-behaviour};
-  \draw[floor] (0.0309,-0.28) -- (0.0309,-3.88);
+  \draw[floor] (0.0306,-0.28) -- (0.0306,-3.88);
+  \draw[threshold] (0.0764,-0.28) -- (0.0764,-3.88);
   \fill[dot] (0.0770,-0.50) circle[radius=1.4pt];
   \fill[dot] (0.0780,-0.95) circle[radius=1.4pt];
   \fill[dot] (0.0690,-1.40) circle[radius=1.4pt];
@@ -43,7 +44,7 @@
   \fill[dot] (0.0440,-2.75) circle[radius=1.4pt];
   \fill[dot] (0.0130,-3.20) circle[radius=1.4pt];
   \fill[dot] (0.0290,-3.65) circle[radius=1.4pt];
-  \draw[axis] (0,-3.88) -- (0.1200,-3.88);
+  \draw[axis] (0,-3.88) -- (0.1400,-3.88);
   \draw[axis] (0.0000,-3.88) -- (0.0000,-3.96);
   \draw[axis] (0.0200,-3.88) -- (0.0200,-3.96);
   \draw[axis] (0.0400,-3.88) -- (0.0400,-3.96);
@@ -51,25 +52,29 @@
   \draw[axis] (0.0800,-3.88) -- (0.0800,-3.96);
   \draw[axis] (0.1000,-3.88) -- (0.1000,-3.96);
   \draw[axis] (0.1200,-3.88) -- (0.1200,-3.96);
+  \draw[axis] (0.1400,-3.88) -- (0.1400,-3.96);
   % panel B
   \node[anchor=base west, inner sep=0pt] at (0,-4.54) {\textbf{B}\enspace PedestriansOnRoad (16 failing routes)};
   \fill[band] (0,-4.70) rectangle (0.0729,-6.50);
-  \draw[guide] (0,-4.92) -- (0.1200,-4.92);
+  \draw[guide] (0,-4.92) -- (0.1400,-4.92);
   \node[row] at (0,-4.92) {\code{caption}};
-  \draw[guide] (0,-5.38) -- (0.1200,-5.38);
+  \draw[guide] (0,-5.38) -- (0.1400,-5.38);
   \node[row] at (0,-5.38) {\code{query-mean}};
-  \draw[guide] (0,-5.83) -- (0.1200,-5.83);
+  \draw[guide] (0,-5.83) -- (0.1400,-5.83);
   \node[row] at (0,-5.83) {\code{img-mean}};
-  \draw[guide] (0,-6.28) -- (0.1200,-6.28);
+  \draw[guide] (0,-6.28) -- (0.1400,-6.28);
   \node[row] at (0,-6.28) {B3-behaviour};
   \draw[floor] (0.0329,-4.70) -- (0.0329,-6.50);
-  \draw[threshold] (0.0947,-4.70) -- (0.0947,-6.50);
-  \draw[ring] (0.1100,-4.92) circle[radius=3.2pt];
+  \draw[threshold] (0.1053,-4.70) -- (0.1053,-6.50);
+  \draw[rounding] (0.1050,-4.92) -- (0.1150,-4.92);
   \fill[dot] (0.1100,-4.92) circle[radius=1.4pt];
+  \draw[rounding] (0.0650,-5.38) -- (0.0750,-5.38);
   \fill[dot] (0.0700,-5.38) circle[radius=1.4pt];
+  \draw[rounding] (0.0250,-5.83) -- (0.0350,-5.83);
   \fill[dot] (0.0300,-5.83) circle[radius=1.4pt];
+  \draw[rounding] (0.0350,-6.28) -- (0.0450,-6.28);
   \fill[dot] (0.0400,-6.28) circle[radius=1.4pt];
-  \draw[axis] (0,-6.50) -- (0.1200,-6.50);
+  \draw[axis] (0,-6.50) -- (0.1400,-6.50);
   \draw[axis] (0.0000,-6.50) -- (0.0000,-6.58);
   \draw[axis] (0.0200,-6.50) -- (0.0200,-6.58);
   \draw[axis] (0.0400,-6.50) -- (0.0400,-6.58);
@@ -77,24 +82,29 @@
   \draw[axis] (0.0800,-6.50) -- (0.0800,-6.58);
   \draw[axis] (0.1000,-6.50) -- (0.1000,-6.58);
   \draw[axis] (0.1200,-6.50) -- (0.1200,-6.58);
+  \draw[axis] (0.1400,-6.50) -- (0.1400,-6.58);
   % panel C
   \node[anchor=base west, inner sep=0pt] at (0,-7.17) {\textbf{C}\enspace RightConstruction (11 failing routes)};
   \fill[band] (0,-7.33) rectangle (0.0833,-9.12);
-  \draw[guide] (0,-7.55) -- (0.1200,-7.55);
+  \draw[guide] (0,-7.55) -- (0.1400,-7.55);
   \node[row] at (0,-7.55) {\code{caption}};
-  \draw[guide] (0,-8.00) -- (0.1200,-8.00);
+  \draw[guide] (0,-8.00) -- (0.1400,-8.00);
   \node[row] at (0,-8.00) {\code{query-mean}};
-  \draw[guide] (0,-8.45) -- (0.1200,-8.45);
+  \draw[guide] (0,-8.45) -- (0.1400,-8.45);
   \node[row] at (0,-8.45) {\code{img-mean}};
-  \draw[guide] (0,-8.90) -- (0.1200,-8.90);
+  \draw[guide] (0,-8.90) -- (0.1400,-8.90);
   \node[row] at (0,-8.90) {B3-behaviour};
-  \draw[floor] (0.0297,-7.33) -- (0.0297,-9.12);
-  \draw[threshold] (0.1143,-7.33) -- (0.1143,-9.12);
+  \draw[floor] (0.0289,-7.33) -- (0.0289,-9.12);
+  \draw[threshold] (0.1286,-7.33) -- (0.1286,-9.12);
+  \draw[rounding] (0.0250,-7.55) -- (0.0350,-7.55);
   \fill[dot] (0.0300,-7.55) circle[radius=1.4pt];
+  \draw[rounding] (0.0850,-8.00) -- (0.0950,-8.00);
   \fill[dot] (0.0900,-8.00) circle[radius=1.4pt];
+  \draw[rounding] (0.1050,-8.45) -- (0.1150,-8.45);
   \fill[dot] (0.1100,-8.45) circle[radius=1.4pt];
+  \draw[rounding] (0.0150,-8.90) -- (0.0250,-8.90);
   \fill[dot] (0.0200,-8.90) circle[radius=1.4pt];
-  \draw[axis] (0,-9.12) -- (0.1200,-9.12);
+  \draw[axis] (0,-9.12) -- (0.1400,-9.12);
   \draw[axis] (0.0000,-9.12) -- (0.0000,-9.21) node[below, inner sep=2pt] {0};
   \draw[axis] (0.0200,-9.12) -- (0.0200,-9.21) node[below, inner sep=2pt] {0.02};
   \draw[axis] (0.0400,-9.12) -- (0.0400,-9.21) node[below, inner sep=2pt] {0.04};
@@ -102,15 +112,16 @@
   \draw[axis] (0.0800,-9.12) -- (0.0800,-9.21) node[below, inner sep=2pt] {0.08};
   \draw[axis] (0.1000,-9.12) -- (0.1000,-9.21) node[below, inner sep=2pt] {0.10};
   \draw[axis] (0.1200,-9.12) -- (0.1200,-9.21) node[below, inner sep=2pt] {0.12};
-  \node[anchor=north] at (0.0600,-9.68) {rank-averaged best match};
+  \draw[axis] (0.1400,-9.12) -- (0.1400,-9.21) node[below, inner sep=2pt] {0.14};
+  \node[anchor=north] at (0.0700,-9.68) {rank-averaged best match};
   % key
   \fill[band] (0,-10.42) rectangle (0.0060,-10.22);
   \node[keytext] (key band) at (0.0080,-10.32) {97.5\% of random draws};
   \draw[floor] ([xshift=5mm]key band.east) ++(0,-1mm) -- ++(0,2mm);
   \node[keytext] (key floor) at ([xshift=6.5mm]key band.east) {chance floor};
   \draw[threshold] ([xshift=5mm]key floor.east) ++(0,-1mm) -- ++(0,2mm);
-  \node[keytext] at ([xshift=6.5mm]key floor.east) {Bonferroni threshold};
+  \node[keytext] at ([xshift=6.5mm]key floor.east) {bar for 16 comparisons};
 \end{tikzpicture}
-\caption{TODO-ORCHESTRATOR}
+\caption{Blind-model scores against random groups (post hoc). Each dot is a row's score on UniAD. Panel A shows the mean over the two primary units. Panels B and C show one unit each, for the four rows whose per-unit scores the read prints to two decimals; the bar through each of those dots spans that rounding. At every group size, at least 97.5\% of random draws score inside the grey band. The solid line is the chance floor, which is the highest mean score over group sizes. The dashed line is the score that at most $0.05/16$ of draws reach at the group size that favours chance most, where 16 is the number of dots.}
 \label{fig:chance}
 \end{figure}
