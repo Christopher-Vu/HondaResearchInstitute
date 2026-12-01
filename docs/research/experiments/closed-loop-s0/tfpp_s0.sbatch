@@ -44,7 +44,14 @@ if [ $# -gt 0 ]; then
 fi
 
 if [ "${TREES:-stock}" = fail2drive ]; then LB=$F2D/leaderboard SR=$F2D/scenario_runner
-else LB=$ROOT/.runtime/simlingo/leaderboard_autopilot SR=$ROOT/.runtime/simlingo/scenario_runner_autopilot; fi
+else
+  # Fail2Drive's route planner reads $SCENARIO_RUNNER_ROOT/speed_limits/<town>_speed_limits.npy, which the stock tree
+  # lacks; SimLingo's team_code holds the same garage files (byte-identical to Fail2Drive's, checked 2026-11-30).
+  # So the job runs a node-local symlinked copy of the stock tree with those files added.
+  LB=$ROOT/.runtime/simlingo/leaderboard_autopilot SR=$(mktemp -d "/tmp/cl-sr-$SLURM_JOB_ID.XXXX")
+  cp -rs "$ROOT/.runtime/simlingo/scenario_runner_autopilot/." "$SR/"
+  ln -s "$ROOT/.runtime/simlingo/team_code/speed_limits" "$SR/speed_limits"
+fi
 echo "trees: $LB $SR" | tee -a "$OUT/summary.txt"
 export CARLA_ROOT=$CARLA WORK_DIR=$F2D SCENARIO_RUNNER_ROOT=$SR LEADERBOARD_ROOT=$LB
 export PYTHONPATH=$CARLA/PythonAPI/carla:$LB:$SR:$F2D/team_code
@@ -55,7 +62,7 @@ for ROUTE in "$@"; do
   export REPETITION=0 SAVE_PATH=$OUT/data/r$I
   mkdir -p "$SAVE_PATH"
   START=$SECONDS
-  (cd "$F2D" && timeout 3600 "$PY" -u "$LB/leaderboard/leaderboard_evaluator_local.py" \
+  (cd "$F2D" && timeout 1800 "$PY" -u "$LB/leaderboard/leaderboard_evaluator_local.py" \
     --port=$PORT --traffic-manager-port=$((PORT + 5)) --traffic-manager-seed=$I --routes="$ROUTE" --repetitions=1 \
     --track=MAP --checkpoint="$OUT/result-$I.json" --agent="$F2D/team_code/data_agent.py" --agent-config="$ROUTE" \
     --debug=0 --resume=0 --timeout=600) > "$OUT/collect-$I.log" 2>&1 || echo "route $I evaluator exit $?"
