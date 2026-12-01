@@ -5,6 +5,51 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-01 — A poster, a mock paper, a research page, and ten new method tries that found no lead
+
+Jerry asked for four things: a mock paper, an updated poster, a small interactive page for the research with three
+animated comparisons at the top, and a wider search for a method that beats the rivals. He wants to be able to say
+the technique is the best one. This entry says what was built and where that claim stands.
+
+**Where the claim stands.** It is not true yet for activation methods. On UniAD, the one model no method was tuned
+on, only the caption row (camera frames described in words, then grouped) and the infraction log rank above
+behaviour monitoring. Everything built today says that and nothing stronger.
+
+**Poster.** `poster/poster-v2.html` had only development numbers. Its right column now shows the final blind read:
+each row's lead over behaviour monitoring on UniAD with its 95% interval. `poster-v2.pdf` is the 36 by 24 inch
+export.
+
+**Mock paper.** Chris asked on 2026-12-01 (UTC) that agents stop editing `docs/paper/`, and that folder was not
+touched. The mock paper is a separate 7-page draft in `docs/mock-paper/`, marked on its title block as an agent
+draft that is not the paper. A laptop worker wrote it and checked each number against the comparison table and the
+chance report. Chris was told on issue 9 and may ask for it to come off main.
+
+**Research page.** A worker built `/research` in the dashboard; its own entry is below.
+
+**Method search.** Chris and Jerry had stopped the search on 2026-11-18 (`CONFLICTS.md` C42). Jerry reopened it,
+and the entry is updated; Chris has not yet accepted that. Two workers tried two families on the three-seed
+development pool (H21b), ten tries in all, each recipe written down before its score:
+
+- reading scene content: fusing two views by how often routes land in the same cluster, subtracting what
+  similar-driving routes saw, and keeping only what the image side and the planner side share;
+- stability and supervision: consensus over 300 perturbed clusterings, several pass/fail boundaries at once, and
+  ranking groups by whether a second view can tell them apart.
+
+None ranks above m23, the frozen finalist (0.395; the best new row, j38, scores 0.327). All numbers are measured
+and exploratory; the pool has now been read by 242 tries. One thing stood out: j38's best group matches the
+CustomObstacles failures at 0.387, against m23's 0.210. Whether that holds when pairs are resampled was not
+checked. The pedestrian failures stayed hard for every new row (0.167 or below, against m23's 0.444).
+
+**What a real claim needs.** A method frozen in advance and a pool of routes that no method was tuned on. UniAD is
+spent, because it has been read twice. Chris was asked on issue 9 whether the closed-loop work will give such a
+pool. Two ideas could not be tried on the laptop because the data is not there: reading where an object sits from
+per-token image features, and combining captions with activations.
+
+**Also fixed.** The worker launcher copied old files over tracked ones in each clone (see `docs/WHAT_BROKE.md`,
+2026-11-30). It now copies without overwriting.
+
+---
+
 ## 2026-12-01 — Dashboard page for the final blind read
 
 Jerry asked for a small interactive page that shows the final result to a newcomer. It is at `/research` in the

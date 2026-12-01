@@ -1495,3 +1495,30 @@ on this pool; the pass/fail signal survives removal (AUROC 0.929) but is shared 
 stops here (two laptop tries, 230 + 2 = 232 methods tried, exploratory, dev, H21b only). Outputs and commands:
 `results/h21/j26/`.
 
+### Exploratory, H21b pool, laptop j28-j39 (2026-12-01), search reopened at Jerry's direction
+
+C42's stop is reopened in part (`CONFLICTS.md`). Two families, each recipe committed before its score. Full rows,
+diagnostics and commands: `results/h21/j28/report.md` (j28 to j33) and
+`results/h21/20261201-004543-22863/report.md` (j34, j36, j38, j39; j35 and j37 were not run). Measured on the
+laptop; exploratory, dev, H21b only. Rivals on the same pool: m23 0.395, B3-infraction 0.287, B3-behaviour 0.152
+(top-10). Brackets are 95% pair-bootstrap intervals.
+
+| id | mechanism | top-10 (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour | minus m23 | methods tried |
+|---|---|---|---|---|---|
+| j28 | co-association over 200 k-means runs on two views, then Ward | 0.212 (0.243 / 0.268 / 0.125) | +0.060 [+0.010, +0.197] | −0.182 [−0.357, +0.053] | 232 + 1 |
+| j29 | j28, groups ranked by cohesion | 0.149 (0.214 / 0.167 / 0.067) | −0.003 [−0.090, +0.190] | −0.245 [−0.443, +0.031] | 232 + 2 |
+| j30 | image-window residual after matching to passing routes that drove alike | 0.288 (0.228 / 0.529 / 0.106) | +0.136 [+0.018, +0.310] | −0.107 [−0.274, +0.032] | 232 + 3 |
+| j31 | j30, matches drawn from failing routes | 0.306 (0.269 / 0.529 / 0.120) | +0.154 [+0.037, +0.321] | −0.088 [−0.261, +0.065] | 232 + 4 |
+| j32 | directions shared by image and planner windows (CCA) | 0.310 (0.244 / 0.529 / 0.156) | +0.158 [+0.028, +0.318] | −0.085 [−0.241, +0.061] | 232 + 5 |
+| j33 | j32 with behaviour removed first | 0.282 (0.243 / 0.529 / 0.075) | +0.130 [+0.013, +0.300] | −0.112 [−0.293, +0.048] | 232 + 6 |
+| j34 | consensus clustering, 300 perturbed runs | 0.157 (0.140 / 0.275 / 0.056) | +0.005 [−0.053, +0.094] | −0.238 [−0.457, −0.017] | 232 + 7 |
+| j36 | mixture of pass/fail experts, pooled with whole-route L8 | 0.295 (0.258 / 0.529 / 0.099) | +0.143 [+0.016, +0.303] | −0.099 [−0.283, +0.033] | 232 + 8 |
+| j38 | group, then verify on the other summary | 0.327 (0.387 / 0.429 / 0.167) | +0.175 [−0.005, +0.385] | −0.067 [−0.279, +0.146] | 232 + 9 |
+| j39 | j38, verified on the early-route summary | 0.161 (0.387 / 0.000 / 0.097) | +0.009 [−0.075, +0.136] | −0.233 [−0.476, +0.029] | 232 + 10 |
+
+Reading: none of the ten ranks above m23, and none is shown to rank below it except j34. PedestriansOnRoad stays at
+0.167 or below on every row, against m23's 0.444. j38's CustomObstacles axis (0.387) is the best of any activation
+row on this pool (m23 0.210, B3-infraction 0.394); whether it holds under pair resampling was not checked. The local
+cache has no per-token image features and captions cover only seed 24's 52 failing routes, so a spatial readout and
+a caption fusion were not possible here. The section stops here (232 + 10 = 242 methods tried).
+

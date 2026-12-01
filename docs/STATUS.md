@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-11-30 night (closed loop: first expert solve rates; authored-obstacle stall fixed; Lane P unzip and smoke requeued)
+Last updated: 2026-12-01 (poster, mock paper and /research page landed; method search reopened, ten new tries, no lead; rescorer still waits on Chris's files)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -56,6 +56,21 @@ git-ignored `chris-plans/EXECUTION-PLAN.md` (v3); findings are written into it. 
 **Session stopped here, mid-task.** Not started: the S3 prereg draft `docs/prereg-closed-loop.md` and its
 CONFLICTS entries (C44+, the seven in the plan's 9). Next: read 42431266/42431267 (solve rate, obstacle targets) and
 42431265 (Lane P go/no-go is Dec 2), then the prereg draft for Chris (tag Dec 4).
+
+**2026-12-01: poster, mock paper, research page; method search reopened (Jerry's direction).**
+- **Poster** (`poster/poster-v2.html`, `.pdf`): the right column shows the final UniAD read in place of the dev chart.
+- **Mock paper** (`docs/mock-paper/`, 7 pages): a separate agent draft, marked as not the paper. `docs/paper/` is
+  untouched.
+- **Research page**: `/research` in `dashboard/` (three animated comparisons, a results explorer, methods,
+  timeline). Numbers come from `dashboard/src/data/final-read.json`, tested against the comparison table. It does
+  not claim that an activation method beats behaviour on UniAD.
+- **Method search, exploratory** (C42 reopened in part): j28 to j39, two families, ten tries on H21b. **None ranks
+  above m23** (0.395 top-10); best 0.327 (j38). Try count 242. `VARIANTS.md`, last section.
+- **Jerry's goal is a method that is the best measured.** It is not met for activations. What a claim would need:
+  a frozen method and a blind pool no method was tuned on. Asked Chris on issue 9 whether one exists.
+- Untried because the data is not on the laptop: a spatial readout from per-token image features, and a fusion of
+  captions with activations (H21b captions cover only seed 24's 52 failing routes).
+- Next.js 16.4.3 in `dashboard/` reports a known security vulnerability at build time; not upgraded.
 
 **2026-11-30 evening: paper frozen for agents; one open question answered.**
 - **No agent drafts or edits `docs/paper/` from now on** (Chris, relayed by his agent on issue 9, 2026-12-01 00:09Z).
