@@ -12,8 +12,8 @@
 #     docs/research/experiments/closed-loop-s0/plant_f2d.sbatch ROUTES.txt [FIRST LAST]
 # ROUTES.txt lists Fail2Drive route files (.runtime/fail2drive-src/fail2drive_split/*.xml); FIRST..LAST (1-based,
 # inclusive) picks lines, so an array or several jobs can split one list. Output per route and seed:
-# results/savio/closed-loop-plant-f2d/s$SEED/<route stem>/{result.json,controls.jsonl,collisions.json,frames/,log}.
-# A route with a result.json is skipped, so a rerun resumes.
+# results/savio/closed-loop-plant-f2d/s$SEED/<route stem>/{result.json,controls.jsonl,collisions.json,frames/,evaluator.log}.
+# A route with a driving outcome is skipped, so a rerun resumes.
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 ROOT=$PWD
@@ -41,8 +41,10 @@ worker() {
   for ((i = w; i < ${#ROUTES[@]}; i += K)); do
     local route=${ROUTES[$i]} stem dir server eval start
     stem=$(basename "$route" .xml); dir=$OUT/$stem
-    [ -f "$dir/result.json" ] && continue
-    mkdir -p "$dir"; start=$SECONDS
+    # resume: skip a route with a driving outcome; redo one whose agent or simulator crashed (PlanT's own rule)
+    [ -f "$dir/result.json" ] && ! grep -qE "Agent crashed|Simulation crashed|couldn't be set up" "$dir/result.json" \
+      && continue
+    rm -rf "$dir"; mkdir -p "$dir"; start=$SECONDS
     setsid "$CARLA/CarlaUE4.sh" -RenderOffScreen -nosound -carla-rpc-port=$port -carla-streaming-port=$((port + 3)) \
       > "$dir/carla.log" 2>&1 &
     server=$!
@@ -50,12 +52,12 @@ worker() {
     (cd "$P2/PlanT" && HRI_OUT=$dir exec timeout 2400 "$PY" -u "$F2D/leaderboard/leaderboard/leaderboard_evaluator_local.py" \
       --port=$port --traffic-manager-port=$((port + 5)) --traffic-manager-seed=$SEED --routes="$ROOT/$route" \
       --repetitions=1 --track=MAP --checkpoint="$dir/result.json" --timeout=300 \
-      --agent="$ROOT/adapters/plant/plant_capture_agent.py" --agent-config="") > "$dir/log" 2>&1 &
+      --agent="$ROOT/adapters/plant/plant_capture_agent.py" --agent-config="") > "$dir/evaluator.log" 2>&1 &
     eval=$!
     # PlanT's collector kills on these last lines: the evaluator hangs and never exits (WHAT_BROKE 2026-11-30).
     while kill -0 $eval 2>/dev/null; do
       sleep 15
-      if tail -n 1 "$dir/log" | grep -qE 'Actor.*not found!|Watchdog exception - Timeout|re-raising signal 11'; then
+      if tail -n 1 "$dir/evaluator.log" | grep -qE 'Actor.*not found!|Watchdog exception - Timeout|re-raising signal 11'; then
         echo "worker $w $stem: evaluator hung, killed"; kill $eval; fi
     done
     wait $eval || echo "worker $w $stem: evaluator exit $?"
