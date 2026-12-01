@@ -13,11 +13,14 @@ Route XML parameters (all from the compiler, which samples them from a spec's ra
   distance        metres from the trigger to the first actor
   direction       'right' or 'left': the side of the lane the cluster sits on; the expert passes on the other side
   blueprints      ';'-separated blueprint ids, one per actor, in order along the lane
-  spacing         metres between consecutive actors
+  spacing         metres of gap between consecutive actors' bounding boxes
   offset          lateral position as a fraction of half the lane width, toward `direction` (0 = lane centre)
-  yaw             degrees added to the lane heading for every actor
+  yaw             degrees added to the lane heading for every actor, reduced per actor (5-degree steps) until the
+                  actor's width across the lane fits in the lane
   frequency       (TwoWays only) oncoming flow interval, as in the stock class
 """
+import math
+
 import carla
 
 from srunner.scenariomanager.carla_data_provider import CarlaDataProvider
@@ -31,31 +34,58 @@ class _Cluster:
         self._offset = max(-0.6, min(0.6, get_value_parameter(config, 'offset', float, 0.0)))
         self._yaw = get_value_parameter(config, 'yaw', float, 0.0)
 
-    def _place(self, wp, blueprint):
+    def _transform(self, wp, yaw):
         side = wp.transform.get_right_vector()
         if self._direction == 'left':
             side *= -1
         shift = self._offset * wp.lane_width / 2
-        transform = carla.Transform(
-            wp.transform.location + carla.Location(x=shift * side.x, y=shift * side.y, z=0.3),
-            carla.Rotation(pitch=0, yaw=wp.transform.rotation.yaw + self._yaw, roll=0))
-        actor = CarlaDataProvider.request_new_actor(blueprint, transform, rolename='scenario no lights')
-        if actor is None:
-            raise ValueError(f"couldn't spawn {blueprint}")
+        return carla.Transform(wp.transform.location + carla.Location(x=shift * side.x, y=shift * side.y, z=0.3),
+                               carla.Rotation(pitch=0, yaw=wp.transform.rotation.yaw + yaw, roll=0))
+
+    def _place(self, wp, blueprint):
+        """(actor, waypoint it stands on, its half-length along the lane), or None if nothing spawns within 10 m.
+        A blocked spot (the previous actor, a kerb) is retried 1 m further on."""
+        for _ in range(10):
+            actor = CarlaDataProvider.request_new_actor(blueprint, self._transform(wp, self._yaw),
+                                                        rolename='scenario no lights')
+            if actor is not None:
+                break
+            wp = self._move_waypoint_forward(wp, 1.0)
+        else:
+            return None
         if blueprint.startswith('vehicle.'):
             actor.apply_control(carla.VehicleControl(hand_brake=True))
         else:
             actor.set_simulate_physics(False)
-        return actor
+        # Turn the actor toward the lane heading until its width across the lane fits in the lane: a container or
+        # truck at 85 degrees closes the road and no expert can pass it (solvability job 42418560, route 13).
+        ext, yaw = actor.bounding_box.extent, abs(self._yaw)
+        across = lambda a: ext.x * abs(math.sin(math.radians(a))) + ext.y * abs(math.cos(math.radians(a)))
+        while yaw > 0 and across(yaw) > wp.lane_width / 2:
+            yaw = max(0.0, yaw - 5)
+        yaw = math.copysign(yaw, self._yaw)
+        if yaw != self._yaw:
+            actor.set_transform(self._transform(wp, yaw))
+        along = ext.x * abs(math.cos(math.radians(yaw))) + ext.y * abs(math.sin(math.radians(yaw)))
+        return actor, wp, along
 
     def _initialize_actors(self, config):
         self._starting_wp = self._map.get_waypoint(config.trigger_points[0].location)
-        self._vehicle_wp = self._move_waypoint_forward(self._starting_wp, self._distance)
-        wp, actors = self._vehicle_wp, []
+        wp = self._move_waypoint_forward(self._starting_wp, self._distance)
+        actors, ahead = [], 0.0
         for k, blueprint in enumerate(self._blueprints):
-            if k:
-                wp = self._move_waypoint_forward(wp, self._spacing)
-            actors.append(self._place(wp, blueprint))
+            if k:  # spacing is the gap between bounding boxes; 1 m stands in for this actor's half-length
+                wp = self._move_waypoint_forward(wp, ahead + self._spacing + 1.0)
+            placed = self._place(wp, blueprint)
+            if placed is None:
+                # Leave no unregistered actor behind: the expert would not pass it (job 42418560, route 9).
+                for actor in actors:
+                    CarlaDataProvider.remove_actor_by_id(actor.id)
+                raise ValueError(f"couldn't spawn {blueprint}")
+            actor, wp, ahead = placed
+            actors.append(actor)
+            if not k:
+                self._vehicle_wp = wp
         self.other_actors.extend(actors)
         self._end_wp = self._move_waypoint_forward(wp, self._end_distance)
 
