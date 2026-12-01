@@ -1,0 +1,453 @@
+% Mock paper: an agent draft for discussion, written 2026-12-01 at Jerry's request.
+% It is not the paper. Chris and Jerry write that, in docs/paper/, which this file
+% only reads (one figure and the bibliography).
+%
+% Number tags. Every number in the text carries a LaTeX comment on the same or the
+% next line:
+%   measured -- counted or computed from data, with the file it was checked against
+%   design   -- a value fixed in a pre-registration or spec before the data, not an outcome
+%   date     -- a calendar date, with the file that records it
+% Sources are only: docs/research/comparison-table.md, results/h21/chance-floor/
+% (chance.json, report.md), docs/STATUS.md, docs/JOURNAL.md, docs/prereg-views.md and
+% docs/paper/*.tex. No UniAD data file was read for this draft.
+%
+% Build: tectonic -X compile main.tex --outdir build
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable,array}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+% \code: typewriter text that may break after /, - and _, so long repo paths fit
+\newcommand{\codeunderscore}{\textunderscore\allowbreak}
+\ExplSyntaxOn
+\tl_new:N \l__code_text_tl
+\NewDocumentCommand{\code}{m}{
+  \tl_set:Nn \l__code_text_tl {#1}
+  \tl_replace_all:Nnn \l__code_text_tl {/} {/\allowbreak}
+  \tl_replace_all:Nnn \l__code_text_tl {-} {-\allowbreak}
+  \texttt{\let\_\codeunderscore \tl_use:N \l__code_text_tl}
+}
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\code#1{#1}}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+
+% \dci{difference}{low}{high}: a row minus B3-behaviour over its 95% interval
+\newcommand{\dci}[3]{\begin{tabular}[t]{@{}c@{}}$#1$\\[-1pt]{\scriptsize$[#2, #3]$}\end{tabular}}
+% \dcib: the same, bold, for an interval that excludes 0
+\newcommand{\dcib}[3]{\begin{tabular}[t]{@{}c@{}}$\boldsymbol{#1}$\\[-1pt]{\scriptsize$\boldsymbol{[#2, #3]}$}\end{tabular}}
+
+\title{Do a driving model's activations group its failures better than its
+behaviour does? A blind test on Fail2Drive}
+\author{Draft for internal review}
+\date{Mock paper. Agent draft for discussion, 2026-12-01. Not the paper: Chris
+and Jerry write that.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A team whose driving model fails wants to know which failures belong together.
+We ask whether grouping failures by the model's internal activations, with no
+scenario labels, recovers the failure types a benchmark already knows better
+than grouping them by the car's logged behaviour. We use Fail2Drive's paired
+routes and three driving models. Two were used to develop methods and one,
+UniAD, stayed blind until a pre-registered read.
+% measured: 1,198 routes, 837 failing, caption +0.048 [0.010, 0.114] on UniAD primary (docs/research/comparison-table.md, Final UniAD read)
+On UniAD (1{,}198 routes, 837 failing) the only row that ranks above behaviour
+is a pre-registered caption row, at $+0.048$ $[0.010, 0.114]$. It groups
+descriptions of camera frames, not activations. No activation method is shown
+to rank above behaviour, though the ties allow sizeable leads. A check added
+after the read finds that, on UniAD, no row clearly beats random groups, because
+the scores sit at the bottom of the metric's range. The results await an
+independent rescore.
+\end{abstract}
+
+\section{Question and design}
+\label{sec:design}
+
+\paragraph{The question.}
+When a driving policy fails many times in simulation, an engineer wants the
+failures sorted into groups that share a cause, so that data can be collected
+for each group. We ask whether the policy's own activations, read without any
+scenario label, sort its failures into the groups that a benchmark already
+knows. Known groups stand in for unknown ones. The rival is the signal a vehicle
+fleet already logs: the car's speed, its acceleration and its infractions.
+
+\paragraph{Fail2Drive.}
+Fail2Drive~\cite{gerstenecker2026fail2drive} pairs each \emph{generalisation}
+route with a \emph{base} twin on the same road, so that only one targeted change
+differs between them.
+% measured: 100 pairs, 17 scenario types (docs/paper/data.tex, Fail2Drive pairs; published, CITATION_AUDIT.md)
+It has 100 pairs over 17 scenario types. All driving runs in
+CARLA~\cite{carla2017}. A \emph{unit} is one scenario type on one model. A unit
+counts as a known failure type when the pre-registered rule admits it.
+% design: 1.5x ratio, at least 5 failing generalisation routes (docs/prereg-views.md, Units, metric and intervals)
+The rule admits a type when its generalisation routes fail at least 1.5 times as
+often as their base twins, with at least 5 failing generalisation routes. The
+\emph{primary units} are the admitted types without Wall. Wall is reported
+beside them because on development data the finalists gained mostly through it.
+
+\paragraph{Three models.}
+SimLingo~\cite{Renz2025cvpr} and TransFuser++~\cite{jaeger2023hidden,zimmerlin2024hidden}
+were used in development. Their outcomes had been read before the comparison
+below was scored, so their numbers are not blind. UniAD~\cite{hu2023uniad} is
+the blind model. No method or person read its outcomes before the comparison
+plan was fixed.
+
+\paragraph{The score.}
+Each method returns a ranked list of \emph{axes}. An axis is a set of failing
+routes that the method claims belong together.
+% design: k = 1..10 (docs/paper/methods.tex, Rank-averaged best match)
+For one unit, the \emph{rank-averaged best match} takes, for each $k$ from 1 to
+10, the best Jaccard overlap between the unit's failing routes and any of the
+method's first $k$ axes, and averages those ten values. The Jaccard overlap of
+two sets is the size of their intersection over the size of their union. A
+method's score is the mean of this value over units. It is 1 only when the
+first axis is exactly the unit's failing routes.
+
+\paragraph{Intervals.}
+Routes in one Fail2Drive pair share a road, so they are not independent.
+% design: 2,000 draws, 95% percentile interval (docs/prereg-views.md, Units, metric and intervals)
+The pair bootstrap~\cite{efron1979bootstrap} resamples pairs, not routes,
+2{,}000 times, and reports each row minus B3-behaviour with a 95\% interval.
+A row \emph{ranks above} behaviour when that interval lies above 0. Otherwise
+it ties or ranks below.
+
+\paragraph{The plan was fixed before the blind read.}
+% date: views-prereg-v1 tagged 2026-11-19 at 69668f5 (docs/paper/prereg.tex; docs/STATUS.md)
+The comparison plan was tagged \code{views-prereg-v1} on 2026-11-19, before any
+UniAD outcome was read.
+% measured: try count 216 -> 219 (docs/prereg-views.md, Rows)
+It added three new rows, which brought the project's count of scored
+configurations from 216 to 219. It named an interim UniAD read and a final read,
+and it made the final read the result of record. Methods see no scenario
+label. Only the scorer holds each unit's failing routes.
+
+\section{Methods}
+\label{sec:methods}
+
+Table~\ref{tab:methods} lists the eight rows of the comparison. Five read the
+driving model's activations. Two read only what a fleet logs, and one reads
+camera frames through an outside model. Several rows share one recipe, which we
+call m03.
+% design: PCA 32, cuts 2, 3, 5, 10 axes (docs/paper/methods.tex, The core recipe, m03)
+It standardises one summary vector per route, keeps 32 principal components
+fit on all routes, builds a Ward tree~\cite{ward1963hierarchical} on the
+failing routes alone, and cuts the tree into 2, 3 and 5 clusters. The distinct
+clusters, largest first, become the axes, up to 10. Only the pass or fail
+outcome is read, never a scenario label.
+
+\begin{table}[t]
+\centering
+\small
+% design: every entry (docs/paper/methods.tex, Rivals, The two finalists; docs/prereg-views.md, Rows, The caption row)
+\begin{tabular}{@{}p{0.17\linewidth}p{0.42\linewidth}p{0.35\linewidth}@{}}
+\toprule
+Row & What it reads & How it groups \\
+\midrule
+\code{caption} & The last 4 front-camera frames of each failing route,
+  described by an outside vision-language model (Claude Opus 5.5) &
+  6 independent runs of the same model sort the descriptions into at most 10
+  modes; the score is the median over runs \\
+\code{query-mean} & The query tokens (SimLingo driving queries, TransFuser++
+  decoder tokens, UniAD track queries), averaged over the 12.5\,s approach
+  window & m03 \\
+\code{img-mean} & The image tokens (SimLingo layer 10, TransFuser++ fused
+  backbone grid, UniAD last bird's-eye-view grid), averaged the same way & m03 \\
+m23 (primary finalist) & Driving queries at relative depth of SimLingo layer 8:
+  the 50-frame approach window and the whole-route mean & m03 on each, the two
+  ranked lists merged in turn \\
+m40 (second finalist) & The 50-frame window at layer 8 with 64 components, and
+  the whole-route mean at layer 20 & As m23 \\
+B3-behaviour (primary rival) & Logged speed and acceleration in the last 6
+  frames and over the route, and infraction counts & Ward tree cut as in m03 \\
+B3-infraction & The infraction log & One axis per infraction type, largest
+  first \\
+B7-pool & Statistics of a sparse dictionary's latents on the queries, after
+  Dr.~VLA~\cite{swann2026sparse} & Latents ranked as a gap signal \\
+\bottomrule
+\end{tabular}
+\caption{The eight rows. The two finalists were frozen on SimLingo before any
+held-out model was read. B3-behaviour is the pre-registered primary rival and
+uses no information a deployed car lacks.}
+\label{tab:methods}
+\end{table}
+
+\section{Results}
+\label{sec:results}
+
+\paragraph{Coverage.}
+% measured: 1,198 of 1,200 routes, 598 of 600 pairs, 837 failing (docs/research/comparison-table.md, Final UniAD read)
+The final UniAD read covers 1{,}198 of 1{,}200 test routes. Of these, 837 fail.
+% measured: PedestriansOnRoad 16/30 vs 0/30, RightConstruction 11/30 vs 6/30, FullyBlocked ratio 1.43 (comparison-table.md, Final UniAD read)
+The rule admits three types. PedestriansOnRoad fails on 16 of 30
+generalisation routes and on none of their twins. RightConstruction fails on 11
+of 30 against 6 of 30. Wall also passes. FullyBlocked drops out at a ratio of
+1.43.
+% measured: 16 + 11 = 27 failing routes in the two primary units (comparison-table.md, Final UniAD read)
+So the two primary units hold 27 of the 837 failing routes. Table~\ref{tab:final}
+gives every row minus B3-behaviour.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+% measured: every cell (docs/research/comparison-table.md, Final UniAD read, table "Row minus B3-behaviour")
+\makebox[\textwidth][c]{%
+\begin{tabular}{@{}l*{6}{c}@{}}
+\toprule
+ & \multicolumn{3}{c}{UniAD alone (blind)} & \multicolumn{3}{c}{Pooled, three models} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Row & Primary & All rule & Named & Primary & All rule & Named \\
+\midrule
+\code{caption}
+  & \dcib{+0.048}{0.010}{0.114} & \dcib{+0.059}{0.026}{0.114} & \dcib{+0.083}{0.031}{0.163}
+  & \dcib{+0.065}{0.030}{0.095} & \dcib{+0.066}{0.033}{0.100} & \dcib{+0.108}{0.040}{0.177} \\
+\code{query-mean}
+  & \dci{+0.049}{-0.006}{0.138} & \dci{+0.025}{-0.011}{0.089} & \dci{+0.006}{-0.012}{0.049}
+  & \dci{+0.010}{-0.019}{0.039} & \dci{-0.000}{-0.025}{0.025} & \dci{+0.029}{-0.026}{0.090} \\
+\code{img-mean}
+  & \dci{+0.040}{-0.019}{0.160} & \dci{+0.020}{-0.020}{0.099} & \dci{-0.015}{-0.027}{0.028}
+  & \dci{-0.005}{-0.026}{0.025} & \dci{-0.011}{-0.030}{0.014} & \dci{+0.011}{-0.026}{0.060} \\
+m23
+  & \dcib{-0.009}{-0.025}{-0.002} & \dci{-0.015}{-0.027}{0.007} & \dci{-0.019}{-0.033}{0.013}
+  & \dci{+0.002}{-0.030}{0.036} & \dcib{+0.049}{0.017}{0.080} & \dci{+0.038}{-0.027}{0.110} \\
+m40
+  & \dci{-0.002}{-0.012}{0.003} & \dci{-0.003}{-0.011}{0.006} & \dci{-0.003}{-0.013}{0.010}
+  & \dci{-0.000}{-0.038}{0.033} & \dcib{+0.048}{0.009}{0.083} & \dci{+0.051}{-0.024}{0.121} \\
+B3-infraction
+  & \dcib{+0.015}{0.002}{0.042} & \dcib{+0.018}{0.004}{0.041} & \dcib{+0.024}{0.004}{0.056}
+  & \dcib{+0.023}{0.005}{0.046} & \dcib{+0.022}{0.005}{0.044} & \dci{+0.031}{-0.001}{0.078} \\
+B7-pool
+  & \dci{-0.016}{-0.045}{0.005} & \dcib{-0.033}{-0.060}{-0.011} & \dcib{-0.052}{-0.088}{-0.021}
+  & \dcib{-0.042}{-0.071}{-0.018} & \dcib{-0.058}{-0.087}{-0.034} & \dci{-0.028}{-0.081}{0.023} \\
+\midrule
+B3-behaviour & 0.029 & 0.042 & 0.052 & 0.092 & 0.100 & 0.088 \\
+\bottomrule
+\end{tabular}}
+\caption{Final UniAD read, the result of record. Each cell is a row's score minus
+B3-behaviour's, over its 95\% pair-bootstrap interval. Bold marks an interval
+that excludes 0, whether above or below. The last line is B3-behaviour's own
+score. ``Named'' is the units the gap rule names (on UniAD, PedestriansOnRoad
+and Wall). Pooled columns include SimLingo and TransFuser++, whose outcomes
+had been read.}
+\label{tab:final}
+\end{table}
+
+\paragraph{The caption row ranks above behaviour everywhere.}
+% measured: caption UniAD primary +0.048 [0.010, 0.114]; pooled primary +0.065 [0.030, 0.095] (comparison-table.md, Final UniAD read)
+Its interval lies above 0 in all six columns. On UniAD's primary units it leads
+by $+0.048$ $[0.010, 0.114]$, and pooled by $+0.065$ $[0.030, 0.095]$.
+% measured: query-mean minus caption +0.001 [-0.082, 0.082] on UniAD; -0.055 [-0.096, -0.003] pooled primary (comparison-table.md, Final UniAD read, Reading)
+On UniAD alone it ties the two activation views: \code{query-mean} minus caption
+is $+0.001$ $[-0.082, 0.082]$. Pooled, it ranks above every other row. The
+caption row reads camera frames through an outside model. It is a strong
+baseline that describes what is in view, and it says nothing about the driving
+model's internals.
+
+\paragraph{The infraction log ranks above behaviour by small margins.}
+% measured: B3-infraction UniAD primary +0.015 [0.002, 0.042]; pooled named lower end -0.001 (comparison-table.md, Final UniAD read)
+B3-infraction's interval lies above 0 in five of six columns. On UniAD's primary
+units it is $+0.015$ $[0.002, 0.042]$.
+
+\paragraph{No activation row is shown to rank above behaviour on UniAD.}
+% measured: query-mean +0.049 [-0.006, 0.138], img-mean +0.040 [-0.019, 0.160] (comparison-table.md, Final UniAD read)
+The two new activation views tie behaviour on UniAD's primary units:
+\code{query-mean} at $+0.049$ $[-0.006, 0.138]$ and \code{img-mean} at $+0.040$
+$[-0.019, 0.160]$. A tie does not show that there is no difference. The upper
+ends allow leads of 0.138 and 0.160.
+% measured: m23 -0.009 [-0.025, -0.002], m40 -0.002 [-0.012, 0.003] (comparison-table.md, Final UniAD read)
+The frozen finalists do no better. m23 sits slightly below behaviour, at
+$-0.009$ $[-0.025, -0.002]$, and m40 ties it at $-0.002$ $[-0.012, 0.003]$.
+% measured: B7-pool below behaviour in 4 of 6 columns; pooled primary -0.042 [-0.071, -0.018] (comparison-table.md, Final UniAD read)
+B7-pool, the sparse dictionary on the queries, is below behaviour in four of
+six columns, for example $-0.042$ $[-0.071, -0.018]$ pooled on the primary units.
+
+\paragraph{The finalists lead only where development data and Wall come in.}
+% measured: pooled all rule m23 +0.049 [0.017, 0.080], m40 +0.048 [0.009, 0.083] (comparison-table.md, Final UniAD read)
+The finalists rank above behaviour in one final column, pooled over all rule
+units: m23 at $+0.049$ $[0.017, 0.080]$ and m40 at $+0.048$ $[0.009, 0.083]$.
+% measured: TF++ all rule m23 +0.082 [0.038, 0.116], m40 +0.064 [0.025, 0.083]; SimLingo all rule m23 +0.055 [0.002, 0.118] (comparison-table.md, Other unit sets)
+On TransFuser++'s all-rule units they lead by $+0.082$ $[0.038, 0.116]$ and
+$+0.064$ $[0.025, 0.083]$. On SimLingo's all-rule units m23 leads by $+0.055$ $[0.002,
+0.118]$. Those units include Wall. Both models were used in development, so
+none of these is a blind result.
+
+\paragraph{The interim lead of \code{query-mean} did not hold.}
+% date: interim read 2026-11-22 on routes driven by 2026-11-21 09:00 PT (docs/JOURNAL.md, 2026-11-22; docs/paper/prereg.tex)
+% measured: interim query-mean +0.169 [0.047, 0.206]; 869 routes, 552 failing (comparison-table.md, Primary units table, UniAD interim column)
+The interim read on 2026-11-22 covered 869 routes, of which 552 failed. On it,
+\code{query-mean} led behaviour by $+0.169$ $[0.047, 0.206]$.
+% measured: PedestriansOnRoad 0.42 interim, 14 failing routes in one cluster; 0.07 final, 16 failing routes among 837 (comparison-table.md, Final UniAD read, Reading, and "Where the leads come from")
+That lead came from one cluster, which held exactly the 14 failing
+PedestriansOnRoad routes driven by then. The row scored 0.42 on that unit. In
+the final read, with all 16 such routes among 837 failures, the cluster did not
+form again and the score on that unit fell to 0.07. The lead fell to $+0.049$
+with an interval that includes 0. The plan had named the final read as the
+result of record before either read, so the interim number is not the result.
+
+\section{Against chance (post hoc)}
+\label{sec:chance}
+
+The table compares rows with behaviour. It cannot say whether behaviour does any
+better than groups drawn at random. This section was added after the final read
+and was not pre-registered.
+
+\paragraph{The floor.}
+% design: 100,000 draws per size, sizes 1 to 83 (results/h21/chance-floor/report.md, Nulls; section C)
+We draw 10 disjoint random axes of one size from the failing routes and score
+them with the same metric. The draw is repeated 100{,}000 times for each size.
+% measured: floor 0.0306 at s = 32 (results/h21/chance-floor/report.md, section C; chance.json uniad.null2)
+The \emph{floor} is the best mean over sizes, and on UniAD's primary units it is
+0.031. It uses the read's counts alone (837 failing routes, units of 16 and 11),
+so no UniAD file was opened. Figure~\ref{fig:chance} shows every row against it.
+
+\paragraph{Behaviour sits at chance.}
+% measured: B3-behaviour 0.029, share 0.543 at the score and 0.586 conservative (report.md, section C)
+B3-behaviour scores 0.029, and 54\% to 59\% of random draws reach that score.
+% measured: B3-infraction 0.044, share 0.124 and 0.138 (report.md, section C)
+B3-infraction scores 0.044, which 12\% to 14\% of draws reach. So a row can rank
+above behaviour on UniAD without being clearly above chance.
+
+\paragraph{No row is clearly past the bar.}
+% design: one family of 16 comparisons, bar 0.05/16 = 0.003125 (report.md, section C, Multiplicity); fixed after the read
+The check makes one set of 16 comparisons: eight rows on the two-unit mean, and
+four rows on each of the two units. A comparison passes when at most
+$0.05/16 = 0.31\%$ of draws reach its score, at the size that favours chance most.
+% measured: query-mean 0.078, share 0.00304 [0.00271, 0.00340]; caption 0.077, 0.00325 [0.00291, 0.00362]; caption PedestriansOnRoad 0.11, 0.00371 [0.00334, 0.00411] (report.md, section C, Multiplicity table)
+Three comparisons sit at that bar. On the two-unit mean \code{query-mean}
+(0.078) is reached by 0.30\% of draws and the caption row (0.077) by 0.33\%.
+The sampling interval of each share contains the bar, so neither is clearly on
+one side. On PedestriansOnRoad the caption row (0.11) is reached by 0.37\%,
+just above the bar.
+% measured: bar 0.05/8 = 0.00625; all three shares below it (report.md, section C)
+If the comparisons were corrected as two sets of eight, the bar would be
+0.63\% and all three would pass. That choice was not fixed in advance, so these
+three are candidates and not results.
+
+\input{../paper/fig-chance}
+
+\paragraph{The floor does not match a row's shape.}
+The random axes are disjoint and of one size. A row's axes are nested and of
+mixed sizes, because m03 lists clusters of one tree cut three times. The tests
+that match each row's shape are still owed. One is B1, the pre-registered
+chance rival, which draws random axes with the row's own sizes. The other
+shuffles route labels under the row's own axes. Both need the rows' groups,
+which wait for Chris's copy of the final files.
+% measured: label shuffle p = 0.0005 (smallest possible with 2,000 permutations) for m23, m40, B3-infraction on both H21b unit sets (results/h21/chance-floor/report.md, section B)
+On the three-seed development pool, the label shuffle gives $p = 0.0005$ for
+m23, m40 and B3-infraction, the smallest value 2{,}000 shuffles allow. That pool
+was used for tuning, so scores above chance are expected there.
+
+\paragraph{Caption's per-unit numbers.}
+% measured: caption per unit 0.11 (PedestriansOnRoad), 0.03 (RightConstruction); joint 0.077; mean of the two at most 0.075 (report.md, section C, Per-unit floors)
+The caption row's per-unit scores, 0.11 and 0.03, average to at most 0.075,
+below its two-unit score of 0.077. The scorer explains this.
+% source: docs/research/experiments/f2d-unpooled/view_score.py:107, :128-131 (read in code 2026-11-30; docs/STATUS.md, docs/JOURNAL.md 2026-11-30 evening)
+The per-unit numbers come from one grouping run, the lower-middle one by score,
+while the row's score is the median over runs of each run's unit mean
+(\code{view\_score.py}, lines 107 and 128--131). The two need not agree. This was
+read in the code and is not yet confirmed on the data.
+% measured: caption RightConstruction 0.03, conservative share 0.620 (report.md, section C)
+It also means that the 0.11 is one run's number. On RightConstruction the
+caption row scores 0.03, which 62\% of draws reach, so its lead over the floor
+comes from PedestriansOnRoad.
+
+\section{What this does and does not show}
+\label{sec:shows}
+
+The pre-registered caption row is the only method that ranks above behaviour on
+the blind model. It reads camera frames through an outside model and not the
+driving model's activations. No activation method is shown to rank above
+behaviour on that model. The two new activation views tie it with wide
+intervals, one frozen finalist ties it and the other sits slightly below it.
+On the blind model no row clearly beats random groups. The test sits at the
+bottom of the metric's range there. Behaviour itself scores at the chance floor,
+% measured: best UniAD primary absolute 0.078 (query-mean); floor 0.031 (results/h21/chance-floor/report.md, section C)
+and the best row scores 0.078 on a scale whose top is 1 and whose floor is 0.031.
+
+The study does not show that activations carry no information about failure
+types.
+% measured: img-mean upper end 0.160 on UniAD primary (comparison-table.md, Final UniAD read)
+A tie leaves room for a lead of up to 0.16 on UniAD. The development
+models show finalist leads, but those models shaped the finalists. The study
+also does not show that captioning finds unknown failures. Pedestrians on the
+road are visible in the frames that row describes, and Fail2Drive's types are
+defined by what is placed in view.
+
+% measured: 42 intervals, none corrected; B3-infraction lower end 0.002, m23 upper end -0.002 (comparison-table.md, Final UniAD read)
+Table~\ref{tab:final} holds 42 intervals, and none is corrected for the
+others. Two cells exclude 0 by only 0.002: B3-infraction's lower end and m23's
+upper end on UniAD's primary units. Their sign could change under another
+bootstrap run. That variation was not measured.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+  % measured: 27 failing routes in 2 units, 837 failing of 1,198 (comparison-table.md, Final UniAD read)
+  \item The blind test rests on two units with 27 failing routes, inside a pool
+        of 837 failures. One unit can move the score a long way, as the interim
+        read showed.
+  % measured: 219 tries at the views tag (docs/prereg-views.md, Rows)
+  \item The three new rows are 3 of 219 scored configurations. The finalists
+        were chosen from those, so their development leads are inflated.
+  \item Known Fail2Drive types stand in for unknown failure groups, and all
+        driving is in simulation.
+  \item The chance check is post hoc, and its bar was chosen after the scores
+        were seen.
+  \item The independent rescore of Table~\ref{tab:final} waits for the rows'
+        groups from Chris. Until it runs, every cell is one scorer's output.
+\end{itemize}
+
+\section{Timeline}
+\label{sec:timeline}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.72\linewidth}@{}}
+\toprule
+Date & Event \\
+\midrule
+% date: 2026-11-06 (docs/paper/prereg.tex, tab:tags)
+2026-11-06 & Base pre-registration \code{f2d-prereg-v1}: pools, gap rule, label hiding \\
+% date: 2026-11-14 (docs/paper/prereg.tex, tab:tags)
+2026-11-14 & A1 (post hoc): behaviour rival, own top 10, pair bootstrap \\
+% date: 2026-11-16 (docs/paper/prereg.tex, tab:tags)
+2026-11-16 & A2 (post hoc): distinct axes, infraction rival \\
+% date: 2026-11-17 (docs/paper/prereg.tex, tab:tags; docs/JOURNAL.md, 2026-11-17)
+2026-11-17 & Freeze \code{f2d-freeze-1} (m23, m40); m23 ties on TransFuser++, round 2 opens \\
+% date: 2026-11-18; 12 round-2 tries (docs/paper/prereg.tex, A4)
+2026-11-18 & A4 (post hoc): round 2 closed after 12 tries, nothing new frozen \\
+% date: 2026-11-19, commit 69668f5, 219 tries (docs/paper/prereg.tex; docs/prereg-views.md)
+2026-11-19 & Comparison plan \code{views-prereg-v1}: three new rows, two UniAD reads \\
+% date: 2026-11-22; 869 routes, 552 failing (docs/JOURNAL.md; comparison-table.md, interim column)
+2026-11-22 & Interim UniAD read on 869 routes \\
+% date: 2026-11-25; job 41710304, 1,198 routes (docs/JOURNAL.md, 2026-11-25; comparison-table.md)
+2026-11-25 & Final UniAD read on 1{,}198 routes, the result of record \\
+% date: 2026-11-29 first floor; 2026-11-30 refresh to 100,000 draws and one family of 16 (results/h21/chance-floor/report.md; docs/JOURNAL.md)
+2026-11-29 & Chance floor added (post hoc); redone 2026-11-30 with one bar for 16 \\
+% date: 2026-11-30 (docs/STATUS.md; docs/JOURNAL.md, 2026-11-30 evening)
+2026-11-30 & Caption per-unit gap traced to the scorer; paper handed back to people \\
+Open & Independent rescore, B1, per-row label shuffles: wait for the rows' groups \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begingroup\small
+\bibliographystyle{plain}
+\bibliography{../paper/refs}
+\endgroup
+
+\end{document}
