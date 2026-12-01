@@ -11,6 +11,9 @@
 #   bash scripts/submit.sh gpu_a40 docs/research/experiments/closed-loop-s0/tfpp_s0.sbatch <route.xml> [<route.xml> ...]
 # Output: results/savio/closed-loop-s0/tfpp-$SLURM_JOB_ID/{data,train,gpu.csv,summary.txt}. train.py reads
 # data/<folder>/<Town.._Rep.._route>/, so data/ holds only folders. DATA=<an earlier data/> skips collection.
+# The scenarios come from SimLingo's garage-derived leaderboard_autopilot and scenario_runner_autopilot, which hold
+# none of Fail2Drive's added or modified scenario classes; only the agent (team_code) is Fail2Drive's. TREES=fail2drive
+# runs Fail2Drive's own trees instead (S0 smoke 42413829 did; never for training data).
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 ROOT=$PWD
@@ -40,8 +43,11 @@ if [ $# -gt 0 ]; then
   sleep 60
 fi
 
-export CARLA_ROOT=$CARLA WORK_DIR=$F2D SCENARIO_RUNNER_ROOT=$F2D/scenario_runner LEADERBOARD_ROOT=$F2D/leaderboard
-export PYTHONPATH=$CARLA/PythonAPI/carla:$F2D/leaderboard:$F2D/scenario_runner:$F2D/team_code
+if [ "${TREES:-stock}" = fail2drive ]; then LB=$F2D/leaderboard SR=$F2D/scenario_runner
+else LB=$ROOT/.runtime/simlingo/leaderboard_autopilot SR=$ROOT/.runtime/simlingo/scenario_runner_autopilot; fi
+echo "trees: $LB $SR" | tee -a "$OUT/summary.txt"
+export CARLA_ROOT=$CARLA WORK_DIR=$F2D SCENARIO_RUNNER_ROOT=$SR LEADERBOARD_ROOT=$LB
+export PYTHONPATH=$CARLA/PythonAPI/carla:$LB:$SR:$F2D/team_code
 export DATAGEN=1 TOWN=Town12 DEBUG_CHALLENGE=0
 I=0
 for ROUTE in "$@"; do
@@ -49,9 +55,9 @@ for ROUTE in "$@"; do
   export REPETITION=0 SAVE_PATH=$OUT/data/r$I
   mkdir -p "$SAVE_PATH"
   START=$SECONDS
-  (cd "$F2D" && timeout 3600 "$PY" -u leaderboard/leaderboard/leaderboard_evaluator_local.py \
+  (cd "$F2D" && timeout 3600 "$PY" -u "$LB/leaderboard/leaderboard_evaluator_local.py" \
     --port=$PORT --traffic-manager-port=$((PORT + 5)) --traffic-manager-seed=$I --routes="$ROUTE" --repetitions=1 \
-    --track=MAP --checkpoint="$OUT/result-$I.json" --agent=team_code/data_agent.py --agent-config="$ROUTE" \
+    --track=MAP --checkpoint="$OUT/result-$I.json" --agent="$F2D/team_code/data_agent.py" --agent-config="$ROUTE" \
     --debug=0 --resume=0 --timeout=600) > "$OUT/collect-$I.log" 2>&1 || echo "route $I evaluator exit $?"
   echo "collect $I $(basename "$ROUTE") $((SECONDS - START)) s" | tee -a "$OUT/summary.txt"
   I=$((I + 1))
