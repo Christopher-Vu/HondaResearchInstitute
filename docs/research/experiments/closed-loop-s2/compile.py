@@ -13,7 +13,7 @@ preset, and a place on that town's roads where the scenario fits:
     stock DynamicObjectCrossing with the occluder as blocker_model.
   - lead_brake: a lane with no junction for 120 m; the stock HardBreakRoute (stops the traffic in front).
 The route starts 60-120 m before the trigger (it may cross junctions to get there), passes the trigger and the
-scenario's end point, and ends 40 m later. Each file holds one route, numbered 0, named <variant>.xml; OUT_DIR/
+scenario's end point, and ends 40 m later. Each file holds one route, numbered 0, named <OUT_DIR name>_v<variant>.xml; OUT_DIR/
 variants.json records every draw. Town13 is refused (Fail2Drive's town, EXECUTION-PLAN S2).
 """
 from __future__ import annotations
@@ -154,7 +154,7 @@ def compile_spec(spec: dict, out: Path, n: int, seed: int, towns: list[str]) -> 
         after = clear_ahead(trigger, span)
         end = walk(after, 40, forward=True)
         points = [w.transform.location for w in (start, trigger, after, end)]
-        name = f"v{i:04d}"
+        name = f"{out.name}_v{i:04d}"  # unique stems: collectors name route folders and logs by it
         (out / f"{name}.xml").write_text(route_xml(town, weather, points, trigger, stype, params))
         records.append({"variant": i, "town": town, "placed": True, "file": f"{name}.xml", "type": stype,
                         "weather": weather, "params": params,
