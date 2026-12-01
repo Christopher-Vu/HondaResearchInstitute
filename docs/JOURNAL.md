@@ -5,6 +5,21 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-01 (night) — Closed loop: every target solvable, preregistration drafted
+
+The rerun with the fixed obstacle class showed the expert driver can solve all six chosen targets: 5 to 7 of 8
+variants each are usable for training (measured; jobs 42418557, 42418560, 42431266, 42431267). The weakest is the
+caption arm's construction zone at 5/8, where three routes ended in vehicle collisions not yet examined.
+
+PlanT 2.0's dataset finished unpacking. Its first smoke test failed at once because PlanT's environment file leaves out
+the packages its own data-collection agent imports; those were installed on Savio and checked by importing every
+entry point. A second smoke (42449236) ran, but the shared Savio connection closed before its result could be read.
+
+The preregistration for the closed loop is drafted (`docs/prereg-closed-loop.md`) with its seven CONFLICTS entries
+(C44-C50), commit 592577f. It is a draft: Chris has six decisions to make before it is tagged on Dec 4, each with a
+proposal in the file. The caption-arm targets are pinned by file hash so their unpublished text stays off the public
+repository.
+
 ## 2026-12-01 — A poster, a mock paper, a research page, and ten new method tries that found no lead
 
 Jerry asked for four things: a mock paper, an updated poster, a small interactive page for the research with three

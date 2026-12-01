@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-01 (poster, mock paper and /research page landed; method search reopened, ten new tries, no lead; rescorer still waits on Chris's files)
+Last updated: 2026-12-01 night (closed loop: all six targets expert-solvable; prereg draft + C44-C50 pending Chris; Lane P smoke ran, unread: Savio connection down)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -25,8 +25,8 @@ Last updated: 2026-12-01 (poster, mock paper and /research page landed; method s
 
 ## Current position
 
-**2026-11-30 late: closed loop S0 mostly done, S2 built and its first checks running.** Chris's plan is the
-git-ignored `chris-plans/EXECUTION-PLAN.md` (v3); findings are written into it. Measured:
+**2026-12-01: closed loop — expert solves all six targets; prereg drafted (pending Chris); Lane P smoke result unread.**
+Chris's plan is the git-ignored `chris-plans/EXECUTION-PLAN.md` (v3). Measured:
 - **TF++ (Lane T) data path works end to end on the stock trees.** Job 42417316: PDM-Lite with Fail2Drive's
   `data_agent.py` on SimLingo's garage-derived autopilot trees (plus SimLingo's copy of the speed-limit files) drove 3
   Town12 garage routes (incl. ConstructionObstacle) at route score 100; `train.py` took all 3 and fine-tuned the
@@ -41,21 +41,22 @@ git-ignored `chris-plans/EXECUTION-PLAN.md` (v3); findings are written into it. 
 - **Targets.** Lane T caption arm (top 3 authorable by consensus rank): rear-ended lead vehicle, static
   obstacle/debris, construction zone. Hazard-list arm: occluded pedestrian, lead vehicle braking, construction zone
   (`results/closed-loop/hazard/`). Caption-arm specs are on Savio only (they quote unpublished captions).
-- **Expert solve rate, first pass (measured; jobs 42418557/42418560 hit their 2 h limit).** Trainable = route
-  completed with only min-speed infractions. Hazard arm: crossing 7/8, lead-brake 7/8, construction 0/1 run. Caption
-  arm: lead-brake 7/8, static debris 5/7, construction 0 run. The obstacle stalls had two causes: actors spawned
-  ~1 m apart collided, CARLA skipped the scenario and left the actors already spawned, unregistered, in the lane
-  (expert waits 30 min); and a container turned 85 degrees closed a two-way road. Fixed in a190482 (spacing is the
-  gap between bounding boxes, spawn retried 1 m on, yaw reduced until the actor fits its lane, cleanup on failure).
-- **Lane P setup 42413765 timed out mid-unzip** (3.63M of 4.90M files after 4 h, measured; scratch writes small
-  files slowly). The released dataset includes its own `slurm/run_files` logs.
-- **Queued (night of 11-30):** 42431264 finishes the unzip (cpu_node, 16 parallel, 4 h); 42431265 Lane P smoke
-  (`plant_s0.sbatch`, after the unzip); 42431266 caption-arm obstacle targets (mode02 + mode03, 16 routes, 6 h) and
-  42431267 hazard07 (8 routes) rerun with the fixed class.
+- **Expert solve rate per target (measured; 8 variants each in Town12 + Town01-05; usable = completed with only
+  min-speed infractions).** Caption arm: lead-brake 7/8, static debris 7/8, construction 5/8 (3 vehicle collisions,
+  not yet looked at). Hazard arm: crossing 7/8, lead-brake 7/8, construction 7/8. Obstacle targets measured after
+  a190482 (first pass stalled: actors spawned ~1 m apart collided and CARLA left them unregistered in the lane; a
+  container at 85 degrees closed a two-way road).
+- **Lane P (PlanT 2.0):** dataset fully unzipped (4,842,037 files, 5,518 routes, 1,794 of them Town13 and excluded).
+  First smoke 42431265 failed at import: PlanT's `environment.yml` lacks the data agent's packages; installed on
+  Savio (pexpect, einops, filterpy, jsonpickle, laspy, pygame, scikit-learn, simplejson, rdp, diskcache,
+  setuptools<81) and the data agent, evaluator and dataset all import. 3866d66 fixes the fine-tune's module path and
+  links the released collection logs. **Smoke 42449236 ran; its result is unread** (Savio connection dropped).
+- **Prereg drafted:** `docs/prereg-closed-loop.md` + CONFLICTS C44-C50 (592577f), status DRAFT. Caption targets fixed
+  by sha256 (texts stay off git). Six [DECIDE] items for Chris: F per arm (34k frames Lane T), training seeds (1, a
+  second if time), eval seeds 301-315, alpha 0.05 one-sided, drop A4 oracle, hazard rule "first K authorable".
 
-**Session stopped here, mid-task.** Not started: the S3 prereg draft `docs/prereg-closed-loop.md` and its
-CONFLICTS entries (C44+, the seven in the plan's 9). Next: read 42431266/42431267 (solve rate, obstacle targets) and
-42431265 (Lane P go/no-go is Dec 2), then the prereg draft for Chris (tag Dec 4).
+**Next:** read 42449236 (Lane P go/no-go Dec 2); if it trains and drives, start the Lane P discovery pool
+(base PlanT on all 200 Fail2Drive routes x 3 seeds with front-camera logging). Chris: review the prereg (tag Dec 4).
 
 **2026-12-01: poster, mock paper, research page; method search reopened (Jerry's direction).**
 - **Poster** (`poster/poster-v2.html`, `.pdf`): the right column shows the final UniAD read in place of the dev chart.
