@@ -8,6 +8,22 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-11-30 — "CUDA out of memory" with the GPU five-sixths empty: host RAM limits routes per GPU
+
+**Expected:** TF++ eval routes share an A40 until its 48 GB fill up. Four routes peaked at 8.8 GB, so six or eight
+should fit.
+
+**Actual:** at six routes per A40, 1 of 6 died with `RuntimeError: CUDA error: out of memory` while the agent copied
+its weights to the GPU. At eight, 3 of 8 did, and a fourth CARLA server failed to start. GPU memory never passed
+8.5 GB in 2 s sampling. `sacct` shows every A40 job's batch step at MaxRSS ~62.5 GB, which is the job's whole host
+memory allocation (8 CPUs). The four-route job sat at the limit too and was lucky. An A5000 job (4 CPUs, 32 GB) lost
+one of three routes the same way. Jobs 42413770/71, 42415139/43.
+
+**Did:** four TF++ routes per A40 and two per A5000 are the working numbers. A start-up spike in host memory, not
+GPU memory, decides how many fit. Recorded in the closed-loop plan's S0 results.
+
+---
+
 
 ## 2026-11-30 — The per-unit chance result rested on 2,000 draws and a set of 8 chosen after the read
 
