@@ -9,7 +9,7 @@ dataset (DS/data, the perfect-expert filter), batch collation, the one-GPU Train
   - no Weights & Biases (CSV logger only);
   - the dataset's two hard-coded author paths are pointed at our copies: car_data.npy (parked-car augmentation)
     in this PlanT dir, and the per-route collection log (silent-crash check) at DS/slurm/run_files/logs/; a route
-    with no log there (the released dataset ships none) skips that check, and the count is printed;
+    with no log there skips that check, and the count is printed;
   - the overrides given on the command line (OmegaConf dotlist), and gpus=1, use_caching=False.
 """
 import builtins
@@ -25,7 +25,8 @@ from omegaconf import OmegaConf
 from pytorch_lightning.loggers import CSVLogger
 from torch.utils.data import DataLoader
 
-import dataset as plant_dataset
+sys.path.insert(0, os.getcwd())  # PlanT's modules sit in the PlanT dir, not beside this script
+import dataset as plant_dataset  # noqa: E402
 from lit_module import LitHFLM
 
 AUTHOR_DIR = "/home/geiger/gwb301/code/PlanT_2_cleanup/PlanT"

@@ -73,6 +73,7 @@ find "$ROOT/.runtime/plant2-data/PlanT_2_dataset/data" -mindepth 2 -maxdepth 2 -
   | sort | awk -v n="$SUBSET" 'NR % 37 == 1 && c < n { print; c++ }' | while read -r D; do
   ln -s "$D" "$OUT/ds/data/released/$(basename "$D")"
 done
+cp -rsn "$ROOT/.runtime/plant2-data/PlanT_2_dataset/slurm/run_files/logs/." "$OUT/ds/slurm/run_files/logs/"
 nvidia-smi --query-gpu=timestamp,name,utilization.gpu,memory.used --format=csv -l 2 > "$OUT/gpu-train.csv" &
 GPU_LOG=$!
 export HF_HOME=$ROOT/.runtime/hf-cache WANDB_MODE=disabled SEED=1
