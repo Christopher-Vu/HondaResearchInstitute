@@ -39,3 +39,5 @@ $PY -m pytest -q tests/test_j28_scene.py
 score j28 $OUT/axes/j28.json 233
 # j29 reason, label-free, from j28's own outputs: see j29-reason.json (inline script in the worker log; reads only cache arrays, pass/fail and axes files).
 $PY $D/j28_scene.py coassoc $POOL/cache.npz $POOL/cache-w50.npz --rank cohesion --name j29-coassoc-cohesion --output $OUT/axes/j29.json
+score j29 $OUT/axes/j29.json 234
+score j30 $OUT/axes/j30.json 235
