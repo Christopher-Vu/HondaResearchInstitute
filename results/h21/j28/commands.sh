@@ -6,6 +6,19 @@ PY=/opt/miniconda3/bin/python
 D=docs/research/experiments/f2d-dev-simlingo
 POOL=results/savio/f2d-h21b/pool
 OUT=results/h21/j28
+H21B=results/h21/h21b
+GAPS="--gaps F2D_CustomObstacles F2D_Wall F2D_PedestriansOnRoad --decoys F2D_Animals F2D_ConstructionPermutations F2D_ImageOnObject F2D_ObscuredStop F2D_PassableObstacles F2D_RightOfWay"
+RIVALS="--rival B3_behaviour=$OUT/axes/b3_behaviour.json --rival m23=$H21B/axes/m23.json --reported-rival B3_infraction=$OUT/axes/b3_infraction.json --primary-rival B3_behaviour"
+MAN="--manifest results/h21/j18/manifest-pair-fixed.json --routes $H21B/routes.jsonl"
+score() {  # id, axes file, try number
+  $PY $D/sprint_score.py --method $2 $RIVALS $MAN $GAPS --tried $3 --label "EXPLORATORY DEV: SimLingo H21b pool only, seeds 24-26; $1, try $3; pair seed suffix stripped" --output $OUT/report-$1.json
+  for rival in B3_behaviour m23; do
+    $PY results/h21/rescore-final/score_views.py --model h21b $H21B/manifest.json $H21B/routes.jsonl \
+      --named h21b=F2D_CustomObstacles,F2D_Wall,F2D_PedestriansOnRoad --row $1 h21b=$2 \
+      --row B3_behaviour h21b=$OUT/axes/b3_behaviour.json --row m23 h21b=$H21B/axes/m23.json \
+      --row B3_infraction h21b=$OUT/axes/b3_infraction.json --rival $rival --output $OUT/rankavg-$1-vs-$rival.json
+  done
+}
 mkdir -p $OUT/axes
 
 # Inputs (no score read). Rivals and route-L8 compared with results/h21/h21b/axes/: identical axes.
@@ -21,3 +34,8 @@ for f in route-L8 b3_behaviour b3_infraction; do
   $PY -c "import json,sys; a=lambda p:[x['rollouts'] for x in json.load(open(p))['axes']]; sys.exit(a('$OUT/axes/$f.json')!=a('results/h21/h21b/axes/$f.json'))" && echo "$f equals recorded"
 done
 $PY -m pytest -q tests/test_j28_scene.py
+
+# Scores, each run after its row's recipe was committed.
+score j28 $OUT/axes/j28.json 233
+# j29 reason, label-free, from j28's own outputs: see j29-reason.json (inline script in the worker log; reads only cache arrays, pass/fail and axes files).
+$PY $D/j28_scene.py coassoc $POOL/cache.npz $POOL/cache-w50.npz --rank cohesion --name j29-coassoc-cohesion --output $OUT/axes/j29.json

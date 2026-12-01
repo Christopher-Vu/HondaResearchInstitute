@@ -1,0 +1,72 @@
+{
+ "j28_cut2_sizes": [
+  38,
+  136
+ ],
+ "route_L8_axes": [
+  {
+   "size": 166,
+   "within_coassoc": 0.167,
+   "to_rest_coassoc": 0.121,
+   "best_jaccard_in_j28": 0.736
+  },
+  {
+   "size": 8,
+   "within_coassoc": 0.605,
+   "to_rest_coassoc": 0.121,
+   "best_jaccard_in_j28": 0.133
+  },
+  {
+   "size": 154,
+   "within_coassoc": 0.175,
+   "to_rest_coassoc": 0.105,
+   "best_jaccard_in_j28": 0.667
+  },
+  {
+   "size": 12,
+   "within_coassoc": 0.656,
+   "to_rest_coassoc": 0.103,
+   "best_jaccard_in_j28": 0.316
+  },
+  {
+   "size": 116,
+   "within_coassoc": 0.181,
+   "to_rest_coassoc": 0.106,
+   "best_jaccard_in_j28": 0.853
+  },
+  {
+   "size": 38,
+   "within_coassoc": 0.635,
+   "to_rest_coassoc": 0.078,
+   "best_jaccard_in_j28": 1.0
+  },
+  {
+   "size": 5,
+   "within_coassoc": 0.814,
+   "to_rest_coassoc": 0.126,
+   "best_jaccard_in_j28": 0.148
+  },
+  {
+   "size": 3,
+   "within_coassoc": 0.984,
+   "to_rest_coassoc": 0.126,
+   "best_jaccard_in_j28": 0.079
+  },
+  {
+   "size": 101,
+   "within_coassoc": 0.195,
+   "to_rest_coassoc": 0.109,
+   "best_jaccard_in_j28": 0.743
+  },
+  {
+   "size": 15,
+   "within_coassoc": 0.419,
+   "to_rest_coassoc": 0.113,
+   "best_jaccard_in_j28": 0.293
+  }
+ ],
+ "average_cut2_sizes": [
+  73,
+  101
+ ]
+}

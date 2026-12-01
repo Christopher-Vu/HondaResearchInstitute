@@ -30,6 +30,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.cluster.hierarchy import linkage, to_tree
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 
@@ -91,6 +92,41 @@ def coassoc_features(views: list[np.ndarray], failing: np.ndarray, runs: int, k_
     return np.hstack(blocks) / np.sqrt(len(blocks))
 
 
+def cohesion_axes(features: np.ndarray, failing: np.ndarray, ids: list[str], label: str, min_size: int = 5,
+                  budget: int = 10) -> list[dict]:
+    """j29: every node of the Ward tree on the co-association map with at least `min_size` failing routes, ranked by
+    cohesion = mean co-association inside the node minus mean co-association to the other failing routes (larger
+    first, then larger size). A node whose Jaccard with one already kept is 0.8 or more is skipped (pool_axes rule)."""
+    rows = np.flatnonzero(failing)
+    f = features[rows]
+    co = f @ f.T
+    nodes = [sorted(n.pre_order()) for n in _all_nodes(to_tree(linkage(f, "ward")))]
+    scored = []
+    for members in nodes:
+        if min_size <= len(members) < len(rows):
+            inside = co[np.ix_(members, members)]
+            within = (inside.sum() - len(members)) / (len(members) * (len(members) - 1))
+            rest = np.setdiff1d(np.arange(len(rows)), members)
+            scored.append((within - co[np.ix_(members, rest)].mean(), len(members), members))
+    kept: list[set] = []
+    for _, _, members in sorted(scored, key=lambda s: (-s[0], -s[1])):
+        group = {ids[rows[i]] for i in members}
+        if all(len(group & k) / len(group | k) < 0.8 for k in kept):
+            kept.append(group)
+        if len(kept) == budget:
+            break
+    return [{"name": f"{label} cohesion {i + 1}", "rollouts": sorted(g)} for i, g in enumerate(kept)]
+
+
+def _all_nodes(root) -> list:
+    stack, out = [root], []
+    while stack:
+        node = stack.pop()
+        out.append(node)
+        stack += [c for c in (node.get_left(), node.get_right()) if c is not None]
+    return out
+
+
 def matched_residual(view: np.ndarray, behaviour: np.ndarray, failing: np.ndarray, k: int) -> np.ndarray:
     passing = np.flatnonzero(~failing)
     out = np.zeros_like(view)
@@ -137,6 +173,8 @@ def main() -> None:
     parser.add_argument("--k", type=int, default=10, help="matched: passing neighbours")
     parser.add_argument("--dims", type=int, default=8, help="cca: canonical pairs kept")
     parser.add_argument("--ridge", type=float, default=0.1, help="cca: ridge as a share of the mean variance")
+    parser.add_argument("--rank", choices=("cuts", "cohesion"), default="cuts",
+                        help="cohesion (j29, coassoc only): Ward-tree nodes ranked by co-association cohesion")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--name", default=None)
     parser.add_argument("--output", type=Path, required=True)
@@ -144,7 +182,10 @@ def main() -> None:
     data = read_views(args.cache, args.cache_w50)
     features, settings = build(args, data)
     name = args.name or f"j28-{args.mechanism}"
-    axes = cache_methods.axes_from(features, data["failing"], data["ids"], name)[:10]
+    if args.rank == "cohesion":
+        axes = cohesion_axes(features, data["failing"], data["ids"], name)
+    else:
+        axes = cache_methods.axes_from(features, data["failing"], data["ids"], name)[:10]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps({"method": name, "settings": settings, "axes": axes}, indent=1) + "\n")
     print(json.dumps({"method": name, **settings, "axes": [len(a["rollouts"]) for a in axes]}))

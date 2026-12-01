@@ -50,3 +50,13 @@ def test_cca_keeps_the_shared_signal():
     labels = fcluster(linkage(z, "ward"), 2, "maxclust")
     assert adjusted_rand_score(shared, labels) > 0.9
     assert adjusted_rand_score(own_x, labels) < 0.05
+
+
+def test_cohesion_ranks_a_tight_small_group_first():
+    rng = np.random.default_rng(2)
+    tight = np.r_[rng.normal(8.0, 0.05, size=(6, 2)), rng.normal(size=(54, 2)) * 3]
+    failing = np.ones(60, bool)
+    features = j28.coassoc_features([tight], failing, runs=40, k_range=(2, 12), seed=0)
+    axes = j28.cohesion_axes(features, failing, [f"r{i:02d}" for i in range(60)], "t")
+    assert set(axes[0]["rollouts"]) == {f"r{i:02d}" for i in range(6)}
+    assert len(axes) == 10 and all(len(a["rollouts"]) >= 5 for a in axes)
