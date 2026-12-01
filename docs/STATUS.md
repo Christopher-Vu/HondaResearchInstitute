@@ -66,11 +66,11 @@ Chris's plan is the git-ignored `chris-plans/EXECUTION-PLAN.md` (v3). Measured:
 - **Lane P targets fixed (measured, 2026-12-01 morning).** Pool at maintenance: 554 rollouts, 518 valid, 162 failing
   (~31%); seed 103 is ~60 routes short, fixed as the pool before grouping. Captioned on the Batch API (~$1.77 total,
   estimate from usage), consensus run 4 (mean ARI 0.80), top 3 modes authorable, same kinds as Lane T. Hashes in the
-  prereg draft §3. Files on the laptop only (`C:/Users/CVuDev/caption-api/closed-loop/`, frames in
-  `.runtime/caption-frames/plant/`); copy to Savio `hri-tfpp/results/closed-loop/` when it is back.
+  prereg draft §3. Files on Savio `hri-tfpp/results/closed-loop/plant-targets/` (hashes checked) and the laptop (frames in
+  `.runtime/caption-frames/plant/`).
 - **Savio is down for maintenance from 09:00 PT; every GPU job ended before it (GPUs idle until it is back).**
 
-**Next:** after maintenance: copy the Lane P targets to Savio; build Lane P's authored scenarios (S3 solvability on
+**Next:** after maintenance (login up 12:00 PT, nodes still reserved): build Lane P's authored scenarios (S3 solvability on
 PlanT's expert), and finish the S4 data. Chris: review the prereg (tag Dec 4), including the Lane P pool cut.
 
 **2026-12-01: poster, mock paper, research page; method search reopened (Jerry's direction).**

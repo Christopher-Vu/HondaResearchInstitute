@@ -92,7 +92,7 @@ what finished before Savio's 2026-12-01 09:00 maintenance, fixed as the pool bef
 result), 162 failing, all 162 captioned. Consensus run 4 (mean adjusted Rand index 0.80). Modes ranked 1, 2, 3 are
 authorable (kinds `in_lane_obstacle`, `lead_brake`, `in_lane_obstacle`); the contamination guard flagged modes 1 and
 3 after their regeneration, so they are kept and flagged. Files outside the repo (laptop
-`caption-api/closed-loop/`, to be copied beside Lane T's on Savio):
+`caption-api/closed-loop/` and Savio `hri-tfpp/results/closed-loop/plant-targets/`):
   - `s1-targets-plant.json` `b0b510e53019fde99cfc0186ad4aad90b9a97f4060ed4f1e2176a79be0e2d845`
   - `plant/groups.json` `74c1c7fe1624504ec740436b1a8cbcfb57bfb0024ba570974393f91f245ec770`
   - `specs-plant-caption/mode01.json` `fb262ddd63e69710c4f796e4cd2c3e9654f78484d670d4bbe194a8a1e817965d`
