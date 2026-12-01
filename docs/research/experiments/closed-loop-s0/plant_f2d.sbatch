@@ -71,6 +71,7 @@ m.main()" \
     echo "worker $w $stem $((SECONDS - start)) s $(ls "$dir/frames" 2>/dev/null | wc -l) frames $(grep -o '"status": "[^"]*"' "$dir/result.json" 2>/dev/null | tail -1)"
   done
 }
-for ((w = 0; w < K; w++)); do worker $w & sleep 20; done
-wait
+WORKERS=()
+for ((w = 0; w < K; w++)); do worker $w & WORKERS+=($!); sleep 20; done
+wait "${WORKERS[@]}"  # a bare wait would also wait on the GPU logger, which never ends (job 42451610 hung)
 echo "done: $(ls "$OUT"/*/result.json 2>/dev/null | wc -l) results under $OUT"
