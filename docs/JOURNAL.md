@@ -5,6 +5,25 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-01 — Dashboard page for the final blind read
+
+Jerry asked for a small interactive page that shows the final result to a newcomer. It is at `/research` in the
+Next.js dashboard, linked from the home page header. Three looping comparisons sit at the top: each method's lead
+over behaviour monitoring on UniAD with 95% intervals; the caption method, the activation finalist m23 and the sparse
+dictionary across SimLingo, TransFuser++, UniAD and pooled; and 1,000-dot strips showing how many random groupings
+reach each method's UniAD score, labelled post hoc. Below them are a column switcher over the six columns of the final
+table (with a table view), what each method reads, a timeline and what is still open.
+
+Every number comes from `dashboard/src/data/final-read.json`, whose blocks each name their source.
+`dashboard/tests/final-read.test.mjs` checks every cell against `docs/research/comparison-table.md` and every chance
+share against `results/h21/chance-floor/chance.json`.
+
+One wording choice differs from the request: the infraction log's interval also lies above zero on UniAD
+(+0.015 [0.002, 0.042]), so the page says the caption method is ahead and that, apart from it, only the infraction
+log is ahead, by a small margin. It does not say the caption method is the only row ahead.
+
+---
+
 ## 2026-11-30 (night) — Closed loop: first expert solve rates, and an obstacle bug fixed
 
 Before any model trains on our authored scenarios, the rule-based expert driver (PDM-Lite) has to be able to drive
