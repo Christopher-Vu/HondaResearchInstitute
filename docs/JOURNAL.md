@@ -5,6 +5,41 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-11-30 (late) — Closed loop: training scenarios can now be written from failure descriptions
+
+Picking up the closed-loop bring-up after a pause. Three things landed.
+
+**Expert data on the right scenario code.** The earlier smoke data was collected with Fail2Drive's own scenario
+code, which must never feed training. Rerun on SimLingo's copy of the stock autopilot code (job 42417316), the expert
+(PDM-Lite, the rule-based driver whose demonstrations TF++ learns from) drove three Town12 routes at full route
+completion, and the trainer took all three. The fix it needed, a speed-limit file the stock tree lacks, is in
+`tfpp_s0.sbatch`.
+
+**The authoring step (S2) exists.** `docs/research/experiments/closed-loop-s2/` holds:
+- a spec writer: one Claude call per failure mode, with the prompt in a file, turning a text description into a
+  structured scenario spec, or declining;
+- a checker for the specs: stock objects only, parameter ranges, and a flag for words from the frozen Fail2Drive
+  synonym list;
+- one new scenario class, an obstacle group in the lane. It registers under the stock name the expert recognises, so
+  the expert drives around it.
+- a compiler that places each spec on real roads in any allowed town and writes leaderboard route files, reading the
+  map files with no simulator running.
+
+Smoke routes drove Perfect for the expert. Camera frames confirm the expert slowing and passing a pedestrian, a
+parked car and boxes standing in its lane.
+
+**Targets for both arms.** On TF++'s ten consensus failure modes, the writer built six and declined four: images on
+panels, animals, lane drift, and other vehicles' right of way. Each refusal comes with a reason. The top three
+buildable modes are rear-ending a slower lead vehicle, hitting static debris, and driving into construction zones.
+The comparison arm asks the same model, with no failure data, for the hazards a CARLA-trained policy handles badly.
+Its first three buildable hazards are an occluded pedestrian, a braking lead vehicle and a construction zone
+(`results/closed-loop/hazard/`). I changed the hazard arm's rule to "first three buildable", mirroring the caption
+arm, and flagged it in the plan for Chris.
+
+Unfinished: expert-solvability runs on 8 variants per target (42418557, 42418560); the PlanT 2.0 lane, whose setup
+job is still unzipping its dataset (its collection and weights-only fine-tune job is written, not run); the
+pre-registration draft.
+
 ## 2026-11-30 (night) — Closed-loop bring-up: the TF++ fine-tune path runs end to end
 
 Chris asked for his discovery-to-repair plan (`chris-plans/EXECUTION-PLAN.md`, private) to be carried out as far as

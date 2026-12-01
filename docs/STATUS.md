@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-11-30 night (closed-loop S0 bring-up started: TF++ expert collection and fine-tune smoke work; Lane T S1 targets computed; session paused mid-S0)
+Last updated: 2026-11-30 late (closed loop: S0 Lane T done on stock trees; S2 spec writer, authored class and compiler built; both arms' targets chosen; solvability check running)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -25,25 +25,30 @@ Last updated: 2026-11-30 night (closed-loop S0 bring-up started: TF++ expert col
 
 ## Current position
 
-**2026-11-30 night: closed loop (discovery to repair), S0 bring-up, paused mid-task.** Chris's plan is in the
-git-ignored `chris-plans/EXECUTION-PLAN.md` (v3); its `[FILL]`s found so far are written into it. Measured:
-- **TF++ fine-tune path works.** PDM-Lite with Fail2Drive's `data_agent.py` collected two Town12 garage routes (146
-  and 60 frames); `train.py` loaded them and the released checkpoint (strict load, 120.7M parameters) and ran 88 steps
-  at ~1.0 s/step on one A40, 6.6 GB peak. Job: `docs/research/experiments/closed-loop-s0/tfpp_s0.sbatch`.
-- **That smoke data used Fail2Drive's own scenario tree** (its modified `Accident`), so it is smoke only. Job 42415390
-  reruns collection on SimLingo's stock-derived autopilot trees, the intended training path. **Unchecked at pause.**
-- **TF++ instances per GPU:** A40 × 4 all completed (8.8 GB peak); A5000 × 3 lost one route to CUDA out-of-memory at
-  setup. A40 × 6 and × 8 (42415139/43) and V100 × 2 (42413772) were running or queued at pause.
-- **Blueprint whitelist:** Fail2Drive adds 31 blueprints (13 props, 18 animals) to stock CARLA's 207, removes none
-  (`results/closed-loop/`).
-- **Lane T S1:** the label-free consensus grouping run over the TF++ caption groups is computed (on Savio only,
-  `hri-tfpp/results/closed-loop/tfpp/s1-targets.json`, since caption text is unpublished).
-- **S2 constraint found:** PDM-Lite only drives around lane-blocking hazards whose scenario registers under a type it
-  knows (`ParkedObstacle`, `Accident`, ...), so authored static hazards must register that way.
-- **Lane P (PlanT 2.0):** setup job 42413765 (venv, three checkpoints, 8.8 GB dataset) was unzipping at pause.
+**2026-11-30 late: closed loop S0 mostly done, S2 built and its first checks running.** Chris's plan is the
+git-ignored `chris-plans/EXECUTION-PLAN.md` (v3); findings are written into it. Measured:
+- **TF++ (Lane T) data path works end to end on the stock trees.** Job 42417316: PDM-Lite with Fail2Drive's
+  `data_agent.py` on SimLingo's garage-derived autopilot trees (plus SimLingo's copy of the speed-limit files) drove 3
+  Town12 garage routes (incl. ConstructionObstacle) at route score 100; `train.py` took all 3 and fine-tuned the
+  released checkpoint (strict load). Step ~1.0 s at batch 16 on an A40, 6.6-6.9 GB.
+- **TF++ routes per GPU are limited by host RAM, not GPU memory** (`docs/WHAT_BROKE.md` 2026-11-30): 4 per A40, 2 per
+  A5000. V100 × 2 (42413772) still queued.
+- **S2 built** (`docs/research/experiments/closed-loop-s2/`, af23744): spec writer (`claude-opus-5-5`, prompts as
+  files), three buildable kinds (in-lane obstacle via our `AuthoredObstacle` class registered as `ParkedObstacle` for
+  the expert; stock `DynamicObjectCrossing`; stock `HardBreakRoute`), and a simulator-free compiler to LB2 routes in
+  any town but Town13. Smoke (42418259): authored obstacle and crossing routes drive Perfect for the expert; frames
+  show the expert passing a pedestrian + parked car + boxes in the lane.
+- **Targets.** Lane T caption arm (top 3 authorable by consensus rank): rear-ended lead vehicle, static
+  obstacle/debris, construction zone. Hazard-list arm: occluded pedestrian, lead vehicle braking, construction zone
+  (`results/closed-loop/hazard/`). Caption-arm specs are on Savio only (they quote unpublished captions).
+- **Running:** expert-solvability collection, 8 variants per target in Town12 + Town01-05 (42418560 caption arm,
+  42418557 hazard arm); Lane P (PlanT 2.0) setup 42413765 still unzipping its 8.8 GB dataset.
+- **Lane P next:** `plant_s0.sbatch` (PlanT's own collector, -nullrhi, then `plant_finetune.py`, a weights-only
+  fine-tune) is committed but **not yet run**; it needs the unzip to finish. Then base PlanT eval on CPU nodes and the
+  Lane P discovery pool.
 
-**Next:** read 42415390 and the throughput jobs; Lane P smoke (train + `-nullrhi` eval on a CPU node); S2 spec
-schema, prompts and the authored-hazard class. Plan gates: Lane P go/no-go Dec 2; prereg tag Dec 4.
+**Next:** read the solvability jobs; run the Lane P smoke; S3 prereg draft (Dec 4 tag needs Chris). Plan gates: Lane
+P go/no-go Dec 2; prereg tag Dec 4.
 
 **2026-11-30 evening: paper frozen for agents; one open question answered.**
 - **No agent drafts or edits `docs/paper/` from now on** (Chris, relayed by his agent on issue 9, 2026-12-01 00:09Z).
