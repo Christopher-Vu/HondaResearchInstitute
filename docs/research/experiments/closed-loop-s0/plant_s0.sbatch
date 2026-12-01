@@ -17,6 +17,9 @@ ROOT=$PWD
 P2=$ROOT/.runtime/plant2
 CARLA=$ROOT/.runtime/carla-linux
 PY=$ROOT/.runtime/plant2-venv/bin/python
+# Collection runs in its own venv: PlanT's environment.yml pins numpy 2.2, but the expert (carla_garage/autopilot.py)
+# calls np.float_, removed in numpy 2; carla_garage/requirements.txt pins numpy 1.26.4 (job 42449236).
+CPY=$ROOT/.runtime/plant2-collect-venv/bin/python
 OUT=$ROOT/results/savio/closed-loop-s0/plant-$SLURM_JOB_ID
 SUBSET=${SUBSET:-40}
 EPOCHS=${EPOCHS:-2}
@@ -44,10 +47,18 @@ I=0
 for ROUTE in "$@"; do
   export TOWN=$(grep -o 'town="[^"]*"' "$ROUTE" | head -1 | cut -d'"' -f2) SAVE_PATH=$OUT/ds/data/collected
   START=$SECONDS
-  (cd "$P2" && timeout 1800 "$PY" -u "$LB/leaderboard/leaderboard_evaluator_local.py" --port=$PORT \
+  (cd "$P2" && exec timeout 1800 "$CPY" -u "$LB/leaderboard/leaderboard_evaluator_local.py" --port=$PORT \
     --traffic-manager-port=$((PORT + 5)) --traffic-manager-seed=$I --routes="$ROUTE" --repetitions=1 --track=MAP \
     --checkpoint="$OUT/result-$I.json" --agent="$P2/carla_garage/data_agent.py" --agent-config="$ROUTE" \
-    --debug=0 --resume=0 --timeout=600) > "$OUT/collect-$I.log" 2>&1 || echo "route $I evaluator exit $?"
+    --debug=0 --resume=0 --timeout=600) > "$OUT/collect-$I.log" 2>&1 &
+  EVAL=$!
+  # collect_dataset_slurm.py's watchdog: these last lines mean the evaluator hangs and never exits on its own.
+  while kill -0 $EVAL 2>/dev/null; do
+    sleep 10
+    if tail -n 1 "$OUT/collect-$I.log" | grep -qE 'Actor.*not found!|Watchdog exception - Timeout|re-raising signal 11'; then
+      echo "route $I: evaluator hung ($(tail -n 1 "$OUT/collect-$I.log" | cut -c1-80)), killed"; kill $EVAL; fi
+  done
+  wait $EVAL || echo "route $I evaluator exit $?"
   echo "collect $I $(basename "$ROUTE") $((SECONDS - START)) s" | tee -a "$OUT/summary.txt"
   I=$((I + 1))
 done
