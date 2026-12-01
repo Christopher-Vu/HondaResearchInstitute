@@ -37,3 +37,8 @@ score j36 234
 $PY $D/j38_verify.py $POOL/cache.npz $POOL/cache-w50.npz --output $OUT/axes/j38.json
 $PY $OUT/j38_diagnostic.py
 score j38 235
+
+# j39 (row committed before its score). Try 232 + 4. j38's axes were rebuilt after adding --verifier and are identical.
+$PY $D/j38_verify.py $POOL/cache.npz $POOL/cache-w50.npz --verifier early --name j39-verify-early --output $OUT/axes/j39.json
+$PY $OUT/j39_diagnostic.py
+score j39 236

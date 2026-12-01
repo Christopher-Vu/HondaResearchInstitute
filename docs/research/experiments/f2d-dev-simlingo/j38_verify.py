@@ -12,6 +12,8 @@ features: each of the four views standardised, PCA 16 on all routes, then standa
 classifier a balanced L2 logistic regression (C 0.1); 5 repeats of stratified 5-fold over the failing routes (seeds
 0 to 4); out-of-fold AUROC averaged over repeats. Rank by that AUROC minus its Hanley-McNeil standard error, so a
 small group needs more evidence; a candidate within Jaccard 0.8 of one kept is skipped (pool_axes.py's rule). Top 10.
+`--verifier early` (j39) verifies every group on the early-route summary (`cache.npz` slot 2) at the same four
+layers instead, which shares no frames with the 50-frame approach window.
 Label-free: reads activations and the pass/fail flag only.
 """
 from __future__ import annotations
@@ -78,10 +80,11 @@ def held_out_auroc(x: np.ndarray, member: np.ndarray) -> float:
     return float(np.mean(aucs))
 
 
-def verified(groups: list[tuple[str, frozenset]], verifiers: dict[str, np.ndarray], n: int) -> list[dict]:
+def verified(groups: list[tuple[str, frozenset]], verifiers: dict[str, np.ndarray], n: int,
+             verifier: str = "other") -> list[dict]:
     rows = []
     for family, g in groups:
-        other = FAMILIES[1 - FAMILIES.index(family)]
+        other = FAMILIES[1 - FAMILIES.index(family)] if verifier == "other" else verifier
         member = np.zeros(n, bool)
         member[list(g)] = True
         auc = held_out_auroc(verifiers[other], member)
@@ -107,7 +110,8 @@ def load(cache_path: Path, w50_path: Path) -> tuple[list[str], np.ndarray, dict[
             raise ValueError("cache and 50-frame cache rows differ")
         failing = np.array([not json.loads(m)["success"] for m in cache["meta"]])
         views = {"route": [standardise(cache["driving_queries"][:, 0, layer].astype(np.float32)) for layer in LAYERS],
-                 "window50": [standardise(w50["driving_queries"][:, 1, layer].astype(np.float32)) for layer in LAYERS]}
+                 "window50": [standardise(w50["driving_queries"][:, 1, layer].astype(np.float32)) for layer in LAYERS],
+                 "early": [standardise(cache["driving_queries"][:, 2, layer].astype(np.float32)) for layer in LAYERS]}
     return ids, failing, views
 
 
@@ -115,6 +119,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("cache", type=Path)
     parser.add_argument("cache_w50", type=Path)
+    parser.add_argument("--verifier", choices=("other", "early"), default="other")
     parser.add_argument("--name", default="j38-verify")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -122,9 +127,10 @@ def main() -> None:
     fail_ids = [ids[i] for i in np.flatnonzero(failing)]
     groups, verifiers = [], {}
     for family, blocks in views.items():
-        for layer, x in zip(LAYERS, blocks):
-            z = PCA(n_components=FORM_DIMS, random_state=0).fit_transform(x)
-            groups += [(family, g) for g in candidates(z[failing])]
+        if family in FAMILIES:
+            for x in blocks:
+                z = PCA(n_components=FORM_DIMS, random_state=0).fit_transform(x)
+                groups += [(family, g) for g in candidates(z[failing])]
         verifiers[family] = standardise(np.hstack(
             [PCA(n_components=VERIFY_DIMS, random_state=0).fit_transform(x)[failing] for x in blocks]))
     seen, unique = set(), []
@@ -132,7 +138,7 @@ def main() -> None:
         if (family, g) not in seen:
             seen.add((family, g))
             unique.append((family, g))
-    kept = ranked(verified(unique, verifiers, len(fail_ids)))
+    kept = ranked(verified(unique, verifiers, len(fail_ids), args.verifier))
     out = {"method": args.name, "settings": vars(args) | {k: str(getattr(args, k)) for k in ("cache", "cache_w50", "output")},
            "candidates": len(unique),
            "axes": [{"name": f"{args.name} axis {i + 1}", "rollouts": sorted(fail_ids[j] for j in r["members"]),
