@@ -32,3 +32,8 @@ $PY $OUT/j34_diagnostic.py
 $PY $D/j36_experts.py $POOL/frames.npz $POOL/cache.npz --output $OUT/axes/j36-source.json
 $PY $D/pool_axes.py --name j36-routeL8+experts --source $OUT/axes/route-L8.json --source $OUT/axes/j36-source.json --output $OUT/axes/j36.json
 score j36 234
+
+# j38 (row committed before its score). Try 232 + 3.
+$PY $D/j38_verify.py $POOL/cache.npz $POOL/cache-w50.npz --output $OUT/axes/j38.json
+$PY $OUT/j38_diagnostic.py
+score j38 235

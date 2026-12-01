@@ -1,0 +1,13 @@
+{
+ "candidates": 123,
+ "auroc_quantiles_10_25_50_75_90": [
+  0.822,
+  0.875,
+  0.921,
+  0.967,
+  0.989
+ ],
+ "share_auroc_above_0.95": 0.341,
+ "spearman_auroc_size": -0.281,
+ "window_from_route_cv_r2_mean": 0.466
+}
