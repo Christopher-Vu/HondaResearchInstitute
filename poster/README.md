@@ -5,5 +5,8 @@
   (images inlined; Alegreya is embedded). Open in Chrome and print to PDF with
   margins set to none and background graphics on; the page size is set to 36 x 24 in.
 
-Every number on it is dev data from `docs/research/dev-report.md` and its `data/` files.
-No blind test pool exists, so none of it is a sealed result.
+The right column's chart and "What it means" are the final blind UniAD read of 2026-11-25
+(`docs/research/comparison-table.md`, UniAD primary; the random-groups line is the post hoc
+chance check in `results/h21/chance-floor/report.md`). Every other number is dev data from
+`docs/research/dev-report.md` and its `data/` files. `poster-v2.pdf` and `poster-v2-preview.png`
+are exports of `poster-v2.html`.
