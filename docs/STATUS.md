@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-11-30 late (closed loop: S0 Lane T done on stock trees; S2 spec writer, authored class and compiler built; both arms' targets chosen; solvability check running)
+Last updated: 2026-11-30 night (closed loop: first expert solve rates; authored-obstacle stall fixed; Lane P unzip and smoke requeued)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -41,19 +41,21 @@ git-ignored `chris-plans/EXECUTION-PLAN.md` (v3); findings are written into it. 
 - **Targets.** Lane T caption arm (top 3 authorable by consensus rank): rear-ended lead vehicle, static
   obstacle/debris, construction zone. Hazard-list arm: occluded pedestrian, lead vehicle braking, construction zone
   (`results/closed-loop/hazard/`). Caption-arm specs are on Savio only (they quote unpublished captions).
-- **Running:** expert-solvability collection, 8 variants per target in Town12 + Town01-05 (42418560 caption arm,
-  42418557 hazard arm); Lane P (PlanT 2.0) setup 42413765 still unzipping its 8.8 GB dataset.
-- **Lane P next:** `plant_s0.sbatch` (PlanT's own collector, -nullrhi, then `plant_finetune.py`, a weights-only
-  fine-tune) is committed but **not yet run**; it needs the unzip to finish. Then base PlanT eval on CPU nodes and the
-  Lane P discovery pool.
+- **Expert solve rate, first pass (measured; jobs 42418557/42418560 hit their 2 h limit).** Trainable = route
+  completed with only min-speed infractions. Hazard arm: crossing 7/8, lead-brake 7/8, construction 0/1 run. Caption
+  arm: lead-brake 7/8, static debris 5/7, construction 0 run. The obstacle stalls had two causes: actors spawned
+  ~1 m apart collided, CARLA skipped the scenario and left the actors already spawned, unregistered, in the lane
+  (expert waits 30 min); and a container turned 85 degrees closed a two-way road. Fixed in a190482 (spacing is the
+  gap between bounding boxes, spawn retried 1 m on, yaw reduced until the actor fits its lane, cleanup on failure).
+- **Lane P setup 42413765 timed out mid-unzip** (3.63M of 4.90M files after 4 h, measured; scratch writes small
+  files slowly). The released dataset includes its own `slurm/run_files` logs.
+- **Queued (night of 11-30):** 42431264 finishes the unzip (cpu_node, 16 parallel, 4 h); 42431265 Lane P smoke
+  (`plant_s0.sbatch`, after the unzip); 42431266 caption-arm obstacle targets (mode02 + mode03, 16 routes, 6 h) and
+  42431267 hazard07 (8 routes) rerun with the fixed class.
 
-- **Queued:** Lane P smoke 42418572 (`plant_s0.sbatch`, 1 garage + 2 authored routes, then a 2-epoch weights-only
-  fine-tune), held until setup 42413765 succeeds. If the setup fails, it never runs.
-
-**Session stopped here (usage limit), mid-task.** Not started: the S3 prereg draft `docs/prereg-closed-loop.md` and its
-CONFLICTS entries (C44+, the seven in the plan's §9). Next: read 42418557/42418560 (expert solve rate per target) and
-42418572 (Lane P go/no-go is Dec 2), then the prereg draft for Chris (tag Dec 4). Plan gates: Lane P go/no-go Dec 2;
-prereg tag Dec 4.
+**Session stopped here, mid-task.** Not started: the S3 prereg draft `docs/prereg-closed-loop.md` and its
+CONFLICTS entries (C44+, the seven in the plan's 9). Next: read 42431266/42431267 (solve rate, obstacle targets) and
+42431265 (Lane P go/no-go is Dec 2), then the prereg draft for Chris (tag Dec 4).
 
 **2026-11-30 evening: paper frozen for agents; one open question answered.**
 - **No agent drafts or edits `docs/paper/` from now on** (Chris, relayed by his agent on issue 9, 2026-12-01 00:09Z).

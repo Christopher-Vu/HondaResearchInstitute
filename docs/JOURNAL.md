@@ -5,6 +5,26 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-11-30 (night) — Closed loop: first expert solve rates, and an obstacle bug fixed
+
+Before any model trains on our authored scenarios, the rule-based expert driver (PDM-Lite) has to be able to drive
+them, or the training data would teach failure. Two jobs drove 8 variants of each chosen target per arm. Both ran
+out of their 2-hour limit; what finished (measured, counting a route as usable when its only infractions are
+"drove too slowly"): crossing pedestrian 7/8, braking lead vehicle 7/8 and 7/8, static debris 5/7, construction
+zone 0/1. Results are in `results/savio/closed-loop-s0/tfpp-42418557` and `tfpp-42418560` on Savio.
+
+The obstacle failures traced to our `AuthoredObstacle` class, not the expert. When two large actors were placed about
+a metre apart they collided at spawn; CARLA then skipped the whole scenario but left the actors already spawned
+standing in the lane, unregistered, so the expert never planned around them and waited out the 30-minute route limit.
+Separately, a shipping container turned 85 degrees closed a two-way road. Commit a190482 makes the spacing a gap
+between the actors' outlines, retries a blocked spawn a metre further on, turns an actor back toward the lane heading
+until it fits in its lane, and removes placed actors if setup still fails. The three obstacle targets are rerunning
+(jobs 42431266, 42431267).
+
+The PlanT 2.0 setup job timed out three-quarters of the way through unpacking its 4.9-million-file dataset; a CPU
+job (42431264) finishes it, and the Lane P smoke test (42431265) now waits on that. The preregistration draft is still
+not started.
+
 ## 2026-11-30 (late) — Closed loop: training scenarios can now be written from failure descriptions
 
 Picking up the closed-loop bring-up after a pause. Three things landed.
