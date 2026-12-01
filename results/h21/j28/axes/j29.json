@@ -1,0 +1,117 @@
+{
+ "method": "j29-coassoc-cohesion",
+ "settings": {
+  "views": [
+   "route-dq8",
+   "win-vb"
+  ],
+  "runs": 100
+ },
+ "axes": [
+  {
+   "name": "j29-coassoc-cohesion cohesion 1",
+   "rollouts": [
+    "1079",
+    "1080",
+    "2501079",
+    "2501080",
+    "2601079"
+   ]
+  },
+  {
+   "name": "j29-coassoc-cohesion cohesion 2",
+   "rollouts": [
+    "1021",
+    "1027",
+    "2501021",
+    "2501027",
+    "2601021",
+    "2601027"
+   ]
+  },
+  {
+   "name": "j29-coassoc-cohesion cohesion 3",
+   "rollouts": [
+    "1019",
+    "1024",
+    "2501019",
+    "2501024",
+    "2601019",
+    "2601024"
+   ]
+  },
+  {
+   "name": "j29-coassoc-cohesion cohesion 4",
+   "rollouts": [
+    "1036",
+    "2501036",
+    "2601004",
+    "32",
+    "36"
+   ]
+  },
+  {
+   "name": "j29-coassoc-cohesion cohesion 5",
+   "rollouts": [
+    "1023",
+    "1029",
+    "2501023",
+    "2501029",
+    "2601023",
+    "2601029"
+   ]
+  },
+  {
+   "name": "j29-coassoc-cohesion cohesion 6",
+   "rollouts": [
+    "1094",
+    "21",
+    "2501090",
+    "2501094",
+    "2601094"
+   ]
+  },
+  {
+   "name": "j29-coassoc-cohesion cohesion 7",
+   "rollouts": [
+    "1033",
+    "1098",
+    "2501033",
+    "2501089",
+    "2501098",
+    "2601033",
+    "2601098"
+   ]
+  },
+  {
+   "name": "j29-coassoc-cohesion cohesion 8",
+   "rollouts": [
+    "2501022",
+    "2501082",
+    "2600057",
+    "2601022",
+    "2601082"
+   ]
+  },
+  {
+   "name": "j29-coassoc-cohesion cohesion 9",
+   "rollouts": [
+    "2500075",
+    "2501072",
+    "2600075",
+    "2601072",
+    "75"
+   ]
+  },
+  {
+   "name": "j29-coassoc-cohesion cohesion 10",
+   "rollouts": [
+    "13",
+    "2500011",
+    "2500013",
+    "2600013",
+    "2601013"
+   ]
+  }
+ ]
+}
