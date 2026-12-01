@@ -58,7 +58,7 @@ for ROUTE in "$@"; do
 done
 [ -z "${SERVER:-}" ] || kill -- -$SERVER 2>/dev/null || true
 SERVER=
-find "$OUT/data" -maxdepth 2 -mindepth 2 -type d | while read -r D; do
+find -L "$OUT/data" -maxdepth 2 -mindepth 2 -type d | while read -r D; do
   echo "route dir $(basename "$D"): $(ls "$D/rgb" 2>/dev/null | wc -l) frames, results $(test -f "$D/results.json.gz" && echo yes || echo no)"
 done | tee -a "$OUT/summary.txt"
 
@@ -67,7 +67,7 @@ done | tee -a "$OUT/summary.txt"
   "$CKPT/model_0030_0.pth" train.py) 2>&1 | tee -a "$OUT/summary.txt"
 mapfile -t FLAGS < <("$PY" docs/research/experiments/closed-loop-s0/tfpp_args.py flags "$CKPT" "$F2D/team_code/train.py" \
   --skip id epochs logdir load_file root_dir setting use_disk_cache continue_epoch cpu_cores local_rank)
-FRAMES=$(find "$OUT/data" -path '*/lidar/*.laz' | wc -l)
+FRAMES=$(find -L "$OUT/data" -path '*/lidar/*.laz' | wc -l)
 BATCH=$("$PY" -c "import json;print(json.load(open('$CKPT/config.json'))['batch_size'])")
 EPOCHS=$(( (STEPS * BATCH + FRAMES - 1) / (FRAMES > 0 ? FRAMES : 1) ))
 echo "frames $FRAMES batch $BATCH epochs $EPOCHS for ~$STEPS steps" | tee -a "$OUT/summary.txt"
