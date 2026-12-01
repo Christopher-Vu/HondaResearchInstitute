@@ -47,8 +47,13 @@ git-ignored `chris-plans/EXECUTION-PLAN.md` (v3); findings are written into it. 
   fine-tune) is committed but **not yet run**; it needs the unzip to finish. Then base PlanT eval on CPU nodes and the
   Lane P discovery pool.
 
-**Next:** read the solvability jobs; run the Lane P smoke; S3 prereg draft (Dec 4 tag needs Chris). Plan gates: Lane
-P go/no-go Dec 2; prereg tag Dec 4.
+- **Queued:** Lane P smoke 42418572 (`plant_s0.sbatch`, 1 garage + 2 authored routes, then a 2-epoch weights-only
+  fine-tune), held until setup 42413765 succeeds. If the setup fails, it never runs.
+
+**Session stopped here (usage limit), mid-task.** Not started: the S3 prereg draft `docs/prereg-closed-loop.md` and its
+CONFLICTS entries (C44+, the seven in the plan's §9). Next: read 42418557/42418560 (expert solve rate per target) and
+42418572 (Lane P go/no-go is Dec 2), then the prereg draft for Chris (tag Dec 4). Plan gates: Lane P go/no-go Dec 2;
+prereg tag Dec 4.
 
 **2026-11-30 evening: paper frozen for agents; one open question answered.**
 - **No agent drafts or edits `docs/paper/` from now on** (Chris, relayed by his agent on issue 9, 2026-12-01 00:09Z).
