@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-01 night (closed loop: all six targets expert-solvable; prereg draft + C44-C50 pending Chris; Lane P smoke ran, unread: Savio connection down)
+Last updated: 2026-12-01 03:30 PT (Lane P passes go/no-go; discovery pool submitted; Savio maintenance from 09:00 PT)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -46,17 +46,25 @@ Chris's plan is the git-ignored `chris-plans/EXECUTION-PLAN.md` (v3). Measured:
   not yet looked at). Hazard arm: crossing 7/8, lead-brake 7/8, construction 7/8. Obstacle targets measured after
   a190482 (first pass stalled: actors spawned ~1 m apart collided and CARLA left them unregistered in the lane; a
   container at 85 degrees closed a two-way road).
-- **Lane P (PlanT 2.0):** dataset fully unzipped (4,842,037 files, 5,518 routes, 1,794 of them Town13 and excluded).
-  First smoke 42431265 failed at import: PlanT's `environment.yml` lacks the data agent's packages; installed on
-  Savio (pexpect, einops, filterpy, jsonpickle, laspy, pygame, scikit-learn, simplejson, rdp, diskcache,
-  setuptools<81) and the data agent, evaluator and dataset all import. 3866d66 fixes the fine-tune's module path and
-  links the released collection logs. **Smoke 42449236 ran; its result is unread** (Savio connection dropped).
+- **Lane P (PlanT 2.0) passes the Dec 2 go/no-go (measured, 2026-12-01 night).** Collection: PlanT's own expert
+  drove 3/3 routes Perfect (1 garage + 2 authored; 70/133/72 frames, 50-130 s each) in a separate numpy-1.26 venv
+  (`.runtime/plant2-collect-venv`: PlanT's environment.yml pins numpy 2.2 but its expert calls `np.float_`). Train:
+  `plant_finetune.py` loaded 4,402 samples from 41 routes, strict load, 2 epochs = 70 steps, ~0.35 s/step, loss
+  1.18 -> 0.94, peak 0.85 GB (job 42451609). Drive: base PlanT on Fail2Drive (`plant_f2d.sbatch`, capture agent
+  `adapters/plant/plant_capture_agent.py`: front frame each second + per-step log) completed 4/4 routes, 4 per A40,
+  ~8 min wall each incl. CARLA start, peak 9.7 GB, 26% GPU (job 42451610). Fail2Drive's local evaluator ignores
+  `--traffic-manager-port` (scans from 2000), so the job pins it.
+- **Lane P discovery pool submitted:** 200 Fail2Drive routes x seeds 101-103, six jobs of 100 routes, K=4
+  (42451902-42451907), output `results/savio/closed-loop-plant-f2d/s<seed>/`; a rerun resumes. Frames for captions:
+  `docs/research/experiments/closed-loop-s0/plant_frames.py` (salted names, last 4 frames before the failure step).
+- **Savio maintenance: every node is reserved from 2026-12-01 09:00 PT** (`mdt_clean_up`, end listed as 2027-12-12,
+  likely open-ended). Jobs were cut to 5 h 15 min to fit; whatever is unfinished resumes after the window.
 - **Prereg drafted:** `docs/prereg-closed-loop.md` + CONFLICTS C44-C50 (592577f), status DRAFT. Caption targets fixed
   by sha256 (texts stay off git). Six [DECIDE] items for Chris: F per arm (34k frames Lane T), training seeds (1, a
   second if time), eval seeds 301-315, alpha 0.05 one-sided, drop A4 oracle, hazard rule "first K authorable".
 
-**Next:** read 42449236 (Lane P go/no-go Dec 2); if it trains and drives, start the Lane P discovery pool
-(base PlanT on all 200 Fail2Drive routes x 3 seeds with front-camera logging). Chris: review the prereg (tag Dec 4).
+**Next:** read the pool (`plant_frames.py`, then the caption pipeline on PlanT's failing rollouts, S1 for Lane P).
+Chris: review the prereg (tag Dec 4); note the Savio maintenance window.
 
 **2026-12-01: poster, mock paper, research page; method search reopened (Jerry's direction).**
 - **Poster** (`poster/poster-v2.html`, `.pdf`): the right column shows the final UniAD read in place of the dev chart.
