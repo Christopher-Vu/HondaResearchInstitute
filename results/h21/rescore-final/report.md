@@ -42,6 +42,9 @@ Hand checks in `tests/test_rescore_views.py` cover:
 - weighted Jaccard with a pair drawn twice;
 - an end-to-end pool where seed-tagged pairs merge, with exact scores and contrast;
 - the caption median over runs, unit-weighted across two models;
+- a row's per-unit numbers two ways: `per_unit` is the median over runs on each unit, and `per_unit_table_run` is
+  the one run the comparison table prints (the lower middle by unit mean, as in `view_score.py`). A hand pool shows
+  they can differ and that the second need not average to the score;
 - `--keep`, and reading directive files.
 
 ## Checks on data here

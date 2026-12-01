@@ -189,7 +189,8 @@ def build_pool(models: dict[str, Model], draws: int, seed: int) -> Pool:
 
 
 def model_row_scores(model: Model, weights: np.ndarray, runs: list[list[list[str]]], gaps: list[str]) -> dict:
-    """Per draw: the model's score (median over runs of the mean over units) and per-unit medians."""
+    """Per draw: the model's score (median over runs of the mean over units), per-unit medians, and the point
+    estimate of every run on every unit (runs, units)."""
     index = {r: i for i, r in enumerate(model.ids)}
     gap_matrix = membership([model.failing_slice(g) for g in gaps], index)
     out = {}
@@ -200,8 +201,21 @@ def model_row_scores(model: Model, weights: np.ndarray, runs: list[list[list[str
             per_run.append(run_unit_scores(membership(distinct, index), gap_matrix, weights)[metric])
         stacked = np.stack(per_run)
         out[metric] = {"score": np.median(stacked.mean(axis=1), axis=0),
-                       "per_unit": dict(zip(gaps, np.median(stacked, axis=0)[:, 0].tolist()))}
+                       "per_unit": dict(zip(gaps, np.median(stacked, axis=0)[:, 0].tolist())),
+                       "per_run_point": stacked[:, :, 0]}
     return out
+
+
+def table_run(per_run_point: dict[str, np.ndarray]) -> dict[str, int]:
+    """The run whose per-unit numbers the comparison table prints (view_score.py): the lower middle by the mean
+    over units, chosen once over all models when they have the same number of runs, else per model."""
+    def lower_middle(unit_sums: np.ndarray) -> int:
+        return int(np.argsort(unit_sums, kind="stable")[(len(unit_sums) - 1) // 2])
+
+    sums = {m: point.sum(axis=1) for m, point in per_run_point.items()}
+    if len({len(s) for s in sums.values()}) == 1:
+        return dict.fromkeys(sums, lower_middle(sum(sums.values())))
+    return {m: lower_middle(s) for m, s in sums.items()}
 
 
 def pooled_row(pool: Pool, row_paths: dict[str, Path], units: dict[str, list[str]]) -> dict:
@@ -211,7 +225,8 @@ def pooled_row(pool: Pool, row_paths: dict[str, Path], units: dict[str, list[str
         raise ValueError(f"row has no axes for {missing}, which have units")
     total = sum(len(units[m]) for m in row_paths)
     n_draws = next(iter(pool.weights.values())).shape[0]
-    result = {"rank_averaged": np.zeros(n_draws), "top10": np.zeros(n_draws), "per_unit": {}}
+    result = {"rank_averaged": np.zeros(n_draws), "top10": np.zeros(n_draws), "per_unit": {}, "per_unit_table_run": {}}
+    per_run_point = {}
     for name, path in row_paths.items():
         if not units[name]:
             continue
@@ -219,6 +234,10 @@ def pooled_row(pool: Pool, row_paths: dict[str, Path], units: dict[str, list[str
         for metric in ("rank_averaged", "top10"):
             result[metric] = result[metric] + scores[metric]["score"] * len(units[name]) / total
         result["per_unit"].update({f"{name}:{g}": v for g, v in scores["rank_averaged"]["per_unit"].items()})
+        per_run_point[name] = scores["rank_averaged"]["per_run_point"]
+    for name, run in table_run(per_run_point).items():
+        result["per_unit_table_run"].update(
+            {f"{name}:{g}": float(v) for g, v in zip(units[name], per_run_point[name][run])})
     return result
 
 
@@ -233,7 +252,7 @@ def score_unit_set(pool: Pool, rows: dict[str, dict[str, Path]], units: dict[str
     table = {}
     for name, s in scored.items():
         cell = {"rank_averaged": float(s["rank_averaged"][0]), "top10": float(s["top10"][0]),
-                "per_unit": s["per_unit"]}
+                "per_unit": s["per_unit"], "per_unit_table_run": s["per_unit_table_run"]}
         if rival in scored and name != rival:
             cell["minus_" + rival] = contrast(s["rank_averaged"], scored[rival]["rank_averaged"])
         table[name] = cell

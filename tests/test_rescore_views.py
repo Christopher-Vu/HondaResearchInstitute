@@ -138,6 +138,18 @@ def test_caption_is_each_models_median_over_its_own_runs(tmp_path):
     assert cell["per_unit"]["one:F2D_X"] == pytest.approx(0.5)
 
 
+def test_table_run_per_unit_numbers_need_not_average_to_the_score(tmp_path):
+    one = write_pool(tmp_path, "one", hand_pool())
+    x_half, x_all, y_all = ["xs0", "xs1", "xs2"], [f"xs{i}" for i in range(6)], [f"Ys{i}" for i in range(5)]
+    # Runs on (X, Y): (0.5, 0.9), (1, 0), (0, 0). The run means are 0.7, 0.5, 0, so the lower-middle run is the second.
+    runs = caption_file(tmp_path, [[x_half, y_all], [x_all], []])
+    report = sv.score(sv.parse_args(["--model", *one, "--draws", "20", "--row", "caption", f"one={runs}"]))
+    cell = report["unit_sets"]["primary"]["rows"]["caption"]
+    assert cell["rank_averaged"] == pytest.approx(0.5)
+    assert cell["per_unit"] == pytest.approx({"one:F2D_X": 0.5, "one:F2D_Y": 0.0})
+    assert cell["per_unit_table_run"] == pytest.approx({"one:F2D_X": 1.0, "one:F2D_Y": 0.0})
+
+
 def test_keep_limits_a_model_to_listed_routes(tmp_path):
     model = write_pool(tmp_path, "m", hand_pool())
     keep = tmp_path / "keep.txt"
