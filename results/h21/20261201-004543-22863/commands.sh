@@ -24,3 +24,11 @@ score() {  # $1 id, $2 tried
 # j34 (row committed before its score). Try 232 + 1.
 $PY $D/j34_consensus.py $POOL/cache.npz $POOL/cache-w50.npz --output $OUT/axes/j34.json
 score j34 233
+
+# j34 label-free diagnostic after its score: recurrence of m23's and route-L8's own axes under j34's runs.
+$PY $OUT/j34_diagnostic.py
+
+# j36 (row committed before its score). Try 232 + 2.
+$PY $D/j36_experts.py $POOL/frames.npz $POOL/cache.npz --output $OUT/axes/j36-source.json
+$PY $D/pool_axes.py --name j36-routeL8+experts --source $OUT/axes/route-L8.json --source $OUT/axes/j36-source.json --output $OUT/axes/j36.json
+score j36 234

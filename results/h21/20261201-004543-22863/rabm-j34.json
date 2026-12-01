@@ -1,0 +1,165 @@
+{
+ "label": "EXPLORATORY DEV H21b: j34 rank-averaged, try 233",
+ "models": [
+  "h21b"
+ ],
+ "routes": 593,
+ "pairs": 100,
+ "units": {
+  "h21b:F2D_CustomObstacles": 28,
+  "h21b:F2D_Wall": 14,
+  "h21b:F2D_PedestriansOnRoad": 9
+ },
+ "failing": {
+  "h21b": 174
+ },
+ "rows": {
+  "j34": {
+   "rabm": 0.14704535030386423,
+   "best_top10": 0.15696881091617934,
+   "runs": 1,
+   "per_unit_rabm": {
+    "h21b:F2D_CustomObstacles": 0.13808049535603714,
+    "h21b:F2D_Wall": 0.24749999999999997,
+    "h21b:F2D_PedestriansOnRoad": 0.055555555555555566
+   },
+   "per_unit_best": {
+    "h21b:F2D_CustomObstacles": 0.14035087719298245,
+    "h21b:F2D_Wall": 0.275,
+    "h21b:F2D_PedestriansOnRoad": 0.05555555555555555
+   },
+   "vs_primary": {
+    "rabm": {
+     "delta": 0.03132642278121245,
+     "interval": [
+      -0.023841260170272653,
+      0.11909858605045391
+     ],
+     "p_one_sided": 0.12
+    },
+    "best": {
+     "delta": 0.004690803994451764,
+     "interval": [
+      -0.056594091810862765,
+      0.0912158610981979
+     ],
+     "p_one_sided": 0.341
+    }
+   }
+  },
+  "B3_behaviour": {
+   "rabm": 0.11571892752265178,
+   "best_top10": 0.15227800692172758,
+   "runs": 1,
+   "per_unit_rabm": {
+    "h21b:F2D_CustomObstacles": 0.17815175650689805,
+    "h21b:F2D_Wall": 0.10314780342516752,
+    "h21b:F2D_PedestriansOnRoad": 0.0658572226358898
+   },
+   "per_unit_best": {
+    "h21b:F2D_CustomObstacles": 0.19101123595505617,
+    "h21b:F2D_Wall": 0.16455696202531644,
+    "h21b:F2D_PedestriansOnRoad": 0.10126582278481013
+   }
+  },
+  "m23": {
+   "rabm": 0.2884001813072464,
+   "best_top10": 0.39464674758792406,
+   "runs": 1,
+   "per_unit_rabm": {
+    "h21b:F2D_CustomObstacles": 0.18887435213606396,
+    "h21b:F2D_Wall": 0.3511799929552659,
+    "h21b:F2D_PedestriansOnRoad": 0.32514619883040935
+   },
+   "per_unit_best": {
+    "h21b:F2D_CustomObstacles": 0.21008403361344538,
+    "h21b:F2D_Wall": 0.5294117647058824,
+    "h21b:F2D_PedestriansOnRoad": 0.4444444444444444
+   },
+   "vs_primary": {
+    "rabm": {
+     "delta": 0.1726812537845946,
+     "interval": [
+      0.033279553141925856,
+      0.34012294762432166
+     ],
+     "p_one_sided": 0.0015
+    },
+    "best": {
+     "delta": 0.24236874066619649,
+     "interval": [
+      0.0406214133158502,
+      0.45013369936010283
+     ],
+     "p_one_sided": 0.005
+    }
+   }
+  }
+ },
+ "pairwise": {
+  "j34 - B3_behaviour": {
+   "rabm": {
+    "delta": 0.03132642278121245,
+    "interval": [
+     -0.023841260170272653,
+     0.11909858605045391
+    ],
+    "p_one_sided": 0.12
+   },
+   "best": {
+    "delta": 0.004690803994451764,
+    "interval": [
+     -0.056594091810862765,
+     0.0912158610981979
+    ],
+    "p_one_sided": 0.341
+   }
+  },
+  "j34 - m23": {
+   "rabm": {
+    "delta": -0.14135483100338214,
+    "interval": [
+     -0.31004266813520104,
+     0.019948409890982545
+    ],
+    "p_one_sided": 0.941
+   },
+   "best": {
+    "delta": -0.23767793667174472,
+    "interval": [
+     -0.45269724767301556,
+     -0.017725353247296897
+    ],
+    "p_one_sided": 0.9895
+   }
+  },
+  "B3_behaviour - m23": {
+   "rabm": {
+    "delta": -0.1726812537845946,
+    "interval": [
+     -0.3401229476243217,
+     -0.033279553141925856
+    ],
+    "p_one_sided": 0.9985
+   },
+   "best": {
+    "delta": -0.24236874066619649,
+    "interval": [
+     -0.4501336993601029,
+     -0.04062141331585021
+    ],
+    "p_one_sided": 0.995
+   }
+  }
+ },
+ "ranks_above": {
+  "j34": [],
+  "B3_behaviour": [],
+  "m23": [
+   "B3_behaviour"
+  ]
+ },
+ "reported_only": [],
+ "per_unit_note": "a multi-run row's per-unit numbers come from its lower-middle run, so they need not average to its score (the median within each model)",
+ "selections": {}
+}
