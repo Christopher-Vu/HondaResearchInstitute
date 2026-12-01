@@ -46,3 +46,6 @@ $PY $D/j28_scene.py matched $POOL/cache.npz $POOL/cache-w50.npz --against failin
 $PY $D/pool_axes.py --name j31-routeL8+matched-failing --source $OUT/axes/route-L8.json --source $OUT/axes/j31-source.json --output $OUT/axes/j31.json
 score j31 $OUT/axes/j31.json 236
 score j32 $OUT/axes/j32.json 237
+$PY results/h21/j28/diag/j33_reason.py   # label-free reason for j33 (output kept in diag/j33-reason.json)
+$PY $D/j28_scene.py cca $POOL/cache.npz $POOL/cache-w50.npz --partial --name j33-pcca-source --output $OUT/axes/j33-source.json
+$PY $D/pool_axes.py --name j33-routeL8+pcca --source $OUT/axes/route-L8.json --source $OUT/axes/j33-source.json --output $OUT/axes/j33.json

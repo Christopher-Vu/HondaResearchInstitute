@@ -33,6 +33,7 @@ import numpy as np
 from scipy.cluster.hierarchy import linkage, to_tree
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
+from sklearn.linear_model import Ridge
 
 HERE = Path(__file__).parent
 DIMS = 32
@@ -156,6 +157,11 @@ def cca_shared(x: np.ndarray, y: np.ndarray, dims: int, ridge: float) -> tuple[n
     return (cache_methods.standardise(a) + cache_methods.standardise(b)) / 2, s[:dims]
 
 
+def behaviour_residual(view: np.ndarray, behaviour: np.ndarray) -> np.ndarray:
+    """j33: the view minus its ridge prediction (alpha 1) from the behaviour block, fit on all routes, no labels."""
+    return view - Ridge(alpha=1.0).fit(behaviour, view).predict(behaviour)
+
+
 def build(args, data: dict) -> tuple[np.ndarray, dict]:
     views, failing = data["views"], data["failing"]
     if args.mechanism == "coassoc":
@@ -164,8 +170,12 @@ def build(args, data: dict) -> tuple[np.ndarray, dict]:
     if args.mechanism == "matched":
         residual = matched_residual(views["win-vb"], data["behaviour"], failing, args.k, args.against)
         return residual, {"k": args.k, "against": args.against}
-    shared, corr = cca_shared(views["win-vb"], views["win-dq8"], args.dims, args.ridge)
-    return shared, {"dims": args.dims, "ridge": args.ridge, "canonical_correlations": np.round(corr, 4).tolist()}
+    x, y = views["win-vb"], views["win-dq8"]
+    if args.partial:
+        x, y = behaviour_residual(x, data["behaviour"]), behaviour_residual(y, data["behaviour"])
+    shared, corr = cca_shared(x, y, args.dims, args.ridge)
+    return shared, {"dims": args.dims, "ridge": args.ridge, "partial": args.partial,
+                    "canonical_correlations": np.round(corr, 4).tolist()}
 
 
 def main() -> None:
@@ -179,6 +189,8 @@ def main() -> None:
     parser.add_argument("--against", choices=("passing", "failing"), default="passing",
                         help="matched: draw behaviour matches from passing routes (j30) or other failing routes (j31)")
     parser.add_argument("--dims", type=int, default=8, help="cca: canonical pairs kept")
+    parser.add_argument("--partial", action="store_true",
+                        help="cca (j33): remove each view's ridge prediction from the behaviour block first")
     parser.add_argument("--ridge", type=float, default=0.1, help="cca: ridge as a share of the mean variance")
     parser.add_argument("--rank", choices=("cuts", "cohesion"), default="cuts",
                         help="cohesion (j29, coassoc only): Ward-tree nodes ranked by co-association cohesion")

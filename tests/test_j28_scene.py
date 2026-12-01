@@ -68,3 +68,12 @@ def test_matched_residual_against_failing_excludes_self():
     failing = np.array([True, True, True, False])
     out = j28.matched_residual(view, behaviour, failing, k=1, against="failing")
     assert np.allclose(out[:3, 0], [1.0 - 3.0, 3.0 - 1.0, 7.0 - 3.0])
+
+
+def test_behaviour_residual_removes_linear_behaviour():
+    rng = np.random.default_rng(3)
+    behaviour = rng.normal(size=(300, 3))
+    view = np.c_[behaviour @ [1.0, -2.0, 0.5], rng.normal(size=300)]
+    out = j28.behaviour_residual(view, behaviour)
+    assert out[:, 0].std() < 0.02 * view[:, 0].std()
+    assert np.corrcoef(out[:, 1], view[:, 1])[0, 1] > 0.99
