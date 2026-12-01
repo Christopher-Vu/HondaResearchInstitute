@@ -37,7 +37,7 @@ $PY -m pytest -q tests/test_j28_scene.py
 
 # Scores, each run after its row's recipe was committed.
 score j28 $OUT/axes/j28.json 233
-# j29 reason, label-free, from j28's own outputs: see j29-reason.json (inline script in the worker log; reads only cache arrays, pass/fail and axes files).
+$PY results/h21/j28/diag/j29_reason.py   # label-free reason for j29 (output kept in diag/j29-reason.json)
 $PY $D/j28_scene.py coassoc $POOL/cache.npz $POOL/cache-w50.npz --rank cohesion --name j29-coassoc-cohesion --output $OUT/axes/j29.json
 score j29 $OUT/axes/j29.json 234
 score j30 $OUT/axes/j30.json 235
@@ -49,3 +49,4 @@ score j32 $OUT/axes/j32.json 237
 $PY results/h21/j28/diag/j33_reason.py   # label-free reason for j33 (output kept in diag/j33-reason.json)
 $PY $D/j28_scene.py cca $POOL/cache.npz $POOL/cache-w50.npz --partial --name j33-pcca-source --output $OUT/axes/j33-source.json
 $PY $D/pool_axes.py --name j33-routeL8+pcca --source $OUT/axes/route-L8.json --source $OUT/axes/j33-source.json --output $OUT/axes/j33.json
+score j33 $OUT/axes/j33.json 238
