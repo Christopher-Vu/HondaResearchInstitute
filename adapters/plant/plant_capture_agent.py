@@ -62,6 +62,7 @@ class PlanTCaptureAgent(PlanTAgent):
                "speed_metres_per_second": float(input_data["speed"][1]["speed"]),
                "throttle": float(control.throttle), "steer": float(control.steer), "brake": float(control.brake)}
         self.hri_trace.write(json.dumps(row) + "\n")
+        self.hri_trace.flush()  # the pool job may kill a hung evaluator; keep every step written so far
         if self.hri_step % EVERY == 0 and "hri_front" in input_data:
             try:
                 bgra = np.asarray(input_data["hri_front"][1])
