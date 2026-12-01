@@ -1,0 +1,64 @@
+# j28-j33: reading scene content without labels (exploratory, dev, H21b only)
+
+Laptop worker 20261201-004541-6239, 2026-12-01. Method search family A, reopened at Jerry's direction (2026-12-01).
+**Exploratory.** H21b has been read by 232 tries before this batch, so any lead here is a candidate only. It needs a
+fresh blind pool before it is a result. Every number is measured on this laptop unless marked otherwise.
+
+## What was already tried in this family
+
+The log has 232 tries. The ones that touch "scene content" or the three suggested mechanisms are these. Pooling of
+views is round-robin axis pooling (m09, m10, m20, m23, m28, m40-m44, r03, r11) or feature concatenation (m22, m27,
+m35, r07). No row builds one grouping from a co-association matrix over many clusterings. Image-side views were
+read as plain m03 clusters: `vision_bridge` and `all_tokens` L0-L3 windows (m05, m18, r07, r09), and unpooled
+image tokens, ViT tokens and DINOv2 on the saved frames (u01-u14, img-mean); none separated the gaps better than
+the planner's window view. Removing behaviour was tried as an OLS residual of `driving_queries` on the four `kin`
+columns (j06), as behaviour strata (j07), and as activations plus kinematics (m06, r02). Window position was
+removed by iterative nullspace projection before a probe (j26, j27). Neighbour contrasts were tried with the 10
+nearest passing routes in window space (j05, m38, m46), with a passing-only mixture (j12), with a local tangent
+plane (j13), with unit length (j11), and with neighbours matched on the early route (j14). The caption row
+(`caption`, views prereg) exists for the test pools, but on H21 captions exist only for seed 24's 52 failing routes
+(`results/savio/h24-h25/h25-groups.json`), so no caption view covers H21b's 174 failing routes.
+
+## Changes from the suggested ideas
+
+- **Idea 1, late fusion by co-association, is new.** It is kept as j28.
+- **Idea 2 is j06 on another site plus j26's position removal.** Both parts were tried. It is replaced by j30, a
+  behaviour-matched contrast. j30 matches each failing route to passing routes that drove the same way, at the same
+  point of the route, and subtracts what those routes' cameras showed. This is local and nonparametric, where j06
+  was one global linear fit. Its match is in behaviour space, where j05 and j14 matched in activation space.
+- **Idea 3 is j14 with one neighbour.** j14 (10 nearest passing routes in early-route space, difference at the
+  window) failed because early neighbours were the window neighbours. It is replaced by j32, a canonical
+  correlation readout. j32 keeps only the directions that the image tokens and the planner's queries share. These
+  are the scene content the planner actually encodes, without image nuisance such as light, and without
+  planner-only state such as its own speed.
+
+## Pool, views and scoring
+
+- **Pool:** H21b, 593 routes, 174 failing, `results/savio/f2d-h21b/pool/{cache.npz,cache-w50.npz}`. The method
+  reads cache arrays, the pass/fail flag and the failure step only. It never reads `routes.jsonl`, the manifest,
+  or a gap field.
+- **Views:** see `j28_scene.py`. Each is standardised over all routes, then PCA 32 is fit on all routes. Label-free
+  check before any row (ridge on B3-behaviour's nine kinematic features, 5 folds): kinematics explain 0.23 of the
+  `vision_bridge` window's PCA-16 variance (0.55 of its first component), 0.36 of the L8 query window's, and 0.51
+  of the whole-route L8 view's.
+- **Scoring:** `sprint_score.py` under A2/A1 as the j rows: gaps CustomObstacles, Wall, PedestriansOnRoad; the six
+  decoys; 2,000 replicates, bootstrap seed 0; manifest `results/h21/j18/manifest-pair-fixed.json` (pair without
+  `-sNN`, 100 Fail2Drive pairs). Rivals B3-behaviour (primary) and m23 (`results/h21/h21b/axes/m23.json`);
+  B3-infraction reported. This gives the top-10 mean best Jaccard, the failing-only chance, and row minus
+  B3-behaviour and row minus m23 with 95% intervals.
+- **Rank-averaged best Jaccard:** `sprint_score.py` computes only the top-10 term. The rank average (running best
+  over the first k distinct axes, averaged over k = 1 to 10) comes from `results/h21/rescore-final/score_views.py`
+  on the named gaps, with the same manifest and 2,000 pair draws, once with `--rival B3_behaviour` and once with
+  `--rival m23`.
+- **Lead:** a row whose top-10 score is above m23's 0.395. An idea whose first row is not a lead gets at most one
+  more row. That row's recipe is written after the first score, with a reason from the first row's own outputs and
+  no key read.
+- **Count:** each scored row is one try, written "232 + n".
+
+## Recipes, written before each score
+
+| id | date | pool | settings | score (CustomObstacles / Wall / PedestriansOnRoad) | top-10 minus B3-behaviour / minus m23 [95%] | rank-averaged, minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|---|
+| j28 | 2026-12-01 | H21b | `j28_scene.py coassoc`, views `route-dq8` (whole-route L8, m23's FullyBlocked/Wall view) and `win-vb` (50-frame `vision_bridge` window, the image-side view). Per view, 100 k-means runs on the 174 failing routes' PCA 32 scores, k uniform in 2..20, `n_init` 1, seeds from `default_rng(0)`. Co-association = share of the 200 partitions that put two routes together. Ward on the matching Euclidean map (squared distance = 2 (1 - co-association)), cuts 2/3/5, A2 continuation, cut order and largest first. Not pooled: the fusion is the pooling | | | | 232 + 1 |
+| j30 | 2026-12-01 | H21b | `j28_scene.py matched`, k 10. Behaviour space = B3-behaviour's nine kinematic features (window mean, min, max and final speed, mean acceleration, largest deceleration, route mean speed, stopped share, log step count) plus log window-end step, standardised over all routes. Each failing route's `win-vb` PCA 32 score minus the mean score of its 10 nearest passing routes in behaviour space. Residuals not rescaled. Ward 2/3/5, A2 continuation. Pooled by `pool_axes.py` with whole-route L8 (m03, `route-L8`), whole-route first | | | | 232 + 2 |
+| j32 | 2026-12-01 | H21b | `j28_scene.py cca`, D 8, ridge 0.1. CCA between `win-vb` and `win-dq8` PCA 32 scores, fit on all 593 routes: each view's covariance plus 0.1 × its mean variance on the diagonal, whitened, and the SVD of the whitened cross-covariance. Per route, the mean of the two views' standardised canonical variates over the top 8 pairs. Ward 2/3/5, A2 continuation. Pooled with whole-route L8 first | | | | 232 + 3 |
