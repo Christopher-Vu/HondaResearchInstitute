@@ -5,6 +5,29 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-01 (early morning) — PlanT 2.0 passes its go/no-go; its discovery pool is running
+
+The second lane of the closed loop uses PlanT 2.0, a planner that drives from object boxes rather than camera images.
+The plan required it to collect expert data, fine-tune and drive on Savio by Dec 2, or be dropped. It now does all
+three (measured): its expert drove 3 of 3 routes perfectly; a short fine-tune loaded 4,402 samples, ran 70 steps at
+about 0.35 s each, and the training loss fell from 1.18 to 0.94; and the base model completed its first 8 Fail2Drive
+routes, four at a time on one GPU, about 8 minutes each.
+
+Getting there took four fixes, each now in the job scripts: PlanT's environment pins NumPy 2 while its expert code
+needs NumPy 1, so collection and Fail2Drive driving use a second environment; the evaluator hangs after some routes,
+so the jobs kill it on the same log lines PlanT's own tools watch for; the fine-tune had to turn Hydra-only settings
+in the saved config into plain names; and Fail2Drive's evaluator ignores the traffic-manager port it is given, so
+parallel runs collided until the job pinned it.
+
+PlanT's discovery pool (all 200 Fail2Drive routes, 3 seeds) started at 03:25 PT as six jobs. A new capture agent
+(`adapters/plant/plant_capture_agent.py`) saves one front-camera frame a second, which PlanT itself never sees, so the
+same caption pipeline used for TF++ can describe PlanT's failures. Savio reserves every node from 09:00 PT today for
+maintenance with no end date given, so the jobs were trimmed to finish before then; unfinished routes resume after.
+
+The construction-zone target's three unusable variants were checked: all three collisions were with ordinary traffic
+while the expert passed a long line of props, not with the authored props, so they are an expert limit and are simply
+dropped.
+
 ## 2026-12-01 (night) — Closed loop: every target solvable, preregistration drafted
 
 The rerun with the fixed obstacle class showed the expert driver can solve all six chosen targets: 5 to 7 of 8
