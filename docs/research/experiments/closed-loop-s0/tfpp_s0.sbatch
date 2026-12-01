@@ -5,7 +5,7 @@
 #SBATCH --output=cl-s0-tfpp-%j.out
 #
 # Closed-loop S0, Lane T (chris-plans EXECUTION-PLAN S0 items 1-2): PDM-Lite with Fail2Drive's data_agent.py drives
-# the given garage training routes (Town12 only, stock CARLA 0.9.15) in TF++'s training format, then train.py
+# the given training routes (garage or closed-loop-s2/compile.py output; never Town13; stock CARLA 0.9.15) in TF++'s training format, then train.py
 # fine-tunes the released TF++ checkpoint on that data for STEPS optimizer steps. Records collection minutes per
 # route, step time and peak GPU memory. From the hri-tfpp checkout:
 #   bash scripts/submit.sh gpu_a40 docs/research/experiments/closed-loop-s0/tfpp_s0.sbatch <route.xml> [<route.xml> ...]
@@ -51,15 +51,18 @@ else
   LB=$ROOT/.runtime/simlingo/leaderboard_autopilot SR=$(mktemp -d "/tmp/cl-sr-$SLURM_JOB_ID.XXXX")
   cp -rs "$ROOT/.runtime/simlingo/scenario_runner_autopilot/." "$SR/"
   ln -s "$ROOT/.runtime/simlingo/team_code/speed_limits" "$SR/speed_limits"
+  # Our authored scenario classes (closed-loop S2), found by the scenario loader's glob of srunner/scenarios/.
+  ln -s "$ROOT/docs/research/experiments/closed-loop-s2/authored_obstacle.py" "$SR/srunner/scenarios/"
 fi
 echo "trees: $LB $SR" | tee -a "$OUT/summary.txt"
 export CARLA_ROOT=$CARLA WORK_DIR=$F2D SCENARIO_RUNNER_ROOT=$SR LEADERBOARD_ROOT=$LB
 export PYTHONPATH=$CARLA/PythonAPI/carla:$LB:$SR:$F2D/team_code
-export DATAGEN=1 TOWN=Town12 DEBUG_CHALLENGE=0
+export DATAGEN=1 DEBUG_CHALLENGE=0
 I=0
 for ROUTE in "$@"; do
   # Each route file numbers its route 0, and data_agent refuses an existing folder, so each route gets its own root.
-  export REPETITION=0 SAVE_PATH=$OUT/data/r$I
+  # TOWN only names the saved folder (TOWN_Rep.._route), which train.py requires to start with Town.
+  export REPETITION=0 SAVE_PATH=$OUT/data/r$I TOWN=$(grep -o 'town="[^"]*"' "$ROUTE" | head -1 | cut -d'"' -f2)
   mkdir -p "$SAVE_PATH"
   START=$SECONDS
   (cd "$F2D" && timeout 1800 "$PY" -u "$LB/leaderboard/leaderboard_evaluator_local.py" \
