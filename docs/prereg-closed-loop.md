@@ -1,0 +1,187 @@
+# Pre-registration — closed loop (discovery to repair)
+
+**Status: DRAFT, not approved, not tagged.** Written 2026-12-01 by an agent for Chris. It becomes binding when Chris
+approves it and it is tagged `closed-loop-prereg-v1` (planned by 2026-12-04), before any fine-tuned model is
+evaluated anywhere. Items marked **[DECIDE]** need Chris's call before the tag; each has a proposal. Changes after the
+tag go in a dated amendment section at the end, labelled post hoc where they follow data.
+
+Nothing here has been read from Fail2Drive outcomes of any fine-tuned model: none exists yet. The CONFLICTS entries
+this plan needs are C44–C50 (`CONFLICTS.md`), added in the same commit.
+
+Terms:
+- A **mode** is one group of failing routes from the caption view's grouping (`docs/prereg-views.md`), named and
+  described by the grouping model.
+- A **target** is one mode (caption arm) or one listed hazard (hazard arm) that the authoring step turned into a
+  scenario spec.
+- A **rollout** is one (route, traffic seed, arm). **Failure** is the harness's existing binary route label.
+- **Lane T** is TransFuser++ (released checkpoint `model_0030_0.pth`, sha256 `d6fbdc28…3b44`). **Lane P** is PlanT 2.0
+  (released `epoch=029_final_1.ckpt`, sha256 `2f896d8d…99f4`). Each lane runs the whole plan on its own.
+
+## 1. Hypotheses
+
+Per lane:
+
+| Id | Claim | Role |
+|---|---|---|
+| H1 | The caption-targeted arm (A2) fails less than the base model (A0) on the lane's targeted Fail2Drive route set | Primary, tested first |
+| H2 | A2 fails less than the hazard-targeted arm (A3) on the same routes and seeds, at equal data budget | Primary, tested only if H1 passes |
+| H3 | A2 fails less than A0 on the lane's held-out authored dev scenarios | Descriptive (floor result) |
+| H4 | A2 is not worse than A0 on a Bench2Drive subset: lower bound of the one-sided 95% interval on the driving-score difference (A2 − A0) is at least −2 | Non-inferiority |
+| H5 | Reproduction rate per target on the dev set; the all-routes Fail2Drive effect for every arm; A1 (generic) vs A0 | Descriptive |
+
+H2 is the claim the project is about: A2 and A3 share the pipeline, budget, expert and hyperparameters and differ
+only in where the targets came from (discovered modes vs an LLM's hazard list written without any rollout).
+
+## 2. Arms and data budget
+
+| Arm | Fine-tune data (each batch also mixes replay 1:1) |
+|---|---|
+| A0 base | none: the released checkpoint |
+| A1 generic | expert data on ordinary training routes with no added hazard, F frames |
+| A2 caption-targeted | 80% generic + 20% from the caption arm's targets, F frames |
+| A3 hazard-targeted | 80% generic + 20% from the hazard arm's targets, F frames |
+
+- Targeted frames are split evenly across the arm's targets. A1, A2 and A3 share the same generic frames.
+- The expert is PDM-Lite, in each lane's own data format (Lane T: Fail2Drive's `team_code/data_agent.py`; Lane P:
+  PlanT 2.0's `carla_garage/data_agent.py`), on the stock scenario trees, never Fail2Drive's.
+- **F** is set from measured collection throughput before data generation starts, equal across arms within a lane.
+  **[DECIDE]** proposal: Lane T F = 34,000 frames (~300 expert routes; at ~2.5 s wall per frame that is ~24 A40-hours
+  one route per GPU, *estimate*). Lane P F set the same way once its smoke run measures collection speed. If data
+  generation falls short by Dec 8, every arm uses the smallest volume reached, and that is recorded.
+- **Replay:** Lane T, PDM-Lite routes on ordinary Bench2Drive training routes outside Town13 (the released training set
+  is private); Lane P, a seeded sample of the released PlanT 2.0 dataset excluding Town13.
+- The optional oracle arm (A4) is **not** pre-registered here. **[DECIDE]** proposal: drop it unless the Fail2Drive
+  authors confirm by Dec 4 that writing scenarios from their type names is allowed; if it is added, it is labelled
+  exploratory and never enters a test.
+- Expert correction (DAgger) is not part of this plan (C49).
+
+## 3. Targets
+
+**Caption arm, label-free rule** (applied mechanically; Fail2Drive type labels are never read in S1–S2):
+1. Consensus grouping run: the one whose route partition has the highest mean adjusted Rand index with the other runs.
+2. Rank its modes by number of failing routes.
+3. Take the top K = 3 modes the spec writer marks authorable. If fewer than 3 are authorable, take what there is (at
+   least 1) and record it.
+
+**Hazard arm:** one call to the same model with the fixed prompt `prompts/hazard_list.md` (no rollouts, no Fail2Drive
+mention) asking for 10 ranked hazards; take the first K (K equal to the caption arm's) that the spec writer marks
+authorable. This mirrors the caption rule; the plan's earlier wording ("first K") would leave the arm short when a
+listed hazard is not authorable.
+
+**Spec writer:** `claude-opus-5-5`, effort medium, adaptive thinking, one call per target, one retry on an invalid
+answer, one regeneration if the contamination guard fires (then kept and flagged). Prompts: `prompts/spec_writer.md`,
+`prompts/hazard_list.md`. Code: `docs/research/experiments/closed-loop-s2/spec.py`. Three buildable kinds:
+`in_lane_obstacle` (our `AuthoredObstacle` class), `crossing` (stock `DynamicObjectCrossing`), `lead_brake` (stock
+`HardBreakRoute`). Blueprints only from the stock CARLA 0.9.15 whitelist (Fail2Drive-added assets excluded).
+
+**Lane T targets, already fixed (measured 2026-11-30):**
+- Caption arm: consensus-run modes ranked 1, 2, 3 (kinds `lead_brake`, `in_lane_obstacle`, `in_lane_obstacle`).
+  Ranks 4–10 were declined or ranked below. The mode texts quote unpublished captions, so they are kept off this
+  public repo and fixed here by hash (files on Savio under `hri-tfpp/results/closed-loop/`):
+  - `tfpp/s1-targets.json` `8069f576c66397e719f576dc1665caad9b207a7b45af286b6c13f1b1e5cdd764`
+  - `specs/specs-tfpp-caption/mode01.json` `b1e1af0ef6f59100c2898705eb0730d63870c2ced69fcf8c05a4edff0283fe6a`
+  - `specs/specs-tfpp-caption/mode02.json` `f2de3a95e1c7cb88b6b950f25be0aca740c61a554604a991e50894a74c978190`
+  - `specs/specs-tfpp-caption/mode03.json` `03c04a06545ac84573812751f09d8f486196d9e133b740cc75f0e32e97224c5e`
+  - `specs/specs-tfpp-caption/summary.json` `bd6438e5c2f5aefe91fd0fa017865a8642b7644686181f008c9bf1b9c741f6a8`
+- Hazard arm: hazards 1, 4, 7 (`results/closed-loop/hazard/`, in git): occluded pedestrian crossing (`crossing`),
+  lead vehicle braking (`lead_brake`), construction zone (`in_lane_obstacle`).
+
+**Lane P targets:** the same rule on the Lane P discovery pool's captions, once captioned. They are recorded in an
+amendment with their hashes before any Lane P fine-tune starts.
+
+## 4. Scenarios, towns and checks
+
+- Compiler `docs/research/experiments/closed-loop-s2/compile.py`: leaderboard 2.0 route files, one scenario each,
+  parameters drawn from the spec's ranges, seeded per variant.
+- **Train towns:** Town12 and Town01–05. **Dev towns (held out from training):** Town06, Town07, Town10HD, Town15.
+  Town13 (every Fail2Drive route) is never used for authoring or training.
+- **Per target, reported, not gates** (C45): variants that fail to compile or run are dropped and counted; variants
+  the expert does not solve are dropped and the solve rate reported; reproduction = A0's failure rate on the dev set
+  vs the same roads without the hazard.
+- A variant is used for training when the expert finishes it and its only infractions are minimum-speed ones (the
+  trainers' own filter).
+- **Fail2Drive rule audit** (`EXECUTION-PLAN` §8): a script, run before every fine-tune with its output committed,
+  fails if any training scenario uses a blueprint off the stock whitelist, any training route comes from Fail2Drive's
+  route set or is in Town13, or any scenario class comes from Fail2Drive's scenario tree.
+
+Expert solve rates measured so far (Lane T format, 8 variants per target in train towns; usable = completed with
+only minimum-speed infractions; jobs 42418557, 42418560, 42431266, 42431267): caption 1: 7/8, caption 2: 7/8, caption
+3: 5/8; hazard 1: 7/8, hazard 4: 7/8, hazard 7: 7/8. The obstacle targets were measured after fix a190482.
+
+## 5. Fine-tuning
+
+- Full fine-tune from the released checkpoint (no frozen modules; C47), fresh optimiser, the same hyperparameters for
+  every arm in a lane.
+- **Hyperparameter choice:** before the freeze, on the dev sets only (pooled over both arms' targets) plus Bench2Drive
+  dev routes. Knobs: learning rate, steps, warm-up. At most 3 settings per lane, all logged. Fail2Drive is not used.
+- **Training seeds:** **[DECIDE]** proposal: 1 seed per arm, a second if compute allows by the freeze; the primary
+  test uses seed 1 only, and any second seed is reported descriptively.
+- **Freezes (binding, C50):** `closed-loop-freeze-P` by 2026-12-10 12:00 PT, `closed-loop-freeze-T` by 2026-12-11
+  12:00 PT. What is trained by then is what is evaluated.
+
+## 6. Evaluation
+
+**Targeted route set (per lane, label-free):** every Fail2Drive generalisation route on which at least one
+discovery-pool failure was grouped into a selected caption mode (consensus run). Route ids only; types are not read.
+Lane T's set is computed from the hashed files above and its route-id list committed before any eval rollout.
+
+**Seeds:** fresh traffic seeds not used in any earlier pool: **[DECIDE]** proposal 301–315 (15 seeds) for priority 1–3,
+extended to 320 if time allows, the same seeds for every arm. Seeds already used: 24, 25, 26, 101–106.
+
+**Priority order** (a cut drops only the tail):
+1. A0 and A2 on the targeted set × all eval seeds (H1).
+2. A3 on the same (H2).
+3. A1 on the same.
+4. Bench2Drive subset, A0 and A2 × 2 seeds (H4): 60 routes drawn without replacement from
+   `bench2drive220.xml` with `random.Random(20261204).sample(sorted(route_ids), 60)`.
+5. All other Fail2Drive routes × 1–2 seeds, all arms (H5).
+
+A0 is re-run alongside the other arms in the same job configuration; earlier base rollouts are not reused.
+
+**Window evaluation (speed option):** each route starts 150 m before its scenario trigger, identically for all arms,
+only if a validation on at least 20 routes × 2 seeds of A0 shows route failure agreeing with full-route runs on at
+least **90%** of rollouts. Validation routes are drawn from Fail2Drive's base (not generalisation) routes. Otherwise
+full routes are used. Either way the mode is fixed before the freeze and recorded.
+
+**Fail2Drive is read once per lane,** after that lane's freeze tag, by one scoring run over all arms.
+
+## 7. Statistics
+
+- **Unit:** rollout; arms paired on (route, seed).
+- **Primary metric:** route failure rate. Secondary, descriptive: infraction counts by type.
+- **Test (H1, H2):** one-sided paired difference in failure rate, route-cluster bootstrap (resample routes with all
+  their seeds), 10,000 draws, seeded; report the 95% interval and p. A lost rollout (crash, no result) is reported and
+  its (route, seed) pair dropped from every arm of that comparison.
+- **α = 0.05** one-sided. **[DECIDE]** (proposal; matches the earlier preregistrations' level).
+- **Within a lane:** H2 is tested only if H1 passes (fixed sequence).
+- **Across lanes:** Holm over the two lanes' H1 tests; each lane's H2 then at the level its H1 was tested at. If a lane
+  is dropped (Lane P go/no-go, Dec 2), Lane T is tested alone at α.
+- **H4:** route-cluster bootstrap one-sided 95% lower bound on mean driving score (A2 − A0) ≥ −2 (`PRD.md` §9.4).
+- **Everything else** (H3, H5, per-target and per-type breakdowns) is descriptive and labelled so.
+- **Sample-size caveat:** Fail2Drive has 5–10 routes per type; even a broad mode's route set is a few dozen routes,
+  so intervals are route-limited.
+
+## 8. What will be reported for each outcome
+
+| | Positive | Tie (interval includes 0) | Negative |
+|---|---|---|---|
+| H1 | "Fine-tuning on scenarios written from the discovered failure modes reduced failures on held-out Fail2Drive routes by X points (95% CI …)." | "Fine-tuning on the discovered modes did not measurably change failures on held-out Fail2Drive routes (X points, 95% CI …)." | "Fine-tuning on the discovered modes increased failures on held-out Fail2Drive routes by X points (95% CI …)." |
+| H2 | "At equal data budget, targets from discovered failures beat targets from a generic hazard list by X points (95% CI …): discovery mattered." | "Targets from discovered failures and from a generic hazard list did equally well (X points, 95% CI …): the gain cannot be credited to discovery." | "A generic hazard list beat the discovered targets by X points (95% CI …)." |
+| H3 | "The repair worked on our own held-out authored scenarios (X points)." | "The repair did not measurably change failures on our own held-out scenarios." | "The repair made our own held-out scenarios worse." |
+| H4 | "No regression on Bench2Drive: the driving-score drop is at most 2 (lower bound L)." | — | "Driving score on Bench2Drive dropped by more than the 2-point margin (lower bound L)." |
+
+If H1 fails, H2 is reported as "not tested (H1 did not pass)" with its descriptive numbers.
+
+## 9. Fallbacks (binding dates)
+
+| Date | Gate | If missed |
+|---|---|---|
+| Dec 2 | Lane P trains and drives on Savio | Drop Lane P; its compute goes to Lane T |
+| Dec 3 | Lane P discovery pool captioned | Use the modes from whatever is captioned (at least 100 failing routes) |
+| Dec 4 | Specs compiled for ≥1 caption target and as many hazard targets; this file tagged | Tag with what exists |
+| Dec 8 | Data generated | Train on what exists, equal across arms; record it |
+| Dec 10/11 noon | Freeze tags | Freeze the last trained checkpoints as they are |
+| Dec 16 | Eval done | Score what completed; the priority order guarantees H1 first |
+
+Cut order if behind: second training seed; H5 all-routes seeds to 1; A1 generic; Bench2Drive to 1 seed. A0, A2 and
+A3 on the targeted set are never cut.

@@ -888,3 +888,57 @@ rival alike, and the held-out pools are still unread.
 - So the final read is the result of record, and the interim is always labelled as such.
 
 **Decided before any UniAD outcome is read.**
+
+### C44 · The closed loop runs although the §13.1 go/no-go failed · new, 2026-12-01 (agent, from Chris's execution plan), pending review (Chris)
+
+**What changes.** `PRD.md` §13.1 sent the project to the closed loop only if an activation method beat every
+baseline. It did not, so §13.1 says the paper is the comparative study. The closed loop now runs anyway, with targets
+from the caption view (a label-free reading of camera frames by an external LLM), not from model internals.
+**Why.** The caption view was well above chance on SimLingo and TF++ (outcomes read before scoring), and a repair
+result on a benchmark we never train on is the stronger paper. **What it costs.** The claim narrows to "label-free
+discovery to repair on a held-out benchmark", never "repair from internals". The blind UniAD read was inconclusive,
+and that stays stated. `docs/prereg-closed-loop.md`.
+
+### C45 · Reproduction is reported, not a gate (amends C10) · new, 2026-12-01 (agent, from Chris's execution plan), pending review (Chris)
+
+C10 made reproduction (≥2× nominal failure and ≥30%) a gate before a fine-tune. In the closed loop it is measured per
+target on the dev set and reported, together with compile and expert-solve rates; no target is dropped for failing
+it. **Why:** with K = 3 targets per arm and a two-week window, a gate could leave an arm empty, and gating on the base
+model's dev failures would select targets on outcomes. **Cost:** a target the base model already handles can enter
+training and dilute the effect; the reproduction numbers make that visible.
+
+### C46 · Closed-loop arms: A0–A3, controls dropped (amends C11) · new, 2026-12-01 (agent, from Chris's execution plan), pending review (Chris)
+
+C11's six matched-volume controls become four arms: A0 base, A1 generic expert data, A2 caption-targeted, A3
+hazard-list-targeted (C11's generic LLM hazard list, kept). A2 and A3 have equal frames, equal generic share (80%) and
+the same hyperparameters, so H2 isolates where targets come from. Dropped, for time: random-scenario arm, B4 and B3
+arms. The oracle (A4) is optional, exploratory, and dropped unless the Fail2Drive authors allow it. **Cost:** no
+control separates "any targeted hazard data helps" from "these targets help" beyond A3.
+
+### C47 · Full fine-tune, no frozen encoder (amends C19) · new, 2026-12-01 (agent, from Chris's execution plan), pending review (Chris)
+
+C19 kept vision-encoder freezing as our repair choice. Both closed-loop models are fine-tuned in full at a low
+learning rate. **Why:** TF++ and PlanT 2.0 are not SimLingo; PlanT has no vision encoder, and TF++'s released
+recipe trains everything. **Cost:** C19's worry holds: a repair may work by shifting perception, not the decision.
+H4 (Bench2Drive no-regression) bounds the damage, not the mechanism.
+
+### C48 · Training scenarios written by an LLM from failure text · new, 2026-12-01 (agent, from Chris's execution plan), pending review (Chris)
+
+`PRD.md` §9.4 assumed hand-designed repair scenarios. Here a fixed prompt to `claude-opus-5-5` turns each target's
+text into a spec (three kinds, stock CARLA 0.9.15 blueprints only), and a seeded compiler places it on training-town
+roads. Both arms use the same writer. **Why:** a human writing scenarios after reading the failure captions would be
+an unrecorded, unrepeatable step and would leak judgment between arms. **Cost:** some modes are not authorable with
+three kinds and stock assets (Lane T: 5 of 10 declined), so the caption arm targets what can be built, not
+necessarily what fails most.
+
+### C49 · Expert correction (DAgger) deferred · new, 2026-12-01 (agent, from Chris's execution plan), pending review (Chris)
+
+Fine-tune data is expert demonstrations only. Expert correction of the model's own rollouts may be added only as a
+separately labelled arm after the main result is scored. **Why:** time, and it would add a second axis on which A2
+and A3 could differ.
+
+### C50 · Closed-loop freeze dates are binding · new, 2026-12-01 (agent, from Chris's execution plan), pending review (Chris)
+
+`closed-loop-freeze-P` by 2026-12-10 12:00 PT and `closed-loop-freeze-T` by 2026-12-11 12:00 PT. A missed gate takes
+its fallback (`docs/prereg-closed-loop.md` §9); dates never slip. **Why:** the report is due Dec 18, Chris has finals
+Dec 14–18, and Savio access may end Dec 18.
