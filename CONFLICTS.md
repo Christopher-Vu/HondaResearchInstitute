@@ -858,6 +858,15 @@ rival alike, and the held-out pools are still unread.
 - The stop is post hoc, after round 2's dev scores.
 - m23's UniAD result arrives later than §9 implied.
 
+**Reopened in part, 2026-12-01 (agent, at Jerry's direction; not yet put to Chris).**
+- Jerry asked for a wider method search after the final UniAD read showed no activation method above behaviour
+  monitoring there. Two laptop workers run new families on H21b (j28 to j39, at most 6 tries each): scene-content
+  readouts and view fusion, and consensus or outcome-supervised grouping.
+- What stays as decided: the UniAD read is not repeated, and no new row enters the views table. H21b has been read
+  by 232 tries, so a lead there is a candidate only.
+- What a result would need: a frozen method and a blind pool that no method has been tuned on. None exists yet.
+- Cost: the try count grows, and the stop that C42 recorded no longer holds for exploratory work.
+
 ### C43 · Two UniAD reads, interim and final (amends A4 / C42) · new, 2026-11-19 (agent, at Chris's decision), accepted by Chris 2026-11-19 (tag `views-prereg-v1`)
 
 **What changes.**
