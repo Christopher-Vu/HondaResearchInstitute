@@ -1,5 +1,6 @@
 import { GithubLogo } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
+import Link from "next/link";
 import { Suspense } from "react";
 import { LayerSweep, ModelDiagram, ReplayStrip, type ReplayFrame } from "@/components/Activations";
 import { AbilityChart, BulletRow } from "@/components/Benchmark";
@@ -135,6 +136,10 @@ export default function Page() {
           Failure-axis discovery <span className="hidden font-normal text-ink-3 sm:inline">SimLingo on Bench2Drive</span>
         </h1>
         <div className="flex items-center gap-5">
+  <Link href="/research" className="text-sm font-medium text-ink-2 hover:text-ink">
+    Final blind read →
+  </Link>
+
   <a
     href="/failure-explorer"
     className="text-sm font-medium text-ink-2 hover:text-ink"
