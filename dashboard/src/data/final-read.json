@@ -1,0 +1,101 @@
+{
+  "methods": {
+    "source": "docs/paper/methods.tex (core recipe m03, the two finalists, Rivals) and docs/paper/prereg.tex (Rows, Caption row)",
+    "rows": [
+      {
+        "id": "caption",
+        "name": "Caption method",
+        "reads": "The last four front-camera frames before each failure, which an outside vision-language model describes in words.",
+        "groups": "A language model groups the descriptions into failure modes, six independent times; the score is the median run."
+      },
+      {
+        "id": "query-mean",
+        "name": "Activation view: query tokens",
+        "reads": "The driving model's query tokens, averaged over the approach window.",
+        "groups": "Standardise, keep 32 principal components, build a Ward tree on the failing routes and cut it at 2, 3 and 5 groups."
+      },
+      {
+        "id": "img-mean",
+        "name": "Activation view: image tokens",
+        "reads": "The driving model's image tokens, averaged over the approach window.",
+        "groups": "The same tree recipe as the query-token view."
+      },
+      {
+        "id": "m23",
+        "name": "Activation finalist",
+        "reads": "Query tokens at one layer, summarised twice: over the 50-frame approach window and over the whole route.",
+        "groups": "The tree recipe on each summary, then the two ranked lists merged turn by turn. Frozen before any blind read."
+      },
+      {
+        "id": "m40",
+        "name": "Second activation finalist",
+        "reads": "The approach window at the same layer with 64 components, plus the whole-route summary at a deeper layer.",
+        "groups": "The tree recipe on each, merged turn by turn, as for the first finalist."
+      },
+      {
+        "id": "B3-infraction",
+        "name": "Infraction log",
+        "reads": "The simulator's infraction records for each failing route.",
+        "groups": "One group per infraction type, plus one for failing routes with no infraction, largest first."
+      },
+      {
+        "id": "B7-pool",
+        "name": "Sparse dictionary",
+        "reads": "Features of a sparse autoencoder trained on query activations, with no outcome labels.",
+        "groups": "Rank features by how rare, strong and brief they are; merge features that fire on the same routes into one group."
+      },
+      {
+        "id": "B3-behaviour",
+        "name": "Behaviour monitoring",
+        "reads": "Only what a fleet logs: speed and acceleration in the last 1.5 s, route-wide speed and stopping, and infraction counts.",
+        "groups": "Standardise and build a Ward tree on the failing routes, cut as in the tree recipe. Every other row is compared with it."
+      }
+    ]
+  },
+  "finalTable": {
+    "source": "docs/research/comparison-table.md, section \"Final UniAD read\" (job 41710304), table \"Row minus B3-behaviour\"",
+    "columns": [
+      { "key": "uniad-primary", "model": "UniAD", "units": "Primary units" },
+      { "key": "uniad-rule", "model": "UniAD", "units": "All rule units" },
+      { "key": "uniad-named", "model": "UniAD", "units": "Named gaps" },
+      { "key": "pooled-primary", "model": "Pooled", "units": "Primary units" },
+      { "key": "pooled-rule", "model": "Pooled", "units": "All rule units" },
+      { "key": "pooled-named", "model": "Pooled", "units": "Named gaps" }
+    ],
+    "behaviourScore": [0.029, 0.042, 0.052, 0.092, 0.100, 0.088],
+    "rows": [
+      { "id": "caption", "cells": [[0.048, 0.010, 0.114], [0.059, 0.026, 0.114], [0.083, 0.031, 0.163], [0.065, 0.030, 0.095], [0.066, 0.033, 0.100], [0.108, 0.040, 0.177]] },
+      { "id": "query-mean", "cells": [[0.049, -0.006, 0.138], [0.025, -0.011, 0.089], [0.006, -0.012, 0.049], [0.010, -0.019, 0.039], [-0, -0.025, 0.025], [0.029, -0.026, 0.090]] },
+      { "id": "img-mean", "cells": [[0.040, -0.019, 0.160], [0.020, -0.020, 0.099], [-0.015, -0.027, 0.028], [-0.005, -0.026, 0.025], [-0.011, -0.030, 0.014], [0.011, -0.026, 0.060]] },
+      { "id": "m23", "cells": [[-0.009, -0.025, -0.002], [-0.015, -0.027, 0.007], [-0.019, -0.033, 0.013], [0.002, -0.030, 0.036], [0.049, 0.017, 0.080], [0.038, -0.027, 0.110]] },
+      { "id": "m40", "cells": [[-0.002, -0.012, 0.003], [-0.003, -0.011, 0.006], [-0.003, -0.013, 0.010], [-0, -0.038, 0.033], [0.048, 0.009, 0.083], [0.051, -0.024, 0.121]] },
+      { "id": "B3-infraction", "cells": [[0.015, 0.002, 0.042], [0.018, 0.004, 0.041], [0.024, 0.004, 0.056], [0.023, 0.005, 0.046], [0.022, 0.005, 0.044], [0.031, -0.001, 0.078]] },
+      { "id": "B7-pool", "cells": [[-0.016, -0.045, 0.005], [-0.033, -0.060, -0.011], [-0.052, -0.088, -0.021], [-0.042, -0.071, -0.018], [-0.058, -0.087, -0.034], [-0.028, -0.081, 0.023]] }
+    ]
+  },
+  "devModels": {
+    "source": "docs/research/comparison-table.md, section \"Primary units\", columns \"SimLingo alone\" and \"TF++ alone\" (outcomes read before scoring)",
+    "columns": [
+      { "key": "simlingo", "model": "SimLingo" },
+      { "key": "tfpp", "model": "TransFuser++" }
+    ],
+    "rows": [
+      { "id": "caption", "cells": [[0.038, 0.006, 0.077], [0.103, 0.033, 0.143]] },
+      { "id": "m23", "cells": [[0.019, -0.036, 0.089], [-0.003, -0.042, 0.032]] },
+      { "id": "B7-pool", "cells": [[-0.055, -0.106, 0.001], [-0.044, -0.086, -0.019]] }
+    ]
+  },
+  "chance": {
+    "source": "results/h21/chance-floor/chance.json (uniad.multiplicity, null 2, conservative share) and report.md section C; post hoc, not pre-registered",
+    "draws": 100000,
+    "bar": 0.003125,
+    "rows": [
+      { "id": "B3-behaviour", "score": 0.029, "share": 0.58559, "ci": [0.5825293203406675, 0.5886457144985494] },
+      { "id": "B3-infraction", "score": 0.044, "share": 0.13845, "ci": [0.1363149109238992, 0.14060608230126673] },
+      { "id": "img-mean", "score": 0.069, "share": 0.00995, "ci": [0.009344085766846979, 0.010584585528077688] },
+      { "id": "caption", "score": 0.077, "share": 0.00325, "ci": [0.0029067126930896817, 0.0036225783116236553] },
+      { "id": "query-mean", "score": 0.078, "share": 0.00304, "ci": [0.0027082730185762818, 0.0034010483732940682] }
+    ],
+    "captionPedestrians": { "score": 0.11, "share": 0.00371 }
+  }
+}
