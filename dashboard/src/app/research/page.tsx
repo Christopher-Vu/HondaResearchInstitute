@@ -88,7 +88,7 @@ export default function ResearchPage() {
       </header>
 
       <div className="max-w-[60rem] py-10 lg:py-14">
-        <h1 className="t-headline">On the blind model, the caption method beats behaviour monitoring and the activation methods do not</h1>
+        <h1 className="t-headline">The caption method beats behaviour monitoring on the blind model</h1>
         <p className="t-body mt-4 max-w-[46rem]">
           UniAD is the one driving model no method was tuned on. Of the eight methods tested, the caption method (camera frames,
           described in words, then grouped) is ahead of behaviour monitoring there; apart from it, only the infraction log is

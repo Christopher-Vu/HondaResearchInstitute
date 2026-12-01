@@ -72,7 +72,7 @@ export function AgainstLuckClip() {
   return (
     <Clip
       id="clip-luck"
-      title="On UniAD, no method is clearly better than random groups"
+      title="No method clearly beats random groups on UniAD"
       duration={2600}
       legend={
         <Legend

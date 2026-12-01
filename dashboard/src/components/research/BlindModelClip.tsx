@@ -13,7 +13,7 @@ export function BlindModelClip() {
   return (
     <Clip
       id="clip-blind"
-      title="On the blind model, the caption method is ahead of behaviour monitoring"
+      title="Activation methods tie behaviour monitoring on the blind model"
       duration={rows.length * STEP_MS}
       legend={<VerdictLegend />}
       caption={
