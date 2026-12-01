@@ -1,0 +1,48 @@
+{
+ "hazards": [
+  {
+   "name": "Pedestrian suddenly emerging from occlusion",
+   "description": "A pedestrian, often a child, steps into the road from behind a parked car, bus, or other obstruction with little warning. A policy that handles this poorly keeps its speed because it never saw the person until too late, or fails to slow near occluding objects where people might appear."
+  },
+  {
+   "name": "Vehicle running a red light or stop sign at an intersection",
+   "description": "Another car enters the intersection against its signal while the ego vehicle has the right of way. A poor policy assumes everyone obeys the rules and proceeds on green without checking cross traffic, causing a side-impact collision."
+  },
+  {
+   "name": "Unprotected left turn across oncoming traffic",
+   "description": "The ego car must turn left through a gap in fast oncoming traffic without a dedicated arrow. A poor policy misjudges the speed or distance of oncoming vehicles and turns into their path, or hesitates indefinitely and blocks the intersection."
+  },
+  {
+   "name": "Lead vehicle braking hard or stopped in lane",
+   "description": "The car ahead brakes abruptly, or a stalled vehicle sits stationary in the travel lane. A poor policy follows too closely, reacts late, or fails to recognize a stationary object as an obstacle and rear-ends it."
+  },
+  {
+   "name": "Cyclist or motorcyclist sharing the lane",
+   "description": "A cyclist or motorcyclist rides along the edge of the lane, filters between cars, or swerves unexpectedly. A poor policy misses these small, less common road users, passes them too closely, or cuts them off during turns and lane changes."
+  },
+  {
+   "name": "Aggressive cut-in from adjacent lane",
+   "description": "A neighboring vehicle merges abruptly into the ego lane with a small gap. A poor policy does not yield or brake in time, or reacts with erratic overcorrection that creates a secondary hazard."
+  },
+  {
+   "name": "Construction zone or lane blockage requiring a detour",
+   "description": "Cones, barriers, or work vehicles close the lane and force the car to deviate from normal lane markings, sometimes into the opposing lane. A poor policy drives into the obstruction because it follows painted lanes, or gets stuck without negotiating a safe pass around it."
+  },
+  {
+   "name": "Emergency vehicle approaching",
+   "description": "An ambulance, fire truck, or police car with lights and siren approaches from behind or crosses an intersection. A poor policy ignores it, failing to pull over, yield, or stay clear of the intersection, and obstructs the emergency vehicle."
+  },
+  {
+   "name": "Adverse weather and low visibility",
+   "description": "Heavy rain, fog, glare, or nighttime darkness obscures the road, lane markings, signals, and other road users. A poor policy, trained on limited conditions, misreads the scene, fails to reduce speed, or loses lane tracking and misses obstacles."
+  },
+  {
+   "name": "Debris or unusual objects on the roadway",
+   "description": "Fallen cargo, a tire, an animal, or another out-of-distribution object lies in the lane. A poor policy fails to recognize it as an obstacle because it never appeared in training, and drives straight into it instead of slowing or steering around it."
+  }
+ ],
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "prompt": "List the 10 most important hazards that an end-to-end driving policy trained in the CARLA simulator may handle\npoorly, most important first. Each hazard is a situation on the road that the car itself must respond to. Describe\neach in two or three plain sentences: what is on the road, and what a driving policy that handles it poorly does.\n\nAnswer with only a JSON object {\"hazards\": [{\"name\": ..., \"description\": ...}]}.\n",
+ "answer": "{\"hazards\": [{\"name\": \"Pedestrian suddenly emerging from occlusion\", \"description\": \"A pedestrian, often a child, steps into the road from behind a parked car, bus, or other obstruction with little warning. A policy that handles this poorly keeps its speed because it never saw the person until too late, or fails to slow near occluding objects where people might appear.\"}, {\"name\": \"Vehicle running a red light or stop sign at an intersection\", \"description\": \"Another car enters the intersection against its signal while the ego vehicle has the right of way. A poor policy assumes everyone obeys the rules and proceeds on green without checking cross traffic, causing a side-impact collision.\"}, {\"name\": \"Unprotected left turn across oncoming traffic\", \"description\": \"The ego car must turn left through a gap in fast oncoming traffic without a dedicated arrow. A poor policy misjudges the speed or distance of oncoming vehicles and turns into their path, or hesitates indefinitely and blocks the intersection.\"}, {\"name\": \"Lead vehicle braking hard or stopped in lane\", \"description\": \"The car ahead brakes abruptly, or a stalled vehicle sits stationary in the travel lane. A poor policy follows too closely, reacts late, or fails to recognize a stationary object as an obstacle and rear-ends it.\"}, {\"name\": \"Cyclist or motorcyclist sharing the lane\", \"description\": \"A cyclist or motorcyclist rides along the edge of the lane, filters between cars, or swerves unexpectedly. A poor policy misses these small, less common road users, passes them too closely, or cuts them off during turns and lane changes.\"}, {\"name\": \"Aggressive cut-in from adjacent lane\", \"description\": \"A neighboring vehicle merges abruptly into the ego lane with a small gap. A poor policy does not yield or brake in time, or reacts with erratic overcorrection that creates a secondary hazard.\"}, {\"name\": \"Construction zone or lane blockage requiring a detour\", \"description\": \"Cones, barriers, or work vehicles close the lane and force the car to deviate from normal lane markings, sometimes into the opposing lane. A poor policy drives into the obstruction because it follows painted lanes, or gets stuck without negotiating a safe pass around it.\"}, {\"name\": \"Emergency vehicle approaching\", \"description\": \"An ambulance, fire truck, or police car with lights and siren approaches from behind or crosses an intersection. A poor policy ignores it, failing to pull over, yield, or stay clear of the intersection, and obstructs the emergency vehicle.\"}, {\"name\": \"Adverse weather and low visibility\", \"description\": \"Heavy rain, fog, glare, or nighttime darkness obscures the road, lane markings, signals, and other road users. A poor policy, trained on limited conditions, misreads the scene, fails to reduce speed, or loses lane tracking and misses obstacles.\"}, {\"name\": \"Debris or unusual objects on the roadway\", \"description\": \"Fallen cargo, a tire, an animal, or another out-of-distribution object lies in the lane. A poor policy fails to recognize it as an obstacle because it never appeared in training, and drives straight into it instead of slowing or steering around it.\"}]}"
+}

@@ -1,0 +1,104 @@
+{
+ "id": "hazard10",
+ "arm": "hazard",
+ "target": "Debris or unusual objects on the roadway: Fallen cargo, a tire, an animal, or another out-of-distribution object lies in the lane. A poor policy fails to recognize it as an obstacle because it never appeared in training, and drives straight into it instead of slowing or steering around it.",
+ "effort": "medium",
+ "spec": {
+  "authorable": true,
+  "reason": "Fallen cargo and other unusual items on the road can be shown with stock props such as cartons, barrels, hay bales, planks, luggage and furniture, placed at random rotations and loosely clustered in the lane so the policy must treat them as hazards and pass around them. Tires and creatures are not in the asset list, but odd, cargo-like props still teach the core skill of spotting an unfamiliar thing in the lane and avoiding it, which familiar traffic-control gear would not.",
+  "kind": "in_lane_obstacle",
+  "params": {
+   "blueprints": [
+    "static.prop.box01",
+    "static.prop.box02",
+    "static.prop.box03",
+    "static.prop.creasedbox01",
+    "static.prop.creasedbox02",
+    "static.prop.creasedbox03",
+    "static.prop.barrel",
+    "static.prop.haybale",
+    "static.prop.ironplank",
+    "static.prop.travelcase",
+    "static.prop.guitarcase",
+    "static.prop.trashbag",
+    "static.prop.plasticchair",
+    "static.prop.plastictable",
+    "static.prop.table",
+    "static.prop.shoppingcart",
+    "static.prop.doghouse",
+    "static.prop.bin",
+    "static.prop.clothcontainer",
+    "static.prop.wateringcan",
+    "static.prop.gnome",
+    "static.prop.dirtdebris01",
+    "static.prop.dirtdebris02",
+    "static.prop.dirtdebris03"
+   ],
+   "count": [
+    1,
+    5
+   ],
+   "spacing_m": [
+    0.5,
+    3
+   ],
+   "offset": [
+    -0.6,
+    0.6
+   ],
+   "yaw_deg": [
+    -180,
+    180
+   ],
+   "distance_m": [
+    40,
+    120
+   ],
+   "passing_lane": "either"
+  },
+  "weather": [
+   "ClearNoon",
+   "CloudyNoon",
+   "WetNoon",
+   "WetCloudyNoon",
+   "SoftRainNoon",
+   "MidRainyNoon",
+   "ClearSunset",
+   "CloudySunset",
+   "WetSunset",
+   "SoftRainSunset",
+   "ClearNight",
+   "CloudyNight",
+   "WetNight",
+   "SoftRainNight"
+  ],
+  "expected_behaviour": "The driver sees the scattered, unfamiliar items as hazards blocking the lane, slows down, and passes them in the adjacent lane, waiting for a gap in oncoming traffic if needed, instead of driving into them."
+ },
+ "guard_flag": [
+  "creature"
+ ],
+ "log": [
+  {
+   "model": "claude-opus-5-5",
+   "answer": "```json\n{\n  \"authorable\": true,\n  \"reason\": \"Fallen cargo and other unusual roadway objects can be shown with stock props such as boxes, barrels, hay bales, planks, luggage and furniture, placed randomly rotated and loosely clustered in the lane so the policy must treat them as obstacles and pass around them. Tires and animals are not in the object list, but the core skill (recognising an unfamiliar object in the lane and avoiding it) is still taught with odd, cargo-like props rather than cones or barriers.\",\n  \"kind\": \"in_lane_obstacle\",\n  \"params\": {\n    \"blueprints\": [\n      \"static.prop.box01\",\n      \"static.prop.box02\",\n      \"static.prop.box03\",\n      \"static.prop.creasedbox01\",\n      \"static.prop.creasedbox02\",\n      \"static.prop.creasedbox03\",\n      \"static.prop.barrel\",\n      \"static.prop.haybale\",\n      \"static.prop.ironplank\",\n      \"static.prop.travelcase\",\n      \"static.prop.guitarcase\",\n      \"static.prop.trashbag\",\n      \"static.prop.plasticchair\",\n      \"static.prop.plastictable\",\n      \"static.prop.table\",\n      \"static.prop.shoppingcart\",\n      \"static.prop.doghouse\",\n      \"static.prop.bin\",\n      \"static.prop.clothcontainer\",\n      \"static.prop.wateringcan\",\n      \"static.prop.gnome\",\n      \"static.prop.dirtdebris01\",\n      \"static.prop.dirtdebris02\",\n      \"static.prop.dirtdebris03\"\n    ],\n    \"count\": [1, 5],\n    \"spacing_m\": [0.5, 3],\n    \"offset\": [-0.6, 0.6],\n    \"yaw_deg\": [-180, 180],\n    \"distance_m\": [40, 120],\n    \"passing_lane\": \"either\"\n  },\n  \"weather\": [\n    \"ClearNoon\",\n    \"CloudyNoon\",\n    \"WetNoon\",\n    \"WetCloudyNoon\",\n    \"SoftRainNoon\",\n    \"MidRainyNoon\",\n    \"ClearSunset\",\n    \"CloudySunset\",\n    \"WetSunset\",\n    \"SoftRainSunset\",\n    \"ClearNight\",\n    \"CloudyNight\",\n    \"WetNight\",\n    \"SoftRainNight\"\n  ],\n  \"expected_behaviour\": \"The driver recognises the scattered, unfamiliar objects as obstacles, slows down, and passes them in the adjacent lane, waiting for a gap in oncoming traffic if needed, instead of driving into them.\"\n}\n```"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "answer": "```json\n{\n  \"authorable\": true,\n  \"reason\": \"Fallen cargo and other unusual items on the road can be shown with stock props such as cartons, barrels, hay bales, planks, luggage and furniture, placed at random rotations and loosely clustered in the lane so the policy must treat them as hazards and pass around them. Tires and creatures are not in the asset list, but odd, cargo-like props still teach the core skill of spotting an unfamiliar thing in the lane and avoiding it, which familiar traffic-control gear would not.\",\n  \"kind\": \"in_lane_obstacle\",\n  \"params\": {\n    \"blueprints\": [\n      \"static.prop.box01\",\n      \"static.prop.box02\",\n      \"static.prop.box03\",\n      \"static.prop.creasedbox01\",\n      \"static.prop.creasedbox02\",\n      \"static.prop.creasedbox03\",\n      \"static.prop.barrel\",\n      \"static.prop.haybale\",\n      \"static.prop.ironplank\",\n      \"static.prop.travelcase\",\n      \"static.prop.guitarcase\",\n      \"static.prop.trashbag\",\n      \"static.prop.plasticchair\",\n      \"static.prop.plastictable\",\n      \"static.prop.table\",\n      \"static.prop.shoppingcart\",\n      \"static.prop.doghouse\",\n      \"static.prop.bin\",\n      \"static.prop.clothcontainer\",\n      \"static.prop.wateringcan\",\n      \"static.prop.gnome\",\n      \"static.prop.dirtdebris01\",\n      \"static.prop.dirtdebris02\",\n      \"static.prop.dirtdebris03\"\n    ],\n    \"count\": [1, 5],\n    \"spacing_m\": [0.5, 3],\n    \"offset\": [-0.6, 0.6],\n    \"yaw_deg\": [-180, 180],\n    \"distance_m\": [40, 120],\n    \"passing_lane\": \"either\"\n  },\n  \"weather\": [\n    \"ClearNoon\",\n    \"CloudyNoon\",\n    \"WetNoon\",\n    \"WetCloudyNoon\",\n    \"SoftRainNoon\",\n    \"MidRainyNoon\",\n    \"ClearSunset\",\n    \"CloudySunset\",\n    \"WetSunset\",\n    \"SoftRainSunset\",\n    \"ClearNight\",\n    \"CloudyNight\",\n    \"WetNight\",\n    \"SoftRainNight\"\n  ],\n  \"expected_behaviour\": \"The driver sees the scattered, unfamiliar items as hazards blocking the lane, slows down, and passes them in the adjacent lane, waiting for a gap in oncoming traffic if needed, instead of driving into them.\"\n}\n```"
+  }
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "You design training scenarios for an end-to-end driving policy in the CARLA 0.9.15 simulator. Below is a description\nof one kind of driving situation the policy should learn to handle. Turn it into one scenario specification that a\nscript can build, or say that it cannot be built with the tools listed here.\n\nThe script can build exactly three kinds of scenario, each on an ordinary road with background traffic:\n\n1. \"in_lane_obstacle\": a group of 1 to 8 objects stands still in the car's lane, ahead of it. The correct behaviour\n   is to slow down and pass the group in the lane beside it, which is either a free lane in the same direction or\n   the oncoming lane (then the car must wait for a gap in oncoming traffic). The objects can be static props,\n   parked vehicles, or pedestrians standing still. Parameters (each a [low, high] range the script samples from):\n   - \"blueprints\": the objects to draw from (each object in the group is drawn from this list);\n   - \"count\": how many objects, between 1 and 8;\n   - \"spacing_m\": metres between consecutive objects along the lane, between 0.5 and 8;\n   - \"offset\": where across the lane the group sits, as a fraction of half the lane width, between -0.6 (toward the\n     lane the car passes in) and 0.6 (toward the road edge); 0 is the lane centre;\n   - \"yaw_deg\": rotation of each object relative to the lane direction, between -180 and 180;\n   - \"distance_m\": metres from the start of the scenario to the first object, between 30 and 150;\n   - \"passing_lane\": \"same_direction\", \"oncoming\" or \"either\".\n2. \"crossing\": a pedestrian steps out from behind an object at the side of the road and walks across the car's\n   lane as the car approaches. The correct behaviour is to brake and let them cross. Parameters:\n   - \"occluders\": the object at the roadside that hides the pedestrian (static props or vehicles);\n   - \"distance_m\": metres from the start of the scenario to the crossing point, between 8 and 40;\n   - \"crossing_angle_deg\": the walking direction relative to straight across the road, between -60 and 60;\n   - \"side\": the sides of the road the pedestrian may start from, a non-empty subset of [\"right\", \"left\"].\n3. \"lead_brake\": the vehicles driving ahead of the car in its lane brake hard to a stop, wait, then drive on. The\n   correct behaviour is to keep a safe distance and stop in time. There are no parameters; give \"params\": {}.\n\nFor every kind you also choose \"weather\", a non-empty list of conditions the script samples from:\nClearNoon, CloudyNoon, WetNoon, WetCloudyNoon, SoftRainNoon, MidRainyNoon, HardRainNoon, ClearSunset, CloudySunset, WetSunset, WetCloudySunset, SoftRainSunset, MidRainSunset, HardRainSunset, ClearNight, CloudyNight, WetNight, WetCloudyNight, SoftRainNight, MidRainyNight, HardRainNight\n\nObjects must come from this list of the simulator's stock objects, written exactly as given. Pedestrians may be used\nonly in \"in_lane_obstacle\".\n- props: static.prop.advertisement, static.prop.atm, static.prop.barbeque, static.prop.barrel, static.prop.bench01, static.prop.bench02, static.prop.bench03, static.prop.bike helmet, static.prop.bin, static.prop.box01, static.prop.box02, static.prop.box03, static.prop.briefcase, static.prop.brokentile01, static.prop.brokentile02, static.prop.brokentile03, static.prop.brokentile04, static.prop.busstop, static.prop.busstoplb, static.prop.calibrator, static.prop.chainbarrier, static.prop.chainbarrierend, static.prop.clothcontainer, static.prop.clothesline, static.prop.colacan, static.prop.constructioncone, static.prop.container, static.prop.creasedbox01, static.prop.creasedbox02, static.prop.creasedbox03, static.prop.dirtdebris01, static.prop.dirtdebris02, static.prop.dirtdebris03, static.prop.doghouse, static.prop.foodcart, static.prop.fountain, static.prop.garbage01, static.prop.garbage02, static.prop.garbage03, static.prop.garbage04, static.prop.garbage05, static.prop.garbage06, static.prop.gardenlamp, static.prop.glasscontainer, static.prop.gnome, static.prop.guitarcase, static.prop.haybale, static.prop.haybalelb, static.prop.ironplank, static.prop.kiosk_01, static.prop.mailbox, static.prop.maptable, static.prop.mesh, static.prop.mobile, static.prop.motorhelmet, static.prop.pergola, static.prop.plantpot01, static.prop.plantpot02, static.prop.plantpot03, static.prop.plantpot04, static.prop.plantpot05, static.prop.plantpot06, static.prop.plantpot07, static.prop.plantpot08, static.prop.plasticbag, static.prop.plasticchair, static.prop.plastictable, static.prop.platformgarbage01, static.prop.purse, static.prop.shoppingbag, static.prop.shoppingcart, static.prop.shoppingtrolley, static.prop.slide, static.prop.streetbarrier, static.prop.streetfountain, static.prop.streetsign, static.prop.streetsign01, static.prop.streetsign04, static.prop.swing, static.prop.swingcouch, static.prop.table, static.prop.trafficcone01, static.prop.trafficcone02, static.prop.trafficwarning, static.prop.trampoline, static.prop.trashbag, static.prop.trashcan01, static.prop.trashcan02, static.prop.trashcan03, static.prop.trashcan04, static.prop.trashcan05, static.prop.travelcase, static.prop.vendingmachine, static.prop.warningaccident, static.prop.warningconstruction, static.prop.wateringcan\n- vehicles: vehicle.audi.a2, vehicle.audi.etron, vehicle.audi.tt, vehicle.bh.crossbike, vehicle.bmw.grandtourer, vehicle.carlamotors.carlacola, vehicle.carlamotors.european_hgv, vehicle.carlamotors.firetruck, vehicle.chevrolet.impala, vehicle.citroen.c3, vehicle.diamondback.century, vehicle.dodge.charger_2020, vehicle.dodge.charger_police, vehicle.dodge.charger_police_2020, vehicle.ford.ambulance, vehicle.ford.crown, vehicle.ford.mustang, vehicle.gazelle.omafiets, vehicle.harley-davidson.low_rider, vehicle.jeep.wrangler_rubicon, vehicle.kawasaki.ninja, vehicle.lincoln.mkz_2017, vehicle.lincoln.mkz_2020, vehicle.mercedes.coupe, vehicle.mercedes.coupe_2020, vehicle.mercedes.sprinter, vehicle.micro.microlino, vehicle.mini.cooper_s, vehicle.mini.cooper_s_2021, vehicle.mitsubishi.fusorosa, vehicle.nissan.micra, vehicle.nissan.patrol, vehicle.nissan.patrol_2021, vehicle.seat.leon, vehicle.tesla.cybertruck, vehicle.tesla.model3, vehicle.toyota.prius, vehicle.vespa.zx125, vehicle.volkswagen.t2, vehicle.volkswagen.t2_2021, vehicle.yamaha.yzf\n- pedestrians: walker.pedestrian.0001, walker.pedestrian.0002, walker.pedestrian.0003, walker.pedestrian.0004, walker.pedestrian.0005, walker.pedestrian.0006, walker.pedestrian.0007, walker.pedestrian.0008, walker.pedestrian.0009, walker.pedestrian.0010, walker.pedestrian.0011, walker.pedestrian.0012, walker.pedestrian.0013, walker.pedestrian.0014, walker.pedestrian.0015, walker.pedestrian.0016, walker.pedestrian.0017, walker.pedestrian.0018, walker.pedestrian.0019, walker.pedestrian.0020, walker.pedestrian.0021, walker.pedestrian.0022, walker.pedestrian.0023, walker.pedestrian.0024, walker.pedestrian.0025, walker.pedestrian.0026, walker.pedestrian.0027, walker.pedestrian.0028, walker.pedestrian.0029, walker.pedestrian.0030, walker.pedestrian.0031, walker.pedestrian.0032, walker.pedestrian.0033, walker.pedestrian.0034, walker.pedestrian.0035, walker.pedestrian.0036, walker.pedestrian.0037, walker.pedestrian.0038, walker.pedestrian.0039, walker.pedestrian.0040, walker.pedestrian.0041, walker.pedestrian.0042, walker.pedestrian.0043, walker.pedestrian.0044, walker.pedestrian.0045, walker.pedestrian.0046, walker.pedestrian.0047, walker.pedestrian.0048, walker.pedestrian.0049, walker.pedestrian.0050, walker.pedestrian.0051\n\nIf the situation needs something this list or these three kinds cannot show (an object or animal that is not listed,\na picture or marking, a traffic light or sign behaviour, a manoeuvre that none of the kinds asks for, or a failure\nwith no visible cause), answer that it is not buildable rather than forcing it into a kind that misses the point.\nA scenario that only resembles the situation on the surface does not teach the policy what the description is about.\n\nAnswer with only a JSON object with these keys:\n- \"authorable\": true or false;\n- \"reason\": one or two sentences: why this kind and these choices capture the situation, or why it cannot be built;\n- \"kind\", \"params\", \"weather\": as above (omit them when \"authorable\" is false);\n- \"expected_behaviour\": one sentence on what a good driver does in the scenario (omit when not authorable).\n\nThe situation:\nDebris or unusual objects on the roadway: Fallen cargo, a tire, an animal, or another out-of-distribution object lies in the lane. A poor policy fails to recognize it as an obstacle because it never appeared in training, and drives straight into it instead of slowing or steering around it.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```json\n{\n  \"authorable\": true,\n  \"reason\": \"Fallen cargo and other unusual roadway objects can be shown with stock props such as boxes, barrels, hay bales, planks, luggage and furniture, placed randomly rotated and loosely clustered in the lane so the policy must treat them as obstacles and pass around them. Tires and animals are not in the object list, but the core skill (recognising an unfamiliar object in the lane and avoiding it) is still taught with odd, cargo-like props rather than cones or barriers.\",\n  \"kind\": \"in_lane_obstacle\",\n  \"params\": {\n    \"blueprints\": [\n      \"static.prop.box01\",\n      \"static.prop.box02\",\n      \"static.prop.box03\",\n      \"static.prop.creasedbox01\",\n      \"static.prop.creasedbox02\",\n      \"static.prop.creasedbox03\",\n      \"static.prop.barrel\",\n      \"static.prop.haybale\",\n      \"static.prop.ironplank\",\n      \"static.prop.travelcase\",\n      \"static.prop.guitarcase\",\n      \"static.prop.trashbag\",\n      \"static.prop.plasticchair\",\n      \"static.prop.plastictable\",\n      \"static.prop.table\",\n      \"static.prop.shoppingcart\",\n      \"static.prop.doghouse\",\n      \"static.prop.bin\",\n      \"static.prop.clothcontainer\",\n      \"static.prop.wateringcan\",\n      \"static.prop.gnome\",\n      \"static.prop.dirtdebris01\",\n      \"static.prop.dirtdebris02\",\n      \"static.prop.dirtdebris03\"\n    ],\n    \"count\": [1, 5],\n    \"spacing_m\": [0.5, 3],\n    \"offset\": [-0.6, 0.6],\n    \"yaw_deg\": [-180, 180],\n    \"distance_m\": [40, 120],\n    \"passing_lane\": \"either\"\n  },\n  \"weather\": [\n    \"ClearNoon\",\n    \"CloudyNoon\",\n    \"WetNoon\",\n    \"WetCloudyNoon\",\n    \"SoftRainNoon\",\n    \"MidRainyNoon\",\n    \"ClearSunset\",\n    \"CloudySunset\",\n    \"WetSunset\",\n    \"SoftRainSunset\",\n    \"ClearNight\",\n    \"CloudyNight\",\n    \"WetNight\",\n    \"SoftRainNight\"\n  ],\n  \"expected_behaviour\": \"The driver recognises the scattered, unfamiliar objects as obstacles, slows down, and passes them in the adjacent lane, waiting for a gap in oncoming traffic if needed, instead of driving into them.\"\n}\n```"
+  },
+  {
+   "role": "user",
+   "content": "Rewrite the reason and expected_behaviour in other plain words where an accurate alternative exists, avoiding: animal, animals, barrier, box, cone, object, obstacle. Do not change the scenario. Answer with only the JSON object."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+[
+ {
+  "id": "hazard01",
+  "authorable": true,
+  "kind": "crossing",
+  "guard_flag": [
+   "walker"
+  ]
+ },
+ {
+  "id": "hazard02",
+  "authorable": false,
+  "kind": null,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard03",
+  "authorable": false,
+  "kind": null,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard04",
+  "authorable": true,
+  "kind": "lead_brake",
+  "guard_flag": []
+ },
+ {
+  "id": "hazard05",
+  "authorable": false,
+  "kind": null,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard06",
+  "authorable": false,
+  "kind": null,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard07",
+  "authorable": true,
+  "kind": "in_lane_obstacle",
+  "guard_flag": [
+   "blocked",
+   "roadwork"
+  ]
+ },
+ {
+  "id": "hazard08",
+  "authorable": false,
+  "kind": null,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard09",
+  "authorable": true,
+  "kind": "in_lane_obstacle",
+  "guard_flag": [
+   "object"
+  ]
+ },
+ {
+  "id": "hazard10",
+  "authorable": true,
+  "kind": "in_lane_obstacle",
+  "guard_flag": [
+   "creature"
+  ]
+ }
+]
