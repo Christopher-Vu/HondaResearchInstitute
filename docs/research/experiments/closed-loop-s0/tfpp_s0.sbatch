@@ -21,6 +21,7 @@ OUT=$ROOT/results/savio/closed-loop-s0/tfpp-$SLURM_JOB_ID
 STEPS=${STEPS:-100}
 mkdir -p "$OUT/data" "$OUT/train"
 [ $# -gt 0 ] || { echo "name at least one route file" >&2; exit 2; }
+set -- $(readlink -f "$@")  # the evaluator runs from the Fail2Drive tree
 for ROUTE in "$@"; do
   grep -q 'town="Town13"' "$ROUTE" && { echo "$ROUTE is in Town13: never train there" >&2; exit 2; }
   case "$ROUTE" in *fail2drive*) echo "$ROUTE looks like a Fail2Drive route" >&2; exit 2;; esac
