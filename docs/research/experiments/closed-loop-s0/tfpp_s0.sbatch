@@ -9,7 +9,8 @@
 # fine-tunes the released TF++ checkpoint on that data for STEPS optimizer steps. Records collection minutes per
 # route, step time and peak GPU memory. From the hri-tfpp checkout:
 #   bash scripts/submit.sh gpu_a40 docs/research/experiments/closed-loop-s0/tfpp_s0.sbatch <route.xml> [<route.xml> ...]
-# Output: results/savio/closed-loop-s0/tfpp-$SLURM_JOB_ID/{data,train,gpu.csv,summary.txt}.
+# Output: results/savio/closed-loop-s0/tfpp-$SLURM_JOB_ID/{data,train,gpu.csv,summary.txt}. train.py reads
+# data/<folder>/<Town.._Rep.._route>/, so data/ holds only folders. DATA=<an earlier data/> skips collection.
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 ROOT=$PWD
@@ -20,8 +21,8 @@ PY=$ROOT/.runtime/tfpp-venv/bin/python
 OUT=$ROOT/results/savio/closed-loop-s0/tfpp-$SLURM_JOB_ID
 STEPS=${STEPS:-100}
 mkdir -p "$OUT/data" "$OUT/train"
-[ $# -gt 0 ] || { echo "name at least one route file" >&2; exit 2; }
-set -- $(readlink -f "$@")  # the evaluator runs from the Fail2Drive tree
+[ $# -gt 0 ] || [ -n "${DATA:-}" ] || { echo "name at least one route file, or DATA" >&2; exit 2; }
+[ $# -eq 0 ] || set -- $(readlink -f "$@")  # the evaluator runs from the Fail2Drive tree
 for ROUTE in "$@"; do
   grep -q 'town="Town13"' "$ROUTE" && { echo "$ROUTE is in Town13: never train there" >&2; exit 2; }
   case "$ROUTE" in *fail2drive*) echo "$ROUTE looks like a Fail2Drive route" >&2; exit 2;; esac
@@ -31,10 +32,13 @@ nvidia-smi --query-gpu=timestamp,name,utilization.gpu,memory.used --format=csv -
 GPU_LOG=$!
 trap 'kill $GPU_LOG 2>/dev/null; [ -n "${SERVER:-}" ] && kill -- -$SERVER 2>/dev/null; true' EXIT
 
+if [ -n "${DATA:-}" ]; then rmdir "$OUT/data"; ln -s "$(readlink -f "$DATA")" "$OUT/data"; set --; fi
 PORT=$((20000 + (SLURM_JOB_ID % 1000) * 10))
-setsid "$CARLA/CarlaUE4.sh" -RenderOffScreen -nosound -carla-rpc-port=$PORT > "$OUT/carla.log" 2>&1 &
-SERVER=$!
-sleep 60
+if [ $# -gt 0 ]; then
+  setsid "$CARLA/CarlaUE4.sh" -RenderOffScreen -nosound -carla-rpc-port=$PORT > "$OUT/carla.log" 2>&1 &
+  SERVER=$!
+  sleep 60
+fi
 
 export CARLA_ROOT=$CARLA WORK_DIR=$F2D SCENARIO_RUNNER_ROOT=$F2D/scenario_runner LEADERBOARD_ROOT=$F2D/leaderboard
 export PYTHONPATH=$CARLA/PythonAPI/carla:$F2D/leaderboard:$F2D/scenario_runner:$F2D/team_code
@@ -47,12 +51,12 @@ for ROUTE in "$@"; do
   START=$SECONDS
   (cd "$F2D" && timeout 3600 "$PY" -u leaderboard/leaderboard/leaderboard_evaluator_local.py \
     --port=$PORT --traffic-manager-port=$((PORT + 5)) --traffic-manager-seed=$I --routes="$ROUTE" --repetitions=1 \
-    --track=MAP --checkpoint="$OUT/data/result-$I.json" --agent=team_code/data_agent.py --agent-config="$ROUTE" \
+    --track=MAP --checkpoint="$OUT/result-$I.json" --agent=team_code/data_agent.py --agent-config="$ROUTE" \
     --debug=0 --resume=0 --timeout=600) > "$OUT/collect-$I.log" 2>&1 || echo "route $I evaluator exit $?"
   echo "collect $I $(basename "$ROUTE") $((SECONDS - START)) s" | tee -a "$OUT/summary.txt"
   I=$((I + 1))
 done
-kill -- -$SERVER 2>/dev/null || true
+[ -z "${SERVER:-}" ] || kill -- -$SERVER 2>/dev/null || true
 SERVER=
 find "$OUT/data" -maxdepth 2 -mindepth 2 -type d | while read -r D; do
   echo "route dir $(basename "$D"): $(ls "$D/rgb" 2>/dev/null | wc -l) frames, results $(test -f "$D/results.json.gz" && echo yes || echo no)"
@@ -70,12 +74,11 @@ echo "frames $FRAMES batch $BATCH epochs $EPOCHS for ~$STEPS steps" | tee -a "$O
 kill $GPU_LOG
 nvidia-smi --query-gpu=timestamp,name,utilization.gpu,memory.used --format=csv -l 2 > "$OUT/gpu-train.csv" &
 GPU_LOG=$!
-mapfile -t ROOTS < <(find "$OUT/data" -maxdepth 1 -mindepth 1 -type d)
 START=$SECONDS
 (cd "$F2D/team_code" && OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1 "$PY" -m torch.distributed.run --nnodes=1 \
   --nproc_per_node=1 --max_restarts=0 --rdzv_backend=c10d --rdzv_endpoint=localhost:$((PORT + 7)) train.py \
   "${FLAGS[@]}" --id smoke --epochs "$EPOCHS" --logdir "$OUT/train" --load_file "$CKPT/model_0030_0.pth" \
-  --root_dir "${ROOTS[@]}" --setting all --use_disk_cache 0 --continue_epoch 0 --cpu_cores 8) > "$OUT/train.log" 2>&1 \
+  --root_dir "$OUT/data" --setting all --use_disk_cache 0 --continue_epoch 0 --cpu_cores 8) > "$OUT/train.log" 2>&1 \
   || echo "train exit $?" | tee -a "$OUT/summary.txt"
 echo "train wall $((SECONDS - START)) s for $EPOCHS epochs over $FRAMES frames" | tee -a "$OUT/summary.txt"
 awk -F', ' 'NR > 1 { gsub(/ MiB/, "", $4); if ($4 > m) m = $4 } END { print "peak training gpu memory " m " MiB" }' "$OUT/gpu-train.csv" \
