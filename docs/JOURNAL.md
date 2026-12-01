@@ -5,6 +5,42 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-11-30 (night) — Closed-loop bring-up: the TF++ fine-tune path runs end to end
+
+Chris asked for his discovery-to-repair plan (`chris-plans/EXECUTION-PLAN.md`, private) to be carried out as far as
+possible. The plan turns the failure modes the caption view found into new training scenarios, fine-tunes a driving
+model on expert demonstrations of them, and tests on Fail2Drive, which is never trained on. This session did the
+first stage, "S0 bring-up". The session paused mid-stage; `docs/STATUS.md` lists what was still running.
+
+**The TF++ (TransFuser++) training path works.** The expert driver, PDM-Lite, recorded two short training routes in
+Town12 in TF++'s own training format, using Fail2Drive's data-recording agent. TF++'s trainer then fine-tuned the
+released checkpoint on them for 88 steps, at about 1 second per step on one A40 GPU (measured). Two traps came up
+on the way. The trainer builds its settings from command-line flags rather than from the checkpoint's saved config,
+and it loads the starting weights without complaining about mismatches. A small helper
+(`docs/research/experiments/closed-loop-s0/tfpp_args.py`) now passes every saved setting as a flag and checks that
+the weights load exactly.
+
+**Keeping Fail2Drive out of the training data.** The scenario code Fail2Drive adds was compared against the
+official Bench2Drive repository: five files are new and thirteen are changed. The first recording run used
+Fail2Drive's own scenario code (including its changed "Accident" scenario), so it counts as a smoke test only. The
+recording job now defaults to the stock-derived scenario code that SimLingo ships, and a rerun was in progress at
+pause. Fail2Drive's 31 added blueprints (13 props, 18 animals) were listed by asking each simulator build directly
+(`results/closed-loop/`). The stock list is the whitelist for authored scenarios.
+
+**One design constraint for authoring scenarios.** The expert only steers around a blocked lane when the scenario
+announces itself under a name it knows, such as "ParkedObstacle". An authored obstacle therefore has to register
+that way, or the expert waits forever and the scenario cannot be solved.
+
+**Targets for TF++.** The plan's label-free rule picks the caption grouping run that agrees most with the other five
+(adjusted Rand index) and ranks its modes by size. It was applied to the TF++ caption groups
+(`docs/research/experiments/closed-loop-s1/targets.py`). The output stays on Savio because the caption text is
+unpublished.
+
+Left running at pause: the stock-tree recording rerun, GPU-sharing tests for TF++ (4 runs on one A40 all finished;
+3 on an A5000 lost one to running out of GPU memory), and the PlanT 2.0 download and setup for the plan's second lane.
+
+---
+
 ## 2026-11-30 (evening) — Paper writing handed back to people, and the caption puzzle explained
 
 Jerry logged in to Savio, so the shared connection works again. The folder Chris is to copy the final files into
