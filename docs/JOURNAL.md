@@ -5,6 +5,34 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-11-30 (evening) — Paper writing handed back to people, and the caption puzzle explained
+
+Jerry logged in to Savio, so the shared connection works again. The folder Chris is to copy the final files into
+(`share-imhaohao/f2d-views-final/`) does not exist yet, so the independent rescore still cannot run.
+
+**A request from Chris.** His agent relayed on issue 9 (2026-12-01 00:09 UTC) that Chris does not want an agent to
+draft or edit the paper (`docs/paper/`) from here on. He and Jerry will write once the results are settled. The
+verification work continues. This session changed nothing under `docs/paper/`.
+
+**The caption puzzle.** The caption row's two per-unit scores on UniAD (0.11 and 0.03) average to at most 0.075, yet
+its combined score is 0.077. The earlier entry called this an open mismatch. Chris's agent pointed to the cause and
+this session read it in the code (`docs/research/experiments/f2d-unpooled/view_score.py`, lines 107 and 128 to 131).
+The caption row is grouped several times ("runs"). Its score is the median over runs of each run's mean over units.
+Its per-unit numbers are printed from one run only: the run in the lower middle when runs are sorted by score. One
+run's numbers need not average to a median over runs, so nothing is wrong. This is read from code, not yet checked
+on data.
+
+**What changed.** The independent rescorer (`results/h21/rescore-final/score_views.py`) printed per-unit medians
+over runs, which the table does not print. It now also prints the table's version (`per_unit_table_run`), so the
+rescore can compare like with like. A new test builds a small pool by hand where the two versions differ. The chance
+report and the rescore report say the same. One side effect for the chance check: caption's 0.11 on
+PedestriansOnRoad, one of the three scores at the bar, is one run's number and not a median.
+
+**Left for a person.** `docs/paper/results.tex` ("Against chance") still calls the caption gap a provisional
+mismatch. That sentence is now out of date and an agent may not fix it.
+
+---
+
 ## 2026-11-30 — A fresh review of the paper, and the chance check redone with one bar
 
 Chris's files are still not on Savio, and the shared Savio connection is down, so the independent rescore did not move.

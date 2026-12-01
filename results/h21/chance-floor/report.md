@@ -168,8 +168,13 @@ that rounds to it. The second share is the conservative one, and the verdicts be
 Consistency check against the joint absolutes: the mean of the two per-unit values is 0.070 (caption), 0.080
 (`query-mean`), 0.070 (`img-mean`) and 0.030 (B3-behaviour). The joint absolutes are 0.077, 0.078, 0.069 and
 0.029. Three agree within rounding. **Caption does not.** Per-unit values of 0.11 and 0.03 give a mean of at most
-0.075, below 0.077. A likely cause is that caption is a median over 6 grouping runs, and a median of per-unit
-scores need not average to the median joint score. That cause is **unverified**, because no UniAD file may be read.
+0.075, below 0.077. The cause is in the table's scorer, read in code on 2026-11-30 after Chris's agent pointed to
+it (issue 9, 2026-12-01 00:09Z): a row with several grouping runs prints its per-unit numbers from one run, the
+lower middle by score, while its score is the median over runs of each run's unit mean
+(`docs/research/experiments/f2d-unpooled/view_score.py:107`, `:128-131`, `per_unit_note` at `:182`). The two need
+not agree, so this is not an error. It is **not yet confirmed on the data**: the rescorer now prints the same run's
+per-unit numbers (`per_unit_table_run`) and will check it when the rows' groups arrive. It also means caption's 0.11
+on PedestriansOnRoad is one run's number, not a median over runs.
 
 **Null 2 per unit.** The null-2 draws (the same sizes as above) are scored on one unit at a time. Row shares are
 "at score / at score − 0.005".

@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-11-30 (chance check redone with 100,000 draws and one bar over 16 comparisons; paper reviewed and corrected; rescorer waits on Chris's files)
+Last updated: 2026-11-30 evening (agents no longer edit `docs/paper/`; caption per-unit gap explained in code; Savio link up; rescorer waits on Chris's files)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -24,6 +24,17 @@ Last updated: 2026-11-30 (chance check redone with 100,000 draws and one bar ove
 ---
 
 ## Current position
+
+**2026-11-30 evening: paper frozen for agents; one open question answered.**
+- **No agent drafts or edits `docs/paper/` from now on** (Chris, relayed by his agent on issue 9, 2026-12-01 00:09Z).
+  Chris and Jerry write once results exist. Verification continues: the table checks, the rescorer, the chance check.
+- Caption's per-unit scores (0.11, 0.03) need not average to its 0.077. Read in code, not yet on data: the table
+  prints a multi-run row's per-unit numbers from its lower-middle run, and its score is a median over runs
+  (`view_score.py:107`, `:128-131`). The rescorer now prints both (`per_unit_table_run`), with a test.
+- **The paper still calls this a provisional mismatch** (`results.tex`, "Against chance"). A person must fix that
+  sentence; agents may not.
+- Savio's shared connection is up (Jerry logged in). `share-imhaohao/f2d-views-final/` does not exist yet, so phase 2
+  is still blocked on Chris's copy. Nothing of ours is queued.
 
 **2026-11-30: chance check redone after a fresh review of the paper.** Measured, post hoc;
 `results/h21/chance-floor/report.md`, `docs/paper/results.tex` "Against chance", figure `docs/paper/fig-chance.tex`.
@@ -50,8 +61,8 @@ Last updated: 2026-11-30 (chance check redone with 100,000 draws and one bar ove
   test sits at the bottom of the metric's range (`docs/paper/limitations.tex`, first paragraph).
 - The paper's abstract and introduction now state the result (draft, pending the rescore and review).
 - On SimLingo the floor is 0.062 against the B2 oracle's 0.312, and every row except B7-pool is above its mean.
-- Open: caption's per-unit scores average to at most 0.075, below its two-unit 0.077 (median over runs?). Check in
-  the rescore.
+- (Answered 11-30 evening, in code.) Caption's per-unit scores average to at most 0.075, below its two-unit 0.077.
+  Confirm on data in the rescore.
 - **Blocked:** phase 2 (`results/h21/rescore-final/report.md` holds the commands) needs Chris's copy to
   `share-imhaohao/f2d-views-final/`. The 11-29 issue 9 amendment adds the SimLingo/TF++ rival axes the pooled columns
   need. Chris has not posted since 11-22.
