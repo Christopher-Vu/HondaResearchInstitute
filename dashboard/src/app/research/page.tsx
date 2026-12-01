@@ -1,0 +1,134 @@
+import { ArrowLeft, GithubLogo, Hourglass } from "@phosphor-icons/react/dist/ssr";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { AgainstLuckClip } from "@/components/research/AgainstLuckClip";
+import { BlindModelClip } from "@/components/research/BlindModelClip";
+import { ResultsExplorer } from "@/components/research/ResultsExplorer";
+import { ThreeModelsClip } from "@/components/research/ThreeModelsClip";
+import { Section } from "@/components/Section";
+import { FINAL } from "@/lib/research";
+import { REPO_URL } from "@/lib/source";
+
+export const metadata: Metadata = {
+  title: "Final blind read",
+  description: "Eight ways to find a driving model's failure modes, compared with behaviour monitoring on a model none was tuned on.",
+};
+
+const TIMELINE = [
+  { date: "2026-11-19", event: "Plan tagged as views-prereg-v1, before any UniAD outcome was read." },
+  { date: "2026-11-22", event: "Interim read on the UniAD routes driven by then." },
+  { date: "2026-11-25", event: "Final blind read on the full UniAD pool, the result of record." },
+  { date: "2026-11-28", event: "Two independent checks of the final table." },
+  { date: "2026-11-29", event: "Chance check against random groups, added after the results." },
+  { date: "2026-11-30", event: "Chance check rerun with 100,000 draws and one bar over 16 comparisons." },
+];
+
+const OPEN = [
+  "The independent rescore waits for each method's groups from the cluster.",
+  "The matching chance tests, random groups of each method's own sizes, are owed until those groups arrive.",
+  "A new method counts only on a fresh blind pool, since this one has now been read.",
+];
+
+function MethodList() {
+  return (
+    <dl className="divide-y divide-hairline">
+      {FINAL.methods.rows.map((method) => (
+        <div key={method.id} className="grid gap-x-8 gap-y-1 py-3.5 md:grid-cols-[14rem_minmax(0,1fr)_minmax(0,1fr)]">
+          <dt className="t-title">
+            {method.name}
+            <span className="t-code mt-0.5 block font-normal">{method.id}</span>
+          </dt>
+          <dd className="t-body">{method.reads}</dd>
+          <dd className="t-body">{method.groups}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Timeline() {
+  return (
+    <ol className="relative ml-1.5 border-l border-hairline">
+      {TIMELINE.map((item, index) => (
+        <li key={item.date} className="relative pb-5 pl-5 last:pb-0">
+          <span aria-hidden className={`absolute -left-[5px] top-1.5 size-[9px] rounded-full ${index === 2 ? "bg-accent" : "bg-ink-3"} shadow-[0_0_0_3px_var(--page)]`} />
+          <time dateTime={item.date} className="t-label t-data block">{item.date}</time>
+          <p className="t-body text-ink">{item.event}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function StillOpen() {
+  return (
+    <ul className="space-y-3">
+      {OPEN.map((item) => (
+        <li key={item} className="flex gap-3">
+          <Hourglass size={18} aria-hidden className="mt-0.5 shrink-0 text-ink-3" />
+          <p className="t-body">{item}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function ResearchPage() {
+  return (
+    <div className="mx-auto max-w-[1320px] px-4 pb-16 sm:px-8">
+      <header className="flex h-16 items-center justify-between gap-4 border-b border-hairline">
+        <Link href="/" className="flex items-center gap-2 text-sm font-medium text-ink-2 transition-colors duration-150 hover:text-ink">
+          <ArrowLeft size={16} aria-hidden />
+          Status dashboard
+        </Link>
+        <a href={REPO_URL} className="flex items-center gap-2 text-sm font-medium text-ink-2 transition-colors duration-150 hover:text-ink">
+          <GithubLogo size={20} aria-hidden />
+          Repository
+        </a>
+      </header>
+
+      <div className="max-w-[60rem] py-10 lg:py-14">
+        <h1 className="t-headline">On the blind model, the caption method beats behaviour monitoring and the activation methods do not</h1>
+        <p className="t-body mt-4 max-w-[46rem]">
+          UniAD is the one driving model no method was tuned on. Of the eight methods tested, the caption method (camera frames,
+          described in words, then grouped) is ahead of behaviour monitoring there; apart from it, only the infraction log is
+          ahead, by a small margin. The activation methods tie with behaviour monitoring or trail it. Against random groups,
+          no method on UniAD is clearly better than luck.
+        </p>
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <BlindModelClip />
+        <ThreeModelsClip />
+        <AgainstLuckClip />
+      </div>
+
+      <Section id="final-table" title="Final table" className="mt-14" aside={<span className="t-label">UniAD job 41710304</span>}>
+        <ResultsExplorer />
+      </Section>
+
+      <Section id="methods" title="What each method reads" className="mt-14">
+        <div className="t-label hidden grid-cols-[14rem_minmax(0,1fr)_minmax(0,1fr)] gap-x-8 pb-2 md:grid" aria-hidden>
+          <span />
+          <span>Reads</span>
+          <span>How it groups failing routes</span>
+        </div>
+        <MethodList />
+      </Section>
+
+      <div className="mt-14 grid gap-14 md:grid-cols-2">
+        <Section id="timeline" title="Timeline">
+          <Timeline />
+        </Section>
+        <Section id="open" title="Still open">
+          <StillOpen />
+        </Section>
+      </div>
+
+      <footer className="t-label mt-16 space-y-1 border-t border-hairline pt-5">
+        <p>Leads and intervals: {FINAL.finalTable.source}; SimLingo and TransFuser++: {FINAL.devModels.source}.</p>
+        <p>Chance check: {FINAL.chance.source}. Methods: {FINAL.methods.source}.</p>
+      </footer>
+    </div>
+  );
+}

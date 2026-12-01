@@ -65,6 +65,13 @@ body {
     font-weight: 760;
     font-stretch: 118%;
   }
+  .t-headline {
+    font-size: clamp(1.625rem, 3.2vw, 2.5rem);
+    line-height: 1.12;
+    font-weight: 650;
+    font-stretch: 108%;
+    text-wrap: balance;
+  }
   .t-figure {
     font-size: 2.25rem;
     line-height: 1;
@@ -97,6 +104,13 @@ body {
   }
   .t-data {
     font-variant-numeric: tabular-nums;
+  }
+  /* SVG chart text drawn over grid lines keeps a surface-coloured outline so lines never cut through it. */
+  .svg-halo {
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: 4px;
+    stroke-linejoin: round;
   }
   .t-code {
     font-family: var(--font-jetbrains), ui-monospace, monospace;
