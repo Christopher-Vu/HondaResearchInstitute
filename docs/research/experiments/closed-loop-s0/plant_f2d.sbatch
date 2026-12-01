@@ -49,7 +49,12 @@ worker() {
       > "$dir/carla.log" 2>&1 &
     server=$!
     sleep 45
-    (cd "$P2/PlanT" && HRI_OUT=$dir exec timeout 2400 "$PY" -u "$F2D/leaderboard/leaderboard/leaderboard_evaluator_local.py" \
+    # Fail2Drive's evaluator ignores --traffic-manager-port and takes the first port from 2000 up that binds on
+    # localhost, so parallel workers collide (bind error, job 42451287); this pins it to the worker's own port.
+    (cd "$P2/PlanT" && HRI_OUT=$dir HRI_TM_PORT=$((port + 5)) exec timeout 2400 "$PY" -u -c "import os, sys
+import leaderboard.leaderboard_evaluator_local as m
+m.LeaderboardEvaluator.find_free_port = lambda self, *a, **k: int(os.environ['HRI_TM_PORT'])
+m.main()" \
       --port=$port --traffic-manager-port=$((port + 5)) --traffic-manager-seed=$SEED --routes="$ROOT/$route" \
       --repetitions=1 --track=MAP --checkpoint="$dir/result.json" --timeout=300 \
       --agent="$ROOT/adapters/plant/plant_capture_agent.py" --agent-config="") > "$dir/evaluator.log" 2>&1 &

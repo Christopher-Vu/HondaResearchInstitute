@@ -32,11 +32,24 @@ from lit_module import LitHFLM
 AUTHOR_DIR = "/home/geiger/gwb301/code/PlanT_2_cleanup/PlanT"
 
 
+def unhydra(value, name: str):
+    if isinstance(value, dict):
+        return {key: unhydra(item, name) for key, item in value.items()}
+    if isinstance(value, list):
+        return [unhydra(item, name) for item in value]
+    return name if isinstance(value, str) and "${hydra:" in value else value
+
+
 def main() -> None:
     ckpt_path, ds, out = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
     out.mkdir(parents=True, exist_ok=True)
     ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
-    cfg = OmegaConf.create(ckpt["hyper_parameters"]["cfg"])
+    saved = ckpt["hyper_parameters"]["cfg"]
+    if not isinstance(saved, dict):
+        saved = OmegaConf.to_container(saved, resolve=False)
+    # The saved config names Hydra's runtime (`${hydra:...}`, e.g. wandb_name), which only resolves inside a Hydra
+    # run (job 42451232); those values are labels, so they become this run's literal name.
+    cfg = OmegaConf.create(unhydra(saved, out.name))
     cfg.gpus, cfg.use_caching, cfg.debug = 1, False, False
     cfg = OmegaConf.merge(cfg, OmegaConf.from_dotlist(sys.argv[4:]))
     cfg.model.training.log_path = str(out / "log")
