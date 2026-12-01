@@ -41,3 +41,6 @@ score j28 $OUT/axes/j28.json 233
 $PY $D/j28_scene.py coassoc $POOL/cache.npz $POOL/cache-w50.npz --rank cohesion --name j29-coassoc-cohesion --output $OUT/axes/j29.json
 score j29 $OUT/axes/j29.json 234
 score j30 $OUT/axes/j30.json 235
+$PY results/h21/j28/diag/j31_reason.py   # label-free reason for j31 (output kept in diag/j31-reason.json)
+$PY $D/j28_scene.py matched $POOL/cache.npz $POOL/cache-w50.npz --against failing --name j31-matched-failing-source --output $OUT/axes/j31-source.json
+$PY $D/pool_axes.py --name j31-routeL8+matched-failing --source $OUT/axes/route-L8.json --source $OUT/axes/j31-source.json --output $OUT/axes/j31.json

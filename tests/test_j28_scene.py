@@ -60,3 +60,11 @@ def test_cohesion_ranks_a_tight_small_group_first():
     axes = j28.cohesion_axes(features, failing, [f"r{i:02d}" for i in range(60)], "t")
     assert set(axes[0]["rollouts"]) == {f"r{i:02d}" for i in range(6)}
     assert len(axes) == 10 and all(len(a["rollouts"]) >= 5 for a in axes)
+
+
+def test_matched_residual_against_failing_excludes_self():
+    behaviour = np.array([[0.0], [0.2], [5.0], [0.1]])
+    view = np.array([[1.0], [3.0], [7.0], [100.0]])
+    failing = np.array([True, True, True, False])
+    out = j28.matched_residual(view, behaviour, failing, k=1, against="failing")
+    assert np.allclose(out[:3, 0], [1.0 - 3.0, 3.0 - 1.0, 7.0 - 3.0])

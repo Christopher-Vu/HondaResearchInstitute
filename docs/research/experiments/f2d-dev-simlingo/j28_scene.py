@@ -127,11 +127,15 @@ def _all_nodes(root) -> list:
     return out
 
 
-def matched_residual(view: np.ndarray, behaviour: np.ndarray, failing: np.ndarray, k: int) -> np.ndarray:
-    passing = np.flatnonzero(~failing)
+def matched_residual(view: np.ndarray, behaviour: np.ndarray, failing: np.ndarray, k: int,
+                     against: str = "passing") -> np.ndarray:
+    """Each failing route minus the mean view of its k nearest routes in behaviour space, drawn from the passing
+    routes (j30) or from the other failing routes (j31)."""
     out = np.zeros_like(view)
     for i in np.flatnonzero(failing):
-        nearest = passing[np.argsort(((behaviour[passing] - behaviour[i]) ** 2).sum(1), kind="stable")[:k]]
+        pool = np.flatnonzero(~failing if against == "passing" else failing)
+        pool = pool[pool != i]
+        nearest = pool[np.argsort(((behaviour[pool] - behaviour[i]) ** 2).sum(1), kind="stable")[:k]]
         out[i] = view[i] - view[nearest].mean(0)
     return out
 
@@ -158,7 +162,8 @@ def build(args, data: dict) -> tuple[np.ndarray, dict]:
         chosen = [views[v] for v in args.views]
         return coassoc_features(chosen, failing, args.runs, (2, 20), args.seed), {"views": args.views, "runs": args.runs}
     if args.mechanism == "matched":
-        return matched_residual(views["win-vb"], data["behaviour"], failing, args.k), {"k": args.k}
+        residual = matched_residual(views["win-vb"], data["behaviour"], failing, args.k, args.against)
+        return residual, {"k": args.k, "against": args.against}
     shared, corr = cca_shared(views["win-vb"], views["win-dq8"], args.dims, args.ridge)
     return shared, {"dims": args.dims, "ridge": args.ridge, "canonical_correlations": np.round(corr, 4).tolist()}
 
@@ -171,6 +176,8 @@ def main() -> None:
     parser.add_argument("--views", nargs="+", default=["route-dq8", "win-vb"], help="coassoc only")
     parser.add_argument("--runs", type=int, default=100, help="coassoc: k-means runs per view")
     parser.add_argument("--k", type=int, default=10, help="matched: passing neighbours")
+    parser.add_argument("--against", choices=("passing", "failing"), default="passing",
+                        help="matched: draw behaviour matches from passing routes (j30) or other failing routes (j31)")
     parser.add_argument("--dims", type=int, default=8, help="cca: canonical pairs kept")
     parser.add_argument("--ridge", type=float, default=0.1, help="cca: ridge as a share of the mean variance")
     parser.add_argument("--rank", choices=("cuts", "cohesion"), default="cuts",

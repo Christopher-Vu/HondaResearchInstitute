@@ -1,0 +1,27 @@
+{
+ "raw_win_vb": {
+  "cut2_sizes": [
+   69,
+   105
+  ],
+  "behaviour_R2_from_features_failing": 0.376,
+  "eta2_behaviour_on_cut5": 0.195,
+  "eta2_norm_on_cut2": 0.051,
+  "pc1_share": 0.253
+ },
+ "j30_residual": {
+  "cut2_sizes": [
+   43,
+   131
+  ],
+  "behaviour_R2_from_features_failing": 0.567,
+  "eta2_behaviour_on_cut5": 0.383,
+  "eta2_norm_on_cut2": 0.313,
+  "pc1_share": 0.253
+ },
+ "mean_behaviour_distance_to_10_matches": {
+  "failing": 2.12,
+  "passing_leave_one_out": 0.902
+ },
+ "mean_behaviour_distance_to_10_failing_matches": 1.598
+}
