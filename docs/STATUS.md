@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-01 03:30 PT (Lane P passes go/no-go; discovery pool submitted; Savio maintenance from 09:00 PT)
+Last updated: 2026-12-01 09:10 PT (Lane P pool captioned, targets fixed; Savio down for maintenance)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -63,8 +63,15 @@ Chris's plan is the git-ignored `chris-plans/EXECUTION-PLAN.md` (v3). Measured:
   by sha256 (texts stay off git). Six [DECIDE] items for Chris: F per arm (34k frames Lane T), training seeds (1, a
   second if time), eval seeds 301-315, alpha 0.05 one-sided, drop A4 oracle, hazard rule "first K authorable".
 
-**Next:** read the pool (`plant_frames.py`, then the caption pipeline on PlanT's failing rollouts, S1 for Lane P).
-Chris: review the prereg (tag Dec 4); note the Savio maintenance window.
+- **Lane P targets fixed (measured, 2026-12-01 morning).** Pool at maintenance: 554 rollouts, 518 valid, 162 failing
+  (~31%); seed 103 is ~60 routes short, fixed as the pool before grouping. Captioned on the Batch API (~$1.77 total,
+  estimate from usage), consensus run 4 (mean ARI 0.80), top 3 modes authorable, same kinds as Lane T. Hashes in the
+  prereg draft §3. Files on the laptop only (`C:/Users/CVuDev/caption-api/closed-loop/`, frames in
+  `.runtime/caption-frames/plant/`); copy to Savio `hri-tfpp/results/closed-loop/` when it is back.
+- **Savio is down for maintenance from 09:00 PT; every GPU job ended before it (GPUs idle until it is back).**
+
+**Next:** after maintenance: copy the Lane P targets to Savio; build Lane P's authored scenarios (S3 solvability on
+PlanT's expert), and finish the S4 data. Chris: review the prereg (tag Dec 4), including the Lane P pool cut.
 
 **2026-12-01: poster, mock paper, research page; method search reopened (Jerry's direction).**
 - **Poster** (`poster/poster-v2.html`, `.pdf`): the right column shows the final UniAD read in place of the dev chart.

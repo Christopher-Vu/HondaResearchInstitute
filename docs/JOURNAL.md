@@ -5,7 +5,22 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
-## 2026-12-01 (early morning) — PlanT 2.0 passes its go/no-go; its discovery pool is running
+## 2026-12-01 (morning) — PlanT 2.0's failures captioned; its training targets are fixed
+
+Overnight, base PlanT 2.0 drove the 200 Fail2Drive routes on three seeds. Savio's maintenance window started at 09:00,
+so the pool was cut at what had finished: 554 rollouts, 518 with a valid outcome, 162 failing (about 31%, measured).
+Seed 102 is complete; seeds 101 and 103 are 17 and about 60 routes short. Four jobs had finished but sat idle on a
+script bug already fixed for later jobs (`501ff73`), so they were cancelled and their GPUs reran the routes where the
+simulator had crashed.
+
+The last four camera frames before each failure were exported under salted names, so the captioner never sees a route
+name. They were described and grouped on the Batch API, exactly as Lane T's were (about $1.77, estimated from token
+usage). The target rule (`closed-loop-s1/targets.py`) picked grouping run 4 as the consensus, and the spec writer
+marked its three largest modes buildable. They are the same three scenario kinds Lane T got: two in-lane obstacles and
+a braking lead car. Their files are pinned by hash in the prereg draft (`docs/prereg-closed-loop.md` §3). The texts
+quote unpublished captions, so they stay off git, on the laptop until Savio returns. Chris should check one choice:
+the pool was fixed at the maintenance cut, before any grouping was read, rather than waiting an unknown time for it to
+be complete.
 
 The second lane of the closed loop uses PlanT 2.0, a planner that drives from object boxes rather than camera images.
 The plan required it to collect expert data, fine-tune and drive on Savio by Dec 2, or be dropped. It now does all

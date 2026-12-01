@@ -86,8 +86,20 @@ answer, one regeneration if the contamination guard fires (then kept and flagged
 - Hazard arm: hazards 1, 4, 7 (`results/closed-loop/hazard/`, in git): occluded pedestrian crossing (`crossing`),
   lead vehicle braking (`lead_brake`), construction zone (`in_lane_obstacle`).
 
-**Lane P targets:** the same rule on the Lane P discovery pool's captions, once captioned. They are recorded in an
-amendment with their hashes before any Lane P fine-tune starts.
+**Lane P targets, fixed (measured 2026-12-01):** the same rule on the Lane P discovery pool's captions. The pool is
+what finished before Savio's 2026-12-01 09:00 maintenance, fixed as the pool before any grouping was read: base PlanT
+2.0 on the 200 Fail2Drive routes, seeds 101-103, 554 rollouts, 518 valid (s101 183, s102 200, s103 139 with a
+result), 162 failing, all 162 captioned. Consensus run 4 (mean adjusted Rand index 0.80). Modes ranked 1, 2, 3 are
+authorable (kinds `in_lane_obstacle`, `lead_brake`, `in_lane_obstacle`); the contamination guard flagged modes 1 and
+3 after their regeneration, so they are kept and flagged. Files outside the repo (laptop
+`caption-api/closed-loop/`, to be copied beside Lane T's on Savio):
+  - `s1-targets-plant.json` `b0b510e53019fde99cfc0186ad4aad90b9a97f4060ed4f1e2176a79be0e2d845`
+  - `plant/groups.json` `74c1c7fe1624504ec740436b1a8cbcfb57bfb0024ba570974393f91f245ec770`
+  - `specs-plant-caption/mode01.json` `fb262ddd63e69710c4f796e4cd2c3e9654f78484d670d4bbe194a8a1e817965d`
+  - `specs-plant-caption/mode02.json` `145015e47aa65db28d1e0ce34b569a086c0af59b7f6ba226e2f43550f91fbe3f`
+  - `specs-plant-caption/mode03.json` `448e3df18d0e0329ef07d3edde16fe608c81fc4e2d4d94c99a6c925b1bd9f056`
+  - `specs-plant-caption/summary.json` `5662980a050aeb0013602d9823d3450db31994237e666d8f59e1cf7f9239ab79`
+The hazard arm's targets are the same for both lanes (the hazard call sees no rollouts).
 
 ## 4. Scenarios, towns and checks
 
