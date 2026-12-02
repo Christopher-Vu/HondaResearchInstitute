@@ -68,6 +68,9 @@ function Series({ interval, x, y, shape, reveal, label }: {
   );
 }
 
+// Below this band width the long label runs into "Blind".
+const DEVELOPMENT_LABEL_FITS = 170;
+
 function Frame({ width, groupWidth, y }: { width: number; groupWidth: number; y: (value: number) => number }) {
   return (
     <g aria-hidden>
@@ -77,7 +80,9 @@ function Frame({ width, groupWidth, y }: { width: number; groupWidth: number; y:
         </pattern>
       </defs>
       <rect x={LEFT} y={TOP - 4} width={2 * groupWidth} height={HEIGHT - TOP - BOTTOM + 8} fill="url(#development-hatch)" />
-      <text x={LEFT + 4} y={TOP - 12} className="t-label fill-current">Used in development</text>
+      <text x={LEFT + groupWidth} y={TOP - 12} textAnchor="middle" className="t-label fill-current">
+        {2 * groupWidth < DEVELOPMENT_LABEL_FITS ? "Development" : "Used in development"}
+      </text>
       <text x={LEFT + 2.5 * groupWidth} y={TOP - 12} textAnchor="middle" className="t-label fill-current">Blind</text>
       {LEAD_TICKS.map((tick) => (
         <g key={tick}>
