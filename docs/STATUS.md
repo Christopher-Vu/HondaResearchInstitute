@@ -78,7 +78,8 @@ PlanT's expert), and finish the S4 data. Chris: review the prereg (tag Dec 4), i
 - **Mock paper** (`docs/mock-paper/`, 7 pages): a separate agent draft, marked as not the paper. `docs/paper/` is
   untouched.
 - **Research page**: `/research` in `dashboard/` (three animated comparisons, a results explorer, methods,
-  timeline). Numbers come from `dashboard/src/data/final-read.json`, tested against the comparison table. It does
+  timeline). **Live** at https://failure-axis-status.vercel.app/research (deployed 2026-12-01 at Jerry's yes, from
+  `dashboard/` with `vercel deploy --prod`; this project deploys by hand, not on push). Numbers come from `dashboard/src/data/final-read.json`, tested against the comparison table. It does
   not claim that an activation method beats behaviour on UniAD.
 - **Method search, exploratory** (C42 reopened in part): j28 to j39, two families, ten tries on H21b. **None ranks
   above m23** (0.395 top-10); best 0.327 (j38). Try count 242. `VARIANTS.md`, last section.
