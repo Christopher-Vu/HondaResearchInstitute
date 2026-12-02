@@ -98,7 +98,7 @@ function Frame({ width, groupWidth, y }: { width: number; groupWidth: number; y:
 
 function Chart({ progress }: { progress: number }) {
   const { ref, width } = useWidth<HTMLDivElement>(360);
-  const groupWidth = (width - LEFT) / MODELS.length;
+  const groupWidth = Math.max(0, width - LEFT) / MODELS.length;
   const [min, max] = LEAD_DOMAIN;
   const y = (value: number) => HEIGHT - BOTTOM - ((value - min) / (max - min)) * (HEIGHT - TOP - BOTTOM);
   return (
