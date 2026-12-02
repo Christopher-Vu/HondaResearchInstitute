@@ -66,7 +66,11 @@ export function useWidth<T extends Element>(fallback: number) {
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.floor(entry.contentRect.width)));
+    // A hidden or not-yet-laid-out element reports 0; keep the last real width so no chart draws negative sizes.
+    const observer = new ResizeObserver(([entry]) => {
+      const measured = Math.floor(entry.contentRect.width);
+      if (measured > 0) setWidth(measured);
+    });
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
