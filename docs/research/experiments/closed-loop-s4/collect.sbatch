@@ -24,7 +24,10 @@ K=${K:-4}
 FIRST=${3:-1}
 SET=${2:?name the output set}
 CARLA=$ROOT/.runtime/carla-linux
-OUT=$ROOT/results/savio/closed-loop-data/$LANE/$SET
+OUT=${OUT_ROOT:-$ROOT/results/savio/closed-loop-data/$LANE}/$SET
+# Evaluation (S6 dev sets), LANE=T only: CKPT_DIR=<a TF++ checkpoint folder: config.json + model*.pth> drives
+# Fail2Drive's team_code/sensor_agent.py instead of the expert, saves no data and runs the default track.
+# OUT_ROOT replaces results/savio/closed-loop-data/<lane>; SET then names the run; SEED fixes the traffic seed.
 mkdir -p "$OUT"
 mapfile -t ROUTES < <(sed -n "${3:-1},${4:-\$}p" "$1")
 for ROUTE in "${ROUTES[@]}"; do
@@ -47,6 +50,7 @@ if [ "$LANE" = T ]; then
   cp -rs "$ROOT/.runtime/simlingo/scenario_runner_autopilot/." "$SR/"
   ln -s "$ROOT/.runtime/simlingo/team_code/speed_limits" "$SR/speed_limits"
   AGENT=$F2D/team_code/data_agent.py RUN_DIR=$F2D RENDER=-RenderOffScreen
+  if [ -n "${CKPT_DIR:-}" ]; then AGENT=$F2D/team_code/sensor_agent.py; export DATAGEN=0; fi
   export WORK_DIR=$F2D PYTHONPATH=$CARLA/PythonAPI/carla:$LB:$SR:$F2D/team_code
 else
   P2=$ROOT/.runtime/plant2
@@ -67,6 +71,7 @@ worker() {
     [ -f "$dir/result.json" ] && ! grep -qE "Agent crashed|Simulation crashed|couldn't be set up" "$dir/result.json" \
       && continue
     rm -rf "$dir"; mkdir -p "$dir/data"; start=$SECONDS
+    AGENT_CONFIG=${CKPT_DIR:-$route}; TRACK=--track=MAP; [ -z "${CKPT_DIR:-}" ] || TRACK=
     town=$(grep -o 'town="[^"]*"' "$route" | head -1 | cut -d'"' -f2)
     # Another process on the node can hold a worker's port, and CARLA then dies on bind for every route that worker
     # takes (job 42468330: 85 of 144 routes lost). Take the first block of six ports, from the worker's own up in
@@ -86,8 +91,8 @@ for base in range(int(sys.argv[1]), 65530, 3000):
     # TOWN names the saved folder (<TOWN>_Rep0_..._route0), which both trainers require to start with Town.
     (cd "$RUN_DIR" && TOWN=$town SAVE_PATH=$dir/data exec timeout 2400 "$PY" -u \
       "$LB/leaderboard/leaderboard_evaluator_local.py" --port=$port --traffic-manager-port=$((port + 5)) \
-      --traffic-manager-seed=$((FIRST + i)) --routes="$route" --repetitions=1 --track=MAP \
-      --checkpoint="$dir/result.json" --agent="$AGENT" --agent-config="$route" --debug=0 --resume=0 --timeout=600) \
+      --traffic-manager-seed=${SEED:-$((FIRST + i))} --routes="$route" --repetitions=1 $TRACK \
+      --checkpoint="$dir/result.json" --agent="$AGENT" --agent-config="$AGENT_CONFIG" --debug=0 --resume=0 --timeout=600) \
       > "$dir/collect.log" 2>&1 &
     eval=$!
     # PlanT's collector kills on these last lines: the evaluator hangs and never exits (WHAT_BROKE 2026-11-30).
