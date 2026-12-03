@@ -135,7 +135,9 @@ only minimum-speed infractions; jobs 42418557, 42418560, 42431266, 42431267): ca
 
 **Targeted route set (per lane, label-free):** every Fail2Drive generalisation route on which at least one
 discovery-pool failure was grouped into a selected caption mode (consensus run). Route ids only; types are not read.
-Lane T's set is computed from the hashed files above and its route-id list committed before any eval rollout.
+Lane T's set is computed from the hashed files above and its route-id list committed before any eval rollout. Computed 2026-12-03, before any eval rollout: Lane T 27 routes (`results/closed-loop/eval/targeted-T.txt`; from
+the 118 failing rollouts of consensus modes 1-3, pool ids mapped to route files by their XML id), Lane P 34 routes
+(`results/closed-loop/eval/targeted-P.txt`; from 95 failing rollouts of modes 1-3).
 
 **Seeds:** fresh traffic seeds not used in any earlier pool: **[DECIDE]** proposal 301–315 (15 seeds) for priority 1–3,
 extended to 320 if time allows, the same seeds for every arm. Seeds already used: 24, 25, 26, 101–106.
