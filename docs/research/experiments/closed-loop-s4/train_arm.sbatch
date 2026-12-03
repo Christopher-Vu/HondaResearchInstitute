@@ -30,6 +30,7 @@ if [ "$LANE" = T ]; then
   F2D=$ROOT/.runtime/fail2drive-src
   CKPT=$ROOT/.runtime/tfpp-ckpt
   PY=$ROOT/.runtime/tfpp-venv/bin/python
+  export PYTHONPATH=$ROOT/.runtime/carla-linux/PythonAPI/carla:$F2D/team_code  # nav_planner imports carla's agents
   mapfile -t FLAGS < <("$PY" docs/research/experiments/closed-loop-s0/tfpp_args.py flags "$CKPT" "$F2D/team_code/train.py" \
     --skip id epochs lr seed logdir load_file root_dir setting use_disk_cache continue_epoch cpu_cores local_rank)
   mapfile -t ROOTS < <(find "$ARM" -mindepth 1 -maxdepth 1 -type d | sort)
