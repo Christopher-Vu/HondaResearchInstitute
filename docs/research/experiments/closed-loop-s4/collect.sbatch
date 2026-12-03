@@ -99,8 +99,14 @@ for base in range(int(sys.argv[1]), 65530, 3000):
     # TOWN names the saved folder (<TOWN>_Rep0_..._route0), which both trainers require to start with Town.
     # Fail2Drive's evaluator ignores --traffic-manager-port and scans from 2000 (job 42451287); pin it. Harmless
     # for the garage evaluator, which has no find_free_port.
+    # Fail2Drive's evaluator also seeds through CarlaDataProvider.set_random_seed, which the stock scenario tree
+    # lacks (job 42512911); add it there, as Fail2Drive defines it.
     (cd "$RUN_DIR" && { [ -n "${CKPT_DIR:-}" ] || export SAVE_PATH=$dir/data; } && TOWN=$town HRI_TM_PORT=$((port + 5)) exec timeout 2400 "$PY" -u -c "import os
+import numpy
 import leaderboard.leaderboard_evaluator_local as m
+from srunner.scenariomanager.carla_data_provider import CarlaDataProvider as C
+if not hasattr(C, 'set_random_seed'):
+    C.set_random_seed = staticmethod(lambda s: setattr(C, '_rng', numpy.random.RandomState(s)))
 m.LeaderboardEvaluator.find_free_port = lambda self, *a, **k: int(os.environ['HRI_TM_PORT'])
 m.main()" --port=$port --traffic-manager-port=$((port + 5)) \
       --traffic-manager-seed=${SEED:-$((FIRST + i))} --routes="$route" --repetitions=1 $TRACK \
