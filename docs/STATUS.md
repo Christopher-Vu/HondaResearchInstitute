@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-01 09:10 PT (Lane P pool captioned, targets fixed; Savio down for maintenance)
+Last updated: 2026-12-03 04:40 PT (Lane P arms trained; Savio scratch MDT3 unreadable, all CARLA work blocked)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -24,6 +24,20 @@ Last updated: 2026-12-01 09:10 PT (Lane P pool captioned, targets fixed; Savio d
 ---
 
 ## Current position
+
+**2026-12-03 04:40 PT: closed loop blocked by Savio scratch — files on its full metadata server read "Permission
+denied" since ~03:00, including CARLA, Fail2Drive's team_code and all S4/S5 output** ([WHAT_BROKE](WHAT_BROKE.md)
+2026-12-03). GPUs idle (nothing can run CARLA); the agent polls and resumes when it clears.
+- **Chris:** consider emailing the Savio help desk (brc-hpc-help) that MDT3 paths under
+  `/global/scratch/users/christophervu/hri-tfpp` give EACCES to their owner. Prereg tag due Dec 4 (DECIDE items
+  unchanged; provisional: F = 34k frames, lr 3e-5 T / 1e-5 P, 2 epochs, training seeds 1 and 2).
+- **Done (measured):** Lane P arms A1-A3 assembled (no shortfall) and fine-tuned, 2 seeds each (42511988-93). Targeted
+  eval sets fixed (73e64ac). TF++ training smoke clean (42512060). Base PlanT dev runs partial.
+- **Lane T:** garage collection short of F (resumes); then assemble arms, six trainings (~2 h each, estimate), which
+  must end before the A40 reservation Dec 10 09:00. Its dev eval needs fix 4fb4be2 copied to Savio.
+- **Next, when scratch is back:** copy collect.sbatch, resume Lane T garage collection (`garage-town12.txt`), Lane T
+  base dev (A0), Lane P arm dev (A1-A3 seeds 1, 2) with `plant_f2d.sbatch BENCH=stock HRI_FRAME_EVERY=0 CKPT=...`.
+
 
 **2026-12-01: closed loop — expert solves all six targets; prereg drafted (pending Chris); Lane P smoke result unread.**
 Chris's plan is the git-ignored `chris-plans/EXECUTION-PLAN.md` (v3). Measured:

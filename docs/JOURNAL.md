@@ -5,6 +5,32 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-02/03 (night) — Closed loop: Lane P arms trained, Lane T held up; Savio scratch half unreadable
+
+This night aimed to finish S4 (expert driving data for each training arm) and S5 (fine-tunes) for both lanes before
+the freezes (PlanT 2.0, "Lane P", Dec 10; TF++, "Lane T", Dec 11). An *arm* is one training mix: A1 generic extra
+data, A2 data on the three caption-found failure modes, A3 data on the three hazard-list modes.
+
+- **Collection fixed and run.** A port already taken on a node killed every route of a collection worker; each route
+  now takes free ports first ([WHAT_BROKE](WHAT_BROKE.md) 2026-12-03). Lane P runs 3 CARLA servers per A5000, not 4.
+- **Arms assembled.** `closed-loop-s4/assemble.py` builds each arm from whole routes up to a frame budget F (34k
+  frames, provisional pending Chris): 80% generic Town12 garage data shared by all arms, the rest either more generic
+  data (A1) or split evenly over the arm's three targets (A2, A3). Lane P's three arms filled with no shortfall
+  (measured). Targeted evaluation sets for both lanes were fixed (73e64ac: 27 Fail2Drive routes for Lane T, 34 for P).
+- **Lane P trained.** Six fine-tunes (three arms x training seeds 1 and 2, lr 1e-5, 2 epochs; settings provisional)
+  all completed, about 11 min each (measured, 42511988-93).
+- **Lane T not yet.** Its garage collection was still short when the filesystem failed (below). A TF++ training smoke
+  on the partial data ran clean (265 trainable routes, 28 min, 42512060). Its dev evaluation needed two fixes:
+  TF++'s agent cannot run on the garage evaluator, so policies drive Fail2Drive's evaluator with the stock scenario
+  classes (e429fa3), and that evaluator needs a seeding method the stock classes lack (4fb4be2).
+- **Blocked: Savio scratch.** By about 03:00 PT, every file on the one full metadata server of `/global/scratch`
+  returns "Permission denied", including CARLA itself, all collected data and the Lane P checkpoints
+  ([WHAT_BROKE](WHAT_BROKE.md) 2026-12-03). No CARLA job can run; the remaining collection was cancelled. Base PlanT
+  dev runs got partway (A0, seeds 501-502) before it.
+
+Left unfinished: Lane T arms and trainings, all arm dev evaluations, the prereg's dev-set setting choice. Timing: Lane T
+training (~2 h per run, estimate) must end before the A40 reservation on Dec 10 09:00.
+
 ## 2026-12-01 (morning) — PlanT 2.0's failures captioned; its training targets are fixed
 
 Overnight, base PlanT 2.0 drove the 200 Fail2Drive routes on three seeds. Savio's maintenance window started at 09:00,

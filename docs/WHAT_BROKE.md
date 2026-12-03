@@ -8,6 +8,24 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-03 — Savio scratch's full metadata server now refuses access: CARLA and all S4 data unreachable
+
+Expected: MDT3, one of the four metadata servers behind `/global/scratch` (100% of its inodes used since about Dec 2),
+to keep refusing only new files ("No space left on device"), which we worked around by putting new folders on another
+server. What happened: by about 03:00 PT Dec 3 every existing path stored on MDT3 returns `Permission denied` on
+`stat`, for us as owner. Affected (checked 04:30 PT): all of `hri-tfpp/results/savio/` (S4 expert data both lanes,
+Lane P fine-tuned checkpoints, the TF++ smoke), `results/closed-loop/` (authored routes, lists), `docs/` in the Savio
+checkout, `.runtime/carla-linux/CarlaUE4`, `.runtime/fail2drive-src/team_code`, `.runtime/plant2-collect-venv`,
+`.runtime/plant2/leaderboard_autopilot`. Every CARLA job therefore fails at once (the six Lane P arm dev runs,
+42512648-54, died in a second on `cp: ... srunner: Permission denied`). Unaffected: `.git`, `tfpp-venv`,
+`tfpp-ckpt`, `plant2-ckpt`, `simlingo/`, `plant2/PlanT`, and the new folders `cl-arms/`, `cl-dev/` (whose symlinks
+point into the dead tree). We cancelled the one running collection (42505083), which was writing into it. Nothing to
+do on our side but wait or ask the cluster's help desk; data is presumably intact.
+
+Separately, in the same night: TF++'s evaluator from Fail2Drive calls `CarlaDataProvider.set_random_seed`, which the
+stock Bench2Drive scenario tree lacks, so every Lane T dev route ended "Failed" (42512911-15). The job now adds the
+method, as Fail2Drive defines it, before the run (4fb4be2; not yet copied to Savio, whose `docs/` is unreadable).
+
 ## 2026-12-03 — A taken port killed every route of a collection worker
 
 The first S4 collection jobs (`closed-loop-s4/collect.sbatch`, 42468330-31) lost 85 of 144 Lane T targeted routes.
