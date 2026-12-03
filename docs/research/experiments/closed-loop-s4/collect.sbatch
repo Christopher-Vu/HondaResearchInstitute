@@ -46,11 +46,19 @@ export DATAGEN=1 DEBUG_CHALLENGE=0 REPETITION=0 CARLA_ROOT=$CARLA
 if [ "$LANE" = T ]; then
   F2D=$ROOT/.runtime/fail2drive-src
   PY=$ROOT/.runtime/tfpp-venv/bin/python
-  LB=$ROOT/.runtime/simlingo/leaderboard_autopilot
-  cp -rs "$ROOT/.runtime/simlingo/scenario_runner_autopilot/." "$SR/"
-  ln -s "$ROOT/.runtime/simlingo/team_code/speed_limits" "$SR/speed_limits"
   AGENT=$F2D/team_code/data_agent.py RUN_DIR=$F2D RENDER=-RenderOffScreen
-  if [ -n "${CKPT_DIR:-}" ]; then AGENT=$F2D/team_code/sensor_agent.py; export DATAGEN=0; fi
+  if [ -z "${CKPT_DIR:-}" ]; then
+    LB=$ROOT/.runtime/simlingo/leaderboard_autopilot
+    cp -rs "$ROOT/.runtime/simlingo/scenario_runner_autopilot/." "$SR/"
+  else
+    # The garage autopilot leaderboard calls agents as agent(sensor_list_names), which TF++'s sensor agent does not
+    # take (job 42512659: every route "Agent crashed"). Policies run on Fail2Drive's leaderboard, as TF++ always has,
+    # with stock Bench2Drive scenario classes (SimLingo's copy), never Fail2Drive's.
+    LB=$F2D/leaderboard AGENT=$F2D/team_code/sensor_agent.py
+    cp -rs "$ROOT/.runtime/simlingo/Bench2Drive/scenario_runner/." "$SR/"
+    export DATAGEN=0
+  fi
+  ln -s "$ROOT/.runtime/simlingo/team_code/speed_limits" "$SR/speed_limits"
   export WORK_DIR=$F2D PYTHONPATH=$CARLA/PythonAPI/carla:$LB:$SR:$F2D/team_code
 else
   P2=$ROOT/.runtime/plant2
@@ -89,8 +97,12 @@ for base in range(int(sys.argv[1]), 65530, 3000):
     server=$!
     sleep 45
     # TOWN names the saved folder (<TOWN>_Rep0_..._route0), which both trainers require to start with Town.
-    (cd "$RUN_DIR" && TOWN=$town SAVE_PATH=$dir/data exec timeout 2400 "$PY" -u \
-      "$LB/leaderboard/leaderboard_evaluator_local.py" --port=$port --traffic-manager-port=$((port + 5)) \
+    # Fail2Drive's evaluator ignores --traffic-manager-port and scans from 2000 (job 42451287); pin it. Harmless
+    # for the garage evaluator, which has no find_free_port.
+    (cd "$RUN_DIR" && { [ -n "${CKPT_DIR:-}" ] || export SAVE_PATH=$dir/data; } && TOWN=$town HRI_TM_PORT=$((port + 5)) exec timeout 2400 "$PY" -u -c "import os
+import leaderboard.leaderboard_evaluator_local as m
+m.LeaderboardEvaluator.find_free_port = lambda self, *a, **k: int(os.environ['HRI_TM_PORT'])
+m.main()" --port=$port --traffic-manager-port=$((port + 5)) \
       --traffic-manager-seed=${SEED:-$((FIRST + i))} --routes="$route" --repetitions=1 $TRACK \
       --checkpoint="$dir/result.json" --agent="$AGENT" --agent-config="$AGENT_CONFIG" --debug=0 --resume=0 --timeout=600) \
       > "$dir/collect.log" 2>&1 &
