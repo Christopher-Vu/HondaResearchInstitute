@@ -14,38 +14,64 @@
 # inclusive) picks lines, so an array or several jobs can split one list. Output per route and seed:
 # results/savio/closed-loop-plant-f2d/s$SEED/<route stem>/{result.json,controls.jsonl,collisions.json,frames/,evaluator.log}.
 # A route with a driving outcome is skipped, so a rerun resumes.
+# Evaluation (S6, dev sets) uses the same job with these, all optional:
+#   CKPT=<.ckpt>      a fine-tuned checkpoint instead of released checkpoint 1;
+#   OUT_ROOT=<dir>    write OUT_ROOT/s$SEED/<stem>/ instead of the pool's folder;
+#   BENCH=stock       stock CARLA 0.9.15 and the stock garage trees plus authored_obstacle.py (training/dev towns),
+#                     instead of Fail2Drive's build and trees;
+#   HRI_FRAME_EVERY=0 no camera and CARLA -nullrhi (only outcomes, controls and collisions are recorded).
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 ROOT=$PWD
 P2=$ROOT/.runtime/plant2
 F2D=$ROOT/.runtime/fail2drive-src
-CARLA=$ROOT/.runtime/fail2drive-carla
 PY=$ROOT/.runtime/plant2-collect-venv/bin/python  # numpy 1.x: PlanT's agent runs carla_garage's autopilot
 SEED=${SEED:?set SEED}
 K=${K:-4}
-OUT=$ROOT/results/savio/closed-loop-plant-f2d/s$SEED
+OUT=${OUT_ROOT:-$ROOT/results/savio/closed-loop-plant-f2d}/s$SEED
 mkdir -p "$OUT"
+RENDER=-RenderOffScreen; [ "${HRI_FRAME_EVERY:-20}" = 0 ] && RENDER=-nullrhi
+SR=$(mktemp -d "/tmp/cl-sr-$SLURM_JOB_ID.XXXX")
+if [ "${BENCH:-f2d}" = stock ]; then
+  CARLA=$ROOT/.runtime/carla-linux LB=$P2/leaderboard_autopilot
+  cp -rs "$P2/scenario_runner_autopilot/." "$SR/"
+  ln -s "$ROOT/docs/research/experiments/closed-loop-s2/authored_obstacle.py" "$SR/srunner/scenarios/"
+else
+  CARLA=$ROOT/.runtime/fail2drive-carla LB=$F2D/leaderboard
+  rmdir "$SR"; SR=$F2D/scenario_runner
+fi
 mapfile -t ROUTES < <(sed -n "${2:-1},${3:-\$}p" "$1")
 echo "job $SLURM_JOB_ID seed $SEED K $K routes ${#ROUTES[@]} ($1 lines ${2:-1}-${3:-end})"
 nvidia-smi --query-gpu=timestamp,name,utilization.gpu,memory.used --format=csv -l 10 > "$OUT/gpu-$SLURM_JOB_ID.csv" &
 GPU_LOG=$!
 trap 'kill $GPU_LOG 2>/dev/null; pkill -P $$ 2>/dev/null; true' EXIT
 
-export CARLA_ROOT=$CARLA SCENARIO_RUNNER_ROOT=$F2D/scenario_runner LEADERBOARD_ROOT=$F2D/leaderboard
-export PYTHONPATH=$CARLA/PythonAPI:$CARLA/PythonAPI/carla:$F2D/scenario_runner:$F2D/leaderboard:$P2/PlanT:$P2/carla_garage
-export PLANT_CHECKPOINT=$ROOT/.runtime/plant2-ckpt/epoch=029_final_1.ckpt PLANT_VIZ= DATAGEN=0 DEBUG_CHALLENGE=0
+export CARLA_ROOT=$CARLA SCENARIO_RUNNER_ROOT=$SR LEADERBOARD_ROOT=$LB
+export PYTHONPATH=$CARLA/PythonAPI:$CARLA/PythonAPI/carla:$SR:$LB:$P2/PlanT:$P2/carla_garage
+export PLANT_CHECKPOINT=${CKPT:-$ROOT/.runtime/plant2-ckpt/epoch=029_final_1.ckpt} PLANT_VIZ= DATAGEN=0 DEBUG_CHALLENGE=0
+echo "checkpoint $PLANT_CHECKPOINT bench ${BENCH:-f2d} render $RENDER out $OUT"
 export WORK_DIR=$P2 IS_BENCH2DRIVE=0
 
 worker() {
-  local w=$1 port=$((20000 + (SLURM_JOB_ID % 300) * 60 + $1 * 10)) i
+  local w=$1 port i
   for ((i = w; i < ${#ROUTES[@]}; i += K)); do
-    local route=${ROUTES[$i]} stem dir server eval start
+    local route stem dir server eval start
+    route=$(readlink -f "${ROUTES[$i]}")
     stem=$(basename "$route" .xml); dir=$OUT/$stem
     # resume: skip a route with a driving outcome; redo one whose agent or simulator crashed (PlanT's own rule)
     [ -f "$dir/result.json" ] && ! grep -qE "Agent crashed|Simulation crashed|couldn't be set up" "$dir/result.json" \
       && continue
     rm -rf "$dir"; mkdir -p "$dir"; start=$SECONDS
-    setsid "$CARLA/CarlaUE4.sh" -RenderOffScreen -nosound -carla-rpc-port=$port -carla-streaming-port=$((port + 3)) \
+    # first block of six ports, from the worker's own up, that all bind now (WHAT_BROKE 2026-12-03)
+    port=$("$PY" -c "import socket, sys
+for base in range(int(sys.argv[1]), 65530, 3000):
+    try:
+        for p in range(base, base + 6):
+            s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(('', p)); s.close()
+        print(base); break
+    except OSError:
+        continue" $((20000 + (SLURM_JOB_ID % 300) * 60 + w * 10)))
+    setsid "$CARLA/CarlaUE4.sh" $RENDER -nosound -carla-rpc-port=$port -carla-streaming-port=$((port + 3)) \
       > "$dir/carla.log" 2>&1 &
     server=$!
     sleep 45
@@ -55,7 +81,7 @@ worker() {
 import leaderboard.leaderboard_evaluator_local as m
 m.LeaderboardEvaluator.find_free_port = lambda self, *a, **k: int(os.environ['HRI_TM_PORT'])
 m.main()" \
-      --port=$port --traffic-manager-port=$((port + 5)) --traffic-manager-seed=$SEED --routes="$ROOT/$route" \
+      --port=$port --traffic-manager-port=$((port + 5)) --traffic-manager-seed=$SEED --routes="$route" \
       --repetitions=1 --track=MAP --checkpoint="$dir/result.json" --timeout=300 \
       --agent="$ROOT/adapters/plant/plant_capture_agent.py" --agent-config="") > "$dir/evaluator.log" 2>&1 &
     eval=$!
@@ -67,7 +93,8 @@ m.main()" \
     done
     wait $eval || echo "worker $w $stem: evaluator exit $?"
     kill -- -$server 2>/dev/null || true
-    sleep 5
+    sleep 10
+    kill -9 -- -$server 2>/dev/null || true
     echo "worker $w $stem $((SECONDS - start)) s $(ls "$dir/frames" 2>/dev/null | wc -l) frames $(grep -o '"status": "[^"]*"' "$dir/result.json" 2>/dev/null | tail -1)"
   done
 }

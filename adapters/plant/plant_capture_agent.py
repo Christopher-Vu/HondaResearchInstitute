@@ -42,6 +42,8 @@ class PlanTCaptureAgent(PlanTAgent):
         self.hri_collision_sensor = None
 
     def sensors(self) -> list[dict[str, Any]]:
+        if EVERY == 0:  # no frames: no camera, so CARLA can run -nullrhi (evaluation, where only outcomes count)
+            return super().sensors()
         c = self.config
         return super().sensors() + [{
             "type": "sensor.camera.rgb", "x": c.camera_pos[0], "y": c.camera_pos[1], "z": c.camera_pos[2],
@@ -63,7 +65,7 @@ class PlanTCaptureAgent(PlanTAgent):
                "throttle": float(control.throttle), "steer": float(control.steer), "brake": float(control.brake)}
         self.hri_trace.write(json.dumps(row) + "\n")
         self.hri_trace.flush()  # the pool job may kill a hung evaluator; keep every step written so far
-        if self.hri_step % EVERY == 0 and "hri_front" in input_data:
+        if EVERY and self.hri_step % EVERY == 0 and "hri_front" in input_data:
             try:
                 bgra = np.asarray(input_data["hri_front"][1])
                 Image.fromarray(np.ascontiguousarray(bgra[:, :, 2::-1])).resize(SIZE, Image.BILINEAR).save(
