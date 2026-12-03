@@ -9,7 +9,7 @@
 #   LANE=T LR=3e-5 EPOCHS=2 SEED=1 bash scripts/submit.sh gpu_a40 --export=ALL \
 #     docs/research/experiments/closed-loop-s4/train_arm.sbatch ARM_DIR NAME
 # LANE=T: Fail2Drive's team_code/train.py from TF++ checkpoint model_0030_0.pth, every architecture flag from its
-#   config.json (tfpp_args.py), --setting 13_withheld, one --root_dir per group folder of ARM_DIR.
+#   config.json (tfpp_args.py), --setting 13_withheld, ARM_DIR as the one --root_dir (its group folders are train.py's scenario folders).
 # LANE=P: plant_finetune.py from PlanT 2.0 checkpoint 1 (weights only, fresh optimiser), ARM_DIR as the dataset root.
 # Output: results/savio/closed-loop-train/<lane>/NAME/{train.log,gpu.csv,...}; the trainer's own checkpoints inside.
 set -euo pipefail
@@ -33,11 +33,10 @@ if [ "$LANE" = T ]; then
   export PYTHONPATH=$ROOT/.runtime/carla-linux/PythonAPI/carla:$F2D/team_code  # nav_planner imports carla's agents
   mapfile -t FLAGS < <("$PY" docs/research/experiments/closed-loop-s0/tfpp_args.py flags "$CKPT" "$F2D/team_code/train.py" \
     --skip id epochs lr seed logdir load_file root_dir setting use_disk_cache continue_epoch cpu_cores local_rank)
-  mapfile -t ROOTS < <(find "$ARM" -mindepth 1 -maxdepth 1 -type d | sort)
   (cd "$F2D/team_code" && OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1 "$PY" -m torch.distributed.run --nnodes=1 \
     --nproc_per_node=1 --max_restarts=0 --rdzv_backend=c10d --rdzv_endpoint=localhost:$((29000 + SLURM_JOB_ID % 1000)) \
     train.py "${FLAGS[@]}" --id "$2" --epochs "$EPOCHS" --lr "$LR" --seed "$SEED" --logdir "$OUT" \
-    --load_file "$CKPT/model_0030_0.pth" --root_dir "${ROOTS[@]}" --setting 13_withheld --use_disk_cache 0 \
+    --load_file "$CKPT/model_0030_0.pth" --root_dir "$ARM" --setting 13_withheld --use_disk_cache 0 \
     --continue_epoch 0 --cpu_cores 8) > "$OUT/train.log" 2>&1 || echo "train exit $?" | tee -a "$OUT/summary.txt"
   grep -E "Trainable routes|Loading" "$OUT/train.log" | tail -3 | tee -a "$OUT/summary.txt" || true
 else
