@@ -60,7 +60,7 @@ ln -s "$ROOT/docs/research/experiments/closed-loop-s2/authored_obstacle.py" "$SR
 export SCENARIO_RUNNER_ROOT=$SR LEADERBOARD_ROOT=$LB
 
 worker() {
-  local w=$1 port=$((20000 + (SLURM_JOB_ID % 300) * 60 + $1 * 10)) i
+  local w=$1 port i
   for ((i = w; i < ${#ROUTES[@]}; i += K)); do
     local route stem dir server eval start town
     route=$(readlink -f "${ROUTES[$i]}"); stem=$(basename "$route" .xml); dir=$OUT/$stem
@@ -68,6 +68,17 @@ worker() {
       && continue
     rm -rf "$dir"; mkdir -p "$dir/data"; start=$SECONDS
     town=$(grep -o 'town="[^"]*"' "$route" | head -1 | cut -d'"' -f2)
+    # Another process on the node can hold a worker's port, and CARLA then dies on bind for every route that worker
+    # takes (job 42468330: 85 of 144 routes lost). Take the first block of six ports, from the worker's own up in
+    # steps of 3000, that all bind now.
+    port=$("$PY" -c "import socket, sys
+for base in range(int(sys.argv[1]), 65530, 3000):
+    try:
+        for p in range(base, base + 6):
+            s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(('', p)); s.close()
+        print(base); break
+    except OSError:
+        continue" $((20000 + (SLURM_JOB_ID % 300) * 60 + w * 10)))
     setsid "$CARLA/CarlaUE4.sh" $RENDER -nosound -carla-rpc-port=$port -carla-streaming-port=$((port + 3)) \
       > "$dir/carla.log" 2>&1 &
     server=$!
@@ -87,7 +98,8 @@ worker() {
     done
     wait $eval || echo "worker $w $stem: evaluator exit $?"
     kill -- -$server 2>/dev/null || true
-    sleep 5
+    sleep 10
+    kill -9 -- -$server 2>/dev/null || true  # a CARLA that ignores TERM keeps its ports
     if [ "$LANE" = P ]; then
       # The PlanT loader reads slurm/run_files/logs/qsub_out<first parts of results.json.gz's timestamp>.log.
       for d in "$dir"/data/*/; do

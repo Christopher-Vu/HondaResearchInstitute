@@ -8,6 +8,16 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-03 — A taken port killed every route of a collection worker
+
+The first S4 collection jobs (`closed-loop-s4/collect.sbatch`, 42468330-31) lost 85 of 144 Lane T targeted routes.
+Each worker had a fixed CARLA port, and on five workers something else on the node already held one of its ports:
+CARLA died at start (`bind: Address already in use`, then signal 11), the client waited out its 600 s timeout, and
+the same happened on every later route of that worker, 17 times each. It failed even on a worker's first route,
+so a leftover CARLA of our own was not the only cause. Fix: before each route the worker takes the first block of
+six ports that all bind right then, and kills CARLA's process group with SIGKILL after the TERM. Also: three Lane P
+jobs at K=4 on one A5000 node (savio4) ran one out of memory (42468339); Lane P now runs K=3 there.
+
 ## 2026-11-30 — "CUDA out of memory" with the GPU five-sixths empty: host RAM limits routes per GPU
 
 **Expected:** TF++ eval routes share an A40 until its 48 GB fill up. Four routes peaked at 8.8 GB, so six or eight
