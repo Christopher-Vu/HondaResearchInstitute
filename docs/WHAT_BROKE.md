@@ -20,7 +20,9 @@ checkout, `.runtime/carla-linux/CarlaUE4`, `.runtime/fail2drive-src/team_code`, 
 42512648-54, died in a second on `cp: ... srunner: Permission denied`). Unaffected: `.git`, `tfpp-venv`,
 `tfpp-ckpt`, `plant2-ckpt`, `simlingo/`, `plant2/PlanT`, and the new folders `cl-arms/`, `cl-dev/` (whose symlinks
 point into the dead tree). We cancelled the one running collection (42505083), which was writing into it. Nothing to
-do on our side but wait or ask the cluster's help desk; data is presumably intact.
+do on our side but wait or ask the cluster's help desk; data is presumably intact. Savio announced the outage the same
+morning (savio-announce, Dec 3: MDT3 out of inodes; "Permission denied" on `/global/scratch/users` is a listed
+symptom; status at https://brc-savio.statuspage.io/).
 
 Separately, in the same night: TF++'s evaluator from Fail2Drive calls `CarlaDataProvider.set_random_seed`, which the
 stock Bench2Drive scenario tree lacks, so every Lane T dev route ended "Failed" (42512911-15). The job now adds the
