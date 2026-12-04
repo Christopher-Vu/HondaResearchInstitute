@@ -5,6 +5,24 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-03 — The research page now shows the ten new methods
+
+Jerry asked for the newest result on the public research page (https://failure-axis-status.vercel.app/research),
+with what it means. The newest result is the method search of 2026-12-01: ten new activation methods on the
+development pool, none above the frozen finalist m23 (see the entry for 2026-12-01).
+
+A new section, "Ten new activation methods", shows each method's score overall and on each of the three failure
+types, against m23's score as a tick, with the three reference methods on top. The numbers live once in
+`dashboard/src/data/method-search.json`, and a test checks each one against its row in `VARIANTS.md`. Below the
+chart, four short notes say what the search means: changing the clustering recipe did not close the gap; the
+pedestrian failures stayed out of reach; one method found the custom-obstacle failures at 0.387 (measured, not
+checked under resampling); and none of it counts as a result, because the pool has been read by 242 methods.
+
+The page was deployed by hand. The local build now stops once with a Next.js security warning for version 16.4.3
+and passes on a second run; Vercel built it without complaint. The Next.js upgrade is still not done.
+
+---
+
 ## 2026-12-02/03 (night) — Closed loop: Lane P arms trained, Lane T held up; Savio scratch half unreadable
 
 This night aimed to finish S4 (expert driving data for each training arm) and S5 (fine-tunes) for both lanes before
