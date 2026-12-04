@@ -1,9 +1,9 @@
 # Pre-registration — closed loop (discovery to repair)
 
-**Status: DRAFT, not approved, not tagged.** Written 2026-12-01 by an agent for Chris. It becomes binding when Chris
-approves it and it is tagged `closed-loop-prereg-v1` (planned by 2026-12-04), before any fine-tuned model is
-evaluated anywhere. Items marked **[DECIDE]** need Chris's call before the tag; each has a proposal. Changes after the
-tag go in a dated amendment section at the end, labelled post hoc where they follow data.
+**Status: approved by Chris 2026-12-04, tagged `closed-loop-prereg-v1`.** Written 2026-12-01 by an agent for Chris;
+the open decisions were settled on 2026-12-04 (each marked *decided 2026-12-04* below), before any fine-tuned model
+was evaluated anywhere. Changes after the tag go in a dated amendment section at the end, labelled post hoc where they
+follow data.
 
 Nothing here has been read from Fail2Drive outcomes of any fine-tuned model: none exists yet. The CONFLICTS entries
 this plan needs are C44–C50 (`CONFLICTS.md`), added in the same commit.
@@ -45,14 +45,14 @@ only in where the targets came from (discovered modes vs an LLM's hazard list wr
 - The expert is PDM-Lite, in each lane's own data format (Lane T: Fail2Drive's `team_code/data_agent.py`; Lane P:
   PlanT 2.0's `carla_garage/data_agent.py`), on the stock scenario trees, never Fail2Drive's.
 - **F** is set from measured collection throughput before data generation starts, equal across arms within a lane.
-  **[DECIDE]** proposal: Lane T F = 34,000 frames (~300 expert routes; at ~2.5 s wall per frame that is ~24 A40-hours
-  one route per GPU, *estimate*). Lane P F set the same way once its smoke run measures collection speed. If data
-  generation falls short by Dec 8, every arm uses the smallest volume reached, and that is recorded.
+  *Decided 2026-12-04:* **F = 34,000 frames per arm in both lanes.** Lane P's arms were built at F with no shortfall.
+  Lane T trains on the expert data collected before the Savio scratch outage (2026-12-03 to 12-04); the planned
+  top-up collection is skipped to keep the freeze date. Measured shortfall in the Lane T arm build (dry run,
+  2026-12-04): replay 30,535 of 34,000 frames, the same replay for every arm; caption target 3 has 1,931 of its 2,266
+  frames. Every other component is at budget. The final counts are in the arm manifests.
 - **Replay:** Lane T, PDM-Lite routes on ordinary Bench2Drive training routes outside Town13 (the released training set
   is private); Lane P, a seeded sample of the released PlanT 2.0 dataset excluding Town13.
-- The optional oracle arm (A4) is **not** pre-registered here. **[DECIDE]** proposal: drop it unless the Fail2Drive
-  authors confirm by Dec 4 that writing scenarios from their type names is allowed; if it is added, it is labelled
-  exploratory and never enters a test.
+- The optional oracle arm (A4) is **dropped** (*decided 2026-12-04*).
 - Expert correction (DAgger) is not part of this plan (C49).
 
 ## 3. Targets
@@ -63,7 +63,7 @@ only in where the targets came from (discovered modes vs an LLM's hazard list wr
 3. Take the top K = 3 modes the spec writer marks authorable. If fewer than 3 are authorable, take what there is (at
    least 1) and record it.
 
-**Hazard arm:** one call to the same model with the fixed prompt `prompts/hazard_list.md` (no rollouts, no Fail2Drive
+**Hazard arm** (*rule decided 2026-12-04*): one call to the same model with the fixed prompt `prompts/hazard_list.md` (no rollouts, no Fail2Drive
 mention) asking for 10 ranked hazards; take the first K (K equal to the caption arm's) that the spec writer marks
 authorable. This mirrors the caption rule; the plan's earlier wording ("first K") would leave the arm short when a
 listed hazard is not authorable.
@@ -112,7 +112,9 @@ The hazard arm's targets are the same for both lanes (the hazard call sees no ro
   vs the same roads without the hazard.
 - A variant is used for training when the expert finishes it and its only infractions are minimum-speed ones (the
   trainers' own filter).
-- **Fail2Drive rule audit** (`EXECUTION-PLAN` §8): a script, run before every fine-tune with its output committed,
+- **Fail2Drive rule audit** (`EXECUTION-PLAN` §8; `docs/research/experiments/closed-loop-s4/audit.py`): run before
+  every Lane T fine-tune with its output committed. Lane P was fine-tuned before the script existed; it is run over
+  Lane P's arms before the Lane P freeze, and that it ran late is recorded. The script
   fails if any training scenario uses a blueprint off the stock whitelist, any training route comes from Fail2Drive's
   route set or is in Town13, or any scenario class comes from Fail2Drive's scenario tree.
 
@@ -124,12 +126,14 @@ only minimum-speed infractions; jobs 42418557, 42418560, 42431266, 42431267): ca
 
 - Full fine-tune from the released checkpoint (no frozen modules; C47), fresh optimiser, the same hyperparameters for
   every arm in a lane.
-- **Hyperparameter choice:** before the freeze, on the dev sets only (pooled over both arms' targets) plus Bench2Drive
-  dev routes. Knobs: learning rate, steps, warm-up. At most 3 settings per lane, all logged. Fail2Drive is not used.
-- **Training seeds:** **[DECIDE]** proposal: 1 seed per arm, a second if compute allows by the freeze; the primary
-  test uses seed 1 only, and any second seed is reported descriptively.
-- **Freezes (binding, C50):** `closed-loop-freeze-P` by 2026-12-10 12:00 PT, `closed-loop-freeze-T` by 2026-12-11
-  12:00 PT. What is trained by then is what is evaluated.
+- **Hyperparameters, fixed without a dev-tuning round** (*decided 2026-12-04*; the outage left no time for one):
+  learning rate 3e-5 (Lane T) and 1e-5 (Lane P), 2 epochs, the trainers' default schedule otherwise. They were chosen
+  before any fine-tuned model was driven anywhere.
+- **Training seeds** (*decided 2026-12-04*): seeds 1 and 2 per arm. The primary tests use seed 1 only; seed 2 is
+  reported descriptively.
+- **Freezes (binding, C50):** each lane is frozen as soon as its seed-1 arms are trained (*decided 2026-12-04*), and
+  at the latest `closed-loop-freeze-P` by 2026-12-10 12:00 PT and `closed-loop-freeze-T` by 2026-12-11 12:00 PT. What
+  is trained by then is what is evaluated. A freeze tag records the sha256 of every checkpoint it freezes.
 
 ## 6. Evaluation
 
@@ -139,8 +143,8 @@ Lane T's set is computed from the hashed files above and its route-id list commi
 the 118 failing rollouts of consensus modes 1-3, pool ids mapped to route files by their XML id), Lane P 34 routes
 (`results/closed-loop/eval/targeted-P.txt`; from 95 failing rollouts of modes 1-3).
 
-**Seeds:** fresh traffic seeds not used in any earlier pool: **[DECIDE]** proposal 301–315 (15 seeds) for priority 1–3,
-extended to 320 if time allows, the same seeds for every arm. Seeds already used: 24, 25, 26, 101–106.
+**Seeds** (*decided 2026-12-04*): fresh traffic seeds not used in any earlier pool, 301–315 (15 seeds) for priorities
+1–3, the same seeds for every arm. Seeds already used: 24, 25, 26, 101–106.
 
 **Priority order** (a cut drops only the tail):
 1. A0 and A2 on the targeted set × all eval seeds (H1).
@@ -148,7 +152,10 @@ extended to 320 if time allows, the same seeds for every arm. Seeds already used
 3. A1 on the same.
 4. Bench2Drive subset, A0 and A2 × 2 seeds (H4): 60 routes drawn without replacement from
    `bench2drive220.xml` with `random.Random(20261204).sample(sorted(route_ids), 60)`.
-5. All other Fail2Drive routes × 1–2 seeds, all arms (H5).
+5. Dev sets, A0 and A2 seed 1 × seeds 501–502 (H3).
+6. All other Fail2Drive routes × 1–2 seeds, all arms (H5).
+
+Priorities 1–3 are required; 4–6 run if time allows (*decided 2026-12-04*).
 
 A0 is re-run alongside the other arms in the same job configuration; earlier base rollouts are not reused.
 
@@ -166,7 +173,7 @@ full routes are used. Either way the mode is fixed before the freeze and recorde
 - **Test (H1, H2):** one-sided paired difference in failure rate, route-cluster bootstrap (resample routes with all
   their seeds), 10,000 draws, seeded; report the 95% interval and p. A lost rollout (crash, no result) is reported and
   its (route, seed) pair dropped from every arm of that comparison.
-- **α = 0.05** one-sided. **[DECIDE]** (proposal; matches the earlier preregistrations' level).
+- **α = 0.05** one-sided (*decided 2026-12-04*).
 - **Within a lane:** H2 is tested only if H1 passes (fixed sequence).
 - **Across lanes:** Holm over the two lanes' H1 tests; each lane's H2 then at the level its H1 was tested at. If a lane
   is dropped (Lane P go/no-go, Dec 2), Lane T is tested alone at α.
