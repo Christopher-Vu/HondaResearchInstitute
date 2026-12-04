@@ -33,6 +33,8 @@ reservation (from Dec 3 10:11, no end set), so nothing runs yet. Everything is q
   of 34k frames) and one caption target (1,931 of 2,266).
 - Dev runs: Lane T base on fail2drive's evaluator with the seed fix (42517583/85/87/89); Lane P base resumed
   (42517584/86/88/90); Lane P arms A1-A3 seed 1 on eval seeds 501-502 (42517591-97).
+- **Savio allocation ends 2026-12-18** (MyBRC portal, checked Dec 4; 60% of its 200k SUs used, program-wide). Copy
+  results off before then; savio4 GPUs are also reserved from Dec 15/17.
 - Risk: Lane T trainings (7 h limit) cannot start after ~Dec 10 02:00 (A40 reservation 09:00). If the reservation is
   still on by ~Dec 8, fall back per the plan (train what exists, equal across arms; drop seed 2).
 

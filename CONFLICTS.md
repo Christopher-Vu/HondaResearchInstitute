@@ -941,4 +941,5 @@ and A3 could differ.
 
 `closed-loop-freeze-P` by 2026-12-10 12:00 PT and `closed-loop-freeze-T` by 2026-12-11 12:00 PT. A missed gate takes
 its fallback (`docs/prereg-closed-loop.md` §9); dates never slip. **Why:** the report is due Dec 18, Chris has finals
-Dec 14–18, and Savio access may end Dec 18.
+Dec 14–18, and Savio access may end Dec 18 (confirmed 2026-12-04 in the MyBRC portal: the `ic_cdss170fall` allocation is active
+2026-09-18 to 2026-12-18; 120,200 of 200,000 SUs used, shared across the program).
