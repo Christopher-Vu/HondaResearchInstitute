@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-04 13:45 PT (scratch readable; all nodes in a maintenance reservation; Lane T chain queued)
+Last updated: 2026-12-04 evening PT (prereg tagged, Lane P frozen, everything queued behind the maintenance reservation)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -24,6 +24,22 @@ Last updated: 2026-12-04 13:45 PT (scratch readable; all nodes in a maintenance 
 ---
 
 ## Current position
+
+**2026-12-04 evening PT: closed-loop prereg approved and tagged (`closed-loop-prereg-v1`); Lane P frozen
+(`closed-loop-freeze-P`, `results/closed-loop/freeze-P.md`). Nothing runs yet: every node is still in the
+`mdt0003_inodes_full` reservation. Queued to start unattended when it lifts:**
+- Lane T trainings T-{A1,A2,A3}-s{1,2} (42517599-604, A40, lr 3e-5, 2 epochs) on `cl-arms/T`, built on the login node
+  from the data already collected (fill collection cancelled, prereg decision 1). Rule audit passed on both lanes'
+  arms (`results/closed-loop/audit/`; Lane P's ran after its training, recorded).
+- Lane P Fail2Drive eval, 60 jobs `cl-evP-*` (A5000): A0, A2, A3, A1 (seed-1 checkpoints) x seeds 301-315 on the 34
+  targeted routes, in that order (42517630-89), output `cl-eval/P/<arm>/s<seed>/`. Score once all finish:
+  `closed-loop-s6/score.py lane P ...`.
+- Smoke dev runs kept: Lane T base (42517583), Lane P arm (42517591). The other dev runs were cancelled (no dev
+  tuning, prereg decision 2).
+- **Next by hand:** when the Lane T trainings finish, hash checkpoints, tag `closed-loop-freeze-T`, queue Lane T eval
+  (`collect.sbatch` with `CKPT_DIR`, `BENCH=f2d`, `OUT_ROOT=cl-eval/T/<arm>`, `SET=s<seed>`; untested path). Then the
+  Bench2Drive 60-route subset and the dev-set (H3) runs.
+- GPUs: idle only because of the reservation; nothing else blocks.
 
 **2026-12-04 13:45 PT: scratch readable again, but every node sits in Savio's `mdt0003_inodes_full` maintenance
 reservation (from Dec 3 10:11, no end set), so nothing runs yet. Everything is queued to run unattended when it lifts:**

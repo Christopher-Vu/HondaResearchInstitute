@@ -5,6 +5,24 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-04 — Closed-loop preregistration approved; Lane P frozen; everything queued
+
+Chris approved all eleven open decisions in the closed-loop preregistration (the plan for fine-tuning each driving
+model on scenarios written from its own discovered failures, and testing whether that beats generic and
+hazard-list scenarios). The agent wrote them into `docs/prereg-closed-loop.md`, marked conflicts C44-C50 approved,
+and tagged `closed-loop-prereg-v1`. The main changes from the draft: fixed learning rates with no tuning round, the
+Lane T (TransFuser++) data used as already collected rather than topped up, and each lane frozen as soon as it is
+trained.
+
+New code: the rule audit (`closed-loop-s4/audit.py`, which checks that no training data comes from Fail2Drive's
+routes, scenario classes or added assets, or from Town13), a Fail2Drive option for the TF++ evaluation job, and the
+scorer (`closed-loop-s6/score.py`). The audit passed on both lanes' training sets; for Lane P (PlanT) it ran two days
+after training, which `results/closed-loop/freeze-P.md` records. Lane P was then frozen with its checkpoint hashes.
+
+Savio's nodes are still all held by the maintenance reservation, so the six Lane T trainings and 60 Lane P
+evaluation jobs are queued to start when it lifts. One self-inflicted delay: a background job on the login node
+held the agent's only ssh session for about an hour ([WHAT_BROKE](WHAT_BROKE.md) 2026-12-04).
+
 ## 2026-12-04 — How many test seeds the training loop needs, checked on stand-in data
 
 Jerry asked this side to help the closed loop (fine-tuning a driving model on scenarios written from its discovered
