@@ -8,6 +8,13 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-04 — A background job on the login node held the agent's only ssh session
+
+The Lane T arm build was started on the login node with `nohup ... &` inside `ssh savio 'bash -s'`. nohup redirects
+stdin only when it is a terminal, so the process kept the ssh channel's stdin open, and the shared connection's one
+session stayed taken until the build ended: every later `ssh savio` got "Session open refused by peer". Start
+login-node background work with `nohup CMD < /dev/null > LOG 2>&1 &` (or `setsid`), so the session closes at once.
+
 ## 2026-12-03 — Savio scratch's full metadata server now refuses access: CARLA and all S4 data unreachable
 
 Expected: MDT3, one of the four metadata servers behind `/global/scratch` (100% of its inodes used since about Dec 2),
