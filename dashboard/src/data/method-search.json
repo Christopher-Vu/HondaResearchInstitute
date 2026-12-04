@@ -1,0 +1,23 @@
+{
+  "source": "docs/research/experiments/f2d-dev-simlingo/VARIANTS.md, section \"Exploratory, H21b pool, laptop j28-j39\"; full reports results/h21/j28/report.md and results/h21/20261201-004543-22863/report.md",
+  "date": "2026-12-01",
+  "pool": { "name": "H21b", "routes": 593, "failing": 174, "triesBefore": 232, "triesAfter": 242 },
+  "gaps": ["Custom obstacles", "Wall", "Pedestrians on road"],
+  "references": [
+    { "id": "m23", "name": "Activation finalist", "score": 0.395, "gaps": [0.210, 0.529, 0.444] },
+    { "id": "B3-infraction", "name": "Infraction log", "score": 0.287, "gaps": [0.394, 0.200, 0.267] },
+    { "id": "B3-behaviour", "name": "Behaviour monitoring", "score": 0.152, "gaps": [0.191, 0.165, 0.101] }
+  ],
+  "rows": [
+    { "id": "j28", "family": "scene", "name": "Fuse two views by how often routes cluster together", "score": 0.212, "gaps": [0.243, 0.268, 0.125], "minusM23": [-0.182, -0.357, 0.053] },
+    { "id": "j29", "family": "scene", "name": "The same, groups ranked by tightness", "score": 0.149, "gaps": [0.214, 0.167, 0.067], "minusM23": [-0.245, -0.443, 0.031] },
+    { "id": "j30", "family": "scene", "name": "Subtract what passing routes that drove alike saw", "score": 0.288, "gaps": [0.228, 0.529, 0.106], "minusM23": [-0.107, -0.274, 0.032] },
+    { "id": "j31", "family": "scene", "name": "The same, matched among failing routes", "score": 0.306, "gaps": [0.269, 0.529, 0.120], "minusM23": [-0.088, -0.261, 0.065] },
+    { "id": "j32", "family": "scene", "name": "Keep what the image and planner sides share", "score": 0.310, "gaps": [0.244, 0.529, 0.156], "minusM23": [-0.085, -0.241, 0.061] },
+    { "id": "j33", "family": "scene", "name": "The same, with driving behaviour removed first", "score": 0.282, "gaps": [0.243, 0.529, 0.075], "minusM23": [-0.112, -0.293, 0.048] },
+    { "id": "j34", "family": "stability", "name": "Keep groups that recur over 300 clusterings", "score": 0.157, "gaps": [0.140, 0.275, 0.056], "minusM23": [-0.238, -0.457, -0.017] },
+    { "id": "j36", "family": "stability", "name": "Several pass/fail boundaries at once", "score": 0.295, "gaps": [0.258, 0.529, 0.099], "minusM23": [-0.099, -0.283, 0.033] },
+    { "id": "j38", "family": "stability", "name": "Group, then check each group with a second view", "score": 0.327, "gaps": [0.387, 0.429, 0.167], "minusM23": [-0.067, -0.279, 0.146] },
+    { "id": "j39", "family": "stability", "name": "The same, checked on the early route", "score": 0.161, "gaps": [0.387, 0.000, 0.097], "minusM23": [-0.233, -0.476, 0.029] }
+  ]
+}

@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AgainstLuckClip } from "@/components/research/AgainstLuckClip";
 import { BlindModelClip } from "@/components/research/BlindModelClip";
+import { MethodSearch } from "@/components/research/MethodSearch";
 import { ResultsExplorer } from "@/components/research/ResultsExplorer";
 import { ThreeModelsClip } from "@/components/research/ThreeModelsClip";
 import { Section } from "@/components/Section";
+import search from "@/data/method-search.json";
 import { FINAL } from "@/lib/research";
 import { REPO_URL } from "@/lib/source";
 
@@ -21,6 +23,7 @@ const TIMELINE = [
   { date: "2026-11-28", event: "Two independent checks of the final table." },
   { date: "2026-11-29", event: "Chance check against random groups, added after the results." },
   { date: "2026-11-30", event: "Chance check rerun with 100,000 draws and one bar over 16 comparisons." },
+  { date: "2026-12-01", event: "Ten new activation methods tried on the development pool; none beat the finalist." },
 ];
 
 const OPEN = [
@@ -107,6 +110,10 @@ export default function ResearchPage() {
         <ResultsExplorer />
       </Section>
 
+      <Section id="method-search" title="Ten new activation methods" className="mt-14" aside={<span className="t-label">Development pool, {search.date}</span>}>
+        <MethodSearch />
+      </Section>
+
       <Section id="methods" title="What each method reads" className="mt-14">
         <div className="t-label hidden grid-cols-[14rem_minmax(0,1fr)_minmax(0,1fr)] gap-x-8 pb-2 md:grid" aria-hidden>
           <span />
@@ -128,6 +135,7 @@ export default function ResearchPage() {
       <footer className="t-label mt-16 space-y-1 border-t border-hairline pt-5">
         <p>Leads and intervals: {FINAL.finalTable.source}; SimLingo and TransFuser++: {FINAL.devModels.source}.</p>
         <p>Chance check: {FINAL.chance.source}. Methods: {FINAL.methods.source}.</p>
+        <p>New methods: {search.source}.</p>
       </footer>
     </div>
   );
