@@ -28,9 +28,15 @@ OUT=${OUT_ROOT:-$ROOT/results/savio/closed-loop-data/$LANE}/$SET
 # Evaluation (S6 dev sets), LANE=T only: CKPT_DIR=<a TF++ checkpoint folder: config.json + model*.pth> drives
 # Fail2Drive's team_code/sensor_agent.py instead of the expert, saves no data and runs the default track.
 # OUT_ROOT replaces results/savio/closed-loop-data/<lane>; SET then names the run; SEED fixes the traffic seed.
+# BENCH=f2d (with CKPT_DIR only; S6 Fail2Drive eval): Fail2Drive's CARLA build and scenario tree, as the TF++
+# discovery pool ran, for Fail2Drive route lists; the log is then evaluator.log, as the harness's scorer reads.
+BENCH=${BENCH:-stock}
+[ "$BENCH" = stock ] || [ -n "${CKPT_DIR:-}" ] || { echo "BENCH=$BENCH is for evaluation only (set CKPT_DIR)" >&2; exit 2; }
+LOG=collect.log; [ "$BENCH" = stock ] || LOG=evaluator.log
 mkdir -p "$OUT"
 mapfile -t ROUTES < <(sed -n "${3:-1},${4:-\$}p" "$1")
 for ROUTE in "${ROUTES[@]}"; do
+  [ "$BENCH" = stock ] || break  # evaluation on Fail2Drive's own routes; nothing from it is trained on
   grep -q 'town="Town13"' "$ROUTE" && { echo "$ROUTE is in Town13: never train there" >&2; exit 2; }
   case "$ROUTE" in *fail2drive*) echo "$ROUTE looks like a Fail2Drive route" >&2; exit 2;; esac
 done
@@ -40,7 +46,7 @@ if command -v nvidia-smi > /dev/null && nvidia-smi -L > /dev/null 2>&1; then
   GPU_LOG=$!
 fi
 SR=$(mktemp -d "/tmp/cl-sr-$SLURM_JOB_ID.XXXX")
-trap 'kill ${GPU_LOG:-} 2>/dev/null; pkill -P $$ 2>/dev/null; rm -rf "$SR"; true' EXIT
+trap 'kill ${GPU_LOG:-} 2>/dev/null; pkill -P $$ 2>/dev/null; case "$SR" in /tmp/*) rm -rf "$SR";; esac; true' EXIT
 
 export DATAGEN=1 DEBUG_CHALLENGE=0 REPETITION=0 CARLA_ROOT=$CARLA
 if [ "$LANE" = T ]; then
@@ -55,10 +61,15 @@ if [ "$LANE" = T ]; then
     # take (job 42512659: every route "Agent crashed"). Policies run on Fail2Drive's leaderboard, as TF++ always has,
     # with stock Bench2Drive scenario classes (SimLingo's copy), never Fail2Drive's.
     LB=$F2D/leaderboard AGENT=$F2D/team_code/sensor_agent.py
-    cp -rs "$ROOT/.runtime/simlingo/Bench2Drive/scenario_runner/." "$SR/"
     export DATAGEN=0
+    if [ "$BENCH" = f2d ]; then
+      CARLA=$ROOT/.runtime/fail2drive-carla CARLA_ROOT=$ROOT/.runtime/fail2drive-carla
+      rmdir "$SR"; SR=$F2D/scenario_runner
+    else
+      cp -rs "$ROOT/.runtime/simlingo/Bench2Drive/scenario_runner/." "$SR/"
+    fi
   fi
-  ln -s "$ROOT/.runtime/simlingo/team_code/speed_limits" "$SR/speed_limits"
+  [ "$BENCH" = f2d ] || ln -s "$ROOT/.runtime/simlingo/team_code/speed_limits" "$SR/speed_limits"
   export WORK_DIR=$F2D PYTHONPATH=$CARLA/PythonAPI/carla:$LB:$SR:$F2D/team_code
 else
   P2=$ROOT/.runtime/plant2
@@ -68,7 +79,7 @@ else
   AGENT=$P2/carla_garage/data_agent.py RUN_DIR=$P2 RENDER=-nullrhi
   export PYTHONPATH=$CARLA/PythonAPI:$CARLA/PythonAPI/carla:$LB:$SR:$P2/carla_garage
 fi
-ln -s "$ROOT/docs/research/experiments/closed-loop-s2/authored_obstacle.py" "$SR/srunner/scenarios/"
+[ "$BENCH" = f2d ] || ln -s "$ROOT/docs/research/experiments/closed-loop-s2/authored_obstacle.py" "$SR/srunner/scenarios/"
 export SCENARIO_RUNNER_ROOT=$SR LEADERBOARD_ROOT=$LB
 
 worker() {
@@ -111,12 +122,12 @@ m.LeaderboardEvaluator.find_free_port = lambda self, *a, **k: int(os.environ['HR
 m.main()" --port=$port --traffic-manager-port=$((port + 5)) \
       --traffic-manager-seed=${SEED:-$((FIRST + i))} --routes="$route" --repetitions=1 $TRACK \
       --checkpoint="$dir/result.json" --agent="$AGENT" --agent-config="$AGENT_CONFIG" --debug=0 --resume=0 --timeout=600) \
-      > "$dir/collect.log" 2>&1 &
+      > "$dir/$LOG" 2>&1 &
     eval=$!
     # PlanT's collector kills on these last lines: the evaluator hangs and never exits (WHAT_BROKE 2026-11-30).
     while kill -0 $eval 2>/dev/null; do
       sleep 15
-      if tail -n 1 "$dir/collect.log" | grep -qE 'Actor.*not found!|Watchdog exception - Timeout|re-raising signal 11'; then
+      if tail -n 1 "$dir/$LOG" | grep -qE 'Actor.*not found!|Watchdog exception - Timeout|re-raising signal 11'; then
         echo "worker $w $stem: evaluator hung, killed"; kill $eval; fi
     done
     wait $eval || echo "worker $w $stem: evaluator exit $?"
