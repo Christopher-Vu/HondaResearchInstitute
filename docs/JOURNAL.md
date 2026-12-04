@@ -18,8 +18,10 @@ chart, four short notes say what the search means: changing the clustering recip
 pedestrian failures stayed out of reach; one method found the custom-obstacle failures at 0.387 (measured, not
 checked under resampling); and none of it counts as a result, because the pool has been read by 242 methods.
 
-The page was deployed by hand. The local build now stops once with a Next.js security warning for version 16.4.3
-and passes on a second run; Vercel built it without complaint. The Next.js upgrade is still not done.
+The page was deployed by hand. The local build had started to stop with a Next.js security error for version
+16.4.3. At Jerry's yes, Next.js and its lint config went to 16.4.6, the newest patch of the same minor version
+(cc17b67). `pnpm audit` then reported no known vulnerabilities, the build passed on its first run, every page
+answered 200 locally and live, and the site was redeployed.
 
 ---
 
