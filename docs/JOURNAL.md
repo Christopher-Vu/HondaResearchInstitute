@@ -5,6 +5,34 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-04 — How many test seeds the training loop needs, checked on stand-in data
+
+Jerry asked this side to help the closed loop (fine-tuning a driving model on scenarios written from its discovered
+failures) find useful data. The loop itself could not move today. Every Savio node sat in a maintenance reservation,
+Chris's queued jobs were waiting on it, and files under `hri-tfpp` on scratch stalled on every read from the login
+node. One of those stalled reads also held the only ssh session the shared connection allows, so Jerry had to log
+in twice.
+
+What could be done before Chris tags the closed-loop plan (due today) is a power check: the chance that the
+planned test of H1 (the caption-targeted arm fails less than the base model on the targeted routes) finds a real
+improvement, for a given number of test seeds. `docs/research/experiments/closed-loop-power/power.py` simulates the
+test exactly as the plan writes it (paired on route and seed, route-cluster bootstrap, one-sided). It takes the base
+failure rate of each targeted route from base-model outcomes, and varies what those outcomes cannot tell: how
+strongly the two models' results on the same seed move together, and whether the improvement is spread evenly or
+falls on half the routes.
+
+The base outcomes it needs (TF++ and PlanT on the targeted routes) are on the unreadable scratch, so it ran on
+SimLingo's test pool for the same routes as a stand-in, and every number below is a simulation on that stand-in.
+With 15 test seeds, a 20% relative cut in failures is found with probability 0.97 or more in every setting tried; a
+10% cut only 0.62 to 0.92 of the time, and about 30 seeds bring it to 0.86 or more. H2 (caption arm against hazard
+arm) compares two fine-tuned models whose gap is probably smaller, so it is the test that would need more seeds.
+Details: `results/closed-loop/README.md`. To do when scratch reads work: rerun on each lane's own base outcomes.
+
+Nothing here is a training-loop outcome, so it did not go on the poster or the mock paper. Chris confirmed today that
+the Savio allocation ends on 2026-12-18.
+
+---
+
 ## 2026-12-03 — The research page now shows the ten new methods
 
 Jerry asked for the newest result on the public research page (https://failure-axis-status.vercel.app/research),
