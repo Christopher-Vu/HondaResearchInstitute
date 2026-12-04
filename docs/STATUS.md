@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-03 04:40 PT (Lane P arms trained; Savio scratch MDT3 unreadable, all CARLA work blocked)
+Last updated: 2026-12-04 13:45 PT (scratch readable; all nodes in a maintenance reservation; Lane T chain queued)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -24,6 +24,18 @@ Last updated: 2026-12-03 04:40 PT (Lane P arms trained; Savio scratch MDT3 unrea
 ---
 
 ## Current position
+
+**2026-12-04 13:45 PT: scratch readable again, but every node sits in Savio's `mdt0003_inodes_full` maintenance
+reservation (from Dec 3 10:11, no end set), so nothing runs yet. Everything is queued to run unattended when it lifts:**
+- Lane T fill collection (42517578-82: 248 garage + 9 targeted routes without an outcome), then assembly of the Lane T
+  arms into `cl-arms/T` (42517598, CPU, after the collection), then six trainings T-{A1,A2,A3}-s{1,2}, lr 3e-5, 2 epochs
+  (42517599-604, after the assembly). A dry run on the data already collected filled every group except replay (30.5k
+  of 34k frames) and one caption target (1,931 of 2,266).
+- Dev runs: Lane T base on fail2drive's evaluator with the seed fix (42517583/85/87/89); Lane P base resumed
+  (42517584/86/88/90); Lane P arms A1-A3 seed 1 on eval seeds 501-502 (42517591-97).
+- Risk: Lane T trainings (7 h limit) cannot start after ~Dec 10 02:00 (A40 reservation 09:00). If the reservation is
+  still on by ~Dec 8, fall back per the plan (train what exists, equal across arms; drop seed 2).
+
 
 **2026-12-03 04:40 PT: closed loop blocked by Savio scratch — files on its full metadata server read "Permission
 denied" since ~03:00, including CARLA, Fail2Drive's team_code and all S4/S5 output** ([WHAT_BROKE](WHAT_BROKE.md)
