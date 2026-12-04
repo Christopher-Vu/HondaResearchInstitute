@@ -1,0 +1,16 @@
+{
+ "lane": "T",
+ "arm_dir": "/global/scratch/users/christophervu/cl-arms/T",
+ "manifest_sha256": "4e0af33bf22a1adc5fb1e288d8309be281c045f66cecb938a3b609873a9448b5",
+ "whitelist_sha256": "f25020be7073a2f29c39d5717449e1a59e84beb7487ff20b8bc9b69f82b93900",
+ "fail2drive_only_classes": 19,
+ "fail2drive_route_files": 221,
+ "checked": {
+  "routes": 1552,
+  "route_files": 604,
+  "released_folders": 0,
+  "links": 1552
+ },
+ "passed": true,
+ "violations": {}
+}
