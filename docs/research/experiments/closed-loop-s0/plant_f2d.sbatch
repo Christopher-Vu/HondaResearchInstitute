@@ -20,6 +20,8 @@
 #   BENCH=stock       stock CARLA 0.9.15 and the stock garage trees plus authored_obstacle.py (training/dev towns),
 #                     instead of Fail2Drive's build and trees;
 #   HRI_FRAME_EVERY=0 no camera and CARLA -nullrhi (only outcomes, controls and collisions are recorded).
+#   ROUTE_WALL=<s>    wall-clock limit per route (default 2400). On CPU nodes heavy routes run at 0.02-0.05x real
+#                     time and need several hours; a route cut off leaves no outcome and is redone on rerun.
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 ROOT=$PWD
@@ -79,7 +81,7 @@ for base in range(int(sys.argv[1]), 65530, 3000):
     sleep 45
     # Fail2Drive's evaluator ignores --traffic-manager-port and takes the first port from 2000 up that binds on
     # localhost, so parallel workers collide (bind error, job 42451287); this pins it to the worker's own port.
-    (cd "$P2/PlanT" && HRI_OUT=$dir HRI_TM_PORT=$((port + 5)) exec timeout 2400 "$PY" -u -c "import os, sys
+    (cd "$P2/PlanT" && HRI_OUT=$dir HRI_TM_PORT=$((port + 5)) exec timeout ${ROUTE_WALL:-2400} "$PY" -u -c "import os, sys
 import leaderboard.leaderboard_evaluator_local as m
 m.LeaderboardEvaluator.find_free_port = lambda self, *a, **k: int(os.environ['HRI_TM_PORT'])
 m.main()" \

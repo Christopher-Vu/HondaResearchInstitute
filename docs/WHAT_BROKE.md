@@ -8,6 +8,16 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-05 — Heavy Fail2Drive routes outran the 40-minute per-route limit
+
+Both eval sbatches wrap each route in `timeout 2400`, a limit carried over from the collection jobs. The first full
+K=3 Lane P jobs (savio2, CPU) ended after ~5 h each with 24–28 of 34 routes done. The rest were killed at 2,400 s
+(`evaluator exit 124`) with no outcome. CARLA -nullrhi plus PlanT on CPU runs at 0.02–0.05x real time (measured), so a
+route needing 70–100 s of game time takes over an hour. The routes cut off are the heavy ones (pedestrian crowds,
+obstacles), so dropping them would bias the comparison, not just shrink it. Lane T on a V100 (0.19x) lost a few the
+same way. Both sbatches now take `ROUTE_WALL`. The reruns use 21,600 s for Lane P (24 h jobs) and 10,800 s for Lane
+T (the V100 QoS caps jobs at 8 h). Resume redoes only routes with no outcome.
+
 ## 2026-12-05 — Lane T fine-tunes would have died after epoch 1: empty validation set
 
 The Lane T smoke fine-tune (job 42512060, 2026-12-03) ended `ZeroDivisionError` in `train.py`'s `log_losses`, and

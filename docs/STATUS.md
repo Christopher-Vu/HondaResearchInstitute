@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-05 early AM PT (Lane P eval rerunning at K=3 on savio2; Lane T trainings fixed and waiting on A40s)
+Last updated: 2026-12-05 ~10:30 PT (both evals rerunning cut-off routes with a longer per-route limit; Lane T trainings waiting on A40s)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -24,6 +24,12 @@ Last updated: 2026-12-05 early AM PT (Lane P eval rerunning at K=3 on savio2; La
 ---
 
 ## Current position
+
+**2026-12-05 ~10:30 PT: eval reruns for routes cut off by the 40-min per-route limit (WHAT_BROKE).** All 60 Lane P
+seeds are queued to finish with `ROUTE_WALL=21600` and `--time=1-00:00:00`, K=3 (A0/A2 42589290-374; A1/A3 follow-ups
+42589375-417, A1 and A3 s306-315 after their running jobs). 1,139 Lane P routes are done, none of them crashes. Lane T A0
+seeds are queued the same way with `ROUTE_WALL=10800` (42589469-483). Resume redoes only routes with no outcome.
+Score Lane P when every seed has all 34 routes with a status.
 
 **2026-12-05 ~02:30 PT: Lane P eval running (third try); Lane T trainings fixed, waiting on A40s.**
 - Lane P eval, 60 jobs `cl-evP-*` (42548239-397), savio2 `cpu_node`, **K=3**: the first try ran 0 routes (route list

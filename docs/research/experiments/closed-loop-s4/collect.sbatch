@@ -30,6 +30,8 @@ OUT=${OUT_ROOT:-$ROOT/results/savio/closed-loop-data/$LANE}/$SET
 # OUT_ROOT replaces results/savio/closed-loop-data/<lane>; SET then names the run; SEED fixes the traffic seed.
 # BENCH=f2d (with CKPT_DIR only; S6 Fail2Drive eval): Fail2Drive's CARLA build and scenario tree, as the TF++
 # discovery pool ran, for Fail2Drive route lists; the log is then evaluator.log, as the harness's scorer reads.
+# ROUTE_WALL=<s>: wall-clock limit per route (default 2400); heavy Fail2Drive routes need more, and a route cut
+# off leaves no outcome (redone on rerun).
 BENCH=${BENCH:-stock}
 [ "$BENCH" = stock ] || [ -n "${CKPT_DIR:-}" ] || { echo "BENCH=$BENCH is for evaluation only (set CKPT_DIR)" >&2; exit 2; }
 LOG=collect.log; [ "$BENCH" = stock ] || LOG=evaluator.log
@@ -114,7 +116,7 @@ for base in range(int(sys.argv[1]), 65530, 3000):
     # for the garage evaluator, which has no find_free_port.
     # Fail2Drive's evaluator also seeds through CarlaDataProvider.set_random_seed, which the stock scenario tree
     # lacks (job 42512911); add it there, as Fail2Drive defines it.
-    (cd "$RUN_DIR" && { [ -n "${CKPT_DIR:-}" ] || export SAVE_PATH=$dir/data; } && TOWN=$town HRI_TM_PORT=$((port + 5)) exec timeout 2400 "$PY" -u -c "import os
+    (cd "$RUN_DIR" && { [ -n "${CKPT_DIR:-}" ] || export SAVE_PATH=$dir/data; } && TOWN=$town HRI_TM_PORT=$((port + 5)) exec timeout ${ROUTE_WALL:-2400} "$PY" -u -c "import os
 import numpy
 import leaderboard.leaderboard_evaluator_local as m
 from srunner.scenariomanager.carla_data_provider import CarlaDataProvider as C
