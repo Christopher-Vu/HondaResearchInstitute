@@ -8,6 +8,16 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-05 — Lane P eval ran zero routes: the route list was never copied to Savio
+
+Expected the 60 Lane P Fail2Drive eval jobs (42535853–987) to run the 34 targeted routes each. Each failed after
+2 minutes with "routes 0". The Savio checkout is not pulled (it stays at 59348e8, with files copied over by tar), and
+`results/closed-loop/eval/targeted-P.txt` was committed locally but never copied. The sbatch read an empty list and
+ended. The same night, a remote until-loop left the shared ssh connection's one session taken even after the local
+client was gone. Only closing the master (`ssh -O exit savio`) and logging in again freed it. Fix: copied the lists
+over, checked that every route file exists on Savio, and resubmitted (42545539–684). Before submitting from the tar-fed
+checkout, check that every input the job reads is there; the sbatch should refuse an empty route list.
+
 ## 2026-12-04 — A background job on the login node held the agent's only ssh session
 
 The Lane T arm build was started on the login node with `nohup ... &` inside `ssh savio 'bash -s'`. nohup redirects

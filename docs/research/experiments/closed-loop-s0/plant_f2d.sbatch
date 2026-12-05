@@ -42,6 +42,7 @@ else
 fi
 mapfile -t ROUTES < <(sed -n "${2:-1},${3:-\$}p" "$1")
 echo "job $SLURM_JOB_ID seed $SEED K $K routes ${#ROUTES[@]} ($1 lines ${2:-1}-${3:-end})"
+[ ${#ROUTES[@]} -gt 0 ] || { echo "no routes in $1" >&2; exit 1; }
 nvidia-smi --query-gpu=timestamp,name,utilization.gpu,memory.used --format=csv -l 10 > "$OUT/gpu-$SLURM_JOB_ID.csv" &
 GPU_LOG=$!
 trap 'kill $GPU_LOG 2>/dev/null; pkill -P $$ 2>/dev/null; true' EXIT
