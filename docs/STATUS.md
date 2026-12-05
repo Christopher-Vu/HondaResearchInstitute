@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-04 evening PT (prereg tagged, Lane P frozen, everything queued behind the maintenance reservation)
+Last updated: 2026-12-05 early AM PT (Lane P eval rerunning at K=3 on savio2; Lane T trainings fixed and waiting on A40s)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -24,6 +24,21 @@ Last updated: 2026-12-04 evening PT (prereg tagged, Lane P frozen, everything qu
 ---
 
 ## Current position
+
+**2026-12-05 ~02:30 PT: Lane P eval running (third try); Lane T trainings fixed, waiting on A40s.**
+- Lane P eval, 60 jobs `cl-evP-*` (42548239-397), savio2 `cpu_node`, **K=3**: the first try ran 0 routes (route list
+  never copied to Savio's tar-fed checkout); the second ran out of memory at K=6 (measured ~13.6 GB per worker on a
+  62 GB node). Both are in WHAT_BROKE. Crashed and cut-off routes are redone automatically (both eval sbatches now redo
+  a result.json with no "status"). At ~02:00, 148 routes were done cleanly, and none had crashed under K=3. Score once
+  all 60 finish: `closed-loop-s6/score.py lane P results/closed-loop/score-P.json ...` (read once).
+- Lane T trainings T-{A2,A3,A1}-s{1,2} resubmitted as 42554722-751 with `--setting all`: `13_withheld` validates on
+  Town13, which arm data never holds, so the smoke run died dividing by zero after epoch 1 (WHAT_BROKE). Still
+  waiting: every A40 is in maintenance. The V100 QoS also caps jobs at 8 h, so the V100s are no fallback for training.
+- Lane T A0 eval (the released checkpoint, so no training needed) is being tried on the idle V100 node: test job
+  42554755, seed 301, K=2, `cl-eval/T/A0/s301`. It is the first run of `collect.sbatch`'s `BENCH=f2d` path. If it
+  runs cleanly, submit seeds 302-315 the same way.
+- **At the Lane T freeze:** TF++'s sensor_agent loads *every* `model*.pth` in CKPT_DIR as an ensemble. Make
+  per-run eval folders holding `config.json` and only the final epoch's model, and hash those.
 
 **2026-12-04 evening PT: closed-loop prereg approved and tagged (`closed-loop-prereg-v1`); Lane P frozen
 (`closed-loop-freeze-P`, `results/closed-loop/freeze-P.md`). Nothing runs yet: every node is still in the
