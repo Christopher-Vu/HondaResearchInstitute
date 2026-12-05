@@ -5,6 +5,27 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-05 — Overnight: three eval-job bugs fixed, Lane T training unblocked, Lane T base eval started
+
+The Lane P evaluation is the test of the PlanT fine-tunes on the 34 targeted Fail2Drive routes, 15 traffic seeds each.
+It failed twice before running properly. First, every job read an empty route list: Savio's copy of the repo is fed
+by copying files rather than `git pull`, and the list had not been copied. Second, at six parallel simulator workers per
+node, the agent ran out of memory. Measured, each worker peaks at about 13.6 GB, against 62 GB per node. It now runs at
+three workers per node. While fixing that, I found that a route cut off mid-run looked finished to the resume check, so
+a rerun would have skipped it. Both evaluation scripts now redo such routes. Details are in
+[WHAT_BROKE](WHAT_BROKE.md) (2026-12-05).
+
+Re-reading the old Lane T smoke fine-tune log showed it had crashed. TF++'s `13_withheld` setting validates on Town13.
+Our training data must never contain Town13, so the validation set was empty and the trainer divided by zero after
+epoch 1. All six queued Lane T fine-tunes would have died the same way. They now run with `--setting all`, which only
+switches validation off; the training data is identical. They still wait for A40 GPUs, all in maintenance.
+
+The Lane T base model (A0, the released TF++ checkpoint) needs no training, so its Fail2Drive evaluation started on the
+one free V100 node. This was the first use of that evaluation path, and it works. One simulator crashed at startup;
+the route it left without a result is redone on resubmission. Open: rerun any seed with missing routes once all have
+run, and at the Lane T freeze, give each run's evaluation folder only its final model, because TF++ loads every model
+file in the folder as an ensemble.
+
 ## 2026-12-04 — Closed-loop preregistration approved; Lane P frozen; everything queued
 
 Chris approved all eleven open decisions in the closed-loop preregistration (the plan for fine-tuning each driving
