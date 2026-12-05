@@ -31,8 +31,10 @@ Last updated: 2026-12-04 evening PT (prereg tagged, Lane P frozen, everything qu
 - Lane T trainings T-{A1,A2,A3}-s{1,2} (42517599-604, A40, lr 3e-5, 2 epochs) on `cl-arms/T`, built on the login node
   from the data already collected (fill collection cancelled, prereg decision 1). Rule audit passed on both lanes'
   arms (`results/closed-loop/audit/`; Lane P's ran after its training, recorded).
-- Lane P Fail2Drive eval, 60 jobs `cl-evP-*` (A5000): A0, A2, A3, A1 (seed-1 checkpoints) x seeds 301-315 on the 34
-  targeted routes, in that order (42517630-89), output `cl-eval/P/<arm>/s<seed>/`. Score once all finish:
+- Lane P Fail2Drive eval, 60 jobs `cl-evP-*`: A0, A2, A3, A1 (seed-1 checkpoints) x seeds 301-315 on the 34
+  targeted routes, output `cl-eval/P/<arm>/s<seed>/`. **Moved Dec 5 ~00:30 to savio2 CPU nodes** (42535853-987, K=6,
+  PlanT on CPU, CARLA -nullrhi; all four arms the same): the A5000 queue estimated Dec 7 and every A40 is in
+  maintenance, while savio2 had 34 idle nodes. 34 started at once. Score once all finish:
   `closed-loop-s6/score.py lane P ...`.
 - Smoke dev runs kept: Lane T base (42517583), Lane P arm (42517591). The other dev runs were cancelled (no dev
   tuning, prereg decision 2).
