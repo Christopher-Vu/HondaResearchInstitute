@@ -34,9 +34,11 @@ Last updated: 2026-12-05 early AM PT (Lane P eval rerunning at K=3 on savio2; La
 - Lane T trainings T-{A2,A3,A1}-s{1,2} resubmitted as 42554722-751 with `--setting all`: `13_withheld` validates on
   Town13, which arm data never holds, so the smoke run died dividing by zero after epoch 1 (WHAT_BROKE). Still
   waiting: every A40 is in maintenance. The V100 QoS also caps jobs at 8 h, so the V100s are no fallback for training.
-- Lane T A0 eval (the released checkpoint, so no training needed) is being tried on the idle V100 node: test job
-  42554755, seed 301, K=2, `cl-eval/T/A0/s301`. It is the first run of `collect.sbatch`'s `BENCH=f2d` path. If it
-  runs cleanly, submit seeds 302-315 the same way.
+- Lane T A0 eval (the released checkpoint, so no training needed) runs on the V100 node n0004 (2 GPUs): seeds
+  301-315, K=2, `cl-eval/T/A0/s<seed>` (42554755, 42556648-661, `gpu_v100 --cpus-per-task=8`). `BENCH=f2d` works:
+  routes drive at ~0.19x real time, ~16.6 GB GPU for two workers (measured). One CARLA crashed at startup (render
+  thread timeout) and left a route with no result.json. **When all have run, resubmit any seed with a route missing
+  its result** (resume redoes only those). Expect ~3 h per job (estimate), so ~1 day for all 15 on two GPUs.
 - **At the Lane T freeze:** TF++'s sensor_agent loads *every* `model*.pth` in CKPT_DIR as an ensemble. Make
   per-run eval folders holding `config.json` and only the final epoch's model, and hash those.
 
