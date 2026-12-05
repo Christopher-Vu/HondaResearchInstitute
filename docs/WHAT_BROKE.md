@@ -8,6 +8,15 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-05 — Lane T fine-tunes would have died after epoch 1: empty validation set
+
+The Lane T smoke fine-tune (job 42512060, 2026-12-03) ended `ZeroDivisionError` in `train.py`'s `log_losses`, and
+nobody read the traceback until the six queued trainings were about to run with the same flags. `--setting 13_withheld`
+holds Town13 out of training and validates on it. The arm data must not contain Town13, so the validation set is empty
+("Trainable routes: 0") and the first validation pass divides by zero. Changed to `--setting all`. That only skips
+validation: `val_towns` stays empty, and since no arm holds Town13 the training set is the same route for route.
+Resubmitted 42554722–751. Lesson: a smoke run that ends in a traceback has failed, whatever ran before it.
+
 ## 2026-12-05 — Lane P eval ran zero routes: the route list was never copied to Savio
 
 Expected the 60 Lane P Fail2Drive eval jobs (42535853–987) to run the 34 targeted routes each. Each failed after
