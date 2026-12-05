@@ -18,6 +18,12 @@ client was gone. Only closing the master (`ssh -O exit savio`) and logging in ag
 over, checked that every route file exists on Savio, and resubmitted (42545539–684). Before submitting from the tar-fed
 checkout, check that every input the job reads is there; the sbatch should refuse an empty route list.
 
+The rerun then crashed on memory: 101 of the first 104 finished routes ended "Agent crashed" with numpy failing to
+allocate a 671 MiB map array. Measured on a running node: each worker peaks at about 7.8 GB for the agent's Python
+and 5.8 GB for CARLA, so K=6 needs ~80 GB on a 62 GB savio2 node, and swap was full. Rerun at K=3 (42548239–397).
+While cancelling, found that a route cut off mid-run leaves a result.json with no record, and the resume check
+treated it as done. Both `plant_f2d.sbatch` and `collect.sbatch` now redo a route whose result.json has no "status".
+
 ## 2026-12-04 — A background job on the login node held the agent's only ssh session
 
 The Lane T arm build was started on the login node with `nohup ... &` inside `ssh savio 'bash -s'`. nohup redirects

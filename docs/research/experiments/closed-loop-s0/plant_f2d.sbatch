@@ -59,8 +59,9 @@ worker() {
     local route stem dir server eval start
     route=$(readlink -f "${ROUTES[$i]}")
     stem=$(basename "$route" .xml); dir=$OUT/$stem
-    # resume: skip a route with a driving outcome; redo one whose agent or simulator crashed (PlanT's own rule)
-    [ -f "$dir/result.json" ] && ! grep -qE "Agent crashed|Simulation crashed|couldn't be set up" "$dir/result.json" \
+    # resume: skip a route with a driving outcome; redo one whose agent or simulator crashed (PlanT's own rule), or
+    # one cut off mid-route (its result.json has no record yet, so no "status")
+    [ -f "$dir/result.json" ] && grep -q '"status"' "$dir/result.json" && ! grep -qE "Agent crashed|Simulation crashed|couldn't be set up" "$dir/result.json" \
       && continue
     rm -rf "$dir"; mkdir -p "$dir"; start=$SECONDS
     # first block of six ports, from the worker's own up, that all bind now (WHAT_BROKE 2026-12-03)

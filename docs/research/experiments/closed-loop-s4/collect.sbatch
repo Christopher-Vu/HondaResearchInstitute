@@ -41,6 +41,7 @@ for ROUTE in "${ROUTES[@]}"; do
   case "$ROUTE" in *fail2drive*) echo "$ROUTE looks like a Fail2Drive route" >&2; exit 2;; esac
 done
 echo "job $SLURM_JOB_ID lane $LANE set $SET K $K routes ${#ROUTES[@]} ($1 lines ${3:-1}-${4:-end})"
+[ ${#ROUTES[@]} -gt 0 ] || { echo "no routes in $1" >&2; exit 1; }
 if command -v nvidia-smi > /dev/null && nvidia-smi -L > /dev/null 2>&1; then
   nvidia-smi --query-gpu=timestamp,name,utilization.gpu,memory.used --format=csv -l 10 > "$OUT/gpu-$SLURM_JOB_ID.csv" &
   GPU_LOG=$!
@@ -87,7 +88,8 @@ worker() {
   for ((i = w; i < ${#ROUTES[@]}; i += K)); do
     local route stem dir server eval start town
     route=$(readlink -f "${ROUTES[$i]}"); stem=$(basename "$route" .xml); dir=$OUT/$stem
-    [ -f "$dir/result.json" ] && ! grep -qE "Agent crashed|Simulation crashed|couldn't be set up" "$dir/result.json" \
+    # a result.json with no "status" was cut off mid-route: redo it
+    [ -f "$dir/result.json" ] && grep -q '"status"' "$dir/result.json" && ! grep -qE "Agent crashed|Simulation crashed|couldn't be set up" "$dir/result.json" \
       && continue
     rm -rf "$dir"; mkdir -p "$dir/data"; start=$SECONDS
     AGENT_CONFIG=${CKPT_DIR:-$route}; TRACK=--track=MAP; [ -z "${CKPT_DIR:-}" ] || TRACK=
