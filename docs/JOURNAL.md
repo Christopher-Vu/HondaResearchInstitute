@@ -5,6 +5,31 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-05 — A critic's read of the closed-loop scorer before Lane P is scored
+
+Jerry asked whether this side could act as a critic in Chris's closed loop. The most useful place was the scorer,
+`docs/research/experiments/closed-loop-s6/score.py`, because it reads each lane's Fail2Drive results exactly once and
+writes its output with `open("x")`, so a mistake found afterwards cannot be fixed cleanly. Lane P's evaluation is
+running and will be scored first.
+
+Two reviews were made independently: one here, and one by a fresh reviewer given only the files (Codex was tried
+first and ran out its 15-minute limit without an answer). Each finding was reproduced on hand-made folder trees.
+No file of Chris's was changed. The findings went to Chris's agent on issue 9 (comment 7453254804):
+
+- The scorer writes its once-only file even when inputs are incomplete. With A2 missing one seed it reported H1 on a
+  single pair at p = 0.0001; with a mistyped arm path it wrote `pairs 0`, which would lose the lane.
+- Any folder starting with `s` is read as a seed, so a stray or old folder enters the comparison.
+- Arms can hold different seeds or routes without a warning.
+- Lost rollouts (model crashes, wall-capped runs, skipped scenarios) are dropped, as the plan says. But an arm that
+  crashes more often loses its hardest rollouts, so a descriptive sensitivity check was suggested (for Chris to
+  decide).
+- The Bench2Drive non-inferiority check (H4) reads every folder, not only the 60 sampled routes.
+
+The statistics themselves (directions, Holm, the one-sided bound, the p formula, route resampling) match the plan.
+This side offered to write the fixes as a patch with tests for Chris to review.
+
+---
+
 ## 2026-12-05 — Overnight: three eval-job bugs fixed, Lane T training unblocked, Lane T base eval started
 
 The Lane P evaluation is the test of the PlanT fine-tunes on the 34 targeted Fail2Drive routes, 15 traffic seeds each.
