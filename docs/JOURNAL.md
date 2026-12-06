@@ -25,6 +25,9 @@ Getting there took two more fixes, both in [WHAT_BROKE](WHAT_BROKE.md): a 40-min
 the heaviest routes on the slow CPU nodes, and those had to be rerun with a six-hour limit. The Lane T (TF++) base
 evaluation is also complete and stays unread until that lane's fine-tunes are frozen. Those fine-tunes are still
 waiting for A40 GPUs.
+
+---
+
 ## 2026-12-05 — A critic's read of the closed-loop scorer before Lane P is scored
 
 Jerry asked whether this side could act as a critic in Chris's closed loop. The most useful place was the scorer,
