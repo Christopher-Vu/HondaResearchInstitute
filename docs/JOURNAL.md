@@ -5,6 +5,7 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-05 — A critic's read of the closed-loop scorer before Lane P is scored
 
 Jerry asked whether this side could act as a critic in Chris's closed loop. The most useful place was the scorer,
@@ -29,6 +30,23 @@ The statistics themselves (directions, Holm, the one-sided bound, the p formula,
 This side offered to write the fixes as a patch with tests for Chris to review.
 
 ---
+=======
+## 2026-12-06 — Lane P scored: the caption-targeted fine-tune did not reduce failures
+
+The PlanT lane's evaluation finished overnight: four versions of PlanT 2.0 each drove the 34 targeted Fail2Drive
+routes under 15 traffic seeds, 2,040 drives in all, none lost (measured). The versions are the released model (A0),
+and fine-tunes on generic extra data (A1), on data aimed at the caption-discovered failures (A2), and on data aimed at
+the hazard categories (A3). It was scored once with the preregistered script ([score-P.json](../results/closed-loop/score-P.json)).
+All four fail most of these routes: 88.0%, 83.7%, 87.1% and 87.6% (measured). The main hypothesis, that A2 fails less
+than the released model, is not supported: a 1.0-point drop, 95% interval -4.1 to +8.0, one-sided p 0.43. The
+second hypothesis is tested only if the first passes, so it is not tested. The generic fine-tune came closest (4.3
+points, p 0.13, descriptive only).
+
+Getting there took two more fixes, both in [WHAT_BROKE](WHAT_BROKE.md): a 40-minute per-route limit had been killing
+the heaviest routes on the slow CPU nodes, and those had to be rerun with a six-hour limit. The Lane T (TF++) base
+evaluation is also complete and stays unread until that lane's fine-tunes are frozen. Those fine-tunes are still
+waiting for A40 GPUs.
+>>>>>>> f0e2c89 (score lane p once: h1 not supported)
 
 ## 2026-12-05 — Overnight: three eval-job bugs fixed, Lane T training unblocked, Lane T base eval started
 

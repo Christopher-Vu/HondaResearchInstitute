@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-05 ~10:30 PT (both evals rerunning cut-off routes with a longer per-route limit; Lane T trainings waiting on A40s)
+Last updated: 2026-12-06 ~03:50 PT (Lane P scored: H1 not supported; Lane T base eval complete; Lane T trainings waiting on A40s)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -24,6 +24,14 @@ Last updated: 2026-12-05 ~10:30 PT (both evals rerunning cut-off routes with a l
 ---
 
 ## Current position
+
+**2026-12-06 ~03:50 PT: Lane P scored once (`results/closed-loop/score-P.json`). H1 not supported.** All 60 seeds
+complete, 2,040 rollouts, none lost (measured). Failure rate on the 34 targeted Fail2Drive routes × 15 seeds: A0 base
+88.0%, A1 generic 83.7%, A2 caption-targeted 87.1%, A3 hazard-targeted 87.6%. H1 (A2 below A0): 0.98 points, 95% CI
+[-4.1, 8.0], one-sided p 0.43. Since H1 fails at any Holm level, H2 is not tested (descriptive: A3-A2 0.59 points,
+p 0.39). Descriptive A1 vs A0: 4.3 points, CI [-2.2, 12.7], p 0.13. No Bench2Drive subset yet, so no H4. Lane T base
+(A0) eval is complete: 15 seeds × 27 routes in `cl-eval/T/A0`, unread until the Lane T freeze. The Lane T
+fine-tunes (42554722-751) still wait for A40s (maintenance until ~Dec 10).
 
 **2026-12-05 ~10:30 PT: eval reruns for routes cut off by the 40-min per-route limit (WHAT_BROKE).** All 60 Lane P
 seeds are queued to finish with `ROUTE_WALL=21600` and `--time=1-00:00:00`, K=3 (A0/A2 42589290-374; A1/A3 follow-ups
