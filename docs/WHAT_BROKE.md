@@ -8,6 +8,17 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-06 — Two Lane T fine-tunes hung on a dead A40 node
+
+The six Lane T fine-tunes (A40, 7 h) all started about 13:40 when the A40s left maintenance. At 14:10 the two on
+n0216 (A2 and A3, seed 2) had written nothing since 13:42: their `train.log` and `gpu.csv` had stopped, and `sinfo`
+showed the node as `allocated*` (not responding). Slurm still listed both jobs as RUNNING, so they would have held
+their GPUs, and the run's schedule, until the 7 h limit. I cancelled them, moved their folders to `*.n0216-hung`
+(`train_arm.sbatch` refuses a run name that already has a `train.log`), and resubmitted both with n0216 excluded.
+A stalled `train.log` is the thing to check; the queue state alone looked healthy.
+
+---
+
 ## 2026-12-05 — Heavy Fail2Drive routes outran the 40-minute per-route limit
 
 Both eval sbatches wrap each route in `timeout 2400`, a limit carried over from the collection jobs. The first full
