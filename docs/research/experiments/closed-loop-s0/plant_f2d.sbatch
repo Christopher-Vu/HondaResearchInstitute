@@ -93,7 +93,7 @@ m.main()" \
     while kill -0 $eval 2>/dev/null; do
       sleep 15
       if tail -n 1 "$dir/evaluator.log" | grep -qE 'Actor.*not found!|Watchdog exception - Timeout|re-raising signal 11'; then
-        echo "worker $w $stem: evaluator hung, killed"; kill $eval; fi
+        echo "worker $w $stem: evaluator hung, killed"; kill $eval 2>/dev/null || true; fi  # it may have just exited; under set -e a failed kill ended the worker (WHAT_BROKE 2026-12-06)
     done
     wait $eval || echo "worker $w $stem: evaluator exit $?"
     kill -- -$server 2>/dev/null || true

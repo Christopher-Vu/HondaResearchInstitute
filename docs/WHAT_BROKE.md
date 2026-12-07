@@ -8,6 +8,16 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-06 — A failed `kill` ended an eval worker and its share of routes
+
+Lane P dev job 42640403 ended FAILED after 2 h 10 min with 119 of 144 routes done. Both eval sbatches watch the
+evaluator's last log line and `kill $eval` when it shows a hang. If the evaluator exits on its own between that check
+and the `kill`, the kill fails ("No such process"); under `set -e` that ends the worker, and every route left in its
+share goes unrun. Both scripts now use `kill $eval 2>/dev/null || true`. Jobs already queued keep the old copy (sbatch
+snapshots the script), so a few may still lose a worker; resume picks up their routes on resubmission.
+
+---
+
 ## 2026-12-06 — Two Lane T fine-tunes hung on a dead A40 node
 
 The six Lane T fine-tunes (A40, 7 h) all started about 13:40 when the A40s left maintenance. At 14:10 the two on
