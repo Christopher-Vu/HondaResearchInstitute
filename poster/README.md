@@ -7,6 +7,7 @@
 
 The right column's chart and "What it means" are the final blind UniAD read of 2026-11-25
 (`docs/research/comparison-table.md`, UniAD primary; the random-groups line is the post hoc
-chance check in `results/h21/chance-floor/report.md`). Every other number is dev data from
+chance check in `results/h21/chance-floor/report.md`). The "Targeted retraining did not help" card is
+Lane P's one closed-loop read of 2026-12-06 (`results/closed-loop/score-P.json`). Every other number is dev data from
 `docs/research/dev-report.md` and its `data/` files. `poster-v2.pdf` and `poster-v2-preview.png`
 are exports of `poster-v2.html`.
