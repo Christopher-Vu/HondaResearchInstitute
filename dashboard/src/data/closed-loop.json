@@ -1,0 +1,76 @@
+{
+  "source": "results/closed-loop/score-P.json",
+  "plan": "docs/prereg-closed-loop.md",
+  "scored": "2026-12-06",
+  "lane": "P",
+  "model": "PlanT 2.0",
+  "routes": 34,
+  "seeds": 15,
+  "draws": 10000,
+  "layoutCollisions": 581,
+  "infractions": 821,
+  "arms": [
+    {
+      "id": "A0",
+      "name": "Released model",
+      "rollouts": 510,
+      "failures": 449
+    },
+    {
+      "id": "A1",
+      "name": "Generic data",
+      "rollouts": 510,
+      "failures": 427
+    },
+    {
+      "id": "A2",
+      "name": "Caption-targeted",
+      "rollouts": 510,
+      "failures": 444
+    },
+    {
+      "id": "A3",
+      "name": "Hazard-targeted",
+      "rollouts": 510,
+      "failures": 447
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "H1",
+      "name": "Caption-targeted",
+      "arm": "A2",
+      "estimate": 0.9803921568627451,
+      "ci95": [
+        -4.117647058823529,
+        8.03921568627451
+      ],
+      "p": 0.42815718428157185,
+      "role": "primary"
+    },
+    {
+      "id": "A3_vs_A0",
+      "name": "Hazard-targeted",
+      "arm": "A3",
+      "estimate": 0.39215686274509803,
+      "ci95": [
+        -6.2745098039215685,
+        8.431372549019608
+      ],
+      "p": 0.49675032496750327,
+      "role": "descriptive"
+    },
+    {
+      "id": "A1_vs_A0",
+      "name": "Generic data",
+      "arm": "A1",
+      "estimate": 4.313725490196078,
+      "ci95": [
+        -2.156862745098039,
+        12.745098039215685
+      ],
+      "p": 0.1317868213178682,
+      "role": "descriptive"
+    }
+  ]
+}

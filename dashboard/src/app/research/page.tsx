@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AgainstLuckClip } from "@/components/research/AgainstLuckClip";
 import { BlindModelClip } from "@/components/research/BlindModelClip";
+import { ClosedLoop } from "@/components/research/ClosedLoop";
 import { MethodSearch } from "@/components/research/MethodSearch";
 import { ResultsExplorer } from "@/components/research/ResultsExplorer";
 import { ThreeModelsClip } from "@/components/research/ThreeModelsClip";
 import { Section } from "@/components/Section";
+import loop from "@/data/closed-loop.json";
 import search from "@/data/method-search.json";
 import { FINAL } from "@/lib/research";
 import { REPO_URL } from "@/lib/source";
@@ -24,12 +26,15 @@ const TIMELINE = [
   { date: "2026-11-29", event: "Chance check against random groups, added after the results." },
   { date: "2026-11-30", event: "Chance check rerun with 100,000 draws and one bar over 16 comparisons." },
   { date: "2026-12-01", event: "Ten new activation methods tried on the development pool; none beat the finalist." },
+  { date: "2026-12-04", event: "Retraining plan tagged as closed-loop-prereg-v1, before any retrained model drove." },
+  { date: "2026-12-06", event: "PlanT 2.0 retraining test read once: targeted retraining did not help." },
 ];
 
 const OPEN = [
   "The independent rescore waits for each method's groups from the cluster.",
   "The matching chance tests, random groups of each method's own sizes, are owed until those groups arrive.",
   "A new method counts only on a fresh blind pool, since this one has now been read.",
+  "The TransFuser++ retraining test is frozen and queued to drive; it is read once when its drives finish.",
 ];
 
 function MethodList() {
@@ -96,7 +101,8 @@ export default function ResearchPage() {
           UniAD is the one driving model no method was tuned on. Of the eight methods tested, the caption method (camera frames,
           described in words, then grouped) is ahead of behaviour monitoring there; apart from it, only the infraction log is
           ahead, by a small margin. The activation methods tie with behaviour monitoring or trail it. Against random groups,
-          no method on UniAD is clearly better than luck.
+          no method on UniAD is clearly better than luck. In a separate test, retraining PlanT 2.0 on the failures the
+          caption method found did not make it fail measurably less.
         </p>
       </div>
 
@@ -108,6 +114,10 @@ export default function ResearchPage() {
 
       <Section id="final-table" title="Final table" className="mt-14" aside={<span className="t-label">UniAD job 41710304</span>}>
         <ResultsExplorer />
+      </Section>
+
+      <Section id="closed-loop" title="Retraining on the found failures" className="mt-14" aside={<span className="t-label">{loop.model}, scored {loop.scored}</span>}>
+        <ClosedLoop />
       </Section>
 
       <Section id="method-search" title="Ten new activation methods" className="mt-14" aside={<span className="t-label">Development pool, {search.date}</span>}>
@@ -136,6 +146,7 @@ export default function ResearchPage() {
         <p>Leads and intervals: {FINAL.finalTable.source}; SimLingo and TransFuser++: {FINAL.devModels.source}.</p>
         <p>Chance check: {FINAL.chance.source}. Methods: {FINAL.methods.source}.</p>
         <p>New methods: {search.source}.</p>
+        <p>Retraining test: {loop.source}, under the plan in {loop.plan}.</p>
       </footer>
     </div>
   );
