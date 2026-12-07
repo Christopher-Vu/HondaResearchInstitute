@@ -9,7 +9,8 @@
 %   date     -- a calendar date, with the file that records it
 % Sources are only: docs/research/comparison-table.md, results/h21/chance-floor/
 % (chance.json, report.md), docs/STATUS.md, docs/JOURNAL.md, docs/prereg-views.md and
-% docs/paper/*.tex. No UniAD data file was read for this draft.
+% docs/paper/*.tex, and for the closed loop docs/prereg-closed-loop.md and
+% results/closed-loop/score-P.json. No UniAD data file was read for this draft.
 %
 % Build: tectonic -X compile main.tex --outdir build
 \documentclass[11pt]{article}
@@ -50,8 +51,8 @@
 \title{Do a driving model's activations group its failures better than its
 behaviour does? A blind test on Fail2Drive}
 \author{Draft for internal review}
-\date{Mock paper. Agent draft for discussion, 2026-12-01. Not the paper: Chris
-and Jerry write that.}
+\date{Mock paper. Agent draft for discussion, 2026-12-01, updated 2026-12-07.
+Not the paper: Chris and Jerry write that.}
 
 \begin{document}
 \maketitle
@@ -70,7 +71,12 @@ descriptions of camera frames, not activations. No activation method is shown
 to rank above behaviour, though the ties allow sizeable leads. A check added
 after the read finds that, on UniAD, no row clearly beats random groups, because
 the scores sit at the bottom of the metric's range. The results await an
-independent rescore.
+independent rescore. In a separate pre-registered test, PlanT~2.0 was retrained
+on scenarios written from the caption row's failure groups.
+% measured: 88.0% vs 87.1%, +1.0 points [-4.1, 8.0], p 0.43 (results/closed-loop/score-P.json)
+On its 34 targeted routes it failed 87.1\% of drives against the released
+model's 88.0\%, a difference of $+1.0$ points $[-4.1, 8.0]$. Retraining on the
+found failures did not measurably help.
 \end{abstract}
 
 \section{Question and design}
@@ -364,6 +370,90 @@ It also means that the 0.11 is one run's number. On RightConstruction the
 caption row scores 0.03, which 62\% of draws reach, so its lead over the floor
 comes from PedestriansOnRoad.
 
+\section{Closed loop: retraining on the found failures}
+\label{sec:closedloop}
+
+The comparison above asks whether a method groups failures well. A second test
+asks whether the groups are useful: if a model is retrained on new scenarios
+written from them, does it fail less? This test has its own plan, tagged
+% date: plan approved and tagged 2026-12-04 (docs/prereg-closed-loop.md, Status)
+\code{closed-loop-prereg-v1} on 2026-12-04, before any retrained model drove a
+Fail2Drive route. This section reports its first lane. The second lane
+(TransFuser++) has not been read.
+
+\paragraph{Design.}
+The lane uses PlanT~2.0, a planner that drives from a list of the objects
+around the car. (No citation for it has been checked yet.)
+% design: K = 3 modes, F = 34,000 frames per arm, 20% targeted (docs/prereg-closed-loop.md, sections 2-3)
+% design: discovery pool = 200 Fail2Drive routes, seeds 101-103 (docs/prereg-closed-loop.md, section 3)
+The caption view grouped PlanT's failures on a discovery pool, the 200
+Fail2Drive routes under traffic seeds 101--103, and a fixed rule took its three largest groups that a language model could turn into
+a scenario. The same model wrote new training scenarios for each group, set in
+towns that Fail2Drive does not use. Four versions of PlanT were then compared.
+A0 is the released model. A1 is fine-tuned on 34{,}000 frames of ordinary
+expert driving. A2 uses the same budget with 20\% of the frames from the
+caption groups' scenarios. A3 does the same with scenarios from a list of
+hazards that the model wrote without seeing any failure. A2 and A3 differ only
+in where their targets came from. Every fine-tuning batch also mixes in an
+equal share of replay data from PlanT's released training set.
+
+% design: 34 targeted routes, seeds 301-315 (docs/prereg-closed-loop.md, section 6)
+\paragraph{Test.}
+Each version drove the 34 Fail2Drive routes on which a discovery-pool failure
+fell into a chosen group, under 15 fresh traffic seeds, the same for every
+version. These routes were held out of training but not out of discovery;
+only the seeds are new. H1 says that A2 fails less than A0. H2 says that A2 fails less than A3,
+and it is tested only if H1 passes. Both use a one-sided paired test with a
+route-cluster bootstrap of 10{,}000 draws at $\alpha = 0.05$. The scorer read the
+lane once, after the lane's freeze.
+
+\begin{table}[htb]
+\centering
+\small
+\caption{Lane P (PlanT 2.0) on its 34 targeted routes, 15 seeds each. Failure
+rate is the share of drives that fail. Differences are in points of failure
+rate, positive when the second version named fails less. Intervals are 95\%,
+two-sided.}
+\label{tab:lanep}
+% measured: all rows (results/closed-loop/score-P.json)
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Version & Drives & Failure rate & Role \\
+\midrule
+A0 released & 510 & 88.0\% & base \\
+A1 generic data & 510 & 83.7\% & descriptive \\
+A2 caption-targeted & 510 & 87.1\% & H1, H2 \\
+A3 hazard-targeted & 510 & 87.6\% & H2 \\
+\midrule
+Comparison & \multicolumn{2}{r}{Difference [95\%]} & One-sided $p$ \\
+\midrule
+H1: A0 $-$ A2 & \multicolumn{2}{r}{$+1.0$ $[-4.1, +8.0]$} & 0.43 \\
+H2: A3 $-$ A2 & \multicolumn{2}{r}{$+0.6$ $[-5.1, +4.9]$} & not tested \\
+A0 $-$ A1 & \multicolumn{2}{r}{$+4.3$ $[-2.2, +12.7]$} & 0.13, descriptive \\
+A0 $-$ A3 & \multicolumn{2}{r}{$+0.4$ $[-6.3, +8.4]$} & 0.50, descriptive \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Result.}
+% measured: H1 +0.98 points, [-4.12, 8.04], p 0.428; 0 lost, 0 dropped pairs (results/closed-loop/score-P.json)
+H1 is not supported (Table~\ref{tab:lanep}). In the plan's own words for a tie,
+fine-tuning on the discovered modes did not measurably change failures on
+held-out Fail2Drive routes ($+1.0$ points, 95\% interval $-4.1$ to $+8.0$). H2 is
+not tested, because H1 did not pass. No drive was lost, and every comparison
+paired all 510 drives.
+
+% measured: A0 88.0%; upper end 8.0 points, 8.0/88.0 = 9.1% relative (results/closed-loop/score-P.json)
+The interval's upper end is 8.0 points, about 9\% of A0's failures. A cut of
+a fifth of A0's failures, about 18 points, lies outside it. That yardstick was
+chosen after the result and is not part of the plan.
+% measured: A0 infractions, collisions_layout 581 of 821 (results/closed-loop/score-P.json)
+Most of A0's infractions on these routes are collisions with the layout, 581
+of 821. One possible reason, which was not checked: PlanT plans from its list of
+objects, and an obstacle that the list leaves out may not be learnable from new
+data. The generic fine-tune came closest, but this test cannot separate that
+from chance.
+
 \section{What this does and does not show}
 \label{sec:shows}
 
@@ -376,6 +466,9 @@ On the blind model no row clearly beats random groups. The test sits at the
 bottom of the metric's range there. Behaviour itself scores at the chance floor,
 % measured: best UniAD primary absolute 0.078 (query-mean); floor 0.031 (results/h21/chance-floor/report.md, section C)
 and the best row scores 0.078 on a scale whose top is 1 and whose floor is 0.031.
+Retraining PlanT~2.0 on scenarios written from the caption row's groups did
+not measurably reduce its failures (Section~\ref{sec:closedloop}). So the study
+does not yet show that the groups it finds are useful for repair.
 
 The study does not show that activations carry no information about failure
 types.
@@ -409,6 +502,11 @@ bootstrap run. That variation was not measured.
         were seen.
   \item The independent rescore of Table~\ref{tab:final} waits for the rows'
         groups from Chris. Until it runs, every cell is one scorer's output.
+  \item The closed-loop result is one lane, one training seed and one set of
+        hyperparameters fixed without tuning. The TransFuser++ lane, the
+        Bench2Drive check (H4) and the second training seed are not yet read.
+        Lane P's rule audit of its training data ran after its fine-tunes; it
+        passed.
 \end{itemize}
 
 \section{Timeline}
@@ -440,7 +538,12 @@ Date & Event \\
 2026-11-29 & Chance floor added (post hoc); redone 2026-11-30 with one bar for 16 \\
 % date: 2026-11-30 (docs/STATUS.md; docs/JOURNAL.md, 2026-11-30 evening)
 2026-11-30 & Caption per-unit gap traced to the scorer; paper handed back to people \\
+% date: 2026-12-04 (docs/prereg-closed-loop.md, Status; tag closed-loop-freeze-P)
+2026-12-04 & Closed-loop plan \code{closed-loop-prereg-v1}; Lane P frozen \\
+% date: 2026-12-06, commit caee3cc (results/closed-loop/score-P.json; docs/JOURNAL.md, 2026-12-06)
+2026-12-06 & Lane P scored once: H1 not supported, H2 not tested \\
 Open & Independent rescore, B1, per-row label shuffles: wait for the rows' groups \\
+Open & Lane T (TransFuser++) closed-loop read; H4 on Bench2Drive \\
 \bottomrule
 \end{tabular}
 \end{center}
