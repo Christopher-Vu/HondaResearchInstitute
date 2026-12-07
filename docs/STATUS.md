@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-06 ~03:50 PT (Lane P scored: H1 not supported; Lane T base eval complete; Lane T trainings waiting on A40s)
+Last updated: 2026-12-06 ~16:30 PT (Lane T frozen; its targeted eval, the Bench2Drive subset and the H3 dev runs queued for both lanes)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -24,6 +24,18 @@ Last updated: 2026-12-06 ~03:50 PT (Lane P scored: H1 not supported; Lane T base
 ---
 
 ## Current position
+
+**2026-12-06 ~16:30 PT: Lane T frozen (tag `closed-loop-freeze-T`, `results/closed-loop/freeze-T.md`); everything
+left in S6 is queued.** The A40s came back early; all six fine-tunes finished (two re-run after hanging on dead node
+n0216, WHAT_BROKE). Eval folders `$S/cl-ckpt/T/<run>/` hold only `config.json` + `model_0001.pth`. Queued:
+- Lane T targeted eval, A2/A3/A1 seed 1 × seeds 301-315, V100, same config as A0 (`cl-evT-A2/A3/A1`, 42640285-364)
+  into `$S/cl-eval/T/<arm>`. Score Lane T once all four arms have 27/27 per seed, with `--b2d` once H4 runs are in.
+- Bench2Drive subset (H4), 60 routes (`results/closed-loop/eval/b2d-60.txt`; ids drawn as XML id strings, the
+  prereg left the type open), A0 and A2-s1 × seeds 301-302 (prereg leaves the seeds open): Lane T V100 `cl-b2dT`
+  (42640479-482) into `$S/cl-eval/T-b2d/<arm>`, Lane P savio2 `cl-b2dP` (42640483-486) into `$S/cl-eval/P-b2d/<arm>`.
+  Route files `$S/cl-dev/b2d60/`. Lane P's `score-P.json` is write-once, so its H4 goes in a separate file.
+- H3 dev runs, A0 and A2-s1 × seeds 501-502 on the 144-route dev lists: Lane T A40 `cl-devT` (42640396-402, after
+  42517583 for A0/s501), Lane P A5000 `cl-devP` (42640403-421), into `$S/cl-dev/runs/<lane>/<arm>/s<seed>`.
 
 **2026-12-06 ~03:50 PT: Lane P scored once (`results/closed-loop/score-P.json`). H1 not supported.** All 60 seeds
 complete, 2,040 rollouts, none lost (measured). Failure rate on the 34 targeted Fail2Drive routes × 15 seeds: A0 base

@@ -5,6 +5,25 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-06 — Lane T frozen; its evaluation and the remaining checks queued
+
+The A40 GPUs came back from maintenance days early, and the six Lane T fine-tunes (TransFuser++, three data arms ×
+two training seeds) ran this afternoon, about 1 h 45 min each (measured). Two of them sat silently on a dead node for
+half an hour while the queue still called them running; they were restarted from scratch elsewhere
+([WHAT_BROKE](WHAT_BROKE.md) 2026-12-06). Lane T is now frozen: tag `closed-loop-freeze-T`, with the hash of every
+checkpoint in [`results/closed-loop/freeze-T.md`](../results/closed-loop/freeze-T.md). Each model sits alone in its
+own folder, because the driving agent averages every model file it finds in a folder.
+
+Everything else the preregistration asks for is queued on Savio: the Lane T targeted Fail2Drive runs for the three
+fine-tuned arms (15 seeds each, same setup as the base model's), the 60-route Bench2Drive no-regression subset for
+both lanes (H4: is the caption-targeted model no worse on ordinary driving), and the held-out dev-set runs for both
+lanes (H3). The prereg fixed how the 60 routes are drawn but not whether route ids sort as text or numbers, nor which
+two seeds to use; I used the ids as text, as they appear in the file, and seeds 301-302, and recorded both in
+[STATUS](STATUS.md). The route list is [`results/closed-loop/eval/b2d-60.txt`](../results/closed-loop/eval/b2d-60.txt).
+Nothing from Lane T's Fail2Drive runs has been read; it is scored once when all four arms are complete.
+
+---
+
 ## 2026-12-06 — Lane P scored: the caption-targeted fine-tune did not reduce failures
 
 The PlanT lane's evaluation finished overnight: four versions of PlanT 2.0 each drove the 34 targeted Fail2Drive
