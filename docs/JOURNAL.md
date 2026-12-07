@@ -5,6 +5,38 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-07 — Lane P's null result added to the mock paper, poster and research page
+
+Jerry asked for the closed-loop result to go on the mock paper, the poster and the research page once one existed.
+Lane P (PlanT 2.0) was scored on 2026-12-06 ([score-P.json](../results/closed-loop/score-P.json)), and its main
+hypothesis was not supported, so this session added that null result to all three. `docs/paper/` was not touched.
+
+- **Mock paper** ([main.tex](mock-paper/main.tex), [mock-paper.pdf](mock-paper/mock-paper.pdf), now 8 pages): a new
+  section on the closed loop with a table of the four versions and the four comparisons, a sentence in the abstract
+  and in "What this does and does not show", a limitation (one lane, one training seed, untuned settings) and two
+  timeline rows. It uses the plan's own pre-written wording for a tie. No PlanT citation was added, because none has
+  been checked yet.
+- **Poster** ([poster-v2.html](../poster/poster-v2.html) and its PDF and preview): a card "Targeted retraining did
+  not help" with the three differences and their intervals sits under the blind-read chart. To make room, the layer
+  chart moved into the left column. "What it means" gained a line on retraining.
+- **Research page** (`/research`): a section "Retraining on the found failures" with failure rates and differences,
+  fed from `dashboard/src/data/closed-loop.json`. A test checks every number in it against `score-P.json`.
+
+What the numbers say (measured): the caption-targeted version failed 87.1% of drives against the released model's
+88.0%, +1.0 points with a 95% interval of -4.1 to +8.0, one-sided p 0.43. The interval's upper end, 8.0 points, is
+about 9% of the released model's failures, so a cut of a fifth of them (about 18 points, a yardstick chosen after
+the result) lies outside it. Most of the released
+model's infractions are layout collisions (581 of 821). The idea that PlanT cannot see obstacles missing from its
+object list is a guess and is marked as unchecked everywhere it appears. Lane T is frozen and queued; its result
+will be added the same way when it is read.
+
+An independent critic (a fresh subagent given only the files) found no numeric error. It flagged wording that overstated the
+interval, the claim that the discovery pool was separate (it is the same 200 routes under seeds 101-103; only the
+evaluation seeds are new), the missing replay mix and late rule audit, and a test that did not tie labels to arms.
+All were fixed before landing.
+
+---
+
 ## 2026-12-06 — Lane T frozen; its evaluation and the remaining checks queued
 
 The A40 GPUs came back from maintenance days early, and the six Lane T fine-tunes (TransFuser++, three data arms ×
