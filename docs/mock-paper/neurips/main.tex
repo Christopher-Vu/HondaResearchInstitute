@@ -67,7 +67,7 @@ We compare label-free ways to make the groups on Fail2Drive, whose paired routes
 define known failure types that stand in for unknown ones. We contribute an
 evaluation protocol: failure types admitted by a fixed rule, a rank-averaged
 best-match score, a pair bootstrap against grouping by the car's logged
-behaviour, one model (UniAD) kept blind until a pre-registered read, and floors
+behaviour, one model (UniAD) kept blind until its pre-registered reads, and floors
 from random groups, added after the read. Three findings follow.
 % measured: caption UniAD primary +0.048 [0.010, 0.114]; pooled primary +0.065 [0.030, 0.095] (docs/research/comparison-table.md, Final UniAD read)
 First, grouping a language model's descriptions of the camera frames before each
@@ -121,7 +121,7 @@ This paper reports such a test. It makes four contributions.
         admitted by a fixed rule. Methods are scored by a rank-averaged
         best-match Jaccard score and compared with grouping by logged behaviour
         through a bootstrap over route pairs. One model, UniAD, stays blind until
-        a single pre-registered read. Floors from random groups give the scores
+        two pre-registered reads, an interim and a final read of record. Floors from random groups give the scores
         a chance reference; we added them after the read.
   \item \textbf{Finding~1} (pre-registered; blind on UniAD only; Section~\ref{sec:f1}).
         Grouping a language model's descriptions of the camera frames before each
@@ -209,7 +209,9 @@ TransFuser++ (TF++)~\citep{jaeger2023hidden,zimmerlin2024hidden}, a camera and
 LiDAR model, was the finalists' first held-out model.
 % measured: m23 0.117 vs B3-behaviour 0.079, +0.038 [-0.116, +0.229], p 0.37 (docs/STATUS.md, 2026-11-17); round 2 closed, nothing new frozen (../main.tex, Timeline, 2026-11-18)
 The finalists failed their pre-registered bar there (m23
-\ci{+0.038}{-0.116}{0.229} over behaviour), and TF++ then joined the
+\ci{+0.038}{-0.116}{0.229} over behaviour, under that round's two units and
+scorer; Table~\ref{tab:dev} gives TF++ rescored under this comparison's rules),
+and TF++ then joined the
 development data for a second search round, which found no new finalist. Its
 outcomes were read before this comparison was scored, so its numbers are not
 blind.
@@ -223,7 +225,7 @@ the result of record. Methods see activations, logged signals or frames, and
 each route's pass or fail outcome. They never see the scenario name or any field
 that encodes it. Only the scorer holds each unit's failing routes.
 % date: recorded after the tag: layers 2026-11-19 and late interim 2026-11-22, both before any UniAD outcome; pooled caption rule 2026-11-22 after the interim, before any pooled caption score, for Chris to confirm (docs/prereg-views.md, Decisions; docs/STATUS.md, Needs Chris)
-Three details were recorded after the tag. The layer at each TF++ and UniAD site
+Several details were recorded after the tag, among them these three. The layer at each TF++ and UniAD site
 (the last) and the late timing of the interim read were both recorded before any
 UniAD outcome was read. The pooled caption rule (each model's median over its
 own runs) was recorded after the interim read but before any pooled caption
@@ -436,7 +438,7 @@ chance on the blind model: retention is 1.16 for \code{img-mean}, 1.01 for
 dictionary and the two search finalists kept under half of theirs (B3-behaviour
 0.45, m40 0.36, B7-pool 0.35, m23 0.27), and the infraction log kept 0.61.
 % measured (post hoc): m23 2.40 -> 0.65, m40 2.47 -> 0.88, B3-behaviour 2.10 -> 0.95 (docs/mock-paper/figures/make_figures.py; floors from results/h21/chance-floor/chance.json null2 best_size_mean; scores from report.md sections A and C)
-They fell from 2.40 and 2.47 times the floor on SimLingo to 0.65 and 0.88 times
+The two finalists fell from 2.40 (m23) and 2.47 (m40) times the floor on SimLingo to 0.65 and 0.88 times
 it on UniAD, at or below what random groups score.
 
 This is consistent with selection on the development pool, since the finalists
