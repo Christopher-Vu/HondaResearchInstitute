@@ -44,13 +44,13 @@ and fell at 1.2 or below.
   median of 2.02 and a range of 1.33 to 2.57 (`results/h21/pool-size/report.md`).
 - **m40 shows the same pattern.** Its fresh ratio is 1.38, against 1.86 on the full in-sample pool and a median of
   1.82 at 67 pairs.
-- **The unsearched infraction log keeps its level.** It scores 1.89 fresh, against 2.00 to 2.18 on the in-sample
-  two-seed pools.
+- **The unsearched infraction log fell less.** It scores 1.89 fresh, just below its in-sample two-seed range of 2.00
+  to 2.18.
 - **query-mean scores 1.70**, against a median of 2.06 at 67 pairs.
 - **B3-behaviour drops to 1.19.**
 
-So on fresh data from the same model, the two search finalists fell further than the infraction log, and below
-their in-sample range. That direction fits selection inflation. But by the rule fixed in advance, the read is no
+So on fresh data from the same model, the two search finalists fell further than the infraction log, which also
+fell a little, and below their in-sample range. That direction fits selection inflation. But by the rule fixed in advance, the read is no
 conclusion, and these comparisons are descriptive. Three things limit them:
 - the unit set changed;
 - seed 28 drove on A5000s;

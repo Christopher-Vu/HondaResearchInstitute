@@ -476,10 +476,16 @@ The locked reading is therefore no conclusion: m23's level lies between its
 in-sample level and random groups, and H27 does not separate selection from the
 change of model. Descriptively, m23 sits below all three in-sample two-seed
 pools (2.00, 1.64 and 1.86) and below the lowest in-sample 67-pair draw (1.33),
-and m40 is at 1.38. The infraction log keeps 1.89, \code{query-mean} is at 1.70
-and behaviour at 1.19. So on fresh data from the same model the finalists fell
-below their in-sample range while the infraction log held, which fits selection
-inflation, but the locked rule reads no conclusion.
+and m40 is at 1.38.
+% measured: B3-infraction in-sample two-seed 2.00, 2.18, 2.08 (in-sample-reference.json); fresh 1.89 (results/h27/read.json)
+The infraction log is at 1.89, just below its own in-sample two-seed range (2.00
+to 2.18), \code{query-mean} is at 1.70 and behaviour at 1.19. So on fresh data
+from the same model the finalists fell further than the infraction log and below
+their in-sample range, a direction that fits selection inflation; by the locked
+rule the reading is no conclusion, and these comparisons are descriptive.
+% design: seed 29 added before any outcome for a descriptive three-seed read (docs/research/experiments/h27-fresh-seeds/protocol.md, amendment)
+A third fresh seed, 29, was added before any outcome for a descriptive
+three-seed read; it has not been read.
 % measured: 7 primary units incl. ConstructionPedestrian and ConstructionPermutations, no RightConstruction; seed 27 A40, seed 28 A5000; 7 of 400 lost to startup crashes (results/h27/report.md, Pool)
 The fresh pool admits a different unit set (7 units, including two Construction
 units and no RightConstruction), seed 28 drove on A5000 GPUs and seed 27 on
@@ -954,7 +960,7 @@ H4 (Bench2Drive): A2 $-$ A0 & \multicolumn{2}{r}{$-0.19$ $[-2.80, +2.40]$} & bou
 rate is the share of drives that fail. Differences are in points of failure
 rate, positive when the second version named fails less. Intervals are 95\%,
 two-sided. H3: 288 paired drives on 144 authored development routes (A0 45.8\%,
-A2 46.2\% failing). H4: driving score on 47 of 60 Bench2Drive routes, two seeds;
+A2 46.2\% failing). H4: driving-score points, positive when A2 scores higher, on 47 of 60 Bench2Drive routes, two seeds;
 non-inferiority needs the one-sided lower bound at $-2$ or above.}
 \label{tab:lanep}
 \end{table}
