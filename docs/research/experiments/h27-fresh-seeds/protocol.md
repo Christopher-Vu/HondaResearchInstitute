@@ -99,3 +99,14 @@ On single seeds the ratio is 1.09, 1.01 and 1.04, and those pools read untested.
   stays near 2 at every size. A ratio is comparable only between pools of similar size.
 
 Fresh seeds 27 and 28 make a two-seed pool, so the two-seed rows above are the matching reference.
+
+## Amendment 2026-12-07, before any H27 route has an outcome: a third fresh seed (descriptive)
+
+The in-sample reference shows the ratio depends on pool size, and m23's in-sample 2.11 is a three-seed number. So
+seed 29 is driven with the same recipe (`f2d-h27-s29.*`, job named `h27-s29`), queued after seed 28 starts.
+- **The locked decision is unchanged.** It reads the pool of seeds 27 and 28 only, as above.
+- If seed 29 drives before the reservation, a second, descriptive read on seeds 27 + 28 + 29 is reported beside it,
+  against the in-sample three-seed 2.11. It has the same rows, script and floor.
+- If seed 29 does not finish, it is reported as not run.
+
+Cost: about 550 SU more (estimate), for a study total near 9,000 of the 10,000 budget.
