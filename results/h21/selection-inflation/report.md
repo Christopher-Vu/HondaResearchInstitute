@@ -18,13 +18,20 @@ the median candidate's shrinkage), rescore primary units, 53 candidates:
 | Mean | | | | | −0.003 |
 
 Sensitivity rows give the same reading:
-- Content-distinct candidates (46; route-L8 appears 8 times as 2 distinct groupings): +0.041, −0.059, +0.010.
+- Content-distinct candidates (46; route-L8 appears as 8 files holding 1 grouping): +0.041, −0.059, +0.010.
 - The reports' units (CustomObstacles, Wall, PedestriansOnRoad): m23 wins every fold and ranks 1 of 53 on every
   held-out seed; inflation +0.052, −0.025, −0.025.
 
 Descriptive (measured): on the primary units m23 is the best candidate on held-out seeds 25 and 26, and j29 on 24.
 B3-infraction, never selected, scores 0.200 / 0.233 / 0.208 on the held-out seeds against the winner's 0.167 / 0.256
 / 0.170, so within SimLingo the winner does not clearly beat the infraction log either.
+
+## Deviations from the protocol (disclosed after a critic review)
+- The protocol merged byte-identical files only. The 8 route-L8 files differ in bytes but hold the same axes, so
+  the primary pool counts one grouping 8 times. The content-distinct row above removes that; it moves each fold by
+  at most 0.002.
+- An axis left empty after restriction to a seed subset is dropped before `first_distinct`; the protocol did not say.
+- Ties in held-out rank follow the candidates' discovery order, not file name; no tie affected a reported rank.
 
 ## What it means
 
