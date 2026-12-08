@@ -110,3 +110,15 @@ seed 29 is driven with the same recipe (`f2d-h27-s29.*`, job named `h27-s29`), q
 - If seed 29 does not finish, it is reported as not run.
 
 Cost: about 550 SU more (estimate), for a study total near 9,000 of the 10,000 budget.
+
+## Amendment 2026-12-08 01:30 PT, before any H27 route has driven: A5000 fallback
+
+The A40 queue moved seed 27's estimated start to 2026-12-09 06:45 PT. Any A40 task not started by 2026-12-10 05:00 PT
+cannot run before the savio3 reservation.
+- **Fallback.** Those tasks are cancelled, and their routes are driven on A5000s (`savio4_gpu`, reserved only from
+  2026-12-17) with the same config, tars and `route_sample.sbatch`. Routes are passed by `ROUTE_IDS`, 2 per task,
+  because A5000 nodes give 4 CPUs per GPU.
+- **Scoring.** It reads both result folders.
+- **Disclosure.** The GPU type is a deviation and is recorded beside the result. The readings do not change.
+- **Lost routes.** If a seed still has fewer than 150 scored routes when a read is due, the `untested` rule applies
+  as written.
