@@ -25,6 +25,8 @@ says what they mean together; every number below is copied from them.
    (A2 627, A3 664).
 
 ## Lessons and constraints
+- Refit rows score higher against random groups on bigger pools (pool-size test f231a1e: m23 median 1.51 at 34
+  pairs to 2.11 at 100; B3-infraction flat near 2). Compare ratios only at matched pool size.
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
 - The best-size floor picks the size after seeing scores: it is generous, which makes "above floor" conservative and
   "below floor" lenient.

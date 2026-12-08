@@ -453,11 +453,15 @@ held-out seed with the median candidate's drop. The excess was $+0.042$,
 $-0.058$ and $+0.008$, mixed in sign, so the check gives no conclusion
 (Appendix~\ref{app:inflation}). Every candidate was built while all three seeds
 were visible, so this check is weak.
+% measured (post hoc): pool-size draws m23 median 1.51 (34 pairs) to 2.11 (100), B3-infraction 2.20 to 2.38 (results/h21/pool-size/report.md; protocol 3f15a64)
 % measured (post hoc): m23 ratio 1.09/1.01/1.04 on single seeds, 2.00/1.64/1.86 on two-seed pools, 2.11 on three; B3-infraction 2.00-2.42 throughout (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json)
 Pool size matters for these ratios. On the development pool, m23's ratio is
 about 1.0 on a single seed, 1.64 to 2.00 on two seeds and 2.11 on all three,
-while the infraction log stays near 2 at every size. So a ratio compares cleanly
-only between pools of similar size. UniAD's pool is the larger one (837 failing
+while the infraction log stays near 2 at every size. A protocol-first check that
+cut the pool to random subsets of 34, 50 and 67 pairs (ten draws each) confirms
+the pattern: m23's median ratio rises from 1.51 to 2.11 between 34 and 100
+pairs, while the infraction log's moves by 0.18 (Appendix~\ref{app:inflation}).
+So a ratio compares cleanly only between pools of similar size. UniAD's pool is the larger one (837 failing
 routes against SimLingo's 357), so the size trend seen on SimLingo would, if
 anything, favour the finalists there.
 % design: views fixed after the unpooled experiment was read; m03 discovery step; each new view counts as a try (docs/prereg-views.md, header and Rows)
@@ -832,6 +836,15 @@ The infraction log, which was never selected, scored 0.200, 0.233 and 0.208 on
 the held-out seeds, against the winner's 0.167, 0.256 and 0.170.
 The protocol fixed that mixed signs give no conclusion. The check also cannot
 be clean, since every candidate was built with all three seeds in view.
+
+% measured (post hoc): medians over 10 draws; m23 1.51, 1.85, 2.02 at 34, 50, 67 pairs and 2.11 at 100; m40 1.50, 1.83, 1.82, 1.86; query-mean 1.46, 1.84, 2.06, 2.32; B3-behaviour 1.57, 1.65, 1.46, 1.48; B3-infraction 2.20, 2.11, 2.09, 2.38 (results/h21/pool-size/report.md)
+A second check, also committed before it ran, varied pool size alone. It cut
+the three-seed pool to random subsets of 34, 50 and 67 Fail2Drive pairs, ten draws
+each, refit every row, and divided by each subset's own floor. The median ratios
+of the refit rows rose with size: m23 from 1.51 to 1.85, 2.02 and 2.11 on the
+full pool, and \code{query-mean} from 1.46 to 2.32. The infraction log, which is
+not fitted, stayed between 2.09 and 2.38. At 34 pairs single draws ranged from
+0.83 to 2.71 for m23, so small pools are noisy.
 
 \section{Closed-loop details}
 \label{app:loop}
