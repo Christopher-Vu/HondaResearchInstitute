@@ -1,0 +1,24 @@
+090f0fa70a56b2964b11c0d6dbddbfaf74859b84
+w6 vs cache window: {"max_abs": 0.015625, "max_rel": 0.00048803724348545074, "ref_mean_abs": 0.23030470311641693, "nan_rebuild": 0, "nan_stored": 0, "allclose_atol_2e-2_rtol_1e-2": true, "float16_mismatches": 0, "compared": 1408512}
+{"status": "OK", "routes": 393, "failing": 126, "counts": [{"seed": 27, "routes": 199, "failing": 61}, {"seed": 28, "routes": 194, "failing": 65}], "dtypes": {"cache": {"route_id": "<U7", "meta": "<U170", "ego_speed": "float32", "step": "float32", "all_tokens": "float16", "driving_queries": "float16", "vision_bridge": "float16"}, "frames": {"route_id": "<U7", "meta": "<U170", "ego_speed": "float32", "frames": "float16", "n_frames": "int64", "layers": "int64", "site": "<U15"}}, "w6": {"max_abs": 0.015625, "max_rel": 0.00048803724348545074, "ref_mean_abs": 0.23030470311641693, "nan_rebuild": 0, "nan_stored": 0, "allclose_atol_2e-2_rtol_1e-2": true, "float16_mismatches": 0, "compared": 1408512}, "w50_nan_rows": 0, "w50_assignment": "derive.py chained setitem", "distinct_pairs": 100, "pairs_with_routes_from_more_than_one_seed": 99, "gap_failures_per_seed": {"27": {"F2D_Animals": 3, "F2D_BadParking": 4, "F2D_ConstructionPedestrian": 3, "F2D_ConstructionPermutations": 5, "F2D_CustomObstacles": 9, "F2D_FullyBlocked": 3, "F2D_HardBrake": 2, "F2D_OppositeConstruction": 1, "F2D_PedestrianCrowd": 2, "F2D_PedestriansOnRoad": 3, "F2D_RightConstruction": 2, "F2D_RightOfWay": 3, "F2D_Wall": 5}, "28": {"F2D_Animals": 5, "F2D_BadParking": 5, "F2D_ConstructionPedestrian": 4, "F2D_ConstructionPermutations": 2, "F2D_CustomObstacles": 9, "F2D_FullyBlocked": 4, "F2D_HardBrake": 3, "F2D_PedestrianCrowd": 1, "F2D_PedestrianOtherBlocker": 1, "F2D_PedestriansOnRoad": 3, "F2D_RightConstruction": 2, "F2D_RightOfWay": 1, "F2D_Wall": 5}}}
+{"method": "m15-source", "axes": [98, 28, 19, 9, 95, 7, 3, 2, 12, 7]}
+{"method": "route-L8", "axes": [101, 25, 16, 9, 14, 6, 3, 2, 86, 15]}
+{"method": "m39-source", "axes": [122, 4, 108, 14, 11, 3, 2, 2, 99, 9]}
+{"method": "route-L20", "axes": [122, 4, 112, 10, 103, 7, 2, 4, 3, 97]}
+{"S": 8, "bic": {"4": 999830.1882361441, "6": 933386.5368495821, "8": 896635.7855497884}, "axes": [98, 28, 58, 40, 26, 20, 12, 21, 19, 7]}
+{"failing": 126, "axes": [113, 13, 12, 1, 94, 19, 9, 3, 77, 17]}
+{"failing": 126, "axes": {"collisions_vehicle": 64, "collisions_layout": 44, "collisions_pedestrian": 20, "outside_route_lanes": 20, "scenario_timeouts": 12, "route_timeout": 2, "vehicle_blocked": 1}}
+{"method": "m23-w50L8+routeL8", "axes": [98, 101, 28, 25, 19, 16, 9, 9, 7, 6]}
+{"method": "m40-w50L8pca64+routeL20", "axes": [122, 4, 4, 14, 10, 11, 103, 3, 7, 2]}
+{"method": "query-mean", "axes": [112, 14, 108, 4, 89, 19, 11, 3, 11, 8]}
+{"method": "img-mean-allseq", "axes": [108, 18, 99, 9, 58, 27, 14, 45, 13, 16]}
+m23            score 0.1252 ratio 1.27 {'delta': 0.008323752137759544, 'interval': [-0.07482237375597676, 0.03850649879942653]}
+m40            score 0.1355 ratio 1.38 {'delta': 0.0186497322733625, 'interval': [-0.06539623317908314, 0.07626228674990818]}
+j09            score 0.1591 ratio 1.62 {'delta': 0.04226716688813739, 'interval': [-0.04193249279810699, 0.07896656052457802]}
+B3_behaviour   score 0.1168 ratio 1.19 
+B3_infraction  score 0.1858 ratio 1.89 {'delta': 0.06894832491316408, 'interval': [0.021137658830198226, 0.1047312480822922]}
+query-mean     score 0.1672 ratio 1.70 {'delta': 0.050370430618073336, 'interval': [-0.03996117393688434, 0.10179082421923627]}
+img-mean-allseq score 0.1634 ratio 1.66 {'delta': 0.04659352983660281, 'interval': [-0.03837168555147518, 0.10349802284030599]}
+routes 393 failing 126 units ['F2D_Animals', 'F2D_BadParking', 'F2D_ConstructionPedestrian', 'F2D_ConstructionPermutations', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestriansOnRoad'] floor 0.0985
+result: no_conclusion. On fresh SimLingo seeds the search finalist's level is between its in-sample level and random groups; H27 does not separate selection from the change of model.
+done after 58 s

@@ -1,0 +1,392 @@
+{
+ "protocol": "docs/research/experiments/h27-fresh-seeds/protocol.md",
+ "routes": 393,
+ "failing": 126,
+ "units_rule": {
+  "admitted": [
+   "F2D_Animals",
+   "F2D_BadParking",
+   "F2D_ConstructionPedestrian",
+   "F2D_ConstructionPermutations",
+   "F2D_CustomObstacles",
+   "F2D_FullyBlocked",
+   "F2D_PedestriansOnRoad",
+   "F2D_Wall"
+  ],
+  "ratio_edge": [],
+  "count_edge": [
+   "F2D_HardBrake"
+  ],
+  "counts": {
+   "F2D_Animals": {
+    "fail_slice": 8,
+    "slice": 20,
+    "fail_twin": 5,
+    "twin": 20
+   },
+   "F2D_BadParking": {
+    "fail_slice": 9,
+    "slice": 20,
+    "fail_twin": 3,
+    "twin": 20
+   },
+   "F2D_ConstructionPedestrian": {
+    "fail_slice": 7,
+    "slice": 10,
+    "fail_twin": 4,
+    "twin": 10
+   },
+   "F2D_ConstructionPermutations": {
+    "fail_slice": 7,
+    "slice": 10,
+    "fail_twin": 4,
+    "twin": 10
+   },
+   "F2D_CustomObstacles": {
+    "fail_slice": 18,
+    "slice": 20,
+    "fail_twin": 8,
+    "twin": 20
+   },
+   "F2D_FullyBlocked": {
+    "fail_slice": 7,
+    "slice": 10,
+    "fail_twin": 2,
+    "twin": 10
+   },
+   "F2D_HardBrake": {
+    "fail_slice": 5,
+    "slice": 10,
+    "fail_twin": 4,
+    "twin": 10
+   },
+   "F2D_ImageOnObject": {
+    "fail_slice": 0,
+    "slice": 10,
+    "fail_twin": 0,
+    "twin": 10
+   },
+   "F2D_ObscuredStop": {
+    "fail_slice": 0,
+    "slice": 10,
+    "fail_twin": 0,
+    "twin": 10
+   },
+   "F2D_OppositeConstruction": {
+    "fail_slice": 1,
+    "slice": 10,
+    "fail_twin": 0,
+    "twin": 10
+   },
+   "F2D_PassableObstacles": {
+    "fail_slice": 0,
+    "slice": 10,
+    "fail_twin": 0,
+    "twin": 9
+   },
+   "F2D_PedestrianCrowd": {
+    "fail_slice": 3,
+    "slice": 10,
+    "fail_twin": 1,
+    "twin": 10
+   },
+   "F2D_PedestrianOtherBlocker": {
+    "fail_slice": 1,
+    "slice": 10,
+    "fail_twin": 0,
+    "twin": 8
+   },
+   "F2D_PedestriansOnRoad": {
+    "fail_slice": 6,
+    "slice": 9,
+    "fail_twin": 1,
+    "twin": 9
+   },
+   "F2D_RightConstruction": {
+    "fail_slice": 4,
+    "slice": 10,
+    "fail_twin": 0,
+    "twin": 10
+   },
+   "F2D_RightOfWay": {
+    "fail_slice": 4,
+    "slice": 9,
+    "fail_twin": 4,
+    "twin": 9
+   },
+   "F2D_Wall": {
+    "fail_slice": 10,
+    "slice": 10,
+    "fail_twin": 0,
+    "twin": 10
+   }
+  }
+ },
+ "primary_units": [
+  "F2D_Animals",
+  "F2D_BadParking",
+  "F2D_ConstructionPedestrian",
+  "F2D_ConstructionPermutations",
+  "F2D_CustomObstacles",
+  "F2D_FullyBlocked",
+  "F2D_PedestriansOnRoad"
+ ],
+ "floor": {
+  "failing_pool": 126,
+  "mean_by_size": {
+   "1": 0.03641648242630386,
+   "2": 0.056719587659625245,
+   "3": 0.06887970879579902,
+   "5": 0.0818625591378129,
+   "8": 0.09170122763390853,
+   "12": 0.09849996098899552
+  },
+  "p97.5_by_size": {
+   "1": 0.06471159297052154,
+   "2": 0.08762581304451594,
+   "3": 0.10002204374572796,
+   "5": 0.11096006969221253,
+   "8": 0.11896764176558428,
+   "12": 0.12197620672181106
+  },
+  "skipped_sizes": [
+   16,
+   24,
+   32,
+   48,
+   64,
+   96,
+   128
+  ],
+  "best_size": 12,
+  "best_size_mean": 0.09849996098899552,
+  "draws": 2000,
+  "seed": 0,
+  "note": "max over s is a generous floor: the size is chosen after seeing the scores",
+  "p97.5_max": 0.12197620672181106
+ },
+ "scores": {
+  "units": {
+   "h27": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_ConstructionPedestrian",
+    "F2D_ConstructionPermutations",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad"
+   ]
+  },
+  "n_units": 7,
+  "rows": {
+   "m23": {
+    "rank_averaged": 0.1251568333215924,
+    "top10": 0.16562009419152277,
+    "per_unit": {
+     "h27:F2D_Animals": 0.08163265306122448,
+     "h27:F2D_BadParking": 0.17446864005973084,
+     "h27:F2D_ConstructionPedestrian": 0.1819783776094456,
+     "h27:F2D_ConstructionPermutations": 0.07142857142857141,
+     "h27:F2D_CustomObstacles": 0.17657320353884126,
+     "h27:F2D_FullyBlocked": 0.128791897757415,
+     "h27:F2D_PedestriansOnRoad": 0.061224489795918366
+    },
+    "per_unit_table_run": {
+     "h27:F2D_Animals": 0.08163265306122448,
+     "h27:F2D_BadParking": 0.17446864005973084,
+     "h27:F2D_ConstructionPedestrian": 0.1819783776094456,
+     "h27:F2D_ConstructionPermutations": 0.07142857142857141,
+     "h27:F2D_CustomObstacles": 0.17657320353884126,
+     "h27:F2D_FullyBlocked": 0.128791897757415,
+     "h27:F2D_PedestriansOnRoad": 0.061224489795918366
+    },
+    "minus_B3_behaviour": {
+     "delta": 0.008323752137759544,
+     "interval": [
+      -0.07482237375597676,
+      0.03850649879942653
+     ]
+    }
+   },
+   "m40": {
+    "rank_averaged": 0.13548281345719534,
+    "top10": 0.1691148079844335,
+    "per_unit": {
+     "h27:F2D_Animals": 0.06709151504233471,
+     "h27:F2D_BadParking": 0.17473607038123168,
+     "h27:F2D_ConstructionPedestrian": 0.1515222482435597,
+     "h27:F2D_ConstructionPermutations": 0.06161069552761419,
+     "h27:F2D_CustomObstacles": 0.15390920554854984,
+     "h27:F2D_FullyBlocked": 0.10295081967213113,
+     "h27:F2D_PedestriansOnRoad": 0.23655913978494625
+    },
+    "per_unit_table_run": {
+     "h27:F2D_Animals": 0.06709151504233471,
+     "h27:F2D_BadParking": 0.17473607038123168,
+     "h27:F2D_ConstructionPedestrian": 0.1515222482435597,
+     "h27:F2D_ConstructionPermutations": 0.06161069552761419,
+     "h27:F2D_CustomObstacles": 0.15390920554854984,
+     "h27:F2D_FullyBlocked": 0.10295081967213113,
+     "h27:F2D_PedestriansOnRoad": 0.23655913978494625
+    },
+    "minus_B3_behaviour": {
+     "delta": 0.0186497322733625,
+     "interval": [
+      -0.06539623317908314,
+      0.07626228674990818
+     ]
+    }
+   },
+   "j09": {
+    "rank_averaged": 0.15910024807197023,
+    "top10": 0.2606833642547928,
+    "per_unit": {
+     "h27:F2D_Animals": 0.16378415773088897,
+     "h27:F2D_BadParking": 0.11399286987522284,
+     "h27:F2D_ConstructionPedestrian": 0.15194174757281556,
+     "h27:F2D_ConstructionPermutations": 0.11904761904761904,
+     "h27:F2D_CustomObstacles": 0.21558284852402498,
+     "h27:F2D_FullyBlocked": 0.12532467532467534,
+     "h27:F2D_PedestriansOnRoad": 0.22402781842854483
+    },
+    "per_unit_table_run": {
+     "h27:F2D_Animals": 0.16378415773088897,
+     "h27:F2D_BadParking": 0.11399286987522284,
+     "h27:F2D_ConstructionPedestrian": 0.15194174757281556,
+     "h27:F2D_ConstructionPermutations": 0.11904761904761904,
+     "h27:F2D_CustomObstacles": 0.21558284852402498,
+     "h27:F2D_FullyBlocked": 0.12532467532467534,
+     "h27:F2D_PedestriansOnRoad": 0.22402781842854483
+    },
+    "minus_B3_behaviour": {
+     "delta": 0.04226716688813739,
+     "interval": [
+      -0.04193249279810699,
+      0.07896656052457802
+     ]
+    }
+   },
+   "B3_behaviour": {
+    "rank_averaged": 0.11683308118383284,
+    "top10": 0.20192592572126666,
+    "per_unit": {
+     "h27:F2D_Animals": 0.09239823008849557,
+     "h27:F2D_BadParking": 0.16762855414398062,
+     "h27:F2D_ConstructionPedestrian": 0.11810207336523126,
+     "h27:F2D_ConstructionPermutations": 0.07264011799410029,
+     "h27:F2D_CustomObstacles": 0.1628251696936342,
+     "h27:F2D_FullyBlocked": 0.11578947368421051,
+     "h27:F2D_PedestriansOnRoad": 0.08844794931717744
+    },
+    "per_unit_table_run": {
+     "h27:F2D_Animals": 0.09239823008849557,
+     "h27:F2D_BadParking": 0.16762855414398062,
+     "h27:F2D_ConstructionPedestrian": 0.11810207336523126,
+     "h27:F2D_ConstructionPermutations": 0.07264011799410029,
+     "h27:F2D_CustomObstacles": 0.1628251696936342,
+     "h27:F2D_FullyBlocked": 0.11578947368421051,
+     "h27:F2D_PedestriansOnRoad": 0.08844794931717744
+    }
+   },
+   "B3_infraction": {
+    "rank_averaged": 0.18578140609699692,
+    "top10": 0.22250896101827777,
+    "per_unit": {
+     "h27:F2D_Animals": 0.22389610389610387,
+     "h27:F2D_BadParking": 0.1247987117552335,
+     "h27:F2D_ConstructionPedestrian": 0.14489064558629772,
+     "h27:F2D_ConstructionPermutations": 0.09230769230769231,
+     "h27:F2D_CustomObstacles": 0.3719792865362486,
+     "h27:F2D_FullyBlocked": 0.10259740259740258,
+     "h27:F2D_PedestriansOnRoad": 0.24
+    },
+    "per_unit_table_run": {
+     "h27:F2D_Animals": 0.22389610389610387,
+     "h27:F2D_BadParking": 0.1247987117552335,
+     "h27:F2D_ConstructionPedestrian": 0.14489064558629772,
+     "h27:F2D_ConstructionPermutations": 0.09230769230769231,
+     "h27:F2D_CustomObstacles": 0.3719792865362486,
+     "h27:F2D_FullyBlocked": 0.10259740259740258,
+     "h27:F2D_PedestriansOnRoad": 0.24
+    },
+    "minus_B3_behaviour": {
+     "delta": 0.06894832491316408,
+     "interval": [
+      0.021137658830198226,
+      0.1047312480822922
+     ]
+    }
+   },
+   "query-mean": {
+    "rank_averaged": 0.16720351180190618,
+    "top10": 0.24040967988207848,
+    "per_unit": {
+     "h27:F2D_Animals": 0.12346445824706694,
+     "h27:F2D_BadParking": 0.1244047619047619,
+     "h27:F2D_ConstructionPedestrian": 0.13622413958534768,
+     "h27:F2D_ConstructionPermutations": 0.072653974198918,
+     "h27:F2D_CustomObstacles": 0.1654761904761905,
+     "h27:F2D_FullyBlocked": 0.06546296296296296,
+     "h27:F2D_PedestriansOnRoad": 0.48273809523809524
+    },
+    "per_unit_table_run": {
+     "h27:F2D_Animals": 0.12346445824706694,
+     "h27:F2D_BadParking": 0.1244047619047619,
+     "h27:F2D_ConstructionPedestrian": 0.13622413958534768,
+     "h27:F2D_ConstructionPermutations": 0.072653974198918,
+     "h27:F2D_CustomObstacles": 0.1654761904761905,
+     "h27:F2D_FullyBlocked": 0.06546296296296296,
+     "h27:F2D_PedestriansOnRoad": 0.48273809523809524
+    },
+    "minus_B3_behaviour": {
+     "delta": 0.050370430618073336,
+     "interval": [
+      -0.03996117393688434,
+      0.10179082421923627
+     ]
+    }
+   },
+   "img-mean-allseq": {
+    "rank_averaged": 0.16342661102043565,
+    "top10": 0.2145297893157059,
+    "per_unit": {
+     "h27:F2D_Animals": 0.404040404040404,
+     "h27:F2D_BadParking": 0.09768709580388028,
+     "h27:F2D_ConstructionPedestrian": 0.16590306884424533,
+     "h27:F2D_ConstructionPermutations": 0.07736443746982133,
+     "h27:F2D_CustomObstacles": 0.22969696969696968,
+     "h27:F2D_FullyBlocked": 0.0886342612059541,
+     "h27:F2D_PedestriansOnRoad": 0.08066004008177488
+    },
+    "per_unit_table_run": {
+     "h27:F2D_Animals": 0.404040404040404,
+     "h27:F2D_BadParking": 0.09768709580388028,
+     "h27:F2D_ConstructionPedestrian": 0.16590306884424533,
+     "h27:F2D_ConstructionPermutations": 0.07736443746982133,
+     "h27:F2D_CustomObstacles": 0.22969696969696968,
+     "h27:F2D_FullyBlocked": 0.0886342612059541,
+     "h27:F2D_PedestriansOnRoad": 0.08066004008177488
+    },
+    "minus_B3_behaviour": {
+     "delta": 0.04659352983660281,
+     "interval": [
+      -0.03837168555147518,
+      0.10349802284030599
+     ]
+    }
+   }
+  }
+ },
+ "ratios": {
+  "m23": 1.2706282526911354,
+  "m40": 1.3754605798507025,
+  "j09": 1.6152315846068712,
+  "B3_behaviour": 1.1861231213775354,
+  "B3_infraction": 1.8861063926487498,
+  "query-mean": 1.6974982540407937,
+  "img-mean-allseq": 1.659154068484289
+ },
+ "in_sample_ratio_m23": 2.108768035516093,
+ "result": "no_conclusion",
+ "sentence": "On fresh SimLingo seeds the search finalist's level is between its in-sample level and random groups; H27 does not separate selection from the change of model."
+}

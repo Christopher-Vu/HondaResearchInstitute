@@ -1,0 +1,356 @@
+{
+ "layouts": [
+  {
+   "seed": 27,
+   "key": "route_id",
+   "shape": [
+    199
+   ],
+   "dtype": "<U7"
+  },
+  {
+   "seed": 27,
+   "key": "meta",
+   "shape": [
+    199
+   ],
+   "dtype": "<U148"
+  },
+  {
+   "seed": 27,
+   "key": "ego_speed",
+   "shape": [
+    199,
+    50
+   ],
+   "dtype": "float32"
+  },
+  {
+   "seed": 27,
+   "key": "step",
+   "shape": [
+    199,
+    1447
+   ],
+   "dtype": "float32"
+  },
+  {
+   "seed": 27,
+   "key": "all_tokens",
+   "shape": [
+    199,
+    3,
+    24,
+    896
+   ],
+   "dtype": "float16"
+  },
+  {
+   "seed": 27,
+   "key": "driving_queries",
+   "shape": [
+    199,
+    3,
+    24,
+    896
+   ],
+   "dtype": "float16"
+  },
+  {
+   "seed": 27,
+   "key": "vision_bridge",
+   "shape": [
+    199,
+    3,
+    896
+   ],
+   "dtype": "float16"
+  },
+  {
+   "seed": 27,
+   "key": "layers",
+   "shape": [
+    4
+   ],
+   "dtype": "int64"
+  },
+  {
+   "seed": 27,
+   "key": "site",
+   "shape": [],
+   "dtype": "<U15"
+  },
+  {
+   "seed": 27,
+   "key": "frames",
+   "shape": [
+    199,
+    4,
+    50,
+    896
+   ],
+   "dtype": "float16"
+  },
+  {
+   "seed": 27,
+   "key": "n_frames",
+   "shape": [
+    199
+   ],
+   "dtype": "int64"
+  },
+  {
+   "seed": 28,
+   "key": "route_id",
+   "shape": [
+    194
+   ],
+   "dtype": "<U7"
+  },
+  {
+   "seed": 28,
+   "key": "meta",
+   "shape": [
+    194
+   ],
+   "dtype": "<U170"
+  },
+  {
+   "seed": 28,
+   "key": "ego_speed",
+   "shape": [
+    194,
+    50
+   ],
+   "dtype": "float32"
+  },
+  {
+   "seed": 28,
+   "key": "step",
+   "shape": [
+    194,
+    1379
+   ],
+   "dtype": "float32"
+  },
+  {
+   "seed": 28,
+   "key": "all_tokens",
+   "shape": [
+    194,
+    3,
+    24,
+    896
+   ],
+   "dtype": "float16"
+  },
+  {
+   "seed": 28,
+   "key": "driving_queries",
+   "shape": [
+    194,
+    3,
+    24,
+    896
+   ],
+   "dtype": "float16"
+  },
+  {
+   "seed": 28,
+   "key": "vision_bridge",
+   "shape": [
+    194,
+    3,
+    896
+   ],
+   "dtype": "float16"
+  },
+  {
+   "seed": 28,
+   "key": "layers",
+   "shape": [
+    4
+   ],
+   "dtype": "int64"
+  },
+  {
+   "seed": 28,
+   "key": "site",
+   "shape": [],
+   "dtype": "<U15"
+  },
+  {
+   "seed": 28,
+   "key": "frames",
+   "shape": [
+    194,
+    4,
+    50,
+    896
+   ],
+   "dtype": "float16"
+  },
+  {
+   "seed": 28,
+   "key": "n_frames",
+   "shape": [
+    194
+   ],
+   "dtype": "int64"
+  }
+ ],
+ "layers": [
+  5,
+  8,
+  10,
+  20
+ ],
+ "site": "driving_queries",
+ "speed_widths": {
+  "27": 1447,
+  "28": 1379
+ },
+ "dtypes": {
+  "cache": {
+   "route_id": "<U7",
+   "meta": "<U170",
+   "ego_speed": "float32",
+   "step": "float32",
+   "all_tokens": "float16",
+   "driving_queries": "float16",
+   "vision_bridge": "float16"
+  },
+  "frames": {
+   "route_id": "<U7",
+   "meta": "<U170",
+   "ego_speed": "float32",
+   "frames": "float16",
+   "n_frames": "int64",
+   "layers": "int64",
+   "site": "<U15"
+  }
+ },
+ "shapes": {
+  "cache": {
+   "route_id": [
+    393
+   ],
+   "meta": [
+    393
+   ],
+   "ego_speed": [
+    393,
+    1447
+   ],
+   "step": [
+    393,
+    1447
+   ],
+   "all_tokens": [
+    393,
+    3,
+    24,
+    896
+   ],
+   "driving_queries": [
+    393,
+    3,
+    24,
+    896
+   ],
+   "vision_bridge": [
+    393,
+    3,
+    896
+   ]
+  },
+  "frames": {
+   "route_id": [
+    393
+   ],
+   "meta": [
+    393
+   ],
+   "ego_speed": [
+    393,
+    50
+   ],
+   "frames": [
+    393,
+    4,
+    50,
+    896
+   ],
+   "n_frames": [
+    393
+   ],
+   "layers": [
+    4
+   ],
+   "site": []
+  }
+ },
+ "counts": [
+  {
+   "seed": 27,
+   "routes": 199,
+   "failing": 61
+  },
+  {
+   "seed": 28,
+   "routes": 194,
+   "failing": 65
+  }
+ ],
+ "pooled_routes": 393,
+ "pooled_failing": 126,
+ "gap_failures_per_seed": {
+  "27": {
+   "F2D_Animals": 3,
+   "F2D_BadParking": 4,
+   "F2D_ConstructionPedestrian": 3,
+   "F2D_ConstructionPermutations": 5,
+   "F2D_CustomObstacles": 9,
+   "F2D_FullyBlocked": 3,
+   "F2D_HardBrake": 2,
+   "F2D_OppositeConstruction": 1,
+   "F2D_PedestrianCrowd": 2,
+   "F2D_PedestriansOnRoad": 3,
+   "F2D_RightConstruction": 2,
+   "F2D_RightOfWay": 3,
+   "F2D_Wall": 5
+  },
+  "28": {
+   "F2D_Animals": 5,
+   "F2D_BadParking": 5,
+   "F2D_ConstructionPedestrian": 4,
+   "F2D_ConstructionPermutations": 2,
+   "F2D_CustomObstacles": 9,
+   "F2D_FullyBlocked": 4,
+   "F2D_HardBrake": 3,
+   "F2D_PedestrianCrowd": 1,
+   "F2D_PedestrianOtherBlocker": 1,
+   "F2D_PedestriansOnRoad": 3,
+   "F2D_RightConstruction": 2,
+   "F2D_RightOfWay": 1,
+   "F2D_Wall": 5
+  }
+ },
+ "manifest_entries": 400,
+ "distinct_pairs": 100,
+ "pairs_with_routes_from_more_than_one_seed": 99,
+ "w6": {
+  "max_abs": 0.015625,
+  "max_rel": 0.00048803724348545074,
+  "ref_mean_abs": 0.23030470311641693,
+  "nan_rebuild": 0,
+  "nan_stored": 0,
+  "allclose_atol_2e-2_rtol_1e-2": true,
+  "float16_mismatches": 0,
+  "compared": 1408512
+ },
+ "w50_assignment": "derive.py chained setitem",
+ "w50_nan_rows": 0,
+ "w50_float16_mismatches_vs_rounded_mean": 0,
+ "status": "OK"
+}
