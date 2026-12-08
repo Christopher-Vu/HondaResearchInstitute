@@ -60,3 +60,14 @@ and the `untested` rule applies to what has driven.
 ## Predictions (guesses)
 
 `held` 45%, `fell` 20%, `no_conclusion` 25%, `untested` 10%.
+
+## Addendum 2026-12-07, before any H27 route has an outcome: pipeline and its validation
+
+The steps are `build_pool.py` (H21b's pool builder with only the four changes in its docstring), then `axes.sh`
+(robust-h21b's `build_axes`, unchanged), then `read.py` (the readings above). The pipeline was validated on old data
+only:
+- On H21b seeds 25 and 26, `build_pool.py` reproduces the recorded H21b pool's rows exactly: driving queries, all
+  tokens, vision bridge, the 50-frame window and the speed prefix all match.
+- On the full recorded H21b pool, `read.py` gives m23 0.1900 and ratio 2.11, equal to the recorded values.
+
+These runs read old in-sample data and are not part of H27's result.
