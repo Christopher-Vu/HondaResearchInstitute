@@ -71,3 +71,11 @@ only:
 - On the full recorded H21b pool, `read.py` gives m23 0.1900 and ratio 2.11, equal to the recorded values.
 
 These runs read old in-sample data and are not part of H27's result.
+
+## Amendment 2026-12-07, before any H27 route has an outcome: two descriptive rows
+
+Two rows are added, for description only; the decision still rests on m23 alone. SimLingo's `query-mean` (m03 on the
+50-frame window of driving queries at layer 10) and the whole-sequence layer-10 mean (`img-mean-allseq`), built with the
+same commands as `f2d-unpooled/uniad_read.sh` lines 148-149. Why: the mock paper contrasts the finalists with the
+window-mean views, and fresh seeds can show whether `query-mean` also keeps its level. SimLingo's pre-registered
+`img-mean` (the 512 image tokens at layer 10) needs the unpooled capture, which H27 does not record, so it is not added.

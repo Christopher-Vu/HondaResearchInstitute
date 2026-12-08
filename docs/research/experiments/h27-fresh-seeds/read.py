@@ -18,7 +18,8 @@ sys.path.insert(0, str(REPO / "results/h21/chance-floor"))
 from score_views import build_pool, load_model, score_unit_set, unit_sets, units_rule  # noqa: E402
 from chance import method_free_floor, real_pool  # noqa: E402
 
-ROWS = {"m23": "m23", "m40": "m40", "j09": "j09", "B3_behaviour": "b3_behaviour", "B3_infraction": "b3_infraction"}
+ROWS = {"m23": "m23", "m40": "m40", "j09": "j09", "B3_behaviour": "b3_behaviour", "B3_infraction": "b3_infraction",
+        "query-mean": "query-mean", "img-mean-allseq": "img-mean-allseq"}
 IN_SAMPLE_RATIO = 0.1900 / 0.0901
 HELD, FELL = 1.7, 1.2
 MIN_ROUTES, MIN_UNITS = 300, 2

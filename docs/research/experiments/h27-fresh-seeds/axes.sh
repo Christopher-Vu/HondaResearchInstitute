@@ -16,3 +16,7 @@ mkdir -p "$ax"
 "$PY" $D/b3_infractions.py "$in/cache.npz" --output "$ax/b3_infraction.json"
 "$PY" $D/pool_axes.py --name m23-w50L8+routeL8 --source "$ax/m15-source.json" --source "$ax/route-L8.json" --output "$ax/m23.json"
 "$PY" $D/pool_axes.py --name m40-w50L8pca64+routeL20 --source "$ax/m39-source.json" --source "$ax/route-L20.json" --output "$ax/m40.json"
+# Amendment 2026-12-07 (before any H27 outcome): two descriptive rows, SimLingo's query-mean and the whole-sequence
+# layer-10 mean, built exactly as f2d-unpooled/uniad_read.sh builds SimLingo's rows (lines 148-149).
+"$PY" $D/cache_methods.py "$in/cache-w50.npz" --method m03 --site driving_queries --layer 10 --name query-mean --output "$ax/query-mean.json"
+"$PY" $D/cache_methods.py "$in/cache-w50.npz" --method m03 --site all_tokens --layer 10 --name img-mean-allseq --output "$ax/img-mean-allseq.json"
