@@ -30,7 +30,7 @@ and fell at 1.2 or below.
 | Row | Score | Ratio to floor | Minus B3-behaviour [95% pair bootstrap] |
 |---|---:|---:|---|
 | m23 (decision row) | 0.125 | 1.27 | +0.008 [−0.075, 0.039] |
-| m40 | 0.136 | 1.38 | +0.019 [−0.065, 0.076] |
+| m40 | 0.135 | 1.38 | +0.019 [−0.065, 0.076] |
 | j09 | 0.159 | 1.62 | +0.042 [−0.042, 0.079] |
 | query-mean | 0.167 | 1.70 | +0.050 [−0.040, 0.102] |
 | img-mean-allseq | 0.163 | 1.66 | +0.047 [−0.038, 0.103] |
@@ -50,8 +50,9 @@ and fell at 1.2 or below.
 - **B3-behaviour drops to 1.19.**
 
 So on fresh data from the same model, the two search finalists fell further than the infraction log, which also
-fell a little, and below their in-sample range. That direction fits selection inflation. But by the rule fixed in advance, the read is no
-conclusion, and these comparisons are descriptive. Three things limit them:
+fell a little, and below their in-sample range. That direction would fit selection inflation. But the infraction
+log also fell and the unit set and GPU type changed, so by the rule fixed in advance the read is no conclusion,
+and these comparisons are descriptive. Three things limit them:
 - the unit set changed;
 - seed 28 drove on A5000s;
 - two seeds are a small pool.

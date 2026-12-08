@@ -26,8 +26,8 @@ says what they mean together; every number below is copied from them.
 
 5. **Fresh seeds (H27, protocol-first, locked read `no_conclusion`).** On unseen SimLingo seeds 27 and 28, m23's
    ratio is 1.27, below every in-sample two-seed pool (1.64-2.00) and the lowest same-size in-sample draw (1.33);
-   m40 1.38. The unsearched infraction log is at 1.89, just below its in-sample range (2.00-2.18). The direction fits selection inflation, but the locked rule
-   reads no conclusion, the unit set changed, and seed 28 drove on A5000s (`results/h27/report.md`).
+   m40 1.38. The unsearched infraction log is at 1.89, just below its in-sample range (2.00-2.18). The direction would fit selection inflation, but the infraction
+   log also fell and the locked rule reads no conclusion; the unit set changed, and seed 28 drove on A5000s (`results/h27/report.md`).
 6. **Lane P secondary checks (Chris, 2026-12-08).** H3: retraining did not change failures on authored dev routes
    either (-0.35 points [-3.1, 2.4]). H4: no-harm on Bench2Drive not shown (lower bound -2.35 against margin -2);
    13 of 60 routes dropped, rule left open (`results/closed-loop/checks-P.json`).
