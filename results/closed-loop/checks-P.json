@@ -1,0 +1,146 @@
+{
+ "lane": "P",
+ "draws": 10000,
+ "bootstrap_seed": 20261204,
+ "H3": {
+  "pairs": 288,
+  "routes": 144,
+  "dropped_pairs": 0,
+  "estimate": -0.3472222222222222,
+  "ci95": [
+   -3.125,
+   2.4305555555555554
+  ],
+  "lower95_one_sided": -2.7777777777777777,
+  "p_one_sided": 0.6398360163983602,
+  "descriptive": true,
+  "claim": "A2 fails less than A0 on the authored dev sets (points, A0 - A2)",
+  "dev_routes": 144,
+  "arms": {
+   "A0": {
+    "rollouts": 288,
+    "valid": 288,
+    "failures": 132,
+    "failure_rate": 0.4583333333333333,
+    "lost": [],
+    "infractions": {
+     "collisions_layout": 137,
+     "collisions_vehicle": 50,
+     "outside_route_lanes": 10,
+     "red_light": 10,
+     "route_timeout": 1,
+     "scenario_timeouts": 74,
+     "vehicle_blocked": 2
+    }
+   },
+   "A2": {
+    "rollouts": 288,
+    "valid": 288,
+    "failures": 133,
+    "failure_rate": 0.4618055555555556,
+    "lost": [],
+    "infractions": {
+     "collisions_layout": 131,
+     "collisions_vehicle": 34,
+     "outside_route_lanes": 8,
+     "red_light": 10,
+     "scenario_timeouts": 67,
+     "vehicle_blocked": 4
+    }
+   }
+  }
+ },
+ "H4": {
+  "pairs": 94,
+  "routes": 47,
+  "dropped_pairs": 26,
+  "estimate": -0.1876230531914889,
+  "ci95": [
+   -2.8027555566489366,
+   2.402623407180851
+  ],
+  "lower95_one_sided": -2.3500048925531907,
+  "claim": "driving score A2 - A0 on the Bench2Drive subset",
+  "margin": -2.0,
+  "non_inferior": false,
+  "arms": {
+   "A0": {
+    "rollouts": 120,
+    "valid": 94,
+    "failures": 8,
+    "failure_rate": 0.0851063829787234,
+    "lost": [
+     "b2d_14842_s301",
+     "b2d_14842_s302",
+     "b2d_17598_s301",
+     "b2d_17598_s302",
+     "b2d_17655_s301",
+     "b2d_17655_s302",
+     "b2d_2373_s301",
+     "b2d_2373_s302",
+     "b2d_23918_s301",
+     "b2d_23918_s302",
+     "b2d_2397_s301",
+     "b2d_2397_s302",
+     "b2d_28048_s301",
+     "b2d_28048_s302",
+     "b2d_28093_s301",
+     "b2d_28093_s302",
+     "b2d_28099_s301",
+     "b2d_28099_s302",
+     "b2d_28154_s301",
+     "b2d_28154_s302",
+     "b2d_28198_s301",
+     "b2d_28198_s302",
+     "b2d_28229_s301",
+     "b2d_28229_s302",
+     "b2d_28241_s301",
+     "b2d_28241_s302"
+    ],
+    "infractions": {
+     "collisions_vehicle": 9,
+     "yield_emergency_vehicle_infractions": 1
+    }
+   },
+   "A2": {
+    "rollouts": 120,
+    "valid": 94,
+    "failures": 10,
+    "failure_rate": 0.10638297872340426,
+    "lost": [
+     "b2d_14842_s301",
+     "b2d_14842_s302",
+     "b2d_17598_s301",
+     "b2d_17598_s302",
+     "b2d_17655_s301",
+     "b2d_17655_s302",
+     "b2d_2373_s301",
+     "b2d_2373_s302",
+     "b2d_23918_s301",
+     "b2d_23918_s302",
+     "b2d_2397_s301",
+     "b2d_2397_s302",
+     "b2d_28048_s301",
+     "b2d_28048_s302",
+     "b2d_28093_s301",
+     "b2d_28093_s302",
+     "b2d_28099_s301",
+     "b2d_28099_s302",
+     "b2d_28154_s301",
+     "b2d_28154_s302",
+     "b2d_28198_s301",
+     "b2d_28198_s302",
+     "b2d_28229_s301",
+     "b2d_28229_s302",
+     "b2d_28241_s301",
+     "b2d_28241_s302"
+    ],
+    "infractions": {
+     "collisions_vehicle": 6,
+     "outside_route_lanes": 2,
+     "yield_emergency_vehicle_infractions": 2
+    }
+   }
+  }
+ }
+}

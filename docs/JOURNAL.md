@@ -5,6 +5,26 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-08 — Lane P's dev-set and Bench2Drive checks scored
+
+Overnight monitoring of the closed-loop evaluation on Savio. The last Lane P (PlanT 2.0) Bench2Drive route had crashed
+the simulator twice and then sat out a 6-hour limit each time ([WHAT_BROKE](WHAT_BROKE.md), 2026-12-08); a third try
+on an A5000 GPU finished in 5 minutes. That completed Lane P, and the two secondary checks were scored once into
+`results/closed-loop/checks-P.json`:
+
+- **H3** (descriptive): on the hand-authored development routes, the caption-targeted fine-tune (A2) fails about as
+  often as the base model (A0): A0 - A2 = -0.35 points, 95% interval [-3.1, 2.4] (measured, 288 paired drives).
+- **H4** (does targeted fine-tuning cost ordinary driving?): driving score A2 - A0 = -0.19 on the Bench2Drive subset,
+  but the one-sided 95% lower bound is -2.35, below the preregistered margin of -2, so non-inferiority is not shown
+  (measured). Thirteen of the 60 routes were dropped from both arms because their scenario types do not exist in
+  PlanT's copy of the leaderboard code, and the harness counts a skipped scenario as a lost drive. Whether to keep
+  that rule here is left to Chris; changing it now would be a decision made after seeing the number.
+
+Also moved two Lane T seeds (A3, 312 and 313) from V100 back to the A40 queue: another user's job array held the
+V100s, and V100s close for maintenance at 09:00. All remaining Lane T work waits on A40s, which close Dec 10 09:00.
+
+---
+
 ## 2026-12-08 early — a narrated 3D explainer video and a matching deck
 
 Jerry asked for a video that explains the study truthfully: its premise, method, results, limits and next steps. He

@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-07 ~22:30 PT (maintenance deadlines: V100 Dec 8 09:00, A40 Dec 10 09:00; Lane T remainder moved to A40, C51)
+Last updated: 2026-12-08 ~07:00 PT (Lane P H3 and H4 scored; Lane T waiting on A40s, deadline Dec 10 09:00)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -24,6 +24,18 @@ Last updated: 2026-12-07 ~22:30 PT (maintenance deadlines: V100 Dec 8 09:00, A40
 ---
 
 ## Current position
+
+**2026-12-08 ~07:00 PT: Lane P's H3 and H4 scored** (`results/closed-loop/checks-P.json`, measured):
+- H3 (descriptive), authored dev sets, 144 routes x 2 seeds, no pairs lost: A0 - A2 failure rate -0.35 points, 95%
+  interval [-3.1, 2.4]. No sign the caption-targeted fine-tune fails less on the dev sets.
+- H4, Bench2Drive subset, driving score A2 - A0: -0.19, one-sided 95% lower bound -2.35 against a margin of -2, so
+  **non-inferiority is not shown**. Only 47 of the 60 routes count: 13 routes play Bench2Drive scenario types that
+  PlanT's leaderboard copy lacks (`Skipping scenario ... setup error`), and the harness treats a skipped scenario as a
+  lost rollout. It hits the same 13 routes in both arms and both seeds. **Needs Chris:** keep this reading, or score
+  those 13 as plain drives (a rule change made after seeing the result; label it so if taken). Lane T's Bench2Drive
+  runs (TF++, different leaderboard copy) have not run yet; check them for the same skip when they land.
+- Lane T: A0 and A2 15/15 seeds, A3 s301-309 done; A3 s310-315, A1, the matched A40 re-runs, Bench2Drive and dev all
+  queued on A40 (A3 s312/313 moved back from V100 at 03:00, 42759796-797).
 
 **2026-12-07 ~22:30 PT: Savio maintenance sets hard deadlines.** Reservations (`scontrol show res`): savio2, the
 V100s (n0004-5.savio3) and the 2080 Tis go down Dec 8 09:00; the savio3 A40s Dec 10 09:00; most savio4 A5000s Dec
