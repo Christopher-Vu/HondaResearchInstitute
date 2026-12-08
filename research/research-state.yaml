@@ -1,0 +1,14 @@
+goal: "Findings presentable at a NeurIPS-level venue (Jerry, 2026-12-07)"
+deliverables:
+  neurips_mock_paper: docs/mock-paper/neurips/  # drafting, agent run started 2026-12-07
+  figures: docs/mock-paper/figures/make_figures.py  # forest, transfer, closed-loop; self-checked against sources
+hypotheses:
+  F1_caption_beats_behaviour: {status: supported, kind: pre-registered, source: docs/research/comparison-table.md}
+  F2_search_overfit: {status: supported, kind: post-hoc, source: docs/mock-paper/figures/make_figures.py}
+  F3_closed_loop_P: {status: not supported (tie), kind: pre-registered, source: results/closed-loop/score-P.json}
+  F3_closed_loop_T: {status: waiting, note: "Lane T eval on V100, A2 done, A3/A1 queued (2026-12-07)"}
+  F4_fourth_model_replication: {status: proposed, needs: Chris}
+waiting_on_chris:
+  - "per-rollout Lane P records (issue 9 comment 7503305962)"
+  - "Lane P H3/H4 status"
+  - "fourth-model proposal"
