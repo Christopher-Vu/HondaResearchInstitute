@@ -70,9 +70,11 @@ best-match score, a pair bootstrap against grouping by the car's logged
 behaviour, one model (UniAD) kept blind until its pre-registered interim read, and floors
 from random groups, added after the read. Three findings follow.
 % measured: caption UniAD primary +0.048 [0.010, 0.114]; pooled primary +0.065 [0.030, 0.095] (docs/research/comparison-table.md, Final UniAD read)
+% measured: UniAD 2 primary units, 16 + 11 = 27 failing routes (docs/research/comparison-table.md:7-8); review 2026-12-08 fix (b)
 First, grouping a language model's descriptions of the camera frames before each
 failure is the only method that ranks above behaviour on all three models and
-pooled (UniAD $+0.048$ $[0.010, 0.114]$; pooled $+0.065$ $[0.030, 0.095]$). It
+pooled (UniAD, two units with 27 failing routes, $+0.048$ $[0.010, 0.114]$;
+pooled $+0.065$ $[0.030, 0.095]$). It
 describes what is in view and does not read the driving model.
 % measured (post hoc): retention = UniAD floor ratio / SimLingo floor ratio: img-mean 1.16, query-mean 1.01, caption 0.93, B3-infraction 0.61, B3-behaviour 0.45, m40 0.36, B7-pool 0.35, m23 0.27 (dashboard/src/data/transfer.json, made by docs/mock-paper/figures/make_figures.py)
 % measured (post hoc): B3-behaviour 0.95 on UniAD (docs/mock-paper/figures/make_figures.py; floors from results/h21/chance-floor/chance.json null2 best_size_mean; scores from report.md section C)
@@ -110,8 +112,10 @@ because each of its unseen scenarios comes with a twin route in the training
 distribution. The proxy creates its own risk. Known groups are
 few and small, and a search over many method settings on one model can find
 settings that match that model's known groups for reasons that do not carry to
-another model. A fair test needs a held-out model that no person or method has
-looked at, a plan fixed before the read, and a reference for what random groups
+another model.
+% design: UniAD's seed-24 dev screen was driven before the tag; only the test pool, seeds 101-106, is blind (docs/prereg-views.md:74-76; docs/JOURNAL.md:1025-1032); review 2026-12-08 fix (a)
+A fair test needs a held-out model whose test outcomes no person
+or method has seen, a plan fixed before the read, and a reference for what random groups
 would score.
 
 This paper reports such a test. It makes four contributions.
@@ -126,8 +130,9 @@ This paper reports such a test. It makes four contributions.
   \item \textbf{Finding~1} (pre-registered; blind on UniAD only; Section~\ref{sec:f1}).
         Grouping a language model's descriptions of the camera frames before each
         failure is the only method that ranks above behaviour on all three
-        models and pooled. It describes what is in view, and Fail2Drive's types
-        are defined by objects placed in view.
+        models and pooled. It describes what is in view, and every type admitted
+        as a unit is defined by an object placed in view.
+        % measured: admitted units per model (docs/research/comparison-table.md:7, :100-102; results/h27/report.md:23-24); review 2026-12-08 fix (b)
   \item \textbf{Finding~2} (post hoc, descriptive; Section~\ref{sec:f2}).
         Against a floor from random groups, captions and two window-mean
         activation views kept their level from SimLingo to the blind model,
@@ -218,8 +223,12 @@ blind.
 UniAD~\citep{hu2023uniad}, which joins perception, prediction and planning in one
 network, is the blind model.
 % date: views-prereg-v1 tagged 2026-11-19 (docs/paper/prereg.tex; docs/STATUS.md) -- tag reused from ../main.tex
+% measured: UniAD seed-24 dev screen, 200 routes, rule units FullyBlocked and Wall (5 failing each), used to test the read pipeline before the tag; no test outcome read (docs/JOURNAL.md:1025-1032; docs/prereg-views.md:76); review 2026-12-08 fix (a)
 The comparison plan was tagged \code{views-prereg-v1} on 2026-11-19, before any
-UniAD outcome was read. It fixed the rows, the unit rule, the score and the
+UniAD test-pool outcome was read. A one-seed UniAD dev screen (seed 24, never
+counted as evidence) had been driven to test the read pipeline, and its coverage
+and two rule units (FullyBlocked and Wall, 5 failing routes each) were seen.
+The plan fixed the rows, the unit rule, the score and the
 decision rule, named an interim and a final UniAD read, and made the final read
 the result of record. Methods see activations, logged signals or frames, and
 each route's pass or fail outcome. They never see the scenario name or any field
@@ -366,14 +375,21 @@ Pooled, it ranks above every other row, including \code{query-mean}
 The caption row reads camera frames through an outside model (Claude Opus~5.5).
 It is a strong baseline that describes what is in view, and it says nothing
 about the driving model's internals. Its advantage may also be specific to this
-benchmark. Fail2Drive's types are defined by an object placed in the scene, and
-that object is in view in the frames the row describes. The plan expected this
-and flags every caption mode whose name matches a type's words.
+benchmark. Every type admitted as a unit on the three models is defined by an
+object placed in the scene, and that object is in view in the frames the row
+describes.
+% measured: admitted units per model (docs/research/comparison-table.md:7, :100-102); review 2026-12-08 fix (b)
+The plan expected this and flags every caption mode whose name matches a type's words.
 % measured: 28 of 59 UniAD mode names flagged by the synonym list (comparison-table.md, Final UniAD read, caption job paragraph)
 On UniAD, 28 of 59 mode names were flagged. So Finding~1
 shows that captions recover Fail2Drive's visible types better than behaviour
 does. It does not show that captions would find failure groups whose cause is
 not visible.
+% measured: caption per unit on UniAD 0.11 (PedestriansOnRoad), 0.03 (RightConstruction); 0.03 reached by 62% of random draws (docs/research/comparison-table.md:30; results/h21/chance-floor/report.md:255, :259, :282-283); review 2026-12-08 fix (b)
+On the blind model the evidence is narrower still: the caption row's lead comes
+from one of the two units, PedestriansOnRoad (16 failing routes), and on
+RightConstruction it scores at the level of random groups
+(Section~\ref{sec:f2}).
 
 \begin{table}[b]
 \centering
@@ -446,7 +462,8 @@ were picked from many configurations scored there. But unsearched baselines also
 fell, so selection cannot be separated from an effect of the model or of the
 units (7 units on SimLingo against 2 on UniAD).
 % measured (post hoc, exploratory): selection inflation +0.042, -0.058, +0.008 over held-out seeds 24, 25, 26; 53 candidates; m23 wins 2 of 3 folds (results/h21/selection-inflation/report.md; protocol committed first, 39b0b30)
-A check inside SimLingo found no consistent selection effect either. We held
+% measured (post hoc): "No conclusion, by the protocol's rule"; it "only fails to find selection inside one model" (results/h21/selection-inflation/report.md:10, :41-42); review 2026-12-08 fix (b)
+A check inside SimLingo gave no conclusion either way. We held
 out one of the development pool's three traffic seeds at a time, picked the best
 of 53 activation grouping files (46 distinct groupings) on the other two, and compared its drop on the
 held-out seed with the median candidate's drop. The excess was $+0.042$,
@@ -461,9 +478,12 @@ while the infraction log stays near 2 at every size. A protocol-first check that
 cut the pool to random subsets of 34, 50 and 67 pairs (ten draws each) confirms
 the pattern: m23's median ratio rises from 1.51 to 2.11 between 34 and 100
 pairs, while the infraction log's moves by 0.18 (Appendix~\ref{app:inflation}).
-So a ratio compares cleanly only between pools of similar size. UniAD's pool is the larger one (837 failing
-routes against SimLingo's 357), so the size trend seen on SimLingo would, if
-anything, favour the finalists there.
+So a ratio compares cleanly only between pools of similar size.
+% measured (post hoc): subsets grow from a median 59 failing routes and 2.5 units at 34 pairs to 174 and 6 at 100 (results/h21/pool-size/report.md:13-16); UniAD 837 failing, 2 units (docs/research/comparison-table.md:6-8); review 2026-12-08 fix (b)
+UniAD's pool has more failing routes than SimLingo's (837 against 357) but only
+two units, fewer than the smallest subsets' median of 2.5 units at 34 pairs.
+The subsets change failing routes and unit count together, so they do not say
+which way pool size would move the finalists' ratio on UniAD.
 
 % design: H27 locked before any route drove; held at R >= 1.7, fell at R <= 1.2, otherwise no_conclusion (docs/research/experiments/h27-fresh-seeds/protocol.md, with amendments)
 % measured: 393 of 400 routes scored, 126 failing; m23 ratio 1.27, no_conclusion; m40 1.38, query-mean 1.70, B3-infraction 1.89, B3-behaviour 1.19 (results/h27/report.md; results/h27/read.json)
@@ -661,9 +681,11 @@ The 95\% interval excludes a reduction larger than 8.0 points on these
 routes. It does not show that discovered groups are
 useless for repair. The test has one planner, one training seed and one setting fixed
 without tuning, and the planner may not see the obstacles it collides with.
-% date: Lane T frozen 2026-12-06; its targeted eval, Bench2Drive subset and dev runs queued (docs/STATUS.md, Current position)
-The second lane, on TF++, was frozen on 2026-12-06 and its drives are queued;
-its result is not yet available, and neither are its H3 and H4 checks.
+% date: Lane T frozen 2026-12-06 (docs/STATUS.md, Current position)
+% measured: 2026-12-08 09:00, A0 and A2 15/15 seeds, A3 s301-309 done, 13 jobs running (docs/STATUS.md:41-42); review 2026-12-08 fix (a)
+The second lane, on TF++, was frozen on 2026-12-06 and its drives were under way
+on 2026-12-08; its result is not yet available, and neither are its H3 and H4
+checks.
 
 \section{Discussion and limitations}
 \label{sec:discussion}
@@ -885,9 +907,12 @@ be clean, since every candidate was built with all three seeds in view.
 A second check, also committed before it ran, varied pool size alone. It cut
 the three-seed pool to random subsets of 34, 50 and 67 Fail2Drive pairs, ten draws
 each, refit every row, and divided by each subset's own floor. The median ratios
-of the refit rows rose with size: m23 from 1.51 to 1.85, 2.02 and 2.11 on the
+of the refit activation rows rose with size: m23 from 1.51 to 1.85, 2.02 and 2.11 on the
 full pool, and \code{query-mean} from 1.46 to 2.32. The infraction log, which is
-not fitted, stayed between 2.09 and 2.38. At 34 pairs single draws ranged from
+not fitted, stayed between 2.09 and 2.38.
+% measured (post hoc): B3-behaviour medians 1.57, 1.65, 1.46, 1.48 (results/h21/pool-size/report.md:13-16); refit by axes.sh (results/h21/pool-size/protocol.md:13; docs/research/experiments/h27-fresh-seeds/protocol.md:25); review 2026-12-08 fix (a)
+Behaviour, which is refit too, did not rise (1.57 at 34 pairs, 1.48 on the full
+pool), so the trend is not common to every refit row. At 34 pairs single draws ranged from
 0.83 to 2.71 for m23, so small pools are noisy.
 
 \section{Fresh SimLingo seeds (H27)}
