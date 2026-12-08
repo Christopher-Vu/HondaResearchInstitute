@@ -23,6 +23,7 @@ CHANCE = REPO / "results/h21/chance-floor/chance.json"
 CHANCE_REPORT = REPO / "results/h21/chance-floor/report.md"
 SCORE_P = REPO / "results/closed-loop/score-P.json"
 SITE_DATA = REPO / "dashboard/src/data/transfer.json"
+POSTER = REPO / "poster"
 
 ACCENT = "#0a7d94"
 INK = "#1d2433"
@@ -95,12 +96,17 @@ def require_absolutes() -> None:
         assert re.search(rf"\| {re.escape(name)} \| [^|]+ \| {value} \|", section_c), ("UniAD", row)
 
 
+def save(fig, name: str) -> None:
+    fig.savefig(HERE / f"{name}.pdf")
+    fig.savefig(POSTER / f"{name}.svg")
+
+
 def style() -> None:
     plt.rcParams.update({
         "font.family": "serif", "font.serif": ["STIXGeneral"], "mathtext.fontset": "stix", "font.size": 8.5,
         "axes.edgecolor": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
         "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6,
-        "xtick.major.width": 0.6, "ytick.major.width": 0.6, "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
+        "xtick.major.width": 0.6, "ytick.major.width": 0.6, "savefig.bbox": "tight", "savefig.pad_inches": 0.02, "svg.fonttype": "none",
     })
 
 
@@ -129,7 +135,7 @@ def forest() -> None:
         if ax is not axes[0]:
             ax.tick_params(left=False)
     fig.supxlabel("Score minus B3-behaviour (95% pair-bootstrap interval)", fontsize=8.5, y=-0.04)
-    fig.savefig(HERE / "fig-forest.pdf")
+    save(fig, "fig-forest")
     plt.close(fig)
 
 
@@ -166,7 +172,7 @@ def transfer() -> dict[str, tuple[float, float]]:
     ax.set_ylim(0, 3)
     ax.spines["bottom"].set_visible(False)
     ax.tick_params(axis="x", length=0)
-    fig.savefig(HERE / "fig-transfer.pdf")
+    save(fig, "fig-transfer")
     plt.close(fig)
     return {row: (as_float(ABSOLUTE["SimLingo"][row]) / floor["SimLingo"],
                   as_float(ABSOLUTE["UniAD"][row]) / floor["UniAD"]) for row in ROWS + ["B3-behaviour"]}
@@ -189,7 +195,7 @@ def closed_loop() -> str:
     ax.set_xlabel("Fewer failures than released (points, 95% CI)")
     ax.set_xlim(-8, 14)
     rates = ", ".join(f"{names[a]} {100 * score['arms'][a]['failure_rate']:.1f}%" for a in names)
-    fig.savefig(HERE / "fig-closed-loop.pdf")
+    save(fig, "fig-closed-loop")
     plt.close(fig)
     return rates
 
