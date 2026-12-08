@@ -5,6 +5,34 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-08 — H27 read: fresh SimLingo seeds give no conclusion
+
+H27 asked whether the activation search's finalists, m23 and m40, fell on the blind model UniAD because they were
+selected on SimLingo's pools. To check, SimLingo drove all 100 Fail2Drive pairs again under traffic seeds 27 and 28,
+which no one had seen, and the frozen rows were refit there. The protocol and every amendment were committed before
+any route drove (`docs/research/experiments/h27-fresh-seeds/protocol.md`).
+
+- **Locked result: no conclusion.** m23 scores 1.27 times the random-group floor (measured). That is between the
+  "fell" bar (1.2) and the "held" bar (1.7) (`results/h27/report.md`).
+- **The pool.** 393 of 400 routes were scored, 126 failing (measured).
+  - 7 routes were lost when CARLA crashed at startup.
+  - Seed 27 drove on A40s. Seed 28 drove on A5000s, because the A40 queue would not have finished it before Savio's
+    Dec 10 reservation. The protocol recorded that switch before the data.
+  - The unit rule admitted a different set of 7 failure types than on H21b.
+- **Descriptive comparisons.**
+  - m23 sits below every in-sample pool of the same size (1.64 to 2.00, and 1.33 to 2.57 over size-matched draws).
+  - m40 is at 1.38.
+  - The unsearched infraction log is at 1.89, just below its own in-sample range of 2.00 to 2.18.
+  - So the finalists fell further, which fits selection inflation, but the locked rule reads no conclusion.
+- **Lane P checks.** Chris scored Lane P's secondary checks the same day (`results/closed-loop/checks-P.json`).
+  - Retraining did not change failures on the authored dev routes either (−0.35 points [−3.1, 2.4]).
+  - Non-inferiority on Bench2Drive was not shown, with 13 of 60 routes dropped under a rule he left open.
+- **Where it is written.** Both are in the NeurIPS mock paper, the findings file and the research page. A critic
+  found three overstatements, all fixed (bd2f320).
+- **Still running.** Seed 29 is still driving for a descriptive three-seed read.
+
+---
+
 ## 2026-12-08 — Lane P's dev-set and Bench2Drive checks scored
 
 Overnight monitoring of the closed-loop evaluation on Savio. The last Lane P (PlanT 2.0) Bench2Drive route had crashed

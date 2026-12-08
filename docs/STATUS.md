@@ -25,6 +25,10 @@ Last updated: 2026-12-08 ~07:00 PT (Lane P H3 and H4 scored; Lane T waiting on A
 
 ## Current position
 
+**2026-12-08 ~11:00 PT: H27 read, locked result `no_conclusion`** (m23 ratio 1.27 on fresh SimLingo seeds 27+28;
+`results/h27/report.md`). In the NeurIPS mock paper, findings and research page. Seed 29 (A5000) still driving for the
+descriptive three-seed read (job h27-read3). Lane P H3/H4 scored by Chris (`results/closed-loop/checks-P.json`).
+
 **2026-12-08 ~07:00 PT: Lane P's H3 and H4 scored** (`results/closed-loop/checks-P.json`, measured):
 - H3 (descriptive), authored dev sets, 144 routes x 2 seeds, no pairs lost: A0 - A2 failure rate -0.35 points, 95%
   interval [-3.1, 2.4]. No sign the caption-targeted fine-tune fails less on the dev sets.
