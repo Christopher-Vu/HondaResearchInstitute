@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Every token for the deck lives here. Swap the palette and family once; no slide restates a colour or size. */
+@theme {
+  /* Same world as the explainer video: near-black stage, warm white ink, one blue accent. */
+  --color-paper: #0e0f12;
+  --color-ink: #ece9e1;
+  --color-muted: #8a8f98;
+  --color-faint: #3a3d44;
+  --color-accent: #58c4dd;
+  --font-deck: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+}
+
+/* Sizes are stage pixels on the 1920 x 1080 sheet. */
+@utility deck-poster {
+  font-family: var(--font-deck);
+  font-weight: 800;
+  font-size: 200px;
+  line-height: 0.86;
+}
+
+@utility deck-figure {
+  font-family: var(--font-deck);
+  font-weight: 800;
+  font-size: 300px;
+  line-height: 0.85;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@utility deck-headline {
+  font-family: var(--font-deck);
+  font-weight: 750;
+  font-size: 96px;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+@utility deck-body {
+  font-family: var(--font-deck);
+  font-weight: 450;
+  font-size: 40px;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+@utility deck-source {
+  font-family: var(--font-deck);
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--color-muted);
+}
+
+body {
+  background: var(--color-paper);
+  font-family: var(--font-deck);
+}
+
+@media print {
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+  .deck-print-page {
+    break-after: page;
+  }
+}

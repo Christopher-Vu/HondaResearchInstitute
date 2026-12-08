@@ -12,6 +12,12 @@
       "runtimeExecutable": "env",
       "runtimeArgs": ["TZ=UTC", "pnpm", "--dir", "dashboard", "dev", "--port", "3124"],
       "port": 3124
+    },
+    {
+      "name": "explainer-deck",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "explainer/deck", "run", "dev", "--", "--port", "3130"],
+      "port": 3130
     }
   ]
 }

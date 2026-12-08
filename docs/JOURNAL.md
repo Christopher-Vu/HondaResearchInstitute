@@ -5,6 +5,32 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-08 early — a narrated 3D explainer video and a matching deck
+
+Jerry asked for a video that explains the study truthfully: its premise, method, results, limits and next steps. He
+asked for a narrated 3D style with the question-first structure of a mathematics explainer channel, and for a deck
+to go with it. Both live in `explainer/`. Every figure and its source is listed in `explainer/facts.md`.
+
+- **The video** is `explainer/video`, a Remotion project. It is 14 scenes and about 7 minutes long, and it draws
+  each failed UniAD drive as a dot in a Three.js scene. The dot counts are real (837, 16, 11); where the dots sit is
+  a drawing, and the narration says so. The narration comes from ElevenLabs' stock voice "George"
+  (`generate-voiceover.ts`), and Whisper checked it back against the script. The rendered MP4 is not committed, at
+  about 100 MB; rebuild it with `npx remotion render src/index.ts Explainer out/explainer.mp4`.
+- **The deck** is `explainer/deck`, made from the fast-deck starter. It has 12 slides with speaker notes, and its
+  backgrounds are text-free stills from the same 3D scene. The charts read `explainer/deck/slides/figures.json`. The
+  video's charts read the same file, so the two cannot drift apart.
+- **A fact-check changed the script before release.** An independent reviewer found no wrong numbers, but found six
+  places where the wording overstated a result. Captions do not beat the activation averages on UniAD; they tie.
+  No row clears chance after the 16-comparison correction. The fall of the search finalists is not shown to be
+  overfitting, because unsearched baselines fell too. A Fail2Drive type is admitted by failure rate, not by every
+  twin passing. And the TransFuser++ retraining test is partly driven, not just queued. Those lines were rewritten
+  and recorded again.
+- **Two setup problems.** Remotion's own headless Chrome crashed its GPU process on this Mac, so renders use the
+  Playwright headless shell through `REMOTION_BROWSER`. Turbopack will not import files from outside the deck
+  folder, which is why the shared figures file sits inside the deck.
+
+---
+
 ## 2026-12-07 night — H27: fresh SimLingo seeds to test the search finalists
 
 The NeurIPS-format mock paper's open question is why the activation search's finalists, m23 and m40, fell from about
