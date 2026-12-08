@@ -11,7 +11,7 @@ says what they mean together; every number below is copied from them.
    TF++, UniAD and pooled (UniAD +0.048 [0.010, 0.114]; pooled +0.065 [0.030, 0.095]). It reads what is in view,
    and Fail2Drive's types are inserted visible objects, so this favours captions by construction.
 2. **The method search overfit (post hoc).** Score over the best-size random floor: the search finalists m23/m40
-   go 2.40x/2.47x on SimLingo test to 0.65x/0.88x on blind UniAD. Untuned window means hold (query-mean 2.51x to
+   go 2.40x/2.47x on SimLingo, the pool the search was developed on (in-sample), to 0.65x/0.88x on blind UniAD. Untuned window means hold (query-mean 2.51x to
    2.55x, img-mean 1.94x to 2.25x), level with caption (2.71x to 2.51x). So the problem is selection on one model,
    not activations as such. `docs/mock-paper/figures/fig-transfer.pdf`.
 3. **Behaviour monitoring is at chance on the blind model** (0.95x), so "beats behaviour" is a weak bar there.

@@ -43,8 +43,8 @@ function Slopegraph() {
 
   return (
     <svg viewBox={`0 0 ${WIDTH} ${height}`} className="h-auto w-full" role="img" aria-label={`Each method's score divided by the random-group floor: ${description}`}>
-      <text x={LEFT_X} y={16} textAnchor="middle" className="fill-ink text-[13px] font-medium">SimLingo test</text>
-      <text x={LEFT_X} y={32} textAnchor="middle" className="fill-ink-3 text-[11px]">the search model</text>
+      <text x={LEFT_X} y={16} textAnchor="middle" className="fill-ink text-[13px] font-medium">SimLingo</text>
+      <text x={LEFT_X} y={32} textAnchor="middle" className="fill-ink-3 text-[11px]">the search pool</text>
       <text x={RIGHT_X} y={16} textAnchor="middle" className="fill-ink text-[13px] font-medium">UniAD</text>
       <text x={RIGHT_X} y={32} textAnchor="middle" className="fill-ink-3 text-[11px]">blind</text>
       <line x1={LEFT_X} x2={RIGHT_X} y1={yOf(1)} y2={yOf(1)} stroke="var(--ink-3)" strokeWidth={1} strokeDasharray="4 4" />

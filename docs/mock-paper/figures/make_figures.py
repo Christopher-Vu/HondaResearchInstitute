@@ -161,7 +161,7 @@ def transfer() -> dict[str, tuple[float, float]]:
         color = ACCENT if row == "caption" else (INK if row in tuned else MUTED)
         ax.text(1.05, y, row, va="center", fontsize=7.5, color=color)
     ax.set_xlim(-0.08, 1.55)
-    ax.set_xticks([0, 1], ["SimLingo test\n(search model)", "UniAD\n(blind)"])
+    ax.set_xticks([0, 1], ["SimLingo\n(search pool)", "UniAD\n(blind)"])
     ax.set_ylabel("Score / random-group floor")
     ax.set_ylim(0, 3)
     ax.spines["bottom"].set_visible(False)
