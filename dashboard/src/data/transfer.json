@@ -16,7 +16,7 @@
     },
     {
       "id": "query-mean",
-      "kind": "untuned",
+      "kind": "window-mean",
       "simlingo": 0.157,
       "uniad": 0.078,
       "simlingoRatio": 2.514,
@@ -24,7 +24,7 @@
     },
     {
       "id": "img-mean",
-      "kind": "untuned",
+      "kind": "window-mean",
       "simlingo": 0.121,
       "uniad": 0.069,
       "simlingoRatio": 1.937,

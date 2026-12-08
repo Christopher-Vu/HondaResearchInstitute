@@ -29,7 +29,7 @@ const TIMELINE = [
   { date: "2026-12-01", event: "Ten new activation methods tried on the development pool; none beat the finalist." },
   { date: "2026-12-04", event: "Retraining plan tagged as closed-loop-prereg-v1, before any retrained model drove." },
   { date: "2026-12-06", event: "PlanT 2.0 retraining test read once: targeted retraining did not help." },
-  { date: "2026-12-07", event: "Scores divided by the random-group floor: the search finalists fell below it on the blind model." },
+  { date: "2026-12-07", event: "Scores divided by the random-group floor: the search finalists fell below it on the blind model, and behaviour fell to it." },
 ];
 
 const OPEN = [
@@ -118,7 +118,7 @@ export default function ResearchPage() {
         <ResultsExplorer />
       </Section>
 
-      <Section id="transfer" title="Tuned methods did not travel" className="mt-14" aside={<span className="t-label">Post hoc</span>}>
+      <Section id="transfer" title="What held on the blind model" className="mt-14" aside={<span className="t-label">Post hoc</span>}>
         <Transfer />
       </Section>
 

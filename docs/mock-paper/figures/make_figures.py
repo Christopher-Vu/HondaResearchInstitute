@@ -194,7 +194,7 @@ def closed_loop() -> str:
     return rates
 
 
-KIND = {"caption": "caption", "query-mean": "untuned", "img-mean": "untuned", "m23": "search", "m40": "search",
+KIND = {"caption": "caption", "query-mean": "window-mean", "img-mean": "window-mean", "m23": "search", "m40": "search",
         "B3-infraction": "baseline", "B7-pool": "baseline", "B3-behaviour": "baseline"}
 
 

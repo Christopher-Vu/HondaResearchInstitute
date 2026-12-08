@@ -10,10 +10,12 @@ says what they mean together; every number below is copied from them.
    descriptions of the frames before each failure is the only row whose interval clears B3-behaviour on SimLingo,
    TF++, UniAD and pooled (UniAD +0.048 [0.010, 0.114]; pooled +0.065 [0.030, 0.095]). It reads what is in view,
    and Fail2Drive's types are inserted visible objects, so this favours captions by construction.
-2. **The method search overfit (post hoc).** Score over the best-size random floor: the search finalists m23/m40
-   go 2.40x/2.47x on SimLingo, the pool the search was developed on (in-sample), to 0.65x/0.88x on blind UniAD. Untuned window means hold (query-mean 2.51x to
-   2.55x, img-mean 1.94x to 2.25x), level with caption (2.71x to 2.51x). So the problem is selection on one model,
-   not activations as such. `docs/mock-paper/figures/fig-transfer.pdf`.
+2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
+   a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
+   query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%. The finalists
+   fell furthest and ended below the floor, but unsearched baselines also fell, so selection cannot be separated
+   from the model change. On TF++ (the finalists' first held-out model) query-mean ranked below behaviour, so the
+   pattern is not general. Critic review 2026-12-07 removed the earlier "the search overfit" claim.
 3. **Behaviour monitoring is at chance on the blind model** (0.95x), so "beats behaviour" is a weak bar there.
 4. **Targeted retraining did not measurably help PlanT 2.0** (+1.0 points [-4.1, 8.0], p 0.43). Layout
    collisions dominate (581 of 821 infractions for the released model), and targeted arms had more of them

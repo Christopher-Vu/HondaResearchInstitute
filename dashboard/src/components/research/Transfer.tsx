@@ -73,22 +73,31 @@ function Slopegraph() {
 }
 
 const search = rowsOfKind("search");
-const untuned = rowsOfKind("untuned");
+const windowMeans = rowsOfKind("window-mean");
 const caption = rowById("caption");
 const behaviour = rowById("B3-behaviour");
+const kept = (rows: Row[]) => {
+  const shares = rows.map((row) => Math.round((100 * row.uniadRatio) / row.simlingoRatio));
+  const [low, high] = [Math.min(...shares), Math.max(...shares)];
+  return low === high ? `${low}%` : `${low}–${high}%`;
+};
 
 const MEANING = [
   {
-    term: "The search finalists did not travel",
-    text: `${search.map((row) => row.id).join(" and ")} go from about ${ratioRange(ratiosOf(search, "simlingoRatio"))} the random floor on SimLingo to ${ratioRange(ratiosOf(search, "uniadRatio"))} on UniAD, below random groups.`,
+    term: "Captions and window means held",
+    text: `Captions and the window means of ${windowMeans.map((row) => row.id).join(" and ")} kept ${kept([caption, ...windowMeans])} of their SimLingo level on UniAD.`,
   },
   {
-    term: "Plain activation averages held",
-    text: `${untuned.map((row) => row.id).join(" and ")} stay at ${ratioRange(ratiosOf(untuned, "uniadRatio"))} on UniAD, level with captions (${ratio(caption.uniadRatio)}), but their lead over behaviour is not resolved.`,
+    term: "The search finalists fell below chance",
+    text: `${search.map((row) => row.id).join(" and ")} kept ${kept(search)} of theirs, ending below random groups. Behaviour, which was never searched, also fell (it kept ${kept([behaviour])}), so selection on one pool cannot be told apart from the change of model.`,
   },
   {
-    term: "Behaviour itself sat at chance on the blind model",
+    term: "Behaviour sat at chance on the blind model",
     text: `Behaviour scored ${ratio(behaviour.uniadRatio)} the random floor on UniAD, so beating it there is a low bar.`,
+  },
+  {
+    term: "Not on every model",
+    text: "On TransFuser++, the finalists' first held-out model, query-mean ranked below behaviour, so the pattern is not general.",
   },
 ];
 

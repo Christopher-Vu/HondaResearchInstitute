@@ -27,8 +27,8 @@ test("the kinds are as described", () => {
   const kinds = Object.fromEntries(data.rows.map((row) => [row.id, row.kind]));
   assert.deepEqual(kinds, {
     caption: "caption",
-    "query-mean": "untuned",
-    "img-mean": "untuned",
+    "query-mean": "window-mean",
+    "img-mean": "window-mean",
     m23: "search",
     m40: "search",
     "B3-infraction": "baseline",
