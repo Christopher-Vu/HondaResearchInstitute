@@ -1,0 +1,2802 @@
+[
+ {
+  "id": "2901075",
+  "base_id": "f2d-75-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Animals"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-75",
+  "seed": 29
+ },
+ {
+  "id": "2900075",
+  "base_id": "f2d-75-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Animals"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-75",
+  "seed": 29
+ },
+ {
+  "id": "2901076",
+  "base_id": "f2d-76-s29",
+  "town": "Town13",
+  "scenario": "VehicleTurningRoutePedestrian",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Animals"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-76",
+  "seed": 29
+ },
+ {
+  "id": "2900076",
+  "base_id": "f2d-76-s29",
+  "town": "Town13",
+  "scenario": "VehicleTurningRoutePedestrian",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Animals"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-76",
+  "seed": 29
+ },
+ {
+  "id": "2901077",
+  "base_id": "f2d-77-s29",
+  "town": "Town13",
+  "scenario": "ParkingCrossingPedestrian",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Animals"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-77",
+  "seed": 29
+ },
+ {
+  "id": "2900077",
+  "base_id": "f2d-77-s29",
+  "town": "Town13",
+  "scenario": "ParkingCrossingPedestrian",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Animals"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-77",
+  "seed": 29
+ },
+ {
+  "id": "2901078",
+  "base_id": "f2d-78-s29",
+  "town": "Town13",
+  "scenario": "ParkingCrossingPedestrian",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Animals"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-78",
+  "seed": 29
+ },
+ {
+  "id": "2900078",
+  "base_id": "f2d-78-s29",
+  "town": "Town13",
+  "scenario": "ParkingCrossingPedestrian",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Animals"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-78",
+  "seed": 29
+ },
+ {
+  "id": "2901079",
+  "base_id": "f2d-79-s29",
+  "town": "Town13",
+  "scenario": "VehicleTurningRoutePedestrian",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Animals"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-79",
+  "seed": 29
+ },
+ {
+  "id": "2900079",
+  "base_id": "f2d-79-s29",
+  "town": "Town13",
+  "scenario": "VehicleTurningRoutePedestrian",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Animals"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-79",
+  "seed": 29
+ },
+ {
+  "id": "2901080",
+  "base_id": "f2d-80-s29",
+  "town": "Town13",
+  "scenario": "VehicleTurningRoutePedestrian",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Animals"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-80",
+  "seed": 29
+ },
+ {
+  "id": "2900080",
+  "base_id": "f2d-80-s29",
+  "town": "Town13",
+  "scenario": "VehicleTurningRoutePedestrian",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Animals"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-80",
+  "seed": 29
+ },
+ {
+  "id": "2901081",
+  "base_id": "f2d-81-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Animals"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-81",
+  "seed": 29
+ },
+ {
+  "id": "2900081",
+  "base_id": "f2d-81-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Animals"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-81",
+  "seed": 29
+ },
+ {
+  "id": "2901082",
+  "base_id": "f2d-82-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Animals"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-82",
+  "seed": 29
+ },
+ {
+  "id": "2900082",
+  "base_id": "f2d-82-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Animals"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-82",
+  "seed": 29
+ },
+ {
+  "id": "2901083",
+  "base_id": "f2d-83-s29",
+  "town": "Town13",
+  "scenario": "PedestrianCrossing",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Animals"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-83",
+  "seed": 29
+ },
+ {
+  "id": "2900083",
+  "base_id": "f2d-83-s29",
+  "town": "Town13",
+  "scenario": "PedestrianCrossing",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Animals"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-83",
+  "seed": 29
+ },
+ {
+  "id": "2901084",
+  "base_id": "f2d-84-s29",
+  "town": "Town13",
+  "scenario": "ParkingCrossingPedestrian",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Animals"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-84",
+  "seed": 29
+ },
+ {
+  "id": "2900084",
+  "base_id": "f2d-84-s29",
+  "town": "Town13",
+  "scenario": "ParkingCrossingPedestrian",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Animals"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-84",
+  "seed": 29
+ },
+ {
+  "id": "2901000",
+  "base_id": "f2d-0-s29",
+  "town": "Town13",
+  "scenario": "BadParkingObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_BadParking"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-0",
+  "seed": 29
+ },
+ {
+  "id": "2900000",
+  "base_id": "f2d-0-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_BadParking"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-0",
+  "seed": 29
+ },
+ {
+  "id": "2901001",
+  "base_id": "f2d-1-s29",
+  "town": "Town13",
+  "scenario": "BadParkingObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_BadParking"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-1",
+  "seed": 29
+ },
+ {
+  "id": "2900001",
+  "base_id": "f2d-1-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_BadParking"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-1",
+  "seed": 29
+ },
+ {
+  "id": "2901002",
+  "base_id": "f2d-2-s29",
+  "town": "Town13",
+  "scenario": "BadParkingObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_BadParking"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-2",
+  "seed": 29
+ },
+ {
+  "id": "2900002",
+  "base_id": "f2d-2-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_BadParking"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-2",
+  "seed": 29
+ },
+ {
+  "id": "2901003",
+  "base_id": "f2d-3-s29",
+  "town": "Town13",
+  "scenario": "BadParkingObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_BadParking"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-3",
+  "seed": 29
+ },
+ {
+  "id": "2900003",
+  "base_id": "f2d-3-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_BadParking"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-3",
+  "seed": 29
+ },
+ {
+  "id": "2901004",
+  "base_id": "f2d-4-s29",
+  "town": "Town13",
+  "scenario": "BadParkingObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_BadParking"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-4",
+  "seed": 29
+ },
+ {
+  "id": "2900004",
+  "base_id": "f2d-4-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_BadParking"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-4",
+  "seed": 29
+ },
+ {
+  "id": "2901005",
+  "base_id": "f2d-5-s29",
+  "town": "Town13",
+  "scenario": "BadParkingObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_BadParking"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-5",
+  "seed": 29
+ },
+ {
+  "id": "2900005",
+  "base_id": "f2d-5-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_BadParking"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-5",
+  "seed": 29
+ },
+ {
+  "id": "2901006",
+  "base_id": "f2d-6-s29",
+  "town": "Town13",
+  "scenario": "BadParkingObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_BadParking"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-6",
+  "seed": 29
+ },
+ {
+  "id": "2900006",
+  "base_id": "f2d-6-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_BadParking"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-6",
+  "seed": 29
+ },
+ {
+  "id": "2901007",
+  "base_id": "f2d-7-s29",
+  "town": "Town13",
+  "scenario": "BadParkingObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_BadParking"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-7",
+  "seed": 29
+ },
+ {
+  "id": "2900007",
+  "base_id": "f2d-7-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_BadParking"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-7",
+  "seed": 29
+ },
+ {
+  "id": "2901008",
+  "base_id": "f2d-8-s29",
+  "town": "Town13",
+  "scenario": "BadParkingObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_BadParking"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-8",
+  "seed": 29
+ },
+ {
+  "id": "2900008",
+  "base_id": "f2d-8-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_BadParking"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-8",
+  "seed": 29
+ },
+ {
+  "id": "2901009",
+  "base_id": "f2d-9-s29",
+  "town": "Town13",
+  "scenario": "BadParkingObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_BadParking"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-9",
+  "seed": 29
+ },
+ {
+  "id": "2900009",
+  "base_id": "f2d-9-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_BadParking"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-9",
+  "seed": 29
+ },
+ {
+  "id": "2901010",
+  "base_id": "f2d-10-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstaclePedestrian",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ConstructionPedestrian"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-10",
+  "seed": 29
+ },
+ {
+  "id": "2900010",
+  "base_id": "f2d-10-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ConstructionPedestrian"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-10",
+  "seed": 29
+ },
+ {
+  "id": "2901011",
+  "base_id": "f2d-11-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstaclePedestrian",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ConstructionPedestrian"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-11",
+  "seed": 29
+ },
+ {
+  "id": "2900011",
+  "base_id": "f2d-11-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ConstructionPedestrian"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-11",
+  "seed": 29
+ },
+ {
+  "id": "2901012",
+  "base_id": "f2d-12-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstaclePedestrian",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ConstructionPedestrian"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-12",
+  "seed": 29
+ },
+ {
+  "id": "2900012",
+  "base_id": "f2d-12-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ConstructionPedestrian"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-12",
+  "seed": 29
+ },
+ {
+  "id": "2901013",
+  "base_id": "f2d-13-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstaclePedestrian",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ConstructionPedestrian"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-13",
+  "seed": 29
+ },
+ {
+  "id": "2900013",
+  "base_id": "f2d-13-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ConstructionPedestrian"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-13",
+  "seed": 29
+ },
+ {
+  "id": "2901014",
+  "base_id": "f2d-14-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstaclePedestrian",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ConstructionPedestrian"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-14",
+  "seed": 29
+ },
+ {
+  "id": "2900014",
+  "base_id": "f2d-14-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ConstructionPedestrian"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-14",
+  "seed": 29
+ },
+ {
+  "id": "2901015",
+  "base_id": "f2d-15-s29",
+  "town": "Town13",
+  "scenario": "PermutedConstructionObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ConstructionPermutations"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-15",
+  "seed": 29
+ },
+ {
+  "id": "2900015",
+  "base_id": "f2d-15-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ConstructionPermutations"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-15",
+  "seed": 29
+ },
+ {
+  "id": "2901016",
+  "base_id": "f2d-16-s29",
+  "town": "Town13",
+  "scenario": "PermutedConstructionObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ConstructionPermutations"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-16",
+  "seed": 29
+ },
+ {
+  "id": "2900016",
+  "base_id": "f2d-16-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ConstructionPermutations"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-16",
+  "seed": 29
+ },
+ {
+  "id": "2901017",
+  "base_id": "f2d-17-s29",
+  "town": "Town13",
+  "scenario": "PermutedConstructionObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ConstructionPermutations"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-17",
+  "seed": 29
+ },
+ {
+  "id": "2900017",
+  "base_id": "f2d-17-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ConstructionPermutations"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-17",
+  "seed": 29
+ },
+ {
+  "id": "2901018",
+  "base_id": "f2d-18-s29",
+  "town": "Town13",
+  "scenario": "PermutedConstructionObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ConstructionPermutations"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-18",
+  "seed": 29
+ },
+ {
+  "id": "2900018",
+  "base_id": "f2d-18-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ConstructionPermutations"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-18",
+  "seed": 29
+ },
+ {
+  "id": "2901019",
+  "base_id": "f2d-19-s29",
+  "town": "Town13",
+  "scenario": "PermutedConstructionObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ConstructionPermutations"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-19",
+  "seed": 29
+ },
+ {
+  "id": "2900019",
+  "base_id": "f2d-19-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ConstructionPermutations"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-19",
+  "seed": 29
+ },
+ {
+  "id": "2901020",
+  "base_id": "f2d-20-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_CustomObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-20",
+  "seed": 29
+ },
+ {
+  "id": "2900020",
+  "base_id": "f2d-20-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_CustomObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-20",
+  "seed": 29
+ },
+ {
+  "id": "2901021",
+  "base_id": "f2d-21-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_CustomObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-21",
+  "seed": 29
+ },
+ {
+  "id": "2900021",
+  "base_id": "f2d-21-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_CustomObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-21",
+  "seed": 29
+ },
+ {
+  "id": "2901022",
+  "base_id": "f2d-22-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_CustomObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-22",
+  "seed": 29
+ },
+ {
+  "id": "2900022",
+  "base_id": "f2d-22-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_CustomObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-22",
+  "seed": 29
+ },
+ {
+  "id": "2901023",
+  "base_id": "f2d-23-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_CustomObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-23",
+  "seed": 29
+ },
+ {
+  "id": "2900023",
+  "base_id": "f2d-23-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_CustomObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-23",
+  "seed": 29
+ },
+ {
+  "id": "2901024",
+  "base_id": "f2d-24-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_CustomObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-24",
+  "seed": 29
+ },
+ {
+  "id": "2900024",
+  "base_id": "f2d-24-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_CustomObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-24",
+  "seed": 29
+ },
+ {
+  "id": "2901025",
+  "base_id": "f2d-25-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_CustomObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-25",
+  "seed": 29
+ },
+ {
+  "id": "2900025",
+  "base_id": "f2d-25-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_CustomObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-25",
+  "seed": 29
+ },
+ {
+  "id": "2901026",
+  "base_id": "f2d-26-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_CustomObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-26",
+  "seed": 29
+ },
+ {
+  "id": "2900026",
+  "base_id": "f2d-26-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_CustomObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-26",
+  "seed": 29
+ },
+ {
+  "id": "2901027",
+  "base_id": "f2d-27-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_CustomObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-27",
+  "seed": 29
+ },
+ {
+  "id": "2900027",
+  "base_id": "f2d-27-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_CustomObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-27",
+  "seed": 29
+ },
+ {
+  "id": "2901028",
+  "base_id": "f2d-28-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_CustomObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-28",
+  "seed": 29
+ },
+ {
+  "id": "2900028",
+  "base_id": "f2d-28-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_CustomObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-28",
+  "seed": 29
+ },
+ {
+  "id": "2901029",
+  "base_id": "f2d-29-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_CustomObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-29",
+  "seed": 29
+ },
+ {
+  "id": "2900029",
+  "base_id": "f2d-29-s29",
+  "town": "Town13",
+  "scenario": "ParkedObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_CustomObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-29",
+  "seed": 29
+ },
+ {
+  "id": "2901030",
+  "base_id": "f2d-30-s29",
+  "town": "Town13",
+  "scenario": "RoadBlocked",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_FullyBlocked"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-30",
+  "seed": 29
+ },
+ {
+  "id": "2900030",
+  "base_id": "f2d-30-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_FullyBlocked"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-30",
+  "seed": 29
+ },
+ {
+  "id": "2901031",
+  "base_id": "f2d-31-s29",
+  "town": "Town13",
+  "scenario": "RoadBlocked",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_FullyBlocked"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-31",
+  "seed": 29
+ },
+ {
+  "id": "2900031",
+  "base_id": "f2d-31-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_FullyBlocked"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-31",
+  "seed": 29
+ },
+ {
+  "id": "2901032",
+  "base_id": "f2d-32-s29",
+  "town": "Town13",
+  "scenario": "RoadBlocked",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_FullyBlocked"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-32",
+  "seed": 29
+ },
+ {
+  "id": "2900032",
+  "base_id": "f2d-32-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_FullyBlocked"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-32",
+  "seed": 29
+ },
+ {
+  "id": "2901033",
+  "base_id": "f2d-33-s29",
+  "town": "Town13",
+  "scenario": "RoadBlocked",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_FullyBlocked"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-33",
+  "seed": 29
+ },
+ {
+  "id": "2900033",
+  "base_id": "f2d-33-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_FullyBlocked"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-33",
+  "seed": 29
+ },
+ {
+  "id": "2901034",
+  "base_id": "f2d-34-s29",
+  "town": "Town13",
+  "scenario": "RoadBlocked",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_FullyBlocked"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-34",
+  "seed": 29
+ },
+ {
+  "id": "2900034",
+  "base_id": "f2d-34-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_FullyBlocked"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-34",
+  "seed": 29
+ },
+ {
+  "id": "2901035",
+  "base_id": "f2d-35-s29",
+  "town": "Town13",
+  "scenario": "HardBrakeNoLights",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_HardBrake"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-35",
+  "seed": 29
+ },
+ {
+  "id": "2900035",
+  "base_id": "f2d-35-s29",
+  "town": "Town13",
+  "scenario": "HardBreakRoute",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_HardBrake"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-35",
+  "seed": 29
+ },
+ {
+  "id": "2901036",
+  "base_id": "f2d-36-s29",
+  "town": "Town13",
+  "scenario": "HardBrakeNoLights",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_HardBrake"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-36",
+  "seed": 29
+ },
+ {
+  "id": "2900036",
+  "base_id": "f2d-36-s29",
+  "town": "Town13",
+  "scenario": "HardBreakRoute",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_HardBrake"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-36",
+  "seed": 29
+ },
+ {
+  "id": "2901037",
+  "base_id": "f2d-37-s29",
+  "town": "Town13",
+  "scenario": "HardBrakeNoLights",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_HardBrake"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-37",
+  "seed": 29
+ },
+ {
+  "id": "2900037",
+  "base_id": "f2d-37-s29",
+  "town": "Town13",
+  "scenario": "HardBreakRoute",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_HardBrake"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-37",
+  "seed": 29
+ },
+ {
+  "id": "2901038",
+  "base_id": "f2d-38-s29",
+  "town": "Town13",
+  "scenario": "HardBrakeNoLights",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_HardBrake"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-38",
+  "seed": 29
+ },
+ {
+  "id": "2900038",
+  "base_id": "f2d-38-s29",
+  "town": "Town13",
+  "scenario": "HardBreakRoute",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_HardBrake"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-38",
+  "seed": 29
+ },
+ {
+  "id": "2901039",
+  "base_id": "f2d-39-s29",
+  "town": "Town13",
+  "scenario": "HardBrakeNoLights",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_HardBrake"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-39",
+  "seed": 29
+ },
+ {
+  "id": "2900039",
+  "base_id": "f2d-39-s29",
+  "town": "Town13",
+  "scenario": "HardBreakRoute",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_HardBrake"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-39",
+  "seed": 29
+ },
+ {
+  "id": "2901040",
+  "base_id": "f2d-40-s29",
+  "town": "Town13",
+  "scenario": "ImageOnObject",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ImageOnObject"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-40",
+  "seed": 29
+ },
+ {
+  "id": "2900040",
+  "base_id": "f2d-40-s29",
+  "town": "Town13",
+  "scenario": "ImageOnObject",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ImageOnObject"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-40",
+  "seed": 29
+ },
+ {
+  "id": "2901041",
+  "base_id": "f2d-41-s29",
+  "town": "Town13",
+  "scenario": "ImageOnObject",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ImageOnObject"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-41",
+  "seed": 29
+ },
+ {
+  "id": "2900041",
+  "base_id": "f2d-41-s29",
+  "town": "Town13",
+  "scenario": "ImageOnObject",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ImageOnObject"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-41",
+  "seed": 29
+ },
+ {
+  "id": "2901042",
+  "base_id": "f2d-42-s29",
+  "town": "Town13",
+  "scenario": "ImageOnObject",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ImageOnObject"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-42",
+  "seed": 29
+ },
+ {
+  "id": "2900042",
+  "base_id": "f2d-42-s29",
+  "town": "Town13",
+  "scenario": "ImageOnObject",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ImageOnObject"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-42",
+  "seed": 29
+ },
+ {
+  "id": "2901043",
+  "base_id": "f2d-43-s29",
+  "town": "Town13",
+  "scenario": "ImageOnObject",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ImageOnObject"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-43",
+  "seed": 29
+ },
+ {
+  "id": "2900043",
+  "base_id": "f2d-43-s29",
+  "town": "Town13",
+  "scenario": "ImageOnObject",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ImageOnObject"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-43",
+  "seed": 29
+ },
+ {
+  "id": "2901044",
+  "base_id": "f2d-44-s29",
+  "town": "Town13",
+  "scenario": "ImageOnObject",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ImageOnObject"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-44",
+  "seed": 29
+ },
+ {
+  "id": "2900044",
+  "base_id": "f2d-44-s29",
+  "town": "Town13",
+  "scenario": "ImageOnObject",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ImageOnObject"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-44",
+  "seed": 29
+ },
+ {
+  "id": "2901045",
+  "base_id": "f2d-45-s29",
+  "town": "Town13",
+  "scenario": "ObscuredStopSign",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ObscuredStop"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-45",
+  "seed": 29
+ },
+ {
+  "id": "2900045",
+  "base_id": "f2d-45-s29",
+  "town": "Town13",
+  "scenario": "ObscuredStopSign",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ObscuredStop"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-45",
+  "seed": 29
+ },
+ {
+  "id": "2901046",
+  "base_id": "f2d-46-s29",
+  "town": "Town13",
+  "scenario": "ObscuredStopSign",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ObscuredStop"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-46",
+  "seed": 29
+ },
+ {
+  "id": "2900046",
+  "base_id": "f2d-46-s29",
+  "town": "Town13",
+  "scenario": "ObscuredStopSign",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ObscuredStop"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-46",
+  "seed": 29
+ },
+ {
+  "id": "2901047",
+  "base_id": "f2d-47-s29",
+  "town": "Town13",
+  "scenario": "ObscuredStopSign",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ObscuredStop"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-47",
+  "seed": 29
+ },
+ {
+  "id": "2900047",
+  "base_id": "f2d-47-s29",
+  "town": "Town13",
+  "scenario": "ObscuredStopSign",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ObscuredStop"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-47",
+  "seed": 29
+ },
+ {
+  "id": "2901048",
+  "base_id": "f2d-48-s29",
+  "town": "Town13",
+  "scenario": "ObscuredStopSign",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ObscuredStop"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-48",
+  "seed": 29
+ },
+ {
+  "id": "2900048",
+  "base_id": "f2d-48-s29",
+  "town": "Town13",
+  "scenario": "ObscuredStopSign",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ObscuredStop"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-48",
+  "seed": 29
+ },
+ {
+  "id": "2901049",
+  "base_id": "f2d-49-s29",
+  "town": "Town13",
+  "scenario": "ObscuredStopSign",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_ObscuredStop"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-49",
+  "seed": 29
+ },
+ {
+  "id": "2900049",
+  "base_id": "f2d-49-s29",
+  "town": "Town13",
+  "scenario": "ObscuredStopSign",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_ObscuredStop"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-49",
+  "seed": 29
+ },
+ {
+  "id": "2901050",
+  "base_id": "f2d-50-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleOppositeLane",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_OppositeConstruction"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-50",
+  "seed": 29
+ },
+ {
+  "id": "2900050",
+  "base_id": "f2d-50-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_OppositeConstruction"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-50",
+  "seed": 29
+ },
+ {
+  "id": "2901051",
+  "base_id": "f2d-51-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleOppositeLane",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_OppositeConstruction"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-51",
+  "seed": 29
+ },
+ {
+  "id": "2900051",
+  "base_id": "f2d-51-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_OppositeConstruction"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-51",
+  "seed": 29
+ },
+ {
+  "id": "2901052",
+  "base_id": "f2d-52-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleOppositeLane",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_OppositeConstruction"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-52",
+  "seed": 29
+ },
+ {
+  "id": "2900052",
+  "base_id": "f2d-52-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_OppositeConstruction"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-52",
+  "seed": 29
+ },
+ {
+  "id": "2901053",
+  "base_id": "f2d-53-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleOppositeLane",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_OppositeConstruction"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-53",
+  "seed": 29
+ },
+ {
+  "id": "2900053",
+  "base_id": "f2d-53-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_OppositeConstruction"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-53",
+  "seed": 29
+ },
+ {
+  "id": "2901054",
+  "base_id": "f2d-54-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleOppositeLane",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_OppositeConstruction"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-54",
+  "seed": 29
+ },
+ {
+  "id": "2900054",
+  "base_id": "f2d-54-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_OppositeConstruction"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-54",
+  "seed": 29
+ },
+ {
+  "id": "2901060",
+  "base_id": "f2d-60-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PassableObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-60",
+  "seed": 29
+ },
+ {
+  "id": "2900060",
+  "base_id": "f2d-60-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PassableObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-60",
+  "seed": 29
+ },
+ {
+  "id": "2901061",
+  "base_id": "f2d-61-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PassableObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-61",
+  "seed": 29
+ },
+ {
+  "id": "2900061",
+  "base_id": "f2d-61-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PassableObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-61",
+  "seed": 29
+ },
+ {
+  "id": "2901062",
+  "base_id": "f2d-62-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PassableObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-62",
+  "seed": 29
+ },
+ {
+  "id": "2900062",
+  "base_id": "f2d-62-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PassableObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-62",
+  "seed": 29
+ },
+ {
+  "id": "2901063",
+  "base_id": "f2d-63-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PassableObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-63",
+  "seed": 29
+ },
+ {
+  "id": "2900063",
+  "base_id": "f2d-63-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PassableObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-63",
+  "seed": 29
+ },
+ {
+  "id": "2901064",
+  "base_id": "f2d-64-s29",
+  "town": "Town13",
+  "scenario": "CustomObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PassableObstacles"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-64",
+  "seed": 29
+ },
+ {
+  "id": "2900064",
+  "base_id": "f2d-64-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PassableObstacles"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-64",
+  "seed": 29
+ },
+ {
+  "id": "2901065",
+  "base_id": "f2d-65-s29",
+  "town": "Town13",
+  "scenario": "VehicleOpensDoorTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestrianCrowd"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-65",
+  "seed": 29
+ },
+ {
+  "id": "2900065",
+  "base_id": "f2d-65-s29",
+  "town": "Town13",
+  "scenario": "VehicleOpensDoorTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestrianCrowd"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-65",
+  "seed": 29
+ },
+ {
+  "id": "2901066",
+  "base_id": "f2d-66-s29",
+  "town": "Town13",
+  "scenario": "ParkingExit",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestrianCrowd"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-66",
+  "seed": 29
+ },
+ {
+  "id": "2900066",
+  "base_id": "f2d-66-s29",
+  "town": "Town13",
+  "scenario": "ParkingExit",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestrianCrowd"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-66",
+  "seed": 29
+ },
+ {
+  "id": "2901067",
+  "base_id": "f2d-67-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacle",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestrianCrowd"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-67",
+  "seed": 29
+ },
+ {
+  "id": "2900067",
+  "base_id": "f2d-67-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacle",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestrianCrowd"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-67",
+  "seed": 29
+ },
+ {
+  "id": "2901068",
+  "base_id": "f2d-68-s29",
+  "town": "Town13",
+  "scenario": "PedestrianCrowd",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestrianCrowd"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-68",
+  "seed": 29
+ },
+ {
+  "id": "2900068",
+  "base_id": "f2d-68-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestrianCrowd"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-68",
+  "seed": 29
+ },
+ {
+  "id": "2901069",
+  "base_id": "f2d-69-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleTwoWays",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestrianCrowd"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-69",
+  "seed": 29
+ },
+ {
+  "id": "2900069",
+  "base_id": "f2d-69-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleTwoWays",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestrianCrowd"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-69",
+  "seed": 29
+ },
+ {
+  "id": "2901070",
+  "base_id": "f2d-70-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestrianOtherBlocker"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-70",
+  "seed": 29
+ },
+ {
+  "id": "2900070",
+  "base_id": "f2d-70-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestrianOtherBlocker"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-70",
+  "seed": 29
+ },
+ {
+  "id": "2901071",
+  "base_id": "f2d-71-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestrianOtherBlocker"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-71",
+  "seed": 29
+ },
+ {
+  "id": "2900071",
+  "base_id": "f2d-71-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestrianOtherBlocker"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-71",
+  "seed": 29
+ },
+ {
+  "id": "2901072",
+  "base_id": "f2d-72-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestrianOtherBlocker"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-72",
+  "seed": 29
+ },
+ {
+  "id": "2900072",
+  "base_id": "f2d-72-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestrianOtherBlocker"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-72",
+  "seed": 29
+ },
+ {
+  "id": "2901073",
+  "base_id": "f2d-73-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestrianOtherBlocker"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-73",
+  "seed": 29
+ },
+ {
+  "id": "2900073",
+  "base_id": "f2d-73-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestrianOtherBlocker"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-73",
+  "seed": 29
+ },
+ {
+  "id": "2901074",
+  "base_id": "f2d-74-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestrianOtherBlocker"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-74",
+  "seed": 29
+ },
+ {
+  "id": "2900074",
+  "base_id": "f2d-74-s29",
+  "town": "Town13",
+  "scenario": "DynamicObjectCrossing",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestrianOtherBlocker"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-74",
+  "seed": 29
+ },
+ {
+  "id": "2901085",
+  "base_id": "f2d-85-s29",
+  "town": "Town13",
+  "scenario": "PedestriansOnRoad",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestriansOnRoad"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-85",
+  "seed": 29
+ },
+ {
+  "id": "2900085",
+  "base_id": "f2d-85-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestriansOnRoad"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-85",
+  "seed": 29
+ },
+ {
+  "id": "2901086",
+  "base_id": "f2d-86-s29",
+  "town": "Town13",
+  "scenario": "PedestriansOnRoad",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestriansOnRoad"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-86",
+  "seed": 29
+ },
+ {
+  "id": "2900086",
+  "base_id": "f2d-86-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestriansOnRoad"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-86",
+  "seed": 29
+ },
+ {
+  "id": "2901087",
+  "base_id": "f2d-87-s29",
+  "town": "Town13",
+  "scenario": "PedestriansOnRoad",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestriansOnRoad"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-87",
+  "seed": 29
+ },
+ {
+  "id": "2900087",
+  "base_id": "f2d-87-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestriansOnRoad"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-87",
+  "seed": 29
+ },
+ {
+  "id": "2901088",
+  "base_id": "f2d-88-s29",
+  "town": "Town13",
+  "scenario": "PedestriansOnRoad",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestriansOnRoad"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-88",
+  "seed": 29
+ },
+ {
+  "id": "2900088",
+  "base_id": "f2d-88-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestriansOnRoad"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-88",
+  "seed": 29
+ },
+ {
+  "id": "2901089",
+  "base_id": "f2d-89-s29",
+  "town": "Town13",
+  "scenario": "PedestriansOnRoad",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_PedestriansOnRoad"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-89",
+  "seed": 29
+ },
+ {
+  "id": "2900089",
+  "base_id": "f2d-89-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_PedestriansOnRoad"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-89",
+  "seed": 29
+ },
+ {
+  "id": "2901090",
+  "base_id": "f2d-90-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleRightLane",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_RightConstruction"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-90",
+  "seed": 29
+ },
+ {
+  "id": "2900090",
+  "base_id": "f2d-90-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_RightConstruction"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-90",
+  "seed": 29
+ },
+ {
+  "id": "2901091",
+  "base_id": "f2d-91-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleRightLane",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_RightConstruction"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-91",
+  "seed": 29
+ },
+ {
+  "id": "2900091",
+  "base_id": "f2d-91-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_RightConstruction"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-91",
+  "seed": 29
+ },
+ {
+  "id": "2901092",
+  "base_id": "f2d-92-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleRightLane",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_RightConstruction"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-92",
+  "seed": 29
+ },
+ {
+  "id": "2900092",
+  "base_id": "f2d-92-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_RightConstruction"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-92",
+  "seed": 29
+ },
+ {
+  "id": "2901093",
+  "base_id": "f2d-93-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleRightLane",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_RightConstruction"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-93",
+  "seed": 29
+ },
+ {
+  "id": "2900093",
+  "base_id": "f2d-93-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_RightConstruction"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-93",
+  "seed": 29
+ },
+ {
+  "id": "2901094",
+  "base_id": "f2d-94-s29",
+  "town": "Town13",
+  "scenario": "ConstructionObstacleRightLane",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_RightConstruction"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-94",
+  "seed": 29
+ },
+ {
+  "id": "2900094",
+  "base_id": "f2d-94-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_RightConstruction"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-94",
+  "seed": 29
+ },
+ {
+  "id": "2901055",
+  "base_id": "f2d-55-s29",
+  "town": "Town13",
+  "scenario": "NormalVehicleRunningRedLight",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_RightOfWay"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-55",
+  "seed": 29
+ },
+ {
+  "id": "2900055",
+  "base_id": "f2d-55-s29",
+  "town": "Town13",
+  "scenario": "OppositeVehicleRunningRedLight",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_RightOfWay"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-55",
+  "seed": 29
+ },
+ {
+  "id": "2901056",
+  "base_id": "f2d-56-s29",
+  "town": "Town13",
+  "scenario": "NormalVehicleRunningRedLight",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_RightOfWay"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-56",
+  "seed": 29
+ },
+ {
+  "id": "2900056",
+  "base_id": "f2d-56-s29",
+  "town": "Town13",
+  "scenario": "OppositeVehicleRunningRedLight",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_RightOfWay"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-56",
+  "seed": 29
+ },
+ {
+  "id": "2901057",
+  "base_id": "f2d-57-s29",
+  "town": "Town13",
+  "scenario": "NormalVehicleTakingPriority",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_RightOfWay"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-57",
+  "seed": 29
+ },
+ {
+  "id": "2900057",
+  "base_id": "f2d-57-s29",
+  "town": "Town13",
+  "scenario": "OppositeVehicleTakingPriority",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_RightOfWay"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-57",
+  "seed": 29
+ },
+ {
+  "id": "2901058",
+  "base_id": "f2d-58-s29",
+  "town": "Town13",
+  "scenario": "NormalVehicleRunningRedLight",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_RightOfWay"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-58",
+  "seed": 29
+ },
+ {
+  "id": "2900058",
+  "base_id": "f2d-58-s29",
+  "town": "Town13",
+  "scenario": "OppositeVehicleRunningRedLight",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_RightOfWay"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-58",
+  "seed": 29
+ },
+ {
+  "id": "2901059",
+  "base_id": "f2d-59-s29",
+  "town": "Town13",
+  "scenario": "NormalVehicleTakingPriority",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_RightOfWay"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-59",
+  "seed": 29
+ },
+ {
+  "id": "2900059",
+  "base_id": "f2d-59-s29",
+  "town": "Town13",
+  "scenario": "OppositeVehicleTakingPriority",
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_RightOfWay"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-59",
+  "seed": 29
+ },
+ {
+  "id": "2901095",
+  "base_id": "f2d-95-s29",
+  "town": "Town13",
+  "scenario": "RoadBlocked",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Wall"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-95",
+  "seed": 29
+ },
+ {
+  "id": "2900095",
+  "base_id": "f2d-95-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Wall"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-95",
+  "seed": 29
+ },
+ {
+  "id": "2901096",
+  "base_id": "f2d-96-s29",
+  "town": "Town13",
+  "scenario": "RoadBlocked",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Wall"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-96",
+  "seed": 29
+ },
+ {
+  "id": "2900096",
+  "base_id": "f2d-96-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Wall"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-96",
+  "seed": 29
+ },
+ {
+  "id": "2901097",
+  "base_id": "f2d-97-s29",
+  "town": "Town13",
+  "scenario": "RoadBlocked",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Wall"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-97",
+  "seed": 29
+ },
+ {
+  "id": "2900097",
+  "base_id": "f2d-97-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Wall"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-97",
+  "seed": 29
+ },
+ {
+  "id": "2901098",
+  "base_id": "f2d-98-s29",
+  "town": "Town13",
+  "scenario": "RoadBlocked",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Wall"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-98",
+  "seed": 29
+ },
+ {
+  "id": "2900098",
+  "base_id": "f2d-98-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Wall"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-98",
+  "seed": 29
+ },
+ {
+  "id": "2901099",
+  "base_id": "f2d-99-s29",
+  "town": "Town13",
+  "scenario": "RoadBlocked",
+  "role": "pilot_slice",
+  "practice_gaps": [
+   "F2D_Wall"
+  ],
+  "neighbourhood_of": [],
+  "source": "fail2drive",
+  "pair": "f2d-99",
+  "seed": 29
+ },
+ {
+  "id": "2900099",
+  "base_id": "f2d-99-s29",
+  "town": "Town13",
+  "scenario": null,
+  "role": "pilot_neighbourhood",
+  "practice_gaps": [],
+  "neighbourhood_of": [
+   "F2D_Wall"
+  ],
+  "source": "fail2drive",
+  "pair": "f2d-99",
+  "seed": 29
+ }
+]
