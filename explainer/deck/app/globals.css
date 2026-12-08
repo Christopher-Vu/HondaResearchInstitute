@@ -63,4 +63,7 @@ body {
   .deck-print-page {
     break-after: page;
   }
+  .deck-print-page:last-child {
+    break-after: auto;
+  }
 }

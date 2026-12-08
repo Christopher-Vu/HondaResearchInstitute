@@ -51,7 +51,7 @@ export function SlopeChart({ across }: { across: boolean }) {
   const labels = labelPositions(rows.map((r) => r.b));
   const t = across ? 1 : 0;
   return (
-    <svg viewBox="0 0 1920 760" className="h-[620px] w-full" role="img" aria-label="Score divided by random groups, SimLingo to UniAD">
+    <svg viewBox="0 0 1920 760" className="h-[540px] w-full" role="img" aria-label="Score divided by random groups, SimLingo to UniAD">
       <line x1={LX - 60} x2={RX + 60} y1={yOf(1)} y2={yOf(1)} className="stroke-muted" strokeWidth={2} strokeDasharray="8 10" />
       <text x={LX - 80} y={yOf(1) + 10} textAnchor="end" className="fill-muted deck-source">Random groups</text>
       <text x={LX} y={740} textAnchor="middle" className="fill-ink deck-body">SimLingo, searched</text>
