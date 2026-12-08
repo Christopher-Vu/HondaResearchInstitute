@@ -1522,3 +1522,26 @@ row on this pool (m23 0.210, B3-infraction 0.394); whether it holds under pair r
 cache has no per-token image features and captions cover only seed 24's 52 failing routes, so a spatial readout and
 a caption fusion were not possible here. The section stops here (232 + 10 = 242 methods tried).
 
+
+### Exploratory, H21b pool, laptop j40+ (2026-12-08), rows written before any score
+
+Laptop worker 20261208-143903-32478. One activation-grouping family not yet in this log, at most 5 tries. Exploratory,
+dev, H21b only; nothing here can enter the UniAD read, and H27 is not read.
+- **Family choice.** The brief named three families in order. All three already appear: dictionary learning (v1,
+  m01, m14, j22), density clustering with HDBSCAN (m03's plan, j15) and spectral clustering on a k-nearest-neighbour
+  graph (m12, `SpectralClustering(affinity="nearest_neighbors")`). Non-negative matrix factorisation (NMF) and
+  grouping routes by their dominant atom (one atom per route, a partition) appear nowhere: j22 read dictionary codes
+  with Ward, and B7 / m01 read overlapping fire sets of sparse autoencoder latents. So this section runs NMF with
+  dominant-atom grouping, the only untried part of the first family.
+- **Pool and scoring:** H21b, 593 routes, 174 failing, `results/savio/f2d-h21b/pool/cache-w50.npz` (and `cache.npz`
+  for whole-route L8). `sprint_score.py` under A2/A1 as `results/h21/j28/commands.sh`: gaps CustomObstacles, Wall,
+  PedestriansOnRoad; the six decoys; 2,000 replicates, bootstrap seed 0; manifest
+  `results/h21/j18/manifest-pair-fixed.json` (pair without `-sNN`, 100 pairs); rivals B3-behaviour (primary) and m23,
+  B3-infraction reported. Rank-averaged from `results/h21/rescore-final/score_views.py`. Outputs `results/h21/j40/`.
+- **Rules fixed now.** Lead = a top-10 point score above m23's 0.395; a lead is frozen in `results/h21/j40/protocol.md`
+  and not scored on H27 here. A try after j40 runs only if no earlier try is a lead, changes one thing, and takes its
+  reason from the earlier tries' own label-free outputs (no key read); its row is committed before its score.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j40 | 2026-12-08 | H21b | `j40_nmf.py` defaults: m15's input (`driving_queries` L8, 50-frame window mean, standardised, PCA 32 on all routes, scores standardised), each score split into positive and negative parts (64 non-negative columns); sklearn NMF (`nndsvda`, `random_state` 0, max_iter 5000, tol 1e-6) on all 593 routes for K = 2, 3, 5, continued 6, 7, ... to 10 distinct axes (A2); atoms scaled to unit length, a route's dominant atom = its largest rescaled loading; axis = the failing routes with that dominant atom, K order, largest first. Pooled by `pool_axes.py` with whole-route L8 first (r11 order, as the j rows). Label-free output before scoring: source sizes 143, 31, 113, 41, 20, 79, 34, 33, 23, 5; pooled 166, 8, 31, 113, 12, 41, 116, 20, 38, 79 | | | 242 + 1 |
