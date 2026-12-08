@@ -1,0 +1,62 @@
+# H27: fresh SimLingo traffic seeds — do the search finalists keep their level on data no one has seen?
+
+**Locked by the commit that adds it, before any route drives.** Dev only: Fail2Drive's routes are public, so nothing
+here enters the sealed key. Written 2026-12-07 by Jerry's agent under Jerry's standing order to finish the study
+(budget below); the question comes from the critic review of the NeurIPS-format mock paper.
+
+## Why
+
+The two finalists of the activation method search, m23 and m40, score about 2.4 times the random-group floor on
+SimLingo and fall below it on the blind model, UniAD (0.65 and 0.88 times; `dashboard/src/data/transfer.json`). Two
+explanations fit: the finalists were selected on SimLingo's pools and their SimLingo level is inflated, or the change
+of model breaks them. Unsearched baselines also fell on UniAD, so the comparison so far cannot separate the two. A
+within-pool check (`results/h21/selection-inflation/`) gave no conclusion. Fresh traffic seeds on the *same* model,
+which no method or person has seen, separate them: the model does not change, the data is new.
+
+## What runs
+
+| Item | Value |
+|---|---|
+| Configs | `configs/rollout/f2d-h27-s27.yaml` and `-s28.yaml`: `f2d-h21b-s25.yaml` unchanged except `route.seed` (27, 28) and the generated route and manifest files (`adapters/simlingo/fail2drive_pairs.py ... --seeds 27` / `28`, ids `seed * 100000 + id`) |
+| Routes | 400: all 100 Fail2Drive pairs under each of two seeds |
+| Drive | `scripts/route_sample.sbatch`, 3 routes per A40, `--array=0-66%20`, `--time=0-04:00:00`, the same node exclusions and staged tars as H21b (jobs 41405003/6) |
+| Scoring | `scripts/step5_pilot.sbatch` per seed, as H21b (jobs 41405007/8) |
+| Caches | `cache_pool.py` and `frames_pool.py` (`docs/research/experiments/f2d-dev-simlingo/`) over both seeds, as H21b's `cpu.sbatch` job 41570198 |
+| Rows | Refit, unsupervised, on the fresh pool's rows with `build_axes` of `results/h21/robust-h21b/commands.sh`, unchanged: m23, m40, j09, B3-behaviour, B3-infraction. No new method; no setting is tuned. |
+
+## What is read, fixed before any result
+
+- **Units:** `units_rule` (`results/h21/rescore-final/score_views.py`) on the fresh pool, primary set (Wall removed).
+- **Score:** rank-averaged best match from `score_views.py`, mean over primary units.
+- **Floor:** null 2 best-size mean (`method_free_floor` in `results/h21/chance-floor/chance.py`, 2,000 draws, seed 0)
+  on the fresh pool's failing routes. **Ratio** = score / floor.
+- **Primary reading: m23's ratio R on the fresh pool.** m23's in-sample ratio on H21b (rescore primary) is
+  0.1900 / 0.0901 = 2.11 (`results/h21/chance-floor/report.md`, section B).
+
+| Result | Condition | Fixed sentence |
+|---|---|---|
+| `untested` | Fewer than 300 of 400 routes scored, or fewer than 2 primary units admitted | "H27 is untested: the fresh pool is too small to read." |
+| `held` | R >= 1.7 (80% of 2.11) | "On fresh SimLingo seeds the search finalist kept its level, so its fall on UniAD is not explained by selection on SimLingo's pools." |
+| `fell` | R <= 1.2 | "On fresh SimLingo seeds the search finalist fell toward random groups, so selection on SimLingo's pools can explain its fall on UniAD." |
+| `no_conclusion` | Otherwise | "On fresh SimLingo seeds the search finalist's level is between its in-sample level and random groups; H27 does not separate selection from the change of model." |
+
+Reported beside it, descriptive only: the ratios of m40, j09, B3-behaviour and B3-infraction; m23 minus B3-behaviour
+with a 2,000-draw pair-bootstrap interval (`score_views.py` conventions); routes lost; per-seed failing counts.
+
+## What this cannot show
+
+- Fresh seeds of SimLingo are new data, not a new model. `held` says selection on SimLingo's pools does not explain
+  the fall; it does not say why UniAD differs.
+- The rows are refit on the fresh rows, as in every earlier pool; a refit is part of each method.
+- Two seeds of 100 pairs hold few failing routes per unit (H21b: 2 to 10 per seed), so R is noisy.
+
+## Cost and deadline
+
+About 1,100 SU (estimate from H21b's measured 1,100 SU for two seeds). Study spend before this run: 7,307 of the
+10,000 SU budget (measured 2026-12-07, `sacct -u imhaohao -S 2026-10-31T22:30` CPU time x 3.67 / 3600). Savio's
+`savio3_reboot` reservation takes the savio3 GPU nodes from 2026-12-10 09:00 PT; tasks not started by then do not run,
+and the `untested` rule applies to what has driven.
+
+## Predictions (guesses)
+
+`held` 45%, `fell` 20%, `no_conclusion` 25%, `untested` 10%.
