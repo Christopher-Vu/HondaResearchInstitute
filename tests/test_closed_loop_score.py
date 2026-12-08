@@ -70,3 +70,21 @@ def test_holm_across_lanes_and_h2_at_its_h1_level(p_t, p_p, expected):
 def test_one_lane_alone_is_tested_at_alpha():
     decisions = score.holm([{"lane": "P", "H1": {"p_one_sided": 0.04}, "H2": {"p_one_sided": 0.04}}])
     assert decisions["P"]["H1_passes"] and decisions["P"]["H2_passes"]
+
+
+def test_checks_scores_h3_on_dev_routes_only_and_never_overwrites(tmp_path):
+    for arm, fails in (("A0", 1), ("A2", 0)):
+        write(tmp_path / arm, "dev1", 501, "Completed", collisions=fails)
+        write(tmp_path / arm, "dev2", 501, "Completed", collisions=fails)
+        write(tmp_path / arm, "other", 501, "Completed", collisions=1 - fails)  # not on the dev list
+    routes = tmp_path / "dev.txt"
+    routes.write_text("lists/dev1.xml\nlists/dev2.xml\n")
+    out = tmp_path / "checks.json"
+    argv = ["score.py", "checks", "P", str(out), "--dev-routes", str(routes),
+            "--dev", f"A0={tmp_path / 'A0'}", "--dev", f"A2={tmp_path / 'A2'}"]
+    sys.argv = argv
+    score.main()
+    h3 = json.loads(out.read_text())["H3"]
+    assert h3["pairs"] == 2 and h3["estimate"] == 100.0 and h3["descriptive"] is True
+    with pytest.raises(FileExistsError):
+        score.main()

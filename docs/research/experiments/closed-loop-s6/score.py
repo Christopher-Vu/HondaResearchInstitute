@@ -4,6 +4,8 @@
     PYTHONPATH=adapters/simlingo python score.py lane LANE OUT.json --routes results/closed-loop/eval/targeted-LANE.txt \
         --arm A0=DIR --arm A2=DIR --arm A3=DIR [--arm A1=DIR] [--arm A2s2=DIR ...] [--b2d A0=DIR --b2d A2=DIR]
     python score.py holm OUT-P.json OUT-T.json      # the cross-lane H1/H2 decisions
+    python score.py checks LANE OUT.json [--dev-routes LIST --dev A0=DIR --dev A2=DIR] [--b2d A0=DIR --b2d A2=DIR]
+                                                    # H3 and/or H4 alone, for a lane whose `lane` file has no H4
 
 DIR holds `s<seed>/<route stem>/` folders, as plant_f2d.sbatch (OUT_ROOT) and collect.sbatch (OUT_ROOT/SET with
 SET=s<seed>) write them. A rollout's label is the harness's (`sweep_local.route_outcome`): success None is a lost
@@ -14,6 +16,7 @@ averaged over pairs; the bootstrap resamples routes with all their seeds (10,000
 p is the share of bootstrap means at or below zero, (k + 1) / (draws + 1).
   - H1: A2 vs A0. H2: A2 vs A3, tested only if H1 passes. A1 and any seed-2 arm vs A0 are descriptive.
   - H4: driving score A2 - A0 on the Bench2Drive subset; non-inferior if the bootstrap 5th percentile is >= -2.
+  - H3 (descriptive): failure rate A0 - A2 on the lane's authored dev sets, paired and bootstrapped as H1.
   - holm: Holm over the lanes' H1 p at alpha 0.05; a lane's H2 is tested at the level its H1 was tested at.
 OUT.json is created once and never overwritten.
 """
@@ -110,13 +113,30 @@ def lane(args: argparse.Namespace) -> dict:
     report["descriptive"] = {f"{name}_vs_A0": compare(arms["A0"], arms[name], failed, 100.0)
                              for name in arms if name not in ("A0", "A2")}
     if args.b2d:
-        b2d = {name: outcomes(Path(d), None) for name, d in (a.split("=", 1) for a in args.b2d)}
-        # H4's statistic is A2 - A0, so the baseline is A2 and the "arm" A0 in compare's baseline-minus-arm.
-        h4 = compare(b2d["A2"], b2d["A0"], driving_score)
-        h4.pop("p_one_sided", None)
-        report["H4"] = {**h4, "claim": "driving score A2 - A0 on the Bench2Drive subset", "margin": -MARGIN,
-                        "non_inferior": h4.get("lower95_one_sided", -np.inf) >= -MARGIN,
-                        "arms": {n: describe(r) for n, r in b2d.items()}}
+        report["H4"] = h4(args.b2d)
+    return report
+
+
+def h4(specs: list[str]) -> dict:
+    b2d = {name: outcomes(Path(d), None) for name, d in (a.split("=", 1) for a in specs)}
+    # H4's statistic is A2 - A0, so the baseline is A2 and the "arm" A0 in compare's baseline-minus-arm.
+    result = compare(b2d["A2"], b2d["A0"], driving_score)
+    result.pop("p_one_sided", None)
+    return {**result, "claim": "driving score A2 - A0 on the Bench2Drive subset", "margin": -MARGIN,
+            "non_inferior": result.get("lower95_one_sided", -np.inf) >= -MARGIN,
+            "arms": {n: describe(r) for n, r in b2d.items()}}
+
+
+def checks(args: argparse.Namespace) -> dict:
+    report = {"lane": args.lane, "draws": DRAWS, "bootstrap_seed": SEED}
+    if args.dev:
+        stems = {Path(line).stem for line in args.dev_routes.read_text().split()}
+        dev = {name: outcomes(Path(d), stems) for name, d in (a.split("=", 1) for a in args.dev)}
+        report["H3"] = {**compare(dev["A0"], dev["A2"], failed, 100.0), "descriptive": True,
+                        "claim": "A2 fails less than A0 on the authored dev sets (points, A0 - A2)",
+                        "dev_routes": len(stems), "arms": {n: describe(r) for n, r in dev.items()}}
+    if args.b2d:
+        report["H4"] = h4(args.b2d)
     return report
 
 
@@ -143,18 +163,32 @@ def main() -> None:
     one.add_argument("--routes", type=Path, required=True)
     one.add_argument("--arm", action="append", required=True, help="NAME=DIR; A0, A2 and A3 are required")
     one.add_argument("--b2d", action="append", help="NAME=DIR for the Bench2Drive subset; A0 and A2")
+    extra = sub.add_parser("checks")
+    extra.add_argument("lane", choices=["T", "P"])
+    extra.add_argument("out", type=Path)
+    extra.add_argument("--dev-routes", type=Path, help="the lane's dev route list (H3)")
+    extra.add_argument("--dev", action="append", help="NAME=DIR for the dev runs; A0 and A2")
+    extra.add_argument("--b2d", action="append", help="NAME=DIR for the Bench2Drive subset; A0 and A2")
     both = sub.add_parser("holm")
     both.add_argument("reports", type=Path, nargs="+")
     args = parser.parse_args()
     if args.command == "holm":
         print(json.dumps(holm([json.loads(p.read_text()) for p in args.reports]), indent=1))
         return
-    if not {"A0", "A2", "A3"} <= {a.split("=", 1)[0] for a in args.arm}:
-        parser.error("--arm needs A0, A2 and A3")
-    report = lane(args)
+    if args.command == "checks":
+        for flag, specs in (("--dev", args.dev), ("--b2d", args.b2d)):
+            if specs and {a.split("=", 1)[0] for a in specs} != {"A0", "A2"}:
+                parser.error(f"{flag} needs exactly A0 and A2")
+        if not (args.dev or args.b2d) or bool(args.dev) != bool(args.dev_routes):
+            parser.error("give --dev with --dev-routes, and/or --b2d")
+        report = checks(args)
+    else:
+        if not {"A0", "A2", "A3"} <= {a.split("=", 1)[0] for a in args.arm}:
+            parser.error("--arm needs A0, A2 and A3")
+        report = lane(args)
     with args.out.open("x") as handle:  # read once: never overwrite a scored lane
         json.dump(report, handle, indent=1)
-    print(json.dumps({k: report[k] for k in ("H1", "H2", "H4") if k in report}, indent=1))
+    print(json.dumps({k: report[k] for k in ("H1", "H2", "H3", "H4") if k in report}, indent=1))
 
 
 if __name__ == "__main__":
