@@ -1,0 +1,119 @@
+{
+ "label": "descriptive, in-sample H21b subsets refit by robust-h21b; computed 2026-12-07 before any H27 outcome; changes no H27 decision",
+ "pools": {
+  "no24": {
+   "routes": 393,
+   "failing": 122,
+   "primary_units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "floor": 0.10150752720114033,
+   "ratios": {
+    "m23": 1.9950430385683613,
+    "m40": 1.9508001677035465,
+    "j09": 1.5950273703206488,
+    "B3_behaviour": 1.4391909002661736,
+    "B3_infraction": 2.1826270071629517
+   },
+   "rule_reading": "held"
+  },
+  "no25": {
+   "routes": 395,
+   "failing": 118,
+   "primary_units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_ConstructionPedestrian",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "floor": 0.09890655095433809,
+   "ratios": {
+    "m23": 1.6378033328072392,
+    "m40": 1.6464715488574257,
+    "j09": 1.596105353259845,
+    "B3_behaviour": 1.1742338270530408,
+    "B3_infraction": 2.001978502901171
+   },
+   "rule_reading": "no_conclusion"
+  },
+  "no26": {
+   "routes": 398,
+   "failing": 108,
+   "primary_units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "floor": 0.10459102860423417,
+   "ratios": {
+    "m23": 1.8619773865911724,
+    "m40": 1.8964421995186742,
+    "j09": 1.7745239167919198,
+    "B3_behaviour": 1.5089282472642798,
+    "B3_infraction": 2.075832351032918
+   },
+   "rule_reading": "held"
+  },
+  "s24": {
+   "routes": 200,
+   "failing": 52,
+   "primary_units": [
+    "F2D_CustomObstacles"
+   ],
+   "floor": 0.15677531565656566,
+   "ratios": {
+    "m23": 1.0867528191325146,
+    "m40": 1.1249002332332478,
+    "j09": 1.7601073918158983,
+    "B3_behaviour": 1.4184045475361813,
+    "B3_infraction": 2.108788996670185
+   },
+   "rule_reading": "untested"
+  },
+  "s25": {
+   "routes": 198,
+   "failing": 56,
+   "primary_units": [
+    "F2D_Animals",
+    "F2D_CustomObstacles"
+   ],
+   "floor": 0.14472874833499833,
+   "ratios": {
+    "m23": 1.010708151991396,
+    "m40": 0.9596496237734873,
+    "j09": 1.459230888141828,
+    "B3_behaviour": 1.649440033946127,
+    "B3_infraction": 2.4150268246276787
+   },
+   "rule_reading": "untested"
+  },
+  "s26": {
+   "routes": 195,
+   "failing": 66,
+   "primary_units": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles"
+   ],
+   "floor": 0.13649471944721944,
+   "ratios": {
+    "m23": 1.0417069654843452,
+    "m40": 1.0286243034374458,
+    "j09": 1.1094005486656406,
+    "B3_behaviour": 1.5091435460411395,
+    "B3_infraction": 2.012381785111488
+   },
+   "rule_reading": "untested"
+  }
+ }
+}

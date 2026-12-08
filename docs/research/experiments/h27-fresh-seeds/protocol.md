@@ -79,3 +79,23 @@ Two rows are added, for description only; the decision still rests on m23 alone.
 same commands as `f2d-unpooled/uniad_read.sh` lines 148-149. Why: the mock paper contrasts the finalists with the
 window-mean views, and fresh seeds can show whether `query-mean` also keeps its level. SimLingo's pre-registered
 `img-mean` (the 512 image tokens at layer 10) needs the unpooled capture, which H27 does not record, so it is not added.
+
+## Addendum 2026-12-07, before any H27 route has an outcome: in-sample reference range (descriptive)
+
+`read.py` was run unchanged on the H21b subsets that the robustness rescores had already refit
+(`in-sample-reference.json`). This is old, in-sample data, and it changes no H27 decision. m23's ratio on the
+two-seed pools is:
+
+| Pool | m23 ratio | What `read.py` would read |
+|---|---:|---|
+| seeds 25 + 26 | 2.00 | held |
+| seeds 24 + 26 | 1.64 | no conclusion |
+| seeds 24 + 25 | 1.86 | held |
+
+On single seeds the ratio is 1.09, 1.01 and 1.04, and those pools read untested. So:
+- The 1.7 bar sits inside the in-sample spread of two-seed pools, and a fresh `no_conclusion` is not by itself evidence
+  of selection.
+- m23's ratio grows with pool size (one seed about 1.0, two seeds 1.6 to 2.0, three seeds 2.11), while B3-infraction's
+  stays near 2 at every size. A ratio is comparable only between pools of similar size.
+
+Fresh seeds 27 and 28 make a two-seed pool, so the two-seed rows above are the matching reference.

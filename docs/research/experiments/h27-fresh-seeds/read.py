@@ -20,6 +20,7 @@ from chance import method_free_floor, real_pool  # noqa: E402
 
 ROWS = {"m23": "m23", "m40": "m40", "j09": "j09", "B3_behaviour": "b3_behaviour", "B3_infraction": "b3_infraction",
         "query-mean": "query-mean", "img-mean-allseq": "img-mean-allseq"}
+DESCRIPTIVE_ONLY = {"query-mean", "img-mean-allseq"}
 IN_SAMPLE_RATIO = 0.1900 / 0.0901
 HELD, FELL = 1.7, 1.2
 MIN_ROUTES, MIN_UNITS = 300, 2
@@ -53,7 +54,9 @@ def main() -> None:
     rule = units_rule(model)
     primary = unit_sets(rule["admitted"], [])["primary"]
     pool = build_pool({"h27": model}, DRAWS, 0)
-    table = score_unit_set(pool, {name: {"h27": args.axes / f"{stem}.json"} for name, stem in ROWS.items()},
+    paths = {name: args.axes / f"{stem}.json" for name, stem in ROWS.items()}
+    paths = {name: path for name, path in paths.items() if path.exists() or name not in DESCRIPTIVE_ONLY}
+    table = score_unit_set(pool, {name: {"h27": path} for name, path in paths.items()},
                            {"h27": primary}, "B3_behaviour")
     floor = method_free_floor(real_pool(model, primary)["failing_gaps"], DRAWS, 0)
     ratios = {name: cell["rank_averaged"] / floor["best_size_mean"] for name, cell in table["rows"].items()}
