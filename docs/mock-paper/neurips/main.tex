@@ -107,7 +107,7 @@ method on them directly. We therefore score the recovery of failure groups that
 a benchmark knows and every method is blind to, and we read that as a proxy for
 finding unknown ones. Fail2Drive~\citep{gerstenecker2026fail2drive} suits this,
 because each of its unseen scenarios comes with a twin route in the training
-distribution on the same road. The proxy creates its own risk. Known groups are
+distribution. The proxy creates its own risk. Known groups are
 few and small, and a search over many method settings on one model can find
 settings that match that model's known groups for reasons that do not carry to
 another model. A fair test needs a held-out model that no person or method has
@@ -158,7 +158,7 @@ images a model gets wrong. Our unit differs from all of these: it is a
 closed-loop route, not a single input, and the groups to recover are scenario
 types of a driving benchmark. The closest unit is that of Gupta
 et al.~\citep{gupta2025caption}, who infer failure explanations from the logs of
-failed robot trajectories with vision-language reasoning and then cluster them
+failed trajectories with vision-language reasoning and then cluster them
 into failure modes. Their approach is the basis of our caption row.
 
 \paragraph{Reading a policy's internals.}
