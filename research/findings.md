@@ -31,6 +31,8 @@ says what they mean together; every number below is copied from them.
 - This side cannot read Chris's scratch. Per-rollout closed-loop data, H3/H4 and Lane T arrive only through him.
 
 ## Open questions
+- **Running (H27):** do m23/m40 keep their level on fresh SimLingo traffic seeds 27 and 28 that no one has seen?
+  Protocol a101bb5 fixes held (ratio >= 1.7), fell (<= 1.2) or no conclusion; pipeline validated on H21b (6a8fc5b).
 - Why did targeted retraining not help: no effect on the targeted modes, or an effect hidden by layout collisions?
   Needs per-rollout Lane P records (asked on issue 9, 2026-12-07, comment 7503305962).
 - Does Finding 1 hold on a fourth model (PlanT 2.0 discovery pool)? Proposed to Chris, same comment.
