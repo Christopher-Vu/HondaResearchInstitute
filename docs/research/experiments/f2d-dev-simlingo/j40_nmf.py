@@ -62,6 +62,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("cache", type=Path)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--ks", type=int, nargs="+", default=list(KS), help="atom counts in order (j41: 10)")
     parser.add_argument("--name", default="j40-nmf-dominant-atom")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -70,7 +71,7 @@ def main() -> None:
         failing = np.array([not json.loads(m)["success"] for m in cache["meta"]])
         x = standardise(cache["driving_queries"][:, 1, LAYER].astype(np.float32))
     z = standardise(PCA(n_components=DIMS, random_state=args.seed).fit_transform(x))
-    axes = axes_from_atoms(signed_parts(z), failing, ids, args.name, args.seed)
+    axes = axes_from_atoms(signed_parts(z), failing, ids, args.name, args.seed, tuple(args.ks))
     out = {"method": args.name, "settings": vars(args) | {"cache": str(args.cache), "output": str(args.output)},
            "axes": axes}
     args.output.parent.mkdir(parents=True, exist_ok=True)
