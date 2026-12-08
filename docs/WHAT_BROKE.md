@@ -8,6 +8,17 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-08 — One Lane P Bench2Drive route crashed CARLA twice and then sat out a 6-hour wall
+
+Lane P Bench2Drive, base arm (A0), seed 302, route 11715 never got an outcome (jobs 42640484 and 42741127, both on
+savio2 CPU nodes). Both times CARLA segfaulted about 13 minutes in (step 1103, car stopped). The evaluator then raised
+"simulation took longer than 300 s" and hung in its signal handler instead of exiting, so the worker waited the full
+`ROUTE_WALL` of 21,600 s before killing it. The same route finished in about 28 minutes in the other three runs (A0
+s301, and A2 s301 and s302). One more try went to an A5000 with a 1.5-hour job limit (42763830). If it crashes again,
+the prereg (§7) applies: report the lost rollout and drop the (route, seed) pair from both arms of H4.
+
+---
+
 ## 2026-12-06 — A failed `kill` ended an eval worker and its share of routes
 
 Lane P dev job 42640403 ended FAILED after 2 h 10 min with 119 of 144 routes done. Both eval sbatches watch the
