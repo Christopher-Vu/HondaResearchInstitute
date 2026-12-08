@@ -79,9 +79,10 @@ describes what is in view and does not read the driving model.
 Second, in a descriptive analysis added after the read, we divide each score by
 a floor from random groups. From SimLingo, the pool on which the activation
 search was developed, to the blind model, captions and two window-mean
-activation views kept their level against that floor. Behaviour, the infraction
-log, a sparse-dictionary rival and the two search finalists lost most of theirs,
-and behaviour sits at the floor on the blind model (0.95 times).
+activation views kept their level against that floor. Behaviour, a
+sparse-dictionary rival and the two search finalists kept under half of theirs
+(retention 0.27 to 0.45), the infraction log 0.61, and behaviour sits at the
+floor on the blind model (0.95 times).
 % measured: A2 87.1%, A0 88.0%, +1.0 points [-4.1, 8.0], 34 routes (results/closed-loop/score-P.json)
 Third, in a pre-registered closed-loop test, retraining PlanT~2.0 on scenarios
 written from the caption groups did not measurably reduce its failures on 34
@@ -122,7 +123,7 @@ This paper reports such a test. It makes four contributions.
         through a bootstrap over route pairs. One model, UniAD, stays blind until
         a single pre-registered read. Floors from random groups give the scores
         a chance reference; we added them after the read.
-  \item \textbf{Finding~1} (pre-registered, blind; Section~\ref{sec:f1}).
+  \item \textbf{Finding~1} (pre-registered; blind on UniAD only; Section~\ref{sec:f1}).
         Grouping a language model's descriptions of the camera frames before each
         failure is the only method that ranks above behaviour on all three
         models and pooled. It describes what is in view, and Fail2Drive's types
@@ -130,9 +131,9 @@ This paper reports such a test. It makes four contributions.
   \item \textbf{Finding~2} (post hoc, descriptive; Section~\ref{sec:f2}).
         Against a floor from random groups, captions and two window-mean
         activation views kept their level from SimLingo to the blind model,
-        while the rows built from the car's logs, a sparse-dictionary rival and
-        the two search finalists lost most of theirs. On UniAD, behaviour itself
-        scores at the floor. A method chosen on one model's pool needs a blind
+        while behaviour, a sparse-dictionary rival and the two search finalists
+        kept under half of theirs and the infraction log about three fifths. On
+        UniAD, behaviour itself scores at the floor. A method chosen on one model's pool needs a blind
         model, and a rival baseline needs a chance floor.
   \item \textbf{Finding~3} (pre-registered, closed loop; Section~\ref{sec:loop}).
         Retraining a planner on scenarios written from the caption groups did not
@@ -194,17 +195,24 @@ and a unit counts as a known failure type when a fixed rule admits it.
 The rule admits a type when its generalisation routes fail at least 1.5 times as
 often as their base twins, with at least 5 failing generalisation routes. The
 rule runs inside each read. The \emph{primary units} are the admitted types
-without Wall. Wall had been set aside as a ceiling control before the method search,
-and it is reported beside them, because on development data the activation finalists
-gained mostly through it.
+without Wall.
+% design: Wall excluded by name, set aside as a ceiling control before the sprint, fails on every slice (docs/prereg-views.md, Decisions)
+Wall was excluded by name before the method-search sprint as a ceiling control;
+it fails on every slice. It is reported beside the primary units. On
+development data the finalists gained mostly through it.
 
 \paragraph{Models and what was blind.}
 SimLingo~\citep{Renz2025cvpr}, a vision-language-action driving model, is the
 model the activation search was developed on.
 % date: finalists frozen 2026-11-17; m23 ties on TransFuser++ (../main.tex, Timeline) -- tag reused from ../main.tex
 TransFuser++ (TF++)~\citep{jaeger2023hidden,zimmerlin2024hidden}, a camera and
-LiDAR model, was the finalists' first held-out model. Its outcomes were read
-before this comparison was scored, so its numbers are not blind.
+LiDAR model, was the finalists' first held-out model.
+% measured: m23 0.117 vs B3-behaviour 0.079, +0.038 [-0.116, +0.229], p 0.37 (docs/STATUS.md, 2026-11-17); round 2 closed, nothing new frozen (../main.tex, Timeline, 2026-11-18)
+The finalists failed their pre-registered bar there (m23
+\ci{+0.038}{-0.116}{0.229} over behaviour), and TF++ then joined the
+development data for a second search round, which found no new finalist. Its
+outcomes were read before this comparison was scored, so its numbers are not
+blind.
 UniAD~\citep{hu2023uniad}, which joins perception, prediction and planning in one
 network, is the blind model.
 % date: views-prereg-v1 tagged 2026-11-19 (docs/paper/prereg.tex; docs/STATUS.md) -- tag reused from ../main.tex
@@ -214,6 +222,12 @@ decision rule, named an interim and a final UniAD read, and made the final read
 the result of record. Methods see activations, logged signals or frames, and
 each route's pass or fail outcome. They never see the scenario name or any field
 that encodes it. Only the scorer holds each unit's failing routes.
+% date: recorded after the tag: layers 2026-11-19 and late interim 2026-11-22, both before any UniAD outcome; pooled caption rule 2026-11-22 after the interim, before any pooled caption score, for Chris to confirm (docs/prereg-views.md, Decisions; docs/STATUS.md, Needs Chris)
+Three details were recorded after the tag. The layer at each TF++ and UniAD site
+(the last) and the late timing of the interim read were both recorded before any
+UniAD outcome was read. The pooled caption rule (each model's median over its
+own runs) was recorded after the interim read but before any pooled caption
+score, and it still awaits Chris's confirmation.
 % measured: SimLingo 1,185 routes, 357 failing, 7 units; TF++ 1,071 routes, 230 failing, 6 units, 172 of 257 pairs (comparison-table.md, Primary units table)
 % measured: UniAD 1,198 of 1,200 routes, 837 failing; PedestriansOnRoad 16/30 vs 0/30, RightConstruction 11/30 vs 6/30 (comparison-table.md, Final UniAD read)
 Coverage is 1{,}185 routes with 357 failing and 7 primary units on SimLingo, and
@@ -418,10 +432,9 @@ its floor ratio on SimLingo its \emph{retention}.
 % measured (post hoc): retention = UniAD floor ratio / SimLingo floor ratio: img-mean 1.16, query-mean 1.01, caption 0.93, B3-infraction 0.61, B3-behaviour 0.45, m40 0.36, B7-pool 0.35, m23 0.27 (dashboard/src/data/transfer.json, made by docs/mock-paper/figures/make_figures.py)
 Captions and the two window-mean activation views kept their level against
 chance on the blind model: retention is 1.16 for \code{img-mean}, 1.01 for
-\code{query-mean} and 0.93 for the caption row. The rows built from the car's
-logs lost most of theirs (B3-infraction 0.61, B3-behaviour 0.45), and so did the
-sparse dictionary (B7-pool 0.35). The two search finalists lost the most or
-close to it (m23 0.27, m40 0.36).
+\code{query-mean} and 0.93 for the caption row. Behaviour, the sparse
+dictionary and the two search finalists kept under half of theirs (B3-behaviour
+0.45, m40 0.36, B7-pool 0.35, m23 0.27), and the infraction log kept 0.61.
 % measured (post hoc): m23 2.40 -> 0.65, m40 2.47 -> 0.88, B3-behaviour 2.10 -> 0.95 (docs/mock-paper/figures/make_figures.py; floors from results/h21/chance-floor/chance.json null2 best_size_mean; scores from report.md sections A and C)
 They fell from 2.40 and 2.47 times the floor on SimLingo to 0.65 and 0.88 times
 it on UniAD, at or below what random groups score.
@@ -435,11 +448,13 @@ Nor are the window-mean views a clean control. They were fixed in the plan after
 the unpooled experiment on the same SimLingo pool had been read, they reuse the
 search's m03 recipe, and they count as tries, so their SimLingo ratios are not
 out of sample either.
-% measured: TF++ query-mean -0.019 [-0.052, -0.004], m23 -0.003 [-0.042, 0.032]; SimLingo m23 +0.019 [-0.036, 0.089] (comparison-table.md, Primary units table)
+% measured: TF++ query-mean -0.019 [-0.052, -0.004], m23 -0.003 [-0.042, 0.032]; SimLingo m23 +0.019 [-0.036, 0.089] (comparison-table.md, Primary units table); SimLingo all rule m23 +0.055 [0.002, 0.118] (comparison-table.md, Other unit sets)
 On TF++, the finalists' first held-out model, the pattern does not hold:
 \code{query-mean} ranked below behaviour (\ci{-0.019}{-0.052}{-0.004}) and m23
-tied it (\ci{-0.003}{-0.042}{0.032}). The finalists also never had a resolved
-lead over behaviour on SimLingo (m23 \ci{+0.019}{-0.036}{0.089}). On UniAD, the
+tied it (\ci{-0.003}{-0.042}{0.032}). The finalists also had no resolved
+lead over behaviour on SimLingo's primary units (m23 \ci{+0.019}{-0.036}{0.089});
+their one SimLingo lead, m23 on all-rule units (\ci{+0.055}{0.002}{0.118}),
+includes Wall (Appendix~\ref{app:full}). On UniAD, the
 window-mean views' lead over behaviour is unresolved, because both intervals
 include 0 (Table~\ref{tab:uniad}).
 
@@ -480,11 +495,10 @@ views reach their scores through RightConstruction instead.
 % measured: interim query-mean +0.169 [0.047, 0.206]; 869 routes, 552 failing (comparison-table.md, Primary units table, UniAD interim column) -- tag reused from ../main.tex
 % measured: PedestriansOnRoad 0.42 interim, 14 failing routes in one cluster; 0.07 final, 16 failing routes among 837 (comparison-table.md, Final UniAD read, Reading) -- tag reused from ../main.tex
 The interim UniAD read covered 869 routes, of which 552 failed. On it,
-\code{query-mean} led behaviour by \ci{+0.169}{0.047}{0.206}. That lead came from
-one cluster holding exactly the 14 failing PedestriansOnRoad routes driven by
-then, on which the row scored 0.42. In the final read, with all 16 such routes
-among 837 failures, the cluster did not form again and the row's score on that
-unit fell to 0.07. The plan had named the final read as the result of record
+\code{query-mean} led behaviour by \ci{+0.169}{0.047}{0.206}. That lead came mostly
+from one cluster holding exactly the 14 failing PedestriansOnRoad routes driven
+by then, on which the row scored 0.42. In the final read, with all 16 such
+routes among 837 failures, the row's score on that unit fell to 0.07. The plan had named the final read as the result of record
 before either read, so the interim number is not the result. It shows how far
 one small unit can move a score.
 
@@ -549,7 +563,8 @@ fell into a chosen group, under 15 fresh traffic seeds shared by all versions.
 These routes were held out of training but not out of discovery; only the seeds
 are new. H1 says that A2 fails less than A0. H2 says that A2 fails less than A3
 and is tested only if H1 passes. Both use a one-sided paired test with a
-route-cluster bootstrap of 10{,}000 draws at $\alpha = 0.05$. The lane was scored
+route-cluster bootstrap of 10{,}000 draws at $\alpha = 0.05$, Holm-corrected
+across the two lanes' H1 tests (Appendix~\ref{app:loop}). The lane was scored
 once, after its freeze.
 
 \paragraph{Result.}
@@ -561,7 +576,8 @@ failures on the targeted routes, which were held out of training but not of
 discovery. H2 is not tested, because H1 did
 not pass. No drive was lost.
 % measured: A1 83.7%, A0 - A1 +4.3 [-2.2, 12.7], p 0.13; A3 87.6% (results/closed-loop/score-P.json)
-Fine-tuning on generic data (A1, 83.7\%) came closest, at
+Fine-tuning on generic data (A1, 83.7\%) showed the largest drop, which is
+unresolved, at
 \ci{+4.3}{-2.2}{12.7} points, a descriptive comparison that cannot be told from
 chance (Figure~\ref{fig:loop}).
 % measured: A0 infractions, collisions_layout 581 of 821 (results/closed-loop/score-P.json) -- tag reused from ../main.tex
@@ -569,6 +585,9 @@ Most of the released model's infractions on these routes are collisions with the
 static layout, 581 of 821. One possible reason, which we did not check: PlanT
 plans from its object list, and an obstacle that the list leaves out may not be
 learnable from new data.
+% measured: collisions_layout A0 581, A1 579, A2 627, A3 664 (results/closed-loop/score-P.json)
+Layout collisions were higher in the targeted arms: 581 (A0), 579 (A1), 627
+(A2) and 664 (A3). This is descriptive.
 
 \paragraph{What this shows.}
 % measured: upper end 8.0 points (results/closed-loop/score-P.json)
@@ -624,11 +643,24 @@ because beating behaviour can be a weak bar. We list what limits these readings.
         The floors draw disjoint groups of one size, while real rows hold nested
         groups of mixed sizes. The pre-registered chance rival, which draws random
         groups with each row's own sizes, needs the rows' groups and has not run.
+        The floor scores each row as a single grouping, while the caption row is
+        a median over six runs. Whether UniAD rows' axes hold passing routes,
+        which would make the floor more generous, is unverified
+        (\code{results/h21/chance-floor/report.md}, Caveats).
+  % design: top-10 best match is the secondary metric (docs/prereg-views.md, Units, metric and intervals)
+  \item \textbf{Secondary metric not reported.} The plan names top-10 best match
+        as a secondary metric; this draft does not report it.
   \item \textbf{Pending independent rescore.} Every number in the comparison
         is one scorer's output. An independent rescore waits for the rows'
         groups.
+  % design: training seeds 1 and 2, primary tests on seed 1 (docs/prereg-closed-loop.md, section 5); seed 2 trained (docs/STATUS.md, 2026-12-03), only seed-1 evaluations listed (docs/STATUS.md, 2026-12-04 and 2026-12-06)
   \item \textbf{One closed-loop lane.} The repair test has one planner, one
-        training seed and settings fixed without tuning. The TF++ lane, the
+        training seed and settings fixed without tuning. Seed-2 checkpoints were
+        trained but have not been evaluated.
+        % measured: A2 87.1%, A1 83.7%; score-P.json has no A2 - A1 comparison (results/closed-loop/score-P.json)
+        The caption-targeted arm (87.1\%) failed more often than the generic
+        arm (83.7\%); no interval exists for that difference, so we give only
+        the raw rates. The TF++ lane, the
         Bench2Drive check and the held-out scenario check are not yet available.
         Lane P's audit of its training data against Fail2Drive's routes and
         assets ran after its fine-tunes; it passed.
@@ -701,10 +733,10 @@ all-rule units they lead by \ci{+0.082}{0.038}{0.116} and
 \ci{+0.055}{0.002}{0.118}. Those units include Wall, and both models were used in
 development, so none of these is a blind result.
 
-\section{Development models}
+\section{The two non-blind models}
 \label{app:dev}
 
-Table~\ref{tab:dev} gives the primary-unit scores on the two development models,
+Table~\ref{tab:dev} gives the primary-unit scores on the two non-blind models,
 which Figure~\ref{fig:forest} plots. Their outcomes had been read before these
 rows were scored.
 
@@ -730,7 +762,7 @@ B7-pool & 0.076 & \dci{-0.055}{-0.106}{0.001} & 0.022 & \dcib{-0.044}{-0.086}{-0
 B3-behaviour & 0.131 & --- & 0.066 & --- \\
 \bottomrule
 \end{tabular}
-\caption{Primary units on the development models, from the table built at the
+\caption{Primary units on the two non-blind models, from the table built at the
 interim UniAD read. Score is the rank-averaged best match; bold marks an
 interval that excludes 0.}
 \label{tab:dev}
