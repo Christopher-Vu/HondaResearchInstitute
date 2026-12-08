@@ -464,6 +464,28 @@ pairs, while the infraction log's moves by 0.18 (Appendix~\ref{app:inflation}).
 So a ratio compares cleanly only between pools of similar size. UniAD's pool is the larger one (837 failing
 routes against SimLingo's 357), so the size trend seen on SimLingo would, if
 anything, favour the finalists there.
+
+% design: H27 locked before any route drove; held at R >= 1.7, fell at R <= 1.2, otherwise no_conclusion (docs/research/experiments/h27-fresh-seeds/protocol.md, with amendments)
+% measured: 393 of 400 routes scored, 126 failing; m23 ratio 1.27, no_conclusion; m40 1.38, query-mean 1.70, B3-infraction 1.89, B3-behaviour 1.19 (results/h27/report.md; results/h27/read.json)
+% measured: in-sample two-seed m23 2.00, 1.64, 1.86 (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json); 67-pair draws m23 range 1.33-2.57 (results/h21/pool-size/report.md)
+A third check, H27, drove two fresh SimLingo traffic seeds that no method or
+person had seen, with its reading locked before any route drove. On this pool
+(393 of 400 routes scored, 126 failing) m23 scores 1.27 times the floor,
+between the plan's bars for ``fell'' (1.2 or below) and ``held'' (1.7 or above).
+The locked reading is therefore no conclusion: m23's level lies between its
+in-sample level and random groups, and H27 does not separate selection from the
+change of model. Descriptively, m23 sits below all three in-sample two-seed
+pools (2.00, 1.64 and 1.86) and below the lowest in-sample 67-pair draw (1.33),
+and m40 is at 1.38. The infraction log keeps 1.89, \code{query-mean} is at 1.70
+and behaviour at 1.19. So on fresh data from the same model the finalists fell
+below their in-sample range while the infraction log held, which fits selection
+inflation, but the locked rule reads no conclusion.
+% measured: 7 primary units incl. ConstructionPedestrian and ConstructionPermutations, no RightConstruction; seed 27 A40, seed 28 A5000; 7 of 400 lost to startup crashes (results/h27/report.md, Pool)
+The fresh pool admits a different unit set (7 units, including two Construction
+units and no RightConstruction), seed 28 drove on A5000 GPUs and seed 27 on
+A40s, 7 of 400 routes were lost to startup crashes, and the pool is small
+(Appendix~\ref{app:h27}).
+
 % design: views fixed after the unpooled experiment was read; m03 discovery step; each new view counts as a try (docs/prereg-views.md, header and Rows)
 Nor are the window-mean views a clean control. They were fixed in the plan after
 the unpooled experiment on the same SimLingo pool had been read, they reuse the
@@ -611,6 +633,21 @@ learnable from new data.
 Layout collisions were higher in the targeted arms: 581 (A0), 579 (A1), 627
 (A2) and 664 (A3). This is descriptive.
 
+\paragraph{Secondary checks.}
+% measured: H3 A0 - A2 -0.35 points [-3.125, 2.431], 288 paired drives, 144 dev routes; A0 45.8%, A2 46.2% (results/closed-loop/checks-P.json)
+On the held-out authored development routes (H3, descriptive), A2 fails about
+as often as A0: 46.2\% against 45.8\%, a difference A0 $-$ A2 of
+\ci{-0.35}{-3.1}{2.4} points over 288 paired drives on 144 routes.
+% measured: H4 driving score A2 - A0 -0.19 [-2.80, 2.40], one-sided lower bound -2.35, margin -2, non_inferior false; 47 of 60 routes kept (results/closed-loop/checks-P.json)
+On a Bench2Drive~\citep{jia2024bench2drive} subset (H4), the driving score of A2
+minus A0 is \ci{-0.19}{-2.80}{2.40}. The one-sided lower bound, $-2.35$, is below
+the plan's margin of $-2$, so non-inferiority is not shown.
+% measured: 13 of 60 routes dropped from both arms; rule left to Chris (results/closed-loop/checks-P.json, 26 dropped pairs; docs/JOURNAL.md, 2026-12-08, "Lane P's dev-set and Bench2Drive checks scored")
+Thirteen of the 60 routes were dropped from both arms, because their scenario
+types do not exist in PlanT's copy of the leaderboard code and the harness
+counts a skipped scenario as a lost drive. Whether to keep that rule is
+undecided.
+
 \paragraph{What this shows.}
 % measured: upper end 8.0 points (results/closed-loop/score-P.json)
 The 95\% interval excludes a reduction larger than 8.0 points on these
@@ -619,9 +656,7 @@ useless for repair. The test has one planner, one training seed and one setting 
 without tuning, and the planner may not see the obstacles it collides with.
 % date: Lane T frozen 2026-12-06; its targeted eval, Bench2Drive subset and dev runs queued (docs/STATUS.md, Current position)
 The second lane, on TF++, was frozen on 2026-12-06 and its drives are queued;
-its result is not yet available. The same holds for both lanes' regression check
-on a Bench2Drive~\citep{jia2024bench2drive} subset (H4) and for the check on the
-held-out authored scenarios (H3).
+its result is not yet available, and neither are its H3 and H4 checks.
 
 \section{Discussion and limitations}
 \label{sec:discussion}
@@ -631,8 +666,9 @@ the camera frames ranks above grouping by behaviour, and no activation method is
 shown to. The post hoc analysis is descriptive. Against chance, captions and the
 window-mean views kept their level on the blind model and the search finalists
 did not. That is consistent with selection on the development pool, but it
-cannot be separated from an effect of the model or of the units, and the
-pattern does not hold on TF++. Two lessons hold either way: a method chosen on
+cannot be separated from an effect of the model or of the units, the
+pattern does not hold on TF++, and a locked test on fresh SimLingo seeds read
+no conclusion. Two lessons hold either way: a method chosen on
 one model's pool needs a blind model, and a rival baseline needs a chance floor,
 because beating behaviour can be a weak bar. We list what limits these readings.
 
@@ -682,8 +718,9 @@ because beating behaviour can be a weak bar. We list what limits these readings.
         % measured: A2 87.1%, A1 83.7%; score-P.json has no A2 - A1 comparison (results/closed-loop/score-P.json)
         The caption-targeted arm (87.1\%) failed more often than the generic
         arm (83.7\%); no interval exists for that difference, so we give only
-        the raw rates. The TF++ lane, the
-        Bench2Drive check and the held-out scenario check are not yet available.
+        the raw rates. On Bench2Drive, non-inferiority is not shown, and 13
+        of the 60 routes were dropped from both arms under a rule that is still
+        undecided. The TF++ lane, with its own checks, is not yet available.
         Lane P's audit of its training data against Fail2Drive's routes and
         assets ran after its fine-tunes; it passed.
   \item \textbf{Proxy and simulator.} Known Fail2Drive types stand in for unknown
@@ -846,6 +883,44 @@ full pool, and \code{query-mean} from 1.46 to 2.32. The infraction log, which is
 not fitted, stayed between 2.09 and 2.38. At 34 pairs single draws ranged from
 0.83 to 2.71 for m23, so small pools are noisy.
 
+\section{Fresh SimLingo seeds (H27)}
+\label{app:h27}
+
+% design: locked before any route drove; bars and fixed sentences (docs/research/experiments/h27-fresh-seeds/protocol.md); measured: seed 27 A40 199 scored, 61 failing, 1 lost; seed 28 A5000 194, 65, 6; floor 0.0985 (results/h27/report.md, Pool)
+H27 drove all 100 Fail2Drive pairs under fresh traffic seeds 27 (A40 GPUs; 199
+routes scored, 61 failing, 1 lost) and 28 (A5000 GPUs; 194 scored, 65 failing,
+6 lost). Every row was refit on the fresh pool with commands fixed in the protocol, and only
+m23's ratio decides. The best-size random floor on this pool is 0.0985.
+Table~\ref{tab:h27} gives every row. The two window-mean rows were added before
+any route had an outcome, for description only; SimLingo's pre-registered
+\code{img-mean} needs a capture H27 did not record, so the whole-sequence
+layer-10 mean stands in as \code{img-mean-allseq}.
+
+\begin{table}[h]
+\centering
+\small
+% measured: every cell (results/h27/report.md, All rows; results/h27/read.json)
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Row & Score & Ratio to floor & Minus B3-behaviour [95\%] \\
+\midrule
+m23 (decision row) & 0.125 & 1.27 & $+0.008$ $[-0.075, 0.039]$ \\
+m40 & 0.136 & 1.38 & $+0.019$ $[-0.065, 0.076]$ \\
+j09 & 0.159 & 1.62 & $+0.042$ $[-0.042, 0.079]$ \\
+\code{query-mean} & 0.167 & 1.70 & $+0.050$ $[-0.040, 0.102]$ \\
+\code{img-mean-allseq} & 0.163 & 1.66 & $+0.047$ $[-0.038, 0.103]$ \\
+B3-infraction & 0.186 & 1.89 & $\mathbf{+0.069}$ $\mathbf{[0.021, 0.105]}$ \\
+\midrule
+B3-behaviour & 0.117 & 1.19 & --- \\
+\bottomrule
+\end{tabular}
+\caption{H27 on two fresh SimLingo seeds (393 routes, 126 failing, 7 primary
+units). Only m23's ratio is the locked reading; every other entry is
+descriptive. Intervals are 2{,}000-draw pair bootstraps; bold marks an interval
+that excludes 0. j09 is a further logged row that the protocol refits with the same commands.}
+\label{tab:h27}
+\end{table}
+
 \section{Closed-loop details}
 \label{app:loop}
 
@@ -868,13 +943,19 @@ H1: A0 $-$ A2 & \multicolumn{2}{r}{$+1.0$ $[-4.1, +8.0]$} & 0.43 \\
 H2: A3 $-$ A2 & \multicolumn{2}{r}{$+0.6$ $[-5.1, +4.9]$} & not tested \\
 A0 $-$ A1 & \multicolumn{2}{r}{$+4.3$ $[-2.2, +12.7]$} & 0.13, descriptive \\
 A0 $-$ A3 & \multicolumn{2}{r}{$+0.4$ $[-6.3, +8.4]$} & 0.50, descriptive \\
+\midrule
+% measured: H3 A0 45.8%, A2 46.2%, A0 - A2 -0.35 [-3.1, 2.4], p 0.64; H4 A2 - A0 -0.19 [-2.80, 2.40], lower bound -2.35, margin -2; 94 of 120 drives per arm kept (results/closed-loop/checks-P.json)
+H3 (dev): A0 $-$ A2 & \multicolumn{2}{r}{$-0.35$ $[-3.1, +2.4]$} & 0.64, descriptive \\
+H4 (Bench2Drive): A2 $-$ A0 & \multicolumn{2}{r}{$-0.19$ $[-2.80, +2.40]$} & bound $-2.35$ $<$ $-2$ \\
 \bottomrule
 \end{tabular}
 % design: 34 targeted routes, seeds 301-315 (docs/prereg-closed-loop.md, section 6)
 \caption{Lane P (PlanT~2.0) on its 34 targeted routes, 15 seeds each. Failure
 rate is the share of drives that fail. Differences are in points of failure
 rate, positive when the second version named fails less. Intervals are 95\%,
-two-sided.}
+two-sided. H3: 288 paired drives on 144 authored development routes (A0 45.8\%,
+A2 46.2\% failing). H4: driving score on 47 of 60 Bench2Drive routes, two seeds;
+non-inferiority needs the one-sided lower bound at $-2$ or above.}
 \label{tab:lanep}
 \end{table}
 
@@ -910,8 +991,10 @@ Date & Event \\
 % date: 2026-12-06, commit caee3cc (results/closed-loop/score-P.json; docs/JOURNAL.md, 2026-12-06) -- tag reused from ../main.tex
 % date: Lane T frozen 2026-12-06 (docs/STATUS.md, Current position)
 2026-12-06 & Lane P scored once: H1 not supported, H2 not tested; Lane T frozen \\
+% date: 2026-12-08, Lane P checks (docs/JOURNAL.md, 2026-12-08; commit 92a34d3) and H27 read (results/h27/report.md; commit e73777d)
+2026-12-08 & Lane P H3 and H4 scored; H27 read on fresh SimLingo seeds: no conclusion \\
 Open & Independent rescore and the chance rival: wait for the rows' groups \\
-Open & Lane T read; H4 on Bench2Drive; H3 on held-out authored scenarios \\
+Open & Lane T read, with its H3 and H4 \\
 \bottomrule
 \end{tabular}
 \end{center}
