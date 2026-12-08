@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-07 ~19:00 PT (NeurIPS-format mock paper; Lane T eval still driving; three asks to Chris on issue 9)
+Last updated: 2026-12-07 ~22:30 PT (maintenance deadlines: V100 Dec 8 09:00, A40 Dec 10 09:00; Lane T remainder moved to A40, C51)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -24,6 +24,19 @@ Last updated: 2026-12-07 ~19:00 PT (NeurIPS-format mock paper; Lane T eval still
 ---
 
 ## Current position
+
+**2026-12-07 ~22:30 PT: Savio maintenance sets hard deadlines.** Reservations (`scontrol show res`): savio2, the
+V100s (n0004-5.savio3) and the 2080 Tis go down Dec 8 09:00; the savio3 A40s Dec 10 09:00; most savio4 A5000s Dec
+15/17. Each runs about a year, so in practice past the allocation's end. Chris chose (2026-12-07): finish Lane T on
+A40s with a matched A0/A2 re-run, CONFLICTS C51. Where things stand (measured):
+- Lane T targeted: A0 15/15 seeds, A2 12/15 (s303/305/306 fix-ups on V100, 42741113-122), A3 s301-305 done, s306
+  fix-up and s307-309 on V100; A3 s310-315 (42744601-647) and A1 s301-315 (42744781-870) on A40; matched A0/A2 s310-311
+  on A40 into `$S/cl-eval/T-a40/` (42744655-734).
+- Bench2Drive subset: Lane P 239/240 (A0/s302 fix-up 42741127 on savio2); Lane T moved to A40 (42744740-766).
+- H3 dev: Lane P A0 s502 done, A0 s501 143/144, A2-s1 84 and 91/144 (fix-ups 42741133-150, A5000); Lane T A0/s501
+  73/144, the rest pending on A40 at low priority (nice 500), behind the targeted and Bench2Drive runs.
+- Eval sbatches fixed for a `kill` race that ended a worker early (WHAT_BROKE 2026-12-06); jobs queued before the fix
+  keep the old copy, and resume covers them.
 
 **2026-12-07 ~23:00 PT: H27 running on Jerry's account** (`docs/research/experiments/h27-fresh-seeds/protocol.md`): SimLingo
 on all 100 Fail2Drive pairs under fresh traffic seeds 27 and 28, to test whether the search finalists keep their level on

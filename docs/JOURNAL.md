@@ -5,6 +5,22 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-07 — Savio maintenance forces Lane T's remaining eval onto A40 GPUs
+
+Savio has scheduled maintenance that takes most of its hardware offline in stages: the V100 GPUs and older CPU
+nodes on Dec 8 at 09:00, the A40 GPUs on Dec 10, most A5000s on Dec 15-17 (each reservation runs about a year, so in
+practice the hardware is gone for this project). Lane T's base model and caption-targeted arm were evaluated on
+V100s; only two of our V100 jobs ever ran at once, so the hazard-targeted arm's last six seeds and the whole generic
+arm could not finish there. Chris chose to finish them on A40s, and to re-run the base and caption-targeted models on
+A40s for two of those seeds so that a GPU-type effect, if any, is visible ([CONFLICTS](../CONFLICTS.md) C51). The
+Lane T Bench2Drive check moved to A40s too; both of its arms run there.
+
+A bug also surfaced: when an eval script killed a hung evaluator that had just exited on its own, the failed kill
+stopped that worker and its remaining routes ([WHAT_BROKE](WHAT_BROKE.md)). Fixed in both eval scripts; resume
+redoes the lost routes. Lane P's Bench2Drive subset is 239 of 240 routes done.
+
+---
+
 ## 2026-12-07 — NeurIPS-format mock paper, and a post hoc look at what held on the blind model
 
 Jerry asked for findings that could be shown at a NeurIPS-level venue. Two things were done, both from numbers already

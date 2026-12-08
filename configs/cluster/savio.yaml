@@ -46,6 +46,14 @@ gpu_v100:
   gres: "gpu:V100:1"
   cpus_per_task: 4
 
+gpu_2080:
+  # GTX 2080 Ti (11 GB) on savio3_gpu, its own QoS: often idle when the A40 and V100 queues are full (2026-12-07).
+  # 11 GB holds one CARLA plus TF++ (K=1); 4 GPUs and 8 cores per node, so 2 CPUs per GPU.
+  available: true
+  partition: savio3_gpu
+  qos: gtx2080_gpu3_ica
+  gres: "gpu:GTX2080TI:1"
+  cpus_per_task: 2
 cpu:
   # CPU partitions for GPU-free work. savio3_htc allocates per core.
   partition: savio3_htc

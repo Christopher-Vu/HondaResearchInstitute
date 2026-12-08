@@ -943,3 +943,13 @@ and A3 could differ.
 its fallback (`docs/prereg-closed-loop.md` §9); dates never slip. **Why:** the report is due Dec 18, Chris has finals
 Dec 14–18, and Savio access may end Dec 18 (confirmed 2026-12-04 in the MyBRC portal: the `ic_cdss170fall` allocation is active
 2026-09-18 to 2026-12-18; 120,200 of 200,000 SUs used, shared across the program).
+
+### C51 · Lane T eval runs on two GPU types · new, 2026-12-07 (agent), approved (Chris, 2026-12-07)
+
+The prereg runs every arm "in the same job configuration". Lane T's A0 (all 15 seeds), A2 (all 15) and A3 seeds
+301-309 drive on V100s; A3 seeds 310-315 and all of A1 drive on A40s, with the same K=2, settings and seeds. A0 and A2
+are also re-run on A40 for seeds 310-311 (`cl-eval/T-a40/`), so all three arms share hardware on those seeds and a
+GPU-type effect can be seen. The Lane T Bench2Drive subset runs entirely on A40s. **Why:** Savio's maintenance
+reservations take the V100s offline 2026-12-08 09:00 and the A40s 2026-12-10 09:00. Only two of our V100 jobs ran at
+a time, too few to finish A3 and A1 first. **Cost:** H2 pairs A2 (V100) with A3 (A40) on seeds 310-315. The matched
+seeds bound how much that matters, but they are descriptive, not a correction.
