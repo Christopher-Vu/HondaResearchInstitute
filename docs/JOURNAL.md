@@ -5,6 +5,33 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-07 — NeurIPS-format mock paper, and a post hoc look at what held on the blind model
+
+Jerry asked for findings that could be shown at a NeurIPS-level venue. Two things were done, both from numbers already
+in the repo; no new data was read.
+
+First, three paper figures were drawn by `docs/mock-paper/figures/make_figures.py`. The script refuses to draw if any
+cell it copies is missing from its source line. The figures are: a forest plot of every row against behaviour on all
+three models and pooled, the closed-loop differences, and a new post hoc view. That view divides each row's score by
+the random-group floor (the best mean score random groups reach, from the chance-floor report) on SimLingo and on
+blind UniAD. Measured, post hoc: captions and the two window-mean activation views kept 93-116% of their SimLingo level
+on UniAD. Behaviour kept 45%, ending at the floor (0.95 times). The two search finalists kept 27% and 36%, ending
+below it. Two caveats shape what this can mean. SimLingo's test pool was the search's development pool, so its side
+is in-sample. And unsearched baselines fell too, so selection cannot be separated from the change of model. On TF++
+the pattern does not hold: query-mean ranked below behaviour there.
+
+Second, `docs/mock-paper/neurips/` holds a NeurIPS-format version of the mock paper (agent draft, not the paper;
+`docs/paper/` untouched). Four fresh critic passes reviewed it. The first found no wrong number but rejected an
+"the search overfit" claim and the label "untuned" for the window-mean views. The second and third fixed caveats and
+wording. The fourth found nothing material. The research page gained a section "What held on the blind model", and
+the poster's activations bullet now states the measured finalist result.
+
+Asked Chris on issue 9 (comment 7503305962) for per-rollout Lane P records, for the pre-registered descriptive
+per-target breakdown, for Lane P's H3/H4 status, and whether he wants a fourth-model replication on PlanT's discovery
+pool. No reply yet. Lane T is still driving on Savio V100s.
+
+---
+
 ## 2026-12-07 — Lane P's null result added to the mock paper, poster and research page
 
 Jerry asked for the closed-loop result to go on the mock paper, the poster and the research page once one existed.

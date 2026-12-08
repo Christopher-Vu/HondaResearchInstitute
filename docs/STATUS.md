@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-06 ~16:30 PT (Lane T frozen; its targeted eval, the Bench2Drive subset and the H3 dev runs queued for both lanes)
+Last updated: 2026-12-07 ~19:00 PT (NeurIPS-format mock paper; Lane T eval still driving; three asks to Chris on issue 9)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -24,6 +24,14 @@ Last updated: 2026-12-06 ~16:30 PT (Lane T frozen; its targeted eval, the Bench2
 ---
 
 ## Current position
+
+**2026-12-07 evening PT: NeurIPS-format mock paper in `docs/mock-paper/neurips/` (agent draft, four critic passes,
+the last found nothing material); research page and poster updated.** New post hoc view (figures from
+`docs/mock-paper/figures/make_figures.py`): on blind UniAD, captions and window means kept 93-116% of their SimLingo
+level against the random floor; the search finalists kept 27-36% and fell below it; behaviour fell to it. SimLingo is
+in-sample for the search, and unsearched baselines fell too. **Waiting on Chris** (issue 9, comment 7503305962):
+per-rollout Lane P records for the descriptive per-target breakdown, Lane P H3/H4 status, and a yes or no on a
+fourth-model replication on PlanT's discovery pool. Lane T eval: A2 done, A3 2 running and 10 queued, A1 15 queued.
 
 **2026-12-06 ~16:30 PT: Lane T frozen (tag `closed-loop-freeze-T`, `results/closed-loop/freeze-T.md`); everything
 left in S6 is queued.** The A40s came back early; all six fine-tunes finished (two re-run after hanging on dead node
