@@ -24,6 +24,14 @@ says what they mean together; every number below is copied from them.
    collisions dominate (581 of 821 infractions for the released model), and targeted arms had more of them
    (A2 627, A3 664).
 
+5. **Fresh seeds (H27, protocol-first, locked read `no_conclusion`).** On unseen SimLingo seeds 27 and 28, m23's
+   ratio is 1.27, below every in-sample two-seed pool (1.64-2.00) and the lowest same-size in-sample draw (1.33);
+   m40 1.38. The unsearched infraction log keeps 1.89. The direction fits selection inflation, but the locked rule
+   reads no conclusion, the unit set changed, and seed 28 drove on A5000s (`results/h27/report.md`).
+6. **Lane P secondary checks (Chris, 2026-12-08).** H3: retraining did not change failures on authored dev routes
+   either (-0.35 points [-3.1, 2.4]). H4: no-harm on Bench2Drive not shown (lower bound -2.35 against margin -2);
+   13 of 60 routes dropped, rule left open (`results/closed-loop/checks-P.json`).
+
 ## Lessons and constraints
 - Refit rows score higher against random groups on bigger pools (pool-size test f231a1e: m23 median 1.51 at 34
   pairs to 2.11 at 100; B3-infraction flat near 2). Compare ratios only at matched pool size.
@@ -33,8 +41,6 @@ says what they mean together; every number below is copied from them.
 - This side cannot read Chris's scratch. Per-rollout closed-loop data, H3/H4 and Lane T arrive only through him.
 
 ## Open questions
-- **Running (H27):** do m23/m40 keep their level on fresh SimLingo traffic seeds 27 and 28 that no one has seen?
-  Protocol a101bb5 fixes held (ratio >= 1.7), fell (<= 1.2) or no conclusion; pipeline validated on H21b (6a8fc5b).
 - Why did targeted retraining not help: no effect on the targeted modes, or an effect hidden by layout collisions?
   Needs per-rollout Lane P records (asked on issue 9, 2026-12-07, comment 7503305962).
 - Does Finding 1 hold on a fourth model (PlanT 2.0 discovery pool)? Proposed to Chris, same comment.
