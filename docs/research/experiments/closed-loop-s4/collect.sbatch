@@ -38,7 +38,7 @@ LOG=collect.log; [ "$BENCH" = stock ] || LOG=evaluator.log
 mkdir -p "$OUT"
 mapfile -t ROUTES < <(sed -n "${3:-1},${4:-\$}p" "$1")
 for ROUTE in "${ROUTES[@]}"; do
-  [ "$BENCH" = stock ] || break  # evaluation on Fail2Drive's own routes; nothing from it is trained on
+  [ -z "${CKPT_DIR:-}" ] || break  # a checkpoint driving is evaluation (Fail2Drive, Bench2Drive's Town13 routes); nothing from it is trained on
   grep -q 'town="Town13"' "$ROUTE" && { echo "$ROUTE is in Town13: never train there" >&2; exit 2; }
   case "$ROUTE" in *fail2drive*) echo "$ROUTE looks like a Fail2Drive route" >&2; exit 2;; esac
 done

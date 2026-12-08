@@ -8,6 +8,17 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-08 — Lane T's Bench2Drive check was refused by the Town13 training guard
+
+The four Lane T Bench2Drive jobs (42744740-766) waited about 30 hours in the A40 queue, then exited within a second:
+`collect.sbatch` refuses any route in Town13 so that nothing collected there is trained on, and 12 of the 60 sampled
+Bench2Drive routes are in Town13. The guard already let Fail2Drive evaluation through, but keyed that on `BENCH=f2d`,
+and Bench2Drive runs use the stock bench. It now keys on `CKPT_DIR`: a run that drives a checkpoint is evaluation,
+and it never sets `SAVE_PATH`, so it writes no training data. Resubmitted as 42768083-086. It could have been caught
+on submission with a one-route smoke run.
+
+---
+
 ## 2026-12-08 — One Lane P Bench2Drive route crashed CARLA twice and then sat out a 6-hour wall
 
 Lane P Bench2Drive, base arm (A0), seed 302, route 11715 never got an outcome (jobs 42640484 and 42741127, both on

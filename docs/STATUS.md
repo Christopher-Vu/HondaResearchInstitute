@@ -34,8 +34,9 @@ Last updated: 2026-12-08 ~07:00 PT (Lane P H3 and H4 scored; Lane T waiting on A
   lost rollout. It hits the same 13 routes in both arms and both seeds. **Needs Chris:** keep this reading, or score
   those 13 as plain drives (a rule change made after seeing the result; label it so if taken). Lane T's Bench2Drive
   runs (TF++, different leaderboard copy) have not run yet; check them for the same skip when they land.
-- Lane T: A0 and A2 15/15 seeds, A3 s301-309 done; A3 s310-315, A1, the matched A40 re-runs, Bench2Drive and dev all
-  queued on A40 (A3 s312/313 moved back from V100 at 03:00, 42759796-797).
+- Lane T (09:00): A0 and A2 15/15 seeds, A3 s301-309 done; A40s freed up, 13 jobs running (A3 s310/311/314/315, A1
+  s301-305, matched A0/A2). Bench2Drive jobs had died on the Town13 training guard (WHAT_BROKE 2026-12-08); fixed and
+  resubmitted 42768083-086. A40 deadline Dec 10 09:00.
 
 **2026-12-07 ~22:30 PT: Savio maintenance sets hard deadlines.** Reservations (`scontrol show res`): savio2, the
 V100s (n0004-5.savio3) and the 2080 Tis go down Dec 8 09:00; the savio3 A40s Dec 10 09:00; most savio4 A5000s Dec
