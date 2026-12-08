@@ -154,7 +154,6 @@ def transfer() -> dict[str, tuple[float, float]]:
              "UniAD": floors["uniad"]["null2"]["best_size_mean"]}
     fig, ax = plt.subplots(figsize=(3.25, 2.6))
     ax.plot([-0.08, 1], [1, 1], color=MUTED, lw=0.6, ls=(0, (3, 2)), zorder=0)
-    ax.text(0.02, 0.94, "random groups", ha="left", va="top", fontsize=7.5, color=MUTED)
     tuned = {"m23", "m40"}
     rows = ROWS + ["B3-behaviour"]
     ends = {row: as_float(ABSOLUTE["UniAD"][row]) / floor["UniAD"] for row in rows}
@@ -168,8 +167,9 @@ def transfer() -> dict[str, tuple[float, float]]:
         ax.text(1.05, y, row, va="center", fontsize=7.5, color=color)
     ax.set_xlim(-0.08, 1.55)
     ax.set_xticks([0, 1], ["SimLingo\n(search pool)", "UniAD\n(blind)"])
-    ax.set_ylabel("Score / random-group floor")
+    ax.set_ylabel("Score relative to random groups")
     ax.set_ylim(0, 3)
+    ax.set_yticks([0, 1, 2, 3], ["0", "random", "2×", "3×"])
     ax.spines["bottom"].set_visible(False)
     ax.tick_params(axis="x", length=0)
     save(fig, "fig-transfer")

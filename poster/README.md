@@ -11,3 +11,16 @@ chance check in `results/h21/chance-floor/report.md`). The "Targeted retraining 
 Lane P's one closed-loop read of 2026-12-06 (`results/closed-loop/score-P.json`). Every other number is dev data from
 `docs/research/dev-report.md` and its `data/` files. `poster-v2.pdf` and `poster-v2-preview.png`
 are exports of `poster-v2.html`.
+
+## poster-v3
+
+`poster-v3.html` presents the findings of the mock paper, `docs/mock-paper/neurips/main.tex`
+(and `mock-paper-neurips.pdf`). Every number on it is copied from that file, where each carries
+its source tag. The three figures are `fig-forest.svg`, `fig-transfer.svg` and
+`fig-closed-loop.svg`, inlined unchanged except for scale and font (Alegreya); they are made by
+`docs/mock-paper/figures/make_figures.py` from `docs/research/comparison-table.md`,
+`results/h21/chance-floor/chance.json`, `results/h21/chance-floor/report.md` and
+`results/closed-loop/score-P.json`. The head, styles,
+title band, logos, author line and footer are copied from `poster-v2.html`. The column A diagram
+is hand-drawn and carries no data. `poster-v3.pdf` and `poster-v3-preview.png` are headless
+Chrome exports of `poster-v3.html`.
