@@ -67,7 +67,7 @@ We compare label-free ways to make the groups on Fail2Drive, whose paired routes
 define known failure types that stand in for unknown ones. We contribute an
 evaluation protocol: failure types admitted by a fixed rule, a rank-averaged
 best-match score, a pair bootstrap against grouping by the car's logged
-behaviour, one model (UniAD) kept blind until its pre-registered reads, and floors
+behaviour, one model (UniAD) kept blind until its pre-registered interim read, and floors
 from random groups, added after the read. Three findings follow.
 % measured: caption UniAD primary +0.048 [0.010, 0.114]; pooled primary +0.065 [0.030, 0.095] (docs/research/comparison-table.md, Final UniAD read)
 First, grouping a language model's descriptions of the camera frames before each
@@ -121,7 +121,7 @@ This paper reports such a test. It makes four contributions.
         admitted by a fixed rule. Methods are scored by a rank-averaged
         best-match Jaccard score and compared with grouping by logged behaviour
         through a bootstrap over route pairs. One model, UniAD, stays blind until
-        two pre-registered reads, an interim and a final read of record. Floors from random groups give the scores
+        its pre-registered interim read; a pre-registered final read is the result of record. Floors from random groups give the scores
         a chance reference; we added them after the read.
   \item \textbf{Finding~1} (pre-registered; blind on UniAD only; Section~\ref{sec:f1}).
         Grouping a language model's descriptions of the camera frames before each
@@ -565,8 +565,9 @@ fell into a chosen group, under 15 fresh traffic seeds shared by all versions.
 These routes were held out of training but not out of discovery; only the seeds
 are new. H1 says that A2 fails less than A0. H2 says that A2 fails less than A3
 and is tested only if H1 passes. Both use a one-sided paired test with a
-route-cluster bootstrap of 10{,}000 draws at $\alpha = 0.05$, Holm-corrected
-across the two lanes' H1 tests (Appendix~\ref{app:loop}). The lane was scored
+route-cluster bootstrap of 10{,}000 draws at $\alpha = 0.05$; the two lanes' H1
+tests are Holm-corrected, and each H2 is tested at its H1's level
+(Appendix~\ref{app:loop}). The lane was scored
 once, after its freeze.
 
 \paragraph{Result.}
