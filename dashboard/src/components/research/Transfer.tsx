@@ -96,6 +96,10 @@ const MEANING = [
     text: `Behaviour scored ${ratio(behaviour.uniadRatio)} the random floor on UniAD, so beating it there is a low bar.`,
   },
   {
+    term: "Fresh seeds, same model",
+    text: `On ${transfer.freshSeeds.routes} SimLingo drives no one had seen, m23 scored ${ratio(transfer.freshSeeds.ratios.m23)} the random floor and the infraction log ${ratio(transfer.freshSeeds.ratios.B3_infraction)}. The test fixed in advance reads no conclusion.`,
+  },
+  {
     term: "Not on every model",
     text: "On TransFuser++, the finalists' first held-out model, query-mean ranked below behaviour, so the pattern is not general.",
   },

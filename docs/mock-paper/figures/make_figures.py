@@ -24,6 +24,7 @@ CHANCE_REPORT = REPO / "results/h21/chance-floor/report.md"
 SCORE_P = REPO / "results/closed-loop/score-P.json"
 SITE_DATA = REPO / "dashboard/src/data/transfer.json"
 POSTER = REPO / "poster"
+H27_READ = REPO / "results/h27/read.json"
 
 ACCENT = "#0a7d94"
 INK = "#1d2433"
@@ -214,6 +215,10 @@ def site_data(ratios: dict[str, tuple[float, float]]) -> None:
             "floors": {"simlingo": round(floors["simlingo"]["null2"]["best_size_mean"], 4),
                        "uniad": round(floors["uniad"]["null2"]["best_size_mean"], 4)},
             "rows": rows}
+    if H27_READ.exists():
+        h27 = json.loads(H27_READ.read_text())
+        data["freshSeeds"] = {"source": "results/h27/read.json", "result": h27["result"], "routes": h27["routes"],
+                              "ratios": {k: round(v, 3) for k, v in h27["ratios"].items()}}
     SITE_DATA.write_text(json.dumps(data, indent=2) + "\n")
 
 

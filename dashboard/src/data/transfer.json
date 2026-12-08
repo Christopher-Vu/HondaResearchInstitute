@@ -70,5 +70,19 @@
       "simlingoRatio": 2.097,
       "uniadRatio": 0.946
     }
-  ]
+  ],
+  "freshSeeds": {
+    "source": "results/h27/read.json",
+    "result": "no_conclusion",
+    "routes": 393,
+    "ratios": {
+      "m23": 1.271,
+      "m40": 1.375,
+      "j09": 1.615,
+      "B3_behaviour": 1.186,
+      "B3_infraction": 1.886,
+      "query-mean": 1.697,
+      "img-mean-allseq": 1.659
+    }
+  }
 }
