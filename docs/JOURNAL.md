@@ -5,6 +5,32 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-07 night — H27: fresh SimLingo seeds to test the search finalists
+
+The NeurIPS-format mock paper's open question is why the activation search's finalists, m23 and m40, fell from about
+2.4 times the random-group floor on SimLingo to below it on UniAD. Either they were selected on SimLingo's pools, or
+the change of model broke them. Jerry said to stop waiting on Chris, so this side ran its own test on Jerry's Savio
+account. SimLingo drives all 100 Fail2Drive pairs again under traffic seeds 27 and 28, which no one has seen, and the
+frozen rows are refit and scored there.
+
+- **Protocol locked first.** The protocol (`docs/research/experiments/h27-fresh-seeds/protocol.md`, a101bb5) fixes
+  three readings: held when m23's ratio is at least 1.7, fell when it is at most 1.2, otherwise no conclusion.
+- **Pipeline validated on old data.** The pool builder, refit and read scripts were checked on old data before any
+  H27 route drove. On H21b they rebuild the recorded pool exactly and reproduce m23's 0.1900 (6a8fc5b).
+- **Two amendments, also before any outcome.**
+  - query-mean is added as a descriptive row.
+  - Seed 29 is added for a descriptive three-seed read. The locked decision still reads seeds 27 and 28.
+- **Reference range, measured on old in-sample subsets.** m23's ratio is 2.00, 1.64 and 1.86 on two-seed pools and
+  about 1.0 on single seeds, while B3-infraction stays near 2 (`in-sample-reference.json`). So the 1.7 bar sits inside
+  the in-sample spread, and ratios compare only between pools of similar size. The mock paper now says so.
+- **Jobs, all chained on Savio.** Drives 42743448, 42743450 and 42747008; the single read 42744404 and the
+  three-seed read 42747013. Cost is about 1,650 SU (estimate), from a study spend of 7,307 of 10,000. Savio's savio3
+  reservation starts Dec 10 09:00 PT.
+- **The laptop disk filled up once mid-session.** Jerry freed space. H27's heavy steps run on Savio, so the laptop
+  only receives small result files.
+
+---
+
 ## 2026-12-07 — Savio maintenance forces Lane T's remaining eval onto A40 GPUs
 
 Savio has scheduled maintenance that takes most of its hardware offline in stages: the V100 GPUs and older CPU

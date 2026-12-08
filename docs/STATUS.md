@@ -41,7 +41,8 @@ A40s with a matched A0/A2 re-run, CONFLICTS C51. Where things stand (measured):
 **2026-12-07 ~23:00 PT: H27 running on Jerry's account** (`docs/research/experiments/h27-fresh-seeds/protocol.md`): SimLingo
 on all 100 Fail2Drive pairs under fresh traffic seeds 27 and 28, to test whether the search finalists keep their level on
 unseen data. Drives 42743448 and 42743450 (A40), scoring 42743449 and 42743451, caches 42743947, single read 42744404
-(all chained). About 1,100 SU (estimate); study spend before it 7,307 of 10,000. Savio's savio3 reservation starts
+(all chained). Seed 29 added for a descriptive three-seed read (drives 42747008, read 42747013). About 1,650 SU
+(estimate); study spend before it 7,307 of 10,000. Seed 27's estimated start was Dec 8 06:39 PT (A40 queue, Lane T competing). Savio's savio3 reservation starts
 Dec 10 09:00 PT. Jerry said to stop waiting on Chris, so the Lane P breakdown and the fourth-model idea are dropped.
 
 **2026-12-07 evening PT: NeurIPS-format mock paper in `docs/mock-paper/neurips/` (agent draft, four critic passes,
