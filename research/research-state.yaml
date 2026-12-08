@@ -9,7 +9,7 @@ hypotheses:
   F3_closed_loop_P: {status: not supported (tie), kind: pre-registered, source: results/closed-loop/score-P.json}
   F3_closed_loop_T: {status: waiting, note: "Lane T eval on V100, A2 done, A3/A1 queued (2026-12-07)"}
   F4_fourth_model_replication: {status: dropped, note: "needs Chris; Jerry said to stop waiting (2026-12-07)"}
-  H27_fresh_seeds: {status: running, protocol: docs/research/experiments/h27-fresh-seeds/protocol.md, jobs: "drives 42743448/42743450, score 42743449/42743451, cache 42743947, read 42744404", cost_estimate_su: 1100, deadline: "savio3 reservation 2026-12-10 09:00 PT"}
+  H27_fresh_seeds: {status: running, protocol: docs/research/experiments/h27-fresh-seeds/protocol.md, jobs: "s27 A40 drive 42743448 score 42743449; s28/s29 A5000 drives 42759535/42759536 scores 42759537/42759538; cache 42759539 read 42759540; cache29 42759541 read3 42759542", cost_estimate_su: 1100, deadline: "savio3 reservation 2026-12-10 09:00 PT"}
 waiting_on_chris:
   - "per-rollout Lane P records (issue 9 comment 7503305962)"
   - "Lane P H3/H4 status"
