@@ -445,6 +445,14 @@ This is consistent with selection on the development pool, since the finalists
 were picked from many configurations scored there. But unsearched baselines also
 fell, so selection cannot be separated from an effect of the model or of the
 units (7 units on SimLingo against 2 on UniAD).
+% measured (post hoc, exploratory): selection inflation +0.042, -0.058, +0.008 over held-out seeds 24, 25, 26; 53 candidates; m23 wins 2 of 3 folds (results/h21/selection-inflation/report.md; protocol committed first, 39b0b30)
+A check inside SimLingo found no consistent selection effect either. We held
+out one of the development pool's three traffic seeds at a time, picked the best
+of 53 activation groupings on the other two, and compared its drop on the
+held-out seed with the median candidate's drop. The excess was $+0.042$,
+$-0.058$ and $+0.008$, mixed in sign, so the check gives no conclusion
+(Appendix~\ref{app:inflation}). Every candidate was built while all three seeds
+were visible, so this check is weak.
 % design: views fixed after the unpooled experiment was read; m03 discovery step; each new view counts as a try (docs/prereg-views.md, header and Rows)
 Nor are the window-mean views a clean control. They were fixed in the plan after
 the unpooled experiment on the same SimLingo pool had been read, they reuse the
@@ -794,6 +802,29 @@ The caption row's per-unit scores on UniAD, 0.11 and 0.03, average to at most
 numbers come from one grouping run, while the row's score is the median over runs
 of each run's unit mean. This was read in the code and is not yet confirmed on
 the data.
+
+\section{Selection inside SimLingo (post hoc)}
+\label{app:inflation}
+
+% design: protocol committed before the run (results/h21/selection-inflation/protocol.md, commit 39b0b30)
+This check was planned and committed before it ran, after the results above. The
+pool is SimLingo's development pool under traffic seeds 24, 25 and 26. The
+candidates are every activation grouping on disk that covers failing routes of
+all three seeds, taken as they are: 53 files, 46 of them distinct. For each
+held-out seed, the best candidate on the other two seeds is the winner. Its
+selection inflation is its drop from those seeds to the held-out one, minus the
+median candidate's drop. Units are the rescore primary set, fixed for every fold.
+% measured (post hoc): winners m23, m23, m15-source; ranks on held-out 9, 1, 3 of 53; inflation +0.042, -0.058, +0.008, mean -0.003; content-distinct +0.041, -0.059, +0.010; reports' units +0.052, -0.025, -0.025 with m23 first on every held-out seed (results/h21/selection-inflation/report.md)
+The winners were m23, m23 and m15-source. They ranked 9th, 1st and 3rd of 53 on
+the held-out seed. The inflation was $+0.042$, $-0.058$ and $+0.008$, with a mean
+of $-0.003$. Counting only distinct groupings gives the same reading. So does
+the units set of the development reports, on which m23 wins every fold and ranks
+first on every held-out seed.
+% measured (post hoc): B3-infraction held-out 0.200, 0.233, 0.208 vs winner 0.167, 0.256, 0.170 (results/h21/selection-inflation/report.md)
+The infraction log, which was never selected, scored 0.200, 0.233 and 0.208 on
+the held-out seeds, against the winner's 0.167, 0.256 and 0.170.
+The protocol fixed that mixed signs give no conclusion. The check also cannot
+be clean, since every candidate was built with all three seeds in view.
 
 \section{Closed-loop details}
 \label{app:loop}

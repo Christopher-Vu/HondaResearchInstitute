@@ -16,6 +16,9 @@ says what they mean together; every number below is copied from them.
    fell furthest and ended below the floor, but unsearched baselines also fell, so selection cannot be separated
    from the model change. On TF++ (the finalists' first held-out model) query-mean ranked below behaviour, so the
    pattern is not general. Critic review 2026-12-07 removed the earlier "the search overfit" claim.
+   Leave-one-seed-out check inside SimLingo (protocol 39b0b30, result f62cb5e): selection inflation +0.042, -0.058,
+   +0.008 over 53 candidates, mixed signs, so no conclusion; m23 stays on top in most folds. Weak test: candidates
+   were built with all seeds visible.
 3. **Behaviour monitoring is at chance on the blind model** (0.95x), so "beats behaviour" is a weak bar there.
 4. **Targeted retraining did not measurably help PlanT 2.0** (+1.0 points [-4.1, 8.0], p 0.43). Layout
    collisions dominate (581 of 821 infractions for the released model), and targeted arms had more of them
