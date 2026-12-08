@@ -7,6 +7,7 @@ import { ClosedLoop } from "@/components/research/ClosedLoop";
 import { MethodSearch } from "@/components/research/MethodSearch";
 import { ResultsExplorer } from "@/components/research/ResultsExplorer";
 import { ThreeModelsClip } from "@/components/research/ThreeModelsClip";
+import { Transfer } from "@/components/research/Transfer";
 import { Section } from "@/components/Section";
 import loop from "@/data/closed-loop.json";
 import search from "@/data/method-search.json";
@@ -28,6 +29,7 @@ const TIMELINE = [
   { date: "2026-12-01", event: "Ten new activation methods tried on the development pool; none beat the finalist." },
   { date: "2026-12-04", event: "Retraining plan tagged as closed-loop-prereg-v1, before any retrained model drove." },
   { date: "2026-12-06", event: "PlanT 2.0 retraining test read once: targeted retraining did not help." },
+  { date: "2026-12-07", event: "Scores divided by the random-group floor: the search finalists fell below it on the blind model." },
 ];
 
 const OPEN = [
@@ -114,6 +116,10 @@ export default function ResearchPage() {
 
       <Section id="final-table" title="Final table" className="mt-14" aside={<span className="t-label">UniAD job 41710304</span>}>
         <ResultsExplorer />
+      </Section>
+
+      <Section id="transfer" title="Tuned methods did not travel" className="mt-14" aside={<span className="t-label">Post hoc</span>}>
+        <Transfer />
       </Section>
 
       <Section id="closed-loop" title="Retraining on the found failures" className="mt-14" aside={<span className="t-label">{loop.model}, scored {loop.scored}</span>}>

@@ -1,0 +1,114 @@
+import transfer from "@/data/transfer.json";
+
+type Row = (typeof transfer.rows)[number];
+
+const WIDTH = 520;
+const LEFT_X = 138;
+const RIGHT_X = 338;
+const TOP = 62;
+const PLOT_HEIGHT = 270;
+const MAX_RATIO = 3;
+const LABEL_GAP = 15;
+
+const ratio = (value: number) => `${value.toFixed(1)}×`;
+const ratioRange = (values: number[]) => {
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  return ratio(low) === ratio(high) ? ratio(low) : `${low.toFixed(1)}–${ratio(high)}`;
+};
+const yOf = (value: number) => TOP + PLOT_HEIGHT * (1 - value / MAX_RATIO);
+
+export function spreadLabels(targets: number[], minGap: number) {
+  const order = targets.map((target, index) => ({ target, index })).sort((a, b) => a.target - b.target);
+  const placed = new Array<number>(targets.length);
+  let previous = -Infinity;
+  for (const { target, index } of order) {
+    previous = Math.max(target, previous + minGap);
+    placed[index] = previous;
+  }
+  return placed;
+}
+
+const rowsOfKind = (...kinds: string[]) => transfer.rows.filter((row) => kinds.includes(row.kind));
+const rowById = (id: string) => transfer.rows.find((row) => row.id === id) as Row;
+const ratiosOf = (rows: Row[], model: "simlingoRatio" | "uniadRatio") => rows.map((row) => row[model]);
+
+function Slopegraph() {
+  const rightY = spreadLabels(transfer.rows.map((row) => yOf(row.uniadRatio)), LABEL_GAP);
+  const leftY = spreadLabels(transfer.rows.map((row) => yOf(row.simlingoRatio)), LABEL_GAP);
+  const height = TOP + PLOT_HEIGHT + 16;
+  const description = transfer.rows
+    .map((row) => `${row.id} ${ratio(row.simlingoRatio)} on SimLingo and ${ratio(row.uniadRatio)} on UniAD`)
+    .join("; ");
+
+  return (
+    <svg viewBox={`0 0 ${WIDTH} ${height}`} className="h-auto w-full" role="img" aria-label={`Each method's score divided by the random-group floor: ${description}`}>
+      <text x={LEFT_X} y={16} textAnchor="middle" className="fill-ink text-[13px] font-medium">SimLingo test</text>
+      <text x={LEFT_X} y={32} textAnchor="middle" className="fill-ink-3 text-[11px]">the search model</text>
+      <text x={RIGHT_X} y={16} textAnchor="middle" className="fill-ink text-[13px] font-medium">UniAD</text>
+      <text x={RIGHT_X} y={32} textAnchor="middle" className="fill-ink-3 text-[11px]">blind</text>
+      <line x1={LEFT_X} x2={RIGHT_X} y1={yOf(1)} y2={yOf(1)} stroke="var(--ink-3)" strokeWidth={1} strokeDasharray="4 4" />
+      <text x={(LEFT_X + RIGHT_X) / 2} y={yOf(1) - 5} textAnchor="middle" className="fill-ink-3 text-[11px]">random groups</text>
+      <line x1={LEFT_X} x2={LEFT_X} y1={yOf(MAX_RATIO)} y2={yOf(0)} stroke="var(--hairline)" />
+      <line x1={RIGHT_X} x2={RIGHT_X} y1={yOf(MAX_RATIO)} y2={yOf(0)} stroke="var(--hairline)" />
+      {[...transfer.rows]
+        .map((row, index) => ({ row, index }))
+        .sort((a, b) => Number(a.row.kind === "search") - Number(b.row.kind === "search"))
+        .map(({ row, index }) => {
+          const focal = row.kind === "search";
+          const stroke = focal ? "var(--ink)" : "var(--ink-3)";
+          const labelClass = focal ? "fill-ink text-[12px] font-medium" : "fill-ink-3 text-[12px]";
+          return (
+            <g key={row.id}>
+              <line x1={LEFT_X} x2={RIGHT_X} y1={yOf(row.simlingoRatio)} y2={yOf(row.uniadRatio)} stroke={stroke} strokeWidth={focal ? 2 : 1} />
+              <circle cx={LEFT_X} cy={yOf(row.simlingoRatio)} r={focal ? 3.5 : 2.5} fill={stroke} />
+              <circle cx={RIGHT_X} cy={yOf(row.uniadRatio)} r={focal ? 3.5 : 2.5} fill={stroke} />
+              <text x={LEFT_X - 10} y={leftY[index]} textAnchor="end" dominantBaseline="middle" className={labelClass}>{row.id} {ratio(row.simlingoRatio)}</text>
+              <text x={RIGHT_X + 10} y={rightY[index]} dominantBaseline="middle" className={labelClass}>{row.id} {ratio(row.uniadRatio)}</text>
+            </g>
+          );
+        })}
+    </svg>
+  );
+}
+
+const search = rowsOfKind("search");
+const untuned = rowsOfKind("untuned");
+const caption = rowById("caption");
+const behaviour = rowById("B3-behaviour");
+
+const MEANING = [
+  {
+    term: "The search finalists did not travel",
+    text: `${search.map((row) => row.id).join(" and ")} go from about ${ratioRange(ratiosOf(search, "simlingoRatio"))} the random floor on SimLingo to ${ratioRange(ratiosOf(search, "uniadRatio"))} on UniAD, below random groups.`,
+  },
+  {
+    term: "Plain activation averages held",
+    text: `${untuned.map((row) => row.id).join(" and ")} stay at ${ratioRange(ratiosOf(untuned, "uniadRatio"))} on UniAD, level with captions (${ratio(caption.uniadRatio)}), but their lead over behaviour is not resolved.`,
+  },
+  {
+    term: "Behaviour itself sat at chance on the blind model",
+    text: `Behaviour scored ${ratio(behaviour.uniadRatio)} the random floor on UniAD, so beating it there is a low bar.`,
+  },
+];
+
+export function Transfer() {
+  return (
+    <div>
+      <p className="t-body mb-8 max-w-[46rem]">
+        Each method&apos;s score divided by what random groups of failing routes reach. Added after the results.
+      </p>
+      <div className="max-w-[40rem]">
+        <Slopegraph />
+      </div>
+      <dl className="mt-10 grid gap-x-14 gap-y-6 md:grid-cols-2">
+        {MEANING.map((item) => (
+          <div key={item.term}>
+            <dt className="t-title">{item.term}</dt>
+            <dd className="t-body mt-1">{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}

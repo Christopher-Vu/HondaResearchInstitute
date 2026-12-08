@@ -1,0 +1,74 @@
+{
+  "label": "post hoc, not pre-registered",
+  "source": "results/h21/chance-floor/report.md sections A and C; floors from chance.json null2",
+  "floors": {
+    "simlingo": 0.0625,
+    "uniad": 0.0306
+  },
+  "rows": [
+    {
+      "id": "caption",
+      "kind": "caption",
+      "simlingo": 0.169,
+      "uniad": 0.077,
+      "simlingoRatio": 2.706,
+      "uniadRatio": 2.513
+    },
+    {
+      "id": "query-mean",
+      "kind": "untuned",
+      "simlingo": 0.157,
+      "uniad": 0.078,
+      "simlingoRatio": 2.514,
+      "uniadRatio": 2.545
+    },
+    {
+      "id": "img-mean",
+      "kind": "untuned",
+      "simlingo": 0.121,
+      "uniad": 0.069,
+      "simlingoRatio": 1.937,
+      "uniadRatio": 2.252
+    },
+    {
+      "id": "m23",
+      "kind": "search",
+      "simlingo": 0.15,
+      "uniad": 0.02,
+      "simlingoRatio": 2.402,
+      "uniadRatio": 0.653
+    },
+    {
+      "id": "m40",
+      "kind": "search",
+      "simlingo": 0.154,
+      "uniad": 0.027,
+      "simlingoRatio": 2.466,
+      "uniadRatio": 0.881
+    },
+    {
+      "id": "B3-infraction",
+      "kind": "baseline",
+      "simlingo": 0.147,
+      "uniad": 0.044,
+      "simlingoRatio": 2.354,
+      "uniadRatio": 1.436
+    },
+    {
+      "id": "B7-pool",
+      "kind": "baseline",
+      "simlingo": 0.076,
+      "uniad": 0.013,
+      "simlingoRatio": 1.217,
+      "uniadRatio": 0.424
+    },
+    {
+      "id": "B3-behaviour",
+      "kind": "baseline",
+      "simlingo": 0.131,
+      "uniad": 0.029,
+      "simlingoRatio": 2.097,
+      "uniadRatio": 0.946
+    }
+  ]
+}

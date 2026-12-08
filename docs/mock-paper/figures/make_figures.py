@@ -22,6 +22,7 @@ TABLE = REPO / "docs/research/comparison-table.md"
 CHANCE = REPO / "results/h21/chance-floor/chance.json"
 CHANCE_REPORT = REPO / "results/h21/chance-floor/report.md"
 SCORE_P = REPO / "results/closed-loop/score-P.json"
+SITE_DATA = REPO / "dashboard/src/data/transfer.json"
 
 ACCENT = "#0a7d94"
 INK = "#1d2433"
@@ -193,6 +194,23 @@ def closed_loop() -> str:
     return rates
 
 
+KIND = {"caption": "caption", "query-mean": "untuned", "img-mean": "untuned", "m23": "search", "m40": "search",
+        "B3-infraction": "baseline", "B7-pool": "baseline", "B3-behaviour": "baseline"}
+
+
+def site_data(ratios: dict[str, tuple[float, float]]) -> None:
+    floors = json.loads(CHANCE.read_text())
+    rows = [{"id": row, "kind": KIND[row], "simlingo": as_float(ABSOLUTE["SimLingo"][row]),
+             "uniad": as_float(ABSOLUTE["UniAD"][row]), "simlingoRatio": round(left, 3), "uniadRatio": round(right, 3)}
+            for row, (left, right) in ratios.items()]
+    data = {"label": "post hoc, not pre-registered",
+            "source": "results/h21/chance-floor/report.md sections A and C; floors from chance.json null2",
+            "floors": {"simlingo": round(floors["simlingo"]["null2"]["best_size_mean"], 4),
+                       "uniad": round(floors["uniad"]["null2"]["best_size_mean"], 4)},
+            "rows": rows}
+    SITE_DATA.write_text(json.dumps(data, indent=2) + "\n")
+
+
 def main() -> None:
     require_in_table()
     require_absolutes()
@@ -200,6 +218,7 @@ def main() -> None:
     forest()
     ratios = transfer()
     rates = closed_loop()
+    site_data(ratios)
     for row, (left, right) in ratios.items():
         print(f"{row:14s} SimLingo {left:.2f}x  UniAD {right:.2f}x")
     print(rates)
