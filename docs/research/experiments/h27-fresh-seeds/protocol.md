@@ -122,3 +122,14 @@ cannot run before the savio3 reservation.
 - **Disclosure.** The GPU type is a deviation and is recorded beside the result. The readings do not change.
 - **Lost routes.** If a seed still has fewer than 150 scored routes when a read is due, the `untested` rule applies
   as written.
+
+## Amendment 2026-12-08 03:00 PT, before any H27 route has driven: seeds 28 and 29 move to A5000 now
+
+Seed 27's A40 start estimate slipped to 2026-12-09 09:35 PT, which leaves seeds 28 and 29 almost no A40 time before
+the reservation. So the fallback above is applied now for those two seeds, not at 04:00 on Dec 10.
+- **Seeds 28 and 29.** They are driven on A5000s with the same config, tars and `route_sample.sbatch`, 2 routes per
+  task (`--array=0-99%20`).
+- **Seed 27.** It stays on A40s.
+- **Readings.** The downstream scoring, cache and read jobs are resubmitted with the same commands and new
+  dependencies. Every reading is unchanged.
+- **Disclosure.** The GPU type per seed is recorded beside the result.
