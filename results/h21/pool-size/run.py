@@ -55,6 +55,14 @@ def one_draw(name: str, pairs: set[str], pool: Path, res: Path, work: Path, py: 
             "units": r["primary_units"], "floor": r["floor"]["best_size_mean"], "ratios": r["ratios"]}
 
 
+def draw_plan(manifest: Path) -> list[tuple[str, set[str]]]:
+    """The draws' pair sets: rng seed 0, ten per size in SIZES order, then the full pool."""
+    all_pairs = sorted({SEED_SUFFIX.sub("", e["base_id"]) for e in json.loads(manifest.read_text())})
+    rng = np.random.default_rng(0)
+    return [(f"n{size}-d{k}", set(rng.choice(all_pairs, size=size, replace=False).tolist()))
+            for size in SIZES for k in range(DRAWS)] + [("n100-full", set(all_pairs))]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", type=Path, required=True)
@@ -63,10 +71,7 @@ def main() -> None:
     args = parser.parse_args()
     pool = args.data / "results/savio/f2d-h21b/pooled"
     res = args.data / "results/h21/h21b"
-    all_pairs = sorted({SEED_SUFFIX.sub("", e["base_id"]) for e in json.loads((res / "manifest.json").read_text())})
-    rng = np.random.default_rng(0)
-    plan = [(f"n{size}-d{k}", set(rng.choice(all_pairs, size=size, replace=False).tolist()))
-            for size in SIZES for k in range(DRAWS)] + [("n100-full", set(all_pairs))]
+    plan = draw_plan(res / "manifest.json")
     out_path = HERE / "draws.json"
     done = json.loads(out_path.read_text()) if out_path.exists() else []
     finished = {d["draw"] for d in done}
