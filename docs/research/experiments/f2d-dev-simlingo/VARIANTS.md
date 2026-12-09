@@ -1689,3 +1689,56 @@ written first and is unchanged (`docs/WHAT_BROKE.md`, 2026-12-09). The section s
 tries (250 + 3 = 253 methods tried): the family's two label-free levers, input scale and the corner rule, are
 tested, and the moves left (another weight threshold, other k, pooling order) would tune a knob by its score.
 Nothing is frozen, there is no `protocol.md`, and H27 was not read.
+
+
+### Exploratory, H21b pool, laptop j51+ (2026-12-09), distances between frame distributions, rows written before any score
+
+Laptop worker 20261209-035826-7718. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can enter
+the UniAD read, and H27 is not read here.
+- **Family choice.** No row in this log compares routes as distributions (`grep -i` for wasserstein, optimal
+  transport, transport, distribution distance, MMD, energy distance, two-sample and kernel found nothing on
+  2026-12-09). Every row summarises a route by a mean (or by one window, or by HMM occupancy, j09), then groups those
+  points. Here a failing route is the cloud of its frames, and two routes are as far apart as their clouds are. The
+  nearest rows differ as follows:
+  - **m32** adds each route's standard deviation over frames to its mean. That keeps one spread number per
+    dimension, not the shape of the cloud, and it still groups points by Ward.
+  - **j09** reads the frame sequence through HMM states fitted to all routes. Here there is no fitted model, only a
+    distance between the frame sets.
+- **Recipe.** `j51_swd.py`: m15's PCA (L8 50-frame window mean from `cache-w50.npz`, standardised over all routes, PCA
+  32 fitted on all routes, scores standardised), applied to every valid frame of the same route in
+  `results/savio/f2d-h21b/pool/frames.npz` (last 50 frames at most, 21 to 50). Each cloud's mean is then the route's
+  m15 point (largest gap 0.002, from float16 storage), and Ward on those points gives m15-source's axes exactly
+  (plumbing check, label-free, printed True). Distance: sliced 2-Wasserstein, the root mean over 200 random unit
+  directions (numpy seed 0) of the exact squared 2-Wasserstein distance between the two projected frame sets (each
+  frame equal weight). Average linkage on the failing routes' distance matrix at k = 2, 3, 5, continued to 10
+  distinct axes (A2, `cache_methods.axes_from_partitions`), largest first within a k. Pooled window source first,
+  then whole-route L8 (m23's order), so each try is m23 with its window grouping replaced. Tests:
+  `tests/test_j51_swd.py` (exact one-dimensional values for unequal frame counts; a translated cloud gives the
+  projected shift; clouds with one mean and two spreads split into the two spreads).
+- **Pool and scoring** exactly as `results/h21/j48/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j51/`.
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j51/protocol.md` (exact command, inputs and the decision rule for
+  its one held-out H27 score) and the section stops; this worker does not score H27. A try after j51 runs only if no
+  earlier try is a lead, changes one thing, and takes its reason from label-free output (activations and pass/fail
+  only) or the scores already read; its row is committed before its score.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j51 | 2026-12-09 | H21b | `j51_swd.py` defaults: m15's PCA on every frame, sliced 2-Wasserstein over 200 directions (seed 0), average linkage at k = 2, 3, 5 continued to 10 distinct axes; pooled window source first, then whole-route L8. Label-free output before scoring: median distance 1.75; Spearman correlation between the pairwise distances and the distances between the clouds' means 0.97, so the distance mostly ranks pairs as m15's points do; source sizes 172, 2, 169, 3, 163, 5, 1, 160, 3, 4 (average linkage peels a few routes off one large group at each cut), best-match Jaccard to m15's axes 0.01 to 1.00; pooled 172, 2, 8, 3, 12, 116, 5, 38, 1, 5 | 0.432 (0.210 / 0.529 / 0.556); rank-averaged 0.263; failing-only chance 0.122; recall at 0.5 0.67; decoy hits 0 | top-10: +0.279 [+0.067, +0.503], p 0.002 / +0.037 [−0.003, +0.327], p 0.386; rank-averaged: +0.148 [+0.040, +0.260] / −0.025 [−0.127, +0.126] | 253 + 1 |
+| j52 | 2026-12-09 | H21b | `j51_swd.py --centre`: j51 with one change, each frame cloud has its own mean subtracted before the sliced distance, so two routes are compared only by the shape and spread of their frames, not by where they sit; PCA, 200 directions (seed 0), average linkage schedule and pool (window source first, then whole-route L8) as j51. Reason, from j51's label-free output and a label-free control run after j51's score (`results/h21/j51/diag/meandist*.json`, activations and pass/fail only, not scored, not a try): j51's distances rank pairs as the distances between the clouds' means do (Spearman 0.97), and average linkage on the mean distance alone gives 9 of j51's 10 pooled axes exactly (the tenth shares 4 of its 5 routes). So j51 is in effect m15's points under average linkage, and the part of the cloud that a mean cannot see was not tested. Centring removes the mean, which is m15's whole input. Label-free output before scoring: median distance 0.80; Spearman with the mean distance 0.53; source sizes 149, 25, 145, 4, 143, 1, 1, 141, 2, 140, best-match Jaccard to m15's axes 0.01 to 0.87 and to j51's 0.01 to 0.88; pooled 149, 25, 8, 4, 12, 116, 1, 38, 1, 5 | 0.269 (0.210 / 0.529 / 0.068); rank-averaged 0.200; failing-only chance 0.120; recall at 0.5 0.33; decoy hits 0 | top-10: +0.117 [−0.008, +0.277], p 0.034 / −0.125 [−0.315, +0.000], p 0.974; rank-averaged: +0.085 [+0.008, +0.183] / −0.088 [−0.230, +0.006] | 253 + 2 |
+
+Scored 2026-12-09 on the laptop (measured; exploratory, dev, H21b only; `results/h21/j51/report.md`). **No lead** under
+this section's rule: neither row's rank-averaged difference from m23 has its interval above zero (j51 −0.025
+[−0.127, +0.126]; j52 −0.088 [−0.230, +0.006]). j51's top-10 score, 0.432, is above m23's 0.395 (PedestriansOnRoad 0.556
+against 0.444); a search of this log's score cells finds no other full-pool H21b row above 0.395, but its interval of the difference includes zero, and its
+rank-averaged score is below m23's. The label-free control shows the gain does not come from the family: average
+linkage on the distance between the clouds' means, which is m15's points, gives 9 of j51's 10 pooled axes. Average
+linkage on m15's points was not scored, because scoring it would be one more try aimed at j51's top-10 number. j52
+keeps only what a mean cannot see, the shape and spread of the frame cloud, and its PedestriansOnRoad falls to 0.068,
+near failing-only chance. Wall stays at the whole-route L8 view's 0.529 in both rows. The section stops at two of the
+five allowed tries (253 + 2 = 255 methods tried). The moves left are Ward on the sliced distance, which on these
+distances would move back toward m23's Ward on m15, or a weighted mix of mean and shape, whose weight could only be
+chosen by its score. Nothing is frozen, there is no `protocol.md`, and H27 was not read.
