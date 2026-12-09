@@ -49,3 +49,13 @@ $PY $OUT/match.py $OUT/axes/m15-source.json $OUT/axes/j54-source.json  # label-f
 $PY $OUT/match.py $OUT/axes/j54-source.json $OUT/axes/j53-source.json  # label-free, before scoring
 $PY $OUT/match.py $OUT/axes/j54.json $OUT/axes/m23.json                # label-free, before scoring
 score j54 257
+
+# j55 (row committed in 5b2a8b1 before its score). Try 255 + 3.
+$PY $D/j53_dtw.py $W50 $FRAMES --linkage ward --centre --name j55-dtw-centred-ward --output $OUT/axes/j55-source.json
+$PY $D/pool_axes.py --name j55-dtwcwardL8+routeL8 --source $OUT/axes/j55-source.json --source $OUT/axes/route-L8.json --output $OUT/axes/j55.json
+$PY $OUT/match.py $OUT/axes/j55-source.json $OUT/axes/m15-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/m15-source.json $OUT/axes/j55-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j55-source.json $OUT/axes/j54-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j55.json $OUT/axes/m23.json                # label-free, before scoring
+score j55 258
+$PY -m pytest -q tests/test_j53_dtw.py tests/test_j51_swd.py
