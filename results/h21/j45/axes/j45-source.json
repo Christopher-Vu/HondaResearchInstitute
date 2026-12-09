@@ -4,6 +4,7 @@
   "cache": "results/savio/f2d-h21b/pool/cache-w50.npz",
   "ratio": 20.0,
   "dims": 32,
+  "unwhitened": false,
   "seed": 0,
   "name": "j45-ssc",
   "output": "results/h21/j45/axes/j45-source.json"
