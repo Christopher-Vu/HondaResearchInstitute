@@ -8,6 +8,17 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-09 — A j50 row reached git 11 seconds after its score
+
+Laptop worker 20261209-001551-29742 expected one command to commit the j50 row and then score it. The `git add` named
+`results/h21/j48/diag`, which `.gitignore` covers, so git refused the whole add and nothing was committed. The
+command went on and scored j50, because `git commit` was chained with `&&` only to the add and the score was a
+separate line. The row text was already in `VARIANTS.md` (file written 00:20:12, `report-j50.json` 00:20:15), and it
+was committed unchanged in 7172487 at 00:20:26 with `git add -f`. The row says so. The fix is the order: commit the
+row alone, check `git log`, and only then score; `results/` files need `git add -f`.
+
+---
+
 ## 2026-12-08 — Lane T's Bench2Drive check was refused by the Town13 training guard
 
 The four Lane T Bench2Drive jobs (42744740-766) waited about 30 hours in the A40 queue, then exited within a second:
