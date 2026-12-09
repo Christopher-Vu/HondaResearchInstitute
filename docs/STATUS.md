@@ -19,6 +19,8 @@ Last updated: 2026-12-08 ~07:00 PT (Lane P H3 and H4 scored; Lane T waiting on A
 - [ ] **Review the paper's results draft** (`docs/paper/results.tex`, from the final read; not built to PDF here).
 - [ ] Two UniAD routes (10301059, 10501067) have no valid attempt; the final read used 1,198 of 1,200. Rerun only if
   you want full coverage (it would make a second "final").
+- [ ] **Reply to George (Dec 9 morning) to request NRP access** (NAIRR allocation, offered 2026-12-08) for runs over
+  winter break; Savio's current resource is not guaranteed through January. Consider asking through spring.
 - [ ] Rotate the Anthropic API key (captioning is done; ~$17.70 of $70 spent).
 
 ---
