@@ -1,14 +1,15 @@
 {
- "method": "j52-meandist-average",
+ "method": "j51-control-meandist-average",
  "settings": {
   "cache": "results/savio/f2d-h21b/pool/cache-w50.npz",
   "frames": "results/savio/f2d-h21b/pool/frames.npz",
   "dims": 32,
   "projections": 200,
   "distance": "mean",
+  "centre": false,
   "seed": 0,
-  "name": "j52-meandist-average",
-  "output": "results/h21/j51/axes/j52-source.json"
+  "name": "j51-control-meandist-average",
+  "output": "results/h21/j51/diag/meandist-source.json"
  },
  "diagnostics": {
   "median_distance": 8.8262,
@@ -17,7 +18,7 @@
  },
  "axes": [
   {
-   "name": "j52-meandist-average cut 2 group 1",
+   "name": "j51-control-meandist-average cut 2 group 1",
    "rollouts": [
     "1004",
     "1008",
@@ -194,14 +195,14 @@
    ]
   },
   {
-   "name": "j52-meandist-average cut 2 group 2",
+   "name": "j51-control-meandist-average cut 2 group 2",
    "rollouts": [
     "1032",
     "2601032"
    ]
   },
   {
-   "name": "j52-meandist-average cut 3 group 3",
+   "name": "j51-control-meandist-average cut 3 group 3",
    "rollouts": [
     "1004",
     "1008",
@@ -375,7 +376,7 @@
    ]
   },
   {
-   "name": "j52-meandist-average cut 3 group 4",
+   "name": "j51-control-meandist-average cut 3 group 4",
    "rollouts": [
     "1009",
     "2501009",
@@ -383,7 +384,7 @@
    ]
   },
   {
-   "name": "j52-meandist-average cut 5 group 5",
+   "name": "j51-control-meandist-average cut 5 group 5",
    "rollouts": [
     "1004",
     "1008",
@@ -552,7 +553,7 @@
    ]
   },
   {
-   "name": "j52-meandist-average cut 5 group 6",
+   "name": "j51-control-meandist-average cut 5 group 6",
    "rollouts": [
     "1086",
     "2501086",
@@ -561,13 +562,13 @@
    ]
   },
   {
-   "name": "j52-meandist-average cut 5 group 7",
+   "name": "j51-control-meandist-average cut 5 group 7",
    "rollouts": [
     "1012"
    ]
   },
   {
-   "name": "j52-meandist-average cut 6 group 8",
+   "name": "j51-control-meandist-average cut 6 group 8",
    "rollouts": [
     "1004",
     "1008",
@@ -735,13 +736,13 @@
    ]
   },
   {
-   "name": "j52-meandist-average cut 6 group 9",
+   "name": "j51-control-meandist-average cut 6 group 9",
    "rollouts": [
     "2501089"
    ]
   },
   {
-   "name": "j52-meandist-average cut 7 group 10",
+   "name": "j51-control-meandist-average cut 7 group 10",
    "rollouts": [
     "1004",
     "1010",

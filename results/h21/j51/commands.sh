@@ -33,3 +33,17 @@ $PY $D/pool_axes.py --name j51-swdL8+routeL8 --source $OUT/axes/j51-source.json 
 $PY $OUT/match.py $OUT/axes/j51-source.json $OUT/axes/m15-source.json  # label-free, before scoring
 $PY $OUT/match.py $OUT/axes/m15-source.json $OUT/axes/j51-source.json  # label-free, before scoring
 score j51 254
+
+# Label-free control after j51's score, not scored, not a try (reason for j52): average linkage on the distance
+# between the clouds' means.
+mkdir -p $OUT/diag
+$PY $D/j51_swd.py $W50 $FRAMES --distance mean --name j51-control-meandist-average --output $OUT/diag/meandist-source.json
+$PY $D/pool_axes.py --name j51-control-meandist+routeL8 --source $OUT/diag/meandist-source.json --source $OUT/axes/route-L8.json --output $OUT/diag/meandist.json
+$PY $OUT/match.py $OUT/diag/meandist.json $OUT/axes/j51.json
+
+# j52 (row committed in f923da8 before its score). Try 253 + 2.
+$PY $D/j51_swd.py $W50 $FRAMES --centre --name j52-swd-centred-average --output $OUT/axes/j52-source.json
+$PY $D/pool_axes.py --name j52-swdcL8+routeL8 --source $OUT/axes/j52-source.json --source $OUT/axes/route-L8.json --output $OUT/axes/j52.json
+$PY $OUT/match.py $OUT/axes/j52-source.json $OUT/axes/m15-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j52-source.json $OUT/axes/j51-source.json  # label-free, before scoring
+score j52 255

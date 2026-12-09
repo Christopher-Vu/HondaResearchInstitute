@@ -6,6 +6,7 @@
   "dims": 32,
   "projections": 200,
   "distance": "sliced",
+  "centre": false,
   "seed": 0,
   "name": "j51-swd-average",
   "output": "results/h21/j51/axes/j51-source.json"

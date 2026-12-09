@@ -1,12 +1,12 @@
 {
- "method": "j52-meanavgL8+routeL8",
+ "method": "j51-control-meandist+routeL8",
  "sources": [
-  "results/h21/j51/axes/j52-source.json",
+  "results/h21/j51/diag/meandist-source.json",
   "results/h21/j51/axes/route-L8.json"
  ],
  "axes": [
   {
-   "name": "j52-meanavgL8+routeL8 axis 1",
+   "name": "j51-control-meandist+routeL8 axis 1",
    "rollouts": [
     "1004",
     "1008",
@@ -183,14 +183,14 @@
    ]
   },
   {
-   "name": "j52-meanavgL8+routeL8 axis 2",
+   "name": "j51-control-meandist+routeL8 axis 2",
    "rollouts": [
     "1032",
     "2601032"
    ]
   },
   {
-   "name": "j52-meanavgL8+routeL8 axis 3",
+   "name": "j51-control-meandist+routeL8 axis 3",
    "rollouts": [
     "1009",
     "13",
@@ -203,7 +203,7 @@
    ]
   },
   {
-   "name": "j52-meanavgL8+routeL8 axis 4",
+   "name": "j51-control-meandist+routeL8 axis 4",
    "rollouts": [
     "1009",
     "2501009",
@@ -211,7 +211,7 @@
    ]
   },
   {
-   "name": "j52-meanavgL8+routeL8 axis 5",
+   "name": "j51-control-meandist+routeL8 axis 5",
    "rollouts": [
     "1033",
     "1097",
@@ -228,7 +228,7 @@
    ]
   },
   {
-   "name": "j52-meanavgL8+routeL8 axis 6",
+   "name": "j51-control-meandist+routeL8 axis 6",
    "rollouts": [
     "1008",
     "1010",
@@ -349,7 +349,7 @@
    ]
   },
   {
-   "name": "j52-meanavgL8+routeL8 axis 7",
+   "name": "j51-control-meandist+routeL8 axis 7",
    "rollouts": [
     "1086",
     "2501086",
@@ -358,7 +358,7 @@
    ]
   },
   {
-   "name": "j52-meanavgL8+routeL8 axis 8",
+   "name": "j51-control-meandist+routeL8 axis 8",
    "rollouts": [
     "1004",
     "1019",
@@ -401,13 +401,13 @@
    ]
   },
   {
-   "name": "j52-meanavgL8+routeL8 axis 9",
+   "name": "j51-control-meandist+routeL8 axis 9",
    "rollouts": [
     "1012"
    ]
   },
   {
-   "name": "j52-meanavgL8+routeL8 axis 10",
+   "name": "j51-control-meandist+routeL8 axis 10",
    "rollouts": [
     "13",
     "20",
