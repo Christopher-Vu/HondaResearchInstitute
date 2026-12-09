@@ -37,3 +37,13 @@ $PY $OUT/match.py $OUT/axes/j62-source.json $OUT/axes/j59-source.json  # label-f
 $PY $OUT/match.py $OUT/axes/j62-source.json $OUT/axes/j58-source.json  # label-free, before scoring
 $PY $OUT/match.py $OUT/axes/j62.json $OUT/axes/m23.json                # label-free, before scoring
 score j62 265
+
+# j63 (row committed in 4e222b8 before its score). Try 264 + 2.
+$PY $D/j62_sig.py $W50 $FRAMES --log --name j63-logsig-ward --output $OUT/axes/j63-source.json
+$PY $D/pool_axes.py --name j63-logsigL8+routeL8 --source $OUT/axes/j63-source.json --source $OUT/axes/route-L8.json --output $OUT/axes/j63.json
+$PY $OUT/match.py $OUT/axes/j63-source.json $OUT/axes/m15-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/m15-source.json $OUT/axes/j63-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j63-source.json $OUT/axes/j62-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j63-source.json $OUT/axes/j59-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j63.json $OUT/axes/m23.json                # label-free, before scoring
+score j63 266
