@@ -213,9 +213,11 @@ development data the finalists gained mostly through it.
 SimLingo~\citep{Renz2025cvpr}, a vision-language-action driving model, is the
 model the activation search was developed on.
 % measured: test pool seeds 101-106, 1,185 scored routes, 357 failing (docs/STATUS.md:500; results/h21/chance-floor/report.md:55-57); dev pool seeds 24-26 (H21b), 593 routes, 174 failing (docs/prereg-views.md:76; results/h21/chance-floor/report.md:82-84); review 2026-12-08 r2 fix (d)
+% design: test pool "dev for rounds 1-2" (docs/prereg-views.md:72); round 2 closed, no third search round (docs/STATUS.md:366-367); review 2026-12-08 r3 fix (b)
 It has two pools in this paper, and the search saw both. The \emph{test pool}
 (traffic seeds 101--106; 1{,}185 scored routes, 357 failing) is where this
-comparison scores SimLingo; the search used it in its first two rounds. The
+comparison scores SimLingo; the search used it as development data in both of
+its rounds. The
 \emph{dev pool} (seeds 24--26; 593 routes, 174 failing) was a second search
 pool and never counts as evidence for the comparison. Every SimLingo number
 names its pool.
@@ -249,6 +251,12 @@ Several details were recorded after the tag, among them these three. The layer a
 UniAD outcome was read. The pooled caption rule (each model's median over its
 own runs) was recorded after the interim read but before any pooled caption
 score, and it still awaits Chris's confirmation.
+% design: "Nothing changes between the two reads: not the rows, units, metric or rules" (docs/prereg-views.md, UniAD reads); measured: interim 869 routes, final 1,198 on the full 6-seed pool (comparison-table.md:5, :64); review 2026-12-08 r3 fix (d)
+The final read's full pool contains the routes whose outcomes the interim read
+had already seen (869 routes), so ``blind'' for the result of record
+means that the plan fixed the rows, units, metric and rules before any UniAD
+outcome and changed none of them between the reads; the pooled caption rule
+above is the one detail recorded in between.
 % measured: SimLingo 1,185 routes, 357 failing, 7 units; TF++ 1,071 routes, 230 failing, 6 units, 172 of 257 pairs (comparison-table.md, Primary units table)
 % measured: UniAD 1,198 of 1,200 routes, 837 failing; PedestriansOnRoad 16/30 vs 0/30, RightConstruction 11/30 vs 6/30 (comparison-table.md, Final UniAD read)
 Coverage is 1{,}185 routes with 357 failing and 7 primary units on SimLingo, and
@@ -395,8 +403,9 @@ The caption row reads camera frames through an outside model (Claude Opus~5.5).
 It is a strong baseline that describes what is in view, and it says nothing
 about the driving model's internals. Its advantage may also be specific to this
 benchmark. Every type admitted as a unit on the three models is defined by an
-object placed in the scene, and that object is in view in the frames the row
-describes.
+% design: no source checks frame by frame that the inserted object is in view; only mode names are matched to type words (docs/prereg-views.md, The caption row; comparison-table.md:22); review 2026-12-08 r3 fix (b)
+object placed in the scene, and that object is likely to be in view in the
+frames the row describes; we did not check this frame by frame.
 % measured: admitted units per model (docs/research/comparison-table.md:7, :100-102); review 2026-12-08 fix (b)
 The plan expected this and flags every caption mode whose name matches a type's words.
 % measured: 28 of 59 UniAD mode names flagged by the synonym list (comparison-table.md, Final UniAD read, caption job paragraph)
@@ -410,7 +419,8 @@ from one of the two units, PedestriansOnRoad (16 failing routes), and on
 RightConstruction it scores at the level of random groups
 (Section~\ref{sec:f2}).
 
-\begin{table}[b]
+% review 2026-12-08 r3 fix (d): placement [b] -> [t]; at [b] the table overprinted the wrapped Figure 2 on page 5
+\begin{table}[t]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
@@ -445,24 +455,27 @@ B3-behaviour  & 0.029 & 0.95 & --- & 0.586 \\
 \subsection{Finding 2 (post hoc): what held on the blind model}
 \label{sec:f2}
 
-\begin{wrapfigure}{r}{0.48\linewidth}
-\vspace{-12pt}
+% review 2026-12-08 r3 fix (d): wrapfigure -> top float, plot and caption side by side; the wrap overran the page and the bottom table
+\begin{figure}[t]
 \centering
+\begin{minipage}[c]{0.46\linewidth}
 \includegraphics[width=\linewidth]{../figures/fig-transfer.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\linewidth}
 % measured (post hoc): every point (docs/mock-paper/figures/make_figures.py; floors from results/h21/chance-floor/chance.json null2 best_size_mean; scores from report.md sections A and C)
 \caption{Each row's primary-unit score over the best-size random floor, on
 SimLingo's test pool (seeds 101--106, used by the search) and on the blind UniAD. Post hoc.
 The dashed line is the floor.}
 \label{fig:transfer}
-\vspace{-8pt}
-\end{wrapfigure}
+\end{minipage}
+\end{figure}
 
 The comparison with behaviour does not say how far any row is from chance.
 Figure~\ref{fig:transfer} divides each row's score by the random floor on the
 same model.
-% design: SimLingo test pool was the dev pool for rounds 1-2 (docs/prereg-views.md, Data)
-On SimLingo this is the test pool, which the activation search had used in its
-first two rounds. This analysis was not planned, was done after all scores had
+% design: SimLingo test pool was the dev pool for rounds 1-2 (docs/prereg-views.md, Data); no third round (docs/STATUS.md:366-367); review 2026-12-08 r3 fix (b)
+On SimLingo this is the test pool, which the activation search had used in both
+of its rounds. This analysis was not planned, was done after all scores had
 been seen, and is descriptive. We call a row's floor ratio on UniAD divided by
 its floor ratio on SimLingo its \emph{retention}.
 
@@ -491,9 +504,12 @@ $-0.058$ and $+0.008$, mixed in sign, so the check gives no conclusion
 were visible, so this check is weak.
 % measured (post hoc): pool-size draws m23 median 1.51 (34 pairs) to 2.11 (100), B3-infraction 2.20 to 2.38 (results/h21/pool-size/report.md; protocol 3f15a64)
 % measured (post hoc): m23 ratio 1.09/1.01/1.04 on single seeds, 2.00/1.64/1.86 on two-seed pools, 2.11 on three; B3-infraction 2.00-2.42 throughout (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json)
+% measured: single seeds s24, s25, s26 admit 1, 2 and 2 primary units with 52, 56 and 66 failing routes (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json); review 2026-12-08 r3 fix (d)
 Pool size matters for these ratios. On the dev pool (seeds 24--26), m23's
 ratio is about 1.0 on a single seed, 1.64 to 2.00 on two seeds and 2.11 on all
-three, while the infraction log stays near 2 at every size. (Its 2.40 in
+three, while the infraction log stays near 2 at every size. A single seed
+admits only one or two primary units (52 to 66 failing routes; UniAD has two
+units), so on single seeds few units and a small pool come together. (Its 2.40 in
 Figure~\ref{fig:transfer} is on the test pool, with 7 units instead of 6.) A protocol-first check that
 cut the dev pool to random subsets of 34, 50 and 67 pairs (ten draws each) confirms
 the pattern: m23's median ratio rises from 1.51 to 2.11 between 34 and 100
@@ -514,8 +530,16 @@ person had seen, with its reading locked before any route drove. On this pool
 between the plan's bars for ``fell'' (1.2 or below) and ``held'' (1.7 or above).
 The locked reading is therefore no conclusion: m23's level lies between its
 in-sample level and random groups, and H27 does not separate selection from the
-change of model. Descriptively, m23 also sits below the lowest in-sample 67-pair
-draw (1.33).
+change of model.
+% design: held bar 1.7 = 80% of the three-seed 2.11 (docs/research/experiments/h27-fresh-seeds/protocol.md:39, :96); measured: in-sample two-seed pool no25 m23 1.64, rule_reading no_conclusion (in-sample-reference.json); review 2026-12-08 r3 fix (d)
+The ``held'' bar is 80\% of m23's three-seed ratio (2.11), and one of the three
+in-sample two-seed pools (1.64) would itself have read no conclusion, so even an
+in-sample pool of this size does not always clear it.
+% measured: 67-pair in-sample draws, median (range): m23 2.02 (1.33-2.57), m40 1.82 (1.47-2.57), query-mean 2.06 (1.44-2.58), B3-behaviour 1.46 (1.07-2.30), B3-infraction 2.09 (1.98-2.33); j09 not reported there (results/h21/pool-size/report.md:15; protocol.md:16); review 2026-12-08 r3 fix (c)
+Descriptively, against ten in-sample draws of 67 pairs (about the fresh pool's
+size), m23 (1.27), m40 (1.38) and the infraction log (1.89) sit below the
+lowest draw (1.33, 1.47 and 1.98), while \code{query-mean} (1.70) and behaviour
+(1.19) sit inside their ranges (1.44 to 2.58 and 1.07 to 2.30).
 % measured: in-sample two-seed ranges over the dev pool's three two-seed pools: m23 1.64-2.00, m40 1.65-1.95, j09 1.60-1.77, B3-behaviour 1.17-1.51, B3-infraction 2.00-2.18 (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json, pools no24/no25/no26); fresh m40 1.38, j09 1.62, B3-behaviour 1.19, B3-infraction 1.89, query-mean 1.70 (results/h27/read.json ratios; results/h27/report.md:27-35); review 2026-12-08 r2 fix (c)
 Five rows have an in-sample reference: their ratios on the dev pool's three
 two-seed pools, which match the fresh pool in size (393 to 398 routes, 108 to
@@ -571,8 +595,7 @@ can rank above behaviour without being clearly above chance. B3-infraction is an
 example: it ranks above behaviour, yet 12\% to 14\% of random draws reach its
 score.
 % measured: B3-infraction 0.044, share 0.124 and 0.138 (report.md, section C) -- tag reused from ../main.tex
-Floors exist only for SimLingo's and UniAD's primary units; TF++ and pooled
-floors were not computed.
+% review 2026-12-08 r3 fix (d): repeated "Floors exist only for ..." sentence removed; it stays in Setup, Chance floors
 
 \paragraph{No row is clearly past chance on UniAD.}
 % design: one family of 16 comparisons, bar 0.05/16 = 0.003125 (report.md, section C, Multiplicity); fixed after the read -- tag reused from ../main.tex
@@ -612,17 +635,6 @@ This test has its own plan, tagged \code{closed-loop-prereg-v1} on 2026-12-04.
 Lane P's fine-tunes had already run, by 2026-12-03, but the tag preceded every
 evaluation of a fine-tuned model. We report this first lane.
 
-\begin{wrapfigure}{r}{0.48\linewidth}
-\vspace{-12pt}
-\centering
-\includegraphics[width=\linewidth]{../figures/fig-closed-loop.pdf}
-% measured: every interval (results/closed-loop/score-P.json: H1, descriptive A3_vs_A0, A1_vs_A0)
-\caption{Lane P: each retrained version's failure rate below the released
-model's, in points, with its 95\% route-cluster bootstrap interval. Only the
-caption-targeted comparison is a test (H1).}
-\label{fig:loop}
-\vspace{-8pt}
-\end{wrapfigure}
 
 \paragraph{Design.}
 % design: no PlanT entry in docs/paper/refs.bib or upstream-99p/docs/CITATION_AUDIT.md (searched 2026-12-08); review 2026-12-08 r2 fix (d)
@@ -667,6 +679,21 @@ route-cluster bootstrap of 10{,}000 draws at $\alpha = 0.05$; the two lanes' H1
 tests are Holm-corrected, and each H2 is tested at its H1's level
 (Appendix~\ref{app:loop}). The lane was scored
 once, after its freeze.
+
+% review 2026-12-08 r3 fix (d): wrapfigure -> top float, plot and caption side by side; the wrap overran the page
+\begin{figure}[b]
+\centering
+\begin{minipage}[c]{0.52\linewidth}
+\includegraphics[width=\linewidth]{../figures/fig-closed-loop.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\linewidth}
+% measured: every interval (results/closed-loop/score-P.json: H1, descriptive A3_vs_A0, A1_vs_A0)
+\caption{Lane P: each retrained version's failure rate below the released
+model's, in points, with its 95\% route-cluster bootstrap interval. Only the
+caption-targeted comparison is a test (H1).}
+\label{fig:loop}
+\end{minipage}
+\end{figure}
 
 \paragraph{Result.}
 % measured: A0 88.0%, A2 87.1%, H1 +0.98 points [-4.12, 8.04], p 0.428; 510 pairs, 0 dropped (results/closed-loop/score-P.json)
@@ -725,8 +752,10 @@ the camera frames ranks above grouping by behaviour, and no activation method is
 shown to. The post hoc analysis is descriptive. Against chance, captions and the
 window-mean views kept their level on the blind model and the search finalists
 did not. That is consistent with selection on SimLingo's pools, but it
-cannot be separated from an effect of the model or of the units, the
-pattern does not hold on TF++, and a locked test on fresh SimLingo seeds read
+% measured: no TF++ floor (results/h21/chance-floor/report.md, sections A-C cover SimLingo, H21b, UniAD only); TF++ query-mean -0.019 [-0.052, -0.004] (comparison-table.md:56); matches Section 4.2's wording; review 2026-12-08 r3 fix (b)
+cannot be separated from an effect of the model or of the units, it
+cannot be checked on TF++, which has no floor and where the comparison with
+behaviour does not support it, and a locked test on fresh SimLingo seeds read
 no conclusion. Two lessons hold either way: a method chosen on
 one model's pool needs a blind model, and a rival baseline needs a chance floor,
 because beating behaviour can be a weak bar. We list what limits these readings.
@@ -759,6 +788,12 @@ because beating behaviour can be a weak bar. We list what limits these readings.
         targeted arms and the hazard list for A3. So H2, had it been tested,
         could not have separated where the targets came from and how that model
         writes scenarios.
+        % design: caption row is H25's method with its prompts unchanged (docs/prereg-views.md:26, :109); measured: H25 on H21's 200 SimLingo seed-24 routes, prompts locked before the read, first method above B3 (0.510 against 0.471) but not_ahead by its bar (docs/STATUS.md:456; docs/research/experiments/h24-error-aware-grouping/protocol.md:17; docs/research/experiments/h25-caption-cluster/protocol.md:3); review 2026-12-08 r3 fix (d)
+        Nor was the caption row picked without any look at SimLingo. It is the
+        method of an earlier dev experiment, H25, whose prompts were locked before it ran once
+        on 200 SimLingo routes of the dev pool (seed 24). There it was the first
+        method to score above behaviour but missed its own bar, and the plan then
+        added it with its prompts unchanged.
   % design: one family of 16 comparisons, fixed after the read (report.md, section C, Multiplicity)
   \item \textbf{Post hoc analyses.} The floors, the floor ratios, the family of
         16 comparisons and its bar were all fixed after the scores were seen.
@@ -843,7 +878,12 @@ B3-behaviour & 0.029 & 0.042 & 0.052 & 0.092 & 0.100 & 0.088 \\
 \caption{Final UniAD read, the result of record. Each cell is a row's score minus
 B3-behaviour's, over its 95\% pair-bootstrap interval. Bold marks an interval
 that excludes 0, whether above or below. The last line is B3-behaviour's own
-score. Pooled columns include SimLingo and TF++, whose outcomes had been read.}
+score. Pooled columns include SimLingo and TF++, whose outcomes had been read.
+The pooled caption cells come from scoring files that use TF++'s reproduced-pair
+routes, and the source notes that activation numbers in those files differ
+slightly from the other pooled columns, so the pooled caption cells and the
+other pooled cells are not on exactly the same TF++ routes.}
+% measured: "pooled caption files use TF++'s reproduced-pair routes, so their activation numbers differ slightly from the columns above" (docs/research/comparison-table.md:23-24); review 2026-12-08 r3 fix (d)
 \label{tab:final}
 \end{table}
 
@@ -900,8 +940,13 @@ list from 1 to 128 plus one tenth of the failing pool; a size whose 10 axes
 exceed the pool is skipped. The floor is the largest mean over $s$.
 % measured: bar as a score 0.0764 two-unit mean, 0.1053 PedestriansOnRoad, 0.1286 RightConstruction, each at s = 5 (report.md, section C)
 Read as a score, the bar of 16 comparisons is 0.0764 on UniAD's two-unit mean,
-0.1053 on PedestriansOnRoad and 0.1286 on RightConstruction. A less generous null
-with mixed axis sizes (null~3) changes no conclusion; the report gives it in full.
+0.1053 on PedestriansOnRoad and 0.1286 on RightConstruction.
+% measured: null 3 clears 0.003125 for caption (0.00142) and query-mean (0.00124) on the two-unit mean, caption on PedestriansOnRoad (0.00097), img-mean on RightConstruction (0.00204); null 3 mean 0.0302 below null 2's 0.0306 (results/h21/chance-floor/report.md:34-36, :227, :233-236); review 2026-12-08 r3 fix (b)
+A null with mixed axis sizes (null~3) is less generous. Under it, four
+comparisons pass the bar: the caption row and \code{query-mean} on the two-unit
+mean, the caption row on PedestriansOnRoad and \code{img-mean} on
+RightConstruction. We keep null~2 as the binding floor because it is the more
+generous to chance, so the main text claims none of these.
 % measured: bar 0.05/8 = 0.00625; caption and query-mean two-unit mean and caption PedestriansOnRoad below it (report.md, section C) -- tag reused from ../main.tex
 If the comparisons were corrected as two sets of eight, the bar would be 0.63\%,
 and the caption row and \code{query-mean} on the two-unit mean and the caption
