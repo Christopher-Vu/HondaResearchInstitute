@@ -5,6 +5,31 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-09 — Interval calibration: the bias corrections overcorrect m23, the percentile end does not
+
+The previous session found that bias-corrected intervals (BCa, "bias-corrected and accelerated", and basic, the
+reverse percentile) moved the floor-ratio lower ends up a lot, and that its design could not tell whether they moved
+them too far. This session wrote up the test that answers it. The protocol
+(`results/h21/interval-calibration/protocol.md`, b9b6d1d) and the compute were done by earlier workers: 300 real
+sub-pools of 50 of H21b's 100 pairs, each with its own 2,000-draw bootstrap, scored against the full-pool ratio as the
+known truth. This session recounted every summary from the per-sub-pool records with an independent script (0
+mismatches) and wrote `results/h21/interval-calibration/report.md`.
+
+- **Measured.** No method is calibrated. On the primary (rescaled) ends, percentile is calibrated in j09 only; basic
+  and BCa in no row. All three sit too low in every row.
+- **Measured.** BCa and basic overcorrect in m23 and m40: the truth falls below the BCa m23 lower end in 37 of 300
+  sub-pools (0.123), against about 0.025 for a calibrated end. The percentile lower end was above the truth in 0 of
+  300 for m23. The same calls hold on unrescaled ends.
+- **Decided by the protocol's fixed rule.** bca-floor reading (a), "H27's m23 is below no24's corrected range", is
+  not supported; with the percentile end, the two-seed-floor "inside" reading stands again. Reading (c), "H21b's m23
+  excludes 1.0", survives on the percentile end (1.06). The two-seed-floor and per-seed-floor readings are
+  conservative, not wrong. One sentence citing this was added to `research/findings.md` item 5.
+- **Measured, descriptive.** A real 50-pair sub-pool scores below the full pool by about as much as the bootstrap
+  shifts (m23 −0.30 against −0.29), so the shift is not only an artefact of duplicated pairs. The finite-population
+  rescaling fits j09 only.
+- **Unverified.** Calibration was checked at 50 pairs; every reading used 100-pair pools. `docs/STATUS.md` was left
+  for the orchestrator.
+
 ## 2026-12-09 — Method search, persistent homology of frame clouds (j59-j61): no lead
 
 This session tried one new way to group failing routes, on the H21b dev pool only. Persistent homology describes how

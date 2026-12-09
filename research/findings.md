@@ -32,7 +32,10 @@ says what they mean together; every number below is copied from them.
    Bias-corrected intervals (post hoc, measured) lift the seeds-25-26 pool's m23 lower end to 1.54 (BCa) or 1.44
    (basic), above H27's 1.27, so the percentile "inside its range" reading does not survive a bias correction; read
    it as that, not as "H27 is below", since the correction can overcorrect and every BCa upper end is unstable
-   (`results/h21/bca-floor/report.md`). m23 and m40 were frozen on seed 24's scores alone: for seeds 25-26 the audit
+   (`results/h21/bca-floor/report.md`). A later coverage test on real 50-pair H21b sub-pools (post hoc, measured)
+   found that BCa and basic do overcorrect in m23 (lower-end miss 0.123 and 0.103 against 0.025) while the percentile
+   end never did, so the "inside" reading stands and the reversal does not (`results/h21/interval-calibration/report.md`).
+   m23 and m40 were frozen on seed 24's scores alone: for seeds 25-26 the audit
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
 6. **Lane P secondary checks (Chris, 2026-12-08).** H3: retraining did not change failures on authored dev routes
    either (-0.35 points [-3.1, 2.4]). H4: no-harm on Bench2Drive not shown (lower bound -2.35 against margin -2);
