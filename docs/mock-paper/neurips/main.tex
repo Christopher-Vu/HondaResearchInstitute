@@ -8,10 +8,11 @@
 %   measured (post hoc) -- computed after the results were seen, for an analysis no plan fixed
 %   design              -- a value fixed in a pre-registration or spec before the data
 %   date                -- a calendar date, with the file that records it
-% Sources are only: ../main.tex (its tags reused), docs/research/comparison-table.md,
-% results/h21/chance-floor/report.md and chance.json, results/closed-loop/score-P.json,
-% docs/prereg-closed-loop.md, docs/prereg-views.md and docs/STATUS.md. No UniAD data
-% file was read for this draft. Citations: only entries of docs/paper/refs.bib that
+% Sources: the file and line each tag names. Besides ../main.tex (its tags reused),
+% docs/research/comparison-table.md, results/h21/chance-floor/, results/closed-loop/,
+% the two plans and docs/STATUS.md, later review rounds added results/h27/,
+% docs/research/experiments/, results/h21/*/report.md and docs/JOURNAL.md entries
+% (review 2026-12-09 r10 fix (d), concern 64). No UniAD data file was read for this draft. Citations: only entries of docs/paper/refs.bib that
 % docs/paper/related.tex or intro.tex cite for the same claim, copied into ./refs.bib.
 %
 % Build: mkdir -p "$TMPDIR/np" && tectonic -X compile main.tex --outdir "$TMPDIR/np"
@@ -293,7 +294,8 @@ distinct clusters, largest first, become the method's ranked \emph{axes}, up to
 The finalists m23 and m40 came out of a search on SimLingo. Counting the three
 rows this plan added, the project had scored 219 configurations when the plan
 was tagged. Exploratory tries on the dev pool continued after the tag, and the
-running count reached at least 261 by \mbox{2026-12-09}; none of them entered this
+% measured: running count 264 after j61, "H21b has now been read by 264 tries", no lead (results/h21/j59/report.md:5; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1918, "261 + 3 = 264"; commit 23ec23b, 2026-12-09 10:25 PT); recounted: the orchestrator's reconciled 230 (VARIANTS.md:1415) plus 34 try rows in the ten exploratory tables after it (VARIANTS.md:1477, :1506, :1545, :1576, :1625, :1675, :1728, :1780, :1842, :1901 hold 2, 10, 2, 3, 3, 3, 2, 3, 3, 3 rows, j26-j61) = 264; review 2026-12-09 r10 fix (a), concern 47
+running count reached at least 264 by \mbox{2026-12-09}; none of them entered this
 comparison.
 % measured: freeze record: finalists chosen "on the full dev record (A2's list)": score on SimLingo's test pool (sprint_score.py, mean over gaps of the best Jaccard among the first 10 distinct axes; gaps PedestriansOnRoad, FullyBlocked, BadParking; m23 0.372, m40 0.398), the H21 seed-24 replication as context (CustomObstacles, Wall, PedestriansOnRoad; m23 0.364, "the gain is on Wall"), stability under resampling (docs/prereg-fail2drive.md:145, :191-195, :212-217; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:8-9, :120-123, :615, :672, :706, :718, :864, :911-918); SimLingo primary units incl. all three gaps (docs/research/comparison-table.md, Where the leads come from); later dev reports use CustomObstacles, PedestriansOnRoad, Wall (results/h21/top10-secondary/protocol.md:22-23); review 2026-12-09 r6 fix (a)
 % date: tag f2d-freeze-1 2026-11-16 23:03 PT (git tag); dev-pool seeds 25 and 26 first cached 2026-11-19, job 41570198 (docs/JOURNAL.md, 2026-11-19 entry "H21b caches built"); review 2026-12-09 r6 fix (a)
@@ -572,9 +574,10 @@ A third check, H27, drove two fresh SimLingo traffic seeds that no method or
 person had seen, with its reading locked before any route drove. On this pool
 (393 of 400 routes scored, 126 failing) m23 scores 1.27 times the floor,
 between the plan's bars for ``fell'' (1.2 or below) and ``held'' (1.7 or above).
-The locked reading is therefore no conclusion: m23's level lies between its
-in-sample level and random groups, and H27 does not separate selection from the
-change of model.
+% review 2026-12-09 r10 fix (d), concern 62: the locked sentence is now quoted verbatim, so its "in-sample" (the three-seed 2.11) reads as the protocol's word, not as this paper's label for the two-seed dev pools (docs/research/experiments/h27-fresh-seeds/protocol.md:41; results/h27/read.json:391)
+The locked reading is therefore no conclusion, in the protocol's fixed words:
+``the search finalist's level is between its in-sample level and random groups;
+H27 does not separate selection from the change of model.''
 % design: held bar 1.7 = 80% of the three-seed 2.11 (docs/research/experiments/h27-fresh-seeds/protocol.md:39, :96); measured: in-sample two-seed pool no25 m23 1.64, rule_reading no_conclusion (in-sample-reference.json); review 2026-12-08 r3 fix (d)
 % review 2026-12-09 r9 fix (b), concern 42: "in-sample" -> "dev" for the two-seed pools; seeds 25-26 were outside the finalists' selection scores and their exposure is unrecorded (results/h21/freeze-provenance.md:54-58); line 571's "in-sample level" is H27's locked sentence (three-seed 2.11, protocol.md:41) and stays
 The ``held'' bar is 80\% of m23's three-seed ratio (2.11), and one of the three
@@ -629,7 +632,9 @@ Split by seed, m23 is near 1 on every single seed, the fresh ones included
 (0.93 and 1.32), while the infraction log and behaviour are lower on both fresh
 seeds than on every dev seed. With one or two units per seed, that check
 finds no fresh seed unusual for any row; after the bias correction m23 is still
-not unusual on either fresh seed, and the unfitted behaviour rows lean low.
+% review 2026-12-09 r10 fix (a), concern 61: "unfitted" -> "unsearched"; B3-behaviour is refit on every pool (results/h21/per-seed-floor/report.md, Table, "Refit: m23, m40, j09, B3-behaviour"; Appendix D of this paper), and the source says "the unsearched behaviour rows lean low" (results/h21/bca-floor/report.md:17)
+not unusual on either fresh seed, and the two unsearched rows, behaviour and the
+infraction log, lean low.
 % measured: no24 pool = seeds 25 and 26, 393 routes, 122 failing; m23 2.00, m40 1.95, rule_reading held (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json, pools.no24); freeze scored dev-pool seed 24 only, seeds 25-26 cached 2026-11-19 (VARIANTS.md:120-123, :706; docs/JOURNAL.md, 2026-11-19 entry "H21b caches built"); review 2026-12-09 r6 fix (a)
 % measured: seeds 25-26 "Cannot tell whether outcomes were read. Not used by the selection" (results/h21/freeze-provenance.md:10-14, :54-58); review 2026-12-09 r7 fix (c): hedged; r9 fix (c), concern 42: audit result cited, wording kept at "cannot tell"
 For the two finalists this pool is outside their selection scores. The freeze
