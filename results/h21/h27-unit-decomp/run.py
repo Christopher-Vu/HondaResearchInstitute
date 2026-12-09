@@ -33,8 +33,6 @@ TOL = 1e-9
 H21B = REPO / "results/h21/h21b"
 H27 = REPO / "results/h27"
 H21B_POOL = REPO / "results/savio/f2d-h21b/pooled"
-SPRINT = json.loads((H21B / "report-m23.json").read_text())
-NAMED, DECOYS = sorted(SPRINT["gaps"]), sorted(SPRINT["decoys"])
 
 
 def close(a: float, b: float) -> bool:
@@ -218,11 +216,13 @@ def main() -> None:
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=HERE / "decomp.json")
     args = parser.parse_args()
-    roles = {"named_gap": NAMED, "decoy": DECOYS}
+    sprint = json.loads((H21B / "report-m23.json").read_text())
+    named, decoys = sorted(sprint["gaps"]), sorted(sprint["decoys"])
+    roles = {"named_gap": named, "decoy": decoys}
     models = {name: load_model(name, res / "manifest.json", res / "routes.jsonl", None)
               for name, res in (("h21b", H21B), ("h27", H27))}
     primaries = {u for m in models.values() for u in unit_sets(units_rule(m)["admitted"], [])["primary"]}
-    described_units = sorted(set(NAMED) | set(DECOYS) | primaries)
+    described_units = sorted(set(named) | set(decoys) | primaries)
     pools = {"h21b": describe_pool(models["h21b"], H21B / "axes", described_units, own_best=True),
              "h27": describe_pool(models["h27"], H27 / "axes", described_units, own_best=True)}
     gates = {name: gate(name, p) for name, p in pools.items()}
