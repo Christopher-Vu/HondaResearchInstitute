@@ -290,9 +290,25 @@ The finalists m23 and m40 came out of a search on SimLingo. Counting the three
 rows this plan added, the project had scored 219 configurations when the plan
 was tagged. Exploratory tries on the dev pool continued after the tag, and the
 running count reached 250 by 2026-12-08; none of them entered this comparison.
-% measured: dev reports score tries with sprint_score.py, top-10 best match on CustomObstacles, PedestriansOnRoad and Wall (results/h21/top10-secondary/protocol.md, disclosure; results/h21/j45/report.md, Scores); review 2026-12-09 r5 fix (c)
-The search's development reports scored each try by top-10 best match (the best
-Jaccard overlap among its first 10 axes) on three named units, Wall among them, not by this comparison's metric and units.
+% measured: freeze record: finalists chosen "on the full dev record (A2's list)": score on SimLingo's test pool (sprint_score.py, mean over gaps of the best Jaccard among the first 10 distinct axes; gaps PedestriansOnRoad, FullyBlocked, BadParking; m23 0.372, m40 0.398), the H21 seed-24 replication as context (CustomObstacles, Wall, PedestriansOnRoad; m23 0.364, "the gain is on Wall"), stability under resampling (docs/prereg-fail2drive.md:145, :191-195, :212-217; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:8-9, :120-123, :615, :672, :706, :718, :864, :911-918); SimLingo primary units incl. all three gaps (docs/research/comparison-table.md, Where the leads come from); later dev reports use CustomObstacles, PedestriansOnRoad, Wall (results/h21/top10-secondary/protocol.md:22-23); review 2026-12-09 r6 fix (a)
+% date: tag f2d-freeze-1 2026-11-16 23:03 PT (git tag); dev-pool seeds 25 and 26 first cached 2026-11-19, job 41570198 (docs/JOURNAL.md:1136-1143); review 2026-12-09 r6 fix (a)
+% date: tag f2d-freeze-1 tagger date 2026-11-16 23:03:05 -0800, i.e. 2026-11-17 07:03 UTC; docs/paper/prereg.tex:27 and docs/JOURNAL.md:1294 use 2026-11-17 (git for-each-ref refs/tags/f2d-freeze-1); review 2026-12-09 r7 fix (d)
+The finalists were frozen at tag \code{f2d-freeze-1} on 2026-11-16 at 23:03
+Pacific time (2026-11-17 in UTC, the date other project records give) on the
+full development record. Its
+score was top-10 best match (the best Jaccard among a row's first 10 distinct
+axes, averaged over units) on SimLingo's test pool, over three gaps fixed before
+the search: PedestriansOnRoad, FullyBlocked and BadParking (m23 0.372, m40
+0.398). All three are among the seven primary units on which this comparison
+scores SimLingo. The record also weighed stability under resampling and a
+replication on the dev pool's seed 24 alone, scored the same way on three units
+with Wall among them; the later exploratory reports on the dev pool use those
+three units.
+% measured: seeds 25-26 caches built by Savio job 41570198 at main 090f0fa (2026-11-19 02:30 PT), journal commit eab6cc7 2026-11-19 10:36 PT (docs/JOURNAL.md:1136-1143); drives queued, arrays 41405003/41405006 with scoring 41405007/41405008, recorded in commit 71cf60a 2026-11-16 17:00 PT, "before Chris freezes finalists" (docs/STATUS.md:440; docs/JOURNAL.md:1477-1479); no record says when the drives finished or whether outcomes were read before the tag (review r6 concern 42, open); review 2026-12-09 r7 fix (c)
+The dev pool's seeds 25 and 26 were first cached on 2026-11-19, more than two
+days after the freeze. Their drives had been queued about six hours before the
+tag, and the record does not show whether any of their outcomes was read
+before it. Neither the metric nor the units are this comparison's.
 
 \begin{table}[t]
 \centering
@@ -389,12 +405,16 @@ interval lies above 0 on SimLingo (\ci{+0.038}{0.006}{0.077}), on TF++
 (\ci{+0.103}{0.033}{0.143}), on the blind UniAD (\ci{+0.048}{0.010}{0.114}) and
 pooled (\ci{+0.065}{0.030}{0.095}). It is the only row to do so in all four.
 % measured: best new view re-selected per draw: UniAD primary caption 51%, img-mean 31%, query-mean 17%, +0.049 [0.014, 0.165]; pooled primary caption 98%, +0.065 [0.032, 0.095]; activation views only, query-mean 59%, +0.049 [-0.003, 0.163] (docs/research/comparison-table.md:31-34; rule docs/prereg-views.md:202); review 2026-12-08 r2 fix (c)
+% design: the per-draw choice is not a row; a row ranks above the fleet only from its own interval (docs/prereg-views.md:59-60; results/h21/verify-final-20261128-002948/report.md:9-12; docs/JOURNAL.md:742-743, :752-753); review 2026-12-09 r7 fix (b), concern 43
+% measured: activation-only members are img-mean and query-mean, key best_new_without_caption (results/h21/reaudit-20261122-050754-8303/report.md:17, :47-50; results/h21/verify-final-20261128-002948/report.md:87, c9 pass); the UniAD read script itself was not opened; review 2026-12-09 r7 fix (c), concern 12 remainder
 The plan also scores the best new view re-selected in every draw, which charges
-for picking a row after seeing its score. On UniAD that choice is the caption
-row in 51\% of draws and still ranks above behaviour
+for picking a row after seeing its score. That choice is not a row, so the plan
+draws no rank claim from it. On UniAD it is the caption row in 51\% of draws,
+and its interval against behaviour lies above 0
 (\ci{+0.049}{0.014}{0.165}); pooled it is the caption row in 98\%
-(\ci{+0.065}{0.032}{0.095}). Re-selected among the activation views alone, it
-ties behaviour on UniAD (\ci{+0.049}{-0.003}{0.163}). ``All four panels'' is
+(\ci{+0.065}{0.032}{0.095}). Re-selected between the two activation views
+alone, \code{query-mean} and \code{img-mean}, its interval on UniAD includes 0
+(\ci{+0.049}{-0.003}{0.163}). ``All four panels'' is
 still a pattern read across seven rows and four panels with no correction, and
 only the UniAD panel is blind.
 % measured: caption above 0 in all six final columns (comparison-table.md, Final UniAD read)
@@ -512,8 +532,10 @@ out one of the dev pool's three traffic seeds at a time, picked the best
 of 53 activation grouping files (46 distinct groupings) on the other two, and compared its drop on the
 held-out seed with the median candidate's drop. The excess was $+0.042$,
 $-0.058$ and $+0.008$, mixed in sign, so the check gives no conclusion
-(Appendix~\ref{app:inflation}). Every candidate was built while all three seeds
-were visible, so this check is weak.
+(Appendix~\ref{app:inflation}).
+% measured: source says every candidate "m23 included, was built while all three seeds were visible" (results/h21/selection-inflation/report.md:40); contradicted for m23 and m40, frozen 2026-11-16 23:03 PT before seeds 25-26 were cached 2026-11-19 (git tag f2d-freeze-1; docs/JOURNAL.md:1136-1143); review 2026-12-09 r6 fix (a)
+Candidates built after 2026-11-19 had all three seeds in view, so this check is
+weak; m23 and m40 are exceptions, frozen before seeds 25 and 26 were cached.
 % measured (post hoc): pool-size draws m23 median 1.51 (34 pairs) to 2.11 (100), B3-infraction 2.20 to 2.38 (results/h21/pool-size/report.md; protocol 3f15a64)
 % measured (post hoc): m23 ratio 1.09/1.01/1.04 on single seeds, 2.00/1.64/1.86 on two-seed pools, 2.11 on three; B3-infraction 2.00-2.42 throughout (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json)
 % measured: single seeds s24, s25, s26 admit 1, 2 and 2 primary units with 52, 56 and 66 failing routes (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json); review 2026-12-08 r3 fix (d)
@@ -548,16 +570,21 @@ change of model.
 The ``held'' bar is 80\% of m23's three-seed ratio (2.11), and one of the three
 in-sample two-seed pools (1.64) would itself have read no conclusion, so even an
 in-sample pool of this size does not always clear it.
-% measured: 67-pair in-sample draws, median (range): m23 2.02 (1.33-2.57), m40 1.82 (1.47-2.57), query-mean 2.06 (1.44-2.58), B3-behaviour 1.46 (1.07-2.30), B3-infraction 2.09 (1.98-2.33); j09 not reported there (results/h21/pool-size/report.md:15; protocol.md:16); review 2026-12-08 r3 fix (c)
-% measured (post hoc): 67-pair draws j09 1.43-1.81, img-mean-allseq 1.27-2.39; units median 5 at 67 pairs (results/h21/pool-size/draws.json, ranges computed in results/h21/review-20261208-r4.md; report.md:15); H27 7 units (results/h27/report.md:23-24); review 2026-12-08 r4 fix (c)
-Descriptively, against ten in-sample draws of 67 pairs (about the fresh pool's
-size), m23 (1.27), m40 (1.38) and the infraction log (1.89) sit below the
-lowest draw (1.33, 1.47 and 1.98), while \code{query-mean} (1.70), j09 (1.62),
-\code{img-mean-allseq} (1.66) and behaviour (1.19) sit inside their ranges
-(1.44 to 2.58, 1.43 to 1.81, 1.27 to 2.39 and 1.07 to 2.30). Ten draws are few:
-a pool drawn the same way would fall below all ten about one time in eleven.
-The draws are matched on routes, not on units, and admit a median of 5 units
-against the fresh pool's 7.
+% measured (post hoc): 2,000 refit draws of 67 dev-pool pairs; share of draws at or below the fresh point m23 1.8%, m40 4.2%, B3-infraction 7.5%, B3-behaviour 4.6%; fresh minus draws m23 -0.70 [-1.70, -0.16], m40 -0.53 [-1.61, +0.03], B3-infraction -0.32 [-1.16, +0.04], B3-behaviour -0.38 [-1.10, +0.21]; m23 sensitivity (draws stretched by 1/sqrt(0.33) = 1.74) [-2.21, +0.29]; D1 (fresh rows refit per draw) [-1.50, +0.50]; fresh m23 fixed-axes bootstrap median 1.08 [0.80, 1.41]; 1,805 of 2,000 draws admit 4 to 6 units; rows m23, m40, B3-infraction, B3-behaviour only (results/h21/floor-ratio-ci/report.md, Answer, Parts 1-2, Deviations; protocol 07efa8e committed before run.py 97cbdb0, report 6c50131); replaces the ten-draw comparison; review 2026-12-09 r6 fix (c)
+Descriptively, a post hoc check whose protocol was committed before it ran drew
+2{,}000 random sets of 67 dev-pool pairs (about the fresh pool's size), refit
+four rows on each, and set them against the fresh pool. The share of draws at or
+below the fresh ratio is 1.8\% for m23, 4.2\% for m40, 4.6\% for behaviour and
+7.5\% for the infraction log, so the fresh pool is hard for every row and for m23
+most. The fresh ratio minus the draws is \ci{-0.70}{-1.70}{-0.16} for m23, and
+the intervals of m40, behaviour and the infraction log include 0. The m23
+result is weak. The 67-pair draws overlap, and stretching their spread by the
+finite-population factor (1.74) widens m23's interval to $[-2.21, 0.29]$.
+Refitting m23 on the fresh pool inside every draw also gives an interval that
+includes 0 ($[-1.50, 0.50]$). The fresh pool's own bootstrap sits below its
+point (median 1.08 against 1.27, interval $[0.80, 1.41]$), which pulls the
+difference down. Most draws admit 4 to 6 units against the fresh pool's 7, and
+\code{query-mean}, j09 and \code{img-mean-allseq} were not in the check.
 % measured: in-sample two-seed ranges over the dev pool's three two-seed pools: m23 1.64-2.00, m40 1.65-1.95, j09 1.60-1.77, B3-behaviour 1.17-1.51, B3-infraction 2.00-2.18 (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json, pools no24/no25/no26); fresh m40 1.38, j09 1.62, B3-behaviour 1.19, B3-infraction 1.89, query-mean 1.70 (results/h27/read.json ratios; results/h27/report.md:27-35); review 2026-12-08 r2 fix (c)
 Five rows have an in-sample reference: their ratios on the dev pool's three
 two-seed pools, which match the fresh pool in size (393 to 398 routes, 108 to
@@ -569,8 +596,16 @@ selected, stayed just inside its range (1.62 against 1.60 to 1.77), and so did
 behaviour (1.19 against 1.17 to 1.51). \code{query-mean} has no two-seed
 reference and is at 1.70. A winner's curse would push the selected rows below
 their range and spare the others. The finalists fit that, but the infraction
-log does not, j09 and behaviour sit within 0.02 of their lower ends, and no
-fresh ratio has an interval.
+log does not, j09 and behaviour sit within 0.02 of their lower ends, and the
+2{,}000-draw check above sets only m23 apart, weakly.
+% measured: no24 pool = seeds 25 and 26, 393 routes, 122 failing; m23 2.00, m40 1.95, rule_reading held (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json, pools.no24); freeze scored dev-pool seed 24 only, seeds 25-26 cached 2026-11-19 (VARIANTS.md:120-123, :706; docs/JOURNAL.md:1136-1143, :1290-1292); review 2026-12-09 r6 fix (a)
+% measured: drives of seeds 25-26 queued about six hours before the tag; whether outcomes were read before it is not recorded (docs/STATUS.md:440; commit 71cf60a; r6 concern 42, open for Jerry or Chris); review 2026-12-09 r7 fix (c): hedged
+For the two finalists one of these pools may not be in-sample. The freeze
+scored them on the dev pool's seed 24 alone, so no score on seeds 25 and 26
+entered their selection, though the record does not show whether those seeds'
+outcomes were read before the tag (Section~\ref{sec:setup}). On that pool m23
+reads 2.00 and m40 1.95, the top of their ranges, and m23 would have read
+``held''.
 % measured (post hoc): H27 top-10 ratios m23 1.29, m40 1.32, B3-behaviour 1.57, B3-infraction 1.73; top-10 separates no pair; B3-infraction minus B3-behaviour top-10 +0.021 [-0.023, 0.051] (results/h21/top10-secondary/report.md, H27 table and reading 1-3; protocol 1fa0f5a committed before run.py); review 2026-12-09 r5 fix (c)
 Under the plan's secondary metric (Section~\ref{sec:discussion}), m23's fresh
 ratio is about the same (1.29), but behaviour's rises to 1.57, above both
@@ -830,6 +865,13 @@ because beating behaviour can be a weak bar. We list what limits these readings.
         a median over six runs. Whether UniAD rows' axes hold passing routes,
         which would make the floor more generous, is unverified
         (\code{results/h21/chance-floor/report.md}, Caveats).
+        % measured (post hoc): ratio intervals exist for the dev pool and H27 only; H21b m23 2.11, bootstrap median 1.82 [1.06, 2.63]; percentile intervals biased low because a resampled pool's floor rises (results/h21/floor-ratio-ci/report.md, Part 1); UniAD floor from table counts only, no UniAD file read (results/h21/chance-floor/report.md:116-118); review 2026-12-09 r6 fix (c)
+        Retention and the test-pool and UniAD floor ratios have no interval.
+        The UniAD floor was built from counts alone, and an interval would need
+        UniAD's per-route data, which this draft does not read. Where an
+        interval exists it is wide: m23's 2.11 on the dev pool has a
+        pair-bootstrap interval of $[1.06, 2.63]$, which sits low because a
+        resampled pool raises its own floor.
   % design: top-10 best match is the secondary metric (docs/prereg-views.md, Units, metric and intervals)
   % measured (post hoc): top-10 on H21b and H27 only; H21b separations nearly unchanged, B3-infraction above j09 lost (upper end +0.002); H27 rank-average separates B3-infraction above B3-behaviour and above m23, top-10 separates no pair (results/h21/top10-secondary/report.md, readings and "What this means"; protocol 1fa0f5a before run.py, report b23e650); review 2026-12-09 r5 fix (c)
   \item \textbf{Secondary metric on development pools only.} The plan names
@@ -920,8 +962,12 @@ score. Pooled columns include SimLingo and TF++, whose outcomes had been read.
 The pooled caption cells come from scoring files that use TF++'s reproduced-pair
 routes, and the source notes that activation numbers in those files differ
 slightly from the other pooled columns, so the pooled caption cells and the
-other pooled cells are not on exactly the same TF++ routes.}
+other pooled cells are not on exactly the same TF++ routes. The B3-behaviour
+score in the last line belongs to the other pooled cells; the caption cells'
+own baseline is not printed, and how much the two route sets change any pooled
+cell has not been measured.}
 % measured: "pooled caption files use TF++'s reproduced-pair routes, so their activation numbers differ slightly from the columns above" (docs/research/comparison-table.md:23-24); review 2026-12-08 r3 fix (d)
+% measured: the B3-behaviour score shown (0.092 / 0.100 / 0.088) is not the caption cell's baseline; each contrast is paired within its own file (results/h21/verify-final-20261128-002431-18247/report.md:43, a21; results/h21/verify-final-20261128-002948/report.md:53, a24); the pooled caption rescore is written but not run (results/h21/rescore-final/report.md:86-96, :177-188); review 2026-12-09 r7 fix (c), concern 26
 \label{tab:final}
 \end{table}
 
@@ -1019,7 +1065,9 @@ first on every held-out seed.
 The infraction log, which was never selected, scored 0.200, 0.233 and 0.208 on
 the held-out seeds, against the winner's 0.167, 0.256 and 0.170.
 The protocol fixed that mixed signs give no conclusion. The check also cannot
-be clean, since every candidate was built with all three seeds in view.
+be clean, since candidates built after 2026-11-19 had all three seeds in view.
+% measured: m23 and m40 frozen before seeds 25-26 were cached (git tag f2d-freeze-1, 2026-11-16 23:03 PT; docs/JOURNAL.md:1136-1143); review 2026-12-09 r6 fix (a)
+m23 and m40 are exceptions: they were frozen before seeds 25 and 26 were cached.
 
 % measured (post hoc): medians over 10 draws; m23 1.51, 1.85, 2.02 at 34, 50, 67 pairs and 2.11 at 100; m40 1.50, 1.83, 1.82, 1.86; query-mean 1.46, 1.84, 2.06, 2.32; B3-behaviour 1.57, 1.65, 1.46, 1.48; B3-infraction 2.20, 2.11, 2.09, 2.38 (results/h21/pool-size/report.md)
 A second check, also committed before it ran, varied pool size alone. It cut
@@ -1032,9 +1080,11 @@ not fitted, stayed between 2.09 and 2.38.
 Not every refit activation row rose. j09, which the search scored but did not
 select, fell from 1.69 at 34 pairs to 1.48 on the full pool, and
 % date: H21b driven "to make Jerry's second dev pool 3 seeds deep before Chris freezes finalists", 2026-11-16; freeze 2026-11-17 (docs/STATUS.md:440; Timeline); review 2026-12-08 r4 fix (c)
-\code{img-mean-allseq} ended where it began (1.79 and 1.81). The search saw
-this pool before m23 and m40 were frozen (Section~\ref{sec:setup}), so for them
-the check cannot separate pool size from selection on the full pool;
+\code{img-mean-allseq} ended where it began (1.79 and 1.81).
+% measured: freeze scored dev-pool seed 24 only; seeds 25-26 cached 2026-11-19 (VARIANTS.md:120-123, :706; docs/JOURNAL.md:1136-1143); subsets keep all seeds of a drawn pair (results/h21/pool-size/protocol.md); review 2026-12-09 r6 fix (a): "the search saw this pool" held for seed 24 only
+The freeze had scored m23 and m40 on this pool's seed 24, whose routes enter
+every subset (Section~\ref{sec:setup}), so for them the check cannot fully
+separate pool size from selection;
 \code{query-mean}, which is not a finalist, also rose.
 % measured (post hoc): B3-behaviour medians 1.57, 1.65, 1.46, 1.48 (results/h21/pool-size/report.md:13-16); refit by axes.sh (results/h21/pool-size/protocol.md:13; docs/research/experiments/h27-fresh-seeds/protocol.md:25); review 2026-12-08 fix (a)
 Behaviour, which is refit too, did not rise (1.57 at 34 pairs, 1.48 on the full
@@ -1143,7 +1193,8 @@ on Lane P fails at any level that correction could set, so H2 is not tested.
 Date & Event \\
 \midrule
 % date: 2026-11-17 (docs/paper/prereg.tex, tab:tags; docs/JOURNAL.md, 2026-11-17) -- tag reused from ../main.tex
-2026-11-17 & Finalists m23 and m40 frozen (\code{f2d-freeze-1}) \\
+% date: tagger date 2026-11-16 23:03 PT = 2026-11-17 UTC (git for-each-ref refs/tags/f2d-freeze-1); other rows use Pacific dates; review 2026-12-09 r7 fix (d)
+2026-11-16 & Finalists m23 and m40 frozen (\code{f2d-freeze-1}, 23:03 PT) \\
 % date: 2026-11-19, commit 69668f5, 219 tries (docs/paper/prereg.tex; docs/prereg-views.md) -- tag reused from ../main.tex
 2026-11-19 & Comparison plan \code{views-prereg-v1}: three new rows, two UniAD reads \\
 % date: 2026-11-22; 869 routes, 552 failing (docs/JOURNAL.md; comparison-table.md, interim column) -- tag reused from ../main.tex
@@ -1164,5 +1215,186 @@ Open & Lane T read, with its H3 and H4 \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+% review 2026-12-09 r7 fix (d), concern 29: NeurIPS paper checklist. Questions follow the official
+% NeurIPS 2025 checklist; every answer cites a committed file. No new number was computed for it.
+\clearpage
+\section*{NeurIPS paper checklist}
+\label{app:checklist}
+
+\begin{enumerate}
+\item {\bf Claims}
+  \item[] Question: Do the main claims made in the abstract and introduction
+  accurately reflect the paper's contributions and scope?
+  \item[] Answer: \answerYes{}
+  % design: pre-registered rows, rule and reads (docs/prereg-views.md); measured: Finding 1 (docs/research/comparison-table.md, Final UniAD read); Finding 2 post hoc (results/h21/chance-floor/report.md); Finding 3 (results/closed-loop/score-P.json)
+  \item[] Justification: Each finding in the abstract and Section~\ref{sec:intro}
+  is labelled pre-registered, post hoc or blind on UniAD only, and its numbers are
+  copied from \code{docs/research/comparison-table.md},
+  \code{results/h21/chance-floor/report.md} and
+  \code{results/closed-loop/score-P.json}. The pooled caption rule is marked as
+  awaiting confirmation (\code{docs/prereg-views.md}, record after the tag).
+
+\item {\bf Limitations}
+  \item[] Question: Does the paper discuss the limitations of the work performed
+  by the authors?
+  \item[] Answer: \answerYes{}
+  \item[] Justification: Section~\ref{sec:discussion} lists them. The open
+  items behind them are tracked in the review files
+  \code{results/h21/review-2026120*.md}.
+
+\item {\bf Theory assumptions and proofs}
+  \item[] Question: For each theoretical result, does the paper provide the full
+  set of assumptions and a complete (and correct) proof?
+  \item[] Answer: \answerNA{}
+  \item[] Justification: The paper has no theorem. It is an empirical
+  comparison.
+
+\item {\bf Experimental result reproducibility}
+  \item[] Question: Does the paper fully disclose all the information needed to
+  reproduce the main experimental results of the paper to the extent that it
+  affects the main claims and/or conclusions of the paper (regardless of whether
+  the code and data are provided or not)?
+  \item[] Answer: \answerNo{}
+  % measured: independent rescore checked SimLingo only; UniAD and pooled files have not arrived (results/h21/rescore-final/report.md:1, :86-96); H21b point scores reproduce exactly (results/h21/repro/report.md)
+  \item[] Justification: The rows, units, score, intervals and decision rule are
+  given in Section~\ref{sec:setup} and fixed in \code{docs/prereg-views.md} and
+  \code{docs/prereg-closed-loop.md}. But the caption prompts, the sparse
+  dictionary's settings and the scenario specs are only in those plans, not in
+  the paper, and the independent rescore has checked SimLingo alone; the UniAD
+  and pooled files have not reached it
+  (\code{results/h21/rescore-final/report.md}, ``Not checked, and why'').
+
+\item {\bf Open access to data and code}
+  \item[] Question: Does the paper provide open access to the data and code,
+  with sufficient instructions to faithfully reproduce the main experimental
+  results, as described in supplemental material?
+  \item[] Answer: \answerNo{}
+  % measured: results/ ignored by git (.gitignore:17); Lane P per-rollout data and Lane T only through Chris (research/findings.md, Lessons and constraints); repo licence MIT (LICENSE)
+  \item[] Justification: The study repository carries an MIT licence
+  (\code{LICENSE}), but this draft releases nothing. Driving outputs are not
+  tracked (\code{.gitignore}, \code{results/}), UniAD per-route data is not in
+  this draft's copy, and per-rollout closed-loop records stay with one author
+  (\code{research/findings.md}, Lessons and constraints).
+
+\item {\bf Experimental setting/details}
+  \item[] Question: Does the paper specify all the training and test details
+  (e.g., data splits, hyperparameters, how they were chosen, type of optimizer,
+  etc.) necessary to understand the results?
+  \item[] Answer: \answerYes{}
+  \item[] Justification: Pools, seeds, units and the m03 recipe are in
+  Section~\ref{sec:setup}; the closed-loop learning rate, epochs, mix and seeds
+  are in Section~\ref{sec:loop}, fixed without tuning
+  (\code{docs/prereg-closed-loop.md}, sections 2, 5 and 6).
+
+\item {\bf Experiment statistical significance}
+  \item[] Question: Does the paper report error bars suitably and correctly
+  defined or other appropriate information about the statistical significance
+  of the experiments?
+  \item[] Answer: \answerYes{}
+  % design: 2,000-draw pair bootstrap (docs/prereg-views.md, Units, metric and intervals); 10,000-draw route-cluster bootstrap (docs/prereg-closed-loop.md, section 7)
+  \item[] Justification: Comparisons carry 95\% pair-bootstrap intervals over
+  2{,}000 draws and the closed-loop tests a 10{,}000-draw route-cluster bootstrap
+  (\code{docs/prereg-views.md}; \code{docs/prereg-closed-loop.md}, section 7).
+  Section~\ref{sec:discussion} states the gaps: no correction across the 42
+  final intervals, and no interval on retention or on the test-pool and UniAD
+  floor ratios (\code{results/h21/floor-ratio-ci/report.md}).
+
+\item {\bf Experiments compute resources}
+  \item[] Question: For each experiment, does the paper provide sufficient
+  information on the computer resources (type of compute workers, memory, time of
+  execution) needed to reproduce the experiments?
+  \item[] Answer: \answerNo{}
+  % measured: SimLingo test pool 4,227 SU (docs/JOURNAL.md:1968); TF++ test pool 54.1 GPU-hours, about 1,590 SU (docs/JOURNAL.md:1951); UniAD first arrays about 17,800 SU by 2026-11-18 (docs/JOURNAL.md:1239); H21b drives 1,100 SU (docs/JOURNAL.md:1142); su_spent 7,138 on 2026-11-19, one account by sacct (docs/research/research-state.yaml:9-12); 7,307 at the H27 queue (docs/JOURNAL.md:115); UniAD caption job $1.93 for 285 new descriptions (docs/research/comparison-table.md:21-22)
+  \item[] Justification: The body gives GPU types (A40, A5000) only for H27. The
+  project's records give partial spend in Savio service units (SU), measured:
+  4{,}227 SU for SimLingo's test pool and about 1{,}590 SU (54.1 GPU-hours) for
+  TF++'s (\code{docs/JOURNAL.md}, 2026-11-09 and 2026-11-10); about 17{,}800 SU
+  for UniAD's first arrays by 2026-11-18 (\code{docs/JOURNAL.md}, 2026-11-18);
+  1{,}100 SU for the dev pool's seeds 25 and 26; and 7{,}138 SU on one account by
+  2026-11-19 (\code{docs/research/research-state.yaml}). The UniAD caption job
+  cost \$1.93 in model calls (\code{docs/research/comparison-table.md}). No
+  committed record gives a total across accounts, the closed-loop lane's cost,
+  memory or run times per experiment.
+
+\item {\bf Code of ethics}
+  \item[] Question: Does the research conducted in the paper conform, in every
+  respect, with the NeurIPS Code of Ethics
+  (\url{https://neurips.cc/public/EthicsGuidelines})?
+  \item[] Answer: \answerYes{}
+  \item[] Justification: All driving is simulated on public benchmark routes,
+  and no person's data is used (Section~\ref{sec:setup}; \code{docs/STATUS.md},
+  2026-11-11 entry, ``These are public routes''). The licence question in item 12 is
+  open.
+
+\item {\bf Broader impacts}
+  \item[] Question: Does the paper discuss both potential positive societal
+  impacts and negative societal impacts of the work performed?
+  \item[] Answer: \answerNo{}
+  \item[] Justification: The paper has no such discussion. Its only related
+  statement is the scope sentence at the end of Section~\ref{sec:intro}: no claim
+  about real vehicles or other domains.
+
+\item {\bf Safeguards}
+  \item[] Question: Does the paper describe safeguards that have been put in
+  place for responsible release of data or models that have a high risk for
+  misuse (e.g., pretrained language models, image generators, or scraped
+  datasets)?
+  \item[] Answer: \answerNA{}
+  \item[] Justification: The draft releases no model or data (item 5).
+
+\item {\bf Licenses for existing assets}
+  \item[] Question: Are the creators or original owners of assets (e.g., code,
+  data, models), used in the paper, properly credited and are the license and
+  terms of use explicitly mentioned and properly respected?
+  \item[] Answer: \answerNo{}
+  % measured: Fail2Drive MIT (docs/step0-trackA-findings.md:116; adapters/simlingo/patches/fail2drive-scenarios.patch:7); SimLingo code Apache-2.0, dataset Wayve non-commercial; Bench2Drive CC-BY-NC-ND (upstream-99p/docs/MASTER_HANDOFF.md:216-219; docs/paper/refs.bib:31); sponsor compatibility left to confirm (upstream-99p/docs/MASTER_HANDOFF.md:201)
+  \item[] Justification: Every benchmark, simulator and model is cited, but the
+  paper states no licence. The project records Fail2Drive as MIT
+  (\code{docs/step0-trackA-findings.md}), SimLingo's code as Apache-2.0 and its
+  dataset under a Wayve non-commercial licence, and Bench2Drive as CC~BY-NC-ND
+  (\code{upstream-99p/docs/MASTER\_HANDOFF.md}). It records none for CARLA, TF++,
+  UniAD, PlanT~2.0 or the language model's terms of use, and whether the
+  non-commercial terms fit the study's sponsorship is marked for confirmation
+  in the same file.
+
+\item {\bf New assets}
+  \item[] Question: Are new assets introduced in the paper well documented and is
+  the documentation provided alongside the assets?
+  \item[] Answer: \answerNA{}
+  \item[] Justification: No asset is released (item 5). The protocol is
+  described in the paper and its plans.
+
+\item {\bf Crowdsourcing and research with human subjects}
+  \item[] Question: For crowdsourcing experiments and research with human
+  subjects, does the paper include the full text of instructions given to
+  participants and screenshots, if applicable, as well as details about
+  compensation (if any)?
+  \item[] Answer: \answerNA{}
+  \item[] Justification: There are no human participants. Frame descriptions
+  come from a language model (\code{docs/prereg-views.md}, The caption row).
+
+\item {\bf Institutional review board (IRB) approvals or equivalent for research
+  with human subjects}
+  \item[] Question: Does the paper describe potential risks incurred by study
+  participants, whether such risks were disclosed to the subjects, and whether
+  Institutional Review Board (IRB) approvals (or an equivalent approval/review
+  based on the requirements of your country or institution) were obtained?
+  \item[] Answer: \answerNA{}
+  \item[] Justification: There are no study participants.
+
+\item {\bf Declaration of LLM usage}
+  \item[] Question: Does the paper describe the usage of LLMs if it is an
+  important, original, or non-standard component of the core methods in this
+  research?
+  \item[] Answer: \answerYes{}
+  % design: captions Claude Opus 5.5 (docs/prereg-views.md, The caption row); spec writer and hazard list claude-opus-5-5 (docs/prereg-closed-loop.md:66-71)
+  \item[] Justification: The caption row uses Claude Opus~5.5 to describe frames
+  and group the descriptions (Table~\ref{tab:methods};
+  \code{docs/prereg-views.md}), and the same model wrote the closed-loop
+  scenario specs and the hazard list (\code{docs/prereg-closed-loop.md}); the
+  limitations discuss what this means. This draft was also written by an agent,
+  as its title page says.
+\end{enumerate}
 
 \end{document}

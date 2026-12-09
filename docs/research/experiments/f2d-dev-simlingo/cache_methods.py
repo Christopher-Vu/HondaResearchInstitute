@@ -62,7 +62,8 @@ def axes_from(features: np.ndarray, failing: np.ndarray, ids: list[str], label: 
 
 def axes_from_partitions(partition, failing: np.ndarray, ids: list[str], label: str,
                          cuts: tuple[int, ...] = CUTS, budget: int = 10) -> list[dict]:
-    """axes_from's cut schedule for any partition(k) -> one label per failing route (j45 passes subspace clusters)."""
+    """axes_from's cut schedule for any partition(k) -> one label per failing route (j45 passes subspace clusters).
+    A negative label leaves the route out of every group (j50: routes near no archetype)."""
     rows = np.flatnonzero(failing)
     n = len(rows)
     scheduled = [k for k in cuts if k <= n]
@@ -72,7 +73,7 @@ def axes_from_partitions(partition, failing: np.ndarray, ids: list[str], label: 
         if i >= len(scheduled) and len(axes) >= budget:
             break
         labels = partition(k)
-        groups = sorted(({ids[rows[j]] for j in np.flatnonzero(labels == c)} for c in set(labels)), key=len,
+        groups = sorted(({ids[rows[j]] for j in np.flatnonzero(labels == c)} for c in set(labels) if c >= 0), key=len,
                         reverse=True)
         for g in groups:
             if frozenset(g) not in seen:
