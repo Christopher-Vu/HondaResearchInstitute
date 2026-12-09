@@ -5,6 +5,20 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-09 — Two-seed pools: H27's m23 is inside the selection-free pool's range
+
+Review r6 (concern 42) found that m23 and m40 were frozen after scoring seed 24 only, so H21b's two-seed pool of seeds
+25 and 26 ("no24") lies outside the finalists' selection. This session put pair-bootstrap intervals on the floor
+ratios of all three two-seed pools, with the protocol committed first (`results/h21/two-seed-floor/protocol.md`). The
+code reuses `floor-ratio-ci` Part 1; it reproduced every recorded point in `in-sample-reference.json` to 1e-6, and
+the rebuilt axes equalled the committed ones. Result: `results/h21/two-seed-floor/report.md`.
+
+- **Measured.** no24's m23 is 2.00 with interval [1.02, 2.55]. H27's 1.27, and its bootstrap median 1.08, both sit
+  inside it, so H27 is not below the selection-free reference on these intervals.
+- **Measured.** The gap between no24 and the pools that contain seed 24 is inside noise for m23 and m40 (paired
+  differences +0.36 [−0.20, +0.99] and +0.13 [−0.35, +0.79] for m23). No row shows a selection-specific gap.
+- A rescore, not a try; post hoc and descriptive. H27's locked `no_conclusion` is unchanged.
+
 ## 2026-12-09 — Floor-ratio intervals: m23's drop on fresh seeds is borderline
 
 This session finished the floor-ratio interval analysis (backlog item 4). A floor ratio is a row's score divided by the
