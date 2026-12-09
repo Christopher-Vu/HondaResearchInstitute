@@ -43,3 +43,14 @@ def test_axes_follow_the_a2_schedule():
     axes = j48.cache_methods.axes_from_partitions(j48.archetype_partition(x, fits), np.ones(len(x), bool), ids, "t")
     assert len({frozenset(a["rollouts"]) for a in axes}) == len(axes) >= 10
     assert sorted(fits)[:3] == [2, 3, 5]
+
+
+def test_corner_threshold_leaves_mixed_routes_out_of_every_axis():
+    x, _ = triangle()
+    centre = CORNERS.mean(0)
+    x = np.vstack([x, centre])
+    ids = [f"r{i}" for i in range(len(x))]
+    axes = j48.cache_methods.axes_from_partitions(j48.archetype_partition(x, {}, 0.5), np.ones(len(x), bool), ids, "t",
+                                                  cuts=(3,), budget=3)
+    assert all(ids[-1] not in a["rollouts"] for a in axes)
+    assert {"r0", "r1", "r2"} <= set().union(*(a["rollouts"] for a in axes))

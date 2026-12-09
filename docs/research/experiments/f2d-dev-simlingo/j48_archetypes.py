@@ -11,7 +11,8 @@ convex mix of failing routes. The archetypes sit on the corners of the failing s
 alternates simplex-constrained least squares (non-negative least squares with a heavily weighted sum-to-one row): all
 mixing weights A, then each archetype in turn (its least-squares point projected onto the failing set's hull, Cutler and
 Breiman's step, which never raises the error), from a FurthestSum start (Morup and Hansen 2012), so it has no random
-seed. A route joins the group of its dominant archetype (largest weight in A). k = 2, 3, 5, continued 6, 7, ... to
+seed. A route joins the group of its dominant archetype (largest weight in A); with --corner T (j50) only routes whose
+largest weight is at least T join, and mixed routes are left out. k = 2, 3, 5, continued 6, 7, ... to
 10 distinct axes (cache_methods.axes_from_partitions, A2), largest first within a k. Label-free: reads activations
 and the pass/fail flag only.
 """
@@ -72,10 +73,11 @@ def archetypes(x: np.ndarray, k: int, max_iter: int = 500, tol: float = 1e-7) ->
     return a, b, float(np.sum((x - a @ z) ** 2) / np.sum((x - x.mean(0)) ** 2))
 
 
-def archetype_partition(x: np.ndarray, fits: dict):
+def archetype_partition(x: np.ndarray, fits: dict, corner: float = 0.0):
     def partition(k: int) -> np.ndarray:
         fits[k] = archetypes(x, k)
-        return np.argmax(fits[k][0], axis=1)
+        a = fits[k][0]
+        return np.where(a.max(1) >= corner, a.argmax(1), -1)
     return partition
 
 
@@ -84,6 +86,7 @@ def main() -> None:
     parser.add_argument("cache", type=Path)
     parser.add_argument("--dims", type=int, default=32)
     parser.add_argument("--unwhitened", action="store_true", help="PCA scores kept at their own variance")
+    parser.add_argument("--corner", type=float, default=0.0, help="j50: least largest weight for a route to join")
     parser.add_argument("--name", default="j48-archetypes")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -94,7 +97,7 @@ def main() -> None:
     z = cache_methods.embed("m03", x, failing, args.dims, 16, 0)
     z = (z if args.unwhitened else cache_methods.standardise(z))[failing].astype(np.float64)
     fits: dict = {}
-    axes = cache_methods.axes_from_partitions(archetype_partition(z, fits), failing, ids, args.name)[:10]
+    axes = cache_methods.axes_from_partitions(archetype_partition(z, fits, args.corner), failing, ids, args.name)[:10]
     fit_summary = {str(k): {"relative_residual": round(r, 4), "median_top_weight": round(float(np.median(a.max(1))), 3),
                             "routes_per_archetype_mix": round(float(np.median((b > 1e-6).sum(1))), 1)}
                    for k, (a, b, r) in fits.items()}
