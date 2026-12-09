@@ -4,7 +4,7 @@
     PYTHONPATH=src python docs/research/experiments/f2d-dev-simlingo/j45_ssc.py CACHE_W50 --output j45-source.json
 
 Input is m15's (m23's window source): `driving_queries` L8, 50-frame window mean, standardised over all routes, PCA 32
-fitted on all routes, scores standardised (cache_methods m03). Ward groups routes that sit near each other. Sparse
+fitted on all routes, scores standardised (cache_methods m03); j46 (--unwhitened) skips that last standardisation. Ward groups routes that sit near each other. Sparse
 subspace clustering (Elhamifar and Vidal 2013) groups routes that lie on the same low-dimensional subspace through the
 pool mean, however far apart they are along it. Each failing route, scaled to unit length, is written as a sparse
 combination of the other failing routes (Lasso, no intercept; penalty 1/--ratio of the value that zeroes every
@@ -64,6 +64,7 @@ def main() -> None:
     parser.add_argument("cache", type=Path)
     parser.add_argument("--ratio", type=float, default=20.0, help="Lasso penalty = (value that zeroes all) / ratio")
     parser.add_argument("--dims", type=int, default=32)
+    parser.add_argument("--unwhitened", action="store_true", help="j46: PCA scores kept at their own variance")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--name", default="j45-ssc")
     parser.add_argument("--output", type=Path, required=True)
@@ -72,7 +73,8 @@ def main() -> None:
         ids = cache["route_id"].tolist()
         failing = np.array([not json.loads(m)["success"] for m in cache["meta"]])
         x = cache["driving_queries"][:, 1, LAYER].astype(np.float32)
-    z = cache_methods.standardise(cache_methods.embed("m03", x, failing, args.dims, 16, args.seed))
+    z = cache_methods.embed("m03", x, failing, args.dims, 16, args.seed)
+    z = z if args.unwhitened else cache_methods.standardise(z)
     coef = self_expression(unit_rows(z[failing]), args.ratio)
     partition = subspace_partition(subspace_affinity(coef), args.seed)
     axes = cache_methods.axes_from_partitions(partition, failing, ids, args.name)[:10]
