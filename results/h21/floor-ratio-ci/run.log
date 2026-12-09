@@ -1,0 +1,379 @@
+bootstrap done
+refit-draws.json 50/2000
+refit-draws.json 100/2000
+refit-draws.json 150/2000
+refit-draws.json 200/2000
+refit-draws.json 250/2000
+refit-draws.json 300/2000
+refit-draws.json 350/2000
+refit-draws.json 400/2000
+refit-draws.json 450/2000
+refit-draws.json 500/2000
+refit-draws.json 550/2000
+refit-draws.json 600/2000
+refit-draws.json 650/2000
+refit-draws.json 700/2000
+refit-draws.json 750/2000
+refit-draws.json 800/2000
+refit-draws.json 850/2000
+refit-draws.json 900/2000
+refit-draws.json 950/2000
+refit-draws.json 1000/2000
+refit-draws.json 1050/2000
+refit-draws.json 1100/2000
+refit-draws.json 1150/2000
+refit-draws.json 1200/2000
+refit-draws.json 1250/2000
+refit-draws.json 1300/2000
+refit-draws.json 1350/2000
+refit-draws.json 1400/2000
+refit-draws.json 1450/2000
+refit-draws.json 1500/2000
+refit-draws.json 1550/2000
+refit-draws.json 1600/2000
+refit-draws.json 1650/2000
+refit-draws.json 1700/2000
+refit-draws.json 1750/2000
+refit-draws.json 1800/2000
+refit-draws.json 1850/2000
+refit-draws.json 1900/2000
+refit-draws.json 1950/2000
+refit-draws.json 2000/2000
+--- resume 2026-12-09T07:04:14Z, --workers 3, refit-draws.json reused ---
+bootstrap done
+h27-refit-draws.json 50/2000
+h27-refit-draws.json 100/2000
+h27-refit-draws.json 150/2000
+h27-refit-draws.json 200/2000
+h27-refit-draws.json 250/2000
+h27-refit-draws.json 300/2000
+h27-refit-draws.json 350/2000
+h27-refit-draws.json 400/2000
+h27-refit-draws.json 450/2000
+h27-refit-draws.json 500/2000
+h27-refit-draws.json 550/2000
+h27-refit-draws.json 600/2000
+h27-refit-draws.json 650/2000
+h27-refit-draws.json 700/2000
+h27-refit-draws.json 750/2000
+h27-refit-draws.json 800/2000
+h27-refit-draws.json 850/2000
+h27-refit-draws.json 900/2000
+h27-refit-draws.json 950/2000
+h27-refit-draws.json 1000/2000
+h27-refit-draws.json 1050/2000
+h27-refit-draws.json 1100/2000
+h27-refit-draws.json 1150/2000
+h27-refit-draws.json 1200/2000
+h27-refit-draws.json 1250/2000
+h27-refit-draws.json 1300/2000
+h27-refit-draws.json 1350/2000
+h27-refit-draws.json 1400/2000
+h27-refit-draws.json 1450/2000
+h27-refit-draws.json 1500/2000
+h27-refit-draws.json 1550/2000
+h27-refit-draws.json 1600/2000
+h27-refit-draws.json 1650/2000
+h27-refit-draws.json 1700/2000
+h27-refit-draws.json 1750/2000
+h27-refit-draws.json 1800/2000
+h27-refit-draws.json 1850/2000
+h27-refit-draws.json 1900/2000
+h27-refit-draws.json 1950/2000
+h27-refit-draws.json 2000/2000
+{
+ "h21b": {
+  "routes": 593,
+  "failing": 174,
+  "primary_units": [
+   "F2D_Animals",
+   "F2D_BadParking",
+   "F2D_CustomObstacles",
+   "F2D_FullyBlocked",
+   "F2D_PedestriansOnRoad",
+   "F2D_RightConstruction"
+  ],
+  "floor": {
+   "point": 0.09014448270208222,
+   "median": 0.10679976501390398,
+   "interval": [
+    0.08734707779269725,
+    0.12682851093241004
+   ]
+  },
+  "ratios": {
+   "m23": {
+    "point": 2.107300066700586,
+    "median": 1.8208252774451243,
+    "interval": [
+     1.0641825877832625,
+     2.626417420585422
+    ]
+   },
+   "m40": {
+    "point": 1.8639678698740973,
+    "median": 1.6631620778576088,
+    "interval": [
+     0.9796742077769166,
+     2.481943294783558
+    ]
+   },
+   "B3_infraction": {
+    "point": 2.376075284968451,
+    "median": 2.004466346955898,
+    "interval": [
+     1.5996881296795784,
+     2.460980039069525
+    ]
+   },
+   "B3_behaviour": {
+    "point": 1.4750807476987675,
+    "median": 1.2807149898467007,
+    "interval": [
+     0.8173228230357477,
+     1.6975306198996514
+    ]
+   }
+  }
+ },
+ "h27": {
+  "routes": 393,
+  "failing": 126,
+  "primary_units": [
+   "F2D_Animals",
+   "F2D_BadParking",
+   "F2D_ConstructionPedestrian",
+   "F2D_ConstructionPermutations",
+   "F2D_CustomObstacles",
+   "F2D_FullyBlocked",
+   "F2D_PedestriansOnRoad"
+  ],
+  "floor": {
+   "point": 0.09849996098899552,
+   "median": 0.12314446950974937,
+   "interval": [
+    0.10542833714971347,
+    0.14264381765571854
+   ]
+  },
+  "ratios": {
+   "m23": {
+    "point": 1.2706282526911354,
+    "median": 1.0768185393609544,
+    "interval": [
+     0.7964725854186346,
+     1.4073129814262777
+    ]
+   },
+   "m40": {
+    "point": 1.3754605798507025,
+    "median": 1.1742872886312128,
+    "interval": [
+     0.7171912656835606,
+     1.6706180058222686
+    ]
+   },
+   "B3_infraction": {
+    "point": 1.8861063926487498,
+    "median": 1.6050891530073934,
+    "interval": [
+     1.2845572273124948,
+     2.053155429084789
+    ]
+   },
+   "B3_behaviour": {
+    "point": 1.1861231213775354,
+    "median": 1.0579598059797855,
+    "interval": [
+     0.791490475022538,
+     1.6794461677233214
+    ]
+   }
+  }
+ },
+ "h27_minus_h21b_67": {
+  "m23": {
+   "h27_point": 1.2706282526911354,
+   "h21b_67_median": 1.9700677133543392,
+   "h21b_67_range": [
+    1.300710020172827,
+    2.7521457757457664
+   ],
+   "h21b_67_share_at_or_below_h27_point": 0.0185,
+   "difference": -0.6994394606632037,
+   "interval": [
+    -1.7035040578360625,
+    -0.16039502624189902
+   ],
+   "sensitivity_interval": [
+    -2.213915076281589,
+    0.2880168182028852
+   ]
+  },
+  "m40": {
+   "h27_point": 1.3754605798507025,
+   "h21b_67_median": 1.9035374102994398,
+   "h21b_67_range": [
+    1.329311919358115,
+    2.678468688516577
+   ],
+   "h21b_67_share_at_or_below_h27_point": 0.0415,
+   "difference": -0.5280768304487373,
+   "interval": [
+    -1.6107688048371165,
+    0.03398974505573022
+   ],
+   "sensitivity_interval": [
+    -2.1283806262481937,
+    0.4044282349423011
+   ]
+  },
+  "B3_infraction": {
+   "h27_point": 1.8861063926487498,
+   "h21b_67_median": 2.206195474066882,
+   "h21b_67_range": [
+    1.7466288004176551,
+    2.672585813488615
+   ],
+   "h21b_67_share_at_or_below_h27_point": 0.075,
+   "difference": -0.3200890814181321,
+   "interval": [
+    -1.1551724370553464,
+    0.04341565677633794
+   ],
+   "sensitivity_interval": [
+    -1.445842145989504,
+    0.3121201351469253
+   ]
+  },
+  "B3_behaviour": {
+   "h27_point": 1.1861231213775354,
+   "h21b_67_median": 1.5689284720819674,
+   "h21b_67_range": [
+    1.1285260910964063,
+    2.10563484372337
+   ],
+   "h21b_67_share_at_or_below_h27_point": 0.0465,
+   "difference": -0.382805350704432,
+   "interval": [
+    -1.099803755339951,
+    0.21360527027309878
+   ],
+   "sensitivity_interval": [
+    -1.4665087797091694,
+    0.450949053911628
+   ]
+  }
+ },
+ "deviation_d1_h27_refit": {
+  "h27": {
+   "m23": {
+    "point": 1.2706282526911354,
+    "median": 1.4775926450672796,
+    "interval": [
+     0.9029339192286799,
+     2.2149626135159983
+    ]
+   },
+   "m40": {
+    "point": 1.3754605798507025,
+    "median": 1.4033429781414664,
+    "interval": [
+     0.8220368703656818,
+     2.160415639025362
+    ]
+   },
+   "B3_infraction": {
+    "point": 1.8861063926487498,
+    "median": 1.5852457796976764,
+    "interval": [
+     1.260842466780786,
+     2.0446381531941853
+    ]
+   },
+   "B3_behaviour": {
+    "point": 1.1861231213775354,
+    "median": 1.197095584412018,
+    "interval": [
+     0.8424405432559275,
+     1.7227443590232443
+    ]
+   }
+  },
+  "h27_minus_h21b_67": {
+   "m23": {
+    "h27_point": 1.2706282526911354,
+    "h21b_67_median": 1.9700677133543392,
+    "h21b_67_range": [
+     1.300710020172827,
+     2.7521457757457664
+    ],
+    "h21b_67_share_at_or_below_h27_point": 0.0185,
+    "difference": -0.6994394606632037,
+    "interval": [
+     -1.4994994194915607,
+     0.4978871866378648
+    ],
+    "sensitivity_interval": [
+     -1.9420229314774191,
+     0.870865274776695
+    ]
+   },
+   "m40": {
+    "h27_point": 1.3754605798507025,
+    "h21b_67_median": 1.9035374102994398,
+    "h21b_67_range": [
+     1.329311919358115,
+     2.678468688516577
+    ],
+    "h21b_67_share_at_or_below_h27_point": 0.0415,
+    "difference": -0.5280768304487373,
+    "interval": [
+     -1.4602574783352835,
+     0.4685894335759652
+    ],
+    "sensitivity_interval": [
+     -1.9301035139667777,
+     0.7702123455383365
+    ]
+   },
+   "B3_infraction": {
+    "h27_point": 1.8861063926487498,
+    "h21b_67_median": 2.206195474066882,
+    "h21b_67_range": [
+     1.7466288004176551,
+     2.672585813488615
+    ],
+    "h21b_67_share_at_or_below_h27_point": 0.075,
+    "difference": -0.3200890814181321,
+    "interval": [
+     -1.1835737714160954,
+     0.039317651516978774
+    ],
+    "sensitivity_interval": [
+     -1.4675036582591978,
+     0.30553284138757875
+    ]
+   },
+   "B3_behaviour": {
+    "h27_point": 1.1861231213775354,
+    "h21b_67_median": 1.5689284720819674,
+    "h21b_67_range": [
+     1.1285260910964063,
+     2.10563484372337
+    ],
+    "h21b_67_share_at_or_below_h27_point": 0.0465,
+    "difference": -0.382805350704432,
+    "interval": [
+     -1.0307100165801981,
+     0.3262642048083239
+    ],
+    "sensitivity_interval": [
+     -1.3970478441573753,
+     0.6115174584262143
+    ]
+   }
+  }
+ }
+}
+exit 0
