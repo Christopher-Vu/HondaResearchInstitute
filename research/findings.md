@@ -26,8 +26,8 @@ says what they mean together; every number below is copied from them.
    (A2 627, A3 664).
 
 5. **Fresh seeds (H27, protocol-first, locked read `no_conclusion`).** On unseen SimLingo seeds 27 and 28, m23's
-   ratio is 1.27, below every in-sample two-seed pool (1.64-2.00) and the lowest same-size in-sample draw (1.33);
-   m40 1.38. The unsearched infraction log is at 1.89, just below its in-sample range (2.00-2.18). The direction would fit selection inflation, but the infraction
+   ratio is 1.27, below every two-seed dev pool (1.64-2.00) and the lowest same-size dev draw (1.33);
+   m40 1.38. The unsearched infraction log is at 1.89, just below its dev-pool range (2.00-2.18). The direction would fit selection inflation, but the infraction
    log also fell and the locked rule reads no conclusion; the unit set changed, and seed 28 drove on A5000s (`results/h27/report.md`).
    Bias-corrected intervals (post hoc, measured) lift the seeds-25-26 pool's m23 lower end to 1.54 (BCa) or 1.44
    (basic), above H27's 1.27, so the percentile "inside its range" reading does not survive a bias correction; read
