@@ -47,3 +47,17 @@ $PY $OUT/match.py $OUT/axes/j63-source.json $OUT/axes/j62-source.json  # label-f
 $PY $OUT/match.py $OUT/axes/j63-source.json $OUT/axes/j59-source.json  # label-free, before scoring
 $PY $OUT/match.py $OUT/axes/j63.json $OUT/axes/m23.json                # label-free, before scoring
 score j63 266
+
+# Label-free check quoted in j64's row (what j62's and j63's distances read, run after j63's score). Not scored, not a try.
+$PY $OUT/diag.py $W50 $FRAMES $OUT/diag/j62-j63-diag.json
+
+# j64 (row committed in 104d52d before its score). Try 264 + 3.
+cp results/h21/j59/axes/j60-source.json $OUT/axes/
+$PY $D/j62_sig.py $W50 $FRAMES --log --with-point --name j64-logsig-point-ward --output $OUT/axes/j64-source.json
+$PY $D/pool_axes.py --name j64-logsigpointL8+routeL8 --source $OUT/axes/j64-source.json --source $OUT/axes/route-L8.json --output $OUT/axes/j64.json
+$PY $OUT/match.py $OUT/axes/j64-source.json $OUT/axes/m15-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/m15-source.json $OUT/axes/j64-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j64-source.json $OUT/axes/j63-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j64-source.json $OUT/axes/j60-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j64.json $OUT/axes/m23.json                # label-free, before scoring
+score j64 267
