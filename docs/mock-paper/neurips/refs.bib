@@ -38,14 +38,15 @@
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): tfpp-carla-garage [confirmed]
-% venue unconfirmed 2026-11-20: openalex W4405355500 has only arxiv 2412.09602; the arXiv comment
-% calls it a technical report for the CVPR 2024 Workshop on Foundation Models for Autonomous
-% Systems. No proceedings record found, so the booktitle is left as the audit has it
-@inproceedings{zimmerlin2024hidden,
-  title     = {Hidden Biases of End-to-End Driving Datasets},
-  author    = {Zimmerlin, Julian and Bei{\ss}wenger, Jens and Jaeger, Bernhard and Geiger, Andreas and Chitta, Kashyap},
-  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)},
-  year      = {2024}
+% venue checked 2026-12-08: the arXiv comment calls it a technical report for the CVPR 2024 Workshop
+% on Foundation Models for Autonomous Systems (challenge runner-up), and none of the 78 CVPR 2024
+% workshop proceedings on openaccess.thecvf.com lists it, so it is cited as a preprint, not CVPRW
+@article{zimmerlin2024hidden,
+  title   = {Hidden Biases of End-to-End Driving Datasets},
+  author  = {Zimmerlin, Julian and Bei{\ss}wenger, Jens and Jaeger, Bernhard and Geiger, Andreas and Chitta, Kashyap},
+  journal = {arXiv preprint arXiv:2412.09602},
+  note    = {Technical report, CVPR 2024 Workshop on Foundation Models for Autonomous Systems},
+  year    = {2024}
 }
 
 % verified crossref 2026-11-20 (also openalex W4386076400)
@@ -189,6 +190,8 @@
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): swann-sae-vla-2026 [confirmed]; drvla-sae-pi05 [confirmed]
+% venue checked 2026-12-08: listed at https://www.corl.org/program/accepted-papers (OpenReview LfugZN8AN2);
+% no PMLR volume yet, so no pages
 @inproceedings{swann2026sparse,
   title     = {Sparse Autoencoders Reveal Interpretable and Steerable Features in {VLA} Models},
   author    = {Swann, Aiden and McGranahan, Lachlain and Buurmeijer, Hugo and Kennedy III, Monroe and Schwager, Mac},
@@ -196,17 +199,19 @@
   year      = {2026},
   eprint    = {2603.19183},
   archivePrefix = {arXiv},
-  note      = {Venue per the authors' repository (https://github.com/swannaiden/drvla)}
+  note      = {To appear}
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): eventsae-vla-2026 [confirmed]
-% venue unconfirmed 2026-11-20: the arXiv 2605.17204v2 comment says "NeurIPS 2026 camera-ready
-% version", but openalex W7161737797 lists only arXiv and no proceedings record was found; left as preprint
-@article{jin2026eventsae,
-  title   = {Event-Grounded Sparse Autoencoders for Vision-Language-Action Policies},
-  author  = {Jin, Xinchen and Chatterjee, Aditya and Kumar, Pranav and Paleja, Rohan},
-  journal = {arXiv preprint arXiv:2605.17204},
-  year    = {2026}
+% venue checked 2026-12-08: NeurIPS 2026 main-conference poster (https://neurips.cc/virtual/2026/poster/151283);
+% the proceedings are not yet published, so there are no pages
+@inproceedings{jin2026eventsae,
+  title         = {Event-Grounded Sparse Autoencoders for Vision-Language-Action Policies},
+  author        = {Jin, Xinchen and Chatterjee, Aditya and Kumar, Pranav and Paleja, Rohan},
+  booktitle     = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year          = {2026},
+  eprint        = {2605.17204},
+  archivePrefix = {arXiv}
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): driving-wrong-way-sae-e2e [confirmed]
@@ -220,10 +225,12 @@
 % audit (upstream-99p/docs/CITATION_AUDIT.md): depthwise-probing-driving-vla-2026 [confirmed]
 % venue unconfirmed 2026-11-20: the arXiv 2608.07361 comment says "Accepted at the 6th DriveX
 % Workshop ... ECCV 2026", but openalex W7202128452 lists only arXiv; left as preprint
+% venue checked 2026-12-08: listed under accepted papers at https://drivex-workshop.github.io/eccv2026/
 @article{babu2026depthwise,
   title   = {Depth-Wise Probing and Pruning of the Planning Token in a Driving Vision-Language-Action Model},
   author  = {Babu, Harisankar and Coors, Benjamin and Lang, Christopher and Berkemeyer, Hendrik and Asfour, Tamim and Foell, Simon},
   journal = {arXiv preprint arXiv:2608.07361},
+  note    = {6th DriveX Workshop, ECCV 2026},
   year    = {2026}
 }
 
@@ -296,6 +303,7 @@
 % venue not confirmed by api 2026-11-20: openalex W4387838419 has only arxiv 2310.12432, whose
 % comment says "7th Conference on Robot Learning (CoRL 2023)"; the PMLR volume and pages are
 % unchecked and left as the audit has them
+% pages checked 2026-12-08: https://proceedings.mlr.press/v229/zhang23g.html (PMLR 229:2357-2372)
 @inproceedings{zhang2023cat,
   title     = {{CAT}: Closed-loop Adversarial Training for Safe End-to-End Driving},
   author    = {Zhang, Linrui and Peng, Zhenghao and Li, Quanyi and Zhou, Bolei},
