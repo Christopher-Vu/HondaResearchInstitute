@@ -16,7 +16,9 @@ Each diagram becomes a persistence landscape (Bubenik 2015, JMLR 16:77-102): its
 sampled at --grid radii from 0 to the largest finite death over all failing routes. The H0 and H1 blocks are each
 centred and scaled to unit total variance (j56's equal_blocks) and put side by side; the distance is Euclidean, so
 Ward linkage (m15's and m23's) is exact. Ward on the failing routes at k = 2, 3, 5, continued to 10 distinct axes
-(cache_methods.axes_from_partitions, A2), largest first within a k. Reads activations and the pass/fail flag only.
+(cache_methods.axes_from_partitions, A2), largest first within a k. j60 (--with-point) puts m15's point beside the
+landscapes, each block centred and scaled to unit total variance, as j57 did for the DMD operator. Reads activations
+and the pass/fail flag only.
 """
 from __future__ import annotations
 
@@ -98,7 +100,7 @@ def landscape(bars: np.ndarray, grid: np.ndarray, layers: int) -> np.ndarray:
 
 
 def failing_clouds(cache_path: Path, frames_path: Path, dims: int, seed: int):
-    """Route ids, the failing mask and each failing route's frame cloud in m15's PCA (j51_swd.m15_frame_clouds)."""
+    """Route ids, the failing mask, and each failing route's m15 point and frame cloud (j51_swd.m15_frame_clouds)."""
     with np.load(cache_path) as cache:
         ids = cache["route_id"].tolist()
         failing = np.array([not json.loads(m)["success"] for m in cache["meta"]])
@@ -108,8 +110,8 @@ def failing_clouds(cache_path: Path, frames_path: Path, dims: int, seed: int):
             raise SystemExit("j59: frames.npz and the window cache list routes in a different order")
         frames = f["frames"][:, [int(v) for v in f["layers"]].index(LAYER)].astype(np.float64)
         n_frames = f["n_frames"]
-    _, clouds = load("j51_swd").m15_frame_clouds(window, frames, n_frames, dims, seed)
-    return ids, failing, [clouds[i] for i in np.flatnonzero(failing)]
+    points, clouds = load("j51_swd").m15_frame_clouds(window, frames, n_frames, dims, seed)
+    return ids, failing, points[failing], [clouds[i] for i in np.flatnonzero(failing)]
 
 
 def topo_features(clouds: list[np.ndarray], layers: int, grid: int):
@@ -131,12 +133,16 @@ def main() -> None:
     parser.add_argument("--dims", type=int, default=32)
     parser.add_argument("--layers", type=int, default=5)
     parser.add_argument("--grid", type=int, default=50)
+    parser.add_argument("--with-point", action="store_true", help="j60: m15's point beside the landscapes, equal weight")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--name", default="j59-rips-ward")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    ids, failing, clouds = failing_clouds(args.cache, args.frames, args.dims, args.seed)
+    ids, failing, points, clouds = failing_clouds(args.cache, args.frames, args.dims, args.seed)
     features, h0, h1 = topo_features(clouds, args.layers, args.grid)
+    topology = pdist(features)
+    if args.with_point:
+        features = load("j56_dmd").equal_blocks(points, features)
     tree = linkage(features, method="ward")
     axes = load("cache_methods").axes_from_partitions(lambda k: fcluster(tree, t=k, criterion="maxclust"), failing,
                                                       ids, args.name)[:10]
@@ -144,6 +150,7 @@ def main() -> None:
     spread = np.array([np.sqrt(((c - c.mean(0)) ** 2).sum(1).mean()) for c in clouds])
     longest = [float((b[:, 1] - b[:, 0]).max()) if len(b) else 0.0 for b in h1]
     diagnostics = {"spearman_with_mean_distance": round(float(spearmanr(distances, pdist(np.stack([c.mean(0) for c in clouds])))[0]), 4),
+                   "spearman_with_topology_distance": round(float(spearmanr(distances, topology)[0]), 4),
                    "spearman_with_spread_difference": round(float(spearmanr(distances, pdist(spread[:, None]))[0]), 4),
                    "median_distance": round(float(np.median(distances)), 4),
                    "median_frames": float(np.median([len(c) for c in clouds])),
