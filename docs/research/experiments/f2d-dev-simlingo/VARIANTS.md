@@ -1858,3 +1858,46 @@ of the next frame's centred energy unexplained (median relative error 0.51), so 
 linear at rank 8. The section stops at three of the five allowed tries (258 + 3 = 261 methods tried). The moves left
 (another rank, eigenvalue angles beside the moduli, the moduli beside m15's point) would each choose a knob or a
 feature by its score. Nothing is frozen, there is no `protocol.md`, and H27 was not read.
+
+### Exploratory, H21b pool, laptop j59+ (2026-12-09), persistent homology of frame clouds, rows written before any score
+
+Laptop worker 20261209-101616-17680. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can enter
+the UniAD read, and H27 is not read here.
+- **Family choice.** No row in this log describes a route by the topology of its frames (`grep -i` for topolog,
+  persisten, homolog, ripser and betti found nothing on 2026-12-09). Persistent homology asks how a route's frame cloud
+  is connected as a distance scale grows: when its clumps and branches merge (0-dimensional bars, H0) and which loops
+  open and close (1-dimensional bars, H1). The nearest rows differ as follows:
+  - **j52** (centred sliced Wasserstein) compares how two clouds' frames spread along random directions. Persistence
+    reads only distances inside one cloud, so it sees gaps, clumps and loops that a spread along a line does not.
+  - **j56-j58** read the linear rule from one frame to the next. Persistence ignores order and reads the set the path
+    covers.
+- **Recipe.** `j59_topo.py`: each failing route is the cloud of its valid frames in
+  `results/savio/f2d-h21b/pool/frames.npz` (`driving_queries` L8, last W = 50 frames at most, 21 to 50), projected with
+  m15's PCA 32 exactly as `j51_swd.m15_frame_clouds` (as j53 and j56). Vietoris-Rips persistence in dimensions 0 and 1
+  with Euclidean frame distances. No persistence library is installed (ripser, gudhi, giotto-tda, persim and dionysus
+  checked on 2026-12-09; installing needs the network), so this is a small numpy version: H0 from Kruskal's union-find,
+  H1 by Z/2 reduction of the triangle boundary matrix (the standard algorithm; Edelsbrunner, Letscher and Zomorodian
+  2002; citation not yet checked against the ledger), triangles only up to the enclosing radius, where the complex is a
+  cone and every loop has died (asserted). Each diagram becomes a persistence landscape (Bubenik 2015, JMLR 16:77-102;
+  not yet checked against the ledger): 5 layers sampled at 50 radii from 0 to the largest finite death over all failing
+  routes, per dimension. The H0 and H1 blocks are each centred and scaled to unit total variance (j56's
+  `equal_blocks`), so loops and branches carry equal weight. The distance is Euclidean, so Ward (m15's and m23's
+  linkage) is exact. Ward at k = 2, 3, 5, continued to 10 distinct axes (A2), largest first within a k; pooled window
+  source first, then whole-route L8 (m23's order, as j56). Layers 5 and grid 50 were fixed before any output was seen
+  and are not changed by a score. Tests: `tests/test_j59_topo.py` (12 points on a circle give one long loop from the
+  neighbour chord 2 sin(π/12) to √3; H1 bars agree with brute-force Z/2 Betti numbers at every radius on random clouds;
+  H0 deaths are single-linkage heights, with a repeated frame; a landscape of one bar is a tent).
+- **Pool and scoring** exactly as `results/h21/j56/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j59/`. The tried count starts at 261.
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j59/heldout-protocol.md` (exact command, inputs and the decision
+  rule for its one held-out H27 score) and the section stops; this worker does not score H27. A try after j59 runs
+  only if no earlier try is a lead, changes one thing, and takes its reason from label-free output (activations and
+  pass/fail only) or the scores already read; its row is committed before its score. A try whose distance ranks pairs
+  above 0.9 (Spearman) as the distance between route means does collapses to m15 and is stopped, not scored.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j59 | 2026-12-09 | H21b | `j59_topo.py` defaults: m15's PCA 32 on every frame; per failing route Vietoris-Rips persistence in dimensions 0 and 1; H0 and H1 landscapes (5 layers, 50 radii), equal block weight; Ward at k = 2, 3, 5 continued to 10 distinct axes; pooled window source first, then whole-route L8. Label-free output before scoring: Spearman correlation between the landscape distances and the distances between route means 0.06 (far below 0.9, so no collapse to m15's points; persistence reads only distances inside a cloud, so it is blind to location by construction), and 0.35 with the difference in cloud spread (root mean square distance from the cloud's mean; median 7.56), so cloud size is part of the distance but does not dominate it; median 9 H1 bars per route, 1% of routes have none; the longest loop lives a median 1.15, small against the median largest H0 death of 7.98, so the loops are small next to the gaps between clumps; source sizes 113, 61, 40, 21, 100, 20, 13, 1, 86, 14, best-match Jaccard to m15's axes 0.01 to 0.61 (m15's 7-route axis matched at 0.18, its 8-route axis at 0.31, its 4-route axis at 0.05, its 3-route axis at 0.23), to j52's 0.01 to 0.55 and to j58's 0.03 to 0.56; pooled 113, 166, 61, 8, 40, 21, 12, 116, 38, 13 (best match to m23's axes 0.15 to 1.00) | | | 261 + 1 |
