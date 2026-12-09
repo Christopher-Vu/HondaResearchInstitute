@@ -1919,3 +1919,70 @@ scale. The section stops at three of the five allowed tries (261 + 3 = 264 metho
 time-delay embedding to make the order of frames count, clouds scaled to unit spread, the loop block alone without
 the point, other landscape sizes) would each choose a knob by its score after three rows that were all far below m23
 on PedestriansOnRoad. Nothing is frozen, there is no `heldout-protocol.md`, and H27 was not read.
+
+### Exploratory, H21b pool, laptop j62+ (2026-12-09), path signatures of frame trajectories, rows written before any score
+
+Laptop worker 20261209-142750-25572. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can enter
+the UniAD read, and H27 is not read here.
+- **Family choice.** No row in this log describes a route by the signature of its frame path (`grep -i` for
+  signature, lead-lag and iisig found nothing on 2026-12-09), and j59's report names a version that uses the order
+  of frames as not run. The truncated path signature (Lyons 1998; Chevyrev and Kormilitzin 2016, arXiv:1603.03788;
+  neither yet checked against the citation ledger) lists the iterated integrals of the path through activation
+  space. Level 1 is the total increment. Level 2 holds the ordered products of increments, and its antisymmetric part
+  is the signed area swept between each pair of coordinates, which changes when frames are reordered. Level 3 holds
+  ordered triples. The nearest rows differ as follows:
+  - **j53-j55** (DTW) align two sequences frame by frame. The signature compares paths without alignment and reads
+    the order of moves as areas.
+  - **j56-j58** (DMD) fit one linear rule from frame to frame. The signature assumes no rule.
+  - **j59-j61** (persistence) read the frames as an unordered set.
+- **Recipe.** `j62_sig.py`: each failing route is the sequence of its valid frames in
+  `results/savio/f2d-h21b/pool/frames.npz` (`driving_queries` L8, last W = 50 frames at most), projected with m15's
+  PCA 32 exactly as `j51_swd.m15_frame_clouds` (as j53, j56 and j59), cut to the first d = 6 whitened components. The
+  path gets a time channel (0 to 1 over the route's frames) and a basepoint (the origin before the first frame), so
+  7 channels. No signature library is installed (iisignature, esig and signatory checked on 2026-12-09; installing
+  needs the network), so levels 1 to 3 are computed in numpy by Chen's identity (the signature of a concatenation is
+  the tensor product of the pieces' signatures; a linear piece with increment h has signature exp(h)). Each level is
+  a block, centred and scaled to unit total variance (j56's `equal_blocks`), so levels 1, 2 and 3 carry equal weight.
+  The distance is Euclidean, so Ward (m15's and m23's linkage) is exact. Ward at k = 2, 3, 5, continued to 10
+  distinct axes (A2), largest first within a k; pooled window source first, then whole-route L8 (m23's order, as
+  j59). d = 6, the time scale, the basepoint, level 3 and equal level weights were fixed before any output was seen
+  and are not changed by a score. Tests: `tests/test_j62_sig.py` (level-2 antisymmetric part equals the shoelace
+  signed area; a unit square has area 1; the signature of a concatenation equals the tensor product; splitting a
+  segment changes nothing; level 3 matches a fine Riemann sum; the log-signature of one segment is its increment and
+  of two segments has level 2 equal to half their bracket; the lead-lag area is half the quadratic variation).
+- **Label-free checks** printed by the script before scoring: Spearman correlation of the pair distances with the
+  distances between route means (m15's points; above 0.9 means it collapses to m15 and is not scored), and with the
+  same feature computed after shuffling each route's frame order (seed 0; near 1 would mean the order is not read);
+  the share of level 2's variance in its antisymmetric (area) part. `match.py` gives source sizes and best-match
+  Jaccard to m15's and m23's axes.
+- **Pool and scoring** exactly as `results/h21/j59/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j62/`. The tried count starts at 264.
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j62/heldout-protocol.md` and the section stops; this worker does
+  not score H27. A try after j62 runs only if no earlier try is a lead, changes one thing, and takes its reason from
+  label-free output or the scores already read; its row is committed before its score. Stop early when two tries sit
+  at or below m23 with intervals including or below zero and no label-free sign of a different grouping.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j62 | 2026-12-09 | H21b | `j62_sig.py` defaults: m15's PCA 32 on every frame, first 6 whitened components; time channel (0 to 1) and basepoint; signature levels 1 to 3 by Chen's identity, each level an equal-weight block; Ward at k = 2, 3, 5 continued to 10 distinct axes; pooled window source first, then whole-route L8. Label-free output before scoring: Spearman correlation between the signature distances and the distances between route means 0.06 (far below 0.9, no collapse; per level 0.22, −0.01 and −0.10), and with the distances between the means of the 6 kept components 0.26; with the same feature after shuffling each route's frame order 0.57, so the order of frames moves the distance a lot; the antisymmetric (area) part carries 80% of level 2's variance; source sizes 127, 47, 122, 5, 51, 46, 25, 32, 15, 35, best-match Jaccard to m15's axes 0.04 to 0.71 (m15's 7-route axis matched at 0.20, its 8-route axis at 0.16, its 4-route axis at 0.11, its 3-route axis at 0.09), to j59's 0.05 to 0.60 and to j58's 0.06 to 0.56; pooled 127, 166, 47, 8, 5, 12, 51, 116, 46, 38 (best match to m23's axes 0.04 to 1.00) | 0.309 (0.274 / 0.529 / 0.122); rank-averaged 0.196; failing-only chance 0.122; recall at 0.5 0.33; decoy hit rate 0.1 | top-10: +0.156 [+0.029, +0.308], p 0.003 / −0.086 [−0.264, +0.048], p 0.788; rank-averaged: +0.081 [+0.021, +0.166] / −0.092 [−0.224, +0.012] | 264 + 1 |
+| j63 | 2026-12-09 | H21b | `j62_sig.py --log`: j62 with one change, each route's truncated log-signature (the tensor logarithm, log(1 + x) = x − x²/2 + x³/3, at levels 1 to 3) replaces its signature; path (first 6 whitened components of m15's PCA 32, time channel, basepoint), equal-weight level blocks, Ward, k schedule and pool as j62. Reason, from j62's label-free output and score: by the shuffle identity, the symmetric part of signature level 2 is fixed by level 1 (it is half the increment's outer product; 20% of j62's level-2 variance), and level 3 likewise repeats products of lower levels, so j62's equal level weights partly re-count the endpoint. The log-signature keeps only what each level adds: level 2 becomes the signed areas alone, level 3 the order of moves among triples. j62 lifted CustomObstacles above the whole-route view (0.274 against 0.210) but sat at chance on PedestriansOnRoad (0.122) and below m23 (rank-averaged −0.092 [−0.224, +0.012]); this try asks whether the order-only part groups routes better once the re-counted part is gone. Label-free output before scoring: Spearman correlation between the log-signature distances and the distances between route means 0.03 (far below 0.9, no collapse; per level 0.22, −0.09 and −0.12), with the distances between the means of the 6 kept components 0.22; with the same feature after shuffling each route's frame order 0.60; level 2 is all area (share 1.00, as it must be); source sizes 169, 5, 148, 21, 122, 15, 11, 84, 38, 74, best-match Jaccard to m15's axes 0.04 to 0.93 (m15's 7-route axis matched at 0.09, its 8-route axis at 0.07, its 4-route axis at 0.05, its 3-route axis at 0.04), to j62's 0.24 to 1.00 (its 5-route group is j62's exactly) and to j59's 0.05 to 0.64; pooled 169, 5, 8, 21, 12, 122, 116, 15, 38, 11 (best match to m23's axes 0.04 to 1.00) | 0.270 (0.210 / 0.529 / 0.071); rank-averaged 0.200; failing-only chance 0.124; recall at 0.5 0.33; decoy hit rate 0.1 | top-10: +0.118 [−0.011, +0.285], p 0.036 / −0.124 [−0.313, +0.033], p 0.850; rank-averaged: +0.084 [+0.004, +0.189] / −0.088 [−0.234, +0.026] | 264 + 2 |
+| j64 | 2026-12-09 | H21b | `j62_sig.py --log --with-point`: j63 with one change, the feature is m15's point (the route's PCA 32 score, m23's window input) beside j63's log-signature, the two blocks centred and scaled to unit total variance (`equal_blocks`, as j57 and j60), so location and order carry equal weight; the weight is fixed by that rule, not chosen by a score. Path, log-signature, Ward, k schedule and pool as j63. Reason, from j62's and j63's scores and a label-free check after j63's (`results/h21/j62/diag/j62-j63-diag.json`, activations and pass/fail only, not scored, not a try): both rows are blind to location (Spearman with the distances between route means 0.06 and 0.03) and at or near chance on PedestriansOnRoad (0.122 and 0.071), as every location-blind row before them (j52, j55, j56, j59); m15's location is what carries m23's pedestrian axis, so the only way this family can beat m23 is by adding order to location. The check shows the signature reads something else than size: its distance ranks pairs −0.05 as the difference in quadratic variation does, −0.03 as path length does and 0.23 as the spread of the 6 kept components does, the frames are smooth in time (median lag-1 autocorrelation 0.80), and time-reversing every route changes the distance (Spearman 0.80 with the reversed feature). A lead-lag try was set aside: it adds each coordinate's quadratic variation as an area, which is a roughness size the signature does not read now and which j52's spread reading (0.068) suggests is not where failure type is. Label-free output before scoring: Spearman correlation between the joined distances and the distances between route means 0.71 (below 0.9, no collapse), with j63's log-signature distances 0.64; with the same joined feature after shuffling each route's frame order 0.77; source sizes 169, 5, 130, 39, 86, 44, 31, 8, 26, 5, best-match Jaccard to m15's axes 0.04 to 1.00 (m15's 8-route axis matched at 1.00, its 7-route axis at 0.50, its 4-route axis at 0.12, its 3-route axis at 0.55), to j63's 0.07 to 1.00 and to j60's 0.06 to 0.89; pooled 169, 5, 8, 130, 39, 12, 86, 116, 44, 31 (best match to m23's axes 0.04 to 1.00); the source's group that equals m15's 8-route axis is its eighth, so pooling leaves it out | 0.294 (0.210 / 0.529 / 0.143); rank-averaged 0.197; failing-only chance 0.123; recall at 0.5 0.33; decoy hit rate 0.1 | top-10: +0.142 [+0.010, +0.308], p 0.013 / −0.101 [−0.270, +0.017], p 0.914; rank-averaged: +0.081 [+0.010, +0.166] / −0.092 [−0.220, −0.004] | 264 + 3 |
+
+Scored 2026-12-09 on the laptop (measured; exploratory, dev, H21b only; `results/h21/j62/report.md`). **No lead** under
+this section's rule: no row's rank-averaged difference from m23 has its interval above zero (j62 −0.092
+[−0.224, +0.012], j63 −0.088 [−0.234, +0.026], j64 −0.092 [−0.220, −0.004], the last below m23). All three are above
+B3-behaviour on the rank-averaged score and level with B3-infraction. Wall stays at the whole-route L8 view's 0.529 in
+every row. PedestriansOnRoad is 0.122 (j62, signature), 0.071 (j63, log-signature) and 0.143 (j64, log-signature
+beside m15's point), against m23's 0.444 and failing-only chance near 0.123. CustomObstacles moved once, to 0.274 in
+j62 (0.210 otherwise). Reading: on this input the order of frames, as the signature reads it, does not carry failure
+type. The signature distance is blind to location (Spearman 0.03 to 0.06 with the distance between route means), and it
+does read order (time reversal and shuffling change it; Spearman 0.80 and 0.60 for j63). Beside m15's point it pulls
+m23's window groups off the pedestrian axis, as the DMD operator (j57) and topology (j60) did. j64's source holds
+m15's 8-route axis exactly, as its eighth group, so pooling leaves it out. The section stops at three of the five
+allowed tries (264 + 3 = 267 methods tried) under its stop rule: j63 and j64 both sit below m23, and j64's
+label-free check shows its grouping moving back towards m15's (best match 1.00 and 0.93 to m15's axes) rather than to
+a new one. The moves left (lead-lag, other d, other level weights) would each choose a knob by its score. Nothing is
+frozen, there is no `heldout-protocol.md`, and H27 was not read.

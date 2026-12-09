@@ -1,0 +1,20 @@
+{
+ "median_lag1_autocorrelation_6_dims": 0.796,
+ "median_quadratic_variation": 52.36,
+ "median_path_length": 40.14,
+ "median_spread_6_dims": 1.9,
+ "j62": {
+  "with_quadratic_variation_difference": -0.0332,
+  "with_path_length_difference": -0.0072,
+  "with_spread_difference": 0.2675,
+  "with_point_distance": 0.0638,
+  "with_time_reversed_feature": 0.7109
+ },
+ "j63": {
+  "with_quadratic_variation_difference": -0.0454,
+  "with_path_length_difference": -0.0285,
+  "with_spread_difference": 0.2318,
+  "with_point_distance": 0.0275,
+  "with_time_reversed_feature": 0.7976
+ }
+}
