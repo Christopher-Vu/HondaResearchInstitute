@@ -71,16 +71,18 @@ behaviour, one model (UniAD) kept blind until its pre-registered interim read, a
 from random groups, added after the read. Three findings follow.
 % measured: caption UniAD primary +0.048 [0.010, 0.114]; pooled primary +0.065 [0.030, 0.095] (docs/research/comparison-table.md, Final UniAD read)
 % measured: UniAD 2 primary units, 16 + 11 = 27 failing routes (docs/research/comparison-table.md:7-8); review 2026-12-08 fix (b)
+% design: pooled caption rule recorded after the interim read, awaiting Chris's confirmation (docs/prereg-views.md:55-60; docs/STATUS.md:15); review 2026-12-08 r2 fix (d)
 First, grouping a language model's descriptions of the camera frames before each
 failure is the only method that ranks above behaviour on all three models and
 pooled (UniAD, two units with 27 failing routes, $+0.048$ $[0.010, 0.114]$;
-pooled $+0.065$ $[0.030, 0.095]$). It
+pooled $+0.065$ $[0.030, 0.095]$, under a pooling rule for the caption row that
+is not yet confirmed). It
 describes what is in view and does not read the driving model.
 % measured (post hoc): retention = UniAD floor ratio / SimLingo floor ratio: img-mean 1.16, query-mean 1.01, caption 0.93, B3-infraction 0.61, B3-behaviour 0.45, m40 0.36, B7-pool 0.35, m23 0.27 (dashboard/src/data/transfer.json, made by docs/mock-paper/figures/make_figures.py)
 % measured (post hoc): B3-behaviour 0.95 on UniAD (docs/mock-paper/figures/make_figures.py; floors from results/h21/chance-floor/chance.json null2 best_size_mean; scores from report.md section C)
 Second, in a descriptive analysis added after the read, we divide each score by
-a floor from random groups. From SimLingo, the pool on which the activation
-search was developed, to the blind model, captions and two window-mean
+a floor from random groups. From SimLingo's test pool, which the activation
+search had used, to the blind model, captions and two window-mean
 activation views kept their level against that floor. Behaviour, a
 sparse-dictionary rival and the two search finalists kept under half of theirs
 (retention 0.27 to 0.45), the infraction log 0.61, and behaviour sits at the
@@ -209,6 +211,13 @@ development data the finalists gained mostly through it.
 \paragraph{Models and what was blind.}
 SimLingo~\citep{Renz2025cvpr}, a vision-language-action driving model, is the
 model the activation search was developed on.
+% measured: test pool seeds 101-106, 1,185 scored routes, 357 failing (docs/STATUS.md:500; results/h21/chance-floor/report.md:55-57); dev pool seeds 24-26 (H21b), 593 routes, 174 failing (docs/prereg-views.md:76; results/h21/chance-floor/report.md:82-84); review 2026-12-08 r2 fix (d)
+It has two pools in this paper, and the search saw both. The \emph{test pool}
+(traffic seeds 101--106; 1{,}185 scored routes, 357 failing) is where this
+comparison scores SimLingo; the search used it in its first two rounds. The
+\emph{dev pool} (seeds 24--26; 593 routes, 174 failing) was a second search
+pool and never counts as evidence for the comparison. Every SimLingo number
+names its pool.
 % date: finalists frozen 2026-11-17; m23 ties on TransFuser++ (../main.tex, Timeline) -- tag reused from ../main.tex
 TransFuser++ (TF++)~\citep{jaeger2023hidden,zimmerlin2024hidden}, a camera and
 LiDAR model, was the finalists' first held-out model.
@@ -358,6 +367,15 @@ Figure~\ref{fig:forest} shows every row against behaviour. The caption row's
 interval lies above 0 on SimLingo (\ci{+0.038}{0.006}{0.077}), on TF++
 (\ci{+0.103}{0.033}{0.143}), on the blind UniAD (\ci{+0.048}{0.010}{0.114}) and
 pooled (\ci{+0.065}{0.030}{0.095}). It is the only row to do so in all four.
+% measured: best new view re-selected per draw: UniAD primary caption 51%, img-mean 31%, query-mean 17%, +0.049 [0.014, 0.165]; pooled primary caption 98%, +0.065 [0.032, 0.095]; activation views only, query-mean 59%, +0.049 [-0.003, 0.163] (docs/research/comparison-table.md:31-34; rule docs/prereg-views.md:202); review 2026-12-08 r2 fix (c)
+The plan also scores the best new view re-selected in every draw, which charges
+for picking a row after seeing its score. On UniAD that choice is the caption
+row in 51\% of draws and still ranks above behaviour
+(\ci{+0.049}{0.014}{0.165}); pooled it is the caption row in 98\%
+(\ci{+0.065}{0.032}{0.095}). Re-selected among the activation views alone, it
+ties behaviour on UniAD (\ci{+0.049}{-0.003}{0.163}). ``All four panels'' is
+still a pattern read across seven rows and four panels with no correction, and
+only the UniAD panel is blind.
 % measured: caption above 0 in all six final columns (comparison-table.md, Final UniAD read)
 On UniAD and pooled it also stays above behaviour when Wall is added and on the
 named units (Appendix~\ref{app:full}).
@@ -432,7 +450,7 @@ B3-behaviour  & 0.029 & 0.95 & --- & 0.586 \\
 \includegraphics[width=\linewidth]{../figures/fig-transfer.pdf}
 % measured (post hoc): every point (docs/mock-paper/figures/make_figures.py; floors from results/h21/chance-floor/chance.json null2 best_size_mean; scores from report.md sections A and C)
 \caption{Each row's primary-unit score over the best-size random floor, on
-SimLingo's test pool (where the search ran) and on the blind UniAD. Post hoc.
+SimLingo's test pool (seeds 101--106, used by the search) and on the blind UniAD. Post hoc.
 The dashed line is the floor.}
 \label{fig:transfer}
 \vspace{-8pt}
@@ -442,8 +460,8 @@ The comparison with behaviour does not say how far any row is from chance.
 Figure~\ref{fig:transfer} divides each row's score by the random floor on the
 same model.
 % design: SimLingo test pool was the dev pool for rounds 1-2 (docs/prereg-views.md, Data)
-On SimLingo this is the test pool, which was also the pool the activation search
-was developed on. This analysis was not planned, was done after all scores had
+On SimLingo this is the test pool, which the activation search had used in its
+first two rounds. This analysis was not planned, was done after all scores had
 been seen, and is descriptive. We call a row's floor ratio on UniAD divided by
 its floor ratio on SimLingo its \emph{retention}.
 
@@ -457,14 +475,14 @@ dictionary and the two search finalists kept under half of theirs (B3-behaviour
 The two finalists fell from 2.40 (m23) and 2.47 (m40) times the floor on SimLingo to 0.65 and 0.88 times
 it on UniAD, at or below what random groups score.
 
-This is consistent with selection on the development pool, since the finalists
+This is consistent with selection on SimLingo's pools, since the finalists
 were picked from many configurations scored there. But unsearched baselines also
 fell, so selection cannot be separated from an effect of the model or of the
 units (7 units on SimLingo against 2 on UniAD).
 % measured (post hoc, exploratory): selection inflation +0.042, -0.058, +0.008 over held-out seeds 24, 25, 26; 53 candidates; m23 wins 2 of 3 folds (results/h21/selection-inflation/report.md; protocol committed first, 39b0b30)
 % measured (post hoc): "No conclusion, by the protocol's rule"; it "only fails to find selection inside one model" (results/h21/selection-inflation/report.md:10, :41-42); review 2026-12-08 fix (b)
 A check inside SimLingo gave no conclusion either way. We held
-out one of the development pool's three traffic seeds at a time, picked the best
+out one of the dev pool's three traffic seeds at a time, picked the best
 of 53 activation grouping files (46 distinct groupings) on the other two, and compared its drop on the
 held-out seed with the median candidate's drop. The excess was $+0.042$,
 $-0.058$ and $+0.008$, mixed in sign, so the check gives no conclusion
@@ -472,10 +490,11 @@ $-0.058$ and $+0.008$, mixed in sign, so the check gives no conclusion
 were visible, so this check is weak.
 % measured (post hoc): pool-size draws m23 median 1.51 (34 pairs) to 2.11 (100), B3-infraction 2.20 to 2.38 (results/h21/pool-size/report.md; protocol 3f15a64)
 % measured (post hoc): m23 ratio 1.09/1.01/1.04 on single seeds, 2.00/1.64/1.86 on two-seed pools, 2.11 on three; B3-infraction 2.00-2.42 throughout (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json)
-Pool size matters for these ratios. On the development pool, m23's ratio is
-about 1.0 on a single seed, 1.64 to 2.00 on two seeds and 2.11 on all three,
-while the infraction log stays near 2 at every size. A protocol-first check that
-cut the pool to random subsets of 34, 50 and 67 pairs (ten draws each) confirms
+Pool size matters for these ratios. On the dev pool (seeds 24--26), m23's
+ratio is about 1.0 on a single seed, 1.64 to 2.00 on two seeds and 2.11 on all
+three, while the infraction log stays near 2 at every size. (Its 2.40 in
+Figure~\ref{fig:transfer} is on the test pool, with 7 units instead of 6.) A protocol-first check that
+cut the dev pool to random subsets of 34, 50 and 67 pairs (ten draws each) confirms
 the pattern: m23's median ratio rises from 1.51 to 2.11 between 34 and 100
 pairs, while the infraction log's moves by 0.18 (Appendix~\ref{app:inflation}).
 So a ratio compares cleanly only between pools of similar size.
@@ -494,16 +513,22 @@ person had seen, with its reading locked before any route drove. On this pool
 between the plan's bars for ``fell'' (1.2 or below) and ``held'' (1.7 or above).
 The locked reading is therefore no conclusion: m23's level lies between its
 in-sample level and random groups, and H27 does not separate selection from the
-change of model. Descriptively, m23 sits below all three in-sample two-seed
-pools (2.00, 1.64 and 1.86) and below the lowest in-sample 67-pair draw (1.33),
-and m40 is at 1.38.
-% measured: B3-infraction in-sample two-seed 2.00, 2.18, 2.08 (in-sample-reference.json); fresh 1.89 (results/h27/read.json)
-The infraction log is at 1.89, just below its own in-sample two-seed range (2.00
-to 2.18), \code{query-mean} is at 1.70 and behaviour at 1.19. So on fresh data
-from the same model the finalists fell further than the infraction log and below
-their in-sample range. That direction would fit selection inflation, but the
-infraction log also fell, and the unit set and GPU type changed, so by the locked
-rule the reading is no conclusion and these comparisons are descriptive.
+change of model. Descriptively, m23 also sits below the lowest in-sample 67-pair
+draw (1.33).
+% measured: in-sample two-seed ranges over the dev pool's three two-seed pools: m23 1.64-2.00, m40 1.65-1.95, j09 1.60-1.77, B3-behaviour 1.17-1.51, B3-infraction 2.00-2.18 (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json, pools no24/no25/no26); fresh m40 1.38, j09 1.62, B3-behaviour 1.19, B3-infraction 1.89, query-mean 1.70 (results/h27/read.json ratios; results/h27/report.md:27-35); review 2026-12-08 r2 fix (c)
+Five rows have an in-sample reference: their ratios on the dev pool's three
+two-seed pools, which match the fresh pool in size (393 to 398 routes, 108 to
+122 failing). Table~\ref{tab:h27} sets each fresh ratio beside that range. The
+two finalists fell below theirs (m23 1.27 against 1.64 to 2.00; m40 1.38 against
+1.65 to 1.95), and so did the infraction log, which is never fitted or selected
+(1.89 against 2.00 to 2.18). j09, a searched configuration that was not
+selected, stayed just inside its range (1.62 against 1.60 to 1.77), and so did
+behaviour (1.19 against 1.17 to 1.51). \code{query-mean} has no two-seed
+reference and is at 1.70. A winner's curse would push the selected rows below
+their range and spare the others. The finalists fit that, but the infraction
+log does not, j09 and behaviour sit within 0.02 of their lower ends, and no
+fresh ratio has an interval. With the unit set and GPU type also changed, the
+locked reading is no conclusion and these comparisons are descriptive.
 % design: seed 29 added before any outcome for a descriptive three-seed read (docs/research/experiments/h27-fresh-seeds/protocol.md, amendment)
 A third fresh seed, 29, was added before any outcome for a descriptive
 three-seed read; it has not been read.
@@ -519,7 +544,9 @@ the unpooled experiment on the same SimLingo pool had been read, they reuse the
 search's m03 recipe, and they count as tries, so their SimLingo ratios are not
 out of sample either.
 % measured: TF++ query-mean -0.019 [-0.052, -0.004], m23 -0.003 [-0.042, 0.032]; SimLingo m23 +0.019 [-0.036, 0.089] (comparison-table.md, Primary units table); SimLingo all rule m23 +0.055 [0.002, 0.118] (comparison-table.md, Other unit sets)
-On TF++, the finalists' first held-out model, the pattern does not hold:
+On TF++, the finalists' first held-out model, no floor was computed, so the
+pattern cannot be checked there; the comparison with behaviour, a different
+measure, does not support it:
 \code{query-mean} ranked below behaviour (\ci{-0.019}{-0.052}{-0.004}) and m23
 tied it (\ci{-0.003}{-0.042}{0.032}). The finalists also had no resolved
 lead over behaviour on SimLingo's primary units (m23 \ci{+0.019}{-0.036}{0.089});
@@ -597,8 +624,10 @@ caption-targeted comparison is a test (H1).}
 \end{wrapfigure}
 
 \paragraph{Design.}
+% design: no PlanT entry in docs/paper/refs.bib or upstream-99p/docs/CITATION_AUDIT.md (searched 2026-12-08); review 2026-12-08 r2 fix (d)
 The lane uses PlanT~2.0, a planner that drives from a list of the objects around
-the car. No citation for it has been checked yet, so we cite none.
+the car. Neither the project's bibliography nor its citation audit holds a
+checked entry for it, so we describe it and cite none.
 % design: discovery pool = 200 Fail2Drive routes, seeds 101-103 (docs/prereg-closed-loop.md, section 3) -- tag reused from ../main.tex
 % measured: 518 valid rollouts, 162 failing, all captioned (docs/prereg-closed-loop.md, section 3)
 % design: K = 3 modes, F = 34,000 frames per arm, 20% targeted (docs/prereg-closed-loop.md, sections 2-3) -- tag reused from ../main.tex
@@ -694,7 +723,7 @@ The pre-registered result is narrow. On the blind model, grouping descriptions o
 the camera frames ranks above grouping by behaviour, and no activation method is
 shown to. The post hoc analysis is descriptive. Against chance, captions and the
 window-mean views kept their level on the blind model and the search finalists
-did not. That is consistent with selection on the development pool, but it
+did not. That is consistent with selection on SimLingo's pools, but it
 cannot be separated from an effect of the model or of the units, the
 pattern does not hold on TF++, and a locked test on fresh SimLingo seeds read
 no conclusion. Two lessons hold either way: a method chosen on
@@ -724,6 +753,11 @@ because beating behaviour can be a weak bar. We list what limits these readings.
   \item \textbf{The caption row's outside model.} The caption row depends on one
         commercial language model, and its advantage may come from what that
         model knows about road scenes, not from the driving model.
+        % design: spec writer and hazard list claude-opus-5-5 (docs/prereg-closed-loop.md:66-71); captions Claude Opus 5.5 (docs/prereg-views.md, The caption row); review 2026-12-08 r2 fix (d)
+        The same model also wrote the closed-loop scenario specs for both
+        targeted arms and the hazard list for A3. So H2, had it been tested,
+        could not have separated where the targets came from and how that model
+        writes scenarios.
   % design: one family of 16 comparisons, fixed after the read (report.md, section C, Multiplicity)
   \item \textbf{Post hoc analyses.} The floors, the floor ratios, the family of
         16 comparisons and its bar were all fixed after the scores were seen.
@@ -885,7 +919,7 @@ the data.
 
 % design: protocol committed before the run (results/h21/selection-inflation/protocol.md, commit 39b0b30)
 This check was planned and committed before it ran, after the results above. The
-pool is SimLingo's development pool under traffic seeds 24, 25 and 26. The
+pool is SimLingo's dev pool (traffic seeds 24, 25 and 26; 593 routes). The
 candidates are every activation grouping on disk that covers failing routes of
 all three seeds, taken as they are: 53 files, 46 of them distinct. For each
 held-out seed, the best candidate on the other two seeds is the winner. Its
@@ -905,7 +939,7 @@ be clean, since every candidate was built with all three seeds in view.
 
 % measured (post hoc): medians over 10 draws; m23 1.51, 1.85, 2.02 at 34, 50, 67 pairs and 2.11 at 100; m40 1.50, 1.83, 1.82, 1.86; query-mean 1.46, 1.84, 2.06, 2.32; B3-behaviour 1.57, 1.65, 1.46, 1.48; B3-infraction 2.20, 2.11, 2.09, 2.38 (results/h21/pool-size/report.md)
 A second check, also committed before it ran, varied pool size alone. It cut
-the three-seed pool to random subsets of 34, 50 and 67 Fail2Drive pairs, ten draws
+the dev pool to random subsets of 34, 50 and 67 Fail2Drive pairs, ten draws
 each, refit every row, and divided by each subset's own floor. The median ratios
 of the refit activation rows rose with size: m23 from 1.51 to 1.85, 2.02 and 2.11 on the
 full pool, and \code{query-mean} from 1.46 to 2.32. The infraction log, which is
@@ -925,31 +959,37 @@ routes scored, 61 failing, 1 lost) and 28 (A5000 GPUs; 194 scored, 65 failing,
 m23's ratio decides. The best-size random floor on this pool is 0.0985.
 Table~\ref{tab:h27} gives every row. The two window-mean rows were added before
 any route had an outcome, for description only; SimLingo's pre-registered
-\code{img-mean} needs a capture H27 did not record, so the whole-sequence
-layer-10 mean stands in as \code{img-mean-allseq}.
+\code{img-mean} needs a capture H27 did not record, so it is absent.
+% design: img-mean-allseq added as its own descriptive row; img-mean "is not added" (docs/research/experiments/h27-fresh-seeds/protocol.md:77-81; docs/prereg-views.md:49-50); review 2026-12-08 r2 fix (d)
+\code{img-mean-allseq}, the whole-sequence layer-10 mean, is a different row
+that the views plan reports beside \code{img-mean}; it does not stand in for it.
 
 \begin{table}[h]
 \centering
 \small
 % measured: every cell (results/h27/report.md, All rows; results/h27/read.json)
-\begin{tabular}{@{}lrrl@{}}
+% measured: in-sample column, min-max over pools no24/no25/no26 (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json); review 2026-12-08 r2 fix (c)
+\begin{tabular}{@{}lrrcl@{}}
 \toprule
-Row & Score & Ratio to floor & Minus B3-behaviour [95\%] \\
+Row & Score & Ratio to floor & In-sample & Minus B3-behaviour [95\%] \\
 \midrule
-m23 (decision row) & 0.125 & 1.27 & $+0.008$ $[-0.075, 0.039]$ \\
-m40 & 0.135 & 1.38 & $+0.019$ $[-0.065, 0.076]$ \\
-j09 & 0.159 & 1.62 & $+0.042$ $[-0.042, 0.079]$ \\
-\code{query-mean} & 0.167 & 1.70 & $+0.050$ $[-0.040, 0.102]$ \\
-\code{img-mean-allseq} & 0.163 & 1.66 & $+0.047$ $[-0.038, 0.103]$ \\
-B3-infraction & 0.186 & 1.89 & $\mathbf{+0.069}$ $\mathbf{[0.021, 0.105]}$ \\
+m23 (decision row) & 0.125 & 1.27 & 1.64--2.00 & $+0.008$ $[-0.075, 0.039]$ \\
+m40 & 0.135 & 1.38 & 1.65--1.95 & $+0.019$ $[-0.065, 0.076]$ \\
+j09 & 0.159 & 1.62 & 1.60--1.77 & $+0.042$ $[-0.042, 0.079]$ \\
+\code{query-mean} & 0.167 & 1.70 & --- & $+0.050$ $[-0.040, 0.102]$ \\
+\code{img-mean-allseq} & 0.163 & 1.66 & --- & $+0.047$ $[-0.038, 0.103]$ \\
+B3-infraction & 0.186 & 1.89 & 2.00--2.18 & $\mathbf{+0.069}$ $\mathbf{[0.021, 0.105]}$ \\
 \midrule
-B3-behaviour & 0.117 & 1.19 & --- \\
+B3-behaviour & 0.117 & 1.19 & 1.17--1.51 & --- \\
 \bottomrule
 \end{tabular}
 \caption{H27 on two fresh SimLingo seeds (393 routes, 126 failing, 7 primary
-units). Only m23's ratio is the locked reading; every other entry is
-descriptive. Intervals are 2{,}000-draw pair bootstraps; bold marks an interval
-that excludes 0. j09 is a further logged row that the protocol refits with the same commands.}
+units). In-sample: the ratio's range over the dev pool's three two-seed pools,
+fixed before any H27 outcome. Only m23's ratio is the locked reading; every
+other entry is descriptive. Intervals are 2{,}000-draw pair bootstraps; bold marks an interval
+that excludes 0. j09, a hidden Markov model over the last 50 frames that the
+search scored but did not select, is refit with the same commands.}
+% design: j09 described (docs/STATUS.md:438); refit list (docs/research/experiments/h27-fresh-seeds/protocol.md:25); review 2026-12-08 r2 fix (c)
 \label{tab:h27}
 \end{table}
 
