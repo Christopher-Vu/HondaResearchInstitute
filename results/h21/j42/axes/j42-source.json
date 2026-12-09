@@ -3,6 +3,8 @@
  "settings": {
   "frames": "results/savio/f2d-h21b/pool/frames.npz",
   "window": 20,
+  "place": "centred",
+  "detector": "global",
   "min_seg": 5,
   "dims": 32,
   "seed": 0,

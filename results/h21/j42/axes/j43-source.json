@@ -4,6 +4,7 @@
   "frames": "results/savio/f2d-h21b/pool/frames.npz",
   "window": 20,
   "place": "after",
+  "detector": "global",
   "min_seg": 5,
   "dims": 32,
   "seed": 0,
