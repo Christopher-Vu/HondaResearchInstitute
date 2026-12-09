@@ -5,6 +5,28 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-09 — Method search, path signatures of frame paths (j62-j64): no lead
+
+This session tried one new way to group failing routes, on the H21b dev pool only. It asked whether a summary that
+keeps the order of a route's frames groups failures better than m23. The path signature lists the iterated integrals
+of the route's path through activation space; its second level holds the signed areas swept between pairs of
+coordinates, which change when frames are reordered. No signature library is installed, so
+`docs/research/experiments/f2d-dev-simlingo/j62_sig.py` computes levels 1 to 3 in numpy, and `tests/test_j62_sig.py`
+checks it (signed area, tensor product of concatenated paths, a fine Riemann sum, log-signature and lead-lag
+identities). Each row was committed before its score. The rows are in `VARIANTS.md` and the report is
+`results/h21/j62/report.md`.
+
+- **Measured.** No try beats m23. The rank-averaged differences from m23 are j62 −0.092 [−0.224, +0.012]
+  (signature), j63 −0.088 [−0.234, +0.026] (log-signature) and j64 −0.092 [−0.220, −0.004] (log-signature beside
+  m15's point). PedestriansOnRoad is 0.122, 0.071 and 0.143, against m23's 0.444 and chance near 0.123.
+- **Measured, label-free.** The signature does read order (reversing time changes it; Spearman 0.80 with the
+  reversed feature for j63) and not size or location (Spearman near 0 with quadratic variation, path length and the
+  distance between route means). Order alone lands at chance, and beside location it pulls groups off the pedestrian
+  axis, as DMD (j57) and topology (j60) did.
+- The section stopped at 3 of 5 tries under its stop rule, so the count is now 267. Lead-lag is implemented and
+  tested but was not run. Nothing was frozen and H27 was not read. `docs/STATUS.md` and `research/findings.md` were
+  left for the orchestrator.
+
 ## 2026-12-09 — Method search, persistent homology of frame clouds (j59-j61): no lead
 
 This session tried one new way to group failing routes, on the H21b dev pool only. Persistent homology describes how

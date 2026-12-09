@@ -16,10 +16,10 @@ piece with increment h has signature exp(h) = (h, h^2/2, h^3/6).
 --log keeps the truncated log-signature (log in the tensor algebra) instead, which drops the parts of each level that
 lower levels already fix. --lead-lag replaces the path by its lead-lag transform, whose level-2 areas between a
 coordinate's lead and lag copies are half its quadratic variation. Each level is a block, centred and scaled to unit
-total variance (j56's equal_blocks). --with-point puts m15's point (the route's PCA 32 score, m23's window input) beside
-the signature, the two blocks at equal weight (equal_blocks), as j57 and j60 did. The distance is Euclidean, so Ward linkage (m15's and m23's) is exact. Ward on the
-failing routes at k = 2, 3, 5, continued to 10 distinct axes (cache_methods.axes_from_partitions, A2). Reads
-activations and the pass/fail flag only.
+total variance (j56's equal_blocks). --with-point puts m15's point (the route's PCA 32 score, m23's window input)
+beside the signature, the two blocks at equal weight (equal_blocks), as j57 and j60 did. The distance is Euclidean, so
+Ward linkage (m15's and m23's) is exact. Ward on the failing routes at k = 2, 3, 5, continued to 10 distinct axes
+(cache_methods.axes_from_partitions, A2). Reads activations and the pass/fail flag only.
 """
 from __future__ import annotations
 
