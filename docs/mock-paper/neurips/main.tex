@@ -860,7 +860,9 @@ because beating behaviour can be a weak bar. We list what limits these readings.
         UniAD units with 27 failing routes among 837 failures. One unit can move
         a score a long way, as the interim read showed.
         % measured: 4-46 failing routes per gap (comparison-table.md, Caveats)
-        Across models, units hold 4 to 46 failing routes, so intervals are wide.
+        % review 2026-12-09 r9 fix (a), concern 55: the "4-46" source line (docs/research/comparison-table.md:114) was written at the interim read and says "UniAD primary has 3 units"; a 4-route unit cannot pass the rule's 5-route minimum, and no committed file gives TF++'s per-unit counts. measured: SimLingo primary units 24, 46, 17, 7, 6, 22, 13 failing generalisation routes (results/h21/rescore-final/simlingo/score.json, units_rule.counts fail_slice); UniAD 16 and 11 (comparison-table.md:7)
+        Units are small: UniAD's two hold 16 and 11 failing routes and
+        SimLingo's seven hold 6 to 46, so intervals are wide.
         A tie does not show that there is no difference: the upper ends allow
         % measured: query-mean upper end 0.138, img-mean 0.160 on UniAD primary (comparison-table.md, Final UniAD read)
         activation leads of up to 0.138 and 0.160 on UniAD.
