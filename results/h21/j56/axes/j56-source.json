@@ -5,6 +5,8 @@
   "frames": "results/savio/f2d-h21b/pool/frames.npz",
   "dims": 32,
   "rank": 8,
+  "feature": "operator",
+  "with_point": false,
   "seed": 0,
   "name": "j56-dmd-ward",
   "output": "results/h21/j56/axes/j56-source.json"

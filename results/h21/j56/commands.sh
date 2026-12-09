@@ -36,3 +36,26 @@ $PY $OUT/match.py $OUT/axes/m15-source.json $OUT/axes/j56-source.json  # label-f
 $PY $OUT/match.py $OUT/axes/j56-source.json $OUT/axes/j55-source.json  # label-free, before scoring
 $PY $OUT/match.py $OUT/axes/j56.json $OUT/axes/m23.json                # label-free, before scoring
 score j56 259
+
+# j57 (row committed in c25788d, its collapse reason corrected in fcd656e, both before its score). Try 258 + 2.
+$PY $D/j56_dmd.py $W50 $FRAMES --with-point --name j57-dmd-point-ward --output $OUT/axes/j57-source.json
+$PY $D/pool_axes.py --name j57-dmdpointL8+routeL8 --source $OUT/axes/j57-source.json --source $OUT/axes/route-L8.json --output $OUT/axes/j57.json
+$PY $OUT/match.py $OUT/axes/j57-source.json $OUT/axes/m15-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/m15-source.json $OUT/axes/j57-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j57-source.json $OUT/axes/j56-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j57.json $OUT/axes/m23.json                # label-free, before scoring
+score j57 260
+
+# Label-free checks quoted in the rows (rank choice before j56, block makeup before j57's score, operator parts
+# after j57's score). Not scored, not a try.
+$PY $OUT/diag.py $W50 $FRAMES $OUT/diag/j56-diag.json
+
+# j58 (row committed in f56fb76 before its score). Try 258 + 3.
+$PY $D/j56_dmd.py $W50 $FRAMES --feature moduli --name j58-dmd-moduli-ward --output $OUT/axes/j58-source.json
+$PY $D/pool_axes.py --name j58-dmdmodL8+routeL8 --source $OUT/axes/j58-source.json --source $OUT/axes/route-L8.json --output $OUT/axes/j58.json
+$PY $OUT/match.py $OUT/axes/j58-source.json $OUT/axes/m15-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/m15-source.json $OUT/axes/j58-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j58-source.json $OUT/axes/j56-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j58.json $OUT/axes/m23.json                # label-free, before scoring
+score j58 261
+$PY -m pytest -q tests/test_j56_dmd.py

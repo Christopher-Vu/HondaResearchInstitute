@@ -1,0 +1,49 @@
+{
+ "failing_routes": 174,
+ "before_j56_rank_choice": {
+  "r4": {
+   "median_energy": 0.837,
+   "p10_energy": 0.756,
+   "median_condition": 2.386,
+   "max_condition": 9.751
+  },
+  "r8": {
+   "median_energy": 0.952,
+   "p10_energy": 0.926,
+   "median_condition": 5.159,
+   "max_condition": 30.884
+  },
+  "r12": {
+   "median_energy": 0.983,
+   "p10_energy": 0.972,
+   "median_condition": 9.345,
+   "max_condition": 75.643
+  },
+  "r16": {
+   "median_energy": 0.994,
+   "p10_energy": 0.989,
+   "median_condition": 15.279,
+   "max_condition": 113.886
+  }
+ },
+ "before_j57_score_blocks": {
+  "point_share_of_joined_sq_distance_variance": 0.482,
+  "corr_point_vs_operator_sq_distances": 0.517,
+  "p90_over_p10_operator": 1.612,
+  "p90_over_p10_point": 2.053
+ },
+ "after_j57_score_operator_parts": {
+  "operator": {
+   "spearman_with_mean_distance": 0.699,
+   "spearman_with_operator_distance": 1.0
+  },
+  "motion_subspace_projector": {
+   "spearman_with_mean_distance": 0.506,
+   "spearman_with_operator_distance": 0.501
+  },
+  "sorted_moduli": {
+   "spearman_with_mean_distance": 0.273,
+   "spearman_with_operator_distance": 0.252
+  }
+ }
+}
