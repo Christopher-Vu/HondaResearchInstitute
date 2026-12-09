@@ -10,7 +10,10 @@ is pushed through the same standardisation, projection and score scaling. Two ro
 2-Wasserstein distance between their clouds: the root mean, over --projections random unit directions (seed 0), of the
 exact squared 2-Wasserstein distance between the two projected empirical distributions (equal weight per frame).
 Failing routes are grouped by average linkage on that distance matrix at k = 2, 3, 5, continued to 10 distinct axes
-(cache_methods.axes_from_partitions, A2), largest first within a k. Reads activations and the pass/fail flag only.
+(cache_methods.axes_from_partitions, A2), largest first within a k. j52 (--distance mean) replaces the sliced
+distance by the Euclidean distance between the clouds' means (m15's points), as a control. j52 (--centre) subtracts each cloud's own mean first,
+so the distance reads only the shape and spread of the frames, not where the route sits. Reads activations and the
+pass/fail flag only.
 """
 from __future__ import annotations
 
@@ -84,6 +87,9 @@ def main() -> None:
     parser.add_argument("frames", type=Path, help="frames.npz (per-frame L8, last 50 frames)")
     parser.add_argument("--dims", type=int, default=32)
     parser.add_argument("--projections", type=int, default=200)
+    parser.add_argument("--distance", choices=("sliced", "mean"), default="sliced",
+                        help="mean: Euclidean distance between the clouds' means (label-free control)")
+    parser.add_argument("--centre", action="store_true", help="j52: each cloud minus its own mean")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--name", default="j51-swd-average")
     parser.add_argument("--output", type=Path, required=True)
@@ -98,10 +104,14 @@ def main() -> None:
         position = [int(v) for v in f["layers"]].index(LAYER)
         frames = f["frames"][:, position].astype(np.float64)
         n_frames = f["n_frames"]
-    route_scores, clouds = m15_frame_clouds(window, frames, n_frames, args.dims, args.seed)
+    _, clouds = m15_frame_clouds(window, frames, n_frames, args.dims, args.seed)
     rows = np.flatnonzero(failing)
-    distances = sliced_wasserstein_matrix([clouds[i] for i in rows], args.projections, args.seed)
-    mean_gap = np.linalg.norm(route_scores[rows][:, None] - route_scores[rows][None], axis=2)
+    means = np.stack([clouds[i].mean(0) for i in rows])
+    if args.centre:
+        clouds = [c - c.mean(0) for c in clouds]
+    mean_gap = np.linalg.norm(means[:, None] - means[None], axis=2)
+    distances = (sliced_wasserstein_matrix([clouds[i] for i in rows], args.projections, args.seed)
+                 if args.distance == "sliced" else mean_gap)
     upper = np.triu_indices(len(rows), 1)
     axes = cache_methods.axes_from_partitions(average_linkage_partition(distances), failing, ids, args.name)[:10]
     diagnostics = {"median_distance": round(float(np.median(distances[upper])), 4),

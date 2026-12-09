@@ -5,6 +5,7 @@
   "frames": "results/savio/f2d-h21b/pool/frames.npz",
   "dims": 32,
   "projections": 200,
+  "distance": "sliced",
   "seed": 0,
   "name": "j51-swd-average",
   "output": "results/h21/j51/axes/j51-source.json"
