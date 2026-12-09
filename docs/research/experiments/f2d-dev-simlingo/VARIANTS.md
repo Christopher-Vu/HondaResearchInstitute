@@ -1742,3 +1742,41 @@ near failing-only chance. Wall stays at the whole-route L8 view's 0.529 in both 
 five allowed tries (253 + 2 = 255 methods tried). The moves left are Ward on the sliced distance, which on these
 distances would move back toward m23's Ward on m15, or a weighted mix of mean and shape, whose weight could only be
 chosen by its score. Nothing is frozen, there is no `protocol.md`, and H27 was not read.
+
+
+### Exploratory, H21b pool, laptop j53+ (2026-12-09), DTW frame trajectories, rows written before any score
+
+Laptop worker 20261209-055901-14829. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can enter
+the UniAD read, and H27 is not read here.
+- **Family choice.** No row in this log compares routes by dynamic time warping (DTW) (`grep -i` for dtw, dynamic time
+  and warp found nothing on 2026-12-09). j51-j52 compared routes as unordered frame clouds; DTW keeps the order of the
+  frames and lets two routes' timelines stretch against each other. The nearest rows differ as follows:
+  - **j51-j52** use the same frames and projection, but a frame cloud has no order, so a route that ends in what
+    another route starts with can look the same.
+  - **j09** reads the order through HMM states fitted to all routes; j16-j17 read step-size statistics. Here no model
+    is fitted and no summary is taken: the distance is between the two whole sequences.
+- **Recipe.** `j53_dtw.py`: each failing route is the sequence of its valid frames in
+  `results/savio/f2d-h21b/pool/frames.npz` (`driving_queries` L8, last 50 frames at most, 21 to 50, 0.25 s apart),
+  projected with m15's PCA exactly as `j51_swd.py` (`m15_frame_clouds`, imported). **PCA 32, not 16**: m15's own PCA
+  is 32 standardised components, so with 32 a sequence's mean is the route's m15 point (j51's plumbing check), the
+  label-free mean-distance diagnostic is then against m15's geometry exactly, and the only change from j51 is the
+  distance; PCA 16 would change the projection as well. DTW (numpy, no new dependency): Euclidean frame cost; a
+  Sakoe-Chiba band on time rescaled to [0, 1] per sequence, half-width 5 frames of the longer sequence (1.25 s, 10% of
+  50 frames; set before any score, not tuned); the path with the smallest summed cost (ties to the shorter path),
+  normalised by its number of steps. Average linkage on the failing routes' matrix at k = 2, 3, 5, continued to 10
+  distinct axes (A2), largest first within a k; pooled window source first, then whole-route L8 (m23's order, as j51).
+  Tests: `tests/test_j53_dtw.py` (identical sequences give 0; a held-edge ramp shifted 3 frames gives 0 inside the
+  5-frame band and a positive distance when shifted 8; two hand-computed unequal-length cases, 1/3 and 5/2).
+- **Pool and scoring** exactly as `results/h21/j51/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j53/`.
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j53/protocol.md` (exact command, inputs and the decision rule for
+  its one held-out H27 score) and the section stops; this worker does not score H27. A try after j53 runs only if no
+  earlier try is a lead, changes one thing, and takes its reason from label-free output (activations and pass/fail
+  only) or the scores already read; its row is committed before its score.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j53 | 2026-12-09 | H21b | `j53_dtw.py` defaults: m15's PCA 32 on every frame, DTW with Euclidean frame cost, Sakoe-Chiba half-width 5 frames, normalised by path length, average linkage at k = 2, 3, 5 continued to 10 distinct axes; pooled window source first, then whole-route L8. Label-free output before scoring: median distance 13.49; Spearman correlation between the DTW distances and the distances between the sequences' means 0.70 (below 0.9, so DTW does not rank pairs as m15's points do, unlike j51's 0.97); source sizes 172, 2, 169, 3, 161, 5, 3, 159, 2, 158 (average linkage again peels a few routes off one large group at each cut), best-match Jaccard to m15's axes 0.02 to 1.00 and to j51's 0.01 to 1.00; pooled 172, 2, 8, 3, 12, 116, 5, 38, 3, 5, and 9 of the 10 pooled axes are j51's exactly (the tenth, 3 routes, matches j51's at 0.03) | | | 255 + 1 |
