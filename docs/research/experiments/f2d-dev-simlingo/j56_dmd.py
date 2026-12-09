@@ -12,8 +12,9 @@ the shared PCA basis, A = U Atilde U^T, so routes are comparable. The feature is
 routes is the Frobenius distance between their operators, which is Euclidean, so Ward linkage (m15's and m23's) is
 exact. Ward on the failing routes at k = 2, 3, 5, continued to 10 distinct axes (cache_methods.axes_from_partitions,
 A2), largest first within a k. j57 (--with-point) puts m15's point beside A, each block centred and scaled to unit
-total variance over the failing routes, so both carry equal weight and each keeps its own geometry. Reads activations
-and the pass/fail flag only.
+total variance over the failing routes, so both carry equal weight and each keeps its own geometry. j58
+(--feature moduli) replaces A by its eigenvalue moduli sorted largest first, which carry no basis, so routes are
+compared only by how fast each mode grows or decays. Reads activations and the pass/fail flag only.
 """
 from __future__ import annotations
 
@@ -64,6 +65,7 @@ def main() -> None:
     parser.add_argument("frames", type=Path, help="frames.npz (per-frame L8, last 50 frames)")
     parser.add_argument("--dims", type=int, default=32)
     parser.add_argument("--rank", type=int, default=8)
+    parser.add_argument("--feature", choices=("operator", "moduli"), default="operator")
     parser.add_argument("--with-point", action="store_true", help="j57: m15's point beside A, equal block weight")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--name", default="j56-dmd-ward")
@@ -82,14 +84,14 @@ def main() -> None:
     points, sequences = j51.m15_frame_clouds(window, frames, n_frames, args.dims, args.seed)
     rows = np.flatnonzero(failing)
     fits = [exact_dmd(sequences[i], args.rank) for i in rows]
-    features = np.stack([fit["operator"].ravel() for fit in fits])
+    moduli = np.sort(np.abs(np.stack([fit["eigenvalues"] for fit in fits])), axis=1)[:, ::-1]
+    features = moduli if args.feature == "moduli" else np.stack([fit["operator"].ravel() for fit in fits])
     means = np.stack([sequences[i].mean(0) for i in rows])
     if args.with_point:
         features = equal_blocks(points[rows], features)
     tree = linkage(features, method="ward")
     axes = cache_methods.axes_from_partitions(lambda k: fcluster(tree, t=k, criterion="maxclust"), failing, ids,
                                               args.name)[:10]
-    moduli = np.sort(np.abs(np.stack([fit["eigenvalues"] for fit in fits])), axis=1)[:, ::-1]
     condition = np.array([fit["condition"] for fit in fits])
     distances = pdist(features)
     diagnostics = {"spearman_with_mean_distance": round(float(spearmanr(distances, pdist(means))[0]), 4),
