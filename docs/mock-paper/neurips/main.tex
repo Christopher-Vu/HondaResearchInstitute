@@ -220,8 +220,8 @@ development data the finalists gained mostly through it.
 \paragraph{Models and what was blind.}
 SimLingo~\citep{Renz2025cvpr}, a vision-language-action driving model, is the
 model the activation search was developed on.
-% measured: test pool seeds 101-106, 1,185 scored routes, 357 failing (docs/STATUS.md:500; results/h21/chance-floor/report.md:55-57); dev pool seeds 24-26 (H21b), 593 routes, 174 failing (docs/prereg-views.md:76; results/h21/chance-floor/report.md:82-84); review 2026-12-08 r2 fix (d)
-% design: test pool "dev for rounds 1-2" (docs/prereg-views.md:72); round 2 closed, no third search round (docs/STATUS.md:366-367); review 2026-12-08 r3 fix (b)
+% measured: test pool seeds 101-106, 1,185 scored routes, 357 failing (docs/STATUS.md, 2026-11-06 entry, seeds 101-106; results/h21/chance-floor/report.md:55-57); dev pool seeds 24-26 (H21b), 593 routes, 174 failing (docs/prereg-views.md:76; results/h21/chance-floor/report.md:82-84); review 2026-12-08 r2 fix (d)
+% design: test pool "dev for rounds 1-2" (docs/prereg-views.md:72); round 2 closed, no third search round (docs/STATUS.md, 2026-11-18 ~19:30 entry "Round 2 closed (A4)"); review 2026-12-08 r3 fix (b)
 It has two pools in this paper, and the search saw both. The \emph{test pool}
 (traffic seeds 101--106; 1{,}185 scored routes, 357 failing) is where this
 comparison scores SimLingo; the search used it as development data in both of
@@ -513,7 +513,7 @@ The dashed line is the floor.}
 The comparison with behaviour does not say how far any row is from chance.
 Figure~\ref{fig:transfer} divides each row's score by the random floor on the
 same model.
-% design: SimLingo test pool was the dev pool for rounds 1-2 (docs/prereg-views.md, Data); no third round (docs/STATUS.md:366-367); review 2026-12-08 r3 fix (b)
+% design: SimLingo test pool was the dev pool for rounds 1-2 (docs/prereg-views.md, Data); no third round (docs/STATUS.md, 2026-11-18 ~19:30 entry "Round 2 closed (A4)"); review 2026-12-08 r3 fix (b)
 On SimLingo this is the test pool, which the activation search had used in both
 of its rounds. This analysis was not planned, was done after all scores had
 been seen, and is descriptive. We call a row's floor ratio on UniAD divided by
@@ -882,7 +882,7 @@ because beating behaviour can be a weak bar. We list what limits these readings.
         targeted arms and the hazard list for A3. So H2, had it been tested,
         could not have separated where the targets came from and how that model
         writes scenarios.
-        % design: caption row is H25's method with its prompts unchanged (docs/prereg-views.md:26, :109); measured: H25 on H21's 200 SimLingo seed-24 routes, prompts locked before the read, first method above B3 (0.510 against 0.471) but not_ahead by its bar (docs/STATUS.md:456; docs/research/experiments/h24-error-aware-grouping/protocol.md:17; docs/research/experiments/h25-caption-cluster/protocol.md:3); review 2026-12-08 r3 fix (d)
+        % design: caption row is H25's method with its prompts unchanged (docs/prereg-views.md:26, :109); measured: H25 on H21's 200 SimLingo seed-24 routes, prompts locked before the read, first method above B3 (0.510 against 0.471) but not_ahead by its bar (docs/STATUS.md, 2026-11-13 entry "H24 and H25 are read"; docs/research/experiments/h24-error-aware-grouping/protocol.md:17; docs/research/experiments/h25-caption-cluster/protocol.md:3); review 2026-12-08 r3 fix (d)
         Nor was the caption row picked without any look at SimLingo. It is the
         method of an earlier dev experiment, H25, whose prompts were locked before it ran once
         on 200 SimLingo routes of the dev pool (seed 24). There it was the first
@@ -1118,7 +1118,7 @@ not fitted, stayed between 2.09 and 2.38.
 % measured (post hoc): j09 medians 1.69, 1.58, 1.65 at 34, 50, 67 pairs and 1.48 at 100; img-mean-allseq 1.79, 1.99, 2.07, 1.81 (results/h21/pool-size/draws.json; j09 is a protocol row, protocol.md:16, missing from report.md:11-16; computed in results/h21/review-20261208-r4.md); review 2026-12-08 r4 fix (c)
 Not every refit activation row rose. j09, which the search scored but did not
 select, fell from 1.69 at 34 pairs to 1.48 on the full pool, and
-% date: H21b driven "to make Jerry's second dev pool 3 seeds deep before Chris freezes finalists", 2026-11-16; freeze 2026-11-17 (docs/STATUS.md:440; Timeline); review 2026-12-08 r4 fix (c)
+% date: H21b driven "to make Jerry's second dev pool 3 seeds deep before Chris freezes finalists", 2026-11-16; freeze 2026-11-17 (docs/STATUS.md, 2026-11-16 entry "H21b queued"; Timeline); review 2026-12-08 r4 fix (c)
 \code{img-mean-allseq} ended where it began (1.79 and 1.81).
 % measured: freeze scored dev-pool seed 24 only; seeds 25-26 cached 2026-11-19 (VARIANTS.md:120-123, :706; docs/JOURNAL.md, 2026-11-19 entry "H21b caches built"); subsets keep all seeds of a drawn pair (results/h21/pool-size/protocol.md); review 2026-12-09 r6 fix (a): "the search saw this pool" held for seed 24 only
 The freeze had scored m23 and m40 on this pool's seed 24, whose routes enter
@@ -1174,7 +1174,7 @@ that excludes 0. Under the secondary metric, top-10 best match, no interval
 excludes 0. j09, a hidden Markov model over the last 50 frames that the
 search scored but did not select, is refit with the same commands.}
 % measured (post hoc): top-10 minus B3-behaviour on H27, every interval includes 0 (results/h21/top10-secondary/report.md, H27 table); review 2026-12-09 r5 fix (c)
-% design: j09 described (docs/STATUS.md:438); refit list (docs/research/experiments/h27-fresh-seeds/protocol.md:25); review 2026-12-08 r2 fix (c)
+% design: j09 described (docs/STATUS.md, 2026-11-16 entry "temporal lane opened on Jerry's H21 pool"); refit list (docs/research/experiments/h27-fresh-seeds/protocol.md:25); review 2026-12-08 r2 fix (c)
 \label{tab:h27}
 \end{table}
 
