@@ -1,0 +1,222 @@
+{"seeds": [25, 26], "routes": 393, "routes_jsonl": 393, "failing": 122}
+no24 bootstrap done
+{"seeds": [24, 26], "routes": 395, "routes_jsonl": 395, "failing": 118}
+H27 bootstrap done
+{"seeds": [24, 25], "routes": 398, "routes_jsonl": 398, "failing": 108}
+H21b bootstrap done
+{"seeds": [24], "routes": 200, "routes_jsonl": 200, "failing": 52}
+s24 bootstrap done
+{"seeds": [25], "routes": 198, "routes_jsonl": 198, "failing": 56}
+s25 bootstrap done
+{"seeds": [26], "routes": 195, "routes_jsonl": 195, "failing": 66}
+no26 bootstrap done
+{"seeds": [27], "routes": 199, "routes_jsonl": 199, "failing": 61}
+s26 bootstrap done
+{"seeds": [28], "routes": 194, "routes_jsonl": 194, "failing": 65}
+no25 bootstrap done
+s27 bootstrap done
+s28 bootstrap done
+gates 1 and 2 passed: every recorded point and percentile summary reproduced
+{
+ "a": {
+  "bca": {
+   "h27_m23_point": 1.2706282526911354,
+   "no24_m23_lower": 1.539397898588798,
+   "reading": "below no24's corrected range"
+  },
+  "basic": {
+   "h27_m23_point": 1.2706282526911354,
+   "no24_m23_lower": 1.4439092177629549,
+   "reading": "below no24's corrected range"
+  }
+ },
+ "b": {
+  "bca": {
+   "m23": {
+    "bar": 0.7738433593494646,
+    "below": [],
+    "reading": "neither unusual",
+    "fresh_points": {
+     "27": 0.9269414825980496,
+     "28": 1.3233004417405378
+    }
+   },
+   "m40": {
+    "bar": 0.7197224434382593,
+    "below": [],
+    "reading": "neither unusual",
+    "fresh_points": {
+     "27": 0.8279333421478583,
+     "28": 1.1370937600489244
+    }
+   },
+   "j09": {
+    "bar": 0.9135394131770906,
+    "below": [],
+    "reading": "neither unusual",
+    "fresh_points": {
+     "27": 1.1047497790475171,
+     "28": 1.143110862193863
+    }
+   },
+   "B3_behaviour": {
+    "bar": 1.101430752637669,
+    "below": [
+     27,
+     28
+    ],
+    "reading": "both unusual",
+    "fresh_points": {
+     "27": 0.8804890279892527,
+     "28": 1.0673889055641106
+    }
+   },
+   "B3_infraction": {
+    "bar": 1.6473639622216583,
+    "below": [
+     28
+    ],
+    "reading": "one unusual: seed 28",
+    "fresh_points": {
+     "27": 1.8759442778703688,
+     "28": 1.645623644334836
+    }
+   }
+  },
+  "basic": {
+   "m23": {
+    "bar": 0.605632945504154,
+    "below": [],
+    "reading": "neither unusual",
+    "fresh_points": {
+     "27": 0.9269414825980496,
+     "28": 1.3233004417405378
+    }
+   },
+   "m40": {
+    "bar": 0.6829335315275589,
+    "below": [],
+    "reading": "neither unusual",
+    "fresh_points": {
+     "27": 0.8279333421478583,
+     "28": 1.1370937600489244
+    }
+   },
+   "j09": {
+    "bar": 0.8757617518511718,
+    "below": [],
+    "reading": "neither unusual",
+    "fresh_points": {
+     "27": 1.1047497790475171,
+     "28": 1.143110862193863
+    }
+   },
+   "B3_behaviour": {
+    "bar": 1.0216186736757737,
+    "below": [
+     27
+    ],
+    "reading": "one unusual: seed 27",
+    "fresh_points": {
+     "27": 0.8804890279892527,
+     "28": 1.0673889055641106
+    }
+   },
+   "B3_infraction": {
+    "bar": 1.58000279948086,
+    "below": [],
+    "reading": "neither unusual",
+    "fresh_points": {
+     "27": 1.8759442778703688,
+     "28": 1.645623644334836
+    }
+   }
+  }
+ },
+ "c": {
+  "bca": {
+   "h21b_m23_lower": 1.677365814333878,
+   "reading": "still excludes 1.0"
+  },
+  "basic": {
+   "h21b_m23_lower": 1.5881827128157497,
+   "reading": "still excludes 1.0"
+  }
+ },
+ "unstable_ends_used": {
+  "no24": [
+   false,
+   true
+  ],
+  "H21b": [
+   false,
+   true
+  ],
+  "s24": {
+   "m23": [
+    false,
+    true
+   ],
+   "m40": [
+    false,
+    true
+   ],
+   "j09": [
+    false,
+    true
+   ],
+   "B3_behaviour": [
+    false,
+    true
+   ],
+   "B3_infraction": [
+    false,
+    true
+   ]
+  },
+  "s25": {
+   "m23": [
+    false,
+    true
+   ],
+   "m40": [
+    false,
+    true
+   ],
+   "j09": [
+    false,
+    true
+   ],
+   "B3_behaviour": [
+    false,
+    true
+   ],
+   "B3_infraction": [
+    false,
+    true
+   ]
+  },
+  "s26": {
+   "m23": [
+    false,
+    true
+   ],
+   "m40": [
+    false,
+    true
+   ],
+   "j09": [
+    false,
+    true
+   ],
+   "B3_behaviour": [
+    false,
+    true
+   ],
+   "B3_infraction": [
+    false,
+    true
+   ]
+  }
+ }
+}
