@@ -41,6 +41,27 @@ def test_size_one_floor_matches_the_hand_expectation():
     assert measured == pytest.approx(expected, abs=0.002)
 
 
+
+def test_top10_size_one_floor_matches_the_hand_expectation():
+    # Top-10 keeps only the k = 10 term: 1/u when any of the ten singletons lands in the unit.
+    n, u = 30, 4
+    expected = (1 - comb(n - u, 10) / comb(n, 10)) / u
+    gaps = np.zeros((1, n), dtype=bool)
+    gaps[0, :u] = True
+    measured = chance.random_floor_scores(gaps, size=1, draws=20000, seed=0, metric="top10").mean()
+    assert measured == pytest.approx(expected, abs=0.002)
+
+
+def test_floor_metric_defaults_to_rank_average_and_top10_bounds_it():
+    gaps = np.zeros((2, 60), dtype=bool)
+    gaps[0, :7], gaps[1, 20:32] = True, True
+    default = chance.random_floor_scores(gaps, size=3, draws=200, seed=1)
+    ranked = chance.random_floor_scores(gaps, size=3, draws=200, seed=1, metric="rank_averaged")
+    top10 = chance.random_floor_scores(gaps, size=3, draws=200, seed=1, metric="top10")
+    assert np.array_equal(default, ranked)
+    assert np.all(top10 >= ranked - 1e-12) and top10.mean() > ranked.mean()
+    assert chance.method_free_floor(gaps, 50, 0) == chance.method_free_floor(gaps, 50, 0, metric="rank_averaged")
+
 def test_mixed_size_axes_are_disjoint_and_sized_within_range():
     rng = np.random.default_rng(0)
     for n in (837, 250):
