@@ -1,0 +1,2 @@
+gates 1 and 2 passed: 36 values within 1e-06
+PYTHONPATH=src /opt/miniconda3/bin/python  gate  79.48s user 17.52s system 99% cpu 1:37.42 total
