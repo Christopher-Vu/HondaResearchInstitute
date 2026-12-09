@@ -23,6 +23,20 @@ percentile summary to 1e-6. Result: `results/h21/bca-floor/report.md`.
   end rests on fewer than 10 draws. This is post hoc and descriptive, and H27's locked `no_conclusion` is unchanged.
   `docs/STATUS.md` and `research/findings.md` item 5 were left for the orchestrator.
 
+## 2026-12-09 — Method search, linear frame dynamics (DMD, j56-j58): no lead
+
+This session tried one new way to group failing routes, on the H21b dev pool only. Dynamic mode decomposition (DMD)
+fits, for each route, the linear rule that moves one frame of the model's activations to the next. Routes are then
+grouped by that rule, not by where their frames sit. Each row was committed before its score. The rows are in
+`VARIANTS.md`, section "laptop j56+", and the report is `results/h21/j56/report.md`.
+
+- **Measured.** No lead: every row's rank-averaged difference from m23 has an interval that includes or lies below
+  zero (j56 −0.090, j57 −0.094, j58 −0.101). PedestriansOnRoad, the gap that separates rows, is 0.068 for the full
+  rule, 0.093 with the rule added to m23's window input, and 0.185 for the rule's eigenvalue sizes alone. m23 has 0.444.
+- **Found (label-free).** The rule, as first built, still tracked where routes sit (rank correlation 0.70). The cause
+  is the directions the rule acts in, not the rule. That is why j58 kept only the eigenvalue sizes.
+- Stopped at 3 of 5 tries. The tried count is now 261. H27 was not read, and nothing was frozen.
+
 ## 2026-12-09 — Two-seed pools: H27's m23 is inside the selection-free pool's range
 
 Review r6 (concern 42) found that m23 and m40 were frozen after scoring seed 24 only, so H21b's two-seed pool of seeds

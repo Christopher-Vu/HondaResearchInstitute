@@ -1795,3 +1795,66 @@ rows. Reading: on this input the frame order that DTW adds does not carry failur
 The section stops at three of the five allowed tries (255 + 3 = 258 methods tried). The moves left (band width,
 temporal smoothing, unwhitened input, a weight between mean and motion) would tune a knob by its score. Nothing is
 frozen, there is no `protocol.md`, and H27 was not read.
+
+
+### Exploratory, H21b pool, laptop j56+ (2026-12-09), linear frame dynamics (DMD), rows written before any score
+
+Laptop worker 20261209-090155-24721. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can enter
+the UniAD read, and H27 is not read here.
+- **Family choice.** No row in this log describes a route by its own linear dynamics (`grep -i` for dmd, koopman and
+  dynamic mode found nothing on 2026-12-09). j52 and j55 compared the motion part of the frames point by point and
+  were near chance. Dynamic mode decomposition (DMD) asks a different question: not where the frames go, but which
+  linear rule moves one frame to the next. The nearest rows differ as follows:
+  - **j24-j25** fit one VAR(2) shared by all routes and describe a route by what that shared model failed to predict.
+    Here each route gets its own operator, and the operator itself is the feature.
+  - **j55** compares centred trajectories by DTW, frame against frame. Two routes that follow the same rule from
+    different starting states have different trajectories but the same operator.
+  - **m30, j16-j17** read a trend, step sizes and net displacement, not a map from one frame to the next.
+- **Recipe.** `j56_dmd.py`: each failing route is the sequence of its valid frames in
+  `results/savio/f2d-h21b/pool/frames.npz` (`driving_queries` L8, last 50 frames at most, 21 to 50), projected with
+  m15's PCA 32 exactly as `j51_swd.m15_frame_clouds` (as j53). Exact DMD (Tu et al. 2014, J. Comput. Dyn. 1:391-421;
+  citation not yet checked against the ledger) with an intercept: the frames before and after each step are centred on
+  their own means, so the operator A does not change when the whole route is moved and carries none of m15's
+  location. The snapshot matrix is truncated to rank r = 8 and A is lifted back to the shared PCA 32 basis
+  (A = U Atilde U^T, 32 x 32 of rank 8), so all routes' operators live in one basis. **Why r = 8, fixed before any
+  score** (label-free, activations only): the shortest failing route has 21 frames, so 20 steps; a 32 x 32 operator
+  cannot be fit from that, and 8 keeps 20 / 8 = 2.5 or more equations per unknown in each row (49 / 8 ≈ 6 at the median
+  50 frames). On the failing routes the first 8 singular directions of the centred snapshots hold a median 95% of the
+  motion energy (10th percentile 93%; r 4: 84%, r 16: 99%), and the condition number s1 / s8 is at most 31.
+  **Feature and distance:** the operator A itself (1,024 numbers), compared by the Frobenius distance, which is
+  Euclidean, so Ward linkage (m15's and m23's) is exact here, unlike j54-j55's Ward on DTW. A carries the eigenvalues
+  and the directions they act in; sorted moduli alone would drop which directions rotate or decay. Ward at k = 2, 3, 5,
+  continued to 10 distinct axes (A2), largest first within a k; pooled window source first, then whole-route L8 (m23's
+  order, as j53). Tests: `tests/test_j56_dmd.py` (a sequence driven by a known 8 x 8 operator plus an offset, embedded
+  in 32 dimensions, gives that operator back exactly; a rotation gives moduli 1 and angles ±0.4; a decaying rotation
+  gives moduli 0.8; moving the whole sequence leaves A unchanged).
+- **Pool and scoring** exactly as `results/h21/j53/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j56/`. The tried count starts at 258.
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j56/protocol.md` (exact command, inputs and the decision rule for
+  its one held-out H27 score) and the section stops; this worker does not score H27. A try after j56 runs only if no
+  earlier try is a lead, changes one thing, and takes its reason from label-free output (activations and pass/fail
+  only) or the scores already read; its row is committed before its score. If j56 (motion only) is near chance, a
+  later try may add the DMD feature to m15's point (concatenated, each block standardised), with that reason.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j56 | 2026-12-09 | H21b | `j56_dmd.py` defaults: m15's PCA 32 on every frame; per failing route exact DMD with intercept, rank 8, operator lifted to the shared basis; feature A (Frobenius distance), Ward at k = 2, 3, 5 continued to 10 distinct axes; pooled window source first, then whole-route L8. Label-free output before scoring: Spearman correlation between the operator distances and the distances between route means 0.70 (below 0.9, so the family does not collapse to m15's points, although A is blind to location by construction); 0% of routes ill-conditioned (s1 / s8 above 100; median 5.2, max 30.9); median one-step relative fit error 0.51 (the rank-8 linear rule leaves about a quarter of the next frame's centred energy unexplained); median eigenvalue moduli, largest first, 0.95, 0.93, 0.87, 0.82, 0.74, 0.66, 0.52, 0.23, and 26% of routes have a largest modulus above 1; source sizes 172, 2, 147, 25, 107, 40, 24, 1, 69, 38, best-match Jaccard to m15's axes 0.01 to 0.95 (m15's 7-route axis matched at 0.11, its 8-route axis at 0.33, its 4-route axis at 0.04, its 3-route axis at 0.12) and to j55's 0.02 to 0.77; pooled 172, 2, 8, 25, 12, 107, 116, 40, 38, 5 (best match to m23's axes 0.02 to 1.00) | 0.269 (0.210 / 0.529 / 0.068); rank-averaged 0.198; failing-only chance 0.120; recall at 0.5 0.33; decoy hit rate 0.1 | top-10: +0.117 [−0.016, +0.279], p 0.048 / −0.125 [−0.314, +0.004], p 0.931; rank-averaged: +0.082 [−0.001, +0.181] / −0.090 [−0.233, +0.001] | 258 + 1 |
+| j57 | 2026-12-09 | H21b | `j56_dmd.py --with-point`: j56 with one change, the feature is m15's point (the route's PCA 32 score, m23's window input) beside the operator A, each block centred and scaled to unit total variance over the failing routes (`equal_blocks`), so the two blocks carry equal weight and each keeps its own geometry; the weight is fixed by that rule, not chosen by a score. DMD fit, rank 8, Ward, k schedule and pool (window source first, then whole-route L8) as j56. Reason, from j56's score: motion alone is near chance on PedestriansOnRoad (0.068 against failing-only chance 0.120), as j52 (0.068) and j55 (0.104) were; this is the briefed fallback, which asks whether the operator adds to m15's location rather than replaces it. Label-free output before scoring: Spearman correlation between the joined distances and the distances between route means 0.95, above the 0.9 collapse line. This is not because one block swamps the other: the point block carries 48% of the variance of the joined squared pair distances, and the operator distances spread nearly as widely (90th / 10th percentile 1.61, against 2.05 for m15's). It is because the two blocks agree: their squared pair distances correlate 0.52, and the operator distance alone already ranks pairs partly as the mean distance does (0.70, j56). So the joined distance mostly ranks pairs as m15's points do, and a j57 score near m23's would be m15's doing. Source sizes 136, 38, 34, 4, 116, 27, 20, 7, 4, 3, best-match Jaccard to m15's axes 0.10 to 1.00 (m15's 7-route axis matched at 1.00, its 8-route axis at 0.30, its 4-route and 3-route axes at 1.00) and to j56's 0.04 to 0.93; pooled 136, 166, 38, 8, 4, 12, 116, 27, 38, 20 (best match to m23's axes 0.03 to 1.00) | 0.278 (0.210 / 0.529 / 0.093); rank-averaged 0.194; failing-only chance 0.126; recall at 0.5 0.33; decoy hits 0 | top-10: +0.125 [−0.006, +0.288], p 0.038 / −0.117 [−0.288, +0.000], p 0.979; rank-averaged: +0.078 [+0.005, +0.165] / −0.094 [−0.215, −0.004] | 258 + 2 |
+| j58 | 2026-12-09 | H21b | `j56_dmd.py --feature moduli`: j56 with one change, the feature is the operator's 8 eigenvalue moduli sorted largest first (Euclidean distance, so Ward stays exact) instead of A itself; no m15 point (j57's change is not carried over); DMD fit, rank 8, Ward, k schedule and pool as j56. Reason, from j57's score and a label-free check after it (activations and pass/fail only, not scored, not a try): adding A to m15's point lost PedestriansOnRoad (0.093 against m23's 0.444) and ranks below m23 (rank-averaged −0.094 [−0.215, −0.004]), so A, as built, works against m15's location. Yet A is blind to location by construction and still ranks pairs 0.70 as the mean distance does. The check traces that to A's directions, not its rule: the projector onto each route's 8 motion directions alone ranks pairs 0.51 as the mean distance does, while the sorted moduli, which carry no basis, rank them 0.27 as the mean distance does and 0.25 as A does. So j56 mixed where a route moves with how it moves, and the family's own question, which rule (how fast each mode grows or decays), has not been asked alone. Label-free output before scoring: Spearman with the mean distance 0.27; median distance 0.47; fit diagnostics as j56; source sizes 111, 63, 88, 23, 49, 39, 35, 28, 43, 6, best-match Jaccard to m15's axes 0.17 to 0.60 (m15's 7-route axis matched at 0.18, its 8-route axis at 0.08, its 4-route axis at 0.17, its 3-route axis at 0.29) and to j56's 0.20 to 0.65; pooled 111, 166, 63, 8, 88, 23, 12, 49, 116, 39 (best match to m23's axes 0.17 to 1.00) | 0.308 (0.210 / 0.529 / 0.185); rank-averaged 0.188; failing-only chance 0.124; recall at 0.5 0.33; decoy hits 0 | top-10: +0.156 [+0.023, +0.318], p 0.011 / −0.086 [−0.243, +0.031], p 0.901; rank-averaged: +0.072 [+0.015, +0.151] / −0.101 [−0.227, −0.004] | 258 + 3 |
+
+Scored 2026-12-09 on the laptop (measured; exploratory, dev, H21b only; `results/h21/j56/report.md`). **No lead** under
+this section's rule: no row's rank-averaged difference from m23 has its interval above zero (j56 −0.090
+[−0.233, +0.001]; j57 −0.094 [−0.215, −0.004] and j58 −0.101 [−0.227, −0.004], both below m23). All three are above
+B3-behaviour on the point score and level with B3-infraction. Wall and CustomObstacles stay at the whole-route L8
+view's 0.529 and 0.210 in every row; only PedestriansOnRoad moves: 0.068 (j56, the operator), 0.093 (j57, the operator
+beside m15's point) and 0.185 (j58, the sorted eigenvalue moduli), against m23's 0.444. Reading: on this input a
+route's own linear frame-to-frame rule does not carry failure type. The full operator is at chance and, added to m15's
+point, pulls m23's window groups away from the pedestrian axis. Its basis-free spectrum does better on PedestriansOnRoad than
+the earlier motion-only rows j52 (0.068), j55 (0.104), j16 (0.078) and j25 (0.077), but it is still far below m23. The one-step fit leaves about a quarter
+of the next frame's centred energy unexplained (median relative error 0.51), so much of each route's motion is not
+linear at rank 8. The section stops at three of the five allowed tries (258 + 3 = 261 methods tried). The moves left
+(another rank, eigenvalue angles beside the moduli, the moduli beside m15's point) would each choose a knob or a
+feature by its score. Nothing is frozen, there is no `protocol.md`, and H27 was not read.
