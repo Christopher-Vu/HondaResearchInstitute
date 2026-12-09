@@ -1,0 +1,48 @@
+{
+ "pca_dims_for_variance": {
+  "0.5": 2,
+  "0.8": 9,
+  "0.9": 20,
+  "0.95": 36
+ },
+ "32": {
+  "variance_kept": 0.942,
+  "nonzero_median": 14.0,
+  "nonzero_max": 30,
+  "components": 1,
+  "component_sizes_top5": [
+   174
+  ],
+  "rebuild_residual_median": 0.154
+ },
+ "64": {
+  "variance_kept": 0.977,
+  "nonzero_median": 22.0,
+  "nonzero_max": 59,
+  "components": 1,
+  "component_sizes_top5": [
+   174
+  ],
+  "rebuild_residual_median": 0.229
+ },
+ "128": {
+  "variance_kept": 0.993,
+  "nonzero_median": 38.0,
+  "nonzero_max": 113,
+  "components": 1,
+  "component_sizes_top5": [
+   174
+  ],
+  "rebuild_residual_median": 0.37
+ },
+ "896": {
+  "variance_kept": 1.0,
+  "nonzero_median": 7.0,
+  "nonzero_max": 29,
+  "components": 1,
+  "component_sizes_top5": [
+   174
+  ],
+  "rebuild_residual_median": 0.209
+ }
+}
