@@ -176,7 +176,8 @@ into failure modes. Their approach is the basis of our caption row.
 \paragraph{Reading a policy's internals.}
 Sparse autoencoders on vision-language-action policies give features that can be
 inspected and, in some cases, steered~\citep{swann2026sparse,jin2026eventsae}.
-Dr.~VLA's per-feature statistics are the basis of our B7 rival; using them as a
+The per-feature statistics of Dr.~VLA~\citep{swann2026sparse} are the basis of
+our B7 rival; using them as a
 signal for failure groups is our construction. On driving models,
 interpretability work has examined end-to-end models~\citep{motzkus2026driving},
 probed and pruned the planning token of a driving vision-language-action
@@ -660,10 +661,9 @@ evaluation of a fine-tuned model. We report this first lane.
 
 
 \paragraph{Design.}
-% design: no PlanT entry in docs/paper/refs.bib or upstream-99p/docs/CITATION_AUDIT.md (searched 2026-12-08); review 2026-12-08 r2 fix (d)
-The lane uses PlanT~2.0, a planner that drives from a list of the objects around
-the car. Neither the project's bibliography nor its citation audit holds a
-checked entry for it, so we describe it and cite none.
+% cite: PlanT 2.0 "object-centric planning transformer" (arXiv 2511.07292 abstract; results/h21/cite-audit-neurips-20261209-r3.md)
+The lane uses PlanT~2.0~\citep{gerstenecker2025plant2}, a planner that drives
+from a list of the objects around the car.
 % design: discovery pool = 200 Fail2Drive routes, seeds 101-103 (docs/prereg-closed-loop.md, section 3) -- tag reused from ../main.tex
 % measured: 518 valid rollouts, 162 failing, all captioned (docs/prereg-closed-loop.md, section 3)
 % design: K = 3 modes, F = 34,000 frames per arm, 20% targeted (docs/prereg-closed-loop.md, sections 2-3) -- tag reused from ../main.tex
