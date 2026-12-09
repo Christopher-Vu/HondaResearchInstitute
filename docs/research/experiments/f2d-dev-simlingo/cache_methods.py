@@ -53,17 +53,25 @@ def axes_from(features: np.ndarray, failing: np.ndarray, ids: list[str], label: 
     split a cluster adds no axis. When the scheduled cuts give fewer than `budget` distinct axes, the cuts continue
     one at a time (max(cuts) + 1, + 2, ...) until they do or every failing route is its own group.
     """
+    tree = None if cluster == "spectral" else linkage(features[failing], method=cluster)
+    partition = ((lambda k: SpectralClustering(n_clusters=k, random_state=seed, affinity="nearest_neighbors")
+                  .fit_predict(features[failing])) if tree is None
+                 else (lambda k: fcluster(tree, t=k, criterion="maxclust")))
+    return axes_from_partitions(partition, failing, ids, label, cuts, budget)
+
+
+def axes_from_partitions(partition, failing: np.ndarray, ids: list[str], label: str,
+                         cuts: tuple[int, ...] = CUTS, budget: int = 10) -> list[dict]:
+    """axes_from's cut schedule for any partition(k) -> one label per failing route (j45 passes subspace clusters)."""
     rows = np.flatnonzero(failing)
     n = len(rows)
-    tree = None if cluster == "spectral" else linkage(features[failing], method=cluster)
     scheduled = [k for k in cuts if k <= n]
     schedule = scheduled + list(range(max(cuts) + 1, n + 1))
     axes, seen = [], set()
     for i, k in enumerate(schedule):
         if i >= len(scheduled) and len(axes) >= budget:
             break
-        labels = (SpectralClustering(n_clusters=k, random_state=seed, affinity="nearest_neighbors")
-                  .fit_predict(features[failing]) if tree is None else fcluster(tree, t=k, criterion="maxclust"))
+        labels = partition(k)
         groups = sorted(({ids[rows[j]] for j in np.flatnonzero(labels == c)} for c in set(labels)), key=len,
                         reverse=True)
         for g in groups:

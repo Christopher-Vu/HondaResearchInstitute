@@ -1548,3 +1548,92 @@ dev, H21b only; nothing here can enter the UniAD read, and H27 is not read.
 | j41 | 2026-12-08 | H21b | `j40_nmf.py --ks 10`: j40 with one change, a single NMF with K = 10 atoms (the axis budget), so each atom is one axis; input, signed parts, NMF settings, dominant-atom rule, largest-first order and pool (whole-route L8 first) as j40. Reason, from j40's own outputs with no key read (`results/h21/j40/diag/j40-diagnostic.json`): at K 2 to 6 every dominant-atom group of failing routes has at least 5 routes and most have 20 or more, while m15's Ward window view (m23's window source) lists groups of 7, 8, 4 and 3 routes; those have no counterpart in j40 (best-match Jaccard 0.12 to 0.27). At larger K the failing groups shrink to that scale (K 8: 8 to 33; K 12: 5 to 39) and the atoms fit better (relative reconstruction error 0.65 at K 2, 0.52 at K 8, 0.46 at K 12). Label-free output before scoring: NMF hit its 5000-iteration cap at K 10 (sklearn ConvergenceWarning); source sizes 35, 29, 23, 22, 15, 14, 13, 9, 8, 6; pooled 166, 35, 8, 29, 23, 12, 22, 116, 15, 38 | 0.269 (0.210 / 0.529 / 0.068); rank-averaged 0.196; failing-only chance 0.126; recall at 0.5 0.33; decoy hits 0 | top-10: +0.117 [−0.005, +0.278], p 0.033 / −0.125 [−0.314, +0.014], p 0.948; rank-averaged: +0.080 [+0.012, +0.166] / −0.092 [−0.236, +0.016] | 242 + 2 |
 
 Scored 2026-12-08 on the laptop (measured; exploratory, dev, H21b only; `results/h21/j40/report.md`). **No lead.** Both rows score 0.269 with the same per-gap values: CustomObstacles and Wall are the whole-route L8 view's (0.210, 0.529), and PedestriansOnRoad is 0.068 against m23's 0.444, near failing-only chance. Both are below m23 (intervals include 0) and level with B3-infraction (−0.018). After j41's score, a label-free check (`diag/j41-diagnostic.json`) shows K 10 did bring atoms closer to m15's small window groups (best match 0.57 for the 8-route group, 0.50 for the 4-route group, 0.91 for the 20-route group), and the gap scores still did not move. Reading: grouping routes by the dominant NMF atom of the window view adds nothing over the whole-route view on this pool. The section stops at two tries (242 + 2 = 244 methods tried). A third change would have to steer the atoms toward m15's groups, which j34's reading already called fitting to m23's axes.
+
+
+### Exploratory, H21b pool, laptop j42+ (2026-12-08), change-point windows, rows written before any score
+
+Laptop worker 20261208-172430-21669. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can
+enter the UniAD read.
+- **Family choice.** No row in this log places a route's window at a change point. The nearest rows keep the fixed
+  window and change what is read from it: m07 and r05 (window minus the route's early mean), m26 (window minus the
+  whole-route mean), m29 (several fixed lengths), m30 (slope over time) and j16-j17 (step-size statistics). So
+  change-point windows are untried and this section runs them.
+- **Recipe.** `j42_changepoint.py`: per route, the valid frames of `driving_queries` L8 from
+  `results/savio/f2d-h21b/pool/frames.npz` (the last 50 frames at most), projected as j09/j16 (one RMS scale,
+  unwhitened PCA 16 on all frames). The change point is the one split that maximises the multivariate mean-shift
+  statistic t (T - t) / T * |mean before - mean after|^2. The window is centred on it. The window mean of raw L8 then
+  goes through m03 exactly as m15 (m23's window source), and is pooled with whole-route L8 in m23's order (window
+  source first). With a 50-frame window the script gives m15-source's axes exactly (checked, label-free).
+- **Pool and scoring** as `results/h21/j40/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j42/`.
+- **Rules fixed now.** Lead = a top-10 point score above m23's 0.395. A lead is frozen in a committed
+  `results/h21/j42/protocol.md` and then scored once on the H27 fresh pool; that held-out number is the only one that
+  counts, and nothing is tuned on H27. A try after j42 runs only if no earlier try is a lead, changes one thing, and
+  takes its reason from earlier label-free outputs or the scores already read; its row is committed before its score.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j42 | 2026-12-08 | H21b | `j42_changepoint.py` defaults: mean-shift split on the L8 PCA-16 trajectory, at least 5 frames each side; 20-frame window centred on the split (shifted to fit; m11 found 20 frames the best short window); m03 on the window mean (standardise, PCA 32, Ward 2/3/5 to 10 distinct axes); pooled window source first, then whole-route L8 (m23's order). Label-free output before scoring: the split lies a median 23 frames before the end (quartiles 11 and 33); source sizes 165, 9, 159, 6, 139, 20, 3, 3, 123, 16, best-match Jaccard to m15's axes 0.46 to 1.00; pooled 165, 9, 8, 6, 12, 116, 20, 38, 3, 5 | 0.330 (0.210 / 0.529 / 0.250); rank-averaged 0.244; failing-only chance 0.124; recall at 0.5 0.33; decoy hits 0 | top-10: +0.178 [+0.012, +0.394], p 0.016 / −0.065 [−0.162, +0.022], p 0.887; rank-averaged: +0.129 [+0.018, +0.276] / −0.044 [−0.097, +0.014] | 244 + 1 |
+| j43 | 2026-12-08 | H21b | `j42_changepoint.py --place after`: j42 with one change, the window is the whole segment from the split to the last valid frame instead of 20 frames centred on the split; split, m03 and pool as j42. Reason: the split is where two segments with different means meet, so a window centred on it averages both regimes by construction; the segment after it is the one the route ends in. j42 scored no lead and lost PedestriansOnRoad (0.250 against m23's 0.444) while its axes stayed close to m15's (best match 0.46 to 1.00), so a window that mixes regimes looks like a blurred m15. Label-free output before scoring: segment length = frames from split to end, median 23 (quartiles 11 and 33); source sizes 169, 5, 127, 42, 114, 36, 13, 6, 109, 5, best-match Jaccard to m15's axes 0.27 to 0.94; pooled 169, 5, 8, 127, 42, 12, 116, 38, 13, 5 | 0.283 (0.210 / 0.529 / 0.109); rank-averaged 0.195; failing-only chance 0.122; recall at 0.5 0.33; decoy hits 0 | top-10: +0.130 [+0.002, +0.307], p 0.021 / −0.112 [−0.285, +0.051], p 0.787; rank-averaged: +0.079 [+0.011, +0.165] / −0.094 [−0.219, +0.003] | 244 + 2 |
+| j44 | 2026-12-08 | H21b | `j42_changepoint.py --detector local`: j42 with one change, the detector. The window frame is where the mean of the 5 frames from it differs most from the mean of the 5 frames before it (the sharpest local jump), not the split of the whole sequence with the largest level shift; 20-frame centred window, m03 and pool as j42. Reason: j43 moved the window further from m15's (the post-split segment) and fell further (PedestriansOnRoad 0.109, against j42's 0.250), so the window's placement, not its span, is what is left to test; the whole-sequence statistic weights each split by t (T - t) / T, which favours splits near the middle of the sequence, so a short event near the end can lose to a slow drift. The brief named both detectors. Label-free output before scoring: the jump lies a median 24 frames before the end (10th to 90th percentile 5 to 44); it is the same frame as j42's split on 34% of routes and within 5 frames on 65%; source sizes 166, 8, 146, 20, 118, 28, 15, 5, 12, 3, best-match Jaccard to m15's axes 0.39 to 1.00; pooled 166, 8, 8, 20, 12, 118, 116, 28, 38, 15 | 0.316 (0.210 / 0.529 / 0.208); rank-averaged 0.233; failing-only chance 0.126; recall at 0.5 0.33; decoy hits 0 | top-10: +0.164 [+0.020, +0.335], p 0.009 / −0.079 [−0.238, +0.036], p 0.869; rank-averaged: +0.117 [+0.023, +0.231] / −0.055 [−0.168, +0.021] | 244 + 3 |
+
+Scored 2026-12-08 on the laptop (measured; exploratory, dev, H21b only; `results/h21/j42/report.md`). **No lead.**
+All three rows are below m23's 0.395 (intervals include 0) and above B3-behaviour. CustomObstacles and Wall stay at
+the whole-route L8 view's values (0.210, 0.529) in every row; only PedestriansOnRoad moves, and it falls each time the
+window leaves m15's fixed 50 frames: 0.250 (j42, 20 frames centred on the split), 0.208 (j44, centred on the local
+jump), 0.109 (j43, the segment after the split), against m23's 0.444. Reading: on this pool the pedestrian axis
+comes from the whole 50-frame run-up, not from the frames around where the activations shift. The section stops at
+three tries (244 + 3 = 247 methods tried): the moves left in the family (a wider window, more segments) bring the
+window back toward m15's, which would be fitting to m23. Nothing is frozen and H27 was not read.
+
+
+### Exploratory, H21b pool, laptop j45+ (2026-12-08), sparse subspace clustering, rows written before any score
+
+Laptop worker 20261208-225137-10787. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can
+enter the UniAD read.
+- **Family choice.** No row in this log groups routes by the subspace they lie on. Every grouping so far is by
+  distance or density (Ward, average and complete linkage, k-means co-association j28 / j34, HDBSCAN j15, Gaussian
+  mixtures m49 / j18 / j12, HMM states j09), by parts (NMF j40-j41, dictionaries j22, B7), or by a learned embedding
+  (j20, j26). The nearest rows:
+  - **m12 spectral** also runs spectral clustering, but its graph links routes that are near each other
+    (k-nearest-neighbour affinity). Here a route links to the routes that rebuild it as a sparse linear combination,
+    which can be far away along a shared direction.
+  - **j13** fits a local subspace (the top 2 principal directions of 10 passing neighbours), but only to subtract it
+    from a residual. Nothing is grouped by subspace.
+  - **j40-j41 NMF** writes each route as a non-negative mix of a few shared atoms fitted to all routes. Here there
+    are no atoms: the failing routes themselves are the dictionary, with signed weights, and the grouping comes from
+    the graph of who uses whom, not the largest atom.
+- **Recipe.** `j45_ssc.py` (sparse subspace clustering, Elhamifar and Vidal 2013, IEEE TPAMI 35:2765-2781; citation
+  not yet checked against the ledger). m15's input exactly (L8, 50-frame window mean, standardise, PCA 32 on all
+  routes, scores standardised). Each failing route, scaled to unit length, is written as a Lasso combination of the
+  other failing routes. Coefficient columns are scaled by their largest value, the affinity is |C| + |C|^T, and
+  spectral clustering on it gives k = 2, 3, 5, then 6, 7, ... to 10 distinct axes (A2). Pooled window source first,
+  then whole-route L8 (m23's order), so each try is m23 with its window grouping replaced. Plumbing check: Ward on the
+  same input gives m15-source's axes exactly (label-free, printed True).
+- **Pool and scoring** as `results/h21/j42/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j45/`.
+- **Rules fixed now.** Lead = a top-10 point score above m23's 0.395 with the pair-clustered interval of the
+  difference from m23 above zero. A lead is frozen in a committed `results/h21/j45/protocol.md` and then scored once
+  on the H27 fresh pool; that number is the only one that counts, and nothing is tuned on H27. A try after j45 runs
+  only if no earlier try is a lead, changes one thing, and takes its reason from earlier label-free outputs or the
+  scores already read; its row is committed before its score.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j45 | 2026-12-08 | H21b | `j45_ssc.py` defaults: m15's input; failing routes at unit length; Lasso self-expression (no intercept, penalty 1/20 of each route's all-zero value, Elhamifar and Vidal's 20); affinity \|C\| + \|C\|^T after column max scaling; spectral clustering (precomputed, `random_state` 0) at k = 2, 3, 5 continued to 10 distinct axes, largest first within a k; pooled window source first, then whole-route L8. Label-free output before scoring: median 14 nonzero weights per route (`nonzero_per_route` in the source file); source sizes 168, 6, 164, 4, 137, 23, 4, 147, 10, 3, best-match Jaccard to m15's axes 0.05 to 0.93 (m15's 7-route axis is matched at 0.43, its 3-route axis at 0.02); pooled 168, 6, 8, 4, 12, 116, 23, 38, 4, 5 | 0.281 (0.210 / 0.529 / 0.103); rank-averaged 0.201; failing-only chance 0.119; recall at 0.5 0.33; decoy hit rate 0.1 | top-10: +0.129 [−0.016, +0.287], p 0.047 / −0.114 [−0.316, +0.044], p 0.828; rank-averaged: +0.085 [−0.002, +0.186] / −0.088 [−0.234, +0.024] | 247 + 1 |
+| j46 | 2026-12-08 | H21b | `j45_ssc.py --unwhitened`: j45 with one change, the PCA 32 scores are not standardised before the routes are scaled to unit length (unwhitened, as j01 and j09's projection); self-expression, ratio 20, affinity, spectral schedule and pool (window source first, then whole-route L8) as j45. Reason, from j45's score and a label-free check run after it (`results/h21/j45/diag/graph-diag.json`, activations and pass/fail only): 9 principal components hold 80% of the window variance and 20 hold 90%, but m15's input gives all 32 components unit variance. That lifts low-variance directions to the size of the main ones, so a route is rebuilt from a median 14 others (j45) where the unwhitened units need 7 (raw 896 standardised units: 7; unwhitened PCA 32: 7, residual 0.135 against 0.154). A subspace method needs few, same-subspace neighbours; j45's denser graph split 168 / 6 and lost m15's pedestrian-scale groups (PedestriansOnRoad 0.103). The same scaling pitfall was found in j25 and j26. Label-free output before scoring: source sizes 137, 37, 131, 6, 117, 30, 18, 3, 122, 7, best-match Jaccard to m15's axes 0.05 to 0.79 and to j45's 0.05 to 1.00; pooled 137, 166, 37, 8, 6, 12, 117, 18, 5, 3 | 0.347 (0.179 / 0.529 / 0.333); rank-averaged 0.195; failing-only chance 0.121; recall at 0.5 0.33; decoy hits 0 | top-10: +0.195 [+0.038, +0.446], p 0.005 / −0.048 [−0.128, +0.096], p 0.733; rank-averaged: +0.080 [+0.019, +0.168] / −0.093 [−0.217, +0.027] | 247 + 2 |
+| j47 | 2026-12-08 | H21b | `j45_ssc.py --unwhitened --ratio 10`: j46 with one change, the Lasso penalty at 1/10 of each route's all-zero value instead of 1/20, so each route is rebuilt from fewer others; input (unwhitened PCA 32), affinity, spectral schedule and pool as j46. Reason, from the two scores already read: going from j45 to j46 halved the median weights per route (14 to 7) and PedestriansOnRoad rose from 0.103 to 0.333, so this tests one more step in the same direction. Ratio 5 was checked label-free first and rejected: it leaves a median of 2 weights per route (max 10), the floor for a subspace of dimension 2 and close to a nearest-neighbour graph, which is m12's method. At ratio 10 the median is 4 (max 16), the graph is still one connected component, and the median rebuild residual is 0.177 (0.135 at ratio 20). Label-free output before scoring: source sizes 168, 6, 141, 27, 108, 51, 7, 2, 105, 42, best-match Jaccard to m15's axes 0.02 to 0.93 and to j46's 0.02 to 1.00; pooled 168, 6, 8, 27, 12, 108, 116, 51, 38, 7 | 0.269 (0.210 / 0.529 / 0.068); rank-averaged 0.203; failing-only chance 0.122; recall at 0.5 0.33; decoy hits 0 | top-10: +0.117 [+0.019, +0.287], p 0.011 / −0.125 [−0.300, +0.058], p 0.858; rank-averaged: +0.087 [+0.017, +0.195] / −0.085 [−0.222, +0.037] | 247 + 3 |
+
+Scored 2026-12-08 on the laptop (measured; exploratory, dev, H21b only; `results/h21/j45/report.md`). **No lead.**
+All three rows are below m23's 0.395, and every interval of the difference from m23 includes 0. All three are above
+B3-behaviour on the point score and level with B3-infraction. Wall stays at the whole-route L8 view's 0.529 in every
+row. PedestriansOnRoad is 0.103 (j45), 0.333 (j46) and 0.068 (j47), against m23's 0.444. Unwhitening the input (j46)
+gave the best row, but one step further in sparsity (j47) gave back all of the gain, so j46 sits on a narrow peak.
+j46's CustomObstacles fell to 0.179 because its 137-route first axis overlaps whole-route L8's 116-route axis at
+Jaccard 0.82, so `pool_axes.py` skipped that axis. The section stops at three tries (247 + 3 = 250 methods tried):
+the moves left (other penalty ratios, pooling order) would tune one knob around j46 by its score. Nothing is frozen
+and H27 was not read.

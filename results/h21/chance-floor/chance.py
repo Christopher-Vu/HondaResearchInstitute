@@ -52,9 +52,9 @@ BONFERRONI_ALPHA = 0.05
 JOINT = "two-unit mean"
 
 
-def row_score(axes: np.ndarray, gaps: np.ndarray) -> float:
-    """Fixed mean over units of the rank-averaged best match, unweighted (one draw of weight 1)."""
-    return float(run_unit_scores(axes, gaps, np.ones((1, gaps.shape[1])))["rank_averaged"].mean())
+def row_score(axes: np.ndarray, gaps: np.ndarray, metric: str = "rank_averaged") -> float:
+    """Fixed mean over units of the best match (`metric`: rank_averaged or top10), unweighted (one draw of weight 1)."""
+    return float(run_unit_scores(axes, gaps, np.ones((1, gaps.shape[1])))[metric].mean())
 
 
 def permutation_null(axes: np.ndarray, gaps: np.ndarray, failed: np.ndarray, draws: int, seed: int) -> dict:
@@ -72,7 +72,8 @@ def permutation_null(axes: np.ndarray, gaps: np.ndarray, failed: np.ndarray, dra
             "p": float((1 + np.sum(null >= observed - 1e-12)) / (1 + draws)), "draws": draws, "seed": seed}
 
 
-def random_floor_scores(gaps: np.ndarray, size: int, draws: int, seed: int) -> np.ndarray:
+def random_floor_scores(gaps: np.ndarray, size: int, draws: int, seed: int,
+                        metric: str = "rank_averaged") -> np.ndarray:
     """Scores of `draws` sets of 10 disjoint random axes of `size` routes; gaps' columns are the failing pool."""
     n = gaps.shape[1]
     rng = np.random.default_rng(seed)
@@ -81,7 +82,7 @@ def random_floor_scores(gaps: np.ndarray, size: int, draws: int, seed: int) -> n
     for i in range(draws):
         axes = np.zeros((AXIS_BUDGET, n), dtype=bool)
         axes[rows, rng.permutation(n)[:AXIS_BUDGET * size]] = True
-        scores[i] = row_score(axes, gaps)
+        scores[i] = row_score(axes, gaps, metric)
     return scores
 
 
@@ -91,11 +92,12 @@ def floor_sizes(n: int) -> tuple[list[int], list[int]]:
     return [s for s in sizes if AXIS_BUDGET * s <= n], [s for s in sizes if AXIS_BUDGET * s > n]
 
 
-def method_free_floor(gaps: np.ndarray, draws: int, seed: int, against: dict[str, float] | None = None) -> dict:
+def method_free_floor(gaps: np.ndarray, draws: int, seed: int, against: dict[str, float] | None = None,
+                      metric: str = "rank_averaged") -> dict:
     """Mean and 97.5th percentile per size; with `against`, the share of draws scoring at or above each value."""
     n = gaps.shape[1]
     drawable, skipped = floor_sizes(n)
-    scores = {s: random_floor_scores(gaps, s, draws, seed) for s in drawable}
+    scores = {s: random_floor_scores(gaps, s, draws, seed, metric) for s in drawable}
     means = {s: float(x.mean()) for s, x in scores.items()}
     best = max(means, key=means.get)
     upper = {s: float(np.percentile(x, 97.5)) for s, x in scores.items()}

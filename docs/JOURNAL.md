@@ -5,6 +5,20 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-09 — Floor-ratio intervals: m23's drop on fresh seeds is borderline
+
+This session finished the floor-ratio interval analysis (backlog item 4). A floor ratio is a row's score divided by the
+score of random groups. The protocol (`results/h21/floor-ratio-ci/protocol.md`) was written before any interval
+existed. An earlier worker had finished the slow refit draws. This session checked that three of them recomputed
+exactly, then resumed `run.py` to the end. The result is in `results/h21/floor-ratio-ci/report.md`.
+
+- **Measured.** By the protocol's rule, m23's fall from in-sample SimLingo to the fresh seeds (H27) is outside
+  matched-size noise: −0.70, interval [−1.70, −0.16]. m40 and both B3 logs are inside the noise.
+- **But it is fragile.** The finite-population sensitivity interval crosses 0, and so does the deviation (D1) that
+  refits H27's rows in every draw. The pair bootstrap also sits low, because a resampled pool has fewer distinct
+  failing routes and so a higher random floor.
+- Nothing changes H27's locked `no_conclusion`.
+
 ## 2026-12-08 — H27 read: fresh SimLingo seeds give no conclusion
 
 H27 asked whether the activation search's finalists, m23 and m40, fell on the blind model UniAD because they were
