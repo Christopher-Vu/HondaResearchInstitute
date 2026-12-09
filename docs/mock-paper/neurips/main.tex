@@ -72,9 +72,11 @@ from random groups, added after the read. Three findings follow.
 % measured: caption UniAD primary +0.048 [0.010, 0.114]; pooled primary +0.065 [0.030, 0.095] (docs/research/comparison-table.md, Final UniAD read)
 % measured: UniAD 2 primary units, 16 + 11 = 27 failing routes (docs/research/comparison-table.md:7-8); review 2026-12-08 fix (b)
 % design: pooled caption rule recorded after the interim read, awaiting Chris's confirmation (docs/prereg-views.md:55-60; docs/STATUS.md:15); review 2026-12-08 r2 fix (d)
-First, grouping a language model's descriptions of the camera frames before each
-failure is the only method that ranks above behaviour on all three models and
-pooled (UniAD, two units with 27 failing routes, $+0.048$ $[0.010, 0.114]$;
+% design: Finding 1 is the pre-registered comparison; only UniAD's outcomes were unread, SimLingo and TF++ were read before scoring (docs/prereg-views.md, Data; Section 3 of this paper); the checklist's item 1 says every abstract finding is so labelled; review 2026-12-09 r8 fix (b), concern 46
+First, in the pre-registered comparison, grouping a language model's descriptions
+of the camera frames before each failure is the only method that ranks above
+behaviour on all three models and pooled, though only UniAD was blind
+(UniAD, two units with 27 failing routes, $+0.048$ $[0.010, 0.114]$;
 pooled $+0.065$ $[0.030, 0.095]$, under a pooling rule for the caption row that
 is not yet confirmed). It
 describes what is in view and does not read the driving model.
@@ -286,10 +288,11 @@ distinct clusters, largest first, become the method's ranked \emph{axes}, up to
 10. An axis is a set of failing routes that the method claims belong together.
 % measured: try count 216 -> 219 (docs/prereg-views.md, Rows) -- tag reused from ../main.tex
 % measured: running try count 250 after j47 ("247 + 3"), "H21b has now been read by 250 tries", no lead, nothing added to the comparison (results/h21/j45/report.md:4, Scores table, "methods tried"); review 2026-12-09 r5 fix (a)
+% measured: running count 258 after j55, "H21b has now been read by 258 tries", no lead (results/h21/j53/report.md:5; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1795, "255 + 3 = 258"; commit 9170eec, 2026-12-09); review 2026-12-09 r8 fix (a), concern 47
 The finalists m23 and m40 came out of a search on SimLingo. Counting the three
 rows this plan added, the project had scored 219 configurations when the plan
 was tagged. Exploratory tries on the dev pool continued after the tag, and the
-running count reached 250 by 2026-12-08; none of them entered this comparison.
+running count reached 258 by 2026-12-09; none of them entered this comparison.
 % measured: freeze record: finalists chosen "on the full dev record (A2's list)": score on SimLingo's test pool (sprint_score.py, mean over gaps of the best Jaccard among the first 10 distinct axes; gaps PedestriansOnRoad, FullyBlocked, BadParking; m23 0.372, m40 0.398), the H21 seed-24 replication as context (CustomObstacles, Wall, PedestriansOnRoad; m23 0.364, "the gain is on Wall"), stability under resampling (docs/prereg-fail2drive.md:145, :191-195, :212-217; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:8-9, :120-123, :615, :672, :706, :718, :864, :911-918); SimLingo primary units incl. all three gaps (docs/research/comparison-table.md, Where the leads come from); later dev reports use CustomObstacles, PedestriansOnRoad, Wall (results/h21/top10-secondary/protocol.md:22-23); review 2026-12-09 r6 fix (a)
 % date: tag f2d-freeze-1 2026-11-16 23:03 PT (git tag); dev-pool seeds 25 and 26 first cached 2026-11-19, job 41570198 (docs/JOURNAL.md:1136-1143); review 2026-12-09 r6 fix (a)
 % date: tag f2d-freeze-1 tagger date 2026-11-16 23:03:05 -0800, i.e. 2026-11-17 07:03 UTC; docs/paper/prereg.tex:27 and docs/JOURNAL.md:1294 use 2026-11-17 (git for-each-ref refs/tags/f2d-freeze-1); review 2026-12-09 r7 fix (d)
@@ -332,10 +335,11 @@ Row & What it reads & How it groups \\
 \code{img-mean} & The image tokens (a SimLingo language-model layer, the TF++
   fused backbone grid, UniAD's last bird's-eye-view grid), averaged the same
   way & m03 \\
-m23 (finalist) & SimLingo driving queries at one depth, over the approach
+% design: m23 = m03 on the 50-frame window at L8 plus the whole-route summary at L8; m40 = the window at L8 with PCA 64 plus the whole-route summary at L20 (docs/paper/methods.tex:114-124, from docs/prereg-fail2drive.md section 9); SimLingo has 24 layers (docs/JOURNAL.md, discovery sprint cache pass, "all 24 layers"); review 2026-12-09 r8 fix (d), concern 48
+m23 (finalist) & SimLingo driving queries at layer 8 of 24, over the approach
   window and over the whole route & m03 on each; the two ranked lists merged \\
-m40 (finalist) & As m23, with 64 components and a deeper layer for the
-  whole-route mean & As m23 \\
+m40 (finalist) & As m23, with 64 components for the window and layer 20 for
+  the whole-route mean & As m23 \\
 B3-behaviour & Logged speed and acceleration near the end and over the route,
   and infraction counts & Ward tree cut as in m03 \\
 B3-infraction & The infraction log & One axis per infraction type \\
@@ -598,6 +602,19 @@ reference and is at 1.70. A winner's curse would push the selected rows below
 their range and spare the others. The finalists fit that, but the infraction
 log does not, j09 and behaviour sit within 0.02 of their lower ends, and the
 2{,}000-draw check above sets only m23 apart, weakly.
+% measured (post hoc): m23 pair-bootstrap 2.5th-97.5th percentiles on the in-sample two-seed pools no24 [1.02, 2.55], no25 [0.79, 2.06], no26 [0.93, 2.19]; H27 m23 point 1.27 and bootstrap median 1.08 both above no24's 1.02; no24 - no25 +0.36 [-0.20, +0.99], no24 - no26 +0.13 [-0.35, +0.79]; bootstrap medians 0.16 to 0.40 below points (results/h21/two-seed-floor/report.md, Answer, table, Limits; protocol 02b39b4 before run.py 5c8bc4d, result abffd7b); review 2026-12-09 r8 fix (c), concern 45
+% measured (post hoc): single-seed ratios, m23 1.09, 1.01, 1.04 on seeds 24-26 and 0.93, 1.32 on 27, 28; B3-infraction 2.11, 2.42, 2.01 against 1.88, 1.65; B3-behaviour 1.42, 1.65, 1.51 against 0.88, 1.07; no fresh seed below any row's rule bar; 1 or 2 primary units per seed (results/h21/per-seed-floor/report.md, Answer, table, Limits; protocol 9bab6aa, result 08202fb); review 2026-12-09 r8 fix (c), concern 45
+Two later post hoc checks, each with its protocol committed before it ran,
+weaken the finalists' part of this pattern. Resampling pairs inside each
+in-sample two-seed pool gives m23 intervals of $[1.02, 2.55]$, $[0.79, 2.06]$
+and $[0.93, 2.19]$, so the fresh 1.27 lies inside all three, and the
+differences between those pools include 0 (for example
+\ci{+0.36}{-0.20}{0.99}). These intervals sit low, because a resampled pool
+raises its own floor.
+Split by seed, m23 is near 1 on every single seed, the fresh ones included
+(0.93 and 1.32), while the infraction log and behaviour are lower on both fresh
+seeds than on every in-sample seed. With one or two units per seed, that check
+finds no fresh seed unusual for any row.
 % measured: no24 pool = seeds 25 and 26, 393 routes, 122 failing; m23 2.00, m40 1.95, rule_reading held (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json, pools.no24); freeze scored dev-pool seed 24 only, seeds 25-26 cached 2026-11-19 (VARIANTS.md:120-123, :706; docs/JOURNAL.md:1136-1143, :1290-1292); review 2026-12-09 r6 fix (a)
 % measured: drives of seeds 25-26 queued about six hours before the tag; whether outcomes were read before it is not recorded (docs/STATUS.md:440; commit 71cf60a; r6 concern 42, open for Jerry or Chris); review 2026-12-09 r7 fix (c): hedged
 For the two finalists one of these pools may not be in-sample. The freeze
@@ -882,9 +899,11 @@ because beating behaviour can be a weak bar. We list what limits these readings.
         nearly the same under both metrics; one marginal pair is lost. On H27
         the top-10 metric separates no pair of rows, so the infraction log's
         lead there over behaviour and over m23 depends on the choice of metric.
-  \item \textbf{Pending independent rescore.} Every number in the comparison
-        is one scorer's output. An independent rescore waits for the rows'
-        groups.
+  % measured: the independent rescore matched SimLingo's coverage (1,185 routes, 357 failing), its 7 primary units and B3-infraction 0.147 (0.1474); every other SimLingo row, all UniAD and pooled cells not checked (results/h21/rescore-final/report.md:52-61, :86-97); review 2026-12-09 r8 fix (b), concern 49
+  \item \textbf{Pending independent rescore.} An independent scorer has
+        matched SimLingo's coverage, its units and one row, the infraction log.
+        Every other number in the comparison is one scorer's output; the rest
+        of the rescore waits for the rows' groups.
   % design: training seeds 1 and 2, primary tests on seed 1 (docs/prereg-closed-loop.md, section 5); seed 2 trained (docs/STATUS.md, 2026-12-03), only seed-1 evaluations listed (docs/STATUS.md, 2026-12-04 and 2026-12-06)
   \item \textbf{One closed-loop lane.} The repair test has one planner, one
         training seed and settings fixed without tuning. Seed-2 checkpoints were
@@ -1228,11 +1247,14 @@ Open & Lane T read, with its H3 and H4 \\
   accurately reflect the paper's contributions and scope?
   \item[] Answer: \answerYes{}
   % design: pre-registered rows, rule and reads (docs/prereg-views.md); measured: Finding 1 (docs/research/comparison-table.md, Final UniAD read); Finding 2 post hoc (results/h21/chance-floor/report.md); Finding 3 (results/closed-loop/score-P.json)
+  % measured: retention and floor ratios computed from chance.json and report.md by docs/mock-paper/figures/make_figures.py into dashboard/src/data/transfer.json; review 2026-12-09 r8 fix (b), concern 46 (the abstract's Finding 1 had no label before this round)
   \item[] Justification: Each finding in the abstract and Section~\ref{sec:intro}
-  is labelled pre-registered, post hoc or blind on UniAD only, and its numbers are
-  copied from \code{docs/research/comparison-table.md},
+  is labelled pre-registered or post hoc, and Finding~1 says that only UniAD was
+  blind. Its numbers are copied from \code{docs/research/comparison-table.md},
   \code{results/h21/chance-floor/report.md} and
-  \code{results/closed-loop/score-P.json}. The pooled caption rule is marked as
+  \code{results/closed-loop/score-P.json}, or, for the floor ratios and
+  retention, computed from the chance-floor files by
+  \code{docs/mock-paper/figures/make\_figures.py}. The pooled caption rule is marked as
   awaiting confirmation (\code{docs/prereg-views.md}, record after the tag).
 
 \item {\bf Limitations}
@@ -1257,11 +1279,13 @@ Open & Lane T read, with its H3 and H4 \\
   the code and data are provided or not)?
   \item[] Answer: \answerNo{}
   % measured: independent rescore checked SimLingo only; UniAD and pooled files have not arrived (results/h21/rescore-final/report.md:1, :86-96); H21b point scores reproduce exactly (results/h21/repro/report.md)
+  % measured: on SimLingo it matched coverage, 7 units and B3-infraction only; the other six SimLingo rows "Their axes are not here" (results/h21/rescore-final/report.md:52-61, :94); review 2026-12-09 r8 fix (b), concern 49
   \item[] Justification: The rows, units, score, intervals and decision rule are
   given in Section~\ref{sec:setup} and fixed in \code{docs/prereg-views.md} and
   \code{docs/prereg-closed-loop.md}. But the caption prompts, the sparse
   dictionary's settings and the scenario specs are only in those plans, not in
-  the paper, and the independent rescore has checked SimLingo alone; the UniAD
+  the paper, and the independent rescore has checked only SimLingo's coverage,
+  units and infraction-log score; the other SimLingo rows' groups and the UniAD
   and pooled files have not reached it
   (\code{results/h21/rescore-final/report.md}, ``Not checked, and why'').
 
@@ -1271,9 +1295,12 @@ Open & Lane T read, with its H3 and H4 \\
   results, as described in supplemental material?
   \item[] Answer: \answerNo{}
   % measured: results/ ignored by git (.gitignore:17); Lane P per-rollout data and Lane T only through Chris (research/findings.md, Lessons and constraints); repo licence MIT (LICENSE)
-  \item[] Justification: The study repository carries an MIT licence
-  (\code{LICENSE}), but this draft releases nothing. Driving outputs are not
-  tracked (\code{.gitignore}, \code{results/}), UniAD per-route data is not in
+  % measured: "The repo is public" (CLAUDE.md, Agent channel); results/ ignored (.gitignore:17) but 900+ files under results/ are force-added, among them per-route outcomes such as results/h27/routes.jsonl (git ls-files results); review 2026-12-09 r8 fix (b), concern 50
+  \item[] Justification: The study repository is public under an MIT licence
+  (\code{LICENSE}; \code{CLAUDE.md}), but nothing is packaged as a release with
+  instructions to reproduce the main results. Driving outputs are ignored by
+  default (\code{.gitignore}, \code{results/}); only selected reports and some
+  per-route outcome files are committed. UniAD per-route data is not in
   this draft's copy, and per-rollout closed-loop records stay with one author
   (\code{research/findings.md}, Lessons and constraints).
 
@@ -1291,14 +1318,17 @@ Open & Lane T read, with its H3 and H4 \\
   \item[] Question: Does the paper report error bars suitably and correctly
   defined or other appropriate information about the statistical significance
   of the experiments?
-  \item[] Answer: \answerYes{}
+  % review 2026-12-09 r8 fix (b), concern 51: Yes -> No. The official guidance asks for intervals "at least for the experiments that support the main claims"; Finding 2's retention (abstract, Section 4.2) has none (results/h21/floor-ratio-ci/report.md covers the dev pool and H27 only)
+  \item[] Answer: \answerNo{}
   % design: 2,000-draw pair bootstrap (docs/prereg-views.md, Units, metric and intervals); 10,000-draw route-cluster bootstrap (docs/prereg-closed-loop.md, section 7)
-  \item[] Justification: Comparisons carry 95\% pair-bootstrap intervals over
-  2{,}000 draws and the closed-loop tests a 10{,}000-draw route-cluster bootstrap
+  \item[] Justification: Findings~1 and~3 carry 95\% intervals: pair
+  bootstraps over 2{,}000 draws for the comparison and a 10{,}000-draw
+  route-cluster bootstrap for the closed-loop tests
   (\code{docs/prereg-views.md}; \code{docs/prereg-closed-loop.md}, section 7).
-  Section~\ref{sec:discussion} states the gaps: no correction across the 42
-  final intervals, and no interval on retention or on the test-pool and UniAD
-  floor ratios (\code{results/h21/floor-ratio-ci/report.md}).
+  Finding~2 does not: retention and the test-pool and UniAD floor ratios, which
+  the abstract reports, have no interval; ratio intervals exist only for the dev
+  pool and H27 (\code{results/h21/floor-ratio-ci/report.md}). The 42 final
+  intervals are not corrected for each other (Section~\ref{sec:discussion}).
 
 \item {\bf Experiments compute resources}
   \item[] Question: For each experiment, does the paper provide sufficient
@@ -1306,13 +1336,17 @@ Open & Lane T read, with its H3 and H4 \\
   execution) needed to reproduce the experiments?
   \item[] Answer: \answerNo{}
   % measured: SimLingo test pool 4,227 SU (docs/JOURNAL.md:1968); TF++ test pool 54.1 GPU-hours, about 1,590 SU (docs/JOURNAL.md:1951); UniAD first arrays about 17,800 SU by 2026-11-18 (docs/JOURNAL.md:1239); H21b drives 1,100 SU (docs/JOURNAL.md:1142); su_spent 7,138 on 2026-11-19, one account by sacct (docs/research/research-state.yaml:9-12); 7,307 at the H27 queue (docs/JOURNAL.md:115); UniAD caption job $1.93 for 285 new descriptions (docs/research/comparison-table.md:21-22)
+  % JOURNAL line numbers above are as of r7; the journal grows at the top, so on 2026-12-09 they read :1982, :1965, :1253, :1156 and :129 (same entries, dated 2026-11-09, 2026-11-10, 2026-11-18, 2026-11-19, 2026-12-07)
+  % measured: 7,307 of 10,000 SU, "measured 2026-12-07, sacct -u imhaohao -S 2026-10-31T22:30 CPU time x 3.67 / 3600" (docs/research/experiments/h27-fresh-seeds/protocol.md:55-56); H27 about 1,650 SU (estimate) (docs/STATUS.md, 2026-12-07 entry; docs/JOURNAL.md, 2026-12-07); no measured H27 cost and no cross-account or closed-loop total is committed; the only allocation-wide record is program-wide (60% of 200k, docs/STATUS.md, 2026-12-04), not the study's; review 2026-12-09 r8 fix (c), checklist follow-up
   \item[] Justification: The body gives GPU types (A40, A5000) only for H27. The
   project's records give partial spend in Savio service units (SU), measured:
   4{,}227 SU for SimLingo's test pool and about 1{,}590 SU (54.1 GPU-hours) for
   TF++'s (\code{docs/JOURNAL.md}, 2026-11-09 and 2026-11-10); about 17{,}800 SU
   for UniAD's first arrays by 2026-11-18 (\code{docs/JOURNAL.md}, 2026-11-18);
-  1{,}100 SU for the dev pool's seeds 25 and 26; and 7{,}138 SU on one account by
-  2026-11-19 (\code{docs/research/research-state.yaml}). The UniAD caption job
+  1{,}100 SU for the dev pool's seeds 25 and 26; and 7{,}307 SU on one account by
+  2026-12-07, before H27 drove
+  (\code{docs/research/experiments/h27-fresh-seeds/protocol.md}). H27's own cost
+  is recorded only as an estimate (about 1{,}650 SU). The UniAD caption job
   cost \$1.93 in model calls (\code{docs/research/comparison-table.md}). No
   committed record gives a total across accounts, the closed-loop lane's cost,
   memory or run times per experiment.
@@ -1324,8 +1358,11 @@ Open & Lane T read, with its H3 and H4 \\
   \item[] Answer: \answerYes{}
   \item[] Justification: All driving is simulated on public benchmark routes,
   and no person's data is used (Section~\ref{sec:setup}; \code{docs/STATUS.md},
-  2026-11-11 entry, ``These are public routes''). The licence question in item 12 is
-  open.
+  2026-11-11 entry, ``These are public routes''). This Yes is not fully backed
+  by the record: whether the SimLingo dataset's non-commercial terms fit the
+  study's sponsorship is unconfirmed (item 12), so conformity on that point is
+  not shown.
+  % measured: sponsorship fit "Ryan to confirm", open question O4, no closing record (upstream-99p/docs/MASTER_HANDOFF.md:201, :266); review 2026-12-09 r8 fix (b), concern 53
 
 \item {\bf Broader impacts}
   \item[] Question: Does the paper discuss both potential positive societal
@@ -1349,12 +1386,15 @@ Open & Lane T read, with its H3 and H4 \\
   terms of use explicitly mentioned and properly respected?
   \item[] Answer: \answerNo{}
   % measured: Fail2Drive MIT (docs/step0-trackA-findings.md:116; adapters/simlingo/patches/fail2drive-scenarios.patch:7); SimLingo code Apache-2.0, dataset Wayve non-commercial; Bench2Drive CC-BY-NC-ND (upstream-99p/docs/MASTER_HANDOFF.md:216-219; docs/paper/refs.bib:31); sponsor compatibility left to confirm (upstream-99p/docs/MASTER_HANDOFF.md:201)
-  \item[] Justification: Every benchmark, simulator and model is cited, but the
-  paper states no licence. The project records Fail2Drive as MIT
+  % measured: Bench2Drive's CC-BY-NC-ND is listed under its training data (upstream-99p/docs/DRIVING_VLA_LITERATURE_REVIEW.md:132-140); TF++ only "permissive licences", jointly with LEAD/TFv6, no licence named (upstream-99p/docs/MASTER_HANDOFF.md:645); no entry for Claude Opus 5.5 in refs.bib; review 2026-12-09 r8 fix (b), concern 52
+  \item[] Justification: Every benchmark, simulator and driving model is cited;
+  the language model is named but not cited, and the paper states no licence.
+  The project records Fail2Drive as MIT
   (\code{docs/step0-trackA-findings.md}), SimLingo's code as Apache-2.0 and its
-  dataset under a Wayve non-commercial licence, and Bench2Drive as CC~BY-NC-ND
-  (\code{upstream-99p/docs/MASTER\_HANDOFF.md}). It records none for CARLA, TF++,
-  UniAD, PlanT~2.0 or the language model's terms of use, and whether the
+  dataset under a Wayve non-commercial licence, and Bench2Drive's training data
+  as CC~BY-NC-ND (\code{upstream-99p/docs/MASTER\_HANDOFF.md}). It names no
+  licence for CARLA, TF++ (called only ``permissive''), UniAD or PlanT~2.0, and
+  none for the language model's terms of use, and whether the
   non-commercial terms fit the study's sponsorship is marked for confirmation
   in the same file.
 
