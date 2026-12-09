@@ -1548,3 +1548,31 @@ dev, H21b only; nothing here can enter the UniAD read, and H27 is not read.
 | j41 | 2026-12-08 | H21b | `j40_nmf.py --ks 10`: j40 with one change, a single NMF with K = 10 atoms (the axis budget), so each atom is one axis; input, signed parts, NMF settings, dominant-atom rule, largest-first order and pool (whole-route L8 first) as j40. Reason, from j40's own outputs with no key read (`results/h21/j40/diag/j40-diagnostic.json`): at K 2 to 6 every dominant-atom group of failing routes has at least 5 routes and most have 20 or more, while m15's Ward window view (m23's window source) lists groups of 7, 8, 4 and 3 routes; those have no counterpart in j40 (best-match Jaccard 0.12 to 0.27). At larger K the failing groups shrink to that scale (K 8: 8 to 33; K 12: 5 to 39) and the atoms fit better (relative reconstruction error 0.65 at K 2, 0.52 at K 8, 0.46 at K 12). Label-free output before scoring: NMF hit its 5000-iteration cap at K 10 (sklearn ConvergenceWarning); source sizes 35, 29, 23, 22, 15, 14, 13, 9, 8, 6; pooled 166, 35, 8, 29, 23, 12, 22, 116, 15, 38 | 0.269 (0.210 / 0.529 / 0.068); rank-averaged 0.196; failing-only chance 0.126; recall at 0.5 0.33; decoy hits 0 | top-10: +0.117 [−0.005, +0.278], p 0.033 / −0.125 [−0.314, +0.014], p 0.948; rank-averaged: +0.080 [+0.012, +0.166] / −0.092 [−0.236, +0.016] | 242 + 2 |
 
 Scored 2026-12-08 on the laptop (measured; exploratory, dev, H21b only; `results/h21/j40/report.md`). **No lead.** Both rows score 0.269 with the same per-gap values: CustomObstacles and Wall are the whole-route L8 view's (0.210, 0.529), and PedestriansOnRoad is 0.068 against m23's 0.444, near failing-only chance. Both are below m23 (intervals include 0) and level with B3-infraction (−0.018). After j41's score, a label-free check (`diag/j41-diagnostic.json`) shows K 10 did bring atoms closer to m15's small window groups (best match 0.57 for the 8-route group, 0.50 for the 4-route group, 0.91 for the 20-route group), and the gap scores still did not move. Reading: grouping routes by the dominant NMF atom of the window view adds nothing over the whole-route view on this pool. The section stops at two tries (242 + 2 = 244 methods tried). A third change would have to steer the atoms toward m15's groups, which j34's reading already called fitting to m23's axes.
+
+
+### Exploratory, H21b pool, laptop j42+ (2026-12-08), change-point windows, rows written before any score
+
+Laptop worker 20261208-172430-21669. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can
+enter the UniAD read.
+- **Family choice.** No row in this log places a route's window at a change point. The nearest rows keep the fixed
+  window and change what is read from it: m07 and r05 (window minus the route's early mean), m26 (window minus the
+  whole-route mean), m29 (several fixed lengths), m30 (slope over time) and j16-j17 (step-size statistics). So
+  change-point windows are untried and this section runs them.
+- **Recipe.** `j42_changepoint.py`: per route, the valid frames of `driving_queries` L8 from
+  `results/savio/f2d-h21b/pool/frames.npz` (the last 50 frames at most), projected as j09/j16 (one RMS scale,
+  unwhitened PCA 16 on all frames). The change point is the one split that maximises the multivariate mean-shift
+  statistic t (T - t) / T * |mean before - mean after|^2. The window is centred on it. The window mean of raw L8 then
+  goes through m03 exactly as m15 (m23's window source), and is pooled with whole-route L8 in m23's order (window
+  source first). With a 50-frame window the script gives m15-source's axes exactly (checked, label-free).
+- **Pool and scoring** as `results/h21/j40/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j42/`.
+- **Rules fixed now.** Lead = a top-10 point score above m23's 0.395. A lead is frozen in a committed
+  `results/h21/j42/protocol.md` and then scored once on the H27 fresh pool; that held-out number is the only one that
+  counts, and nothing is tuned on H27. A try after j42 runs only if no earlier try is a lead, changes one thing, and
+  takes its reason from earlier label-free outputs or the scores already read; its row is committed before its score.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j42 | 2026-12-08 | H21b | `j42_changepoint.py` defaults: mean-shift split on the L8 PCA-16 trajectory, at least 5 frames each side; 20-frame window centred on the split (shifted to fit; m11 found 20 frames the best short window); m03 on the window mean (standardise, PCA 32, Ward 2/3/5 to 10 distinct axes); pooled window source first, then whole-route L8 (m23's order). Label-free output before scoring: the split lies a median 23 frames before the end (quartiles 11 and 33); source sizes 165, 9, 159, 6, 139, 20, 3, 3, 123, 16, best-match Jaccard to m15's axes 0.46 to 1.00; pooled 165, 9, 8, 6, 12, 116, 20, 38, 3, 5 | | | 244 + 1 |
