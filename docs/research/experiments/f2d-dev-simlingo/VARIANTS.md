@@ -1637,3 +1637,41 @@ j46's CustomObstacles fell to 0.179 because its 137-route first axis overlaps wh
 Jaccard 0.82, so `pool_axes.py` skipped that axis. The section stops at three tries (247 + 3 = 250 methods tried):
 the moves left (other penalty ratios, pooling order) would tune one knob around j46 by its score. Nothing is frozen
 and H27 was not read.
+
+
+### Exploratory, H21b pool, laptop j48+ (2026-12-09), archetypal analysis, rows written before any score
+
+Laptop worker 20261209-001551-29742. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can
+enter the UniAD read, and H27 is not read here.
+- **Family choice.** No row in this log describes the failing set by its extreme points (`grep -i` for archetyp,
+  convex, extrem and corner found nothing on 2026-12-09). Every grouping so far puts its groups at centres (Ward,
+  k-means, Gaussian mixtures, HDBSCAN), at shared parts (NMF j40-j41, dictionaries j22, B7) or at shared subspaces
+  (sparse subspace clustering j45-j47). Archetypal analysis (Cutler and Breiman 1994, Technometrics 36:338-347;
+  citation not yet checked against the ledger) writes each failing route as a convex mix of k archetypes, and each
+  archetype as a convex mix of failing routes, so the archetypes sit on the corners of the failing set. The nearest
+  rows differ as follows:
+  - **j40-j41 NMF** also groups routes by their largest weight, but its atoms are fitted to all routes, are only
+    non-negative (not convex mixes of routes) and need the signed scores split in two.
+  - **j45-j47 SSC** also builds from the failing routes themselves, but with sparse signed weights, and it groups by
+    who rebuilds whom, not by a shared corner.
+- **Recipe.** `j48_archetypes.py`: m15's input exactly (L8, 50-frame window mean, standardised, PCA 32 on all
+  routes, scores standardised), failing routes only. The fit alternates convex least squares (non-negative least
+  squares with a heavily weighted sum-to-one row): all mixing weights, then each archetype in turn, from a
+  FurthestSum start (Mørup and Hansen 2012, Neurocomputing 80:54-63; citation not yet checked), so it has no random
+  seed. A route joins its dominant archetype (largest weight). k = 2, 3, 5, continued to 10 distinct axes (A2,
+  `cache_methods.axes_from_partitions`). Pooled window source first, then whole-route L8 (m23's order), so each try
+  is m23 with its window grouping replaced. Tests: `tests/test_j48_archetypes.py` (on a toy triangle the fit finds
+  the three corners and groups points by their nearest corner).
+- **Pool and scoring** exactly as `results/h21/j45/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j48/`.
+- **Rules fixed now.** Lead = a top-10 point score above m23's 0.395 with the pair-clustered interval of the
+  difference from m23 above zero. A lead is frozen in a committed `results/h21/j48/protocol.md` and the section
+  stops; the orchestrator scores it once on H27. A try after j48 runs only if no earlier try is a lead, changes one
+  thing, and takes its reason from earlier label-free outputs or the scores already read; its row is committed
+  before its score.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j48 | 2026-12-09 | H21b | `j48_archetypes.py` defaults: m15's input (standardised PCA 32 scores), failing routes only; archetypal analysis at k = 2, 3, 5 (continued to 10 distinct axes, A2), each route to its dominant archetype, largest group first within a k; pooled window source first, then whole-route L8. Label-free output before scoring: relative residual (share of the failing set's variance left) 0.959, 0.922, 0.832 at k 2, 3, 5; median largest weight per route 0.71, 0.59, 0.39 (at k 5 the typical route is a mix, not near one corner); source sizes 152, 22, 140, 20, 14, 105, 41, 13, 10, 5, best-match Jaccard to m15's axes 0.21 to 0.91 (m15's 7-route axis matched at 0.33, its 4-route axis at 0.31, its 3-route axis at 0.60); pooled 152, 22, 8, 154, 12, 14, 116, 105, 38, 41 | | | 250 + 1 |
