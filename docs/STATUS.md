@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-08 ~07:00 PT (Lane P H3 and H4 scored; Lane T waiting on A40s, deadline Dec 10 09:00)
+Last updated: 2026-12-09 ~07:00 PT (Lane T fill-ins still queued on A40s, est. start Dec 10 04:00-04:55; deadline 09:00)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -41,7 +41,9 @@ descriptive three-seed read (job h27-read3). Lane P H3/H4 scored by Chris (`resu
   those 13 as plain drives (a rule change made after seeing the result; label it so if taken). Lane T's Bench2Drive
   runs (TF++, different leaderboard copy) have not run yet; check them for the same skip when they land.
 - Lane T (21:00): targeted eval 59/60 seed-arms complete, Bench2Drive 239/240, dev 561/576; six fill-in jobs on A40
-  (42784853-858). **Skip rule mismatch:** TF++'s leaderboard has the Bench2Drive scenario types, so only one route
+  (42784853-858). Dec 9 07:00: still queued; Slurm estimates starts Dec 10 04:00-04:55 (two unestimated), so
+  they may not all fit before the 09:00 A40 reservation. The two one-route jobs (853 A1 s312, 854 Bench2Drive A0
+  s301) were cut to a 2 h limit to backfill sooner. **Skip rule mismatch:** TF++'s leaderboard has the Bench2Drive scenario types, so only one route
   skips (InterurbanActorFlow, "Couldn't find an end position"; PlanT skipped it too). But `route_outcome` looks for
   skips only in `evaluator.log`, and Lane T's Bench2Drive runs log to `collect.log`, so that route would count as valid
   for TF++ and lost for PlanT. Plan: score Lane T's H1/H2 with `score.py lane T` **without** `--b2d`, and score H3+H4
