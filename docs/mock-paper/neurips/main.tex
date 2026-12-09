@@ -133,8 +133,9 @@ This paper reports such a test. It makes four contributions.
         Grouping a language model's descriptions of the camera frames before each
         failure is the only method that ranks above behaviour on all three
         models and pooled. It describes what is in view, and every type admitted
-        as a unit is defined by an object placed in view.
+        as a unit is defined by an object placed in the scene.
         % measured: admitted units per model (docs/research/comparison-table.md:7, :100-102; results/h27/report.md:23-24); review 2026-12-08 fix (b)
+        % review 2026-12-08 r4 fix (b): "placed in view" -> "placed in the scene", to match Section 4.1 (r3 fix 28: in view is likely, not checked frame by frame)
   \item \textbf{Finding~2} (post hoc, descriptive; Section~\ref{sec:f2}).
         Against a floor from random groups, captions and two window-mean
         activation views kept their level from SimLingo to the blind model,
@@ -536,10 +537,15 @@ The ``held'' bar is 80\% of m23's three-seed ratio (2.11), and one of the three
 in-sample two-seed pools (1.64) would itself have read no conclusion, so even an
 in-sample pool of this size does not always clear it.
 % measured: 67-pair in-sample draws, median (range): m23 2.02 (1.33-2.57), m40 1.82 (1.47-2.57), query-mean 2.06 (1.44-2.58), B3-behaviour 1.46 (1.07-2.30), B3-infraction 2.09 (1.98-2.33); j09 not reported there (results/h21/pool-size/report.md:15; protocol.md:16); review 2026-12-08 r3 fix (c)
+% measured (post hoc): 67-pair draws j09 1.43-1.81, img-mean-allseq 1.27-2.39; units median 5 at 67 pairs (results/h21/pool-size/draws.json, ranges computed in results/h21/review-20261208-r4.md; report.md:15); H27 7 units (results/h27/report.md:23-24); review 2026-12-08 r4 fix (c)
 Descriptively, against ten in-sample draws of 67 pairs (about the fresh pool's
 size), m23 (1.27), m40 (1.38) and the infraction log (1.89) sit below the
-lowest draw (1.33, 1.47 and 1.98), while \code{query-mean} (1.70) and behaviour
-(1.19) sit inside their ranges (1.44 to 2.58 and 1.07 to 2.30).
+lowest draw (1.33, 1.47 and 1.98), while \code{query-mean} (1.70), j09 (1.62),
+\code{img-mean-allseq} (1.66) and behaviour (1.19) sit inside their ranges
+(1.44 to 2.58, 1.43 to 1.81, 1.27 to 2.39 and 1.07 to 2.30). Ten draws are few:
+a pool drawn the same way would fall below all ten about one time in eleven.
+The draws are matched on routes, not on units, and admit a median of 5 units
+against the fresh pool's 7.
 % measured: in-sample two-seed ranges over the dev pool's three two-seed pools: m23 1.64-2.00, m40 1.65-1.95, j09 1.60-1.77, B3-behaviour 1.17-1.51, B3-infraction 2.00-2.18 (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json, pools no24/no25/no26); fresh m40 1.38, j09 1.62, B3-behaviour 1.19, B3-infraction 1.89, query-mean 1.70 (results/h27/read.json ratios; results/h27/report.md:27-35); review 2026-12-08 r2 fix (c)
 Five rows have an in-sample reference: their ratios on the dev pool's three
 two-seed pools, which match the fresh pool in size (393 to 398 routes, 108 to
@@ -734,15 +740,18 @@ undecided.
 
 \paragraph{What this shows.}
 % measured: upper end 8.0 points (results/closed-loop/score-P.json)
+% measured: 8.04 / 88.04 = 9.1% of A0's failure rate (results/closed-loop/score-P.json, H1.ci95 and A0.failure_rate); review 2026-12-08 r4 fix (d)
 The 95\% interval excludes a reduction larger than 8.0 points on these
-routes. It does not show that discovered groups are
+routes, about 9\% of A0's failures. It does not show that discovered groups are
 useless for repair. The test has one planner, one training seed and one setting fixed
 without tuning, and the planner may not see the obstacles it collides with.
 % date: Lane T frozen 2026-12-06 (docs/STATUS.md, Current position)
 % measured: 2026-12-08 09:00, A0 and A2 15/15 seeds, A3 s301-309 done, 13 jobs running (docs/STATUS.md:41-42); review 2026-12-08 fix (a)
-The second lane, on TF++, was frozen on 2026-12-06 and its drives were under way
-on 2026-12-08; its result is not yet available, and neither are its H3 and H4
-checks.
+% measured: 2026-12-08 21:00, targeted 59 of 60 seed-arms, Bench2Drive 239/240, dev 561/576; Bench2Drive skip rule unsettled (docs/STATUS.md:43-48); review 2026-12-08 r4 fix (a)
+The second lane, on TF++, was frozen on 2026-12-06. By the evening of
+2026-12-08, 59 of its 60 targeted seed-and-version runs had finished, but it
+had not been scored; its H4 check also waits on the Bench2Drive skip rule
+described above.
 
 \section{Discussion and limitations}
 \label{sec:discussion}
@@ -814,6 +823,11 @@ because beating behaviour can be a weak bar. We list what limits these readings.
   \item \textbf{One closed-loop lane.} The repair test has one planner, one
         training seed and settings fixed without tuning. Seed-2 checkpoints were
         trained but have not been evaluated.
+        % measured: power check on SimLingo's test-pool outcomes for Lane P's 34 routes, failure rate 0.585, made 2026-12-04 before the tag because PlanT's outcomes could not be read (results/closed-loop/power/proxy-simlingo-P.json pool_failure_rate; results/closed-loop/README.md); A0 0.880 (score-P.json); review 2026-12-08 r4 fix (d)
+        The only power check ran before the tag on a stand-in: SimLingo's
+        outcomes on the same 34 routes, which fail 58.5\% of the time. PlanT's
+        released model failed 88.0\% of its drives, so that check does not
+        describe this test, and none was run on PlanT's own outcomes.
         % measured: A2 87.1%, A1 83.7%; score-P.json has no A2 - A1 comparison (results/closed-loop/score-P.json)
         The caption-targeted arm (87.1\%) failed more often than the generic
         arm (83.7\%); no interval exists for that difference, so we give only
@@ -987,9 +1001,17 @@ be clean, since every candidate was built with all three seeds in view.
 A second check, also committed before it ran, varied pool size alone. It cut
 the dev pool to random subsets of 34, 50 and 67 Fail2Drive pairs, ten draws
 each, refit every row, and divided by each subset's own floor. The median ratios
-of the refit activation rows rose with size: m23 from 1.51 to 1.85, 2.02 and 2.11 on the
-full pool, and \code{query-mean} from 1.46 to 2.32. The infraction log, which is
+of three refit activation rows rose with size: m23 from 1.51 to 1.85, 2.02 and 2.11 on the
+full pool, m40 from 1.50 to 1.86, and \code{query-mean} from 1.46 to 2.32. The infraction log, which is
 not fitted, stayed between 2.09 and 2.38.
+% measured (post hoc): j09 medians 1.69, 1.58, 1.65 at 34, 50, 67 pairs and 1.48 at 100; img-mean-allseq 1.79, 1.99, 2.07, 1.81 (results/h21/pool-size/draws.json; j09 is a protocol row, protocol.md:16, missing from report.md:11-16; computed in results/h21/review-20261208-r4.md); review 2026-12-08 r4 fix (c)
+Not every refit activation row rose. j09, which the search scored but did not
+select, fell from 1.69 at 34 pairs to 1.48 on the full pool, and
+% date: H21b driven "to make Jerry's second dev pool 3 seeds deep before Chris freezes finalists", 2026-11-16; freeze 2026-11-17 (docs/STATUS.md:440; Timeline); review 2026-12-08 r4 fix (c)
+\code{img-mean-allseq} ended where it began (1.79 and 1.81). The search saw
+this pool before m23 and m40 were frozen (Section~\ref{sec:setup}), so for them
+the check cannot separate pool size from selection on the full pool;
+\code{query-mean}, which is not a finalist, also rose.
 % measured (post hoc): B3-behaviour medians 1.57, 1.65, 1.46, 1.48 (results/h21/pool-size/report.md:13-16); refit by axes.sh (results/h21/pool-size/protocol.md:13; docs/research/experiments/h27-fresh-seeds/protocol.md:25); review 2026-12-08 fix (a)
 Behaviour, which is refit too, did not rise (1.57 at 34 pairs, 1.48 on the full
 pool), so the trend is not common to every refit row. At 34 pairs single draws ranged from
