@@ -952,4 +952,6 @@ are also re-run on A40 for seeds 310-311 (`cl-eval/T-a40/`), so all three arms s
 GPU-type effect can be seen. The Lane T Bench2Drive subset runs entirely on A40s. **Why:** Savio's maintenance
 reservations take the V100s offline 2026-12-08 09:00 and the A40s 2026-12-10 09:00. Only two of our V100 jobs ran at
 a time, too few to finish A3 and A1 first. **Cost:** H2 pairs A2 (V100) with A3 (A40) on seeds 310-315. The matched
-seeds bound how much that matters, but they are descriptive, not a correction.
+seeds bound how much that matters, but they are descriptive, not a correction. **As run (2026-12-09):** A3 seeds
+312-313 began on V100 and were cancelled and redone on A40 when the V100 queue stalled, so the split above held. The
+fill-in jobs for missing routes (A1 s312, Bench2Drive A0 s301, the dev set) also run on A40.
