@@ -1,0 +1,8 @@
+{
+ "joint_vs_h0": 0.7241,
+ "joint_vs_h1": 0.6297,
+ "h0_vs_h1": 0.0824,
+ "h0_vs_spread_difference": 0.5207,
+ "h1_vs_spread_difference": -0.0468,
+ "h1_share_of_squared_pair_distance": 0.5
+}

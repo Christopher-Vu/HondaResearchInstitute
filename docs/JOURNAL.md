@@ -5,6 +5,25 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-09 — Method search, persistent homology of frame clouds (j59-j61): no lead
+
+This session tried one new way to group failing routes, on the H21b dev pool only. Persistent homology describes how
+a route's cloud of activation frames is connected as a distance scale grows. Its 0-dimensional bars record clumps and
+branches merging, and its 1-dimensional bars record loops. No persistence library is installed, so
+`docs/research/experiments/f2d-dev-simlingo/j59_topo.py` computes it with numpy and scipy. `tests/test_j59_topo.py`
+checks it against a circle and against brute-force counts of loops. Each row was committed before its score. The
+rows are in `VARIANTS.md` and the report is `results/h21/j59/report.md`.
+
+- **Measured.** No try beats m23. The rank-averaged differences from m23 are j59 −0.108 [−0.248, −0.001] (topology
+  alone), j60 −0.082 [−0.201, +0.000] (topology beside m15's point) and j61 −0.101 [−0.244, −0.002] (loops beside
+  m15's point). Only PedestriansOnRoad moves: 0.068, 0.132 and 0.068, against m23's 0.444. Topology alone is at
+  chance there, as every location-blind row before it.
+- **Measured, label-free.** The loops are small: the longest lives a median 1.15, against a cloud spread of 7.56.
+  The branch block mostly reads cloud size (Spearman 0.52 with the spread difference). That is why j61 dropped it.
+- The section stopped at 3 of 5 tries, so the count is now 264. The moves left would each pick a knob after reading
+  scores. Nothing was frozen and H27 was not read. `docs/STATUS.md` and `research/findings.md` were left for the
+  orchestrator.
+
 ## 2026-12-09 — Bias-corrected floor-ratio intervals: the two-seed "inside" reading does not survive
 
 Every percentile bootstrap interval on a floor ratio sat too low, because a resampled pool has fewer distinct
