@@ -9,9 +9,9 @@ of its valid frames (frames.npz, the last 50 at most, 0.25 s apart), each pushed
 standardised). Two routes are compared by dynamic time warping (DTW): the frame cost is the Euclidean distance, the
 warping path is held to a Sakoe-Chiba band (on time rescaled to [0, 1] per sequence, half-width --band frames of the
 longer sequence), the path with the smallest summed cost is taken (ties to the shorter path), and its sum is divided
-by its number of steps. Failing routes are grouped by average linkage on that matrix at k = 2, 3, 5, continued to 10
-distinct axes (cache_methods.axes_from_partitions, A2), largest first within a k. Reads activations and the pass/fail
-flag only.
+by its number of steps. Failing routes are grouped by average linkage (j54: --linkage ward, m15's linkage, run on the
+DTW matrix as if it were Euclidean) on that matrix at k = 2, 3, 5, continued to 10 distinct axes
+(cache_methods.axes_from_partitions, A2), largest first within a k. Reads activations and the pass/fail flag only.
 """
 from __future__ import annotations
 
@@ -21,6 +21,8 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.cluster.hierarchy import fcluster, linkage
+from scipy.spatial.distance import squareform
 from scipy.stats import spearmanr
 
 LAYER = 8
@@ -78,12 +80,18 @@ def dtw_matrix(sequences: list[np.ndarray], band: float, chunk: int = 2000) -> n
     return d
 
 
+def linkage_partition(distances: np.ndarray, method: str):
+    tree = linkage(squareform(distances, checks=False), method=method)
+    return lambda k: fcluster(tree, t=k, criterion="maxclust")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("cache", type=Path, help="cache-w50.npz (m15's input, fits the PCA)")
     parser.add_argument("frames", type=Path, help="frames.npz (per-frame L8, last 50 frames)")
     parser.add_argument("--dims", type=int, default=32)
     parser.add_argument("--band", type=float, default=5.0, help="Sakoe-Chiba half-width, frames of the longer sequence")
+    parser.add_argument("--linkage", choices=("average", "ward"), default="average")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--name", default="j53-dtw-average")
     parser.add_argument("--output", type=Path, required=True)
@@ -105,7 +113,7 @@ def main() -> None:
     distances = dtw_matrix(failing_sequences, args.band)
     mean_gap = np.linalg.norm(means[:, None] - means[None], axis=2)
     upper = np.triu_indices(len(rows), 1)
-    axes = cache_methods.axes_from_partitions(j51.average_linkage_partition(distances), failing, ids, args.name)[:10]
+    axes = cache_methods.axes_from_partitions(linkage_partition(distances, args.linkage), failing, ids, args.name)[:10]
     diagnostics = {"median_distance": round(float(np.median(distances[upper])), 4),
                    "spearman_with_mean_distance": round(float(spearmanr(distances[upper], mean_gap[upper])[0]), 4),
                    "median_frames": float(np.median(n_frames[rows]))}

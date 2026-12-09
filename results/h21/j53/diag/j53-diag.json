@@ -1,0 +1,64 @@
+{
+ "spearman_dtw_vs_mean_distance": 0.695,
+ "spearman_dtw_vs_j51_sliced": 0.725,
+ "median_mean_gap": 8.826,
+ "median_dtw": 13.492,
+ "median_scatter_rms": 7.557,
+ "median_lag1_autocorr_of_deviations": 0.739,
+ "median_scatter_after_5_frame_moving_average": 5.648,
+ "spearman_route_mean_dtw_vs_scatter": 0.245,
+ "small_source_axes_scatter_rank": [
+  [
+   0.13,
+   0.12
+  ],
+  [
+   0.03,
+   0.02,
+   0.02
+  ],
+  [
+   0.16,
+   0.15,
+   0.14,
+   0.16,
+   0.17
+  ],
+  [
+   0.97,
+   1.0,
+   0.98
+  ],
+  [
+   0.92,
+   0.97
+  ]
+ ],
+ "small_source_axes_n_frames": [
+  [
+   50,
+   50
+  ],
+  [
+   50,
+   50,
+   50
+  ],
+  [
+   50,
+   50,
+   50,
+   50,
+   50
+  ],
+  [
+   50,
+   50,
+   50
+  ],
+  [
+   50,
+   50
+  ]
+ ]
+}
