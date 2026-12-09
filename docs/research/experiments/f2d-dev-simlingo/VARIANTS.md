@@ -1986,3 +1986,45 @@ allowed tries (264 + 3 = 267 methods tried) under its stop rule: j63 and j64 bot
 label-free check shows its grouping moving back towards m15's (best match 1.00 and 0.93 to m15's axes) rather than to
 a new one. The moves left (lead-lag, other d, other level weights) would each choose a knob by its score. Nothing is
 frozen, there is no `heldout-protocol.md`, and H27 was not read.
+
+### Exploratory, H21b pool, laptop j65+ (2026-12-09), biclustering of failing routes and components, rows written before any score
+
+Laptop worker 20261209-154513-7885. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can enter
+the UniAD read, and H27 is not read here.
+- **Family choice.** Every family so far groups routes on a distance over the whole vector (Ward on route means
+  m15/m23, DTW j53, DMD j56, topology j59, signatures j62-j64); `grep -i` for bicluster, co-cluster, plaid and Cheng
+  found nothing on 2026-12-09. A bicluster is a block of routes together with the subset of components on which they
+  are alike, so two routes in one block may differ on every other component. The nearest rows differ as follows:
+  - **j40-j41** (NMF on the same sign-split input) give each route its dominant atom, a soft profile over all 64
+    columns. Co-clustering cuts the columns too, so each route block is defined by its own column block only.
+  - **j45-j47** (sparse subspace clustering) group routes lying in a shared low-dimensional subspace, which need not
+    be aligned with the components.
+- **Recipe.** `j65_bicluster.py`: each failing route is m15's point (window mean of `driving_queries` L8, standardised,
+  PCA 32 on all routes, scores standardised; `j59_topo.failing_clouds`). Spectral co-clustering (Dhillon 2001,
+  sklearn `SpectralCoclustering`, `random_state` 0; not yet checked against the citation ledger) needs a non-negative
+  matrix, so each score is split into its positive and negative parts (64 columns, as j40): a column is one component
+  in one direction. Co-clustering at k cuts routes and columns into k paired blocks. Each route is in exactly one
+  block at each k; an axis is a block's routes. k = 2, 3, 5, continued to 10 distinct axes (A2), largest first within
+  a k; pooled window source first, then whole-route L8 (m23's order, as j59 and j62). Co-clustering scales each route
+  by its total mass, so it reads a route's profile over the columns, not its size. Tests: `tests/test_j65_bicluster.py`
+  (planted 15-route, 3-component block recovered with all its routes and components in 10 of 10 draws, at most 2 noise
+  routes joining; sign split; co-membership distance; determinism under a seed).
+- **Label-free checks** printed by the script before scoring: the co-membership distance between two routes is the
+  number of the source's axes that hold exactly one of them; its Spearman correlation with the distance between route
+  means (m15's points; above 0.9 means it collapses to m15 and is not scored), beside the same quantity for Ward on the
+  same points (m15's own source, the yardstick); the column-block sizes. `match.py` gives source sizes and best-match
+  Jaccard to m15's and m23's axes.
+- **Pool and scoring** exactly as `results/h21/j62/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j65/`. The tried count starts at 267 (other workers may be adding rows in parallel; the
+  orchestrator reconciles the count).
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j65/heldout-protocol.md` and the section stops; this worker does
+  not score H27. A try after j65 runs only if no earlier try is a lead, changes one thing, and takes its reason from
+  label-free output or the scores already read; its row is committed before its score. Stop early when two tries sit
+  at or below m23 with intervals including or below zero and no label-free sign of a different grouping.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j65 | 2026-12-09 | H21b | `j65_bicluster.py` defaults: m15's point split into positive and negative parts (174 failing routes x 64 non-negative columns); spectral co-clustering at k = 2, 3, 5 continued to 10 distinct axes, a route's axis its block; pooled window source first, then whole-route L8. Label-free output before scoring: Spearman correlation between the co-membership distance and the distance between route means 0.17, against 0.59 for Ward on the same points (m15's own source), so no collapse; Spearman with Ward's co-membership distance 0.52; every route is in one block at each k; column-block sizes at k = 2: 55 and 9 (the 9: +2, +3, +5, +6, +18, −0, −4, −7, −8), at k = 3: 46, 10 and 8, at k = 5: 15, 6, 6, 30 and 7; source sizes 166, 8, 144, 22, 86, 40, 21, 19, 48, 48, best-match Jaccard to m15's axes 0.16 to 1.00 (m15's 8-route axis matched at 1.00, its 20-route axis at 0.95, its 7-route axis at 0.08, its 4-route axis at 0.06, its 3-route axis at 0.06), to j40's 0.24 to 0.86; pooled 166, 8, 8, 22, 12, 86, 116, 40, 38, 5; m23's axes matched in the pool at 0.91, 0.25, 1.00, 1.00, 1.00, 1.00, 0.91, 1.00, 0.05, 1.00 (its 7-route axis at 0.25 and its 4-route axis at 0.05 are the ones missing) | | | 267 + 1 |
