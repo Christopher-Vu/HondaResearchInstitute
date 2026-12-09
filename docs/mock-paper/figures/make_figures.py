@@ -22,6 +22,7 @@ TABLE = REPO / "docs/research/comparison-table.md"
 CHANCE = REPO / "results/h21/chance-floor/chance.json"
 CHANCE_REPORT = REPO / "results/h21/chance-floor/report.md"
 SCORE_P = REPO / "results/closed-loop/score-P.json"
+SCORE_T = REPO / "results/closed-loop/score-T.json"
 SITE_DATA = REPO / "dashboard/src/data/transfer.json"
 POSTER = REPO / "poster"
 H27_READ = REPO / "results/h27/read.json"
@@ -180,25 +181,35 @@ def transfer() -> dict[str, tuple[float, float]]:
 
 
 def closed_loop() -> str:
-    score = json.loads(SCORE_P.read_text())
+    lanes = [("PlanT 2.0", SCORE_P, "o")] + ([("TF++", SCORE_T, "s")] if SCORE_T.exists() else [])
     names = {"A0": "Released", "A1": "Generic data", "A2": "Caption-targeted", "A3": "Hazard-targeted"}
-    fig, ax = plt.subplots(figsize=(3.25, 1.5))
-    comparisons = [("Caption-targeted", score["H1"]), ("Hazard-targeted", score["descriptive"]["A3_vs_A0"]),
-                   ("Generic data", score["descriptive"]["A1_vs_A0"])]
+    labels = ["Caption-targeted", "Hazard-targeted", "Generic data"]
+    fig, ax = plt.subplots(figsize=(3.25, 1.5 + 0.25 * (len(lanes) - 1)))
     ax.axvline(0, color=MUTED, lw=0.6, zorder=0)
-    for y, (name, result) in enumerate(comparisons):
-        low, high = result["ci95"]
-        color = ACCENT if name == "Caption-targeted" else INK
-        ax.plot([low, high], [y, y], color=color, lw=1.1, solid_capstyle="butt")
-        ax.plot(result["estimate"], y, "o", ms=3.6, color=color, mfc="white", mew=1.0)
-    ax.set_yticks(range(3), [name for name, _ in comparisons])
+    offsets = [0.0] if len(lanes) == 1 else [-0.16, 0.16]
+    lines, bounds = [], [-8.0, 14.0]
+    for (lane, path, marker), dy in zip(lanes, offsets):
+        score = json.loads(path.read_text())
+        results = [score["H1"], score["descriptive"]["A3_vs_A0"], score["descriptive"]["A1_vs_A0"]]
+        for y, (name, result) in enumerate(zip(labels, results)):
+            low, high = result["ci95"]
+            bounds = [min(bounds[0], low - 1), max(bounds[1], high + 1)]
+            color = ACCENT if name == "Caption-targeted" else INK
+            ax.plot([low, high], [y + dy, y + dy], color=color, lw=1.1, solid_capstyle="butt")
+            ax.plot(result["estimate"], y + dy, marker, ms=3.6, color=color, mfc="white", mew=1.0)
+        rates = ", ".join(f"{names[a]} {100 * score['arms'][a]['failure_rate']:.1f}%" for a in names)
+        lines.append(f"{lane}: {rates}")
+    ax.set_yticks(range(3), labels)
     ax.invert_yaxis()
     ax.set_xlabel("Fewer failures than released (points, 95% CI)")
-    ax.set_xlim(-8, 14)
-    rates = ", ".join(f"{names[a]} {100 * score['arms'][a]['failure_rate']:.1f}%" for a in names)
+    ax.set_xlim(*bounds)
+    if len(lanes) > 1:
+        handles = [plt.Line2D([], [], ls="", marker=m, ms=3.6, color=INK, mfc="white", mew=1.0, label=lane)
+                   for lane, _, m in lanes]
+        ax.legend(handles=handles, frameon=False, fontsize=6, loc="upper right", handletextpad=0.3)
     save(fig, "fig-closed-loop")
     plt.close(fig)
-    return rates
+    return "\n".join(lines)
 
 
 KIND = {"caption": "caption", "query-mean": "window-mean", "img-mean": "window-mean", "m23": "search", "m40": "search",
