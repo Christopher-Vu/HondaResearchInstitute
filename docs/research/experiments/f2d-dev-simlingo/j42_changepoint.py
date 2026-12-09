@@ -8,9 +8,10 @@ Every valid frame of `driving_queries` L8 is scaled by one root-mean-square and 
 (j09's projection, as j16). A route's change point is the split t of its projected sequence y (T frames) that
 maximises the mean-shift statistic t (T - t) / T * |mean(y[:t]) - mean(y[t:])|^2, with at least --min-seg frames on
 each side (one step of binary segmentation). The window is --window frames centred on t, shifted to stay inside the
-valid frames. The route's feature is the mean of its raw L8 frames in that window; then m03 as m15: standardise over
-all routes, PCA 32 fitted on all routes, scores standardised, Ward on the failing routes at cuts 2/3/5 continued to
-10 distinct axes (cache_methods.axes_from, A2). Reads activations and the pass/fail flag only; ego_speed is not read.
+valid frames; j43 (--place after) takes the whole segment from t to the last frame instead. The route's feature is
+the mean of its raw L8 frames in that window; then m03 as m15: standardise over all routes, PCA 32 fitted on all
+routes, scores standardised, Ward on the failing routes at cuts 2/3/5 continued to 10 distinct axes
+(cache_methods.axes_from, A2). Reads activations and the pass/fail flag only; ego_speed is not read.
 """
 from __future__ import annotations
 
@@ -48,18 +49,20 @@ def mean_shift_split(y: np.ndarray, min_seg: int) -> int:
     return int(t[np.argmax(stat)])
 
 
-def centred_window(t: int, T: int, width: int) -> tuple[int, int]:
+def placed_window(t: int, T: int, width: int, place: str) -> tuple[int, int]:
+    if place == "after":
+        return t, T
     width = min(width, T)
     start = min(max(t - width // 2, 0), T - width)
     return start, start + width
 
 
-def window_means(raw: list[np.ndarray], projected: list[np.ndarray], width: int, min_seg: int
-                 ) -> tuple[np.ndarray, list[int]]:
+def window_means(raw: list[np.ndarray], projected: list[np.ndarray], width: int, min_seg: int,
+                 place: str = "centred") -> tuple[np.ndarray, list[int]]:
     splits = [mean_shift_split(y, min_seg) for y in projected]
     means = []
     for x, t in zip(raw, splits):
-        start, end = centred_window(t, len(x), width)
+        start, end = placed_window(t, len(x), width, place)
         means.append(x[start:end].mean(0))
     return np.stack(means), splits
 
@@ -68,6 +71,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("frames", type=Path)
     parser.add_argument("--window", type=int, default=20)
+    parser.add_argument("--place", choices=("centred", "after"), default="centred",
+                        help="after (j43): the whole segment from the split to the last frame; --window is ignored")
     parser.add_argument("--min-seg", type=int, default=5)
     parser.add_argument("--dims", type=int, default=32)
     parser.add_argument("--seed", type=int, default=0)
@@ -79,7 +84,7 @@ def main() -> None:
         failing = np.array([not json.loads(str(m))["success"] for m in cache["meta"]])
         position = [int(v) for v in cache["layers"]].index(LAYER)
         raw = j09.sequences_from_block(cache["frames"][:, position].astype(np.float64), cache["n_frames"])
-    x, splits = window_means(raw, j09.scale_and_project(raw), args.window, args.min_seg)
+    x, splits = window_means(raw, j09.scale_and_project(raw), args.window, args.min_seg, args.place)
     splits_from_end = [len(r) - t for r, t in zip(raw, splits)]
     z = cache_methods.embed("m03", cache_methods.standardise(x), failing, args.dims, 16, args.seed)
     axes = cache_methods.axes_from(cache_methods.standardise(z), failing, ids, args.name, seed=args.seed)[:10]
