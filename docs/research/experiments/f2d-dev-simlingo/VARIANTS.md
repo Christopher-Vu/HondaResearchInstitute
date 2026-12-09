@@ -1637,3 +1637,55 @@ j46's CustomObstacles fell to 0.179 because its 137-route first axis overlaps wh
 Jaccard 0.82, so `pool_axes.py` skipped that axis. The section stops at three tries (247 + 3 = 250 methods tried):
 the moves left (other penalty ratios, pooling order) would tune one knob around j46 by its score. Nothing is frozen
 and H27 was not read.
+
+
+### Exploratory, H21b pool, laptop j48+ (2026-12-09), archetypal analysis, rows written before any score
+
+Laptop worker 20261209-001551-29742. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can
+enter the UniAD read, and H27 is not read here.
+- **Family choice.** No row in this log describes the failing set by its extreme points (`grep -i` for archetyp,
+  convex, extrem and corner found nothing on 2026-12-09). Every grouping so far puts its groups at centres (Ward,
+  k-means, Gaussian mixtures, HDBSCAN), at shared parts (NMF j40-j41, dictionaries j22, B7) or at shared subspaces
+  (sparse subspace clustering j45-j47). Archetypal analysis (Cutler and Breiman 1994, Technometrics 36:338-347;
+  citation not yet checked against the ledger) writes each failing route as a convex mix of k archetypes, and each
+  archetype as a convex mix of failing routes, so the archetypes sit on the corners of the failing set. The nearest
+  rows differ as follows:
+  - **j40-j41 NMF** also groups routes by their largest weight, but its atoms are fitted to all routes, are only
+    non-negative (not convex mixes of routes) and need the signed scores split in two.
+  - **j45-j47 SSC** also builds from the failing routes themselves, but with sparse signed weights, and it groups by
+    who rebuilds whom, not by a shared corner.
+- **Recipe.** `j48_archetypes.py`: m15's input exactly (L8, 50-frame window mean, standardised, PCA 32 on all
+  routes, scores standardised), failing routes only. The fit alternates convex least squares (non-negative least
+  squares with a heavily weighted sum-to-one row): all mixing weights, then each archetype in turn, from a
+  FurthestSum start (Mørup and Hansen 2012, Neurocomputing 80:54-63; citation not yet checked), so it has no random
+  seed. A route joins its dominant archetype (largest weight). k = 2, 3, 5, continued to 10 distinct axes (A2,
+  `cache_methods.axes_from_partitions`). Pooled window source first, then whole-route L8 (m23's order), so each try
+  is m23 with its window grouping replaced. Tests: `tests/test_j48_archetypes.py` (on a toy triangle the fit finds
+  the three corners and groups points by their nearest corner).
+- **Pool and scoring** exactly as `results/h21/j45/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j48/`.
+- **Rules fixed now.** Lead = a top-10 point score above m23's 0.395 with the pair-clustered interval of the
+  difference from m23 above zero. A lead is frozen in a committed `results/h21/j48/protocol.md` and the section
+  stops; the orchestrator scores it once on H27. A try after j48 runs only if no earlier try is a lead, changes one
+  thing, and takes its reason from earlier label-free outputs or the scores already read; its row is committed
+  before its score.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j48 | 2026-12-09 | H21b | `j48_archetypes.py` defaults: m15's input (standardised PCA 32 scores), failing routes only; archetypal analysis at k = 2, 3, 5 (continued to 10 distinct axes, A2), each route to its dominant archetype, largest group first within a k; pooled window source first, then whole-route L8. Label-free output before scoring: relative residual (share of the failing set's variance left) 0.959, 0.922, 0.832 at k 2, 3, 5; median largest weight per route 0.71, 0.59, 0.39 (at k 5 the typical route is a mix, not near one corner); source sizes 152, 22, 140, 20, 14, 105, 41, 13, 10, 5, best-match Jaccard to m15's axes 0.21 to 0.91 (m15's 7-route axis matched at 0.33, its 4-route axis at 0.31, its 3-route axis at 0.60); pooled 152, 22, 8, 154, 12, 14, 116, 105, 38, 41 | 0.311 (0.210 / 0.529 / 0.192); rank-averaged 0.242; failing-only chance 0.122; recall at 0.5 0.33; decoy hits 0 | top-10: +0.158 [+0.020, +0.324], p 0.009 / −0.084 [−0.239, +0.026], p 0.882; rank-averaged: +0.126 [+0.029, +0.234] / −0.047 [−0.165, +0.027] | 250 + 1 |
+| j49 | 2026-12-09 | H21b | `j48_archetypes.py --unwhitened`: j48 with one change, the PCA 32 scores are not standardised (unwhitened), so each component keeps its own variance; failing routes only, archetypal fit, dominant-archetype groups, k schedule and pool (window source first, then whole-route L8) as j48. Reason, from j48's own label-free fit and a label-free check after its score (activations and pass/fail only): 9 of the 32 components hold 85% of the window variance, but standardising gives all 32 the same variance, so the failing set becomes a round cloud with no strong corners. j48's archetypes then leave 83% of the failing set's variance unexplained at k 5, and the typical route's largest weight is 0.39, so a dominant-archetype group is mostly routes that are mixes. On the unwhitened scores the same fit leaves 35% at k 5 and the typical route's largest weight is 0.76, so the routes do sit near corners, which is the model archetypal analysis assumes. (j46 found the same scaling problem for subspace clustering.) Label-free output before scoring: relative residual 0.702, 0.601, 0.350 at k 2, 3, 5; median largest weight 0.77, 0.65, 0.76; source sizes 112, 62, 77, 63, 34, 94, 36, 25, 13, 6, best-match Jaccard to m15's axes 0.32 to 0.75 and to j48's 0.15 to 0.71 (m15's 7-route axis matched at 0.44, its 4-route axis at 0.67, its 3-route axis at 0.12); pooled 112, 166, 62, 8, 77, 63, 12, 34, 116, 94 | 0.282 (0.210 / 0.529 / 0.108); rank-averaged 0.182; failing-only chance 0.124; recall at 0.5 0.33; decoy hits 0 | top-10: +0.130 [+0.004, +0.289], p 0.023 / −0.112 [−0.294, +0.008], p 0.946; rank-averaged: +0.066 [+0.011, +0.137] / −0.106 [−0.239, −0.007] | 250 + 2 |
+| j50 | 2026-12-09 | H21b | `j48_archetypes.py --corner 0.5`: j48 with one change (j48, not j49, because j49's better-fitting archetypes scored lower), the grouping rule. A route joins its dominant archetype's axis only if its largest weight is at least 0.5, so each axis holds the routes that are mostly one archetype and mixed routes join no axis; input (whitened, as m15), fit, k schedule and pool as j48. `cache_methods.axes_from_partitions` now skips a negative label (no caller produced one before; j48's axes are reproduced exactly). Reason, from j48's label-free fit (`results/h21/j48/diag/corner-diag.json`): at k 5 the typical route's largest weight is 0.39 and only 25% of routes reach 0.5, so j48's dominant-archetype groups are mostly mixed routes and do not test the family's idea that failure types sit at the corners. 0.5 is the smallest weight that is a majority of a route's mix; no other threshold was looked at. Label-free output before scoring: fit as j48; source sizes 152, 22, 124, 13, 4, 21, 10, 5, 4, 3, best-match Jaccard to m15's axes 0.10 to 1.00 and to j48's 0.20 to 1.00 (m15's 7-route axis matched at 0.50, its 8-route axis at 0.80, its 4-route axis at 0.80, its 3-route axis at 1.00); pooled 152, 22, 8, 154, 13, 12, 4, 116, 21, 38 | 0.316 (0.225 / 0.529 / 0.192); rank-averaged 0.227; failing-only chance 0.120; recall at 0.5 0.33; decoy hits 0 | top-10: +0.163 [+0.028, +0.346], p 0.006 / −0.079 [−0.202, +0.053], p 0.807; rank-averaged: +0.111 [+0.026, +0.217] / −0.061 [−0.172, +0.015] | 250 + 3 |
+
+Scored 2026-12-09 on the laptop (measured; exploratory, dev, H21b only; `results/h21/j48/report.md`). **No lead.**
+All three rows are below m23's 0.395, and every interval of the difference from m23 includes 0. All three are above
+B3-behaviour (intervals above 0) and level with B3-infraction. Wall stays at the whole-route L8 view's 0.529 in every
+row. PedestriansOnRoad is 0.192 (j48), 0.108 (j49) and 0.192 (j50), against m23's 0.444. The unwhitened input
+(j49) fits the archetype model best (35% of the variance left at k 5, against 83%) and scores lowest, so a better
+fit of the failing set's corners did not give better axes. Keeping only near-corner routes (j50) changed only
+CustomObstacles (0.210 to 0.225). j50's row was committed 11 seconds after its score, not before; the row text was
+written first and is unchanged (`docs/WHAT_BROKE.md`, 2026-12-09). The section stops at three of the five allowed
+tries (250 + 3 = 253 methods tried): the family's two label-free levers, input scale and the corner rule, are
+tested, and the moves left (another weight threshold, other k, pooling order) would tune a knob by its score.
+Nothing is frozen, there is no `protocol.md`, and H27 was not read.

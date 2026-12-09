@@ -1,0 +1,110 @@
+{
+ "label": "EXPLORATORY DEV: SimLingo H21b pool only, seeds 24-26; j50, try 253; pair seed suffix stripped",
+ "methods_tried": 253,
+ "budget_m": 10,
+ "gaps": {
+  "F2D_CustomObstacles": 28,
+  "F2D_Wall": 14,
+  "F2D_PedestriansOnRoad": 9
+ },
+ "decoys": {
+  "F2D_Animals": 29,
+  "F2D_ConstructionPermutations": 15,
+  "F2D_ImageOnObject": 14,
+  "F2D_ObscuredStop": 15,
+  "F2D_PassableObstacles": 15,
+  "F2D_RightOfWay": 13
+ },
+ "primary_rival": "B3_behaviour",
+ "reported_rivals": [
+  "B3_infraction"
+ ],
+ "rows": {
+  "j50-aacornerL8+routeL8": {
+   "role": "method",
+   "axes": 10,
+   "mean_best": 0.3155731523378582,
+   "recall_at_0.5": 0.3333333333333333,
+   "decoy_hit_rate": 0.0,
+   "chance_B1": 0.11972584686154583,
+   "per_gap": {
+    "F2D_CustomObstacles": 0.225,
+    "F2D_Wall": 0.5294117647058824,
+    "F2D_PedestriansOnRoad": 0.19230769230769232
+   },
+   "vs": {
+    "B3_behaviour": {
+     "delta": 0.16329514541613063,
+     "interval": [
+      0.027844313233153353,
+      0.3461245359867805
+     ],
+     "p_one_sided": 0.0065
+    },
+    "m23": {
+     "delta": -0.07907359525006585,
+     "interval": [
+      -0.20240079365079366,
+      0.05284291368334789
+     ],
+     "p_one_sided": 0.8075
+    },
+    "B3_infraction": {
+     "delta": 0.028704465469171325,
+     "interval": [
+      -0.1173375702479727,
+      0.2298458714356588
+     ],
+     "p_one_sided": 0.304
+    }
+   },
+   "vs_best_rival": {
+    "delta": -0.07907359525006585,
+    "interval": [
+     -0.20240079365079366,
+     0.05284291368334789
+    ],
+    "p_one_sided": 0.8085
+   }
+  },
+  "B3_behaviour": {
+   "role": "rival",
+   "axes": 10,
+   "mean_best": 0.15227800692172758,
+   "recall_at_0.5": 0.0,
+   "decoy_hit_rate": 0.1,
+   "chance_B1": 0.12042038129180244,
+   "per_gap": {
+    "F2D_CustomObstacles": 0.19101123595505617,
+    "F2D_Wall": 0.16455696202531644,
+    "F2D_PedestriansOnRoad": 0.10126582278481013
+   }
+  },
+  "m23": {
+   "role": "rival",
+   "axes": 10,
+   "mean_best": 0.39464674758792406,
+   "recall_at_0.5": 0.3333333333333333,
+   "decoy_hit_rate": 0.0,
+   "chance_B1": 0.12154733771197784,
+   "per_gap": {
+    "F2D_CustomObstacles": 0.21008403361344538,
+    "F2D_Wall": 0.5294117647058824,
+    "F2D_PedestriansOnRoad": 0.4444444444444444
+   }
+  },
+  "B3_infraction": {
+   "role": "rival",
+   "axes": 8,
+   "mean_best": 0.2868686868686869,
+   "recall_at_0.5": 0.0,
+   "decoy_hit_rate": 0.125,
+   "chance_B1": 0.11351482083623612,
+   "per_gap": {
+    "F2D_CustomObstacles": 0.3939393939393939,
+    "F2D_Wall": 0.2,
+    "F2D_PedestriansOnRoad": 0.26666666666666666
+   }
+  }
+ }
+}
