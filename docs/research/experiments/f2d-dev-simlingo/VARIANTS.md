@@ -1587,3 +1587,41 @@ jump), 0.109 (j43, the segment after the split), against m23's 0.444. Reading: o
 comes from the whole 50-frame run-up, not from the frames around where the activations shift. The section stops at
 three tries (244 + 3 = 247 methods tried): the moves left in the family (a wider window, more segments) bring the
 window back toward m15's, which would be fitting to m23. Nothing is frozen and H27 was not read.
+
+
+### Exploratory, H21b pool, laptop j45+ (2026-12-08), sparse subspace clustering, rows written before any score
+
+Laptop worker 20261208-225137-10787. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can
+enter the UniAD read.
+- **Family choice.** No row in this log groups routes by the subspace they lie on. Every grouping so far is by
+  distance or density (Ward, average and complete linkage, k-means co-association j28 / j34, HDBSCAN j15, Gaussian
+  mixtures m49 / j18 / j12, HMM states j09), by parts (NMF j40-j41, dictionaries j22, B7), or by a learned embedding
+  (j20, j26). The nearest rows:
+  - **m12 spectral** also runs spectral clustering, but its graph links routes that are near each other
+    (k-nearest-neighbour affinity). Here a route links to the routes that rebuild it as a sparse linear combination,
+    which can be far away along a shared direction.
+  - **j13** fits a local subspace (the top 2 principal directions of 10 passing neighbours), but only to subtract it
+    from a residual. Nothing is grouped by subspace.
+  - **j40-j41 NMF** writes each route as a non-negative mix of a few shared atoms fitted to all routes. Here there
+    are no atoms: the failing routes themselves are the dictionary, with signed weights, and the grouping comes from
+    the graph of who uses whom, not the largest atom.
+- **Recipe.** `j45_ssc.py` (sparse subspace clustering, Elhamifar and Vidal 2013, IEEE TPAMI 35:2765-2781; citation
+  not yet checked against the ledger). m15's input exactly (L8, 50-frame window mean, standardise, PCA 32 on all
+  routes, scores standardised). Each failing route, scaled to unit length, is written as a Lasso combination of the
+  other failing routes. Coefficient columns are scaled by their largest value, the affinity is |C| + |C|^T, and
+  spectral clustering on it gives k = 2, 3, 5, then 6, 7, ... to 10 distinct axes (A2). Pooled window source first,
+  then whole-route L8 (m23's order), so each try is m23 with its window grouping replaced. Plumbing check: Ward on the
+  same input gives m15-source's axes exactly (label-free, printed True).
+- **Pool and scoring** as `results/h21/j42/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j45/`.
+- **Rules fixed now.** Lead = a top-10 point score above m23's 0.395 with the pair-clustered interval of the
+  difference from m23 above zero. A lead is frozen in a committed `results/h21/j45/protocol.md` and then scored once
+  on the H27 fresh pool; that number is the only one that counts, and nothing is tuned on H27. A try after j45 runs
+  only if no earlier try is a lead, changes one thing, and takes its reason from earlier label-free outputs or the
+  scores already read; its row is committed before its score.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j45 | 2026-12-08 | H21b | `j45_ssc.py` defaults: m15's input; failing routes at unit length; Lasso self-expression (no intercept, penalty 1/20 of each route's all-zero value, Elhamifar and Vidal's 20); affinity \|C\| + \|C\|^T after column max scaling; spectral clustering (precomputed, `random_state` 0) at k = 2, 3, 5 continued to 10 distinct axes, largest first within a k; pooled window source first, then whole-route L8. Label-free output before scoring: median 14 nonzero weights per route (`nonzero_per_route` in the source file); source sizes 168, 6, 164, 4, 137, 23, 4, 147, 10, 3, best-match Jaccard to m15's axes 0.05 to 0.93 (m15's 7-route axis is matched at 0.43, its 3-route axis at 0.02); pooled 168, 6, 8, 4, 12, 116, 23, 38, 4, 5 | | | 247 + 1 |
