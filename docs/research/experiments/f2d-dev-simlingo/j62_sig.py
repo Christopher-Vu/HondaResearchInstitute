@@ -16,7 +16,8 @@ piece with increment h has signature exp(h) = (h, h^2/2, h^3/6).
 --log keeps the truncated log-signature (log in the tensor algebra) instead, which drops the parts of each level that
 lower levels already fix. --lead-lag replaces the path by its lead-lag transform, whose level-2 areas between a
 coordinate's lead and lag copies are half its quadratic variation. Each level is a block, centred and scaled to unit
-total variance (j56's equal_blocks); the distance is Euclidean, so Ward linkage (m15's and m23's) is exact. Ward on the
+total variance (j56's equal_blocks). --with-point puts m15's point (the route's PCA 32 score, m23's window input) beside
+the signature, the two blocks at equal weight (equal_blocks), as j57 and j60 did. The distance is Euclidean, so Ward linkage (m15's and m23's) is exact. Ward on the
 failing routes at k = 2, 3, 5, continued to 10 distinct axes (cache_methods.axes_from_partitions, A2). Reads
 activations and the pass/fail flag only.
 """
@@ -102,6 +103,7 @@ def main() -> None:
     parser.add_argument("--dims", type=int, default=6, help="leading components of m15's whitened PCA 32 kept")
     parser.add_argument("--log", action="store_true", help="truncated log-signature instead of the signature")
     parser.add_argument("--lead-lag", action="store_true", help="lead-lag transform before the time channel")
+    parser.add_argument("--with-point", action="store_true", help="j64: m15's point beside the signature, equal weight")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--name", default="j62-sig-ward")
     parser.add_argument("--output", type=Path, required=True)
@@ -109,12 +111,17 @@ def main() -> None:
     ids, failing, points, clouds = load("j59_topo").failing_clouds(args.cache, args.frames, 32, args.seed)
     sequences = [c[:, :args.dims] for c in clouds]
     feature, levels = features(sequences, args.log, args.lead_lag)
+    signature_distances = pdist(feature)
+    if args.with_point:
+        feature = load("j56_dmd").equal_blocks(points, feature)
     tree = linkage(feature, method="ward")
     axes = load("cache_methods").axes_from_partitions(lambda k: fcluster(tree, t=k, criterion="maxclust"), failing,
                                                       ids, args.name)[:10]
     distances = pdist(feature)
     rng = np.random.default_rng(args.seed)
     shuffled, _ = features([s[rng.permutation(len(s))] for s in sequences], args.log, args.lead_lag)
+    if args.with_point:
+        shuffled = load("j56_dmd").equal_blocks(points, shuffled)
     width = levels[1].shape[1]
     level2 = levels[1].reshape(-1, int(round(width ** 0.5)), int(round(width ** 0.5)))
     area = (level2 - level2.transpose(0, 2, 1)) / 2
@@ -123,6 +130,7 @@ def main() -> None:
     diagnostics = {"spearman_with_mean_distance": rho(pdist(np.stack([c.mean(0) for c in clouds]))),
                    "spearman_with_point_distance": rho(pdist(points)),
                    "spearman_with_kept_dims_mean_distance": rho(pdist(np.stack([s.mean(0) for s in sequences]))),
+                   "spearman_with_signature_distance": rho(signature_distances),
                    "spearman_with_shuffled_order": rho(pdist(shuffled)),
                    "spearman_per_level_with_mean_distance": [round(float(spearmanr(pdist(l), pdist(np.stack(
                        [c.mean(0) for c in clouds])))[0]), 4) for l in levels],
