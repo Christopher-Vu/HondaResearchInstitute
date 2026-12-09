@@ -11,7 +11,8 @@ warping path is held to a Sakoe-Chiba band (on time rescaled to [0, 1] per seque
 longer sequence), the path with the smallest summed cost is taken (ties to the shorter path), and its sum is divided
 by its number of steps. Failing routes are grouped by average linkage (j54: --linkage ward, m15's linkage, run on the
 DTW matrix as if it were Euclidean) on that matrix at k = 2, 3, 5, continued to 10 distinct axes
-(cache_methods.axes_from_partitions, A2), largest first within a k. Reads activations and the pass/fail flag only.
+(cache_methods.axes_from_partitions, A2), largest first within a k. j55 (--centre) subtracts each sequence's own mean
+first, so DTW reads only how the route moves over time, not where it sits. Reads activations and the pass/fail flag only.
 """
 from __future__ import annotations
 
@@ -92,6 +93,7 @@ def main() -> None:
     parser.add_argument("--dims", type=int, default=32)
     parser.add_argument("--band", type=float, default=5.0, help="Sakoe-Chiba half-width, frames of the longer sequence")
     parser.add_argument("--linkage", choices=("average", "ward"), default="average")
+    parser.add_argument("--centre", action="store_true", help="j55: each sequence minus its own mean")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--name", default="j53-dtw-average")
     parser.add_argument("--output", type=Path, required=True)
@@ -110,6 +112,8 @@ def main() -> None:
     rows = np.flatnonzero(failing)
     failing_sequences = [sequences[i] for i in rows]
     means = np.stack([s.mean(0) for s in failing_sequences])
+    if args.centre:
+        failing_sequences = [s - s.mean(0) for s in failing_sequences]
     distances = dtw_matrix(failing_sequences, args.band)
     mean_gap = np.linalg.norm(means[:, None] - means[None], axis=2)
     upper = np.triu_indices(len(rows), 1)

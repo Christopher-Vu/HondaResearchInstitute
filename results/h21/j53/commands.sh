@@ -36,3 +36,16 @@ $PY $OUT/match.py $OUT/axes/m15-source.json $OUT/axes/j53-source.json  # label-f
 $PY $OUT/match.py $OUT/axes/j53-source.json $OUT/axes/j51-source.json  # label-free, before scoring
 $PY $OUT/match.py $OUT/axes/j53.json results/h21/j51/axes/j51.json     # label-free, before scoring
 score j53 256
+
+# Label-free check after j53's score, not scored, not a try (reason for j54).
+mkdir -p $OUT/diag
+$PY $OUT/diag.py $W50 $FRAMES $OUT/axes/j53-source.json $OUT/diag/j53-diag.json
+
+# j54 (row committed in 27d3390, its quoted matches fixed in 8da16bb, both before its score). Try 255 + 2.
+$PY $D/j53_dtw.py $W50 $FRAMES --linkage ward --name j54-dtw-ward --output $OUT/axes/j54-source.json
+$PY $D/pool_axes.py --name j54-dtwwardL8+routeL8 --source $OUT/axes/j54-source.json --source $OUT/axes/route-L8.json --output $OUT/axes/j54.json
+$PY $OUT/match.py $OUT/axes/j54-source.json $OUT/axes/m15-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/m15-source.json $OUT/axes/j54-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j54-source.json $OUT/axes/j53-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j54.json $OUT/axes/m23.json                # label-free, before scoring
+score j54 257
