@@ -53,3 +53,10 @@ def test_moving_the_whole_route_leaves_the_operator_unchanged():
     a = j56.exact_dmd(sequence, rank=4)["operator"]
     b = j56.exact_dmd(sequence + 7.5, rank=4)["operator"]
     assert np.allclose(a, b)
+
+
+def test_equal_blocks_give_each_block_the_same_total_variance():
+    rng = np.random.default_rng(2)
+    joined = j56.equal_blocks(5 * rng.standard_normal((30, 3)) + 4, 0.1 * rng.standard_normal((30, 50)))
+    assert np.allclose(joined.mean(0), 0)
+    assert np.isclose((joined[:, :3] ** 2).sum(1).mean(), 1) and np.isclose((joined[:, 3:] ** 2).sum(1).mean(), 1)

@@ -11,7 +11,9 @@ matrix is truncated to its --rank leading singular directions (Tu et al. 2014's 
 the shared PCA basis, A = U Atilde U^T, so routes are comparable. The feature is A itself and the distance between
 routes is the Frobenius distance between their operators, which is Euclidean, so Ward linkage (m15's and m23's) is
 exact. Ward on the failing routes at k = 2, 3, 5, continued to 10 distinct axes (cache_methods.axes_from_partitions,
-A2), largest first within a k. Reads activations and the pass/fail flag only.
+A2), largest first within a k. j57 (--with-point) puts m15's point beside A, each block centred and scaled to unit
+total variance over the failing routes, so both carry equal weight and each keeps its own geometry. Reads activations
+and the pass/fail flag only.
 """
 from __future__ import annotations
 
@@ -50,12 +52,19 @@ def exact_dmd(sequence: np.ndarray, rank: int) -> dict:
             "fit_error": np.linalg.norm(residual) / np.linalg.norm(after)}
 
 
+def equal_blocks(*blocks: np.ndarray) -> np.ndarray:
+    """Each block (n, width_i) centred and divided by the root of its total variance, then placed side by side."""
+    centred = [b - b.mean(0) for b in blocks]
+    return np.hstack([c / np.sqrt((c ** 2).sum(1).mean()) for c in centred])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("cache", type=Path, help="cache-w50.npz (m15's input, fits the PCA)")
     parser.add_argument("frames", type=Path, help="frames.npz (per-frame L8, last 50 frames)")
     parser.add_argument("--dims", type=int, default=32)
     parser.add_argument("--rank", type=int, default=8)
+    parser.add_argument("--with-point", action="store_true", help="j57: m15's point beside A, equal block weight")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--name", default="j56-dmd-ward")
     parser.add_argument("--output", type=Path, required=True)
@@ -70,11 +79,13 @@ def main() -> None:
             raise SystemExit("j56: frames.npz and the window cache list routes in a different order")
         frames = f["frames"][:, [int(v) for v in f["layers"]].index(LAYER)].astype(np.float64)
         n_frames = f["n_frames"]
-    _, sequences = j51.m15_frame_clouds(window, frames, n_frames, args.dims, args.seed)
+    points, sequences = j51.m15_frame_clouds(window, frames, n_frames, args.dims, args.seed)
     rows = np.flatnonzero(failing)
     fits = [exact_dmd(sequences[i], args.rank) for i in rows]
     features = np.stack([fit["operator"].ravel() for fit in fits])
     means = np.stack([sequences[i].mean(0) for i in rows])
+    if args.with_point:
+        features = equal_blocks(points[rows], features)
     tree = linkage(features, method="ward")
     axes = cache_methods.axes_from_partitions(lambda k: fcluster(tree, t=k, criterion="maxclust"), failing, ids,
                                               args.name)[:10]
