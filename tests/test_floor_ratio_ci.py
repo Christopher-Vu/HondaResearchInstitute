@@ -1,5 +1,6 @@
 """Weighted random floor of results/h21/floor-ratio-ci/run.py against the scorer and chance.py it must match."""
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -53,3 +54,27 @@ def test_absent_routes_are_never_drawn_into_the_floor():
     floor = ci.weighted_floor(gaps, weights, np.random.default_rng(0))
     same = ci.weighted_floor(gaps[:, 1::2], np.ones(gaps.shape[1] // 2), np.random.default_rng(0))
     assert floor == same
+
+
+def test_resampled_cache_repeats_each_route_as_often_as_its_pair_was_drawn():
+    model = ci.Model("p", [{"id": r, "pair": p} for r, p in (("a", "x-s27"), ("b", "x-s28"), ("c", "y-s27"))])
+    rows = ci.resampled_rows(["c", "a", "b"], model, np.array([2.0, 2.0, 0.0]))
+    assert rows.tolist() == [1, 1, 2, 2]
+    with pytest.raises(ValueError):
+        ci.resampled_rows(["a", "z"], model, np.ones(3))
+
+
+def test_one_draw_pool_scores_a_draw_as_the_full_bootstrap_does(tmp_path):
+    rng = np.random.default_rng(2)
+    routes = [{"id": f"r{i}", "pair": f"f2d-{i // 2}-s{27 + i % 2}", "failed": bool(rng.random() < 0.6),
+               "role": "pilot_slice", "practice_gaps": [g for g in ("g1", "g2") if rng.random() < 0.5]}
+              for i in range(40)]
+    model = ci.Model("p", routes)
+    axes = [{"name": str(k), "rollouts": [r["id"] for r in routes if r["failed"]][k::3]} for k in range(3)]
+    (tmp_path / "a.json").write_text(json.dumps({"axes": axes}))
+    pool = ci.build_pool({"p": model}, 5, 0)
+    full = ci.pooled_row(pool, {"p": tmp_path / "a.json"}, {"p": ["g1", "g2"]})["rank_averaged"]
+    for b in range(6):
+        one = ci.pooled_row(ci.one_draw_pool(model, pool.weights["p"][b]), {"p": tmp_path / "a.json"},
+                            {"p": ["g1", "g2"]})["rank_averaged"]
+        assert one[0] == pytest.approx(full[b], abs=1e-12)

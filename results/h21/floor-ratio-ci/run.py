@@ -1,6 +1,9 @@
 """Bootstrap intervals for floor ratios (protocol.md, committed first). Post hoc, descriptive.
 
     PYTHONPATH=src /opt/miniconda3/bin/python results/h21/floor-ratio-ci/run.py
+
+Deviation D1 (report.md): H27's rows are also refit inside every pair-bootstrap draw, reported beside the protocol's
+fixed-axes H27 interval, which is unchanged.
 """
 from __future__ import annotations
 
@@ -12,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -21,7 +25,8 @@ REPO = HERE.parents[2]
 for folder in ("rescore-final", "chance-floor"):
     sys.path.insert(0, str(REPO / "results/h21" / folder))
 from chance import floor_sizes, method_free_floor, real_pool  # noqa: E402
-from score_views import AXIS_BUDGET, Model, build_pool, load_model, pair_key, pooled_row, unit_sets, units_rule  # noqa: E402
+from score_views import (AXIS_BUDGET, Model, Pool, build_pool, load_model, pair_key, pooled_row,  # noqa: E402
+                         unit_sets, units_rule)
 
 _spec = importlib.util.spec_from_file_location("pool_size_run", REPO / "results/h21/pool-size/run.py")
 pool_size_run = importlib.util.module_from_spec(_spec)
@@ -34,6 +39,7 @@ FPC_STRETCH = 1 / np.sqrt(1 - MATCHED_PAIRS / 100)
 H21B = {"res": REPO / "results/h21/h21b", "axes": REPO / "results/h21/h21b/axes"}
 H27 = {"res": REPO / "results/h27", "axes": REPO / "results/h27/axes"}
 H21B_INPUTS = REPO / "results/savio/f2d-h21b/pooled"
+H27_INPUTS = REPO / "results/savio/f2d-h27/pooled"
 POOL_SIZE_DRAWS = REPO / "results/h21/pool-size/draws.json"
 D = "docs/research/experiments/f2d-dev-simlingo"
 # The lines of docs/research/experiments/h27-fresh-seeds/axes.sh that build the four rows, unchanged.
@@ -82,11 +88,13 @@ def primary_units(model: Model) -> list[str]:
     return unit_sets(units_rule(model)["admitted"], [])["primary"]
 
 
-def row_scores(model: Model, units: list[str], axes: Path, draws: int) -> tuple[dict[str, np.ndarray], np.ndarray]:
-    pool = build_pool({"p": model}, draws, 0)
-    scores = {row: pooled_row(pool, {"p": axes / f"{stem}.json"}, {"p": units})["rank_averaged"]
-              for row, stem in ROWS.items()}
-    return scores, pool.weights["p"]
+def row_scores(pool: Pool, units: list[str], axes: Path) -> dict[str, np.ndarray]:
+    return {row: pooled_row(pool, {"p": axes / f"{stem}.json"}, {"p": units})["rank_averaged"]
+            for row, stem in ROWS.items()}
+
+
+def one_draw_pool(model: Model, weights: np.ndarray) -> Pool:
+    return Pool({"p": model}, {"p": weights[None]}, len({pair_key(r) for r in model.routes}))
 
 
 def summary(values: np.ndarray) -> dict:
@@ -94,10 +102,12 @@ def summary(values: np.ndarray) -> dict:
             "interval": [float(np.percentile(values[1:], 2.5)), float(np.percentile(values[1:], 97.5))]}
 
 
-def bootstrap(paths: dict) -> tuple[dict, dict[str, np.ndarray]]:
+def bootstrap(paths: dict) -> tuple[dict, dict]:
+    """Part 1. Returns the summary and the per-draw arrays that deviation D1 reuses."""
     model = load_model("p", paths["res"] / "manifest.json", paths["res"] / "routes.jsonl", None)
     units = primary_units(model)
-    scores, weights = row_scores(model, units, paths["axes"], DRAWS)
+    pool = build_pool({"p": model}, DRAWS, 0)
+    scores, weights = row_scores(pool, units, paths["axes"]), pool.weights["p"]
     failing_gaps = real_pool(model, units)["failing_gaps"]
     failing_weights = weights[:, [r["failed"] for r in model.routes]]
     floors = np.array([method_free_floor(failing_gaps, FLOOR_DRAWS, 0)["best_size_mean"]] +
@@ -106,7 +116,19 @@ def bootstrap(paths: dict) -> tuple[dict, dict[str, np.ndarray]]:
     ratios = {row: s / floors for row, s in scores.items()}
     out = {"routes": len(model.ids), "failing": int(failing_gaps.shape[1]), "primary_units": units,
            "floor": summary(floors), "ratios": {row: summary(r) for row, r in ratios.items()}}
-    return out, ratios
+    return out, {"model": model, "units": units, "weights": weights, "floors": floors, "ratios": ratios}
+
+
+def refit_axes(inputs: Path, rows: np.ndarray, d: Path) -> Path:
+    """Cut both caches to `rows` (a mask, or indices that may repeat) and run the REFIT lines on the cut."""
+    for name in ("cache.npz", "cache-w50.npz"):
+        pool_size_run.cut_npz(inputs / name, d / name, rows)
+    (d / "axes").mkdir()
+    for line in REFIT:
+        args = [a.format(**{"in": d, "ax": d / "axes"}) for a in line]
+        subprocess.run([sys.executable, f"{D}/{args[0]}", *args[1:]], cwd=REPO, check=True, capture_output=True,
+                       env={"PATH": "/usr/bin:/bin", "PYTHONPATH": "src"})
+    return d / "axes"
 
 
 def refit_draw(pairs: list[str], work: Path) -> dict:
@@ -117,21 +139,37 @@ def refit_draw(pairs: list[str], work: Path) -> dict:
     try:
         with np.load(H21B_INPUTS / "cache.npz") as cache:
             keep = np.array([pair_of[str(r)] in chosen for r in cache["route_id"]])
-        for name in ("cache.npz", "cache-w50.npz"):
-            pool_size_run.cut_npz(H21B_INPUTS / name, d / name, keep)
-        (d / "axes").mkdir()
-        for line in REFIT:
-            args = [a.format(**{"in": d, "ax": d / "axes"}) for a in line]
-            subprocess.run([sys.executable, f"{D}/{args[0]}", *args[1:]], cwd=REPO, check=True, capture_output=True,
-                           env={"PATH": "/usr/bin:/bin", "PYTHONPATH": "src"})
+        axes = refit_axes(H21B_INPUTS, keep, d)
         model = Model("h21b", [r for r in full.routes if pair_key(r) in chosen])
         units = primary_units(model)
-        scores, _ = row_scores(model, units, d / "axes", 1)  # only draw 0, the unweighted pool, is read
+        scores = row_scores(one_draw_pool(model, np.ones(len(model.routes))), units, axes)
         floor = method_free_floor(real_pool(model, units)["failing_gaps"], FLOOR_DRAWS, 0)["best_size_mean"]
     finally:
         shutil.rmtree(d)
     return {"failing": int(sum(r["failed"] for r in model.routes)), "units": len(units), "floor": floor,
             "ratios": {row: float(s[0] / floor) for row, s in scores.items()}}
+
+
+def resampled_rows(cache_ids: list[str], model: Model, weights: np.ndarray) -> np.ndarray:
+    """Cache row indices, each repeated as many times as its pair was drawn."""
+    position = {r: i for i, r in enumerate(model.ids)}
+    missing = [r for r in cache_ids if r not in position]
+    if missing:
+        raise ValueError(f"cache routes not in the scored pool: {missing[:3]}")
+    return np.repeat(np.arange(len(cache_ids)), [int(weights[position[r]]) for r in cache_ids])
+
+
+def h27_refit_draw(model: Model, units: list[str], weights: np.ndarray, work: Path) -> dict:
+    """Deviation D1: one H27 pair-bootstrap draw with the rows refit on the resampled cache (a route drawn twice
+    enters the fit twice), scored with the draw's pair weights on the full pool's primary units."""
+    with np.load(H27_INPUTS / "cache.npz") as cache:
+        rows = resampled_rows([str(r) for r in cache["route_id"]], model, weights)
+    d = Path(tempfile.mkdtemp(dir=work))
+    try:
+        scores = row_scores(one_draw_pool(model, weights), units, refit_axes(H27_INPUTS, rows, d))
+    finally:
+        shutil.rmtree(d)
+    return {"scores": {row: float(s[0]) for row, s in scores.items()}}
 
 
 def matched_pair_sets() -> list[list[str]]:
@@ -152,19 +190,18 @@ def pool_size_n67_d0() -> list[str]:
     return sorted(rng.choice(pairs, size=67, replace=False).tolist())
 
 
-def refit_draws(workers: int, work: Path) -> list[dict]:
-    path = HERE / "refit-draws.json"
+def resumable(path: Path, jobs: dict, workers: int) -> list[dict]:
+    """Run jobs {draw: callable} in threads, saving to `path` every 50 so a rerun skips finished draws."""
     done = {d["draw"]: d for d in json.loads(path.read_text())} if path.exists() else {}
-    sets = matched_pair_sets()
-    todo = [b for b in range(DRAWS) if b not in done]
+    todo = [b for b in jobs if b not in done]
     with ThreadPoolExecutor(workers) as executor:
-        futures = {executor.submit(refit_draw, sets[b], work): b for b in todo}
+        futures = {executor.submit(jobs[b]): b for b in todo}
         for i, future in enumerate(as_completed(futures), 1):
             done[futures[future]] = {"draw": futures[future], **future.result()}
             if i % 50 == 0 or i == len(todo):
                 path.write_text(json.dumps([done[b] for b in sorted(done)], indent=0) + "\n")
-                print(f"refit {len(done)}/{DRAWS}", flush=True)
-    return [done[b] for b in range(DRAWS)]
+                print(f"{path.name} {len(done)}/{len(jobs)}", flush=True)
+    return [done[b] for b in sorted(jobs)]
 
 
 def matched_difference(h27: dict[str, np.ndarray], draws: list[dict]) -> dict:
@@ -183,19 +220,34 @@ def matched_difference(h27: dict[str, np.ndarray], draws: list[dict]) -> dict:
     return out
 
 
+def h27_refit(h27: dict, workers: int, work: Path) -> dict[str, np.ndarray]:
+    """Deviation D1: Part 1 on H27 with the rows refit inside every draw; the floors are Part 1's, draw for draw.
+    Draw 0, refit on the full pool, must reproduce the fixed-axes point."""
+    model, units, weights, floors = h27["model"], h27["units"], h27["weights"], h27["floors"]
+    full = h27_refit_draw(model, units, weights[0], work)["scores"]
+    if any(abs(full[row] / floors[0] - h27["ratios"][row][0]) > 1e-9 for row in ROWS):
+        raise SystemExit(f"H27 full-pool refit does not reproduce the fixed axes: {full}")
+    jobs = {b: partial(h27_refit_draw, model, units, weights[b], work) for b in range(1, DRAWS + 1)}
+    draws = resumable(HERE / "h27-refit-draws.json", jobs, workers)
+    return {row: np.array([full[row]] + [d["scores"][row] for d in draws]) / floors for row in ROWS}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
     h21b, _ = bootstrap(H21B)
-    h27, h27_ratios = bootstrap(H27)
+    h27, h27_draws = bootstrap(H27)
     print("bootstrap done", flush=True)
     with tempfile.TemporaryDirectory() as work:
         check = refit_draw(pool_size_n67_d0(), Path(work))
         recorded = next(d for d in json.loads(POOL_SIZE_DRAWS.read_text()) if d["draw"] == "n67-d0")["ratios"]
         if any(abs(check["ratios"][row] - recorded[row]) > 1e-9 for row in ROWS):
             raise SystemExit(f"cross-check failed: {check['ratios']} vs {recorded}")
-        draws = refit_draws(args.workers, Path(work))
+        sets = matched_pair_sets()
+        draws = resumable(HERE / "refit-draws.json", {b: partial(refit_draw, sets[b], Path(work)) for b in range(DRAWS)},
+                          args.workers)
+        h27_refit_ratios = h27_refit(h27_draws, args.workers, Path(work))
     units = np.array([d["units"] for d in draws])
     floors = np.array([d["floor"] for d in draws])
     out = {"label": "post hoc, descriptive", "protocol": "results/h21/floor-ratio-ci/protocol.md",
@@ -205,10 +257,12 @@ def main() -> None:
                        "units_counts": {int(k): int(v) for k, v in zip(*np.unique(units, return_counts=True))},
                        "floor_median": float(np.median(floors)),
                        "floor_range": [float(np.percentile(floors, 2.5)), float(np.percentile(floors, 97.5))]},
-           "h27_minus_h21b_67": matched_difference(h27_ratios, draws), "fpc_stretch": float(FPC_STRETCH),
+           "h27_minus_h21b_67": matched_difference(h27_draws["ratios"], draws), "fpc_stretch": float(FPC_STRETCH),
+           "deviation_d1_h27_refit": {"h27": {row: summary(r) for row, r in h27_refit_ratios.items()},
+                                      "h27_minus_h21b_67": matched_difference(h27_refit_ratios, draws)},
            "cross_check_n67_d0": {"recomputed": check["ratios"], "recorded": {r: recorded[r] for r in ROWS}}}
     (HERE / "ratios.json").write_text(json.dumps(out, indent=1) + "\n")
-    print(json.dumps({k: out[k] for k in ("h21b", "h27", "h27_minus_h21b_67")}, indent=1))
+    print(json.dumps({k: out[k] for k in ("h21b", "h27", "h27_minus_h21b_67", "deviation_d1_h27_refit")}, indent=1))
 
 
 if __name__ == "__main__":
