@@ -290,9 +290,18 @@ The finalists m23 and m40 came out of a search on SimLingo. Counting the three
 rows this plan added, the project had scored 219 configurations when the plan
 was tagged. Exploratory tries on the dev pool continued after the tag, and the
 running count reached 250 by 2026-12-08; none of them entered this comparison.
-% measured: dev reports score tries with sprint_score.py, top-10 best match on CustomObstacles, PedestriansOnRoad and Wall (results/h21/top10-secondary/protocol.md, disclosure; results/h21/j45/report.md, Scores); review 2026-12-09 r5 fix (c)
-The search's development reports scored each try by top-10 best match (the best
-Jaccard overlap among its first 10 axes) on three named units, Wall among them, not by this comparison's metric and units.
+% measured: freeze record: finalists chosen "on the full dev record (A2's list)": score on SimLingo's test pool (sprint_score.py, mean over gaps of the best Jaccard among the first 10 distinct axes; gaps PedestriansOnRoad, FullyBlocked, BadParking; m23 0.372, m40 0.398), the H21 seed-24 replication as context (CustomObstacles, Wall, PedestriansOnRoad; m23 0.364, "the gain is on Wall"), stability under resampling (docs/prereg-fail2drive.md:145, :191-195, :212-217; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:8-9, :120-123, :615, :672, :706, :718, :864, :911-918); SimLingo primary units incl. all three gaps (docs/research/comparison-table.md, Where the leads come from); later dev reports use CustomObstacles, PedestriansOnRoad, Wall (results/h21/top10-secondary/protocol.md:22-23); review 2026-12-09 r6 fix (a)
+% date: tag f2d-freeze-1 2026-11-16 23:03 PT (git tag); dev-pool seeds 25 and 26 first cached 2026-11-19, job 41570198 (docs/JOURNAL.md:1136-1143); review 2026-12-09 r6 fix (a)
+The finalists were frozen on 2026-11-17 on the full development record. Its
+score was top-10 best match (the best Jaccard among a row's first 10 distinct
+axes, averaged over units) on SimLingo's test pool, over three gaps fixed before
+the search: PedestriansOnRoad, FullyBlocked and BadParking (m23 0.372, m40
+0.398). All three are among the seven primary units on which this comparison
+scores SimLingo. The record also weighed stability under resampling and a
+replication on the dev pool's seed 24 alone, scored the same way on three units
+with Wall among them; the later exploratory reports on the dev pool use those
+three units. The dev pool's seeds 25 and 26 were first cached two days after the
+freeze. Neither the metric nor the units are this comparison's.
 
 \begin{table}[t]
 \centering
@@ -512,8 +521,10 @@ out one of the dev pool's three traffic seeds at a time, picked the best
 of 53 activation grouping files (46 distinct groupings) on the other two, and compared its drop on the
 held-out seed with the median candidate's drop. The excess was $+0.042$,
 $-0.058$ and $+0.008$, mixed in sign, so the check gives no conclusion
-(Appendix~\ref{app:inflation}). Every candidate was built while all three seeds
-were visible, so this check is weak.
+(Appendix~\ref{app:inflation}).
+% measured: source says every candidate "m23 included, was built while all three seeds were visible" (results/h21/selection-inflation/report.md:40); contradicted for m23 and m40, frozen 2026-11-16 23:03 PT before seeds 25-26 were cached 2026-11-19 (git tag f2d-freeze-1; docs/JOURNAL.md:1136-1143); review 2026-12-09 r6 fix (a)
+Candidates built after 2026-11-19 had all three seeds in view, so this check is
+weak; m23 and m40 are exceptions, frozen before seeds 25 and 26 were cached.
 % measured (post hoc): pool-size draws m23 median 1.51 (34 pairs) to 2.11 (100), B3-infraction 2.20 to 2.38 (results/h21/pool-size/report.md; protocol 3f15a64)
 % measured (post hoc): m23 ratio 1.09/1.01/1.04 on single seeds, 2.00/1.64/1.86 on two-seed pools, 2.11 on three; B3-infraction 2.00-2.42 throughout (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json)
 % measured: single seeds s24, s25, s26 admit 1, 2 and 2 primary units with 52, 56 and 66 failing routes (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json); review 2026-12-08 r3 fix (d)
@@ -548,16 +559,21 @@ change of model.
 The ``held'' bar is 80\% of m23's three-seed ratio (2.11), and one of the three
 in-sample two-seed pools (1.64) would itself have read no conclusion, so even an
 in-sample pool of this size does not always clear it.
-% measured: 67-pair in-sample draws, median (range): m23 2.02 (1.33-2.57), m40 1.82 (1.47-2.57), query-mean 2.06 (1.44-2.58), B3-behaviour 1.46 (1.07-2.30), B3-infraction 2.09 (1.98-2.33); j09 not reported there (results/h21/pool-size/report.md:15; protocol.md:16); review 2026-12-08 r3 fix (c)
-% measured (post hoc): 67-pair draws j09 1.43-1.81, img-mean-allseq 1.27-2.39; units median 5 at 67 pairs (results/h21/pool-size/draws.json, ranges computed in results/h21/review-20261208-r4.md; report.md:15); H27 7 units (results/h27/report.md:23-24); review 2026-12-08 r4 fix (c)
-Descriptively, against ten in-sample draws of 67 pairs (about the fresh pool's
-size), m23 (1.27), m40 (1.38) and the infraction log (1.89) sit below the
-lowest draw (1.33, 1.47 and 1.98), while \code{query-mean} (1.70), j09 (1.62),
-\code{img-mean-allseq} (1.66) and behaviour (1.19) sit inside their ranges
-(1.44 to 2.58, 1.43 to 1.81, 1.27 to 2.39 and 1.07 to 2.30). Ten draws are few:
-a pool drawn the same way would fall below all ten about one time in eleven.
-The draws are matched on routes, not on units, and admit a median of 5 units
-against the fresh pool's 7.
+% measured (post hoc): 2,000 refit draws of 67 dev-pool pairs; share of draws at or below the fresh point m23 1.8%, m40 4.2%, B3-infraction 7.5%, B3-behaviour 4.6%; fresh minus draws m23 -0.70 [-1.70, -0.16], m40 -0.53 [-1.61, +0.03], B3-infraction -0.32 [-1.16, +0.04], B3-behaviour -0.38 [-1.10, +0.21]; m23 sensitivity (draws stretched by 1/sqrt(0.33) = 1.74) [-2.21, +0.29]; D1 (fresh rows refit per draw) [-1.50, +0.50]; fresh m23 fixed-axes bootstrap median 1.08 [0.80, 1.41]; 1,805 of 2,000 draws admit 4 to 6 units; rows m23, m40, B3-infraction, B3-behaviour only (results/h21/floor-ratio-ci/report.md, Answer, Parts 1-2, Deviations; protocol 07efa8e committed before run.py 97cbdb0, report 6c50131); replaces the ten-draw comparison; review 2026-12-09 r6 fix (c)
+Descriptively, a post hoc check whose protocol was committed before it ran drew
+2{,}000 random sets of 67 dev-pool pairs (about the fresh pool's size), refit
+four rows on each, and set them against the fresh pool. The share of draws at or
+below the fresh ratio is 1.8\% for m23, 4.2\% for m40, 4.6\% for behaviour and
+7.5\% for the infraction log, so the fresh pool is hard for every row and for m23
+most. The fresh ratio minus the draws is \ci{-0.70}{-1.70}{-0.16} for m23, and
+the intervals of m40, behaviour and the infraction log include 0. The m23
+result is weak. The 67-pair draws overlap, and stretching their spread by the
+finite-population factor (1.74) widens m23's interval to $[-2.21, 0.29]$.
+Refitting m23 on the fresh pool inside every draw also gives an interval that
+includes 0 ($[-1.50, 0.50]$). The fresh pool's own bootstrap sits below its
+point (median 1.08 against 1.27, interval $[0.80, 1.41]$), which pulls the
+difference down. Most draws admit 4 to 6 units against the fresh pool's 7, and
+\code{query-mean}, j09 and \code{img-mean-allseq} were not in the check.
 % measured: in-sample two-seed ranges over the dev pool's three two-seed pools: m23 1.64-2.00, m40 1.65-1.95, j09 1.60-1.77, B3-behaviour 1.17-1.51, B3-infraction 2.00-2.18 (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json, pools no24/no25/no26); fresh m40 1.38, j09 1.62, B3-behaviour 1.19, B3-infraction 1.89, query-mean 1.70 (results/h27/read.json ratios; results/h27/report.md:27-35); review 2026-12-08 r2 fix (c)
 Five rows have an in-sample reference: their ratios on the dev pool's three
 two-seed pools, which match the fresh pool in size (393 to 398 routes, 108 to
@@ -569,8 +585,13 @@ selected, stayed just inside its range (1.62 against 1.60 to 1.77), and so did
 behaviour (1.19 against 1.17 to 1.51). \code{query-mean} has no two-seed
 reference and is at 1.70. A winner's curse would push the selected rows below
 their range and spare the others. The finalists fit that, but the infraction
-log does not, j09 and behaviour sit within 0.02 of their lower ends, and no
-fresh ratio has an interval.
+log does not, j09 and behaviour sit within 0.02 of their lower ends, and the
+2{,}000-draw check above sets only m23 apart, weakly.
+% measured: no24 pool = seeds 25 and 26, 393 routes, 122 failing; m23 2.00, m40 1.95, rule_reading held (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json, pools.no24); freeze scored dev-pool seed 24 only, seeds 25-26 cached 2026-11-19 (VARIANTS.md:120-123, :706; docs/JOURNAL.md:1136-1143, :1290-1292); review 2026-12-09 r6 fix (a)
+For the two finalists one of these pools is not in-sample. They were frozen
+after scoring on the dev pool's seed 24 alone, so the pool of seeds 25 and 26
+lies outside their selection; on it m23 reads 2.00 and m40 1.95, the top of
+their ranges, and m23 would have read ``held''.
 % measured (post hoc): H27 top-10 ratios m23 1.29, m40 1.32, B3-behaviour 1.57, B3-infraction 1.73; top-10 separates no pair; B3-infraction minus B3-behaviour top-10 +0.021 [-0.023, 0.051] (results/h21/top10-secondary/report.md, H27 table and reading 1-3; protocol 1fa0f5a committed before run.py); review 2026-12-09 r5 fix (c)
 Under the plan's secondary metric (Section~\ref{sec:discussion}), m23's fresh
 ratio is about the same (1.29), but behaviour's rises to 1.57, above both
@@ -830,6 +851,13 @@ because beating behaviour can be a weak bar. We list what limits these readings.
         a median over six runs. Whether UniAD rows' axes hold passing routes,
         which would make the floor more generous, is unverified
         (\code{results/h21/chance-floor/report.md}, Caveats).
+        % measured (post hoc): ratio intervals exist for the dev pool and H27 only; H21b m23 2.11, bootstrap median 1.82 [1.06, 2.63]; percentile intervals biased low because a resampled pool's floor rises (results/h21/floor-ratio-ci/report.md, Part 1); UniAD floor from table counts only, no UniAD file read (results/h21/chance-floor/report.md:116-118); review 2026-12-09 r6 fix (c)
+        Retention and the test-pool and UniAD floor ratios have no interval.
+        The UniAD floor was built from counts alone, and an interval would need
+        UniAD's per-route data, which this draft does not read. Where an
+        interval exists it is wide: m23's 2.11 on the dev pool has a
+        pair-bootstrap interval of $[1.06, 2.63]$, which sits low because a
+        resampled pool raises its own floor.
   % design: top-10 best match is the secondary metric (docs/prereg-views.md, Units, metric and intervals)
   % measured (post hoc): top-10 on H21b and H27 only; H21b separations nearly unchanged, B3-infraction above j09 lost (upper end +0.002); H27 rank-average separates B3-infraction above B3-behaviour and above m23, top-10 separates no pair (results/h21/top10-secondary/report.md, readings and "What this means"; protocol 1fa0f5a before run.py, report b23e650); review 2026-12-09 r5 fix (c)
   \item \textbf{Secondary metric on development pools only.} The plan names
@@ -1019,7 +1047,9 @@ first on every held-out seed.
 The infraction log, which was never selected, scored 0.200, 0.233 and 0.208 on
 the held-out seeds, against the winner's 0.167, 0.256 and 0.170.
 The protocol fixed that mixed signs give no conclusion. The check also cannot
-be clean, since every candidate was built with all three seeds in view.
+be clean, since candidates built after 2026-11-19 had all three seeds in view.
+% measured: m23 and m40 frozen before seeds 25-26 were cached (git tag f2d-freeze-1, 2026-11-16 23:03 PT; docs/JOURNAL.md:1136-1143); review 2026-12-09 r6 fix (a)
+m23 and m40 are exceptions: they were frozen before seeds 25 and 26 were cached.
 
 % measured (post hoc): medians over 10 draws; m23 1.51, 1.85, 2.02 at 34, 50, 67 pairs and 2.11 at 100; m40 1.50, 1.83, 1.82, 1.86; query-mean 1.46, 1.84, 2.06, 2.32; B3-behaviour 1.57, 1.65, 1.46, 1.48; B3-infraction 2.20, 2.11, 2.09, 2.38 (results/h21/pool-size/report.md)
 A second check, also committed before it ran, varied pool size alone. It cut
@@ -1032,9 +1062,11 @@ not fitted, stayed between 2.09 and 2.38.
 Not every refit activation row rose. j09, which the search scored but did not
 select, fell from 1.69 at 34 pairs to 1.48 on the full pool, and
 % date: H21b driven "to make Jerry's second dev pool 3 seeds deep before Chris freezes finalists", 2026-11-16; freeze 2026-11-17 (docs/STATUS.md:440; Timeline); review 2026-12-08 r4 fix (c)
-\code{img-mean-allseq} ended where it began (1.79 and 1.81). The search saw
-this pool before m23 and m40 were frozen (Section~\ref{sec:setup}), so for them
-the check cannot separate pool size from selection on the full pool;
+\code{img-mean-allseq} ended where it began (1.79 and 1.81).
+% measured: freeze scored dev-pool seed 24 only; seeds 25-26 cached 2026-11-19 (VARIANTS.md:120-123, :706; docs/JOURNAL.md:1136-1143); subsets keep all seeds of a drawn pair (results/h21/pool-size/protocol.md); review 2026-12-09 r6 fix (a): "the search saw this pool" held for seed 24 only
+The freeze had scored m23 and m40 on this pool's seed 24, whose routes enter
+every subset (Section~\ref{sec:setup}), so for them the check cannot fully
+separate pool size from selection;
 \code{query-mean}, which is not a finalist, also rose.
 % measured (post hoc): B3-behaviour medians 1.57, 1.65, 1.46, 1.48 (results/h21/pool-size/report.md:13-16); refit by axes.sh (results/h21/pool-size/protocol.md:13; docs/research/experiments/h27-fresh-seeds/protocol.md:25); review 2026-12-08 fix (a)
 Behaviour, which is refit too, did not rise (1.57 at 34 pairs, 1.48 on the full
