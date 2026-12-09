@@ -5,6 +5,24 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-09 — Bias-corrected floor-ratio intervals: the two-seed "inside" reading does not survive
+
+Every percentile bootstrap interval on a floor ratio sat too low, because a resampled pool has fewer distinct
+failing routes and so a higher random floor. This session put two standard corrected intervals on the same 2,000
+draws: BCa (bias-corrected and accelerated) and basic (reverse percentile). It covered 10 pools and 5 rows. The
+protocol (`results/h21/bca-floor/protocol.md`) and code were committed by an earlier worker that stopped on a usage
+limit; this session merged them unchanged and ran them. The run first reproduced every recorded point and
+percentile summary to 1e-6. Result: `results/h21/bca-floor/report.md`.
+
+- **Measured.** (a) H27's m23 (1.27) is below no24's corrected lower end (BCa 1.54, basic 1.44). This reverses the
+  two-seed "inside" reading, which used the percentile end 1.02.
+- **Measured.** (b) Neither fresh seed is unusual for m23 on either correction. The unfitted control rows lean low on
+  the fresh seeds; the B3-infraction BCa reading turns on a margin of 0.002.
+- **Measured.** (c) H21b's m23 interval still excludes 1.0 (lower end BCa 1.68, basic 1.59).
+- The corrections may overcorrect: the bias comes from duplicated pairs, which real pools never have. Every BCa upper
+  end rests on fewer than 10 draws. This is post hoc and descriptive, and H27's locked `no_conclusion` is unchanged.
+  `docs/STATUS.md` and `research/findings.md` item 5 were left for the orchestrator.
+
 ## 2026-12-09 — Two-seed pools: H27's m23 is inside the selection-free pool's range
 
 Review r6 (concern 42) found that m23 and m40 were frozen after scoring seed 24 only, so H21b's two-seed pool of seeds
