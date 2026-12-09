@@ -1,0 +1,403 @@
+{
+ "label": "post hoc, descriptive",
+ "protocol": "results/h21/per-seed-floor/protocol.md",
+ "draws": 2000,
+ "floor_draws": 2000,
+ "refit_rows": [
+  "m23",
+  "m40",
+  "j09",
+  "B3_behaviour"
+ ],
+ "fixed_rows": [
+  "B3_infraction"
+ ],
+ "gates": {
+  "h21b": {
+   "reproduced": {
+    "m23": 2.107300066700586,
+    "m40": 1.8639678698740973,
+    "j09": 1.4774423892697068,
+    "B3_behaviour": 1.4750807476987675,
+    "B3_infraction": 2.376075284968451
+   },
+   "recorded": {
+    "m23": 2.107300066700586,
+    "m40": 1.8639678698740973,
+    "B3_infraction": 2.376075284968451,
+    "B3_behaviour": 1.4750807476987675,
+    "j09": 1.4774423892697068
+   }
+  },
+  "h27": {
+   "reproduced": {
+    "m23": 1.2706282526911354,
+    "m40": 1.3754605798507025,
+    "j09": 1.6152315846068712,
+    "B3_behaviour": 1.1861231213775354,
+    "B3_infraction": 1.8861063926487498
+   },
+   "recorded": {
+    "m23": 1.2706282526911354,
+    "m40": 1.3754605798507025,
+    "B3_infraction": 1.8861063926487498,
+    "B3_behaviour": 1.1861231213775354,
+    "j09": 1.6152315846068712
+   }
+  },
+  "recorded_fits_24_26": "equal"
+ },
+ "seeds": {
+  "24": {
+   "routes": 200,
+   "failing": 52,
+   "pairs": 100,
+   "primary_units": [
+    "F2D_CustomObstacles"
+   ],
+   "floor": {
+    "point": 0.15677531565656566,
+    "median": 0.2013984557334006,
+    "interval": [
+     0.161634279251998,
+     0.2574308709139104
+    ],
+    "undefined_draws": 0
+   },
+   "ratios": {
+    "m23": {
+     "point": 1.0867528191325146,
+     "median": 0.8651709056362712,
+     "interval": [
+      0.4257489816599989,
+      1.409043053399015
+     ],
+     "undefined_draws": 2
+    },
+    "m40": {
+     "point": 1.1249002332332478,
+     "median": 0.8614637223534318,
+     "interval": [
+      0.3866463290594038,
+      1.4293495533005642
+     ],
+     "undefined_draws": 2
+    },
+    "j09": {
+     "point": 1.7601073918158983,
+     "median": 1.4546475758908755,
+     "interval": [
+      0.7778483230275166,
+      2.216434093137757
+     ],
+     "undefined_draws": 2
+    },
+    "B3_behaviour": {
+     "point": 1.4184045475361813,
+     "median": 1.185074089024113,
+     "interval": [
+      0.5655697948513984,
+      1.8151904213965888
+     ],
+     "undefined_draws": 2
+    },
+    "B3_infraction": {
+     "point": 2.108788996670185,
+     "median": 1.6249438053704353,
+     "interval": [
+      0.7814111315817683,
+      2.6375751938595102
+     ],
+     "undefined_draws": 2
+    }
+   }
+  },
+  "25": {
+   "routes": 198,
+   "failing": 56,
+   "pairs": 100,
+   "primary_units": [
+    "F2D_Animals",
+    "F2D_CustomObstacles"
+   ],
+   "floor": {
+    "point": 0.14472874833499833,
+    "median": 0.1953181286595349,
+    "interval": [
+     0.1554692871156272,
+     0.23933999012608584
+    ],
+    "undefined_draws": 0
+   },
+   "ratios": {
+    "m23": {
+     "point": 1.010708151991396,
+     "median": 0.7745381897470154,
+     "interval": [
+      0.48778502725933465,
+      1.1002258528272288
+     ],
+     "undefined_draws": 0
+    },
+    "m40": {
+     "point": 0.9596496237734873,
+     "median": 0.7273920316142377,
+     "interval": [
+      0.4502161076539097,
+      1.0344901614456485
+     ],
+     "undefined_draws": 0
+    },
+    "j09": {
+     "point": 1.459230888141828,
+     "median": 1.189639057912515,
+     "interval": [
+      0.7892146239382571,
+      1.7108652911221072
+     ],
+     "undefined_draws": 0
+    },
+    "B3_behaviour": {
+     "point": 1.649440033946127,
+     "median": 1.2634290000571538,
+     "interval": [
+      0.8140179550169622,
+      1.8098968952394507
+     ],
+     "undefined_draws": 0
+    },
+    "B3_infraction": {
+     "point": 2.4150268246276787,
+     "median": 1.7794821682775872,
+     "interval": [
+      1.0668746371730902,
+      2.562739838597064
+     ],
+     "undefined_draws": 0
+    }
+   }
+  },
+  "26": {
+   "routes": 195,
+   "failing": 66,
+   "pairs": 99,
+   "primary_units": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles"
+   ],
+   "floor": {
+    "point": 0.13649471944721944,
+    "median": 0.18393977881277976,
+    "interval": [
+     0.14623773701755163,
+     0.22341032744602776
+    ],
+    "undefined_draws": 0
+   },
+   "ratios": {
+    "m23": {
+     "point": 1.0417069654843452,
+     "median": 0.8386849567862794,
+     "interval": [
+      0.5179751487594478,
+      1.4777809854645363
+     ],
+     "undefined_draws": 0
+    },
+    "m40": {
+     "point": 1.0286243034374458,
+     "median": 0.9034244955233133,
+     "interval": [
+      0.5174011509450022,
+      1.3743150753473328
+     ],
+     "undefined_draws": 0
+    },
+    "j09": {
+     "point": 1.1094005486656406,
+     "median": 0.9685392501232479,
+     "interval": [
+      0.6822580774286219,
+      1.3430393454801095
+     ],
+     "undefined_draws": 0
+    },
+    "B3_behaviour": {
+     "point": 1.5091435460411395,
+     "median": 1.137468302558464,
+     "interval": [
+      0.6276068797161806,
+      1.8899799551525767
+     ],
+     "undefined_draws": 0
+    },
+    "B3_infraction": {
+     "point": 2.012381785111488,
+     "median": 1.5279347223387367,
+     "interval": [
+      0.9534369026002083,
+      2.1874689625706107
+     ],
+     "undefined_draws": 0
+    }
+   }
+  },
+  "27": {
+   "routes": 199,
+   "failing": 61,
+   "pairs": 100,
+   "primary_units": [
+    "F2D_ConstructionPermutations",
+    "F2D_CustomObstacles"
+   ],
+   "floor": {
+    "point": 0.14330147338772337,
+    "median": 0.18977371617965366,
+    "interval": [
+     0.1499734512631493,
+     0.23042961764848713
+    ],
+    "undefined_draws": 0
+   },
+   "ratios": {
+    "m23": {
+     "point": 0.9269414825980496,
+     "median": 0.7462620795533618,
+     "interval": [
+      0.4880436651704768,
+      1.0543391500513946
+     ],
+     "undefined_draws": 0
+    },
+    "m40": {
+     "point": 0.8279333421478583,
+     "median": 0.6290420372842802,
+     "interval": [
+      0.3886076163159507,
+      0.9083549511724519
+     ],
+     "undefined_draws": 0
+    },
+    "j09": {
+     "point": 1.1047497790475171,
+     "median": 0.9350440461381515,
+     "interval": [
+      0.6494289782136233,
+      1.3381631833404983
+     ],
+     "undefined_draws": 0
+    },
+    "B3_behaviour": {
+     "point": 0.8804890279892527,
+     "median": 0.7795816141556549,
+     "interval": [
+      0.5068007805814387,
+      1.21903034829534
+     ],
+     "undefined_draws": 0
+    },
+    "B3_infraction": {
+     "point": 1.8759442778703688,
+     "median": 1.4638705221609003,
+     "interval": [
+      0.9419855149829052,
+      2.0971959949969805
+     ],
+     "undefined_draws": 0
+    }
+   }
+  },
+  "28": {
+   "routes": 194,
+   "failing": 65,
+   "pairs": 99,
+   "primary_units": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles"
+   ],
+   "floor": {
+    "point": 0.1362873867105117,
+    "median": 0.1833621417503635,
+    "interval": [
+     0.1435219672337735,
+     0.22449506950861636
+    ],
+    "undefined_draws": 0
+   },
+   "ratios": {
+    "m23": {
+     "point": 1.3233004417405378,
+     "median": 1.0957204607126823,
+     "interval": [
+      0.5828334988180799,
+      1.6141081134068138
+     ],
+     "undefined_draws": 0
+    },
+    "m40": {
+     "point": 1.1370937600489244,
+     "median": 0.823976712312655,
+     "interval": [
+      0.45365127306262165,
+      1.5910917790609898
+     ],
+     "undefined_draws": 0
+    },
+    "j09": {
+     "point": 1.143110862193863,
+     "median": 0.984454618390671,
+     "interval": [
+      0.6742046545266523,
+      1.4142162642954346
+     ],
+     "undefined_draws": 0
+    },
+    "B3_behaviour": {
+     "point": 1.0673889055641106,
+     "median": 0.9179798423350217,
+     "interval": [
+      0.5957283522355947,
+      1.4578207134251777
+     ],
+     "undefined_draws": 0
+    },
+    "B3_infraction": {
+     "point": 1.645623644334836,
+     "median": 1.3138381612492505,
+     "interval": [
+      0.8561366980980256,
+      1.8806048628041947
+     ],
+     "undefined_draws": 0
+    }
+   }
+  }
+ },
+ "rule": {
+  "m23": {
+   "bar": 0.4257489816599989,
+   "below": [],
+   "reading": "neither unusual"
+  },
+  "m40": {
+   "bar": 0.3866463290594038,
+   "below": [],
+   "reading": "neither unusual"
+  },
+  "j09": {
+   "bar": 0.6822580774286219,
+   "below": [],
+   "reading": "neither unusual"
+  },
+  "B3_behaviour": {
+   "bar": 0.5655697948513984,
+   "below": [],
+   "reading": "neither unusual"
+  },
+  "B3_infraction": {
+   "bar": 0.7814111315817683,
+   "below": [],
+   "reading": "neither unusual"
+  }
+ }
+}

@@ -1,0 +1,77 @@
+gates 1 and 2 passed
+{"seeds": [25], "routes": 198, "routes_jsonl": 198, "failing": 56}
+{"seeds": [26], "routes": 195, "routes_jsonl": 195, "failing": 66}
+{"seeds": [24], "routes": 200, "routes_jsonl": 200, "failing": 52}
+seed 24 done
+{"seeds": [27], "routes": 199, "routes_jsonl": 199, "failing": 61}
+seed 25 done
+{"seeds": [28], "routes": 194, "routes_jsonl": 194, "failing": 65}
+seed 26 done
+seed 27 done
+seed 28 done
+{
+ "rule": {
+  "m23": {
+   "bar": 0.4257489816599989,
+   "below": [],
+   "reading": "neither unusual"
+  },
+  "m40": {
+   "bar": 0.3866463290594038,
+   "below": [],
+   "reading": "neither unusual"
+  },
+  "j09": {
+   "bar": 0.6822580774286219,
+   "below": [],
+   "reading": "neither unusual"
+  },
+  "B3_behaviour": {
+   "bar": 0.5655697948513984,
+   "below": [],
+   "reading": "neither unusual"
+  },
+  "B3_infraction": {
+   "bar": 0.7814111315817683,
+   "below": [],
+   "reading": "neither unusual"
+  }
+ },
+ "points": {
+  "24": {
+   "m23": 1.087,
+   "m40": 1.125,
+   "j09": 1.76,
+   "B3_behaviour": 1.418,
+   "B3_infraction": 2.109
+  },
+  "25": {
+   "m23": 1.011,
+   "m40": 0.96,
+   "j09": 1.459,
+   "B3_behaviour": 1.649,
+   "B3_infraction": 2.415
+  },
+  "26": {
+   "m23": 1.042,
+   "m40": 1.029,
+   "j09": 1.109,
+   "B3_behaviour": 1.509,
+   "B3_infraction": 2.012
+  },
+  "27": {
+   "m23": 0.927,
+   "m40": 0.828,
+   "j09": 1.105,
+   "B3_behaviour": 0.88,
+   "B3_infraction": 1.876
+  },
+  "28": {
+   "m23": 1.323,
+   "m40": 1.137,
+   "j09": 1.143,
+   "B3_behaviour": 1.067,
+   "B3_infraction": 1.646
+  }
+ }
+}
