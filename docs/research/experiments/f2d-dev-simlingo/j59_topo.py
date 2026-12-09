@@ -17,8 +17,8 @@ sampled at --grid radii from 0 to the largest finite death over all failing rout
 centred and scaled to unit total variance (j56's equal_blocks) and put side by side; the distance is Euclidean, so
 Ward linkage (m15's and m23's) is exact. Ward on the failing routes at k = 2, 3, 5, continued to 10 distinct axes
 (cache_methods.axes_from_partitions, A2), largest first within a k. j60 (--with-point) puts m15's point beside the
-landscapes, each block centred and scaled to unit total variance, as j57 did for the DMD operator. Reads activations
-and the pass/fail flag only.
+landscapes, each block centred and scaled to unit total variance, as j57 did for the DMD operator. j61 (--with-point
+--loops-only) keeps only the H1 block beside the point. Reads activations and the pass/fail flag only.
 """
 from __future__ import annotations
 
@@ -114,13 +114,13 @@ def failing_clouds(cache_path: Path, frames_path: Path, dims: int, seed: int):
     return ids, failing, points[failing], [clouds[i] for i in np.flatnonzero(failing)]
 
 
-def topo_features(clouds: list[np.ndarray], layers: int, grid: int):
-    """H0 and H1 landscapes of each cloud, as equal-weight blocks (j56's equal_blocks); also the diagrams."""
+def topo_features(clouds: list[np.ndarray], layers: int, grid: int, loops_only: bool = False):
+    """H0 and H1 landscapes of each cloud, as equal-weight blocks (j56's equal_blocks), or H1's alone; also the diagrams."""
     diagrams = [rips_persistence(squareform(pdist(c))) for c in clouds]
     h0 = [np.column_stack([np.zeros(len(deaths)), deaths]) for deaths, _ in diagrams]
     h1 = [bars for _, bars in diagrams]
     blocks = []
-    for dimension in (h0, h1):
+    for dimension in (h1,) if loops_only else (h0, h1):
         radii = np.linspace(0.0, max(float(b[:, 1].max()) for b in dimension if len(b)), grid)
         blocks.append(np.stack([landscape(b, radii, layers) for b in dimension]))
     return load("j56_dmd").equal_blocks(*blocks), h0, h1
@@ -134,12 +134,13 @@ def main() -> None:
     parser.add_argument("--layers", type=int, default=5)
     parser.add_argument("--grid", type=int, default=50)
     parser.add_argument("--with-point", action="store_true", help="j60: m15's point beside the landscapes, equal weight")
+    parser.add_argument("--loops-only", action="store_true", help="j61: the H1 landscape block alone, no H0 block")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--name", default="j59-rips-ward")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     ids, failing, points, clouds = failing_clouds(args.cache, args.frames, args.dims, args.seed)
-    features, h0, h1 = topo_features(clouds, args.layers, args.grid)
+    features, h0, h1 = topo_features(clouds, args.layers, args.grid, args.loops_only)
     topology = pdist(features)
     if args.with_point:
         features = load("j56_dmd").equal_blocks(points, features)
