@@ -8,6 +8,23 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-09 — PlanT's Bench2Drive check ran 12 routes without their scenario
+
+Expected: Lane P's 60-route Bench2Drive check drives each route with its scenario. Found: on 12 routes, in both arms and
+both seeds, `evaluator.log` says "Skipping scenario '…' due to setup error: '<ClassName>'". These were
+SignalizedJunctionLeftTurnEnterFlow, NonSignalizedJunctionLeftTurnEnterFlow, T_Junction, SequentialLaneChange and three
+VanillaSignalizedTurn/VanillaNonSignalizedTurn types. PlanT's `BENCH=stock` tree (`plant2/scenario_runner_autopilot`) is
+the garage tree. It lacks five Bench2Drive scenario files that SimLingo's `Bench2Drive/scenario_runner` has, and TF++
+uses that tree. The route parser looks classes up by name, and a missing one skips the scenario. The car then drives an
+empty route, and `route_outcome` counted it as a lost rollout, so H4 (`results/closed-loop/checks-P.json`) dropped all
+12. A 13th route, InterurbanActorFlow ("Couldn't find an end position"), is a real setup failure in both lanes and
+stays dropped.
+
+Done: `plant_f2d.sbatch` with `BENCH=stock` now links the five files in. All five import cleanly under PlanT's harness.
+The 48 old results are kept in `$S/cl-eval/P-b2d-skipped/`, and the 12 routes are being rerun for A0 and A2 on seeds
+301-302 (jobs 42807610-613). `checks-P.json` stays as the first read. The rescore goes to a new file, labelled as a
+post-hoc fix made after H4 was read.
+
 ## 2026-12-09 — A j50 row reached git 11 seconds after its score
 
 Laptop worker 20261209-001551-29742 expected one command to commit the j50 row and then score it. The `git add` named

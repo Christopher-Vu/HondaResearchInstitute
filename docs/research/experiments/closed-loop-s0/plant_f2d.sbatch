@@ -38,6 +38,11 @@ if [ "${BENCH:-f2d}" = stock ]; then
   CARLA=$ROOT/.runtime/carla-linux LB=$P2/leaderboard_autopilot
   cp -rs "$P2/scenario_runner_autopilot/." "$SR/"
   ln -s "$ROOT/docs/research/experiments/closed-loop-s2/authored_obstacle.py" "$SR/srunner/scenarios/"
+  # Bench2Drive scenario classes the garage tree lacks; without them 12 Bench2Drive routes skip their scenario
+  # (WHAT_BROKE 2026-12-09). TF++ gets them from the same files.
+  for f in left_turn_enter_flow pedestrian_on_road sequentially_lane_change t_junction vanilla_turn; do
+    ln -s "$ROOT/.runtime/simlingo/Bench2Drive/scenario_runner/srunner/scenarios/$f.py" "$SR/srunner/scenarios/"
+  done
 else
   CARLA=$ROOT/.runtime/fail2drive-carla LB=$F2D/leaderboard
   rmdir "$SR"; SR=$F2D/scenario_runner

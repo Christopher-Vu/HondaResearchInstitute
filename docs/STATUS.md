@@ -40,9 +40,12 @@ descriptive three-seed read (job h27-read3). Lane P H3/H4 scored by Chris (`resu
 - H4, Bench2Drive subset, driving score A2 - A0: -0.19, one-sided 95% lower bound -2.35 against a margin of -2, so
   **non-inferiority is not shown**. Only 47 of the 60 routes count: 13 routes play Bench2Drive scenario types that
   PlanT's leaderboard copy lacks (`Skipping scenario ... setup error`), and the harness treats a skipped scenario as a
-  lost rollout. It hits the same 13 routes in both arms and both seeds. **Needs Chris:** keep this reading, or score
-  those 13 as plain drives (a rule change made after seeing the result; label it so if taken). Lane T's Bench2Drive
-  runs (TF++, different leaderboard copy) have not run yet; check them for the same skip when they land.
+  lost rollout. It hits the same 13 routes in both arms and both seeds.
+  **Dec 9 (Chris: fix the harness):** 12 of the 13 skipped because PlanT's garage scenario tree lacked five Bench2Drive
+  scenario files; `plant_f2d.sbatch` now links them in (WHAT_BROKE 2026-12-09). The 12 routes are rerunning for A0/A2
+  s301-302 on A5000s (42807610-613); old results kept in `$S/cl-eval/P-b2d-skipped/`. The 13th (InterurbanActorFlow,
+  no end position) stays dropped in both lanes. When the reruns land: rescore H3+H4 into a **new** file
+  (`checks-P-fixed.json`), labelled a post-hoc harness fix made after H4 was read; `checks-P.json` stays.
 - Lane T (21:00): targeted eval 59/60 seed-arms complete, Bench2Drive 239/240, dev 561/576; six fill-in jobs on A40
   (42784853-858). Dec 9 07:00: still queued; Slurm estimates starts Dec 10 04:00-04:55 (two unestimated), so
   they may not all fit before the 09:00 A40 reservation. The two one-route jobs (853 A1 s312, 854 Bench2Drive A0
@@ -50,7 +53,9 @@ descriptive three-seed read (job h27-read3). Lane P H3/H4 scored by Chris (`resu
   skips (InterurbanActorFlow, "Couldn't find an end position"; PlanT skipped it too). But `route_outcome` looks for
   skips only in `evaluator.log`, and Lane T's Bench2Drive runs log to `collect.log`, so that route would count as valid
   for TF++ and lost for PlanT. Plan: score Lane T's H1/H2 with `score.py lane T` **without** `--b2d`, and score H3+H4
-  with `score.py checks T` after Chris settles the Bench2Drive skip rule (the Lane P H4 question above).
+  with `score.py checks T`, dropping the InterurbanActorFlow route in Lane T as well (it skips there too, but in
+  `collect.log`, which `route_outcome` doesn't read). Same-hardware: Chris asked whether it is needed; the matched A40
+  seeds are reported descriptively next to H2 (C51).
 - Lane T (09:00): A0 and A2 15/15 seeds, A3 s301-309 done; A40s freed up, 13 jobs running (A3 s310/311/314/315, A1
   s301-305, matched A0/A2). Bench2Drive jobs had died on the Town13 training guard (WHAT_BROKE 2026-12-08); fixed and
   resubmitted 42768083-086. A40 deadline Dec 10 09:00.
