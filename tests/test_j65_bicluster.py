@@ -48,3 +48,51 @@ def test_comembership_distance_counts_axes_holding_one_route():
 
 def test_column_names_give_component_and_sign():
     assert j65.column_names(np.array([0, 1, 1, 0]), 2) == [["+0", "-1"], ["+1", "-0"]]
+
+
+def planted_small(seed: int = 0):
+    """174 routes x 32 standard-normal components; routes 0-6 sit at +4 on components 3 and 11 and at -4 on 20."""
+    rng = np.random.default_rng(seed)
+    points = rng.normal(0.0, 1.0, (174, 32))
+    points[:7, [3, 11]] += 4.0
+    points[:7, 20] -= 4.0
+    return points
+
+
+def test_high_side_splits_at_the_gap():
+    assert j65.high_side(np.array([0.1, 0.0, 5.0, 0.2, 4.8])).tolist() == [False, False, True, False, True]
+
+
+def test_plaid_recovers_a_small_planted_block_with_its_mixed_signs():
+    """The first layer is the planted 7 routes on +3, +11 and -20 in 10 of 10 draws (a stray route or column may
+    join; at most one of each)."""
+    for seed in range(10):
+        layers = j65.plaid(j65.split_signs(planted_small(seed)), seed=0)
+        rows, cols, mu = layers[0]
+        assert set(range(7)) <= set(np.flatnonzero(rows)) and rows.sum() <= 8
+        assert {"+3", "+11", "-20"} <= set(j65.column_names(cols.astype(int), 32)[1]) and cols.sum() <= 4
+        assert mu > 0
+
+
+def test_plaid_finds_no_layer_in_pure_noise_most_of_the_time():
+    """Without a planted block, a layer rarely beats all 3 shuffles (it should do so in about 1 draw in 4)."""
+    rng = np.random.default_rng(0)
+    found = [len(j65.plaid(j65.split_signs(rng.normal(size=(174, 32))), seed=s)) > 0 for s in range(10)]
+    assert sum(found) <= 5
+
+
+def test_plaid_lets_a_route_sit_in_two_layers():
+    """Block A is routes 0-19 on components 1-3, block B routes 15-24 on 12-14. In 5 of 5 draws the first two layers
+    are A and B on exactly their components, each missing at most one planted route, so most of routes 15-19 are in
+    two layers. (One draw adds a third, small noise layer, as a 3-shuffle test allows about one time in four.)"""
+    for seed in range(5):
+        rng = np.random.default_rng(seed)
+        points = rng.normal(0.0, 1.0, (120, 20))
+        points[:20, [1, 2, 3]] += 4.0
+        points[15:25, [12, 13, 14]] += 4.0
+        (rows_a, cols_a, _), (rows_b, cols_b, _) = j65.plaid(j65.split_signs(points), seed=0)[:2]
+        a, b = set(np.flatnonzero(rows_a)), set(np.flatnonzero(rows_b))
+        assert a <= set(range(20)) and len(a) >= 19 and b <= set(range(15, 25)) and len(b) >= 9
+        assert j65.column_names(cols_a.astype(int), 20)[1] == ["+1", "+2", "+3"]
+        assert j65.column_names(cols_b.astype(int), 20)[1] == ["+12", "+13", "+14"]
+        assert len(a & b) >= 4
