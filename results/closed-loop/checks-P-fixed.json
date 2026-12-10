@@ -1,0 +1,98 @@
+{
+ "lane": "P",
+ "draws": 10000,
+ "bootstrap_seed": 20261204,
+ "H3": {
+  "pairs": 288,
+  "routes": 144,
+  "dropped_pairs": 0,
+  "estimate": -0.3472222222222222,
+  "ci95": [
+   -3.125,
+   2.4305555555555554
+  ],
+  "lower95_one_sided": -2.7777777777777777,
+  "p_one_sided": 0.6398360163983602,
+  "descriptive": true,
+  "claim": "A2 fails less than A0 on the authored dev sets (points, A0 - A2)",
+  "dev_routes": 144,
+  "arms": {
+   "A0": {
+    "rollouts": 288,
+    "valid": 288,
+    "failures": 132,
+    "failure_rate": 0.4583333333333333,
+    "lost": [],
+    "infractions": {
+     "collisions_layout": 137,
+     "collisions_vehicle": 50,
+     "outside_route_lanes": 10,
+     "red_light": 10,
+     "route_timeout": 1,
+     "scenario_timeouts": 74,
+     "vehicle_blocked": 2
+    }
+   },
+   "A2": {
+    "rollouts": 288,
+    "valid": 288,
+    "failures": 133,
+    "failure_rate": 0.4618055555555556,
+    "lost": [],
+    "infractions": {
+     "collisions_layout": 131,
+     "collisions_vehicle": 34,
+     "outside_route_lanes": 8,
+     "red_light": 10,
+     "scenario_timeouts": 67,
+     "vehicle_blocked": 4
+    }
+   }
+  }
+ },
+ "H4": {
+  "pairs": 118,
+  "routes": 59,
+  "dropped_pairs": 2,
+  "estimate": -1.390676906779661,
+  "ci95": [
+   -3.813563614830508,
+   1.0126824807203392
+  ],
+  "lower95_one_sided": -3.415193365254237,
+  "claim": "driving score A2 - A0 on the Bench2Drive subset",
+  "margin": -2.0,
+  "non_inferior": false,
+  "arms": {
+   "A0": {
+    "rollouts": 120,
+    "valid": 118,
+    "failures": 11,
+    "failure_rate": 0.09322033898305085,
+    "lost": [
+     "b2d_23918_s301",
+     "b2d_23918_s302"
+    ],
+    "infractions": {
+     "collisions_vehicle": 12,
+     "yield_emergency_vehicle_infractions": 1
+    }
+   },
+   "A2": {
+    "rollouts": 120,
+    "valid": 118,
+    "failures": 16,
+    "failure_rate": 0.13559322033898305,
+    "lost": [
+     "b2d_23918_s301",
+     "b2d_23918_s302"
+    ],
+    "infractions": {
+     "collisions_vehicle": 13,
+     "outside_route_lanes": 2,
+     "yield_emergency_vehicle_infractions": 2
+    }
+   }
+  }
+ }
+}
