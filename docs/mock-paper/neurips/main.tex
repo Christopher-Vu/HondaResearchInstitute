@@ -790,6 +790,10 @@ Its generic (A1, 81.2\%) and hazard-targeted (A3, 78.8\%) versions also
 failed less than A0, by \ci{+6.2}{1.0}{12.1} and \ci{+8.6}{0.5}{19.0} points;
 these are descriptive and uncorrected. A3 $-$ A2 is $-1.0$ points
 $[-10.9, 6.9]$, so A2 failed slightly more often than A3.
+% design: Lane T caption targets of kinds lead_brake, in_lane_obstacle, in_lane_obstacle; hazard targets crossing, lead_brake, in_lane_obstacle (docs/prereg-closed-loop.md:77-86); review 2026-12-09 r11 fix (c): the overlap bears on any A2-versus-A3 reading and was not stated
+The two arms' targets also overlap in kind: the caption groups were a braking
+lead vehicle and two obstacles in the lane, and the hazard list gave a crossing
+pedestrian, a braking lead vehicle and a construction zone in the lane.
 % review 2026-12-09 r11 fix (a): "A2 against A3 is -1.0" read as A2 - A3, the opposite sign; score-T.json H2 is "A3 - A2", estimate -0.99, and the rates are A2 79.8%, A3 78.8%; "at equal frame budget" -> "at the same planned frame budget": the 2026-12-04 dry run left A2's third caption target at 1,931 of 2,266 frames and the final counts are in arm manifests this draft did not read (docs/prereg-closed-loop.md:47-52)
 On TF++, every fine-tuned version, at the same planned frame budget,
 failed less than A0 by a similar amount, so the gain is not shown to come from
