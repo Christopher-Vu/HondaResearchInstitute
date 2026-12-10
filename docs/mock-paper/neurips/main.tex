@@ -366,7 +366,7 @@ B7-pool & Statistics of a sparse dictionary's latents on the queries, after
 % design: k = 1..10 (docs/paper/methods.tex, Rank-averaged best match) -- tag reused from ../main.tex
 For one unit, the \emph{rank-averaged best match} takes, for each $k$ from 1 to
 10, the best Jaccard overlap between the unit's failing routes and any of the
-method's first $k$ axes, and averages those ten values. The Jaccard overlap of
+method's first $k$ axes, and averages those ten values. The Jaccard overlap~\citep{jaccard1912distribution} of
 two sets is the size of their intersection over the size of their union. A
 method's score is the mean over units. It is 1 only when the first axis is
 exactly the unit's failing routes. Pooled scores are a fixed mean over the units
