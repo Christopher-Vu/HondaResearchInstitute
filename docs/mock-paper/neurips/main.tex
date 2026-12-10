@@ -120,6 +120,7 @@ method on them directly. We therefore score the recovery of failure groups that
 a benchmark knows and every method is blind to, and we read that as a proxy for
 finding unknown ones. % measured: Fail2Drive has 100 route pairs and 17 unseen scenarios (upstream-99p/docs/CITATION_AUDIT.md:235, fail2drive [confirmed]); each generalisation route has a base twin on the same road (Section 3, tag reused from ../main.tex); review 2026-12-10 r14 fix (d), concern 86: this sentence had no tag
 % review 2026-12-10 r14 fix (a), concern 89: "a twin route in the training distribution" read as if base routes were training data, which Fail2Drive forbids ("strictly as a held-out test set", docs/step0-trackA-findings.md:74); the paper's own word is "in-distribution": "Each shifted route is matched with an in-distribution counterpart" (quoted in docs/research/literature-review.md:29, not re-read from the PDF here); the twin is per route, not per scenario
+% review 2026-12-10 r15 check, concern 89 closed: re-read in the local PDF (docs/source/papers/fail2drive_2604.08535.pdf, arXiv 2604.08535): abstract, p. 1, "Each shifted route is matched with an in-distribution counterpart"; p. 2, "Each generalization route has a corresponding in-distribution route"; p. 3, "100 in-distribution/generalization pairs. The in-distribution routes use unmodified CARLA scenarios"; p. 3, "serves strictly as a held-out test set"
 Fail2Drive~\citep{gerstenecker2026fail2drive} suits this,
 because it matches each route with an unseen scenario to an in-distribution
 twin. The proxy creates its own risk. Known groups are
@@ -294,11 +295,14 @@ activations, two read only what a vehicle fleet logs, and one reads camera
 frames through an outside model. Several rows share one recipe, which we call
 m03.
 % design: PCA 32, cuts 2, 3, 5, up to 10 axes (docs/paper/methods.tex, The core recipe, m03) -- tag reused from ../main.tex
+% review 2026-12-10 r15 fix (a), concern 92: the code standardises the 32 components again before Ward, lists the clusters in cut order, largest first within a cut, and under amendment A2 continues the cuts (6, 7, ...) until 10 distinct clusters; "the distinct clusters, largest first ... up to 10" described none of the three (docs/research/experiments/f2d-dev-simlingo/cache_methods.py:15-16, :50-54, :76-77, :180; f2d-unpooled/unpooled_methods.py:78-79; docs/prereg-fail2drive.md:174-177; docs/prereg-views.md:104, "A2 distinct axes"; uniad_read.sh:128-134 builds every UniAD activation row with cache_methods.py)
 It standardises one summary vector per route, keeps 32 principal components fit
-on all routes, builds a Ward hierarchical clustering~\citep{ward1963hierarchical}
-of the failing routes alone, and cuts the tree into 2, 3 and 5 clusters. The
-distinct clusters, largest first, become the method's ranked \emph{axes}, up to
-10. An axis is a set of failing routes that the method claims belong together.
+on all routes and standardises them, builds a Ward hierarchical
+clustering~\citep{ward1963hierarchical} of the failing routes alone, and cuts
+the tree into 2, 3 and 5 clusters, then 6, 7 and so on until 10 distinct
+clusters are listed. These are the method's ranked \emph{axes}, in cut order and
+largest first within a cut.
+An axis is a set of failing routes that the method claims belong together.
 % measured: try count 216 -> 219 (docs/prereg-views.md, Rows) -- tag reused from ../main.tex
 % measured: running try count 250 after j47 ("247 + 3"), "H21b has now been read by 250 tries", no lead, nothing added to the comparison (results/h21/j45/report.md:4, Scores table, "methods tried"); review 2026-12-09 r5 fix (a)
 % measured: running count 258 after j55, "H21b has now been read by 258 tries", no lead (results/h21/j53/report.md:5; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1795, "255 + 3 = 258"; commit 9170eec, 2026-12-09); review 2026-12-09 r8 fix (a), concern 47
@@ -311,7 +315,8 @@ was tagged. Exploratory tries on the dev pool continued after the tag, and the
 % measured: running count 269 after j66, "267 + 2 = 269 methods tried", family stopped, no lead (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2031, :2033; results/h21/j65/report.md:3-6; commit 14b63eb, 2026-12-09 19:05 PT); recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 39 try rows in the twelve exploratory tables after it (r11's 38, and the j65 table at :2028 now holds j65 and j66) = 269; review 2026-12-09 r12 fix (a), concern 47
 % measured: running count 271 after j68, "269 + 2 = 271 methods tried", community-detection family j67-j68 stopped, no lead (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2091; results/h21/j67/report.md:3-6, "H21b has now been read by 271 tries"; commit 323e640, 2026-12-09 19:35 PT); recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 41 try rows in the thirteen exploratory tables after it (r12's 39, and the j67 table at :2086 holds j67 and j68) = 271; review 2026-12-10 r13 fix (a), concern 47
 % measured: running count 273 after j70, "271 + 2 = 273 methods tried", independent component analysis family j69-j70 stopped, no lead (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2150; results/h21/j69/report.md:3-6, "H21b has now been read by 273 tries"; commit 58cde7e, 2026-12-10 00:05 PT); recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 43 try rows in the fourteen exploratory tables after it (r13's 41, and the j69 table at :2145 holds j69 and j70) = 273; the rank-transfer rescores are not tries (results/h21/rank-transfer/report.md:7-8); review 2026-12-10 r14 fix (a), concern 47
-running count reached at least 273 by \mbox{2026-12-10}; none of them entered this
+% measured: running count 275 after j73, "273 + 2 = 275 methods tried", temporal-motif family j71-j73 stopped after 2 scored tries, j72 not scored and not counted, no lead (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2210-2214; results/h21/j71/report.md:3-7, "H21b has now been read by 275 tries"); recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 45 counted try rows in the fifteen exploratory tables after it (46 rows, r14's 43 plus j71, j72, j73 at :2208, minus the unscored j72) = 275; the freeze-rule check is a rescore, "VARIANTS.md's count stays 273" at its run (results/h21/freeze-rule/report.md:7-8); "at least" kept because tries run in parallel worktrees; review 2026-12-10 r15 fix (a), concern 47
+running count reached at least 275 by \mbox{2026-12-10}; none of them entered this
 comparison.
 % measured: freeze record: finalists chosen "on the full dev record (A2's list)": score on SimLingo's test pool (sprint_score.py, mean over gaps of the best Jaccard among the first 10 distinct axes; gaps PedestriansOnRoad, FullyBlocked, BadParking; m23 0.372, m40 0.398), the H21 seed-24 replication as context (CustomObstacles, Wall, PedestriansOnRoad; m23 0.364, "the gain is on Wall"), stability under resampling (docs/prereg-fail2drive.md:145, :191-195, :212-217; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:8-9, :120-123, :615, :672, :706, :718, :864, :911-918); SimLingo primary units incl. all three gaps (docs/research/comparison-table.md, Where the leads come from); later dev reports use CustomObstacles, PedestriansOnRoad, Wall (results/h21/top10-secondary/protocol.md:22-23); review 2026-12-09 r6 fix (a)
 % date: tag f2d-freeze-1 2026-11-16 23:03 PT (git tag); dev-pool seeds 25 and 26 first cached 2026-11-19, job 41570198 (docs/JOURNAL.md, 2026-11-19 entry "H21b caches built"); review 2026-12-09 r6 fix (a)
@@ -340,7 +345,9 @@ units are this comparison's.
 \small
 \caption{The eight rows. The finalists were frozen on SimLingo before either
 held-out model (TF++, then UniAD) was read. B3-behaviour is the pre-registered primary rival and
-uses no information a deployed car lacks.}
+uses no information a deployed car lacks. On TF++ and UniAD, m23, m40 and B7-pool
+read the query the controller acts on, at SimLingo's relative depth.}
+% design: transfer mapping fixed before TF++ was read: site driving_queries on every model (TF++ the decoder's checkpoint query, last join call; UniAD the planning head's ego query), layer by relative depth f = L/23, every step fit on the held-out model's own pool; B7-pool's dictionary at fraction 10/23 (docs/research/experiments/f2d-dev-simlingo/transfer-spec.md:19-22, :29-34, :46-48, :56; uniad_read.sh:13, :130-134, :139-140 run it so on UniAD); review 2026-12-10 r15 fix (c), concern 96: Table 1 named only SimLingo's layer, and no line said how the finalists run on the other two models
 \label{tab:methods}
 % design: every entry (docs/paper/methods.tex, Rivals, The two finalists; docs/prereg-views.md, Rows, The caption row) -- tag reused from ../main.tex
 % design: 4 frames, 1 s apart, 6 runs, at most 10 modes, 12.5 s window (docs/prereg-views.md, The caption row; Rows)
@@ -388,8 +395,9 @@ The pair bootstrap~\citep{efron1979bootstrap,field2007bootstrapping} resamples p
 2{,}000 times, and gives each row minus B3-behaviour with a 95\% interval. A row
 \emph{ranks above} behaviour when that interval lies above 0, and row A ranks
 above row B only when the paired interval of A minus B does. Otherwise they tie.
-For the caption row, the median over its grouping runs is taken inside every
-draw.
+% review 2026-12-10 r15 fix (c), concern 93: view_score.py reads each row's axes once from its file and in each draw only reweights routes by their pair's count (weighted Jaccard); no row is refit inside a draw (docs/research/experiments/f2d-unpooled/view_score.py:89-101, :137-141); the body said this only for the caption row (Appendix G) and for the H27 checks (Appendix E)
+Each row's axes are fit once and held fixed, so the interval leaves out refitting;
+the caption row takes the median over its six grouping runs inside every draw.
 
 \paragraph{Chance floors (post hoc).}
 The comparison with behaviour cannot say whether behaviour does better than
@@ -618,7 +626,9 @@ their range and spare the others. The finalists fit that, but the infraction
 log does not.
 % measured (post hoc, exploratory): 24 rows rescored on H21b and H27; the H21b top 5 lose more than the other 19, 0.091 [0.018, 0.158] on the VARIANTS.md three-unit score and 0.30 [0.17, 0.45] on the floor ratio; the floor-ratio top 5 are j68, B3-infraction, query-mean, m23 and j66 (results/h21/rank-transfer/report.md, Answer, Scores, Statistics; rank-transfer.json, statistics.*.drop, recomputed in this review); review 2026-12-10 r14 fix (c), concern 87; query-mean is a try fixed by the plan, not picked on H21b (docs/prereg-views.md, Rows; Section 4.2 above), so "not chosen on the dev pool", not "never searched"
 A post hoc, exploratory rescore of 24 dev-pool rows on H27 shows the same mix:
-the dev pool's five best lost more than the other 19 on both scores, but two of the floor
+% review 2026-12-10 r15 fix (d), concern 87 nit: "on both scores" now names them, as Appendix E does
+the dev pool's five best lost more than the other 19 on both the dev reports'
+top-10 score and the floor ratio, but two of the floor
 ratio's five best, the infraction log and \code{query-mean}, were not chosen
 on the dev pool (Appendix~\ref{app:h27}).
 
@@ -902,7 +912,10 @@ readings; Appendix~\ref{app:limits} gives each in full.
 
 Table~\ref{tab:final} gives every row minus B3-behaviour on the final UniAD read
 and pooled, on three unit sets. ``All rule'' adds Wall to the primary units.
-``Named'' is the units the gap rule names (on UniAD, PedestriansOnRoad and Wall).
+% review 2026-12-10 r15 fix (a), concern 94: "the gap rule" was never defined and is not the unit rule. On UniAD the named units are the types a separate gap test in the read classes as "gap" (efficacy(), PRD 9.1, with a ceiling exclusion); pooled, they add the names fixed for SimLingo (PedestriansOnRoad, FullyBlocked, BadParking) and TF++ (PedestriansOnRoad, FullyBlocked) (docs/research/experiments/f2d-unpooled/uniad_read.sh:96-103, :162-163, :202; docs/research/comparison-table.md:8)
+``Named'' is, on UniAD, the types that a separate gap test in the read names
+(PedestriansOnRoad and Wall); pooled, it adds SimLingo's three gaps fixed
+before the search and two named TF++ types (PedestriansOnRoad and FullyBlocked).
 
 \begin{table}[h]
 \centering
@@ -1225,6 +1238,12 @@ of the 20 searched rows share m23's whole-route view, so they are too narrow;
 choosing the 20 on the dev pool pulls the correlation toward 0 and the slope
 below 1. The check fit 17 searched rows on H27 after its read, so H27 is no
 longer unseen for them.
+% measured (post hoc, exploratory): on four candidate dev-pool scores, none of the 23 other rows has a pair-bootstrap interval against m23 wholly above 0 (highest lower ends -0.004, -0.29, 0.000, -0.004), so the protocol's interval-gated rule freezes 0 rows and decides nothing; median interval width against m23 on the floor ratio 1.59, largest lead +0.40 (j68); "With 100 pairs, H21b cannot separate any logged row from m23 on the primary metric"; Spearman of the per-unit median margin -0.69 [-0.89, -0.35]; H27 scores known before the protocol; 24 rows not independent (results/h21/freeze-rule/report.md, Answer, Full counts, Limits; protocol 39c90c1 before run.py da1492c, outputs 7547349, recount check.py e1e17ab); review 2026-12-10 r15 fix (c), concern 95
+A third post hoc check asked which dev-pool score should freeze a new row
+against m23. On none of four candidate scores does any of the other 23 rows
+have an interval against m23 wholly above 0 (on the floor ratio the median
+interval is 1.59 wide; the largest lead is 0.40), so its rule froze no row and gave no answer:
+the 100-pair dev pool cannot separate any logged row from m23.
 
 \paragraph{Single seeds, the seeds-25-26 pool and the secondary metric.}
 % measured (post hoc): single-seed ratios, m23 1.09, 1.01, 1.04 on seeds 24-26 and 0.93, 1.32 on 27, 28; B3-infraction 2.11, 2.42, 2.01 against 1.88, 1.65; B3-behaviour 1.42, 1.65, 1.51 against 0.88, 1.07; no fresh seed below any row's rule bar; 1 or 2 primary units per seed (results/h21/per-seed-floor/report.md, Answer, table, Limits; protocol 9bab6aa, result 08202fb); review 2026-12-09 r8 fix (c), concern 45
