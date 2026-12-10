@@ -1,7 +1,7 @@
 # Findings (paper backbone)
 
 Goal set 2026-12-07 by Jerry: findings presentable at a NeurIPS-level venue. Sources of record are
-`docs/research/comparison-table.md`, `results/h21/chance-floor/`, `results/closed-loop/score-P.json`. This file only
+`docs/research/comparison-table.md`, `results/h21/chance-floor/`, `results/closed-loop/score-P.json`, `score-T.json`, `holm.json`. This file only
 says what they mean together; every number below is copied from them.
 
 ## Current understanding
@@ -37,7 +37,14 @@ says what they mean together; every number below is copied from them.
    end never did, so the "inside" reading stands and the reversal does not (`results/h21/interval-calibration/report.md`).
    m23 and m40 were frozen on seed 24's scores alone: for seeds 25-26 the audit
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
-6. **Lane P secondary checks (Chris, 2026-12-08).** H3: retraining did not change failures on authored dev routes
+6. **Lane T (TF++) retraining: A2 below A0 but misses the Holm level; A1 and A3 dropped as much (descriptive) (pre-registered, scored once 2026-12-09).**
+   Caption-targeted A2 failed 79.8% vs released A0 87.4%: +7.7 points [0.0, 16.3], one-sided p 0.027. Holm across
+   the two lanes sets Lane T's level at 0.025 (Lane P's H1 failed), so H1 misses and no pre-registered hypothesis
+   passes; H2 untested (A2 vs A3 -1.0 [-10.9, 6.9]). Generic A1 81.2% (+6.2 [1.0, 12.1]) and hazard-targeted A3
+   78.8% (+8.6 [0.5, 19.0]) gained as much (descriptive, uncorrected): every fine-tuned version, at equal frame
+   budget, failed less, so the caption groups are not shown to add anything over generic fine-tuning. 27 routes x 15 seeds, 405 drives per arm, none lost
+   (`results/closed-loop/score-T.json`, `holm.json`). Lane T H3/H4 pending three resubmitted drives.
+7. **Lane P secondary checks (Chris, 2026-12-08).** H3: retraining did not change failures on authored dev routes
    either (-0.35 points [-3.1, 2.4]). H4: no-harm on Bench2Drive not shown (lower bound -2.35 against margin -2);
    13 of 60 routes dropped, rule left open (`results/closed-loop/checks-P.json`).
 
@@ -53,4 +60,5 @@ says what they mean together; every number below is copied from them.
 - Why did targeted retraining not help: no effect on the targeted modes, or an effect hidden by layout collisions?
   Needs per-rollout Lane P records (asked on issue 9, 2026-12-07, comment 7503305962).
 - Does Finding 1 hold on a fourth model (PlanT 2.0 discovery pool)? Proposed to Chris, same comment.
-- Lane T (TF++) closed-loop result: queued on Savio V100s.
+- Lane T H3/H4 (dev routes, Bench2Drive no-harm): pending three resubmitted drives.
+- Does targeting add anything over generic data on TF++? Needs an A2-vs-A1 interval, which the plan does not compute.

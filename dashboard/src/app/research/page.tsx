@@ -122,7 +122,7 @@ export default function ResearchPage() {
         <Transfer />
       </Section>
 
-      <Section id="closed-loop" title="Retraining on the found failures" className="mt-14" aside={<span className="t-label">{loop.model}, scored {loop.scored}</span>}>
+      <Section id="closed-loop" title="Retraining on the found failures" className="mt-14" aside={<span className="t-label">{loop.lanes.map((lane) => lane.model).join(" and ")}, pre-registered</span>}>
         <ClosedLoop />
       </Section>
 
@@ -152,7 +152,7 @@ export default function ResearchPage() {
         <p>Leads and intervals: {FINAL.finalTable.source}; SimLingo and TransFuser++: {FINAL.devModels.source}.</p>
         <p>Chance check: {FINAL.chance.source}. Methods: {FINAL.methods.source}.</p>
         <p>New methods: {search.source}.</p>
-        <p>Retraining test: {loop.source}, under the plan in {loop.plan}.</p>
+        <p>Retraining test: {loop.lanes.map((lane) => lane.source).join(" and ")}, corrected across lanes in {loop.holm}, under the plan in {loop.plan}.</p>
       </footer>
     </div>
   );

@@ -5,6 +5,134 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-10 — Rank on the H21b dev pool only partly predicts rank on the H27 fresh pool
+
+Every method search so far is developed on H21b (SimLingo seeds 24 to 26) and treats H27 (fresh seeds 27 and 28)
+as the held-out pool. This session asked how much an H21b lead is worth there. It took the 20 best H21b rows in
+`VARIANTS.md`, plus B3-behaviour, B3-infraction, query-mean and img-mean-allseq, and refit the 17 rows that had
+never run on H27 with their scripts unchanged. Then it compared each row's rank on the two pools. The protocol was
+committed first. These are rescores, not tries, so the count stays 271. H27's locked read is unchanged.
+
+Measured: on the `VARIANTS.md` score (top-10 best match on three named units), the rank correlation (Spearman's
+rho, which is 1 when the two orders agree) is 0.21, interval [−0.25, 0.59]. On the floor ratio (many units, over
+the random floor) it is 0.78 [0.47, 0.92]. The protocol's rule needs both to agree, so the answer is **no
+conclusion**. On both scores the H21b top 5 lose more on H27 than the rest: 0.091 [0.018, 0.158] more score and 0.30
+[0.17, 0.45] more floor ratio. In plain words, the broad order of methods carries over, but the order at the top on
+the three tuned units does not, and the H21b leader falls furthest. Of the three rows tied first on H21b, j68 holds
+on H27 and j51 and j53 drop to 0.269. j42, j44 and j09 rise to the H27 top.
+
+Every H21b rescore matched its recorded score (largest difference 1e-16), a second script recounted the headline
+numbers, and a run from scratch gave identical results. The intervals are too narrow, because most rows share the
+same whole-route view. `nice` was refused by the sandbox, and the run took 79 s of CPU. No line was added to
+`research/findings.md`, because the rule gave no clear answer. Details are in
+[`results/h21/rank-transfer/report.md`](../results/h21/rank-transfer/report.md).
+
+## 2026-12-10 — Independent component analysis family stopped after two tries; neither beats m23
+
+This session ran one more grouping family on the SimLingo H21b dev pool: independent component analysis (ICA). Every
+earlier family grouped failing routes by distance or into blocks. ICA instead finds directions in activation space
+along which most failing routes sit near zero and a few sit far out (a heavy tail, measured by excess kurtosis). Each
+such direction gave one axis: the failing routes more than 2 robust standard deviations out on its longer tail. No
+earlier row in `VARIANTS.md` had used ICA, so the fallback family (random-forest proximity) was not needed.
+
+Neither try beats m23, the current best grouping (measured, rank-averaged difference from m23): j69 (32 components)
+−0.102 [−0.231, −0.012] and j70 (16 components) −0.052 [−0.166, +0.042]. j69 found a grouping very unlike m23's, and it
+lost. j70 ties m23 at top-10 (0.400 against 0.395) but its first axes are small, so its rank-averaged score stays
+below. Its label-free checks showed it moving back toward m15's small outlying routes, as j66 and j68 did. The stop
+rule ended the family at 2 of 5 tries. Nothing was frozen and H27 was not touched. The method count is now 273.
+
+Details are in [`results/h21/j69/report.md`](../results/h21/j69/report.md); the rows are in `VARIANTS.md`.
+
+## 2026-12-09 — Community detection family stopped after two tries; neither beats m23
+
+This session ran one more grouping family on the SimLingo H21b dev pool. The brief first asked for local residuals:
+subtract from each failing route the mean of its nearest passing routes, then group what is left. That had already
+been run as j05, j11, j13, j14, j30 and m38, so the session switched to the brief's fallback, community detection.
+Each failing route is linked to the failing routes that are among its 10 nearest and that have it among theirs. The
+Louvain method then splits this graph into communities, groups with many links inside and few outside. Leiden, the
+newer method, is not installed here.
+
+Neither try beats m23, the current best grouping (measured, rank-averaged): j67 −0.101 [−0.253, +0.062] and j68 −0.051
+[−0.143, +0.089]. j67 took the largest communities first and found a grouping unlike m23's, but it lost the pedestrian
+match. A label-free check showed that m23's small outlying groups were whole communities but ranked 11th or later
+by size. So j68 took the most self-contained communities first. It found those groups again, as the plaid search in
+j66 did, and has the best top-10 pedestrian match (0.556 against 0.444), but its first axes are small, so its
+rank-averaged score stays below m23's. The family's stop rule ended it at 2 of 5 tries. Nothing was frozen and H27 was
+not touched. The method count is now 271.
+
+Details are in [`results/h21/j67/report.md`](../results/h21/j67/report.md); the rows are in `VARIANTS.md`.
+
+## 2026-12-09 — Biclustering family stopped after two tries; neither beats m23
+
+This session continued the biclustering search on the SimLingo H21b dev pool. A bicluster is a group of failing
+routes together with the few activation components they share. Every earlier family compared routes on the whole
+vector. The question was whether this kind of grouping matches the failure types better than m23, the current best
+grouping. It does not. Both tries rank below m23 (measured, rank-averaged): j65 −0.087 [−0.228, +0.010] and j66
+−0.039 [−0.132, +0.069]. Neither interval is above zero, so nothing was frozen and the held-out seeds (H27) were
+not touched.
+
+j65, from the previous worker, used spectral co-clustering. It found a grouping unlike m23's but missed m23's two
+small outlying groups. A label-free check showed why: those groups are routes about twice as large as the median,
+and co-clustering scales size away. So j66 changed only the algorithm. It used a plaid layer search, which keeps size
+and lets a route belong to several groups or to none. j66 found those small groups again, but most of its pool is m23's own axes.
+It equals m23 on two failure types and is lower on the pedestrian one. The family's stop rule (two tries at or below
+m23, and no sign of a new grouping) ended it at 2 of 5 tries. The method count is now 269.
+
+Two fixes to j66 were made on unlabelled data before scoring. A single start and an end-only pruning step gave no
+groups at all, so the search now starts from each route and prunes at each step. Details, numbers and what was not
+run are in [`results/h21/j65/report.md`](../results/h21/j65/report.md). The rows are in `VARIANTS.md`.
+
+## 2026-12-09 — Mock paper review round 11: the bias-corrected H27 reading is withdrawn
+
+A hostile-reviewer pass over the NeurIPS mock paper (`results/h21/review-20261209-r11.md`). The main change follows
+the interval-calibration test: the paper had said that bias-corrected bootstrap intervals (BCa and basic) put the
+fresh-seed m23 ratio below a dev-pool range. That test found both corrections set m23's lower end too high (missed
+the truth in 12.3% and 10.3% of 300 sub-pools, against 2.5% for a calibrated end; measured), so the paper now says
+the fresh m23 lies inside that range and the reversal does not stand. The long H27 paragraph was split, with its
+interval details moved to Appendix E and no number dropped.
+
+The Lane T text added earlier today had right numbers but three wrong readings, now fixed: the A2-versus-A3
+difference read with the opposite sign, the reason for H4's 13 dropped routes was stale (12 are being rerun, see
+`docs/WHAT_BROKE.md`), and "equal frame budget" stated a dry-run count as final. The try count is now 268. Still
+open: the body runs to page 10 of a nine-page limit, and `research/findings.md` item 7 still calls the H4 drop rule
+open.
+
+---
+
+## 2026-12-09 — Interval calibration repeated at 30 and 70 pairs
+
+The earlier calibration test (`results/h21/interval-calibration/`) found that two bias-corrected bootstrap intervals,
+BCa and basic, put m23's lower end too high on real 50-pair sub-pools of the dev pool, while the plain percentile
+interval never did. Its report noted that it had tested only one size. This session repeated the test at 30 and 70
+pairs, 100 sub-pools each with 1,000 bootstrap draws, under a protocol committed before any coverage was computed
+([`protocol.md`](../results/h21/interval-calibration-size/protocol.md), cfa38a1). It reuses the first test's code by
+import, and a gate showed it reproduces the first test's sub-pool 0 within 1e-9.
+
+Measured ([`report.md`](../results/h21/interval-calibration-size/report.md)): the m23 overcorrection is not shown at 30
+pairs (6 of 100 misses), is present at 50, and is present at 70 on the rescaled ends (15 of 100) but not on the raw
+ends (7 of 100). The percentile lower end was never above the truth for m23 at any size. By the protocol's fixed
+reading, this is the "other pattern" case, so `research/findings.md` item 5 is unchanged. The overcorrection does not
+fade as the sub-pools grow, but the reason it grows is that a bigger sub-pool sits closer to the full pool by
+construction. So the test cannot say whether 100-pair intervals overcorrect. The run took 43 minutes on two low-priority
+processes on the laptop.
+
+---
+
+## 2026-12-09 — Lane T added to the mock paper, poster and research page
+
+Chris's Lane T score (`results/closed-loop/score-T.json`, `holm.json`) landed on main this evening, and this
+session carried it into the NeurIPS mock paper (`docs/mock-paper/neurips/`), poster v3, the research page's
+retraining section and `research/findings.md`. The closed-loop figure now draws both planners: circles for PlanT,
+squares for TF++. The wording follows Chris's reading: TF++'s caption-targeted version failed 7.7 points less than
+the released model (one-sided p 0.027), which misses the Holm level of 0.025, so no pre-registered closed-loop
+hypothesis passes. Its generic and hazard-targeted versions dropped about as much, which is descriptive.
+
+A critic checked every number against the score files and found none wrong. It did flag wording that read as
+causal ("more data helped"), a wrong description of how TF++'s arms were built, and stale "Lane T pending" text;
+all were fixed before landing. Still open: Lane T's H3 and H4, which wait on three resubmitted drives.
+
+---
+
 ## 2026-12-09 — Lane T scored: the caption-targeted fine-tune helps, but not enough to pass the correction
 
 Lane T is the TF++ driving policy. Its four arms each drove the 27 targeted Fail2Drive routes on 15 traffic seeds:
