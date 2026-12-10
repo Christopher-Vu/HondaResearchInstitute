@@ -1,19 +1,24 @@
 import loop from "@/data/closed-loop.json";
 
-const DOMAIN: [number, number] = [-8, 14];
-const TICKS = [0, 10];
-const RELEASED = loop.arms[0];
-const releasedRate = (100 * RELEASED.failures) / RELEASED.rollouts;
+type Lane = (typeof loop.lanes)[number];
+type Arm = Lane["arms"][number];
+
+const DOMAIN: [number, number] = [-8, 20];
+const TICKS = [0, 10, 20];
+const [PLANT, TFPP] = loop.lanes;
 
 const position = (value: number) => `${((value - DOMAIN[0]) / (DOMAIN[1] - DOMAIN[0])) * 100}%`;
 const points = (value: number) => `${value < 0 ? "−" : "+"}${Math.abs(value).toFixed(1)}`;
-const rate = ({ failures, rollouts }: { failures: number; rollouts: number }) => (100 * failures) / rollouts;
+const rate = ({ failures, rollouts }: Pick<Arm, "failures" | "rollouts">) => (100 * failures) / rollouts;
+const armRate = (lane: Lane, id: string) => rate(lane.arms.find((arm) => arm.id === id)!);
+const comparison = (lane: Lane, id: string) => lane.comparisons.find((row) => row.id === id)!;
+const ROW = "grid grid-cols-[9.5rem_minmax(0,1fr)_3.5rem] items-center gap-4 border-b border-hairline py-3";
 
-function FailureRates() {
+function FailureRates({ lane }: { lane: Lane }) {
   return (
-    <div role="table" aria-label={`Share of ${RELEASED.rollouts} drives that failed, for each version of ${loop.model}`}>
-      {loop.arms.map((arm) => (
-        <div key={arm.id} role="row" className="grid grid-cols-[9.5rem_minmax(0,1fr)_3.5rem] items-center gap-4 border-b border-hairline py-3">
+    <div role="table" aria-label={`Share of ${lane.arms[0].rollouts} drives that failed, for each version of ${lane.model}`}>
+      {lane.arms.map((arm) => (
+        <div key={arm.id} role="row" className={ROW}>
           <span role="rowheader" className={`t-title ${arm.id === "A2" ? "" : "font-normal text-ink-2"}`}>{arm.name}</span>
           <div role="cell" className="relative h-2 rounded-full bg-track">
             <div className={`absolute inset-y-0 left-0 rounded-full ${arm.id === "A2" ? "bg-ink" : "bg-ink-3"}`} style={{ width: `${rate(arm)}%` }} />
@@ -25,18 +30,19 @@ function FailureRates() {
   );
 }
 
-function Differences() {
+function Differences({ lane }: { lane: Lane }) {
   return (
-    <div role="table" aria-label="Points fewer failures than the released model, with 95% intervals">
-      {loop.comparisons.map((row) => {
+    <div role="table" aria-label={`${lane.model}: points fewer failures than the released model, with 95% intervals`}>
+      {lane.comparisons.map((row) => {
         const [low, high] = row.ci95;
+        const dot = low > 0 ? "bg-ink-3" : "bg-surface shadow-[inset_0_0_0_2px_var(--ink-3)]";
         return (
-          <div key={row.id} role="row" className="grid grid-cols-[9.5rem_minmax(0,1fr)_3.5rem] items-center gap-4 border-b border-hairline py-3">
+          <div key={row.id} role="row" className={ROW}>
             <span role="rowheader" className={`t-title ${row.arm === "A2" ? "" : "font-normal text-ink-2"}`}>{row.name}</span>
-            <div role="cell" className="relative h-4" title={`${row.name}: ${points(row.estimate)} points [${points(low)}, ${points(high)}], one-sided p ${row.p.toFixed(2)}`}>
+            <div role="cell" className="relative h-4" title={`${row.name}: ${points(row.estimate)} points [${points(low)}, ${points(high)}], one-sided p ${row.p.toFixed(3)}`}>
               <div aria-hidden className="absolute -inset-y-1.5 w-px bg-ink-3" style={{ left: position(0) }} />
               <div className="absolute top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-ink-3" style={{ left: position(low), width: `calc(${position(high)} - ${position(low)})` }} />
-              <div className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-surface shadow-[inset_0_0_0_2px_var(--ink-3)]" style={{ left: position(row.estimate) }} />
+              <div className={`absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full ${dot}`} style={{ left: position(row.estimate) }} />
             </div>
             <span role="cell" className="t-data text-right text-sm font-medium text-ink">{points(row.estimate)}</span>
           </div>
@@ -56,25 +62,45 @@ function Differences() {
   );
 }
 
-const primary = loop.comparisons[0];
-const [primaryLow, primaryHigh] = primary.ci95;
+function LaneResult({ lane }: { lane: Lane }) {
+  return (
+    <div>
+      <p className="t-title mb-4">
+        {lane.model}, {lane.routes} routes × {lane.seeds} seeds
+      </p>
+      <div className="grid gap-x-14 gap-y-10 lg:grid-cols-2">
+        <div>
+          <p className="t-label mb-1">Share of drives that failed</p>
+          <FailureRates lane={lane} />
+        </div>
+        <div>
+          <p className="t-label mb-1">Points fewer failures than the released model</p>
+          <Differences lane={lane} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const plantH1 = comparison(PLANT, "H1");
+const tfppH1 = comparison(TFPP, "H1");
 
 const MEANING = [
   {
-    term: "The main test did not pass",
-    text: `The caption-targeted version failed ${rate(loop.arms[2]).toFixed(1)}% of drives against the released model's ${releasedRate.toFixed(1)}%. The difference, ${primary.estimate.toFixed(1)} points with a 95% interval of ${points(primaryLow)} to ${points(primaryHigh)}, has a one-sided p of ${primary.p.toFixed(2)}. The comparison with hazard-targeted data is run only if this one passes, so it was not.`,
+    term: "The main test did not pass on either model",
+    text: `On ${PLANT.model} the caption-targeted version failed ${armRate(PLANT, "A2").toFixed(1)}% of drives against ${armRate(PLANT, "A0").toFixed(1)}%, ${points(plantH1.estimate)} points (one-sided p ${plantH1.p.toFixed(2)}). On ${TFPP.model} it failed ${armRate(TFPP, "A2").toFixed(1)}% against ${armRate(TFPP, "A0").toFixed(1)}%, ${points(tfppH1.estimate)} points [${points(tfppH1.ci95[0])}, ${points(tfppH1.ci95[1])}], p ${tfppH1.p.toFixed(3)}. The plan corrects for testing two models, so ${TFPP.model} had to reach ${TFPP.h1Level} and missed it.`,
   },
   {
-    term: "Only a small effect fits the interval",
-    text: `The interval stops at ${primaryHigh.toFixed(1)} points, about ${((100 * primaryHigh) / releasedRate).toFixed(0)}% of the released model's failures. A cut of a fifth of them, about ${(releasedRate / 5).toFixed(0)} points, lies outside it. That yardstick was picked after the result, not in the plan.`,
+    term: `On ${TFPP.model}, every fine-tuned version did better (descriptive)`,
+    text: `Its generic and hazard-targeted versions failed ${armRate(TFPP, "A1").toFixed(1)}% and ${armRate(TFPP, "A3").toFixed(1)}% of drives, about as much below the released model as the caption-targeted one, at the same frame budget, so the caption groups are not shown to add anything over generic fine-tuning. Those two comparisons are descriptive and uncorrected.`,
   },
   {
-    term: "Most failures are crashes into the layout",
-    text: `${loop.layoutCollisions} of the released model's ${loop.infractions} infractions are collisions with the layout. One possible reason, not checked: PlanT plans from a list of objects, and new data may be unable to teach it about an obstacle the list leaves out.`,
+    term: `${PLANT.model} mostly crashes into the layout`,
+    text: `${PLANT.layoutCollisions} of its released model's ${PLANT.infractions} infractions are collisions with the layout. One possible reason, not checked: PlanT plans from a list of objects, and new data may be unable to teach it about an obstacle the list leaves out.`,
   },
   {
-    term: "TransFuser++ is next",
-    text: "The same test on TransFuser++, which drives from camera and lidar, is frozen and queued to drive. Its result is read once, like this one.",
+    term: "Read once, as planned",
+    text: `Each lane was scored once after its freeze, ${PLANT.model} on ${PLANT.scored} and ${TFPP.model} on ${TFPP.scored}. The secondary checks for ${TFPP.model} wait on three resubmitted drives.`,
   },
 ];
 
@@ -82,23 +108,18 @@ export function ClosedLoop() {
   return (
     <div>
       <p className="t-body mb-8 max-w-[46rem]">
-        A second test asks whether the failure groups are useful. {loop.model}, a planner that drives from a list of nearby
-        objects, was fine-tuned three ways, each with the same amount of data. One version mixes in scenarios written from
-        the groups the caption method found. Each version drove the {loop.routes} Fail2Drive routes where those failures fell,
-        under {loop.seeds} fresh traffic seeds. The routes were held out of training but not out of discovery. The plan
-        was fixed before any retrained version drove.
+        A second test asks whether the failure groups are useful. Two planners, {PLANT.model} and {TFPP.model}, were each
+        fine-tuned three ways with the same frame budget. One version mixes in scenarios written from the groups the
+        caption method found in that model&apos;s failures. Each version drove the Fail2Drive routes where those failures
+        fell, under fresh traffic seeds. The routes were held out of training but not out of discovery. The plan was fixed
+        before any retrained version drove.
       </p>
-      <div className="grid gap-x-14 gap-y-10 lg:grid-cols-2">
-        <div>
-          <p className="t-title mb-1">Share of drives that failed</p>
-          <FailureRates />
-        </div>
-        <div>
-          <p className="t-title mb-1">Points fewer failures than the released model</p>
-          <Differences />
-          <p className="t-label mt-3">Hollow dots: every 95% interval crosses 0.</p>
-        </div>
+      <div className="grid gap-y-12">
+        {loop.lanes.map((lane) => (
+          <LaneResult key={lane.lane} lane={lane} />
+        ))}
       </div>
+      <p className="t-label mt-3">Filled dot: the 95% interval lies above 0. Only the caption-targeted row is a test.</p>
       <dl className="mt-10 grid gap-x-14 gap-y-6 md:grid-cols-2">
         {MEANING.map((item) => (
           <div key={item.term}>

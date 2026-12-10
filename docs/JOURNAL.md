@@ -5,6 +5,21 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-09 — Lane T added to the mock paper, poster and research page
+
+Chris's Lane T score (`results/closed-loop/score-T.json`, `holm.json`) landed on main this evening, and this
+session carried it into the NeurIPS mock paper (`docs/mock-paper/neurips/`), poster v3, the research page's
+retraining section and `research/findings.md`. The closed-loop figure now draws both planners: circles for PlanT,
+squares for TF++. The wording follows Chris's reading: TF++'s caption-targeted version failed 7.7 points less than
+the released model (one-sided p 0.027), which misses the Holm level of 0.025, so no pre-registered closed-loop
+hypothesis passes. Its generic and hazard-targeted versions dropped about as much, which is descriptive.
+
+A critic checked every number against the score files and found none wrong. It did flag wording that read as
+causal ("more data helped"), a wrong description of how TF++'s arms were built, and stale "Lane T pending" text;
+all were fixed before landing. Still open: Lane T's H3 and H4, which wait on three resubmitted drives.
+
+---
+
 ## 2026-12-09 — Lane T scored: the caption-targeted fine-tune helps, but not enough to pass the correction
 
 Lane T is the TF++ driving policy. Its four arms each drove the 27 targeted Fail2Drive routes on 15 traffic seeds:

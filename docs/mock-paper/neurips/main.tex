@@ -91,9 +91,13 @@ sparse-dictionary rival and the two search finalists kept under half of theirs
 (retention 0.27 to 0.45), the infraction log 0.61, and behaviour sits at the
 floor on the blind model (0.95 times).
 % measured: A2 87.1%, A0 88.0%, +1.0 points [-4.1, 8.0], 34 routes (results/closed-loop/score-P.json)
-Third, in a pre-registered closed-loop test, retraining PlanT~2.0 on scenarios
-written from the caption groups did not measurably reduce its failures on 34
-targeted routes (87.1\% against 88.0\%; $+1.0$ points $[-4.1, 8.0]$).
+% measured: TF++ A2 79.8%, A0 87.4%, +7.7 points [0.0, 16.3], p 0.027, Holm level 0.025, not passed; 27 routes (results/closed-loop/score-T.json, holm.json)
+Third, in a pre-registered closed-loop test, retraining on scenarios written
+from the caption groups did not pass on either of two planners. PlanT~2.0
+did not measurably improve (87.1\% against 88.0\% failing; $+1.0$ points
+$[-4.1, 8.0]$). TF++ failed 7.7 points less ($[0.0, 16.3]$, one-sided
+$p = 0.027$), which misses the corrected level of 0.025; its generic and
+hazard-targeted versions improved by a similar amount (descriptive).
 \end{abstract}
 
 \section{Introduction}
@@ -147,8 +151,10 @@ This paper reports such a test. It makes four contributions.
         UniAD, behaviour itself scores at the floor. A method chosen on one model's pool needs a blind
         model, and a rival baseline needs a chance floor.
   \item \textbf{Finding~3} (pre-registered, closed loop; Section~\ref{sec:loop}).
-        Retraining a planner on scenarios written from the caption groups did not
-        measurably reduce its failures on the routes those groups came from.
+        Retraining two planners on scenarios written from the caption groups
+        passed on neither after correction for the two tests. On TF++ every
+        fine-tuned version failed less by a similar amount (descriptive), so the
+        gain is not shown to come from the caption groups.
 \end{enumerate}
 The study makes no claim about real vehicles or about other domains. It tests
 the recovery of known groups, not the discovery of unknown ones.
@@ -730,7 +736,10 @@ from them, does it fail less?
 This test has its own plan, tagged \code{closed-loop-prereg-v1} on 2026-12-04.
 % date: Lane P arms fine-tuned by 2026-12-03 04:40 PT (docs/STATUS.md, 2026-12-03 entry)
 Lane P's fine-tunes had already run, by 2026-12-03, but the tag preceded every
-evaluation of a fine-tuned model. We report this first lane.
+evaluation of a fine-tuned model.
+% date: Lane T frozen 2026-12-06 (docs/STATUS.md, Current position); scored once 2026-12-09 (docs/JOURNAL.md, 2026-12-09 "Lane T scored")
+Lane T, on TF++, was frozen on 2026-12-06 and scored once on 2026-12-09.
+We report both lanes.
 
 
 \paragraph{Design.}
@@ -766,8 +775,15 @@ tests use training seed 1.
 \paragraph{Test.}
 % design: 34 targeted routes, seeds 301-315 (docs/prereg-closed-loop.md, section 6) -- tag reused from ../main.tex
 % design: 10,000 draws, alpha 0.05 one-sided (docs/prereg-closed-loop.md, section 7)
-Each version drove the 34 Fail2Drive routes on which a discovery-pool failure
-fell into a chosen group, under 15 fresh traffic seeds shared by all versions.
+Each version drove the Fail2Drive routes on which a discovery-pool failure
+fell into a chosen group, under 15 fresh traffic seeds shared by all versions:
+% measured: 34 routes x 15 seeds = 510 (score-P.json); 27 x 15 = 405 (score-T.json)
+% design: Lane T targets from TF++'s own consensus modes 1-3, 118 failing rollouts -> 27 routes; replay PDM-Lite on Bench2Drive routes, 30,535 of 34,000 frames, caption target 3 1,931 of 2,266; lr 3e-5 (docs/prereg-closed-loop.md, sections 2-6)
+34 routes for PlanT and 27 for TF++. TF++'s routes come from the 118 failing
+drives in its own top three caption groups, which also give A2's targets. Its
+replay is expert driving on Bench2Drive training routes, below the frame budget
+in every arm (30{,}535 of 34{,}000 frames), and its learning rate is
+$3 \times 10^{-5}$.
 These routes were held out of training but not out of discovery; only the seeds
 are new. H1 says that A2 fails less than A0. H2 says that A2 fails less than A3
 and is tested only if H1 passes. Both use a one-sided paired test with a
@@ -783,10 +799,11 @@ once, after its freeze.
 \includegraphics[width=\linewidth]{../figures/fig-closed-loop.pdf}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.44\linewidth}
-% measured: every interval (results/closed-loop/score-P.json: H1, descriptive A3_vs_A0, A1_vs_A0)
-\caption{Lane P: each retrained version's failure rate below the released
-model's, in points, with its 95\% route-cluster bootstrap interval. Only the
-caption-targeted comparison is a test (H1).}
+% measured: every interval (results/closed-loop/score-P.json and score-T.json: H1, descriptive A3_vs_A0, A1_vs_A0)
+\caption{Each retrained version's failure rate below the released model's, in
+points, with its 95\% route-cluster bootstrap interval; circles PlanT~2.0
+(Lane P), squares TF++ (Lane T). Only the caption-targeted comparison is a
+test (H1).}
 \label{fig:loop}
 \end{minipage}
 \end{figure}
@@ -799,13 +816,26 @@ wording for a tie, fine-tuning on the discovered modes did not measurably change
 failures on the targeted routes, which were held out of training but not of
 discovery. H2 is not tested, because H1 did
 not pass. No drive was lost.
+% measured: A0 87.4%, A2 79.8%, H1 +7.65 [0.0, 16.30], p 0.027; Holm level 0.025, H1_passes false; 405 pairs, 0 dropped (results/closed-loop/score-T.json, holm.json)
+On TF++ (Lane T), A2 failed 79.8\% of its 405 drives and A0 87.4\%, a
+difference of \ci{+7.7}{0.0}{16.3} points (one-sided $p = 0.027$). Because
+Lane P's H1 had already failed, Holm's method tests Lane T's at 0.025, and
+$p = 0.027$ misses it. H1 is therefore not supported in either lane, and
+neither H2 is tested. No TF++ drive was lost.
+% measured: A1 81.2%, A0-A1 +6.2 [1.0, 12.1]; A3 78.8%, A0-A3 +8.6 [0.5, 19.0]; H2 A3-A2 -1.0 [-10.9, 6.9] (score-T.json)
+Its generic (A1, 81.2\%) and hazard-targeted (A3, 78.8\%) versions also
+failed less than A0, by \ci{+6.2}{1.0}{12.1} and \ci{+8.6}{0.5}{19.0} points;
+these are descriptive and uncorrected. A2 against A3 is $-1.0$ points
+$[-10.9, 6.9]$. On TF++, every fine-tuned version, at equal frame budget,
+failed less than A0 by a similar amount, so the gain is not shown to come from
+the caption groups.
 % measured: A1 83.7%, A0 - A1 +4.3 [-2.2, 12.7], p 0.13; A3 87.6% (results/closed-loop/score-P.json)
-Fine-tuning on generic data (A1, 83.7\%) showed the largest drop, which is
+On PlanT, fine-tuning on generic data (A1, 83.7\%) showed the largest drop, which is
 unresolved, at
 \ci{+4.3}{-2.2}{12.7} points, a descriptive comparison that cannot be told from
 chance (Figure~\ref{fig:loop}).
 % measured: A0 infractions, collisions_layout 581 of 821 (results/closed-loop/score-P.json) -- tag reused from ../main.tex
-Most of the released model's infractions on these routes are collisions with the
+Most of PlanT's released model's infractions on these routes are collisions with the
 static layout, 581 of 821. One possible reason, which we did not check: PlanT
 plans from its object list, and an obstacle that the list leaves out may not be
 learnable from new data.
@@ -831,17 +861,19 @@ undecided.
 \paragraph{What this shows.}
 % measured: upper end 8.0 points (results/closed-loop/score-P.json)
 % measured: 8.04 / 88.04 = 9.1% of A0's failure rate (results/closed-loop/score-P.json, H1.ci95 and A0.failure_rate); review 2026-12-08 r4 fix (d)
-The 95\% interval excludes a reduction larger than 8.0 points on these
-routes, about 9\% of A0's failures. It does not show that discovered groups are
-useless for repair. The test has one planner, one training seed and one setting fixed
-without tuning, and the planner may not see the obstacles it collides with.
+For PlanT, the 95\% interval excludes a reduction larger than 8.0 points on
+these routes, about 9\% of A0's failures. For TF++, the targeted version's gain
+is as large as the untargeted ones'. Neither lane shows that discovered groups
+are useless for repair, and neither shows that they help beyond generic
+fine-tuning. The test has two planners, one training seed and one setting per
+lane fixed without tuning, and PlanT may not see the obstacles it collides
+with.
 % date: Lane T frozen 2026-12-06 (docs/STATUS.md, Current position)
 % measured: 2026-12-08 09:00, A0 and A2 15/15 seeds, A3 s301-309 done, 13 jobs running (docs/STATUS.md:41-42); review 2026-12-08 fix (a)
 % measured: 2026-12-08 21:00, targeted 59 of 60 seed-arms, Bench2Drive 239/240, dev 561/576; Bench2Drive skip rule unsettled (docs/STATUS.md:43-48); review 2026-12-08 r4 fix (a)
-The second lane, on TF++, was frozen on 2026-12-06. By the evening of
-2026-12-08, 59 of its 60 targeted seed-and-version runs had finished, but it
-had not been scored; its H4 check also waits on the Bench2Drive skip rule
-described above.
+% measured: Lane T H3/H4 wait on one hung Bench2Drive route and two dev routes (docs/JOURNAL.md, 2026-12-09 "Lane T scored")
+Lane T's secondary checks (H3 and H4) were not yet scored when this draft was
+built; they wait on three resubmitted drives.
 
 \section{Discussion and limitations}
 \label{sec:discussion}
@@ -930,7 +962,7 @@ because beating behaviour can be a weak bar. We list what limits these readings.
         Every other number in the comparison is one scorer's output; the rest
         of the rescore waits for the rows' groups.
   % design: training seeds 1 and 2, primary tests on seed 1 (docs/prereg-closed-loop.md, section 5); seed 2 trained (docs/STATUS.md, 2026-12-03), only seed-1 evaluations listed (docs/STATUS.md, 2026-12-04 and 2026-12-06)
-  \item \textbf{One closed-loop lane.} The repair test has one planner, one
+  \item \textbf{Two closed-loop lanes.} The repair test has two planners, one
         training seed and settings fixed without tuning. Seed-2 checkpoints were
         trained but have not been evaluated.
         % measured: power check on SimLingo's test-pool outcomes for Lane P's 34 routes, failure rate 0.585, made 2026-12-04 before the tag because PlanT's outcomes could not be read (results/closed-loop/power/proxy-simlingo-P.json pool_failure_rate; results/closed-loop/README.md); A0 0.880 (score-P.json); review 2026-12-08 r4 fix (d)
@@ -943,7 +975,7 @@ because beating behaviour can be a weak bar. We list what limits these readings.
         arm (83.7\%); no interval exists for that difference, so we give only
         the raw rates. On Bench2Drive, non-inferiority is not shown, and 13
         of the 60 routes were dropped from both arms under a rule that is still
-        undecided. The TF++ lane, with its own checks, is not yet available.
+        undecided. Lane T's own secondary checks are not yet scored.
         Lane P's audit of its training data against Fail2Drive's routes and
         assets ran after its fine-tunes; it passed.
   \item \textbf{Proxy and simulator.} Known Fail2Drive types stand in for unknown
@@ -1230,6 +1262,9 @@ three as buildable.
 % design: Holm over the two lanes' H1 tests (docs/prereg-closed-loop.md, section 7); measured: H1 fails at any Holm level (docs/STATUS.md, 2026-12-06 ~03:50)
 Across lanes, the plan corrects the two lanes' H1 tests with Holm's method~\citep{holm1979simple}. H1
 on Lane P fails at any level that correction could set, so H2 is not tested.
+% measured: Lane T H1 p 0.027 against Holm level 0.025, not passed; H2 not tested (results/closed-loop/holm.json)
+Lane P's failure leaves Lane T's H1 tested at 0.025; its $p = 0.027$ misses
+that level, so Lane T's H2 is not tested either.
 
 \section{Timeline}
 \label{app:timeline}
@@ -1259,7 +1294,9 @@ Date & Event \\
 % date: 2026-12-08, Lane P checks (docs/JOURNAL.md, 2026-12-08; commit 92a34d3) and H27 read (results/h27/report.md; commit e73777d)
 2026-12-08 & Lane P H3 and H4 scored; H27 read on fresh SimLingo seeds: no conclusion \\
 Open & Independent rescore and the chance rival: wait for the rows' groups \\
-Open & Lane T read, with its H3 and H4 \\
+% date: 2026-12-09, commit c7a310c (results/closed-loop/score-T.json, holm.json)
+2026-12-09 & Lane T scored once: H1 not supported after Holm, H2 not tested \\
+Open & Lane T H3 and H4 \\
 \bottomrule
 \end{tabular}
 \end{center}

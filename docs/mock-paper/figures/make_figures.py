@@ -206,7 +206,7 @@ def closed_loop() -> str:
     if len(lanes) > 1:
         handles = [plt.Line2D([], [], ls="", marker=m, ms=3.6, color=INK, mfc="white", mew=1.0, label=lane)
                    for lane, _, m in lanes]
-        ax.legend(handles=handles, frameon=False, fontsize=6, loc="upper right", handletextpad=0.3)
+        ax.legend(handles=handles, frameon=False, fontsize=6, loc="lower right", handletextpad=0.3)
     save(fig, "fig-closed-loop")
     plt.close(fig)
     return "\n".join(lines)
