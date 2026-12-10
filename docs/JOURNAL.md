@@ -5,6 +5,28 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-09 — Lane T scored: the caption-targeted fine-tune helps, but not enough to pass the correction
+
+Lane T is the TF++ driving policy. Its four arms each drove the 27 targeted Fail2Drive routes on 15 traffic seeds:
+A0 is the base policy, A1 a generic fine-tune, A2 a fine-tune targeted from the failure captions, and A3 one targeted
+from the hazard labels. The last missing route came in this afternoon, after the queue cleared, and the lane was scored once
+([`results/closed-loop/score-T.json`](../results/closed-loop/score-T.json)). All 405 rollouts per arm were valid.
+
+Measured: A2 failed 7.7 points less often than A0 (95% interval 0.0 to 16.3, one-sided p 0.027). But the plan
+corrects across the two lanes with Holm's method. Lane P's H1 already failed (p 0.43), so Lane T's had to clear
+0.025, and it missed ([`holm.json`](../results/closed-loop/holm.json)). So no preregistered hypothesis passes. H2,
+A2 against A3, was not tested; descriptively it is a wash (-1.0 points). All three fine-tunes land at 79-81%
+failures against A0's 87%, which points to fine-tuning on more of this kind of data, not the caption targeting,
+as what helped.
+
+Also this session: Chris asked to fix rather than drop the 12 Lane P Bench2Drive routes that ran without their
+scenario, because PlanT's scenario tree lacked five Bench2Drive classes (WHAT_BROKE 2026-12-09). The classes are
+now linked in and the routes are rerunning; the rescore goes to a new file and is labelled a post-hoc fix. Lane T's
+Bench2Drive and dev checks (H3/H4) wait on one hung route and two dev routes, resubmitted on A40s. BRC extended the
+Savio allocation to 2027-01-30.
+
+---
+
 ## 2026-12-09 — Interval calibration: the bias corrections overcorrect m23, the percentile end does not
 
 The previous session found that bias-corrected intervals (BCa, "bias-corrected and accelerated", and basic, the

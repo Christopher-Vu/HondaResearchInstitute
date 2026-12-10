@@ -1,0 +1,124 @@
+{
+ "lane": "T",
+ "targeted_routes": 27,
+ "arms": {
+  "A0": {
+   "rollouts": 405,
+   "valid": 405,
+   "failures": 354,
+   "failure_rate": 0.8740740740740741,
+   "lost": [],
+   "infractions": {
+    "collisions_layout": 457,
+    "collisions_pedestrian": 26,
+    "collisions_vehicle": 184,
+    "outside_route_lanes": 37,
+    "route_timeout": 23,
+    "scenario_timeouts": 37
+   }
+  },
+  "A2": {
+   "rollouts": 405,
+   "valid": 405,
+   "failures": 323,
+   "failure_rate": 0.7975308641975308,
+   "lost": [],
+   "infractions": {
+    "collisions_layout": 353,
+    "collisions_pedestrian": 27,
+    "collisions_vehicle": 222,
+    "outside_route_lanes": 57,
+    "route_timeout": 24,
+    "scenario_timeouts": 30,
+    "vehicle_blocked": 5
+   }
+  },
+  "A3": {
+   "rollouts": 405,
+   "valid": 405,
+   "failures": 319,
+   "failure_rate": 0.7876543209876543,
+   "lost": [],
+   "infractions": {
+    "collisions_layout": 393,
+    "collisions_pedestrian": 23,
+    "collisions_vehicle": 173,
+    "outside_route_lanes": 41,
+    "route_timeout": 18,
+    "scenario_timeouts": 36
+   }
+  },
+  "A1": {
+   "rollouts": 405,
+   "valid": 405,
+   "failures": 329,
+   "failure_rate": 0.8123456790123457,
+   "lost": [],
+   "infractions": {
+    "collisions_layout": 407,
+    "collisions_pedestrian": 21,
+    "collisions_vehicle": 167,
+    "outside_route_lanes": 39,
+    "route_timeout": 28,
+    "scenario_timeouts": 43,
+    "vehicle_blocked": 3
+   }
+  }
+ },
+ "draws": 10000,
+ "bootstrap_seed": 20261204,
+ "alpha": 0.05,
+ "H1": {
+  "pairs": 405,
+  "routes": 27,
+  "dropped_pairs": 0,
+  "estimate": 7.654320987654321,
+  "ci95": [
+   0.0,
+   16.296296296296298
+  ],
+  "lower95_one_sided": 1.2345679012345678,
+  "p_one_sided": 0.026997300269973004,
+  "claim": "A2 fails less than A0 (points, A0 - A2)"
+ },
+ "H2": {
+  "pairs": 405,
+  "routes": 27,
+  "dropped_pairs": 0,
+  "estimate": -0.9876543209876543,
+  "ci95": [
+   -10.864197530864198,
+   6.91358024691358
+  ],
+  "lower95_one_sided": -8.88888888888889,
+  "p_one_sided": 0.5629437056294371,
+  "claim": "A2 fails less than A3 (points, A3 - A2)",
+  "tested_only_if": "H1 passes"
+ },
+ "descriptive": {
+  "A3_vs_A0": {
+   "pairs": 405,
+   "routes": 27,
+   "dropped_pairs": 0,
+   "estimate": 8.641975308641975,
+   "ci95": [
+    0.49382716049382713,
+    19.012345679012345
+   ],
+   "lower95_one_sided": 1.4814814814814814,
+   "p_one_sided": 0.0206979302069793
+  },
+  "A1_vs_A0": {
+   "pairs": 405,
+   "routes": 27,
+   "dropped_pairs": 0,
+   "estimate": 6.172839506172839,
+   "ci95": [
+    0.9876543209876543,
+    12.098765432098766
+   ],
+   "lower95_one_sided": 1.728395061728395,
+   "p_one_sided": 0.0071992800719928
+  }
+ }
+}

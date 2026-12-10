@@ -1,0 +1,18 @@
+{
+ "T": {
+  "H1_level": 0.025,
+  "H1_passes": false,
+  "H1_p": 0.026997300269973004,
+  "H2_tested": false,
+  "H2_passes": false,
+  "H2_p": 0.5629437056294371
+ },
+ "P": {
+  "H1_level": 0.05,
+  "H1_passes": false,
+  "H1_p": 0.42815718428157185,
+  "H2_tested": false,
+  "H2_passes": false,
+  "H2_p": 0.38566143385661433
+ }
+}

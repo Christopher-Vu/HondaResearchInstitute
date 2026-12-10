@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-09 ~07:00 PT (Lane T fill-ins still queued on A40s, est. start Dec 10 04:00-04:55; deadline 09:00)
+Last updated: 2026-12-09 ~17:30 PT (Lane T H1/H2 scored: H1 misses Holm by a hair, nothing passes; Lane P Bench2Drive fix rerunning)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -33,6 +33,18 @@ Last updated: 2026-12-09 ~07:00 PT (Lane T fill-ins still queued on A40s, est. s
 **2026-12-08 ~11:00 PT: H27 read, locked result `no_conclusion`** (m23 ratio 1.27 on fresh SimLingo seeds 27+28;
 `results/h27/report.md`). In the NeurIPS mock paper, findings and research page. Seed 29 (A5000) still driving for the
 descriptive three-seed read (job h27-read3). Lane P H3/H4 scored by Chris (`results/closed-loop/checks-P.json`).
+
+**2026-12-09 ~17:30 PT: Lane T's H1/H2 scored, and the cross-lane Holm decision** (`results/closed-loop/score-T.json`,
+`results/closed-loop/holm.json`, measured; 27 targeted routes x 15 seeds, 405 rollouts per arm, none lost):
+- Failure rates: A0 87.4%, A2 (caption-targeted) 79.8%, A3 (hazard-targeted) 78.8%, A1 (generic) 81.2%.
+- H1 (A2 fails less than A0): 7.7 points, 95% interval [0.0, 16.3], one-sided p 0.027.
+- H2 (A2 fails less than A3): -1.0 points, [-10.9, 6.9], p 0.56.
+- Holm across lanes (alpha 0.05): Lane P's H1 p was 0.43, so Lane T's H1 is tested at 0.025, and 0.027 misses it.
+  **No preregistered hypothesis passes.** H2 is not tested. Descriptively, all three fine-tunes beat A0 by similar amounts,
+  so whatever helped Lane T is not specific to the caption targeting.
+- Scored without `--b2d`, as planned. Lane T's H3/H4 come next: the Bench2Drive A0 s301 route b2d_23670 hung its
+  simulator and timed out (job 42784854), and A2-s1/s501 is missing two dev routes; both are resubmitted on A40
+  (42807934, 42807935). Matched A40 seeds (C51): descriptive line next to H2, still to compute.
 
 **2026-12-08 ~07:00 PT: Lane P's H3 and H4 scored** (`results/closed-loop/checks-P.json`, measured):
 - H3 (descriptive), authored dev sets, 144 routes x 2 seeds, no pairs lost: A0 - A2 failure rate -0.35 points, 95%
