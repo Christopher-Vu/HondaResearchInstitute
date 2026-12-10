@@ -14,7 +14,8 @@ community can be internally disconnected (Traag et al. 2019, the reason for Leid
 each community is split into its connected parts. A one-route community is not a group and is not an axis.
 
 Axes: the communities at gamma = 1, then 2, 4, 8, ... (finer as gamma grows), largest first within a gamma, distinct
-ones only, until 10 (A2's coarse-to-fine schedule with gamma in place of k).
+ones only, until 10 (A2's coarse-to-fine schedule with gamma in place of k). --order conductance (j68): within a
+gamma, the most self-contained part first (lowest conductance: edges leaving it over its edge volume), then largest.
 
 Diagnostics (label-free): graph size, isolated routes, connected components, modularity, the stability of the gamma 1
 partition over Louvain seeds (adjusted Rand index against seed 0), and j65's co-membership checks: the Spearman
@@ -58,12 +59,20 @@ def mutual_knn_graph(points: np.ndarray, k: int) -> nx.Graph:
     return graph
 
 
-def communities(graph: nx.Graph, resolution: float, seed: int) -> list[set[int]]:
-    """Louvain communities, each split into its connected parts, one-node parts dropped, largest first."""
+def conductance(graph: nx.Graph, part: set[int]) -> float:
+    """Edges leaving the part over the smaller of the two sides' edge volumes; 0 for a whole connected component."""
+    smaller = min(nx.volume(graph, part), 2 * graph.number_of_edges() - nx.volume(graph, part))
+    return nx.cut_size(graph, part) / smaller if smaller else 0.0
+
+
+def communities(graph: nx.Graph, resolution: float, seed: int, order: str = "size") -> list[set[int]]:
+    """Louvain communities, each split into its connected parts, one-node parts dropped; largest first, or (j68) most
+    self-contained first (lowest conductance, then largest)."""
     parts = []
     for community in nx.community.louvain_communities(graph, resolution=resolution, seed=seed):
         parts += [set(c) for c in nx.connected_components(graph.subgraph(community)) if len(c) > 1]
-    return sorted(parts, key=lambda c: (-len(c), min(c)))
+    first = (lambda c: conductance(graph, c)) if order == "conductance" else (lambda c: 0.0)
+    return sorted(parts, key=lambda c: (first(c), -len(c), min(c)))
 
 
 def labels_of(parts: list[set[int]], n: int) -> np.ndarray:
@@ -74,11 +83,12 @@ def labels_of(parts: list[set[int]], n: int) -> np.ndarray:
     return out
 
 
-def community_axes(graph: nx.Graph, ids: list[str], name: str, seed: int, budget: int = 10, max_resolution: float = 1024):
-    """Distinct communities at gamma = 1, 2, 4, ... largest first within a gamma, until `budget` axes."""
+def community_axes(graph: nx.Graph, ids: list[str], name: str, seed: int, order: str = "size", budget: int = 10,
+                   max_resolution: float = 1024):
+    """Distinct communities at gamma = 1, 2, 4, ... in `order` within a gamma, until `budget` axes."""
     axes, seen, resolution = [], set(), 1.0
     while len(axes) < budget and resolution <= max_resolution:
-        for part in communities(graph, resolution, seed):
+        for part in communities(graph, resolution, seed, order):
             group = frozenset(ids[i] for i in part)
             if group not in seen and len(axes) < budget:
                 seen.add(group)
@@ -118,14 +128,16 @@ def main() -> None:
     parser.add_argument("frames", type=Path, help="frames.npz (read only to share j59's loader)")
     parser.add_argument("--k", type=int, default=10)
     parser.add_argument("--dims", type=int, default=32)
+    parser.add_argument("--order", choices=("size", "conductance"), default="size")
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--name", default="j67-louvain")
+    parser.add_argument("--name")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    args.name = args.name or {"size": "j67-louvain", "conductance": "j68-louvain-conductance"}[args.order]
     ids, failing, points, _ = load("j59_topo").failing_clouds(args.cache, args.frames, args.dims, args.seed)
     failing_ids = [ids[i] for i in np.flatnonzero(failing)]
     graph = mutual_knn_graph(points, args.k)
-    axes = community_axes(graph, failing_ids, args.name, args.seed)
+    axes = community_axes(graph, failing_ids, args.name, args.seed, args.order)
     tree = linkage(points, method="ward")
     ward = load("cache_methods").axes_from_partitions(lambda k: fcluster(tree, t=k, criterion="maxclust"),
                                                       failing, ids, "ward")[:10]

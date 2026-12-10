@@ -50,3 +50,13 @@ def test_axes_are_distinct_and_deterministic_under_a_seed():
     assert first == again
     groups = [frozenset(a["rollouts"]) for a in first]
     assert len(groups) == len(set(groups)) <= 10 and all(len(g) > 1 for g in groups)
+
+
+def test_conductance_order_puts_a_separate_component_before_a_larger_linked_part():
+    """Two 6-cliques joined by one edge, and a separate triangle: by size the triangle is last, by conductance first."""
+    graph = nx.disjoint_union_all([nx.complete_graph(6), nx.complete_graph(6), nx.complete_graph(3)])
+    graph.add_edge(0, 6)
+    assert j67.conductance(graph, {12, 13, 14}) == 0.0
+    assert j67.conductance(graph, set(range(6))) == 1 / 31
+    assert j67.communities(graph, 1.0, 0)[-1] == {12, 13, 14}
+    assert j67.communities(graph, 1.0, 0, order="conductance")[0] == {12, 13, 14}
