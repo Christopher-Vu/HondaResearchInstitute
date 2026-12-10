@@ -5,6 +5,23 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-09 — Mock paper review round 11: the bias-corrected H27 reading is withdrawn
+
+A hostile-reviewer pass over the NeurIPS mock paper (`results/h21/review-20261209-r11.md`). The main change follows
+the interval-calibration test: the paper had said that bias-corrected bootstrap intervals (BCa and basic) put the
+fresh-seed m23 ratio below a dev-pool range. That test found both corrections set m23's lower end too high (missed
+the truth in 12.3% and 10.3% of 300 sub-pools, against 2.5% for a calibrated end; measured), so the paper now says
+the fresh m23 lies inside that range and the reversal does not stand. The long H27 paragraph was split, with its
+interval details moved to Appendix E and no number dropped.
+
+The Lane T text added earlier today had right numbers but three wrong readings, now fixed: the A2-versus-A3
+difference read with the opposite sign, the reason for H4's 13 dropped routes was stale (12 are being rerun, see
+`docs/WHAT_BROKE.md`), and "equal frame budget" stated a dry-run count as final. The try count is now 268. Still
+open: the body runs to page 10 of a nine-page limit, and `research/findings.md` item 7 still calls the H4 drop rule
+open.
+
+---
+
 ## 2026-12-09 — Lane T added to the mock paper, poster and research page
 
 Chris's Lane T score (`results/closed-loop/score-T.json`, `holm.json`) landed on main this evening, and this
