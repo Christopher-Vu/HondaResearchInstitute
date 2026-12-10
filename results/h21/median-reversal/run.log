@@ -1,0 +1,112 @@
+{
+ "gate": {
+  "largest_margin_difference": 0.0,
+  "largest_spearman_difference": 0.0,
+  "limit": 1e-09
+ },
+ "base": [
+  -0.689,
+  [
+   -0.886,
+   -0.347
+  ],
+  false
+ ],
+ "a": [
+  -0.43,
+  [
+   -0.75,
+   0.011
+  ],
+  true
+ ],
+ "b": [
+  -0.231,
+  [
+   -0.623,
+   0.204
+  ],
+  true
+ ],
+ "c": {
+  "F2D_Animals": [
+   -0.337,
+   [
+    -0.725,
+    0.169
+   ],
+   true
+  ],
+  "F2D_BadParking": [
+   -0.194,
+   [
+    -0.595,
+    0.297
+   ],
+   true
+  ],
+  "F2D_ConstructionPedestrian": [
+   -0.694,
+   [
+    -0.872,
+    -0.361
+   ],
+   false
+  ],
+  "F2D_ConstructionPermutations": [
+   -0.622,
+   [
+    -0.838,
+    -0.26
+   ],
+   false
+  ],
+  "F2D_CustomObstacles": [
+   -0.701,
+   [
+    -0.877,
+    -0.408
+   ],
+   false
+  ],
+  "F2D_FullyBlocked": [
+   -0.721,
+   [
+    -0.865,
+    -0.422
+   ],
+   false
+  ],
+  "F2D_PedestriansOnRoad": [
+   -0.359,
+   [
+    -0.683,
+    0.086
+   ],
+   true
+  ],
+  "F2D_RightConstruction": [
+   -0.413,
+   [
+    -0.736,
+    0.049
+   ],
+   true
+  ]
+ },
+ "d": [
+  -0.741,
+  [
+   -0.913,
+   -0.426
+  ],
+  false
+ ],
+ "supported": {
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": false
+ },
+ "reading": "explanations a, b, c are supported and not separable on these rows"
+}
