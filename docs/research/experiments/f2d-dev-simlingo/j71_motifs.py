@@ -20,6 +20,8 @@ other failing route within r of it. Windows are ranked by a score, highest first
   recurrence: 1 / d_fail (recurs among failing routes; passing routes are not read)
 A window becomes a motif unless it lies within r of a kept motif window (the same motif), its axis has fewer than 2
 routes, or its axis has Jaccard 0.8 or more with a kept axis (pool_axes.py's rule). The first 10 motifs are the axes.
+With --exclusion (j72), a window that overlaps a kept motif window in time on the same route is also skipped (the
+trivial-match exclusion zone of matrix-profile motif search).
 
 Diagnostics: window counts, the radius, motif count without the cap of 10, axis sizes, routes in no axis and in two or
 more, where each motif sits (frames from its end to the route's last frame), stability of the axes against stride 1
@@ -95,7 +97,7 @@ def kth(values: np.ndarray, k: int) -> np.ndarray:
 
 def motif_axes(sequences: list[np.ndarray], failing: np.ndarray, ids: list[str], name: str, length: int = 10,
                stride: int = 2, k: int = 3, score: str = "contrast", radius_quantile: float = 0.5,
-               budget: int | None = BUDGET):
+               exclusion: bool = False, budget: int | None = BUDGET):
     """Motif axes (failing route ids) and the per-motif and global numbers behind them."""
     windows, owner, from_end = cut_windows(sequences, length, stride)
     fail_rows = np.flatnonzero(failing[owner])
@@ -109,6 +111,9 @@ def motif_axes(sequences: list[np.ndarray], failing: np.ndarray, ids: list[str],
     for i in np.argsort(-rank, kind="stable"):
         group = {owner[fail_rows[i]]} | set(fail_routes[to_routes[i, fail_routes] <= radius])
         if len(group) < 2 or any(np.linalg.norm(sub[i] - sub[j]) <= radius for j in kept):
+            continue
+        if exclusion and any(owner[fail_rows[i]] == owner[fail_rows[j]] and
+                             abs(int(from_end[fail_rows[i]]) - int(from_end[fail_rows[j]])) < length for j in kept):
             continue
         if any(len(group & a) / len(group | a) >= 0.8 for a in axes):
             continue
@@ -172,6 +177,7 @@ def main() -> None:
     parser.add_argument("--k", type=int, default=3)
     parser.add_argument("--score", choices=("contrast", "recurrence"), default="contrast")
     parser.add_argument("--radius-quantile", type=float, default=0.5)
+    parser.add_argument("--exclusion", action="store_true", help="skip windows overlapping a kept motif in time (j72)")
     parser.add_argument("--name", default="j71-motifs")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -183,7 +189,7 @@ def main() -> None:
                                        f["n_frames"])
     sequences = j09.scale_and_project(raw)
     settings = {"length": args.length, "stride": args.stride, "k": args.k, "score": args.score,
-                "radius_quantile": args.radius_quantile}
+                "radius_quantile": args.radius_quantile, "exclusion": args.exclusion}
     axes, info = motif_axes(sequences, failing, ids, args.name, **settings)
     _, uncapped = motif_axes(sequences, failing, ids, "all", **settings, budget=None)
     cache_ids, cache_failing, points, _ = load("j59_topo").failing_clouds(args.cache, args.frames, 32, 0)

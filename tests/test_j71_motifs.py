@@ -59,3 +59,12 @@ def test_axes_are_failing_distinct_and_deterministic():
     groups = [set(a["rollouts"]) for a in axes]
     assert all(g <= {f"r{i}" for i in range(20)} and len(g) >= 2 for g in groups)
     assert all(len(a & b) / len(a | b) < 0.8 for i, a in enumerate(groups) for b in groups[i + 1:])
+
+
+def test_exclusion_zone_keeps_one_motif_per_stretch_of_a_route():
+    """With the exclusion zone no two motifs come from overlapping windows of the same route."""
+    for seed in range(5):
+        sequences, failing, ids = planted(seed)
+        axes, _ = j71.motif_axes(sequences, failing, ids, "t", stride=1, exclusion=True)
+        spots = [(a["name"].split()[4], int(a["name"].split()[6])) for a in axes]
+        assert all(not (r == q and abs(e - f) < 10) for i, (r, e) in enumerate(spots) for q, f in spots[i + 1:])
