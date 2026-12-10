@@ -35,3 +35,13 @@ $PY $OUT/match.py $OUT/axes/j67.json $OUT/axes/m23.json                # label-f
 $PY $OUT/match.py $OUT/axes/m23.json $OUT/axes/j67.json                # label-free, before scoring
 $PY $OUT/diag.py $W50 $FRAMES $OUT/axes/m15-source.json 10             # label-free, before scoring
 score j67 270
+
+# j68 (row committed in 26cda4e before its score). Try 269 + 2.
+$PY $D/j67_community.py $W50 $FRAMES --order conductance --output $OUT/axes/j68-source.json
+$PY $D/pool_axes.py --name j68-louvainConductanceL8+routeL8 --source $OUT/axes/j68-source.json --source $OUT/axes/route-L8.json --output $OUT/axes/j68.json
+$PY $OUT/match.py $OUT/axes/j68-source.json $OUT/axes/m15-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/m15-source.json $OUT/axes/j68-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j68-source.json $OUT/axes/j67-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j68.json $OUT/axes/m23.json                # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/m23.json $OUT/axes/j68.json                # label-free, before scoring
+score j68 271

@@ -5,6 +5,25 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-09 — Community detection family stopped after two tries; neither beats m23
+
+This session ran one more grouping family on the SimLingo H21b dev pool. The brief first asked for local residuals:
+subtract from each failing route the mean of its nearest passing routes, then group what is left. That had already
+been run as j05, j11, j13, j14, j30 and m38, so the session switched to the brief's fallback, community detection.
+Each failing route is linked to the failing routes that are among its 10 nearest and that have it among theirs. The
+Louvain method then splits this graph into communities, groups with many links inside and few outside. Leiden, the
+newer method, is not installed here.
+
+Neither try beats m23, the current best grouping (measured, rank-averaged): j67 −0.101 [−0.253, +0.062] and j68 −0.051
+[−0.143, +0.089]. j67 took the largest communities first and found a grouping unlike m23's, but it lost the pedestrian
+match. A label-free check showed that m23's small outlying groups were whole communities but ranked 11th or later
+by size. So j68 took the most self-contained communities first. It found those groups again, as the plaid search in
+j66 did, and has the best top-10 pedestrian match (0.556 against 0.444), but its first axes are small, so its
+rank-averaged score stays below m23's. The family's stop rule ended it at 2 of 5 tries. Nothing was frozen and H27 was
+not touched. The method count is now 271.
+
+Details are in [`results/h21/j67/report.md`](../results/h21/j67/report.md); the rows are in `VARIANTS.md`.
+
 ## 2026-12-09 — Biclustering family stopped after two tries; neither beats m23
 
 This session continued the biclustering search on the SimLingo H21b dev pool. A bicluster is a group of failing
