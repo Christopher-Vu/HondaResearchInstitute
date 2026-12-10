@@ -19,7 +19,8 @@ ones only, until 10 (A2's coarse-to-fine schedule with gamma in place of k).
 Diagnostics (label-free): graph size, isolated routes, connected components, modularity, the stability of the gamma 1
 partition over Louvain seeds (adjusted Rand index against seed 0), and j65's co-membership checks: the Spearman
 correlation of the co-membership distance with the distance between route means (m15's points; above 0.9 means it
-collapses to m15), beside the same quantity for Ward on the same points. Reads activations and pass/fail only.
+collapses to m15), also over pairs of routes that are both in some axis (two routes in no axis are at co-membership
+distance 0 however far apart), beside the same quantity for Ward on the same points. Reads activations and pass/fail only.
 """
 from __future__ import annotations
 
@@ -93,6 +94,8 @@ def diagnostics(graph: nx.Graph, points: np.ndarray, axes: list[dict], ward: lis
     rho = lambda a, b: round(float(spearmanr(a, b)[0]), 4)
     own, yardstick, mean_distance = (j65.comembership_distance(axes, ids), j65.comembership_distance(ward, ids),
                                      pdist(points))
+    covered = j65.membership(axes, ids).sum(1) > 0
+    pairs = pdist(covered[:, None].astype(float), lambda a, b: a[0] * b[0]) > 0  # both routes in some axis
     degrees = [d for _, d in graph.degree()]
     return {"edges": graph.number_of_edges(), "median_degree": float(np.median(degrees)),
             "isolated_routes": int(sum(d == 0 for d in degrees)),
@@ -103,9 +106,10 @@ def diagnostics(graph: nx.Graph, points: np.ndarray, axes: list[dict], ward: lis
             "gamma1_ari_over_seeds_median": round(float(np.median(
                 [adjusted_rand_score(labels_of(first, len(ids)), o) for o in others])), 4),
             "spearman_comembership_with_mean_distance": rho(own, mean_distance),
+            "spearman_comembership_with_mean_distance_covered_pairs": rho(own[pairs], mean_distance[pairs]),
             "ward_yardstick_spearman_comembership_with_mean_distance": rho(yardstick, mean_distance),
             "spearman_comembership_with_ward_comembership": rho(own, yardstick),
-            "routes_in_no_axis": int((j65.membership(axes, ids).sum(1) == 0).sum())}
+            "routes_in_no_axis": int((~covered).sum())}
 
 
 def main() -> None:
