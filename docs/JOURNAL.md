@@ -61,6 +61,25 @@ open.
 
 ---
 
+## 2026-12-09 — Interval calibration repeated at 30 and 70 pairs
+
+The earlier calibration test (`results/h21/interval-calibration/`) found that two bias-corrected bootstrap intervals,
+BCa and basic, put m23's lower end too high on real 50-pair sub-pools of the dev pool, while the plain percentile
+interval never did. Its report noted that it had tested only one size. This session repeated the test at 30 and 70
+pairs, 100 sub-pools each with 1,000 bootstrap draws, under a protocol committed before any coverage was computed
+([`protocol.md`](../results/h21/interval-calibration-size/protocol.md), cfa38a1). It reuses the first test's code by
+import, and a gate showed it reproduces the first test's sub-pool 0 within 1e-9.
+
+Measured ([`report.md`](../results/h21/interval-calibration-size/report.md)): the m23 overcorrection is not shown at 30
+pairs (6 of 100 misses), is present at 50, and is present at 70 on the rescaled ends (15 of 100) but not on the raw
+ends (7 of 100). The percentile lower end was never above the truth for m23 at any size. By the protocol's fixed
+reading, this is the "other pattern" case, so `research/findings.md` item 5 is unchanged. The overcorrection does not
+fade as the sub-pools grow, but the reason it grows is that a bigger sub-pool sits closer to the full pool by
+construction. So the test cannot say whether 100-pair intervals overcorrect. The run took 43 minutes on two low-priority
+processes on the laptop.
+
+---
+
 ## 2026-12-09 — Lane T added to the mock paper, poster and research page
 
 Chris's Lane T score (`results/closed-loop/score-T.json`, `holm.json`) landed on main this evening, and this
