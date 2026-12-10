@@ -5,6 +5,22 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-10 — Independent component analysis family stopped after two tries; neither beats m23
+
+This session ran one more grouping family on the SimLingo H21b dev pool: independent component analysis (ICA). Every
+earlier family grouped failing routes by distance or into blocks. ICA instead finds directions in activation space
+along which most failing routes sit near zero and a few sit far out (a heavy tail, measured by excess kurtosis). Each
+such direction gave one axis: the failing routes more than 2 robust standard deviations out on its longer tail. No
+earlier row in `VARIANTS.md` had used ICA, so the fallback family (random-forest proximity) was not needed.
+
+Neither try beats m23, the current best grouping (measured, rank-averaged difference from m23): j69 (32 components)
+−0.102 [−0.231, −0.012] and j70 (16 components) −0.052 [−0.166, +0.042]. j69 found a grouping very unlike m23's, and it
+lost. j70 ties m23 at top-10 (0.400 against 0.395) but its first axes are small, so its rank-averaged score stays
+below. Its label-free checks showed it moving back toward m15's small outlying routes, as j66 and j68 did. The stop
+rule ended the family at 2 of 5 tries. Nothing was frozen and H27 was not touched. The method count is now 273.
+
+Details are in [`results/h21/j69/report.md`](../results/h21/j69/report.md); the rows are in `VARIANTS.md`.
+
 ## 2026-12-09 — Community detection family stopped after two tries; neither beats m23
 
 This session ran one more grouping family on the SimLingo H21b dev pool. The brief first asked for local residuals:
