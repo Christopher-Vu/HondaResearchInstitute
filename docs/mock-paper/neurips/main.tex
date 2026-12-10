@@ -630,7 +630,8 @@ not set m23 clearly apart: the fresh 1.27 lies inside m23's percentile
 % review 2026-12-10 r13 fix (d), concern 81: the cite-r8 keys sat on "bias-corrected reading", which is this project's post hoc reading, not the cited works'; they now sit on the intervals the reading used (BCa, efron1987better; basic, davison1997bootstrap; results/h21/cite-audit-neurips-20261209-r8.md, Task 1). The 30- and 70-pair coverage test leaves the withdrawal standing (results/h21/interval-calibration-size/report.md, Answer: "not undercut by pool size within this range")
 interval~\citep{efron1993introduction} on all three
 two-seed dev pools, and a coverage test withdrew a reading from
-bias-corrected intervals~\citep{efron1987better,davison1997bootstrap}, which had put it below (Appendix~\ref{app:h27}). With the
+% cite audit r10 (round 9 item 4): each interval gets its own source; the basic interval is not itself bias-corrected, BCa is (results/h21/cite-audit-neurips-20261210-r10.md, Task 1)
+bias-corrected~\citep{efron1987better} and basic intervals~\citep{davison1997bootstrap}, which had put it below (Appendix~\ref{app:h27}). With the
 unit set and GPU type also changed, the locked reading is no conclusion and
 these comparisons are descriptive.
 
@@ -1330,7 +1331,8 @@ $p = 0.027$ misses that level, the procedure stops there, and Lane T's H2 is
 not tested either. The 0.05 that \code{holm.json} lists for Lane P is the level
 of the second step, which was never reached.
 % design: Lane T replay is "the garage routes after A1's", from the list the generic data come from, "the same for every arm", mixed 1:1 in every batch; the released TF++ training set is private (docs/research/experiments/closed-loop-s4/assemble.py:10-14, :73-80, :97-98; docs/prereg-closed-loop.md:37, :47-53); estimate: 34,000 arm frames + 30,535 replay frames (dry run) = about 64,500 new frames per arm, of which the 6,800 targeted frames are about 10%; review 2026-12-10 r13 fix (c), concern 75
-In Lane T the replay cannot be TF++'s own training data, which is private. It
+% cite audit r10: "private" withdrawn; the checkpoint (huggingface.co/SimonGer/TFv5, all_towns) re-uploads CARLA Garage's pretrained models, whose README says "We released the dataset we used to train the released model" (CC BY 4.0; raw.githubusercontent.com/autonomousvision/carla_garage/master/README.md, fetched 2026-12-10) (results/h21/cite-audit-neurips-20261210-r10.md, Task 1)
+In Lane T the replay is not TF++'s own training data, which is public. It
 is more expert driving collected for this test from the same Town12 route list
 as the generic data, and every arm gets the same replay. So each TF++ fine-tune
 adds about 64{,}500 newly collected frames (an estimate from the dry run), and

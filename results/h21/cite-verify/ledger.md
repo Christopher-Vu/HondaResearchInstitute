@@ -171,3 +171,18 @@ Full report: `results/h21/cite-audit-neurips-20261209-r9.md`.
 | `corso2021survey` | Crossref 10.1613/jair.1.12716; JAIR page (pp. 377-428); arXiv 2005.02979 abstract and journal_ref | Falsification, most-likely failure, failure probability; metadata matches |
 | `roboart2025` | https://proceedings.mlr.press/v305/majumdar25a.html (PMLR 305, pp. 1615-1635); arXiv 2502.06575 abstract | Discovers a policy's vulnerabilities and predicts degradation; metadata matches |
 | Cochran 1977 (not cited) | archive.org metadata for samplingtechniqu0000coch (Wiley 1977, ISBN 047116240X, LCCN 77000728) | Content not verifiable: every archive.org copy is lending-restricted (search-inside 403); Google Books API quota 0; the finite-population factor stays uncited |
+
+## Round 10 of the NeurIPS mock paper audit (2026-12-10), added only
+
+Full report: `results/h21/cite-audit-neurips-20261210-r10.md`.
+
+| Key | Fetched record | Result |
+|---|---|---|
+| `jaeger2023hidden` (TF++ training data) | https://raw.githubusercontent.com/autonomousvision/carla_garage/master/README.md ("We released the dataset we used to train the released model", CC BY 4.0); tools/download_data.sh; HEAD https://s3.eu-central-1.amazonaws.com/avg-projects-2/garage_2/dataset/Accident.tar and noScenarios.tar (200); https://huggingface.co/SimonGer/TFv5 README ("re-uploads the pretrained checkpoints originally released by the CARLA Garage project"), API private false, gated false | The TF++ training set is public. main.tex "which is private" corrected to "which is public" |
+| `gerstenecker2025plant2` (released dataset) | https://raw.githubusercontent.com/autonomousvision/plant2/main/README.md ("The dataset used in the paper is available on Hugging Face"); https://huggingface.co/api/datasets/SimonGer/PlanT2_Dataset (private false, gated false) | "PlanT's released training set" supported |
+| `gerstenecker2026fail2drive` | https://api.crossref.org/works/10.1109/iros61738.2026.11777025 (2026 IEEE/RSJ IROS, pp. 11377-11384, IEEE, 2026-09); arXiv 2604.08535v1 abstract; fail2drive README "Accepted at IROS 2026" | Venue now in a primary record; pages and DOI added, "To appear" dropped |
+| `carla2017` | https://proceedings.mlr.press/v78/dosovitskiy17a.html (title, five authors, CoRL, pp. 1-16, 2017-10-18; abstract "open-source simulator for autonomous driving research") | Primary record; bib matches |
+| `Renz2025cvpr` | https://openaccess.thecvf.com/content/CVPR2025/html/Renz_SimLingo_Vision-Only_Closed-Loop_Autonomous_Driving_with_Language-Action_Alignment_CVPR_2025_paper.html (four authors, CVPR 2025, pp. 11993-12003; abstract "based on a vision language model", "language-action alignment") | Primary record; bib matches |
+| `davison1997bootstrap` | http://catdir.loc.gov/catdir/toc/cam027/96030064.html (publisher TOC: ch. 2 "The basic bootstraps", ch. 5 "Confidence intervals"); https://raw.githubusercontent.com/cran/boot/master/DESCRIPTION ("Functions and datasets for bootstrapping from the book") and man/boot.ci.Rd ("the basic bootstrap interval", references Chapter 5) | Still not the book's text; the name rests on its companion package |
+| `holm1979simple` | https://api.openalex.org/works/W2121044470 (abstract only); zbmath.org 403; api.zbmath.org unreachable; crossref 10.2307/4615733 404 | Step levels still unread; not closed |
+| Spearman 1904 (not cited) | https://api.crossref.org/works/10.2307/1412159 (C. Spearman, "The Proof and Measurement of Association between Two Things", Am. J. Psychol. 15(1):72-, 1904) | Candidate only; main.tex L1206 stays uncited |
