@@ -5,6 +5,28 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-10 — Rank on the H21b dev pool only partly predicts rank on the H27 fresh pool
+
+Every method search so far is developed on H21b (SimLingo seeds 24 to 26) and treats H27 (fresh seeds 27 and 28)
+as the held-out pool. This session asked how much an H21b lead is worth there. It took the 20 best H21b rows in
+`VARIANTS.md`, plus B3-behaviour, B3-infraction, query-mean and img-mean-allseq, and refit the 17 rows that had
+never run on H27 with their scripts unchanged. Then it compared each row's rank on the two pools. The protocol was
+committed first. These are rescores, not tries, so the count stays 271. H27's locked read is unchanged.
+
+Measured: on the `VARIANTS.md` score (top-10 best match on three named units), the rank correlation (Spearman's
+rho, which is 1 when the two orders agree) is 0.21, interval [−0.25, 0.59]. On the floor ratio (many units, over
+the random floor) it is 0.78 [0.47, 0.92]. The protocol's rule needs both to agree, so the answer is **no
+conclusion**. On both scores the H21b top 5 lose more on H27 than the rest: 0.091 [0.018, 0.158] more score and 0.30
+[0.17, 0.45] more floor ratio. In plain words, the broad order of methods carries over, but the order at the top on
+the three tuned units does not, and the H21b leader falls furthest. Of the three rows tied first on H21b, j68 holds
+on H27 and j51 and j53 drop to 0.269. j42, j44 and j09 rise to the H27 top.
+
+Every H21b rescore matched its recorded score (largest difference 1e-16), a second script recounted the headline
+numbers, and a run from scratch gave identical results. The intervals are too narrow, because most rows share the
+same whole-route view. `nice` was refused by the sandbox, and the run took 79 s of CPU. No line was added to
+`research/findings.md`, because the rule gave no clear answer. Details are in
+[`results/h21/rank-transfer/report.md`](../results/h21/rank-transfer/report.md).
+
 ## 2026-12-09 — Community detection family stopped after two tries; neither beats m23
 
 This session ran one more grouping family on the SimLingo H21b dev pool. The brief first asked for local residuals:
