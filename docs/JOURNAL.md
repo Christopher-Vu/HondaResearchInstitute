@@ -20,6 +20,25 @@ is a lead and the stop rule held after two tries; H27 was not read. Both lose Pe
 so the groups are partly artefacts of the fit. The descriptive floor-ratio margin of j74 over m23 is +0.209, with an
 interval from −0.71 to +1.27. The count is now 277. Details: `results/h21/j74/report.md`.
 
+## 2026-12-10 — Why the per-unit median margin reverses rank between H21b and H27
+
+The freeze-rule study found that one candidate score, the median over a pool's primary units of a row's margin
+over m23 on each unit (rank-averaged best match), orders the 24 known rows in nearly the opposite way on H21b and on
+H27 (Spearman −0.69). This session asked why, with a protocol committed before any number (b2a9e41). It fixed four
+possible reasons, each with one test on stored per-unit scores: (a) the unit set differs between pools, (b) the
+margin mostly reflects m23's own per-unit profile, (c) with six or seven units one unit decides the median, and (d)
+rows selected on H21b split from the four added rows. Nothing was refit.
+
+Measured: the rebuild matched freeze-rule exactly. Using only the five common units gives −0.43 [−0.75, +0.01],
+using B3-behaviour as reference gives −0.23 [−0.62, +0.20], dropping BadParking, Animals, PedestriansOnRoad or
+RightConstruction each lets the interval reach 0, and the 20 searched rows alone still give −0.74 [−0.91, −0.43].
+By the rule, (a), (b) and (c) are supported and cannot be separated on these rows, so no line went into
+`research/findings.md`. Every supported test still has a negative point value, so these weaken the reversal rather
+than explain it away. Descriptively, the median sits on different units on each pool (ConstructionPermutations, a
+unit only H27 admits, for 14 of 24 rows on H27), and 19 of 24 choices of reference row give a negative rho, so the
+problem is the median of margins itself, not m23 alone. The median margin should not be used to pick methods.
+Details: `results/h21/median-reversal/report.md`.
+
 ---
 
 ## 2026-12-10 — Temporal motifs (j71-j73) finished: no lead, family stopped at 275 tries
