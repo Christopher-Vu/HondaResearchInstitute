@@ -302,7 +302,8 @@ rows this plan added, the project had scored 219 configurations when the plan
 was tagged. Exploratory tries on the dev pool continued after the tag, and the
 % measured: running count 264 after j61, "H21b has now been read by 264 tries", no lead (results/h21/j59/report.md:5; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1918, "261 + 3 = 264"; commit 23ec23b, 2026-12-09 10:25 PT); recounted: the orchestrator's reconciled 230 (VARIANTS.md:1415) plus 34 try rows in the ten exploratory tables after it (VARIANTS.md:1477, :1506, :1545, :1576, :1625, :1675, :1728, :1780, :1842, :1901 hold 2, 10, 2, 3, 3, 3, 2, 3, 3, 3 rows, j26-j61) = 264; review 2026-12-09 r10 fix (a), concern 47
 % measured: running count 268 after j65, "267 + 1" (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2030; j62-j64 "264 + 3 = 267", :1985, results/h21/j62/report.md:5; j65 has no report.md, its row and score are VARIANTS.md:2030 only, commit 6ecc57d, 2026-12-09 15:49 PT); recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 38 try rows in the twelve exploratory tables after it (j26-j65; r10's ten tables hold 34, then :1968 holds 3 and :2028 holds 1) = 268; review 2026-12-09 r11 fix (a), concern 47
-running count reached at least 268 by \mbox{2026-12-09}; none of them entered this
+% measured: running count 269 after j66, "267 + 2 = 269 methods tried", family stopped, no lead (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2031, :2033; results/h21/j65/report.md:3-6; commit 14b63eb, 2026-12-09 19:05 PT); recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 39 try rows in the twelve exploratory tables after it (r11's 38, and the j65 table at :2028 now holds j65 and j66) = 269; review 2026-12-09 r12 fix (a), concern 47
+running count reached at least 269 by \mbox{2026-12-09}; none of them entered this
 comparison.
 % measured: freeze record: finalists chosen "on the full dev record (A2's list)": score on SimLingo's test pool (sprint_score.py, mean over gaps of the best Jaccard among the first 10 distinct axes; gaps PedestriansOnRoad, FullyBlocked, BadParking; m23 0.372, m40 0.398), the H21 seed-24 replication as context (CustomObstacles, Wall, PedestriansOnRoad; m23 0.364, "the gain is on Wall"), stability under resampling (docs/prereg-fail2drive.md:145, :191-195, :212-217; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:8-9, :120-123, :615, :672, :706, :718, :864, :911-918); SimLingo primary units incl. all three gaps (docs/research/comparison-table.md, Where the leads come from); later dev reports use CustomObstacles, PedestriansOnRoad, Wall (results/h21/top10-secondary/protocol.md:22-23); review 2026-12-09 r6 fix (a)
 % date: tag f2d-freeze-1 2026-11-16 23:03 PT (git tag); dev-pool seeds 25 and 26 first cached 2026-11-19, job 41570198 (docs/JOURNAL.md, 2026-11-19 entry "H21b caches built"); review 2026-12-09 r6 fix (a)
@@ -609,23 +610,13 @@ log does not.
 
 % measured (post hoc): fresh minus 67-pair draws m23 -0.70 [-1.70, -0.16]; share at or below 1.8% (m23), 4.2% (m40), 4.6% (B3-behaviour), 7.5% (B3-infraction) (results/h21/floor-ratio-ci/report.md, Answer, Part 2); details and tags in Appendix E
 % measured (post hoc): no24 m23 percentile lower end 1.02 (results/h21/two-seed-floor/report.md:10-13); BCa 1.54, basic 1.44 (results/h21/bca-floor/report.md:10-12); coverage on 300 real 50-pair H21b sub-pools against the full-pool ratio: m23 lower-end miss BCa 37/300 = 0.123, basic 31/300 = 0.103, percentile 0/300, calibrated about 0.025; "(a) does not survive. H27's m23 point, 1.27, is above no24's percentile m23 lower end, 1.02" (results/h21/interval-calibration/report.md:13-16, :37, :108-113; protocol b9b6d1d before run.py e5edee7; recounted from results.json records in this review); review 2026-12-09 r11 fix (a), concern 63
-Post hoc interval checks, each with its protocol committed before it ran
-(Appendix~\ref{app:h27}), do not set m23 clearly apart. Against 2{,}000
-random sets of 67 dev-pool pairs, the fresh pool lies at or below 1.8\% of the
-draws for m23 and 4.2\% to 7.5\% for the other three rows checked; m23's
-difference, \ci{-0.70}{-1.70}{-0.16}, comes to include 0 when the overlap
-between draws is allowed for. Resampling pairs inside each two-seed dev pool
-puts the fresh 1.27 inside m23's percentile interval on all three pools (lower
-end 1.02 on the pool of seeds 25 and 26). Two bias-corrected bootstrap
-intervals, the bias-corrected and accelerated (BCa) and the basic interval,
-lifted that lower end to 1.54 and 1.44, above 1.27, but a coverage test on 300 real
-sub-pools of 50 dev-pool pairs found both corrections too high for m23: the
-full-pool ratio fell below their lower ends in 12.3\% and 10.3\% of sub-pools,
-against 2.5\% for a calibrated end, and never below the percentile lower end.
-So the fresh m23 lies inside that pool's range, and the bias-corrected reading
-that put it below does not stand. That pool, seeds 25 and 26, is outside the
-finalists' selection scores. With the unit set and GPU type also changed, the
-locked reading is no conclusion and these comparisons are descriptive.
+% review 2026-12-09 r12 fix (d), concern 72: the interval details of this paragraph (2,000 sets of 67 pairs, 1.8% to 7.5%, -0.70 [-1.70, -0.16], percentile 1.02, BCa 1.54, basic 1.44, 300 sub-pools of 50 pairs, 12.3%, 10.3%, 2.5%) were already in Appendix E with their tags and are now given only there
+Post hoc interval checks, each with its protocol committed before it ran, do
+not set m23 clearly apart: the fresh 1.27 lies inside m23's percentile
+interval on all three two-seed dev pools, and a coverage test withdrew a
+bias-corrected reading that put it below (Appendix~\ref{app:h27}). With the
+unit set and GPU type also changed, the locked reading is no conclusion and
+these comparisons are descriptive.
 
 % design: views fixed after the unpooled experiment was read; m03 discovery step; each new view counts as a try (docs/prereg-views.md, header and Rows)
 Nor are the window-mean views a clean control. They were fixed in the plan after
@@ -644,10 +635,7 @@ includes Wall (Appendix~\ref{app:full}). On UniAD, the
 window-mean views' lead over behaviour is unresolved, because both intervals
 include 0 (Table~\ref{tab:uniad}).
 
-The lesson we draw is procedural. A method chosen on one model's pool needs a
-blind model before its score means much, and a rival baseline needs a chance
-floor beside it. Only UniAD is blind, the SimLingo outcomes were read before
-scoring, and the floor picks its best size after the scores were seen.
+% review 2026-12-09 r12 fix (d), concern 72: the procedural-lesson paragraph was removed here; Section 6 and contribution 2 state the same two lessons, and the caveats it repeated are in Section 3 and the opening of this subsection. It held no number
 
 \paragraph{Behaviour is a weak bar on the blind model.}
 % measured (post hoc): B3-behaviour 2.10 -> 0.95 (same source as Figure 2)
@@ -675,17 +663,6 @@ Per unit, the caption row's lead over chance comes from PedestriansOnRoad (0.11,
 one grouping run's number, not the median over runs);
 on RightConstruction it scores 0.03, which 62\% of draws reach. The window-mean
 views reach their scores through RightConstruction instead.
-
-\paragraph{An interim lead that did not hold.}
-% measured: interim query-mean +0.169 [0.047, 0.206]; 869 routes, 552 failing (comparison-table.md, Primary units table, UniAD interim column) -- tag reused from ../main.tex
-% measured: PedestriansOnRoad 0.42 interim, 14 failing routes in one cluster; 0.07 final, 16 failing routes among 837 (comparison-table.md, Final UniAD read, Reading) -- tag reused from ../main.tex
-The interim UniAD read covered 869 routes, of which 552 failed. On it,
-\code{query-mean} led behaviour by \ci{+0.169}{0.047}{0.206}. That lead came mostly
-from one cluster holding exactly the 14 failing PedestriansOnRoad routes driven
-by then, on which the row scored 0.42. In the final read, with all 16 such
-routes among 837 failures, the row's score on that unit fell to 0.07. The plan had named the final read as the result of record
-before either read, so the interim number is not the result. It shows how far
-one small unit can move a score.
 
 \section{Closing the loop: retraining on the found failures}
 \label{sec:loop}
@@ -742,7 +719,9 @@ fell into a chosen group, under 15 fresh traffic seeds shared by all versions:
 % design: Lane T targets from TF++'s own consensus modes 1-3, 118 failing rollouts -> 27 routes; replay PDM-Lite on Bench2Drive routes, 30,535 of 34,000 frames, caption target 3 1,931 of 2,266; lr 3e-5 (docs/prereg-closed-loop.md, sections 2-6)
 34 routes for PlanT and 27 for TF++. TF++'s routes come from the 118 failing
 drives in its own top three caption groups, which also give A2's targets. Its
-replay is expert driving on Bench2Drive training routes. A dry run before
+% measured (code): Lane T replay is "the garage routes after A1's", read from results/closed-loop/lists/garage-town12.txt, the same list the generic data come from (docs/research/experiments/closed-loop-s4/assemble.py:10-14, :73-80); "Town12 garage routes" (docs/STATUS.md, 2026-12-01 entry, :196; docs/JOURNAL.md, 2026-12-02/03 entry, "80% generic Town12 garage data"). The plan's "ordinary Bench2Drive training routes outside Town13" (docs/prereg-closed-loop.md:53) is not what the code reads; whether the list derives from Bench2Drive's route file is unsettled, the list is on Savio (results/h21/cite-audit-neurips-20261209-r7.md, open item 1); review 2026-12-09 r12 fix (a)
+replay is more expert driving from the Town12 route list that its generic
+data come from. A dry run before
 training left that replay below the frame budget in every arm (30{,}535 of
 34{,}000 frames) and A2's third target at 1{,}931 of 2{,}266 frames. Its
 learning rate is $3 \times 10^{-5}$.
@@ -781,8 +760,9 @@ discovery. H2 is not tested, because H1 did
 not pass. No drive was lost.
 % measured: A0 87.4%, A2 79.8%, H1 +7.65 [0.0, 16.30], p 0.027; Holm level 0.025, H1_passes false; 405 pairs, 0 dropped (results/closed-loop/score-T.json, holm.json)
 On TF++ (Lane T), A2 failed 79.8\% of its 405 drives and A0 87.4\%, a
-difference of \ci{+7.7}{0.0}{16.3} points (one-sided $p = 0.027$). Because
-Lane P's H1 had already failed, Holm's method tests Lane T's at 0.025, and
+difference of \ci{+7.7}{0.0}{16.3} points (one-sided $p = 0.027$).
+% measured: Lane P H1 p 0.428, Lane T 0.027, so Lane T ranks first under Holm and is tested at 0.025 (results/closed-loop/holm.json); review 2026-12-09 r12 fix (d): "had already failed" read as if scoring order set the Holm order
+Lane P's H1 failed ($p = 0.43$), so Holm's method tests Lane T's at 0.025, and
 $p = 0.027$ misses it. H1 is therefore not supported in either lane, and
 neither H2 is tested. No TF++ drive was lost.
 % measured: A1 81.2%, A0-A1 +6.2 [1.0, 12.1]; A3 78.8%, A0-A3 +8.6 [0.5, 19.0]; H2 A3-A2 -1.0 [-10.9, 6.9] (score-T.json)
@@ -860,105 +840,36 @@ cannot be checked on TF++, which has no floor and where the comparison with
 behaviour does not support it, and a locked test on fresh SimLingo seeds read
 no conclusion. Two lessons hold either way: a method chosen on
 one model's pool needs a blind model, and a rival baseline needs a chance floor,
-because beating behaviour can be a weak bar. We list what limits these readings.
+because beating behaviour can be a weak bar. We list what limits these
+readings; Appendix~\ref{app:limits} gives each in full.
 
+% review 2026-12-09 r12 fix (d), concern 72: the body ran to page 10 of nine; the full limitation list moved verbatim, tags included, to Appendix G (app:limits); every number below is copied from it with its tag
 \begin{itemize}
-  % measured: 2 primary units, 27 failing routes, 837 failing (comparison-table.md, Final UniAD read)
+  % measured: 2 primary units, 27 failing routes, 837 failing (comparison-table.md, Final UniAD read); query-mean upper end 0.138, img-mean 0.160 on UniAD primary (comparison-table.md, Final UniAD read)
   \item \textbf{One blind model with small units.} The blind test rests on two
-        UniAD units with 27 failing routes among 837 failures. One unit can move
-        a score a long way, as the interim read showed.
-        % measured: 4-46 failing routes per gap (comparison-table.md, Caveats)
-        % review 2026-12-09 r9 fix (a), concern 55: the "4-46" source line (docs/research/comparison-table.md:114) was written at the interim read and says "UniAD primary has 3 units"; a 4-route unit cannot pass the rule's 5-route minimum, and no committed file gives TF++'s per-unit counts. measured: SimLingo primary units 24, 46, 17, 7, 6, 22, 13 failing generalisation routes (results/h21/rescore-final/simlingo/score.json, units_rule.counts fail_slice); UniAD 16 and 11 (comparison-table.md:7)
-        Units are small: UniAD's two hold 16 and 11 failing routes and
-        SimLingo's seven hold 6 to 46, so intervals are wide.
-        A tie does not show that there is no difference: the upper ends allow
-        % measured: query-mean upper end 0.138, img-mean 0.160 on UniAD primary (comparison-table.md, Final UniAD read)
-        activation leads of up to 0.138 and 0.160 on UniAD.
+        UniAD units with 27 failing routes among 837 failures, and one unit can
+        move a score a long way (Appendix~\ref{app:full}). A tie is not evidence of no difference: on
+        UniAD the upper ends allow activation leads of up to 0.138 and 0.160.
   % measured: 42 intervals, B3-infraction lower end 0.002, m23 upper end -0.002 (comparison-table.md, Final UniAD read) -- tag reused from ../main.tex
   \item \textbf{Many intervals, none corrected.} The final table holds 42
-        intervals, and none is corrected for the others. Two cells exclude 0 by
-        only 0.002 (B3-infraction's lower end and m23's upper end on UniAD's
-        primary units). Their sign could change under another bootstrap run.
-  % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
-  \item \textbf{Rounding.} The UniAD scores used for the floors are recomputed
-        from table values printed to three decimals. Behaviour's gap to the floor
-        ($-0.002$) is within that rounding; about half of the random draws reach
-        its score either way.
-  \item \textbf{The caption row's outside model.} The caption row depends on one
-        commercial language model, and its advantage may come from what that
-        model knows about road scenes, not from the driving model.
-        % design: spec writer and hazard list claude-opus-5-5 (docs/prereg-closed-loop.md:66-71); captions Claude Opus 5.5 (docs/prereg-views.md, The caption row); review 2026-12-08 r2 fix (d)
-        The same model also wrote the closed-loop scenario specs for both
-        targeted arms and the hazard list for A3. So H2, had it been tested,
-        could not have separated where the targets came from and how that model
-        writes scenarios.
-        % design: caption row is H25's method with its prompts unchanged (docs/prereg-views.md:26, :109); measured: H25 on H21's 200 SimLingo seed-24 routes, prompts locked before the read, first method above B3 (0.510 against 0.471) but not_ahead by its bar (docs/STATUS.md, 2026-11-13 entry "H24 and H25 are read"; docs/research/experiments/h24-error-aware-grouping/protocol.md:17; docs/research/experiments/h25-caption-cluster/protocol.md:3); review 2026-12-08 r3 fix (d)
-        Nor was the caption row picked without any look at SimLingo. It is the
-        method of an earlier dev experiment, H25, whose prompts were locked before it ran once
-        on 200 SimLingo routes of the dev pool (seed 24). There it was the first
-        method to score above behaviour but missed its own bar, and the plan then
-        added it with its prompts unchanged.
-  % design: one family of 16 comparisons, fixed after the read (report.md, section C, Multiplicity)
-  \item \textbf{Post hoc analyses.} The floors, the floor ratios, the family of
-        16 comparisons and its bar were all fixed after the scores were seen.
-        The floors draw disjoint groups of one size, while real rows hold nested
-        groups of mixed sizes. The pre-registered chance rival, which draws random
-        groups with each row's own sizes, needs the rows' groups and has not run.
-        The floor scores each row as a single grouping, while the caption row is
-        a median over six runs. Whether UniAD rows' axes hold passing routes,
-        which would make the floor more generous, is unverified
-        (\code{results/h21/chance-floor/report.md}, Caveats).
-        % measured (post hoc): ratio intervals exist for the dev pool and H27 only; H21b m23 2.11, bootstrap median 1.82 [1.06, 2.63]; percentile intervals biased low because a resampled pool's floor rises (results/h21/floor-ratio-ci/report.md, Part 1); UniAD floor from table counts only, no UniAD file read (results/h21/chance-floor/report.md:116-118); review 2026-12-09 r6 fix (c)
-        Retention and the test-pool and UniAD floor ratios have no interval.
-        The UniAD floor was built from counts alone, and an interval would need
-        UniAD's per-route data, which this draft does not read. Where an
-        interval exists it is wide: m23's 2.11 on the dev pool has a
-        percentile pair-bootstrap interval of $[1.06, 2.63]$, which sits low
-        because a resampled pool raises its own floor. A bias correction moves
-        it to $[1.68, 3.27]$ (BCa), but a coverage test on 50-pair sub-pools
-        found that correction too high for m23 and the percentile lower end
-        never too high (Appendix~\ref{app:h27}). So only the percentile lower
-        end, 1.06, supports ``above 1'', by 0.06, and only at the sub-pool size
-        that test used.
-        % measured (post hoc): H21b m23 BCa [1.68, 3.27], basic [1.59, 3.15], lower end not unstable (level 0.35), upper end unstable (results/h21/bca-floor/report.md, Answer (c) and table; ratios.json pools.H21b.ratios.m23); review 2026-12-09 r9 fix (c)
-        % measured (post hoc): "(c) survives. H21b's percentile m23 lower end is 1.06, above 1.0 ... The margin is 0.06"; BCa and basic overcorrect in m23; overcorrection at 100 pairs not tested (results/h21/interval-calibration/report.md:13-16, :114-115, :138-139); review 2026-12-09 r11 fix (a), concern 63
-  % design: top-10 best match is the secondary metric (docs/prereg-views.md, Units, metric and intervals)
-  % measured (post hoc): top-10 on H21b and H27 only; H21b separations nearly unchanged, B3-infraction above j09 lost (upper end +0.002); H27 rank-average separates B3-infraction above B3-behaviour and above m23, top-10 separates no pair (results/h21/top10-secondary/report.md, readings and "What this means"; protocol 1fa0f5a before run.py, report b23e650); review 2026-12-09 r5 fix (c)
-  \item \textbf{Secondary metric on development pools only.} The plan names
-        top-10 best match (the best Jaccard among a row's first 10 axes) as a
-        secondary metric. A post hoc check, whose protocol was committed before
-        it ran, computed it on SimLingo's dev pool and on H27, not on UniAD or
-        pooled. On the dev pool, the pairs that the decision rule separates are
-        nearly the same under both metrics; one marginal pair is lost. On H27
-        the top-10 metric separates no pair of rows, so the infraction log's
-        lead there over behaviour and over m23 depends on the choice of metric.
-  % measured: the independent rescore matched SimLingo's coverage (1,185 routes, 357 failing), its 7 primary units and B3-infraction 0.147 (0.1474); every other SimLingo row, all UniAD and pooled cells not checked (results/h21/rescore-final/report.md:52-61, :86-97); review 2026-12-09 r8 fix (b), concern 49
-  \item \textbf{Pending independent rescore.} An independent scorer has
-        matched SimLingo's coverage, its units and one row, the infraction log.
-        Every other number in the comparison is one scorer's output; the rest
-        of the rescore waits for the rows' groups.
-  % design: training seeds 1 and 2, primary tests on seed 1 (docs/prereg-closed-loop.md, section 5); seed 2 trained (docs/STATUS.md, 2026-12-03), only seed-1 evaluations listed (docs/STATUS.md, 2026-12-04 and 2026-12-06)
-  \item \textbf{Two closed-loop lanes.} The repair test has two planners, one
-        training seed and settings fixed without tuning. Seed-2 checkpoints were
-        trained but have not been evaluated.
-        % measured: power check on SimLingo's test-pool outcomes for Lane P's 34 routes, failure rate 0.585, made 2026-12-04 before the tag because PlanT's outcomes could not be read (results/closed-loop/power/proxy-simlingo-P.json pool_failure_rate; results/closed-loop/README.md); A0 0.880 (score-P.json); review 2026-12-08 r4 fix (d)
-        % measured: Lane T stand-in, 27 routes, pool failure rate 0.785 (124 of 158) (results/closed-loop/power/proxy-simlingo-T.json); TF++ A0 0.874 (score-T.json); review 2026-12-09 r11 fix (c): the item named Lane P's check only
-        The only power checks ran before the tag on a stand-in: SimLingo's
-        outcomes on the same routes, which fail 58.5\% (Lane P's 34) and
-        78.5\% (Lane T's 27) of the time. The released planners failed 88.0\%
-        and 87.4\% of their drives, so those checks do not describe these
-        tests, and none was run on either planner's own outcomes.
-        % measured: A2 87.1%, A1 83.7%; score-P.json has no A2 - A1 comparison (results/closed-loop/score-P.json)
-        The caption-targeted arm (87.1\%) failed more often than the generic
-        arm (83.7\%); no interval exists for that difference, so we give only
-        the raw rates. On Bench2Drive, non-inferiority is not shown, and 13
-        of the 60 routes were dropped from both arms; 12 of them are being
-        rerun after a harness fix, after H4 was read. Lane T's own secondary
-        checks are not yet scored.
-        Lane P's audit of its training data against Fail2Drive's routes and
-        assets ran after its fine-tunes; it passed.
-        % measured: "Arms audited before training (audit/T.json, passed)" (results/closed-loop/freeze-T.md; results/closed-loop/audit/T.json "passed": true); review 2026-12-09 r11 fix (c)
-        Lane T's ran before training and passed.
+        intervals; two exclude 0 by only 0.002.
+  % design: spec writer and hazard list claude-opus-5-5 (docs/prereg-closed-loop.md:66-71); caption row is H25's method, run once on 200 SimLingo seed-24 routes (docs/prereg-views.md:26, :109; docs/STATUS.md, 2026-11-13 entry "H24 and H25 are read")
+  \item \textbf{One outside language model.} It describes the frames, wrote
+        both targeted arms' scenario specs, and its caption method had been run
+        once on 200 SimLingo dev routes before the plan added it.
+  % design: one family of 16 comparisons, fixed after the read (report.md, section C, Multiplicity); measured (post hoc): H21b m23 percentile lower end 1.06, margin 0.06 (results/h21/interval-calibration/report.md:114-115)
+  \item \textbf{Post hoc analyses.} The floors, the ratios and the family of 16
+        comparisons were fixed after the scores were seen, the pre-registered
+        chance rival has not run, and retention has no interval. m23's
+        dev-pool ratio interval clears 1 by only 0.06.
+  % measured (post hoc): top-10 on H21b and H27 only (results/h21/top10-secondary/report.md); independent rescore matched SimLingo coverage, units and B3-infraction only (results/h21/rescore-final/report.md:52-61)
+  \item \textbf{Partial checks.} The secondary metric was computed on SimLingo's
+        dev pools only, and an independent scorer has matched one row.
+  % measured: 13 of 60 Bench2Drive routes dropped, 12 being rerun (results/closed-loop/checks-P.json; docs/WHAT_BROKE.md, 2026-12-09); Lane T H3/H4 pending (docs/JOURNAL.md, 2026-12-09 "Lane T scored")
+  \item \textbf{Two closed-loop lanes.} Two planners, one training seed,
+        settings fixed without tuning and power checks on a stand-in model;
+        Lane T's secondary checks and 12 of 13 dropped Bench2Drive routes wait
+        on reruns.
   \item \textbf{Proxy and simulator.} Known Fail2Drive types stand in for unknown
         failure groups, and all driving is in simulation.
 \end{itemize}
@@ -1036,6 +947,18 @@ all-rule units they lead by \ci{+0.082}{0.038}{0.116} and
 \ci{+0.064}{0.025}{0.083}, and on SimLingo's m23 leads by
 \ci{+0.055}{0.002}{0.118}. Those units include Wall, and both models were used in
 development, so none of these is a blind result.
+
+% review 2026-12-09 r12 fix (d), concern 72: moved verbatim from Section 4.2, tags included
+\paragraph{An interim lead that did not hold.}
+% measured: interim query-mean +0.169 [0.047, 0.206]; 869 routes, 552 failing (comparison-table.md, Primary units table, UniAD interim column) -- tag reused from ../main.tex
+% measured: PedestriansOnRoad 0.42 interim, 14 failing routes in one cluster; 0.07 final, 16 failing routes among 837 (comparison-table.md, Final UniAD read, Reading) -- tag reused from ../main.tex
+The interim UniAD read covered 869 routes, of which 552 failed. On it,
+\code{query-mean} led behaviour by \ci{+0.169}{0.047}{0.206}. That lead came mostly
+from one cluster holding exactly the 14 failing PedestriansOnRoad routes driven
+by then, on which the row scored 0.42. In the final read, with all 16 such
+routes among 837 failures, the row's score on that unit fell to 0.07. The plan had named the final read as the result of record
+before either read, so the interim number is not the result. It shows how far
+one small unit can move a score.
 
 \section{The two non-blind models}
 \label{app:dev}
@@ -1272,7 +1195,7 @@ tell whether those seeds' outcomes were read before the tag
 (Section~\ref{sec:setup}). On that pool m23 reads 2.00 and m40 1.95, the top of
 their ranges, and m23 would have read ``held''.
 % measured (post hoc): H27 top-10 ratios m23 1.29, m40 1.32, B3-behaviour 1.57, B3-infraction 1.73; top-10 separates no pair; B3-infraction minus B3-behaviour top-10 +0.021 [-0.023, 0.051] (results/h21/top10-secondary/report.md, H27 table and reading 1-3; protocol 1fa0f5a committed before run.py); review 2026-12-09 r5 fix (c)
-Under the plan's secondary metric (Section~\ref{sec:discussion}), m23's fresh
+Under the plan's secondary metric (Appendix~\ref{app:limits}), m23's fresh
 ratio is about the same (1.29), but behaviour's rises to 1.57, above both
 finalists, and no pair of the seven rows is separated, the infraction log's
 lead over behaviour included.
@@ -1355,6 +1278,111 @@ on Lane P fails at any level that correction could set, so H2 is not tested.
 Lane P's failure leaves Lane T's H1 tested at 0.025; its $p = 0.027$ misses
 that level, so Lane T's H2 is not tested either.
 
+\section{Limitations in full}
+\label{app:limits}
+
+% review 2026-12-09 r12 fix (d), concern 72: moved verbatim from Section 6, tags included
+\begin{itemize}
+  % measured: 2 primary units, 27 failing routes, 837 failing (comparison-table.md, Final UniAD read)
+  \item \textbf{One blind model with small units.} The blind test rests on two
+        UniAD units with 27 failing routes among 837 failures. One unit can move
+        a score a long way, as the interim read showed.
+        % measured: 4-46 failing routes per gap (comparison-table.md, Caveats)
+        % review 2026-12-09 r9 fix (a), concern 55: the "4-46" source line (docs/research/comparison-table.md:114) was written at the interim read and says "UniAD primary has 3 units"; a 4-route unit cannot pass the rule's 5-route minimum, and no committed file gives TF++'s per-unit counts. measured: SimLingo primary units 24, 46, 17, 7, 6, 22, 13 failing generalisation routes (results/h21/rescore-final/simlingo/score.json, units_rule.counts fail_slice); UniAD 16 and 11 (comparison-table.md:7)
+        Units are small: UniAD's two hold 16 and 11 failing routes and
+        SimLingo's seven hold 6 to 46, so intervals are wide.
+        A tie does not show that there is no difference: the upper ends allow
+        % measured: query-mean upper end 0.138, img-mean 0.160 on UniAD primary (comparison-table.md, Final UniAD read)
+        activation leads of up to 0.138 and 0.160 on UniAD.
+  % measured: 42 intervals, B3-infraction lower end 0.002, m23 upper end -0.002 (comparison-table.md, Final UniAD read) -- tag reused from ../main.tex
+  \item \textbf{Many intervals, none corrected.} The final table holds 42
+        intervals, and none is corrected for the others. Two cells exclude 0 by
+        only 0.002 (B3-infraction's lower end and m23's upper end on UniAD's
+        primary units). Their sign could change under another bootstrap run.
+  % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
+  \item \textbf{Rounding.} The UniAD scores used for the floors are recomputed
+        from table values printed to three decimals. Behaviour's gap to the floor
+        ($-0.002$) is within that rounding; about half of the random draws reach
+        its score either way.
+  \item \textbf{The caption row's outside model.} The caption row depends on one
+        commercial language model, and its advantage may come from what that
+        model knows about road scenes, not from the driving model.
+        % design: spec writer and hazard list claude-opus-5-5 (docs/prereg-closed-loop.md:66-71); captions Claude Opus 5.5 (docs/prereg-views.md, The caption row); review 2026-12-08 r2 fix (d)
+        The same model also wrote the closed-loop scenario specs for both
+        targeted arms and the hazard list for A3. So H2, had it been tested,
+        could not have separated where the targets came from and how that model
+        writes scenarios.
+        % design: caption row is H25's method with its prompts unchanged (docs/prereg-views.md:26, :109); measured: H25 on H21's 200 SimLingo seed-24 routes, prompts locked before the read, first method above B3 (0.510 against 0.471) but not_ahead by its bar (docs/STATUS.md, 2026-11-13 entry "H24 and H25 are read"; docs/research/experiments/h24-error-aware-grouping/protocol.md:17; docs/research/experiments/h25-caption-cluster/protocol.md:3); review 2026-12-08 r3 fix (d)
+        Nor was the caption row picked without any look at SimLingo. It is the
+        method of an earlier dev experiment, H25, whose prompts were locked before it ran once
+        on 200 SimLingo routes of the dev pool (seed 24). There it was the first
+        method to score above behaviour but missed its own bar, and the plan then
+        added it with its prompts unchanged.
+  % design: one family of 16 comparisons, fixed after the read (report.md, section C, Multiplicity)
+  \item \textbf{Post hoc analyses.} The floors, the floor ratios, the family of
+        16 comparisons and its bar were all fixed after the scores were seen.
+        The floors draw disjoint groups of one size, while real rows hold nested
+        groups of mixed sizes. The pre-registered chance rival, which draws random
+        groups with each row's own sizes, needs the rows' groups and has not run.
+        The floor scores each row as a single grouping, while the caption row is
+        a median over six runs. Whether UniAD rows' axes hold passing routes,
+        which would make the floor more generous, is unverified
+        (\code{results/h21/chance-floor/report.md}, Caveats).
+        % measured (post hoc): ratio intervals exist for the dev pool and H27 only; H21b m23 2.11, bootstrap median 1.82 [1.06, 2.63]; percentile intervals biased low because a resampled pool's floor rises (results/h21/floor-ratio-ci/report.md, Part 1); UniAD floor from table counts only, no UniAD file read (results/h21/chance-floor/report.md:116-118); review 2026-12-09 r6 fix (c)
+        Retention and the test-pool and UniAD floor ratios have no interval.
+        The UniAD floor was built from counts alone, and an interval would need
+        UniAD's per-route data, which this draft does not read. Where an
+        interval exists it is wide: m23's 2.11 on the dev pool has a
+        percentile pair-bootstrap interval of $[1.06, 2.63]$, which sits low
+        because a resampled pool raises its own floor. A bias correction moves
+        it to $[1.68, 3.27]$ (BCa), but a coverage test on 50-pair sub-pools
+        found that correction too high for m23 and the percentile lower end
+        never too high (Appendix~\ref{app:h27}). So only the percentile lower
+        end, 1.06, supports ``above 1'', by 0.06, and only at the sub-pool size
+        that test used.
+        % measured (post hoc): H21b m23 BCa [1.68, 3.27], basic [1.59, 3.15], lower end not unstable (level 0.35), upper end unstable (results/h21/bca-floor/report.md, Answer (c) and table; ratios.json pools.H21b.ratios.m23); review 2026-12-09 r9 fix (c)
+        % measured (post hoc): "(c) survives. H21b's percentile m23 lower end is 1.06, above 1.0 ... The margin is 0.06"; BCa and basic overcorrect in m23; overcorrection at 100 pairs not tested (results/h21/interval-calibration/report.md:13-16, :114-115, :138-139); review 2026-12-09 r11 fix (a), concern 63
+  % design: top-10 best match is the secondary metric (docs/prereg-views.md, Units, metric and intervals)
+  % measured (post hoc): top-10 on H21b and H27 only; H21b separations nearly unchanged, B3-infraction above j09 lost (upper end +0.002); H27 rank-average separates B3-infraction above B3-behaviour and above m23, top-10 separates no pair (results/h21/top10-secondary/report.md, readings and "What this means"; protocol 1fa0f5a before run.py, report b23e650); review 2026-12-09 r5 fix (c)
+  \item \textbf{Secondary metric on development pools only.} The plan names
+        top-10 best match (the best Jaccard among a row's first 10 axes) as a
+        secondary metric. A post hoc check, whose protocol was committed before
+        it ran, computed it on SimLingo's dev pool and on H27, not on UniAD or
+        pooled. On the dev pool, the pairs that the decision rule separates are
+        nearly the same under both metrics; one marginal pair is lost. On H27
+        the top-10 metric separates no pair of rows, so the infraction log's
+        lead there over behaviour and over m23 depends on the choice of metric.
+  % measured: the independent rescore matched SimLingo's coverage (1,185 routes, 357 failing), its 7 primary units and B3-infraction 0.147 (0.1474); every other SimLingo row, all UniAD and pooled cells not checked (results/h21/rescore-final/report.md:52-61, :86-97); review 2026-12-09 r8 fix (b), concern 49
+  \item \textbf{Pending independent rescore.} An independent scorer has
+        matched SimLingo's coverage, its units and one row, the infraction log.
+        Every other number in the comparison is one scorer's output; the rest
+        of the rescore waits for the rows' groups.
+  % design: training seeds 1 and 2, primary tests on seed 1 (docs/prereg-closed-loop.md, section 5); seed 2 trained (docs/STATUS.md, 2026-12-03), only seed-1 evaluations listed (docs/STATUS.md, 2026-12-04 and 2026-12-06)
+  \item \textbf{Two closed-loop lanes.} The repair test has two planners, one
+        training seed and settings fixed without tuning. Seed-2 checkpoints were
+        trained but have not been evaluated.
+        % measured: power check on SimLingo's test-pool outcomes for Lane P's 34 routes, failure rate 0.585, made 2026-12-04 before the tag because PlanT's outcomes could not be read (results/closed-loop/power/proxy-simlingo-P.json pool_failure_rate; results/closed-loop/README.md); A0 0.880 (score-P.json); review 2026-12-08 r4 fix (d)
+        % measured: Lane T stand-in, 27 routes, pool failure rate 0.785 (124 of 158) (results/closed-loop/power/proxy-simlingo-T.json); TF++ A0 0.874 (score-T.json); review 2026-12-09 r11 fix (c): the item named Lane P's check only
+        The only power checks ran before the tag on a stand-in: SimLingo's
+        outcomes on the same routes, which fail 58.5\% (Lane P's 34) and
+        78.5\% (Lane T's 27) of the time. The released planners failed 88.0\%
+        and 87.4\% of their drives, so those checks do not describe these
+        tests, and none was run on either planner's own outcomes.
+        % measured: A2 87.1%, A1 83.7%; score-P.json has no A2 - A1 comparison (results/closed-loop/score-P.json)
+        The caption-targeted arm (87.1\%) failed more often than the generic
+        arm (83.7\%); no interval exists for that difference, so we give only
+        the raw rates. On Bench2Drive, non-inferiority is not shown, and 13
+        of the 60 routes were dropped from both arms; 12 of them are being
+        rerun after a harness fix, after H4 was read. Lane T's own secondary
+        checks are not yet scored.
+        Lane P's audit of its training data against Fail2Drive's routes and
+        assets ran after its fine-tunes; it passed.
+        % measured: "Arms audited before training (audit/T.json, passed)" (results/closed-loop/freeze-T.md; results/closed-loop/audit/T.json "passed": true); review 2026-12-09 r11 fix (c)
+        Lane T's ran before training and passed.
+  \item \textbf{Proxy and simulator.} Known Fail2Drive types stand in for unknown
+        failure groups, and all driving is in simulation.
+\end{itemize}
+
 \section{Timeline}
 \label{app:timeline}
 
@@ -1418,7 +1446,8 @@ Open & Lane T H3 and H4 \\
   \item[] Question: Does the paper discuss the limitations of the work performed
   by the authors?
   \item[] Answer: \answerYes{}
-  \item[] Justification: Section~\ref{sec:discussion} lists them. The open
+  \item[] Justification: Section~\ref{sec:discussion} lists them and
+  Appendix~\ref{app:limits} gives them in full. The open
   items behind them are tracked in the review files
   \code{results/h21/review-2026120*.md}.
 
