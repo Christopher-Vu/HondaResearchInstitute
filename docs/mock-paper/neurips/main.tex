@@ -374,7 +374,7 @@ of all three models.
 \paragraph{Intervals and decision rule.}
 Routes in one Fail2Drive pair share a road, so they are not independent.
 % design: 2,000 draws, 95% interval (docs/prereg-views.md, Units, metric and intervals)
-The pair bootstrap~\citep{efron1979bootstrap} resamples pairs, not routes,
+The pair bootstrap~\citep{efron1979bootstrap,field2007bootstrapping} resamples pairs, not routes,
 2{,}000 times, and gives each row minus B3-behaviour with a 95\% interval. A row
 \emph{ranks above} behaviour when that interval lies above 0, and row A ranks
 above row B only when the paired interval of A minus B does. Otherwise they tie.
@@ -622,13 +622,13 @@ log does not, j09 and behaviour sit within 0.02 of their lower ends, and the
 % measured (post hoc): bias-corrected intervals on the same 2,000 draws; no24 m23 lower end 1.54 (BCa) and 1.44 (basic), above H27's 1.27, reversing the percentile "inside" reading; H27 m23 BCa [1.16, 1.75] overlaps no24's [1.54, 2.93], no pre-set rule reads the overlap; every BCa upper end unstable (level 0.9990-1.0000, fewer than 10 draws); corrections may overcorrect because a real pool never duplicates a pair, so read as "inside does not survive a bias correction", not "H27 is below"; m23 not unusual on either fresh seed under either correction; "the unsearched behaviour rows lean low on the fresh seeds and m23 does not" (results/h21/bca-floor/report.md, Answer (a)-(b), How far to trust, Limits; ratios.json rechecks a, b; protocol 9d2b0ce before run.py 7d0547b, result 21d1d14); review 2026-12-09 r9 fix (c), bias-corrected intervals
 Two later post hoc checks, each with its protocol committed before it ran,
 weaken the finalists' part of this pattern. Resampling pairs inside each
-two-seed dev pool gives m23 percentile intervals of $[1.02, 2.55]$,
+two-seed dev pool gives m23 percentile intervals~\citep{efron1993introduction} of $[1.02, 2.55]$,
 $[0.79, 2.06]$ and $[0.93, 2.19]$, so the fresh 1.27 lies inside all three, and
 the differences between those pools include 0 (for example
 \ci{+0.36}{-0.20}{0.99}). These intervals sit low, because a resampled pool
 raises its own floor. A third check corrected them for that bias, on the same
-draws. On the pool of seeds 25 and 26, m23's lower end then rises to 1.54 (BCa)
-or 1.44 (basic bootstrap), above the fresh 1.27, so the ``inside'' reading does
+draws. On the pool of seeds 25 and 26, m23's lower end then rises to 1.54 (BCa~\citep{efron1987better})
+or 1.44 (basic bootstrap~\citep{davison1997bootstrap}), above the fresh 1.27, so the ``inside'' reading does
 not survive a bias correction. This does not show that the fresh ratio is
 below that pool's: a real pool never repeats a pair, so the correction can
 overcorrect, the fresh pool's own corrected interval ($[1.16, 1.75]$) overlaps
