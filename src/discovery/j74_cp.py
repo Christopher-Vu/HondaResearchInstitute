@@ -47,9 +47,13 @@ def resample(sequence: np.ndarray, frames: int) -> np.ndarray:
     return np.stack([np.interp(at, np.arange(len(sequence)), sequence[:, d]) for d in range(sequence.shape[1])], 1)
 
 
-def route_tensor(sequences: list[np.ndarray], frames: int) -> np.ndarray:
+def route_tensor(sequences: list[np.ndarray], frames: int, scale: bool = False) -> np.ndarray:
+    """(routes, frames, components), centred over routes; with `scale` (j75) each component is divided by its RMS."""
     tensor = np.stack([resample(s, frames) for s in sequences])
-    return tensor - tensor.mean(0)
+    tensor = tensor - tensor.mean(0)
+    if scale:
+        tensor = tensor / np.maximum(np.sqrt(np.mean(tensor * tensor, axis=(0, 1))), 1e-300)
+    return tensor
 
 
 def reconstruct(weights: np.ndarray, factors: list[np.ndarray]) -> np.ndarray:
@@ -112,14 +116,15 @@ def largest_congruence(factors: list[np.ndarray]) -> float:
 def stability(sequences, ids, axes, settings: dict, seeds: int = 5) -> dict:
     """Best-match Jaccard of the axes to those from random ALS starts, and from random 80% subsamples of routes."""
     j71 = load("j71_motifs")
-    tensor = route_tensor(sequences, settings["frames"])
+    tensor = route_tensor(sequences, settings["frames"], settings["scale"])
     starts, fits, subs = [], [], []
     for seed in range(1, seeds + 1):
         _, factors, fit, _ = cp_als(tensor, settings["rank"], seed)
         fits.append(round(fit, 4))
         starts.append(j71.best_match(axes, factor_axes(factors[0], ids, "start", settings["threshold"])))
         keep = np.sort(np.random.default_rng(seed).choice(len(ids), int(0.8 * len(ids)), replace=False))
-        _, factors, _, _ = cp_als(route_tensor([sequences[i] for i in keep], settings["frames"]), settings["rank"])
+        _, factors, _, _ = cp_als(route_tensor([sequences[i] for i in keep], settings["frames"], settings["scale"]),
+                                 settings["rank"])
         kept = [ids[i] for i in keep]
         subs.append(j71.best_match(axes, factor_axes(factors[0], kept, "sub", settings["threshold"]), set(kept)))
     return {"random_start_fits": fits, "random_start_per_axis_median": [round(float(v), 2) for v in np.median(starts, 0)],
@@ -135,6 +140,7 @@ def main() -> None:
     parser.add_argument("--rank", type=int, default=10)
     parser.add_argument("--frames", type=int, default=20)
     parser.add_argument("--threshold", type=float, default=2.0)
+    parser.add_argument("--scale", action="store_true", help="each component to unit RMS in the tensor (j75)")
     parser.add_argument("--name", default="j74-cp")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -147,7 +153,7 @@ def main() -> None:
     projected = j09.scale_and_project(raw)
     rows = np.flatnonzero(failing)
     sequences, failing_ids = [projected[i] for i in rows], [ids[i] for i in rows]
-    weights, factors, fit, iterations = cp_als(route_tensor(sequences, args.frames), args.rank)
+    weights, factors, fit, iterations = cp_als(route_tensor(sequences, args.frames, args.scale), args.rank)
     axes = factor_axes(factors[0], failing_ids, args.name, args.threshold)
     cache_ids, cache_failing, points, _ = load("j59_topo").failing_clouds(args.cache, args.frames_npz, 32, 0)
     if cache_ids != ids:
@@ -156,7 +162,7 @@ def main() -> None:
     tree = linkage(points, method="ward")
     ward = load("cache_methods").axes_from_partitions(lambda n: fcluster(tree, t=n, criterion="maxclust"),
                                                       cache_failing, ids, "ward")[:10]
-    settings = {"rank": args.rank, "frames": args.frames, "threshold": args.threshold}
+    settings = {"rank": args.rank, "frames": args.frames, "threshold": args.threshold, "scale": args.scale}
     checks = {"fit": round(fit, 4), "iterations": iterations, "weights": [round(float(w), 2) for w in weights],
               "time_peak_frame": [int(np.argmax(np.abs(b))) for b in factors[1].T],
               "top_component": [int(np.argmax(np.abs(c))) for c in factors[2].T],

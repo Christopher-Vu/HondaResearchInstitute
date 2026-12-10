@@ -46,3 +46,10 @@ def test_axes_are_distinct_and_deterministic():
     assert runs[0] == runs[1]
     groups = [frozenset(a["rollouts"]) for a in runs[0]]
     assert len(groups) == len(set(groups)) and all(len(g) >= 2 for g in groups)
+
+
+def test_scale_gives_each_component_unit_rms():
+    sequences, _ = planted(0)
+    tensor = j74_cp.route_tensor([s * np.arange(1, 7) for s in sequences], 20, scale=True)
+    assert np.allclose(np.sqrt(np.mean(tensor * tensor, axis=(0, 1))), 1.0)
+    assert np.allclose(tensor.mean(0), 0.0)
