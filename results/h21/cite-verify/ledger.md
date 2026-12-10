@@ -156,3 +156,18 @@ Each row is one sentence (or clause) added to `docs/paper/related.tex` or `docs/
 | `zhang2023cat` | OpenAlex W4387838419 lists only arXiv 2310.12432; its comment says "7th Conference on Robot Learning (CoRL 2023)" | None; note added. The PMLR volume 229 and pages 2357-2372 remain unchecked by any API |
 
 Open point for a person: the related-work sentence "We know of no published method tested on recovering known failure groups of a closed-loop driving policy" now sits beside Gupta et al., whose v4 abstract names an autonomous-driving evaluation. The abstract does not say that evaluation scores recovery of known groups or uses a closed-loop policy, so the sentence was left as it was; checking it needs the v4 PDF.
+
+## Round 9 of the NeurIPS mock paper audit (2026-12-10), added only
+
+Full report: `results/h21/cite-audit-neurips-20261209-r9.md`.
+
+| Key | Fetched record | Result |
+|---|---|---|
+| `efron1987better` | zbMATH Zbl 0622.62039 (https://zbmath.org/?q=ti%3Abetter+bootstrap+confidence+intervals+au%3AEfron+py%3A1987): review says the interval uses the bootstrap distribution's inverse and two constants with normal quantiles, without knowing the normalising transformation; keywords "skewness corrections", "second-order theory" | Third-party description of the BCa construction; JASA text still not read (JSTOR and Taylor & Francis bot checks, OpenAlex closed) |
+| `jaccard1912distribution` | e-periodica OCR of Bull. SVSN 37 (https://www.e-periodica.ch/download/bsv-002:1901:37/ocr-fulltext); DataCite 10.5169/seals-266450 and seals-266440 | 1901 "Etude comparative" (pp. 547-580) uses the coefficient and points back to "Distribution de la flore alpine dans le Bassin des Dranses" (pp. 241-272), whose p. 253 computes common species over all distinct species (53 of 155 = 101+107-53). 1912 citation unchanged |
+| `hanselmann2022king` | Crossref 10.1007/978-3-031-19839-7_20 (ECCV 2022, LNCS, pp. 335-352); arXiv 2204.13683 abstract | Generates safety-critical scenarios; pages added to the bib |
+| `wang2021advsim` | Crossref 10.1109/CVPR46437.2021.00978 (CVPR 2021, pp. 9904-9913); arXiv 2101.06549 abstract | Generates safety-critical scenarios; metadata matches |
+| `zhang2024chatscene` | Crossref 10.1109/CVPR52733.2024.01464 (CVPR 2024, pp. 15459-15469); arXiv 2405.14062 abstract | Generates safety-critical scenarios; DOI added to the bib |
+| `corso2021survey` | Crossref 10.1613/jair.1.12716; JAIR page (pp. 377-428); arXiv 2005.02979 abstract and journal_ref | Falsification, most-likely failure, failure probability; metadata matches |
+| `roboart2025` | https://proceedings.mlr.press/v305/majumdar25a.html (PMLR 305, pp. 1615-1635); arXiv 2502.06575 abstract | Discovers a policy's vulnerabilities and predicts degradation; metadata matches |
+| Cochran 1977 (not cited) | archive.org metadata for samplingtechniqu0000coch (Wiley 1977, ISBN 047116240X, LCCN 77000728) | Content not verifiable: every archive.org copy is lending-restricted (search-inside 403); Google Books API quota 0; the finite-population factor stays uncited |
