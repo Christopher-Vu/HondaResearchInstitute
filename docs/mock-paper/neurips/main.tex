@@ -570,10 +570,11 @@ Pool size matters for these ratios. On the dev pool (seeds 24--26), m23's
 ratio is about 1.0 on a single seed, 1.64 to 2.00 on two seeds and 2.11 on all
 three, while the infraction log stays near 2 at every size. A single seed
 admits only one or two primary units (52 to 66 failing routes; UniAD has two
-units), so on single seeds few units and a small pool come together. (Its 2.40 in
+units), so on single seeds few units and a small pool come together. (m23's 2.40 in
 Figure~\ref{fig:transfer} is on the test pool, with 7 units instead of 6.)
 % review 2026-12-10 r14 cut, paired with the rank-transfer sentence added below: the subset medians (m23 1.51 to 2.11, B3-infraction 2.09 to 2.38; results/h21/pool-size/report.md:13-16) are given only in Appendix D now, with their tags (r13 named this paragraph as a cut candidate)
-Random subsets of 34, 50 and 67 pairs, checked protocol-first, confirm this
+% review 2026-12-10 r14 fix (d), concern 91: "Its" and "confirm this" pointed back past a parenthetical; the 2.40 is m23's SimLingo test-pool ratio, 0.150 / 0.0625 (line 546 tag; results/h21/chance-floor/report.md, section A), and what the subsets show is m23's rise with pool size (Appendix D; results/h21/pool-size/report.md:13-16)
+Random subsets of 34, 50 and 67 pairs, checked protocol-first, show the same rise
 (Appendix~\ref{app:inflation}).
 So a ratio compares cleanly only between pools of similar size.
 % measured (post hoc): subsets grow from a median 59 failing routes and 2.5 units at 34 pairs to 174 and 6 at 100 (results/h21/pool-size/report.md:13-16); UniAD 837 failing, 2 units (docs/research/comparison-table.md:6-8); review 2026-12-08 fix (b)
