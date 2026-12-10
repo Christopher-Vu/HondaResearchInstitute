@@ -2039,3 +2039,49 @@ m23's 4- and 7-route axes (0.75 and 0.43). It equals m23 on CustomObstacles and 
 PedestriansOnRoad (0.333 against 0.444). The moves left (a minimum layer
 size, another release threshold, another k list) would each choose a knob after reading these scores. Nothing is
 frozen, there is no `heldout-protocol.md`, and H27 was not read. Report: `results/h21/j65/report.md`.
+
+### Exploratory, H21b pool, laptop j67+ (2026-12-09), community detection on a mutual nearest-neighbour graph, rows written before any score
+
+Laptop worker 20261209-192924-17486. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can enter
+the UniAD read, and H27 is not read here.
+- **Family choice.** The brief's first family, local residuals against matched passing routes (each failing route minus
+  the mean of its k nearest passing routes on m15's point, then grouped), was already run: j05 (minus the mean of the
+  10 nearest passing routes, PCA 32, Ward), j11 (the same residual at unit length), j13 (minus a local tangent
+  projection), j14 (neighbours matched on early-route context), j30 (matched on driving) and m38 (j05 on w50 L8, our
+  window). So this section runs the brief's fallback. `grep -i` for leiden, louvain and community found no row on
+  2026-12-09. The nearest rows: m12 and m03's spectral variant cut a k-nearest-neighbour graph with spectral
+  clustering at a fixed k; j45-j47 cut a self-expression graph the same way. Community detection picks the number of
+  groups itself by modularity (the share of edges inside groups minus the share expected by chance), so small dense
+  groups can stand beside large ones, and a route with no mutual neighbour is in no group.
+- **Recipe.** `j67_community.py`: each failing route is m15's point (window mean of `driving_queries` L8, standardised,
+  PCA 32 on all routes, scores standardised; `j59_topo.failing_clouds`). Two failing routes are linked when each is
+  among the other's k = 10 nearest (Euclidean, unweighted). Louvain (Blondel et al. 2008, networkx 3.6.1
+  `louvain_communities`, seed 0; not yet checked against the citation ledger). Leiden (Traag et al. 2019) is not
+  installed (no leidenalg or igraph; networkx's `leiden_communities` only dispatches to backends that are absent), so
+  the defect Leiden fixes, a Louvain community that is internally disconnected, is handled by splitting each community
+  into its connected parts. One-route parts are not axes. Axes: communities at resolution gamma = 1, then 2, 4, 8, ...
+  (finer as gamma grows), largest first within a gamma, distinct ones only, until 10 (A2's coarse-to-fine schedule
+  with gamma in place of k). Pooled window source first, then whole-route L8 (m23's order, as j59, j62 and j65).
+  k = 10, unweighted edges, the gamma schedule and the split rule were fixed before any H21b output was seen. Tests:
+  `tests/test_j67_community.py` (mutual links on a hand-made line; disconnected parts split and single nodes dropped;
+  on 10 planted draws no community mixes two planted groups and an 8-point group is found whole; axes distinct and
+  deterministic under a seed).
+- **Label-free checks** printed by the script before scoring: edges, median degree, isolated routes, connected
+  component sizes, the gamma 1 community sizes and modularity, the median adjusted Rand index (agreement of two
+  partitions, 1 = identical) of the gamma 1 partition between Louvain seed 0 and seeds 1-9; j65's co-membership
+  distance and its Spearman correlation with the distance between route means (m15's points; above 0.9 means it
+  collapses to m15 and is not scored), beside Ward's yardstick on the same points. `match.py` gives source sizes and
+  best-match Jaccard to m15's and m23's axes.
+- **Pool and scoring** exactly as `results/h21/j65/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j67/`. The tried count starts at 269 (other workers may be adding rows in parallel; the
+  orchestrator reconciles the count).
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j67/heldout-protocol.md` and the section stops; this worker does
+  not score H27. A try after j67 runs only if no earlier try is a lead, changes one thing, and takes its reason from
+  label-free output or the scores already read; its row is committed before its score. Stop early when two tries sit
+  at or below m23 with intervals including or below zero and no label-free sign of a different grouping.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
