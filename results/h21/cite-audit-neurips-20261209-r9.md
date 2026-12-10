@@ -208,3 +208,8 @@ cp $TMPDIR/np/main.pdf mock-paper-neurips.pdf
 python -m pytest -q
 PYTHONPATH=src /opt/miniconda3/bin/python scripts/check_sealed_imports.py
 ```
+
+Measured: pytest 983 passed, 18 failed, 43 skipped, 1 xfailed. The failures are the sandbox: for example,
+`tests/test_slow_watchdog.py` stops on `PermissionError: [Errno 1] Operation not permitted` at
+`adapters/simlingo/route_run.py:310`, where the code signals a process. This round changed no Python file. Sealed-import
+check: "ok: 18 file(s) clean", exit 0.
