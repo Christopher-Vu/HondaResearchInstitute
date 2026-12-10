@@ -1,0 +1,22 @@
+nice: setpriority: Operation not permitted
+{
+ "gate": {
+  "largest_score_difference": 0.0,
+  "spearman_difference": {
+   "variants": 0.0,
+   "floor_ratio": 0.0
+  },
+  "limit": 1e-09
+ },
+ "reading_a": {
+  "unit_set": false,
+  "metric": false,
+  "clear": false,
+  "reading": "no conclusion: not attributed"
+ },
+ "reading_b": {
+  "variants": "an H21b lead is not shown to carry over (slope interval contains 0)",
+  "floor_ratio": "H21b scores regress toward the mean; a positive H27 margin is predicted only from d+ upward"
+ }
+}
+nice -n 10 env PYTHONPATH=src python results/h21/rank-transfer-why/run.py  4.45s user 0.12s system 97% cpu 4.658 total
