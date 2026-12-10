@@ -2157,3 +2157,56 @@ top-10 equals m23's (0.400 against 0.395, +0.006 [−0.136, +0.143]) and its Ped
 but its rank-averaged score is lower (0.237 against 0.288), as j68's was (0.238). The moves left (8 components, ICA
 fitted on all routes, two-sided tails, another threshold) would each pick a knob after reading these scores. Nothing
 is frozen, there is no `heldout-protocol.md`, and H27 was not read. Report: `results/h21/j69/report.md`.
+
+### Exploratory, H21b pool, laptop j71+ (2026-12-10), temporal motifs, rows written before any score
+
+Laptop worker 20261210-002840-32281. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can enter
+the UniAD read, and H27 is not read here.
+- **Family choice.** Every family so far summarises a route as one point (window mean) or compares whole trajectories
+  (DTW j53-j55, signatures j62-j64, frame clouds j51-j52). None looks for a short stretch of frames that recurs across
+  several failing routes. `grep -i` for motif, shapelet, matrix profile, subsequence and sliding window found no row on
+  2026-12-10, so this section runs temporal motifs, not the fallback (affinity propagation). The nearest rows: j42-j44
+  place one window per route at a change point and then take its mean; m14 trained a dictionary on 6-frame windows.
+  Here the window is compared as a shape across routes, and a route can match a motif anywhere in its run-up.
+- **Recipe.** `j71_motifs.py`: each route is the sequence of its valid frames of `driving_queries` L8 in
+  `results/savio/f2d-h21b/pool/frames.npz` (21 to 50 frames, 0.25 s apart), scaled by one root-mean-square and
+  projected with unwhitened PCA 16 fitted on every valid frame of all 593 routes (`j09_hmm.scale_and_project`, as j16
+  and j42). Each route is cut into windows of 10 frames, stride 2, the last ending at the route's last valid frame.
+  Each window is z-normalised: every dimension minus its window mean, then the whole window divided by its
+  root-mean-square (one scale for all 16 dimensions, so quiet dimensions are not blown up, the j45-j46 pitfall). A
+  route's distance to a window is the Euclidean distance to that route's nearest window. For a failing route's window
+  w, d_fail(w) is the 3rd smallest of these over the other failing routes and d_pass(w) the 3rd smallest over the
+  passing routes. Radius r = the median of d_fail over all failing windows, one value for the whole run. A window's
+  axis is its own route plus every other failing route within r. Windows are ranked by the contrast d_pass / d_fail,
+  highest first (a label-using contrast, as m-rows that read pass/fail); a window becomes a motif unless it lies
+  within r of a kept motif window (the same motif), its axis has fewer than 2 routes, or its axis has Jaccard 0.8 or
+  more with a kept one (pool_axes.py's rule); the first 10 motifs are the axes. Pooled source first, then whole-route
+  L8 (m23's order, as j59, j62, j65, j67 and j69, which pooled from its first try): each try is m23 with one change,
+  its source. Window 10, stride 2, k = 3, PCA 16, the median radius and the contrast order were fixed before any H21b
+  output was seen. Tests: `tests/test_j71_motifs.py` (window placement and z-normalisation; route distances; a
+  10-frame shape planted in 6 of 20 failing random-walk routes is the first axis in 10 of 10 draws, all 6 carriers at
+  stride 1, at least 4 at stride 2, with up to 8 of the 14 other failing routes joining under the median radius;
+  axes failing-only, distinct and deterministic).
+- **Label-free checks** printed by the script before scoring: window counts, the radius, motif count without the cap
+  of 10, axis sizes, routes in no axis and in two or more, each motif's frames from its end to the route's last frame,
+  stability (best-match Jaccard of the axes to those from stride 1, and to those from 5 random 80% subsamples of the
+  routes, restricted to the kept routes), and j65's co-membership checks (Spearman of co-membership distance with the
+  distance between m15's route points; above 0.9 means it collapses to m15 and is not scored) beside Ward's
+  yardstick. `match.py` gives best-match Jaccard to m15's and m23's axes.
+- **Pool and scoring** exactly as `results/h21/j69/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j71/`. The tried count starts at 273 (other workers may be adding rows in parallel; the
+  orchestrator reconciles the count).
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero (results/h21/rank-transfer/report.md: an H21b top-10 lead shrinks most on H27). A lead is frozen in a committed
+  `results/h21/j71/heldout-protocol.md` and the section stops; this worker does not score H27. A try after j71 runs
+  only if no earlier try is a lead, changes one thing, and takes its reason from label-free output or the scores
+  already read; its row is committed before its score. Stop early when two tries sit at or below m23 with intervals
+  including or below zero and no label-free sign of a different grouping.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j71 | 2026-12-10 | H21b | `j71_motifs.py` defaults: L8 frames, one RMS scale, unwhitened PCA 16 on all frames; 10-frame windows, stride 2, z-normalised; d_fail and d_pass at the 3rd nearest route; radius = median d_fail; motifs by d_pass / d_fail, highest first, to 10 axes; pooled source first, then whole-route L8. Label-free output before scoring: 3,461 failing and 8,799 passing windows; radius 9.78 (median d_pass 9.44); 655 motifs without the cap; contrast of the 10 kept 2.77 down to 1.53; source sizes 37, 32, 6, 8, 42, 14, 11, 4, 9, 10, spanning 22, 17, 3, 6, 16, 10, 7, 1, 6, 8 distinct pairs (`pairs.py`; motif 8 is 4 seeds-and-variants of one pair); motif windows end 40, 38, 38, 36, 22, 14, 36, 0, 30, 32 frames before the route's last frame (most sit early in the run-up); motifs 1, 2 and 7 are overlapping windows of one route (frames 40, 38, 36 from the end; axes overlap at Jaccard 0.53, 0.23, 0.34), as the recipe has no exclusion zone in time; 88 of 174 failing routes in no axis, 47 in two or more; stability: best-match Jaccard to the stride 1 axes median 0.58 (per axis 0.95, 0.97, 0.67, 0.42, 0.76, 0.35, 0.53, 0.00, 0.64, 0.47), to 5 random 80% route subsamples median 0.75 (motifs 3 and 8 below 0.2); Spearman of co-membership distance with route-mean distance −0.23, 0.01 over pairs both in some axis (Ward yardstick 0.59), with Ward's co-membership −0.07, so no collapse and a grouping unlike m15's; best-match Jaccard to m15's axes 0.03 to 0.44, of m15's axes to the source 0.00 to 0.44 (m15's 7-, 8-, 4- and 3-route axes at 0.00); pooled 37, 166, 32, 8, 6, 8, 12, 42, 116, 14; m23's axes matched in the pool at 0.95, 0.25, 1.00, 0.07, 1.00, 1.00, 0.44, 0.51, 0.03, 0.62 | 0.270 (0.210 / 0.529 / 0.070); rank-averaged 0.169; failing-only chance 0.126; recall at 0.5 0.33; decoy hit rate 0.1 | top-10: +0.117 [−0.021, +0.278], p 0.057 / −0.125 [−0.314, +0.004], p 0.959; rank-averaged: +0.053 [−0.004, +0.128] / −0.120 [−0.267, −0.002] | 273 + 1 |
+| j72 | 2026-12-10 | H21b | `j71_motifs.py --exclusion`: j71 with one change, a window that overlaps a kept motif window in time on the same route is skipped (the trivial-match exclusion zone of matrix-profile motif search). Reason, from j71's label-free output: its motifs 1, 2 and 7 are overlapping windows of one route (40, 38 and 36 frames from the end). **Not scored.** Label-free output: source sizes 37, 30, 6, 8, 42, 14, 4, 12, 10, 4; best-match Jaccard to j71's source 1.00, 0.88, 1.00, 1.00, 1.00, 1.00, 1.00, 0.77, 1.00, 0.00; pooled 37, 166, 30, 8, 6, 8, 12, 42, 116, 14, matched to j71's pool at 1.00 for 9 axes and 0.88 for one. A score would repeat j71's, so the exclusion zone is kept in the recipe from here on and the try count does not move | not scored | not scored | 273 + 1 |
+| j73 | 2026-12-10 | H21b | `j71_motifs.py --exclusion --length 20`: j72 with one change, 20-frame windows (5 s) instead of 10; stride 2, k 3, median radius, contrast order and pool as j71. Reason, from j71's score and j71-j72's label-free output: the time exclusion zone did not change the pool, so the motifs themselves are what to change; j71 lost PedestriansOnRoad (0.070 against m23's 0.444) and its two largest, most stable motifs sit 38 to 40 frames before the end, in the first 2.5 s of the record; a 10-frame z-normalised window is matched at a radius where passing routes sit about as close as failing ones (median d_pass 9.44, d_fail 9.78), so a longer shape may separate routes better; m11 found 20 frames the best short window. Label-free output before scoring: 2,591 failing and 6,704 passing windows; radius 16.16 (median d_pass 16.30); 200 motifs without the cap; contrast 2.10 down to 1.44; source sizes 32, 21, 13, 5, 19, 14, 31, 14, 18, 11, spanning 19, 10, 8, 2, 8, 8, 15, 8, 9, 6 distinct pairs; motif windows end 30, 28, 8, 0, 12, 22, 16, 24, 2, 10 frames before the last frame (later in the run-up than j71's); 85 of 174 failing routes in no axis, 44 in two or more; stability: to stride 1 median 0.73, to 80% route subsamples median 0.61 (motifs 4, 8 and 10 below 0.2); Spearman of co-membership distance with route-mean distance −0.21, 0.31 over pairs both in some axis (Ward yardstick 0.59), with Ward's co-membership 0.05, so no collapse; best-match Jaccard to m15's axes 0.04 to 0.56, of m15's axes to the source 0.00 to 0.56 (its 7-, 8-, 4- and 3-route axes at 0.00 to 0.02); to j71's source 0.21 to 0.80; pooled 32, 166, 21, 8, 13, 5, 12, 19, 116, 14, matched to j71's pool at 0.77, 1.00, 0.50, 1.00, 0.28, 0.04, 1.00, 0.39, 1.00, 0.30; m23's axes matched in the pool at 0.95, 0.25, 1.00, 0.07, 1.00, 1.00, 0.56, 0.40, 0.03, 0.62 | | | 273 + 2 |
