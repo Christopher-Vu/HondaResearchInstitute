@@ -21,6 +21,9 @@ Last updated: 2026-12-09 ~07:00 PT (Lane T fill-ins still queued on A40s, est. s
   you want full coverage (it would make a second "final").
 - [ ] **Reply to George (Dec 9 morning) to request NRP access** (NAIRR allocation, offered 2026-12-08) for runs over
   winter break; Savio's current resource is not guaranteed through January. Consider asking through spring.
+  **Update 2026-12-09:** BRC extended `ic_cdss170fall` to 2027-01-30 (200K SUs) and `ic_research001f` to 2027-05-30
+  (200K SUs), ticket INC2039542. christophervu has no association with `ic_research001f` yet, so using it after January
+  needs BRC to add you. Configs still use `ic_cdss170fall`.
 - [ ] Rotate the Anthropic API key (captioning is done; ~$17.70 of $70 spent).
 
 ---
