@@ -1,0 +1,252 @@
+{
+ "method": "j66-plaid",
+ "settings": {
+  "cache": "results/savio/f2d-h27/pooled/cache-w50.npz",
+  "frames": "results/savio/f2d-h27/pooled/frames.npz",
+  "method": "plaid",
+  "dims": 32,
+  "seed": 0,
+  "name": "j66-plaid",
+  "output": "/Users/yanzihao/autoresearch-local/wt/20261210-000158-10082/results/h21/rank-transfer/h27-axes/j66-source.json"
+ },
+ "diagnostics": {
+  "spearman_comembership_with_mean_distance": 0.5065,
+  "ward_yardstick_spearman_comembership_with_mean_distance": 0.6077,
+  "spearman_comembership_with_ward_comembership": 0.5808,
+  "routes_in_no_axis": 103,
+  "routes_in_several_axes": 0,
+  "columns_per_block": {
+   "layer 1": 9,
+   "layer 2": 11,
+   "layer 3": 4,
+   "layer 4": 12,
+   "layer 5": 6,
+   "layer 6": 9,
+   "layer 7": 10,
+   "layer 8": 14,
+   "layer 9": 11,
+   "layer 10": 8
+  }
+ },
+ "column_blocks": {
+  "layer 1": [
+   [
+    "+4",
+    "+18",
+    "+31",
+    "-3",
+    "-7",
+    "-8",
+    "-13",
+    "-15",
+    "-24"
+   ],
+   2.627
+  ],
+  "layer 2": [
+   [
+    "+1",
+    "+2",
+    "+11",
+    "+18",
+    "+19",
+    "+27",
+    "+28",
+    "-4",
+    "-7",
+    "-9",
+    "-14"
+   ],
+   2.106
+  ],
+  "layer 3": [
+   [
+    "+30",
+    "-18",
+    "-22",
+    "-28"
+   ],
+   3.353
+  ],
+  "layer 4": [
+   [
+    "+5",
+    "+6",
+    "+12",
+    "+22",
+    "+27",
+    "-0",
+    "-2",
+    "-3",
+    "-4",
+    "-23",
+    "-28",
+    "-29"
+   ],
+   1.762
+  ],
+  "layer 5": [
+   [
+    "+4",
+    "+16",
+    "-3",
+    "-5",
+    "-7",
+    "-8"
+   ],
+   2.425
+  ],
+  "layer 6": [
+   [
+    "+8",
+    "+22",
+    "+23",
+    "+29",
+    "-0",
+    "-5",
+    "-6",
+    "-10",
+    "-18"
+   ],
+   1.894
+  ],
+  "layer 7": [
+   [
+    "+17",
+    "+19",
+    "+20",
+    "+29",
+    "-0",
+    "-2",
+    "-5",
+    "-6",
+    "-7",
+    "-30"
+   ],
+   1.751
+  ],
+  "layer 8": [
+   [
+    "+1",
+    "+5",
+    "+6",
+    "+7",
+    "+9",
+    "+10",
+    "+16",
+    "+22",
+    "-0",
+    "-2",
+    "-3",
+    "-4",
+    "-8",
+    "-11"
+   ],
+   1.203
+  ],
+  "layer 9": [
+   [
+    "+16",
+    "+17",
+    "+19",
+    "+23",
+    "+29",
+    "-0",
+    "-2",
+    "-4",
+    "-11",
+    "-27",
+    "-30"
+   ],
+   1.592
+  ],
+  "layer 10": [
+   [
+    "+1",
+    "+8",
+    "+25",
+    "+28",
+    "-0",
+    "-2",
+    "-16",
+    "-26"
+   ],
+   1.25
+  ]
+ },
+ "axes": [
+  {
+   "name": "j66-plaid layer 1",
+   "rollouts": [
+    "2701086",
+    "2801086"
+   ]
+  },
+  {
+   "name": "j66-plaid layer 2",
+   "rollouts": [
+    "2800036",
+    "2801036"
+   ]
+  },
+  {
+   "name": "j66-plaid layer 3",
+   "rollouts": [
+    "2701008",
+    "2801008"
+   ]
+  },
+  {
+   "name": "j66-plaid layer 4",
+   "rollouts": [
+    "2701094",
+    "2801094"
+   ]
+  },
+  {
+   "name": "j66-plaid layer 5",
+   "rollouts": [
+    "2801087",
+    "2801088"
+   ]
+  },
+  {
+   "name": "j66-plaid layer 6",
+   "rollouts": [
+    "2701020",
+    "2801020"
+   ]
+  },
+  {
+   "name": "j66-plaid layer 7",
+   "rollouts": [
+    "2701022",
+    "2801022"
+   ]
+  },
+  {
+   "name": "j66-plaid layer 8",
+   "rollouts": [
+    "2700020",
+    "2800020",
+    "2800023"
+   ]
+  },
+  {
+   "name": "j66-plaid layer 9",
+   "rollouts": [
+    "2800016",
+    "2800022"
+   ]
+  },
+  {
+   "name": "j66-plaid layer 10",
+   "rollouts": [
+    "2701011",
+    "2701013",
+    "2801011",
+    "2801013"
+   ]
+  }
+ ]
+}
