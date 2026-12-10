@@ -302,7 +302,8 @@ rows this plan added, the project had scored 219 configurations when the plan
 was tagged. Exploratory tries on the dev pool continued after the tag, and the
 % measured: running count 264 after j61, "H21b has now been read by 264 tries", no lead (results/h21/j59/report.md:5; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1918, "261 + 3 = 264"; commit 23ec23b, 2026-12-09 10:25 PT); recounted: the orchestrator's reconciled 230 (VARIANTS.md:1415) plus 34 try rows in the ten exploratory tables after it (VARIANTS.md:1477, :1506, :1545, :1576, :1625, :1675, :1728, :1780, :1842, :1901 hold 2, 10, 2, 3, 3, 3, 2, 3, 3, 3 rows, j26-j61) = 264; review 2026-12-09 r10 fix (a), concern 47
 % measured: running count 268 after j65, "267 + 1" (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2030; j62-j64 "264 + 3 = 267", :1985, results/h21/j62/report.md:5; j65 has no report.md, its row and score are VARIANTS.md:2030 only, commit 6ecc57d, 2026-12-09 15:49 PT); recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 38 try rows in the twelve exploratory tables after it (j26-j65; r10's ten tables hold 34, then :1968 holds 3 and :2028 holds 1) = 268; review 2026-12-09 r11 fix (a), concern 47
-running count reached at least 268 by \mbox{2026-12-09}; none of them entered this
+% measured: running count 269 after j66, "267 + 2 = 269 methods tried", family stopped, no lead (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2031, :2033; results/h21/j65/report.md:3-6; commit 14b63eb, 2026-12-09 19:05 PT); recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 39 try rows in the twelve exploratory tables after it (r11's 38, and the j65 table at :2028 now holds j65 and j66) = 269; review 2026-12-09 r12 fix (a), concern 47
+running count reached at least 269 by \mbox{2026-12-09}; none of them entered this
 comparison.
 % measured: freeze record: finalists chosen "on the full dev record (A2's list)": score on SimLingo's test pool (sprint_score.py, mean over gaps of the best Jaccard among the first 10 distinct axes; gaps PedestriansOnRoad, FullyBlocked, BadParking; m23 0.372, m40 0.398), the H21 seed-24 replication as context (CustomObstacles, Wall, PedestriansOnRoad; m23 0.364, "the gain is on Wall"), stability under resampling (docs/prereg-fail2drive.md:145, :191-195, :212-217; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:8-9, :120-123, :615, :672, :706, :718, :864, :911-918); SimLingo primary units incl. all three gaps (docs/research/comparison-table.md, Where the leads come from); later dev reports use CustomObstacles, PedestriansOnRoad, Wall (results/h21/top10-secondary/protocol.md:22-23); review 2026-12-09 r6 fix (a)
 % date: tag f2d-freeze-1 2026-11-16 23:03 PT (git tag); dev-pool seeds 25 and 26 first cached 2026-11-19, job 41570198 (docs/JOURNAL.md, 2026-11-19 entry "H21b caches built"); review 2026-12-09 r6 fix (a)
@@ -742,7 +743,9 @@ fell into a chosen group, under 15 fresh traffic seeds shared by all versions:
 % design: Lane T targets from TF++'s own consensus modes 1-3, 118 failing rollouts -> 27 routes; replay PDM-Lite on Bench2Drive routes, 30,535 of 34,000 frames, caption target 3 1,931 of 2,266; lr 3e-5 (docs/prereg-closed-loop.md, sections 2-6)
 34 routes for PlanT and 27 for TF++. TF++'s routes come from the 118 failing
 drives in its own top three caption groups, which also give A2's targets. Its
-replay is expert driving on Bench2Drive training routes. A dry run before
+% measured (code): Lane T replay is "the garage routes after A1's", read from results/closed-loop/lists/garage-town12.txt, the same list the generic data come from (docs/research/experiments/closed-loop-s4/assemble.py:10-14, :73-80); "Town12 garage routes" (docs/STATUS.md, 2026-12-01 entry, :196; docs/JOURNAL.md, 2026-12-02/03 entry, "80% generic Town12 garage data"). The plan's "ordinary Bench2Drive training routes outside Town13" (docs/prereg-closed-loop.md:53) is not what the code reads; whether the list derives from Bench2Drive's route file is unsettled, the list is on Savio (results/h21/cite-audit-neurips-20261209-r7.md, open item 1); review 2026-12-09 r12 fix (a)
+replay is more expert driving from the Town12 route list that its generic
+data come from. A dry run before
 training left that replay below the frame budget in every arm (30{,}535 of
 34{,}000 frames) and A2's third target at 1{,}931 of 2{,}266 frames. Its
 learning rate is $3 \times 10^{-5}$.
@@ -781,8 +784,9 @@ discovery. H2 is not tested, because H1 did
 not pass. No drive was lost.
 % measured: A0 87.4%, A2 79.8%, H1 +7.65 [0.0, 16.30], p 0.027; Holm level 0.025, H1_passes false; 405 pairs, 0 dropped (results/closed-loop/score-T.json, holm.json)
 On TF++ (Lane T), A2 failed 79.8\% of its 405 drives and A0 87.4\%, a
-difference of \ci{+7.7}{0.0}{16.3} points (one-sided $p = 0.027$). Because
-Lane P's H1 had already failed, Holm's method tests Lane T's at 0.025, and
+difference of \ci{+7.7}{0.0}{16.3} points (one-sided $p = 0.027$).
+% measured: Lane P H1 p 0.428, Lane T 0.027, so Lane T ranks first under Holm and is tested at 0.025 (results/closed-loop/holm.json); review 2026-12-09 r12 fix (d): "had already failed" read as if scoring order set the Holm order
+Lane P's H1 failed ($p = 0.43$), so Holm's method tests Lane T's at 0.025, and
 $p = 0.027$ misses it. H1 is therefore not supported in either lane, and
 neither H2 is tested. No TF++ drive was lost.
 % measured: A1 81.2%, A0-A1 +6.2 [1.0, 12.1]; A3 78.8%, A0-A3 +8.6 [0.5, 19.0]; H2 A3-A2 -1.0 [-10.9, 6.9] (score-T.json)
