@@ -1,0 +1,203 @@
+{
+ "method": "j75-cp",
+ "settings": {
+  "cache": "results/savio/f2d-h21b/pool/cache-w50.npz",
+  "frames_npz": "results/savio/f2d-h21b/pool/frames.npz",
+  "rank": 10,
+  "frames": 20,
+  "threshold": 2.0,
+  "scale": true,
+  "name": "j75-cp",
+  "output": "results/h21/j74/axes/j75-source.json"
+ },
+ "diagnostics": {
+  "fit": 0.3253,
+  "iterations": 2000,
+  "weights": [
+   350.21,
+   330.89,
+   287.48,
+   260.99,
+   252.38,
+   249.3,
+   231.65,
+   178.06,
+   132.41,
+   72.42
+  ],
+  "time_peak_frame": [
+   4,
+   10,
+   1,
+   7,
+   10,
+   8,
+   10,
+   10,
+   6,
+   15
+  ],
+  "top_component": [
+   7,
+   14,
+   7,
+   2,
+   6,
+   7,
+   14,
+   12,
+   7,
+   10
+  ],
+  "largest_congruence": 0.944,
+  "factors_with_axis": 8,
+  "axis_sizes": [
+   2,
+   6,
+   2,
+   9,
+   6,
+   8,
+   20,
+   8
+  ],
+  "routes_in_no_axis": 130,
+  "routes_in_two_or_more": 13,
+  "spearman_comembership_with_mean_distance": 0.3634,
+  "spearman_comembership_with_mean_distance_covered_pairs": -0.0638,
+  "ward_yardstick_spearman_comembership_with_mean_distance": 0.5886,
+  "spearman_comembership_with_ward_comembership": 0.2437,
+  "random_start_fits": [
+   0.3253,
+   0.325,
+   0.3254,
+   0.3252,
+   0.3254
+  ],
+  "random_start_per_axis_median": [
+   0.4,
+   0.0,
+   0.0,
+   0.78,
+   0.31,
+   0.88,
+   0.38,
+   0.27
+  ],
+  "random_start_median": 0.345,
+  "subsample_per_axis_median": [
+   0.1,
+   0.35,
+   0.0,
+   0.64,
+   0.24,
+   0.54,
+   0.44,
+   0.27
+  ],
+  "subsample_median": 0.286
+ },
+ "axes": [
+  {
+   "name": "j75-cp factor 1",
+   "rollouts": [
+    "1012",
+    "1079"
+   ]
+  },
+  {
+   "name": "j75-cp factor 2",
+   "rollouts": [
+    "1021",
+    "1097",
+    "2501021",
+    "2501097",
+    "2601021",
+    "2601097"
+   ]
+  },
+  {
+   "name": "j75-cp factor 4",
+   "rollouts": [
+    "2501030",
+    "2601030"
+   ]
+  },
+  {
+   "name": "j75-cp factor 5",
+   "rollouts": [
+    "1079",
+    "1080",
+    "2501076",
+    "2501079",
+    "2501080",
+    "2501089",
+    "2600057",
+    "2601076",
+    "2601079"
+   ]
+  },
+  {
+   "name": "j75-cp factor 6",
+   "rollouts": [
+    "1094",
+    "2501008",
+    "2501090",
+    "2501094",
+    "2600020",
+    "2601094"
+   ]
+  },
+  {
+   "name": "j75-cp factor 7",
+   "rollouts": [
+    "1079",
+    "1080",
+    "2500037",
+    "2501076",
+    "2501079",
+    "2501080",
+    "2601076",
+    "2601079"
+   ]
+  },
+  {
+   "name": "j75-cp factor 9",
+   "rollouts": [
+    "1009",
+    "1010",
+    "1032",
+    "1033",
+    "1094",
+    "15",
+    "20",
+    "21",
+    "2501008",
+    "2501009",
+    "2501011",
+    "2501013",
+    "2501028",
+    "2501090",
+    "2501094",
+    "2600020",
+    "2601009",
+    "2601032",
+    "2601066",
+    "2601094"
+   ]
+  },
+  {
+   "name": "j75-cp factor 10",
+   "rollouts": [
+    "1036",
+    "1037",
+    "1080",
+    "2501080",
+    "2601037",
+    "2601079",
+    "32",
+    "36"
+   ]
+  }
+ ]
+}

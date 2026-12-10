@@ -41,3 +41,8 @@ score() {  # id, try number (as results/h21/j71/commands.sh)
   $PY $OUT/summary.py $OUT $1
   $PY $OUT/floor.py $1 $OUT/axes/$1.json
 }
+
+# Run by this worker, in this order, under bash. Rows committed before each score (a9a706e for j74).
+# setup; time source_pool j74 > $OUT/j74-labelfree.txt 2>&1   # 3 min wall-clock (measured)
+# score j74 276 > $OUT/j74-score.txt 2>&1                     # 3 s
+# source_pool j75 --scale > $OUT/j75-labelfree.txt 2>&1
