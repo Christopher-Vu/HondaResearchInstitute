@@ -1,0 +1,3 @@
+nice: setpriority: Operation not permitted
+gates 1 and 2 passed: truth and 114 sub-pool-0 values within 1e-09; sub-pool 0 took 42 s
+nice -n 10 /opt/miniconda3/bin/python  gate  33.64s user 7.72s system 96% cpu 42.850 total
