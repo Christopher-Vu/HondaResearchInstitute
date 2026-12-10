@@ -3,18 +3,27 @@
 % already cites it for.
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): fail2drive [confirmed]
+% verified 2026-12-10 (cite audit r10): crossref https://api.crossref.org/works/10.1109/iros61738.2026.11777025
+% (title, Gerstenecker, Geiger, Renz, 2026 IEEE/RSJ IROS, pp. 11377-11384, IEEE, published 2026-09); pages and doi added,
+% "To appear" dropped; arXiv 2604.08535v1 abstract: "200 routes and 17 new scenario classes", "Each shifted route is
+% matched with an in-distribution counterpart"; README (github.com/autonomousvision/fail2drive): "Accepted at IROS 2026"
 @inproceedings{gerstenecker2026fail2drive,
   title     = {{Fail2Drive}: Benchmarking Closed-Loop Driving Generalization},
   author    = {Gerstenecker, Simon and Geiger, Andreas and Renz, Katrin},
   booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {11377--11384},
   year      = {2026},
+  doi       = {10.1109/IROS61738.2026.11777025},
   eprint    = {2604.08535},
   archivePrefix = {arXiv},
-  note      = {To appear. Code: https://github.com/autonomousvision/fail2drive}
+  note      = {Code: https://github.com/autonomousvision/fail2drive}
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): Renz2025cvpr [confirmed]; simlingo [confirmed]
 % verified arxiv 2026-11-20 (spot check, matches)
+% verified 2026-12-10 (cite audit r10): https://openaccess.thecvf.com/content/CVPR2025/html/Renz_SimLingo_Vision-Only_Closed-Loop_Autonomous_Driving_with_Language-Action_Alignment_CVPR_2025_paper.html
+% (citation_* metadata: title, four authors, CVPR 2025, pp. 11993-12003); abstract: SimLingo "is based on a vision language
+% model (VLM)" and handles "(1) closed-loop driving, (2) vision-language understanding, and (3) language-action alignment"
 @inproceedings{Renz2025cvpr,
   title     = {{SimLingo}: Vision-Only Closed-Loop Autonomous Driving with Language-Action Alignment},
   author    = {Renz, Katrin and Chen, Long and Arani, Elahe and Sinavski, Oleg},
@@ -28,6 +37,11 @@
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): tfpp-carla-garage [confirmed]
 % pages and doi added 2026-11-20 from crossref 10.1109/iccv51070.2023.00757 (also openalex W4390872706)
+% checked 2026-12-10 (cite audit r10): carla_garage README (raw.githubusercontent.com/autonomousvision/carla_garage/master/README.md):
+% "We released the dataset we used to train the released model" (CC BY 4.0; generated with "a slightly older version of
+% PDM-Lite"); tools/download_data.sh fetches s3.eu-central-1.amazonaws.com/avg-projects-2/garage_2/dataset/<scenario>.tar
+% (HEAD 200 for Accident.tar and noScenarios.tar); the Fail2Drive TF++ checkpoint huggingface.co/SimonGer/TFv5 (public,
+% not gated) "re-uploads the pretrained checkpoints originally released by the CARLA Garage project" (pretrained_models.zip)
 @inproceedings{jaeger2023hidden,
   title     = {Hidden Biases of End-to-End Driving Models},
   author    = {Jaeger, Bernhard and Chitta, Kashyap and Geiger, Andreas},
@@ -60,6 +74,9 @@
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): carla2017 [confirmed]
+% verified 2026-12-10 (cite audit r10): https://proceedings.mlr.press/v78/dosovitskiy17a.html (title, five authors,
+% Conference on Robot Learning, pp. 1-16, 2017-10-18); abstract: "We introduce CARLA, an open-source simulator for
+% autonomous driving research"
 @inproceedings{carla2017,
   title     = {{CARLA}: An Open Urban Driving Simulator},
   author    = {Dosovitskiy, Alexey and Ros, German and Codevilla, Felipe and Lopez, Antonio and Koltun, Vladlen},
@@ -237,6 +254,8 @@
 
 % checked 2026-12-09 (results/h21/cite-audit-neurips-20261209-r3.md): arXiv API 2511.07292,
 % authors' README (github.com/autonomousvision/plant2) misc entry, OpenAlex lists only arXiv; no venue found
+% checked 2026-12-10 (cite audit r10): README (raw.githubusercontent.com/autonomousvision/plant2/main/README.md): "The dataset
+% used in the paper is available on Hugging Face"; huggingface.co/api/datasets/SimonGer/PlanT2_Dataset: private false, gated false
 @article{gerstenecker2025plant2,
   title   = {{PlanT} 2.0: Exposing Biases and Structural Flaws in Closed-Loop Driving},
   author  = {Gerstenecker, Simon and Geiger, Andreas and Renz, Katrin},
@@ -395,6 +414,10 @@
 % verified 2026-12-09: openalex W2121044470 (title, Sture Holm, 1979, vol 6, pp 65-70);
 % zbMATH Zbl 0402.62058 ("Scand. J. Stat., Theory Appl. 6, 65-70 (1979)"); issue 2 and
 % JSTOR 4615733 from the Wikipedia cite (en.wikipedia.org, Holm-Bonferroni method); no DOI in Crossref
+% rechecked 2026-12-10 (cite audit r10): openalex W2121044470 abstract: "multiple test procedure of the sequentially
+% rejective type, i.e. hypotheses are rejected one at a tine until no further rejections can be done"; the step levels
+% (alpha/k, then alpha/(k-1)) are not in the abstract; zbmath.org 403 and api.zbmath.org unreachable; JSTOR DOI
+% 10.2307/4615733 not in crossref (404); a copy at www.ime.usp.br listed by openalex was not used (not an authorised host)
 @article{holm1979simple,
   title   = {A Simple Sequentially Rejective Multiple Test Procedure},
   author  = {Holm, Sture},
@@ -444,6 +467,10 @@
 % University Press, 1997; chapter 5 "Confidence Intervals", pp 191-255, crossref
 % 10.1017/cbo9780511802843.006); openalex W4298872162; "basic bootstrap interval" and its formulae
 % in chapter 5 per the R boot package's boot.ci help (search.r-project.org)
+% rechecked 2026-12-10 (cite audit r10): Library of Congress table of contents (catdir.loc.gov/catdir/toc/cam027/96030064.html,
+% publisher data): ch. 2 "The basic bootstraps", ch. 5 "Confidence intervals"; the book's companion R package boot
+% (raw.githubusercontent.com/cran/boot/master/DESCRIPTION: "Functions and datasets for bootstrapping from the book") names
+% "the basic bootstrap interval" in man/boot.ci.Rd and cites the book's Chapter 5; the book's own text is still not read
 @book{davison1997bootstrap,
   title     = {Bootstrap Methods and their Application},
   author    = {Davison, A. C. and Hinkley, D. V.},
