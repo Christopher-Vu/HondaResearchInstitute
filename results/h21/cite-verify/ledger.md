@@ -186,3 +186,14 @@ Full report: `results/h21/cite-audit-neurips-20261210-r10.md`.
 | `davison1997bootstrap` | http://catdir.loc.gov/catdir/toc/cam027/96030064.html (publisher TOC: ch. 2 "The basic bootstraps", ch. 5 "Confidence intervals"); https://raw.githubusercontent.com/cran/boot/master/DESCRIPTION ("Functions and datasets for bootstrapping from the book") and man/boot.ci.Rd ("the basic bootstrap interval", references Chapter 5) | Still not the book's text; the name rests on its companion package |
 | `holm1979simple` | https://api.openalex.org/works/W2121044470 (abstract only); zbmath.org 403; api.zbmath.org unreachable; crossref 10.2307/4615733 404 | Step levels still unread; not closed |
 | Spearman 1904 (not cited) | https://api.crossref.org/works/10.2307/1412159 (C. Spearman, "The Proof and Measurement of Association between Two Things", Am. J. Psychol. 15(1):72-, 1904) | Candidate only; main.tex L1206 stays uncited |
+
+## Round 11 of the NeurIPS mock paper audit (2026-12-10), added only
+
+Full report: `results/h21/cite-audit-neurips-20261210-r11.md`.
+
+| Key | Fetched record | Result |
+|---|---|---|
+| `gerstenecker2026fail2drive` (r14 twin wording) | https://arxiv.org/abs/2604.08535v1 (`citation_abstract`): "Each shifted route is matched with an in-distribution counterpart, isolating the effect of the shift"; "200 routes and 17 new scenario classes" | "matches each route with an unseen scenario to an in-distribution twin" (main.tex L124-126) supported |
+| `davison1997bootstrap` | https://api.crossref.org/works/10.1017/CBO9780511802843.006 (ch. 5 "Confidence Intervals", pp. 191-255); https://api.openalex.org/works/doi:10.1017/CBO9780511802843 (closed, no repository full text); the publisher's first-page preview of p. 191 (static.cambridge.org): "Section 2.4 gave a brief introduction to the ways in which resampling can be applied to the calculation of confidence limits" | Chapter reference strengthened; the word "basic" is not on that page; the book's definition is still unread |
+| `holm1979simple` | https://api.openalex.org/works/W2121044470 (`oa_status` closed, `any_repository_has_fulltext` false) | No legitimate open copy; step levels still unread |
+| Spearman 1904, PCA (not cited) | none fetched; `docs/paper/refs.bib` and `docs/paper/*.tex` cite neither | Decided: no citation. Both are standard steps, and the sentences make no claim about either source |
