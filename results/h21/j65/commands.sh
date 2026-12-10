@@ -36,3 +36,14 @@ $PY $OUT/match.py $OUT/axes/j65-source.json $OUT/axes/j40-source.json  # label-f
 $PY $OUT/match.py $OUT/axes/j65.json $OUT/axes/m23.json                # label-free, before scoring
 $PY $OUT/match.py $OUT/axes/m23.json $OUT/axes/j65.json                # label-free, before scoring
 score j65 268
+
+# LAPTOPWORKER 20261209-185835-12266 continues the family from here.
+# j66 (row committed in 09b295c before its score). Try 267 + 2.
+$PY $D/j65_bicluster.py $W50 $FRAMES --method plaid --output $OUT/axes/j66-source.json
+$PY $D/pool_axes.py --name j66-plaidL8+routeL8 --source $OUT/axes/j66-source.json --source $OUT/axes/route-L8.json --output $OUT/axes/j66.json
+$PY $OUT/match.py $OUT/axes/j66-source.json $OUT/axes/m15-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/m15-source.json $OUT/axes/j66-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j66-source.json $OUT/axes/j65-source.json  # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/j66.json $OUT/axes/m23.json                # label-free, before scoring
+$PY $OUT/match.py $OUT/axes/m23.json $OUT/axes/j66.json                # label-free, before scoring
+score j66 269
