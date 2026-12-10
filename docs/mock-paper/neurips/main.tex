@@ -741,15 +741,17 @@ fell into a chosen group, under 15 fresh traffic seeds shared by all versions:
 % design: Lane T targets from TF++'s own consensus modes 1-3, 118 failing rollouts -> 27 routes; replay PDM-Lite on Bench2Drive routes, 30,535 of 34,000 frames, caption target 3 1,931 of 2,266; lr 3e-5 (docs/prereg-closed-loop.md, sections 2-6)
 34 routes for PlanT and 27 for TF++. TF++'s routes come from the 118 failing
 drives in its own top three caption groups, which also give A2's targets. Its
-replay is expert driving on Bench2Drive training routes, below the frame budget
-in every arm (30{,}535 of 34{,}000 frames), and its learning rate is
-$3 \times 10^{-5}$.
+replay is expert driving on Bench2Drive training routes. A dry run before
+training left that replay below the frame budget in every arm (30{,}535 of
+34{,}000 frames) and A2's third target at 1{,}931 of 2{,}266 frames. Its
+learning rate is $3 \times 10^{-5}$.
+% review 2026-12-09 r11 fix (a): the 30,535 and 1,931 counts are the 2026-12-04 dry run, "The final counts are in the arm manifests" (docs/prereg-closed-loop.md:49-52; docs/STATUS.md, 2026-12-04 13:45 PT entry); the target-3 shortfall was in the tag but not the text
 These routes were held out of training but not out of discovery; only the seeds
 are new. H1 says that A2 fails less than A0. H2 says that A2 fails less than A3
 and is tested only if H1 passes. Both use a one-sided paired test with a
 route-cluster bootstrap of 10{,}000 draws at $\alpha = 0.05$; the two lanes' H1
 tests are Holm-corrected~\citep{holm1979simple}, and each H2 is tested at its H1's level
-(Appendix~\ref{app:loop}). The lane was scored
+(Appendix~\ref{app:loop}). Each lane was scored
 once, after its freeze.
 
 % review 2026-12-08 r3 fix (d): wrapfigure -> top float, plot and caption side by side; the wrap overran the page
@@ -785,8 +787,10 @@ neither H2 is tested. No TF++ drive was lost.
 % measured: A1 81.2%, A0-A1 +6.2 [1.0, 12.1]; A3 78.8%, A0-A3 +8.6 [0.5, 19.0]; H2 A3-A2 -1.0 [-10.9, 6.9] (score-T.json)
 Its generic (A1, 81.2\%) and hazard-targeted (A3, 78.8\%) versions also
 failed less than A0, by \ci{+6.2}{1.0}{12.1} and \ci{+8.6}{0.5}{19.0} points;
-these are descriptive and uncorrected. A2 against A3 is $-1.0$ points
-$[-10.9, 6.9]$. On TF++, every fine-tuned version, at equal frame budget,
+these are descriptive and uncorrected. A3 $-$ A2 is $-1.0$ points
+$[-10.9, 6.9]$, so A2 failed slightly more often than A3.
+% review 2026-12-09 r11 fix (a): "A2 against A3 is -1.0" read as A2 - A3, the opposite sign; score-T.json H2 is "A3 - A2", estimate -0.99, and the rates are A2 79.8%, A3 78.8%; "at equal frame budget" -> "at the same planned frame budget": the 2026-12-04 dry run left A2's third caption target at 1,931 of 2,266 frames and the final counts are in arm manifests this draft did not read (docs/prereg-closed-loop.md:47-52)
+On TF++, every fine-tuned version, at the same planned frame budget,
 failed less than A0 by a similar amount, so the gain is not shown to come from
 the caption groups.
 % measured: A1 83.7%, A0 - A1 +4.3 [-2.2, 12.7], p 0.13; A3 87.6% (results/closed-loop/score-P.json)
@@ -813,10 +817,12 @@ On a Bench2Drive~\citep{jia2024bench2drive} subset (H4), the driving score of A2
 minus A0 is \ci{-0.19}{-2.80}{2.40}. The one-sided lower bound, $-2.35$, is below
 the plan's margin of $-2$, so non-inferiority is not shown.
 % measured: 13 of 60 routes dropped from both arms; rule left to Chris (results/closed-loop/checks-P.json, 26 dropped pairs; docs/JOURNAL.md, 2026-12-08, "Lane P's dev-set and Bench2Drive checks scored")
-Thirteen of the 60 routes were dropped from both arms, because their scenario
-types do not exist in PlanT's copy of the leaderboard code and the harness
-counts a skipped scenario as a lost drive. Whether to keep that rule is
-undecided.
+% review 2026-12-09 r11 fix (a): 12 of the 13 dropped routes ran without their scenario because PlanT's scenario tree lacked five Bench2Drive class files; the 13th (InterurbanActorFlow) is a real setup failure in both lanes and stays dropped; the 12 are being rerun for A0 and A2 on seeds 301-302, checks-P.json stays the first read, and the rescore is a post hoc fix (docs/WHAT_BROKE.md, 2026-12-09 entry "PlanT's Bench2Drive check ran 12 routes without their scenario"; docs/JOURNAL.md, 2026-12-09 "Lane T scored"; commit a941558)
+Thirteen of the 60 routes were dropped from both arms. Twelve of them ran
+without their scenario, because PlanT's scenario tree lacked five Bench2Drive
+scenario files and the harness counted the empty drive as lost; the thirteenth
+fails setup in both lanes. The twelve are being rerun with the files added,
+and that rescore will be a post hoc fix made after H4 was read.
 
 \paragraph{What this shows.}
 % measured: upper end 8.0 points (results/closed-loop/score-P.json)
@@ -931,18 +937,23 @@ because beating behaviour can be a weak bar. We list what limits these readings.
         training seed and settings fixed without tuning. Seed-2 checkpoints were
         trained but have not been evaluated.
         % measured: power check on SimLingo's test-pool outcomes for Lane P's 34 routes, failure rate 0.585, made 2026-12-04 before the tag because PlanT's outcomes could not be read (results/closed-loop/power/proxy-simlingo-P.json pool_failure_rate; results/closed-loop/README.md); A0 0.880 (score-P.json); review 2026-12-08 r4 fix (d)
-        The only power check ran before the tag on a stand-in: SimLingo's
-        outcomes on the same 34 routes, which fail 58.5\% of the time. PlanT's
-        released model failed 88.0\% of its drives, so that check does not
-        describe this test, and none was run on PlanT's own outcomes.
+        % measured: Lane T stand-in, 27 routes, pool failure rate 0.785 (124 of 158) (results/closed-loop/power/proxy-simlingo-T.json); TF++ A0 0.874 (score-T.json); review 2026-12-09 r11 fix (c): the item named Lane P's check only
+        The only power checks ran before the tag on a stand-in: SimLingo's
+        outcomes on the same routes, which fail 58.5\% (Lane P's 34) and
+        78.5\% (Lane T's 27) of the time. The released planners failed 88.0\%
+        and 87.4\% of their drives, so those checks do not describe these
+        tests, and none was run on either planner's own outcomes.
         % measured: A2 87.1%, A1 83.7%; score-P.json has no A2 - A1 comparison (results/closed-loop/score-P.json)
         The caption-targeted arm (87.1\%) failed more often than the generic
         arm (83.7\%); no interval exists for that difference, so we give only
         the raw rates. On Bench2Drive, non-inferiority is not shown, and 13
-        of the 60 routes were dropped from both arms under a rule that is still
-        undecided. Lane T's own secondary checks are not yet scored.
+        of the 60 routes were dropped from both arms; 12 of them are being
+        rerun after a harness fix, after H4 was read. Lane T's own secondary
+        checks are not yet scored.
         Lane P's audit of its training data against Fail2Drive's routes and
         assets ran after its fine-tunes; it passed.
+        % measured: "Arms audited before training (audit/T.json, passed)" (results/closed-loop/freeze-T.md; results/closed-loop/audit/T.json "passed": true); review 2026-12-09 r11 fix (c)
+        Lane T's ran before training and passed.
   \item \textbf{Proxy and simulator.} Known Fail2Drive types stand in for unknown
         failure groups, and all driving is in simulation.
 \end{itemize}
@@ -1299,6 +1310,35 @@ non-inferiority needs the one-sided lower bound at $-2$ or above.}
 \label{tab:lanep}
 \end{table}
 
+% review 2026-12-09 r11 fix (c): Lane T had no appendix table; every cell from score-T.json and holm.json
+\begin{table}[h]
+\centering
+\small
+% measured: all rows (results/closed-loop/score-T.json: arms failure_rate and rollouts, H1, H2, descriptive A1_vs_A0, A3_vs_A0; results/closed-loop/holm.json T.H1_level 0.025)
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Version & Drives & Failure rate & Role \\
+\midrule
+A0 released & 405 & 87.4\% & base \\
+A1 generic data & 405 & 81.2\% & descriptive \\
+A2 caption-targeted & 405 & 79.8\% & H1, H2 \\
+A3 hazard-targeted & 405 & 78.8\% & H2 \\
+\midrule
+Comparison & \multicolumn{2}{r}{Difference [95\%]} & One-sided $p$ \\
+\midrule
+H1: A0 $-$ A2 & \multicolumn{2}{r}{$+7.7$ $[0.0, +16.3]$} & 0.027, level 0.025 \\
+H2: A3 $-$ A2 & \multicolumn{2}{r}{$-1.0$ $[-10.9, +6.9]$} & not tested \\
+A0 $-$ A1 & \multicolumn{2}{r}{$+6.2$ $[+1.0, +12.1]$} & 0.007, descriptive \\
+A0 $-$ A3 & \multicolumn{2}{r}{$+8.6$ $[+0.5, +19.0]$} & 0.021, descriptive \\
+\bottomrule
+\end{tabular}
+% design: 27 targeted routes, seeds 301-315 (docs/prereg-closed-loop.md, section 6)
+\caption{Lane T (TF++) on its 27 targeted routes, 15 seeds each, as
+Table~\ref{tab:lanep}. The level for H1 is Holm's over the two lanes. The
+descriptive $p$ values are uncorrected.}
+\label{tab:lanet}
+\end{table}
+
 % design: K = 3, consensus run by mean adjusted Rand index; measured: modes 1-3 authorable on Lane P (docs/prereg-closed-loop.md, section 3)
 The caption arm's three targets were the groups ranked 1 to 3 by size in the
 grouping run that agreed best with the other runs; the spec writer marked all
@@ -1337,9 +1377,10 @@ Date & Event \\
 2026-12-06 & Lane P scored once: H1 not supported, H2 not tested; Lane T frozen \\
 % date: 2026-12-08, Lane P checks (docs/JOURNAL.md, 2026-12-08; commit 92a34d3) and H27 read (results/h27/report.md; commit e73777d)
 2026-12-08 & Lane P H3 and H4 scored; H27 read on fresh SimLingo seeds: no conclusion \\
-Open & Independent rescore and the chance rival: wait for the rows' groups \\
 % date: 2026-12-09, commit c7a310c (results/closed-loop/score-T.json, holm.json)
 2026-12-09 & Lane T scored once: H1 not supported after Holm, H2 not tested \\
+% review 2026-12-09 r11 fix (d): the open row moved below the last dated row
+Open & Independent rescore and the chance rival: wait for the rows' groups \\
 Open & Lane T H3 and H4 \\
 \bottomrule
 \end{tabular}
@@ -1361,8 +1402,9 @@ Open & Lane T H3 and H4 \\
   \item[] Justification: Each finding in the abstract and Section~\ref{sec:intro}
   is labelled pre-registered or post hoc, and Finding~1 says that only UniAD was
   blind. Its numbers are copied from \code{docs/research/comparison-table.md},
-  \code{results/h21/chance-floor/report.md} and
-  \code{results/closed-loop/score-P.json}, or, for the floor ratios and
+  \code{results/h21/chance-floor/report.md},
+  \code{results/closed-loop/score-P.json}, \code{score-T.json} and
+  \code{holm.json}, or, for the floor ratios and
   retention, computed from the chance-floor files by
   \code{docs/mock-paper/figures/make\_figures.py}. The pooled caption rule is marked as
   awaiting confirmation (\code{docs/prereg-views.md}, record after the tag).
@@ -1448,6 +1490,8 @@ Open & Lane T H3 and H4 \\
   \item[] Answer: \answerNo{}
   % measured: SimLingo test pool 4,227 SU (docs/JOURNAL.md:1968); TF++ test pool 54.1 GPU-hours, about 1,590 SU (docs/JOURNAL.md:1951); UniAD first arrays about 17,800 SU by 2026-11-18 (docs/JOURNAL.md:1239); H21b drives 1,100 SU (docs/JOURNAL.md:1142); su_spent 7,138 on 2026-11-19, one account by sacct (docs/research/research-state.yaml:9-12); 7,307 at the H27 queue (docs/JOURNAL.md:115); UniAD caption job $1.93 for 285 new descriptions (docs/research/comparison-table.md:21-22)
   % JOURNAL line numbers above are as of r7; the journal grows at the top, so on 2026-12-09 they read :1982, :1965, :1253, :1156 and :129 (same entries, dated 2026-11-09, 2026-11-10, 2026-11-18, 2026-11-19, 2026-12-07)
+  % measured: Lane T train wall 6,187-6,396 s each, trained on A40 (results/closed-loop/freeze-T.md, header paragraph); review 2026-12-09 r11 fix (c)
+  % review 2026-12-09 r11 fix (a): item 1 listed score-P.json only, but the abstract now quotes Lane T from score-T.json and holm.json
   % measured: 7,307 of 10,000 SU, "measured 2026-12-07, sacct -u imhaohao -S 2026-10-31T22:30 CPU time x 3.67 / 3600" (docs/research/experiments/h27-fresh-seeds/protocol.md:55-56); H27 about 1,650 SU (estimate) (docs/STATUS.md, 2026-12-07 entry; docs/JOURNAL.md, 2026-12-07); no measured H27 cost and no cross-account or closed-loop total is committed; the only allocation-wide record is program-wide (60% of 200k, docs/STATUS.md, 2026-12-04), not the study's; review 2026-12-09 r8 fix (c), checklist follow-up
   \item[] Justification: The body gives GPU types (A40, A5000) only for H27. The
   project's records give partial spend in Savio service units (SU), measured:
@@ -1457,9 +1501,11 @@ Open & Lane T H3 and H4 \\
   1{,}100 SU for the dev pool's seeds 25 and 26; and 7{,}307 SU on one account by
   2026-12-07, before H27 drove
   (\code{docs/research/experiments/h27-fresh-seeds/protocol.md}). H27's own cost
-  is recorded only as an estimate (about 1{,}650 SU). The UniAD caption job
+  is recorded only as an estimate (about 1{,}650 SU). Lane T's six fine-tunes
+  took 6{,}187 to 6{,}396\,s of wall time each on A40 GPUs
+  (\code{results/closed-loop/freeze-T.md}). The UniAD caption job
   cost \$1.93 in model calls (\code{docs/research/comparison-table.md}). No
-  committed record gives a total across accounts, the closed-loop lane's cost,
+  committed record gives a total across accounts, the closed-loop lanes' total cost,
   memory or run times per experiment.
 
 \item {\bf Code of ethics}
