@@ -57,5 +57,8 @@ try_j73() {  # row committed in 9cbc0dc before its score. Try 273 + 2.
   $PY $OUT/match.py $OUT/axes/j73-source.json $OUT/axes/j71-source.json
   $PY $OUT/match.py $OUT/axes/j73.json $OUT/axes/j71.json
 }
-score j71 274  # rescored in this session to confirm reproduction
-score j73 275
+# Run by 20261210-053645-26593, in this order, under bash (zsh does not split $GAPS): the axes were not committed, so
+setup; try_j71 > $OUT/j71-labelfree.txt  # rebuilt: matches the committed j71 row
+try_j73 > $OUT/j73-labelfree.txt         # matches the committed j73 row
+score j73 275 > $OUT/j73-score.txt
+score j71 274 > $OUT/j71-score.txt       # reproduces the committed j71 score

@@ -5,6 +5,21 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-10 — Temporal motifs (j71-j73) finished: no lead, family stopped at 275 tries
+
+The method search on the H21b dev pool looks for a way to group failing routes that beats m23. A previous worker
+started a temporal-motif family (a motif is a short stretch of activation frames whose shape recurs across several
+failing routes) and hit the usage limit after scoring j71 and writing j73's row. This session rebuilt the uncommitted
+outputs from the committed recipe (the label-free numbers and j71's score came back identical), scored j73, and
+applied the family's stop rule.
+
+Measured: j73 (20-frame windows) scored top-10 0.265 and rank-averaged 0.165, minus m23 −0.123 [−0.264, −0.002];
+j71 had −0.120 [−0.267, −0.002]. Both intervals are wholly below zero, so neither is a lead and the stop rule held
+after two tries; no H27 data was read and there is no held-out protocol. Both rows keep m23's Wall and
+CustomObstacles scores and lose PedestriansOnRoad (0.054 and 0.070 against 0.444), the one small unit that decides
+most of this score's spread. The two windows gave partly different groupings but almost the same score. The count is
+now 275. Details: `results/h21/j71/report.md`; the stop note is in `VARIANTS.md` under the j71+ section.
+
 ## 2026-12-10 — Why the two rank-transfer scores disagree, and what an H21b lead is worth on H27
 
 The previous session found that a method's rank on the H21b dev pool predicts its rank on the H27 fresh pool on

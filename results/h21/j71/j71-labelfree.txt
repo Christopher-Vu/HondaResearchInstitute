@@ -1,0 +1,16 @@
+{"method": "j71-motifs", "diagnostics": {"windows_failing": 3461, "windows_passing": 8799, "radius": 9.7833, "median_d_fail": 9.7833, "median_d_pass": 9.4356, "motif_d_fail": [2.502, 3.186, 6.384, 6.849, 4.065, 5.915, 5.753, 7.438, 6.708, 6.688], "motif_d_pass": [6.919, 7.13, 10.939, 11.247, 6.567, 9.414, 9.094, 11.565, 10.395, 10.245], "motif_frames_from_end": [40, 38, 38, 36, 22, 14, 36, 0, 30, 32], "motif_count_uncapped": 655, "axis_sizes": [37, 32, 6, 8, 42, 14, 11, 4, 9, 10], "routes_in_no_axis": 88, "routes_in_two_or_more": 47, "spearman_comembership_with_mean_distance": -0.2314, "spearman_comembership_with_mean_distance_covered_pairs": 0.0085, "ward_yardstick_spearman_comembership_with_mean_distance": 0.5886, "spearman_comembership_with_ward_comembership": -0.0726, "stride1_per_axis": [0.95, 0.97, 0.67, 0.42, 0.76, 0.35, 0.53, 0.0, 0.64, 0.47], "stride1_median": 0.583, "subsample_per_axis_median": [0.91, 0.93, 0.19, 0.46, 0.92, 0.6, 0.83, 0.0, 0.38, 0.69], "subsample_median": 0.748}}
+{"method": "j71-motifsL8+routeL8", "axes": [37, 166, 32, 8, 6, 8, 12, 42, 116, 14]}
+[0.31, 0.24, 0.18, 0.22, 0.44, 0.26, 0.09, 0.03, 0.12, 0.08]
+[0.25, 0.0, 0.26, 0.0, 0.27, 0.44, 0.0, 0.0, 0.31, 0.0]
+[0.22, 0.95, 0.19, 1.0, 0.18, 0.22, 1.0, 0.51, 1.0, 0.27]
+[0.95, 0.25, 1.0, 0.07, 1.0, 1.0, 0.44, 0.51, 0.03, 0.62]
+37 22 3 j71-motifs motif 1 route 2601050 frames-from-end 40 score 2.766
+32 17 3 j71-motifs motif 2 route 2601050 frames-from-end 38 score 2.238
+6 3 4 j71-motifs motif 3 route 2601019 frames-from-end 38 score 1.713
+8 6 2 j71-motifs motif 4 route 2501024 frames-from-end 36 score 1.642
+42 16 6 j71-motifs motif 5 route 1019 frames-from-end 22 score 1.615
+14 10 4 j71-motifs motif 6 route 1024 frames-from-end 14 score 1.592
+11 7 3 j71-motifs motif 7 route 2601050 frames-from-end 36 score 1.581
+4 1 4 j71-motifs motif 8 route 2501056 frames-from-end 0 score 1.555
+9 6 3 j71-motifs motif 9 route 2501096 frames-from-end 30 score 1.550
+10 8 3 j71-motifs motif 10 route 2501050 frames-from-end 32 score 1.532
