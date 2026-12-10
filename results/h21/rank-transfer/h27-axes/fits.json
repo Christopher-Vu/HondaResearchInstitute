@@ -1,0 +1,196 @@
+{
+ "j51": {
+  "status": "fitted",
+  "seconds": 1.4,
+  "argv": [
+   "j51_swd.py",
+   "W50",
+   "FRAMES"
+  ],
+  "pool": "source-first"
+ },
+ "j53": {
+  "status": "fitted",
+  "seconds": 3.4,
+  "argv": [
+   "j53_dtw.py",
+   "W50",
+   "FRAMES"
+  ],
+  "pool": "source-first"
+ },
+ "j68": {
+  "status": "fitted",
+  "seconds": 1.4,
+  "argv": [
+   "j67_community.py",
+   "W50",
+   "FRAMES",
+   "--order",
+   "conductance"
+  ],
+  "pool": "source-first"
+ },
+ "j66": {
+  "status": "fitted",
+  "seconds": 4.1,
+  "argv": [
+   "j65_bicluster.py",
+   "W50",
+   "FRAMES",
+   "--method",
+   "plaid"
+  ],
+  "pool": "source-first"
+ },
+ "j46": {
+  "status": "fitted",
+  "seconds": 1.1,
+  "argv": [
+   "j45_ssc.py",
+   "W50",
+   "--unwhitened",
+   "--name",
+   "j46-ssc-unwhitened"
+  ],
+  "pool": "source-first"
+ },
+ "j42": {
+  "status": "fitted",
+  "seconds": 1.9,
+  "argv": [
+   "j42_changepoint.py",
+   "FRAMES"
+  ],
+  "pool": "source-first"
+ },
+ "j38": {
+  "status": "fitted",
+  "seconds": 4.2,
+  "argv": [
+   "j38_verify.py",
+   "CACHE",
+   "W50"
+  ],
+  "pool": null
+ },
+ "j44": {
+  "status": "fitted",
+  "seconds": 1.5,
+  "argv": [
+   "j42_changepoint.py",
+   "FRAMES",
+   "--detector",
+   "local",
+   "--name",
+   "j44-localjump-w20"
+  ],
+  "pool": "source-first"
+ },
+ "j50": {
+  "status": "fitted",
+  "seconds": 0.8,
+  "argv": [
+   "j48_archetypes.py",
+   "W50",
+   "--corner",
+   "0.5",
+   "--name",
+   "j50-archetypes-corner"
+  ],
+  "pool": "source-first"
+ },
+ "j18": {
+  "status": "fitted",
+  "seconds": 1.0,
+  "argv": [
+   "j18_gmm.py",
+   "W50"
+  ],
+  "pool": "route-first"
+ },
+ "j19": {
+  "status": "fitted",
+  "seconds": 0.9,
+  "argv": [
+   "j18_gmm.py",
+   "W50",
+   "--rank",
+   "failure-rate",
+   "--name",
+   "j19"
+  ],
+  "pool": "route-first"
+ },
+ "j48": {
+  "status": "fitted",
+  "seconds": 0.8,
+  "argv": [
+   "j48_archetypes.py",
+   "W50"
+  ],
+  "pool": "source-first"
+ },
+ "j32": {
+  "status": "fitted",
+  "seconds": 1.4,
+  "argv": [
+   "j28_scene.py",
+   "cca",
+   "CACHE",
+   "W50",
+   "--name",
+   "j32-cca-source"
+  ],
+  "pool": "route-first"
+ },
+ "j62": {
+  "status": "fitted",
+  "seconds": 1.1,
+  "argv": [
+   "j62_sig.py",
+   "W50",
+   "FRAMES"
+  ],
+  "pool": "source-first"
+ },
+ "j58": {
+  "status": "fitted",
+  "seconds": 0.9,
+  "argv": [
+   "j56_dmd.py",
+   "W50",
+   "FRAMES",
+   "--feature",
+   "moduli",
+   "--name",
+   "j58-dmd-moduli-ward"
+  ],
+  "pool": "source-first"
+ },
+ "j31": {
+  "status": "fitted",
+  "seconds": 1.2,
+  "argv": [
+   "j28_scene.py",
+   "matched",
+   "CACHE",
+   "W50",
+   "--against",
+   "failing",
+   "--name",
+   "j31-matched-failing-source"
+  ],
+  "pool": "route-first"
+ },
+ "j36": {
+  "status": "fitted",
+  "seconds": 21.7,
+  "argv": [
+   "j36_experts.py",
+   "FRAMES",
+   "CACHE"
+  ],
+  "pool": "route-first"
+ }
+}
