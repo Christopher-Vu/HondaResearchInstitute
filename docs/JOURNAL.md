@@ -5,6 +5,28 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-09 — Biclustering family stopped after two tries; neither beats m23
+
+This session continued the biclustering search on the SimLingo H21b dev pool. A bicluster is a group of failing
+routes together with the few activation components they share. Every earlier family compared routes on the whole
+vector. The question was whether this kind of grouping matches the failure types better than m23, the current best
+grouping. It does not. Both tries rank below m23 (measured, rank-averaged): j65 −0.087 [−0.228, +0.010] and j66
+−0.039 [−0.132, +0.069]. Neither interval is above zero, so nothing was frozen and the held-out seeds (H27) were
+not touched.
+
+j65, from the previous worker, used spectral co-clustering. It found a grouping unlike m23's but missed m23's two
+small outlying groups. A label-free check showed why: those groups are routes about twice as large as the median,
+and co-clustering scales size away. So j66 changed only the algorithm. It used a plaid layer search, which keeps size
+and lets a route belong to several groups or to none. j66 found those small groups again, but most of its pool is m23's own axes.
+It equals m23 on two failure types and is lower on the pedestrian one. The family's stop rule (two tries at or below
+m23, and no sign of a new grouping) ended it at 2 of 5 tries. The method count is now 269.
+
+Two fixes to j66 were made on unlabelled data before scoring. A single start and an end-only pruning step gave no
+groups at all, so the search now starts from each route and prunes at each step. Details, numbers and what was not
+run are in [`results/h21/j65/report.md`](../results/h21/j65/report.md). The rows are in `VARIANTS.md`.
+
+---
+
 ## 2026-12-09 — Lane T added to the mock paper, poster and research page
 
 Chris's Lane T score (`results/closed-loop/score-T.json`, `holm.json`) landed on main this evening, and this
