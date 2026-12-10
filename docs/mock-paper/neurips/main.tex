@@ -120,6 +120,7 @@ method on them directly. We therefore score the recovery of failure groups that
 a benchmark knows and every method is blind to, and we read that as a proxy for
 finding unknown ones. % measured: Fail2Drive has 100 route pairs and 17 unseen scenarios (upstream-99p/docs/CITATION_AUDIT.md:235, fail2drive [confirmed]); each generalisation route has a base twin on the same road (Section 3, tag reused from ../main.tex); review 2026-12-10 r14 fix (d), concern 86: this sentence had no tag
 % review 2026-12-10 r14 fix (a), concern 89: "a twin route in the training distribution" read as if base routes were training data, which Fail2Drive forbids ("strictly as a held-out test set", docs/step0-trackA-findings.md:74); the paper's own word is "in-distribution": "Each shifted route is matched with an in-distribution counterpart" (quoted in docs/research/literature-review.md:29, not re-read from the PDF here); the twin is per route, not per scenario
+% cite audit r11: "Each shifted route is matched with an in-distribution counterpart" re-read from the arXiv 2604.08535v1 abstract (arxiv.org/abs/2604.08535v1, citation_abstract, fetched 2026-12-10); the clause is supported (results/h21/cite-audit-neurips-20261210-r11.md)
 Fail2Drive~\citep{gerstenecker2026fail2drive} suits this,
 because it matches each route with an unseen scenario to an in-distribution
 twin. The proxy creates its own risk. Known groups are
@@ -293,6 +294,7 @@ Table~\ref{tab:methods} lists the eight rows. Five read the driving model's
 activations, two read only what a vehicle fleet logs, and one reads camera
 frames through an outside model. Several rows share one recipe, which we call
 m03.
+% cite audit r11 (r10 item 4): principal components stay uncited on purpose: a standard step that makes no claim about any paper, and docs/paper cites no PCA source for it (header, lines 15-16)
 % design: PCA 32, cuts 2, 3, 5, up to 10 axes (docs/paper/methods.tex, The core recipe, m03) -- tag reused from ../main.tex
 It standardises one summary vector per route, keeps 32 principal components fit
 on all routes, builds a Ward hierarchical clustering~\citep{ward1963hierarchical}
@@ -1199,6 +1201,7 @@ The percentile lower end was never too high for m23 at any of the three sizes.
 No test used the 100-pair pools of the readings, and each row's groups stayed fixed.
 
 \paragraph{Rank transfer from the dev pool (post hoc, exploratory).}
+% cite audit r11 (r10 item 4): Spearman stays uncited on purpose: a named standard statistic used as a step, no claim about Spearman (1904), and docs/paper cites no source for it (header, lines 15-16)
 % measured (post hoc, exploratory): 24 rows, the 20 best H21b rows in VARIANTS.md plus B3-behaviour, B3-infraction, query-mean and img-mean-allseq; Spearman H21b against H27 0.21 [-0.25, 0.59] on the VARIANTS.md score (top-10 best match on CustomObstacles, PedestriansOnRoad and Wall) and 0.78 [0.47, 0.92] on the floor ratio; H21b top 5 minus the other 19 in mean drop 0.091 [0.018, 0.158] and 0.30 [0.17, 0.45]; floor-ratio top 5 j68, B3-infraction, query-mean, m23, j66; row bootstrap treats rows as independent while 17 of the 20 searched rows pool the whole-route L8 view, so intervals are too narrow; choosing the 20 on H21b pulls rho toward 0; 17 new H27 fits; rescores, not tries; H27's locked reading unchanged (results/h21/rank-transfer/report.md, Answer, Candidate set, Statistics, Limits; rank-transfer.json, recomputed in this review; protocol 426a433 before run.py 58a00d1, result ec09af8); review 2026-12-10 r14 fix (c), concern 87
 A later check, whose protocol was committed before it ran, rescored 24 rows on
 the dev pool and on H27: the 20 best rows of the dev-pool search and four rows
