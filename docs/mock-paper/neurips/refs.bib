@@ -263,6 +263,10 @@
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): roboart2025 [corrected]; roboart [corrected]
+% verified 2026-12-10 (cite audit r9): https://proceedings.mlr.press/v305/majumdar25a.html (title, six
+% authors, Proceedings of The 9th Conference on Robot Learning, PMLR 305, pp. 1615-1635, 2025-10-07);
+% arxiv 2502.06575 abstract: "discovering vulnerabilities of a policy with respect to environmental
+% factors, and predicting the corresponding performance degradation"
 @inproceedings{roboart2025,
   title     = {Predictive Red Teaming: Breaking Policies Without Breaking Robots},
   author    = {Majumdar, Anirudha and Sharma, Mohit and Kalashnikov, Dmitry and Singh, Sumeet and Sermanet, Pierre and Sindhwani, Vikas},
@@ -278,17 +282,24 @@
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): king [confirmed]
+% verified 2026-12-10 (cite audit r9): crossref 10.1007/978-3-031-19839-7_20 (title, five authors,
+% Computer Vision - ECCV 2022, LNCS, pp. 335-352, Springer); arxiv 2204.13683 abstract: "we propose
+% KING, which generates safety-critical driving scenarios" in CARLA by perturbing background traffic
 @inproceedings{hanselmann2022king,
   title     = {{KING}: Generating Safety-Critical Driving Scenarios for Robust Imitation via Kinematics Gradients},
   author    = {Hanselmann, Niklas and Renz, Katrin and Chitta, Kashyap and Bhattacharyya, Apratim and Geiger, Andreas},
   booktitle = {European Conference on Computer Vision (ECCV)},
   year      = {2022},
+  pages     = {335--352},
   doi       = {10.1007/978-3-031-19839-7_20},
   eprint    = {2204.13683},
   archivePrefix = {arXiv}
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): advsim [confirmed]
+% verified 2026-12-10 (cite audit r9): crossref 10.1109/CVPR46437.2021.00978 (title, eight authors,
+% CVPR 2021, pp. 9904-9913, IEEE); arxiv 2101.06549 abstract: "an adversarial framework to generate
+% safety-critical scenarios" that "can identify thousands of semantically meaningful safety-critical scenarios"
 @inproceedings{wang2021advsim,
   title     = {{AdvSim}: Generating Safety-Critical Scenarios for Self-Driving Vehicles},
   author    = {Wang, Jingkang and Pun, Ava and Tu, James and Manivasagam, Sivabalan and Sadat, Abbas and Casas, Sergio and Ren, Mengye and Urtasun, Raquel},
@@ -299,12 +310,16 @@
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): chatscene [confirmed]; chatscene-2024 [confirmed]
+% verified 2026-12-10 (cite audit r9): crossref 10.1109/CVPR52733.2024.01464 (title, Zhang, Xu, Li,
+% CVPR 2024, pp. 15459-15469, IEEE); arxiv 2405.14062 abstract: "an LLM-based agent ... to generate
+% safety-critical scenarios" in CARLA; its scenarios raise collision rates by 15% over baselines
 @inproceedings{zhang2024chatscene,
   title     = {{ChatScene}: Knowledge-Enabled Safety-Critical Scenario Generation for Autonomous Vehicles},
   author    = {Zhang, Jiawei and Xu, Chejian and Li, Bo},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   pages     = {15459--15469},
   year      = {2024},
+  doi       = {10.1109/CVPR52733.2024.01464},
   eprint    = {2405.14062},
   archivePrefix = {arXiv}
 }
@@ -327,6 +342,10 @@
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): corso-bbsv-survey [confirmed]
 % verified crossref 2026-11-20 (spot check, matches)
+% verified 2026-12-10 (cite audit r9): crossref 10.1613/jair.1.12716 (title, five authors, JAIR 72,
+% 2021-10-13); pages 377-428 from https://jair.org/index.php/jair/article/view/12716 and the arxiv
+% 2005.02979 journal_ref; abstract: tasks are "finding disturbances ... that cause the system to fail
+% (falsification), finding the most-likely failure, and estimating the probability that the system fails"
 @article{corso2021survey,
   title   = {A Survey of Algorithms for Black-Box Safety Validation of Cyber-Physical Systems},
   author  = {Corso, Anthony and Moss, Robert J. and Koren, Mark and Lee, Ritchie and Kochenderfer, Mykel J.},
@@ -393,6 +412,12 @@
 % improvement ... which results in second-order correctness"; crossref 10.1214/aos/1176350933 abstract
 % (Hall, Ann. Statist. 16:927-953, 1988), "we confirm Efron's conjecture that accelerated bias-correction is
 % second-order correct"; JASA full text not read
+% rechecked 2026-12-10 (cite audit r9): zbMATH review Zbl 0622.62039 (W. Vogel),
+% https://zbmath.org/?q=ti%3Abetter+bootstrap+confidence+intervals+au%3AEfron+py%3A1987, lists
+% J. Am. Stat. Assoc. 82, 171-200 with 7 discussions and a reply; says the interval uses the bootstrap
+% distribution's inverse and two constants with normal quantiles, without knowing the normalising
+% transformation (keywords: skewness corrections, second-order theory). JASA text still not read:
+% jstor.org/stable/2289144 and tandfonline.com returned bot checks; openalex marks it closed
 @article{efron1987better,
   title   = {Better Bootstrap Confidence Intervals},
   author  = {Efron, Bradley},
@@ -447,6 +472,13 @@
 % community" as species common to two districts over the total species in both, x 100; a
 % translation of the 1907 French original. The 1901 Bulletin SVSN 37:547-579 paper (datacite
 % 10.5169/seals-266450) was not read: e-periodica's PDF is behind a bot check
+% rechecked 2026-12-10 (cite audit r9): the 1901 papers were read from e-periodica's OCR text of
+% Bull. SVSN vol. 37, https://www.e-periodica.ch/download/bsv-002:1901:37/ocr-fulltext (the PDF is
+% still behind a bot check). "Etude comparative ..." (doi 10.5169/seals-266450, pp. 547-580 per
+% e-periodica) uses the "coefficient de communaute" and points back to "Distribution de la flore
+% alpine dans le Bassin des Dranses" (doi 10.5169/seals-266440, pp. 241-272), whose p. 253 works it
+% out as common species over all distinct species of both places, e.g. 53 common of 155 (101+107-53).
+% The 1912 translation stays the cited source; it states the same definition (p. 39)
 @article{jaccard1912distribution,
   title   = {The Distribution of the Flora in the Alpine Zone},
   author  = {Jaccard, Paul},
