@@ -119,9 +119,10 @@ The obstacle is that unknown groups have no labels, so nothing can score a
 method on them directly. We therefore score the recovery of failure groups that
 a benchmark knows and every method is blind to, and we read that as a proxy for
 finding unknown ones. % measured: Fail2Drive has 100 route pairs and 17 unseen scenarios (upstream-99p/docs/CITATION_AUDIT.md:235, fail2drive [confirmed]); each generalisation route has a base twin on the same road (Section 3, tag reused from ../main.tex); review 2026-12-10 r14 fix (d), concern 86: this sentence had no tag
+% review 2026-12-10 r14 fix (a), concern 89: "a twin route in the training distribution" read as if base routes were training data, which Fail2Drive forbids ("strictly as a held-out test set", docs/step0-trackA-findings.md:74); the paper's own word is "in-distribution": "Each shifted route is matched with an in-distribution counterpart" (quoted in docs/research/literature-review.md:29, not re-read from the PDF here); the twin is per route, not per scenario
 Fail2Drive~\citep{gerstenecker2026fail2drive} suits this,
-because each of its unseen scenarios comes with a twin route in the training
-distribution. The proxy creates its own risk. Known groups are
+because it matches each route with an unseen scenario to an in-distribution
+twin. The proxy creates its own risk. Known groups are
 few and small, and a search over many method settings on one model can find
 settings that match that model's known groups for reasons that do not carry to
 another model.
@@ -569,10 +570,11 @@ Pool size matters for these ratios. On the dev pool (seeds 24--26), m23's
 ratio is about 1.0 on a single seed, 1.64 to 2.00 on two seeds and 2.11 on all
 three, while the infraction log stays near 2 at every size. A single seed
 admits only one or two primary units (52 to 66 failing routes; UniAD has two
-units), so on single seeds few units and a small pool come together. (Its 2.40 in
+units), so on single seeds few units and a small pool come together. (m23's 2.40 in
 Figure~\ref{fig:transfer} is on the test pool, with 7 units instead of 6.)
 % review 2026-12-10 r14 cut, paired with the rank-transfer sentence added below: the subset medians (m23 1.51 to 2.11, B3-infraction 2.09 to 2.38; results/h21/pool-size/report.md:13-16) are given only in Appendix D now, with their tags (r13 named this paragraph as a cut candidate)
-Random subsets of 34, 50 and 67 pairs, checked protocol-first, confirm this
+% review 2026-12-10 r14 fix (d), concern 91: "Its" and "confirm this" pointed back past a parenthetical; the 2.40 is m23's SimLingo test-pool ratio, 0.150 / 0.0625 (line 546 tag; results/h21/chance-floor/report.md, section A), and what the subsets show is m23's rise with pool size (Appendix D; results/h21/pool-size/report.md:13-16)
+Random subsets of 34, 50 and 67 pairs, checked protocol-first, show the same rise
 (Appendix~\ref{app:inflation}).
 So a ratio compares cleanly only between pools of similar size.
 % measured (post hoc): subsets grow from a median 59 failing routes and 2.5 units at 34 pairs to 174 and 6 at 100 (results/h21/pool-size/report.md:13-16); UniAD 837 failing, 2 units (docs/research/comparison-table.md:6-8); review 2026-12-08 fix (b)
@@ -1208,12 +1210,20 @@ the other 19 (by 0.091, $[0.018, 0.158]$, and by 0.30, $[0.17, 0.45]$), but the
 floor ratio's five best include two rows not chosen there, the infraction log
 and \code{query-mean}, which is a try but was fixed by the plan. So a lead on the dev reports' score is
 weak evidence of a lead on fresh seeds, and the larger fall of the best rows is
-not limited to rows chosen on the dev pool. The intervals treat rows as independent, but 17
+not limited to rows chosen on the dev pool.
+% measured (post hoc, exploratory): among the 20 searched rows, PedestriansOnRoad's term carries 1.00 of the VARIANTS.md score's variance across rows on H21b and 0.98 on H27 (cov(term, total)/var(total); added after the first run, outside the protocol, post_protocol_descriptive in why.json); PedestriansOnRoad has 9 failing routes on H21b and 6 on H27; slope of H27 on H21b floor ratio 0.56 [0.32, 0.72], wholly inside (0, 1), "about half of an H21b lead survives on H27" (in the protocol); selection on H21b "produces part of the slope below 1 by itself" (results/h21/rank-transfer-why/report.md, Answer, "Why one unit decides", (b) table, Limits; protocol cd31474 before run.py c1822cd, result 07d62cb); the protocol's rule for part (a) gives no conclusion, so no causal word is used; review 2026-12-10 r14 fix (c), concern 90
+A follow-up on the same rows, also post hoc, finds that one small unit sets
+the order of the dev reports' score: among the 20 searched rows,
+PedestriansOnRoad (9 failing routes on the dev pool, 6 on H27) carries 100\%
+and 98\% of its spread, a share computed outside that check's protocol. On the
+floor ratio about half of a dev-pool lead carried to H27 (slope 0.56,
+$[0.32, 0.72]$).
+% review 2026-12-10 r14 cut, paired with the sentence above: "narrows their range and" and the clause "a later H27 score of those rows is not a held-out result", which repeats "no longer unseen"; the slope caveat joins the selection clause
+The intervals treat rows as independent, but 17
 of the 20 searched rows share m23's whole-route view, so they are too narrow;
-choosing the 20 on the dev pool narrows their range and pulls the correlation
-toward 0. The check fit 17 searched rows on H27 after its read, so H27 is no
-longer unseen for them, and a later H27 score of those rows is not a held-out
-result.
+choosing the 20 on the dev pool pulls the correlation toward 0 and the slope
+below 1. The check fit 17 searched rows on H27 after its read, so H27 is no
+longer unseen for them.
 
 \paragraph{Single seeds, the seeds-25-26 pool and the secondary metric.}
 % measured (post hoc): single-seed ratios, m23 1.09, 1.01, 1.04 on seeds 24-26 and 0.93, 1.32 on 27, 28; B3-infraction 2.11, 2.42, 2.01 against 1.88, 1.65; B3-behaviour 1.42, 1.65, 1.51 against 0.88, 1.07; no fresh seed below any row's rule bar; 1 or 2 primary units per seed (results/h21/per-seed-floor/report.md, Answer, table, Limits; protocol 9bab6aa, result 08202fb); review 2026-12-09 r8 fix (c), concern 45
