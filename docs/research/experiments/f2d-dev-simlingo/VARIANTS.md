@@ -2098,3 +2098,50 @@ pedestrian match (0.130). j68's pool was flagged before its score as converging 
 below m23's (0.238 against 0.288), so the top-10 gain is not chased: the moves left (another k, weighted or
 shared-neighbour edges, a different gamma list, mixing the two orders) would each pick a knob after reading these
 scores. Nothing is frozen, there is no `heldout-protocol.md`, and H27 was not read. Report: `results/h21/j67/report.md`.
+
+### Exploratory, H21b pool, laptop j69+ (2026-12-09), independent component analysis, rows written before any score
+
+Laptop worker 20261210-000142-25342. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can enter
+the UniAD read, and H27 is not read here.
+- **Family choice.** Every family so far groups failing routes by a distance (Ward, trajectories, topology,
+  signatures, communities) or into blocks of components (biclustering j65-j66, NMF j40-j41). `grep -i` for ICA,
+  independent component, FastICA, kurtosis, negentropy and non-Gaussian found no row on 2026-12-10. Independent
+  component analysis (ICA) asks a different question: along which directions in activation space are the failing
+  routes far from Gaussian? On a direction with a heavy tail (high excess kurtosis) most routes sit near zero and a
+  few sit far out, and a failure mode shared by a minority of routes should show up as one. The nearest rows: j48-j50
+  (archetypal analysis) describe the failing set by its extreme points, but as convex corners of the whole cloud, not
+  as directions; m47 (random-forest leaves) is the fallback family, already run once.
+- **Recipe.** `j69_ica.py`: each failing route is m15's point (window mean of `driving_queries` L8, standardised, PCA
+  32 on all routes, scores standardised; `j59_topo.failing_clouds`). FastICA (Hyvarinen 1999, sklearn 1.9.0, logcosh
+  contrast, unit-variance whitening, `random_state` 0, at most 2,000 iterations; not yet checked against the citation
+  ledger) is fitted on the 174 failing routes with 32 components. Each source is turned so its longer tail is positive
+  (the sign of its skewness), and each route gets a robust z score on it: (source − median) / (1.4826 × median
+  absolute deviation). A component's axis is the routes with robust z above 2. Components are taken in order of
+  excess kurtosis, highest first; an axis of fewer than 2 routes or equal to one already kept is skipped, until 10
+  axes. A route can be in several axes or none. Pooled window source first, then whole-route L8 (m23's order, as j59,
+  j62, j65 and j67): j69 is m23 with one change, its source. The brief's first suggested try scored the source alone;
+  this section pools from the first try because m23 itself is pooled and every family since j59 scored its first try
+  pooled, so a source-alone row would compare unlike with unlike. The recipe (32 components, logcosh, the robust z
+  above 2 rule, kurtosis order) was committed in `b82350e` before any H21b output was seen. Tests:
+  `tests/test_j69_ica.py` (robust z and the tail side; a planted 10-point minority pushed along a direction mixing 8
+  dimensions is the first axis, whole, with at most 6 others, in 10 of 10 draws; axes distinct and deterministic).
+- **Label-free checks** printed by the script before scoring: whether FastICA converged, every component's excess
+  kurtosis, axis sizes, routes in no axis and in two or more, the median norm of axis members against all failing
+  routes, the stability of the axes over FastICA seeds 1-9 (best-match Jaccard of each seed 0 axis to that seed's
+  axes, median), and j65's co-membership checks (Spearman of co-membership distance with the distance between route
+  means; above 0.9 means it collapses to m15 and is not scored) beside Ward's yardstick. `match.py` gives best-match
+  Jaccard to m15's and m23's axes.
+- **Pool and scoring** exactly as `results/h21/j67/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Outputs `results/h21/j69/`. The tried count starts at 271 (other workers may be adding rows in parallel; the
+  orchestrator reconciles the count).
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j69/heldout-protocol.md` and the section stops; this worker does
+  not score H27. A try after j69 runs only if no earlier try is a lead, changes one thing, and takes its reason from
+  label-free output or the scores already read; its row is committed before its score. Stop early when two tries sit
+  at or below m23 with intervals including or below zero and no label-free sign of a different grouping.
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j69 | 2026-12-10 | H21b | `j69_ica.py` defaults: m15's points for the 174 failing routes; FastICA, 32 components, logcosh, seed 0; each source turned to its longer tail; axis = routes beyond robust z 2; components by excess kurtosis, highest first, to 10 distinct axes; pooled window source first, then whole-route L8. Label-free output before scoring: FastICA converged; excess kurtosis of the 32 components 54.9, 46.3, 46.0, 40.8, 35.0, 32.2, 28.9, 28.7, 24.3, 20.4, then 20.0 down to 2.5 (every component heavy-tailed); source sizes 11, 15, 11, 16, 15, 14, 10, 13, 11, 15; 78 of 174 failing routes in no axis, 25 in two or more (axes overlap by 0 to 3 routes); median norm of axis members 6.34 against 5.58 for all failing routes; stability over FastICA seeds 1-9: median best-match Jaccard 0.89, per axis 0.92, 1.00, 1.00, 0.81, 0.87, 0.81, 0.90, 1.00, 0.75, 0.08 (the 10th axis is not stable); Spearman of co-membership distance with route-mean distance 0.34, 0.18 over pairs both in some axis (Ward yardstick 0.59), with Ward's co-membership 0.09, so no collapse; best-match Jaccard to m15's axes 0.08 to 0.38, and of m15's axes to the source 0.06 to 0.38 (a grouping unlike m15's; the union of the axes holds all of m15's 7-, 4- and 3-route groups and 3 of its 8-route group, but split across axes); pooled 11, 166, 15, 8, 11, 16, 12, 15, 116, 14; m23's axes matched in the pool at 0.95, 0.29, 1.00, 0.07, 1.00, 1.00, 0.12, 0.23, 0.27, 0.62 (its 7-route, second 8-route, 20-route, 38-route and 4-route axes missing) | | | 271 + 1 |
