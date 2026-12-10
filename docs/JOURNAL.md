@@ -5,6 +5,31 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-10 — Why the two rank-transfer scores disagree, and what an H21b lead is worth on H27
+
+The previous session found that a method's rank on the H21b dev pool predicts its rank on the H27 fresh pool on
+the floor ratio (many units, over the random floor) but not on the `VARIANTS.md` score (top-10 best match on three
+named units). Future method searches need to know what an H21b lead is worth before they freeze one. This session
+re-scored the same 24 rows with their recorded axes, unit by unit, and fitted a straight line from H21b score to
+H27 score. Nothing was refit, so the count stays 273. The protocol was committed first (cd31474). H27 is no longer
+held out for these 24 rows; its locked read is unchanged.
+
+Measured: by the protocol's rule the decomposition gives **no conclusion**. Switching from the top-10 best match to
+the rank-averaged best match raises the rank correlation by 0.36 and 0.25, but both intervals just reach below 0.
+Switching to the non-search units does not help at all. What the numbers do show is that one small unit sets the
+`VARIANTS.md` order: among the 20 searched rows, Wall and CustomObstacles take nearly the same value for most rows,
+so PedestriansOnRoad (9 failing routes on H21b, 6 on H27) carries 98 to 100% of the score's spread, and its best
+match jumps between pools. On the floor ratio the slope of H27 on H21b is 0.56 [0.32, 0.72], so about half of an
+H21b lead survives. On the `VARIANTS.md` score it is 0.33 [−0.18, 0.69], so no lead on that score is shown to carry
+over. m23 fell further below the line than any other row, so "beat m23 on H27" is a low bar; against a typical
+rival, a floor-ratio lead of about 0.44 would be needed (arithmetic, not in the protocol), and the current H21b
+leader leads by 0.13.
+
+The gate reproduced every stored score exactly, a second run was byte-identical, and `check.py` recounted the
+headline numbers. Three descriptive quantities were added after the first run and are labelled so. No line went
+into `research/findings.md`, because neither rule gave a clear answer on both scores. Details are in
+[`results/h21/rank-transfer-why/report.md`](../results/h21/rank-transfer-why/report.md).
+
 ## 2026-12-10 — Rank on the H21b dev pool only partly predicts rank on the H27 fresh pool
 
 Every method search so far is developed on H21b (SimLingo seeds 24 to 26) and treats H27 (fresh seeds 27 and 28)
