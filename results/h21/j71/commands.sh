@@ -42,3 +42,20 @@ try_j71() {  # recipe committed in 191d40b before any H21b output. Try 273 + 1.
   labelfree j71  # before scoring
   $PY $OUT/pairs.py $OUT/axes/j71-source.json  # label-free: distinct pairs per axis (route id and pair only)
 }
+
+# LAPTOPWORKER 20261210-053645-26593 finished the section from here (j72-j73 recipes as in VARIANTS.md rows committed in 9cbc0dc).
+try_j72() {  # not scored: its pool repeats j71's
+  $PY $D/j71_motifs.py $W50 $FRAMES --exclusion --name j72-motifs --output $OUT/axes/j72-source.json
+  $PY $D/pool_axes.py --name j72-motifsL8+routeL8 --source $OUT/axes/j72-source.json --source $OUT/axes/route-L8.json --output $OUT/axes/j72.json
+  labelfree j72
+}
+try_j73() {  # row committed in 9cbc0dc before its score. Try 273 + 2.
+  $PY $D/j71_motifs.py $W50 $FRAMES --exclusion --length 20 --name j73-motifs --output $OUT/axes/j73-source.json
+  $PY $D/pool_axes.py --name j73-motifsL8+routeL8 --source $OUT/axes/j73-source.json --source $OUT/axes/route-L8.json --output $OUT/axes/j73.json
+  labelfree j73
+  $PY $OUT/pairs.py $OUT/axes/j73-source.json
+  $PY $OUT/match.py $OUT/axes/j73-source.json $OUT/axes/j71-source.json
+  $PY $OUT/match.py $OUT/axes/j73.json $OUT/axes/j71.json
+}
+score j71 274  # rescored in this session to confirm reproduction
+score j73 275
