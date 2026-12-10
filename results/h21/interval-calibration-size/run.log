@@ -1,3 +1,23 @@
 nice: setpriority: Operation not permitted
 gates 1 and 2 passed: truth and 114 sub-pool-0 values within 1e-09; sub-pool 0 took 42 s
 nice -n 10 /opt/miniconda3/bin/python  gate  33.64s user 7.72s system 96% cpu 42.850 total
+Wed Dec  9 19:04:27 PST 2026
+( for k in 0 1; do; nice -n 10 /opt/miniconda3/bin/python $D/run.py shard $k )  4106.68s user 932.70s system 194% cpu 43:14.89 total
+Wed Dec  9 19:47:42 PST 2026
+{
+ "0.3": {
+  "percentile": "calibrated in j09",
+  "basic": "not calibrated in any row",
+  "bca": "not calibrated in any row"
+ },
+ "0.7": {
+  "percentile": "not calibrated in any row",
+  "basic": "not calibrated in any row",
+  "bca": "not calibrated in any row"
+ },
+ "0.5": {
+  "percentile": "calibrated in j09",
+  "basic": "not calibrated in any row",
+  "bca": "not calibrated in any row"
+ }
+}
