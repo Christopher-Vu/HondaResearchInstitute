@@ -20,6 +20,32 @@ CustomObstacles scores and lose PedestriansOnRoad (0.054 and 0.070 against 0.444
 most of this score's spread. The two windows gave partly different groupings but almost the same score. The count is
 now 275. Details: `results/h21/j71/report.md`; the stop note is in `VARIANTS.md` under the j71+ section.
 
+---
+
+## 2026-12-10 — Which H21b score should freeze a new method
+
+Method searches still pick leads on the three-unit `VARIANTS.md` score, which the previous session showed transfers
+poorly to the fresh H27 pool. This session asked which H21b score, and which margin over m23, should decide whether
+a new method is frozen and sent to H27. It compared four candidate scores on the same 24 rows with their recorded
+axes: the three-unit score, the floor ratio, the three-unit score without PedestriansOnRoad, and the median over
+primary units of the per-unit margin. The freeze rule was "the margin over m23 has a pair-clustered 95% interval
+above 0" (pairs of routes resampled together), judged by leaving one row out at a time. The protocol was committed
+first (39c90c1). The 24 rows' H27 scores were already known, so this is post hoc; it chooses no method.
+
+Measured: **no row clears m23 on H21b with an interval on any candidate**, so no rule froze anything and the 24 rows
+do not decide the freeze score. The floor-ratio interval against m23 is about 1.6 floor-ratio units wide, and the
+largest lead any search produced is +0.40. Rank transfer: the floor ratio 0.78 [0.47, 0.92], the score without
+PedestriansOnRoad 0.54 [0.02, 0.87], the three-unit score 0.21 [−0.25, 0.59], and the per-unit median −0.69 (it
+reverses order; not investigated). Described only, not in the rule: freezing on point margins, the floor ratio
+froze j68, B3-infraction and query-mean, and all three beat m23 on H27; the other candidates made a false freeze or
+froze nothing. The protocol wrongly said most rows beat m23 on H27; the count is 10 of 23, and the report corrects it.
+
+The gate reproduced every stored score (largest difference 2.8e-17), a second run was byte-identical, and `check.py`
+recounted the numbers from a separate run's per-unit scores. No line went into `research/findings.md`. Details:
+`results/h21/freeze-rule/report.md`.
+
+---
+
 ## 2026-12-10 — Why the two rank-transfer scores disagree, and what an H21b lead is worth on H27
 
 The previous session found that a method's rank on the H21b dev pool predicts its rank on the H27 fresh pool on

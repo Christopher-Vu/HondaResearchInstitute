@@ -1,0 +1,154 @@
+nice: setpriority: Operation not permitted
+{
+ "gate": {
+  "largest_score_difference": 2.7755575615628914e-17,
+  "spearman_difference": {
+   "variants": 0.0,
+   "floor_ratio": 0.0
+  },
+  "limit": 1e-09
+ },
+ "reading": {
+  "passing": [],
+  "answer": null,
+  "clear": false,
+  "reading": "the 24 rows do not decide the freeze score"
+ },
+ "A": {
+  "rho": [
+   0.2073170928342564,
+   [
+    -0.24659958846245725,
+    0.5905174086367178
+   ]
+  ],
+  "default": {
+   "frozen": 0,
+   "hits": 0,
+   "false_freezes": 0,
+   "misses": 10,
+   "correct_passes": 13,
+   "base_rate": [
+    10,
+    23
+   ],
+   "chance_no_false_freeze_if_random": 1.0
+  },
+  "loo": {
+   "frozen": 0,
+   "hits": 0,
+   "false_freezes": 0,
+   "misses": 10,
+   "correct_passes": 13,
+   "base_rate": [
+    10,
+    23
+   ],
+   "chance_no_false_freeze_if_random": 1.0
+  },
+  "bar": 0.0
+ },
+ "B": {
+  "rho": [
+   0.7771254804280341,
+   [
+    0.47024216438794275,
+    0.9213840345434381
+   ]
+  ],
+  "default": {
+   "frozen": 0,
+   "hits": 0,
+   "false_freezes": 0,
+   "misses": 10,
+   "correct_passes": 13,
+   "base_rate": [
+    10,
+    23
+   ],
+   "chance_no_false_freeze_if_random": 1.0
+  },
+  "loo": {
+   "frozen": 0,
+   "hits": 0,
+   "false_freezes": 0,
+   "misses": 10,
+   "correct_passes": 13,
+   "base_rate": [
+    10,
+    23
+   ],
+   "chance_no_false_freeze_if_random": 1.0
+  },
+  "bar": 0.0
+ },
+ "C": {
+  "rho": [
+   0.536731006007011,
+   [
+    0.02064355100549146,
+    0.8736659884437479
+   ]
+  ],
+  "default": {
+   "frozen": 0,
+   "hits": 0,
+   "false_freezes": 0,
+   "misses": 10,
+   "correct_passes": 13,
+   "base_rate": [
+    10,
+    23
+   ],
+   "chance_no_false_freeze_if_random": 1.0
+  },
+  "loo": {
+   "frozen": 0,
+   "hits": 0,
+   "false_freezes": 0,
+   "misses": 10,
+   "correct_passes": 13,
+   "base_rate": [
+    10,
+    23
+   ],
+   "chance_no_false_freeze_if_random": 1.0
+  },
+  "bar": 0.0
+ },
+ "D": {
+  "rho": [
+   -0.689145110932339,
+   [
+    -0.8859717766377863,
+    -0.34672816289196196
+   ]
+  ],
+  "default": {
+   "frozen": 0,
+   "hits": 0,
+   "false_freezes": 0,
+   "misses": 10,
+   "correct_passes": 13,
+   "base_rate": [
+    10,
+    23
+   ],
+   "chance_no_false_freeze_if_random": 1.0
+  },
+  "loo": {
+   "frozen": 0,
+   "hits": 0,
+   "false_freezes": 0,
+   "misses": 10,
+   "correct_passes": 13,
+   "base_rate": [
+    10,
+    23
+   ],
+   "chance_no_false_freeze_if_random": 1.0
+  },
+  "bar": 0.0
+ }
+}
+nice -n 10 env PYTHONPATH=src python results/h21/freeze-rule/run.py  2.17s user 0.26s system 85% cpu 2.857 total
