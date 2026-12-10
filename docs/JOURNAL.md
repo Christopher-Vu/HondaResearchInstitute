@@ -5,6 +5,23 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-10 — CP tensor decomposition (j74-j75): no lead, family stopped at 277 tries
+
+The method search on the H21b dev pool looks for a way to group failing routes that beats m23. No earlier family had
+factored the routes x frames x components tensor jointly, so this session tried CP (PARAFAC) decomposition: the
+tensor is written as a sum of terms, each a route loading times a time profile times a component profile, and the
+failing routes that load heavily on one term form a group. tensorly is not installed, so the fit is a short numpy
+alternating least squares in `src/discovery/j74_cp.py`.
+
+Measured: j74 (rank 10, 20 resampled frames) scored rank-averaged 0.209, minus m23 −0.079 [−0.189, −0.018]; j75 (each
+component scaled to unit size) 0.167, minus m23 −0.121 [−0.263, +0.013]. Neither interval is above zero, so neither
+is a lead and the stop rule held after two tries; H27 was not read. Both lose PedestriansOnRoad again (0.200 and
+0.059 against 0.444). The label-free output shows near-degenerate fits (two terms nearly cancel) and unstable axes,
+so the groups are partly artefacts of the fit. The descriptive floor-ratio margin of j74 over m23 is +0.209, with an
+interval from −0.71 to +1.27. The count is now 277. Details: `results/h21/j74/report.md`.
+
+---
+
 ## 2026-12-10 — Temporal motifs (j71-j73) finished: no lead, family stopped at 275 tries
 
 The method search on the H21b dev pool looks for a way to group failing routes that beats m23. A previous worker

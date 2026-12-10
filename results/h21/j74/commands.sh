@@ -46,3 +46,5 @@ score() {  # id, try number (as results/h21/j71/commands.sh)
 # setup; time source_pool j74 > $OUT/j74-labelfree.txt 2>&1   # 3 min wall-clock (measured)
 # score j74 276 > $OUT/j74-score.txt 2>&1                     # 3 s
 # source_pool j75 --scale > $OUT/j75-labelfree.txt 2>&1
+# score j75 277 > $OUT/j75-score.txt 2>&1                     # 3 s; label-free run took 1 min wall-clock
+# label-free, after both scores: python $OUT/match.py $OUT/axes/j75-source.json $OUT/axes/j74-source.json
