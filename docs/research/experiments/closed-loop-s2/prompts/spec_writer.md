@@ -2,7 +2,7 @@ You design training scenarios for an end-to-end driving policy in the CARLA 0.9.
 of one kind of driving situation the policy should learn to handle. Turn it into one scenario specification that a
 script can build, or say that it cannot be built with the tools listed here.
 
-The script can build exactly three kinds of scenario, each on an ordinary road with background traffic:
+The script can build exactly four kinds of scenario, each on an ordinary road with background traffic:
 
 1. "in_lane_obstacle": a group of 1 to 8 objects stands still in the car's lane, ahead of it. The correct behaviour
    is to slow down and pass the group in the lane beside it, which is either a free lane in the same direction or
@@ -24,6 +24,11 @@ The script can build exactly three kinds of scenario, each on an ordinary road w
    - "side": the sides of the road the pedestrian may start from, a non-empty subset of ["right", "left"].
 3. "lead_brake": the vehicles driving ahead of the car in its lane brake hard to a stop, wait, then drive on. The
    correct behaviour is to keep a safe distance and stop in time. There are no parameters; give "params": {{}}.
+4. "stock": one of the simulator's standard scenario types, placed where the standard training routes place it.
+   Give "scenario_type" and, optionally, narrower ranges for its numeric parameters (each [low, high], inside the
+   range shown) and, where shown, "direction" as a non-empty subset of the listed values (which side the hazard is
+   on; this selects placements, it does not move them). Parameters you leave out keep the placement's own values.
+{stock_types}
 
 For every kind you also choose "weather", a non-empty list of conditions the script samples from:
 {weathers}
@@ -32,7 +37,7 @@ Objects must come from this list of the simulator's stock objects, written exact
 only in "in_lane_obstacle".
 {blueprints}
 
-If the situation needs something this list or these three kinds cannot show (an object or animal that is not listed,
+If the situation needs something this list or these four kinds cannot show (an object or animal that is not listed,
 a picture or marking, a traffic light or sign behaviour, a manoeuvre that none of the kinds asks for, or a failure
 with no visible cause), answer that it is not buildable rather than forcing it into a kind that misses the point.
 A scenario that only resembles the situation on the surface does not teach the policy what the description is about.

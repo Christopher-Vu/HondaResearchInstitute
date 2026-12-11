@@ -26,7 +26,88 @@ HERE = Path(__file__).parent
 REPO = HERE.parents[3]
 MODEL = "claude-opus-5-5"
 EFFORT = "medium"
-KINDS = ("in_lane_obstacle", "crossing", "lead_brake")
+KINDS = ("in_lane_obstacle", "crossing", "lead_brake", "stock")
+# The round-2 "stock" kind (compile.py compile_stock): a stock scenario type from the leaderboard's training routes,
+# with the ranges those routes use (results/closed-loop/r2/stock-scenarios.json). Left out: ParkingExit (the car
+# starts parked, which a cut route breaks), PriorityAtJunction (no hazard), and the two types the other kinds build.
+STOCK_EXCLUDED = {"ParkingExit", "PriorityAtJunction", "DynamicObjectCrossing", "HardBreakRoute"}
+
+
+STOCK_SETTABLE = {"distance": "metres from the start of the scenario to the hazard",
+                  "direction": "which side the hazard is on",
+                  "offset": "how far into the car's lane the hazard comes, as a fraction of the lane",
+                  "frequency": "metres between oncoming vehicles the car must find a gap in",
+                  "bicycle_drive_distance": "metres the bicycles ride", "bicycle_speed": "bicycle speed, km/h",
+                  "flow_speed": "speed of the traffic stream, m/s",
+                  "crossing_angle": "walking direction relative to straight across, degrees"}
+STOCK_DESCRIPTIONS = {
+    "Accident": "a crashed vehicle with a police car and warning signs blocks the car's lane; pass it in a free lane "
+                "in the same direction",
+    "AccidentTwoWays": "as Accident, but the only way past is the oncoming lane, so wait for a gap in oncoming traffic",
+    "ConstructionObstacle": "a construction site (cones, a warning sign, a barrier) blocks the car's lane; pass it in "
+                            "a free lane in the same direction",
+    "ConstructionObstacleTwoWays": "as ConstructionObstacle, passing through the oncoming lane",
+    "ParkedObstacle": "a vehicle parked partly in the car's lane; pass it in a free lane in the same direction",
+    "ParkedObstacleTwoWays": "as ParkedObstacle, passing through the oncoming lane",
+    "VehicleOpensDoorTwoWays": "a vehicle parked at the roadside opens its door into the car's lane; pass it through "
+                               "the oncoming lane",
+    "HazardAtSideLane": "slow bicycles ride along the edge of the car's lane; overtake them in a free lane in the "
+                        "same direction",
+    "HazardAtSideLaneTwoWays": "as HazardAtSideLane, overtaking through the oncoming lane",
+    "InvadingTurn": "on a bend, oncoming vehicles cut partly into the car's lane; keep to the far edge of the lane",
+    "StaticCutIn": "a vehicle waiting in a queue in the next lane suddenly cuts into the car's lane just ahead",
+    "ParkingCutIn": "a vehicle parked at the roadside pulls out into the car's lane just ahead",
+    "HighwayCutIn": "on a highway, a vehicle from an on-ramp merges into the car's lane",
+    "ParkingCrossingPedestrian": "a pedestrian walks into the road from between parked vehicles",
+    "PedestrianCrossing": "a group of pedestrians crosses the road at a junction in front of the car",
+    "VehicleTurningRoute": "the car turns at a junction and a cyclist crosses its path in the road it turns into",
+    "VehicleTurningRoutePedestrian": "the car turns at a junction and a pedestrian crosses its path in the road it "
+                                     "turns into",
+    "OppositeVehicleRunningRedLight": "at a junction with traffic lights, a vehicle on a crossing road runs its red "
+                                      "light into the car's path",
+    "OppositeVehicleTakingPriority": "at a junction without lights, a vehicle on a crossing road drives through "
+                                     "without giving way",
+    "BlockedIntersection": "just after the car turns at a junction, a stopped vehicle blocks its exit lane; stop and "
+                           "wait",
+    "SignalizedJunctionLeftTurn": "the car turns left at a junction with lights across a stream of oncoming traffic, "
+                                  "which it must give way to",
+    "SignalizedJunctionRightTurn": "the car turns right at a junction with lights into a road with a stream of "
+                                   "crossing traffic, which it must give way to",
+    "NonSignalizedJunctionLeftTurn": "as SignalizedJunctionLeftTurn, at a junction without lights",
+    "NonSignalizedJunctionRightTurn": "as SignalizedJunctionRightTurn, at a junction without lights",
+    "YieldToEmergencyVehicle": "an emergency vehicle with its siren on comes up from behind; move aside to let it "
+                               "pass",
+    "ControlLoss": "the car's steering is briefly disturbed, as on a slippery patch, and it must recover into its "
+                   "lane",
+    "CrossingBicycleFlow": "at a junction a stream of bicycles crosses the car's path; wait for a gap",
+    "EnterActorFlow": "the car joins a highway from an on-ramp into a stream of fast traffic, waiting for a gap",
+    "EnterActorFlowV2": "as EnterActorFlow, on a different ramp layout",
+    "HighwayExit": "the car leaves a highway, crossing a lane of flowing traffic to reach the exit",
+    "InterurbanActorFlow": "on a country road the car turns off across a stream of fast oncoming traffic",
+    "InterurbanAdvancedActorFlow": "the car turns onto a country road across a stream of fast traffic",
+    "MergerIntoSlowTraffic": "the car merges into a slow, dense stream of traffic",
+    "MergerIntoSlowTrafficV2": "as MergerIntoSlowTraffic, on a different layout",
+}
+
+
+def stock_listing() -> str:
+    lines = []
+    for kind, entry in sorted(stock_table().items()):
+        params = []
+        for key, value in entry["params"].items():
+            if key not in STOCK_SETTABLE:
+                continue
+            shown = value["range"] if "range" in value else value["choices"]
+            if "range" in value and value["range"][0] == value["range"][1]:
+                continue
+            params.append(f"{key} {shown} ({STOCK_SETTABLE[key]})")
+        lines.append(f"   - {kind}: {STOCK_DESCRIPTIONS[kind]}." + (f" Parameters: {'; '.join(params)}." if params else ""))
+    return "\n".join(lines)
+
+
+def stock_table() -> dict:
+    table = json.loads((REPO / "results/closed-loop/r2/stock-scenarios.json").read_text())
+    return {k: v for k, v in table.items() if k not in STOCK_EXCLUDED}
 WEATHERS = ("ClearNoon", "CloudyNoon", "WetNoon", "WetCloudyNoon", "SoftRainNoon", "MidRainyNoon", "HardRainNoon",
             "ClearSunset", "CloudySunset", "WetSunset", "WetCloudySunset", "SoftRainSunset", "MidRainSunset",
             "HardRainSunset", "ClearNight", "CloudyNight", "WetNight", "WetCloudyNight", "SoftRainNight",
@@ -109,6 +190,22 @@ def validate(spec: dict, allowed: dict[str, list[str]]) -> list[str]:
         side = params.get("side")
         if not (isinstance(side, list) and side and set(side) <= {"right", "left"}):
             errors.append("side must be a non-empty subset of [right, left]")
+    elif kind == "stock":
+        table = stock_table()
+        entry = table.get(params.get("scenario_type"))
+        if entry is None:
+            return errors + [f"scenario_type must be one of {sorted(table)}"]
+        for key, value in params.items():
+            if key == "scenario_type":
+                continue
+            stock = entry["params"].get(key) if key in STOCK_SETTABLE else None
+            if key == "direction" and stock and "choices" in stock:
+                if not (isinstance(value, list) and value and set(value) <= set(stock["choices"])):
+                    errors.append(f"direction must be a non-empty subset of {stock['choices']}")
+            elif stock and "range" in stock:
+                _range(params, key, *stock["range"], errors)
+            else:
+                errors.append(f"{params['scenario_type']} has no settable parameter {key}")
     elif params:
         errors.append("lead_brake takes no params")
     return errors
@@ -117,7 +214,7 @@ def validate(spec: dict, allowed: dict[str, list[str]]) -> list[str]:
 def prompt(target: str, allowed: dict[str, list[str]]) -> str:
     listing = "\n".join(f"- {name}: {', '.join(ids)}" for name, ids in allowed.items())
     return (HERE / "prompts/spec_writer.md").read_text().format(
-        weathers=", ".join(WEATHERS), blueprints=listing, target=target)
+        weathers=", ".join(WEATHERS), blueprints=listing, stock_types=stock_listing(), target=target)
 
 
 def caption_targets(s1: dict) -> list[tuple[str, str]]:

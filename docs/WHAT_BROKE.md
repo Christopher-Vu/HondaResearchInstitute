@@ -8,6 +8,17 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-10 — Round 2 discovery drives: wrong venv, then no frames
+
+Expected: the round-2 base-model discovery drives (73 unseen Fail2Drive routes x seeds 107-112, `route_sample.sbatch`)
+to save the model's camera inputs for captioning. First submission: every route died in 2 min with `No module named
+'laspy'`, because `route_sample.sbatch` defaults to SimLingo's venv; TF++ needs `POLICY_VENV_LOCAL_TAR=.../tfpp-venv.tar`
+plus the staged Fail2Drive server (`CARLA_LOCAL_TAR`, `CARLA_LOCAL_BUILD=fail2drive`), as `f2d-tfpp-smoke.yaml`'s
+header says. Second submission drove fine but saved no frames: `HRI_UNPOOLED=0`, set to skip the large unpooled
+tensors, also switches off `capture/inputs` (`tfpp_agent.py` gates both on one flag). Cancelled after ~10 min and
+resubmitted with capture on (42902691-710); the frame-less runs are set aside in `results/savio/r2-nocapture/` and not
+used. Base-model outcomes only, so nothing was re-rolled that the analysis depends on.
+
 ## 2026-12-10 — TF++'s Bench2Drive driving scores went up to 33,296 out of 100
 
 Expected: Lane T's H4 (driving score A2 - A0 on 59 Bench2Drive routes) on the usual 0-100 scale. Got: an estimate of

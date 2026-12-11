@@ -2,6 +2,7 @@
 """Closed-loop S2 compiler (chris-plans EXECUTION-PLAN S2): one scenario spec -> N leaderboard 2.0 route files.
 
     python compile.py SPEC.json OUT_DIR N SEED TOWN [TOWN ...]
+    python compile.py STOCK_SPEC.json OUT_DIR N SEED train|dev      # the round-2 "stock" kind (compile_stock)
 
 Runs with no simulator: the maps are read from the stock CARLA build's OpenDRIVE files ($CARLA_ROOT, the carla
 module on PYTHONPATH). Each variant draws, from Random(SEED*100003 + i): a town, the spec's parameters, a weather
@@ -121,6 +122,67 @@ def place(spec: dict, rng: random.Random, lanes: list, tries: int = 4000):
     return None
 
 
+def stock_placements(kind: str, split: str) -> list:
+    """(long route, scenario) for every placement of `kind` in the leaderboard's training routes outside Town13 (all
+    in Town12), on the split's roads: every 5th long route in file order (18 of 90) is "dev", the rest "train", so
+    dev variants drive roads no training variant uses. STOCK_ROUTES names the file (default: SimLingo's leaderboard
+    copy, routes_training.xml)."""
+    import xml.etree.ElementTree as ET
+    path = Path(os.environ.get("STOCK_ROUTES", Path(__file__).resolve().parents[4]
+                               / ".runtime/simlingo/leaderboard/data/routes_training.xml"))
+    routes = [r for r in ET.parse(path).getroot().iter("route") if r.get("town") != "Town13"]
+    return [(route, s) for i, route in enumerate(routes) if (i % 5 == 0) == (split == "dev")
+            for s in route.iter("scenario") if s.get("type") == kind]
+
+
+def compile_stock(spec: dict, out: Path, n: int, seed: int, split: str) -> list[dict]:
+    """The round-2 "stock" kind (round-2 brief §5.3): variant i takes a random stock placement of the spec's type
+    (optionally only those whose direction is in the spec's list), redraws each numeric parameter the spec gives
+    within its range, keeps every other element of the placement, draws the weather, and cuts the long route from
+    the last waypoint at least 60-120 m before the trigger to the first one at least 40 m past the hazard."""
+    import copy
+    import xml.etree.ElementTree as ET
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "adapters/simlingo"))
+    from cut_routes import cut_bounds, cut_route, required_tail_m, trigger_of
+    from pilot_routes import waypoints
+    p = dict(spec["params"])
+    kind, directions = p.pop("scenario_type"), p.pop("direction", None)
+    pool = [(r, s) for r, s in stock_placements(kind, split)
+            if directions is None or (s.find("direction") is not None and s.find("direction").get("value") in directions)]
+    out.mkdir(parents=True, exist_ok=True)
+    records = []
+    for i in range(n):
+        rng = random.Random(seed * 100003 + i)
+        for _ in range(50):
+            route, scenario = rng.choice(pool)
+            scenario = copy.deepcopy(scenario)
+            drawn = {key: draw(rng, lo_hi) for key, lo_hi in p.items()}
+            for key, value in drawn.items():
+                element = scenario.find(key)
+                if element is None:
+                    element = ET.SubElement(scenario, key)
+                element.set("value", str(value))
+            points = waypoints(route)
+            bounds = cut_bounds(points, trigger_of(scenario), rng.uniform(60, 120), required_tail_m(scenario, 40))
+            if bounds is not None:
+                break
+        else:
+            records.append({"variant": i, "placed": False})
+            continue
+        cut = cut_route(route, scenario, bounds, 0)
+        weather = rng.choice(spec["weather"])
+        holder = cut.find("weathers")
+        if holder is not None:
+            cut.remove(holder)
+        cut.insert(0, ET.fromstring(f"<weathers>{weather_xml(weather)}</weathers>"))
+        name = f"{out.name}_v{i:04d}"
+        (out / f"{name}.xml").write_text(f"<routes>{ET.tostring(cut, encoding='unicode')}</routes>\n")
+        records.append({"variant": i, "town": route.get("town"), "placed": True, "file": f"{name}.xml",
+                        "type": kind, "source_route": route.get("id"), "weather": weather, "params": drawn})
+    (out / "variants.json").write_text(json.dumps(records, indent=1))
+    return records
+
+
 def weather_xml(name: str) -> str:
     w = getattr(carla.WeatherParameters, name)
     attrs = " ".join(f'{k}="{getattr(w, k):.1f}"' for k in WEATHER_KEYS)
@@ -170,5 +232,11 @@ if __name__ == "__main__":
     spec = spec.get("spec", spec)
     if not spec.get("authorable"):
         raise SystemExit(f"{spec_file} is not authorable")
-    recs = compile_spec(spec, out_dir, n, seed, towns)
-    print(f"{sum(r['placed'] for r in recs)}/{n} placed;", {t: sum(r['town'] == t for r in recs) for t in towns})
+    if spec["kind"] == "stock":  # the stock routes are all Town12; the one TOWN argument is the split, train or dev
+        if towns not in (["train"], ["dev"]):
+            raise SystemExit("a stock spec takes one split argument, train or dev, in place of towns")
+        recs = compile_stock(spec, out_dir, n, seed, towns[0])
+        print(f"{sum(r['placed'] for r in recs)}/{n} placed")
+    else:
+        recs = compile_spec(spec, out_dir, n, seed, towns)
+        print(f"{sum(r['placed'] for r in recs)}/{n} placed;", {t: sum(r['town'] == t for r in recs) for t in towns})

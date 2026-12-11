@@ -1,0 +1,614 @@
+{
+ "Accident": {
+  "placements": 111,
+  "params": {
+   "direction": {
+    "choices": [
+     "left",
+     "right"
+    ]
+   },
+   "distance": {
+    "range": [
+     50.0,
+     200.0
+    ]
+   },
+   "speed": {
+    "range": [
+     40.0,
+     70.0
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "AccidentTwoWays": {
+  "placements": 156,
+  "params": {
+   "distance": {
+    "range": [
+     70.0,
+     170.0
+    ]
+   }
+  },
+  "fixed": [
+   "frequency"
+  ]
+ },
+ "BlockedIntersection": {
+  "placements": 153,
+  "params": {},
+  "fixed": []
+ },
+ "ConstructionObstacle": {
+  "placements": 123,
+  "params": {
+   "direction": {
+    "choices": [
+     "left",
+     "right"
+    ]
+   },
+   "distance": {
+    "range": [
+     70.0,
+     200.0
+    ]
+   },
+   "speed": {
+    "range": [
+     40.0,
+     60.0
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "ConstructionObstacleTwoWays": {
+  "placements": 132,
+  "params": {
+   "distance": {
+    "range": [
+     70.0,
+     300.0
+    ]
+   }
+  },
+  "fixed": [
+   "frequency"
+  ]
+ },
+ "ControlLoss": {
+  "placements": 429,
+  "params": {
+   "direction": {
+    "choices": [
+     "right"
+    ]
+   },
+   "distance": {
+    "range": [
+     100.0,
+     100.0
+    ]
+   },
+   "speed": {
+    "range": [
+     60.0,
+     60.0
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "CrossingBicycleFlow": {
+  "placements": 42,
+  "params": {
+   "flow_speed": {
+    "range": [
+     5.0,
+     10.0
+    ]
+   }
+  },
+  "fixed": [
+   "source_dist_interval",
+   "start_actor_flow"
+  ]
+ },
+ "DynamicObjectCrossing": {
+  "placements": 351,
+  "params": {
+   "blocker_model": {
+    "choices": [
+     "static.prop.advertisement",
+     "static.prop.busstoplb",
+     "static.prop.container",
+     "static.prop.foodcart",
+     "static.prop.haybalelb",
+     "vehicle.audi.tt",
+     "vehicle.mini.cooper_s",
+     "vehicle.nissan.patrol_2021",
+     "vehicle.tesla.model3"
+    ]
+   },
+   "crossing_angle": {
+    "range": [
+     0.0,
+     20.0
+    ]
+   },
+   "direction": {
+    "choices": [
+     "left",
+     "right"
+    ]
+   },
+   "distance": {
+    "range": [
+     15.0,
+     70.0
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "EnterActorFlow": {
+  "placements": 27,
+  "params": {
+   "flow_speed": {
+    "range": [
+     15.0,
+     20.0
+    ]
+   }
+  },
+  "fixed": [
+   "end_actor_flow",
+   "source_dist_interval",
+   "start_actor_flow"
+  ]
+ },
+ "EnterActorFlowV2": {
+  "placements": 9,
+  "params": {
+   "flow_speed": {
+    "range": [
+     15.0,
+     22.0
+    ]
+   }
+  },
+  "fixed": [
+   "end_actor_flow",
+   "source_dist_interval",
+   "start_actor_flow"
+  ]
+ },
+ "HardBreakRoute": {
+  "placements": 573,
+  "params": {},
+  "fixed": []
+ },
+ "HazardAtSideLane": {
+  "placements": 39,
+  "params": {
+   "bicycle_drive_distance": {
+    "range": [
+     60.0,
+     200.0
+    ]
+   },
+   "bicycle_speed": {
+    "range": [
+     8.0,
+     15.0
+    ]
+   },
+   "distance": {
+    "range": [
+     50.0,
+     90.0
+    ]
+   },
+   "speed": {
+    "range": [
+     30.0,
+     60.0
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "HazardAtSideLaneTwoWays": {
+  "placements": 177,
+  "params": {
+   "bicycle_drive_distance": {
+    "range": [
+     40.0,
+     300.0
+    ]
+   },
+   "bicycle_speed": {
+    "range": [
+     5.0,
+     12.0
+    ]
+   },
+   "distance": {
+    "range": [
+     40.0,
+     135.0
+    ]
+   },
+   "frequency": {
+    "range": [
+     75.0,
+     140.0
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "HighwayCutIn": {
+  "placements": 30,
+  "params": {},
+  "fixed": [
+   "other_actor_location"
+  ]
+ },
+ "HighwayExit": {
+  "placements": 12,
+  "params": {
+   "flow_speed": {
+    "range": [
+     10.0,
+     15.0
+    ]
+   }
+  },
+  "fixed": [
+   "end_actor_flow",
+   "source_dist_interval",
+   "start_actor_flow"
+  ]
+ },
+ "InterurbanActorFlow": {
+  "placements": 18,
+  "params": {
+   "flow_speed": {
+    "range": [
+     15.0,
+     20.0
+    ]
+   }
+  },
+  "fixed": [
+   "end_actor_flow",
+   "source_dist_interval",
+   "start_actor_flow"
+  ]
+ },
+ "InterurbanAdvancedActorFlow": {
+  "placements": 18,
+  "params": {
+   "flow_speed": {
+    "range": [
+     15.0,
+     18.0
+    ]
+   }
+  },
+  "fixed": [
+   "end_actor_flow",
+   "source_dist_interval",
+   "start_actor_flow"
+  ]
+ },
+ "InvadingTurn": {
+  "placements": 117,
+  "params": {
+   "distance": {
+    "range": [
+     90.0,
+     200.0
+    ]
+   },
+   "offset": {
+    "range": [
+     0.15,
+     0.4
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "MergerIntoSlowTraffic": {
+  "placements": 48,
+  "params": {
+   "flow_speed": {
+    "range": [
+     8.0,
+     17.0
+    ]
+   }
+  },
+  "fixed": [
+   "end_actor_flow",
+   "source_dist_interval",
+   "start_actor_flow"
+  ]
+ },
+ "MergerIntoSlowTrafficV2": {
+  "placements": 3,
+  "params": {
+   "flow_speed": {
+    "range": [
+     10.0,
+     10.0
+    ]
+   }
+  },
+  "fixed": [
+   "end_actor_flow",
+   "source_dist_interval",
+   "start_actor_flow"
+  ]
+ },
+ "NonSignalizedJunctionLeftTurn": {
+  "placements": 72,
+  "params": {
+   "flow_speed": {
+    "range": [
+     8.0,
+     20.0
+    ]
+   }
+  },
+  "fixed": [
+   "source_dist_interval"
+  ]
+ },
+ "NonSignalizedJunctionRightTurn": {
+  "placements": 126,
+  "params": {
+   "flow_speed": {
+    "range": [
+     5.0,
+     21.0
+    ]
+   }
+  },
+  "fixed": [
+   "source_dist_interval"
+  ]
+ },
+ "OppositeVehicleRunningRedLight": {
+  "placements": 156,
+  "params": {
+   "direction": {
+    "choices": [
+     "left",
+     "right"
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "OppositeVehicleTakingPriority": {
+  "placements": 75,
+  "params": {
+   "direction": {
+    "choices": [
+     "left",
+     "right"
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "ParkedObstacle": {
+  "placements": 81,
+  "params": {
+   "direction": {
+    "choices": [
+     "left",
+     "right"
+    ]
+   },
+   "distance": {
+    "range": [
+     50.0,
+     160.0
+    ]
+   },
+   "speed": {
+    "range": [
+     40.0,
+     70.0
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "ParkedObstacleTwoWays": {
+  "placements": 204,
+  "params": {
+   "distance": {
+    "range": [
+     50.0,
+     130.0
+    ]
+   }
+  },
+  "fixed": [
+   "frequency"
+  ]
+ },
+ "ParkingCrossingPedestrian": {
+  "placements": 126,
+  "params": {
+   "crossing_angle": {
+    "range": [
+     5.0,
+     15.0
+    ]
+   },
+   "direction": {
+    "choices": [
+     "left",
+     "right"
+    ]
+   },
+   "distance": {
+    "range": [
+     30.0,
+     50.0
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "ParkingCutIn": {
+  "placements": 114,
+  "params": {
+   "direction": {
+    "choices": [
+     "40",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "ParkingExit": {
+  "placements": 42,
+  "params": {
+   "behind_vehicle_distance": {
+    "range": [
+     9.0,
+     9.0
+    ]
+   },
+   "direction": {
+    "choices": [
+     "left",
+     "right"
+    ]
+   },
+   "front_vehicle_distance": {
+    "range": [
+     9.0,
+     9.0
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "PedestrianCrossing": {
+  "placements": 93,
+  "params": {},
+  "fixed": []
+ },
+ "PriorityAtJunction": {
+  "placements": 237,
+  "params": {},
+  "fixed": []
+ },
+ "SignalizedJunctionLeftTurn": {
+  "placements": 123,
+  "params": {
+   "flow_speed": {
+    "range": [
+     8.0,
+     19.0
+    ]
+   }
+  },
+  "fixed": [
+   "source_dist_interval"
+  ]
+ },
+ "SignalizedJunctionRightTurn": {
+  "placements": 120,
+  "params": {
+   "flow_speed": {
+    "range": [
+     10.0,
+     18.0
+    ]
+   }
+  },
+  "fixed": [
+   "source_dist_interval"
+  ]
+ },
+ "StaticCutIn": {
+  "placements": 117,
+  "params": {
+   "direction": {
+    "choices": [
+     "left",
+     "right"
+    ]
+   },
+   "distance": {
+    "range": [
+     80.0,
+     170.0
+    ]
+   },
+   "speed": {
+    "range": [
+     17.0,
+     17.0
+    ]
+   }
+  },
+  "fixed": []
+ },
+ "VehicleOpensDoorTwoWays": {
+  "placements": 96,
+  "params": {
+   "direction": {
+    "choices": [
+     "right"
+    ]
+   },
+   "distance": {
+    "range": [
+     35.0,
+     80.0
+    ]
+   }
+  },
+  "fixed": [
+   "frequency"
+  ]
+ },
+ "VehicleTurningRoute": {
+  "placements": 114,
+  "params": {},
+  "fixed": []
+ },
+ "VehicleTurningRoutePedestrian": {
+  "placements": 81,
+  "params": {},
+  "fixed": []
+ },
+ "YieldToEmergencyVehicle": {
+  "placements": 84,
+  "params": {
+   "distance": {
+    "range": [
+     110.0,
+     140.0
+    ]
+   }
+  },
+  "fixed": []
+ }
+}
