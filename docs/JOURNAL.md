@@ -5,6 +5,28 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — Method search j98-j99: OPTICS density clustering does not beat m23 on H21b (exploratory)
+
+This session tried one more way to group failing routes, as part of the standing method search (backlog item 1). It
+used only H21b, the three-seed SimLingo dev pool. OPTICS is a density method. It orders the routes so that close routes
+sit next to each other, and it reads nested groups from the valleys of that order. Each group is found at its own
+density, with no single cut for the whole pool. The input was m15's exact points, so only the grouping changed from
+m23. The recipe and tests came from a saved branch of an earlier worker (`9378881`). Each row was committed before its
+score. Report: [`results/h21/j98/report.md`](../results/h21/j98/report.md).
+
+- **No lead (measured).** "Lead" here means a row whose rank-averaged difference from m23 has its 95% interval above
+  zero. j98 (largest groups first) scored −0.094 [−0.230, +0.027] against m23. j99 (densest groups first) scored
+  −0.134 [−0.279, −0.027]. Both beat the behaviour baseline at the point estimate, but j99's interval against it
+  includes zero.
+- **Same pattern as j71 to j92.** j98 keeps CustomObstacles and Wall at m23's top-10 level and loses
+  PedestriansOnRoad (0.068 against 0.444). j99's dense groups, which are unlike m15's, scored lower on every unit at the rank-averaged level.
+  2 of its 10 groups sit mostly in decoy types.
+- **Why we stopped.** The stop rule held after two tries. A label-free scout showed that m15's 7-route group is in no
+  level of the OPTICS hierarchy, so no order can recover it. The order that would recover m15's 4- and 8-route groups
+  is chosen only because earlier scores showed those groups matter, so it would fit the score.
+- One small fix: a diagnostic's integer type stopped the JSON write on the first H21b run (`9a6d851`); grouping was
+  unchanged. Nothing was frozen and H27 was not read. Reconciled tried count after parallel j93–j94: 291.
+
 ## 2026-12-11 — Method search j93–j94: isolation-tree mass dissimilarity (no lead; 289 tried)
 
 Laptop worker 20261211-082814-12764 finished a method family that an earlier worker had prepared but not run. It ran
