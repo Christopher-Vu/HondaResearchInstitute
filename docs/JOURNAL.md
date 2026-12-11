@@ -5,6 +5,32 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — Small-axis displacement check: the j40-j77 rows do not lose to m23 through route-L8 (not supported)
+
+Earlier reports guessed why 37 method rows (j40 to j77) score below the reference row m23 on the H21b development
+pool. Each of those rows merges its own list of route groups ("axes") with a fixed list called route-L8. The guess
+was that the new list pushes route-L8's small groups out of the 10 that count. A saved protocol tested this. It was
+committed before any code and is unchanged (`d8603e2`, cherry-picked as `3403569`). This session wrote the code,
+checked it against every recorded score, and read the result with the protocol's fixed rule. It is post hoc and only
+rescores stored groups: nothing was refit, no row was added, and the try count stays at 283. H27 was not read.
+
+- **Answer (measured): NOT SUPPORTED on both scores.** Over the 35 rows in scope, the mean top-10 gap to m23 is
+  +0.086 [-0.037, 0.219], and the rank-averaged gap is +0.084 [-0.005, 0.203]. Both intervals reach below 0. Nearly
+  all of the gap is the PedestriansOnRoad failure type. m23 scores 0.444 there through a 4-route group from its own
+  source (m15's), not from route-L8, and no route-L8 group scores above 0.068 on that type. Putting route-L8 first
+  recovers -0.003 of the top-10 gap. The protocol's rule names no cause, because the source contrast's interval
+  ([-0.198, 0.485]) includes 0.
+- **Descriptive, not tested.** When a row may keep 20 groups, the PedestriansOnRoad gains mostly come from the row's
+  own source at ranks 11-17 (15 of 17 rows). So route-L8 pushes the new source's small groups out, which is the
+  reverse of the guess. m23 has the same weakness: with route-L8 first, its 4-route group falls to rank 11, and
+  m23 loses 0.037.
+- **Checks.** A four-part gate passed: re-pooling, the original `pool_axes.py`, every recorded score within 1e-9,
+  and the manifest pairs. An independent plain-Python recount (`check.py`) matched every point score and both
+  readings. Report, data and commands are in
+  [`results/h21/small-axis-displacement/report.md`](../results/h21/small-axis-displacement/report.md). Both readings
+  agree, so one bullet was added to `research/findings.md`. j78-j79 and j83-j85 landed after the protocol and are
+  out of its locked scope.
+
 ## 2026-12-11 — Method search j86–j87: Grassmannian frame subspaces (no lead; 285 tried)
 
 Laptop worker 20261211-025845-23357 tried one new method family on the SimLingo H21b development pool (exploratory,

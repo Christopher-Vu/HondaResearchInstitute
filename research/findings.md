@@ -58,6 +58,11 @@ says what they mean together; every number below is copied from them.
 ## Lessons and constraints
 - Refit rows score higher against random groups on bigger pools (pool-size test f231a1e: m23 median 1.51 at 34
   pairs to 2.11 at 100; B3-infraction flat near 2). Compare ratios only at matched pool size.
+- The j40-j77 pools do not trail m23 because their own source pushes small route-L8 axes out of the top 10 (post
+  hoc, protocol-first, measured; NOT SUPPORTED on top-10 and rank-averaged). Over the 35 source-first rows the
+  top-10 deficit is +0.086 [-0.037, 0.219], nearly all PedestriansOnRoad. m23's 0.444 there comes from a 4-route
+  axis of m15's own source, and no route-L8 axis scores above 0.068 on that unit. Putting route-L8 first recovers
+  -0.003 (`results/h21/small-axis-displacement/report.md`).
 - The whole-sequence img-mean (img-mean-allseq) does not show that rise (post hoc, measured: 1.79 at 34 pairs to 1.81
   at 100, +0.01; `results/h21/pool-size-img/report.md`); the tagged llm10 img-mean row is untested.
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
