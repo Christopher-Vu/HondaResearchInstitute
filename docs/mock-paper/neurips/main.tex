@@ -1422,7 +1422,8 @@ H4 corrected, post hoc & \multicolumn{2}{r}{$+1.88$ $[-1.83, +5.30]$} & bound $-
 Table~\ref{tab:lanep}. The level for H1 is Holm's over the two lanes. The
 descriptive $p$ values are uncorrected. H3: 288 paired drives on 144 authored
 development routes (A0 60.4\%, A2 57.6\% failing). H4: 59 of 60 Bench2Drive
-routes, two seeds, none lost. Its first read was invalid. The Bench2Drive
+% review 2026-12-11 r19 fix (d), concern 120: "59 of 60 ... none lost" left the 60th route unexplained; it is the InterurbanActorFlow route, "Couldn't find an end position", a setup failure in both lanes, dropped from Lane T's H4 by the plan for scoring (docs/STATUS.md:111-115; docs/WHAT_BROKE.md:45-46; checks-T-fixed.json H4 routes 59, dropped_pairs 0)
+routes (the 60th fails setup in both lanes), two seeds, none lost. Its first read was invalid. The Bench2Drive
 scenario runner used for TF++ logs a minimum-speed event even when the car is
 faster than traffic, and the leaderboard's factor for that event is then above
 1, which pushed single route scores above 100 (up to 33{,}296). The corrected
