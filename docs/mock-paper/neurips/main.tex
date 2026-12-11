@@ -487,7 +487,7 @@ frames the row describes; we did not check this frame by frame.
 The plan expected this and flags every caption mode whose name matches a type's words.
 % measured: 28 of 59 UniAD mode names flagged by the synonym list (comparison-table.md, Final UniAD read, caption job paragraph)
 On UniAD, 28 of 59 mode names were flagged. So Finding~1
-% review 2026-12-10 r16 fix (b): per unit on SimLingo the caption row scores below B3-behaviour on BadParking (0.11 vs 0.18), PedestrianCrowd (0.09 vs 0.13) and RightConstruction (0.09 vs 0.17), point values only; above it on all 6 TF++ units and both UniAD units (docs/research/comparison-table.md:30, :37, :100-102; the SimLingo means 0.169 and 0.131 reproduce the table's row scores)
+% review 2026-12-10 r16 fix (b): per unit on SimLingo the caption row scores below B3-behaviour on BadParking (0.11 vs 0.18), PedestrianCrowd (0.09 vs 0.13) and RightConstruction (0.09 vs 0.17), point values only; above it on all 6 TF++ units and both UniAD units (docs/research/comparison-table.md:30, :37, :100-103; the SimLingo means 0.169 and 0.131 reproduce the table's row scores)
 shows that captions recover Fail2Drive's visible types better than behaviour
 does on average over types (Appendix~\ref{app:full}). It does not show that captions would find failure groups whose cause is
 not visible.
@@ -1001,7 +1001,7 @@ all-rule units they lead by \ci{+0.082}{0.038}{0.116} and
 \ci{+0.055}{0.002}{0.118}. Those units include Wall, and both models were used in
 development, so none of these is a blind result.
 
-% measured: per-unit points, caption / B3-behaviour, SimLingo BadParking 0.11 / 0.18, CustomObstacles 0.32 / 0.17, FullyBlocked 0.14 / 0.07, PedestrianCrowd 0.09 / 0.13, PedestrianOtherBlocker 0.07 / 0.05, PedestriansOnRoad 0.36 / 0.16, RightConstruction 0.09 / 0.17; TF++ caption above on all 6; UniAD final 0.11 / 0.04 and 0.03 / 0.02 (docs/research/comparison-table.md:30, :37, :100-102; unit names from results/h21/rescore-final/simlingo/score.json unit_sets.primary); B2 oracle 0.312 on SimLingo primary, "—" on TF++ and UniAD (comparison-table.md:63); the plan: "Each type's score is shown separately, beside B2's oracle ceiling" (docs/prereg-views.md:145-146); review 2026-12-10 r16 fix (b) and (c)
+% measured: per-unit points, caption / B3-behaviour, SimLingo BadParking 0.11 / 0.18, CustomObstacles 0.32 / 0.17, FullyBlocked 0.14 / 0.07, PedestrianCrowd 0.09 / 0.13, PedestrianOtherBlocker 0.07 / 0.05, PedestriansOnRoad 0.36 / 0.16, RightConstruction 0.09 / 0.17; TF++ caption above on all 6; UniAD final 0.11 / 0.04 and 0.03 / 0.02 (docs/research/comparison-table.md:30, :37, :100-103; unit names from results/h21/rescore-final/simlingo/score.json unit_sets.primary); B2 oracle 0.312 on SimLingo primary, "—" on TF++ and UniAD (comparison-table.md:63); the plan: "Each type's score is shown separately, beside B2's oracle ceiling" (docs/prereg-views.md:145-146); review 2026-12-10 r16 fix (b) and (c)
 Per type, the caption row's lead over behaviour is an average. On SimLingo it
 scores below B3-behaviour on three of the seven primary units (BadParking 0.11
 against 0.18, PedestrianCrowd 0.09 against 0.13, RightConstruction 0.09 against
@@ -1388,7 +1388,7 @@ back out, a fix made after H4 was read.}
 The caption arm's three targets were the groups ranked 1 to 3 by size in the
 grouping run that agreed best with the other runs; the spec writer marked all
 three as buildable.
-% measured: hazard targets 1, 4, 7 (shared by both lanes); guard_flag ["walker"] for hazard01 and ["blocked", "roadwork"] for hazard07 after the guard's one rewrite (two log entries each), none for hazard04 (results/closed-loop/hazard/summary.json, hazard01.json, hazard07.json); the guard matches Fail2Drive type names and the synonym list of docs/prereg-views.md (docs/research/experiments/closed-loop-s2/spec.py:12, :48-64, :171-182); the hazard call saw no rollout and no benchmark name (results/closed-loop/README.md); review 2026-12-10 r16 fix (c)
+% measured: hazard targets 1, 4, 7 (shared by both lanes); guard_flag ["walker"] for hazard01 and ["blocked", "roadwork"] for hazard07 after the guard's one rewrite (two log entries each), none for hazard04 (results/closed-loop/hazard/summary.json, hazard01.json, hazard07.json); the guard matches Fail2Drive type names and the synonym list of docs/prereg-views.md (docs/research/experiments/closed-loop-s2/spec.py:12, :48-64, :171-182 at af23744, the version that wrote the hazard files; at :12, :129-145, :269-280 after the round-2 edits, guard logic unchanged, cite audit r13); the hazard call saw no rollout and no benchmark name (results/closed-loop/README.md); review 2026-12-10 r16 fix (c)
 The contamination guard is a word match against Fail2Drive's type names and the
 caption synonym list. After its one rewrite it also flagged two of the three
 hazard targets (the crossing pedestrian and the construction zone), although the
