@@ -1,0 +1,28 @@
+# Closed loop round 2 discovery (chris-plans round-2 brief, 2026-12-10): base TransFuser++ on Fail2Drive, traffic seed 111 of 107-112.
+# Same policy settings as f2d-test-tfpp-s101.yaml; only the seed and the route files differ. f2d-r2.xml holds all 200
+# routes per seed (ids seed * 100000 + id); only the 73 unseen generalisation routes are driven (ROUTE_IDS). Base
+# outcomes only. Runs from the hri-tfpp clone.
+
+name: f2d-r2-tfpp-s111
+step: F3
+scope: savio_f2d_test_tfpp
+
+policy:
+  name: tfpp
+  ckpt_sha256: d6fbdc28f7398354beadc7cf6765d866457c957f7b470c88ba206e73311a3b44
+  device: cuda
+
+simulator:
+  carla_version: "0.9.15"
+  carla_build: fail2drive
+  benchmark: fail2drive
+  debug_level: 0
+  quality: Epic
+  timeout_seconds: 600
+
+capture_every: 10
+
+route:
+  seed: 111
+  routes_file: configs/rollout/f2d-r2.xml
+  manifest: configs/rollout/f2d-r2.manifest.json
