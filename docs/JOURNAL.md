@@ -5,6 +5,35 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — Citation audit round 14: the back half of the NeurIPS mock paper checks out
+
+This session finished a citation audit that an earlier run had stopped halfway (branch `lw/20261211-065917-15771`).
+The audit checks the mock paper's sources. For every place where the paper cites a work, we read what that work
+actually says and compare it with the paper's sentence. Rounds before this one covered the introduction and related
+work. This round covered everything from Section 3 to the end: 21 citations. It also checked about 20 factual
+sentences that the two latest reviews (r17 and r18) had changed. Full report:
+[`results/h21/cite-audit-neurips-20261211-r14.md`](../results/h21/cite-audit-neurips-20261211-r14.md).
+
+- **No citation is wrong (measured: 17 of 21 supported by the source itself, 2 by secondary sources, 2 partly).**
+  The four weaker ones are three closed-access statistics texts (Holm 1979; Davison and Hinkley's "basic" interval,
+  cited twice) that no legal open copy exists for. One claim got stronger: the paper calls TransFuser++ a camera and
+  LiDAR model, and its own paper now confirms this (p. 8).
+- **The claim that no interpretability paper scores the recovery of known failure groups survives a full read.**
+  r13 had only searched three of those papers for keywords. This time their evaluation sections were read. The
+  closest is Babu et al., who report error per Bench2Drive skill category. But they take the categories from the
+  scenario labels and measure error inside them, and no method has to find the groups. So it is not the same task.
+- **One bibliography entry was completed.** Bench2Drive's entry now has its NeurIPS volume (37), pages and DOI.
+  Crossref and the NeurIPS proceedings page agree on them (commit 34a70b9), and the paper builds cleanly.
+- **All of r17's and r18's factual sentences match the project's own files.** Five follow-ups go to the next review
+  as a table, because another worker owns `main.tex` right now. The try count is stale: it reached 287 on 2026-12-11.
+  Two Timeline rows still say "scored once" without saying that only the Fail2Drive test was scored once. The other
+  three are comment and naming points. One of them asks the paper owner to decide on a name: Bench2Drive's own paper
+  leaves the speed check out of its driving score, while our safety check (H4) keeps a slow-driving penalty. Both
+  retrained versions are scored the same way, so the result stands.
+
+Still open: the closed-access statistics texts, and the same Bench2Drive and SAFE fields in `docs/paper/refs.bib`,
+which this task does not own.
+
 ## 2026-12-11 — Round 2 overnight: the test half fails less than expected, and a dose test
 
 - **Discovery drives** (base TF++ on the 73 unseen generalisation routes x 6 new seeds) are nearly done. Seed 109's
