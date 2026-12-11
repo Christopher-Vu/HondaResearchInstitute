@@ -45,4 +45,9 @@ score() {  # id, try number (as results/h21/j91/commands.sh)
 
 
 # Run by this worker, in this order, under bash. Recipe committed before any H21b output (9378881, cherry-picked as fd9263e).
-# setup; time source_pool j98 > $OUT/j98-labelfree.txt 2>&1
+# setup; time source_pool j98 > $OUT/j98-labelfree.txt 2>&1      # 1.4 s; row committed before score (c4d62b0)
+# score j98 288 > $OUT/j98-score.txt 2>&1                          # 2.0 s
+# LOKY_MAX_CPU_COUNT=4 $PY -W ignore $OUT/j99_scout.py $W50 $OUT/axes/m15-source.json $OUT/axes/m23.json > $OUT/j99-scout.txt 2>&1   # label-free, after j98's score
+# source_pool j99 --order density > $OUT/j99-labelfree.txt 2>&1   # option committed in e49a359 before this output
+# $PY $OUT/match.py $OUT/axes/j99-source.json $OUT/axes/j98-source.json >> $OUT/j99-labelfree.txt
+# $PY $OUT/match.py $OUT/axes/j99.json $OUT/axes/j98.json >> $OUT/j99-labelfree.txt
