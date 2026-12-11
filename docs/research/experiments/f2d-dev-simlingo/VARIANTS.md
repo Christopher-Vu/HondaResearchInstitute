@@ -2339,3 +2339,51 @@ CustomObstacles to 0.295 (m23 0.210); j77 kept 0.227. The descriptive floor-rati
 left untried (the drift summary, last frame minus first, which the script has as `--summary drift`) would pick a knob
 after reading two scores that the label-free output does not separate. Nothing is frozen, there is no
 `heldout-protocol.md`, and H27 was not read. Report: `results/h21/j76/report.md`.
+
+### Exploratory, H21b pool, laptop j83+ (2026-12-10), log-Euclidean SPD frame covariance, rows written before any score
+
+Laptop worker 20261210-221431-14772. One family, at most 5 tries (j83 to j87; a parallel worker uses j78 onward).
+Exploratory, dev, H21b only; nothing here can enter the UniAD read, and H27 is not read here.
+- **Family choice.** No row so far groups routes by their frame covariance or uses log-Euclidean (Riemannian SPD)
+  geometry: `grep -i` for covarian, log-Euclid, Riemann and SPD found only covariance used for whitening (j04),
+  mixtures (j18) and SFA's difference covariance (j76) on 2026-12-10. Every window-mean or late-mean summary (m15,
+  j76) keeps a route's first moment and throws away which activation components co-vary over its frames. Here a route
+  is its frame covariance, a symmetric positive definite (SPD) matrix. The matrix logarithm maps SPD matrices to a flat
+  (tangent) space in which Euclidean distance is the log-Euclidean distance, so Ward can group them.
+- **Recipe.** `src/discovery/j83_spd.py`: each route is its valid `driving_queries` L8 frames from
+  `results/savio/f2d-h21b/pool/frames.npz`, one RMS scale and unwhitened PCA 16 fitted on every valid frame of all 593
+  routes (`j09_hmm.scale_and_project`, as j71, j74 and j76). Its covariance is taken over its **last 20 valid frames**
+  (5 s; every route has at least 21) about that window's own mean, so the route's position (m15's input) does not
+  enter and every covariance rests on the same number of frames. Sigma_r = Cov_r + eps I with **one eps for every
+  route: 0.1 times the mean eigenvalue of the average route covariance over all 593 routes** (label-free). log(Sigma_r)
+  = V diag(log lambda) V^T by `np.linalg.eigh`; the tangent coordinates are its upper triangle (136 entries) with
+  off-diagonal entries times sqrt(2), so their Euclidean distance is the Frobenius distance of the logs. Ward groups
+  the 174 failing routes' coordinates with m15's cut schedule (`cache_methods.axes_from_partitions`). Pooled source
+  first, then whole-route L8 (m23's order, as j59 to j76): each try is m23 with one change, its source. Window 20,
+  shrink 0.1 and Ward were committed in `f17afec` before any H21b output was seen. Tests: `tests/test_j83_spd.py`
+  (the eigh logarithm equals `scipy.linalg.logm` and the tangent distance equals the Frobenius distance of the logs;
+  the covariance uses the last window about its own mean and eps is shared; 8 of 60 zero-mean routes with components 0
+  and 1 correlated at 0.9, same mean and variances as the white routes, give an axis among the first 4 holding all 8
+  and at most 2 others, in 5 of 5 draws; axes failing-only, deterministic and distinct).
+- **Label-free checks** printed by the script before scoring: eps, the share of route eigenvalues below eps, the
+  median condition number of Sigma_r, the share of the failing routes' tangent variance on the identity direction
+  (overall log-scale) and on off-diagonal entries, the Spearman of log-Euclidean distance with the distance between
+  m15's points, axis sizes, stability (best-match Jaccard to the axes from 5 random 80% subsamples of all routes, eps
+  refitted, PCA kept, on the kept failing routes) and j65's co-membership checks against m15's points beside Ward's
+  yardstick. `match.py` gives best-match Jaccard to m15's and m23's axes.
+- **Pool and scoring** exactly as `results/h21/j76/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Also reported, descriptive only: the floor-ratio margin over m23 (freeze-rule candidate B, by `floor.py`). Outputs
+  `results/h21/j83/`. The tried count starts at 279 (other workers may be adding rows in parallel; the orchestrator
+  reconciles the count).
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j83/heldout-protocol.md` and the section stops; this worker does
+  not score H27. A try after j83 runs only if no earlier try is a lead, changes one thing, and takes its reason from
+  label-free output or the scores already read; its row is committed before its score. Stop early when two tries sit
+  at or below m23 with intervals including or below zero and no label-free sign of a different grouping. The per-unit
+  median margin is not used to pick anything (`results/h21/median-reversal/report.md`).
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j83 | 2026-12-10 | H21b | `j83_spd.py` defaults: L8 frames, one RMS scale, unwhitened PCA 16 on all frames; each route's covariance over its last 20 valid frames about their mean, plus eps I with eps = 0.1 times the mean eigenvalue of the average route covariance; matrix log by eigh, upper triangle with off-diagonals times sqrt(2); Ward on the failing routes, m15's cut schedule; pooled source first, then whole-route L8. Label-free output before scoring: eps 0.123; 66.8% of route covariance eigenvalues sit below eps (so eps floors two thirds of each route's spectrum and the log mostly reads its top few directions); median condition number of Sigma_r 122.6; of the failing routes' tangent variance 0.08 lies on the identity direction (overall scale) and 0.79 on off-diagonal entries (co-variation between components; 120 of the 136 coordinates); Spearman of log-Euclidean distance with the distance between m15's points 0.086; source sizes 115, 59, 71, 44, 45, 38, 26, 21, 29, 15 (Ward's nested cuts, so every failing route is in two or more axes); stability over 80% route subsamples median 1.00 (per axis 1.00, 1.00, 0.97, 0.94, 0.95, 0.97, 1.00, 0.94, 0.95, 0.60); Spearman of co-membership distance with route-mean distance 0.13 (Ward yardstick 0.59), with Ward's co-membership 0.16, so no collapse and a grouping unlike m15's; best-match Jaccard to m15's axes 0.17 to 0.71, of m15's axes to the source 0.10 to 0.71 (m15's 7-, 8-, 4- and 3-route axes at 0.24, 0.18, 0.14, 0.10); pooled 115, 166, 59, 8, 71, 44, 12, 45, 116, 38; m23's axes matched in the pool at 0.95, 0.25, 1.00, 0.18, 1.00, 1.00, 0.34, 0.49, 0.09, 0.62 (its m15 axes of 7, 8 and 4 routes missing) | | | 279 + 1 |
