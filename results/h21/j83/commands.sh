@@ -43,3 +43,15 @@ score() {  # id, try number (as results/h21/j76/commands.sh)
 }
 
 
+
+
+# Run by this worker, in this order, under bash. Recipe f17afec; rows committed before each score (17367c1 for j83,
+# bef3880 for j85).
+# setup; time source_pool j83 > $OUT/j83-labelfree.txt 2>&1   # 3 s wall-clock (measured)
+# score j83 280 > $OUT/j83-score.txt 2>&1                     # 2 s
+# source_pool j84 --shrink 0.01 > $OUT/j84-labelfree.txt 2>&1   # label-free only, not scored
+# $PY $OUT/match.py $OUT/axes/j84-source.json $OUT/axes/j83-source.json; $PY $OUT/match.py $OUT/axes/j84.json $OUT/axes/j83.json
+# $PY $OUT/diag.py $FRAMES 0.1 > $OUT/diag-shrink0.1.txt         # label-free time-split check of j83's covariances
+# source_pool j85 --window 0 > $OUT/j85-labelfree.txt 2>&1
+# $PY $OUT/match.py $OUT/axes/j85-source.json $OUT/axes/j83-source.json; $PY $OUT/match.py $OUT/axes/j85.json $OUT/axes/j83.json
+# score j85 281 > $OUT/j85-score.txt 2>&1
