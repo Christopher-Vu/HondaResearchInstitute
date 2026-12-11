@@ -42,3 +42,10 @@ score() {  # id, try number (as results/h21/j71/commands.sh)
   $PY $OUT/floor.py $1 $OUT/axes/$1.json
 }
 
+
+# Run by this worker, in this order, under bash. Rows committed before each score (173c9b4 for j76, j77's row before its score).
+# setup; time source_pool j76 > $OUT/j76-labelfree.txt 2>&1   # 6 s wall-clock (measured)
+# score j76 278 > $OUT/j76-score.txt 2>&1                     # 6 s
+# source_pool j77 --features 13 > $OUT/j77-labelfree.txt 2>&1
+# label-free, before j77's score: python $OUT/match.py $OUT/axes/j77-source.json $OUT/axes/j76-source.json
+# score j77 279 > $OUT/j77-score.txt 2>&1
