@@ -45,3 +45,17 @@ score() {  # id, try number (as results/h21/j76/commands.sh)
 
 
 
+
+
+
+
+# Run by this worker, in this order, under bash. Recipe d9969e5; rows committed before each score (3553761 for j86,
+# 55dc14b for j87).
+# setup; time source_pool j86 > $OUT/j86-labelfree.txt 2>&1   # 3.0 s wall-clock (measured)
+# score j86 284 > $OUT/j86-score.txt 2>&1                     # 2.3 s
+# $PY $OUT/diag.py $W50 $FRAMES | tee $OUT/diag-q.txt        # label-free: half-split route-specificity for q = 1..6 and whitened q = 3
+# source_pool j87 --window 20 > $OUT/j87-labelfree.txt 2>&1
+# $PY $OUT/match.py $OUT/axes/j87-source.json $OUT/axes/j86-source.json; $PY $OUT/match.py $OUT/axes/j86-source.json $OUT/axes/j87-source.json
+# $PY $OUT/match.py $OUT/axes/j87.json $OUT/axes/j86.json
+# score j87 285 > $OUT/j87-score.txt 2>&1
+# $PY -m pytest -q tests/test_j86_grassmann.py; $PY scripts/check_sealed_imports.py
