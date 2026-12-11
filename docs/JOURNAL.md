@@ -5,6 +5,36 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — Metric, weighting and admission check on H21b and H27: edge separations move, no order reverses (post hoc)
+
+The rankings on the two SimLingo dev pools (H21b, seeds 24-26; H27, fresh seeds 27-28) rest on three choices that
+the prereg fixed:
+- which Fail2Drive types count as units;
+- whether every unit counts equally in a row's score;
+- how a row's groups are matched to a unit (Jaccard overlap, averaged over the first 1 to 10 groups).
+
+This session tested how much the rankings depend on those choices. It rescored the stored groups of six rows (m23,
+m40, query-mean, img-mean-allseq and the two B3 baselines) under 6 x 3 x 8 = 144 choices per pool, with nothing
+refit. The alternatives were:
+- **Units:** units admitted by failing pairs instead of failing routes (at least 4, 6, 8 or 10 pairs), or all nine
+  types named on either pool.
+- **Weighting:** units weighted by failing routes or by failing pairs.
+- **Matching:** Dice instead of Jaccard; 5 groups instead of 10; best match instead of the average.
+
+The protocol, which includes the decision rule, was committed before any code
+([protocol](../results/h21/metric-admission-sensitivity/protocol.md)). The prereg cell reproduced every stored score
+and interval to 1e-9, and an independent checker agreed everywhere.
+
+Result, measured ([report](../results/h21/metric-admission-sensitivity/report.md)). The locked rule calls all three
+choices "sensitive", because every alternative changes which pairs of rows the bootstrap separates. But no ordering
+reverses in any of the 144 cells, so what moves is the separations near the edge. Two examples:
+- query-mean's lead over B3-behaviour on H21b (lower end +0.002) survives in 7% of cells;
+- B3-infraction's lead over B3-behaviour survives in 94% of H21b cells and 75% of H27 cells.
+
+m23's fall from H21b to H27 points the same way under every one-factor choice. Its size varies from 0.19 to 1.02 in
+floor ratio (prereg 0.84), and its interval never clears 0. One bullet was added to `research/findings.md`. Not done:
+the 8 types outside the nine; the caption and `llm10` img-mean rows, which have no axes on these pools.
+
 ## 2026-12-11 — Round 2 overnight: the test half fails less than expected, and a dose test
 
 - **Discovery drives** (base TF++ on the 73 unseen generalisation routes x 6 new seeds) are nearly done. Seed 109's

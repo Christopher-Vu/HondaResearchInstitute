@@ -72,6 +72,13 @@ says what they mean together; every number below is copied from them.
   locked rule reads "seed repeats carry part of it". At matched pool size removing repeats does not shrink the lead
   (0.38 one seed per pair, 0.37 with repeats kept), so the cut follows pool size, not copies. The H21b-to-H27 drop
   has no clear reading.
+- Metric, unit-weighting and unit-admission choices (post hoc, protocol cc8f97a, measured,
+  `results/h21/metric-admission-sensitivity/report.md`):
+  - On H21b and H27, 144 rescorings per pool reverse no ordering, but the locked rule reads "metric/admission
+    sensitive". Edge separations come and go: query-mean above B3-behaviour on H21b survives in 7% of cells, and
+    B3-infraction above B3-behaviour in 94% (H21b) and 75% (H27).
+  - m23's H21b-to-H27 drop keeps its sign in every one-factor cell ("drop robust"). It ranges from 0.19 to 1.02 in
+    floor ratio and never clears its interval.
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
 - The best-size floor picks the size after seeing scores: it is generous, which makes "above floor" conservative and
   "below floor" lenient.
