@@ -73,3 +73,16 @@ def test_axes_are_failing_only_deterministic_and_distinct():
     groups = [frozenset(a["rollouts"]) for a in runs[0]]
     assert len(groups) == len(set(groups)) == j98_optics.BUDGET
     assert set().union(*groups) <= set(ids) and frozenset(ids) not in groups
+
+
+def test_density_order_puts_the_lowest_internal_reachability_first():
+    points, ids = planted(4)
+    model = j98_optics.fit(points)
+    clusters = model.cluster_hierarchy_
+    plot = model.reachability_[model.ordering_]
+    groups = j98_optics.ranked_groups(model, clusters, ids, "density")
+    internal = {j98_optics.interval_routes(model.ordering_, s, e, ids): plot[s + 1:e + 1].mean() for s, e in clusters}
+    assert [internal[g] for g in groups] == sorted(internal[g] for g in groups)
+    assert set(groups) == set(j98_optics.ranked_groups(model, clusters, ids))
+    axes = j98_optics.optics_axes(points, ids, "t", order="density")[0]
+    assert set(axes[0]["rollouts"]) == min(internal, key=internal.get)

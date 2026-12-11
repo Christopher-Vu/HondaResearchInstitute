@@ -60,24 +60,26 @@ def interval_routes(ordering: np.ndarray, start: int, end: int, ids: list[str]) 
     return frozenset(ids[i] for i in ordering[start:end + 1])
 
 
-def ranked_groups(model: OPTICS, clusters: np.ndarray, ids: list[str]) -> list[frozenset[str]]:
-    """The hierarchy's groups, largest first, then denser (lower mean internal reachability), then smallest id."""
+def ranked_groups(model: OPTICS, clusters: np.ndarray, ids: list[str], order: str = "size") -> list[frozenset[str]]:
+    """The hierarchy's groups. "size": largest first, then denser (lower mean internal reachability), then smallest
+    id. "density": denser first, then larger, then smallest id."""
     plot = model.reachability_[model.ordering_]
     keyed = [(-(end - start + 1), float(plot[start + 1:end + 1].mean()) if end > start else 0.0,
               min(group), group)
              for start, end in clusters.tolist()
              for group in [interval_routes(model.ordering_, start, end, ids)]]
-    return [group for *_, group in sorted(keyed, key=lambda k: k[:3])]
+    key = (lambda k: k[:3]) if order == "size" else (lambda k: (k[1], k[0], k[2]))
+    return [group for *_, group in sorted(keyed, key=key)]
 
 
-def optics_axes(points: np.ndarray, ids: list[str], name: str,
-                xis: tuple[float, ...] = XI_SCHEDULE) -> tuple[list[dict], OPTICS, list[dict]]:
+def optics_axes(points: np.ndarray, ids: list[str], name: str, xis: tuple[float, ...] = XI_SCHEDULE,
+                order: str = "size") -> tuple[list[dict], OPTICS, list[dict]]:
     model = fit(points)
     axes, seen, levels = [], {frozenset(ids)}, []
     for xi in xis:
         clusters = hierarchy(model, xi)
         levels.append({"xi": xi, "clusters": clusters})
-        for group in ranked_groups(model, clusters, ids):
+        for group in ranked_groups(model, clusters, ids, order):
             if group not in seen:
                 seen.add(group)
                 axes.append({"name": f"{name} xi{xi} cluster {len(axes) + 1}", "rollouts": sorted(group)})
@@ -113,14 +115,15 @@ def reachability_summary(model: OPTICS, points: np.ndarray) -> dict:
             "infinite_reachability": int((~np.isfinite(model.reachability_)).sum())}
 
 
-def stability(points: np.ndarray, ids: list[str], axes: list[dict], xis: tuple[float, ...], seeds: int = 5) -> dict:
+def stability(points: np.ndarray, ids: list[str], axes: list[dict], xis: tuple[float, ...], order: str = "size",
+              seeds: int = 5) -> dict:
     """Best-match Jaccard of the axes to those from random 80% subsamples of the failing routes, on the kept routes."""
     j71 = load("j71_motifs")
     sub = []
     for seed in range(1, seeds + 1):
         keep = np.sort(np.random.default_rng(seed).choice(len(ids), int(0.8 * len(ids)), replace=False))
         kept = [ids[i] for i in keep]
-        sub.append(j71.best_match(axes, optics_axes(points[keep], kept, "sub", xis)[0], set(kept)))
+        sub.append(j71.best_match(axes, optics_axes(points[keep], kept, "sub", xis, order)[0], set(kept)))
     return {"subsample_per_axis_median": [round(float(v), 2) for v in np.median(sub, axis=0)],
             "subsample_median": round(float(np.median(sub)), 3)}
 
@@ -130,6 +133,8 @@ def main() -> None:
     parser.add_argument("cache", type=Path, help="cache-w50.npz (m15's input)")
     parser.add_argument("--m15", type=Path, required=True, help="m15-source.json, which Ward on the points must reproduce")
     parser.add_argument("--xi", type=float, nargs="+", default=list(XI_SCHEDULE), help="xi schedule, in order")
+    parser.add_argument("--order", choices=("size", "density"), default="size",
+                        help="within an xi: largest first (j98) or lowest mean internal reachability first")
     parser.add_argument("--name", default="j98-optics")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -137,7 +142,7 @@ def main() -> None:
     ids, failing, points = m15_points(args.cache)
     failing_points, failing_ids = failing_only(points, failing, ids)
     xis = tuple(args.xi)
-    axes, model, levels = optics_axes(failing_points, failing_ids, args.name, xis)
+    axes, model, levels = optics_axes(failing_points, failing_ids, args.name, xis, args.order)
     ward = cm.axes_from(points, failing, ids, "ward")[:BUDGET]
     m15 = [set(a["rollouts"]) for a in json.loads(args.m15.read_text())["axes"]]
     if [set(a["rollouts"]) for a in ward] != m15:
@@ -147,7 +152,7 @@ def main() -> None:
         "best_match_to_m15": [round(v, 2) for v in j71.best_match(axes, ward)],
         "m15_best_match_in_source": [round(v, 2) for v in j71.best_match(ward, axes)],
         "m15_axis_sizes": [len(a["rollouts"]) for a in ward]} | j71.comembership_checks(
-        axes, ward, failing_ids, failing_points) | stability(failing_points, failing_ids, axes, xis)
+        axes, ward, failing_ids, failing_points) | stability(failing_points, failing_ids, axes, xis, args.order)
     out = {"method": args.name, "settings": vars(args) | {"cache": str(args.cache), "m15": str(args.m15),
                                                          "output": str(args.output), "min_samples": MIN_SAMPLES,
                                                          "min_cluster_size": MIN_CLUSTER_SIZE},
