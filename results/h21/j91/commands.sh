@@ -44,10 +44,17 @@ score() {  # id, try number (as results/h21/j78/commands.sh)
 
 
 
-# Run by this worker, in this order, under bash.
-# setup; time source_pool j91 > $OUT/j91-labelfree.txt 2>&1
+# Run by this worker, in this order, under bash. Rows committed before each score (6986b47 and f193809 for j91,
+# ec82cf3 for j92); recipe committed before any H21b output (0392134), the j92 option before j92's output (867ffc7).
 # setup; time source_pool j91 > $OUT/j91-labelfree.txt 2>&1      # 2.4 s wall-clock (measured)
-# label-free: j91 with --convergence-iter 30 and 200 (j91-convergence-check.txt; sources identical to j91's)
+# for ci in 30 200; do $PY src/discovery/j91_affinity.py $W50 --convergence-iter $ci --name j91-ci$ci \
+#   --output $OUT/axes/j91-ci$ci-source.json; $PY $OUT/match.py $OUT/axes/j91-ci$ci-source.json $OUT/axes/j91-source.json; done
+#   # printed summary in j91-convergence-check.txt; both sources identical to j91's
 # score j91 284 > $OUT/j91-score.txt 2>&1                         # 2.2 s
-# label-free scout after j91's score: inline python in j92-scout.txt's header (preference vs exemplar count, group compactness)
+# $PY -W ignore $OUT/j92_scout.py > $OUT/j92-scout.txt            # label-free, after j91's score
 # source_pool j92 --min-multiples 2.0 1.9 1.8 1.7 1.6 1.5 1.4 1.3 1.2 1.1 1.0 > $OUT/j92-labelfree.txt 2>&1
+# $PY $OUT/match.py $OUT/axes/j92-source.json $OUT/axes/j91-source.json >> $OUT/j92-labelfree.txt
+# $PY $OUT/match.py $OUT/axes/j92.json $OUT/axes/j91.json >> $OUT/j92-labelfree.txt
+# score j92 285 > $OUT/j92-score.txt 2>&1
+# post hoc, descriptive, after both scores:
+# $PY $OUT/position.py F2D_PedestriansOnRoad $OUT/axes/m23.json $OUT/axes/j92.json $OUT/axes/j91.json results/h21/j78/axes/j78.json > $OUT/position.txt

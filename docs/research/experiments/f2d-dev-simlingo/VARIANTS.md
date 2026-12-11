@@ -2531,12 +2531,15 @@ holds. j91, a flat 14-exemplar partition, kept CustomObstacles (0.230) and Wall 
 against 0.444), like j71 to j85; its pool lacked m15's 7-, 8- and 4-route axes, though its source held the 8- and 4-route
 groups exactly at positions 7 and 8. j92 ran the sweep truly coarse to fine: affinity propagation keeps the tight 8-, 4-
 and 3-route groups as separate exemplars from 4 groups on, so they enter the pool, and j92's top-10 equals m23's on all
-three units (0.395; difference +0.000 [−0.012, +0.014]). Its rank-averaged score is still lower (per unit,
-rank-averaged: CustomObstacles 0.202 against m23's 0.189, Wall 0.361 against 0.351, PedestriansOnRoad 0.176 against
-0.325): the two new coarse groups (118 and 56 routes) take pool positions 1 and 3, so m23's own axes come two places
-later, and the rank-averaged score rewards a good axis that comes early. Post hoc and descriptive: of the rows since j71,
-only j92 kept m15's 8- and 4-route groups in the pool, and only j92 kept PedestriansOnRoad's top-10 score, which fits the
-j76 reading that this unit rides on m15's small axes; which of the two carries it was not read. The moves left are an
-order rule that puts the tight groups first (it would be chosen because the scores showed the loss is order) and other
-damping or quantile grids (the label-free output does not single one out), so each would fit the score. Nothing is
-frozen, there is no `heldout-protocol.md`, and H27 was not read. Report: `results/h21/j91/report.md`.
+three units (0.395; difference +0.000 [−0.012, +0.014]). Its rank-averaged score is still lower, all on
+PedestriansOnRoad (per unit, rank-averaged: CustomObstacles 0.202 against m23's 0.189, Wall 0.361 against 0.351,
+PedestriansOnRoad 0.176 against 0.325). Post hoc and descriptive, at the point estimate (`results/h21/j91/position.py`,
+`position.txt`): PedestriansOnRoad's failing slice has 9 routes. m23's top-10 for it (0.444) is m15's 4-route group, all
+four inside the slice, at pool position 9; its rank-averaged score (0.325) comes mostly from m15's 7-route group at
+position 2 (Jaccard 0.333). j92 holds the 4-route group (position 8) but not the 7-route group (best match 0.57), so its
+running best stays at 0.066 or less until position 8. j91 and j78 hold neither and reach 0.077 and 0.119. So on H21b
+this unit's score rests on two of m15's small groups, of 4 and 7 routes, which fits the j76 reading. The moves left are an
+order rule that puts tight groups first, or a grid that also keeps m15's 7-route group (each would be chosen because the
+scores showed which groups carry the unit), and other damping or quantile grids (the label-free output does not single
+one out), so each would fit the score. Nothing is frozen, there is no `heldout-protocol.md`, and H27 was not read.
+Report: `results/h21/j91/report.md`.
