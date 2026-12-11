@@ -2473,3 +2473,53 @@ it was not scored and is not counted. The descriptive floor-ratio margins over m
 of covariance, a whitened basis, another eps or PCA width) would each pick a knob after reading two scores that the
 label-free output does not separate. Nothing is frozen, there is no `heldout-protocol.md`, and H27 was not read.
 Report: `results/h21/j83/report.md`.
+
+### Exploratory, H21b pool, laptop j91+ (2026-12-11), affinity propagation exemplar clustering, rows written before any score
+
+Laptop worker 20261211-025855-2236. One family, at most 5 tries (j91 to j95; a parallel worker uses j86 onward, and the
+orchestrator reconciles the count). Exploratory, dev, H21b only; nothing here can enter the UniAD read, and H27 is not
+read here.
+- **Family choice.** Every family from j40 to j85 changed the representation and kept Ward's tree (or its cut
+  schedule). Affinity propagation (Frey and Dueck 2007, not yet checked against the citation ledger) has no tree:
+  responsibility and availability messages pass between every pair of failing routes until a set of exemplars, each a
+  real failing route, is stable, and every other route joins its most similar exemplar. One number, the preference
+  (each route's self-similarity), sets how many exemplars there are. `grep -i` for affinity propagation, exemplar and
+  Frey found only j71's mention of it as an unused fallback on 2026-12-11.
+- **Recipe.** `src/discovery/j91_affinity.py`. The input is m15's exact Ward input, by m15's own code path
+  (`cache_methods`, method m03): the 50-frame window mean of `driving_queries` L8 in
+  `results/savio/f2d-h21b/pool/cache-w50.npz`, standardised, PCA 32 fitted on all 593 routes, scores standardised. So
+  the only change from m15 is the grouping, and each try is m23 with one change, its source. Similarity
+  S_ij = −‖x_i − x_j‖² among the 174 failing routes. The preference runs through the quantiles 0.01, 0.05, 0.15, 0.30,
+  0.50, 0.70, 0.85 of the off-diagonal S, coarse to fine; damping 0.9, at most 1,000 iterations, `random_state` 0
+  (sklearn `AffinityPropagation`, precomputed similarity; no dependency added). A level that does not converge is
+  skipped and reported. Within a level groups go largest first; a group already listed, or one holding every failing
+  route, adds no axis; the first 10 are kept. Pooled source first, then whole-route L8 (m23's order, as j59 to j85).
+  **One deviation from the brief:** a level counts as converged when its exemplars hold for 100 iterations, not 30. On
+  the planted test, damping 0.9 with 30 quiet iterations stopped on a plateau of lower net similarity (Frey and
+  Dueck's objective) and merged a 5-route group into a cloud 10 units away in 7 to 10 of 10 draws per level; 100 and
+  200 reached the same higher net similarity and kept the group in 10 of 10. The input, the quantiles, damping and
+  100 were committed in `0392134` before any H21b output was seen. Tests: `tests/test_j91_affinity.py` (5 pass: a
+  tight 5-route group, sd 0.05, beside two clouds of 60, sd 1, is exactly one of the first 3 axes with its own exemplar
+  in 5 of 5 draws; 30 quiet iterations at damping 0.9 stop on a worse plateau; net similarity is each route's
+  similarity to its exemplar plus the preferences; preferences run coarse to fine and non-converged levels are
+  skipped; axes failing-only, deterministic and distinct).
+- **Label-free checks** printed by the script before scoring: per level the preference, convergence, iterations,
+  exemplar count, net similarity and group sizes; axis sizes; stability (best-match Jaccard to the axes from 5 random
+  80% subsamples of the failing routes, preferences refitted); best-match Jaccard both ways to m15's axes (Ward on the
+  same points; reproduces `m15-source.json` exactly, checked by `match.py`); j65's co-membership checks against m15's
+  points beside Ward's yardstick. `match.py` gives best-match Jaccard to m23's axes.
+- **Pool and scoring** exactly as `results/h21/j78/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Also reported, descriptive only: the floor-ratio margin over m23 (freeze-rule candidate B, by `floor.py`). Outputs
+  `results/h21/j91/`. The tried count starts at 283.
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j91/heldout-protocol.md` and the section stops; this worker does
+  not score H27. A try after j91 runs only if no earlier try is a lead, changes one thing, and takes its reason from
+  label-free output or the scores already read; its row is committed before its score. Stop early when two tries sit
+  at or below m23 with intervals including or below zero and no label-free sign of a different grouping. The per-unit
+  median margin is not used to pick anything (`results/h21/median-reversal/report.md`).
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j91 | 2026-12-11 | H21b | `j91_affinity.py` defaults: m15's points (L8 50-frame window mean, standardised, PCA 32, scores standardised); affinity propagation on the 174 failing routes, S = −squared distance, preference at quantiles 0.01 to 0.85 of the off-diagonal S, damping 0.9, convergence after 100 quiet iterations; groups coarse to fine, largest first, distinct, first 10; pooled source first, then whole-route L8. Label-free output before scoring: every level converged (172 to 428 iterations); preferences −241.1, −193.9, −139.9, −104.4, −77.9, −55.7, −43.6 give 14, 17, 22, 27, 33, 37 and 43 exemplars, so **the coarsest level already has 14 groups and fills the whole 10-axis source** (the sweep never reaches a 2-, 3- or 5-group level like Ward's first cuts, and levels 2 to 7 add nothing); source sizes 63, 33, 19, 11, 10, 8, 8, 4, 4, 3, one flat partition (no route in two axes; 11 failing routes, the level's groups of 3, 3, 3 and 2, in none); stability over 80% subsamples median 0.70 (per axis 0.67, 0.73, 0.15, 0.31, 0.89, 0.20, 1.00, 1.00, 0.04, 0.20); Spearman of co-membership distance with route-mean distance 0.08 (covered pairs 0.33; Ward yardstick 0.59), with Ward's (m15's) co-membership 0.23, so no collapse; best-match Jaccard to m15's axes 0.09 to 1.00; m15's axes in the source: 167 → 0.38, 7 → 0.57, 159 → 0.40, 8 → 1.00, 139 → 0.45, 20 → 0.50, 4 → 1.00, 3 → 0.00, 120 → 0.46, 19 → 0.21, so **m15's 8- and 4-route groups are exactly the source's 7th and 8th axes**; pooled 63, 166, 33, 8, 19, 11, 12, 10, 116, 8 (source axes 1 to 6 and whole-route L8 axes 1, 2, 4, 5), so those two exact groups do not reach the pool; m23's axes matched in the pool at 0.95, 0.25, 1.00, 0.07, 1.00, 1.00, 0.50, 0.29, 0.03, 0.62 (its m15 axes of 7, 8 and 4 routes missing). With 30 or 200 quiet iterations the source is identical (`j91-convergence-check.txt`) | pending | pending | 283 + 1 |
