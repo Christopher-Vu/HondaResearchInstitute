@@ -8,7 +8,7 @@
 # with six seeds per route, recurrence across seeds is read from the grouping, not imposed before it. Base-model
 # outcomes only. The salt is new, so these ids share nothing with round 1's pool d.
 set -euo pipefail
-JOBS=${JOBS:-"42902691 42921071 42902695 42902696 42921096 42921097 42902705 42965702 42902710"}
+JOBS=${JOBS:-"42902691 42921071 42902695 42902696 42921096 42921097 42902705 42965702 42902710 42978756"}
 MANIFEST=configs/rollout/f2d-r2.manifest.json
 O=/global/scratch/users/christophervu/r2/discovery
 F=/global/scratch/users/christophervu/caption-frames
