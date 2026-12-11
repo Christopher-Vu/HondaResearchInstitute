@@ -43,7 +43,7 @@ score() {  # id, try number (as results/h21/j71/commands.sh)
 }
 
 
-# Run by this worker, in this order, under bash. Rows committed before each score (173c9b4 for j76, j77's row before its score).
+# Run by this worker, in this order, under bash. Rows committed before each score (173c9b4 for j76, d833bb5 for j77).
 # setup; time source_pool j76 > $OUT/j76-labelfree.txt 2>&1   # 6 s wall-clock (measured)
 # score j76 278 > $OUT/j76-score.txt 2>&1                     # 6 s
 # source_pool j77 --features 13 > $OUT/j77-labelfree.txt 2>&1

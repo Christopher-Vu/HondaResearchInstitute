@@ -62,7 +62,7 @@ B3-behaviour 0.116, B3-infraction 0.252. Recall at Jaccard 0.5 is 0.33 for both;
 - **Slow-feature levels do not group failing routes better than m23 on H21b.** Both rows are above B3-behaviour on
   both scores with intervals above zero, and below m23 at the point on every score.
 - **The loss is again PedestriansOnRoad** (0.076 and 0.068 against 0.444). This unit carries most of this score's
-  spread (`results/h21/rank-transfer-why/report.md`). j76 is the first row in the last four families to raise
+  spread (`results/h21/rank-transfer-why/report.md`). Unlike j71 to j75, which all kept 0.210, j76 raises
   CustomObstacles above m23 (0.295 against 0.210), but this does not make up the loss.
 - **Different groupings, same score.** j76 and j77 group the routes differently, yet their scores differ by 0.002.
   The same happened in j71-j73 and j74-j75. A plausible reading (not tested): the source changes the large axes,
