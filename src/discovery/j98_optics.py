@@ -86,7 +86,7 @@ def optics_axes(points: np.ndarray, ids: list[str], name: str,
 
 def nesting_depth(clusters: np.ndarray) -> int:
     inside = lambda c, d: d[0] <= c[0] and c[1] <= d[1] and tuple(c) != tuple(d)
-    return max((sum(inside(c, d) for d in clusters) for c in clusters), default=-1) + 1
+    return int(max((sum(inside(c, d) for d in clusters) for c in clusters), default=-1)) + 1
 
 
 def quantiles(values: np.ndarray) -> list[float]:
