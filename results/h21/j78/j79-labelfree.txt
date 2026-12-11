@@ -1,0 +1,7 @@
+{"method": "j79-dmap", "diagnostics": {"sigma_quantiles_0_25_50_75_100": [0.5545, 1.8753, 2.3728, 3.1637, 5.0524], "eigenvalues_nontrivial": [0.9788, 0.977, 0.9755, 0.9709, 0.9649, 0.9462, 0.9267, 0.8843, 0.8754, 0.8204, 0.8039, 0.791, 0.7677, 0.7207, 0.7014], "spearman_diffusion_with_euclidean_distance": 0.4921, "best_match_to_plain_ward_same_points": [0.72, 0.16, 0.69, 0.09, 0.69, 0.46, 0.11, 0.72, 0.57, 0.66], "axes": 10, "axis_sizes": [170, 4, 164, 6, 154, 6, 4, 146, 8, 135], "routes_in_no_axis": 0, "routes_in_two_or_more": 170, "spearman_comembership_with_mean_distance": 0.052, "spearman_comembership_with_mean_distance_covered_pairs": 0.052, "ward_yardstick_spearman_comembership_with_mean_distance": 0.5886, "spearman_comembership_with_ward_comembership": 0.2642, "subsample_per_axis_median": [1.0, 1.0, 1.0, 1.0, 0.94, 1.0, 0.05, 0.93, 1.0, 0.94], "subsample_median": 0.975}}
+{"method": "j79-dmapL8+routeL8", "axes": [170, 4, 8, 6, 12, 116, 6, 38, 4, 5]}
+[0.94, 0.2, 0.9, 0.05, 0.84, 0.05, 0.03, 0.84, 1.0, 0.81]
+[0.94, 0.05, 0.89, 1.0, 0.82, 0.2, 0.03, 0.02, 0.71, 0.14]
+[0.94, 0.2, 1.0, 0.05, 1.0, 1.0, 0.05, 1.0, 0.03, 1.0]
+[0.94, 0.25, 1.0, 0.08, 1.0, 1.0, 0.49, 1.0, 0.03, 1.0]
+[0.93, 0.25, 0.9, 0.08, 0.84, 0.16, 0.05, 0.88, 1.0, 0.87]

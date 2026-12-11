@@ -1,0 +1,10 @@
+{"method": "j83-spd", "diagnostics": {"eps": 0.123081, "share_of_eigenvalues_below_eps": 0.668, "median_condition_number": 122.6, "tangent_variance_share_identity": 0.08, "tangent_variance_share_off_diagonal": 0.789, "spearman_log_euclidean_with_m15_point_distance": 0.086, "axes": 10, "axis_sizes": [115, 59, 71, 44, 45, 38, 26, 21, 29, 15], "routes_in_no_axis": 0, "routes_in_two_or_more": 174, "spearman_comembership_with_mean_distance": 0.1304, "spearman_comembership_with_mean_distance_covered_pairs": 0.1304, "ward_yardstick_spearman_comembership_with_mean_distance": 0.5886, "spearman_comembership_with_ward_comembership": 0.1639, "subsample_per_axis_median": [1.0, 1.0, 0.97, 0.94, 0.95, 0.97, 1.0, 0.94, 0.95, 0.6], "subsample_median": 1.0}}
+{"method": "j83-spdL8+routeL8", "axes": [115, 166, 59, 8, 71, 44, 12, 45, 116, 38]}
+[0.65, 0.37, 0.57, 0.34, 0.36, 0.27, 0.21, 0.71, 0.3, 0.17]
+[0.62, 0.24, 0.57, 0.18, 0.65, 0.71, 0.14, 0.1, 0.57, 0.34]
+[0.67, 0.95, 0.49, 1.0, 0.44, 0.29, 1.0, 0.33, 1.0, 0.23]
+[0.95, 0.25, 1.0, 0.18, 1.0, 1.0, 0.34, 0.49, 0.09, 0.62]
+
+real	0m3.036s
+user	0m2.764s
+sys	0m0.599s

@@ -43,10 +43,17 @@ says what they mean together; every number below is copied from them.
    passes; H2 untested (A2 vs A3 -1.0 [-10.9, 6.9]). Generic A1 81.2% (+6.2 [1.0, 12.1]) and hazard-targeted A3
    78.8% (+8.6 [0.5, 19.0]) gained as much (descriptive, uncorrected): every fine-tuned version, at equal frame
    budget, failed less, so the caption groups are not shown to add anything over generic fine-tuning. 27 routes x 15 seeds, 405 drives per arm, none lost
-   (`results/closed-loop/score-T.json`, `holm.json`). Lane T H3/H4 pending three resubmitted drives.
-7. **Lane P secondary checks (Chris, 2026-12-08).** H3: retraining did not change failures on authored dev routes
-   either (-0.35 points [-3.1, 2.4]). H4: no-harm on Bench2Drive not shown (lower bound -2.35 against margin -2);
-   13 of 60 routes dropped, rule left open (`results/closed-loop/checks-P.json`).
+   (`results/closed-loop/score-T.json`, `holm.json`).
+   Secondary checks (`results/closed-loop/checks-T-fixed.json`): H3 (descriptive, 288 paired drives on 144 authored
+   dev routes) +2.78 [-4.17, 9.72] points, one-sided p 0.234 (A0 60.4% vs A2 57.6% failing). H4 first read invalid
+   (`checks-T.json`, -195.1; TF++'s scenario runner rewarded driving faster than traffic and pushed single route
+   scores up to 33,296 on a 0-100 scale); post hoc corrected H4 +1.88 [-1.83, 5.30], one-sided lower bound -1.18 >= -2,
+   non-inferior on 59 of 60 Bench2Drive routes (118 pairs, none lost; correction in `adapters/simlingo/sweep_local.py`, commit `2c33d3f`).
+7. **Lane P secondary checks (Chris, 2026-12-08 and 2026-12-10 rescore).** H3: retraining did not change failures on authored dev routes
+   either (-0.35 points [-3.1, 2.4]). H4 first read (`checks-P.json`, 47 of 60 routes): -0.19 [-2.80, 2.40], lower bound -2.35 against margin -2,
+   13 of 60 routes dropped, non-inferiority not shown. Post hoc rescore after restoring scenario files on 12 routes
+   (`checks-P-fixed.json`, 59 of 60 routes, 118 pairs, only `b2d_23918` lost): H4 -1.39 [-3.81, 1.01], lower bound -3.42,
+   non-inferiority still not shown.
 
 ## Lessons and constraints
 - Refit rows score higher against random groups on bigger pools (pool-size test f231a1e: m23 median 1.51 at 34
@@ -62,5 +69,4 @@ says what they mean together; every number below is copied from them.
 - Why did targeted retraining not help: no effect on the targeted modes, or an effect hidden by layout collisions?
   Needs per-rollout Lane P records (asked on issue 9, 2026-12-07, comment 7503305962).
 - Does Finding 1 hold on a fourth model (PlanT 2.0 discovery pool)? Proposed to Chris, same comment.
-- Lane T H3/H4 (dev routes, Bench2Drive no-harm): pending three resubmitted drives.
 - Does targeting add anything over generic data on TF++? Needs an A2-vs-A1 interval, which the plan does not compute.
