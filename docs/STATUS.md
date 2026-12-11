@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-10 ~23:30 PT (closed loop round 2 started: split tagged, base discovery drives running, checks 4b/4c done)
+Last updated: 2026-12-11 ~05:00 PT (round 2: discovery nearly done; dose test, garage and base-route discovery queued; C52 committed)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -50,6 +50,16 @@ goal a significant, large win for discovered-failure targeting over the hazard a
   types at their training-route placements (Town12), parameters within stock ranges, dev variants on 18 held-out
   roads (`results/closed-loop/r2/stock-scenarios.json`).
 - **Power:** `closed-loop-power/power.py --comparator` simulates arm-vs-arm; early estimate job 42904203.
+- **2026-12-11 overnight:** C52 + `VARIANTS.md` committed. Discovery: seeds 107-109, 111 done (V100 OOM moved 109/110
+  to A40); 110 and 112 finishing. Smoke export: 217 routes, 39 failing (18%, same as round 1's pool on these
+  routes). **Test half is low-failure:** only 40 of 130 test routes (both halves of 65 pairs) ever failed in 6 pool
+  seeds, mean 48% (`results/closed-loop/r2/power-early.md` addendum): >= 30 targeted test routes needs both halves
+  counted and targets that cover most of them; needed effect about a 40% cut vs the hazard arm's 10%.
+  Queued: base-route discovery s107-112 (nice), dose test (round 1 caption target 2, 300 variants, 100% targeted,
+  lr 1e-4, 4 and 6 epochs, dev seeds 503-506 vs A0; collection 42966710-792, A0 evals 42967149-169), 430 more
+  garage routes (42967069-107). New code: `closed-loop-r2/{export_discovery.sh,conditions.py,assemble.py}`, spec
+  writer fidelity + conditioning. A 2-hourly session cron drives the pipeline; it dies with the session.
+- **Waiting on Chris:** API key rotation (4a re-caption, $40 cap).
 - **Next:** approval point A2 (~Dec 13): targets, targeted test route count (aim >= 30), power simulation.
 - **Representation follow-up (Chris, 2026-12-11; after the test read, lowest priority, no compute before it unless
   GPUs idle and the main line waits):** linear probes on identical replayed frames, trained on dev scenarios, tested on

@@ -14,6 +14,25 @@ Three laptop workers finished and landed on `main` before the Claude 5-hour usag
 - **Log-Euclidean symmetric positive definite (SPD) frame covariance (`j83`–`j85`, exploratory, H21b dev pool only; measured, no lead).** `src/discovery/j83_spd.py` (4 passing tests in `tests/test_j83_spd.py`) maps each route's regularized frame covariance matrix via its matrix logarithm to tangent coordinates before Ward clustering (`results/h21/j83/report.md`). `j84` (shrink 0.01) ran label-free only, matched `j83` at 0.80–1.00, and was not scored or counted. Stopped after 2 scored tries of 5: both rank-averaged differences vs `m23` had 95% intervals wholly below zero (`j83` last 20 frames: −0.105 [−0.229, −0.005], top-10 0.281; `j85` all valid frames: −0.099 [−0.224, −0.001], top-10 0.291), again losing `PedestriansOnRoad` (0.104 and 0.128 vs 0.444). Nothing was frozen and H27 was not read.
 - **Count and partial branches.** Reconciled `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md` and `results/h21/j83/report.md` to 283 methods tried (279 + `j78`, `j79` + `j83`, `j85`). Saved partial branches `lw/20261210-221450-9229` (citation audit r13 commit `2c7adb8`, report pending) and `lw/20261210-221513-4789` (small-axis displacement protocol `d8603e2`) in the landing clone before cleaning worker clones; `20261210-221533-634` (pair-repeat inflation) hit the limit with 0 commits.
 
+## 2026-12-11 — Round 2 overnight: the test half fails less than expected, and a dose test
+
+- **Discovery drives** (base TF++ on the 73 unseen generalisation routes x 6 new seeds) are nearly done. Seed 109's
+  V100 node ran out of GPU memory, so seeds 109 and 110 moved to A40s; crashed runs are rerun, never counted.
+- **A finding that shapes round 2** (measured, base model only): the routes left for the test half fail far less
+  than round 1's 27, which were chosen because they failed (88%). Of the test half's 130 routes (both halves of 65
+  pairs), only 40 ever failed in six seeds, at a mean of 48%. Reaching 30 "targeted" test routes needs both halves of
+  each pair counted and targets that cover most of those 40. Power on them ([power-early.md](../results/closed-loop/r2/power-early.md)):
+  the caption arm must remove about 40% of base failures where the hazard arm removes 10% (estimate).
+- **Dose test:** can a much stronger fine-tune fix anything at all? Round 1 compiled 24 training variants per target;
+  this test compiles 300 for round 1's caption target 2 (base fails 82% of its dev scenarios), trains on 100% of
+  that plus a one-third replay at a higher learning rate, and checks the dev scenarios against the base model. It
+  tests the recipe, not targeting, and uses dev outcomes only.
+- **Built:** the CONFLICTS entry for round 2 (C52), the variants log, frame export for the new pool, a
+  failure-conditioned parameter extractor, a fidelity rating in the spec writer, and a round-2 arm assembler.
+  More generic driving data and base-route discovery drives are queued at low priority.
+
+Still waiting on Chris to rotate the API key before re-captioning.
+
 ## 2026-12-10 — Closed loop round 2 started: split, discovery drives, and the first checks
 
 Round 2 aims for a significant, large win for retraining TF++ on scenarios built from its own discovered failures,
