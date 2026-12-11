@@ -4,7 +4,8 @@ with its start moved to the last point at least LEAD metres before the scenario 
 leaderboard plans. Fail2Drive routes hold only a start and an end; the planner (CARLA's GlobalRoutePlanner, 1 m
 resolution) runs offline on the town's OpenDRIVE file, so no server is needed. A route whose trigger is under LEAD
 metres from its start is copied unchanged. Writes one file per input, same name, into OUT, plus window.json
-(route length, trigger distance and metres cut, per route).
+(route length, trigger distance and metres cut, per route). A scenario-free base route
+(31 of the 100) takes its trigger from its generalisation twin, the same road.
 
     PYTHONPATH=<carla PythonAPI/carla> python window.py OUT XODR ROUTE.xml... [--lead 150]
 """
@@ -39,6 +40,10 @@ def main() -> None:
         for a, b in zip(trace, trace[1:]):
             along.append(along[-1] + a.distance(b))
         t = route.find(".//scenario/trigger_point")
+        if t is None:  # a scenario-free base route: its generalisation twin (same road) gives the trigger
+            name, number = path.stem.removeprefix("Base_").rsplit("_", 1)
+            twin = path.with_name(f"Generalization_{name}_{int(number) + 1000:04d}.xml")
+            t = ET.parse(twin).getroot().find("route").find(".//scenario/trigger_point")
         trigger = carla.Location(float(t.get("x")), float(t.get("y")), float(t.get("z")))
         at = along[min(range(len(trace)), key=lambda i: trace[i].distance(trigger))]
         start = max((i for i in range(len(trace)) if along[i] <= at - args.lead), default=None)

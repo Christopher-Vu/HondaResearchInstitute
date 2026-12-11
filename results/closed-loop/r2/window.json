@@ -1,0 +1,1002 @@
+{
+ "Base_Animals_0075": {
+  "route_m": 163.0,
+  "trigger_m": 40.0,
+  "cut_m": 0.0
+ },
+ "Base_Animals_0076": {
+  "route_m": 160.0,
+  "trigger_m": 62.0,
+  "cut_m": 0.0
+ },
+ "Base_Animals_0077": {
+  "route_m": 134.0,
+  "trigger_m": 65.0,
+  "cut_m": 0.0
+ },
+ "Base_Animals_0078": {
+  "route_m": 136.0,
+  "trigger_m": 26.0,
+  "cut_m": 0.0
+ },
+ "Base_Animals_0079": {
+  "route_m": 141.1,
+  "trigger_m": 61.0,
+  "cut_m": 0.0
+ },
+ "Base_Animals_0080": {
+  "route_m": 184.4,
+  "trigger_m": 53.8,
+  "cut_m": 0.0
+ },
+ "Base_Animals_0081": {
+  "route_m": 127.8,
+  "trigger_m": 71.3,
+  "cut_m": 0.0
+ },
+ "Base_Animals_0082": {
+  "route_m": 149.1,
+  "trigger_m": 86.0,
+  "cut_m": 0.0
+ },
+ "Base_Animals_0083": {
+  "route_m": 258.8,
+  "trigger_m": 110.0,
+  "cut_m": 0.0
+ },
+ "Base_Animals_0084": {
+  "route_m": 120.3,
+  "trigger_m": 62.6,
+  "cut_m": 0.0
+ },
+ "Base_BadParking_0000": {
+  "route_m": 234.4,
+  "trigger_m": 31.0,
+  "cut_m": 0.0
+ },
+ "Base_BadParking_0001": {
+  "route_m": 173.2,
+  "trigger_m": 27.0,
+  "cut_m": 0.0
+ },
+ "Base_BadParking_0002": {
+  "route_m": 200.0,
+  "trigger_m": 61.0,
+  "cut_m": 0.0
+ },
+ "Base_BadParking_0003": {
+  "route_m": 344.0,
+  "trigger_m": 186.0,
+  "cut_m": 36.0
+ },
+ "Base_BadParking_0004": {
+  "route_m": 392.0,
+  "trigger_m": 210.6,
+  "cut_m": 60.2
+ },
+ "Base_BadParking_0005": {
+  "route_m": 222.0,
+  "trigger_m": 20.0,
+  "cut_m": 0.0
+ },
+ "Base_BadParking_0006": {
+  "route_m": 308.0,
+  "trigger_m": 65.0,
+  "cut_m": 0.0
+ },
+ "Base_BadParking_0007": {
+  "route_m": 313.2,
+  "trigger_m": 66.0,
+  "cut_m": 0.0
+ },
+ "Base_BadParking_0008": {
+  "route_m": 147.0,
+  "trigger_m": 16.0,
+  "cut_m": 0.0
+ },
+ "Base_BadParking_0009": {
+  "route_m": 229.3,
+  "trigger_m": 42.1,
+  "cut_m": 0.0
+ },
+ "Base_ConstructionPedestrian_0010": {
+  "route_m": 277.4,
+  "trigger_m": 59.0,
+  "cut_m": 0.0
+ },
+ "Base_ConstructionPedestrian_0011": {
+  "route_m": 292.3,
+  "trigger_m": 109.8,
+  "cut_m": 0.0
+ },
+ "Base_ConstructionPedestrian_0012": {
+  "route_m": 218.6,
+  "trigger_m": 89.6,
+  "cut_m": 0.0
+ },
+ "Base_ConstructionPedestrian_0013": {
+  "route_m": 259.0,
+  "trigger_m": 58.0,
+  "cut_m": 0.0
+ },
+ "Base_ConstructionPedestrian_0014": {
+  "route_m": 277.2,
+  "trigger_m": 56.9,
+  "cut_m": 0.0
+ },
+ "Base_ConstructionPermutations_0015": {
+  "route_m": 286.0,
+  "trigger_m": 83.7,
+  "cut_m": 0.0
+ },
+ "Base_ConstructionPermutations_0016": {
+  "route_m": 204.8,
+  "trigger_m": 23.0,
+  "cut_m": 0.0
+ },
+ "Base_ConstructionPermutations_0017": {
+  "route_m": 316.3,
+  "trigger_m": 130.2,
+  "cut_m": 0.0
+ },
+ "Base_ConstructionPermutations_0018": {
+  "route_m": 316.5,
+  "trigger_m": 124.1,
+  "cut_m": 0.0
+ },
+ "Base_ConstructionPermutations_0019": {
+  "route_m": 298.0,
+  "trigger_m": 115.0,
+  "cut_m": 0.0
+ },
+ "Base_CustomObstacles_0020": {
+  "route_m": 179.0,
+  "trigger_m": 15.0,
+  "cut_m": 0.0
+ },
+ "Base_CustomObstacles_0021": {
+  "route_m": 145.0,
+  "trigger_m": 14.0,
+  "cut_m": 0.0
+ },
+ "Base_CustomObstacles_0022": {
+  "route_m": 254.0,
+  "trigger_m": 41.0,
+  "cut_m": 0.0
+ },
+ "Base_CustomObstacles_0023": {
+  "route_m": 291.0,
+  "trigger_m": 55.0,
+  "cut_m": 0.0
+ },
+ "Base_CustomObstacles_0024": {
+  "route_m": 491.9,
+  "trigger_m": 219.8,
+  "cut_m": 68.8
+ },
+ "Base_CustomObstacles_0025": {
+  "route_m": 258.3,
+  "trigger_m": 83.0,
+  "cut_m": 0.0
+ },
+ "Base_CustomObstacles_0026": {
+  "route_m": 349.2,
+  "trigger_m": 93.1,
+  "cut_m": 0.0
+ },
+ "Base_CustomObstacles_0027": {
+  "route_m": 190.1,
+  "trigger_m": 78.1,
+  "cut_m": 0.0
+ },
+ "Base_CustomObstacles_0028": {
+  "route_m": 305.1,
+  "trigger_m": 135.1,
+  "cut_m": 0.0
+ },
+ "Base_CustomObstacles_0029": {
+  "route_m": 342.1,
+  "trigger_m": 112.0,
+  "cut_m": 0.0
+ },
+ "Base_FullyBlocked_0030": {
+  "route_m": 237.9,
+  "trigger_m": 42.0,
+  "cut_m": 0.0
+ },
+ "Base_FullyBlocked_0031": {
+  "route_m": 326.6,
+  "trigger_m": 57.9,
+  "cut_m": 0.0
+ },
+ "Base_FullyBlocked_0032": {
+  "route_m": 350.5,
+  "trigger_m": 69.7,
+  "cut_m": 0.0
+ },
+ "Base_FullyBlocked_0033": {
+  "route_m": 172.0,
+  "trigger_m": 41.0,
+  "cut_m": 0.0
+ },
+ "Base_FullyBlocked_0034": {
+  "route_m": 227.3,
+  "trigger_m": 48.1,
+  "cut_m": 0.0
+ },
+ "Base_HardBrake_0035": {
+  "route_m": 492.6,
+  "trigger_m": 239.5,
+  "cut_m": 89.5
+ },
+ "Base_HardBrake_0036": {
+  "route_m": 602.3,
+  "trigger_m": 293.7,
+  "cut_m": 143.4
+ },
+ "Base_HardBrake_0037": {
+  "route_m": 460.5,
+  "trigger_m": 245.0,
+  "cut_m": 94.0
+ },
+ "Base_HardBrake_0038": {
+  "route_m": 313.0,
+  "trigger_m": 150.0,
+  "cut_m": 0.0
+ },
+ "Base_HardBrake_0039": {
+  "route_m": 204.0,
+  "trigger_m": 110.0,
+  "cut_m": 0.0
+ },
+ "Base_ImageOnObject_0040": {
+  "route_m": 179.4,
+  "trigger_m": 19.3,
+  "cut_m": 0.0
+ },
+ "Base_ImageOnObject_0041": {
+  "route_m": 187.3,
+  "trigger_m": 37.5,
+  "cut_m": 0.0
+ },
+ "Base_ImageOnObject_0042": {
+  "route_m": 182.0,
+  "trigger_m": 35.0,
+  "cut_m": 0.0
+ },
+ "Base_ImageOnObject_0043": {
+  "route_m": 170.0,
+  "trigger_m": 31.0,
+  "cut_m": 0.0
+ },
+ "Base_ImageOnObject_0044": {
+  "route_m": 70.2,
+  "trigger_m": 10.0,
+  "cut_m": 0.0
+ },
+ "Base_ObscuredStop_0045": {
+  "route_m": 256.0,
+  "trigger_m": 129.0,
+  "cut_m": 0.0
+ },
+ "Base_ObscuredStop_0046": {
+  "route_m": 131.9,
+  "trigger_m": 37.3,
+  "cut_m": 0.0
+ },
+ "Base_ObscuredStop_0047": {
+  "route_m": 215.6,
+  "trigger_m": 120.0,
+  "cut_m": 0.0
+ },
+ "Base_ObscuredStop_0048": {
+  "route_m": 133.8,
+  "trigger_m": 49.0,
+  "cut_m": 0.0
+ },
+ "Base_ObscuredStop_0049": {
+  "route_m": 231.7,
+  "trigger_m": 133.0,
+  "cut_m": 0.0
+ },
+ "Base_OppositeConstruction_0050": {
+  "route_m": 216.0,
+  "trigger_m": 27.0,
+  "cut_m": 0.0
+ },
+ "Base_OppositeConstruction_0051": {
+  "route_m": 291.0,
+  "trigger_m": 55.0,
+  "cut_m": 0.0
+ },
+ "Base_OppositeConstruction_0052": {
+  "route_m": 165.0,
+  "trigger_m": 25.0,
+  "cut_m": 0.0
+ },
+ "Base_OppositeConstruction_0053": {
+  "route_m": 252.1,
+  "trigger_m": 57.0,
+  "cut_m": 0.0
+ },
+ "Base_OppositeConstruction_0054": {
+  "route_m": 178.0,
+  "trigger_m": 40.0,
+  "cut_m": 0.0
+ },
+ "Base_PassableObstacles_0060": {
+  "route_m": 132.0,
+  "trigger_m": 26.0,
+  "cut_m": 0.0
+ },
+ "Base_PassableObstacles_0061": {
+  "route_m": 118.0,
+  "trigger_m": 17.0,
+  "cut_m": 0.0
+ },
+ "Base_PassableObstacles_0062": {
+  "route_m": 216.0,
+  "trigger_m": 38.0,
+  "cut_m": 0.0
+ },
+ "Base_PassableObstacles_0063": {
+  "route_m": 261.0,
+  "trigger_m": 74.0,
+  "cut_m": 0.0
+ },
+ "Base_PassableObstacles_0064": {
+  "route_m": 194.9,
+  "trigger_m": 40.0,
+  "cut_m": 0.0
+ },
+ "Base_PedestrianCrowd_0065": {
+  "route_m": 145.0,
+  "trigger_m": 38.0,
+  "cut_m": 0.0
+ },
+ "Base_PedestrianCrowd_0066": {
+  "route_m": 165.0,
+  "trigger_m": 0.0,
+  "cut_m": 0.0
+ },
+ "Base_PedestrianCrowd_0067": {
+  "route_m": 192.0,
+  "trigger_m": 58.0,
+  "cut_m": 0.0
+ },
+ "Base_PedestrianCrowd_0068": {
+  "route_m": 109.0,
+  "trigger_m": 20.0,
+  "cut_m": 0.0
+ },
+ "Base_PedestrianCrowd_0069": {
+  "route_m": 195.1,
+  "trigger_m": 39.0,
+  "cut_m": 0.0
+ },
+ "Base_PedestrianOtherBlocker_0070": {
+  "route_m": 232.3,
+  "trigger_m": 92.3,
+  "cut_m": 0.0
+ },
+ "Base_PedestrianOtherBlocker_0071": {
+  "route_m": 241.7,
+  "trigger_m": 107.3,
+  "cut_m": 0.0
+ },
+ "Base_PedestrianOtherBlocker_0072": {
+  "route_m": 155.0,
+  "trigger_m": 79.0,
+  "cut_m": 0.0
+ },
+ "Base_PedestrianOtherBlocker_0073": {
+  "route_m": 209.3,
+  "trigger_m": 97.6,
+  "cut_m": 0.0
+ },
+ "Base_PedestrianOtherBlocker_0074": {
+  "route_m": 126.0,
+  "trigger_m": 56.0,
+  "cut_m": 0.0
+ },
+ "Base_PedestriansOnRoad_0085": {
+  "route_m": 321.0,
+  "trigger_m": 80.0,
+  "cut_m": 0.0
+ },
+ "Base_PedestriansOnRoad_0086": {
+  "route_m": 335.0,
+  "trigger_m": 112.0,
+  "cut_m": 0.0
+ },
+ "Base_PedestriansOnRoad_0087": {
+  "route_m": 216.2,
+  "trigger_m": 36.1,
+  "cut_m": 0.0
+ },
+ "Base_PedestriansOnRoad_0088": {
+  "route_m": 179.1,
+  "trigger_m": 12.0,
+  "cut_m": 0.0
+ },
+ "Base_PedestriansOnRoad_0089": {
+  "route_m": 294.0,
+  "trigger_m": 43.0,
+  "cut_m": 0.0
+ },
+ "Base_RightConstruction_0090": {
+  "route_m": 298.6,
+  "trigger_m": 69.7,
+  "cut_m": 0.0
+ },
+ "Base_RightConstruction_0091": {
+  "route_m": 157.0,
+  "trigger_m": 25.0,
+  "cut_m": 0.0
+ },
+ "Base_RightConstruction_0092": {
+  "route_m": 157.0,
+  "trigger_m": 36.0,
+  "cut_m": 0.0
+ },
+ "Base_RightConstruction_0093": {
+  "route_m": 227.0,
+  "trigger_m": 75.3,
+  "cut_m": 0.0
+ },
+ "Base_RightConstruction_0094": {
+  "route_m": 275.9,
+  "trigger_m": 93.1,
+  "cut_m": 0.0
+ },
+ "Base_RightOfWay_0055": {
+  "route_m": 177.6,
+  "trigger_m": 37.0,
+  "cut_m": 0.0
+ },
+ "Base_RightOfWay_0056": {
+  "route_m": 318.3,
+  "trigger_m": 40.0,
+  "cut_m": 0.0
+ },
+ "Base_RightOfWay_0057": {
+  "route_m": 160.4,
+  "trigger_m": 42.0,
+  "cut_m": 0.0
+ },
+ "Base_RightOfWay_0058": {
+  "route_m": 296.6,
+  "trigger_m": 106.1,
+  "cut_m": 0.0
+ },
+ "Base_RightOfWay_0059": {
+  "route_m": 235.7,
+  "trigger_m": 81.0,
+  "cut_m": 0.0
+ },
+ "Base_Wall_0095": {
+  "route_m": 161.1,
+  "trigger_m": 81.0,
+  "cut_m": 0.0
+ },
+ "Base_Wall_0096": {
+  "route_m": 213.8,
+  "trigger_m": 102.7,
+  "cut_m": 0.0
+ },
+ "Base_Wall_0097": {
+  "route_m": 220.1,
+  "trigger_m": 63.1,
+  "cut_m": 0.0
+ },
+ "Base_Wall_0098": {
+  "route_m": 143.0,
+  "trigger_m": 65.0,
+  "cut_m": 0.0
+ },
+ "Base_Wall_0099": {
+  "route_m": 192.0,
+  "trigger_m": 95.0,
+  "cut_m": 0.0
+ },
+ "Generalization_Animals_1075": {
+  "route_m": 163.0,
+  "trigger_m": 40.0,
+  "cut_m": 0.0
+ },
+ "Generalization_Animals_1076": {
+  "route_m": 160.0,
+  "trigger_m": 62.0,
+  "cut_m": 0.0
+ },
+ "Generalization_Animals_1077": {
+  "route_m": 134.0,
+  "trigger_m": 65.0,
+  "cut_m": 0.0
+ },
+ "Generalization_Animals_1078": {
+  "route_m": 136.0,
+  "trigger_m": 26.0,
+  "cut_m": 0.0
+ },
+ "Generalization_Animals_1079": {
+  "route_m": 141.1,
+  "trigger_m": 61.0,
+  "cut_m": 0.0
+ },
+ "Generalization_Animals_1080": {
+  "route_m": 184.4,
+  "trigger_m": 53.8,
+  "cut_m": 0.0
+ },
+ "Generalization_Animals_1081": {
+  "route_m": 127.8,
+  "trigger_m": 71.3,
+  "cut_m": 0.0
+ },
+ "Generalization_Animals_1082": {
+  "route_m": 149.1,
+  "trigger_m": 86.0,
+  "cut_m": 0.0
+ },
+ "Generalization_Animals_1083": {
+  "route_m": 258.8,
+  "trigger_m": 110.0,
+  "cut_m": 0.0
+ },
+ "Generalization_Animals_1084": {
+  "route_m": 120.3,
+  "trigger_m": 62.6,
+  "cut_m": 0.0
+ },
+ "Generalization_BadParking_1000": {
+  "route_m": 234.4,
+  "trigger_m": 31.0,
+  "cut_m": 0.0
+ },
+ "Generalization_BadParking_1001": {
+  "route_m": 173.2,
+  "trigger_m": 27.0,
+  "cut_m": 0.0
+ },
+ "Generalization_BadParking_1002": {
+  "route_m": 200.0,
+  "trigger_m": 61.0,
+  "cut_m": 0.0
+ },
+ "Generalization_BadParking_1003": {
+  "route_m": 344.0,
+  "trigger_m": 186.0,
+  "cut_m": 36.0
+ },
+ "Generalization_BadParking_1004": {
+  "route_m": 392.0,
+  "trigger_m": 210.6,
+  "cut_m": 60.2
+ },
+ "Generalization_BadParking_1005": {
+  "route_m": 222.0,
+  "trigger_m": 20.0,
+  "cut_m": 0.0
+ },
+ "Generalization_BadParking_1006": {
+  "route_m": 308.0,
+  "trigger_m": 65.0,
+  "cut_m": 0.0
+ },
+ "Generalization_BadParking_1007": {
+  "route_m": 313.2,
+  "trigger_m": 66.0,
+  "cut_m": 0.0
+ },
+ "Generalization_BadParking_1008": {
+  "route_m": 147.0,
+  "trigger_m": 16.0,
+  "cut_m": 0.0
+ },
+ "Generalization_BadParking_1009": {
+  "route_m": 229.3,
+  "trigger_m": 42.1,
+  "cut_m": 0.0
+ },
+ "Generalization_ConstructionPedestrian_1010": {
+  "route_m": 277.4,
+  "trigger_m": 59.0,
+  "cut_m": 0.0
+ },
+ "Generalization_ConstructionPedestrian_1011": {
+  "route_m": 292.3,
+  "trigger_m": 109.8,
+  "cut_m": 0.0
+ },
+ "Generalization_ConstructionPedestrian_1012": {
+  "route_m": 218.6,
+  "trigger_m": 89.6,
+  "cut_m": 0.0
+ },
+ "Generalization_ConstructionPedestrian_1013": {
+  "route_m": 259.0,
+  "trigger_m": 58.0,
+  "cut_m": 0.0
+ },
+ "Generalization_ConstructionPedestrian_1014": {
+  "route_m": 277.2,
+  "trigger_m": 56.9,
+  "cut_m": 0.0
+ },
+ "Generalization_ConstructionPermutations_1015": {
+  "route_m": 286.0,
+  "trigger_m": 83.7,
+  "cut_m": 0.0
+ },
+ "Generalization_ConstructionPermutations_1016": {
+  "route_m": 204.8,
+  "trigger_m": 23.0,
+  "cut_m": 0.0
+ },
+ "Generalization_ConstructionPermutations_1017": {
+  "route_m": 316.3,
+  "trigger_m": 130.2,
+  "cut_m": 0.0
+ },
+ "Generalization_ConstructionPermutations_1018": {
+  "route_m": 316.5,
+  "trigger_m": 124.1,
+  "cut_m": 0.0
+ },
+ "Generalization_ConstructionPermutations_1019": {
+  "route_m": 298.0,
+  "trigger_m": 115.0,
+  "cut_m": 0.0
+ },
+ "Generalization_CustomObstacles_1020": {
+  "route_m": 179.0,
+  "trigger_m": 15.0,
+  "cut_m": 0.0
+ },
+ "Generalization_CustomObstacles_1021": {
+  "route_m": 145.0,
+  "trigger_m": 14.0,
+  "cut_m": 0.0
+ },
+ "Generalization_CustomObstacles_1022": {
+  "route_m": 254.0,
+  "trigger_m": 41.0,
+  "cut_m": 0.0
+ },
+ "Generalization_CustomObstacles_1023": {
+  "route_m": 291.0,
+  "trigger_m": 55.0,
+  "cut_m": 0.0
+ },
+ "Generalization_CustomObstacles_1024": {
+  "route_m": 491.9,
+  "trigger_m": 219.8,
+  "cut_m": 68.8
+ },
+ "Generalization_CustomObstacles_1025": {
+  "route_m": 258.3,
+  "trigger_m": 83.0,
+  "cut_m": 0.0
+ },
+ "Generalization_CustomObstacles_1026": {
+  "route_m": 349.2,
+  "trigger_m": 93.1,
+  "cut_m": 0.0
+ },
+ "Generalization_CustomObstacles_1027": {
+  "route_m": 190.1,
+  "trigger_m": 78.1,
+  "cut_m": 0.0
+ },
+ "Generalization_CustomObstacles_1028": {
+  "route_m": 305.1,
+  "trigger_m": 135.1,
+  "cut_m": 0.0
+ },
+ "Generalization_CustomObstacles_1029": {
+  "route_m": 342.1,
+  "trigger_m": 112.0,
+  "cut_m": 0.0
+ },
+ "Generalization_FullyBlocked_1030": {
+  "route_m": 237.9,
+  "trigger_m": 42.0,
+  "cut_m": 0.0
+ },
+ "Generalization_FullyBlocked_1031": {
+  "route_m": 326.6,
+  "trigger_m": 57.9,
+  "cut_m": 0.0
+ },
+ "Generalization_FullyBlocked_1032": {
+  "route_m": 350.5,
+  "trigger_m": 69.7,
+  "cut_m": 0.0
+ },
+ "Generalization_FullyBlocked_1033": {
+  "route_m": 172.0,
+  "trigger_m": 41.0,
+  "cut_m": 0.0
+ },
+ "Generalization_FullyBlocked_1034": {
+  "route_m": 227.3,
+  "trigger_m": 48.1,
+  "cut_m": 0.0
+ },
+ "Generalization_HardBrake_1035": {
+  "route_m": 492.6,
+  "trigger_m": 239.5,
+  "cut_m": 89.5
+ },
+ "Generalization_HardBrake_1036": {
+  "route_m": 602.3,
+  "trigger_m": 293.7,
+  "cut_m": 143.4
+ },
+ "Generalization_HardBrake_1037": {
+  "route_m": 460.5,
+  "trigger_m": 245.0,
+  "cut_m": 94.0
+ },
+ "Generalization_HardBrake_1038": {
+  "route_m": 313.0,
+  "trigger_m": 150.0,
+  "cut_m": 0.0
+ },
+ "Generalization_HardBrake_1039": {
+  "route_m": 204.0,
+  "trigger_m": 110.0,
+  "cut_m": 0.0
+ },
+ "Generalization_ImageOnObject_1040": {
+  "route_m": 179.4,
+  "trigger_m": 19.3,
+  "cut_m": 0.0
+ },
+ "Generalization_ImageOnObject_1041": {
+  "route_m": 187.3,
+  "trigger_m": 37.5,
+  "cut_m": 0.0
+ },
+ "Generalization_ImageOnObject_1042": {
+  "route_m": 182.0,
+  "trigger_m": 35.0,
+  "cut_m": 0.0
+ },
+ "Generalization_ImageOnObject_1043": {
+  "route_m": 170.0,
+  "trigger_m": 31.0,
+  "cut_m": 0.0
+ },
+ "Generalization_ImageOnObject_1044": {
+  "route_m": 70.2,
+  "trigger_m": 10.0,
+  "cut_m": 0.0
+ },
+ "Generalization_ObscuredStop_1045": {
+  "route_m": 256.0,
+  "trigger_m": 129.0,
+  "cut_m": 0.0
+ },
+ "Generalization_ObscuredStop_1046": {
+  "route_m": 131.9,
+  "trigger_m": 37.3,
+  "cut_m": 0.0
+ },
+ "Generalization_ObscuredStop_1047": {
+  "route_m": 215.6,
+  "trigger_m": 120.0,
+  "cut_m": 0.0
+ },
+ "Generalization_ObscuredStop_1048": {
+  "route_m": 133.8,
+  "trigger_m": 49.0,
+  "cut_m": 0.0
+ },
+ "Generalization_ObscuredStop_1049": {
+  "route_m": 231.7,
+  "trigger_m": 133.0,
+  "cut_m": 0.0
+ },
+ "Generalization_OppositeConstruction_1050": {
+  "route_m": 216.0,
+  "trigger_m": 27.0,
+  "cut_m": 0.0
+ },
+ "Generalization_OppositeConstruction_1051": {
+  "route_m": 291.0,
+  "trigger_m": 55.0,
+  "cut_m": 0.0
+ },
+ "Generalization_OppositeConstruction_1052": {
+  "route_m": 165.0,
+  "trigger_m": 25.0,
+  "cut_m": 0.0
+ },
+ "Generalization_OppositeConstruction_1053": {
+  "route_m": 252.1,
+  "trigger_m": 57.0,
+  "cut_m": 0.0
+ },
+ "Generalization_OppositeConstruction_1054": {
+  "route_m": 178.0,
+  "trigger_m": 40.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PassableObstacles_1060": {
+  "route_m": 132.0,
+  "trigger_m": 26.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PassableObstacles_1061": {
+  "route_m": 118.0,
+  "trigger_m": 17.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PassableObstacles_1062": {
+  "route_m": 216.0,
+  "trigger_m": 38.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PassableObstacles_1063": {
+  "route_m": 261.0,
+  "trigger_m": 74.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PassableObstacles_1064": {
+  "route_m": 194.9,
+  "trigger_m": 40.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestrianCrowd_1065": {
+  "route_m": 145.0,
+  "trigger_m": 38.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestrianCrowd_1066": {
+  "route_m": 165.0,
+  "trigger_m": 0.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestrianCrowd_1067": {
+  "route_m": 192.0,
+  "trigger_m": 58.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestrianCrowd_1068": {
+  "route_m": 109.0,
+  "trigger_m": 20.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestrianCrowd_1069": {
+  "route_m": 195.1,
+  "trigger_m": 39.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestrianOtherBlocker_1070": {
+  "route_m": 232.3,
+  "trigger_m": 92.3,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestrianOtherBlocker_1071": {
+  "route_m": 241.7,
+  "trigger_m": 107.3,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestrianOtherBlocker_1072": {
+  "route_m": 155.0,
+  "trigger_m": 79.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestrianOtherBlocker_1073": {
+  "route_m": 209.3,
+  "trigger_m": 97.6,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestrianOtherBlocker_1074": {
+  "route_m": 126.0,
+  "trigger_m": 56.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestriansOnRoad_1085": {
+  "route_m": 321.0,
+  "trigger_m": 80.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestriansOnRoad_1086": {
+  "route_m": 335.0,
+  "trigger_m": 112.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestriansOnRoad_1087": {
+  "route_m": 216.2,
+  "trigger_m": 36.1,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestriansOnRoad_1088": {
+  "route_m": 179.1,
+  "trigger_m": 12.0,
+  "cut_m": 0.0
+ },
+ "Generalization_PedestriansOnRoad_1089": {
+  "route_m": 294.0,
+  "trigger_m": 43.0,
+  "cut_m": 0.0
+ },
+ "Generalization_RightConstruction_1090": {
+  "route_m": 298.6,
+  "trigger_m": 69.7,
+  "cut_m": 0.0
+ },
+ "Generalization_RightConstruction_1091": {
+  "route_m": 157.0,
+  "trigger_m": 25.0,
+  "cut_m": 0.0
+ },
+ "Generalization_RightConstruction_1092": {
+  "route_m": 157.0,
+  "trigger_m": 36.0,
+  "cut_m": 0.0
+ },
+ "Generalization_RightConstruction_1093": {
+  "route_m": 227.0,
+  "trigger_m": 75.3,
+  "cut_m": 0.0
+ },
+ "Generalization_RightConstruction_1094": {
+  "route_m": 275.9,
+  "trigger_m": 93.1,
+  "cut_m": 0.0
+ },
+ "Generalization_RightOfWay_1055": {
+  "route_m": 177.6,
+  "trigger_m": 37.0,
+  "cut_m": 0.0
+ },
+ "Generalization_RightOfWay_1056": {
+  "route_m": 318.3,
+  "trigger_m": 40.0,
+  "cut_m": 0.0
+ },
+ "Generalization_RightOfWay_1057": {
+  "route_m": 160.4,
+  "trigger_m": 42.0,
+  "cut_m": 0.0
+ },
+ "Generalization_RightOfWay_1058": {
+  "route_m": 296.6,
+  "trigger_m": 106.1,
+  "cut_m": 0.0
+ },
+ "Generalization_RightOfWay_1059": {
+  "route_m": 235.7,
+  "trigger_m": 81.0,
+  "cut_m": 0.0
+ },
+ "Generalization_Wall_1095": {
+  "route_m": 161.1,
+  "trigger_m": 81.0,
+  "cut_m": 0.0
+ },
+ "Generalization_Wall_1096": {
+  "route_m": 213.8,
+  "trigger_m": 102.7,
+  "cut_m": 0.0
+ },
+ "Generalization_Wall_1097": {
+  "route_m": 220.1,
+  "trigger_m": 63.1,
+  "cut_m": 0.0
+ },
+ "Generalization_Wall_1098": {
+  "route_m": 143.0,
+  "trigger_m": 65.0,
+  "cut_m": 0.0
+ },
+ "Generalization_Wall_1099": {
+  "route_m": 192.0,
+  "trigger_m": 95.0,
+  "cut_m": 0.0
+ }
+}
