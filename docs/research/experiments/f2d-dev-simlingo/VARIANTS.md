@@ -2280,3 +2280,62 @@ and 0.43; 0.35 and 0.29). The descriptive floor-ratio margin over m23 is +0.209 
 pair, a non-negative or orthogonality-constrained CP, right-aligned frames instead of resampling) would each pick a
 knob after reading these scores. Nothing is frozen, there is no `heldout-protocol.md`, and H27 was not read. Report:
 `results/h21/j74/report.md`.
+
+### Exploratory, H21b pool, laptop j76+ (2026-12-10), slow feature analysis, rows written before any score
+
+Laptop worker 20261210-165627-13961. One family, at most 5 tries. Exploratory, dev, H21b only; nothing here can enter
+the UniAD read, and H27 is not read here.
+- **Family choice.** No row so far uses slow feature analysis (SFA): `grep -i "slow feature"` found nothing on
+  2026-12-10. The temporal families before it model linear dynamics (DMD j56), recurring windows (motifs j71), change
+  points (j42), path signatures (j62), warped distances (DTW j53) and a routes x frames x components tensor (CP j74).
+  Linear SFA asks a different question: which directions in activation space change most slowly from frame to frame.
+  A slow feature has unit variance over all frames but small frame-to-frame change, so a route's level on it is a
+  state the route holds, which a window mean mixes with fast noise.
+- **Recipe.** `src/discovery/j76_sfa.py`: each route is its valid `driving_queries` L8 frames from
+  `results/savio/f2d-h21b/pool/frames.npz`, one RMS scale and unwhitened PCA 16 fitted on every valid frame of all 593
+  routes (`j09_hmm.scale_and_project`, as j16, j42, j71 and j74). The frames are centred and whitened on every valid
+  frame of all 593 routes; the slow features are the eigenvectors of the covariance of consecutive-frame differences
+  (within each route) with the smallest eigenvalues, slowest first (numpy only; label-free). A failing route's summary
+  is its mean on the 5 slowest features over its last 10 valid frames (2.5 s). The 174 failing routes' summaries are
+  grouped by Ward with m15's cut schedule (`cache_methods.axes_from_partitions`: cuts 2, 3, 5, then more until 10
+  axes), so the source is m15 with its input swapped for slow-feature levels. Pooled source first, then whole-route L8
+  (m23's order, as j59 to j74): each try is m23 with one change, its source. 5 features, 10 late frames, the late-mean
+  summary and Ward were committed in `3a9ea23` before any H21b output was seen. Tests: `tests/test_j76_sfa.py` (the
+  features are white and slowest first; a slow drift planted in 8 of 60 white-noise routes is the slowest feature,
+  pattern cosine above 0.9, and the 8 carriers are exactly one of the first 4 axes, in 5 of 5 draws; summaries, the
+  drift option and determinism).
+- **Label-free checks** printed by the script before scoring: the slowness of all 16 features (mean squared frame
+  difference per unit variance; white noise sits at 2), the PCA component that carries most of each slow feature, the
+  Spearman of each slow feature with frames before the end over all frames (a feature that only tracks the clock),
+  axis sizes, stability (best-match Jaccard of the axes to those from 5 random 80% subsamples of all routes, SFA
+  refitted and PCA kept, on the kept failing routes), and j65's co-membership checks against m15's points beside
+  Ward's yardstick. `match.py` gives best-match Jaccard to m15's and m23's axes.
+- **Pool and scoring** exactly as `results/h21/j74/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Also reported, descriptive only: the floor-ratio margin over m23 (freeze-rule candidate B, by `floor.py`). Outputs
+  `results/h21/j76/`. The tried count starts at 277 (other workers may be adding rows in parallel; the orchestrator
+  reconciles the count).
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j76/heldout-protocol.md` and the section stops; this worker does
+  not score H27. A try after j76 runs only if no earlier try is a lead, changes one thing, and takes its reason from
+  label-free output or the scores already read; its row is committed before its score. Stop early when two tries sit
+  at or below m23 with intervals including or below zero and no label-free sign of a different grouping. The per-unit
+  median margin is not used to pick anything (`results/h21/median-reversal/report.md`).
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j76 | 2026-12-10 | H21b | `j76_sfa.py` defaults: L8 frames, one RMS scale, unwhitened PCA 16 on all frames; whitening and linear SFA on all frames of all 593 routes; failing route summary = mean on the 5 slowest features over its last 10 valid frames; Ward, m15's cut schedule; pooled source first, then whole-route L8. Label-free output before scoring: slowness of the 16 features 0.017, 0.027, 0.041, 0.058, 0.076, 0.082, 0.106, 0.125, 0.138, 0.145, 0.199, 0.222, 0.249, 0.485, 0.888, 1.323 (all below white noise's 2; the 5 kept are 0.017 to 0.076); the 5 slow features sit mostly on PCA components 0, 1, 0, 0, 0; Spearman with frames before the end −0.01, 0.02, −0.13, 0.12, −0.03 (none tracks the clock); source sizes 135, 39, 76, 59, 51, 44, 25, 15, 26, 13 (Ward's nested cuts, so every failing route is in two or more axes); stability over 80% route subsamples median 0.91 (per axis 0.99, 0.97, 0.97, 0.94, 0.76, 0.97, 0.64, 0.88, 0.87, 0.37); Spearman of co-membership distance with route-mean distance 0.04 (Ward yardstick 0.59), with Ward's co-membership 0.18, so no collapse and a grouping unlike m15's; best-match Jaccard to m15's axes 0.10 to 0.77, of m15's axes to the source 0.12 to 0.77 (m15's 7-, 8-, 4- and 3-route axes at 0.12 to 0.32); pooled 135, 166, 39, 8, 76, 59, 12, 51, 116, 44; m23's axes matched in the pool at 0.95, 0.25, 1.00, 0.11, 1.00, 1.00, 0.47, 0.48, 0.05, 0.62 (its m15 axes of 7, 8 and 4 routes missing) | 0.300 (0.295 / 0.529 / 0.076); rank-averaged 0.186; failing-only chance 0.124; recall at 0.5 0.33; decoy hit rate 0.0; floor ratio 1.354 against m23's 2.107 (descriptive) | top-10: +0.148 [+0.027, +0.306], p 0.004 / −0.094 [−0.269, +0.048], p 0.817; rank-averaged: +0.070 [+0.020, +0.144] / −0.103 [−0.236, +0.013]; floor-ratio margin over m23 −0.753 [−1.529, +0.080] (descriptive) | 277 + 1 |
+| j77 | 2026-12-10 | H21b | `j76_sfa.py --features 13`: j76 with one change, the summary uses the 13 slowest features instead of 5. Reason, from j76's label-free output: the slowness spectrum has no gap after feature 5 (0.076, then 0.082, 0.106, 0.125), so 5 was an arbitrary cut; its first clear gap is after feature 13 (0.249, then 0.485, 0.888, 1.323), and j76's 5 features sit mostly on PCA component 0, so the late level was close to a position on the two largest directions (the j74 pattern). The known risk is j45-j46's and j75's: whitened quiet directions carry noise. Label-free output before scoring: features 6 to 13 sit mostly on PCA components 3, 6, 5, 7, 4, 15, 10, 7 (no longer the first two); Spearman with frames before the end −0.13 to +0.13 for all 13 (none tracks the clock); source sizes 138, 36, 120, 18, 53, 41, 26, 19, 17, 43; stability over 80% route subsamples median 0.82 (per axis 0.96, 0.85, 0.91, 0.76, 0.70, 0.49, 0.86, 1.00, 0.71, 0.62), below j76's 0.91; Spearman of co-membership distance with route-mean distance −0.01 (Ward yardstick 0.59), with Ward's co-membership 0.15, so no collapse; best-match Jaccard to m15's axes 0.12 to 0.75, of m15's axes to the source 0.12 to 0.75 (m15's 7-, 8-, 4- and 3-route axes at 0.27, 0.44, 0.15, 0.12); to j76's source 0.34 to 0.96; pooled 138, 166, 36, 8, 18, 12, 53, 116, 41, 38, matched to j76's pool at 0.13 to 1.00; m23's axes matched in the pool at 0.95, 0.25, 1.00, 0.44, 1.00, 1.00, 0.49, 1.00, 0.03, 0.62 (its m15 axes of 7, 8 and 4 routes still missing) | 0.275 (0.227 / 0.529 / 0.068); rank-averaged 0.184; failing-only chance 0.125; recall at 0.5 0.33; decoy hit rate 0.0; floor ratio 1.425 against m23's 2.107 (descriptive) | top-10: +0.123 [+0.006, +0.287], p 0.017 / −0.120 [−0.302, +0.031], p 0.864; rank-averaged: +0.068 [+0.012, +0.156] / −0.104 [−0.239, +0.007]; floor-ratio margin over m23 −0.682 [−1.435, +0.066] (descriptive) | 277 + 2 |
+
+**Stopped after j77 (2 of 5 tries; 277 + 2 = 279 methods tried).** No lead: neither row's rank-averaged difference
+from m23 has its interval above zero (j76 −0.103 [−0.236, +0.013], j77 −0.104 [−0.239, +0.007], measured). The stop
+rule holds. Both groupings are unlike m15's (co-membership Spearman with Ward's 0.18 and 0.15) and partly unlike each
+other (j77's source matched to j76's at 0.34 to 0.96), yet they score almost the same (rank-averaged 0.186 and 0.184),
+as j71-j73 and j74-j75 did. Both keep Wall at m23's 0.529, both lose PedestriansOnRoad (0.076 and 0.068 against
+0.444), and neither source holds m15's 7-, 8- and 4-route axes, which m23 carries into its top 10. j76 raised
+CustomObstacles to 0.295 (m23 0.210); j77 kept 0.227. The descriptive floor-ratio margins over m23 are −0.753
+[−1.529, +0.080] and −0.682 [−1.435, +0.066], both negative at the point, neither interval excluding zero. The move
+left untried (the drift summary, last frame minus first, which the script has as `--summary drift`) would pick a knob
+after reading two scores that the label-free output does not separate. Nothing is frozen, there is no
+`heldout-protocol.md`, and H27 was not read. Report: `results/h21/j76/report.md`.

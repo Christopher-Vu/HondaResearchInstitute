@@ -1,0 +1,6 @@
+{"method": "j76-sfa", "diagnostics": {"slowness_all": [0.0174, 0.0268, 0.0412, 0.0575, 0.0755, 0.0821, 0.1063, 0.1248, 0.1383, 0.1448, 0.1993, 0.2223, 0.2491, 0.4848, 0.8879, 1.3232], "top_pca_component": [0, 1, 0, 0, 0], "spearman_with_frames_before_end": [-0.01, 0.018, -0.132, 0.122, -0.03], "axes": 10, "axis_sizes": [135, 39, 76, 59, 51, 44, 25, 15, 26, 13], "routes_in_no_axis": 0, "routes_in_two_or_more": 174, "spearman_comembership_with_mean_distance": 0.0366, "spearman_comembership_with_mean_distance_covered_pairs": 0.0366, "ward_yardstick_spearman_comembership_with_mean_distance": 0.5886, "spearman_comembership_with_ward_comembership": 0.1842, "subsample_per_axis_median": [0.99, 0.97, 0.97, 0.94, 0.76, 0.97, 0.64, 0.88, 0.87, 0.37], "subsample_median": 0.909}}
+{"method": "j76-sfaL8+routeL8", "axes": [135, 166, 39, 8, 76, 59, 12, 51, 116, 44]}
+[0.77, 0.47, 0.4, 0.42, 0.37, 0.33, 0.32, 0.1, 0.48, 0.14]
+[0.74, 0.28, 0.69, 0.32, 0.77, 0.48, 0.16, 0.12, 0.66, 0.16]
+[0.74, 0.95, 0.48, 1.0, 0.44, 0.35, 1.0, 0.31, 1.0, 0.34]
+[0.95, 0.25, 1.0, 0.11, 1.0, 1.0, 0.47, 0.48, 0.05, 0.62]

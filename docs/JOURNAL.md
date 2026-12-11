@@ -5,6 +5,21 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-10 — Slow feature analysis (j76-j77): no lead, family stopped at 279 tries
+
+The method search on the H21b dev pool looks for a way to group failing routes that beats m23. No earlier family had
+used slow feature analysis (SFA). SFA finds the directions in activation space that change most slowly from frame to
+frame, so a route's level on them is a state it holds rather than fast noise. This session wrote it in numpy
+(`src/discovery/j76_sfa.py`, with a test that recovers a planted slow drift) and grouped failing routes by Ward on
+their mean slow-feature level over the last 10 frames.
+
+Measured: j76 (5 slow features) scored rank-averaged 0.186, minus m23 −0.103 [−0.236, +0.013]; j77 (13 features, the
+first gap in the slowness spectrum) 0.184, minus m23 −0.104 [−0.239, +0.007]. Neither interval is above zero, so
+neither is a lead and the stop rule held after two tries; H27 was not read. Both beat B3-behaviour with intervals
+above zero, and both lose PedestriansOnRoad again (0.076 and 0.068 against 0.444). As in the last two families, two
+different groupings gave almost the same score. The descriptive floor-ratio margins over m23 are −0.75 and −0.68,
+with intervals that include zero. The count is now 279. Details: `results/h21/j76/report.md`.
+
 ## 2026-12-10 — CP tensor decomposition (j74-j75): no lead, family stopped at 277 tries
 
 The method search on the H21b dev pool looks for a way to group failing routes that beats m23. No earlier family had
