@@ -60,6 +60,13 @@ says what they mean together; every number below is copied from them.
   pairs to 2.11 at 100; B3-infraction flat near 2). Compare ratios only at matched pool size.
 - The whole-sequence img-mean (img-mean-allseq) does not show that rise (post hoc, measured: 1.79 at 34 pairs to 1.81
   at 100, +0.01; `results/h21/pool-size-img/report.md`); the tagged llm10 img-mean row is untested.
+- Seed repeats (post hoc, protocol edc3999, `results/h21/seed-repeat-inflation/report.md`): on H21b every row,
+  unfitted baselines included, groups seed copies of one pair more than random groups do, and the units are copies
+  too (PedestriansOnRoad: 9 failing routes from 4 pairs). Merging copies leaves m23's score unchanged (0.190 to
+  0.193) but raises the floor (0.090 to 0.134), cutting its ratio lead over B3-behaviour from 0.63 to 0.33; the
+  locked rule reads "seed repeats carry part of it". At matched pool size removing repeats does not shrink the lead
+  (0.38 one seed per pair, 0.37 with repeats kept), so the cut follows pool size, not copies. The H21b-to-H27 drop
+  has no clear reading.
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
 - The best-size floor picks the size after seeing scores: it is generous, which makes "above floor" conservative and
   "below floor" lenient.
