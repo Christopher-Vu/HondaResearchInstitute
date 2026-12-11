@@ -14,9 +14,9 @@ sys.modules["closed_loop_power"] = power
 spec.loader.exec_module(power)
 
 
-def test_pool_ids_map_to_generalisation_route_files():
+def test_pool_ids_map_to_route_files():
     assert power.route_number("10101075") == 1075
-    assert power.route_number("10100075") is None  # a base twin
+    assert power.route_number("10100075") == 75  # its base twin (round 2: test routes include both halves)
     assert power.route_number("x") is None
 
 
