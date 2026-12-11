@@ -5,6 +5,27 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — Method search j86–j87: Grassmannian frame subspaces (no lead; 285 tried)
+
+Laptop worker 20261211-025845-23357 tried one new method family on the SimLingo H21b development pool (exploratory,
+dev only; H27 was not read). Each failing route became the subspace its frames span: the top 3 directions of its
+centred frames, compared by the distance between orthogonal projectors (a Grassmannian, or subspace, geometry). This
+ignores where the route sits, how fast it moves and how long it is, and keeps only which directions it moves along.
+
+- **Code.** `src/discovery/j86_grassmann.py`, with 4 passing tests in `tests/test_j86_grassmann.py`. A planted group
+  of 8 routes that share one subspace, with the same mean and total variance as the rest, is recovered exactly.
+- **Scores (measured).** Both tries sit below m23 on the rank-averaged score, with intervals wholly below zero: `j86`
+  (all frames) −0.101 [−0.233, −0.0003], `j87` (last 20 frames) −0.106 [−0.229, −0.007]. Top-10 0.285 and 0.282
+  against m23's 0.395. Both again lose PedestriansOnRoad (0.097 and 0.106 against 0.444). The family stopped after 2
+  of 5 tries under its stop rule. Nothing was frozen.
+- **What was learned (measured, label-free).** A route's frame subspace is only partly a property of the route: its
+  first and second halves are 0.89 of the typical between-route distance apart. No subspace size from 1 to 6 and no
+  whitening changed that. This is the sixth family in a row whose groupings differ from m15's and from each other
+  but score the same. m15's small 7-, 8- and 4-route axes, which m23 carries, are missing from every pool.
+- **Count.** `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md` now says 285 methods tried (283 + 2). A
+  parallel worker uses j91 onward, so the orchestrator reconciles the count. Report:
+  [`results/h21/j86/report.md`](../results/h21/j86/report.md).
+
 ## 2026-12-10 — Laptop batch: mock-paper review r17, method searches j78–j79 and j83–j85 (no lead; 283 tried)
 
 Three laptop workers finished and landed on `main` before the Claude 5-hour usage limit hit (resets 02:50 PST); two partial workers were saved on local branches and one stopped with no commits.
