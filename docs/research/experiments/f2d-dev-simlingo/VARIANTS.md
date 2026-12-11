@@ -2339,3 +2339,75 @@ CustomObstacles to 0.295 (m23 0.210); j77 kept 0.227. The descriptive floor-rati
 left untried (the drift summary, last frame minus first, which the script has as `--summary drift`) would pick a knob
 after reading two scores that the label-free output does not separate. Nothing is frozen, there is no
 `heldout-protocol.md`, and H27 was not read. Report: `results/h21/j76/report.md`.
+
+### Exploratory, H21b pool, laptop j78+ (2026-12-10), self-tuning diffusion maps, rows written before any score
+
+Laptop worker 20261210-221409-32571. One family, at most 5 tries (j78 to j82; a parallel worker uses j83 onward).
+Exploratory, dev, H21b only; nothing here can enter the UniAD read, and H27 is not read here.
+- **Family choice.** No row so far uses diffusion maps or a self-tuning kernel: `grep -i` for diffusion, self-tuning
+  and local scale found nothing on 2026-12-10. The nearest rows cut a graph spectrally (m12 and m03's spectral variant,
+  a k-nearest-neighbour graph; j45 a self-expression graph; j65 co-clustering) or detect communities (j67); none
+  embeds the routes in diffusion coordinates and none adapts its kernel width to local density. The idea: Ward on
+  Euclidean points (m15) uses one distance scale everywhere, so a small, tight group of failing routes next to a large,
+  diffuse cloud is merged into the cloud before the cuts reach it. A self-tuning Gaussian kernel (Zelnik-Manor and
+  Perona 2004; with Coifman and Lafon's 2006 diffusion maps, neither yet checked against the citation ledger) gives
+  each route its own scale, so the random walk stays inside such a group and the diffusion distance puts it far from
+  the cloud.
+- **Recipe.** `src/discovery/j78_diffusion.py`: each route is its valid `driving_queries` L8 frames from
+  `results/savio/f2d-h21b/pool/frames.npz`, one RMS scale and unwhitened PCA 16 fitted on every valid frame of all 593
+  routes (`j09_hmm.scale_and_project`, as j71, j74 and j76). A route's point is the mean of all its valid frames (up
+  to 50, m15's window). The window was fixed at m15's from rows already read, before any j78 output: m23 W20 and j76's
+  last 10 frames both lost PedestriansOnRoad, so holding m15's window makes the try test the geometry, not the window.
+  The kernel is built on the 174 failing routes only (Ward in m15 groups only failing routes): sigma_i = Euclidean
+  distance to the k-th nearest failing route, k = 7 (Zelnik-Manor and Perona's value),
+  W_ij = exp(−‖x_i − x_j‖² / (sigma_i sigma_j)), W_ii = 1. The walk P = D⁻¹W; its right eigenvectors phi_m come from the
+  symmetric D^−1/2 W D^−1/2 with the stationary vector deflated, scaled to unit norm under the stationary distribution.
+  Diffusion coordinates Psi_t = lambda_m^t phi_m for the 10 largest nontrivial eigenvalues (10 coordinates separate up
+  to 11 groups, enough for the cuts that fill a 10-axis budget), diffusion time t = 1 (Euclidean distance on Psi_t is
+  the diffusion distance at one step, truncated to 10 coordinates). Ward groups the failing routes on Psi_t with m15's
+  cut schedule (`j76_sfa.ward_axes`: cuts 2, 3, 5, then more until 10 axes). Pooled source first, then whole-route L8
+  (m23's order, as j59 to j76): each try is m23 with one change, its source. The mean of all valid frames, the
+  failing-only kernel, k = 7, t = 1 and 10 coordinates were committed in `6a75b61` before any H21b output was seen.
+  numpy and scipy only; no dependency added. Tests: `tests/test_j78_diffusion.py` (the scale is each route's 7th
+  neighbour distance; the coordinates are the walk's right eigenvectors without the trivial one; two components split
+  on the first coordinate; an 8-route group of sd 0.05 inside the edge of one of three diffuse clouds of 50, sd 1, is
+  exactly one of the first 3 axes in 5 of 5 draws, while plain Ward on the same points never reaches Jaccard 0.6 with
+  it; axes failing-only, distinct and deterministic).
+- **Label-free checks** printed by the script before scoring: the local scales (quantiles), the walk's 15 leading
+  nontrivial eigenvalues, the Spearman of diffusion distance with Euclidean distance between the points (near 1 means
+  the geometry adds nothing), best-match Jaccard to plain Ward on the same points, axis sizes, stability (best-match
+  Jaccard of the axes to those from 5 random 80% subsamples of the failing routes, kernel and walk refitted, PCA kept),
+  and j65's co-membership checks against m15's points beside Ward's yardstick. `match.py` gives best-match Jaccard to
+  m15's and m23's axes.
+- **Pool and scoring** exactly as `results/h21/j76/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Also reported, descriptive only: the floor-ratio margin over m23 (freeze-rule candidate B, by `floor.py`). Outputs
+  `results/h21/j78/`. The tried count starts at 279 (another worker adds rows from j83 in parallel; the orchestrator
+  reconciles the count).
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j78/heldout-protocol.md` and the section stops; this worker does
+  not score H27. A try after j78 runs only if no earlier try is a lead, changes one thing, and takes its reason from
+  label-free output or the scores already read; its row is committed before its score. Stop early when two tries sit
+  at or below m23 with intervals including or below zero and no label-free sign of a different grouping. The per-unit
+  median margin is not used to pick anything (`results/h21/median-reversal/report.md`).
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j78 | 2026-12-10 | H21b | `j78_diffusion.py` defaults: L8 frames, one RMS scale, unwhitened PCA 16 on all frames; a route's point is the mean of all its valid frames; self-tuning kernel on the 174 failing routes, k = 7; walk P = D⁻¹W; diffusion coordinates for the 10 largest nontrivial eigenvalues at t = 1; Ward, m15's cut schedule; pooled source first, then whole-route L8. Label-free output before scoring: local scales from 1.51 to 7.80 (quartiles 2.64, 3.26, 4.22), a 5-fold range; nontrivial eigenvalues 0.953, 0.920, 0.848, 0.829, 0.703, 0.621, 0.573, 0.551, 0.466, 0.453, then 0.434 to 0.358 (no sharp gap; the 10th kept is 0.453); Spearman of diffusion distance with Euclidean distance between the points 0.75; source best-match Jaccard to plain Ward on the same points 0.44 to 0.82; source sizes 166, 8, 155, 11, 90, 38, 27, 74, 16, 23; stability over 80% subsamples of the failing routes median 0.89 (per axis 0.77, 0.70, 0.70, 0.89, 0.80, 0.91, 1.00, 1.00, 0.90, 0.65); Spearman of co-membership distance with route-mean distance 0.48 (Ward yardstick 0.59), with Ward's co-membership 0.55, so closer to m15 than j76 (0.18) but no collapse (below 0.9); best-match Jaccard to m15's axes 0.23 to 1.00, of m15's axes to the source 0.11 to 1.00: m15's 8-route axis is the source's second axis exactly (1.00), its 7-, 4- and 3-route axes at 0.18, 0.11 and 0.13, its 20-route axis at 0.55; pooled 166, 8, 8, 11, 12, 90, 116, 38, 38, 27; m23's axes matched in the pool at 0.91, 0.25, 1.00, 1.00, 1.00, 1.00, 0.55, 1.00, 0.11, 0.62 (its m15 axes of 7 and 4 routes missing, its m15 8-route axis present) | 0.286 (0.210 / 0.529 / 0.119); rank-averaged 0.203; failing-only chance 0.121; recall at 0.5 0.33; decoy hit rate 0.0; floor ratio 1.730 against m23's 2.107 (descriptive) | top-10: +0.134 [+0.023, +0.299], p 0.008 / −0.108 [−0.273, +0.041], p 0.862; rank-averaged: +0.088 [+0.005, +0.190] / −0.085 [−0.220, +0.007]; floor-ratio margin over m23 −0.377 [−1.114, +0.227] (descriptive) | 279 + 1 |
+| j79 | 2026-12-10 | H21b | `j78_diffusion.py --k 3`: j78 with one change, each route's scale is the distance to its 3rd nearest failing route instead of its 7th; points, walk, 10 coordinates, t = 1, Ward schedule and pool as j78. Reason, from j78's label-free output: with k = 7 every member of a group smaller than 8 routes has a scale that reaches outside the group, so the kernel cannot isolate it; j78's source holds m15's 8-route axis exactly (1.00) but not its 7-, 4- and 3-route axes (0.18, 0.11, 0.13), as that size bound predicts. k = 3 lets a group of 4 or more be isolated. The known risk: scales from 3 neighbours are noisier. Label-free output before scoring: local scales from 0.55 to 5.05 (quartiles 1.88, 2.37, 3.16), a 9-fold range against j78's 5-fold; nontrivial eigenvalues 0.979, 0.977, 0.976, 0.971, 0.965, 0.946, 0.927, 0.884, 0.875, 0.820, then 0.804 to 0.701 (many near-isolated groups); Spearman of diffusion distance with Euclidean distance 0.49 (j78 0.75); source best-match Jaccard to plain Ward on the same points 0.09 to 0.72; source sizes 170, 4, 164, 6, 154, 6, 4, 146, 8, 135 (Ward on these coordinates peels small groups off one large group at each cut, like average linkage in j51 and j53); stability over 80% subsamples median 0.975 (per axis 1.00, 1.00, 1.00, 1.00, 0.94, 1.00, 0.05, 0.93, 1.00, 0.94; one 4-route axis unstable); Spearman of co-membership distance with route-mean distance 0.05 (Ward yardstick 0.59), with Ward's co-membership 0.26, so no collapse and further from m15 than j78 (0.55); best-match Jaccard to m15's axes 0.03 to 1.00, of m15's axes to the source 0.02 to 1.00: m15's 8-route axis is again exact (the source's 9th axis), its 7-, 4- and 3-route axes at 0.05, 0.03 and 0.02, so the new small groups are not m15's; to j78's source 0.05 to 1.00; pooled 170, 4, 8, 6, 12, 116, 6, 38, 4, 5; m23's axes matched in the pool at 0.94, 0.25, 1.00, 0.08, 1.00, 1.00, 0.49, 1.00, 0.03, 1.00 (its m15 axes of 7, 8 and 4 routes missing) | 0.269 (0.210 / 0.529 / 0.068); rank-averaged 0.198; failing-only chance 0.121; recall at 0.5 0.33; decoy hit rate 0.3; floor ratio 1.414 against m23's 2.107 (descriptive) | top-10: +0.117 [−0.022, +0.278], p 0.059 / −0.125 [−0.316, +0.000], p 0.977; rank-averaged: +0.083 [−0.004, +0.183] / −0.090 [−0.235, +0.004]; floor-ratio margin over m23 −0.694 [−1.579, +0.183] (descriptive) | 279 + 2 |
+
+**Stopped after j79 (2 of 5 tries; 279 + 2 = 281 methods tried; another worker adds rows from j83 in parallel, and the
+orchestrator reconciles the count).** No lead: neither row's rank-averaged difference from m23 has its interval above
+zero (j78 −0.085 [−0.220, +0.007], j79 −0.090 [−0.235, +0.004], measured). The stop rule holds. The two kernels group
+the failing routes differently (co-membership Spearman with Ward's 0.55 and 0.26; j79's source matched to j78's at
+0.05 to 1.00), yet the rows score almost the same (rank-averaged 0.203 and 0.198), as j71-j73, j74-j75 and j76-j77
+did. Both keep CustomObstacles and Wall at m23's 0.210 and 0.529 and lose PedestriansOnRoad (0.119 and 0.068 against
+0.444). The self-tuning kernel does what it was built for, in the label-free output: at k = 3 it isolates four new
+groups of 4 to 6 routes, but m15's 7-, 4- and 3-route groups match nothing in it (best match 0.05, 0.03, 0.02), and neither pool
+holds m15's 7- and 4-route axes, which m23 carries into its top 10. The descriptive floor-ratio margins over m23 are
+−0.377 [−1.114, +0.227] and −0.694 [−1.579, +0.183], both negative at the point, neither interval excluding zero. The
+moves left (k between 3 and 7, a longer diffusion time, Coifman and Lafon's density normalisation alpha = 1, a
+last-frames window) would each pick a knob after two near-identical scores that the label-free output does not
+separate. Nothing is frozen, there is no `heldout-protocol.md`, and H27 was not read. Report:
+`results/h21/j78/report.md`.
