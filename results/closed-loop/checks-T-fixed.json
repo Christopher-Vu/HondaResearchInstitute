@@ -1,0 +1,112 @@
+{
+ "lane": "T",
+ "draws": 10000,
+ "bootstrap_seed": 20261204,
+ "H3": {
+  "pairs": 288,
+  "routes": 144,
+  "dropped_pairs": 0,
+  "estimate": 2.7777777777777777,
+  "ci95": [
+   -4.166666666666667,
+   9.722222222222221
+  ],
+  "lower95_one_sided": -3.125,
+  "p_one_sided": 0.23357664233576642,
+  "descriptive": true,
+  "claim": "A2 fails less than A0 on the authored dev sets (points, A0 - A2)",
+  "dev_routes": 144,
+  "arms": {
+   "A0": {
+    "rollouts": 288,
+    "valid": 288,
+    "failures": 174,
+    "failure_rate": 0.6041666666666666,
+    "lost": [],
+    "infractions": {
+     "collisions_layout": 90,
+     "collisions_pedestrian": 11,
+     "collisions_vehicle": 101,
+     "outside_route_lanes": 31,
+     "red_light": 16,
+     "route_dev": 8,
+     "route_timeout": 2,
+     "scenario_timeouts": 67,
+     "stop_infraction": 2,
+     "vehicle_blocked": 11
+    }
+   },
+   "A2": {
+    "rollouts": 288,
+    "valid": 288,
+    "failures": 166,
+    "failure_rate": 0.5763888888888888,
+    "lost": [],
+    "infractions": {
+     "collisions_layout": 54,
+     "collisions_pedestrian": 2,
+     "collisions_vehicle": 140,
+     "outside_route_lanes": 47,
+     "red_light": 14,
+     "route_dev": 5,
+     "route_timeout": 5,
+     "scenario_timeouts": 42,
+     "stop_infraction": 2,
+     "vehicle_blocked": 10
+    }
+   }
+  }
+ },
+ "H4": {
+  "pairs": 118,
+  "routes": 59,
+  "dropped_pairs": 0,
+  "estimate": 1.882495811132523,
+  "ci95": [
+   -1.8275179138363438,
+   5.30455894047448
+  ],
+  "lower95_one_sided": -1.1772766649404014,
+  "claim": "driving score A2 - A0 on the Bench2Drive subset",
+  "margin": -2.0,
+  "non_inferior": true,
+  "arms": {
+   "A0": {
+    "rollouts": 118,
+    "valid": 118,
+    "failures": 49,
+    "failure_rate": 0.4152542372881356,
+    "lost": [],
+    "infractions": {
+     "collisions_layout": 3,
+     "collisions_pedestrian": 2,
+     "collisions_vehicle": 43,
+     "outside_route_lanes": 12,
+     "red_light": 1,
+     "route_timeout": 3,
+     "scenario_timeouts": 3,
+     "vehicle_blocked": 2,
+     "yield_emergency_vehicle_infractions": 2
+    }
+   },
+   "A2": {
+    "rollouts": 118,
+    "valid": 118,
+    "failures": 45,
+    "failure_rate": 0.3813559322033898,
+    "lost": [],
+    "infractions": {
+     "collisions_layout": 3,
+     "collisions_pedestrian": 4,
+     "collisions_vehicle": 36,
+     "outside_route_lanes": 9,
+     "route_dev": 1,
+     "route_timeout": 1,
+     "scenario_timeouts": 5,
+     "vehicle_blocked": 4,
+     "yield_emergency_vehicle_infractions": 2
+    }
+   }
+  }
+ }
+}

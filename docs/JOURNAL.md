@@ -5,6 +5,29 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-10 — Closed-loop scoring finished: the safety check passes for TF++, not for PlanT
+
+The last reruns landed overnight, so the two remaining checks are scored for both lanes. H3 is a descriptive check on
+the authored development routes. H4 asks whether the caption-targeted fine-tune (A2) drives no worse than the base
+model (A0) on 59 ordinary Bench2Drive routes: is its driving score at most 2 points lower?
+
+- **PlanT (Lane P).** It was rescored after yesterday's fix that restored the scenario files on 12 routes
+  (`results/closed-loop/checks-P-fixed.json`). The difference is -1.4 points, with a lower bound of -3.4, so
+  non-inferiority is still not shown. The original `checks-P.json` is kept.
+- **TF++ (Lane T).** The first run gave nonsense: driving scores of up to 33,296 on a 0-100 scale. TF++'s scenario
+  runner logs a "too slow" event even when the car is faster than traffic, and the leaderboard then rewards it with a
+  penalty factor above 1 ([WHAT_BROKE 2026-12-10](WHAT_BROKE.md)).
+  - The fix divides those factors back out. It applies the same rule as PlanT's runner and leaves PlanT's numbers
+    unchanged. Pass/fail labels never used them, so H1 to H3 are unaffected.
+  - Corrected: A2 is +1.9 points, with a lower bound of -1.2. **Non-inferior** (`checks-T-fixed.json`).
+  - H3: A2 fails 2.8 points less than A0 on the development routes, with an interval spanning zero.
+- **Hardware.** On the two seeds run on both V100 and A40 GPUs, failure rates move 2-3 points either way. That is too
+  small to matter next to H2.
+
+Both fixes came after the first read, so they are reported as post-hoc next to the original files. Overall, no
+preregistered hypothesis passes. The TF++ fine-tunes help about equally whatever their targeting, and the targeted
+TF++ model does not drive worse on ordinary routes. All runs are finished.
+
 ## 2026-12-10 — Rank on the H21b dev pool only partly predicts rank on the H27 fresh pool
 
 Every method search so far is developed on H21b (SimLingo seeds 24 to 26) and treats H27 (fresh seeds 27 and 28)

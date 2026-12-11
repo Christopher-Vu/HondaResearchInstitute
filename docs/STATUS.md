@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-09 ~17:30 PT (Lane T H1/H2 scored: H1 misses Holm by a hair, nothing passes; Lane P Bench2Drive fix rerunning)
+Last updated: 2026-12-10 ~02:30 PT (all closed-loop scoring done: no preregistered hypothesis passes; H4 non-inferior in Lane T, not in Lane P)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -33,6 +33,18 @@ Last updated: 2026-12-09 ~17:30 PT (Lane T H1/H2 scored: H1 misses Holm by a hai
 **2026-12-08 ~11:00 PT: H27 read, locked result `no_conclusion`** (m23 ratio 1.27 on fresh SimLingo seeds 27+28;
 `results/h27/report.md`). In the NeurIPS mock paper, findings and research page. Seed 29 (A5000) still driving for the
 descriptive three-seed read (job h27-read3). Lane P H3/H4 scored by Chris (`results/closed-loop/checks-P.json`).
+
+**2026-12-10 ~02:30 PT: closed-loop scoring complete** (measured; post-hoc harness fixes, both made after the first read):
+- Lane P, rescored after the scenario-file fix (`results/closed-loop/checks-P-fixed.json`; 59 Bench2Drive routes, only
+  InterurbanActorFlow dropped): H4 A2 - A0 driving score -1.39, one-sided lower bound -3.42 vs margin -2:
+  **not non-inferior** (was -2.35 on 47 routes). H3 unchanged (-0.35).
+- Lane T (`results/closed-loop/checks-T-fixed.json`, same 59 routes): H3 (dev, descriptive) A0 - A2 failure rate +2.8
+  points, [-4.2, 9.7]. H4 A2 - A0 driving score +1.9, [-1.8, 5.3], lower bound -1.18: **non-inferior**. Needed a scoring
+  fix: TF++'s Bench2Drive runner inflated driving scores past 100 (WHAT_BROKE 2026-12-10); `checks-T.json` holds the
+  invalid first run.
+- Matched A40 seeds (C51, s310-311, targeted routes, descriptive): A0 V100 87.0% (47/54) vs A40 84.9% (45/53); A2 V100
+  74.1% (40/54) vs A40 77.4% (41/53). The GPU type shifts failure rate by 2-3 points either way, inside H2's interval.
+- Nothing is running. Next is writing up; no runs planned.
 
 **2026-12-09 ~17:30 PT: Lane T's H1/H2 scored, and the cross-lane Holm decision** (`results/closed-loop/score-T.json`,
 `results/closed-loop/holm.json`, measured; 27 targeted routes x 15 seeds, 405 rollouts per arm, none lost):

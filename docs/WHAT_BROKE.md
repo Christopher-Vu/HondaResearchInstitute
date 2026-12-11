@@ -8,6 +8,20 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-10 — TF++'s Bench2Drive driving scores went up to 33,296 out of 100
+
+Expected: Lane T's H4 (driving score A2 - A0 on 59 Bench2Drive routes) on the usual 0-100 scale. Got: an estimate of
+-195 points, with single routes scoring 2,907 and 33,296. Cause: Lane T runs Bench2Drive's scenario runner, whose
+minimum-speed check logs an event at every checkpoint, including when the car drove faster than traffic ("Average
+speed is 2256.87% of the surrounding traffic's one"). The leaderboard's factor for that event, 1 - 0.3 x (1 - p/100),
+is then above 1, so the penalty multiplier passes 1 (29.07 on b2d_11755). PlanT's runner logs the event only below
+100%, so Lane P never saw it. Failure labels were unaffected: min-speed events do not count as failures, so H1, H2 and
+H3 stand. Fix: `sweep_local.min_speed_overcredit` divides those above-traffic factors back out into a new field,
+`score_composed_lb2`, and `score.py` uses it for H4; `score_composed` itself is unchanged for the other scorers. All 236
+corrected scores lie in 0-100, and Lane P's H4 is identical either way. The uncorrected run is kept as
+`results/closed-loop/checks-T.json` (H4 there is invalid; H3 is fine); the corrected one is `checks-T-fixed.json`.
+Any earlier TF++ driving score on Bench2Drive's runner has the same inflation and should not be quoted as is.
+
 ## 2026-12-09 — PlanT's Bench2Drive check ran 12 routes without their scenario
 
 Expected: Lane P's 60-route Bench2Drive check drives each route with its scenario. Found: on 12 routes, in both arms and
