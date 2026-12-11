@@ -1,0 +1,10 @@
+{"method": "j84-spd", "diagnostics": {"eps": 0.012308, "share_of_eigenvalues_below_eps": 0.392, "median_condition_number": 1177.5, "tangent_variance_share_identity": 0.111, "tangent_variance_share_off_diagonal": 0.772, "spearman_log_euclidean_with_m15_point_distance": 0.216, "axes": 10, "axis_sizes": [114, 60, 73, 41, 47, 40, 26, 20, 29, 12], "routes_in_no_axis": 0, "routes_in_two_or_more": 174, "spearman_comembership_with_mean_distance": 0.1349, "spearman_comembership_with_mean_distance_covered_pairs": 0.1349, "ward_yardstick_spearman_comembership_with_mean_distance": 0.5886, "spearman_comembership_with_ward_comembership": 0.1753, "subsample_per_axis_median": [0.99, 0.98, 0.92, 0.85, 0.88, 0.89, 1.0, 0.82, 0.86, 0.31], "subsample_median": 0.902}}
+{"method": "j84-spdL8+routeL8", "axes": [114, 166, 60, 8, 73, 41, 12, 47, 116, 40]}
+[0.64, 0.38, 0.58, 0.36, 0.38, 0.29, 0.21, 0.74, 0.3, 0.19]
+[0.61, 0.24, 0.57, 0.2, 0.64, 0.74, 0.14, 0.1, 0.58, 0.36]
+[0.68, 0.95, 0.51, 1.0, 0.45, 0.28, 1.0, 0.35, 1.0, 0.24]
+[0.95, 0.25, 1.0, 0.2, 1.0, 1.0, 0.33, 0.51, 0.1, 0.62]
+j84 source vs j83 source:
+[0.99, 0.98, 0.97, 0.93, 0.96, 0.95, 1.0, 0.95, 1.0, 0.8]
+j84 pool vs j83 pool:
+[0.99, 1.0, 0.98, 1.0, 0.97, 0.93, 1.0, 0.96, 1.0, 0.95]
