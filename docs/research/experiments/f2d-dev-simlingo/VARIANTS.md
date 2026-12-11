@@ -2473,3 +2473,56 @@ it was not scored and is not counted. The descriptive floor-ratio margins over m
 of covariance, a whitened basis, another eps or PCA width) would each pick a knob after reading two scores that the
 label-free output does not separate. Nothing is frozen, there is no `heldout-protocol.md`, and H27 was not read.
 Report: `results/h21/j83/report.md`.
+
+### Exploratory, H21b pool, laptop j86+ (2026-12-11), Grassmannian frame subspaces, rows written before any score
+
+Laptop worker 20261211-025845-23357. One family, at most 5 tries (j86 to j90; a parallel worker uses j91 onward).
+Exploratory, dev, H21b only; nothing here can enter the UniAD read, and H27 is not read here.
+- **Family choice.** No scored row groups routes by the subspace their frames span: `grep -i` for Grassmann,
+  principal angle, projector and subspace found j45-j47's sparse subspace clustering (route means lying on shared
+  low-dimensional subspaces, not each route's own frames), j58's label-free check (a projector onto each route's 8 DMD
+  motion directions, never scored) and j83-j85's covariances on 2026-12-11. A window mean (m15) keeps where a route
+  sits; a covariance (j83) keeps how much it moves along each direction, and 60-67% of its eigenvalues sat below eps.
+  Here a route is only which directions it moves along: its top-q frame subspace, a point on the Grassmannian
+  Gr(q, 16). The projector P = U Uᵀ does not depend on the basis, and Euclidean distance between its upper triangles
+  (off-diagonals times sqrt(2)) is ‖P_i − P_j‖_F = sqrt(2) · d_proj, d_proj the root sum of squared sines of the
+  principal angles. So it ignores frame order, route length, the route's mean and its overall variance scale.
+- **Recipe.** `src/discovery/j86_grassmann.py`: each route is its valid `driving_queries` L8 frames from
+  `results/savio/f2d-h21b/pool/frames.npz`, one RMS scale and unwhitened PCA 16 fitted on every valid frame of all 593
+  routes (`j09_hmm.scale_and_project`, as j76, j78 and j83). Each failing route's **valid frames (all of them, 21 to
+  50)** are centred about their own mean; U_r is the top **q = 3** right singular vectors (`np.linalg.svd`). The
+  coordinates are the 136 upper-triangle entries of U_r U_rᵀ, off-diagonals times sqrt(2) (`j83_spd.tangent`). Ward
+  groups the 174 failing routes' coordinates with m15's cut schedule (`j76_sfa.ward_axes`). Pooled source first, then
+  whole-route L8 (m23's order, as j59 to j83): each try is m23 with one change, its source. q = 3 and all valid frames
+  were committed in `d9969e5` before any H21b output was seen. numpy and scipy only; no dependency added. Tests:
+  `tests/test_j86_grassmann.py` (coordinate distance equals ‖P_i − P_j‖_F and sqrt(2) times the root sum of squared
+  sines of `scipy.linalg.subspace_angles`; the point ignores frame order, offset and scale; 8 of 60 routes whose
+  frames share one 3-dimensional subspace in 8 dimensions, every route centred to zero mean and scaled to the same
+  total variance, are exactly an axis among the first 2 in 5 of 5 draws (29 of 30 draws checked once, measured; the
+  other draw adds one route); axes failing-only, deterministic and distinct).
+- **Label-free checks** printed by the script before scoring: each route's variance share in its top q directions; the
+  ratio of its q-th to (q+1)-th squared singular value (near 1: an ill-defined subspace); the eigenvalues of the failing
+  routes' mean projector (near 1 for q directions: every route spans the same subspace) and the PCA component carrying
+  each; quantiles of d_proj (0 to sqrt(3)); the Spearman of projector distance with m15's point distance, with j83's
+  log-Euclidean distance (last 20 frames) and with j85's (all frames); a half split (each failing route's first and
+  second half of frames: median distance between its two halves over the median distance between routes, and the
+  Spearman of the halves' pairwise distances); axis sizes; stability over 5 random 80% subsamples of all routes (PCA
+  kept; each route's point does not depend on the others, so this tests Ward's sensitivity to which routes are present)
+  and over 5 draws keeping a random 80% of each route's frames (frame noise); j65's co-membership checks against m15's
+  points beside Ward's yardstick. `match.py` gives best-match Jaccard to m15's and m23's axes.
+- **Pool and scoring** exactly as `results/h21/j83/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Also reported, descriptive only: the floor-ratio margin over m23 (freeze-rule candidate B, by `floor.py`). Outputs
+  `results/h21/j86/`. The tried count starts at 283 (another worker adds rows from j91 in parallel; the orchestrator
+  reconciles the count).
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j86/heldout-protocol.md` and the section stops; this worker does
+  not score H27. A try after j86 runs only if no earlier try is a lead, changes one thing, and takes its reason from
+  label-free output or the scores already read; its row is committed before its score. Stop early when two tries sit
+  at or below m23 with intervals including or below zero and no label-free sign of a different grouping. The per-unit
+  median margin is not used to pick anything (`results/h21/median-reversal/report.md`).
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j86 | 2026-12-11 | H21b | `j86_grassmann.py` defaults: L8 frames, one RMS scale, unwhitened PCA 16 on all frames; each failing route's top-3 right singular vectors of all its valid frames about their mean; projector upper triangle with off-diagonals times sqrt(2); Ward, m15's cut schedule; pooled source first, then whole-route L8. Label-free output before scoring: top-3 variance share per route 0.82, 0.86, 0.89, 0.93, 0.97 (10%, 25%, 50%, 75%, 90%); ratio of the 3rd to the 4th squared singular value 1.23, 1.49, 1.92, 2.63, 3.40, and 6.3% of routes below 1.2 (ill-defined third direction); mean projector eigenvalues 0.67, 0.47, 0.41, 0.30, 0.23, 0.19 (the subspaces are spread, not shared), its top 3 directions mostly on PCA components 0, 1, 1; d_proj 1.10, 1.25, 1.40, 1.52, 1.60 (of at most 1.73); Spearman of projector distance with m15's point distance 0.39, with j83's log-Euclidean distance 0.47, with j85's 0.74 (so the geometry is closest to j85's); half split: the median distance between a route's two halves is 0.89 of the median distance between routes, and the two halves' pairwise distances have Spearman 0.42, so a route's subspace is only partly its own (j83's 20-frame time split gave 0.35); source sizes 117, 57, 59, 58, 41, 39, 19, 16, 28, 11 (Ward's nested cuts, so every failing route is in two or more axes); stability over 80% route subsamples median 0.92 (per axis 0.99, 0.98, 0.96, 0.94, 0.97, 0.64, 0.57, 1.00, 0.47, 0.42), over 80% frame subsamples median 0.84 (per axis 0.96, 0.92, 0.88, 0.88, 0.79, 0.72, 0.90, 0.82, 0.50, 0.21); Spearman of co-membership distance with route-mean distance −0.09 (Ward yardstick 0.59), with Ward's co-membership −0.02, so no collapse and a grouping unlike m15's; best-match Jaccard to m15's axes 0.09 to 0.66, of m15's axes to the source 0.05 to 0.66 (m15's 7-, 8-, 4- and 3-route axes at 0.12, 0.14, 0.07, 0.05; its 20-route axis at 0.50); pooled 117, 166, 57, 8, 59, 58, 12, 41, 116, 39; m23's axes matched in the pool at 0.95, 0.25, 1.00, 0.14, 1.00, 1.00, 0.35, 0.53, 0.07, 0.62 (its m15 axes of 7, 8 and 4 routes missing) | pending | pending | 283 + 1 |
