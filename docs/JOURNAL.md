@@ -28,6 +28,141 @@ Both fixes came after the first read, so they are reported as post-hoc next to t
 preregistered hypothesis passes. The TF++ fine-tunes help about equally whatever their targeting, and the targeted
 TF++ model does not drive worse on ordinary routes. All runs are finished.
 
+## 2026-12-10 — Pool-size test for the img-mean view: no size effect
+
+An earlier test (`results/h21/pool-size/report.md`) found that rows refit on each pool, such as m23 and query-mean,
+score higher against random groups (the floor ratio) on bigger pools. That makes their ratios comparable only between
+pools of similar size. The backlog asked whether the img-mean view does the same. This session wrote a protocol first
+(91663b4) and reran the same 31 random sub-pools of H21b (34, 50 and 67 of its 100 pairs, ten draws each, plus the
+full pool), importing the earlier test's code unchanged.
+
+Measured: the rerun reproduced the earlier m23 and query-mean ratios exactly. The whole-sequence layer-10 img-mean
+(`img-mean-allseq`) has median ratio 1.79 at 34 pairs and 1.81 on the full pool, a rise of +0.01, against +0.60 for
+m23 and +0.86 for query-mean. By the protocol's bar (under 0.3) it is not size-dependent. Its median does reach 2.07
+at 67 pairs, and the full pool is one draw, so the result is a lack of a clear trend, not proof of none.
+
+Not done: the pre-registered `img-mean` row (the 512 image tokens at layer 10) cannot be built on H21b, because its
+input comes from the unpooled capture and is not in the local caches. Details: `results/h21/pool-size-img/report.md`.
+(This round also landed mock-paper review r16, `results/h21/review-20261210-r16.md`, and citation audit r12,
+`results/h21/cite-audit-neurips-20261210-r12.md`.)
+
+## 2026-12-10 — Slow feature analysis (j76-j77): no lead, family stopped at 279 tries
+
+The method search on the H21b dev pool looks for a way to group failing routes that beats m23. No earlier family had
+used slow feature analysis (SFA). SFA finds the directions in activation space that change most slowly from frame to
+frame, so a route's level on them is a state it holds rather than fast noise. This session wrote it in numpy
+(`src/discovery/j76_sfa.py`, with a test that recovers a planted slow drift) and grouped failing routes by Ward on
+their mean slow-feature level over the last 10 frames.
+
+Measured: j76 (5 slow features) scored rank-averaged 0.186, minus m23 −0.103 [−0.236, +0.013]; j77 (13 features, the
+first gap in the slowness spectrum) 0.184, minus m23 −0.104 [−0.239, +0.007]. Neither interval is above zero, so
+neither is a lead and the stop rule held after two tries; H27 was not read. Both beat B3-behaviour with intervals
+above zero, and both lose PedestriansOnRoad again (0.076 and 0.068 against 0.444). As in the last two families, two
+different groupings gave almost the same score. The descriptive floor-ratio margins over m23 are −0.75 and −0.68,
+with intervals that include zero. The count is now 279. Details: `results/h21/j76/report.md`.
+
+## 2026-12-10 — CP tensor decomposition (j74-j75): no lead, family stopped at 277 tries
+
+The method search on the H21b dev pool looks for a way to group failing routes that beats m23. No earlier family had
+factored the routes x frames x components tensor jointly, so this session tried CP (PARAFAC) decomposition: the
+tensor is written as a sum of terms, each a route loading times a time profile times a component profile, and the
+failing routes that load heavily on one term form a group. tensorly is not installed, so the fit is a short numpy
+alternating least squares in `src/discovery/j74_cp.py`.
+
+Measured: j74 (rank 10, 20 resampled frames) scored rank-averaged 0.209, minus m23 −0.079 [−0.189, −0.018]; j75 (each
+component scaled to unit size) 0.167, minus m23 −0.121 [−0.263, +0.013]. Neither interval is above zero, so neither
+is a lead and the stop rule held after two tries; H27 was not read. Both lose PedestriansOnRoad again (0.200 and
+0.059 against 0.444). The label-free output shows near-degenerate fits (two terms nearly cancel) and unstable axes,
+so the groups are partly artefacts of the fit. The descriptive floor-ratio margin of j74 over m23 is +0.209, with an
+interval from −0.71 to +1.27. The count is now 277. Details: `results/h21/j74/report.md`.
+
+## 2026-12-10 — Why the per-unit median margin reverses rank between H21b and H27
+
+The freeze-rule study found that one candidate score, the median over a pool's primary units of a row's margin
+over m23 on each unit (rank-averaged best match), orders the 24 known rows in nearly the opposite way on H21b and on
+H27 (Spearman −0.69). This session asked why, with a protocol committed before any number (b2a9e41). It fixed four
+possible reasons, each with one test on stored per-unit scores: (a) the unit set differs between pools, (b) the
+margin mostly reflects m23's own per-unit profile, (c) with six or seven units one unit decides the median, and (d)
+rows selected on H21b split from the four added rows. Nothing was refit.
+
+Measured: the rebuild matched freeze-rule exactly. Using only the five common units gives −0.43 [−0.75, +0.01],
+using B3-behaviour as reference gives −0.23 [−0.62, +0.20], dropping BadParking, Animals, PedestriansOnRoad or
+RightConstruction each lets the interval reach 0, and the 20 searched rows alone still give −0.74 [−0.91, −0.43].
+By the rule, (a), (b) and (c) are supported and cannot be separated on these rows, so no line went into
+`research/findings.md`. Every supported test still has a negative point value, so these weaken the reversal rather
+than explain it away. Descriptively, the median sits on different units on each pool (ConstructionPermutations, a
+unit only H27 admits, for 14 of 24 rows on H27), and 19 of 24 choices of reference row give a negative rho, so the
+problem is the median of margins itself, not m23 alone. The median margin should not be used to pick methods.
+Details: `results/h21/median-reversal/report.md`.
+
+---
+
+## 2026-12-10 — Temporal motifs (j71-j73) finished: no lead, family stopped at 275 tries
+
+The method search on the H21b dev pool looks for a way to group failing routes that beats m23. A previous worker
+started a temporal-motif family (a motif is a short stretch of activation frames whose shape recurs across several
+failing routes) and hit the usage limit after scoring j71 and writing j73's row. This session rebuilt the uncommitted
+outputs from the committed recipe (the label-free numbers and j71's score came back identical), scored j73, and
+applied the family's stop rule.
+
+Measured: j73 (20-frame windows) scored top-10 0.265 and rank-averaged 0.165, minus m23 −0.123 [−0.264, −0.002];
+j71 had −0.120 [−0.267, −0.002]. Both intervals are wholly below zero, so neither is a lead and the stop rule held
+after two tries; no H27 data was read and there is no held-out protocol. Both rows keep m23's Wall and
+CustomObstacles scores and lose PedestriansOnRoad (0.054 and 0.070 against 0.444), the one small unit that decides
+most of this score's spread. The two windows gave partly different groupings but almost the same score. The count is
+now 275. Details: `results/h21/j71/report.md`; the stop note is in `VARIANTS.md` under the j71+ section.
+
+---
+
+## 2026-12-10 — Which H21b score should freeze a new method
+
+Method searches still pick leads on the three-unit `VARIANTS.md` score, which the previous session showed transfers
+poorly to the fresh H27 pool. This session asked which H21b score, and which margin over m23, should decide whether
+a new method is frozen and sent to H27. It compared four candidate scores on the same 24 rows with their recorded
+axes: the three-unit score, the floor ratio, the three-unit score without PedestriansOnRoad, and the median over
+primary units of the per-unit margin. The freeze rule was "the margin over m23 has a pair-clustered 95% interval
+above 0" (pairs of routes resampled together), judged by leaving one row out at a time. The protocol was committed
+first (39c90c1). The 24 rows' H27 scores were already known, so this is post hoc; it chooses no method.
+
+Measured: **no row clears m23 on H21b with an interval on any candidate**, so no rule froze anything and the 24 rows
+do not decide the freeze score. The floor-ratio interval against m23 is about 1.6 floor-ratio units wide, and the
+largest lead any search produced is +0.40. Rank transfer: the floor ratio 0.78 [0.47, 0.92], the score without
+PedestriansOnRoad 0.54 [0.02, 0.87], the three-unit score 0.21 [−0.25, 0.59], and the per-unit median −0.69 (it
+reverses order; not investigated). Described only, not in the rule: freezing on point margins, the floor ratio
+froze j68, B3-infraction and query-mean, and all three beat m23 on H27; the other candidates made a false freeze or
+froze nothing. The protocol wrongly said most rows beat m23 on H27; the count is 10 of 23, and the report corrects it.
+
+The gate reproduced every stored score (largest difference 2.8e-17), a second run was byte-identical, and `check.py`
+recounted the numbers from a separate run's per-unit scores. No line went into `research/findings.md`. Details:
+`results/h21/freeze-rule/report.md`.
+
+---
+
+## 2026-12-10 — Why the two rank-transfer scores disagree, and what an H21b lead is worth on H27
+
+The previous session found that a method's rank on the H21b dev pool predicts its rank on the H27 fresh pool on
+the floor ratio (many units, over the random floor) but not on the `VARIANTS.md` score (top-10 best match on three
+named units). Future method searches need to know what an H21b lead is worth before they freeze one. This session
+re-scored the same 24 rows with their recorded axes, unit by unit, and fitted a straight line from H21b score to
+H27 score. Nothing was refit, so the count stays 273. The protocol was committed first (cd31474). H27 is no longer
+held out for these 24 rows; its locked read is unchanged.
+
+Measured: by the protocol's rule the decomposition gives **no conclusion**. Switching from the top-10 best match to
+the rank-averaged best match raises the rank correlation by 0.36 and 0.25, but both intervals just reach below 0.
+Switching to the non-search units does not help at all. What the numbers do show is that one small unit sets the
+`VARIANTS.md` order: among the 20 searched rows, Wall and CustomObstacles take nearly the same value for most rows,
+so PedestriansOnRoad (9 failing routes on H21b, 6 on H27) carries 98 to 100% of the score's spread, and its best
+match jumps between pools. On the floor ratio the slope of H27 on H21b is 0.56 [0.32, 0.72], so about half of an
+H21b lead survives. On the `VARIANTS.md` score it is 0.33 [−0.18, 0.69], so no lead on that score is shown to carry
+over. m23 fell further below the line than any other row, so "beat m23 on H27" is a low bar; against a typical
+rival, a floor-ratio lead of about 0.44 would be needed (arithmetic, not in the protocol), and the current H21b
+leader leads by 0.13.
+
+The gate reproduced every stored score exactly, a second run was byte-identical, and `check.py` recounted the
+headline numbers. Three descriptive quantities were added after the first run and are labelled so. No line went
+into `research/findings.md`, because neither rule gave a clear answer on both scores. Details are in
+[`results/h21/rank-transfer-why/report.md`](../results/h21/rank-transfer-why/report.md).
+
 ## 2026-12-10 — Rank on the H21b dev pool only partly predicts rank on the H27 fresh pool
 
 Every method search so far is developed on H21b (SimLingo seeds 24 to 26) and treats H27 (fresh seeds 27 and 28)

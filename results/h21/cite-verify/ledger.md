@@ -171,3 +171,43 @@ Full report: `results/h21/cite-audit-neurips-20261209-r9.md`.
 | `corso2021survey` | Crossref 10.1613/jair.1.12716; JAIR page (pp. 377-428); arXiv 2005.02979 abstract and journal_ref | Falsification, most-likely failure, failure probability; metadata matches |
 | `roboart2025` | https://proceedings.mlr.press/v305/majumdar25a.html (PMLR 305, pp. 1615-1635); arXiv 2502.06575 abstract | Discovers a policy's vulnerabilities and predicts degradation; metadata matches |
 | Cochran 1977 (not cited) | archive.org metadata for samplingtechniqu0000coch (Wiley 1977, ISBN 047116240X, LCCN 77000728) | Content not verifiable: every archive.org copy is lending-restricted (search-inside 403); Google Books API quota 0; the finite-population factor stays uncited |
+
+## Round 10 of the NeurIPS mock paper audit (2026-12-10), added only
+
+Full report: `results/h21/cite-audit-neurips-20261210-r10.md`.
+
+| Key | Fetched record | Result |
+|---|---|---|
+| `jaeger2023hidden` (TF++ training data) | https://raw.githubusercontent.com/autonomousvision/carla_garage/master/README.md ("We released the dataset we used to train the released model", CC BY 4.0); tools/download_data.sh; HEAD https://s3.eu-central-1.amazonaws.com/avg-projects-2/garage_2/dataset/Accident.tar and noScenarios.tar (200); https://huggingface.co/SimonGer/TFv5 README ("re-uploads the pretrained checkpoints originally released by the CARLA Garage project"), API private false, gated false | The TF++ training set is public. main.tex "which is private" corrected to "which is public" |
+| `gerstenecker2025plant2` (released dataset) | https://raw.githubusercontent.com/autonomousvision/plant2/main/README.md ("The dataset used in the paper is available on Hugging Face"); https://huggingface.co/api/datasets/SimonGer/PlanT2_Dataset (private false, gated false) | "PlanT's released training set" supported |
+| `gerstenecker2026fail2drive` | https://api.crossref.org/works/10.1109/iros61738.2026.11777025 (2026 IEEE/RSJ IROS, pp. 11377-11384, IEEE, 2026-09); arXiv 2604.08535v1 abstract; fail2drive README "Accepted at IROS 2026" | Venue now in a primary record; pages and DOI added, "To appear" dropped |
+| `carla2017` | https://proceedings.mlr.press/v78/dosovitskiy17a.html (title, five authors, CoRL, pp. 1-16, 2017-10-18; abstract "open-source simulator for autonomous driving research") | Primary record; bib matches |
+| `Renz2025cvpr` | https://openaccess.thecvf.com/content/CVPR2025/html/Renz_SimLingo_Vision-Only_Closed-Loop_Autonomous_Driving_with_Language-Action_Alignment_CVPR_2025_paper.html (four authors, CVPR 2025, pp. 11993-12003; abstract "based on a vision language model", "language-action alignment") | Primary record; bib matches |
+| `davison1997bootstrap` | http://catdir.loc.gov/catdir/toc/cam027/96030064.html (publisher TOC: ch. 2 "The basic bootstraps", ch. 5 "Confidence intervals"); https://raw.githubusercontent.com/cran/boot/master/DESCRIPTION ("Functions and datasets for bootstrapping from the book") and man/boot.ci.Rd ("the basic bootstrap interval", references Chapter 5) | Still not the book's text; the name rests on its companion package |
+| `holm1979simple` | https://api.openalex.org/works/W2121044470 (abstract only); zbmath.org 403; api.zbmath.org unreachable; crossref 10.2307/4615733 404 | Step levels still unread; not closed |
+| Spearman 1904 (not cited) | https://api.crossref.org/works/10.2307/1412159 (C. Spearman, "The Proof and Measurement of Association between Two Things", Am. J. Psychol. 15(1):72-, 1904) | Candidate only; main.tex L1206 stays uncited |
+
+## Round 11 of the NeurIPS mock paper audit (2026-12-10), added only
+
+Full report: `results/h21/cite-audit-neurips-20261210-r11.md`.
+
+| Key | Fetched record | Result |
+|---|---|---|
+| `gerstenecker2026fail2drive` (r14 twin wording) | https://arxiv.org/abs/2604.08535v1 (`citation_abstract`): "Each shifted route is matched with an in-distribution counterpart, isolating the effect of the shift"; "200 routes and 17 new scenario classes" | "matches each route with an unseen scenario to an in-distribution twin" (main.tex L124-126) supported |
+| `davison1997bootstrap` | https://api.crossref.org/works/10.1017/CBO9780511802843.006 (ch. 5 "Confidence Intervals", pp. 191-255); https://api.openalex.org/works/doi:10.1017/CBO9780511802843 (closed, no repository full text); the publisher's first-page preview of p. 191 (static.cambridge.org): "Section 2.4 gave a brief introduction to the ways in which resampling can be applied to the calculation of confidence limits" | Chapter reference strengthened; the word "basic" is not on that page; the book's definition is still unread |
+| `holm1979simple` | https://api.openalex.org/works/W2121044470 (`oa_status` closed, `any_repository_has_fulltext` false) | No legitimate open copy; step levels still unread |
+| Spearman 1904, PCA (not cited) | none fetched; `docs/paper/refs.bib` and `docs/paper/*.tex` cite neither | Decided: no citation. Both are standard steps, and the sentences make no claim about either source |
+
+## Round 12 of the NeurIPS mock paper audit (2026-12-10), added only
+
+Full report: `results/h21/cite-audit-neurips-20261210-r12.md`.
+
+| Key | Fetched record | Result |
+|---|---|---|
+| `safe2025` | https://api.crossref.org/works/10.52202/085713-1337 (title, Gu, Ju, Sun, Gilitschenski, Nishimura, Itkina, Shkurti; Advances in Neural Information Processing Systems 38, 2025, pp. 44801-44836); arXiv 2506.09937 comment "NeurIPS 2025 camera ready" | Bib pages 40041-40076 (from the 99p audit's secondary GitHub lists) did not match. The mock paper's bib was corrected and the DOI added. `docs/paper/refs.bib:296` still has the old pages |
+| `gerstenecker2026fail2drive` (r15 comment) | local `docs/source/papers/fail2drive_2604.08535.pdf` (pdftotext): p. 1 "Each shifted route is matched with an in-distribution counterpart"; p. 2 "Each generalization route has a corresponding in-distribution route"; p. 3 "100 in-distribution/generalization pairs", "unmodified CARLA scenarios", "serves strictly as a held-out test set" | All four quotes in r15's comment at main.tex L123 are in the PDF |
+| `holm1979simple` | https://api.openalex.org/works/W2121044470 (closed; only www.ime.usp.br, not used); Crossref bibliographic search (only citing papers) | Step levels still unread. Issue 2 is in no API record |
+| `davison1997bootstrap` | https://api.openalex.org/works/doi:10.1017/CBO9780511802843 (closed); http://infoscience.epfl.ch/record/84830 (catalogue entry, no PDF link; item API returned a human check); http://cds.cern.ch/record/332517 (bot check) | No legitimate open copy. "basic" still rests on the `boot` package |
+| `efron1987better` | https://api.openalex.org/works/doi:10.1080/01621459.1987.10478410 (W2126728600, closed; Taylor & Francis and JSTOR locations only) | JASA text still unread |
+| Cochran 1977 (not cited) | https://archive.org/advancedsearch.php (title "sampling techniques", creator Cochran): 6 copies, all `access-restricted-item` true | Still lending only. The finite-population factor stays uncited |
+| The other 33 bib entries | Crossref by DOI, Crossref bibliographic search (`sagadeeva2021sliceline`), arXiv abstract pages (19), Crossref 10.1201/9780429246593 (`efron1993introduction`, CRC eBook record issued 1994) | Title, authors, year and venue match. No primary record for `sohoni2020george` vol. 33 and pp. 19339-19352 (dblp gave empty 202 responses) |

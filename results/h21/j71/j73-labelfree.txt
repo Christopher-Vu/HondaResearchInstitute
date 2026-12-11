@@ -1,0 +1,18 @@
+{"method": "j73-motifs", "diagnostics": {"windows_failing": 2591, "windows_passing": 6704, "radius": 16.1629, "median_d_fail": 16.1629, "median_d_pass": 16.3027, "motif_d_fail": [6.448, 7.971, 10.414, 10.244, 8.175, 9.944, 6.613, 10.577, 9.148, 10.509], "motif_d_pass": [13.562, 15.049, 16.823, 15.943, 12.511, 14.89, 9.821, 15.465, 13.285, 15.125], "motif_frames_from_end": [30, 28, 8, 0, 12, 22, 16, 24, 2, 10], "motif_count_uncapped": 200, "axis_sizes": [32, 21, 13, 5, 19, 14, 31, 14, 18, 11], "routes_in_no_axis": 85, "routes_in_two_or_more": 44, "spearman_comembership_with_mean_distance": -0.2065, "spearman_comembership_with_mean_distance_covered_pairs": 0.3092, "ward_yardstick_spearman_comembership_with_mean_distance": 0.5886, "spearman_comembership_with_ward_comembership": 0.0507, "stride1_per_axis": [0.97, 0.88, 0.67, 0.67, 0.8, 0.8, 0.97, 0.21, 0.63, 0.5], "stride1_median": 0.733, "subsample_per_axis_median": [1.0, 0.47, 0.64, 0.0, 0.71, 0.58, 0.58, 0.19, 0.83, 0.05], "subsample_median": 0.606}}
+{"method": "j73-motifsL8+routeL8", "axes": [32, 166, 21, 8, 13, 5, 12, 19, 116, 14]}
+[0.26, 0.46, 0.38, 0.04, 0.56, 0.36, 0.34, 0.12, 0.27, 0.09]
+[0.19, 0.0, 0.2, 0.0, 0.23, 0.56, 0.0, 0.0, 0.26, 0.02]
+[0.19, 0.95, 0.46, 1.0, 0.38, 0.04, 1.0, 0.56, 1.0, 0.36]
+[0.95, 0.25, 1.0, 0.07, 1.0, 1.0, 0.56, 0.4, 0.03, 0.62]
+32 19 3 j73-motifs motif 1 route 2601050 frames-from-end 30 score 2.103
+21 10 6 j73-motifs motif 2 route 2501024 frames-from-end 28 score 1.888
+13 8 3 j73-motifs motif 3 route 2501019 frames-from-end 8 score 1.615
+5 2 4 j73-motifs motif 4 route 2600056 frames-from-end 0 score 1.556
+19 8 6 j73-motifs motif 5 route 1036 frames-from-end 12 score 1.530
+14 8 5 j73-motifs motif 6 route 2600032 frames-from-end 22 score 1.497
+31 15 6 j73-motifs motif 7 route 2601019 frames-from-end 16 score 1.485
+14 8 3 j73-motifs motif 8 route 2501027 frames-from-end 24 score 1.462
+18 9 4 j73-motifs motif 9 route 2601031 frames-from-end 2 score 1.452
+11 6 4 j73-motifs motif 10 route 2501056 frames-from-end 10 score 1.439
+[0.77, 0.5, 0.28, 0.8, 0.39, 0.3, 0.7, 0.21, 0.4, 0.36]
+[0.77, 1.0, 0.5, 1.0, 0.28, 0.04, 1.0, 0.39, 1.0, 0.3]
