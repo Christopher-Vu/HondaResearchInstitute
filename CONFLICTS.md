@@ -979,6 +979,17 @@ the search never touched.
   reproduce (the base model fails its dev scenarios) before it is trained on; the gate is applied identically to both
   arms' targets. **Amends C50:** test read targeted for 2026-12-20, hard limit 2026-12-31 (allocation extended to
   2027-01-30).
+- **Method levers, all logged as variants:** captions describe the scene and the failure separately and failures are
+  grouped on the scene alone; A2's spec ranges are centred on the member failures' logged state (distance, speed,
+  offset, occlusion), while A3 keeps the writer's default ranges, as in round 1, since it has no failures to condition
+  on (that is the method difference, not a weakening); targets are scored by discovery-pool coverage x distinctness
+  from A3's targets x a stock-fidelity rating, K = 1-2 (K = 3 if fewer than 30 targeted test routes); hazard-segment
+  frames are upweighted in the loss by one shared factor; each arm is an ensemble of 2-3 training seeds; A2 may iterate
+  (re-discover on its own failures on train/dev towns, never Fail2Drive) within the same total frame budget A3 gets in
+  one go. Reproduction gate: a target is dropped if base TF++ fails its dev variants under 30% and under 2x its
+  no-hazard twin roads.
+- **Window evaluation dropped** (`results/closed-loop/r2/window-check.md`): Fail2Drive scenarios start a median 60 m
+  into each route and only 6 of 100 routes would be cut, so the metric stays full-route failure.
 - **Gate before the test read** (brief §7): a positive control (A2 improves >= 25 points on its own dev scenarios);
   on practice, A2 beats A3 and A1 by >= 15 points with intervals above 0, reconfirmed on fresh seeds; a calibrated power
   simulation >= 80%; no Bench2Drive regression. Then prereg-v2 (H1 gatekeeper, then A2 < A3 and A2 < A1, Holm, one-sided
