@@ -5,6 +5,34 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-10 — Closed loop round 2 started: split, discovery drives, and the first checks
+
+Round 2 aims for a significant, large win for retraining TF++ on scenarios built from its own discovered failures,
+over a hand-written hazard list and generic data, on Fail2Drive routes held out from the method search. The plan is
+Chris's brief (git-ignored); this session did the parts that need no approval.
+
+- **Practice/test split** (tag `r2-split-v1`, `docs/research/experiments/closed-loop-r2/`). The 27 routes round 1
+  already read go to the practice half with 8 more drawn at random; the other 65 routes are the test half, read once
+  at the end. The H5 "all routes" step never ran, so no other route was seen.
+- **More base-model failures to discover from.** Base TF++ drives the 73 unseen routes on six new traffic seeds,
+  saving its camera inputs for captioning. Two false starts (wrong Python environment, then a flag that also turned
+  off frame saving) are in [WHAT_BROKE](WHAT_BROKE.md); the third submission saves frames.
+- **Expert audit** ([`results/closed-loop/r2/expert-audit.md`](../results/closed-loop/r2/expert-audit.md), measured).
+  Round 1 trained on only 7-16 expert routes per target, which explains why the fine-tune did not fix even its own
+  scenarios. The expert drives four of six targets cleanly. Many frames are dark because TF++'s collector draws its own
+  weather and time of day.
+- **Window evaluation is unnecessary** ([`window-check.md`](../results/closed-loop/r2/window-check.md)): Fail2Drive's
+  scenarios start a median 60 m into each route, so full routes are already short.
+- **New scenario kind.** The authoring step can now use any of 34 standard scenario types (cut-ins, bypasses,
+  junction conflicts and more) at the places the leaderboard's own training routes put them, with development
+  variants on held-out roads. Both arms get it. Captioning gained a scene-only mode, so failures are grouped by the
+  situation rather than by what went wrong.
+- **Early power estimate** ([`power-early.md`](../results/closed-loop/r2/power-early.md)): about 30 targeted test
+  routes give 80-90% power if the caption arm beats the hazard arm by 11-13 points (estimate). The need is effect size.
+
+Waiting on: the drives, then captioning once Chris rotates the API key. Next decision point is approval A2 (targets,
+targeted test route count, power), around Dec 13.
+
 ## 2026-12-10 — Closed-loop scoring finished: the safety check passes for TF++, not for PlanT
 
 The last reruns landed overnight, so the two remaining checks are scored for both lanes. H3 is a descriptive check on
