@@ -222,7 +222,8 @@ def caption_targets(s1: dict) -> list[tuple[str, str]]:
     for m in s1["modes"]:
         lines = [f"Failures of this kind, named \"{m['name']}\", {m['size']} in all. Descriptions of some of them "
                  "(what was in front of the car; why it failed; a short name for the failure):"]
-        lines += [f"- {d['scene']} {d['reason']} ({d['mode']})" for d in m["descriptions"]]
+        lines += [f"- {d['scene']} {d['failure']}" if "failure" in d else f"- {d['scene']} {d['reason']} ({d['mode']})"
+                  for d in m["descriptions"]]  # scene-centric captions (round 2) carry scene and failure only
         out.append((f"mode{m['rank']:02d}", "\n".join(lines)))
     return out
 

@@ -57,7 +57,7 @@ def targets(pool: dict) -> dict:
         "consensus_run": runs[best]["run"],
         "routes": len(parts[best]),
         "modes": [{"rank": r + 1, "name": m["name"], "size": len(m["members"]), "members": sorted(m["members"]),
-                   "descriptions": [{k: captions[i][k] for k in ("scene", "reason", "mode")}
+                   "descriptions": [{k: captions[i][k] for k in ("scene", "reason", "mode", "failure") if k in captions[i]}
                                     for i in sorted(m["members"])[:20]]}
                   for r, m in enumerate(ranked)],
     }

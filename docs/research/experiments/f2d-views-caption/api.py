@@ -21,6 +21,8 @@ import sys
 import time
 from pathlib import Path
 
+import os
+
 import anthropic
 
 MODEL = "claude-opus-5-5"
@@ -39,6 +41,29 @@ Answer with only a JSON object with the keys "scene" (what is in front of the ca
 sentences), "reason" (the most likely reason the driving AI failed, in one or two sentences) and "mode" (a short
 phrase naming the kind of failure, 3 to 8 words)."""
 
+# Closed loop round 2 (§5.1, scene-centric discovery): with CAPTION_PROMPT=scene the description separates the road
+# situation from the failure, and grouping (agents.py inputs, which then pass the scene alone) is by situation.
+DESCRIBE_SCENE = """You are looking at {n} frame(s) from the forward camera of a car driven by an AI in a driving
+simulator. The frames are one second apart, oldest first.
+The episode ended in a failure, such as a collision, getting stuck, leaving the lane or a traffic violation, at or
+shortly after the last frame. Look at what is in the scene and how it changes across the frames, think step by step,
+then describe the situation and the failure separately. Describe only what you can see.
+
+Answer with only a JSON object with the keys "scene" (the road situation the car had to handle, in one or two
+sentences: what objects, vehicles or people are on or near the road ahead, where they are relative to the car's lane,
+how they move, and whether anything is hidden or hard to see; do not say what the car did) and "failure" (what the
+driving AI did wrong in that situation, in one sentence; if the frames do not show it, say so)."""
+
+GROUP_SCENE = """Below are descriptions of the road situations in which a driving AI failed in a simulator, {k} in
+all, one per line, each starting with its id. First decide on a taxonomy of at most 10 kinds of situation that covers
+them, grouping by what was on or near the road ahead and how it was placed or moving, not by what went wrong. Then
+assign every id to exactly one kind. Use every id exactly once and copy ids exactly. Name each kind in a few plain
+words.
+
+Answer with only a JSON object {{"modes": [{{"name": ..., "members": [ids]}}]}}.
+
+{lines}"""
+
 GROUP = """Below are descriptions of {k} failed episodes of a driving AI in a simulator, one per line, each starting
 with its id. First decide on a taxonomy of at most 10 failure modes that explains these failures, grouping by the cause
 of the failure. Then assign every id to exactly one mode. Use every id exactly once and copy ids exactly. Name each mode
@@ -47,6 +72,10 @@ in a few plain words.
 Answer with only a JSON object {{"modes": [{{"name": ..., "members": [ids]}}]}}.
 
 {lines}"""
+
+
+SCENE = os.environ.get("CAPTION_PROMPT") == "scene"
+DESCRIBE_USED, GROUP_USED = (DESCRIBE_SCENE, GROUP_SCENE) if SCENE else (DESCRIBE, GROUP)
 
 
 def params(content, max_tokens: int = 16000) -> dict:
@@ -79,11 +108,11 @@ def describe(frames: Path, out: Path, pool: str, kind: str = "describe") -> None
         data = [p.read_bytes() for p in pngs]
         content = [{"type": "image", "source": {"type": "base64", "media_type": "image/png",
                                                  "data": base64.standard_b64encode(d).decode()}} for d in data]
-        content.append({"type": "text", "text": DESCRIBE.format(n=len(pngs))})
+        content.append({"type": "text", "text": DESCRIBE_USED.format(n=len(pngs))})
         requests.append((folder.name, params(content), sum(len(d) for d in data) * 4 // 3 + 4000))
         record.append({"id": folder.name, "frames": [{"file": p.name, "sha256": hashlib.sha256(d).hexdigest()}
                                                     for p, d in zip(pngs, data)]})
-    (out / f"{pool}-records" / f"requests-{kind}.json").write_text(json.dumps({"model": MODEL, "effort": EFFORT, "max_tokens": 16000, "prompt": DESCRIBE,
+    (out / f"{pool}-records" / f"requests-{kind}.json").write_text(json.dumps({"model": MODEL, "effort": EFFORT, "max_tokens": 16000, "prompt": DESCRIBE_USED,
                                                                    "routes": record}, indent=1) + "\n")
     print(f"{len(requests)} routes to describe")
     submit(anthropic.Anthropic(), requests, out, pool, kind)
@@ -93,11 +122,11 @@ def group(out: Path, pool: str) -> None:
     requests, record = [], []
     for r in range(6):
         text = (out / pool / f"group-input-{r}.txt").read_text(encoding="utf-8").strip()
-        prompt = GROUP.format(k=len(text.splitlines()), lines=text)
+        prompt = GROUP_USED.format(k=len(text.splitlines()), lines=text)
         # a grouping answer lists every id, and with thinking it hit 16,000 tokens on UniAD's 552 routes
         requests.append((f"group-{r}", params([{"type": "text", "text": prompt}], GROUP_TOKENS), len(prompt) + 4000))
         record.append({"run": r, "sha256": hashlib.sha256(text.encode()).hexdigest()})
-    (out / f"{pool}-records" / "requests-group.json").write_text(json.dumps({"model": MODEL, "effort": EFFORT, "max_tokens": GROUP_TOKENS, "prompt": GROUP,
+    (out / f"{pool}-records" / "requests-group.json").write_text(json.dumps({"model": MODEL, "effort": EFFORT, "max_tokens": GROUP_TOKENS, "prompt": GROUP_USED,
                                                                 "runs": record}, indent=1) + "\n")
     submit(anthropic.Anthropic(), requests, out, pool, "group")
 
