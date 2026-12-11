@@ -197,3 +197,17 @@ Full report: `results/h21/cite-audit-neurips-20261210-r11.md`.
 | `davison1997bootstrap` | https://api.crossref.org/works/10.1017/CBO9780511802843.006 (ch. 5 "Confidence Intervals", pp. 191-255); https://api.openalex.org/works/doi:10.1017/CBO9780511802843 (closed, no repository full text); the publisher's first-page preview of p. 191 (static.cambridge.org): "Section 2.4 gave a brief introduction to the ways in which resampling can be applied to the calculation of confidence limits" | Chapter reference strengthened; the word "basic" is not on that page; the book's definition is still unread |
 | `holm1979simple` | https://api.openalex.org/works/W2121044470 (`oa_status` closed, `any_repository_has_fulltext` false) | No legitimate open copy; step levels still unread |
 | Spearman 1904, PCA (not cited) | none fetched; `docs/paper/refs.bib` and `docs/paper/*.tex` cite neither | Decided: no citation. Both are standard steps, and the sentences make no claim about either source |
+
+## Round 12 of the NeurIPS mock paper audit (2026-12-10), added only
+
+Full report: `results/h21/cite-audit-neurips-20261210-r12.md`.
+
+| Key | Fetched record | Result |
+|---|---|---|
+| `safe2025` | https://api.crossref.org/works/10.52202/085713-1337 (title, Gu, Ju, Sun, Gilitschenski, Nishimura, Itkina, Shkurti; Advances in Neural Information Processing Systems 38, 2025, pp. 44801-44836); arXiv 2506.09937 comment "NeurIPS 2025 camera ready" | Bib pages 40041-40076 (from the 99p audit's secondary GitHub lists) did not match. The mock paper's bib was corrected and the DOI added. `docs/paper/refs.bib:296` still has the old pages |
+| `gerstenecker2026fail2drive` (r15 comment) | local `docs/source/papers/fail2drive_2604.08535.pdf` (pdftotext): p. 1 "Each shifted route is matched with an in-distribution counterpart"; p. 2 "Each generalization route has a corresponding in-distribution route"; p. 3 "100 in-distribution/generalization pairs", "unmodified CARLA scenarios", "serves strictly as a held-out test set" | All four quotes in r15's comment at main.tex L123 are in the PDF |
+| `holm1979simple` | https://api.openalex.org/works/W2121044470 (closed; only www.ime.usp.br, not used); Crossref bibliographic search (only citing papers) | Step levels still unread. Issue 2 is in no API record |
+| `davison1997bootstrap` | https://api.openalex.org/works/doi:10.1017/CBO9780511802843 (closed); http://infoscience.epfl.ch/record/84830 (catalogue entry, no PDF link; item API returned a human check); http://cds.cern.ch/record/332517 (bot check) | No legitimate open copy. "basic" still rests on the `boot` package |
+| `efron1987better` | https://api.openalex.org/works/doi:10.1080/01621459.1987.10478410 (W2126728600, closed; Taylor & Francis and JSTOR locations only) | JASA text still unread |
+| Cochran 1977 (not cited) | https://archive.org/advancedsearch.php (title "sampling techniques", creator Cochran): 6 copies, all `access-restricted-item` true | Still lending only. The finite-population factor stays uncited |
+| The other 33 bib entries | Crossref by DOI, Crossref bibliographic search (`sagadeeva2021sliceline`), arXiv abstract pages (19), Crossref 10.1201/9780429246593 (`efron1993introduction`, CRC eBook record issued 1994) | Title, authors, year and venue match. No primary record for `sohoni2020george` vol. 33 and pp. 19339-19352 (dblp gave empty 202 responses) |

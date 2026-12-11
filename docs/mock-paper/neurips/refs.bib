@@ -376,13 +376,18 @@
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): safe2025 [corrected]; safe-vla-failure-detection [corrected]
+% corrected 2026-12-10 (cite audit r12): crossref https://api.crossref.org/works/10.52202/085713-1337 (title, seven authors,
+% Advances in Neural Information Processing Systems 38, 2025, pp. 44801-44836); the audit's pp. 40041-40076 came from
+% secondary GitHub lists and match no primary record; pages and doi now from crossref, as for wang2023infembed;
+% arXiv 2506.09937 comment "NeurIPS 2025 camera ready"
 @inproceedings{safe2025,
   title     = {{SAFE}: Multitask Failure Detection for Vision-Language-Action Models},
   author    = {Gu, Qiao and Ju, Yuanliang and Sun, Shengxiang and Gilitschenski, Igor and Nishimura, Haruki and Itkina, Masha and Shkurti, Florian},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
   volume    = {38},
-  pages     = {40041--40076},
+  pages     = {44801--44836},
   year      = {2025},
+  doi       = {10.52202/085713-1337},
   eprint    = {2506.09937},
   archivePrefix = {arXiv}
 }
@@ -420,6 +425,8 @@
 % 10.2307/4615733 not in crossref (404); a copy at www.ime.usp.br listed by openalex was not used (not an authorised host)
 % rechecked 2026-12-10 (cite audit r11): openalex W2121044470 open_access closed, any_repository_has_fulltext false; no
 % legitimate open copy found, so the step levels stay unread in the primary text
+% rechecked 2026-12-10 (cite audit r12): openalex unchanged (closed, only the www.ime.usp.br copy); crossref
+% bibliographic search finds no record of the paper; issue number 2 is not in any api record and is left as it was
 @article{holm1979simple,
   title   = {A Simple Sequentially Rejective Multiple Test Procedure},
   author  = {Holm, Sture},
@@ -443,6 +450,8 @@
 % distribution's inverse and two constants with normal quantiles, without knowing the normalising
 % transformation (keywords: skewness corrections, second-order theory). JASA text still not read:
 % jstor.org/stable/2289144 and tandfonline.com returned bot checks; openalex marks it closed
+% rechecked 2026-12-10 (cite audit r12): crossref metadata matches; openalex W2126728600 closed,
+% any_repository_has_fulltext false; its three locations are the publisher's and JSTOR's, none open
 @article{efron1987better,
   title   = {Better Bootstrap Confidence Intervals},
   author  = {Efron, Bradley},
@@ -477,6 +486,9 @@
 % the publisher's first-page preview of p. 191 (static.cambridge.org, firstPage-9780511802843c5_p191-255_CBO.jpg) reads
 % "Section 2.4 gave a brief introduction to the ways in which resampling can be applied to the calculation of confidence
 % limits"; the word "basic" for the interval is not on that page, so the book's own definition is still unread
+% rechecked 2026-12-10 (cite audit r12): openalex W4298872162 closed; its repository records (infoscience.epfl.ch 84830,
+% cds.cern.ch 332517) are catalogue entries: the EPFL page carries no pdf link and its api returned a human check,
+% CERN returned a bot check; no legitimate open copy, so the definition stays unread
 @book{davison1997bootstrap,
   title     = {Bootstrap Methods and their Application},
   author    = {Davison, A. C. and Hinkley, D. V.},

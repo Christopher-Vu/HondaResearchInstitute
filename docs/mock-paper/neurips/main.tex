@@ -1265,7 +1265,8 @@ A third post hoc check asked which dev-pool score should freeze a new row
 against m23. On none of four candidate scores does any of the other 23 rows
 have an interval against m23 wholly above 0 (on the floor ratio the median
 interval is 1.59 wide; the largest lead is 0.40), so its rule froze no row and gave no answer:
-the 100-pair dev pool cannot separate any logged row from m23.
+% cite audit 2026-12-10 r12: "cannot separate any logged row from m23" overstated; on the floor ratio j46 [-1.62, -0.06] and j58 [-1.54, -0.10] lie wholly below m23, and on the three-unit score B3-behaviour and img-mean-allseq do (results/h21/freeze-rule/freeze.json, margins.B.h21b and margins.A.h21b, read this round); what holds is that no row is shown above m23 (report.md:13-20)
+the 100-pair dev pool cannot show any logged row above m23.
 
 \paragraph{Single seeds, the seeds-25-26 pool and the secondary metric.}
 % measured (post hoc): single-seed ratios, m23 1.09, 1.01, 1.04 on seeds 24-26 and 0.93, 1.32 on 27, 28; B3-infraction 2.11, 2.42, 2.01 against 1.88, 1.65; B3-behaviour 1.42, 1.65, 1.51 against 0.88, 1.07; no fresh seed below any row's rule bar; 1 or 2 primary units per seed (results/h21/per-seed-floor/report.md, Answer, table, Limits; protocol 9bab6aa, result 08202fb); review 2026-12-09 r8 fix (c), concern 45
