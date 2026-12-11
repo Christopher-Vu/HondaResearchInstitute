@@ -230,3 +230,21 @@ the George record was re-fetched below.
 | `jin2026eventsae` | https://neurips.cc/virtual/2026/poster/151283 (200, title matches); https://proceedings.neurips.cc/paper_files/paper/2026 (404) | NeurIPS 2026 poster confirmed; still no pages |
 | `holm1979simple`, `davison1997bootstrap`, `efron1987better` | https://api.openalex.org/works?filter=openalex:W2121044470\|W4298872162\|W2126728600 | All three `oa_status` closed, `any_repository_has_fulltext` false. No open record is newly listed, so there were no further retries. Cochran was not retried |
 | `refs.bib` as a whole | field-by-field diff against `docs/paper/refs.bib` (read only) | 23 of 38 entries are identical, 8 were corrected against primary records in rounds 2-12, and 7 are cited only in the mock paper. The header's claim "copied unchanged" was wrong and is restated |
+
+## Round 14 of the NeurIPS mock paper audit (2026-12-11), added only
+
+Full report: `results/h21/cite-audit-neurips-20261211-r14.md`. This round resumes the partial run on branch
+`lw/20261211-065917-15771` (commit 15f4414); its metadata checks of 12 keys are in the report and are not repeated
+here.
+
+| Key | Fetched record | Result |
+|---|---|---|
+| `jia2024bench2drive` | https://api.crossref.org/works/10.52202/079017-0025 ("Advances in Neural Information Processing Systems 37", pp. 819-844, five authors, event NeurIPS 2024); https://proceedings.neurips.cc/paper_files/paper/2024/hash/017761f94a1cd66d01c041aff85492c4-Abstract-Datasets_and_Benchmarks_Track.html (`citation_volume` 37, pp. 819-844, `citation_doi` 10.52202/079017-0025, Datasets and Benchmarks Track) | Volume, pages and DOI added to the mock paper's bib (commit 34a70b9). `docs/paper/refs.bib:57` still lacks them |
+| `jia2024bench2drive` (H4 "driving score", main.tex L862) | https://arxiv.org/html/2406.03877v3, Sec. 3.3 (Eq. 1 Driving Score; the speed check "is excluded from the driving score calculation") and App. F (Leaderboard v2 penalties, "Too Slow" 0.70) | The benchmark and the metric are supported. H4's `score_composed_lb2` keeps the minimum-speed penalty below traffic speed, so its name differs from Bench2Drive's own definition. Both arms use the same scorer |
+| `jaeger2023hidden`, `zimmerlin2024hidden` (TF++ "a camera and LiDAR model", L250) | https://arxiv.org/pdf/2306.07957v2 p. 8 ("TF++ and TransFuser which have the same sensor setup"), p. 7 (TransFuser "fuses perspective cameras with a BEV LiDAR"), p. 3 (360° LiDAR); https://arxiv.org/html/2412.09602v2 (TF++'s "image and LiDAR perception modules") | Supported from the primary text. It was supported before only through Fail2Drive p. 4 |
+| `Renz2025cvpr` ("a vision-language-action driving model", L238) | arXiv 2503.09594v1 abstract ("based on a vision language model (VLM)", "language-action alignment"); local Fail2Drive PDF p. 4 (SimLingo among the "vision-language-action (VLA) systems") | Supported. The label VLA comes from Fail2Drive |
+| `efron1993introduction` | https://api.crossref.org/works/10.1007/978-1-4899-4541-9_13 (ch. 13 "Confidence intervals based on bootstrap percentiles", pp. 168-177) | Percentile interval (L661, L1226) supported by the chapter record |
+| `ward1963hierarchical`, `efron1979bootstrap`, `field2007bootstrapping` | https://api.openalex.org/works?filter=openalex:W2016381774\|W2117897510\|W2084007633 (abstracts) | Ward named only; bootstrap and cluster bootstrap supported |
+| `gerstenecker2025plant2` | arXiv 2511.07292v1 abstract ("object-centric planning transformer"; inputs perturbed by "adding or removing certain objects") | "drives from a list of the objects around the car" (L736) supported |
+| Babu, Panda, Tas (absence claim, L204-205) | https://arxiv.org/html/{2608.07361v1, 2607.16938v1, 2406.11624v5}, evaluation sections read in full: Babu Sec. 4, 6, 8; Panda Sec. 4, 5.1, 5.2, App. A; Tas Sec. 4, 5.1-5.5 | Supported after a full read. Babu reports open-loop error per Bench2Drive ability category, with the categories taken from scene metadata. That is per-group error, not recovery of the groups. Panda and Tas have no failure groups |
+| `holm1979simple`, `davison1997bootstrap`, `efron1987better`, Cochran | not retried (closed access, as instructed) | unchanged |
