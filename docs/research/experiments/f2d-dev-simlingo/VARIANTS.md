@@ -2404,7 +2404,7 @@ the failing routes differently (co-membership Spearman with Ward's 0.55 and 0.26
 0.05 to 1.00), yet the rows score almost the same (rank-averaged 0.203 and 0.198), as j71-j73, j74-j75 and j76-j77
 did. Both keep CustomObstacles and Wall at m23's 0.210 and 0.529 and lose PedestriansOnRoad (0.119 and 0.068 against
 0.444). The self-tuning kernel does what it was built for, in the label-free output: at k = 3 it isolates four new
-groups of 4 to 6 routes, but they are not m15's 7-, 4- and 3-route groups (best match 0.02 to 0.05), and neither pool
+groups of 4 to 6 routes, but m15's 7-, 4- and 3-route groups match nothing in it (best match 0.05, 0.03, 0.02), and neither pool
 holds m15's 7- and 4-route axes, which m23 carries into its top 10. The descriptive floor-ratio margins over m23 are
 −0.377 [−1.114, +0.227] and −0.694 [−1.579, +0.183], both negative at the point, neither interval excluding zero. The
 moves left (k between 3 and 7, a longer diffusion time, Coifman and Lafon's density normalisation alpha = 1, a

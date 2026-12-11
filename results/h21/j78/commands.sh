@@ -43,3 +43,11 @@ score() {  # id, try number (as results/h21/j76/commands.sh)
 }
 
 
+
+
+# Run by this worker, in this order, under bash. Rows committed before each score (4039553 for j78, 5119c06 for j79).
+# setup; time source_pool j78 > $OUT/j78-labelfree.txt 2>&1   # 3 s wall-clock (measured)
+# score j78 280 > $OUT/j78-score.txt 2>&1                     # 2 s
+# source_pool j79 --k 3 > $OUT/j79-labelfree.txt 2>&1
+# label-free, before j79's score: $PY $OUT/match.py $OUT/axes/j79-source.json $OUT/axes/j78-source.json >> $OUT/j79-labelfree.txt
+# score j79 281 > $OUT/j79-score.txt 2>&1
