@@ -39,14 +39,14 @@ says what they mean together; every number below is copied from them.
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
 6. **Lane T (TF++) retraining: A2 below A0 but misses the Holm level; A1 and A3 dropped as much (descriptive) (pre-registered, scored once 2026-12-09).**
    Caption-targeted A2 failed 79.8% vs released A0 87.4%: +7.7 points [0.0, 16.3], one-sided p 0.027. Holm across
-   the two lanes sets Lane T's level at 0.025 (Lane P's H1 failed), so H1 misses and no pre-registered hypothesis
+   the two lanes tests Lane T's smaller p-value first at 0.025 (alpha/2; Lane P's p is 0.43), so H1 misses and no pre-registered hypothesis
    passes; H2 untested (A2 vs A3 -1.0 [-10.9, 6.9]). Generic A1 81.2% (+6.2 [1.0, 12.1]) and hazard-targeted A3
    78.8% (+8.6 [0.5, 19.0]) gained as much (descriptive, uncorrected): every fine-tuned version, at equal frame
    budget, failed less, so the caption groups are not shown to add anything over generic fine-tuning. 27 routes x 15 seeds, 405 drives per arm, none lost
    (`results/closed-loop/score-T.json`, `holm.json`).
    Secondary checks (`results/closed-loop/checks-T-fixed.json`): H3 (descriptive, 288 paired drives on 144 authored
    dev routes) +2.78 [-4.17, 9.72] points, one-sided p 0.234 (A0 60.4% vs A2 57.6% failing). H4 first read invalid
-   (`checks-T.json`, -195.1; TF++'s scenario runner rewarded driving faster than traffic and pushed single route
+   (`checks-T.json`, -195.1; the Bench2Drive scenario runner used for TF++ logged a minimum-speed event above 100%, whose leaderboard factor pushed single route
    scores up to 33,296 on a 0-100 scale); post hoc corrected H4 +1.88 [-1.83, 5.30], one-sided lower bound -1.18 >= -2,
    non-inferior on 59 of 60 Bench2Drive routes (118 pairs, none lost; correction in `adapters/simlingo/sweep_local.py`, commit `2c33d3f`).
 7. **Lane P secondary checks (Chris, 2026-12-08 and 2026-12-10 rescore).** H3: retraining did not change failures on authored dev routes
@@ -58,8 +58,27 @@ says what they mean together; every number below is copied from them.
 ## Lessons and constraints
 - Refit rows score higher against random groups on bigger pools (pool-size test f231a1e: m23 median 1.51 at 34
   pairs to 2.11 at 100; B3-infraction flat near 2). Compare ratios only at matched pool size.
+- The j40-j77 pools do not trail m23 because their own source pushes small route-L8 axes out of the top 10 (post
+  hoc, protocol-first, measured; NOT SUPPORTED on top-10 and rank-averaged). Over the 35 source-first rows the
+  top-10 deficit is +0.086 [-0.037, 0.219], nearly all PedestriansOnRoad. m23's 0.444 there comes from a 4-route
+  axis of m15's own source, and no route-L8 axis scores above 0.068 on that unit. Putting route-L8 first recovers
+  -0.003 (`results/h21/small-axis-displacement/report.md`).
 - The whole-sequence img-mean (img-mean-allseq) does not show that rise (post hoc, measured: 1.79 at 34 pairs to 1.81
   at 100, +0.01; `results/h21/pool-size-img/report.md`); the tagged llm10 img-mean row is untested.
+- Seed repeats (post hoc, protocol edc3999, `results/h21/seed-repeat-inflation/report.md`): on H21b every row,
+  unfitted baselines included, groups seed copies of one pair more than random groups do, and the units are copies
+  too (PedestriansOnRoad: 9 failing routes from 4 pairs). Merging copies leaves m23's score unchanged (0.190 to
+  0.193) but raises the floor (0.090 to 0.134), cutting its ratio lead over B3-behaviour from 0.63 to 0.33; the
+  locked rule reads "seed repeats carry part of it". At matched pool size removing repeats does not shrink the lead
+  (0.38 one seed per pair, 0.37 with repeats kept), so the cut follows pool size, not copies. The H21b-to-H27 drop
+  has no clear reading.
+- Metric, unit-weighting and unit-admission choices (post hoc, protocol cc8f97a, measured,
+  `results/h21/metric-admission-sensitivity/report.md`):
+  - On H21b and H27, 144 rescorings per pool reverse no ordering, but the locked rule reads "metric/admission
+    sensitive". Edge separations come and go: query-mean above B3-behaviour on H21b survives in 7% of cells, and
+    B3-infraction above B3-behaviour in 94% (H21b) and 75% (H27).
+  - m23's H21b-to-H27 drop keeps its sign in every one-factor cell ("drop robust"). It ranges from 0.19 to 1.02 in
+    floor ratio and never clears its interval.
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
 - The best-size floor picks the size after seeing scores: it is generous, which makes "above floor" conservative and
   "below floor" lenient.

@@ -1,0 +1,40 @@
+h21b gate passed
+subsets done
+h27 gate passed
+{
+ "lead_route": 0.6322193190018184,
+ "drop_route": 0.8366718140094505,
+ "pair": {
+  "lead": 0.3262879647107395,
+  "s_lead": 0.48390067354173805,
+  "lead_band": "part",
+  "drop": 0.3756107145710066,
+  "s_drop": 0.5510656528860145,
+  "drop_band": "most",
+  "lead_infraction": -0.11955119765485911,
+  "infraction_change": -0.14922402061300621,
+  "infraction_ground": "little_or_none"
+ },
+ "scenario": {
+  "lead": 0.4262986747164845,
+  "s_lead": 0.32571077487864875,
+  "lead_band": "part",
+  "drop": 0.5304606810135546,
+  "s_drop": 0.365987150360054,
+  "drop_band": "part",
+  "lead_infraction": -0.11199269208744922,
+  "infraction_change": -0.1567825261804161,
+  "infraction_ground": "little_or_none"
+ },
+ "single_seed": {
+  "median_lead": 0.37996867278629465,
+  "control_median_lead": 0.3672452703794211,
+  "s_c": -0.03464551740510724,
+  "band": "not"
+ },
+ "lead_clear": true,
+ "drop_clear": false,
+ "lead_reading": "seed repeats carry part of it",
+ "drop_reading": "no clear finding"
+}
+python results/h21/seed-repeat-inflation/run.py  283.97s user 21.70s system 99% cpu 5:06.53 total

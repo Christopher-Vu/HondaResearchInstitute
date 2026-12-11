@@ -1,6 +1,10 @@
-% Copied unchanged from docs/paper/refs.bib with each entry's audit comment: only the entries
-% that the mock paper's NeurIPS draft cites, each for a claim docs/paper/related.tex or intro.tex
-% already cites it for.
+% Started as a copy of the docs/paper/refs.bib entries that the mock paper's NeurIPS draft cites, with
+% each entry's audit comment. Cite audit r13 (2026-12-11) found it no longer is one. After cite audit r14
+% (2026-12-11), of the 38 entries, 22 match docs/paper/refs.bib field for field, 9 were since corrected or
+% completed against a primary record (gerstenecker2026fail2drive, zimmerlin2024hidden, swann2026sparse,
+% jin2026eventsae, babu2026depthwise, hanselmann2022king, zhang2024chatscene, safe2025, jia2024bench2drive;
+% each entry's comment gives the record), and 7 are cited only here (gerstenecker2025plant2, holm1979simple, efron1987better,
+% efron1993introduction, davison1997bootstrap, field2007bootstrapping, jaccard1912distribution).
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): fail2drive [confirmed]
 % verified 2026-12-10 (cite audit r10): crossref https://api.crossref.org/works/10.1109/iros61738.2026.11777025
@@ -90,17 +94,28 @@
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): jia2024bench2drive [confirmed]
+% completed 2026-12-11 (cite audit r14): crossref https://api.crossref.org/works/10.52202/079017-0025 (title, five authors,
+% "Advances in Neural Information Processing Systems 37", pp. 819-844, 2024, event NeurIPS 2024) and the proceedings page
+% proceedings.neurips.cc/paper_files/paper/2024/hash/017761f94a1cd66d01c041aff85492c4-Abstract-Datasets_and_Benchmarks_Track.html
+% (citation_volume 37, citation_firstpage 819, citation_lastpage 844, citation_doi 10.52202/079017-0025, Datasets and
+% Benchmarks Track); volume, pages and doi added, as for wang2023infembed and safe2025; arXiv 2406.03877v3 comment
+% "Accepted by NeurIPS 2024 Datasets and Benchmarks Track"
 @inproceedings{jia2024bench2drive,
   title     = {{Bench2Drive}: Towards Multi-Ability Benchmarking of Closed-Loop End-To-End Autonomous Driving},
   author    = {Jia, Xiaosong and Yang, Zhenjie and Li, Qifeng and Zhang, Zhiyuan and Yan, Junchi},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track},
+  volume    = {37},
+  pages     = {819--844},
   year      = {2024},
+  doi       = {10.52202/079017-0025},
   eprint    = {2406.03877},
   archivePrefix = {arXiv},
   note      = {CARLA 0.9.15; state the benchmark version (v0.0.3 vs v0.0.4) when reporting numbers}
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): eyuboglu2022domino [corrected]; domino [corrected]
+% checked 2026-12-11 (cite audit r13): arXiv 2203.14960v3 (8 authors, comment "ICLR 2022 (Oral)"); PDF p. 4 "a framework for
+% programmatically generating a large number of realistic slice discovery settings", p. 5 "generating 1,235 slice discovery settings"
 @inproceedings{eyuboglu2022domino,
   title     = {Domino: Discovering Systematic Errors with Cross-Modal Embeddings},
   author    = {Eyuboglu, Sabri and Varma, Maya and Saab, Khaled and Delbrouck, Jean-Benoit and Lee-Messer, Christopher and Dunnmon, Jared and Zou, James and R{\'e}, Christopher},
@@ -124,6 +139,9 @@
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): sohoni2020george [corrected]
+% verified 2026-12-10 (cite audit r13): proceedings.neurips.cc/paper_files/paper/2020/hash/e0688d13958a19e087e123148555e4b4-Abstract.html
+% (citation_* metadata: title, five authors, Advances in Neural Information Processing Systems, volume 33, pp. 19339-19352, 2020)
+% reconfirmed 2026-12-11 (cite audit r13): same proceedings page, same citation_* metadata
 @inproceedings{sohoni2020george,
   title     = {No Subclass Left Behind: Fine-Grained Robustness in Coarse-Grained Classification Problems},
   author    = {Sohoni, Nimit S. and Dunnmon, Jared A. and Angus, Geoffrey and Gu, Albert and R{\'e}, Christopher},
@@ -209,6 +227,12 @@
 % audit (upstream-99p/docs/CITATION_AUDIT.md): swann-sae-vla-2026 [confirmed]; drvla-sae-pi05 [confirmed]
 % venue checked 2026-12-08: listed at https://www.corl.org/program/accepted-papers (OpenReview LfugZN8AN2);
 % rechecked 2026-12-09: still listed (paper 38); PMLR index has no CoRL 2026 volume, so no pages
+% rechecked 2026-12-10 (cite audit r13): www.corl.org/program/accepted-papers ("CoRL 2026 - Accepted Papers") still lists it
+% as paper 38 (OpenReview LfugZN8AN2); arXiv 2603.19183v2 has no journal_ref (comment "24 pages, 11 figures"); the PMLR
+% index lists CoRL up to 2025 (v305); api2.openreview.net returned a challenge; so "To appear" stays and there are no pages
+% read 2026-12-11 (cite audit r13): arxiv.org/html/2603.19183v2, section 1 "We offer Dr. VLA, an open-source and user-friendly
+% software package for SAE training, feature evaluation, and policy steering"; section 3.2 defines the per-feature statistics
+% (episode coverage, onset count, activation magnitude, run length); PMLR index still lists CoRL only up to 2025 (v305)
 @inproceedings{swann2026sparse,
   title     = {Sparse Autoencoders Reveal Interpretable and Steerable Features in {VLA} Models},
   author    = {Swann, Aiden and McGranahan, Lachlain and Buurmeijer, Hugo and Kennedy III, Monroe and Schwager, Mac},
@@ -222,6 +246,8 @@
 % audit (upstream-99p/docs/CITATION_AUDIT.md): eventsae-vla-2026 [confirmed]
 % venue checked 2026-12-08: NeurIPS 2026 main-conference poster (https://neurips.cc/virtual/2026/poster/151283);
 % rechecked 2026-12-09: poster page live; proceedings.neurips.cc/paper_files/paper/2026 is 404, so no pages
+% rechecked 2026-12-11 (cite audit r13): neurips.cc/virtual/2026/poster/151283 live with this title;
+% proceedings.neurips.cc/paper_files/paper/2026 still 404, so no pages; arXiv 2605.17204v2 "NeurIPS 2026 camera-ready version"
 @inproceedings{jin2026eventsae,
   title         = {Event-Grounded Sparse Autoencoders for Vision-Language-Action Policies},
   author        = {Jin, Xinchen and Chatterjee, Aditya and Kumar, Pranav and Paleja, Rohan},
@@ -427,6 +453,9 @@
 % legitimate open copy found, so the step levels stay unread in the primary text
 % rechecked 2026-12-10 (cite audit r12): openalex unchanged (closed, only the www.ime.usp.br copy); crossref
 % bibliographic search finds no record of the paper; issue number 2 is not in any api record and is left as it was
+% rechecked 2026-12-10 (cite audit r13): issue 2 appears in wikidata Q88646612 (P433 "2", vol 6, pp 65-70, JSTOR 4615733),
+% a secondary record with no reference attached; www.jstor.org/stable/4615733 and zbmath.org returned bot checks, and
+% api.zbmath.org failed TLS verification; crossref still has no record, so issue 2 rests on secondary sources only
 @article{holm1979simple,
   title   = {A Simple Sequentially Rejective Multiple Test Procedure},
   author  = {Holm, Sture},

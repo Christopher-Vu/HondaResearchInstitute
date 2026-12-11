@@ -5,14 +5,136 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
-## 2026-12-10 — Laptop batch: mock-paper review r17, method searches j78–j79 and j83–j85 (no lead; 283 tried)
+## 2026-12-11 — Metric, weighting and admission check on H21b and H27: edge separations move, no order reverses (post hoc)
 
-Three laptop workers finished and landed on `main` before the Claude 5-hour usage limit hit (resets 02:50 PST); two partial workers were saved on local branches and one stopped with no commits.
+The rankings on the two SimLingo dev pools (H21b, seeds 24-26; H27, fresh seeds 27-28) rest on three choices that
+the prereg fixed:
+- which Fail2Drive types count as units;
+- whether every unit counts equally in a row's score;
+- how a row's groups are matched to a unit (Jaccard overlap, averaged over the first 1 to 10 groups).
 
-- **Mock NeurIPS review round 17** ([`results/h21/review-20261210-r17.md`](../results/h21/review-20261210-r17.md), `docs/mock-paper/neurips/main.tex`, `mock-paper-neurips.pdf`). Updated Section 5, Tables 6–7, Discussion, Appendix G, and the Timeline to include Lane T's H3 and corrected H4 (`checks-T-fixed.json`) and Lane P's rescored H4 (`checks-P-fixed.json`), fixed the body's H27 interval summary and Holm wording, updated the exploratory try count to 279 before this batch, and rebuilt the PDF (21 pages, page 9 holds, 0 undefined/overfull). Review r17 noted concern 108 (missing TF++ min-speed correction in `src/`/`scripts/`/`docs/`); it is in fact committed in `adapters/simlingo/sweep_local.py` (commit `2c33d3f`), which round 18 can close. Also updated `research/findings.md` items 6–7 and open questions to match the landed secondary checks.
-- **Self-tuning diffusion maps (`j78`–`j79`, exploratory, SimLingo H21b dev pool only; measured, no lead).** `src/discovery/j78_diffusion.py` (5 passing tests in `tests/test_j78_diffusion.py`) builds a Zelnik-Manor–Perona self-tuning kernel over the 174 failing routes and clusters on 10 diffusion coordinates at t = 1 (`results/h21/j78/report.md`). Stopped after 2 of 5 tries: both scored below `m23` (rank-averaged difference vs `m23`: `j78` k = 7 at −0.085 [−0.220, +0.007], `j79` k = 3 at −0.090 [−0.235, +0.004]; top-10 0.286 and 0.269 vs `m23` 0.395), losing `PedestriansOnRoad` (0.119 and 0.068 vs 0.444). Nothing was frozen and H27 was not read.
-- **Log-Euclidean symmetric positive definite (SPD) frame covariance (`j83`–`j85`, exploratory, H21b dev pool only; measured, no lead).** `src/discovery/j83_spd.py` (4 passing tests in `tests/test_j83_spd.py`) maps each route's regularized frame covariance matrix via its matrix logarithm to tangent coordinates before Ward clustering (`results/h21/j83/report.md`). `j84` (shrink 0.01) ran label-free only, matched `j83` at 0.80–1.00, and was not scored or counted. Stopped after 2 scored tries of 5: both rank-averaged differences vs `m23` had 95% intervals wholly below zero (`j83` last 20 frames: −0.105 [−0.229, −0.005], top-10 0.281; `j85` all valid frames: −0.099 [−0.224, −0.001], top-10 0.291), again losing `PedestriansOnRoad` (0.104 and 0.128 vs 0.444). Nothing was frozen and H27 was not read.
-- **Count and partial branches.** Reconciled `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md` and `results/h21/j83/report.md` to 283 methods tried (279 + `j78`, `j79` + `j83`, `j85`). Saved partial branches `lw/20261210-221450-9229` (citation audit r13 commit `2c7adb8`, report pending) and `lw/20261210-221513-4789` (small-axis displacement protocol `d8603e2`) in the landing clone before cleaning worker clones; `20261210-221533-634` (pair-repeat inflation) hit the limit with 0 commits.
+This session tested how much the rankings depend on those choices. It rescored the stored groups of six rows (m23,
+m40, query-mean, img-mean-allseq and the two B3 baselines) under 6 x 3 x 8 = 144 choices per pool, with nothing
+refit. The alternatives were:
+- **Units:** units admitted by failing pairs instead of failing routes (at least 4, 6, 8 or 10 pairs), or all nine
+  types named on either pool.
+- **Weighting:** units weighted by failing routes or by failing pairs.
+- **Matching:** Dice instead of Jaccard; 5 groups instead of 10; best match instead of the average.
+
+The protocol, which includes the decision rule, was committed before any code
+([protocol](../results/h21/metric-admission-sensitivity/protocol.md)). The prereg cell reproduced every stored score
+and interval to 1e-9, and an independent checker agreed everywhere.
+
+Result, measured ([report](../results/h21/metric-admission-sensitivity/report.md)). The locked rule calls all three
+choices "sensitive", because every alternative changes which pairs of rows the bootstrap separates. But no ordering
+reverses in any of the 144 cells, so what moves is the separations near the edge. Two examples:
+- query-mean's lead over B3-behaviour on H21b (lower end +0.002) survives in 7% of cells;
+- B3-infraction's lead over B3-behaviour survives in 94% of H21b cells and 75% of H27 cells.
+
+m23's fall from H21b to H27 points the same way under every one-factor choice. Its size varies from 0.19 to 1.02 in
+floor ratio (prereg 0.84), and its interval never clears 0. One bullet was added to `research/findings.md`. Not done:
+the 8 types outside the nine; the caption and `llm10` img-mean rows, which have no axes on these pools.
+
+## 2026-12-11 — Citation audit round 14: the back half of the NeurIPS mock paper checks out
+
+This session finished a citation audit that an earlier run had stopped halfway (branch `lw/20261211-065917-15771`).
+The audit checks the mock paper's sources. For every place where the paper cites a work, we read what that work
+actually says and compare it with the paper's sentence. Rounds before this one covered the introduction and related
+work. This round covered everything from Section 3 to the end: 21 citations. It also checked about 20 factual
+sentences that the two latest reviews (r17 and r18) had changed. Full report:
+[`results/h21/cite-audit-neurips-20261211-r14.md`](../results/h21/cite-audit-neurips-20261211-r14.md).
+
+- **No citation is wrong (measured: 17 of 21 supported by the source itself, 2 by secondary sources, 2 partly).**
+  The four weaker ones are three closed-access statistics texts (Holm 1979; Davison and Hinkley's "basic" interval,
+  cited twice) that no legal open copy exists for. One claim got stronger: the paper calls TransFuser++ a camera and
+  LiDAR model, and its own paper now confirms this (p. 8).
+- **The claim that no interpretability paper scores the recovery of known failure groups survives a full read.**
+  r13 had only searched three of those papers for keywords. This time their evaluation sections were read. The
+  closest is Babu et al., who report error per Bench2Drive skill category. But they take the categories from the
+  scenario labels and measure error inside them, and no method has to find the groups. So it is not the same task.
+- **One bibliography entry was completed.** Bench2Drive's entry now has its NeurIPS volume (37), pages and DOI.
+  Crossref and the NeurIPS proceedings page agree on them (commit 34a70b9), and the paper builds cleanly.
+- **All of r17's and r18's factual sentences match the project's own files.** Five follow-ups go to the next review
+  as a table, because another worker owns `main.tex` right now. The try count is stale: it reached 287 on 2026-12-11.
+  Two Timeline rows still say "scored once" without saying that only the Fail2Drive test was scored once. The other
+  three are comment and naming points. One of them asks the paper owner to decide on a name: Bench2Drive's own paper
+  leaves the speed check out of its driving score, while our safety check (H4) keeps a slow-driving penalty. Both
+  retrained versions are scored the same way, so the result stands.
+
+Still open: the closed-access statistics texts, and the same Bench2Drive and SAFE fields in `docs/paper/refs.bib`,
+which this task does not own.
+
+## 2026-12-11 — Mock paper review round 19: one H27 sentence holds only when routes are counted
+
+This session finished the 19th hostile review of the NeurIPS-format mock paper (`docs/mock-paper/neurips/main.tex`).
+An earlier session started it and saved one commit, which was cherry-picked here. Report:
+[`review-20261211-r19.md`](../results/h21/review-20261211-r19.md).
+
+- **One claim was narrower than written.** Section 4.2 said the finalists' fall on the fresh seeds (H27) fits a
+  winner's curse but the infraction log's fall does not. A winner's curse means that rows chosen for a high dev score
+  score lower on new data. That reading counts every route, so a pair driven under three seeds counts three times.
+  The new seed-repeat check counts each Fail2Drive pair once. On that count, from the dev pool to H27, m23 falls from
+  1.44 to 1.07 times the random floor, and the infraction log rises from 1.56 to 1.63 (measured; the intervals are wide
+  and no interval was computed for the difference). The sentence now says "counted by route". The paper paid for the
+  new words with a shorter sentence on the same page, so the body still ends on page 9.
+- **Appendix E got a paragraph on seed copies** (measured, post hoc). Each of the six rows checked groups seed copies
+  more than random groups do. PedestriansOnRoad's 9 failing routes come from 4 pairs, and m23's best group there holds
+  3 copies of pair `f2d-86`. That one unit carries the whole of m23's lead over the j40-j77 tries
+  (+0.086 [−0.037, 0.219]).
+- **The closed-loop plan's tag is real but was not in our clone.** `closed-loop-prereg-v1` is on the GitHub repo,
+  dated 2026-12-04 14:22 PT, but it points to a rebased twin of our approval commit 9b9bb92 that is not on `main`. The
+  plan file is byte-identical in both, and no later commit changed it. The paper keeps the tag and now says this under
+  its Timeline. Fetching the tag into the landing repo is left to the orchestrator.
+- **Section 5 was checked number by number** against the closed-loop score files, the Holm file, the four check
+  files, both freeze records and the plan. Everything matched. Two wording fixes came from it: the TF++ runner is now
+  named as Bench2Drive's, and Table 7 says why H4 has 59 of 60 routes.
+
+Build gate passed: exit 0, no undefined references, no overfull lines, body ends on page 9, References at raw line 52.
+The paper is now 22 pages. Still open: "kept their level" covers a retention of 0.93, and per-route H4 records (Chris).
+
+## 2026-12-11 — Method search j98-j99: OPTICS density clustering does not beat m23 on H21b (exploratory)
+
+This session tried one more way to group failing routes, as part of the standing method search (backlog item 1). It
+used only H21b, the three-seed SimLingo dev pool. OPTICS is a density method. It orders the routes so that close routes
+sit next to each other, and it reads nested groups from the valleys of that order. Each group is found at its own
+density, with no single cut for the whole pool. The input was m15's exact points, so only the grouping changed from
+m23. The recipe and tests came from a saved branch of an earlier worker (`9378881`). Each row was committed before its
+score. Report: [`results/h21/j98/report.md`](../results/h21/j98/report.md).
+
+- **No lead (measured).** "Lead" here means a row whose rank-averaged difference from m23 has its 95% interval above
+  zero. j98 (largest groups first) scored −0.094 [−0.230, +0.027] against m23. j99 (densest groups first) scored
+  −0.134 [−0.279, −0.027]. Both beat the behaviour baseline at the point estimate, but j99's interval against it
+  includes zero.
+- **Same pattern as j71 to j92.** j98 keeps CustomObstacles and Wall at m23's top-10 level and loses
+  PedestriansOnRoad (0.068 against 0.444). j99's dense groups, which are unlike m15's, scored lower on every unit at the rank-averaged level.
+  2 of its 10 groups sit mostly in decoy types.
+- **Why we stopped.** The stop rule held after two tries. A label-free scout showed that m15's 7-route group is in no
+  level of the OPTICS hierarchy, so no order can recover it. The order that would recover m15's 4- and 8-route groups
+  is chosen only because earlier scores showed those groups matter, so it would fit the score.
+- One small fix: a diagnostic's integer type stopped the JSON write on the first H21b run (`9a6d851`); grouping was
+  unchanged. Nothing was frozen and H27 was not read. Reconciled tried count after parallel j93–j94: 291.
+
+## 2026-12-11 — Method search j93–j94: isolation-tree mass dissimilarity (no lead; 289 tried)
+
+Laptop worker 20261211-082814-12764 finished a method family that an earlier worker had prepared but not run. It ran
+on the dev pool only, H21b (SimLingo seeds 24 to 26). Earlier families judged how close two failing routes are by a
+distance. This one judges it by "mass": random isolation trees cut the space at random, and two routes count as close
+when the smallest region holding both holds few other routes. The input was m15's exact points, so only the grouping
+changed. Code: `src/discovery/j93_isolation.py` and `tests/test_j93_isolation.py`. Report:
+[`results/h21/j93/report.md`](../results/h21/j93/report.md). Rows: VARIANTS.md section "laptop j93+".
+
+- **No lead (measured).** The rank-averaged difference from m23 was −0.086 [−0.195, −0.001] for j93 and −0.025
+  [−0.083, +0.024] for j94. Neither interval is above zero, so nothing is frozen and H27 was not read. The family
+  stopped after 2 of its 5 tries under its stop rule.
+- **The second try came from a check that reads no outcomes.** With 500 trees (j93), refitting the forest with another
+  random seed changed the small groups almost completely (Jaccard 0.06 to 0.29), so chance, not the data, set them.
+  j94 used 5,000 trees, which made most groups repeat across seeds. Its top-10 score then equalled m23's exactly
+  (0.395), but its rank-averaged score stayed lower on all three units.
+- **What it means.** The mass measure ranks route pairs much as m15's plain distance does (Spearman 0.82 to 0.84), so
+  it mostly re-reads m15's geometry. As in the j91 family, the gap to m23 sits in where a few small groups land in the
+  top 10, not in a new grouping.
+- **Left open.** More trees, another subsample size, or Ward linkage on the mass measure: the outcome-free checks do
+  not single any of them out, so trying one now would tune to the scores.
 
 ## 2026-12-11 — Round 2 overnight: the test half fails less than expected, and a dose test
 
@@ -32,6 +154,116 @@ Three laptop workers finished and landed on `main` before the Claude 5-hour usag
   More generic driving data and base-route discovery drives are queued at low priority.
 
 Still waiting on Chris to rotate the API key before re-captioning.
+
+## 2026-12-11 — Seed-repeat check on H21b and H27: m23's lead shrinks with pool size, not with copies (post hoc)
+
+An earlier decomposition found that m23's best match for PedestriansOnRoad on H21b (the three-seed SimLingo dev pool)
+rests on one Fail2Drive pair, `f2d-86`, which failed under all three traffic seeds. Repeated seeds of one scenario
+sit close together, so the route-level Jaccard score could reward a method for grouping copies of one scenario. This
+session tested that, protocol first, by rescoring stored axes only: nothing was refit, nothing was tuned on H27, and
+the tries count stays 283. Report: [`results/h21/seed-repeat-inflation/report.md`](../results/h21/seed-repeat-inflation/report.md).
+
+- **Every row groups seed copies (measured).** Every row's groups, the unfitted behaviour and infraction baselines
+  included, hold fewer distinct pairs than random groups of the same size. The failing units are copies too:
+  PedestriansOnRoad's 9 failing routes come from 4 pairs.
+- **Merging copies leaves m23's score unchanged (0.190 to 0.193) but raises the random floor (0.090 to 0.134).** So
+  m23's lead over the behaviour baseline in floor-ratio units falls from 0.63 to 0.33. The locked rule reads this as
+  "seed repeats carry part of it". A matched-size check disagrees: with one seed per pair the lead is 0.38, and with
+  33 whole pairs (repeats kept) it is 0.37. The cut follows the smaller failing pool, not the copies.
+- **The H21b-to-H27 drop gives no clear reading:** the two collapse variants land in different bands. Looked at
+  after the fact, with both pools at the same 100 pairs, m23 still falls (1.44 to 1.07 of the floor) while both
+  unfitted baselines rise a little. The intervals are wide and H27 stays `no_conclusion`.
+- **Lesson.** Ratio leads move with the size of the failing pool, so a rule stated in ratio units needs a
+  matched-size control to be read. Commits edc3999 (protocol), 5663c3f (code), ebfae39 (outputs).
+
+## 2026-12-11 — Method search j91–j92: affinity propagation exemplar clustering (no lead; 287 tried)
+
+Laptop worker 20261211-025855-2236 ran one more exploratory method family on the dev pool, H21b (SimLingo seeds
+24 to 26). Every family from j40 to j85 changed how a failing route is represented and kept Ward's tree to group the
+routes. This one kept m15's exact points and swapped the grouping for affinity propagation, a method with no tree.
+It picks real failing routes as "exemplars", and every other route joins its most similar exemplar. Code:
+`src/discovery/j91_affinity.py` and `tests/test_j91_affinity.py`. Report: `results/h21/j91/report.md`. Rows:
+VARIANTS.md section "laptop j91+".
+
+- **No lead (measured).** The rank-averaged difference from m23 was −0.081 [−0.235, +0.044] for j91 and −0.042
+  [−0.148, +0.026] for j92. Neither interval is above zero, so nothing is frozen and H27 was not read. The family
+  stopped after 2 of its 5 tries under its stop rule.
+- **One deviation from the brief.** The brief's setting of damping 0.9 with 30 quiet iterations stopped early in a
+  planted test, at a worse solution, so the worker used 100 quiet iterations. On H21b this gives the same j91 grouping
+  as 30 or 200.
+- **j92 fixed a design gap found label-free.** j91 was meant to run from coarse groups to fine ones, but on these points
+  even its coarsest setting gave 14 groups. j92 added coarser settings and reproduced m23's top-10 exactly (0.395). Its
+  rank-averaged score was still lower, because it lacked one of m15's small groups.
+- **What the scores showed (post hoc, descriptive).** On H21b, the PedestriansOnRoad unit, which has 9 failing routes,
+  rests on two of m15's small groups, of 4 and 7 routes. m23's top-10 score for this unit comes from the 4-route group,
+  and its rank-averaged score comes mostly from the 7-route group, which sits second in m23's list. This explains why
+  so many recent families lost this unit: none of them kept both groups. It is a dev-pool fact about one unit, not a
+  method result.
+- **Count.** 285 + 2 = 287 methods tried (reconciled after parallel j86–j87).
+
+## 2026-12-11 — Mock-paper review r18, citation audit r13, and findings housekeeping
+
+Merged mock-paper review round 18 and citation audit round 13 onto `main`, rebuilt the merged 21-page PDF cleanly (0 undefined references, 0 overfull lines, body ending on page 9), and reconciled `research/findings.md`.
+
+- **Mock NeurIPS paper review round 18** ([`results/h21/review-20261211-r18.md`](../results/h21/review-20261211-r18.md), commit `0f5b4aa`). Verified Table 7's TF++ H4 score correction against `adapters/simlingo/sweep_local.py:113-148` and `docs/research/experiments/closed-loop-s6/score.py:86-87` (closing Concern 108) and tightened the caption to credit Bench2Drive's scenario runner and the leaderboard formula (Concern 114). Audited Section 4.2 retention (all 8 values matched `dashboard/src/data/transfer.json`) and widened the pool-size caveat to cover window-mean views too (Concern 113). Updated the exploratory try count to 283 (Concern 47) and fixed Concerns 110, 111, 112, and 115.
+- **Mock NeurIPS paper citation audit round 13** ([`results/h21/cite-audit-neurips-20261211-r13.md`](../results/h21/cite-audit-neurips-20261211-r13.md), [`results/h21/cite-verify/ledger.md`](../results/h21/cite-verify/ledger.md)). Checked all 25 citations in Sections 1–2 and all 23 bib entries against primary records (0 unsupported), closed Domino and Dr. VLA primary-text gaps, fixed the `docs/mock-paper/neurips/refs.bib` header comment, and re-verified all 9 internal claims from review r16.
+- **Housekeeping.** Updated `research/findings.md` item 6 to state the actual Holm-Bonferroni reason for Lane T's 0.025 threshold (smaller p-value tested first) and to match `sweep_local.py`'s runner attribution.
+
+## 2026-12-11 — Small-axis displacement check: the j40-j77 rows do not lose to m23 through route-L8 (not supported)
+
+Earlier reports guessed why 37 method rows (j40 to j77) score below the reference row m23 on the H21b development
+pool. Each of those rows merges its own list of route groups ("axes") with a fixed list called route-L8. The guess
+was that the new list pushes route-L8's small groups out of the 10 that count. A saved protocol tested this. It was
+committed before any code and is unchanged (`d8603e2`, cherry-picked as `3403569`). This session wrote the code,
+checked it against every recorded score, and read the result with the protocol's fixed rule. It is post hoc and only
+rescores stored groups: nothing was refit, no row was added, and the try count stays at 283. H27 was not read.
+
+- **Answer (measured): NOT SUPPORTED on both scores.** Over the 35 rows in scope, the mean top-10 gap to m23 is
+  +0.086 [-0.037, 0.219], and the rank-averaged gap is +0.084 [-0.005, 0.203]. Both intervals reach below 0. Nearly
+  all of the gap is the PedestriansOnRoad failure type. m23 scores 0.444 there through a 4-route group from its own
+  source (m15's), not from route-L8, and no route-L8 group scores above 0.068 on that type. Putting route-L8 first
+  recovers -0.003 of the top-10 gap. The protocol's rule names no cause, because the source contrast's interval
+  ([-0.198, 0.485]) includes 0.
+- **Descriptive, not tested.** When a row may keep 20 groups, the PedestriansOnRoad gains mostly come from the row's
+  own source at ranks 11-17 (15 of 17 rows). So route-L8 pushes the new source's small groups out, which is the
+  reverse of the guess. m23 has the same weakness: with route-L8 first, its 4-route group falls to rank 11, and
+  m23 loses 0.037.
+- **Checks.** A four-part gate passed: re-pooling, the original `pool_axes.py`, every recorded score within 1e-9,
+  and the manifest pairs. An independent plain-Python recount (`check.py`) matched every point score and both
+  readings. Report, data and commands are in
+  [`results/h21/small-axis-displacement/report.md`](../results/h21/small-axis-displacement/report.md). Both readings
+  agree, so one bullet was added to `research/findings.md`. j78-j79 and j83-j85 landed after the protocol and are
+  out of its locked scope.
+
+## 2026-12-11 — Method search j86–j87: Grassmannian frame subspaces (no lead; 285 tried)
+
+Laptop worker 20261211-025845-23357 tried one new method family on the SimLingo H21b development pool (exploratory,
+dev only; H27 was not read). Each failing route became the subspace its frames span: the top 3 directions of its
+centred frames, compared by the distance between orthogonal projectors (a Grassmannian, or subspace, geometry). This
+ignores where the route sits, how fast it moves and how long it is, and keeps only which directions it moves along.
+
+- **Code.** `src/discovery/j86_grassmann.py`, with 4 passing tests in `tests/test_j86_grassmann.py`. A planted group
+  of 8 routes that share one subspace, with the same mean and total variance as the rest, is recovered exactly.
+- **Scores (measured).** Both tries sit below m23 on the rank-averaged score, with intervals wholly below zero: `j86`
+  (all frames) −0.101 [−0.233, −0.0003], `j87` (last 20 frames) −0.106 [−0.229, −0.007]. Top-10 0.285 and 0.282
+  against m23's 0.395. Both again lose PedestriansOnRoad (0.097 and 0.106 against 0.444). The family stopped after 2
+  of 5 tries under its stop rule. Nothing was frozen.
+- **What was learned (measured, label-free).** A route's frame subspace is only partly a property of the route: its
+  first and second halves are 0.89 of the typical between-route distance apart. No subspace size from 1 to 6 and no
+  whitening changed that. This is the sixth family in a row whose groupings differ from m15's and from each other
+  but score the same. m15's small 7-, 8- and 4-route axes, which m23 carries, are missing from every pool.
+- **Count.** `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md` now says 285 methods tried (283 + 2). A
+  parallel worker uses j91 onward, so the orchestrator reconciles the count. Report:
+  [`results/h21/j86/report.md`](../results/h21/j86/report.md).
+
+## 2026-12-10 — Laptop batch: mock-paper review r17, method searches j78–j79 and j83–j85 (no lead; 283 tried)
+
+Three laptop workers finished and landed on `main` before the Claude 5-hour usage limit hit (resets 02:50 PST); two partial workers were saved on local branches and one stopped with no commits.
+
+- **Mock NeurIPS review round 17** ([`results/h21/review-20261210-r17.md`](../results/h21/review-20261210-r17.md), `docs/mock-paper/neurips/main.tex`, `mock-paper-neurips.pdf`). Updated Section 5, Tables 6–7, Discussion, Appendix G, and the Timeline to include Lane T's H3 and corrected H4 (`checks-T-fixed.json`) and Lane P's rescored H4 (`checks-P-fixed.json`), fixed the body's H27 interval summary and Holm wording, updated the exploratory try count to 279 before this batch, and rebuilt the PDF (21 pages, page 9 holds, 0 undefined/overfull). Review r17 noted concern 108 (missing TF++ min-speed correction in `src/`/`scripts/`/`docs/`); it is in fact committed in `adapters/simlingo/sweep_local.py` (commit `2c33d3f`), which round 18 can close. Also updated `research/findings.md` items 6–7 and open questions to match the landed secondary checks.
+- **Self-tuning diffusion maps (`j78`–`j79`, exploratory, SimLingo H21b dev pool only; measured, no lead).** `src/discovery/j78_diffusion.py` (5 passing tests in `tests/test_j78_diffusion.py`) builds a Zelnik-Manor–Perona self-tuning kernel over the 174 failing routes and clusters on 10 diffusion coordinates at t = 1 (`results/h21/j78/report.md`). Stopped after 2 of 5 tries: both scored below `m23` (rank-averaged difference vs `m23`: `j78` k = 7 at −0.085 [−0.220, +0.007], `j79` k = 3 at −0.090 [−0.235, +0.004]; top-10 0.286 and 0.269 vs `m23` 0.395), losing `PedestriansOnRoad` (0.119 and 0.068 vs 0.444). Nothing was frozen and H27 was not read.
+- **Log-Euclidean symmetric positive definite (SPD) frame covariance (`j83`–`j85`, exploratory, H21b dev pool only; measured, no lead).** `src/discovery/j83_spd.py` (4 passing tests in `tests/test_j83_spd.py`) maps each route's regularized frame covariance matrix via its matrix logarithm to tangent coordinates before Ward clustering (`results/h21/j83/report.md`). `j84` (shrink 0.01) ran label-free only, matched `j83` at 0.80–1.00, and was not scored or counted. Stopped after 2 scored tries of 5: both rank-averaged differences vs `m23` had 95% intervals wholly below zero (`j83` last 20 frames: −0.105 [−0.229, −0.005], top-10 0.281; `j85` all valid frames: −0.099 [−0.224, −0.001], top-10 0.291), again losing `PedestriansOnRoad` (0.104 and 0.128 vs 0.444). Nothing was frozen and H27 was not read.
+- **Count and partial branches.** Reconciled `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md` and `results/h21/j83/report.md` to 283 methods tried (279 + `j78`, `j79` + `j83`, `j85`). Saved partial branches `lw/20261210-221450-9229` (citation audit r13 commit `2c7adb8`, report pending) and `lw/20261210-221513-4789` (small-axis displacement protocol `d8603e2`) in the landing clone before cleaning worker clones; `20261210-221533-634` (pair-repeat inflation) hit the limit with 0 commits.
 
 ## 2026-12-10 — Closed loop round 2 started: split, discovery drives, and the first checks
 

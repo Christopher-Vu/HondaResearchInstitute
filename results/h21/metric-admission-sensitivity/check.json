@@ -1,0 +1,30 @@
+{
+ "passed": true,
+ "tolerance": 1e-09,
+ "worst": {
+  "admission": 0,
+  "points": 1.1102230246251565e-16,
+  "floors": 5.551115123125783e-17,
+  "floor_sizes": 0,
+  "rival_intervals": 1.1102230246251565e-16,
+  "drop_intervals": 8.326672684688674e-17
+ },
+ "cells_point_checked": 144,
+ "cells_interval_checked": [
+  "A0/W0/J-RA10",
+  "A1/W0/J-RA10",
+  "A2/W0/J-RA10",
+  "A3/W0/J-RA10",
+  "A4/W0/J-RA10",
+  "A5/W0/J-RA10",
+  "A0/W1/J-RA10",
+  "A0/W2/J-RA10",
+  "A0/W0/J-RA5",
+  "A0/W0/J-T5",
+  "A0/W0/J-T10",
+  "A0/W0/D-RA10",
+  "A0/W0/D-RA5",
+  "A0/W0/D-T5",
+  "A0/W0/D-T10"
+ ]
+}
