@@ -5,6 +5,28 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — Method search j93–j94: isolation-tree mass dissimilarity (no lead; 289 tried)
+
+Laptop worker 20261211-082814-12764 finished a method family that an earlier worker had prepared but not run. It ran
+on the dev pool only, H21b (SimLingo seeds 24 to 26). Earlier families judged how close two failing routes are by a
+distance. This one judges it by "mass": random isolation trees cut the space at random, and two routes count as close
+when the smallest region holding both holds few other routes. The input was m15's exact points, so only the grouping
+changed. Code: `src/discovery/j93_isolation.py` and `tests/test_j93_isolation.py`. Report:
+[`results/h21/j93/report.md`](../results/h21/j93/report.md). Rows: VARIANTS.md section "laptop j93+".
+
+- **No lead (measured).** The rank-averaged difference from m23 was −0.086 [−0.195, −0.001] for j93 and −0.025
+  [−0.083, +0.024] for j94. Neither interval is above zero, so nothing is frozen and H27 was not read. The family
+  stopped after 2 of its 5 tries under its stop rule.
+- **The second try came from a check that reads no outcomes.** With 500 trees (j93), refitting the forest with another
+  random seed changed the small groups almost completely (Jaccard 0.06 to 0.29), so chance, not the data, set them.
+  j94 used 5,000 trees, which made most groups repeat across seeds. Its top-10 score then equalled m23's exactly
+  (0.395), but its rank-averaged score stayed lower on all three units.
+- **What it means.** The mass measure ranks route pairs much as m15's plain distance does (Spearman 0.82 to 0.84), so
+  it mostly re-reads m15's geometry. As in the j91 family, the gap to m23 sits in where a few small groups land in the
+  top 10, not in a new grouping.
+- **Left open.** More trees, another subsample size, or Ward linkage on the mass measure: the outcome-free checks do
+  not single any of them out, so trying one now would tune to the scores.
+
 ## 2026-12-11 — Round 2 overnight: the test half fails less than expected, and a dose test
 
 - **Discovery drives** (base TF++ on the 73 unseen generalisation routes x 6 new seeds) are nearly done. Seed 109's

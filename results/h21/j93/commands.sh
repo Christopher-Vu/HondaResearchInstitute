@@ -46,4 +46,22 @@ score() {  # id, try number (as results/h21/j78/commands.sh)
 
 # Run by this worker, in this order, under bash. Recipe committed before any H21b output (f14dc57, cherry-picked from
 # 18cf762); each row committed to VARIANTS.md before its score.
-# setup; time source_pool j93 > $OUT/j93-labelfree.txt 2>&1
+# setup; time source_pool j93 > $OUT/j93-labelfree.txt 2>&1                     # 2.8 s wall-clock (measured)
+# $PY $OUT/partitions.py $W50 $OUT/axes/j93-source.json > $OUT/j93-partitions.txt   # near-singleton check
+# for rs in 1 2; do $PY src/discovery/j93_isolation.py $W50 --random-state $rs --name j93-rs$rs \
+#   --output $OUT/axes/j93-rs$rs-source.json; $PY $OUT/match.py $OUT/axes/j93-rs$rs-source.json $OUT/axes/j93-source.json
+#   $PY $OUT/match.py $OUT/axes/j93-source.json $OUT/axes/j93-rs$rs-source.json; done   # summary in j93-forest-seed-check.txt
+# (row committed 5ab08b1)
+# score j93 288 > $OUT/j93-score.txt 2>&1                                          # 2.2 s
+# time source_pool j94 --trees 5000 > $OUT/j94-labelfree.txt 2>&1                  # 15.4 s
+# $PY $OUT/match.py $OUT/axes/j94-source.json $OUT/axes/j93-source.json >> $OUT/j94-labelfree.txt
+# $PY $OUT/match.py $OUT/axes/j94.json $OUT/axes/j93.json >> $OUT/j94-labelfree.txt
+# $PY $OUT/partitions.py $W50 $OUT/axes/j94-source.json trees=5000 > $OUT/j94-partitions.txt
+# for rs in 1 2; do $PY src/discovery/j93_isolation.py $W50 --trees 5000 --random-state $rs --name j94-rs$rs \
+#   --output $OUT/axes/j94-rs$rs-source.json > /dev/null; $PY $OUT/match.py $OUT/axes/j94-rs$rs-source.json $OUT/axes/j94-source.json
+#   $PY $OUT/match.py $OUT/axes/j94-source.json $OUT/axes/j94-rs$rs-source.json; done > $OUT/j94-forest-seed-check.txt
+# (row committed 947f6b6)
+# score j94 289 > $OUT/j94-score.txt 2>&1                                          # 2.0 s
+# post hoc, descriptive, after both scores (position.py copied from results/h21/j91/):
+# for u in F2D_PedestriansOnRoad F2D_Wall F2D_CustomObstacles; do $PY $OUT/position.py $u $OUT/axes/m23.json \
+#   $OUT/axes/j94.json $OUT/axes/j93.json; done > $OUT/position.txt
