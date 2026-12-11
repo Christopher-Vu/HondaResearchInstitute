@@ -12,7 +12,10 @@ all of it) and leaves the rest unchanged, so the mean reduction stays close to t
 
 With --comparator R (round 2), the baseline of the test is not A0 but another fine-tuned arm that removes a share R
 of the base failures evenly (the hazard or generic arm), so `reduction` is the tested arm's share and the test is
-arm-vs-arm. --reductions overrides the grid of tested shares.
+arm-vs-arm. --reductions overrides the grid of tested shares. --tau adds route-by-arm heterogeneity: each arm's rate
+on each route is moved by an independent normal of SD tau on the logit scale, so arms help some routes more than
+others (tau 0 is the homogeneous model, which round 1's intervals show is far too optimistic). --n-routes resamples
+the targeted routes' base counts to a planned route count.
 
   python power.py --routes routes.jsonl --targeted targeted-T.txt [--seeds 5 10 15 20 30] [--output power.json]
 """
@@ -22,6 +25,7 @@ import re
 from pathlib import Path
 
 import numpy as np
+from scipy.special import expit, logit
 from scipy.stats import norm
 
 REDUCTIONS = (0.1, 0.2, 0.3, 0.5)
@@ -67,28 +71,38 @@ def arm_rates(base_rate: np.ndarray, reduction: float, spread: str, rng: np.rand
 
 
 def simulate(fails: np.ndarray, totals: np.ndarray, seeds: int, reduction: float, rho: float, spread: str,
-             rng: np.random.Generator, draws: int, comparator: float = 0.0) -> float:
+             rng: np.random.Generator, draws: int, comparator: float = 0.0, tau: float = 0.0,
+             n_routes: int | None = None) -> float:
+    if n_routes:
+        pick = rng.integers(0, len(fails), n_routes)
+        fails, totals = fails[pick], totals[pick]
     base_rate = rng.beta(fails + 0.5, totals - fails + 0.5) * (1 - comparator)
+    shift = lambda rate: expit(logit(np.clip(rate, 1e-4, 1 - 1e-4)) + tau * rng.standard_normal(len(rate)))
+    if comparator and tau:
+        base_rate = shift(base_rate)
     shape = (len(base_rate), seeds)
     z_base = rng.standard_normal(shape)
     z_arm = rho * z_base + np.sqrt(1 - rho ** 2) * rng.standard_normal(shape)
     base = norm.cdf(z_base) < base_rate[:, None]
     arm_share = (reduction - comparator) / (1 - comparator)  # the arm's cut, relative to the comparator's rates
-    arm = norm.cdf(z_arm) < arm_rates(base_rate, arm_share, spread, rng)[:, None]
+    rates = arm_rates(base_rate, arm_share, spread, rng)
+    arm = norm.cdf(z_arm) < (shift(rates) if tau else rates)[:, None]
     return one_sided_p(base.astype(float) - arm, rng, draws)
 
 
-def power_table(fails, totals, seeds_list, sims, draws, seed, comparator=0.0, reductions=REDUCTIONS) -> list[dict]:
+def power_table(fails, totals, seeds_list, sims, draws, seed, comparator=0.0, reductions=REDUCTIONS, taus=(0.0,),
+                n_routes=None) -> list[dict]:
     rng = np.random.default_rng(seed)
     rows = []
     for rho in RHOS:
         for spread in SPREADS:
             for reduction in reductions:
+              for tau in taus:
                 for seeds in seeds_list:
-                    p = np.array([simulate(fails, totals, seeds, reduction, rho, spread, rng, draws, comparator)
-                                  for _ in range(sims)])
+                    p = np.array([simulate(fails, totals, seeds, reduction, rho, spread, rng, draws, comparator, tau,
+                                           n_routes) for _ in range(sims)])
                     rows.append({"rho": rho, "spread": spread, "reduction": reduction, "comparator": comparator,
-                                 "seeds": seeds,
+                                 "tau": tau, "routes": n_routes or len(fails), "seeds": seeds,
                                  **{f"power_at_{a}": float((p < a).mean()) for a in ALPHAS}})
     return rows
 
@@ -104,6 +118,8 @@ def main(argv=None) -> None:
     parser.add_argument("--output", type=Path)
     parser.add_argument("--comparator", type=float, default=0.0)
     parser.add_argument("--reductions", type=float, nargs="+", default=list(REDUCTIONS))
+    parser.add_argument("--tau", type=float, nargs="+", default=[0.0])
+    parser.add_argument("--n-routes", type=int)
     args = parser.parse_args(argv)
     counts = base_counts(args.routes, targeted_numbers(args.targeted))
     missing = [n for n, (_, t) in counts.items() if t == 0]
@@ -116,7 +132,7 @@ def main(argv=None) -> None:
               "per_route": {str(n): {"failed": f, "scored": t} for n, (f, t) in counts.items()},
               "sims": args.sims, "draws": args.draws, "seed": args.seed,
               "power": power_table(fails, totals, args.seeds, args.sims, args.draws, args.seed, args.comparator,
-                                  args.reductions)}
+                                  args.reductions, args.tau, args.n_routes)}
     text = json.dumps(report, indent=1)
     if args.output:
         args.output.write_text(text + "\n")
