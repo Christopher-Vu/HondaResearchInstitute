@@ -12,8 +12,9 @@
 % docs/research/comparison-table.md, results/h21/chance-floor/, results/closed-loop/,
 % the two plans and docs/STATUS.md, later review rounds added results/h27/,
 % docs/research/experiments/, results/h21/*/report.md and docs/JOURNAL.md entries
-% (review 2026-12-09 r10 fix (d), concern 64). No UniAD data file was read for this draft. Citations: only entries of docs/paper/refs.bib that
-% docs/paper/related.tex or intro.tex cite for the same claim, copied into ./refs.bib.
+% (review 2026-12-09 r10 fix (d), concern 64). No UniAD data file was read for this draft. Citations: ./refs.bib started as the
+% docs/paper/refs.bib entries cited for the same claim; per its header (cite audit r13), 23 of its 38 entries match
+% docs/paper/refs.bib, 8 were corrected or completed against primary records, and 7 are cited only here (review r19).
 %
 % Build: mkdir -p "$TMPDIR/np" && tectonic -X compile main.tex --outdir "$TMPDIR/np"
 \documentclass{article}
@@ -323,7 +324,8 @@ was tagged. Exploratory tries on the dev pool continued after the tag, and the
 % measured: running count 277 after j75, "275 + 2 = 277 methods tried", CP tensor family j74-j75 stopped after 2 of 5 tries, no lead (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2271; results/h21/j74/report.md:3-6, "H21b has now been read by 277 tries"); recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 47 counted try rows in the sixteen exploratory tables after it (48 rows, r15's 46 plus j74, j75 at :2266, minus the unscored j72) = 277; the median-reversal check is a rescore, "VARIANTS.md's count does not change" (results/h21/median-reversal/report.md:5-7); "at least" kept because tries run in parallel worktrees; review 2026-12-10 r16 fix (a), concern 47
 % measured: running count 279 after j77, "277 + 2 = 279 methods tried", slow-feature-analysis family j76-j77 stopped after 2 of 5 tries, no lead (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2331; results/h21/j76/report.md:3-6, "H21b has now been read by 279 tries"); recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 49 counted try rows in the seventeen exploratory tables after it (50 rows, r16's 48 plus j76, j77 at :2326, minus the unscored j72) = 279; "at least" kept because tries run in parallel worktrees; review 2026-12-10 r17 fix (a), concern 47
 % measured: running count 283 after j85, "281 + 2 = 283 methods tried", diffusion-map family j78-j79 stopped after 2 of 5 tries ("279 + 2 = 281", VARIANTS.md:2400; results/h21/j78/report.md:3-6) and log-Euclidean covariance family j83-j85 stopped after 2 scored tries, j84 label-free only, not scored and not counted (VARIANTS.md:2460, :2463; results/h21/j83/report.md:3-7, "H21b has now been read by 283 tries"), all dated 2026-12-10; recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 53 counted try rows in the nineteen exploratory tables after it (55 rows, r17's 50 plus j78, j79 at :2395 and j83, j84, j85 at :2457, minus the unscored j72 and j84) = 283; "at least" kept because tries run in parallel worktrees; review 2026-12-11 r18 fix (a), concern 47
-running count reached at least 283 by \mbox{2026-12-10}; none of them entered this
+% measured: running count 287 after j92, "285 + 2 = 287 methods tried, reconciled after parallel j86-j87": Grassmann family j86-j87 "283 + 2 = 285" (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2531) and affinity-propagation family j91-j92 (VARIANTS.md:2596), all four rows dated 2026-12-11; recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 57 counted try rows in the twenty-one exploratory tables after it (59 rows, r18's 55 plus j86, j87 at :2526 and j91, j92 at :2591, minus the unscored j72 and j84) = 287; "at least" kept because tries run in parallel worktrees; review 2026-12-11 r19 fix (a), concern 47
+running count reached at least 287 by \mbox{2026-12-11}; none of them entered this
 comparison.
 % measured: freeze record: finalists chosen "on the full dev record (A2's list)": score on SimLingo's test pool (sprint_score.py, mean over gaps of the best Jaccard among the first 10 distinct axes; gaps PedestriansOnRoad, FullyBlocked, BadParking; m23 0.372, m40 0.398), the H21 seed-24 replication as context (CustomObstacles, Wall, PedestriansOnRoad; m23 0.364, "the gain is on Wall"), stability under resampling (docs/prereg-fail2drive.md:145, :191-195, :212-217; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:8-9, :120-123, :615, :672, :706, :718, :864, :911-918); SimLingo primary units incl. all three gaps (docs/research/comparison-table.md, Where the leads come from); later dev reports use CustomObstacles, PedestriansOnRoad, Wall (results/h21/top10-secondary/protocol.md:22-23); review 2026-12-09 r6 fix (a)
 % date: tag f2d-freeze-1 2026-11-16 23:03 PT (git tag); dev-pool seeds 25 and 26 first cached 2026-11-19, job 41570198 (docs/JOURNAL.md, 2026-11-19 entry "H21b caches built"); review 2026-12-09 r6 fix (a)
@@ -368,7 +370,7 @@ Row & What it reads & How it groups \\
   apart, described by an outside vision-language model (Claude Opus 5.5) &
   6 independent runs of the same model sort the descriptions into at most 10
   modes \\
-% review 2026-12-10 r16 cut: "the score is the median over runs" dropped here; the Intervals paragraph says it (docs/prereg-views.md:128)
+% review 2026-12-10 r16 cut: "the score is the median over runs" dropped here; the Intervals paragraph says it (docs/prereg-views.md:129; r19 pointer fix, cite audit r13 open item 2)
 \code{query-mean} & The query tokens (SimLingo driving queries, TF++ decoder
   tokens, UniAD track queries), averaged over the 12.5\,s approach window & m03 \\
 \code{img-mean} & The image tokens (a SimLingo language-model layer, the TF++
@@ -490,7 +492,7 @@ frames the row describes; we did not check this frame by frame.
 The plan expected this and flags every caption mode whose name matches a type's words.
 % measured: 28 of 59 UniAD mode names flagged by the synonym list (comparison-table.md, Final UniAD read, caption job paragraph)
 On UniAD, 28 of 59 mode names were flagged. So Finding~1
-% review 2026-12-10 r16 fix (b): per unit on SimLingo the caption row scores below B3-behaviour on BadParking (0.11 vs 0.18), PedestrianCrowd (0.09 vs 0.13) and RightConstruction (0.09 vs 0.17), point values only; above it on all 6 TF++ units and both UniAD units (docs/research/comparison-table.md:30, :37, :100-103; the SimLingo means 0.169 and 0.131 reproduce the table's row scores)
+% review 2026-12-10 r16 fix (b): per unit on SimLingo the caption row scores below B3-behaviour on BadParking (0.11 vs 0.18), PedestrianCrowd (0.09 vs 0.13) and RightConstruction (0.09 vs 0.17), point values only; above it on all 6 TF++ units and both UniAD units (docs/research/comparison-table.md:30, :37, :100-103; the SimLingo means 0.169 and 0.131 agree within rounding with the table's row scores (B3-behaviour 0.133 against 0.131; r19, cite audit r13 open item 3))
 shows that captions recover Fail2Drive's visible types better than behaviour
 does on average over types (Appendix~\ref{app:full}). It does not show that captions would find failure groups whose cause is
 not visible.
@@ -641,7 +643,9 @@ selected, and behaviour stayed within 0.02 of their lower ends (1.62 against
 1.60 to 1.77; 1.19 against 1.17 to 1.51). \code{query-mean} has no two-seed
 reference and is at 1.70. A winner's curse would push the selected rows below
 their range and spare the others. The finalists fit that, but the infraction
-log does not.
+% review 2026-12-11 r19 fix (c), concern 117: "does not" holds for route counts only; counted by distinct pairs (seed copies and slice/twin merged), the dev pool (all three seeds) to H27 gives m23 1.44 -> 1.07 at the point, B3-infraction 1.56 -> 1.63 and B3-behaviour 1.12 -> 1.23, floors 0.134 and 0.137; m23's drop 0.376 [-0.162, 0.844], B3-infraction's -0.068, no interval on the difference between drops (results/h21/seed-repeat-inflation/report.md:30-34, :96-101, :121-128; seed-repeat.json pools.*.scoring.pair, drop_h21b_minus_h27.pair, read in this review; protocol edc3999 before run.py 5663c3f); paid for by the B3-infraction sentence in "Behaviour is a weak bar" below, same page
+log, counted by route, does not. Counted by distinct pairs, it rose from the
+dev pool to H27 while m23 fell (Appendix~\ref{app:h27}).
 % measured (post hoc, exploratory): 24 rows rescored on H21b and H27; the H21b top 5 lose more than the other 19, 0.091 [0.018, 0.158] on the VARIANTS.md three-unit score and 0.30 [0.17, 0.45] on the floor ratio; the floor-ratio top 5 are j68, B3-infraction, query-mean, m23 and j66 (results/h21/rank-transfer/report.md, Answer, Scores, Statistics; rank-transfer.json, statistics.*.drop, recomputed in this review); review 2026-12-10 r14 fix (c), concern 87; query-mean is a try fixed by the plan, not picked on H21b (docs/prereg-views.md, Rows; Section 4.2 above), so "not chosen on the dev pool", not "never searched"
 A post hoc, exploratory rescore of 24 dev-pool rows on H27 shows the same mix:
 % review 2026-12-10 r15 fix (d), concern 87 nit: "on both scores" now names them, as Appendix E does
@@ -689,9 +693,9 @@ views' intervals against behaviour include 0 (Table~\ref{tab:uniad}).
 Behaviour scores 2.10 times the floor on SimLingo but 0.95 times it on UniAD,
 where, at the size most favourable to chance, 54\% to 59\% of random draws reach
 its score of 0.029. So on UniAD a row
-can rank above behaviour without being clearly above chance. B3-infraction is an
-example: it ranks above behaviour, yet 12\% to 14\% of random draws reach its
-score.
+can rank above behaviour without being clearly above chance. B3-infraction is
+one: 12\% to 14\% of random draws reach its score.
+% review 2026-12-11 r19 cut, paying for concern 117 on the same page: "is an example: it ranks above behaviour, yet" -> "is one:"; that it ranks above behaviour is in Table 2 (+0.015 [0.002, 0.042]) and in the sentence before
 % measured: B3-infraction 0.044, share 0.124 and 0.138 (report.md, section C) -- tag reused from ../main.tex
 % review 2026-12-08 r3 fix (d): repeated "Floors exist only for ..." sentence removed; it stays in Setup, Chance floors
 
@@ -720,6 +724,7 @@ The comparison asks whether a method groups failures well. A second test asks
 whether the groups are useful: if a model is retrained on new scenarios written
 from them, does it fail less?
 % date: plan approved and tagged 2026-12-04 (docs/prereg-closed-loop.md, Status) -- tag reused from ../main.tex
+% verified (review 2026-12-11 r19, concern 118): the tag is absent from this clone and from its landing repo (git tag -l), but exists on the project's GitHub repo (git ls-remote --tags): annotated, tagger Christopher, 2026-12-04 14:22:00 PT, "closed-loop prereg, approved by chris 2026-12-04", on commit a684710, which is not on GitHub main; main holds 9b9bb92 ("approve closed-loop prereg; ...", same author time 14:22:00 PT), whose docs/prereg-closed-loop.md blob 9312a82 equals a684710's and HEAD's (git log: no later commit touches the file); freeze tags closed-loop-freeze-P 2026-12-04 15:16 PT (3406792) and closed-loop-freeze-T 2026-12-06 16:01 PT (365d104) come after it; stated under the Timeline (Appendix H)
 This test has its own plan, tagged \code{closed-loop-prereg-v1} on 2026-12-04.
 % date: Lane P arms fine-tuned by 2026-12-03 04:40 PT (docs/STATUS.md, 2026-12-03 entry)
 Lane P's fine-tunes had already run, by 2026-12-03, but the tag preceded every
@@ -865,7 +870,8 @@ PlanT it is not shown. The first read gave \ci{-0.19}{-2.80}{2.40} (bound
 $-2.35$) on 47 of 60 routes, as one route fails setup and 12 ran without
 their scenario files; rerun with the files, 59 routes give
 \ci{-1.39}{-3.81}{1.01} (bound $-3.42$). TF++'s first read was invalid, as
-its scenario runner gave driving scores above 100; corrected, A2 $-$ A0 is
+% review 2026-12-11 r19 fix (d), concern 114 closed: "its scenario runner" -> "its Bench2Drive runner", the runner named as in Table 7's caption (adapters/simlingo/sweep_local.py:113-125 docstring; docs/WHAT_BROKE.md, 2026-12-10, "Lane T runs Bench2Drive's scenario runner")
+its Bench2Drive runner gave driving scores above 100; corrected, A2 $-$ A0 is
 \ci{+1.88}{-1.83}{5.30} (bound $-1.18$), so non-inferiority
 holds. Both fixes came after H4 was read.
 
@@ -1288,6 +1294,36 @@ interval is 1.59 wide; the largest lead is 0.40), so its rule froze no row and g
 % cite audit 2026-12-10 r12: "cannot separate any logged row from m23" overstated; on the floor ratio j46 [-1.62, -0.06] and j58 [-1.54, -0.10] lie wholly below m23, and on the three-unit score B3-behaviour and img-mean-allseq do (results/h21/freeze-rule/freeze.json, margins.B.h21b and margins.A.h21b, read this round); what holds is that no row is shown above m23 (report.md:13-20)
 the 100-pair dev pool cannot show any logged row above m23.
 
+\paragraph{Seed copies (post hoc, exploratory).}
+% measured (post hoc, exploratory): on H21b every row's first 10 distinct axes are below random on pair fraction, m23 0.361 (random 0.521), B3-infraction 0.460 (0.680); PedestriansOnRoad 9 failing slice routes from 4 pairs; m23's best PedestriansOnRoad axis rank 9, 4 routes, 2 pairs, 3 routes from f2d-86 under 3 seeds (mean seeds per pair 2.0, one pair multi-seed), Jaccard 0.444 (results/h21/seed-repeat-inflation/report.md:12-16, :61-84; seed-repeat.json pools.h21b.concentration, read in this review; protocol edc3999 before run.py 5663c3f); review 2026-12-11 r19 fix (c), concern 119
+% measured (post hoc, protocol-first): over the 35 source-first j40-j77 rows (R), top-10 deficit G = m23 minus row +0.086 [-0.037, 0.219], unit deficits PedestriansOnRoad 0.263, CustomObstacles -0.004, Wall 0.000 ((0.263 - 0.004)/3 = 0.086); m23's best PedestriansOnRoad axis is m15-source rank 7, pool rank 9, 4 routes; no route-L8 axis above 0.068 on that unit; reading NOT SUPPORTED, cause not identified (results/h21/small-axis-displacement/report.md:3-7, :38-49, :63-65; displacement.json summary.top10, read in this review; protocol 3403569 before run.py 0c50bde); review 2026-12-11 r19 fix (c), concern 119
+Each pair drives once per traffic seed, so the dev pool holds up to three
+copies of a scenario and H27 two. A check whose protocol was committed before it
+ran covered six rows (both finalists, both B3 rows, \code{query-mean} and
+\code{img-mean-allseq}). On the dev pool each row's first 10 groups hold fewer
+distinct pairs than random groups of the same sizes, the never-fitted
+infraction log included, and the units are copies too: PedestriansOnRoad's 9
+failing routes come from 4 pairs. m23's best match on that unit is a 4-route group
+from its approach-window list (Table~\ref{tab:methods}), and 3 of its routes are
+one pair (\code{f2d-86}) under three seeds. A second check found that this unit
+carries the whole of m23's top-10 lead over the 35 later tries (j40 to j77)
+that, like m23, merge a list of their own with m23's whole-route list: the
+mean deficit is 0.086 ($[-0.037, 0.219]$, so not shown to differ from 0), and
+it is 0.263 on PedestriansOnRoad against $-0.004$ and 0.000 on the other two
+units. No group of the whole-route list scores above 0.068 on that unit.
+% measured (post hoc): pair key = base_id with -sNN stripped; floors H21b 0.0901 (route) and 0.1336 (pair), H27 0.0985 and 0.1367; m23 score 0.190 -> 0.193, ratio 2.107 -> 1.442; 174 failing routes -> 59 failing pairs; pair ratios H21b -> H27: m23 1.442 -> 1.067, B3-infraction 1.562 -> 1.630, B3-behaviour 1.116 -> 1.225; drops m23 0.376 [-0.162, 0.844], B3-infraction -0.068, B3-behaviour -0.109; "no interval was computed for the difference between drops"; drop reading "no clear finding (bands differ)"; H27 no_conclusion unchanged (results/h21/seed-repeat-inflation/report.md:20-34, :94-101, :121-128, :158; seed-repeat.json, read in this review); review 2026-12-11 r19 fix (c), concern 117
+Counted by distinct pairs instead of routes, m23's dev-pool score barely moves
+(0.190 to 0.193), but its ratio falls from 2.11 to 1.44, because 174 failing
+routes become 59 failing pairs and the floor rises (0.090 to 0.134). Both
+pools then hold the same 100 pairs and almost the same floor (0.134 and 0.137).
+From the dev pool to H27, m23 falls from 1.44 to 1.07, while the infraction log
+rises from 1.56 to 1.63 and behaviour from 1.12 to 1.23. So the infraction
+log falls from the dev pool to H27 when routes are counted
+(Table~\ref{tab:h27}) but not when pairs are. The intervals are wide (m23's drop 0.376,
+$[-0.162, 0.844]$), no interval was computed for the difference between
+drops, and the check's own rule gives no clear finding on m23's drop. H27's locked
+reading is unchanged.
+
 \paragraph{Single seeds, the seeds-25-26 pool and the secondary metric.}
 % measured (post hoc): single-seed ratios, m23 1.09, 1.01, 1.04 on seeds 24-26 and 0.93, 1.32 on 27, 28; B3-infraction 2.11, 2.42, 2.01 against 1.88, 1.65; B3-behaviour 1.42, 1.65, 1.51 against 0.88, 1.07; no fresh seed below any row's rule bar; 1 or 2 primary units per seed (results/h21/per-seed-floor/report.md, Answer, table, Limits; protocol 9bab6aa, result 08202fb); review 2026-12-09 r8 fix (c), concern 45
 % measured (post hoc): m23 not unusual on either fresh seed under either correction, "the unsearched behaviour rows lean low on the fresh seeds and m23 does not" (results/h21/bca-floor/report.md:13-18); the overcorrection does not weaken "neither unusual" (results/h21/interval-calibration/report.md:116-122)
@@ -1386,7 +1422,8 @@ H4 corrected, post hoc & \multicolumn{2}{r}{$+1.88$ $[-1.83, +5.30]$} & bound $-
 Table~\ref{tab:lanep}. The level for H1 is Holm's over the two lanes. The
 descriptive $p$ values are uncorrected. H3: 288 paired drives on 144 authored
 development routes (A0 60.4\%, A2 57.6\% failing). H4: 59 of 60 Bench2Drive
-routes, two seeds, none lost. Its first read was invalid. The Bench2Drive
+% review 2026-12-11 r19 fix (d), concern 120: "59 of 60 ... none lost" left the 60th route unexplained; it is the InterurbanActorFlow route, "Couldn't find an end position", a setup failure in both lanes, dropped from Lane T's H4 by the plan for scoring (docs/STATUS.md:111-115; docs/WHAT_BROKE.md:45-46; checks-T-fixed.json H4 routes 59, dropped_pairs 0)
+routes (the 60th fails setup in both lanes), two seeds, none lost. Its first read was invalid. The Bench2Drive
 scenario runner used for TF++ logs a minimum-speed event even when the car is
 faster than traffic, and the leaderboard's factor for that event is then above
 1, which pushed single route scores above 100 (up to 33{,}296). The corrected
@@ -1562,6 +1599,7 @@ Date & Event \\
 % date: 2026-11-29 first floor; 2026-11-30 refresh to 100,000 draws and one family of 16 (results/h21/chance-floor/report.md; docs/JOURNAL.md) -- tag reused from ../main.tex
 2026-11-29 & Chance floor added (post hoc); redone 2026-11-30 with one bar for 16 \\
 % date: 2026-12-04 (docs/prereg-closed-loop.md, Status; tag closed-loop-freeze-P) -- tag reused from ../main.tex
+% verified (review 2026-12-11 r19, concern 118): closed-loop-prereg-v1 is on the GitHub repo only, tagger date 2026-12-04 14:22 PT, on a684710 (off main; main's twin 9b9bb92 holds the same plan file); closed-loop-freeze-P 2026-12-04 15:16 PT (git for-each-ref); the paragraph under this table says this
 2026-12-04 & Closed-loop plan \code{closed-loop-prereg-v1}; Lane P frozen \\
 % date: 2026-12-06, commit caee3cc (results/closed-loop/score-P.json; docs/JOURNAL.md, 2026-12-06) -- tag reused from ../main.tex
 % date: Lane T frozen 2026-12-06 (docs/STATUS.md, Current position)
@@ -1577,6 +1615,14 @@ Open & Independent rescore and the chance rival: wait for the rows' groups \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+% verified (review 2026-12-11 r19, concern 118): see the tag comment in Section 5; git ls-remote --tags on the GitHub repo; git log -- docs/prereg-closed-loop.md; git rev-parse 9b9bb92:docs/prereg-closed-loop.md = 9312a82 = the tagged commit's blob; freeze tags from git for-each-ref refs/tags
+The plan's tag, \code{closed-loop-prereg-v1} (2026-12-04, 14:22 PT), is on the
+project's GitHub repository but points to a commit outside its main history.
+The main history's approval commit, \code{9b9bb92}, has the same author time
+and a byte-identical plan file, which no later commit has changed. Both freeze
+tags, \code{closed-loop-freeze-P} (2026-12-04, 15:16 PT) and
+\code{closed-loop-freeze-T} (2026-12-06), come after it.
 
 % review 2026-12-09 r7 fix (d), concern 29: NeurIPS paper checklist. Questions follow the official
 % NeurIPS 2025 checklist; every answer cites a committed file. No new number was computed for it.
