@@ -1,0 +1,17 @@
+point scores: 38 rows x 5 ablations x 2 metrics x (mean + 3 units) all ok
+route-L8 alone top                                         +0.2692  ok
+route-L8 alone rank_averaged                               +0.2182  ok
+top10 G                                                    +0.0864  ok
+top10 D_route_first                                        -0.0025  ok
+top10 F_route_first                                        -0.0294  ok
+top10 D_uncapped                                           +0.0293  ok
+top10 F_uncapped                                           +0.3386  ok
+top10 source contrast on F2D_PedestriansOnRoad             +0.1762  ok
+top10: U1 F2D_PedestriansOnRoad, C 0 axes, reaching origins ['source'], reading NOT SUPPORTED, cause not identified  ok
+rank_averaged G                                            +0.0843  ok
+rank_averaged D_route_first                                +0.0130  ok
+rank_averaged F_route_first                                +0.1539  ok
+rank_averaged source contrast on F2D_PedestriansOnRoad     +0.1925  ok
+rank_averaged: U1 F2D_PedestriansOnRoad, C 0 axes, reaching origins ['source'], reading NOT SUPPORTED, cause not identified  ok
+small route-L8 axes over R (35 rows x 4): {'kept': 84, 'pushed': 56, 'dropped': 0}  ok
+findings bullet allowed: True  ok
