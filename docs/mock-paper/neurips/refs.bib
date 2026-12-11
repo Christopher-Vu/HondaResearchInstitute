@@ -1,6 +1,10 @@
-% Copied unchanged from docs/paper/refs.bib with each entry's audit comment: only the entries
-% that the mock paper's NeurIPS draft cites, each for a claim docs/paper/related.tex or intro.tex
-% already cites it for.
+% Started as a copy of the docs/paper/refs.bib entries that the mock paper's NeurIPS draft cites, with
+% each entry's audit comment. Cite audit r13 (2026-12-11) found it no longer is one: of the 38 entries,
+% 23 match docs/paper/refs.bib field for field, 8 were since corrected or completed against a primary
+% record (gerstenecker2026fail2drive, zimmerlin2024hidden, swann2026sparse, jin2026eventsae,
+% babu2026depthwise, hanselmann2022king, zhang2024chatscene, safe2025; each entry's comment gives the
+% record), and 7 are cited only here (gerstenecker2025plant2, holm1979simple, efron1987better,
+% efron1993introduction, davison1997bootstrap, field2007bootstrapping, jaccard1912distribution).
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): fail2drive [confirmed]
 % verified 2026-12-10 (cite audit r10): crossref https://api.crossref.org/works/10.1109/iros61738.2026.11777025
@@ -101,6 +105,8 @@
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): eyuboglu2022domino [corrected]; domino [corrected]
+% checked 2026-12-11 (cite audit r13): arXiv 2203.14960v3 (8 authors, comment "ICLR 2022 (Oral)"); PDF p. 4 "a framework for
+% programmatically generating a large number of realistic slice discovery settings", p. 5 "generating 1,235 slice discovery settings"
 @inproceedings{eyuboglu2022domino,
   title     = {Domino: Discovering Systematic Errors with Cross-Modal Embeddings},
   author    = {Eyuboglu, Sabri and Varma, Maya and Saab, Khaled and Delbrouck, Jean-Benoit and Lee-Messer, Christopher and Dunnmon, Jared and Zou, James and R{\'e}, Christopher},
@@ -126,6 +132,7 @@
 % audit (upstream-99p/docs/CITATION_AUDIT.md): sohoni2020george [corrected]
 % verified 2026-12-10 (cite audit r13): proceedings.neurips.cc/paper_files/paper/2020/hash/e0688d13958a19e087e123148555e4b4-Abstract.html
 % (citation_* metadata: title, five authors, Advances in Neural Information Processing Systems, volume 33, pp. 19339-19352, 2020)
+% reconfirmed 2026-12-11 (cite audit r13): same proceedings page, same citation_* metadata
 @inproceedings{sohoni2020george,
   title     = {No Subclass Left Behind: Fine-Grained Robustness in Coarse-Grained Classification Problems},
   author    = {Sohoni, Nimit S. and Dunnmon, Jared A. and Angus, Geoffrey and Gu, Albert and R{\'e}, Christopher},
@@ -214,6 +221,9 @@
 % rechecked 2026-12-10 (cite audit r13): www.corl.org/program/accepted-papers ("CoRL 2026 - Accepted Papers") still lists it
 % as paper 38 (OpenReview LfugZN8AN2); arXiv 2603.19183v2 has no journal_ref (comment "24 pages, 11 figures"); the PMLR
 % index lists CoRL up to 2025 (v305); api2.openreview.net returned a challenge; so "To appear" stays and there are no pages
+% read 2026-12-11 (cite audit r13): arxiv.org/html/2603.19183v2, section 1 "We offer Dr. VLA, an open-source and user-friendly
+% software package for SAE training, feature evaluation, and policy steering"; section 3.2 defines the per-feature statistics
+% (episode coverage, onset count, activation magnitude, run length); PMLR index still lists CoRL only up to 2025 (v305)
 @inproceedings{swann2026sparse,
   title     = {Sparse Autoencoders Reveal Interpretable and Steerable Features in {VLA} Models},
   author    = {Swann, Aiden and McGranahan, Lachlain and Buurmeijer, Hugo and Kennedy III, Monroe and Schwager, Mac},
@@ -227,6 +237,8 @@
 % audit (upstream-99p/docs/CITATION_AUDIT.md): eventsae-vla-2026 [confirmed]
 % venue checked 2026-12-08: NeurIPS 2026 main-conference poster (https://neurips.cc/virtual/2026/poster/151283);
 % rechecked 2026-12-09: poster page live; proceedings.neurips.cc/paper_files/paper/2026 is 404, so no pages
+% rechecked 2026-12-11 (cite audit r13): neurips.cc/virtual/2026/poster/151283 live with this title;
+% proceedings.neurips.cc/paper_files/paper/2026 still 404, so no pages; arXiv 2605.17204v2 "NeurIPS 2026 camera-ready version"
 @inproceedings{jin2026eventsae,
   title         = {Event-Grounded Sparse Autoencoders for Vision-Language-Action Policies},
   author        = {Jin, Xinchen and Chatterjee, Aditya and Kumar, Pranav and Paleja, Rohan},
