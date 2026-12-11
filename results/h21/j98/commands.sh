@@ -51,3 +51,4 @@ score() {  # id, try number (as results/h21/j91/commands.sh)
 # source_pool j99 --order density > $OUT/j99-labelfree.txt 2>&1   # option committed in e49a359 before this output
 # $PY $OUT/match.py $OUT/axes/j99-source.json $OUT/axes/j98-source.json >> $OUT/j99-labelfree.txt
 # $PY $OUT/match.py $OUT/axes/j99.json $OUT/axes/j98.json >> $OUT/j99-labelfree.txt
+# score j99 289 > $OUT/j99-score.txt 2>&1                          # 1.9 s; row committed before score (74e1d56). Stop rule holds.
