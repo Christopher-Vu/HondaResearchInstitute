@@ -38,10 +38,11 @@ from discovery.j76_sfa import BUDGET, LAYER, load, ward_axes
 
 
 def route_covariances(sequences: list[np.ndarray], window: int) -> np.ndarray:
-    """(routes, dims, dims): each route's covariance over its last `window` frames, about that window's mean."""
+    """(routes, dims, dims): each route's covariance over its last `window` frames (0: all its valid frames), about
+    that window's mean."""
     if min(len(s) for s in sequences) < window:
         raise SystemExit(f"j83: a route has fewer than {window} valid frames")
-    return np.stack([np.cov(s[-window:], rowvar=False) for s in sequences])
+    return np.stack([np.cov(s[-window:] if window else s, rowvar=False) for s in sequences])
 
 
 def shrinkage(covariances: np.ndarray, shrink: float) -> float:
@@ -100,7 +101,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("cache", type=Path, help="cache-w50.npz (m15's points, for the co-membership check)")
     parser.add_argument("frames_npz", type=Path)
-    parser.add_argument("--window", type=int, default=20)
+    parser.add_argument("--window", type=int, default=20, help="last valid frames; 0: all (j85)")
     parser.add_argument("--shrink", type=float, default=0.1)
     parser.add_argument("--name", default="j83-spd")
     parser.add_argument("--output", type=Path, required=True)

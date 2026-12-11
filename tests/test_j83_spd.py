@@ -32,6 +32,8 @@ def test_covariance_uses_the_last_window_about_its_own_mean_and_eps_is_shared():
     sequences, _ = planted(0)
     covariances = j83_spd.route_covariances([s + 5.0 for s in sequences], 20)
     assert np.allclose(covariances[0], np.cov(sequences[0][-20:], rowvar=False))
+    whole = j83_spd.route_covariances(sequences, 0)
+    assert np.allclose(whole[0], np.cov(sequences[0], rowvar=False))
     eps = j83_spd.shrinkage(covariances, 0.1)
     assert np.isclose(eps, 0.1 * np.mean([np.trace(c) for c in covariances]) / 6)
 
