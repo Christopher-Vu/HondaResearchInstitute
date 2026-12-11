@@ -10,6 +10,10 @@ Two things the base outcomes cannot tell are varied. `rho` is how strongly the a
 `even` cuts every route's rate by the same share, `half` cuts a random half of the routes by twice the share (at most
 all of it) and leaves the rest unchanged, so the mean reduction stays close to the stated one.
 
+With --comparator R (round 2), the baseline of the test is not A0 but another fine-tuned arm that removes a share R
+of the base failures evenly (the hazard or generic arm), so `reduction` is the tested arm's share and the test is
+arm-vs-arm. --reductions overrides the grid of tested shares.
+
   python power.py --routes routes.jsonl --targeted targeted-T.txt [--seeds 5 10 15 20 30] [--output power.json]
 """
 import argparse
@@ -63,26 +67,28 @@ def arm_rates(base_rate: np.ndarray, reduction: float, spread: str, rng: np.rand
 
 
 def simulate(fails: np.ndarray, totals: np.ndarray, seeds: int, reduction: float, rho: float, spread: str,
-             rng: np.random.Generator, draws: int) -> float:
-    base_rate = rng.beta(fails + 0.5, totals - fails + 0.5)
+             rng: np.random.Generator, draws: int, comparator: float = 0.0) -> float:
+    base_rate = rng.beta(fails + 0.5, totals - fails + 0.5) * (1 - comparator)
     shape = (len(base_rate), seeds)
     z_base = rng.standard_normal(shape)
     z_arm = rho * z_base + np.sqrt(1 - rho ** 2) * rng.standard_normal(shape)
     base = norm.cdf(z_base) < base_rate[:, None]
-    arm = norm.cdf(z_arm) < arm_rates(base_rate, reduction, spread, rng)[:, None]
+    arm_share = (reduction - comparator) / (1 - comparator)  # the arm's cut, relative to the comparator's rates
+    arm = norm.cdf(z_arm) < arm_rates(base_rate, arm_share, spread, rng)[:, None]
     return one_sided_p(base.astype(float) - arm, rng, draws)
 
 
-def power_table(fails, totals, seeds_list, sims, draws, seed) -> list[dict]:
+def power_table(fails, totals, seeds_list, sims, draws, seed, comparator=0.0, reductions=REDUCTIONS) -> list[dict]:
     rng = np.random.default_rng(seed)
     rows = []
     for rho in RHOS:
         for spread in SPREADS:
-            for reduction in REDUCTIONS:
+            for reduction in reductions:
                 for seeds in seeds_list:
-                    p = np.array([simulate(fails, totals, seeds, reduction, rho, spread, rng, draws)
+                    p = np.array([simulate(fails, totals, seeds, reduction, rho, spread, rng, draws, comparator)
                                   for _ in range(sims)])
-                    rows.append({"rho": rho, "spread": spread, "reduction": reduction, "seeds": seeds,
+                    rows.append({"rho": rho, "spread": spread, "reduction": reduction, "comparator": comparator,
+                                 "seeds": seeds,
                                  **{f"power_at_{a}": float((p < a).mean()) for a in ALPHAS}})
     return rows
 
@@ -96,6 +102,8 @@ def main(argv=None) -> None:
     parser.add_argument("--draws", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--comparator", type=float, default=0.0)
+    parser.add_argument("--reductions", type=float, nargs="+", default=list(REDUCTIONS))
     args = parser.parse_args(argv)
     counts = base_counts(args.routes, targeted_numbers(args.targeted))
     missing = [n for n, (_, t) in counts.items() if t == 0]
@@ -107,7 +115,8 @@ def main(argv=None) -> None:
               "pool_failure_rate": float(fails.sum() / totals.sum()),
               "per_route": {str(n): {"failed": f, "scored": t} for n, (f, t) in counts.items()},
               "sims": args.sims, "draws": args.draws, "seed": args.seed,
-              "power": power_table(fails, totals, args.seeds, args.sims, args.draws, args.seed)}
+              "power": power_table(fails, totals, args.seeds, args.sims, args.draws, args.seed, args.comparator,
+                                  args.reductions)}
     text = json.dumps(report, indent=1)
     if args.output:
         args.output.write_text(text + "\n")
