@@ -1,9 +1,9 @@
 % Started as a copy of the docs/paper/refs.bib entries that the mock paper's NeurIPS draft cites, with
-% each entry's audit comment. Cite audit r13 (2026-12-11) found it no longer is one: of the 38 entries,
-% 23 match docs/paper/refs.bib field for field, 8 were since corrected or completed against a primary
-% record (gerstenecker2026fail2drive, zimmerlin2024hidden, swann2026sparse, jin2026eventsae,
-% babu2026depthwise, hanselmann2022king, zhang2024chatscene, safe2025; each entry's comment gives the
-% record), and 7 are cited only here (gerstenecker2025plant2, holm1979simple, efron1987better,
+% each entry's audit comment. Cite audit r13 (2026-12-11) found it no longer is one. After cite audit r14
+% (2026-12-11), of the 38 entries, 22 match docs/paper/refs.bib field for field, 9 were since corrected or
+% completed against a primary record (gerstenecker2026fail2drive, zimmerlin2024hidden, swann2026sparse,
+% jin2026eventsae, babu2026depthwise, hanselmann2022king, zhang2024chatscene, safe2025, jia2024bench2drive;
+% each entry's comment gives the record), and 7 are cited only here (gerstenecker2025plant2, holm1979simple, efron1987better,
 % efron1993introduction, davison1997bootstrap, field2007bootstrapping, jaccard1912distribution).
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): fail2drive [confirmed]
@@ -94,11 +94,20 @@
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): jia2024bench2drive [confirmed]
+% completed 2026-12-11 (cite audit r14): crossref https://api.crossref.org/works/10.52202/079017-0025 (title, five authors,
+% "Advances in Neural Information Processing Systems 37", pp. 819-844, 2024, event NeurIPS 2024) and the proceedings page
+% proceedings.neurips.cc/paper_files/paper/2024/hash/017761f94a1cd66d01c041aff85492c4-Abstract-Datasets_and_Benchmarks_Track.html
+% (citation_volume 37, citation_firstpage 819, citation_lastpage 844, citation_doi 10.52202/079017-0025, Datasets and
+% Benchmarks Track); volume, pages and doi added, as for wang2023infembed and safe2025; arXiv 2406.03877v3 comment
+% "Accepted by NeurIPS 2024 Datasets and Benchmarks Track"
 @inproceedings{jia2024bench2drive,
   title     = {{Bench2Drive}: Towards Multi-Ability Benchmarking of Closed-Loop End-To-End Autonomous Driving},
   author    = {Jia, Xiaosong and Yang, Zhenjie and Li, Qifeng and Zhang, Zhiyuan and Yan, Junchi},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track},
+  volume    = {37},
+  pages     = {819--844},
   year      = {2024},
+  doi       = {10.52202/079017-0025},
   eprint    = {2406.03877},
   archivePrefix = {arXiv},
   note      = {CARLA 0.9.15; state the benchmark version (v0.0.3 vs v0.0.4) when reporting numbers}
