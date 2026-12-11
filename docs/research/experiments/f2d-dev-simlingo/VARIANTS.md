@@ -2611,3 +2611,55 @@ order rule that puts tight groups first, or a grid that also keeps m15's 7-route
 scores showed which groups carry the unit), and other damping or quantile grids (the label-free output does not single
 one out), so each would fit the score. Nothing is frozen, there is no `heldout-protocol.md`, and H27 was not read.
 Report: `results/h21/j91/report.md`.
+
+### Exploratory, H21b pool, laptop j98+ (2026-12-11), OPTICS xi reachability clustering, rows written before any score
+
+Laptop worker 20261211-082818-9010, resumed from the saved branch of worker 20261211-065842-32745 (its recipe commit
+`9378881`, cherry-picked here as `fd9263e`). One family, at most 5 tries (j98 to j102; a parallel worker uses j93 to
+j97). Exploratory, dev, H21b only; nothing here can enter the UniAD read, and H27 is not read here.
+- **Family choice.** Ward (m15) builds one tree that minimises within-group variance over the whole pool. j15's
+  HDBSCAN kept the most stable clusters of a single-linkage condensed tree and gave no axes on H21. j91 and j92's
+  affinity propagation swept one global preference. OPTICS (Ankerst et al. 1999, not yet checked against the citation
+  ledger) walks the failing routes in a reachability order: each next route is the one closest to the routes already
+  walked, and a route's reachability is at least its core distance (the distance to its 4th nearest neighbour, itself
+  included). A dense group is a valley in the reachability plot. The xi method cuts a cluster from a steep drop
+  (reachability falls by a factor of at least 1 − xi) to a matching steep rise, at every depth. So the clusters are
+  nested intervals of the ordering, each at its own local density, with no global cut. `grep -i` for OPTICS, Ankerst
+  and reachability found only j15's mutual reachability on 2026-12-11.
+- **Recipe.** `src/discovery/j98_optics.py`. The input is m15's exact Ward input, by j91's `m15_points` (`cache_methods`,
+  method m03): the 50-frame window mean of `driving_queries` L8 in `results/savio/f2d-h21b/pool/cache-w50.npz`,
+  standardised, PCA 32 fitted on all 593 routes, scores standardised. So the only change from m15 is the grouping, and
+  each try is m23 with one change, its source. sklearn `OPTICS` (min_samples 4, min_cluster_size 3, Euclidean) is
+  fitted once on the 174 failing routes. For xi in 0.05, 0.03, 0.01, in that order, every interval of the xi cluster
+  hierarchy (end inclusive) is one candidate group. Within an xi, groups go largest first, ties by mean internal
+  reachability (lowest first), then by the smallest route id. A group already listed, or one holding every failing
+  route, adds no axis; the first 10 are kept. Pooled source first, then whole-route L8 (m23's order, as j59 to j92).
+  min_samples, min_cluster_size, the xi schedule and the ordering were committed in `9378881` before any H21b output
+  was seen. One fix after the first H21b run and before any score: the nesting-depth diagnostic was a numpy integer and
+  stopped the JSON write (`9a6d851`); the grouping is unchanged. No dependency added. Tests: `tests/test_j98_optics.py`
+  (5 pass: a tight 5-route group, sd 0.05, beside groups of 15 at sd 0.3 and 50 at sd 1.5, is one of the xi 0.05
+  hierarchy's clusters and an axis in 5 of 5 draws; intervals map to ordering slices with the end included, as
+  sklearn's leaf labels do; groups go largest first, then denser, then smallest id; later xi values only append
+  distinct groups; axes failing-only, deterministic and distinct).
+- **Label-free checks** printed by the script before scoring: Ward on the same points must reproduce
+  `m15-source.json` exactly (the script stops otherwise); quantiles (0, 10, 25, 50, 75, 90, 100%) of reachability and
+  core distance beside the median pairwise distance; per xi the number of hierarchy clusters, their sizes, the nesting
+  depth, the number of leaf clusters and the leaf-label noise; axis sizes; stability over 5 random 80% subsamples of the
+  failing routes (OPTICS refitted); best-match Jaccard both ways to m15's axes; j65's co-membership checks against
+  m15's points beside Ward's yardstick. `match.py` gives best-match Jaccard to m23's axes.
+- **Pool and scoring** exactly as `results/h21/j91/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Also reported, descriptive only: the floor-ratio margin over m23 (freeze-rule candidate B, by `floor.py`). Outputs
+  `results/h21/j98/`. The tried count starts at 287 (a parallel worker adds rows from j93; the orchestrator reconciles
+  the count).
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j98/heldout-protocol.md` and the section stops; this worker does
+  not score H27. A try after j98 runs only if no earlier try is a lead, changes one thing, and takes its reason from
+  label-free output or the scores already read; its row is committed before its score. Stop early when two tries sit
+  at or below m23 with intervals including or below zero and no label-free sign of a different grouping. The per-unit
+  median margin is not used to pick anything (`results/h21/median-reversal/report.md`).
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j98 | 2026-12-11 | H21b | `j98_optics.py` defaults: m15's points (L8 50-frame window mean, standardised, PCA 32, scores standardised); OPTICS on the 174 failing routes, min_samples 4, min_cluster_size 3; xi 0.05, then 0.03, then 0.01; every hierarchy interval a candidate, largest first, then denser, then smallest id, distinct, first 10; pooled source first, then whole-route L8. Label-free output before scoring: Ward on the same points reproduces `m15-source.json` (checked); reachability 0.97, 2.90, 3.35, 4.24, 5.21, 7.99, 12.68 and core distance 0.97, 2.67, 3.53, 4.41, 5.40, 8.45, 13.00 (0, 10, 25, 50, 75, 90, 100%) beside a median pairwise distance of 8.83, one route (the start) at infinite reachability, so the 90th-percentile reachability is under the median pairwise distance and there are a few dense valleys inside one broad spread; xi 0.05 gives 23 hierarchy clusters, nesting depth 6, sizes 174, 171, 136, 24, 16, 15, 10, 9, 8, 7, 7, 6, 6, 5, 5, 5, 4 (six times), 3, with 15 leaf clusters and 97 of 174 routes in no leaf; xi 0.03 gives 29 clusters, depth 9, 18 leaves, 66 leaf noise; xi 0.01 gives 35 clusters, depth 12, 18 leaves, 63 leaf noise; **xi 0.05 alone has 22 distinct groups, so it fills the whole source and xi 0.03 and 0.01 add nothing**; source sizes 171, 136, 24, 16, 15, 10, 9, 8, 7, 7 (nested intervals: 144 routes in two or more axes, 3 in none); stability over 80% subsamples median 0.99 (per axis 0.90, 0.98, 0.82, 1.00, 1.00, 0.88, 1.00, 1.00, 0.55, 1.00; j91 0.70, j92 0.85); Spearman of co-membership distance with route-mean distance 0.18 (covered pairs 0.15; Ward yardstick 0.59), with Ward's (m15's) co-membership 0.28, so no collapse; best-match Jaccard of the source to m15's axes 0.98, 0.86, 0.20, 0.13, 0.12, 0.50, 0.07, 1.00, 0.06, 0.35; m15's axes in the source: 167 → 0.98, 7 → 0.02, 159 → 0.93, 8 → 1.00, 139 → 0.81, 20 → 0.50, 4 → 0.02, 3 → 0.00, 120 → 0.75, 19 → 0.11, so **m15's 8-route group is exactly the source's 8th axis, while its 7-, 4- and 3-route groups are absent**; pooled 171, 136, 8, 24, 16, 12, 15, 116, 10, 38 (source axes 1 to 6 and whole-route L8 axes 2, 4, 5, 6; L8's 166- and 154-route axes skipped as 0.8-or-more matches of source axes), so the exact 8-route group does not reach the pool; pool to m23's axes 0.98, 0.81, 1.00, 0.20, 0.24, 1.00, 0.12, 1.00, 0.50, 1.00; m23's axes matched in the pool at 0.98, 0.25, 1.00, 0.07, 1.00, 1.00, 0.50, 1.00, 0.03, 0.62 (its m15 axes of 7, 8 and 4 routes missing, its 20-route axis at 0.50). 1.4 s wall-clock (measured) | pending | pending | 287 + 1 |
