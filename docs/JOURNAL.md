@@ -5,6 +5,24 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-10 — Pool-size test for the img-mean view: no size effect
+
+An earlier test (`results/h21/pool-size/report.md`) found that rows refit on each pool, such as m23 and query-mean,
+score higher against random groups (the floor ratio) on bigger pools. That makes their ratios comparable only between
+pools of similar size. The backlog asked whether the img-mean view does the same. This session wrote a protocol first
+(91663b4) and reran the same 31 random sub-pools of H21b (34, 50 and 67 of its 100 pairs, ten draws each, plus the
+full pool), importing the earlier test's code unchanged.
+
+Measured: the rerun reproduced the earlier m23 and query-mean ratios exactly. The whole-sequence layer-10 img-mean
+(`img-mean-allseq`) has median ratio 1.79 at 34 pairs and 1.81 on the full pool, a rise of +0.01, against +0.60 for
+m23 and +0.86 for query-mean. By the protocol's bar (under 0.3) it is not size-dependent. Its median does reach 2.07
+at 67 pairs, and the full pool is one draw, so the result is a lack of a clear trend, not proof of none.
+
+Not done: the pre-registered `img-mean` row (the 512 image tokens at layer 10) cannot be built on H21b, because its
+input comes from the unpooled capture and is not in the local caches. Details: `results/h21/pool-size-img/report.md`.
+(This round also landed mock-paper review r16, `results/h21/review-20261210-r16.md`, and citation audit r12,
+`results/h21/cite-audit-neurips-20261210-r12.md`.)
+
 ## 2026-12-10 — Slow feature analysis (j76-j77): no lead, family stopped at 279 tries
 
 The method search on the H21b dev pool looks for a way to group failing routes that beats m23. No earlier family had
