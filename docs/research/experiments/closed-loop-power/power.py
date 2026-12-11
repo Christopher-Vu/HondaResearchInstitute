@@ -35,9 +35,10 @@ SPREADS = ("even", "half")
 
 
 def route_number(record_id: str) -> int | None:
-    """Pool ids are <seed:3><kind:2><route:3>; kind 01 is a generalisation route, whose file is <1000 + route>.xml."""
-    match = re.fullmatch(r"\d{3}01(\d{3})", record_id)
-    return 1000 + int(match.group(1)) if match else None
+    """Pool ids are <seed:3><kind:2><route:3>; kind 01 is a generalisation route, whose file is <1000 + route>.xml,
+    kind 00 its base route, whose file is <route>.xml."""
+    match = re.fullmatch(r"\d{3}(0[01])(\d{3})", record_id)
+    return (1000 if match.group(1) == "01" else 0) + int(match.group(2)) if match else None
 
 
 def targeted_numbers(path: Path) -> list[int]:

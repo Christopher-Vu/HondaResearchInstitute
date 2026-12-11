@@ -955,3 +955,48 @@ a time, too few to finish A3 and A1 first. **Cost:** H2 pairs A2 (V100) with A3 
 seeds bound how much that matters, but they are descriptive, not a correction. **As run (2026-12-09):** A3 seeds
 312-313 began on V100 and were cancelled and redone on A40 when the V100 queue stalled, so the split above held. The
 fill-in jobs for missing routes (A1 s312, Bench2Drive A0 s301, the dev set) also run on A40.
+
+### C52 · Closed loop round 2: method search on a practice half, one read on a test half (amends C45, C46, C48, C49, C50) · new, 2026-12-11 (agent, from Chris's round-2 brief), approved (Chris, 2026-12-10)
+
+Round 1 (TF++ lane) gave no preregistered pass: the fine-tune was too weak to change even its own targets (about 10%
+targeted data, 7-16 expert routes per target). Round 2 searches over the method, for a significant win of
+discovered-failure targeting (A2) over the hazard list (A3) and generic data (A1), and reads the result once on routes
+the search never touched.
+
+- **Split** (tag `r2-split-v1`): practice = the 27 Fail2Drive pairs round 1 already read plus 8 drawn at random
+  (seed 20261211); test = the other 65. Every method choice is made on practice and on our own dev scenarios. Round 1's
+  per-route results on the 27 inform nothing about targets, recipe or ranking (they are in practice only so practice
+  has enough routes). Fail2Drive type labels are never read for target choice.
+- **Discovery pool** grows: base TF++ on the 73 unseen generalisation routes x 6 new seeds (107-112), captioned and
+  grouped with round 1's pool. Base-model outcomes only.
+- **Arms are never weakened.** A3 gets the same dose, recipe, DAgger, scenario kinds and hyperparameters as A2. A1 and
+  A3 are retrained whenever the shared recipe changes; at the freeze every arm is trained under the identical final
+  recipe and code commit.
+- **Amends C46:** targeted data becomes 100% of the fine-tune's new data, with replay of the base data at most 1:3, and
+  hundreds of routes per target. **Amends C49:** expert correction (DAgger) is used for all arms. **Amends C48:** a
+  fourth scenario kind, "stock", places any of 34 standard leaderboard scenario types at the training routes' own
+  Town12 placements (dev variants on 18 held-out roads); both arms' writer sees it. **Amends C45:** a target must
+  reproduce (the base model fails its dev scenarios) before it is trained on; the gate is applied identically to both
+  arms' targets. **Amends C50:** test read targeted for 2026-12-20, hard limit 2026-12-31 (allocation extended to
+  2027-01-30).
+- **Method levers, all logged as variants:** captions describe the scene and the failure separately and failures are
+  grouped on the scene alone; A2's spec ranges are centred on the member failures' logged state (distance, speed,
+  offset, occlusion), while A3 keeps the writer's default ranges, as in round 1, since it has no failures to condition
+  on (that is the method difference, not a weakening); targets are scored by discovery-pool coverage x distinctness
+  from A3's targets x a stock-fidelity rating, K = 1-2 (K = 3 if fewer than 30 targeted test routes); hazard-segment
+  frames are upweighted in the loss by one shared factor; each arm is an ensemble of 2-3 training seeds; A2 may iterate
+  (re-discover on its own failures on train/dev towns, never Fail2Drive) within the same total frame budget A3 gets in
+  one go. Reproduction gate: a target is dropped if base TF++ fails its dev variants under 30% and under 2x its
+  no-hazard twin roads.
+- **Window evaluation dropped** (`results/closed-loop/r2/window-check.md`): Fail2Drive scenarios start a median 60 m
+  into each route and only 6 of 100 routes would be cut, so the metric stays full-route failure.
+- **Gate before the test read** (brief §7): a positive control (A2 improves >= 25 points on its own dev scenarios);
+  on practice, A2 beats A3 and A1 by >= 15 points with intervals above 0, reconfirmed on fresh seeds; a calibrated power
+  simulation >= 80%; no Bench2Drive regression. Then prereg-v2 (H1 gatekeeper, then A2 < A3 and A2 < A1, Holm, one-sided
+  alpha 0.05, seeds 401+) is tagged before any test route is driven.
+- Every variant tried is logged in `docs/research/experiments/closed-loop-r2/VARIANTS.md`, including the ones dropped.
+
+**Why:** round 1 was a null on the manipulation check, not on the idea; a search confined to practice with a single
+preregistered test read keeps the final comparison honest. **Cost:** the method is chosen to win on practice, so the
+practice numbers are optimistic and only the test read counts; including the 27 seen routes in practice means round 1's
+analysis of them can no longer be called held out.

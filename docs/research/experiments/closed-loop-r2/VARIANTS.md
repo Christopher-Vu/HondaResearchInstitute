@@ -1,0 +1,16 @@
+# Closed loop round 2: every variant tried
+
+CONFLICTS C52. One line per variant, in the order tried, kept even when dropped. Each says what changed, which arms
+it applies to (a shared-recipe change applies to all), the commit, and what it was judged on (practice half or dev
+scenarios only; never the test half). Caption text, specs, targets and mode names stay off git: refer to them by id.
+
+| # | Date | Variant | Arms | Commit | Judged on | Outcome |
+|---|---|---|---|---|---|---|
+| 1 | 2026-12-10 | Practice/test split, rebalanced (27 seen + 8 drawn / 65) | all | a50ca8d, tag r2-split-v1 | n/a | fixed |
+| 2 | 2026-12-10 | Discovery pool: base TF++, 73 unseen generalisation routes x seeds 107-112 | discovery | 86f5a85 | n/a | running |
+| 3 | 2026-12-10 | Window evaluation (start 150 m before trigger) | eval | 237ca0b | route geometry only | dropped: only 6/100 routes would be cut |
+| 4 | 2026-12-10 | Scenario kind "stock" (34 leaderboard types at Town12 training placements) | A2, A3 | 0a94b9e | compile smoke | kept |
+| 5 | 2026-12-10 | Scene-centric two-field captions, grouping on scene alone | A2 | 7ad908f | pending (4a) | pending key rotation |
+| 6 | 2026-12-11 | Dose test: round 1's caption target 2, 300 new train-town variants (seed 2026121102), 100% targeted + replay <= 1:3, lr 1e-4, 4-6 epochs | recipe (shared) | — | its dev variants (A0 82% failing, round 1 A2 64%) | running: expert collection |
+| 7 | 2026-12-11 | Discovery pool also on the 73 unseen pairs' base routes x seeds 107-112 (low priority) | discovery | — | n/a | queued |
+| 8 | 2026-12-11 | Failure-conditioned spec ranges for A2 (conditions.py); stock-fidelity rating 1-5 for both arms | A2 ranges; both ratings | e80376f, 1b2809f | pending targets | built |

@@ -8,7 +8,7 @@ _s.loader.exec_module(cl)
 
 ALLOWED = cl.whitelist()
 OBSTACLE = {"authorable": True, "reason": "r", "kind": "in_lane_obstacle", "weather": ["ClearNoon"],
-            "expected_behaviour": "e",
+            "expected_behaviour": "e", "fidelity": 4,
             "params": {"blueprints": ["static.prop.box01", "walker.pedestrian.0001"], "count": [1, 3],
                        "spacing_m": [1, 2], "offset": [-0.2, 0.3], "yaw_deg": [0, 90], "distance_m": [40, 80],
                        "passing_lane": "either"}}
@@ -32,6 +32,17 @@ def test_validate_accepts_a_good_spec_and_names_each_problem():
                                                            "side": ["right"]}}
     assert any("occluders" in e for e in cl.validate(crossing, ALLOWED))  # pedestrians only stand in the lane
     assert cl.validate({**OBSTACLE, "kind": "lead_brake", "params": {}}, ALLOWED) == []
+    assert any("fidelity" in e for e in cl.validate({**OBSTACLE, "fidelity": 6}, ALLOWED))  # round 2 §5.3
+
+
+def test_caption_targets_carry_failure_conditions():
+    s1 = {"modes": [{"rank": 1, "name": "n", "size": 3, "descriptions": [{"scene": "A van parked.", "failure": "Hit it."}]}]}
+    c = {"modes": {"1": {"failures": 3, "speed_onset": {"n": 3, "p10": 5.0, "p50": 7.0, "p90": 9.0},
+                         "nearest_onset": {"obstacle": 3}, "infractions": {"collisions_vehicle": 3}}}}
+    plain, = cl.caption_targets(s1)
+    conditioned, = cl.caption_targets(s1, c)
+    assert "logged state" not in plain[1] and "5.0-9.0 m/s (median 7.0)" in conditioned[1]
+    assert "obstacle 3" in conditioned[1] and "Centre the parameter ranges" in conditioned[1]
 
 
 def test_guard_reads_the_frozen_synonym_list():
