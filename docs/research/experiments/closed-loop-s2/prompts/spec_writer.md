@@ -46,7 +46,11 @@ Answer with only a JSON object with these keys:
 - "authorable": true or false;
 - "reason": one or two sentences: why this kind and these choices capture the situation, or why it cannot be built;
 - "kind", "params", "weather": as above (omit them when "authorable" is false);
-- "expected_behaviour": one sentence on what a good driver does in the scenario (omit when not authorable).
+- "expected_behaviour": one sentence on what a good driver does in the scenario (omit when not authorable);
+- "fidelity": an integer from 1 to 5 (omit when not authorable): how faithfully the scenario you specified, built
+  from the stock objects and kinds above, reproduces the situation as described. 5: the same kind of object, placed
+  and moving as described, would look and act the same to the policy; 3: the same hazard and correct behaviour, but
+  the objects or layout differ visibly; 1: only the broad kind of hazard is shared.
 
 The situation:
 {target}

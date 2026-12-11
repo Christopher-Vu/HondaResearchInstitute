@@ -166,6 +166,8 @@ def validate(spec: dict, allowed: dict[str, list[str]]) -> list[str]:
         return errors + [f"kind must be one of {KINDS}"]
     if not isinstance(params, dict):
         return errors + ["params must be an object"]
+    if spec.get("fidelity") not in (1, 2, 3, 4, 5):
+        errors.append("fidelity must be an integer from 1 to 5")
     weather = spec.get("weather")
     if not (isinstance(weather, list) and weather and set(weather) <= set(WEATHERS)):
         errors.append(f"weather must be a non-empty list from {WEATHERS}")
@@ -217,13 +219,38 @@ def prompt(target: str, allowed: dict[str, list[str]]) -> str:
         weathers=", ".join(WEATHERS), blueprints=listing, stock_types=stock_listing(), target=target)
 
 
-def caption_targets(s1: dict) -> list[tuple[str, str]]:
+def conditioned(c: dict) -> list[str]:
+    """Round 2 §5.2: the base policy's logged state at its member failures (closed-loop-r2/conditions.py)."""
+    def span(key: str, unit: str) -> str | None:
+        v = c.get(key)
+        return f"{v['p10']}-{v['p90']} {unit} (median {v['p50']})" if v else None
+    parts = [("speed 2 s before the failure", span("speed_onset", "m/s")),
+             ("speed at the failure", span("speed_failure", "m/s")),
+             ("distance to the nearest object 2 s before", span("nearest_distance_onset", "m")),
+             ("relative speed of the vehicle ahead 2 s before", span("lead_relative_speed_onset", "m/s"))]
+    lines = [f"- {name}: {value}" for name, value in parts if value]
+    if c.get("nearest_onset"):
+        lines.append("- nearest object kind 2 s before: " + ", ".join(f"{k} {n}" for k, n in c["nearest_onset"].items()))
+    if c.get("infractions"):
+        lines.append("- recorded infractions: " + ", ".join(f"{k} {n}" for k, n in c["infractions"].items()))
+    if not lines:
+        return []
+    return ["", f"The policy's logged state in these failures ({c['failures']} of them; 10th-90th percentile):",
+            *lines, "Centre the parameter ranges you choose (distances, speeds, offsets, occlusion) on these values, "
+            "so the scenarios reproduce the hard cases that actually failed rather than the average case."]
+
+
+def caption_targets(s1: dict, conditions: dict | None = None) -> list[tuple[str, str]]:
     out = []
     for m in s1["modes"]:
+        scene = "failure" in (m["descriptions"] or [{}])[0]
         lines = [f"Failures of this kind, named \"{m['name']}\", {m['size']} in all. Descriptions of some of them "
-                 "(what was in front of the car; why it failed; a short name for the failure):"]
+                 + ("(the situation ahead; what the policy did wrong):" if scene else
+                    "(what was in front of the car; why it failed; a short name for the failure):")]
         lines += [f"- {d['scene']} {d['failure']}" if "failure" in d else f"- {d['scene']} {d['reason']} ({d['mode']})"
                   for d in m["descriptions"]]  # scene-centric captions (round 2) carry scene and failure only
+        if conditions and str(m["rank"]) in conditions["modes"]:
+            lines += conditioned(conditions["modes"][str(m["rank"])])
         out.append((f"mode{m['rank']:02d}", "\n".join(lines)))
     return out
 
@@ -292,7 +319,9 @@ def main() -> None:
             print("-", h["name"])
         return
     arm, source, outdir = sys.argv[2], json.loads(Path(sys.argv[3]).read_text()), Path(sys.argv[4])
-    targets = caption_targets(source) if arm == "caption" else hazard_targets(source)
+    # round 2: an optional 5th argument, conditions.py's output, conditions the caption arm's ranges (§5.2)
+    conditions = json.loads(Path(sys.argv[5]).read_text()) if len(sys.argv) > 5 and arm == "caption" else None
+    targets = caption_targets(source, conditions) if arm == "caption" else hazard_targets(source)
     outdir.mkdir(parents=True, exist_ok=True)
     allowed, words, summary = whitelist(), synonyms(), []
     for tid, target in targets:
@@ -303,7 +332,7 @@ def main() -> None:
                                        indent=1))
         r = json.loads(path.read_text())
         summary.append({"id": tid, "authorable": r["spec"]["authorable"], "kind": r["spec"].get("kind"),
-                        "guard_flag": r["guard_flag"]})
+                        "fidelity": r["spec"].get("fidelity"), "guard_flag": r["guard_flag"]})
         print(tid, r["spec"]["authorable"], r["spec"].get("kind"), r["guard_flag"] or "")
     (outdir / "summary.json").write_text(json.dumps(summary, indent=1))
 
