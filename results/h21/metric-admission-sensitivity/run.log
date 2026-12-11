@@ -1,0 +1,30 @@
+{
+ "gate": true,
+ "decision": {
+  "factor_verdicts": {
+   "a": "sensitive",
+   "b": "sensitive",
+   "c": "sensitive"
+  },
+  "overall": "metric/admission sensitive",
+  "drop": {
+   "verdict": "drop robust",
+   "cells_checked": [
+    "A1/W0/J-RA10",
+    "A2/W0/J-RA10",
+    "A3/W0/J-RA10",
+    "A5/W0/J-RA10",
+    "A0/W1/J-RA10",
+    "A0/W2/J-RA10",
+    "A0/W0/J-RA5",
+    "A0/W0/J-T5",
+    "A0/W0/J-T10",
+    "A0/W0/D-RA10",
+    "A0/W0/D-RA5",
+    "A0/W0/D-T5",
+    "A0/W0/D-T10"
+   ],
+   "cells_changed": []
+  }
+ }
+}
