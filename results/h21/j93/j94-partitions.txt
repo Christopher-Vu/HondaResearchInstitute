@@ -1,0 +1,12 @@
+cut 2: sizes [134, 40]; groups of 1 or 2 routes: 0
+cut 3: sizes [134, 36, 4]; groups of 1 or 2 routes: 0
+cut 4: sizes [134, 32, 4, 4]; groups of 1 or 2 routes: 0
+cut 5: sizes [134, 20, 12, 4, 4]; groups of 1 or 2 routes: 0
+cut 6: sizes [94, 40, 20, 12, 4, 4]; groups of 1 or 2 routes: 0
+cut 7: sizes [94, 40, 12, 12, 8, 4, 4]; groups of 1 or 2 routes: 0
+cut 8: sizes [94, 37, 12, 12, 8, 4, 4, 3]; groups of 1 or 2 routes: 0
+cut 9: sizes [94, 37, 12, 9, 8, 4, 4, 3, 3]; groups of 1 or 2 routes: 0
+cut 10: sizes [86, 37, 12, 9, 8, 8, 4, 4, 3, 3]; groups of 1 or 2 routes: 0
+cut 11: sizes [86, 19, 18, 12, 9, 8, 8, 4, 4, 3, 3]; groups of 1 or 2 routes: 0
+cut 12: sizes [57, 29, 19, 18, 12, 9, 8, 8, 4, 4, 3, 3]; groups of 1 or 2 routes: 0
+axes (cut, size): [('2', 134), ('2', 40), ('3', 36), ('3', 4), ('5', 20), ('5', 12), ('5', 4), ('6', 94), ('6', 40), ('7', 12)]
