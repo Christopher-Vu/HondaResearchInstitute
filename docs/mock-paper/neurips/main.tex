@@ -676,9 +676,8 @@ measure, does not support it:
 tied it (\ci{-0.003}{-0.042}{0.032}). The finalists also had no resolved
 lead over behaviour on SimLingo's primary units (m23 \ci{+0.019}{-0.036}{0.089});
 their one SimLingo lead, m23 on all-rule units (\ci{+0.055}{0.002}{0.118}),
-includes Wall (Appendix~\ref{app:full}). On UniAD, the
-window-mean views' lead over behaviour is unresolved, because both intervals
-include 0 (Table~\ref{tab:uniad}).
+includes Wall (Appendix~\ref{app:full}). On UniAD, both window-mean
+views' intervals against behaviour include 0 (Table~\ref{tab:uniad}).
 
 % review 2026-12-09 r12 fix (d), concern 72: the procedural-lesson paragraph was removed here; Section 6 and contribution 2 state the same two lessons, and the caveats it repeated are in Section 3 and the opening of this subsection. It held no number
 
@@ -708,6 +707,9 @@ Per unit, the caption row's lead over chance comes from PedestriansOnRoad (0.11,
 one grouping run's number, not the median over runs);
 on RightConstruction it scores 0.03, which 62\% of draws reach. The window-mean
 views reach their scores through RightConstruction instead.
+% review 2026-12-11 r18 fix (c), concern 112: the paragraph rests on null 2; under null 3 (mixed sizes, less generous) caption (0.00142) and query-mean (0.00124) on the two-unit mean, caption on PedestriansOnRoad (0.00097) and img-mean on RightConstruction (0.00204) clear 0.003125 (results/h21/chance-floor/report.md:34-36); Appendix C keeps null 2 as binding and claims none; paid for by "the window-mean views' lead over behaviour is unresolved, because both intervals include 0" -> "both window-mean views' intervals against behaviour include 0" in the window-mean paragraph above (same fact, Table 2)
+A less generous null with mixed axis sizes passes four comparisons, which we do
+not claim (Appendix~\ref{app:chance}).
 
 \section{Closing the loop: retraining on the found failures}
 \label{sec:loop}
@@ -721,7 +723,8 @@ This test has its own plan, tagged \code{closed-loop-prereg-v1} on 2026-12-04.
 Lane P's fine-tunes had already run, by 2026-12-03, but the tag preceded every
 evaluation of a fine-tuned model.
 % date: Lane T frozen 2026-12-06 (docs/STATUS.md, Current position); scored once 2026-12-09 (docs/JOURNAL.md, 2026-12-09 "Lane T scored")
-Lane T, on TF++, was frozen on 2026-12-06 and scored once on 2026-12-09.
+% review 2026-12-11 r18 fix (b), concern 110: "scored once on 2026-12-09" held for the Fail2Drive test only; H3 and H4 were scored on 2026-12-10 and H4 twice (results/closed-loop/checks-T.json, checks-T-fixed.json, commit 3a15710)
+Lane T, on TF++, was frozen on 2026-12-06 and its Fail2Drive test was scored on 2026-12-09.
 We report both lanes.
 
 
