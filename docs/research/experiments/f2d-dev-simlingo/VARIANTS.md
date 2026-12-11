@@ -2496,8 +2496,8 @@ read here.
   route, adds no axis; the first 10 are kept. Pooled source first, then whole-route L8 (m23's order, as j59 to j85).
   **One deviation from the brief:** a level counts as converged when its exemplars hold for 100 iterations, not 30. On
   the planted test, damping 0.9 with 30 quiet iterations stopped on a plateau of lower net similarity (Frey and
-  Dueck's objective) and merged a 5-route group into a cloud 10 units away in 7 to 10 of 10 draws per level; 100 and
-  200 reached the same higher net similarity and kept the group in 10 of 10. The input, the quantiles, damping and
+  Dueck's objective) and merged a 5-route group into a cloud about 9.4 units away in 10, 7 and 3 of 10 draws at
+  quantiles 0.01, 0.30 and 0.50; 100 and 200 reached the same higher net similarity and kept the group in 10 of 10. The input, the quantiles, damping and
   100 were committed in `0392134` before any H21b output was seen. Tests: `tests/test_j91_affinity.py` (5 pass: a
   tight 5-route group, sd 0.05, beside two clouds of 60, sd 1, is exactly one of the first 3 axes with its own exemplar
   in 5 of 5 draws; 30 quiet iterations at damping 0.9 stop on a worse plateau; net similarity is each route's
