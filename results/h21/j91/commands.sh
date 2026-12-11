@@ -46,3 +46,8 @@ score() {  # id, try number (as results/h21/j78/commands.sh)
 
 # Run by this worker, in this order, under bash.
 # setup; time source_pool j91 > $OUT/j91-labelfree.txt 2>&1
+# setup; time source_pool j91 > $OUT/j91-labelfree.txt 2>&1      # 2.4 s wall-clock (measured)
+# label-free: j91 with --convergence-iter 30 and 200 (j91-convergence-check.txt; sources identical to j91's)
+# score j91 284 > $OUT/j91-score.txt 2>&1                         # 2.2 s
+# label-free scout after j91's score: inline python in j92-scout.txt's header (preference vs exemplar count, group compactness)
+# source_pool j92 --min-multiples 2.0 1.9 1.8 1.7 1.6 1.5 1.4 1.3 1.2 1.1 1.0 > $OUT/j92-labelfree.txt 2>&1
