@@ -22,3 +22,10 @@ minimum-speed infractions (the trainers' filter). Numbers: `expert-audit.json`. 
   at night and 2 are nearly black; caption mode 3 has one nearly black run; the hazard targets are mostly daylight.
   For a camera policy part of the targeted data may carry little usable signal. Round 2 should cap night and dense
   fog in the weather draw, or check the camera exposure, and report the share of dark frames per target.
+
+**Follow-up (same day, measured):** mean grey level of 3 frames (30/50/70% of each run) against the weather preset in
+the variant's route file does not track the preset: ClearNoon runs range down to 7.8 (of 255), ClearNight runs
+average 99. Lane T's collector (`data_agent.py`) draws its own weather and time of day per route, as TF++'s original
+training data does, so the route file's weather is overridden. Dark frames are part of TF++'s own data distribution,
+not a compiler fault, and restricting the spec's weather list cannot change them. If dose turns out to be short, a
+lever is to count only frames above a brightness floor toward each target's budget, applied equally to every arm.
