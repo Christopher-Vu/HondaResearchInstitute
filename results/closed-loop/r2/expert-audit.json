@@ -1,0 +1,79 @@
+{
+ "hazard-hazard01": {
+  "runs": 23,
+  "usable": 20,
+  "status": {
+   "Completed": 15,
+   "Perfect": 8
+  },
+  "infractions": {
+   "red_light": 2,
+   "outside_route_lanes": 1,
+   "collisions_pedestrian": 1
+  },
+  "rgb_frames": 4604
+ },
+ "hazard-hazard04": {
+  "runs": 23,
+  "usable": 23,
+  "status": {
+   "Completed": 21,
+   "Perfect": 2
+  },
+  "infractions": {},
+  "rgb_frames": 5313
+ },
+ "hazard-hazard07": {
+  "runs": 21,
+  "usable": 14,
+  "status": {
+   "Completed": 15,
+   "Perfect": 6
+  },
+  "infractions": {
+   "collisions_vehicle": 7,
+   "outside_route_lanes": 2,
+   "red_light": 3,
+   "scenario_timeouts": 1
+  },
+  "rgb_frames": 6284
+ },
+ "tfpp-caption-mode01": {
+  "runs": 23,
+  "usable": 23,
+  "status": {
+   "Completed": 20,
+   "Perfect": 3
+  },
+  "infractions": {},
+  "rgb_frames": 4782
+ },
+ "tfpp-caption-mode02": {
+  "runs": 23,
+  "usable": 20,
+  "status": {
+   "Completed": 13,
+   "Perfect": 10
+  },
+  "infractions": {
+   "outside_route_lanes": 1,
+   "collisions_vehicle": 1,
+   "red_light": 1
+  },
+  "rgb_frames": 4093
+ },
+ "tfpp-caption-mode03": {
+  "runs": 22,
+  "usable": 15,
+  "status": {
+   "Completed": 14,
+   "Perfect": 8
+  },
+  "infractions": {
+   "collisions_vehicle": 7,
+   "red_light": 2,
+   "scenario_timeouts": 1
+  },
+  "rgb_frames": 5155
+ }
+}
