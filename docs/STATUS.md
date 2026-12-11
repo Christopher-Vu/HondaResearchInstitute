@@ -51,6 +51,13 @@ goal a significant, large win for discovered-failure targeting over the hazard a
   roads (`results/closed-loop/r2/stock-scenarios.json`).
 - **Power:** `closed-loop-power/power.py --comparator` simulates arm-vs-arm; early estimate job 42904203.
 - **Next:** approval point A2 (~Dec 13): targets, targeted test route count (aim >= 30), power simulation.
+- **Representation follow-up (Chris, 2026-12-11; after the test read, lowest priority, no compute before it unless
+  GPUs idle and the main line waits):** linear probes on identical replayed frames, trained on dev scenarios, tested on
+  Fail2Drive frames, predicting target-scene presence, kind and distance; A1 and A3 as controls; per-route probe gain
+  vs routes A2 fixed. Now: keep every frozen checkpoint (A0-A3, all seeds) and the captured inputs needed to replay the
+  same frames through all of them (never delete `cl-ckpt/`, round-2 checkpoints, or `capture/inputs` of the eval and
+  discovery drives; copy off Savio before any purge); confirm once, when convenient, that TF++'s hooks reproduce
+  outputs on replayed inputs; put brief §9 into prereg-v2 as a descriptive analysis before the test read.
 
 **2026-12-10 ~02:30 PT: closed-loop scoring complete** (measured; post-hoc harness fixes, both made after the first read):
 - Lane P, rescored after the scenario-file fix (`results/closed-loop/checks-P-fixed.json`; 59 Bench2Drive routes, only
