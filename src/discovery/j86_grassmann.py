@@ -20,11 +20,11 @@ Diagnostics: the share of each route's variance in its top q directions and the 
 squared singular value (near 1: the subspace is ill-defined); the eigenvalues of the failing routes' mean projector
 (near 1 for q directions: every route spans the same subspace) and the PCA component carrying each; quantiles of
 d_proj; the Spearman of projector distance with the distance between m15's points and with j83's log-Euclidean
-distance (last 20 frames, and all frames as j85); a half split (each failing route's first and second half of frames:
-the median distance between its halves over the median distance between routes, and the Spearman of the two halves'
-pairwise distances); axis sizes; stability over 5 random 80% subsamples of all routes (PCA kept) and over 5 draws
-that keep a random 80% of each route's frames (best-match Jaccard); and j65's co-membership checks against m15's
-points beside Ward's yardstick (above 0.9 means it collapses to m15).
+distance (last 20 frames, and all frames as j85); a half split (the first and second half of each failing route's
+window: the median distance between its halves over the median distance between routes, and the Spearman of the two
+halves' pairwise distances); axis sizes; stability over 5 random 80% subsamples of all routes (PCA kept) and over 5
+draws that keep a random 80% of each route's window frames (best-match Jaccard); and j65's co-membership checks
+against m15's points beside Ward's yardstick (above 0.9 means it collapses to m15).
 """
 from __future__ import annotations
 
@@ -41,10 +41,15 @@ from discovery import j83_spd
 from discovery.j76_sfa import BUDGET, LAYER, load, ward_axes
 
 
+def last(sequences: list[np.ndarray], window: int) -> list[np.ndarray]:
+    """Each route's last `window` valid frames (0: all of them)."""
+    return [s[-window:] if window else s for s in sequences]
+
+
 def route_subspaces(sequences: list[np.ndarray], q: int, window: int) -> tuple[np.ndarray, np.ndarray]:
     """(routes, dims, q) top-q right singular vectors of each route's last `window` frames (0: all) about their mean,
     and (routes, q + 1) the leading squared singular values as shares of the route's total variance."""
-    frames = [s[-window:] if window else s for s in sequences]
+    frames = last(sequences, window)
     if min(min(len(f) - 1, f.shape[1]) for f in frames) < q + 1:
         raise SystemExit(f"j86: a route has too few frames or dimensions for a {q}-dimensional subspace")
     bases, spectra = [], []
@@ -83,9 +88,10 @@ def geometry(bases: np.ndarray, spectra: np.ndarray, points: np.ndarray, q: int)
             "projection_distance_quantiles": quantiles(pdist(points) / np.sqrt(2.0))}
 
 
-def half_split(sequences, failing: np.ndarray, q: int, points: np.ndarray) -> dict:
-    """Each failing route's subspace from its first and its second half of frames."""
+def half_split(sequences, failing: np.ndarray, q: int, window: int, points: np.ndarray) -> dict:
+    """Each failing route's subspace from the first and the second half of its last `window` frames."""
     rows = np.flatnonzero(failing)
+    sequences = last(sequences, window)
     first = projector_coordinates(route_subspaces([sequences[i][:len(sequences[i]) // 2] for i in rows], q, 0)[0])
     second = projector_coordinates(route_subspaces([sequences[i][len(sequences[i]) // 2:] for i in rows], q, 0)[0])
     within = np.linalg.norm(first - second, axis=1)
@@ -103,8 +109,9 @@ def stability(sequences, failing, ids, axes, settings: dict, seeds: int = 5) -> 
         keep = np.sort(rng.choice(len(ids), int(0.8 * len(ids)), replace=False))
         again = grassmann_axes([sequences[i] for i in keep], failing[keep], [ids[i] for i in keep], "sub", **settings)
         routes.append(j71.best_match(axes, again[0], {ids[i] for i in keep if failing[i]}))
-        thinned = [s[np.sort(rng.choice(len(s), int(0.8 * len(s)), replace=False))] for s in sequences]
-        frames.append(j71.best_match(axes, grassmann_axes(thinned, failing, ids, "sub", **settings)[0]))
+        thinned = [s[np.sort(rng.choice(len(s), int(0.8 * len(s)), replace=False))]
+                   for s in last(sequences, settings["window"])]
+        frames.append(j71.best_match(axes, grassmann_axes(thinned, failing, ids, "sub", settings["q"], 0)[0]))
     return {"subsample_per_axis_median": [round(float(v), 2) for v in np.median(routes, axis=0)],
             "subsample_median": round(float(np.median(routes)), 3),
             "frame_subsample_per_axis_median": [round(float(v), 2) for v in np.median(frames, axis=0)],
@@ -142,7 +149,7 @@ def main() -> None:
         "spearman_with_m15_point_distance": rho(m15_points),
         "spearman_with_j83_log_euclidean_last20": rho(j83_spd.spd_axes(sequences, failing, ids, "j83", 20, 0.1)[3]),
         "spearman_with_j85_log_euclidean_all": rho(j83_spd.spd_axes(sequences, failing, ids, "j85", 0, 0.1)[3]),
-        "axes": len(axes)} | half_split(sequences, failing, args.q, points) | \
+        "axes": len(axes)} | half_split(sequences, failing, args.q, args.window, points) | \
         j71.comembership_checks(axes, ward, failing_ids, m15_points) | stability(sequences, failing, ids, axes, settings)
     out = {"method": args.name, "settings": vars(args) | {"cache": str(args.cache), "frames_npz": str(args.frames_npz),
                                                           "output": str(args.output)},
