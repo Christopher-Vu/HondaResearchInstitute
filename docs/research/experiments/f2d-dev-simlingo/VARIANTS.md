@@ -2611,3 +2611,53 @@ order rule that puts tight groups first, or a grid that also keeps m15's 7-route
 scores showed which groups carry the unit), and other damping or quantile grids (the label-free output does not single
 one out), so each would fit the score. Nothing is frozen, there is no `heldout-protocol.md`, and H27 was not read.
 Report: `results/h21/j91/report.md`.
+
+### Exploratory, H21b pool, laptop j93+ (2026-12-11), isolation-tree mass dissimilarity, rows written before any score
+
+Laptop worker 20261211-082814-12764, resumed from the saved partial branch of worker 20261211-065817-32187 (recipe
+commit `18cf762`, cherry-picked as `f14dc57`). One family, at most 5 tries (j93 to j97; a parallel worker uses j98 to
+j102). Exploratory, dev, H21b only; nothing here can enter the UniAD read, and H27 is not read here.
+- **Family choice.** Every family from j40 to j92 measured how close two failing routes are by a distance in some
+  representation. A mass-based dissimilarity (Ting et al. 2016, built on Liu, Ting and Zhou's 2008 isolation trees;
+  neither yet checked against the citation ledger) measures it by how many routes lie between them instead: two routes
+  in a tight group far from the rest share a low tree node holding few routes, so they are close; two routes the same
+  distance apart inside a dense region share a node holding many, so they are further apart. No earlier row in this
+  file uses isolation trees or a mass-based dissimilarity (`grep -i` for isolation and mass dissimilarity, 2026-12-11).
+- **Recipe.** `src/discovery/j93_isolation.py`. The input is m15's exact Ward input, by m15's own code path
+  (`j91_affinity.m15_points`: `cache_methods` method m03, the 50-frame window mean of `driving_queries` L8 in
+  `results/savio/f2d-h21b/pool/cache-w50.npz`, standardised, PCA 32 fitted on all 593 routes, scores standardised). So
+  the only change from m15 is the grouping, and each try is m23 with one change, its source. 500 isolation trees, each
+  grown on a random subsample of psi = min(64, failing routes) of the 174 failing routes, splitting on a random
+  non-constant coordinate at a uniform random threshold until one route or depth ceil(log2 psi); every failing route
+  is passed down every tree. D_mass(i, j) is the fraction of all failing routes reaching the lowest node holding both,
+  averaged over the trees, zero diagonal. Average linkage (sklearn `AgglomerativeClustering`, precomputed) groups the
+  failing routes on D_mass at m15's cut schedule (cuts 2, 3, 5, then 6, 7, ... until 10 distinct axes, largest first
+  within a cut, a group already listed adds no axis), `random_state` 0. Pooled source first, then whole-route L8
+  (m23's order, as j59 to j92). numpy, scipy and sklearn only; no dependency added. 500 trees, psi 64 and the seed were
+  committed in `18cf762` before any H21b output. Tests: `tests/test_j93_isolation.py` (3 pass: a tight 5-route group
+  far from the rest, beside a dense cloud of 60 whose first 5 routes copy its exact shape and a diffuse cloud of 60,
+  is exactly an axis in 5 of 5 draws; D_mass is symmetric, in (0, 1], and lower inside the isolated group than between
+  the same-shaped routes inside the dense cloud; axes failing-only, deterministic, distinct and in cut order).
+- **Label-free checks** printed before scoring: quantiles of the off-diagonal D_mass and of each route's mean D_mass;
+  the Spearman of D_mass with the distance between m15's points; axis sizes; stability (best-match Jaccard to the axes
+  from 5 random 80% subsamples of the failing routes, forest and clustering refitted); best-match Jaccard both ways to
+  Ward on the same points (which must reproduce `m15-source.json` exactly: `--m15` gate); j65's co-membership checks
+  against m15's points beside Ward's yardstick; `match.py` to m23's axes. Added by this worker, label-free:
+  `results/h21/j93/partitions.py` (group sizes at cuts 2 to 12, so a run of near-singleton groups shows) and a
+  forest-seed check (the source refitted at `--random-state` 1 and 2).
+- **Pool and scoring** exactly as `results/h21/j91/commands.sh`: `sprint_score.py`, gaps CustomObstacles, Wall,
+  PedestriansOnRoad, the six decoys, 2,000 replicates, manifest `results/h21/j18/manifest-pair-fixed.json` (pair
+  without `-sNN`), rivals B3-behaviour (primary) and m23, B3-infraction reported, rank-averaged by `score_views.py`.
+  Also reported, descriptive only: the floor-ratio margin over m23 (freeze-rule candidate B, by `floor.py`). Outputs
+  `results/h21/j93/`. The tried count starts at 287 (the parallel worker's j98+ rows are reconciled by the
+  orchestrator).
+- **Rules fixed now.** Lead = a row whose rank-averaged difference from m23 has its 95% pair-bootstrap interval above
+  zero. A lead is frozen in a committed `results/h21/j93/heldout-protocol.md` and the section stops; this worker does
+  not score H27. A try after j93 runs only if no earlier try is a lead, changes one thing, and takes its reason from
+  label-free output or the scores already read; its row is committed before its score. Stop early when two tries sit
+  at or below m23 with intervals including or below zero and no label-free sign of a different grouping. The per-unit
+  median margin is not used to pick anything (`results/h21/median-reversal/report.md`).
+
+| id | date | pool | mechanism | score (CustomObstacles / Wall / PedestriansOnRoad) | minus B3-behaviour / minus m23 [95%] | methods tried |
+|---|---|---|---|---|---|---|
+| j93 | 2026-12-11 | H21b | `j93_isolation.py` defaults: m15's points (L8 50-frame window mean, standardised, PCA 32, scores standardised); 500 isolation trees, psi 64, on the 174 failing routes; D_mass = mass of the lowest shared node, averaged; average linkage on D_mass at m15's cut schedule; pooled source first, then whole-route L8. Label-free output before scoring: Ward on the same points reproduces `m15-source.json` exactly (gate passed); off-diagonal D_mass 0.108, 0.619, 0.661, 0.701, 0.737, 0.764, 0.842 (0, 10, 25, 50, 75, 90, 100%); route-mean D_mass 0.658, 0.668, 0.684, 0.726, 0.755 (0, 10, 50, 90, 100%), a narrow spread; **Spearman of D_mass with m15's point distance 0.82**, so mass mostly re-ranks m15's distances; source sizes 139, 35, 21, 14, 131, 5, 3, 124, 7, 17 (cuts 2, 2, 3, 3, 5, 5, 5, 6, 6, 7; every failing route in two or more axes); near-singleton check (`j93-partitions.txt`): no group of 1 or 2 routes at any cut from 2 to 12, so average linkage on D_mass does not peel outliers (cut 4's 8-route group splits into the 5 and 3 at cut 5); stability over 80% subsamples median 0.82 (per axis 0.96, 0.87, 0.75, 0.82, 0.96, 0.33, 0.06, 0.92, 0.08, 0.83: the 5-, 3- and 7-route axes are unstable); forest-seed check (`j93-forest-seed-check.txt`): refitted at seeds 1 and 2 the large axes return at 0.80 to 1.00 but **the 5-, 3- and 7-route axes match only 0.06 to 0.29**, so the small groups are set by the forest's random draw, not by the data; Spearman of co-membership distance with route-mean distance 0.74 (Ward yardstick 0.59; collapse would be above 0.9), with Ward's (m15's) co-membership 0.46, so no collapse; best-match Jaccard to m15's axes 0.03 to 0.87; m15's axes in the source: 167 → 0.83, 7 → 0.33, 159 → 0.87, 8 → 0.57, 139 → 0.75, 20 → 0.16, 4 → 0.19, 3 → 0.18, 120 → 0.81, 19 → 0.44; pooled 139, 166, 35, 8, 21, 14, 12, 116, 5, 38; m23's axes matched in the pool at 0.95, 0.33, 1.00, 0.57, 1.00, 1.00, 0.49, 1.00, 0.19, 0.62 (its m15 axes of 7, 8 and 4 routes missing). Label-free run 2.8 s wall-clock | (pending) | (pending) | 287 + 1 |

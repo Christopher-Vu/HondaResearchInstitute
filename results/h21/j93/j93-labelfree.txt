@@ -1,0 +1,10 @@
+{"method": "j93-mass", "diagnostics": {"failing_routes": 174, "d_mass_quantiles_0_10_25_50_75_90_100": [0.1082, 0.619, 0.661, 0.7009, 0.7366, 0.7636, 0.8418], "d_mass_route_mean_quantiles_0_10_50_90_100": [0.6575, 0.6675, 0.6842, 0.726, 0.7551], "spearman_d_mass_with_m15_point_distance": 0.8235, "axes": 10, "best_match_to_m15": [0.87, 0.42, 0.38, 0.57, 0.82, 0.14, 0.03, 0.78, 0.06, 0.44], "m15_best_match_in_source": [0.83, 0.33, 0.87, 0.57, 0.75, 0.16, 0.19, 0.18, 0.81, 0.44], "m15_axis_sizes": [167, 7, 159, 8, 139, 20, 4, 3, 120, 19], "ward_reproduces_m15_source": true, "axis_sizes": [139, 35, 21, 14, 131, 5, 3, 124, 7, 17], "routes_in_no_axis": 0, "routes_in_two_or_more": 174, "spearman_comembership_with_mean_distance": 0.7445, "spearman_comembership_with_mean_distance_covered_pairs": 0.7445, "ward_yardstick_spearman_comembership_with_mean_distance": 0.5886, "spearman_comembership_with_ward_comembership": 0.4603, "subsample_per_axis_median": [0.96, 0.87, 0.75, 0.82, 0.96, 0.33, 0.06, 0.92, 0.08, 0.83], "subsample_median": 0.821}}
+{"method": "j93-massL8+routeL8", "axes": [139, 166, 35, 8, 21, 14, 12, 116, 5, 38]}
+[0.87, 0.42, 0.38, 0.57, 0.82, 0.14, 0.03, 0.78, 0.06, 0.44]
+[0.83, 0.33, 0.87, 0.57, 0.75, 0.16, 0.19, 0.18, 0.81, 0.44]
+[0.83, 0.95, 0.23, 1.0, 0.33, 0.57, 1.0, 1.0, 0.04, 1.0]
+[0.95, 0.33, 1.0, 0.57, 1.0, 1.0, 0.49, 1.0, 0.19, 0.62]
+
+real	0m2.754s
+user	0m2.504s
+sys	0m0.229s
