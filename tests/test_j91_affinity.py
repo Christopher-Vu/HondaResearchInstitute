@@ -44,7 +44,7 @@ def test_net_similarity_is_each_routes_similarity_to_its_exemplar_plus_the_prefe
 def test_preferences_run_coarse_to_fine_and_non_converged_levels_are_skipped(monkeypatch):
     points, ids = planted(2)
     levels = j91_affinity.affinity_axes(points, ids, "t")[1]
-    assert [v["quantile"] for v in levels] == list(j91_affinity.QUANTILES)
+    assert [v["level"] for v in levels] == [f"q{q}" for q in j91_affinity.QUANTILES]
     assert all(v["converged"] and v["n_iter"] < j91_affinity.MAX_ITER for v in levels)
     assert np.all(np.diff([v["preference"] for v in levels]) > 0)
     monkeypatch.setattr(j91_affinity, "MAX_ITER", 5)
@@ -64,3 +64,14 @@ def test_axes_are_failing_only_deterministic_and_distinct():
     groups = [frozenset(a["rollouts"]) for a in runs[0]]
     assert len(groups) == len(set(groups)) == j91_affinity.BUDGET
     assert set().union(*groups) <= set(ids) and frozenset(ids) not in groups
+
+
+def test_min_multiples_come_first_and_a_one_exemplar_level_adds_no_axis():
+    points, ids = planted(4)
+    axes, levels = j91_affinity.affinity_axes(points, ids, "t", quantiles=(0.5,), min_multiples=(50.0, 1.0))
+    smallest = -cdist(points, points, "sqeuclidean").max()
+    assert [v["level"] for v in levels] == ["50.0xminS", "1.0xminS", "q0.5"]
+    assert np.isclose(levels[0]["preference"], 50 * smallest) and np.isclose(levels[1]["preference"], smallest)
+    assert len(levels[0]["exemplars"]) == 1 and not any(len(a["rollouts"]) == len(ids) for a in axes)
+    assert len(levels[1]["exemplars"]) < len(levels[2]["exemplars"])
+    assert axes[0]["name"].startswith("t 1.0xminS")

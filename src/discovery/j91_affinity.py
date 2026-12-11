@@ -12,7 +12,8 @@ Groups at different preferences are separate flat partitions, so they need not n
 The input is m15's exact Ward input (cache_methods, method m03): the 50-frame window mean of `driving_queries` L8 in
 cache-w50.npz, standardised, PCA 32 fitted on all routes, scores standardised. So the only change from m15 is the
 grouping. Similarity S_ij = -|x_i - x_j|^2 among the failing routes. The preference runs through fixed quantiles of
-the off-diagonal S, coarse to fine. Damping 0.9, at most 1000 iterations; a level has converged when its exemplars
+the off-diagonal S, coarse to fine; `--min-multiples` (j92) puts levels at multiples of the smallest off-diagonal S
+first, since on H21b even the 0.01 quantile gives 14 exemplars and only 1 to 1.7 times min S gives 2 to 8. Damping 0.9, at most 1000 iterations; a level has converged when its exemplars
 hold for 100 iterations (with 30, damping 0.9 stopped on early plateaus of lower net similarity in the planted test);
 a level that does not converge is skipped and reported. Within a level, groups go
 largest first; a group already listed, or one holding every failing route, adds no axis; the first 10 are kept.
@@ -51,14 +52,16 @@ def m15_points(cache_path: Path) -> tuple[list[str], np.ndarray, np.ndarray]:
     return ids, failing, cm.standardise(cm.embed("m03", x, failing, 32, 16, 0))
 
 
-def exemplar_levels(points: np.ndarray, quantiles: tuple[float, ...], damping: float,
-                    convergence_iter: int) -> list[dict]:
-    """One affinity propagation run per preference quantile of the off-diagonal similarity, in the given order."""
+def exemplar_levels(points: np.ndarray, quantiles: tuple[float, ...], damping: float, convergence_iter: int,
+                    min_multiples: tuple[float, ...] = ()) -> list[dict]:
+    """One affinity propagation run per preference: multiples of the smallest off-diagonal similarity, then quantiles
+    of the off-diagonal similarity, in the given order."""
     similarity = -squareform(pdist(points, "sqeuclidean"))
     off_diagonal = similarity[~np.eye(len(points), dtype=bool)]
+    schedule = ([(f"{m}xminS", m * float(off_diagonal.min())) for m in min_multiples]
+                + [(f"q{q}", float(np.quantile(off_diagonal, q))) for q in quantiles])
     levels = []
-    for q in quantiles:
-        preference = float(np.quantile(off_diagonal, q))
+    for level, preference in schedule:
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always", ConvergenceWarning)
             model = AffinityPropagation(damping=damping, max_iter=MAX_ITER, convergence_iter=convergence_iter,
@@ -68,15 +71,16 @@ def exemplar_levels(points: np.ndarray, quantiles: tuple[float, ...], damping: f
         exemplars = model.cluster_centers_indices_
         net = (similarity[np.arange(len(points)), exemplars[model.labels_]].sum() + preference * len(exemplars)
                if converged else float("nan"))  # Frey and Dueck's objective; S_ii = 0, so exemplars add only p
-        levels.append({"quantile": q, "preference": preference, "converged": converged, "n_iter": int(model.n_iter_),
+        levels.append({"level": level, "preference": preference, "converged": converged, "n_iter": int(model.n_iter_),
                        "exemplars": [int(i) for i in exemplars], "labels": model.labels_, "net_similarity": float(net)})
     return levels
 
 
 def affinity_axes(points: np.ndarray, ids: list[str], name: str, quantiles: tuple[float, ...] = QUANTILES,
-                  damping: float = 0.9, convergence_iter: int = CONVERGENCE_ITER) -> tuple[list[dict], list[dict]]:
+                  damping: float = 0.9, convergence_iter: int = CONVERGENCE_ITER,
+                  min_multiples: tuple[float, ...] = ()) -> tuple[list[dict], list[dict]]:
     """Distinct groups of the converged levels, coarse to fine, largest first within a level; the first BUDGET."""
-    levels = exemplar_levels(points, quantiles, damping, convergence_iter)
+    levels = exemplar_levels(points, quantiles, damping, convergence_iter, min_multiples)
     axes, seen = [], {frozenset(ids)}
     for level in levels:
         if not level["converged"]:
@@ -86,7 +90,7 @@ def affinity_axes(points: np.ndarray, ids: list[str], name: str, quantiles: tupl
             group = frozenset(ids[j] for j in np.flatnonzero(labels == c))
             if group not in seen:
                 seen.add(group)
-                axes.append({"name": f"{name} q{level['quantile']} group {len(axes) + 1}", "rollouts": sorted(group)})
+                axes.append({"name": f"{name} {level['level']} group {len(axes) + 1}", "rollouts": sorted(group)})
     return axes[:BUDGET], levels
 
 
@@ -96,7 +100,7 @@ def failing_only(points: np.ndarray, failing: np.ndarray, ids: list[str]) -> tup
 
 
 def level_summary(levels: list[dict]) -> list[dict]:
-    return [{"quantile": v["quantile"], "preference": round(v["preference"], 2), "converged": v["converged"],
+    return [{"level": v["level"], "preference": round(v["preference"], 2), "converged": v["converged"],
              "n_iter": v["n_iter"], "exemplars": len(v["exemplars"]), "net_similarity": round(v["net_similarity"], 1),
              "sizes": sorted(np.bincount(v["labels"]).tolist(), reverse=True) if v["converged"] else []}
             for v in levels]
@@ -119,6 +123,8 @@ def main() -> None:
     parser.add_argument("cache", type=Path, help="cache-w50.npz (m15's input)")
     parser.add_argument("--quantiles", type=float, nargs="+", default=list(QUANTILES),
                         help="preference quantiles of the off-diagonal similarity, coarse to fine")
+    parser.add_argument("--min-multiples", type=float, nargs="*", default=[],
+                        help="j92: levels at these multiples of the smallest off-diagonal similarity, before the quantiles")
     parser.add_argument("--damping", type=float, default=0.9)
     parser.add_argument("--convergence-iter", type=int, default=CONVERGENCE_ITER)
     parser.add_argument("--name", default="j91-ap")
@@ -127,7 +133,8 @@ def main() -> None:
     cm, j71 = load("cache_methods"), load("j71_motifs")
     ids, failing, points = m15_points(args.cache)
     failing_points, failing_ids = failing_only(points, failing, ids)
-    settings = {"quantiles": tuple(args.quantiles), "damping": args.damping, "convergence_iter": args.convergence_iter}
+    settings = {"quantiles": tuple(args.quantiles), "damping": args.damping, "convergence_iter": args.convergence_iter,
+                "min_multiples": tuple(args.min_multiples)}
     axes, levels = affinity_axes(failing_points, failing_ids, args.name, **settings)
     ward = cm.axes_from(points, failing, ids, "ward")[:BUDGET]  # m15's axes
     checks = {"levels": level_summary(levels), "axes": len(axes),
