@@ -5,6 +5,14 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — Mock-paper review r18, citation audit r13, and findings housekeeping
+
+Merged mock-paper review round 18 and citation audit round 13 onto `main`, rebuilt the merged 21-page PDF cleanly (0 undefined references, 0 overfull lines, body ending on page 9), and reconciled `research/findings.md`.
+
+- **Mock NeurIPS paper review round 18** ([`results/h21/review-20261211-r18.md`](../results/h21/review-20261211-r18.md), commit `0f5b4aa`). Verified Table 7's TF++ H4 score correction against `adapters/simlingo/sweep_local.py:113-148` and `docs/research/experiments/closed-loop-s6/score.py:86-87` (closing Concern 108) and tightened the caption to credit Bench2Drive's scenario runner and the leaderboard formula (Concern 114). Audited Section 4.2 retention (all 8 values matched `dashboard/src/data/transfer.json`) and widened the pool-size caveat to cover window-mean views too (Concern 113). Updated the exploratory try count to 283 (Concern 47) and fixed Concerns 110, 111, 112, and 115.
+- **Mock NeurIPS paper citation audit round 13** ([`results/h21/cite-audit-neurips-20261211-r13.md`](../results/h21/cite-audit-neurips-20261211-r13.md), [`results/h21/cite-verify/ledger.md`](../results/h21/cite-verify/ledger.md)). Checked all 25 citations in Sections 1–2 and all 23 bib entries against primary records (0 unsupported), closed Domino and Dr. VLA primary-text gaps, fixed the `docs/mock-paper/neurips/refs.bib` header comment, and re-verified all 9 internal claims from review r16.
+- **Housekeeping.** Updated `research/findings.md` item 6 to state the actual Holm-Bonferroni reason for Lane T's 0.025 threshold (smaller p-value tested first) and to match `sweep_local.py`'s runner attribution.
+
 ## 2026-12-11 — Small-axis displacement check: the j40-j77 rows do not lose to m23 through route-L8 (not supported)
 
 Earlier reports guessed why 37 method rows (j40 to j77) score below the reference row m23 on the H21b development

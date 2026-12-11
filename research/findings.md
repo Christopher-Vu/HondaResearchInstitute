@@ -39,14 +39,14 @@ says what they mean together; every number below is copied from them.
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
 6. **Lane T (TF++) retraining: A2 below A0 but misses the Holm level; A1 and A3 dropped as much (descriptive) (pre-registered, scored once 2026-12-09).**
    Caption-targeted A2 failed 79.8% vs released A0 87.4%: +7.7 points [0.0, 16.3], one-sided p 0.027. Holm across
-   the two lanes sets Lane T's level at 0.025 (Lane P's H1 failed), so H1 misses and no pre-registered hypothesis
+   the two lanes tests Lane T's smaller p-value first at 0.025 (alpha/2; Lane P's p is 0.43), so H1 misses and no pre-registered hypothesis
    passes; H2 untested (A2 vs A3 -1.0 [-10.9, 6.9]). Generic A1 81.2% (+6.2 [1.0, 12.1]) and hazard-targeted A3
    78.8% (+8.6 [0.5, 19.0]) gained as much (descriptive, uncorrected): every fine-tuned version, at equal frame
    budget, failed less, so the caption groups are not shown to add anything over generic fine-tuning. 27 routes x 15 seeds, 405 drives per arm, none lost
    (`results/closed-loop/score-T.json`, `holm.json`).
    Secondary checks (`results/closed-loop/checks-T-fixed.json`): H3 (descriptive, 288 paired drives on 144 authored
    dev routes) +2.78 [-4.17, 9.72] points, one-sided p 0.234 (A0 60.4% vs A2 57.6% failing). H4 first read invalid
-   (`checks-T.json`, -195.1; TF++'s scenario runner rewarded driving faster than traffic and pushed single route
+   (`checks-T.json`, -195.1; the Bench2Drive scenario runner used for TF++ logged a minimum-speed event above 100%, whose leaderboard factor pushed single route
    scores up to 33,296 on a 0-100 scale); post hoc corrected H4 +1.88 [-1.83, 5.30], one-sided lower bound -1.18 >= -2,
    non-inferior on 59 of 60 Bench2Drive routes (118 pairs, none lost; correction in `adapters/simlingo/sweep_local.py`, commit `2c33d3f`).
 7. **Lane P secondary checks (Chris, 2026-12-08 and 2026-12-10 rescore).** H3: retraining did not change failures on authored dev routes
