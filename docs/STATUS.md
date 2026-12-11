@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-10 ~02:30 PT (all closed-loop scoring done: no preregistered hypothesis passes; H4 non-inferior in Lane T, not in Lane P)
+Last updated: 2026-12-10 ~23:30 PT (closed loop round 2 started: split tagged, base discovery drives running, checks 4b/4c done)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -33,6 +33,24 @@ Last updated: 2026-12-10 ~02:30 PT (all closed-loop scoring done: no preregister
 **2026-12-08 ~11:00 PT: H27 read, locked result `no_conclusion`** (m23 ratio 1.27 on fresh SimLingo seeds 27+28;
 `results/h27/report.md`). In the NeurIPS mock paper, findings and research page. Seed 29 (A5000) still driving for the
 descriptive three-seed read (job h27-read3). Lane P H3/H4 scored by Chris (`results/closed-loop/checks-P.json`).
+
+**2026-12-10 ~23:30 PT: closed loop round 2 under way** (brief: `chris-plans/round2-brief.md`, git-ignored; Lane T only;
+goal a significant, large win for discovered-failure targeting over the hazard and generic arms on held-out Fail2Drive):
+- **Split** tagged `r2-split-v1` (`docs/research/experiments/closed-loop-r2/`): practice = round 1's 27 read routes + 8
+  drawn unseen pairs (35); test = 65. H5 never ran, so only the 27 were seen.
+- **Discovery drives** (base TF++ only): 73 unseen generalisation routes x seeds 107-112, frames captured
+  (42902691-710; two false starts in WHAT_BROKE 2026-12-10). Then scene-centric re-captioning (4a), which waits for
+  Chris to rotate the API key; round-2 API cap $40.
+- **4b expert audit** (`results/closed-loop/r2/expert-audit.md`, measured): round 1 trained on 7-16 expert routes per
+  target; expert solves 4 of 6 targets cleanly, caption mode 3 and hazard 7 about 2 in 3; dark frames come from the
+  collector's own weather draw.
+- **4c window eval** (`results/closed-loop/r2/window-check.md`): moot. Median trigger is 60 m in, only 6/100 routes
+  would be cut; round 2 uses full routes.
+- **New scenario kind "stock"** (compile.py, spec.py, spec_writer prompt; both arms): 34 stock leaderboard scenario
+  types at their training-route placements (Town12), parameters within stock ranges, dev variants on 18 held-out
+  roads (`results/closed-loop/r2/stock-scenarios.json`).
+- **Power:** `closed-loop-power/power.py --comparator` simulates arm-vs-arm; early estimate job 42904203.
+- **Next:** approval point A2 (~Dec 13): targets, targeted test route count (aim >= 30), power simulation.
 
 **2026-12-10 ~02:30 PT: closed-loop scoring complete** (measured; post-hoc harness fixes, both made after the first read):
 - Lane P, rescored after the scenario-file fix (`results/closed-loop/checks-P-fixed.json`; 59 Bench2Drive routes, only
