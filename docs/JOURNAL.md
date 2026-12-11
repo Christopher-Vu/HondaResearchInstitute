@@ -5,6 +5,27 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — Seed-repeat check on H21b and H27: m23's lead shrinks with pool size, not with copies (post hoc)
+
+An earlier decomposition found that m23's best match for PedestriansOnRoad on H21b (the three-seed SimLingo dev pool)
+rests on one Fail2Drive pair, `f2d-86`, which failed under all three traffic seeds. Repeated seeds of one scenario
+sit close together, so the route-level Jaccard score could reward a method for grouping copies of one scenario. This
+session tested that, protocol first, by rescoring stored axes only: nothing was refit, nothing was tuned on H27, and
+the tries count stays 283. Report: [`results/h21/seed-repeat-inflation/report.md`](../results/h21/seed-repeat-inflation/report.md).
+
+- **Every row groups seed copies (measured).** Every row's groups, the unfitted behaviour and infraction baselines
+  included, hold fewer distinct pairs than random groups of the same size. The failing units are copies too:
+  PedestriansOnRoad's 9 failing routes come from 4 pairs.
+- **Merging copies leaves m23's score unchanged (0.190 to 0.193) but raises the random floor (0.090 to 0.134).** So
+  m23's lead over the behaviour baseline in floor-ratio units falls from 0.63 to 0.33. The locked rule reads this as
+  "seed repeats carry part of it". A matched-size check disagrees: with one seed per pair the lead is 0.38, and with
+  33 whole pairs (repeats kept) it is 0.37. The cut follows the smaller failing pool, not the copies.
+- **The H21b-to-H27 drop gives no clear reading:** the two collapse variants land in different bands. Looked at
+  after the fact, with both pools at the same 100 pairs, m23 still falls (1.44 to 1.07 of the floor) while both
+  unfitted baselines rise a little. The intervals are wide and H27 stays `no_conclusion`.
+- **Lesson.** Ratio leads move with the size of the failing pool, so a rule stated in ratio units needs a
+  matched-size control to be read. Commits edc3999 (protocol), 5663c3f (code), ebfae39 (outputs).
+
 ## 2026-12-11 — Method search j91–j92: affinity propagation exemplar clustering (no lead; 287 tried)
 
 Laptop worker 20261211-025855-2236 ran one more exploratory method family on the dev pool, H21b (SimLingo seeds
