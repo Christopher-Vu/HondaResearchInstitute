@@ -724,6 +724,7 @@ The comparison asks whether a method groups failures well. A second test asks
 whether the groups are useful: if a model is retrained on new scenarios written
 from them, does it fail less?
 % date: plan approved and tagged 2026-12-04 (docs/prereg-closed-loop.md, Status) -- tag reused from ../main.tex
+% verified (review 2026-12-11 r19, concern 118): the tag is absent from this clone and from its landing repo (git tag -l), but exists on the project's GitHub repo (git ls-remote --tags): annotated, tagger Christopher, 2026-12-04 14:22:00 PT, "closed-loop prereg, approved by chris 2026-12-04", on commit a684710, which is not on GitHub main; main holds 9b9bb92 ("approve closed-loop prereg; ...", same author time 14:22:00 PT), whose docs/prereg-closed-loop.md blob 9312a82 equals a684710's and HEAD's (git log: no later commit touches the file); freeze tags closed-loop-freeze-P 2026-12-04 15:16 PT (3406792) and closed-loop-freeze-T 2026-12-06 16:01 PT (365d104) come after it; stated under the Timeline (Appendix H)
 This test has its own plan, tagged \code{closed-loop-prereg-v1} on 2026-12-04.
 % date: Lane P arms fine-tuned by 2026-12-03 04:40 PT (docs/STATUS.md, 2026-12-03 entry)
 Lane P's fine-tunes had already run, by 2026-12-03, but the tag preceded every
@@ -869,7 +870,8 @@ PlanT it is not shown. The first read gave \ci{-0.19}{-2.80}{2.40} (bound
 $-2.35$) on 47 of 60 routes, as one route fails setup and 12 ran without
 their scenario files; rerun with the files, 59 routes give
 \ci{-1.39}{-3.81}{1.01} (bound $-3.42$). TF++'s first read was invalid, as
-its scenario runner gave driving scores above 100; corrected, A2 $-$ A0 is
+% review 2026-12-11 r19 fix (d), concern 114 closed: "its scenario runner" -> "its Bench2Drive runner", the runner named as in Table 7's caption (adapters/simlingo/sweep_local.py:113-125 docstring; docs/WHAT_BROKE.md, 2026-12-10, "Lane T runs Bench2Drive's scenario runner")
+its Bench2Drive runner gave driving scores above 100; corrected, A2 $-$ A0 is
 \ci{+1.88}{-1.83}{5.30} (bound $-1.18$), so non-inferiority
 holds. Both fixes came after H4 was read.
 
@@ -1596,6 +1598,7 @@ Date & Event \\
 % date: 2026-11-29 first floor; 2026-11-30 refresh to 100,000 draws and one family of 16 (results/h21/chance-floor/report.md; docs/JOURNAL.md) -- tag reused from ../main.tex
 2026-11-29 & Chance floor added (post hoc); redone 2026-11-30 with one bar for 16 \\
 % date: 2026-12-04 (docs/prereg-closed-loop.md, Status; tag closed-loop-freeze-P) -- tag reused from ../main.tex
+% verified (review 2026-12-11 r19, concern 118): closed-loop-prereg-v1 is on the GitHub repo only, tagger date 2026-12-04 14:22 PT, on a684710 (off main; main's twin 9b9bb92 holds the same plan file); closed-loop-freeze-P 2026-12-04 15:16 PT (git for-each-ref); the paragraph under this table says this
 2026-12-04 & Closed-loop plan \code{closed-loop-prereg-v1}; Lane P frozen \\
 % date: 2026-12-06, commit caee3cc (results/closed-loop/score-P.json; docs/JOURNAL.md, 2026-12-06) -- tag reused from ../main.tex
 % date: Lane T frozen 2026-12-06 (docs/STATUS.md, Current position)
@@ -1611,6 +1614,14 @@ Open & Independent rescore and the chance rival: wait for the rows' groups \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+% verified (review 2026-12-11 r19, concern 118): see the tag comment in Section 5; git ls-remote --tags on the GitHub repo; git log -- docs/prereg-closed-loop.md; git rev-parse 9b9bb92:docs/prereg-closed-loop.md = 9312a82 = the tagged commit's blob; freeze tags from git for-each-ref refs/tags
+The plan's tag, \code{closed-loop-prereg-v1} (2026-12-04, 14:22 PT), is on the
+project's GitHub repository but points to a commit outside its main history.
+The main history's approval commit, \code{9b9bb92}, has the same author time
+and a byte-identical plan file, which no later commit has changed. Both freeze
+tags, \code{closed-loop-freeze-P} (2026-12-04, 15:16 PT) and
+\code{closed-loop-freeze-T} (2026-12-06), come after it.
 
 % review 2026-12-09 r7 fix (d), concern 29: NeurIPS paper checklist. Questions follow the official
 % NeurIPS 2025 checklist; every answer cites a committed file. No new number was computed for it.
