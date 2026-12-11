@@ -586,6 +586,7 @@ weak. m23 and m40 were frozen on seed 24's scores alone, but whether outcomes of
 seeds 25 and 26 were seen before the freeze cannot be told from the record.
 % measured (post hoc): pool-size draws m23 median 1.51 (34 pairs) to 2.11 (100), B3-infraction 2.20 to 2.38 (results/h21/pool-size/report.md; protocol 3f15a64)
 % measured (post hoc): m23 ratio 1.09/1.01/1.04 on single seeds, 2.00/1.64/1.86 on two-seed pools, 2.11 on three; B3-infraction 2.00-2.42 throughout (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json)
+% review 2026-12-11 r18 tag fix: in-sample-reference.json holds the single-seed and two-seed pools only; the three-seed 2.11 is results/h27/read.json in_sample_ratio_m23 2.1088 and results/h21/pool-size/draws.json n100-full m23 2.107, where B3-infraction is 2.376, inside 2.00-2.42
 % measured: single seeds s24, s25, s26 admit 1, 2 and 2 primary units with 52, 56 and 66 failing routes (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json); review 2026-12-08 r3 fix (d)
 Pool size matters for these ratios. On the dev pool (seeds 24--26), m23's
 ratio is about 1.0 on a single seed, 1.64 to 2.00 on two seeds and 2.11 on all
@@ -601,8 +602,9 @@ So a ratio compares cleanly only between pools of similar size.
 % measured (post hoc): subsets grow from a median 59 failing routes and 2.5 units at 34 pairs to 174 and 6 at 100 (results/h21/pool-size/report.md:13-16); UniAD 837 failing, 2 units (docs/research/comparison-table.md:6-8); review 2026-12-08 fix (b)
 UniAD's pool has more failing routes than SimLingo's (837 against 357) but only
 two units, fewer than the smallest subsets' median of 2.5 units at 34 pairs.
+% review 2026-12-11 r18 fix (b), concern 113: "the finalists' ratio" applied the size caveat to the rows that fell only; the same subsets show query-mean, a window-mean view, rising more than m23 (1.46 to 2.32, +0.86, against +0.60; results/h21/pool-size/report.md:13-16; results/h21/pool-size-img/report.md:19), and the tagged img-mean is untested for size (pool-size-img/report.md:39-42), so the caveat covers the views that kept their level too
 The subsets change failing routes and unit count together, so they do not say
-which way pool size would move the finalists' ratio on UniAD.
+which way pool size would move the finalists' or the window-mean views' ratios on UniAD.
 
 \paragraph{Fresh seeds (H27).}
 % design: H27 locked before any route drove; held at R >= 1.7, fell at R <= 1.2, otherwise no_conclusion (docs/research/experiments/h27-fresh-seeds/protocol.md, with amendments)
@@ -1374,14 +1376,16 @@ H4 corrected, post hoc & \multicolumn{2}{r}{$+1.88$ $[-1.83, +5.30]$} & bound $-
 \bottomrule
 \end{tabular}
 % design: 27 targeted routes, seeds 301-315 (docs/prereg-closed-loop.md, section 6)
+% verified against code (review 2026-12-11 r18, concern 108): adapters/simlingo/sweep_local.py:113-125 (commit 2c33d3f), min_speed_overcredit returns the product of the leaderboard factor 1 - 0.3 x (1 - p/100) over min-speed messages whose p ("Average speed is p% of the surrounding traffic's one") is >= 100, each factor >= 1, and its docstring says Bench2Drive's scenario runner logs that event at every checkpoint; :146 sets score_composed_lb2 = score_composed / that product, so the factors are divided back out and nothing else changes; docs/research/experiments/closed-loop-s6/score.py:86-87 (same commit) makes H4's driving score score_composed_lb2. Arithmetic of tests/test_local_sweep.py (b2d_11755, TF++ A0 s301) recomputed: factors 7.4706 and 7.0882, product 52.953; logged penalty 0.6 x 0.9150 x 52.953 = 29.07 (docs/WHAT_BROKE.md, 2026-12-10); score 2906.98 / 52.953 = 54.90 = 100 x 0.6 x 0.9150. Not checkable here: "all 236 corrected scores lie in 0-100" and "Lane P's H4 is identical either way" (WHAT_BROKE), since per-route records are not in this clone; checks-P-fixed.json (4b3d72e, 01:24 PT) predates 2c33d3f (18:11 PT)
 \caption{Lane T (TF++) on its 27 targeted routes, 15 seeds each, as
 Table~\ref{tab:lanep}. The level for H1 is Holm's over the two lanes. The
 descriptive $p$ values are uncorrected. H3: 288 paired drives on 144 authored
 development routes (A0 60.4\%, A2 57.6\% failing). H4: 59 of 60 Bench2Drive
-routes, two seeds, none lost. Its first read was invalid, because TF++'s
-scenario runner rewarded driving faster than traffic and pushed single route
-scores above 100 (up to 33{,}296); the corrected score divides that reward
-back out, a fix made after H4 was read.}
+routes, two seeds, none lost. Its first read was invalid. The Bench2Drive
+scenario runner used for TF++ logs a minimum-speed event even when the car is
+faster than traffic, and the leaderboard's factor for that event is then above
+1, which pushed single route scores above 100 (up to 33{,}296). The corrected
+score divides those factors back out, a fix made after H4 was read.}
 \label{tab:lanet}
 \end{table}
 
@@ -1404,6 +1408,12 @@ Lane T's $p$ is the smaller, so Holm's first step tests it at 0.025; its
 $p = 0.027$ misses that level, the procedure stops there, and Lane T's H2 is
 not tested either. The 0.05 that \code{holm.json} lists for Lane P is the level
 of the second step, which was never reached.
+% design: the plan fixes the negative H4 sentence "Driving score on Bench2Drive dropped by more than the 2-point margin (lower bound L)" (docs/prereg-closed-loop.md:192, section 8); measured: Lane P H4 -0.19 [-2.80, 2.40], bound -2.35 (checks-P.json) and -1.39 [-3.81, 1.01], bound -3.42 (checks-P-fixed.json): both point estimates are drops smaller than 2 and both intervals include 0; review 2026-12-11 r18 fix (c), concern 111
+For Lane P's H4 we write that non-inferiority is not shown, in place of the
+plan's fixed sentence that the score ``dropped by more than the 2-point
+margin''. A lower bound below $-2$ does not rule out such a drop, but it does
+not show one either: both reads estimate a smaller drop ($-0.19$ and $-1.39$),
+and both intervals include 0.
 % design: Lane T replay is "the garage routes after A1's", from the list the generic data come from, "the same for every arm", mixed 1:1 in every batch; the released TF++ training set is private (docs/research/experiments/closed-loop-s4/assemble.py:10-14, :73-80, :97-98; docs/prereg-closed-loop.md:37, :47-53); estimate: 34,000 arm frames + 30,535 replay frames (dry run) = about 64,500 new frames per arm, of which the 6,800 targeted frames are about 10%; review 2026-12-10 r13 fix (c), concern 75
 % cite audit r10: "private" withdrawn; the checkpoint (huggingface.co/SimonGer/TFv5, all_towns) re-uploads CARLA Garage's pretrained models, whose README says "We released the dataset we used to train the released model" (CC BY 4.0; raw.githubusercontent.com/autonomousvision/carla_garage/master/README.md, fetched 2026-12-10) (results/h21/cite-audit-neurips-20261210-r10.md, Task 1)
 In Lane T the replay is not TF++'s own training data, which is public. It
