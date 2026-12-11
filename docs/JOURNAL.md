@@ -5,6 +5,31 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — Method search j91–j92: affinity propagation exemplar clustering (no lead; 287 tried)
+
+Laptop worker 20261211-025855-2236 ran one more exploratory method family on the dev pool, H21b (SimLingo seeds
+24 to 26). Every family from j40 to j85 changed how a failing route is represented and kept Ward's tree to group the
+routes. This one kept m15's exact points and swapped the grouping for affinity propagation, a method with no tree.
+It picks real failing routes as "exemplars", and every other route joins its most similar exemplar. Code:
+`src/discovery/j91_affinity.py` and `tests/test_j91_affinity.py`. Report: `results/h21/j91/report.md`. Rows:
+VARIANTS.md section "laptop j91+".
+
+- **No lead (measured).** The rank-averaged difference from m23 was −0.081 [−0.235, +0.044] for j91 and −0.042
+  [−0.148, +0.026] for j92. Neither interval is above zero, so nothing is frozen and H27 was not read. The family
+  stopped after 2 of its 5 tries under its stop rule.
+- **One deviation from the brief.** The brief's setting of damping 0.9 with 30 quiet iterations stopped early in a
+  planted test, at a worse solution, so the worker used 100 quiet iterations. On H21b this gives the same j91 grouping
+  as 30 or 200.
+- **j92 fixed a design gap found label-free.** j91 was meant to run from coarse groups to fine ones, but on these points
+  even its coarsest setting gave 14 groups. j92 added coarser settings and reproduced m23's top-10 exactly (0.395). Its
+  rank-averaged score was still lower, because it lacked one of m15's small groups.
+- **What the scores showed (post hoc, descriptive).** On H21b, the PedestriansOnRoad unit, which has 9 failing routes,
+  rests on two of m15's small groups, of 4 and 7 routes. m23's top-10 score for this unit comes from the 4-route group,
+  and its rank-averaged score comes mostly from the 7-route group, which sits second in m23's list. This explains why
+  so many recent families lost this unit: none of them kept both groups. It is a dev-pool fact about one unit, not a
+  method result.
+- **Count.** 285 + 2 = 287 methods tried (reconciled after parallel j86–j87).
+
 ## 2026-12-11 — Mock-paper review r18, citation audit r13, and findings housekeeping
 
 Merged mock-paper review round 18 and citation audit round 13 onto `main`, rebuilt the merged 21-page PDF cleanly (0 undefined references, 0 overfull lines, body ending on page 9), and reconciled `research/findings.md`.
