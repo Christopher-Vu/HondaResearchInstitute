@@ -5,6 +5,36 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — Mock paper review round 19: one H27 sentence holds only when routes are counted
+
+This session finished the 19th hostile review of the NeurIPS-format mock paper (`docs/mock-paper/neurips/main.tex`).
+An earlier session started it and saved one commit, which was cherry-picked here. Report:
+[`review-20261211-r19.md`](../results/h21/review-20261211-r19.md).
+
+- **One claim was narrower than written.** Section 4.2 said the finalists' fall on the fresh seeds (H27) fits a
+  winner's curse but the infraction log's fall does not. A winner's curse means that rows chosen for a high dev score
+  score lower on new data. That reading counts every route, so a pair driven under three seeds counts three times.
+  The new seed-repeat check counts each Fail2Drive pair once. On that count, from the dev pool to H27, m23 falls from
+  1.44 to 1.07 times the random floor, and the infraction log rises from 1.56 to 1.63 (measured; the intervals are wide
+  and no interval was computed for the difference). The sentence now says "counted by route". The paper paid for the
+  new words with a shorter sentence on the same page, so the body still ends on page 9.
+- **Appendix E got a paragraph on seed copies** (measured, post hoc). Each of the six rows checked groups seed copies
+  more than random groups do. PedestriansOnRoad's 9 failing routes come from 4 pairs, and m23's best group there holds
+  3 copies of pair `f2d-86`. That one unit carries the whole of m23's lead over the j40-j77 tries
+  (+0.086 [−0.037, 0.219]).
+- **The closed-loop plan's tag is real but was not in our clone.** `closed-loop-prereg-v1` is on the GitHub repo,
+  dated 2026-12-04 14:22 PT, but it points to a rebased twin of our approval commit 9b9bb92 that is not on `main`. The
+  plan file is byte-identical in both, and no later commit changed it. The paper keeps the tag and now says this under
+  its Timeline. Fetching the tag into the landing repo is left to the orchestrator.
+- **Section 5 was checked number by number** against the closed-loop score files, the Holm file, the four check
+  files, both freeze records and the plan. Everything matched. Two wording fixes came from it: the TF++ runner is now
+  named as Bench2Drive's, and Table 7 says why H4 has 59 of 60 routes.
+
+Build gate passed: exit 0, no undefined references, no overfull lines, body ends on page 9, References at raw line 52.
+The paper is now 22 pages. Still open: "kept their level" covers a retention of 0.93, and per-route H4 records (Chris).
+
+---
+
 ## 2026-12-11 — Round 2 overnight: the test half fails less than expected, and a dose test
 
 - **Discovery drives** (base TF++ on the 73 unseen generalisation routes x 6 new seeds) are nearly done. Seed 109's
