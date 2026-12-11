@@ -643,7 +643,9 @@ selected, and behaviour stayed within 0.02 of their lower ends (1.62 against
 1.60 to 1.77; 1.19 against 1.17 to 1.51). \code{query-mean} has no two-seed
 reference and is at 1.70. A winner's curse would push the selected rows below
 their range and spare the others. The finalists fit that, but the infraction
-log does not.
+% review 2026-12-11 r19 fix (c), concern 117: "does not" holds for route counts only; counted by distinct pairs (seed copies and slice/twin merged), the dev pool (all three seeds) to H27 gives m23 1.44 -> 1.07 at the point, B3-infraction 1.56 -> 1.63 and B3-behaviour 1.12 -> 1.23, floors 0.134 and 0.137; m23's drop 0.376 [-0.162, 0.844], B3-infraction's -0.068, no interval on the difference between drops (results/h21/seed-repeat-inflation/report.md:30-34, :96-101, :121-128; seed-repeat.json pools.*.scoring.pair, drop_h21b_minus_h27.pair, read in this review; protocol edc3999 before run.py 5663c3f); paid for by the B3-infraction sentence in "Behaviour is a weak bar" below, same page
+log, counted by route, does not. Counted by distinct pairs, it rose from the
+dev pool to H27 while m23 fell (Appendix~\ref{app:h27}).
 % measured (post hoc, exploratory): 24 rows rescored on H21b and H27; the H21b top 5 lose more than the other 19, 0.091 [0.018, 0.158] on the VARIANTS.md three-unit score and 0.30 [0.17, 0.45] on the floor ratio; the floor-ratio top 5 are j68, B3-infraction, query-mean, m23 and j66 (results/h21/rank-transfer/report.md, Answer, Scores, Statistics; rank-transfer.json, statistics.*.drop, recomputed in this review); review 2026-12-10 r14 fix (c), concern 87; query-mean is a try fixed by the plan, not picked on H21b (docs/prereg-views.md, Rows; Section 4.2 above), so "not chosen on the dev pool", not "never searched"
 A post hoc, exploratory rescore of 24 dev-pool rows on H27 shows the same mix:
 % review 2026-12-10 r15 fix (d), concern 87 nit: "on both scores" now names them, as Appendix E does
@@ -691,9 +693,9 @@ views' intervals against behaviour include 0 (Table~\ref{tab:uniad}).
 Behaviour scores 2.10 times the floor on SimLingo but 0.95 times it on UniAD,
 where, at the size most favourable to chance, 54\% to 59\% of random draws reach
 its score of 0.029. So on UniAD a row
-can rank above behaviour without being clearly above chance. B3-infraction is an
-example: it ranks above behaviour, yet 12\% to 14\% of random draws reach its
-score.
+can rank above behaviour without being clearly above chance. B3-infraction is
+one: 12\% to 14\% of random draws reach its score.
+% review 2026-12-11 r19 cut, paying for concern 117 on the same page: "is an example: it ranks above behaviour, yet" -> "is one:"; that it ranks above behaviour is in Table 2 (+0.015 [0.002, 0.042]) and in the sentence before
 % measured: B3-infraction 0.044, share 0.124 and 0.138 (report.md, section C) -- tag reused from ../main.tex
 % review 2026-12-08 r3 fix (d): repeated "Floors exist only for ..." sentence removed; it stays in Setup, Chance floors
 
@@ -1289,6 +1291,36 @@ have an interval against m23 wholly above 0 (on the floor ratio the median
 interval is 1.59 wide; the largest lead is 0.40), so its rule froze no row and gave no answer:
 % cite audit 2026-12-10 r12: "cannot separate any logged row from m23" overstated; on the floor ratio j46 [-1.62, -0.06] and j58 [-1.54, -0.10] lie wholly below m23, and on the three-unit score B3-behaviour and img-mean-allseq do (results/h21/freeze-rule/freeze.json, margins.B.h21b and margins.A.h21b, read this round); what holds is that no row is shown above m23 (report.md:13-20)
 the 100-pair dev pool cannot show any logged row above m23.
+
+\paragraph{Seed copies (post hoc, exploratory).}
+% measured (post hoc, exploratory): on H21b every row's first 10 distinct axes are below random on pair fraction, m23 0.361 (random 0.521), B3-infraction 0.460 (0.680); PedestriansOnRoad 9 failing slice routes from 4 pairs; m23's best PedestriansOnRoad axis rank 9, 4 routes, 2 pairs, 3 routes from f2d-86 under 3 seeds (mean seeds per pair 2.0, one pair multi-seed), Jaccard 0.444 (results/h21/seed-repeat-inflation/report.md:12-16, :61-84; seed-repeat.json pools.h21b.concentration, read in this review; protocol edc3999 before run.py 5663c3f); review 2026-12-11 r19 fix (c), concern 119
+% measured (post hoc, protocol-first): over the 35 source-first j40-j77 rows (R), top-10 deficit G = m23 minus row +0.086 [-0.037, 0.219], unit deficits PedestriansOnRoad 0.263, CustomObstacles -0.004, Wall 0.000 ((0.263 - 0.004)/3 = 0.086); m23's best PedestriansOnRoad axis is m15-source rank 7, pool rank 9, 4 routes; no route-L8 axis above 0.068 on that unit; reading NOT SUPPORTED, cause not identified (results/h21/small-axis-displacement/report.md:3-7, :38-49, :63-65; displacement.json summary.top10, read in this review; protocol 3403569 before run.py 0c50bde); review 2026-12-11 r19 fix (c), concern 119
+Each pair drives once per traffic seed, so the dev pool holds up to three
+copies of a scenario and H27 two. A check whose protocol was committed before it
+ran covered six rows (both finalists, both B3 rows, \code{query-mean} and
+\code{img-mean-allseq}). On the dev pool each row's first 10 groups hold fewer
+distinct pairs than random groups of the same sizes, the never-fitted
+infraction log included, and the units are copies too: PedestriansOnRoad's 9
+failing routes come from 4 pairs. m23's best match on that unit is a 4-route group
+from its approach-window list (Table~\ref{tab:methods}), and 3 of its routes are
+one pair (\code{f2d-86}) under three seeds. A second check found that this unit
+carries the whole of m23's top-10 lead over the 35 later tries (j40 to j77)
+that, like m23, merge a list of their own with m23's whole-route list: the
+mean deficit is 0.086 ($[-0.037, 0.219]$, so not shown to differ from 0), and
+it is 0.263 on PedestriansOnRoad against $-0.004$ and 0.000 on the other two
+units. No group of the whole-route list scores above 0.068 on that unit.
+% measured (post hoc): pair key = base_id with -sNN stripped; floors H21b 0.0901 (route) and 0.1336 (pair), H27 0.0985 and 0.1367; m23 score 0.190 -> 0.193, ratio 2.107 -> 1.442; 174 failing routes -> 59 failing pairs; pair ratios H21b -> H27: m23 1.442 -> 1.067, B3-infraction 1.562 -> 1.630, B3-behaviour 1.116 -> 1.225; drops m23 0.376 [-0.162, 0.844], B3-infraction -0.068, B3-behaviour -0.109; "no interval was computed for the difference between drops"; drop reading "no clear finding (bands differ)"; H27 no_conclusion unchanged (results/h21/seed-repeat-inflation/report.md:20-34, :94-101, :121-128, :158; seed-repeat.json, read in this review); review 2026-12-11 r19 fix (c), concern 117
+Counted by distinct pairs instead of routes, m23's dev-pool score barely moves
+(0.190 to 0.193), but its ratio falls from 2.11 to 1.44, because 174 failing
+routes become 59 failing pairs and the floor rises (0.090 to 0.134). Both
+pools then hold the same 100 pairs and almost the same floor (0.134 and 0.137).
+From the dev pool to H27, m23 falls from 1.44 to 1.07, while the infraction log
+rises from 1.56 to 1.63 and behaviour from 1.12 to 1.23. So the infraction
+log falls from the dev pool to H27 when routes are counted
+(Table~\ref{tab:h27}) but not when pairs are. The intervals are wide (m23's drop 0.376,
+$[-0.162, 0.844]$), no interval was computed for the difference between
+drops, and the check's own rule gives no clear finding on m23's drop. H27's locked
+reading is unchanged.
 
 \paragraph{Single seeds, the seeds-25-26 pool and the secondary metric.}
 % measured (post hoc): single-seed ratios, m23 1.09, 1.01, 1.04 on seeds 24-26 and 0.93, 1.32 on 27, 28; B3-infraction 2.11, 2.42, 2.01 against 1.88, 1.65; B3-behaviour 1.42, 1.65, 1.51 against 0.88, 1.07; no fresh seed below any row's rule bar; 1 or 2 primary units per seed (results/h21/per-seed-floor/report.md, Answer, table, Limits; protocol 9bab6aa, result 08202fb); review 2026-12-09 r8 fix (c), concern 45
