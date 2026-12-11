@@ -83,7 +83,8 @@ def failed(outcome: dict) -> float | None:
 
 
 def driving_score(outcome: dict) -> float | None:
-    return None if outcome.get("success") is None else float(outcome["score_composed"])
+    # score_composed_lb2: min-speed checkpoints at or above traffic speed carry no factor (WHAT_BROKE 2026-12-10)
+    return None if outcome.get("success") is None else float(outcome["score_composed_lb2"])
 
 
 def describe(runs: dict) -> dict:

@@ -13,6 +13,7 @@ import argparse
 import json
 import os
 import random
+import re
 import signal
 import socket
 import subprocess
@@ -109,6 +110,21 @@ def creep_events(evaluator_log: Path) -> int:
     return sum(value == 14 and (index == 0 or values[index - 1] != 14) for index, value in enumerate(values))
 
 
+def min_speed_overcredit(infractions: dict[str, list[str]]) -> float:
+    """Product of the min-speed penalty factors logged for checkpoints at or above traffic speed.
+
+    Bench2Drive's scenario runner logs a min-speed event at every checkpoint, and the leaderboard's factor
+    1 - 0.3 * (1 - p / 100) exceeds 1 when p > 100, so a fast route's penalty can pass 1 (TF++ score 2907 on one route).
+    Leaderboard 2.0's runner logs only p < 100; dividing by this product gives that score.
+    """
+    product = 1.0
+    for message in infractions.get("min_speed_infractions", []):
+        found = re.search(r"is ([\d.]+)%", message)
+        if found and float(found.group(1)) >= 100:
+            product *= 1 - 0.3 * (1 - float(found.group(1)) / 100)
+    return product
+
+
 def route_outcome(output: Path) -> dict[str, Any]:
     """Status, stall columns and, only for a valid driving outcome with its scenario played, the scores."""
     record: dict[str, Any] = {"longest_stationary_sim_seconds": longest_stationary_seconds(output / "controls.jsonl"),
@@ -127,6 +143,7 @@ def route_outcome(output: Path) -> dict[str, Any]:
             **entry["scores"], **entry["meta"],
             "infractions": {name: count for name, count in counts.items() if count},
             "success": entry["status"] in {"Completed", "Perfect"} and not any(counts.values()),
+            "score_composed_lb2": entry["scores"]["score_composed"] / min_speed_overcredit(entry["infractions"]),
         })
     return record
 

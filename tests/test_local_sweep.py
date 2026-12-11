@@ -99,3 +99,13 @@ def test_skipped_scenario_is_unscored_even_though_bench2drive_scores_it(tmp_path
     (tmp_path / "run" / "evaluator.log").write_text("Skipping scenario 'InterurbanActorFlow_1' due to setup error\n")
     row = sweep_local.route_record({"id": "1", "scenario": "InterurbanActorFlow"}, tmp_path / "run", 1, 400.0, 1)
     assert row["scenario_skipped"] and "score_composed" not in row
+
+
+def test_min_speed_events_at_or_above_traffic_speed_carry_no_penalty():
+    # b2d_11755, TF++ A0 s301: logged penalty 29.07 = 0.6 collision x three min-speed factors
+    fast = ["Average speed is 71.65% of the surrounding traffic's one",
+            "Average speed is 2256.87% of the surrounding traffic's one",
+            "Average speed is 2129.41% of the surrounding traffic's one"]
+    over = sweep_local.min_speed_overcredit({"min_speed_infractions": fast})
+    assert 2906.982905 / over == pytest.approx(100 * 0.6 * (1 - 0.3 * (1 - 0.7165)), rel=1e-4)
+    assert sweep_local.min_speed_overcredit({"min_speed_infractions": fast[:1]}) == 1.0
