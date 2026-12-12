@@ -88,3 +88,36 @@ def paired(intervals):
 ])
 def test_reading_rules(points, intervals, expected):
     assert run.reading(points, paired(intervals)) == expected
+
+
+def toy_model(pairs):
+    return run.Model("toy", [{"id": f"{p}-{i}", "pair": p, "failed": False} for p in pairs for i in range(2)])
+
+
+def test_on_pairs_drops_only_other_pairs_and_refuses_a_missing_one():
+    model = toy_model(["f2d-1", "f2d-2-s28", "f2d-3"])
+    assert [r["id"] for r in run.on_pairs(model, {"f2d-1", "f2d-2"}).routes] == ["f2d-1-0", "f2d-1-1",
+                                                                                  "f2d-2-s28-0", "f2d-2-s28-1"]
+    with pytest.raises(ValueError):
+        run.on_pairs(model, {"f2d-1", "f2d-4"})
+
+
+def test_shared_ratios_reuses_own_draws_when_nothing_is_cut():
+    own = {"m23": np.arange(3.0)}
+    assert run.shared_ratios(toy_model(["f2d-1", "f2d-2"]), Path("unused"), [], own, {"f2d-1", "f2d-2"}) is own
+
+
+@needs_data
+def test_pools_cut_to_shared_pairs_get_the_same_pair_counts_in_every_draw():
+    full = run.load_model("h27", RES3 / "manifest.json", RES3 / "routes.jsonl", None)
+    pools = {seeds: run.Model(str(seeds), [r for r in full.routes if r["seed"] in seeds])
+             for seeds in ((27, 28), (28, 29))}
+    pairs = {seeds: {run.pair_key(r) for r in m.routes} for seeds, m in pools.items()}
+    shared = pairs[(27, 28)] & pairs[(28, 29)]
+    assert pairs[(27, 28)] - shared == {"f2d-59"} and pairs[(28, 29)] == shared
+    counts = {}
+    for seeds, model in pools.items():
+        cut = run.on_pairs(model, shared)
+        weights = run.build_pool({"p": cut}, 50, 0).weights["p"]
+        counts[seeds] = {run.pair_key(r): tuple(weights[:, i]) for i, r in enumerate(cut.routes)}
+    assert counts[(27, 28)] == counts[(28, 29)]

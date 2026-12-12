@@ -3,7 +3,8 @@
     PYTHONPATH=src /opt/miniconda3/bin/python results/h21/h27-seed-pairs/run.py
 
 Every two-seed subset of fresh seeds 27-29, and the three-seed pool, cut from the three-seed data; rows refit per pool
-with floor-ratio-ci's REFIT lines; floor-ratio-ci Part 1's pair bootstrap on the pool's own units and on U4.
+with floor-ratio-ci's REFIT lines; floor-ratio-ci Part 1's pair bootstrap on the pool's own units and on U4. Paired
+differences are drawn on the pairs both pools hold (amendment 2).
 """
 from __future__ import annotations
 
@@ -82,10 +83,27 @@ def bootstrap(model: Model, axes: Path, units: list[str]) -> tuple[np.ndarray, d
     return floors, {row: s / floors for row, s in scores.items()}
 
 
+def on_pairs(model: Model, pairs: set[str]) -> Model:
+    """The pool cut to `pairs`: the routes of any other pair are dropped."""
+    cut = Model(model.name, [r for r in model.routes if pair_key(r) in pairs])
+    if {pair_key(r) for r in cut.routes} != pairs:
+        raise ValueError(f"{model.name} does not hold every shared pair")
+    return cut
+
+
+def shared_ratios(model: Model, axes: Path, units: list[str], own: dict[str, np.ndarray],
+                  shared: set[str]) -> dict[str, np.ndarray]:
+    """A pool's ratio draws on the shared pairs, with its own units and axes: its own draws if it holds no other
+    pair, else the cut pool bootstrapped again (same draw seed, so draws pair with any pool on the same pairs)."""
+    cut = on_pairs(model, shared)
+    return own if len(cut.routes) == len(model.routes) else bootstrap(cut, axes, units)[1]
+
+
 def paired_difference(a: np.ndarray, b: np.ndarray) -> dict:
     diff = a - b
     return {"point": float(diff[0]), "median": float(np.median(diff[1:])),
-            "interval": [float(np.percentile(diff[1:], q)) for q in (2.5, 97.5)]}
+            "interval": [float(np.percentile(diff[1:], q)) for q in (2.5, 97.5)],
+            "points_on_shared_pairs": [float(a[0]), float(b[0])]}
 
 
 def reading(points: dict[str, float], paired: dict[str, dict]) -> str:
@@ -136,12 +154,13 @@ def summarise(model: Model, units: list[str], floors: np.ndarray, ratios: dict[s
 def main() -> None:
     cells: dict[str, dict] = {"primary": {}, "U4": {}}
     draws: dict[str, dict] = {"primary": {}, "U4": {}}
-    pairs, axes_check, rules = {}, {}, {}
+    paired: dict[str, dict] = {"primary": {}, "U4": {}}
+    fitted, pairs, axes_check, rules = {}, {}, {}, {}
     with tempfile.TemporaryDirectory() as work:
         for name, seeds in POOLS.items():
             axes = build(seeds, Path(work) / name)
             model = load_model(name, Path(work) / name / "manifest.json", Path(work) / name / "routes.jsonl", None)
-            pairs[name] = sorted({pair_key(r) for r in model.routes})
+            fitted[name], pairs[name] = (model, axes), {pair_key(r) for r in model.routes}
             rules[name] = units_rule(model)
             if name in COMMITTED_AXES:
                 axes_check[name] = axes_equal(axes, COMMITTED_AXES[name])
@@ -150,13 +169,15 @@ def main() -> None:
                 cells[unit_set][name] = summarise(model, units, floors, draws[unit_set][name])
             if name in READS and (misses := gate_misses(name, cells["primary"][name], cells["U4"][name])):
                 raise SystemExit(f"gate failed, {name}: {misses}")
-            print(name, len(model.ids), cells["primary"][name]["primary_units"],
+            print(name, len(model.ids), len(pairs[name]), "pairs", cells["primary"][name]["primary_units"],
                   {row: round(c["point"], 3) for row, c in cells["primary"][name]["ratios"].items()},
                   "U4", {row: round(c["point"], 3) for row, c in cells["U4"][name]["ratios"].items()}, flush=True)
-    if any(p != pairs["s27-28"] for p in pairs.values()):
-        raise SystemExit("pools hold different pairs, so their draws are not paired")
-    paired = {unit_set: {f"{a} - {b}": {row: paired_difference(draws[unit_set][a][row], draws[unit_set][b][row])
-                                         for row in ROWS} for a, b in DIFFERENCES} for unit_set in draws}
+        for unit_set in paired:
+            for a, b in DIFFERENCES:
+                shared = pairs[a] & pairs[b]
+                ra, rb = (shared_ratios(*fitted[p], cells[unit_set][p]["primary_units"], draws[unit_set][p], shared)
+                          for p in (a, b))
+                paired[unit_set][f"{a} - {b}"] = {row: paired_difference(ra[row], rb[row]) for row in ROWS}
     readings = {unit_set: {row: reading({p: cells[unit_set][p]["ratios"][row]["point"] for p in POOLS},
                                         {d: paired[unit_set][d][row] for d in paired[unit_set]})
                            for row in ROWS} for unit_set in draws}
@@ -164,7 +185,10 @@ def main() -> None:
         readings["U4"]["m23"] == readings["primary"]["m23"]
     out = {"label": "post hoc, descriptive; rescore and refit of frozen rows, not a try",
            "protocol": "results/h21/h27-seed-pairs/protocol.md", "draws": floor_ratio_ci.DRAWS,
-           "floor_draws": floor_ratio_ci.FLOOR_DRAWS, "pairs": len(pairs["s27-28"]), "midpoint": MIDPOINT,
+           "floor_draws": floor_ratio_ci.FLOOR_DRAWS, "midpoint": MIDPOINT,
+           "pairs": {name: len(p) for name, p in pairs.items()},
+           "pairs_absent": {name: sorted(set().union(*pairs.values()) - p) for name, p in pairs.items()},
+           "difference_pairs": {f"{a} - {b}": len(pairs[a] & pairs[b]) for a, b in DIFFERENCES},
            "gates_passed": True, "axes_equal_committed": axes_check, "units_rule": rules, "cells": cells,
            "paired_differences": paired, "readings": readings, "clear": clear}
     (HERE / "results.json").write_text(json.dumps(out, indent=1) + "\n")
