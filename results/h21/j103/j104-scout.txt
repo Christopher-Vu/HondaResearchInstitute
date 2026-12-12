@@ -1,0 +1,8 @@
+levels 2 and 4 frames: median Spearman over components 0.857
+levels 2 and 8 frames: median Spearman over components 0.576
+levels 2 and 16 frames: median Spearman over components 0.495
+levels 4 and 8 frames: median Spearman over components 0.821
+levels 4 and 16 frames: median Spearman over components 0.651
+levels 8 and 16 frames: median Spearman over components 0.882
+share of profile variance in the per-component mean over levels: 0.892
+first principal component share of the 64-feature profile: 0.756; first three 0.847

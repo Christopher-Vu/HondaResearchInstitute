@@ -1,0 +1,12 @@
+{"method": "j104-wavelet", "diagnostics": {"ward_reproduces_m15_source": true, "failing_routes_fewer_than_50_frames": 26, "level_scales_frames": [2, 4, 8, 16], "energy_share_per_level": [0.042, 0.086, 0.219, 0.654], "failing_minus_passing_per_level": [-0.251, -0.222, -0.062, 0.04], "level_eta2_cut5": [0.488, 0.241, 0.425, 0.324], "partition_sizes": {"2": [138, 36], "3": [89, 49, 36], "4": [68, 49, 36, 21], "5": [49, 41, 36, 27, 21], "6": [49, 41, 36, 27, 18, 3], "7": [41, 36, 30, 27, 19, 18, 3], "8": [41, 30, 27, 19, 19, 18, 17, 3], "9": [41, 30, 19, 19, 18, 17, 17, 10, 3], "10": [30, 25, 19, 19, 18, 17, 17, 16, 10, 3], "11": [30, 19, 19, 18, 17, 17, 16, 15, 10, 10, 3], "12": [30, 19, 19, 17, 17, 16, 16, 15, 10, 10, 3, 2]}, "spearman_profile_distance_with_m15_distance": 0.343, "short_routes_per_axis": [26, 0, 21, 5, 8, 13, 0, 0, 0, 5], "best_match_to_m15": [0.79, 0.25, 0.51, 0.3, 0.24, 0.23, 0.48, 0.37, 0.16, 0.43], "m15_best_match_in_source": [0.79, 0.1, 0.75, 0.13, 0.63, 0.43, 0.11, 0.07, 0.53, 0.48], "m15_axis_sizes": [167, 7, 159, 8, 139, 20, 4, 3, 120, 19], "axis_sizes": [138, 36, 89, 49, 41, 27, 21, 18, 3, 30], "routes_in_no_axis": 0, "routes_in_two_or_more": 138, "spearman_comembership_with_mean_distance": 0.1924, "spearman_comembership_with_mean_distance_covered_pairs": 0.1924, "ward_yardstick_spearman_comembership_with_mean_distance": 0.5886, "spearman_comembership_with_ward_comembership": 0.1755, "subsample_per_axis_median": [0.68, 0.72, 0.67, 0.89, 0.56, 0.79, 0.93, 0.89, 0.11, 0.73], "subsample_median": 0.788}}
+{"method": "j104-waveletL8+routeL8", "axes": [138, 166, 36, 8, 89, 49, 12, 41, 116, 27]}
+[0.79, 0.25, 0.51, 0.3, 0.24, 0.23, 0.48, 0.37, 0.16, 0.43]
+[0.79, 0.1, 0.75, 0.13, 0.63, 0.43, 0.11, 0.07, 0.53, 0.48]
+[0.79, 0.95, 0.29, 1.0, 0.51, 0.32, 1.0, 0.22, 1.0, 0.18]
+[0.95, 0.25, 1.0, 0.07, 1.0, 1.0, 0.3, 0.32, 0.11, 0.62]
+
+real	1m0.779s
+user	0m4.390s
+sys	0m0.822s
+[0.67, 0.39, 0.4, 0.38, 0.38, 0.32, 0.57, 0.43, 0.2, 0.51]
+[0.67, 0.84, 0.3, 1.0, 0.4, 0.32, 1.0, 0.22, 1.0, 0.32]

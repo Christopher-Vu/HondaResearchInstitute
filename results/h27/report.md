@@ -56,3 +56,39 @@ and these comparisons are descriptive. Three things limit them:
 - the unit set changed;
 - seed 28 drove on A5000s;
 - two seeds are a small pool.
+
+## Three-seed read (descriptive)
+
+The protocol's 2026-12-07 amendment, committed before any H27 route had an outcome, adds seed 29 and a second read
+on seeds 27 + 28 + 29. That read is descriptive. **The locked decision above stays `no_conclusion`.** `read.py`
+prints its fixed "held" sentence for this pool only because it applies the same bars to whatever pool it reads.
+The read is Savio job 42759542 (log `f2d-dev-cpu-42759542.out`), and its output is `read3.json`.
+
+- **Pool.** Seed 29 scored 196 routes, 62 failing. The three seeds give 589 routes and 188 failing.
+- **Primary units.** `units_rule` admitted 6 units. Wall is removed from the primary set by the protocol, so the
+  read scores 5: BadParking, CustomObstacles, FullyBlocked,
+  PedestriansOnRoad and RightConstruction. This differs from the two-seed read's 7: Animals and both Construction
+  units drop out, and RightConstruction returns.
+- **Floor.** The best-size random-group floor is 0.0844.
+
+| Row | Score | Ratio to floor | In-sample three-seed ratio (H21b) | Minus B3-behaviour [95% pair bootstrap] |
+|---|---:|---:|---:|---|
+| m23 (decision row on two seeds) | 0.234 | 2.78 | 2.11 | +0.085 [−0.041, 0.157] |
+| m40 | 0.168 | 2.00 | 1.86 | +0.019 [−0.090, 0.123] |
+| j09 | 0.146 | 1.73 | — | −0.004 [−0.128, 0.044] |
+| query-mean | 0.232 | 2.75 | — | +0.083 [−0.022, 0.148] |
+| img-mean-allseq | 0.104 | 1.24 | — | −0.045 [−0.156, 0.010] |
+| B3-infraction | 0.178 | 2.11 | 2.38 | +0.028 [−0.034, 0.077] |
+| B3-behaviour | 0.150 | 1.77 | 1.48 | — |
+
+The in-sample column is the full H21b pool (`results/h21/bca-floor/report.md`, H21b rows).
+
+On three fresh seeds both finalists score above their in-sample three-seed ratios (m23 2.78 against 2.11, m40 2.00
+against 1.86), and the infraction log scores below its own (2.11 against 2.38). B3-behaviour also rose (1.77 against
+1.48). So the gaps to the in-sample ratios point the other way from the two-seed read, where the finalists fell
+further than the infraction log, but all of these gaps are within noise. Two things limit the read:
+- the scored units changed between the two-seed and three-seed reads. A post hoc rescore on fixed unit sets
+  (`fixed-units/report.md`) puts the larger share of m23's rise on the third seed (1.35 to 2.92 on the four shared
+  units), with the units also moving it by 0.08 to 0.69; one pool per size and no intervals, so seed and pool size are
+  not separable;
+- every interval against B3-behaviour includes 0.

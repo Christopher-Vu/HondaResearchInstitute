@@ -29,6 +29,13 @@ says what they mean together; every number below is copied from them.
    ratio is 1.27, below every two-seed dev pool (1.64-2.00) and the lowest same-size dev draw (1.33);
    m40 1.38. The unsearched infraction log is at 1.89, just below its dev-pool range (2.00-2.18). The direction would fit selection inflation, but the infraction
    log also fell and the locked rule reads no conclusion; the unit set changed, and seed 28 drove on A5000s (`results/h27/report.md`).
+   A third fresh seed (29), read descriptively under a pre-run amendment, gives m23 2.78 on the three-seed pool
+   (in-sample three-seed 2.11), m40 2.00 (1.86) and the infraction log 2.11 (2.38); every interval against
+   behaviour includes 0 (`results/h27/report.md`, Three-seed read). A post hoc fixed-units rescore (protocol first,
+   descriptive; the locked decision stays `no_conclusion`) puts the larger share of that rise on the third seed: on
+   the four shared units m23 goes 1.35 to 2.92, the units move it 0.08 to 0.69 on a fixed pool, and the infraction
+   log stays at 1.89-2.23 in every cell. One pool per size and no intervals, so seed and pool size are not separable
+   (`results/h27/fixed-units/report.md`).
    Bias-corrected intervals (post hoc, measured) lift the seeds-25-26 pool's m23 lower end to 1.54 (BCa) or 1.44
    (basic), above H27's 1.27, so the percentile "inside its range" reading does not survive a bias correction; read
    it as that, not as "H27 is below", since the correction can overcorrect and every BCa upper end is unstable
@@ -79,6 +86,19 @@ says what they mean together; every number below is copied from them.
     B3-infraction above B3-behaviour in 94% (H21b) and 75% (H27).
   - m23's H21b-to-H27 drop keeps its sign in every one-factor cell ("drop robust"). It ranges from 0.19 to 1.02 in
     floor ratio and never clears its interval.
+- Pair leverage (post hoc, protocol bee7d45, measured, `results/h21/pair-influence/report.md`): on H21b, m23's lead
+  over B3-behaviour is carried by a few pairs (locked reading "few-pair", same under re-evaluated admission).
+  Removing `f2d-86` (three seed copies of one PedestriansOnRoad scenario) takes 45% of the rank-averaged lead and 47%
+  of the top-10 lead; the top 3 pairs take 67% and 79%; no single removal reverses it. m23's own score is spread out
+  (`f2d-86` holds 15%), and an unfitted lead of similar size (B3-infraction over B3-behaviour) loses only 6-8% to its
+  top pair. On H27 the reading is "mixed": the +0.008 lead reverses without `f2d-32`.
+- Resampling unit (post hoc, protocol e678768, measured, `results/h21/resample-key/report.md`): the locked rule
+  reads "key-sensitive".
+  - Resampling the 25 scenario classes instead of the 100 pairs removes the only m23 separation: B3-infraction above
+    m23 on H27 becomes −0.061 [−0.133, +0.010].
+  - Resampling single routes makes m23 clear B3-behaviour on H21b (+0.057 [+0.007, +0.103]) and makes its H21b-to-H27
+    drop clear 0 (0.837 [0.107, 1.229]). Seed copies fail together, so these intervals are too narrow.
+  - The ties and most floor-ratio verdicts hold under all three units. The prereg pair key stands.
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
 - The best-size floor picks the size after seeing scores: it is generous, which makes "above floor" conservative and
   "below floor" lenient.
@@ -87,5 +107,7 @@ says what they mean together; every number below is copied from them.
 ## Open questions
 - Why did targeted retraining not help: no effect on the targeted modes, or an effect hidden by layout collisions?
   Needs per-rollout Lane P records (asked on issue 9, 2026-12-07, comment 7503305962).
-- Does Finding 1 hold on a fourth model (PlanT 2.0 discovery pool)? Proposed to Chris, same comment.
+- Does Finding 1 hold on a fourth model (PlanT 2.0 discovery pool)? PlanT cannot be blind (Lane P read every
+  route's outcome), but a type-blind caption-vs-behaviour read is possible at no GPU cost. It needs Chris to share
+  Lane P's per-rollout outcomes, frames and caption groups (`docs/research/experiments/plant-fourth-model/plan.md`).
 - Does targeting add anything over generic data on TF++? Needs an A2-vs-A1 interval, which the plan does not compute.

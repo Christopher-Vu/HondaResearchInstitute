@@ -5,6 +5,131 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — H27 three-seed read (descriptive) and orchestrator changes
+
+Jerry reopened the Savio connection, so this session copied the H27 three-seed read from Savio: job 42759542, output
+`results/h27/read3.json`. H27 drove fresh SimLingo traffic seeds to test whether the search finalist m23 keeps its level
+on data no method had seen. A protocol amendment added seed 29 before any route had an outcome, and it makes this read
+descriptive. The locked decision stays `no_conclusion`, from the two-seed read.
+
+Measured on the three fresh seeds (589 routes, 188 failing), as ratios to the random-group floor:
+- m23 scores 2.78, against 2.11 on the in-sample three-seed pool.
+- m40 scores 2.00, against 1.86.
+- The infraction log (B3-infraction) scores 2.11, against 2.38.
+
+Every interval against behaviour includes 0. The read scores 5 primary units, not the two-seed read's 7, so m23's rise
+from 1.27 is partly a change of units. `results/h27/report.md` has the full table. The NeurIPS mock paper gained one
+sentence in its H27 paragraph and one paragraph in Appendix E. A critic pass found no wrong numbers and three wording
+fixes, all applied (5402347, 91f724c).
+
+Two operational changes:
+- 27 landed commits had never been pushed. They were pushed after checking that all 20 failing tests also fail on
+  origin/main, 11 of them from Chris's commit 2c33d3f.
+- The laptop orchestrator now runs Claude Opus first, at Jerry's request. Neon and Carbon stalled 30 to 98 minutes in
+  every round today, so they are now fallbacks. Each Gemini call has a 30-minute wall-clock deadline that still fires
+  after the laptop sleeps.
+
+## 2026-12-11 — Method search j108-j109: failing routes as bags of quantised frames (no lead, stopped after 2 tries)
+
+This session tried a new family of grouping methods on the H21b development pool (SimLingo, seeds 24-26). The
+question was whether a failure looks like a mix of short, repeated "states" of the driving model, not like one average
+direction. To test this, each frame of each failing route was put in m15's own space. A k-means codebook then turned
+each frame into one of 128 codewords, so each route became a bag of codeword counts, as a document is a bag of words.
+The codebook size was chosen without labels, as the size whose k-means runs agree most across random seeds. j108
+grouped the routes with a topic model (latent Dirichlet allocation, LDA), by each route's main topic. j109 kept the
+same bags and used m15's own Ward clustering instead. Each row was committed before its score, and H27 was not read.
+
+Result, measured ([report](../results/h21/j108/report.md); rows in `VARIANTS.md`, section j108+):
+- **No lead.** The rank-averaged difference from m23 is −0.113 [−0.240, +0.002] for j108 and −0.111 [−0.244, +0.026]
+  for j109. Both rows are above the B3-behaviour baseline. Both lose the PedestriansOnRoad unit (top-10 0.080 and
+  0.067, against m23's 0.444), as most families since j71 have.
+- **The grouping step is not the cause.** j108's LDA groups changed with the random seed: at 5 groups, the runs agree
+  at only 0.22 to 0.26 on the adjusted Rand index. j109's Ward groups were stable (0.88 on 80% subsamples). Yet the two
+  rows scored almost the same. Neither holds m15's small 7-, 8- and 4-route groups, which give m23 its
+  PedestriansOnRoad score.
+- **The data do not show discrete states (label-free).** k-means agreement does not peak at any size from 32 to 512
+  codewords. On planted discrete states it reaches above 0.99 at the true count. A route moves to a new codeword about
+  every 2 frames, and LDA puts each route in one topic, not in a mix.
+
+The family stopped under its rule after 2 of 5 tries, so nothing was frozen. Code: `src/discovery/j108_topics.py`,
+with tests. After reconciling with parallel j103-j104, 295 methods have now been tried on H21b. `docs/STATUS.md` was not changed.
+
+## 2026-12-11 — Pair leverage on H21b and H27: m23's lead over behaviour rests on a few scenarios (post hoc)
+
+Earlier checks found that m23's PedestriansOnRoad score on H21b (SimLingo seeds 24-26) comes from one 4-route group.
+Three of its routes are seed copies of one Fail2Drive scenario pair, `f2d-86`. This session measured how much of each
+row's score, and of m23's lead over its rivals, depends on single pairs. A "pair" is one Fail2Drive scenario: its
+generalisation route and its base twin, under every seed. The rows were m23, m40, j92 and the two B3 baselines on
+H21b, and the same rows without j92 on H27 (fresh seeds 27-28).
+
+The method was leave-one-pair-out. For each of the 100 pairs, all of its routes were removed, and the stored groups
+were rescored on what was left. Nothing was refit. Then the 1, 2 and 3 most influential pairs were removed together.
+Unit admission was tested two ways: kept fixed, and re-decided on each smaller pool. The protocol and its decision
+rule were committed before any code ([protocol](../results/h21/pair-influence/protocol.md), bee7d45). The full pool
+reproduced every stored score to 1e-9. An independent checker recounted all 18,800 values and agreed.
+
+Result, measured ([report](../results/h21/pair-influence/report.md)). On H21b the locked reading is "few-pair":
+- Removing `f2d-86` takes 45% of m23's lead over B3-behaviour on the rank-averaged score and 47% on top-10.
+- Removing the top 3 pairs (`f2d-86`, `f2d-33`, `f2d-94`) takes 67% and 79%.
+- No single removal reverses the lead, and re-deciding unit admission gives the same band.
+- m23's own score is spread out: `f2d-86` holds 15% of it.
+- A lead of similar size between the two unfitted baselines loses only 6-8% to its top pair.
+
+On H27 the reading is "mixed": the +0.008 lead disappears without `f2d-32`, and on top-10 m23 is already behind. One
+bullet was added to `research/findings.md`. Not done: intervals, floor ratios, and a search for the worst 2- or 3-pair
+set. The top-k sets come from ranking single pairs, so those shares are lower bounds.
+
+## 2026-12-11 — Method search j103-j104: wavelet energy of frame trajectories, no lead (exploratory, H21b)
+
+This session tried one more way to group SimLingo's failing routes on the dev pool H21b (593 routes, 174 failing). It
+asked whether failure shows at a particular time scale. Earlier families summarised a route's frames by averages,
+covariances, dynamics, signatures and motifs, but none by time scale. A wavelet transform splits each activation
+trajectory into movement at scales of 2, 4, 8 and 16 frames (0.5 to 4 s). The energy at each scale says how much the
+route moves at that speed. Ward clustering then groups the failing routes by these energy profiles, and the groups go
+into m23's pool in place of m15's.
+
+- **j103** used the log energy at every scale. Its profile turned out to be mostly one number, how much a route moves
+  overall (that factor carries 0.89 of the variance, measured), so it grouped by movement, not by scale. Rank-averaged
+  score 0.182 against m23's 0.288; difference −0.107 [−0.247, −0.004] (measured).
+- **j104** removed that overall level and kept only how the energy spreads across scales. It came closer: 0.201;
+  difference −0.088 [−0.218, +0.017] (measured). It was above m23 on CustomObstacles (descriptive), but far below it
+  on PedestriansOnRoad. That unit needs m15's small 4- and 7-route groups, and neither row has them.
+
+Neither row is a lead, so nothing is frozen, and H27 was not read. The family stopped after 2 of 5 tries under its
+stop rule. On the question itself, failing routes differ from passing ones by at most a quarter of a standard
+deviation at any scale (measured). So there is no sign on H21b that failure lives at one time scale. One design
+change came before any real data was read: a first version of the transform was too noisy on 50-frame routes, and a
+planted-data test caught it. Details: [report](../results/h21/j103/report.md); rows in
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md` (j103+ section). Left untried: a profile from one scale
+only, which would pick a scale after reading two scores.
+
+## 2026-12-11 — Resampling unit check on H21b and H27: the one m23 separation needs the pair key (post hoc)
+
+Every interval on the two SimLingo dev pools resamples Fail2Drive pairs. A pair is a generalisation route and its
+base twin under every traffic seed, and the prereg (A1) fixes it as the unit. This session asked whether the
+headline statements depend on that choice. It redid the 2,000-draw bootstrap with two other units:
+- the single route, which is finer;
+- the scenario, the CARLA scenario class of the pair's generalisation route (25 of them, 1 to 10 pairs each), which
+  is coarser.
+
+The statements were m23 against both B3 baselines, m23's drop from H21b to H27, and the floor ratios of m23, m40,
+j09 and both B3 rows. Nothing was refit. The protocol, which includes the decision rule, was committed before any
+code ([protocol](../results/h21/resample-key/protocol.md)). The pair key reproduced every stored score and interval
+to 1e-9, and an independent checker agreed.
+
+Result, measured ([report](../results/h21/resample-key/report.md)). The locked rule reads "key-sensitive":
+- **Scenario key.** The only interval that separates m23 from a baseline is B3-infraction above m23 on H27. Under
+  the scenario key it includes 0: −0.061 [−0.133, +0.010].
+- **Route key.** m23's lead over B3-behaviour on H21b and its H21b-to-H27 drop both clear 0. But routes of one pair
+  fail together, so these narrower intervals understate the noise. They do not support either claim.
+
+The ties and most floor-ratio verdicts hold under all three units. m40 on H21b moves from "includes 1" to "above 1",
+but the rule marks that change as marginal. One bullet was added to `research/findings.md`. The first run was
+stopped by a time limit, because three math threads made it four times slower. It was rerun unchanged with one
+thread.
+
+---
+
 ## 2026-12-11 — Metric, weighting and admission check on H21b and H27: edge separations move, no order reverses (post hoc)
 
 The rankings on the two SimLingo dev pools (H21b, seeds 24-26; H27, fresh seeds 27-28) rest on three choices that
