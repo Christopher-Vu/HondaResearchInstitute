@@ -56,3 +56,4 @@ score() {  # id, try number (as results/h21/j98/commands.sh)
 # source_pool j124 --size 16 > $OUT/j124-labelfree.txt 2>&1          # the scout's rule picked 16
 # $PY $OUT/match.py $OUT/axes/j124-source.json $OUT/axes/j123-source.json >> $OUT/j124-labelfree.txt
 # $PY $OUT/match.py $OUT/axes/j124.json $OUT/axes/j123.json >> $OUT/j124-labelfree.txt
+# score j124 297 > $OUT/j124-score.txt 2>&1                         # 2.3 s; no lead; stop rule holds
