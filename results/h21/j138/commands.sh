@@ -40,8 +40,20 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
   $PY $OUT/summary.py $OUT $1
   $PY $OUT/floor.py $1 $OUT/axes/$1.json
 }
+compare() {  # id: label-free, best-match Jaccard both ways and co-membership Spearman against j138's source and j113's
+  local ids=$OUT/axes/$1-source.json
+  for other in $OUT/axes/j138-source.json results/h21/j113/axes/j113-source.json; do
+    $PY $OUT/match.py $ids $other
+    $PY $OUT/match.py $other $ids
+    $PY -c "import json, sys; from discovery.j123_aib import comembership_with
+a, b = (json.load(open(p))['axes'] for p in sys.argv[1:])
+print('co-membership Spearman', comembership_with(a, b, sorted(set().union(*(x['rollouts'] for x in a)))))" $ids $other
+  done
+}
 
-
-
-
-# Run by this worker, in this order, under bash.
+# Run by worker 20261212-093500-19961, as its VARIANTS row records (it hit the usage limit before writing this list):
+#   setup; source_pool j138 > $OUT/j138-labelfree.txt; score j138 301 > $OUT/j138-score.txt
+# Run by worker 20261212-143742-27267 (resume), under bash, after `git merge --ff-only origin/lw/20261212-093500-19961`:
+#   $PY $OUT/summary.py $OUT j138; $PY $OUT/floor.py j138 $OUT/axes/j138.json    # matched the committed j138 numbers
+#   $PY -m pytest -q tests/test_j138_consensus.py                                 # after adding --layers (6 pass)
+#   source_pool j139 --layers 5 8 10 20 > $OUT/j139-labelfree.txt; compare j139 >> $OUT/j139-labelfree.txt
