@@ -638,7 +638,8 @@ three dev pools, not on H27 (Appendix~\ref{app:inflation}).
 So a ratio compares cleanly only between pools of similar size.
 % measured (post hoc): subsets grow from a median 59 failing routes and 2.5 units at 34 pairs to 174 and 6 at 100 (results/h21/pool-size/report.md:13-16); UniAD 837 failing, 2 units (docs/research/comparison-table.md:6-8); review 2026-12-08 fix (b)
 UniAD's pool has more failing routes than SimLingo's (837 against 357) but only
-two units, fewer than the smallest subsets' median of 2.5 units at 34 pairs.
+% review 2026-12-12 r21 fix (d), concern 135: once the sentence before names two-seed subsets, whose 34-pair median is 1 unit (results/h21/h27-pool-size/report.md:55-61), "the smallest subsets'" could mean them, and UniAD's 2 units are not fewer than 1; the 2.5 is the three-seed subsets' 34-pair median, over 10 draws and over 20 (results/h21/pool-size/report.md:13; h27-pool-size summary.json cells.h21b3.34.units 2.5)
+two units, fewer than the three-seed subsets' median of 2.5 units at 34 pairs.
 % review 2026-12-11 r18 fix (b), concern 113: "the finalists' ratio" applied the size caveat to the rows that fell only; the same subsets show query-mean, a window-mean view, rising more than m23 (1.46 to 2.32, +0.86, against +0.60; results/h21/pool-size/report.md:13-16; results/h21/pool-size-img/report.md:19), and the tagged img-mean is untested for size (pool-size-img/report.md:39-42), so the caveat covers the views that kept their level too
 The subsets change failing routes and unit count together, so they do not say
 which way pool size would move the finalists' or the window-mean views' ratios on UniAD.
