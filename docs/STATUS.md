@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-12 PT (round 2: positive control passes on dev at 6 epochs; discovery pools exported; captioning waits on the API key)
+Last updated: 2026-12-12 PT evening (round 2 plan v2 adopted: allocation thesis, SafeBench baseline, RFM v1 computed)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -74,9 +74,16 @@ goal a significant, large win for discovered-failure targeting over the hazard a
   conditions stay off git (`C:/Users/CVuDev/caption-api/closed-loop/r2/`, `$S/r2/targets/`); hazard-arm specs in
   `results/closed-loop/r2/hazard/`. `targets.py` now compares grouping runs on routes both placed (2 runs left 2-3
   unassigned).
-- **Waiting on Chris:** the headroom decision (stop, or the brief's open question: compete on the hard versions of
-  shared situations, where A2's edge is failure-conditioned ranges and coverage-weighted target choice).
-- **Next:** approval point A2 (~Dec 13): targets, targeted test route count (aim >= 30), power simulation.
+- **2026-12-12 evening: plan v2** (`chris-plans/round2-plan-v2.md`, CONFLICTS C53, VARIANTS rows 9-10). A2 now wins on
+  allocation (frames by failure count over all buildable groups) and hard versions; main baseline A3-pub = SafeBench's
+  8 NHTSA pre-crash types (`results/closed-loop/r2/safebench/`, 8 of 8 authorable; Lane Changing only fidelity 2);
+  A4-rand = 8 seeded stock types; A3-llm side result. **RFM v1** (`results/closed-loop/r2/rfm-v1.md`, measured,
+  blind rater): A2 0.396, A3-llm 0.362, A3-pub 0.214, A4-rand 0.103, A1 0. Gap to A3-pub 0.18 > 0.1 flag, so go.
+  Step 3.1: seed-2 dose evals submitted (43142047-50, `r2dose-lr1e4-e6-s2`); the session cron scores them.
+- **Next (plan v2 3.3-3.5):** new kinds "road_block" (group 10, stop and wait, blockers released after the stop) and
+  a slow lead car the expert overtakes (subclass of stock HazardAtSideLane; gives A3-pub's Lane Changing a faithful
+  build and A2 group 2 a better one), plus static.prop.advertisement as group 3's stand-in; then re-write every arm's
+  specs with the same kinds, RFM v2 before training, hardness check (3.4), data and 2-seed training for all arms.
 - **Representation follow-up (Chris, 2026-12-11; after the test read, lowest priority, no compute before it unless
   GPUs idle and the main line waits):** linear probes on identical replayed frames, trained on dev scenarios, tested on
   Fail2Drive frames, predicting target-scene presence, kind and distance; A1 and A3 as controls; per-route probe gain
