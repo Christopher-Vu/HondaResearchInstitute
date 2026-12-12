@@ -5,6 +5,28 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+
+## 2026-12-12 — Round 2 plan v2: published baseline, failure-mass metric, two new scenario kinds
+
+Chris replaced the round-2 method after the headroom stop (`chris-plans/round2-plan-v2.md`, logged as CONFLICTS C53).
+The claim is now about allocation: at a fixed training budget, discovery says which situations to spend on and in
+what proportion, and which hard versions to build. The main baseline becomes SafeBench's published list of 8 crash
+scenarios (from the US traffic-safety agency's pre-crash typology), not our own LLM-written list, plus a baseline of
+randomly drawn standard scenarios.
+
+- SafeBench's 8 types were turned into scenario specs with the same writer as the other arms
+  (`results/closed-loop/r2/safebench/`); all 8 build, one (Lane Changing) only poorly.
+- A new metric, repairable failure mass (`results/closed-loop/r2/rfm-v1.md`), estimates before any training how much
+  of the base model's observed failures each arm's training targets, using a blind LLM rater. Measured: ours 0.40,
+  old LLM list 0.36, SafeBench 0.21, random 0.10, generic 0.
+- The second training seed of the proven dose finished and its dev evaluation was started.
+- Two new scenario kinds were coded (a road blocked by vehicles across every lane; a slow car ahead) to widen what
+  can be built and to give SafeBench's Lane Changing a fair build. Not yet tested on the cluster.
+
+Unfinished: the kinds' smoke test, re-writing every arm's specs with the new kinds, RFM v2, then data and training.
+
+---
+
 ## 2026-12-12 — Round 2 headroom check: below the stop line, reported to Chris
 
 Chris waived the API key rotation, so the failing routes were re-captioned with the scene-only prompt: 362 failures

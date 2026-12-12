@@ -80,6 +80,11 @@ goal a significant, large win for discovered-failure targeting over the hazard a
   A4-rand = 8 seeded stock types; A3-llm side result. **RFM v1** (`results/closed-loop/r2/rfm-v1.md`, measured,
   blind rater): A2 0.396, A3-llm 0.362, A3-pub 0.214, A4-rand 0.103, A1 0. Gap to A3-pub 0.18 > 0.1 flag, so go.
   Step 3.1: seed-2 dose evals submitted (43142047-50, `r2dose-lr1e4-e6-s2`); the session cron scores them.
+- **Session ended mid-step 3.3 (2026-12-12 night):** kinds road_block and slow_lead are written and committed
+  (authored_obstacle.py, compile.py, spec.py, spec_writer prompt, rfm.py) but **untested on Savio**: next is a compile
+  smoke in dev towns (Town06/07/10HD/15) and an expert-solvability run of ~6 variants per kind (collect.sbatch, LANE=T,
+  no CKPT_DIR). Full pytest was not finished locally (spec and rfm tests pass). Seed-2 dose evals 43142047-50 were
+  running; score A0 vs e6 vs e6-s2 with `$S/r2/dose/score.sh` (the session cron that did this is gone).
 - **Next (plan v2 3.3-3.5):** new kinds "road_block" (group 10, stop and wait, blockers released after the stop) and
   a slow lead car the expert overtakes (subclass of stock HazardAtSideLane; gives A3-pub's Lane Changing a faithful
   build and A2 group 2 a better one), plus static.prop.advertisement as group 3's stand-in; then re-write every arm's
