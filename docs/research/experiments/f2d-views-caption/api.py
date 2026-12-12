@@ -41,7 +41,7 @@ Answer with only a JSON object with the keys "scene" (what is in front of the ca
 sentences), "reason" (the most likely reason the driving AI failed, in one or two sentences) and "mode" (a short
 phrase naming the kind of failure, 3 to 8 words)."""
 
-# Closed loop round 2 (§5.1, scene-centric discovery): with CAPTION_PROMPT=scene the description separates the road
+# Closed loop round 2 (section 5.1, scene-centric discovery): with CAPTION_PROMPT=scene the description separates the road
 # situation from the failure, and grouping (agents.py inputs, which then pass the scene alone) is by situation.
 DESCRIBE_SCENE = """You are looking at {n} frame(s) from the forward camera of a car driven by an AI in a driving
 simulator. The frames are one second apart, oldest first.

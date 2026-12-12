@@ -48,7 +48,7 @@ def captions(out: Path, pool: str) -> list[dict]:
 def inputs(out: Path, pool: str) -> None:
     items = captions(out, pool)
     for run in range(RUNS):
-        # scene-centric captions (api.py, CAPTION_PROMPT=scene; closed loop round 2 §5.1) are grouped on the scene alone
+        # scene-centric captions (api.py, CAPTION_PROMPT=scene; closed loop round 2 section 5.1) are grouped on the scene alone
         lines = [f"{c['id']}: scene: {flat(c['scene'])}" if "failure" in c else
                  f"{c['id']}: scene: {flat(c['scene'])} | reason: {flat(c['reason'])} | mode: {flat(c['mode'])}"
                  for c in order(items, run)]
