@@ -1649,14 +1649,17 @@ same kind of control.
         and 87.4\% of their drives, so those checks do not describe these
         tests, and none was run on either planner's own outcomes.
         % measured: A2 87.1%, A1 83.7%; score-P.json has no A2 - A1 comparison (results/closed-loop/score-P.json)
-        The caption-targeted arm (87.1\%) failed more often than the generic
-        arm (83.7\%); no interval exists for that difference, so we give only
+        % review 2026-12-11 r20 fix (d), concern 125, reapplied 2026-12-12 after d567ae8: the sentence named no lane, and TF++'s arms point the other way: A2 0.7975, A1 0.8123 (results/closed-loop/score-T.json arms.*.failure_rate, read here); score-T.json descriptive holds A1_vs_A0 and A3_vs_A0 only, H2 is A2 vs A3; "Needs an A2-vs-A1 interval, which the plan does not compute" (research/findings.md:91)
+        PlanT's caption-targeted arm (87.1\%) failed more often than its generic
+        arm (83.7\%), and TF++'s less often (79.8\% against 81.2\%). No
+        interval exists for either difference, so we give only
         % review 2026-12-10 r17 fix (a): Lane P H4 -0.19, bound -2.35 on 47 routes (checks-P.json) and -1.39, bound -3.42 on 59 after the rerun (checks-P-fixed.json); Lane T H4 first run invalid (checks-T.json), corrected bound -1.18 (checks-T-fixed.json); both fixes after the first read (docs/JOURNAL.md, 2026-12-10 "Closed-loop scoring finished")
         the raw rates. On Bench2Drive, PlanT's non-inferiority is not shown,
         either on the first read (47 of 60 routes, 12 having run without their
         scenario) or after those 12 were rerun (59 routes). TF++'s is shown
         only after a correction to its driving score, made after H4 was read,
         because the first read was invalid.
+        % measured: "Rule audit ran late": audit/P.json (2026-12-04) passed with no violations, after Lane P's fine-tunes of 2026-12-02 (results/closed-loop/freeze-P.md:18-20; results/closed-loop/audit/P.json:14 "passed": true; commit 3406792, 2026-12-04 15:16 PT); review 2026-12-11 r20 fix (d), concern 126, reapplied 2026-12-12 after d567ae8: this sentence had no tag
         Lane P's audit of its training data against Fail2Drive's routes and
         assets ran after its fine-tunes; it passed.
         % measured: "Arms audited before training (audit/T.json, passed)" (results/closed-loop/freeze-T.md; results/closed-loop/audit/T.json "passed": true); review 2026-12-09 r11 fix (c)
@@ -1690,11 +1693,12 @@ Date & Event \\
 2026-12-04 & Closed-loop plan \code{closed-loop-prereg-v1}; Lane P frozen \\
 % date: 2026-12-06, commit caee3cc (results/closed-loop/score-P.json; docs/JOURNAL.md, 2026-12-06) -- tag reused from ../main.tex
 % date: Lane T frozen 2026-12-06 (docs/STATUS.md, Current position)
-2026-12-06 & Lane P scored once: H1 not supported, H2 not tested; Lane T frozen \\
+% review 2026-12-11 r20 fix (d), cite audit r14 fix 2, reapplied 2026-12-12 after d567ae8: "scored once" scoped to the Fail2Drive test, as Section 5 says since r18 (concern 110); H4 was rescored in both lanes on 2026-12-10 (row below)
+2026-12-06 & Lane P's Fail2Drive test scored once: H1 not supported, H2 not tested; Lane T frozen \\
 % date: 2026-12-08, Lane P checks (docs/JOURNAL.md, 2026-12-08; commit 92a34d3) and H27 read (results/h27/report.md; commit e73777d)
 2026-12-08 & Lane P H3 and H4 scored; H27 read on fresh SimLingo seeds: no conclusion \\
 % date: 2026-12-09, commit c7a310c (results/closed-loop/score-T.json, holm.json)
-2026-12-09 & Lane T scored once: H1 not supported after Holm, H2 not tested \\
+2026-12-09 & Lane T's Fail2Drive test scored once: H1 not supported after Holm, H2 not tested \\
 % date: 2026-12-10, Lane P H4 rescored after the scenario-file fix (commit 4b3d72e, results/closed-loop/checks-P-fixed.json); Lane T H3 and H4 scored, H4 after a driving-score correction (commit 3a15710, results/closed-loop/checks-T-fixed.json; docs/STATUS.md, 2026-12-10 ~02:30 PT entry); review 2026-12-10 r17 fix (a): the "Open: Lane T H3 and H4" row is removed
 2026-12-10 & Lane P H4 rescored and Lane T H3 and H4 scored, each H4 after a post hoc fix \\
 % review 2026-12-09 r11 fix (d): the open row moved below the last dated row
@@ -1741,7 +1745,8 @@ tags, \code{closed-loop-freeze-P} (2026-12-04, 15:16 PT) and
   \item[] Justification: Section~\ref{sec:discussion} lists them and
   Appendix~\ref{app:limits} gives them in full. The open
   items behind them are tracked in the review files
-  \code{results/h21/review-2026120*.md}.
+  % review 2026-12-11 r20 fix (d), concern 127, reapplied 2026-12-12 after d567ae8: "review-2026120*.md" matched 13 files and missed the 2026-12-10 and 2026-12-11 rounds (ls results/h21/review-202612*.md: 19 on main before r20 lands)
+  \code{results/h21/review-202612*.md}.
 
 \item {\bf Theory assumptions and proofs}
   \item[] Question: For each theoretical result, does the paper provide the full
