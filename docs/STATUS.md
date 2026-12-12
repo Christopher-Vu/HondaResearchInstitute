@@ -65,8 +65,17 @@ goal a significant, large win for discovered-failure targeting over the hazard a
   recipe queued (43098143, `r2dose-lr1e4-e6-s2`); eval it on the same dev list when it ends. No CI yet.
   Discovery pools exported: generalisation 436 routes, 78 failing (`caption-frames/r2`); base routes 437, 54 failing
   (`caption-frames/r2b`). Garage collection done (8 jobs). VARIANTS rows 2, 6, 7 updated.
-- **Waiting on Chris:** API key rotation (4a re-caption, $40 cap). Everything downstream (targets, specs, A2 approval)
-  waits on it; the cron session died with the ssh master overnight.
+- **2026-12-12: 4a headroom check lands below the stop line.** Chris waived the key rotation (go-ahead while credit
+  lasts; ~$5 spent of the $40 cap, estimate). Scene-centric re-caption of 362 failing routes (pool d 230 + r2 78 + r2b
+  54), 6 grouping runs, mean ARI 0.87-0.91, 10 modes (measured). Specs for both arms written with the new kinds and
+  fidelity (caption arm with failure conditions): caption 6 of 10 authorable, hazard 10 of 10. 4 modes (114 failures,
+  31%) cannot be rebuilt from stock assets; of the authorable ones, all but about 20 failures (5.5%, my coverage call)
+  sit in situations the hazard list already names. Brief 4a: <15% means stop and report. Caption text, specs and
+  conditions stay off git (`C:/Users/CVuDev/caption-api/closed-loop/r2/`, `$S/r2/targets/`); hazard-arm specs in
+  `results/closed-loop/r2/hazard/`. `targets.py` now compares grouping runs on routes both placed (2 runs left 2-3
+  unassigned).
+- **Waiting on Chris:** the headroom decision (stop, or the brief's open question: compete on the hard versions of
+  shared situations, where A2's edge is failure-conditioned ranges and coverage-weighted target choice).
 - **Next:** approval point A2 (~Dec 13): targets, targeted test route count (aim >= 30), power simulation.
 - **Representation follow-up (Chris, 2026-12-11; after the test read, lowest priority, no compute before it unless
   GPUs idle and the main line waits):** linear probes on identical replayed frames, trained on dev scenarios, tested on
