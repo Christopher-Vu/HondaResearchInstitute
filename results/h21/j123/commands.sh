@@ -52,3 +52,7 @@ score() {  # id, try number (as results/h21/j98/commands.sh)
 # $PY $OUT/match.py $OUT/axes/j123-source.json results/h21/j108/axes/j108-source.json   # label-free, in the row
 # $PY $OUT/match.py $OUT/axes/j123-source.json results/h21/j108/axes/j109-source.json   # label-free, in the row
 # score j123 296 > $OUT/j123-score.txt 2>&1                         # 3.3 s; no lead
+# LOKY_MAX_CPU_COUNT=4 $PY -W ignore $OUT/j124_scout.py $W50 $FRAMES > $OUT/j124-scout.txt 2>&1   # 27 s; label-free, after j123's score; rule committed first (1997453)
+# source_pool j124 --size 16 > $OUT/j124-labelfree.txt 2>&1          # the scout's rule picked 16
+# $PY $OUT/match.py $OUT/axes/j124-source.json $OUT/axes/j123-source.json >> $OUT/j124-labelfree.txt
+# $PY $OUT/match.py $OUT/axes/j124.json $OUT/axes/j123.json >> $OUT/j124-labelfree.txt
