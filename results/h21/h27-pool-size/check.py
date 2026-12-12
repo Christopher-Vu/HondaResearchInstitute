@@ -1,5 +1,6 @@
 """Independent recount of h27-pool-size (no code from run.py): plan, per-draw cuts and units from the raw routes,
-gates against the stored references, and every summary, reading and verdict in summary.json.
+gates against the stored references, every summary, reading and verdict in summary.json, and a fresh refit of a fixed
+sample of draws the gates do not cover (two per pool; own cut, then axes.sh and read.py unchanged).
 
     PYTHONPATH=src /opt/miniconda3/bin/python results/h21/h27-pool-size/check.py
 """
@@ -8,6 +9,8 @@ from __future__ import annotations
 import json
 import re
 import statistics
+import subprocess
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +22,9 @@ DEV = {"no24": {25, 26}, "no25": {24, 26}, "no26": {24, 25}}
 ALL_POOLS = ("h27", "no24", "no25", "no26", "h21b3")
 READ_ROWS = ("m23", "m40", "query-mean", "img-mean-allseq", "B3_behaviour", "B3_infraction")
 EPS = 1e-12
+H27_DIR = REPO / "docs/research/experiments/h27-fresh-seeds"
+PY = "/opt/miniconda3/bin/python"
+SAMPLE_PER_POOL = 2
 problems: list[str] = []
 
 
@@ -117,6 +123,64 @@ def band(x) -> str:
     return "size_dependent" if x > 0.5 else "not_size_dependent"
 
 
+def sources(pool: str) -> tuple[Path, Path, Path, set[int] | None]:
+    """Pooled inputs, manifest, routes and seed filter, as each pool was built for the run."""
+    if pool == "h27":
+        res = REPO / "results/savio/f2d-h27/res"
+        return REPO / "results/savio/f2d-h27/pooled", res / "manifest.json", res / "routes.jsonl", None
+    manifest = "results/h21/h21b/manifest.json" if pool == "h21b3" else "results/h21/robust-h21b/manifest.json"
+    return (REPO / "results/savio/f2d-h21b/pooled", REPO / manifest, REPO / "results/h21/h21b/routes.jsonl",
+            DEV.get(pool))
+
+
+def refit(pool: str, pairs: set[str], work: Path) -> dict:
+    inputs, manifest_path, routes_path, seeds = sources(pool)
+    with np.load(inputs / "cache.npz") as cache:
+        ids = [str(x) for x in cache["route_id"]]
+    entries = {e["id"]: e for e in json.loads(manifest_path.read_text())}
+    wanted = {i for i in ids if pair_and_seed(entries[i])[0] in pairs
+              and (seeds is None or pair_and_seed(entries[i])[1] in seeds)}
+    keep = np.array([i in wanted for i in ids])
+    for sub in ("pool", "res", "axes"):
+        (work / sub).mkdir(parents=True)
+    for name in ("cache.npz", "cache-w50.npz", "frames.npz"):
+        with np.load(inputs / name) as archive:
+            n = len(archive["route_id"])
+            np.savez(work / "pool" / name, **{k: archive[k][keep] if archive[k].ndim and archive[k].shape[0] == n
+                                              else archive[k] for k in archive.files})
+    kept_entries = [e for e in entries.values() if pair_and_seed(e)[0] in pairs
+                    and (seeds is None or e["id"] in wanted)]
+    (work / "res/manifest.json").write_text(json.dumps(kept_entries))
+    lines = [ln for ln in routes_path.read_text().splitlines() if ln.strip() and json.loads(ln)["id"] in wanted]
+    (work / "res/routes.jsonl").write_text("\n".join(lines) + "\n")
+    subprocess.run(["bash", str(H27_DIR / "axes.sh"), str(work / "pool"), str(work / "axes")], cwd=REPO, check=True,
+                   capture_output=True, env={"PY": PY, "PATH": "/usr/bin:/bin"})
+    subprocess.run([PY, str(H27_DIR / "read.py"), "--res", str(work / "res"), "--axes", str(work / "axes"),
+                    "--output", str(work / "read.json")], cwd=REPO, check=True, capture_output=True)
+    return json.loads((work / "read.json").read_text())
+
+
+def refit_sample(draws: list[dict], plan: dict[str, list[str]]) -> list[str]:
+    """Two draws per pool, drawn with seed 0 from those with units that no gate compares, refit from scratch."""
+    gated = {("h21b3", f"n{s}-d{k}") for s in (34, 50, 67) for k in range(10)}
+    rng = np.random.default_rng(0)
+    picked = []
+    for pool in ALL_POOLS:
+        candidates = [d for d in draws if d["pool"] == pool and d["ratios"] and d["draw"] != "n100-full"
+                      and (pool, d["draw"]) not in gated]
+        picked += [candidates[i] for i in sorted(rng.choice(len(candidates), SAMPLE_PER_POOL, replace=False))]
+    with tempfile.TemporaryDirectory() as tmp:
+        for d in picked:
+            r = refit(d["pool"], set(plan[d["draw"]]), Path(tmp) / f"{d['pool']}-{d['draw']}")
+            label = f"refit {d['pool']} {d['draw']}"
+            expect((r["routes"], r["failing"], r["primary_units"]) == (d["routes"], d["failing"], d["units"]),
+                   f"{label} counts")
+            expect(close(r["floor"]["best_size_mean"], d["floor"], 1e-9), f"{label} floor")
+            expect(r["ratios"].keys() == d["ratios"].keys()
+                   and all(close(v, d["ratios"][k], 1e-9) for k, v in r["ratios"].items()), f"{label} ratios")
+    return [f"{d['pool']} {d['draw']}" for d in picked]
+
+
 def main() -> None:
     draws_file = json.loads((HERE / "draws.json").read_text())
     summary = json.loads((HERE / "summary.json").read_text())
@@ -201,9 +265,11 @@ def main() -> None:
             fragile.append(size)
     expect(fragile == b["fragile_sizes"], f"fragile {fragile}")
 
+    refitted = refit_sample(draws, plan)
     if problems:
         raise SystemExit("CHECK FAILED:\n" + "\n".join(problems))
     print(f"check passed: {len(draws)} draws recut from raw routes, gates, cells, readings and verdicts agree; "
+          f"refit from scratch and equal within 1e-9: {', '.join(refitted)}; "
           f"answer a {a['answer']}, answer b {b['answer']['verdict']} at {b['answer']['lower_at']}")
 
 
