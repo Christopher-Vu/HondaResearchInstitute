@@ -1,0 +1,87 @@
+[
+ {
+  "id": "hazard01",
+  "authorable": true,
+  "kind": "crossing",
+  "fidelity": 4,
+  "guard_flag": [
+   "stopped car",
+   "walker"
+  ]
+ },
+ {
+  "id": "hazard02",
+  "authorable": true,
+  "kind": "stock",
+  "fidelity": 4,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard03",
+  "authorable": true,
+  "kind": "stock",
+  "fidelity": 4,
+  "guard_flag": [
+   "right of way"
+  ]
+ },
+ {
+  "id": "hazard04",
+  "authorable": true,
+  "kind": "lead_brake",
+  "fidelity": 4,
+  "guard_flag": [
+   "object"
+  ]
+ },
+ {
+  "id": "hazard05",
+  "authorable": true,
+  "kind": "stock",
+  "fidelity": 3,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard06",
+  "authorable": true,
+  "kind": "stock",
+  "fidelity": 3,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard07",
+  "authorable": true,
+  "kind": "in_lane_obstacle",
+  "fidelity": 4,
+  "guard_flag": [
+   "closure",
+   "roadwork"
+  ]
+ },
+ {
+  "id": "hazard08",
+  "authorable": true,
+  "kind": "stock",
+  "fidelity": 4,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard09",
+  "authorable": true,
+  "kind": "in_lane_obstacle",
+  "fidelity": 4,
+  "guard_flag": [
+   "parked"
+  ]
+ },
+ {
+  "id": "hazard10",
+  "authorable": true,
+  "kind": "in_lane_obstacle",
+  "fidelity": 3,
+  "guard_flag": [
+   "roadwork",
+   "wildlife"
+  ]
+ }
+]
