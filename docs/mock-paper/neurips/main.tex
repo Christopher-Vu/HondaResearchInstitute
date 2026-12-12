@@ -1378,9 +1378,11 @@ failing routes come from 4 pairs. m23's best match on that unit is a 4-route gro
 from its approach-window list (Table~\ref{tab:methods}), and 3 of its routes are
 one pair (\code{f2d-86}) under three seeds.
 % measured (post hoc, protocol 0cc98d8 committed before code): m23 refit by its frozen recipe without f2d-86; full-pool PedestriansOnRoad axis rank 9, 4 routes (f2d-86 3, f2d-88 1), Jaccard 0.444; refit best axis rank 8, 38 routes from 10 pairs, Jaccard 0.073; fixed axes without the pair 0.167; equivalent_axis_rebuilt false; the unit's top-10 drop 0.371 refit against 0.278 fixed, and no pair without a failing route moves that unit (yardstick 0); dropping the seed-24, -25 or -26 copy alone gives the same result for every seed, in both modes; m23's lead over B3-behaviour on this pool is not refit-stable (5 rank-averaged and 36 top-10 single refit removals reverse it), which the paper does not state as a claim (results/h21/pair-influence-refit/report.md:3-8, :19-23, :93-96, :107-110, :131-134; refit.json pools.h21b.mechanism, read here; code 0b383f0, check fcbd855); review 2026-12-12 r21 fix (c), concern 132
+% review 2026-12-12 r21, concern 132 follow-up: "dropping one copy alone has the same effect whichever seed it is" could be read as "the same effect as dropping the pair"; the source says each single-seed drop gives the same number for seeds 24, 25 and 26 (pair-influence-refit/report.md:19-20, :117-118); the yardstick clause shows the unit's drop is not refit noise (report.md:95-96, "No pair without failures moves that unit (yardstick 0)")
 Refit without that pair in a later post hoc check, m23 builds no group to
-replace it (best top-10 match on the unit 0.073 against 0.444), and dropping
-one copy alone has the same effect whichever seed it is. Another check found that this unit
+replace it (best top-10 match on the unit 0.073 against 0.444; removing a pair
+with no failing route never moves this unit), and dropping a single copy gives
+the same result whichever seed's copy it is. Another check found that this unit
 carries the whole of m23's top-10 lead over the 35 later tries (j40 to j77)
 that, like m23, merge a list of their own with m23's whole-route list: the
 mean deficit is 0.086 ($[-0.037, 0.219]$, so not shown to differ from 0), and
