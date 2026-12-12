@@ -1000,3 +1000,34 @@ the search never touched.
 preregistered test read keeps the final comparison honest. **Cost:** the method is chosen to win on practice, so the
 practice numbers are optimistic and only the test read counts; including the 27 seen routes in practice means round 1's
 analysis of them can no longer be called held out.
+
+### C53 · Closed loop round 2, plan v2: allocation thesis, published-list baseline, failure-mass metric (amends C52) · new, 2026-12-12 (agent, from Chris's plan v2), approved (Chris, 2026-12-12)
+
+The headroom check (VARIANTS row 8) found about 5.5% of discovery-pool failures (my coverage call; 0% by scenario
+kind) are buildable and not covered by the LLM hazard list, below the brief's 15% stop line. The dose test (row 6)
+showed the method can repair what it targets (81.6% to 50.5% on its own dev variants, one training seed). Plan v2
+changes what A2 is claimed to win on, not how hard it is tested.
+
+- **Thesis:** at a fixed budget, discovery says where to spend it (frames per scene group in proportion to the group's
+  buildable failure count, all buildable groups, not K = 1-2) and on which version (ranges centred on the logged
+  failure state). It no longer depends on finding situations the list misses. Replaces brief §4a's stop rule and §5.4
+  distinctness scoring.
+- **Arms:** A0 base; A1 generic; A2 discovered, failure-weighted; **A3-pub**, the published SafeBench scenario list,
+  built faithfully (types not dropped, merged or reweighted beyond the paper; unbuildable types recorded) with an even
+  split and default ranges, the main baseline; **A4-rand**, stock leaderboard types drawn at random (seeded); A3-llm,
+  round 1's LLM list, as a side result. Same total frames, replay, recipe (the 6-epoch dose), 2 training seeds each,
+  same code commit.
+- **Discovery metric, repairable failure mass (RFM):** share of the base model's discovery-pool failures falling in
+  situations an arm trains on, weighted by stock fidelity / 5 and by the arm's budget share relative to the failure
+  share (capped at 1). Matching is by a blind LLM rater from captions and the arm's list, never Fail2Drive labels.
+  Computed and committed before any arm is evaluated; may be revised once after practice, with both versions logged.
+  Add-on arms (round 1 caption groups, behaviour clusters, optionally activation groups) give the metric more points.
+- **Test read:** A0, A1, A2, A3-pub, A4-rand (and add-ons) on the test half, all 40 ever-failing test routes, seeds
+  401+, count from a power simulation on practice. Primary A2 < A0, then A2 < A3-pub and A2 < A4-rand with Holm; also
+  A2 < A1. Route-cluster bootstrap, 10,000 draws, one-sided alpha 0.05. Analysis script and report sentences written
+  before the test half is driven.
+
+**Why:** an own-prompt LLM list was always an easy baseline to dispute; a published list is the standard a reader
+would ask for, so swapping it in strengthens the comparison. **Cost:** the claim is narrower (allocation and hardness,
+not novel situations), and the metric is fixed after seeing the headroom result, so its real check is on the add-on
+methods and the test routes.
