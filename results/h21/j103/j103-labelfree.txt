@@ -1,0 +1,10 @@
+{"method": "j103-wavelet", "diagnostics": {"ward_reproduces_m15_source": true, "failing_routes_fewer_than_50_frames": 26, "level_scales_frames": [2, 4, 8, 16], "energy_share_per_level": [0.042, 0.086, 0.219, 0.654], "failing_minus_passing_per_level": [-0.251, -0.222, -0.062, 0.04], "level_eta2_cut5": [0.802, 0.812, 0.744, 0.655], "partition_sizes": {"2": [149, 25], "3": [149, 15, 10], "4": [90, 59, 15, 10], "5": [90, 35, 24, 15, 10], "6": [67, 35, 24, 23, 15, 10], "7": [46, 35, 24, 23, 21, 15, 10], "8": [46, 35, 23, 21, 15, 15, 10, 9], "9": [46, 35, 23, 21, 15, 15, 10, 5, 4], "10": [46, 23, 21, 19, 16, 15, 15, 10, 5, 4], "11": [32, 23, 21, 19, 16, 15, 15, 14, 10, 5, 4], "12": [32, 23, 21, 19, 16, 15, 14, 12, 10, 5, 4, 3]}, "spearman_profile_distance_with_m15_distance": 0.69, "short_routes_per_axis": [26, 0, 0, 0, 14, 11, 1, 14, 0, 14], "best_match_to_m15": [0.86, 0.52, 0.7, 0.38, 0.57, 0.27, 0.17, 0.55, 0.79, 0.37], "m15_best_match_in_source": [0.85, 0.21, 0.86, 0.38, 0.73, 0.79, 0.17, 0.3, 0.78, 0.7], "m15_axis_sizes": [167, 7, 159, 8, 139, 20, 4, 3, 120, 19], "axis_sizes": [149, 25, 15, 10, 90, 35, 24, 67, 23, 46], "routes_in_no_axis": 0, "routes_in_two_or_more": 174, "spearman_comembership_with_mean_distance": 0.453, "spearman_comembership_with_mean_distance_covered_pairs": 0.453, "ward_yardstick_spearman_comembership_with_mean_distance": 0.5886, "spearman_comembership_with_ward_comembership": 0.3107, "subsample_per_axis_median": [1.0, 1.0, 1.0, 1.0, 0.62, 0.5, 0.82, 0.53, 0.79, 0.58], "subsample_median": 0.826}}
+{"method": "j103-waveletL8+routeL8", "axes": [149, 25, 8, 15, 10, 12, 90, 116, 35, 38]}
+[0.86, 0.52, 0.7, 0.38, 0.57, 0.27, 0.17, 0.55, 0.79, 0.37]
+[0.85, 0.21, 0.86, 0.38, 0.73, 0.79, 0.17, 0.3, 0.78, 0.7]
+[0.85, 0.18, 1.0, 0.12, 0.38, 1.0, 0.54, 1.0, 0.3, 1.0]
+[0.85, 0.25, 1.0, 0.38, 1.0, 1.0, 0.49, 1.0, 0.03, 0.62]
+
+real	4m3.318s
+user	0m3.008s
+sys	0m0.639s
