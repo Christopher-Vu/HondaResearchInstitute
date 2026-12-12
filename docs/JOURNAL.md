@@ -5,6 +5,29 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-12 — H27 pool-size robustness check finished
+
+This session finished the check that the previous session left unfinished (entry below). It asked whether refit
+rows' ratio to the random-group floor rises with pool size on the fresh-seed pool H27 as it did on the three-seed dev
+pool, and whether H27's low m23 ratio holds at every matched pool size. A ratio here is a row's score divided by the
+best score that random groups of failing routes reach.
+
+The earlier run had saved every draw before it crashed: the draws were saved under one name and looked up under
+another. The fix (f4df962) has a test. The saved draws were reused only after `check.py` passed, which now also refits
+10 draws from scratch. All gates reproduce the stored full-pool values exactly.
+
+- **(a)** H27's m23 does not rise (1.26 at 34 pairs, 1.27 at 100, measured). Only one of the three two-seed dev
+  pools shows the rise, so by the locked rule the rise is not seen at two seeds per pair, fresh or dev. On the
+  three-seed pool, doubling the draws cuts m23's rise from 0.60 to 0.35 (measured), below the 0.5 bar. query-mean
+  still rises on H27 (+0.59) and on the three-seed pool (+0.62).
+- **(b)** H27's m23 is below all three two-seed pools at every size: by 0.015, 0.20, 0.31 and 0.37 at 34, 50, 67 and
+  100 pairs (measured). At 34 and 100 pairs the unsearched infraction log is also lower on H27, so the gap is
+  m23-specific only at 50 and 67 pairs.
+
+Report: `results/h21/h27-pool-size/report.md`. A findings bullet was added, since both locked answers are clear.
+
+---
+
 ## 2026-12-12 — Round 2: the larger training dose passes the positive control on dev
 
 Round 2 needs first to show that targeted retraining can fix a failure at all on held-out roads (the positive control:

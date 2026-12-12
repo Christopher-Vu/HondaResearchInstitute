@@ -65,6 +65,12 @@ says what they mean together; every number below is copied from them.
 ## Lessons and constraints
 - Refit rows score higher against random groups on bigger pools (pool-size test f231a1e: m23 median 1.51 at 34
   pairs to 2.11 at 100; B3-infraction flat near 2). Compare ratios only at matched pool size.
+- At two seeds per pair the rise is not general (post hoc, protocol efb2b82, measured,
+  `results/h21/h27-pool-size/report.md`): from 34 to 100 pairs m23 rises +0.02 on fresh-seed H27 and +0.72, +0.19,
+  +0.48 on the three two-seed H21b pools, so the locked rule reads "not seen at two seeds per pair". On 20 draws
+  instead of 10, the three-seed rise in m23 falls to 0.35, under the 0.5 bar; query-mean still rises (+0.62, H27
+  +0.59). H27's m23 is below every two-seed pool at all four sizes (gap −0.015, −0.20, −0.31, −0.37), but the
+  unsearched infraction log is also lower at 34 and 100 pairs, so the gap is m23-specific only at 50 and 67.
 - The j40-j77 pools do not trail m23 because their own source pushes small route-L8 axes out of the top 10 (post
   hoc, protocol-first, measured; NOT SUPPORTED on top-10 and rank-averaged). Over the 35 source-first rows the
   top-10 deficit is +0.086 [-0.037, 0.219], nearly all PedestriansOnRoad. m23's 0.444 there comes from a 4-route
