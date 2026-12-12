@@ -5,6 +5,30 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — H27 three-seed read (descriptive) and orchestrator changes
+
+Jerry reopened the Savio connection, so this session copied the H27 three-seed read from Savio: job 42759542, output
+`results/h27/read3.json`. H27 drove fresh SimLingo traffic seeds to test whether the search finalist m23 keeps its level
+on data no method had seen. A protocol amendment added seed 29 before any route had an outcome, and it makes this read
+descriptive. The locked decision stays `no_conclusion`, from the two-seed read.
+
+Measured on the three fresh seeds (589 routes, 188 failing), as ratios to the random-group floor:
+- m23 scores 2.78, against 2.11 on the in-sample three-seed pool.
+- m40 scores 2.00, against 1.86.
+- The infraction log (B3-infraction) scores 2.11, against 2.38.
+
+Every interval against behaviour includes 0. The read scores 5 primary units, not the two-seed read's 7, so m23's rise
+from 1.27 is partly a change of units. `results/h27/report.md` has the full table. The NeurIPS mock paper gained one
+sentence in its H27 paragraph and one paragraph in Appendix E. A critic pass found no wrong numbers and three wording
+fixes, all applied (5402347, 91f724c).
+
+Two operational changes:
+- 27 landed commits had never been pushed. They were pushed after checking that all 20 failing tests also fail on
+  origin/main, 11 of them from Chris's commit 2c33d3f.
+- The laptop orchestrator now runs Claude Opus first, at Jerry's request. Neon and Carbon stalled 30 to 98 minutes in
+  every round today, so they are now fallbacks. Each Gemini call has a 30-minute wall-clock deadline that still fires
+  after the laptop sleeps.
+
 ## 2026-12-11 — Method search j108-j109: failing routes as bags of quantised frames (no lead, stopped after 2 tries)
 
 This session tried a new family of grouping methods on the H21b development pool (SimLingo, seeds 24-26). The
