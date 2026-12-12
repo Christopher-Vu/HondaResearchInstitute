@@ -91,10 +91,11 @@ describes what is in view and does not read the driving model.
 Second, in a descriptive analysis added after the read, we divide each score by
 a floor from random groups. From SimLingo's test pool, which the activation
 search had used, to the blind model, captions and two activation views that
-average the model's tokens over a window before each failure kept 0.93 or more
+% review 2026-12-12 r21 fix (d), concern 134 (r20 open item): the abstract gave retention as decimals (0.93; 0.27 to 0.45; 0.61) beside a floor ratio (0.95 times), while the introduction and Sections 4.2 and 6 say "93% or more"; shares now read as percentages everywhere, ratios as decimals; same values (transfer.json; research/findings.md:13-15)
+average the model's tokens over a window before each failure kept 93\% or more
 of their score-to-floor ratio. Behaviour, a sparse-dictionary rival and the two search
-finalists kept 0.27 to 0.45 of theirs, grouping by the simulator's infraction
-log kept 0.61, and behaviour sits at the floor on the blind model (0.95 times).
+finalists kept 27\% to 45\% of theirs, grouping by the simulator's infraction
+log kept 61\%, and behaviour sits at the floor on the blind model (0.95 times).
 % measured: A2 87.1%, A0 88.0%, +1.0 points [-4.1, 8.0], 34 routes (results/closed-loop/score-P.json)
 % measured: TF++ A2 79.8%, A0 87.4%, +7.7 points [0.0, 16.3], p 0.027, Holm level 0.025, not passed; 27 routes (results/closed-loop/score-T.json, holm.json)
 Third, in a pre-registered closed-loop test, retraining on scenarios written
