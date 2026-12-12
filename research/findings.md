@@ -92,6 +92,13 @@ says what they mean together; every number below is copied from them.
   of the top-10 lead; the top 3 pairs take 67% and 79%; no single removal reverses it. m23's own score is spread out
   (`f2d-86` holds 15%), and an unfitted lead of similar size (B3-infraction over B3-behaviour) loses only 6-8% to its
   top pair. On H27 the reading is "mixed": the +0.008 lead reverses without `f2d-32`.
+- Pair leverage with refitting (post hoc, protocol 0cc98d8, measured, `results/h21/pair-influence-refit/report.md`):
+  on H21b the locked reading is "persists". Refit without `f2d-86`, m23 builds no new PedestriansOnRoad axis (best
+  top-10 match 0.073, against 0.444), and the pair takes 49% and 65% of the lead (retention 1.09 and 1.36). Both
+  labels are within refit noise, and the lead itself is not refit-stable. Dropping a pair with no failing route moves
+  it by up to 0.064 and 0.097, mostly through B3-behaviour regrouping. 5 (rank-averaged) and 36 (top-10) single
+  refit removals reverse it. Seed copies: each of the three copies acts the same; the reading is "copies together"
+  with fixed axes and "mixed" with refit axes.
 - Resampling unit (post hoc, protocol e678768, measured, `results/h21/resample-key/report.md`): the locked rule
   reads "key-sensitive".
   - Resampling the 25 scenario classes instead of the 100 pairs removes the only m23 separation: B3-infraction above
