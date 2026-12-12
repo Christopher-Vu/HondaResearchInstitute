@@ -51,3 +51,11 @@ score() {  # id, try number (as results/h21/j98/commands.sh)
 # (row committed 754d136)
 # score j108 292 > $OUT/j108-score.txt 2>&1                        # 7 min 50 s wall-clock under the same load
 # $PY -W ignore $OUT/j109_scout.py $W50 $FRAMES $OUT/axes/j108-source.json > $OUT/j109-scout.txt 2>&1   # label-free, after j108's score
+# (option and scout committed 3fdface before j109's output)
+# time source_pool j109 --group ward > $OUT/j109-labelfree.txt 2>&1                # 18.6 s wall-clock
+# $PY $OUT/match.py $OUT/axes/j109-source.json $OUT/axes/j108-source.json >> $OUT/j109-labelfree.txt
+# $PY $OUT/match.py $OUT/axes/j109.json $OUT/axes/j108.json >> $OUT/j109-labelfree.txt
+# (row committed 2aae297)
+# score j109 293 > $OUT/j109-score.txt 2>&1                                       # 2.6 s. Stop rule holds.
+# Reproducibility, after both scores: the current script reproduces j108-source.json exactly (output to $TMPDIR).
+# $PY src/discovery/j108_topics.py $W50 $FRAMES --m15 $OUT/axes/m15-source.json --name j108-topics --output $TMPDIR/j108-recheck.json

@@ -5,6 +5,32 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — Method search j108-j109: failing routes as bags of quantised frames (no lead, stopped after 2 tries)
+
+This session tried a new family of grouping methods on the H21b development pool (SimLingo, seeds 24-26). The
+question was whether a failure looks like a mix of short, repeated "states" of the driving model, not like one average
+direction. To test this, each frame of each failing route was put in m15's own space. A k-means codebook then turned
+each frame into one of 128 codewords, so each route became a bag of codeword counts, as a document is a bag of words.
+The codebook size was chosen without labels, as the size whose k-means runs agree most across random seeds. j108
+grouped the routes with a topic model (latent Dirichlet allocation, LDA), by each route's main topic. j109 kept the
+same bags and used m15's own Ward clustering instead. Each row was committed before its score, and H27 was not read.
+
+Result, measured ([report](../results/h21/j108/report.md); rows in `VARIANTS.md`, section j108+):
+- **No lead.** The rank-averaged difference from m23 is −0.113 [−0.240, +0.002] for j108 and −0.111 [−0.244, +0.026]
+  for j109. Both rows are above the B3-behaviour baseline. Both lose the PedestriansOnRoad unit (top-10 0.080 and
+  0.067, against m23's 0.444), as most families since j71 have.
+- **The grouping step is not the cause.** j108's LDA groups changed with the random seed: at 5 groups, the runs agree
+  at only 0.22 to 0.26 on the adjusted Rand index. j109's Ward groups were stable (0.88 on 80% subsamples). Yet the two
+  rows scored almost the same. Neither holds m15's small 7-, 8- and 4-route groups, which give m23 its
+  PedestriansOnRoad score.
+- **The data do not show discrete states (label-free).** k-means agreement does not peak at any size from 32 to 512
+  codewords. On planted discrete states it reaches above 0.99 at the true count. A route moves to a new codeword about
+  every 2 frames, and LDA puts each route in one topic, not in a mix.
+
+The family stopped under its rule after 2 of 5 tries, so nothing was frozen. Code: `src/discovery/j108_topics.py`,
+with tests. By this worker's count, 293 methods have now been tried on H21b; the orchestrator reconciles the count with
+the parallel j103-j107 worker. `docs/STATUS.md` was not changed.
+
 ## 2026-12-11 — Metric, weighting and admission check on H21b and H27: edge separations move, no order reverses (post hoc)
 
 The rankings on the two SimLingo dev pools (H21b, seeds 24-26; H27, fresh seeds 27-28) rest on three choices that
