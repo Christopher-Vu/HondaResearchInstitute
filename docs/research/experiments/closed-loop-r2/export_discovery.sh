@@ -10,8 +10,8 @@
 set -euo pipefail
 JOBS=${JOBS:-"42902691 42921071 42902695 42902696 42921096 42921097 42902705 42965702 42902710 42978756"}
 MANIFEST=configs/rollout/f2d-r2.manifest.json
-O=/global/scratch/users/christophervu/r2/discovery
-F=/global/scratch/users/christophervu/caption-frames
+O=${O:-/global/scratch/users/christophervu/r2/discovery}  # base routes (variant 7): O=.../r2/discovery-base FRAMES=r2b
+F=/global/scratch/users/christophervu/caption-frames FRAMES=${FRAMES:-r2}
 export PYTHONPATH=src:adapters/simlingo
 mkdir -p $O
 git rev-parse HEAD > $O/commit.txt
@@ -30,8 +30,8 @@ xargs -P 8 -n 20 python adapters/simlingo/export_activations.py --output $O/shar
   < $O/dirs.txt > $O/export.log
 SALT=$O/caption-salt.txt
 [ -s $SALT ] || python -c "import secrets; print(secrets.token_hex(16))" > $SALT
-rm -rf $F/r2
-python docs/research/experiments/f2d-unpooled/tfpp_frames.py $O/shards --salt-file $SALT --frames-out $F/r2 \
+rm -rf $F/$FRAMES
+python docs/research/experiments/f2d-unpooled/tfpp_frames.py $O/shards --salt-file $SALT --frames-out $F/$FRAMES \
   --mapping $O/caption-mapping.json | tee $O/frames.log
 python - $O/shards <<'PY' | tee $O/outcomes.txt
 import json, sys
@@ -40,4 +40,4 @@ from pathlib import Path
 c = Counter(json.loads(p.read_text()).get("success") for p in Path(sys.argv[1]).glob("*.json"))
 print(f"routes {sum(c.values())}: passed {c[True]}, failed {c[False]}, no valid outcome {c[None]}")
 PY
-du -sh $F/r2; ls $F/r2 | wc -l
+du -sh $F/$FRAMES; ls $F/$FRAMES | wc -l
