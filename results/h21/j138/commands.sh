@@ -57,3 +57,4 @@ print('co-membership Spearman', comembership_with(a, b, sorted(set().union(*(x['
 #   $PY $OUT/summary.py $OUT j138; $PY $OUT/floor.py j138 $OUT/axes/j138.json    # matched the committed j138 numbers
 #   $PY -m pytest -q tests/test_j138_consensus.py                                 # after adding --layers (6 pass)
 #   source_pool j139 --layers 5 8 10 20 > $OUT/j139-labelfree.txt; compare j139 >> $OUT/j139-labelfree.txt
+#   score j139 302 > $OUT/j139-score.txt 2>&1                                         # no lead; family stops (2 of 5 tries)
