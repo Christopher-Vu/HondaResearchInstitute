@@ -1,0 +1,3 @@
+h21b: verdict few-pair (F bands {'rank_averaged': 'few-pair', 'top10': 'few-pair'}, R bands {'rank_averaged': 'few-pair', 'top10': 'few-pair'})
+h27: verdict mixed (F bands {'rank_averaged': 'single-pair', 'top10': 'no lead'}, R bands {'rank_averaged': 'single-pair', 'top10': 'no lead'})
+check passed: every csv delta, top-k and bottom-k removal, share, band, flip, admission change and verdict recounted to 1e-09
