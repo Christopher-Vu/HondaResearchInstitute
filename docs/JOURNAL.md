@@ -5,6 +5,22 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-12 — Round 2 headroom check: below the stop line, reported to Chris
+
+Chris waived the API key rotation, so the failing routes were re-captioned with the scene-only prompt: 362 failures
+(round 1's 230 plus 132 from the new discovery drives), grouped 6 times with close agreement (mean adjusted Rand
+index 0.87-0.91, measured) into 10 situation modes. The spec writer then ran for both arms with round 2's new
+scenario kinds and fidelity rating; the caption arm also got the logged state at each failure (`conditions.py`).
+
+The brief's headroom rule asks what share of failures is both rebuildable from stock assets and not covered by the
+hazard list. About 31% of failures cannot be rebuilt (Fail2Drive's own novelties), and of the rest all but about 20
+routes (5.5%, the agent's coverage call) fall in situations the hazard list already names. Below 15% the brief says
+stop and report, so target data generation is on hold until Chris decides between stopping and competing on harder
+versions of shared situations. A voice-chat pack for that review is in `chris-plans/voice-context/` (git-ignored).
+API spend so far about $5 (estimate). Mode names and specs stay off git; `VARIANTS.md` rows 5 and 8 carry the numbers.
+
+---
+
 ## 2026-12-12 — Round 2: the larger training dose passes the positive control on dev
 
 Round 2 needs first to show that targeted retraining can fix a failure at all on held-out roads (the positive control:
