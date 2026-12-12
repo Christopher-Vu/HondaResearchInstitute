@@ -126,3 +126,39 @@ The reading rules are checked with **both** first, then seed 29, pool size, not 
 reads "pool size" and hides the seed-29 part; with points at or above M it reads "seed 29" and hides the pool-size
 part. "Both" is the most specific pattern, so it goes first. Nothing else changes. This amendment is committed before
 `run.py` has run on any pool.
+
+## Amendment 2026-12-12 (2), after a stopped run, before any interval
+
+**What happened.** The first run of `run.py` passed both gates and printed each pool's point ratios, then stopped at
+the pair check: the four pools do not hold the same pairs. No interval, paired difference or reading was computed.
+The printed points are not used below; this amendment fixes only how draws are paired, and the rule would be the
+same whatever those points were.
+
+**Why the pairs differ.** Pair f2d-59 (slice 2x01059, NormalVehicleTakingPriority on F2D_RightOfWay, and its
+neighbourhood twin 2x00059) has no outcome on seed 28 or seed 29: all four routes are startup crashes, counted among
+the lost routes in `results/h27/report.md`. Seed 27 scored both. So s28-29 holds 99 pairs, and s27-28, s27-29 and
+s27-28-29 hold the same 100. No other pair is missing from any pool. This was read from `res3/manifest.json` and
+`res3/routes.jsonl` only; no score was computed for it.
+
+**What changes.**
+
+1. **Per-pool cells** (point, median, interval of each row's ratio and of the floor): each pool is drawn on its own
+   pairs, as `build_pool` already does, so s28-29 is drawn on its 99. Nothing changes for the cells or the gates.
+2. **Paired differences** A − B are drawn on the pairs both pools hold. Both pools are cut to those pairs (the routes
+   of any other pair are dropped) and each cut pool goes through the same `bootstrap` (2,000 draws, seed 0). Two
+   cut pools hold the same sorted pair list, so every draw gives them the same pair counts; `run.py` asserts that
+   the two cut pools hold the same pairs. Units and axes are those of the full pool's cell: the cut pool does not
+   re-admit units and is not refit, so a difference compares the same rows on the same units, without the dropped
+   pair. Point = the draw-0 difference of the cut pools; median and 2.5th to 97.5th percentile over draws 1 to
+   2,000, as before.
+   - The differences among s27-28, s27-29 and s27-28-29 drop nothing, so they use exactly the per-pool draws, as
+     the protocol said.
+   - The three differences with s28-29 (s28-29 − s27-28, s27-28-29 − s28-29, s27-29 − s28-29) are on 99 pairs: the
+     other pool loses f2d-59's two seed-27 routes, so its ratio inside the difference can differ slightly from its
+     own cell's point. The report gives both and the size of the gap.
+3. **Reading rules:** unchanged, in the first amendment's order. The comparisons with M use each pool's own cell
+   point; the paired conditions use the shared-pair intervals.
+
+**Rejected:** drawing every pool on the 100-pair union, with f2d-59 empty in s28-29. It keeps one draw set, but
+s28-29's effective number of pairs would then vary from draw to draw, so it would not be a bootstrap of s28-29's own
+data. This amendment is committed before `run.py` is rerun.
