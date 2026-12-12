@@ -670,6 +670,11 @@ two-seed dev pools, and a coverage test withdrew a reading from
 bias-corrected~\citep{efron1987better} and basic intervals~\citep{davison1997bootstrap}, which had put it below (Appendix~\ref{app:h27}). With the
 unit set and GPU type changed, the locked reading is no conclusion and
 these comparisons are descriptive.
+% measured: seeds 27+28+29, 589 routes, 188 failing; m23 2.78, B3-infraction 2.11; in-sample three-seed (H21b) m23 2.11, B3-infraction 2.38 (results/h27/read3.json ratios; results/h21/bca-floor/report.md:52, :56); design: seed 29 added by the protocol's 2026-12-07 amendment before any route had an outcome, read descriptive, locked decision unchanged (docs/research/experiments/h27-fresh-seeds/protocol.md:103-110); added 2026-12-11
+A third fresh seed, added before any route had an outcome and read only
+descriptively, puts m23 at 2.78 times the floor on the three-seed pool (in-sample
+2.11) and the infraction log at 2.11 (in-sample 2.38), but that pool scores a
+different unit set again (Appendix~\ref{app:h27}).
 
 % design: views fixed after the unpooled experiment was read; m03 discovery step; each new view counts as a try (docs/prereg-views.md, header and Rows)
 Nor are the window-mean views a clean control. They were fixed in the plan after
@@ -1171,6 +1176,16 @@ any route had an outcome, for description only; SimLingo's pre-registered
 % design: img-mean-allseq added as its own descriptive row; img-mean "is not added" (docs/research/experiments/h27-fresh-seeds/protocol.md:77-81; docs/prereg-views.md:49-50); review 2026-12-08 r2 fix (d)
 \code{img-mean-allseq}, the whole-sequence layer-10 mean, is a different row
 that the views plan reports beside \code{img-mean}; it does not stand in for it.
+
+% measured: seed 29 196 scored, 62 failing; three seeds 589 routes, 188 failing; 5 primary units BadParking, CustomObstacles, FullyBlocked, PedestriansOnRoad, RightConstruction; floor 0.0844; m23 2.78, m40 2.00, B3-infraction 2.11, B3-behaviour 1.77; m23 minus B3-behaviour +0.085 [-0.041, 0.157] (results/h27/read3.json; job 42759542, results/h27/f2d-dev-cpu-42759542.out; results/h27/report.md, Three-seed read); in-sample three-seed m23 2.11, m40 1.86, B3-infraction 2.38 (results/h21/bca-floor/report.md:52-56); added 2026-12-11
+A protocol amendment added seed 29 before any route had an outcome, for a
+descriptive read on the three seeds (589 routes, 188 failing, floor 0.0844);
+the locked reading above does not change. On that pool m23 scores 2.78 times
+the floor against its in-sample three-seed 2.11, m40 2.00 against 1.86, and the
+infraction log 2.11 against 2.38, and m23's lead over behaviour,
+$+0.085$ $[-0.041, 0.157]$, includes 0. Its five primary units drop Animals and
+both Construction units, and RightConstruction returns, so m23's rise from 1.27 is
+partly a change of units.
 
 \begin{table}[h]
 \centering

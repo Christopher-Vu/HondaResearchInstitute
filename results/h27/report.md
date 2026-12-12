@@ -65,7 +65,8 @@ prints its fixed "held" sentence for this pool only because it applies the same 
 The read is Savio job 42759542 (log `f2d-dev-cpu-42759542.out`), and its output is `read3.json`.
 
 - **Pool.** Seed 29 scored 196 routes, 62 failing. The three seeds give 589 routes and 188 failing.
-- **Primary units.** `units_rule` admitted 6 units and the read scores 5: BadParking, CustomObstacles, FullyBlocked,
+- **Primary units.** `units_rule` admitted 6 units. Wall is removed from the primary set by the protocol, so the
+  read scores 5: BadParking, CustomObstacles, FullyBlocked,
   PedestriansOnRoad and RightConstruction. This differs from the two-seed read's 7: Animals and both Construction
   units drop out, and RightConstruction returns.
 - **Floor.** The best-size random-group floor is 0.0844.
@@ -83,8 +84,9 @@ The read is Savio job 42759542 (log `f2d-dev-cpu-42759542.out`), and its output 
 The in-sample column is the full H21b pool (`results/h21/bca-floor/report.md`, H21b rows).
 
 On three fresh seeds both finalists score above their in-sample three-seed ratios (m23 2.78 against 2.11, m40 2.00
-against 1.86), and the infraction log scores below its own (2.11 against 2.38). This is the reverse of the two-seed
-read, where the finalists fell further than the infraction log. Two things limit it:
+against 1.86), and the infraction log scores below its own (2.11 against 2.38). B3-behaviour also rose (1.77 against
+1.48). So the gaps to the in-sample ratios point the other way from the two-seed read, where the finalists fell
+further than the infraction log, but all of these gaps are within noise. Two things limit the read:
 - the scored units changed between the two-seed and three-seed reads, so m23's rise from 1.27 to 2.78 is partly a
   change of units, not only one more seed;
 - every interval against B3-behaviour includes 0.
