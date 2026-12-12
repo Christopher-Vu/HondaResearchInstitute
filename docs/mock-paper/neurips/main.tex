@@ -1604,9 +1604,11 @@ same kind of control.
         ($[0.68, 1.82]$), and both intervals include 1, though merging copies
         biases them lower still (Appendix~\ref{app:h27}). With routes counted,
         % cite audit r16: the 25 classes are the slice routes' `scenario` field (results/h21/resample-key/protocol.md:43-48); 8 are defined in CARLA's scenario_runner, branch leaderboard-2.0 at d7bcaf0 (ConstructionObstacle, ConstructionObstacleTwoWays, DynamicObjectCrossing, ParkingCrossingPedestrian, ParkingExit, PedestrianCrossing, VehicleOpensDoorTwoWays, VehicleTurningRoutePedestrian), and 17 only in Fail2Drive's at bceb18a (e.g. PedestriansOnRoad, pedestrian_on_road.py; RoadBlocked, roadblocked.py; CustomObstacle, construction_crash_vehicle.py); "CARLA scenario classes" put all 25 on CARLA (results/h21/cite-audit-neurips-20261212-r16.md, Task 2)
-        resampling single routes, or the 25 scenario classes that hold the
-        pairs (8 from CARLA's Leaderboard~2.0, 17 added by Fail2Drive), instead
-        of pairs keeps the lower end above 1 (1.16 and 1.22).
+        % cite audit r16: Fail2Drive's paper calls its 17 types "17 new scenario classes" (arXiv 2604.08535, abstract; Sec. 3 "We introduce 17 novel scenario classes"); the key's 17 code classes are not those: on the slice routes (results/h21/h21b/manifest.json, role pilot_slice) Wall and FullyBlocked share RoadBlocked, CustomObstacles and PassableObstacles share CustomObstacle and CustomObstacleTwoWays, Animals spans 4 CARLA classes and PedestrianCrowd 5 classes; none of the 17 is in Bench2Drive 0.0.4's scenario_runner either (55831bf: construction_crash_vehicle.py, route_obstacles.py, hard_break.py, opposite_vehicle_taking_priority.py define none of them)
+        resampling single routes, or the 25 scenario-runner classes of the
+        pairs' slice routes (8 from CARLA's Leaderboard~2.0, 17 from
+        Fail2Drive, which do not match its 17 types one to one), instead of
+        pairs keeps the lower end above 1 (1.16 and 1.22).
         % measured (post hoc): H21b m23 BCa [1.68, 3.27], basic [1.59, 3.15], lower end not unstable (level 0.35), upper end unstable (results/h21/bca-floor/report.md, Answer (c) and table; ratios.json pools.H21b.ratios.m23); review 2026-12-09 r9 fix (c)
         % measured (post hoc): "(c) survives. H21b's percentile m23 lower end is 1.06, above 1.0 ... The margin is 0.06"; BCa and basic overcorrect in m23; overcorrection at 100 pairs not tested (results/h21/interval-calibration/report.md:13-16, :114-115, :138-139); review 2026-12-09 r11 fix (a), concern 63
   % design: top-10 best match is the secondary metric (docs/prereg-views.md, Units, metric and intervals)
@@ -1622,7 +1624,7 @@ same kind of control.
         % measured (post hoc, protocol e678768 before run.py; check.py agrees on all 45 cells): H27 m23 minus B3-infraction -0.061, pair key [-0.120, -0.019], 25-scenario-class key [-0.133, +0.010], "The scenario key removes the only m23 separation"; H27 B3-infraction minus B3-behaviour above 0 under all three keys, scenario [+0.019, +0.123]; locked reading "key-sensitive"; "Read the one m23 separation on H27, 'B3-infraction above m23', as holding under the pair key only" (results/h21/resample-key/report.md:12-16, :32-33, :80, :112, :116; resample-key.json); research/findings.md:95-101; added 2026-12-12
         Its lead over m23 on H27 also depends on the resampling unit:
         % cite audit r16: "CARLA" dropped; 17 of the 25 classes are Fail2Drive's (tag in the item above)
-        resampling the 25 scenario classes that hold the pairs, instead
+        resampling the 25 scenario-runner classes, instead
         of the pairs, turns m23 minus the infraction log, $-0.061$
         $[-0.120, -0.019]$, into $[-0.133, 0.010]$, which includes 0. Its lead
         over behaviour there holds under both.
