@@ -13,8 +13,9 @@
 % the two plans and docs/STATUS.md, later review rounds added results/h27/,
 % docs/research/experiments/, results/h21/*/report.md and docs/JOURNAL.md entries
 % (review 2026-12-09 r10 fix (d), concern 64). No UniAD data file was read for this draft. Citations: ./refs.bib started as the
-% docs/paper/refs.bib entries cited for the same claim; per its header (cite audit r13), 23 of its 38 entries match
-% docs/paper/refs.bib, 8 were corrected or completed against primary records, and 7 are cited only here (review r19).
+% docs/paper/refs.bib entries cited for the same claim; per its header (cite audit r14), 22 of its 38 entries match
+% docs/paper/refs.bib, 9 were corrected or completed against primary records, and 7 are cited only here (review r19;
+% counts updated by cite audit r15 after r14 completed jia2024bench2drive, rechecked with a field-by-field diff).
 %
 % Build: mkdir -p "$TMPDIR/np" && tectonic -X compile main.tex --outdir "$TMPDIR/np"
 \documentclass{article}
@@ -205,6 +206,7 @@ models~\citep{panda2026whatdotheysee}, and extracted control vectors from motion
 transformers~\citep{tas2025words}. We found none of these scoring the recovery
 of known failure groups.
 % cite audit r13: Dr. VLA is the paper's software package ("We offer Dr. VLA, an open-source and user-friendly software package for SAE training, feature evaluation, and policy steering", section 1) and its per-feature statistics are episode coverage, onset count, activation magnitude and run length (section 3.2; arxiv.org/html/2603.19183v2, fetched 2026-12-11); the absence claim was checked by a keyword scan (ground truth, failure mode/group/cluster/taxonomy, known failure, planted, slice discovery, recover) of the arXiv HTML full texts of the six works cited in this paragraph, which found no evaluation against known failure groups; a scan, not a full read (results/h21/cite-audit-neurips-20261211-r13.md)
+% cite audit r15 (r14 fix 4): full read since (cite audit r14, Task 3): Babu Sec. 4, 6, 8 report open-loop error per Bench2Drive ability category assigned from scene metadata, not recovery of the categories; Panda Sec. 4, 5.1, 5.2 and Tas Sec. 4, 5.1-5.5 have no failure groups (results/h21/cite-audit-neurips-20261211-r14.md, Task 3)
 
 \paragraph{Finding failures by search.}
 Red-teaming and scenario generation look for new failures rather than group
@@ -864,14 +866,18 @@ On held-out authored development routes (H3, descriptive; 288 paired drives on
 % review 2026-12-09 r11 fix (a): 12 of the 13 dropped routes ran without their scenario because PlanT's scenario tree lacked five Bench2Drive class files; the 13th (InterurbanActorFlow) is a real setup failure in both lanes and stays dropped; the 12 are being rerun for A0 and A2 on seeds 301-302, checks-P.json stays the first read, and the rescore is a post hoc fix (docs/WHAT_BROKE.md, 2026-12-09 entry "PlanT's Bench2Drive check ran 12 routes without their scenario"; docs/JOURNAL.md, 2026-12-09 "Lane T scored"; commit a941558)
 % measured (post hoc fix): Lane P H4 rescored after the scenario-file fix, A2 - A0 -1.39 [-3.81, 1.01], one-sided lower bound -3.42, non_inferior false; 118 of 120 drives per arm, only b2d_23918 (InterurbanActorFlow) dropped, so 59 of 60 routes (results/closed-loop/checks-P-fixed.json, commit 4b3d72e; docs/STATUS.md, 2026-12-10 ~02:30 PT entry); review 2026-12-10 r17 fix (a)
 % measured (post hoc fix): Lane T H4 first run invalid, single routes scored up to 33,296 on a 0-100 scale because TF++'s Bench2Drive runner credits above-traffic speed with a penalty factor above 1 (results/closed-loop/checks-T.json H4 -195.1; docs/WHAT_BROKE.md, 2026-12-10 "TF++'s Bench2Drive driving scores went up to 33,296 out of 100"); corrected A2 - A0 +1.88 [-1.83, 5.30], one-sided lower bound -1.18, non_inferior true, 59 routes x 2 seeds, none dropped (results/closed-loop/checks-T-fixed.json, commit 3a15710); both fixes made after the first read (docs/JOURNAL.md, 2026-12-10 "Closed-loop scoring finished"); review 2026-12-10 r17 fix (a)
+% cite audit r15 (r14 fix 3): Bench2Drive's own driving score has no minimum-speed factor; paper Sec. 3.3 (arxiv.org/html/2406.03877v3, r14) and its released scorer, "TrafficEventType.MIN_SPEED_INFRACTION: [0.7, 'unused']" with 'unused' skipped (github.com/Thinklab-SJTU/Bench2Drive tag 0.0.4 = 55831bf, leaderboard/leaderboard/utils/statistics_manager.py:37, :359-360; set in 087f74f, 2024-08-19; README: "we remove the penalty for minimum speed in calculating the Drive Score"); SimLingo's vendored copy is the same blob (c0ce5fb); both lanes score with statistics_manager_local.py, which keeps "[0.7, 'decreases']" as CARLA Leaderboard 2.0 does (fail2drive bceb18a :38; plant2 6269e5a leaderboard_autopilot :37; carla-simulator/leaderboard branch leaderboard-2.0 statistics_manager.py:36); H4's score_composed_lb2 keeps that penalty below traffic speed (closed-loop-s6/score.py:86-87; results/h21/cite-audit-neurips-20261211-r15.md, Task 1)
 On a Bench2Drive~\citep{jia2024bench2drive} subset (H4), non-inferiority needs
-the one-sided lower bound of A2~$-$~A0 in driving score at $-2$ or above. For
-PlanT it is not shown. The first read gave \ci{-0.19}{-2.80}{2.40} (bound
+the one-sided lower bound of A2~$-$~A0 in driving score at $-2$ or above. Our
+runners keep CARLA Leaderboard~2.0's minimum-speed penalty, which Bench2Drive's
+own score drops. For PlanT it is not shown. The first read gave \ci{-0.19}{-2.80}{2.40} (bound
 $-2.35$) on 47 of 60 routes, as one route fails setup and 12 ran without
 their scenario files; rerun with the files, 59 routes give
 \ci{-1.39}{-3.81}{1.01} (bound $-3.42$). TF++'s first read was invalid, as
 % review 2026-12-11 r19 fix (d), concern 114 closed: "its scenario runner" -> "its Bench2Drive runner", the runner named as in Table 7's caption (adapters/simlingo/sweep_local.py:113-125 docstring; docs/WHAT_BROKE.md, 2026-12-10, "Lane T runs Bench2Drive's scenario runner")
-its Bench2Drive runner gave driving scores above 100; corrected, A2 $-$ A0 is
+% cite audit r15: "its Bench2Drive runner" put the fault on Bench2Drive, whose released scorer gives the minimum-speed event no factor and cannot exceed 100; Lane T runs SimLingo's copy of Bench2Drive's scenario runner, which logs the event at every checkpoint (atomic_criteria.py MinimumSpeedRouteTest._set_traffic_event, no "checkpoint_value >= self.success_value" branch, unlike scenario_runner leaderboard-2.0), under Fail2Drive's leaderboard, whose factor 1 - 0.3 x (1 - p/100) passes 1 (docs/research/experiments/closed-loop-s4/collect.sbatch:63-72, :76; fail2drive bceb18a statistics_manager_local.py:38, :342-343)
+its runner, Bench2Drive's scenario runner under Fail2Drive's leaderboard, gave
+driving scores above 100; corrected, A2 $-$ A0 is
 \ci{+1.88}{-1.83}{5.30} (bound $-1.18$), so non-inferiority
 holds. Both fixes came after H4 was read.
 
@@ -1424,9 +1430,10 @@ descriptive $p$ values are uncorrected. H3: 288 paired drives on 144 authored
 development routes (A0 60.4\%, A2 57.6\% failing). H4: 59 of 60 Bench2Drive
 % review 2026-12-11 r19 fix (d), concern 120: "59 of 60 ... none lost" left the 60th route unexplained; it is the InterurbanActorFlow route, "Couldn't find an end position", a setup failure in both lanes, dropped from Lane T's H4 by the plan for scoring (docs/STATUS.md:111-115; docs/WHAT_BROKE.md:45-46; checks-T-fixed.json H4 routes 59, dropped_pairs 0)
 routes (the 60th fails setup in both lanes), two seeds, none lost. Its first read was invalid. The Bench2Drive
+% cite audit r15: "the leaderboard" named; the factor is Fail2Drive's leaderboard's ("[0.7, 'decreases']", fail2drive bceb18a statistics_manager_local.py:38, :342-343), while Bench2Drive's released scorer marks the event 'unused' (Bench2Drive 0.0.4 statistics_manager.py:37, :359-360); results/h21/cite-audit-neurips-20261211-r15.md, Task 1
 scenario runner used for TF++ logs a minimum-speed event even when the car is
-faster than traffic, and the leaderboard's factor for that event is then above
-1, which pushed single route scores above 100 (up to 33{,}296). The corrected
+faster than traffic. The factor that Fail2Drive's leaderboard gives that event
+(Bench2Drive's own scorer gives none) is then above 1, which pushed single route scores above 100 (up to 33{,}296). The corrected
 score divides those factors back out, a fix made after H4 was read.}
 \label{tab:lanet}
 \end{table}
