@@ -84,3 +84,15 @@ def test_source_is_deterministic_and_groups_failing_routes_only():
     cut2 = [set(a["rollouts"]) for a in axes if " cut 2 " in a["name"]]
     assert set().union(*cut2) == failing_ids and sum(map(len, cut2)) == len(failing_ids)
     assert len({frozenset(a["rollouts"]) for a in axes}) == len(axes)
+
+
+def test_last_frames_read_the_whole_sequence_posteriors_at_the_end():
+    sequences, failing, _, ids = planted(2)
+    model = j09.fit_hmm(sequences, 3, n_iter=5)
+    whole = j128_hmm.failing_points(sequences, failing, model)
+    assert np.allclose(j128_hmm.failing_points(sequences, failing, model, last=60), whole)  # longer than any route
+    route = np.flatnonzero(failing)[0]
+    _, gamma, xi = j09.forward_backward(sequences[route], model["startprob"], model["transmat"], model["means"],
+                                        model["variances"])
+    point = j128_hmm.failing_points(sequences, failing, model, last=5)[0]
+    assert np.allclose(point ** 2, np.r_[gamma[-5:].mean(0), (xi[-4:].sum(0) / xi[-4:].sum()).ravel()])
