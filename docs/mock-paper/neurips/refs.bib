@@ -456,6 +456,11 @@
 % rechecked 2026-12-10 (cite audit r13): issue 2 appears in wikidata Q88646612 (P433 "2", vol 6, pp 65-70, JSTOR 4615733),
 % a secondary record with no reference attached; www.jstor.org/stable/4615733 and zbmath.org returned bot checks, and
 % api.zbmath.org failed TLS verification; crossref still has no record, so issue 2 rests on secondary sources only
+% rechecked 2026-12-11 (cite audit r15): openalex W2121044470 still closed (only the www.ime.usp.br copy, not used);
+% semantic scholar search rate-limited; archive.org has no 1979 scan of the journal; jstor.org/stable/4615733 does not
+% render without a browser; zbmath.org 403; api.zbmath.org TLS chain not verifiable (not bypassed). Step levels from a
+% secondary source only: en.wikipedia.org Holm-Bonferroni method, Formulation, "Is P_1 <= alpha/m? If so, reject H_1 and
+% continue to the next step, otherwise EXIT", then alpha/(m-1), "P_k <= alpha/(m+1-k)"; its cite gives issue 2, MR 538597
 @article{holm1979simple,
   title   = {A Simple Sequentially Rejective Multiple Test Procedure},
   author  = {Holm, Sture},
@@ -481,6 +486,10 @@
 % jstor.org/stable/2289144 and tandfonline.com returned bot checks; openalex marks it closed
 % rechecked 2026-12-10 (cite audit r12): crossref metadata matches; openalex W2126728600 closed,
 % any_repository_has_fulltext false; its three locations are the publisher's and JSTOR's, none open
+% rechecked 2026-12-11 (cite audit r15): openalex and semantic scholar (openAccessPdf status CLOSED) still closed;
+% tandfonline 403; DiCiccio and Efron 1996 (Statist. Sci. 11:189-228, openalex bronze OA) is behind a projecteuclid bot
+% check; the R boot package's boot.ci.Rd cites "Efron, B. (1987) Better bootstrap confidence intervals" for its "bca"
+% type (secondary); JASA text still not read
 @article{efron1987better,
   title   = {Better Bootstrap Confidence Intervals},
   author  = {Efron, Bradley},
@@ -518,6 +527,12 @@
 % rechecked 2026-12-10 (cite audit r12): openalex W4298872162 closed; its repository records (infoscience.epfl.ch 84830,
 % cds.cern.ch 332517) are catalogue entries: the EPFL page carries no pdf link and its api returned a human check,
 % CERN returned a bot check; no legitimate open copy, so the definition stays unread
+% rechecked 2026-12-11 (cite audit r15): openalex and semantic scholar still closed; archive.org holds no copy; the
+% Cambridge Core contents list chapters only (ch. 5 "Confidence Intervals", pp 191-255), and its Contents pages are
+% behind "Get access"; statwww.epfl.ch/davison/BMA (the authors' page) failed TLS verification (not bypassed). Secondary:
+% boot.ci.Rd (boot 1.3-32) "the basic bootstrap interval", "The formulae ... can be found in Chapter 5 of Davison and
+% Hinkley (1997)"; the paper's own basic interval is [2t - q(0.975), 2t - q(0.025)] (results/h21/bca-floor/run.py:165-167),
+% equal to scipy's method="basic" (tests/test_bca_floor.py:29)
 @book{davison1997bootstrap,
   title     = {Bootstrap Methods and their Application},
   author    = {Davison, A. C. and Hinkley, D. V.},
