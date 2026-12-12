@@ -65,6 +65,12 @@ says what they mean together; every number below is copied from them.
 ## Lessons and constraints
 - Refit rows score higher against random groups on bigger pools (pool-size test f231a1e: m23 median 1.51 at 34
   pairs to 2.11 at 100; B3-infraction flat near 2). Compare ratios only at matched pool size.
+- At two seeds per pair the rise is not general (post hoc, protocol efb2b82, measured,
+  `results/h21/h27-pool-size/report.md`): from 34 to 100 pairs m23 rises +0.02 on fresh-seed H27 and +0.72, +0.19,
+  +0.48 on the three two-seed H21b pools, so the locked rule reads "not seen at two seeds per pair". On 20 draws
+  instead of 10, the three-seed rise in m23 falls to 0.35, under the 0.5 bar; query-mean still rises (+0.62, H27
+  +0.59). H27's m23 is below every two-seed pool at all four sizes (gap −0.015, −0.20, −0.31, −0.37), but the
+  unsearched infraction log is also lower at 34 and 100 pairs, so the gap is m23-specific only at 50 and 67.
 - The j40-j77 pools do not trail m23 because their own source pushes small route-L8 axes out of the top 10 (post
   hoc, protocol-first, measured; NOT SUPPORTED on top-10 and rank-averaged). Over the 35 source-first rows the
   top-10 deficit is +0.086 [-0.037, 0.219], nearly all PedestriansOnRoad. m23's 0.444 there comes from a 4-route
@@ -92,6 +98,13 @@ says what they mean together; every number below is copied from them.
   of the top-10 lead; the top 3 pairs take 67% and 79%; no single removal reverses it. m23's own score is spread out
   (`f2d-86` holds 15%), and an unfitted lead of similar size (B3-infraction over B3-behaviour) loses only 6-8% to its
   top pair. On H27 the reading is "mixed": the +0.008 lead reverses without `f2d-32`.
+- Pair leverage with refitting (post hoc, protocol 0cc98d8, measured, `results/h21/pair-influence-refit/report.md`):
+  on H21b the locked reading is "persists". Refit without `f2d-86`, m23 builds no new PedestriansOnRoad axis (best
+  top-10 match 0.073, against 0.444), and the pair takes 49% and 65% of the lead (retention 1.09 and 1.36). Both
+  labels are within refit noise, and the lead itself is not refit-stable. Dropping a pair with no failing route moves
+  it by up to 0.064 and 0.097, mostly through B3-behaviour regrouping. 5 (rank-averaged) and 36 (top-10) single
+  refit removals reverse it. Seed copies: each of the three copies acts the same; the reading is "copies together"
+  with fixed axes and "mixed" with refit axes.
 - Resampling unit (post hoc, protocol e678768, measured, `results/h21/resample-key/report.md`): the locked rule
   reads "key-sensitive".
   - Resampling the 25 scenario classes instead of the 100 pairs removes the only m23 separation: B3-infraction above

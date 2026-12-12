@@ -18,6 +18,127 @@ routes (5.5%, the agent's coverage call) fall in situations the hazard list alre
 stop and report, so target data generation is on hold until Chris decides between stopping and competing on harder
 versions of shared situations. A voice-chat pack for that review is in `chris-plans/voice-context/` (git-ignored).
 API spend so far about $5 (estimate). Mode names and specs stay off git; `VARIANTS.md` rows 5 and 8 carry the numbers.
+## 2026-12-12 — H27 pool-size robustness check finished
+
+This session finished the check that the previous session left unfinished (entry below). It asked whether refit
+rows' ratio to the random-group floor rises with pool size on the fresh-seed pool H27 as it did on the three-seed dev
+pool, and whether H27's low m23 ratio holds at every matched pool size. A ratio here is a row's score divided by the
+best score that random groups of failing routes reach.
+
+The earlier run had saved every draw before it crashed: the draws were saved under one name and looked up under
+another. The fix (f4df962) has a test. The saved draws were reused only after `check.py` passed, which now also refits
+10 draws from scratch. All gates reproduce the stored full-pool values exactly.
+
+- **(a)** H27's m23 does not rise (1.26 at 34 pairs, 1.27 at 100, measured). Only one of the three two-seed dev
+  pools shows the rise, so by the locked rule the rise is not seen at two seeds per pair, fresh or dev. On the
+  three-seed pool, doubling the draws cuts m23's rise from 0.60 to 0.35 (measured), below the 0.5 bar. query-mean
+  still rises on H27 (+0.59) and on the three-seed pool (+0.62).
+- **(b)** H27's m23 is below all three two-seed pools at every size: by 0.015, 0.20, 0.31 and 0.37 at 34, 50, 67 and
+  100 pairs (measured). At 34 and 100 pairs the unsearched infraction log is also lower on H27, so the gap is
+  m23-specific only at 50 and 67 pairs.
+
+Report: `results/h21/h27-pool-size/report.md`. A findings bullet was added, since both locked answers are clear.
+
+---
+
+## 2026-12-12 — Does one scenario still carry m23's lead when the methods are refit?
+
+An earlier check (`results/h21/pair-influence/`) found that one scenario pair, `f2d-86`, carries about 45% of m23's
+lead over B3-behaviour on the H21b pool. A pair is one Fail2Drive scenario: a slice route and its twin, driven under
+three traffic seeds. That check had two gaps. It kept each method's stored groupings fixed instead of rebuilding them,
+and it dropped all three seed copies at once. This session closed both gaps, protocol first (0cc98d8, written by a
+worker that then hit its usage limit; this session merged it and finished the work).
+
+What was done: each of the four frozen rows (m23, m40, B3-behaviour, B3-infraction) was rebuilt from the cached
+activations and logs without each of the 100 pairs, on H21b and H27. A gate first showed that the rebuild on the full
+pool gives back the stored groupings and scores exactly. An independent checker, sharing no code with the main script,
+recounted every number. Commits 0b383f0, 3dae609, fcbd855 and bc0220e hold the code, tests, check and report.
+
+What was found (measured, H21b, in-sample):
+- Rebuilt without `f2d-86`, m23 does not form a new PedestriansOnRoad group. Its best match drops from 0.444 to
+  0.073, and the pair still takes 49% (rank-averaged) and 65% (top-10) of the lead. The locked reading is "persists".
+- But rebuilding is unstable. Removing a pair that has no failing route at all can move the lead by 0.064 and 0.097.
+  That is more than `f2d-86` moves it and more than the lead itself (0.057, 0.072). Most of this comes from
+  B3-behaviour regrouping. Under rebuilding, 5 and 36 single-pair removals reverse the lead; with fixed groupings,
+  none did. So both "persists" labels carry the protocol's "within refit noise" tag.
+- No one seed's drive is special. Dropping the seed-24, 25 or 26 copy of `f2d-86` gives identical results, because
+  the rebuilt groupings are the same up to which copy is missing. With fixed groupings one copy takes a quarter of the
+  three-copy effect ("copies together"). Rebuilt, the two metrics disagree ("mixed").
+
+One bullet was added to `research/findings.md`, as the protocol allows when verdict (a) is not mixed. Not done:
+variation across PCA random seeds, and re-evaluated unit admission. Details and limits are in
+`results/h21/pair-influence-refit/report.md`.
+
+---
+
+## 2026-12-12 — Fusing four model layers does not beat m23 on H21b (j113-j114, stopped)
+
+The method search looks for a way to group failing driving routes so that each group matches one gap type. Over 30
+earlier tries changed how one model layer's frames are summarised, and all of them lost the PedestriansOnRoad gap the
+same way. This family tried combining four layers (L5, L8, L10 and L20) instead, by similarity network fusion (SNF:
+one nearest-neighbour network per layer, each smoothed through the others; Wang et al. 2014, not yet in the citation
+ledger). It ran on the H21b development pool only.
+
+- A first worker wrote the method and tests, ran j113 and scored it, then hit the usage limit. This session merged its
+  branch, reran the score (the reports are byte-identical) and ran one more try.
+- j113 grouped routes by average linkage on the fused network: rank-averaged difference from m23 −0.099
+  [−0.233, +0.018] (measured, 95% interval).
+- j114 changed only the grouping step, to Ward on the network's diffusion coordinates, because the fused network was so
+  sparse that j113's distances were nearly constant: −0.096 [−0.229, −0.006] (measured), wholly below zero.
+- So there is no lead, and the stop rule ended the family after 2 of 5 tries. The four layers' distances agree at
+  Spearman 0.87 to 0.95 (measured), so fusion had little to add. Both tries lose PedestriansOnRoad. A smaller
+  neighbourhood size was not tried, because it would be chosen from scores already read.
+
+Nothing was frozen and H27 was not read. Details: `results/h21/j113/report.md` and the j113+ section of
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
+---
+
+## 2026-12-12 — j118: grouping failures on the part of the planner that tracks the camera (no lead, stopped)
+
+This session finished a method-search try that an earlier laptop session had set up and could not run because it hit
+its usage limit. The idea: the planner's internal state (`driving_queries` layer 8, the input of m15 and m23) mixes
+what the car sees with how it moves, while captions win because they read what is in view. Canonical correlation
+analysis (CCA, a method that finds the directions two sets of numbers share) between the image input
+(`vision_bridge`) and the planner state should keep only the planner directions that follow the image. The failing
+routes were then grouped on those directions with m15's own clustering. The recipe was committed first (`40a0780`),
+the label-free output was logged (`1a79366`), and only then was it scored, on the dev pool H21b only.
+
+- 20 of the 32 planner directions passed a shuffle test (measured). The strongest shared direction is how the car
+  moves (behaviour features explain 72.5% of it), so the image site carries motion too, and the idea's premise fails.
+- The groups came out close to m15's own (co-membership agreement 0.60, measured), but m23's 7- and 4-route groups
+  dropped out of the final 10.
+- Score (measured): rank-averaged 0.212 against m23's 0.288, difference −0.077 [−0.219, +0.017]. That is above
+  behaviour (+0.096 [+0.019, +0.184]) but not a lead. PedestriansOnRoad is where it falls short.
+
+The family's stop rule ended it after this one try, because two earlier CCA tries (j32, j33) had also sat below m23
+and nothing in the label-free output pointed to a different grouping. Nothing was frozen and H27 was not read. The
+Hotelling 1936 citation is still unchecked against the ledger. Details: `results/h21/j118/report.md`; the row is in
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
+---
+
+## 2026-12-12 — Method search j123-j124: an information-based grouping of frame codewords finds no lead
+
+The search looks for a way to group SimLingo's failing routes that beats m23, the current best method, on the H21b
+dev pool. This session tried the agglomerative information bottleneck (aIB; Slonim and Tishby 1999, not yet in the
+citation ledger). Each frame becomes one of a fixed set of codewords. Each failing route becomes a distribution over
+those codewords. aIB then joins routes step by step, and each step loses as little information about the codewords as
+it can. It resumed a worker that hit its usage limit. That worker's recipe was merged, and its unsaved output was
+rerun and matched byte for byte.
+
+- **Two tries, both below m23 (measured).** The 128-codeword row (j123) scores 0.174 rank-averaged against m23's
+  0.288: −0.114 [−0.243, +0.007]. A 16-codeword row (j124) scores 0.173: −0.116 [−0.251, −0.007]. Both are above the
+  behaviour baseline and both lose the PedestriansOnRoad type, as the earlier rows did. The family stopped under its
+  rule.
+- **How j124 was chosen.** A label-free check picked 16 codewords by a rule committed before it ran: the grouping
+  was steadier under resampling (0.70 against 0.51). The steadier grouping scored the same.
+- **What it means.** Four rows now turn frames into codewords (j108, j109, j123, j124). They use three grouping rules
+  and two codebook sizes, and all four score 0.173 to 0.177. So on H21b neither the grouping rule nor the codebook
+  size moves the score.
+
+Nothing was frozen, and H27 was not read. Details: `results/h21/j123/report.md` and the j123+ section of
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
 
 ---
 
@@ -38,6 +159,22 @@ round 1's caption target 2 with the round-2 dose: 100% targeted data plus one th
 
 The Savio connection dropped overnight (laptop low on memory), which stopped the scheduled checks until Chris logged
 back in. Results: `VARIANTS.md` rows 2, 6, 7 in `docs/research/experiments/closed-loop-r2/`.
+
+---
+
+## 2026-12-12 — H27 pool-size robustness check (post hoc, unfinished)
+
+This session asks two questions. On the three-seed development pool H21b, the refit rows' ratio to the random-group
+floor rises with pool size. The first question is whether that rise also appears on the fresh-seed pool H27. The
+second is whether H27's low m23 ratio (1.27, against 1.64-2.00 on the two-seed H21b pools) holds at every matched
+pool size (34, 50, 67 and 100 pairs), or only at 100 pairs. The protocol, with its decision rules, was committed
+before any sub-pool number existed (`results/h21/h27-pool-size/protocol.md`, efb2b82). `run.py`, its tests and an
+independent `check.py` are committed.
+
+**Unfinished.** The usage limit was reached during the run. By then 237 of 305 draws were saved to `draws.json`.
+The run was paused once because the laptop battery was low, then resumed on external power. It is resumable: rerun
+the command in `protocol.md`, which skips saved draws. Still to do: confirm the gates pass, run `check.py`, write
+`report.md`, and add a findings bullet only if the locked rule gives a clear verdict. No result has been read yet.
 
 ---
 

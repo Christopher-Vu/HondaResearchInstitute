@@ -1,0 +1,5 @@
+16 {"split_half_ratio": 0.049, "own_half_nearest": 0.586, "codebook_seed_median": 0.634, "subsample_median": 0.697, "grouping_stability": 0.665}
+32 {"split_half_ratio": 0.052, "own_half_nearest": 0.632, "codebook_seed_median": 0.586, "subsample_median": 0.646, "grouping_stability": 0.616}
+64 {"split_half_ratio": 0.064, "own_half_nearest": 0.655, "codebook_seed_median": 0.601, "subsample_median": 0.559, "grouping_stability": 0.58}
+128 {"split_half_ratio": 0.082, "own_half_nearest": 0.655, "codebook_seed_median": 0.575, "subsample_median": 0.507, "grouping_stability": 0.541}
+rule: j124 uses codebook size 16
