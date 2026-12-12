@@ -107,5 +107,7 @@ says what they mean together; every number below is copied from them.
 ## Open questions
 - Why did targeted retraining not help: no effect on the targeted modes, or an effect hidden by layout collisions?
   Needs per-rollout Lane P records (asked on issue 9, 2026-12-07, comment 7503305962).
-- Does Finding 1 hold on a fourth model (PlanT 2.0 discovery pool)? Proposed to Chris, same comment.
+- Does Finding 1 hold on a fourth model (PlanT 2.0 discovery pool)? PlanT cannot be blind (Lane P read every
+  route's outcome), but a type-blind caption-vs-behaviour read is possible at no GPU cost. It needs Chris to share
+  Lane P's per-rollout outcomes, frames and caption groups (`docs/research/experiments/plant-fourth-model/plan.md`).
 - Does targeting add anything over generic data on TF++? Needs an A2-vs-A1 interval, which the plan does not compute.
