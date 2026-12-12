@@ -46,3 +46,8 @@ score() {  # id, try number (as results/h21/j98/commands.sh)
 
 
 # Run by this worker, in this order, under bash.
+# Recipe committed before any H21b output by worker 20261212-000942-21244 (cc35d01); it ran setup and source_pool j123
+# into its uncommitted wip, then hit its usage limit. Worker 20261212-043519-16806 merged cc35d01 (b8b31e2) and reran:
+# setup; time source_pool j123 > $OUT/j123-labelfree.txt 2>&1      # 15 s; byte-identical to the wip output; row committed before score
+# $PY $OUT/match.py $OUT/axes/j123-source.json results/h21/j108/axes/j108-source.json   # label-free, in the row
+# $PY $OUT/match.py $OUT/axes/j123-source.json results/h21/j108/axes/j109-source.json   # label-free, in the row
