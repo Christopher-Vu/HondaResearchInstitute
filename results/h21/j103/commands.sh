@@ -49,3 +49,6 @@ score() {  # id, try number (as results/h21/j91/commands.sh)
 # setup; time source_pool j103 > $OUT/j103-labelfree.txt 2>&1     # 4 min wall-clock, 3 s CPU (reading frames.npz under load); row committed before score (ce7ffd5)
 # score j103 292 > $OUT/j103-score.txt 2>&1                         # 6 s
 # $PY $OUT/j104_scout.py $FRAMES > $OUT/j104-scout.txt 2>&1         # label-free, after j103's score
+# source_pool j104 --shape > $OUT/j104-labelfree.txt 2>&1          # option committed in e968771 before this output; 61 s wall-clock
+# $PY $OUT/match.py $OUT/axes/j104-source.json $OUT/axes/j103-source.json >> $OUT/j104-labelfree.txt
+# $PY $OUT/match.py $OUT/axes/j104.json $OUT/axes/j103.json >> $OUT/j104-labelfree.txt
