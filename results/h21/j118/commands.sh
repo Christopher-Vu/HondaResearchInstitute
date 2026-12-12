@@ -49,3 +49,6 @@ score() {  # id, try number (as results/h21/j98/commands.sh)
 
 
 # Run by this worker, in this order, under bash. Recipe committed before any H21b output.
+# Resumed by LAPTOPWORKER 20261212-043512-13611 after merging origin/lw/20261212-000905-20301.
+# setup; time source_pool j118 > $OUT/j118-labelfree.txt 2>&1      # 6.1 s; matches the previous worker's uncommitted run byte for byte
+# $PY $OUT/match.py $OUT/axes/j118.json results/h21/j28/axes/j32.json; $PY $OUT/match.py results/h21/j28/axes/j32.json $OUT/axes/j118.json   # pool vs j32's pool
