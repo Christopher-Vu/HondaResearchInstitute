@@ -25,6 +25,22 @@ back in. Results: `VARIANTS.md` rows 2, 6, 7 in `docs/research/experiments/close
 
 ---
 
+## 2026-12-12 — H27 pool-size robustness check (post hoc, unfinished)
+
+This session asks two questions. On the three-seed development pool H21b, the refit rows' ratio to the random-group
+floor rises with pool size. The first question is whether that rise also appears on the fresh-seed pool H27. The
+second is whether H27's low m23 ratio (1.27, against 1.64-2.00 on the two-seed H21b pools) holds at every matched
+pool size (34, 50, 67 and 100 pairs), or only at 100 pairs. The protocol, with its decision rules, was committed
+before any sub-pool number existed (`results/h21/h27-pool-size/protocol.md`, efb2b82). `run.py`, its tests and an
+independent `check.py` are committed.
+
+**Unfinished.** The usage limit was reached during the run. By then 237 of 305 draws were saved to `draws.json`.
+The run was paused once because the laptop battery was low, then resumed on external power. It is resumable: rerun
+the command in `protocol.md`, which skips saved draws. Still to do: confirm the gates pass, run `check.py`, write
+`report.md`, and add a findings bullet only if the locked rule gives a clear verdict. No result has been read yet.
+
+---
+
 ## 2026-12-11 — H27 three-seed read (descriptive) and orchestrator changes
 
 Jerry reopened the Savio connection, so this session copied the H27 three-seed read from Savio: job 42759542, output
