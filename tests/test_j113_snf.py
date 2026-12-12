@@ -63,3 +63,16 @@ def test_axes_are_failing_only_deterministic_and_distinct():
     groups = [frozenset(a["rollouts"]) for a in runs[0]]
     assert len(groups) == len(set(groups)) == j113_snf.BUDGET
     assert set().union(*groups) <= set(ids) and frozenset(ids) not in groups
+
+
+def test_diffusion_grouping_keeps_most_of_the_shared_group_and_is_deterministic():
+    """j114: Ward on the fused affinity's diffusion coordinates. Its second cut-2 axis holds only members of the shared
+    group and at least 7 of its 10 (exactly all 10 in 3 of these 5 draws), so it is softer than average linkage here."""
+    for seed in range(5):
+        views, ids = planted(seed)
+        runs = [j113_snf.snf_axes(views, ids, "t", group="diffusion")[0] for _ in range(2)]
+        assert runs[0] == runs[1]
+        second = set(runs[0][1]["rollouts"])
+        assert second <= SHARED and len(second) >= 7
+        groups = [frozenset(a["rollouts"]) for a in runs[0]]
+        assert len(groups) == len(set(groups)) == j113_snf.BUDGET and frozenset(ids) not in groups

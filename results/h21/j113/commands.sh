@@ -47,3 +47,8 @@ score() {  # id, try number (as results/h21/j98/commands.sh)
 # Run by this worker, in this order, under bash. Recipe committed before any H21b output.
 # setup; time source_pool j113 > $OUT/j113-labelfree.txt 2>&1
 # score j113 296 > $OUT/j113-score.txt 2>&1
+# Resumed by LAPTOPWORKER 20261212-043508-1186: wip helpers and the five rival/source axes copied from the dead worker's
+# wip (byte-identical to results/h21/h21b/axes/ and results/h21/j76/); score j113 296 rerun, reports byte-identical.
+# j114: one change, the grouping (Ward on the fused affinity's diffusion coordinates). Recipe committed before running.
+# source_pool j114 --group diffusion > $OUT/j114-labelfree.txt 2>&1
+# score j114 297 > $OUT/j114-score.txt 2>&1

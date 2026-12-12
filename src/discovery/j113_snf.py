@@ -22,7 +22,9 @@ k 20 (about a tenth of the failing routes, the authors' rule of thumb), mu 0.5, 
 
 Grouping: average linkage on the distance 1 - fused (it merges the two groups of highest mean fused affinity), cut on
 m15's schedule (2, 3, 5, then 6, 7, ... until 10 distinct axes, cache_methods.axes_from_partitions), largest first
-within a cut. Reads activations and pass/fail only.
+within a cut. `--group diffusion` (j114) instead runs Ward on the fused affinity's diffusion coordinates (j78's
+diffusion_coordinates, 10 coordinates, t 1), the nested-cut form of the authors' spectral clustering of the fused
+network; the cut schedule is the same. Reads activations and pass/fail only.
 
 Diagnostics: Ward on the L8 points must reproduce m15-source.json (the script stops otherwise); the relative change of
 the views' mean per iteration; per pair of layers the Spearman of their distances and their k-nearest-neighbour
@@ -43,12 +45,15 @@ from scipy.spatial.distance import pdist, squareform
 from scipy.stats import norm, spearmanr
 
 from discovery.j76_sfa import BUDGET, load
+from discovery.j78_diffusion import diffusion_coordinates
 from discovery.j91_affinity import failing_only, m15_points
 
 LAYERS = (5, 8, 10, 20)
 K = 20
 MU = 0.5
 ITERATIONS = 20
+GROUPS = ("average", "diffusion")
+COORDS = 10
 EPS = np.finfo(float).eps
 
 
@@ -90,14 +95,18 @@ def fuse(weights: list[np.ndarray], k: int = K, iterations: int = ITERATIONS) ->
     return normalise(sum(p) / len(p)) + np.eye(len(total)) / 2, change
 
 
-def fused_tree(views: list[np.ndarray], k: int = K, mu: float = MU, iterations: int = ITERATIONS):
+def fused_tree(views: list[np.ndarray], k: int = K, mu: float = MU, iterations: int = ITERATIONS,
+               group: str = "average"):
     fused, change = fuse([kernel(v, k, mu) for v in views], k, iterations)
+    if group == "diffusion":
+        return linkage(diffusion_coordinates(fused, COORDS, 1)[0], "ward"), fused, change
     return linkage(squareform(1 - fused, checks=False), "average"), fused, change
 
 
 def snf_axes(views: list[np.ndarray], ids: list[str], name: str, k: int = K, mu: float = MU,
-             iterations: int = ITERATIONS) -> tuple[list[dict], np.ndarray, np.ndarray, list[float]]:
-    tree, fused, change = fused_tree(views, k, mu, iterations)
+             iterations: int = ITERATIONS, group: str = "average"
+             ) -> tuple[list[dict], np.ndarray, np.ndarray, list[float]]:
+    tree, fused, change = fused_tree(views, k, mu, iterations, group)
     axes = load("cache_methods").axes_from_partitions(lambda c: fcluster(tree, t=c, criterion="maxclust"),
                                                       np.ones(len(ids), bool), ids, name)
     return axes[:BUDGET], tree, fused, change
@@ -144,6 +153,8 @@ def main() -> None:
     parser.add_argument("--k", type=int, default=K)
     parser.add_argument("--mu", type=float, default=MU)
     parser.add_argument("--iterations", type=int, default=ITERATIONS)
+    parser.add_argument("--group", choices=GROUPS, default="average",
+                        help="average linkage on 1 - fused (j113) or Ward on its diffusion coordinates (j114)")
     parser.add_argument("--name", default="j113-snf")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -156,7 +167,7 @@ def main() -> None:
     points = {layer: m15_points(args.cache, layer)[2] for layer in args.layers}
     views = [failing_only(points[layer], failing, ids)[0] for layer in args.layers]
     failing_l8, failing_ids = failing_only(l8, failing, ids)
-    settings = {"k": args.k, "mu": args.mu, "iterations": args.iterations}
+    settings = {"k": args.k, "mu": args.mu, "iterations": args.iterations, "group": args.group}
     axes, tree, fused, change = snf_axes(views, failing_ids, args.name, **settings)
     off_diagonal = fused[~np.eye(len(fused), dtype=bool)]
     layer_ward = {f"L{layer}": [round(v, 2) for v in j71.best_match(axes, cm.axes_from(points[layer], failing, ids,
@@ -165,14 +176,16 @@ def main() -> None:
     checks = {"ward_reproduces_m15_source": True, "relative_change_per_iteration": [float(f"{c:.3g}") for c in change],
               "fused_offdiagonal_quantiles": [float(f"{q:.3g}") for q in
                                               np.quantile(off_diagonal, (0, 0.1, 0.25, 0.5, 0.75, 0.9, 1))],
-              "layer_agreement": layer_agreement(views, args.layers, fused, args.k)} | cut_sizes(tree) | {
+              "layer_agreement": layer_agreement(views, args.layers, fused, args.k)} | ({
+        "diffusion_eigenvalues": [round(float(v), 4) for v in diffusion_coordinates(fused, COORDS, 1)[1][:COORDS + 2]]}
+        if args.group == "diffusion" else {}) | cut_sizes(tree) | {
         "axes": len(axes), "best_match_to_layer_ward": layer_ward,
         "best_match_to_m15": [round(v, 2) for v in j71.best_match(axes, ward)],
         "m15_best_match_in_source": [round(v, 2) for v in j71.best_match(ward, axes)],
         "m15_axis_sizes": [len(a["rollouts"]) for a in ward]} | j71.comembership_checks(
         axes, ward, failing_ids, failing_l8) | stability(views, failing_ids, axes, settings)
     out = {"method": args.name, "settings": vars(args) | {"cache": str(args.cache), "m15": str(args.m15),
-                                                         "output": str(args.output), "linkage": "average"},
+                                                         "output": str(args.output)},
            "diagnostics": checks, "axes": axes}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(out, indent=1) + "\n")
