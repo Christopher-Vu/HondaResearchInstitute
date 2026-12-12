@@ -42,13 +42,14 @@ MAX_ITER = 1000
 CONVERGENCE_ITER = 100
 
 
-def m15_points(cache_path: Path) -> tuple[list[str], np.ndarray, np.ndarray]:
-    """Route ids, the failing mask and every route's m15 point, by m15's own code path (cache_methods m03)."""
+def m15_points(cache_path: Path, layer: int = LAYER) -> tuple[list[str], np.ndarray, np.ndarray]:
+    """Route ids, the failing mask and every route's m15 point, by m15's own code path (cache_methods m03); another
+    `layer` gives the same recipe on that layer of `driving_queries`."""
     cm = load("cache_methods")
     with np.load(cache_path) as cache:
         ids = cache["route_id"].tolist()
         failing = np.array([not json.loads(m)["success"] for m in cache["meta"]])
-        x = cm.activations(cache, "driving_queries", [LAYER], "window")
+        x = cm.activations(cache, "driving_queries", [layer], "window")
     return ids, failing, cm.standardise(cm.embed("m03", x, failing, 32, 16, 0))
 
 
