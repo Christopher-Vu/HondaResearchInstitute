@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-11 ~05:00 PT (round 2: discovery nearly done; dose test, garage and base-route discovery queued; C52 committed)
+Last updated: 2026-12-12 PT (round 2: positive control passes on dev at 6 epochs; discovery pools exported; captioning waits on the API key)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -59,7 +59,14 @@ goal a significant, large win for discovered-failure targeting over the hazard a
   lr 1e-4, 4 and 6 epochs, dev seeds 503-506 vs A0; collection 42966710-792, A0 evals 42967149-169), 430 more
   garage routes (42967069-107). New code: `closed-loop-r2/{export_discovery.sh,conditions.py,assemble.py}`, spec
   writer fidelity + conditioning. A 2-hourly session cron drives the pipeline; it dies with the session.
-- **Waiting on Chris:** API key rotation (4a re-caption, $40 cap).
+- **2026-12-12: positive control passes (dev, one training seed, measured).** Dose test on round 1's caption target 2:
+  241 usable expert routes, arm 45,168 targeted + 15,010 replay frames, lr 1e-4. Dev failure on 25 variants x seeds
+  503-506: A0 81.6%, 4 epochs 61.5% (-20.1), **6 epochs 50.5% (-31.1, bar 25)**. Fresh training seed of the 6-epoch
+  recipe queued (43098143, `r2dose-lr1e4-e6-s2`); eval it on the same dev list when it ends. No CI yet.
+  Discovery pools exported: generalisation 436 routes, 78 failing (`caption-frames/r2`); base routes 437, 54 failing
+  (`caption-frames/r2b`). Garage collection done (8 jobs). VARIANTS rows 2, 6, 7 updated.
+- **Waiting on Chris:** API key rotation (4a re-caption, $40 cap). Everything downstream (targets, specs, A2 approval)
+  waits on it; the cron session died with the ssh master overnight.
 - **Next:** approval point A2 (~Dec 13): targets, targeted test route count (aim >= 30), power simulation.
 - **Representation follow-up (Chris, 2026-12-11; after the test read, lowest priority, no compute before it unless
   GPUs idle and the main line waits):** linear probes on identical replayed frames, trained on dev scenarios, tested on

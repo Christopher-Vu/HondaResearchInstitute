@@ -5,6 +5,26 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-12 — Round 2: the larger training dose passes the positive control on dev
+
+Round 2 needs first to show that targeted retraining can fix a failure at all on held-out roads (the positive control:
+at least 25 points fewer failures than the base model on that target's dev variants). This session ran that test on
+round 1's caption target 2 with the round-2 dose: 100% targeted data plus one third replay, learning rate 1e-4.
+
+- Experts drove 300 new training-town variants; 241 were usable (measured). The arm was 45,168 targeted and 15,010
+  replay frames, about four times round 1's targeted share.
+- On 25 dev variants x 4 seeds (measured): the base model fails 81.6%, the 4-epoch model 61.5% (20 points down, short
+  of the bar), the 6-epoch model 50.5% (31 points down, passes). Round 1's model on the same target failed 64%.
+- One training seed only and no interval yet; a second training seed of the 6-epoch recipe is queued to reconfirm.
+  TF++'s learning-rate schedule restarts, so the 6-epoch run ends mid-cycle; worth remembering if 8 epochs is tried.
+- Both discovery pools were exported for captioning: 78 failing generalisation routes and 54 failing base routes
+  (measured). Captioning, and everything after it, waits on Chris rotating the API key.
+
+The Savio connection dropped overnight (laptop low on memory), which stopped the scheduled checks until Chris logged
+back in. Results: `VARIANTS.md` rows 2, 6, 7 in `docs/research/experiments/closed-loop-r2/`.
+
+---
+
 ## 2026-12-11 — H27 three-seed read (descriptive) and orchestrator changes
 
 Jerry reopened the Savio connection, so this session copied the H27 three-seed read from Savio: job 42759542, output
