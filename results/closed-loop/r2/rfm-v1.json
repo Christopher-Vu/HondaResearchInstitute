@@ -1,0 +1,80 @@
+{
+ "n": 362,
+ "arms": {
+  "A1": {
+   "rfm": 0.0,
+   "coverage": 0.0,
+   "matched": {}
+  },
+  "A2": {
+   "rfm": 0.3961325966850829,
+   "coverage": 0.505524861878453,
+   "matched": {
+    "mode01": 58,
+    "mode02": 40,
+    "mode04": 10,
+    "mode06": 27,
+    "mode07": 33,
+    "mode09": 15
+   }
+  },
+  "A3-pub": {
+   "rfm": 0.21395027624309393,
+   "coverage": 0.3287292817679558,
+   "matched": {
+    "hazard01": 23,
+    "hazard02": 0,
+    "hazard03": 0,
+    "hazard04": 81,
+    "hazard05": 9,
+    "hazard06": 0,
+    "hazard07": 3,
+    "hazard08": 3
+   }
+  },
+  "A3-llm": {
+   "rfm": 0.3616574585635359,
+   "coverage": 0.5883977900552486,
+   "matched": {
+    "hazard01": 25,
+    "hazard02": 12,
+    "hazard03": 0,
+    "hazard04": 45,
+    "hazard05": 0,
+    "hazard06": 12,
+    "hazard07": 68,
+    "hazard08": 0,
+    "hazard09": 28,
+    "hazard10": 23
+   }
+  },
+  "A4-rand": {
+   "rfm": 0.10324074585635361,
+   "coverage": 0.10609033149171271,
+   "own_draw": {
+    "types": [
+     "ConstructionObstacle",
+     "ControlLoss",
+     "MergerIntoSlowTrafficV2",
+     "NonSignalizedJunctionLeftTurn",
+     "NonSignalizedJunctionRightTurn",
+     "ParkedObstacle",
+     "SignalizedJunctionRightTurn",
+     "StaticCutIn"
+    ],
+    "rfm": 0.1602209944751381,
+    "coverage": 0.16022099447513813,
+    "matched": {
+     "MergerIntoSlowTrafficV2": 0,
+     "NonSignalizedJunctionRightTurn": 3,
+     "NonSignalizedJunctionLeftTurn": 0,
+     "ConstructionObstacle": 44,
+     "SignalizedJunctionRightTurn": 0,
+     "StaticCutIn": 7,
+     "ControlLoss": 0,
+     "ParkedObstacle": 4
+    }
+   }
+  }
+ }
+}

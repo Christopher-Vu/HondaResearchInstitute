@@ -99,8 +99,11 @@ def rate(cfg: dict, name: str, outdir: Path) -> None:
         anon = {f"S{j + 1}": sid for j, sid in enumerate(ids)}
         text = PROMPT.format(items="\n".join(f"- {a}: {its[s]['text']}" for a, s in anon.items()),
                              situations="\n".join(f"- {r}: {scenes[r]}" for r in chunk))
-        answer, raw, msg = spec.ask(api, [{"role": "user", "content": text}])
-        if answer is None or set(answer) != set(chunk):
+        for _ in range(3):  # an answer that skips or renames a situation is asked again from scratch
+            answer, raw, msg = spec.ask(api, [{"role": "user", "content": text}])
+            if answer is not None and set(answer) == set(chunk):
+                break
+        else:
             raise RuntimeError(f"{name} chunk {i}: answer does not cover the chunk")
         ranked = {r: [anon[a] for a in answer[r] if a in anon] for r in chunk}
         path.write_text(json.dumps({"model": msg.model, "ranked": ranked}, indent=1))
