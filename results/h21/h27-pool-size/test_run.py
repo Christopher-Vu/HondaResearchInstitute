@@ -83,3 +83,18 @@ def test_fragile_flags_disagreement_with_paired_count():
     assert run.fragile("not_lower", {"usable": 20, "h27_below_two_seed_mean": 15})
     assert not run.fragile("not_lower", {"usable": 20, "h27_below_two_seed_mean": 14})
     assert not run.fragile("untested", {"usable": 0, "h27_below_two_seed_mean": 0})
+
+
+def test_run_draw_keys_by_plan_name_not_work_dir(monkeypatch, tmp_path):
+    counts = {"routes": 3, "failing": 2, "units": ["u"]}
+    seen = []
+
+    def one_draw(name, pairs, *rest):
+        seen.append(name)
+        return {"draw": name, "pairs": len(pairs), **counts, "floor": 0.1, "ratios": {"m23": 1.0}}
+    monkeypatch.setattr(run, "load_model", lambda *a: None)
+    monkeypatch.setattr(run, "draw_counts", lambda model, pairs: counts)
+    monkeypatch.setattr(run.pool_size, "one_draw", one_draw)
+    out = run.run_draw("h27", "n34-d5", ["a", "b"], tmp_path, tmp_path, tmp_path)
+    assert seen == ["h27-n34-d5"]
+    assert (out["pool"], out["draw"]) == ("h27", "n34-d5")

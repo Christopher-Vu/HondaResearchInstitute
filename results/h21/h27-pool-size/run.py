@@ -75,13 +75,14 @@ def draw_counts(model: Model, pairs: set[str]) -> dict:
 
 
 def run_draw(pool: str, name: str, pairs: list[str], inputs: Path, res: Path, work: Path) -> dict:
+    """One draw keyed by its plan name; the work directory carries the pool prefix so pools never share one."""
     counts = draw_counts(load_model(pool, res / "manifest.json", res / "routes.jsonl", None), set(pairs))
     if not counts["units"]:
         return {"pool": pool, "draw": name, "pairs": len(pairs), **counts, "floor": None, "ratios": None}
     out = pool_size.one_draw(f"{pool}-{name}", set(pairs), inputs, res, work, PY)
     if (out["routes"], out["failing"], out["units"]) != (counts["routes"], counts["failing"], counts["units"]):
         raise SystemExit(f"{pool} {name}: read.py counts differ from the unit precheck")
-    return {"pool": pool, **out}
+    return {"pool": pool, **out, "draw": name}
 
 
 def build_two_seed_inputs(work: Path) -> dict[str, Path]:
