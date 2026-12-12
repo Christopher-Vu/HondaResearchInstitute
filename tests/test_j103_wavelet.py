@@ -82,3 +82,22 @@ def test_partition_sizes_cover_every_route_at_each_cut():
     _, points = j103_wavelet.wavelet_axes(sequences, np.ones(60, bool), ids, "t")
     sizes = j103_wavelet.partition_sizes(points, range(2, 6))
     assert list(sizes) == ["2", "3", "4", "5"] and all(sum(v) == 60 and len(v) == int(k) for k, v in sizes.items())
+
+
+def test_shape_ignores_how_much_a_route_moves_and_keeps_a_planted_scale():
+    """Half the routes 3 times louder: the plain profile then never isolates the carriers (0 of 20 draws); the shape
+    profile does in 17 of 20 at amplitude 6 (2 to 5 of 5 per level; 12 of 20 at amplitude 4)."""
+    sequences, _ = planted(4, level=2)
+    louder = [s * (3.0 if i % 2 else 1.0) for i, s in enumerate(sequences)]
+    assert np.allclose(j103_wavelet.profiles(sequences, 4, shape=True), j103_wavelet.profiles(louder, 4, shape=True))
+    assert not np.allclose(j103_wavelet.profiles(sequences, 4), j103_wavelet.profiles(louder, 4))
+    carriers = {f"r{i:02d}" for i in range(8)}
+    hits = {True: 0, False: 0}
+    for level in range(1, 5):
+        for seed in range(5):
+            sequences, ids = planted(seed, level, amplitude=6.0)
+            louder = [s * (3.0 if i % 2 else 1.0) for i, s in enumerate(sequences)]
+            for shape in hits:
+                axes = j103_wavelet.wavelet_axes(louder, np.ones(60, bool), ids, "t", shape=shape)[0]
+                hits[shape] += any(set(a["rollouts"]) == carriers for a in axes[:4])
+    assert hits[True] >= 15 and hits[False] == 0

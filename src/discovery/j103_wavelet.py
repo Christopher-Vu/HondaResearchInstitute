@@ -18,7 +18,9 @@ set Ward's first split. The undecimated energy does not depend on where a patter
 
 Each route is its valid `driving_queries` L8 frames (frames.npz), one RMS scale and unwhitened PCA 16 fitted on every
 valid frame of every route (j09.scale_and_project, as j16, j42, j71, j74 and j76). A route's profile is the log of its
-4 x 16 level energies, each standardised over all routes. The failing routes' profiles are grouped by Ward with m15's
+4 x 16 level energies, each standardised over all routes. With `--shape` (j104), each route's mean log energy over
+the 4 levels is first taken off per component, so the profile keeps only how the energy spreads across scales, not
+how much the route moves. The failing routes' profiles are grouped by Ward with m15's
 cut schedule (cache_methods.axes_from_partitions: cuts 2, 3, 5, then more until 10 axes). Reads activations and
 pass/fail only.
 
@@ -66,15 +68,18 @@ def log_energy(sequences: list[np.ndarray], levels: int) -> np.ndarray:
     return np.log(energy + 1e-12 * energy.mean())
 
 
-def profiles(sequences: list[np.ndarray], levels: int) -> np.ndarray:
-    """(routes, levels * components): log level energy, each feature standardised over all routes."""
+def profiles(sequences: list[np.ndarray], levels: int, shape: bool = False) -> np.ndarray:
+    """(routes, levels * components): log level energy, each feature standardised over all routes. shape: minus each
+    route's mean over levels per component first."""
     logs = log_energy(sequences, levels)
+    if shape:
+        logs = logs - logs.mean(1, keepdims=True)
     return load("cache_methods").standardise(logs.reshape(len(logs), -1))
 
 
-def wavelet_axes(sequences, failing: np.ndarray, ids: list[str], name: str, levels: int = LEVELS):
+def wavelet_axes(sequences, failing: np.ndarray, ids: list[str], name: str, levels: int = LEVELS, shape: bool = False):
     rows = np.flatnonzero(failing)
-    points = profiles(sequences, levels)[rows]
+    points = profiles(sequences, levels, shape)[rows]
     return ward_axes(points, [ids[i] for i in rows], name), points
 
 
@@ -122,6 +127,7 @@ def main() -> None:
     parser.add_argument("cache", type=Path, help="cache-w50.npz (m15's input)")
     parser.add_argument("frames_npz", type=Path)
     parser.add_argument("--m15", type=Path, required=True, help="m15-source.json, which Ward on m15's points must reproduce")
+    parser.add_argument("--shape", action="store_true", help="j104: take off each route's mean over levels per component")
     parser.add_argument("--name", default="j103-wavelet")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -137,7 +143,7 @@ def main() -> None:
         raw = j09.sequences_from_block(f["frames"][:, [int(v) for v in f["layers"]].index(LAYER)].astype(np.float64),
                                        n_frames)
     sequences = j09.scale_and_project(raw)
-    axes, points = wavelet_axes(sequences, failing, ids, args.name)
+    axes, points = wavelet_axes(sequences, failing, ids, args.name, shape=args.shape)
     m15_failing, failing_ids = failing_only(m15, failing, ids)
     frames = dict(zip(ids, n_frames.tolist()))
     checks = {"ward_reproduces_m15_source": True,
