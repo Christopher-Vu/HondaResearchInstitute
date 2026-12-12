@@ -26,6 +26,8 @@ another. The fix (f4df962) has a test. The saved draws were reused only after `c
 
 Report: `results/h21/h27-pool-size/report.md`. A findings bullet was added, since both locked answers are clear.
 
+---
+
 ## 2026-12-12 — Does one scenario still carry m23's lead when the methods are refit?
 
 An earlier check (`results/h21/pair-influence/`) found that one scenario pair, `f2d-86`, carries about 45% of m23's
@@ -54,6 +56,8 @@ One bullet was added to `research/findings.md`, as the protocol allows when verd
 variation across PCA random seeds, and re-evaluated unit admission. Details and limits are in
 `results/h21/pair-influence-refit/report.md`.
 
+---
+
 ## 2026-12-12 — Fusing four model layers does not beat m23 on H21b (j113-j114, stopped)
 
 The method search looks for a way to group failing driving routes so that each group matches one gap type. Over 30
@@ -73,6 +77,9 @@ ledger). It ran on the H21b development pool only.
   neighbourhood size was not tried, because it would be chosen from scores already read.
 
 Nothing was frozen and H27 was not read. Details: `results/h21/j113/report.md` and the j113+ section of
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
+---
 
 ## 2026-12-12 — j118: grouping failures on the part of the planner that tracks the camera (no lead, stopped)
 
@@ -94,6 +101,9 @@ the label-free output was logged (`1a79366`), and only then was it scored, on th
 The family's stop rule ended it after this one try, because two earlier CCA tries (j32, j33) had also sat below m23
 and nothing in the label-free output pointed to a different grouping. Nothing was frozen and H27 was not read. The
 Hotelling 1936 citation is still unchecked against the ledger. Details: `results/h21/j118/report.md`; the row is in
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
+---
 
 ## 2026-12-12 — Method search j123-j124: an information-based grouping of frame codewords finds no lead
 
