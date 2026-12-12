@@ -417,8 +417,9 @@ first axis is exactly those routes.
 % review 2026-12-12 r21 fix (d), concern 133: "A method's score is the mean over units. It is 1 only when the first axis is exactly those routes" read as a claim about the method's mean, which cannot reach 1 when two disjoint units share one first axis; the sentence now follows the per-unit definition it is about (view_score.py: best Jaccard over the first k axes, averaged over k = 1..10, then the mean over units; docs/research/comparison-table.md:46-48)
 The Jaccard overlap~\citep{jaccard1912distribution} of
 two sets is the size of their intersection over the size of their union. A
-method's score is the mean over units. Pooled scores are a fixed mean over the units
-of all three models.
+% review 2026-12-12 r21, concern 133 cost: "over the units of all three models" -> "over all three models' units", same meaning, wins back the line the moved sentence took (page 4 ends as before)
+method's score is the mean over units. Pooled scores are a fixed mean over all
+three models' units.
 
 \paragraph{Intervals and decision rule.}
 Routes in one Fail2Drive pair share a road, so they are not independent.
