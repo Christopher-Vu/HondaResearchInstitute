@@ -56,7 +56,7 @@ def test_dominant_topic_separates_routes_with_equal_means_but_different_states()
 def test_axes_are_distinct_deterministic_and_follow_the_cut_schedule():
     clouds, ids, groups = planted(4, SIX_GROUPS, per_group=10)
     runs = [j108_topics.topic_axes(clouds, ids, "t", size=8) for _ in range(2)]
-    axes, counts, _, mixes = runs[0]
+    axes, counts, _, (_, mixes) = runs[0]
     assert axes == runs[1][0] and counts.sum() == 30 * len(ids)
     sets = [frozenset(a["rollouts"]) for a in axes]
     assert len(sets) == len(set(sets)) == j108_topics.BUDGET
@@ -67,3 +67,14 @@ def test_axes_are_distinct_deterministic_and_follow_the_cut_schedule():
     assert set().union(*cut2) == set(ids) and sum(map(len, cut2)) == len(ids)
     assert all(len(a) >= len(b) for a, b in zip(cut2, cut2[1:]))
     assert any(set(s) in groups for s in sets)
+
+
+def test_ward_on_the_bags_recovers_equal_mean_groups_and_needs_no_topic_model():
+    for seed in range(3):
+        clouds, ids, groups = planted(seed)
+        axes, counts, _, (partition, mixes) = j108_topics.topic_axes(clouds, ids, "w", size=6, group="ward")
+        assert mixes == {} and all(g in [set(a["rollouts"]) for a in axes if " cut 3 " in a["name"]] for g in groups)
+        sizes = j108_topics.cut_summary(partition, mixes, cuts=(3,))[0]
+        assert sizes == {"k": 3, "sizes": [20, 20, 20]}
+        root = j108_topics.hellinger_points(counts)
+        assert np.allclose((root ** 2).sum(1), 1)

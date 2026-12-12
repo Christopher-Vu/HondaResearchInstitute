@@ -12,6 +12,8 @@ Latent Dirichlet allocation (Blei, Ng and Jordan 2003; sklearn's batch variation
 each document as a mix of k topics, each topic a distribution over codewords. A route's group is its dominant topic.
 Axes follow m15's cut schedule (cache_methods.axes_from_partitions): one LDA per cut k = 2, 3, 5, then 6, 7, ... until
 10 distinct axes, largest first within a cut. Topics at different k are separate fits, so they need not nest.
+`--group ward` (j109) drops the topic model: Ward on the routes' bags, each the square root of its codeword frequencies
+(Euclidean distance there is the Hellinger distance times sqrt 2), at the same cut schedule, so only the grouping changes.
 
 The codebook size is chosen without labels from CODEBOOK_SIZES: the size whose frame assignments agree most across
 k-means seeds 0, 1 and 2 (mean pairwise adjusted Rand index; ties go to the smaller size). The codebook used is seed 0
@@ -33,6 +35,7 @@ from itertools import combinations
 from pathlib import Path
 
 import numpy as np
+from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.spatial.distance import pdist
 from scipy.stats import spearmanr
 from sklearn.cluster import KMeans
@@ -74,19 +77,32 @@ def topic_mix(counts: np.ndarray, topics: int, seed: int = 0) -> np.ndarray:
                                      random_state=seed).fit_transform(counts)
 
 
-def topic_axes(clouds: list[np.ndarray], ids: list[str], name: str, size: int,
-               seed: int = 0) -> tuple[list[dict], np.ndarray, list[np.ndarray], dict[int, np.ndarray]]:
-    """Dominant-topic groups at m15's cut schedule; also the counts, the codeword sequences and the mix per cut."""
-    counts, codes = documents(clouds, size, seed)
+def hellinger_points(counts: np.ndarray) -> np.ndarray:
+    return np.sqrt(counts / counts.sum(1, keepdims=True))
+
+
+def grouping(counts: np.ndarray, group: str, seed: int = 0):
+    """partition(k) -> one label per route: the dominant topic of an LDA with k topics, or Ward's k clusters on the
+    Hellinger points. Also the LDA mixes, filled as partition is called (empty for Ward)."""
     mixes: dict[int, np.ndarray] = {}
+    if group == "ward":
+        tree = linkage(hellinger_points(counts), method="ward")
+        return (lambda k: fcluster(tree, t=k, criterion="maxclust")), mixes
 
     def dominant(k: int) -> np.ndarray:
         if k not in mixes:
             mixes[k] = topic_mix(counts, k, seed)
         return mixes[k].argmax(1)
 
-    axes = load("cache_methods").axes_from_partitions(dominant, np.ones(len(ids), bool), ids, name, budget=BUDGET)
-    return axes[:BUDGET], counts, codes, mixes
+    return dominant, mixes
+
+
+def topic_axes(clouds: list[np.ndarray], ids: list[str], name: str, size: int, seed: int = 0, group: str = "lda"):
+    """Groups at m15's cut schedule; also the counts, the codeword sequences and partition(k) with its LDA mixes."""
+    counts, codes = documents(clouds, size, seed)
+    partition, mixes = grouping(counts, group, seed)
+    axes = load("cache_methods").axes_from_partitions(partition, np.ones(len(ids), bool), ids, name, budget=BUDGET)
+    return axes[:BUDGET], counts, codes, (partition, mixes)
 
 
 def quantiles(values) -> list[float]:
@@ -104,27 +120,30 @@ def codeword_use(counts: np.ndarray, codes: list[np.ndarray]) -> dict:
 
 
 def hellinger_vs_m15(counts: np.ndarray, points: np.ndarray) -> float:
-    root = np.sqrt(counts / counts.sum(1, keepdims=True))
-    return round(float(spearmanr(pdist(root), pdist(points))[0]), 4)
+    return round(float(spearmanr(pdist(hellinger_points(counts)), pdist(points))[0]), 4)
 
 
-def cut_summary(counts: np.ndarray, mixes: dict[int, np.ndarray], seed: int, cuts=range(2, 13)) -> list[dict]:
+def cut_summary(partition, mixes: dict[int, np.ndarray], cuts=range(2, 13)) -> list[dict]:
+    """Group sizes per cut (the near-singleton check) and, for LDA, the median largest topic weight."""
     out = []
     for k in cuts:
-        mix = mixes[k] if k in mixes else topic_mix(counts, k, seed)
-        out.append({"k": k, "sizes": sorted(np.bincount(mix.argmax(1)).tolist(), reverse=True),
-                    "median_largest_weight": round(float(np.median(mix.max(1))), 3)})
+        labels = np.asarray(partition(k))
+        row = {"k": k, "sizes": sorted(np.unique(labels, return_counts=True)[1].tolist(), reverse=True)}
+        if k in mixes:
+            row["median_largest_weight"] = round(float(np.median(mixes[k].max(1))), 3)
+        out.append(row)
     return out
 
 
-def stability(clouds: list[np.ndarray], ids: list[str], axes: list[dict], size: int, seeds: int = 5) -> dict:
+def stability(clouds: list[np.ndarray], ids: list[str], axes: list[dict], size: int, group: str,
+              seeds: int = 5) -> dict:
     """Best-match Jaccard of the axes to those from random 80% subsamples of the failing routes, on the kept routes."""
     j71 = load("j71_motifs")
     sub = []
     for seed in range(1, seeds + 1):
         keep = np.sort(np.random.default_rng(seed).choice(len(ids), int(0.8 * len(ids)), replace=False))
         kept = [ids[i] for i in keep]
-        again = topic_axes([clouds[i] for i in keep], kept, "sub", size)[0]
+        again = topic_axes([clouds[i] for i in keep], kept, "sub", size, group=group)[0]
         sub.append(j71.best_match(axes, again, set(kept)))
     return {"subsample_per_axis_median": [round(float(v), 2) for v in np.median(sub, axis=0)],
             "subsample_median": round(float(np.median(sub)), 3)}
@@ -135,6 +154,8 @@ def main() -> None:
     parser.add_argument("cache", type=Path, help="cache-w50.npz (m15's input; fits the frame projection)")
     parser.add_argument("frames", type=Path, help="frames.npz (per-frame L8, last 50 frames)")
     parser.add_argument("--m15", type=Path, required=True, help="m15-source.json, which Ward on the points must reproduce")
+    parser.add_argument("--group", choices=("lda", "ward"), default="lda",
+                        help="dominant LDA topic per cut (j108) or Ward on the Hellinger points of the bags (j109)")
     parser.add_argument("--name", default="j108-topics")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -149,16 +170,16 @@ def main() -> None:
     if [set(a["rollouts"]) for a in ward] != m15:
         raise SystemExit("j108: Ward on these points does not reproduce m15-source.json")
     size, agreement = choose_size(np.concatenate(clouds))
-    axes, counts, codes, mixes = topic_axes(clouds, failing_ids, args.name, size)
+    axes, counts, codes, (partition, mixes) = topic_axes(clouds, failing_ids, args.name, size, group=args.group)
     checks = {"ward_reproduces_m15_source": True, "frames": int(sum(len(c) for c in clouds)),
               "codebook_seed_agreement": {str(s): round(v, 3) for s, v in agreement.items()}, "codebook_size": size,
-              "cuts_fitted": sorted(mixes)} | codeword_use(counts, codes) | {
+              "lda_cuts_fitted": sorted(mixes)} | codeword_use(counts, codes) | {
         "spearman_hellinger_with_m15_distance": hellinger_vs_m15(counts, failing_points),
-        "cuts": cut_summary(counts, mixes, 0), "axes": len(axes),
+        "cuts": cut_summary(partition, mixes), "axes": len(axes),
         "best_match_to_m15": [round(v, 2) for v in j71.best_match(axes, ward)],
         "m15_best_match_in_source": [round(v, 2) for v in j71.best_match(ward, axes)],
         "m15_axis_sizes": [len(a["rollouts"]) for a in ward]} | j71.comembership_checks(
-        axes, ward, failing_ids, failing_points) | stability(clouds, failing_ids, axes, size)
+        axes, ward, failing_ids, failing_points) | stability(clouds, failing_ids, axes, size, args.group)
     out = {"method": args.name, "settings": vars(args) | {"cache": str(args.cache), "frames": str(args.frames),
                                                          "m15": str(args.m15), "output": str(args.output),
                                                          "codebook_sizes": CODEBOOK_SIZES, "lda_iter": LDA_ITER},

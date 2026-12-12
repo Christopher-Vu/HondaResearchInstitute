@@ -46,3 +46,8 @@ score() {  # id, try number (as results/h21/j98/commands.sh)
 
 
 # Run by this worker, in this order, under bash.
+# Recipe committed before any H21b output (3ce0a89).
+# setup; time source_pool j108 > $OUT/j108-labelfree.txt 2>&1     # 5 min 59 s wall-clock, 28 s CPU, load average near 13
+# (row committed 754d136)
+# score j108 292 > $OUT/j108-score.txt 2>&1                        # 7 min 50 s wall-clock under the same load
+# $PY -W ignore $OUT/j109_scout.py $W50 $FRAMES $OUT/axes/j108-source.json > $OUT/j109-scout.txt 2>&1   # label-free, after j108's score
