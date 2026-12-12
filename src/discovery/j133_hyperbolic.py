@@ -16,12 +16,16 @@ so a point near the rim is far from everything; general nodes settle near the ce
 The input is m15's exact Ward input (j91's m15_points: cache_methods m03 on cache-w50.npz `driving_queries[:, 1, 8]`,
 the 50-frame window mean of layer 8, standardised, PCA 32 on all 593 routes, scores standardised). The graph joins
 each route to its k nearest routes by Euclidean distance there, made symmetric (an edge if either is among the
-other's k nearest). It holds all 593 routes and reads no outcome. The embedding minimises Nickel and Kiela's ranking
-loss: for each directed edge (u, v), -log softmax of -d(u, v) against -d(u, v') for `negatives` routes v' drawn
-uniformly per edge (a draw that is u or one of u's neighbours is masked out). Riemannian SGD: each step multiplies the
-Euclidean gradient by (1 - |x|^2)^2 / 4 (the inverse of the ball's metric) and pulls any point that leaves the ball
-back to radius 1 - 1e-5. Points start uniform in [-0.001, 0.001]^d; the first `burn_in` epochs use lr / 10.
-Float64, CPU, one thread, torch seeded, so a run is deterministic.
+other's k nearest). It holds all 593 routes and reads no outcome. A kNN graph is undirected, so Nickel and Kiela's
+transitive closure (every ancestor-descendant pair a positive) would join every pair; the analogue used here is the
+graph's hop order. Every ordered pair (u, v) joined by a path is a positive once per epoch; for each, `negatives`
+routes v' are drawn uniformly, and a draw counts only if it is more hops from u than v is. The loss is their ranking
+loss, -log softmax of -d(u, v) against -d(u, v') over the counted draws, averaged over a batch. Riemannian SGD: each
+step multiplies the Euclidean gradient by (1 - |x|^2)^2 / 4 (the inverse of the ball's metric) and pulls any point
+that leaves the ball back to radius 1 - 1e-5. Points start uniform in [-0.001, 0.001]^d; the first `burn_in` epochs
+use lr / 10. The fit settings were set on synthetic graphs (a 121-node tree and a 593-node kNN graph of nested
+Gaussian clusters), not on H21b: 100 epochs at rate 10 with batches of 4096 pairs reach a loss within 2% of 200
+epochs. Float64, CPU, one thread, torch seeded, so a run is deterministic.
 
 The 174 failing routes are grouped by average linkage on their pairwise Poincare distances; the tree is cut on m15's
 schedule (cache_methods.axes_from_partitions: cuts 2, 3, 5, then 6, 7, ... until 10 distinct axes, largest first
@@ -29,8 +33,9 @@ within a cut). Reads activations and pass/fail only.
 
 Diagnostics: the Ward gate (Ward on the points must reproduce m15-source.json); graph edges, degree and components;
 Gromov's four-point delta of the graph's hop metric over sampled quadruples, relative to its diameter (0 for a tree);
-the final loss; graph reconstruction mean average precision (MAP, Nickel and Kiela's measure) of the Poincare
-embedding beside a Euclidean PCA of the points with the same dimension; radius quantiles of the failing routes; the
+the final loss; the Spearman of Poincare distance with hop distance over all connected pairs; graph reconstruction
+mean average precision (MAP, Nickel and Kiela's measure) of the Poincare embedding beside a Euclidean PCA of the
+points with the same dimension and the 32-dimensional points themselves; radius quantiles of the failing routes; the
 Spearman of Poincare with m15's Euclidean distance; per cut 2 to 12 the group sizes and groups of 1 or 2 routes;
 axis sizes; stability over 5 random 80% subsamples of the failing routes (graph and embedding refitted, passing routes
 kept); best-match Jaccard to m15's axes and to average linkage on m15's Euclidean points; j65's co-membership checks
@@ -58,7 +63,7 @@ from discovery.j91_affinity import failing_only, m15_points
 
 DIM = 5
 NEIGHBOURS = 10
-FIT = {"epochs": 300, "lr": 0.3, "burn_in": 10, "negatives": 20, "batch": 256}
+FIT = {"epochs": 100, "lr": 10.0, "burn_in": 10, "negatives": 20, "batch": 4096}
 RIM = 1e-5
 SENSITIVITY = ({"dim": 2}, {"dim": 10}, {"k": 5}, {"k": 20}, {"seed": 1}, {"seed": 2})
 
@@ -150,15 +155,16 @@ def mean_average_precision(distance: np.ndarray, edges: np.ndarray) -> float:
 
 
 def gromov_delta(edges: np.ndarray, n: int, samples: int = 20000, seed: int = 0) -> dict:
-    """Four-point delta of the graph's hop metric over random quadruples, and delta over the diameter."""
+    """Four-point delta of the graph's hop metric over random quadruples within one component, and delta over the
+    diameter."""
     hops = hop_distances(edges, n)
-    finite = np.isfinite(hops).all()
     q = np.random.default_rng(seed).integers(n, size=(samples, 4))
+    q = q[np.isfinite(hops[q[:, :1], q]).all(1)]
     d = lambda a, b: hops[q[:, a], q[:, b]]
     sums = np.sort(np.stack([d(0, 1) + d(2, 3), d(0, 2) + d(1, 3), d(0, 3) + d(1, 2)]), axis=0)
     delta = (sums[2] - sums[1]) / 2
     diameter = float(hops[np.isfinite(hops)].max())
-    return {"hop_diameter": diameter, "connected": bool(finite), "delta_max": float(delta.max()),
+    return {"hop_diameter": diameter, "quadruples": len(q), "delta_max": float(delta.max()),
             "delta_mean": round(float(delta.mean()), 4), "delta_max_over_diameter": round(float(delta.max()) / diameter, 4)}
 
 
@@ -193,7 +199,12 @@ def cut_summary(partition, cuts=range(2, 13)) -> list[dict]:
 def reconstruction(points: np.ndarray, fitted: dict, dim: int) -> dict:
     euclid = PCA(n_components=dim, random_state=0).fit_transform(points)
     distance = lambda z: np.sqrt(((z[:, None] - z[None]) ** 2).sum(-1))
-    return {"map_poincare": round(mean_average_precision(fitted["distance"], fitted["edges"]), 4),
+    hops = hop_distances(fitted["edges"], len(points))
+    upper = np.triu_indices(len(points), 1)
+    connected = np.isfinite(hops[upper])
+    return {"spearman_poincare_with_hops": round(float(spearmanr(fitted["distance"][upper][connected],
+                                                                 hops[upper][connected])[0]), 4),
+            "map_poincare": round(mean_average_precision(fitted["distance"], fitted["edges"]), 4),
             f"map_euclidean_pca{dim}": round(mean_average_precision(distance(euclid), fitted["edges"]), 4),
             "map_m15_points_32": round(mean_average_precision(distance(points), fitted["edges"]), 4)}
 
