@@ -1,0 +1,60 @@
+[
+ {
+  "id": "hazard01",
+  "authorable": true,
+  "kind": "crossing",
+  "fidelity": 4,
+  "guard_flag": [
+   "parked"
+  ]
+ },
+ {
+  "id": "hazard02",
+  "authorable": true,
+  "kind": "stock",
+  "fidelity": 4,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard03",
+  "authorable": true,
+  "kind": "stock",
+  "fidelity": 2,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard04",
+  "authorable": true,
+  "kind": "in_lane_obstacle",
+  "fidelity": 5,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard05",
+  "authorable": true,
+  "kind": "stock",
+  "fidelity": 5,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard06",
+  "authorable": true,
+  "kind": "stock",
+  "fidelity": 4,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard07",
+  "authorable": true,
+  "kind": "stock",
+  "fidelity": 4,
+  "guard_flag": []
+ },
+ {
+  "id": "hazard08",
+  "authorable": true,
+  "kind": "stock",
+  "fidelity": 4,
+  "guard_flag": []
+ }
+]
