@@ -1,0 +1,103 @@
+post hoc, exploratory, descriptive; protocol results/h21/pair-influence-refit/protocol.md
+gate passed: {"tolerance": 1e-09, "h21b": {"pairs": 100, "routes": 593, "failing": 174, "units": ["F2D_Animals", "F2D_BadParking", "F2D_CustomObstacles", "F2D_FullyBlocked", "F2D_PedestriansOnRoad", "F2D_RightConstruction"], "axes_equal": 8, "score_checks": 130}, "h27": {"pairs": 100, "routes": 393, "failing": 126, "units": ["F2D_Animals", "F2D_BadParking", "F2D_ConstructionPedestrian", "F2D_ConstructionPermutations", "F2D_CustomObstacles", "F2D_FullyBlocked", "F2D_PedestriansOnRoad"], "axes_equal": 8, "score_checks": 146}, "previous_fixed_lopo_checks": 13600}
+
+== h21b: verdict (a) {"labels": {"V1": "persists", "V2": "persists"}, "verdict": "persists", "scope": "answers (a)"}; quiet pairs 41
+V1 contrast:m23-B3_behaviour:rank_averaged: full +0.0570 noise 0.0636 refit_m f2d-86 delta +0.0280
+  fixed f2d-86 +0.0257 (#1) top f2d-86 +0.0257 shares +0.451 +0.570 +0.668 -> few-pair
+  refit f2d-86 +0.0280 (#37) top f2d-92 +0.0636 shares +1.116 +0.998 +1.328 -> single-pair
+  refit of fixed top-3 ['f2d-86', 'f2d-33', 'f2d-94']: shares +0.491 +0.553 +1.243; f2d-86 r +1.089 persists noise=True
+     f2d-86 fixed +0.0257 refit +0.0280 r +1.089 persists (noise)
+     f2d-33 fixed +0.0070 refit +0.0548 r +7.794 persists (noise)
+     f2d-94 fixed +0.0058 refit +0.0451 r +7.801 persists (noise)
+     f2d-25 fixed +0.0043 refit +0.0165 r +3.797 persists (noise)
+     f2d-79 fixed +0.0043 refit +0.0030 r +0.687 attenuated (noise)
+     f2d-83 fixed +0.0043 refit +0.0043 r +1.000 persists (noise)
+     f2d-12 fixed +0.0033 refit +0.0511 r +15.390 persists (noise)
+     f2d-66 fixed +0.0033 refit +0.0536 r +16.161 persists (noise)
+     f2d-80 fixed +0.0026 refit +0.0026 r +1.000 persists (noise)
+     f2d-82 fixed +0.0026 refit +0.0013 r +0.481 attenuated (noise)
+V2 contrast:m23-B3_behaviour:top10: full +0.0725 noise 0.0968 refit_m f2d-86 delta +0.0468
+  fixed f2d-86 +0.0344 (#1) top f2d-86 +0.0344 shares +0.474 +0.631 +0.787 -> few-pair
+  refit f2d-86 +0.0468 (#42) top f2d-19 +0.1011 shares +1.396 +1.346 +1.102 -> single-pair
+  refit of fixed top-3 ['f2d-86', 'f2d-33', 'f2d-94']: shares +0.645 +0.509 +2.026; f2d-86 r +1.360 persists noise=True
+     f2d-86 fixed +0.0344 refit +0.0468 r +1.360 persists (noise)
+     f2d-33 fixed +0.0120 refit +0.0931 r +7.764 persists (noise)
+     f2d-94 fixed +0.0117 refit +0.0758 r +6.483 persists (noise)
+     f2d-12 fixed +0.0047 refit +0.0838 r +17.912 persists (noise)
+     f2d-66 fixed +0.0047 refit +0.0917 r +19.611 persists (noise)
+     f2d-26 fixed +0.0041 refit +0.0989 r +24.381 persists
+     f2d-21 fixed +0.0024 refit -0.0076 r -3.108 rebuilt (noise)
+      f2d-9 fixed +0.0022 refit +0.0596 r +27.277 persists (noise)
+     f2d-50 fixed +0.0019 refit +0.0776 r +41.483 persists (noise)
+     f2d-75 fixed +0.0019 refit -0.0077 r -4.113 rebuilt (noise)
+mechanism: {"split": {"rank_averaged": {"per_unit": {"F2D_Animals": 0.0001469453730575642, "F2D_BadParking": -0.0009359066892448373, "F2D_CustomObstacles": 0.0003428725371343218, "F2D_FullyBlocked": 0.00010775994024221404, "F2D_PedestriansOnRoad": -0.011061535151577049, "F2D_RightConstruction": 0.009115103127079175}, "largest": "F2D_PedestriansOnRoad"}, "top10": {"per_unit": {"F2D_Animals": 0.0, "F2D_BadParking": 0.003205128205128203, "F2D_CustomObstacles": 0.0, "F2D_FullyBlocked": 0.0, "F2D_PedestriansOnRoad": -0.015582655826558265, "F2D_RightConstruction": 0.0}, "largest": "F2D_PedestriansOnRoad"}}, "full_pool_axis": {"rank": 9, "size": 4, "jaccard": 0.4444444444444444, "in_unit": 4, "unit_size": 9, "pairs": {"f2d-86": 3, "f2d-88": 1}}, "refit_axis_without_focus": {"rank": 8, "size": 38, "jaccard": 0.07317073170731707, "in_unit": 3, "unit_size": 6, "pairs": {"f2d-3": 3, "f2d-4": 5, "f2d-14": 2, "f2d-19": 6, "f2d-24": 5, "f2d-32": 2, "f2d-35": 3, "f2d-36": 5, "f2d-85": 4, "f2d-93": 3}}, "m23_unit_top10": {"full": 0.4444444444444444, "fixed_without": 0.16666666666666666, "refit_without": 0.07317073170731707}, "equivalent_axis_rebuilt": false}
+  f2d-86 score:m23:rank_averaged: r +1.082 persists
+  f2d-86 unit:m23:rank_averaged:F2D_PedestriansOnRoad: r +1.314 persists
+  f2d-86 score:m23:top10: r +1.328 persists
+  f2d-86 unit:m23:top10:F2D_PedestriansOnRoad: r +1.337 persists
+  f2d-86 score:m40:rank_averaged: r +0.927 persists
+  f2d-86 unit:m40:rank_averaged:F2D_PedestriansOnRoad: r +1.000 persists
+  f2d-86 score:m40:top10: r +0.672 attenuated
+  f2d-86 unit:m40:top10:F2D_PedestriansOnRoad: r +1.000 persists
+  f2d-86 score:B3_behaviour:rank_averaged: r +1.000 persists
+  f2d-86 unit:B3_behaviour:rank_averaged:F2D_PedestriansOnRoad: r +1.000 persists
+  f2d-86 score:B3_behaviour:top10: r +1.000 persists
+  f2d-86 unit:B3_behaviour:top10:F2D_PedestriansOnRoad: r +1.000 persists
+  f2d-86 score:B3_infraction:rank_averaged: r +1.000 persists
+  f2d-86 unit:B3_infraction:rank_averaged:F2D_PedestriansOnRoad: r +1.000 persists
+  f2d-86 score:B3_infraction:top10: r +1.000 persists
+  f2d-86 unit:B3_infraction:top10:F2D_PedestriansOnRoad: r +1.000 persists
+
+== h27: verdict (a) {"labels": {"V1": "no fixed leverage", "V2": "no fixed leverage"}, "verdict": "no fixed leverage", "scope": "descriptive"}; quiet pairs 42
+V1 contrast:m23-B3_behaviour:rank_averaged: full +0.0083 noise 0.0690 refit_m f2d-86 delta -0.0072
+  fixed f2d-86 -0.0008 (#83) top f2d-32 +0.0155 shares +1.867 +1.184 +1.913 -> single-pair
+  refit f2d-86 -0.0141 (#68) top f2d-30 +0.0385 shares +4.629 +3.562 +3.161 -> single-pair
+  refit of fixed top-3 ['f2d-32', 'f2d-30', 'f2d-12']: shares -0.454 -4.214 +3.197; f2d-86 r n/a no fixed leverage noise=True
+     f2d-32 fixed +0.0155 refit -0.0038 r -0.243 rebuilt (noise)
+     f2d-30 fixed +0.0074 refit +0.0385 r +5.214 persists (noise)
+     f2d-12 fixed +0.0059 refit +0.0069 r +1.170 persists (noise)
+     f2d-11 fixed +0.0047 refit +0.0021 r +0.455 attenuated (noise)
+     f2d-13 fixed +0.0042 refit +0.0124 r +2.920 persists (noise)
+     f2d-31 fixed +0.0039 refit -0.0431 r -11.096 rebuilt (noise)
+     f2d-19 fixed +0.0036 refit -0.0712 r -19.542 rebuilt
+      f2d-8 fixed +0.0032 refit +0.0252 r +7.813 persists (noise)
+     f2d-84 fixed +0.0024 refit -0.0805 r -32.883 rebuilt
+     f2d-83 fixed +0.0020 refit +0.0291 r +14.259 persists (noise)
+V2 contrast:m23-B3_behaviour:top10: full -0.0363 noise 0.0911 refit_m f2d-86 delta -0.0341
+  fixed f2d-86 -0.0060 (#93) top f2d-32 +0.0283 shares n/a n/a n/a -> no lead
+  refit f2d-86 -0.0988 (#94) top f2d-83 +0.0241 shares n/a n/a n/a -> no lead
+  refit of fixed top-3 ['f2d-32', 'f2d-75', 'f2d-84']: shares n/a n/a n/a; f2d-86 r n/a no fixed leverage noise=False
+     f2d-32 fixed +0.0283 refit -0.0625 r -2.209 rebuilt (noise)
+     f2d-75 fixed +0.0101 refit -0.0785 r -7.804 rebuilt (noise)
+     f2d-84 fixed +0.0100 refit -0.0732 r -7.334 rebuilt (noise)
+     f2d-12 fixed +0.0087 refit -0.0629 r -7.217 rebuilt (noise)
+      f2d-8 fixed +0.0079 refit +0.0102 r +1.282 persists (noise)
+     f2d-19 fixed +0.0075 refit -0.1289 r -17.261 rebuilt
+     f2d-83 fixed +0.0070 refit +0.0241 r +3.430 persists (noise)
+     f2d-72 fixed +0.0047 refit +0.0047 r +1.000 persists (noise)
+     f2d-77 fixed +0.0047 refit -0.0548 r -11.625 rebuilt (noise)
+     f2d-82 fixed +0.0047 refit -0.1186 r -25.156 rebuilt
+  f2d-86 score:m23:rank_averaged: r -2.461 rebuilt
+  f2d-86 unit:m23:rank_averaged:F2D_PedestriansOnRoad: r -1.545 rebuilt
+  f2d-86 score:m23:top10: r -11.002 rebuilt
+  f2d-86 unit:m23:top10:F2D_PedestriansOnRoad: r -4.174 rebuilt
+  f2d-86 score:m40:rank_averaged: r +1.004 persists
+  f2d-86 unit:m40:rank_averaged:F2D_PedestriansOnRoad: r +0.760 persists
+  f2d-86 score:m40:top10: r +0.223 rebuilt
+  f2d-86 unit:m40:top10:F2D_PedestriansOnRoad: r +0.206 rebuilt
+  f2d-86 score:B3_behaviour:rank_averaged: r +3.598 persists
+  f2d-86 unit:B3_behaviour:rank_averaged:F2D_PedestriansOnRoad: r +1.871 persists
+  f2d-86 score:B3_behaviour:top10: r +8.749 persists
+  f2d-86 unit:B3_behaviour:top10:F2D_PedestriansOnRoad: r +3.587 persists
+  f2d-86 score:B3_infraction:rank_averaged: r +1.862 persists
+  f2d-86 unit:B3_infraction:rank_averaged:F2D_PedestriansOnRoad: r +1.357 persists
+  f2d-86 score:B3_infraction:top10: r +1.000 persists
+  f2d-86 unit:B3_infraction:top10:F2D_PedestriansOnRoad: r +1.000 persists
+
+== seed copies of f2d-86 on h21b
+fixed verdict copies together {"V1": {"L3": 0.02570159185513607, "single_shares": {"s24": 0.25403258852729266, "s25": 0.25403258852729266, "s26": 0.25403258852729266}, "sum_single_shares": 0.7620977655818779, "two_seed_shares": {"s24+s25": 0.5777707839257678, "s24+s26": 0.5777707839257678, "s25+s26": 0.5777707839257678}, "label": "copies together"}, "V2": {"L3": 0.03437563924043022, "single_shares": {"s24": 0.2315200794245919, "s25": 0.2315200794245919, "s26": 0.2315200794245919}, "sum_single_shares": 0.6945602382737757, "two_seed_shares": {"s24+s25": 0.5495000032803672, "s24+s26": 0.5495000032803672, "s25+s26": 0.5495000032803672}, "label": "copies together"}}
+  m23 unit {"unit:m23:rank_averaged:F2D_PedestriansOnRoad": {"L3": 0.21105889724310778, "single_shares": {"s24": 0.26673090869931837, "s25": 0.26673090869931837, "s26": 0.26673090869931837}, "sum_single_shares": 0.8001927260979551, "two_seed_shares": {"s24+s25": 0.5924638261606326, "s24+s26": 0.5924638261606326, "s25+s26": 0.5924638261606326}, "label": "copies together"}, "unit:m23:top10:F2D_PedestriansOnRoad": {"L3": 0.2777777777777778, "single_shares": {"s24": 0.2499999999999999, "s25": 0.2499999999999999, "s26": 0.2499999999999999}, "sum_single_shares": 0.7499999999999997, "two_seed_shares": {"s24+s25": 0.5714285714285714, "s24+s26": 0.5714285714285714, "s25+s26": 0.5714285714285714}, "label": "copies together"}}
+refit verdict mixed {"V1": {"L3": 0.027986352718444713, "single_shares": {"s24": 0.6775725630258627, "s25": 0.6775725630258627, "s26": 0.6775725630258627}, "sum_single_shares": 2.0327176890775878, "two_seed_shares": {"s24+s25": 1.0115913208309635, "s24+s26": 1.0115913208309635, "s25+s26": 1.0115913208309635}, "label": "any single copy"}, "V2": {"L3": 0.04675316686186026, "single_shares": {"s24": -0.008014058325179764, "s25": -0.008014058325179764, "s26": -0.008014058325179764}, "sum_single_shares": -0.024042174975539295, "two_seed_shares": {"s24+s25": 0.8623583814777414, "s24+s26": 0.8623583814777414, "s25+s26": 0.8623583814777414}, "label": "copies together"}}
+  m23 unit {"unit:m23:rank_averaged:F2D_PedestriansOnRoad": {"L3": 0.2774281081525701, "single_shares": {"s24": 0.7541775853148375, "s25": 0.7541775853148375, "s26": 0.7541775853148375}, "sum_single_shares": 2.2625327559445125, "two_seed_shares": {"s24+s25": 0.9815368319716524, "s24+s26": 0.9815368319716524, "s25+s26": 0.9815368319716524}, "label": "any single copy"}, "unit:m23:top10:F2D_PedestriansOnRoad": {"L3": 0.37127371273712734, "single_shares": {"s24": 0.1870437956204379, "s25": 0.1870437956204379, "s26": 0.1870437956204379}, "sum_single_shares": 0.5611313868613137, "two_seed_shares": {"s24+s25": 1.0046923879040668, "s24+s26": 1.0046923879040668, "s25+s26": 1.0046923879040668}, "label": "copies together"}}
+refit_m verdict mixed {"V1": {"L3": 0.027986352718444713, "single_shares": {"s24": 0.6775725630258627, "s25": 0.6775725630258627, "s26": 0.6775725630258627}, "sum_single_shares": 2.0327176890775878, "two_seed_shares": {"s24+s25": 1.0115913208309635, "s24+s26": 1.0115913208309635, "s25+s26": 1.0115913208309635}, "label": "any single copy"}, "V2": {"L3": 0.04675316686186026, "single_shares": {"s24": -0.008014058325179764, "s25": -0.008014058325179764, "s26": -0.008014058325179764}, "sum_single_shares": -0.024042174975539295, "two_seed_shares": {"s24+s25": 0.8623583814777414, "s24+s26": 0.8623583814777414, "s25+s26": 0.8623583814777414}, "label": "copies together"}}
+  m23 unit {"unit:m23:rank_averaged:F2D_PedestriansOnRoad": {"L3": 0.2774281081525701, "single_shares": {"s24": 0.7541775853148375, "s25": 0.7541775853148375, "s26": 0.7541775853148375}, "sum_single_shares": 2.2625327559445125, "two_seed_shares": {"s24+s25": 0.9815368319716524, "s24+s26": 0.9815368319716524, "s25+s26": 0.9815368319716524}, "label": "any single copy"}, "unit:m23:top10:F2D_PedestriansOnRoad": {"L3": 0.37127371273712734, "single_shares": {"s24": 0.1870437956204379, "s25": 0.1870437956204379, "s26": 0.1870437956204379}, "sum_single_shares": 0.5611313868613137, "two_seed_shares": {"s24+s25": 1.0046923879040668, "s24+s26": 1.0046923879040668, "s25+s26": 1.0046923879040668}, "label": "copies together"}}

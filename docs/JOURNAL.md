@@ -26,6 +26,34 @@ another. The fix (f4df962) has a test. The saved draws were reused only after `c
 
 Report: `results/h21/h27-pool-size/report.md`. A findings bullet was added, since both locked answers are clear.
 
+## 2026-12-12 — Does one scenario still carry m23's lead when the methods are refit?
+
+An earlier check (`results/h21/pair-influence/`) found that one scenario pair, `f2d-86`, carries about 45% of m23's
+lead over B3-behaviour on the H21b pool. A pair is one Fail2Drive scenario: a slice route and its twin, driven under
+three traffic seeds. That check had two gaps. It kept each method's stored groupings fixed instead of rebuilding them,
+and it dropped all three seed copies at once. This session closed both gaps, protocol first (0cc98d8, written by a
+worker that then hit its usage limit; this session merged it and finished the work).
+
+What was done: each of the four frozen rows (m23, m40, B3-behaviour, B3-infraction) was rebuilt from the cached
+activations and logs without each of the 100 pairs, on H21b and H27. A gate first showed that the rebuild on the full
+pool gives back the stored groupings and scores exactly. An independent checker, sharing no code with the main script,
+recounted every number. Commits 0b383f0, 3dae609, fcbd855 and bc0220e hold the code, tests, check and report.
+
+What was found (measured, H21b, in-sample):
+- Rebuilt without `f2d-86`, m23 does not form a new PedestriansOnRoad group. Its best match drops from 0.444 to
+  0.073, and the pair still takes 49% (rank-averaged) and 65% (top-10) of the lead. The locked reading is "persists".
+- But rebuilding is unstable. Removing a pair that has no failing route at all can move the lead by 0.064 and 0.097.
+  That is more than `f2d-86` moves it and more than the lead itself (0.057, 0.072). Most of this comes from
+  B3-behaviour regrouping. Under rebuilding, 5 and 36 single-pair removals reverse the lead; with fixed groupings,
+  none did. So both "persists" labels carry the protocol's "within refit noise" tag.
+- No one seed's drive is special. Dropping the seed-24, 25 or 26 copy of `f2d-86` gives identical results, because
+  the rebuilt groupings are the same up to which copy is missing. With fixed groupings one copy takes a quarter of the
+  three-copy effect ("copies together"). Rebuilt, the two metrics disagree ("mixed").
+
+One bullet was added to `research/findings.md`, as the protocol allows when verdict (a) is not mixed. Not done:
+variation across PCA random seeds, and re-evaluated unit admission. Details and limits are in
+`results/h21/pair-influence-refit/report.md`.
+
 ---
 
 ## 2026-12-12 — Round 2: the larger training dose passes the positive control on dev
