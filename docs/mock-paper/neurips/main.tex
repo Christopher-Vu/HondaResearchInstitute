@@ -87,11 +87,12 @@ describes what is in view and does not read the driving model.
 % measured (post hoc): retention = UniAD floor ratio / SimLingo floor ratio: img-mean 1.16, query-mean 1.01, caption 0.93, B3-infraction 0.61, B3-behaviour 0.45, m40 0.36, B7-pool 0.35, m23 0.27 (dashboard/src/data/transfer.json, made by docs/mock-paper/figures/make_figures.py)
 % measured (post hoc): B3-behaviour 0.95 on UniAD (docs/mock-paper/figures/make_figures.py; floors from results/h21/chance-floor/chance.json null2 best_size_mean; scores from report.md section C)
 % design: each window-mean view is "the mean over the approach window: 12.5 s before the failure step" (docs/prereg-views.md:103); retention defined in place as the share of the score-to-floor ratio kept (Section 4.2)
+% review 2026-12-11 r20 fix (b), concern 116, reapplied 2026-12-12 after d567ae8: "kept their score-to-floor ratio" gave the rows that held a word and the rows that fell numbers; the three are 0.93 (caption), 1.01 (query-mean), 1.16 (img-mean) (dashboard/src/data/transfer.json uniadRatio / simlingoRatio: 2.513 / 2.706, 2.545 / 2.514, 2.252 / 1.937; research/findings.md:13-15, "img-mean 116%, query-mean 101%, caption 93%"); written as a share, like d567ae8's "kept 0.27 to 0.45 of theirs"
 Second, in a descriptive analysis added after the read, we divide each score by
 a floor from random groups. From SimLingo's test pool, which the activation
 search had used, to the blind model, captions and two activation views that
-average the model's tokens over a window before each failure kept their
-score-to-floor ratio. Behaviour, a sparse-dictionary rival and the two search
+average the model's tokens over a window before each failure kept 0.93 or more
+of their score-to-floor ratio. Behaviour, a sparse-dictionary rival and the two search
 finalists kept 0.27 to 0.45 of theirs, grouping by the simulator's infraction
 log kept 0.61, and behaviour sits at the floor on the blind model (0.95 times).
 % measured: A2 87.1%, A0 88.0%, +1.0 points [-4.1, 8.0], 34 routes (results/closed-loop/score-P.json)
@@ -157,7 +158,8 @@ make four contributions.
         % review 2026-12-08 r4 fix (b): "placed in view" -> "placed in the scene", to match Section 4.1 (r3 fix 28: in view is likely, not checked frame by frame)
   \item \textbf{Finding~2} (post hoc, descriptive; Section~\ref{sec:f2}).
         Against a floor from random groups, captions and two window-mean
-        activation views kept their level from SimLingo to the blind model,
+        % review 2026-12-11 r20 fix (b), concern 116, reapplied after d567ae8: as in the abstract (transfer.json; research/findings.md:13-15)
+        activation views kept 93\% or more of their level from SimLingo to the blind model,
         while behaviour, a sparse-dictionary rival and the two search finalists
         kept under half of theirs and the infraction log about three fifths. On
         UniAD, behaviour itself scores at the floor.
@@ -573,7 +575,8 @@ been seen, and is descriptive. We call a row's floor ratio on UniAD divided by
 its floor ratio on SimLingo its \emph{retention}.
 
 % measured (post hoc): retention = UniAD floor ratio / SimLingo floor ratio: img-mean 1.16, query-mean 1.01, caption 0.93, B3-infraction 0.61, B3-behaviour 0.45, m40 0.36, B7-pool 0.35, m23 0.27 (dashboard/src/data/transfer.json, made by docs/mock-paper/figures/make_figures.py)
-Captions and the two window-mean activation views kept their level against
+% review 2026-12-11 r20 fix (b), concern 116, reapplied after d567ae8: "kept their level" -> "kept 93% or more of their level", as in the abstract
+Captions and the two window-mean activation views kept 93\% or more of their level against
 chance on the blind model: retention is 1.16 for \code{img-mean}, 1.01 for
 \code{query-mean} and 0.93 for the caption row. Behaviour, the sparse
 dictionary and the two search finalists kept under half of theirs (B3-behaviour
@@ -874,7 +877,8 @@ with.
 The pre-registered result is narrow. On the blind model, grouping descriptions of
 the camera frames ranks above grouping by behaviour, and no activation method is
 shown to. The post hoc analysis is descriptive. Against chance, captions and the
-window-mean views kept their level on the blind model and the search finalists
+% review 2026-12-11 r20 fix (b), concern 116, reapplied after d567ae8: as in the abstract (retention 0.93, 1.01, 1.16; transfer.json; research/findings.md:13-15)
+window-mean views kept 93\% or more of their level on the blind model and the search finalists
 did not.
 % measured (post hoc): retention B3-behaviour 0.45, B3-infraction 0.61 (Section 4.2 tag); H27 m23 1.27 (two fresh seeds), 2.78 (three), dev pool 2.11; B3-infraction 1.89, 2.11, 2.38 (results/h27/read.json, read3.json; results/h21/bca-floor/report.md:52, :56); review 2026-12-11 r20 (reviewer edits 8 and 10)
 That pattern fits selection on SimLingo's pools, but three things stop us
