@@ -73,3 +73,24 @@ def test_source_is_deterministic_failing_only_and_ignores_passing_routes():
     groups = [frozenset(a["rollouts"]) for a in first[0]]
     assert len(groups) == len(set(groups)) == j138.BUDGET
     assert set().union(*groups) <= set(ids) and frozenset(ids) not in groups
+
+
+def test_views_take_turns_and_one_view_stack_is_the_plain_array():
+    """j139: partition r runs on view r mod 2 with the same generator draws, so each view's rows are exactly the rows
+    a one-view run gives at those positions; a (1, routes, dims) stack is j138's (routes, dims) input."""
+    first, _, _ = planted(3)
+    second, _, _ = planted(4)
+    both = j138.base_partitions(np.stack([first, second]), runs=40)[0]
+    alone = [j138.base_partitions(view, runs=40)[0] for view in (first, second)]
+    assert np.array_equal(both[::2], alone[0][::2]) and np.array_equal(both[1::2], alone[1][1::2])
+    assert np.array_equal(j138.base_partitions(first[None], runs=40)[0], alone[0])
+
+
+def test_a_view_of_pure_noise_dilutes_but_keeps_the_planted_groups():
+    """Half the partitions see the planted groups and half see noise; cut 3 still returns the planted groups."""
+    for seed in range(3):
+        points, ids, truth = planted(seed)
+        noise = np.random.default_rng(seed + 10).normal(size=points.shape)
+        _, _, tree, _ = j138.consensus_axes(np.stack([points, noise]), ids, "t", runs=200)
+        found = fcluster(tree, t=3, criterion="maxclust")
+        assert {frozenset(ids[i] for i in np.flatnonzero(found == c)) for c in set(found)} == set(map(frozenset, truth))
