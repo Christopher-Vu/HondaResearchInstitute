@@ -30,6 +30,31 @@ Result, measured ([report](../results/h21/j108/report.md); rows in `VARIANTS.md`
 The family stopped under its rule after 2 of 5 tries, so nothing was frozen. Code: `src/discovery/j108_topics.py`,
 with tests. After reconciling with parallel j103-j104, 295 methods have now been tried on H21b. `docs/STATUS.md` was not changed.
 
+## 2026-12-11 — Pair leverage on H21b and H27: m23's lead over behaviour rests on a few scenarios (post hoc)
+
+Earlier checks found that m23's PedestriansOnRoad score on H21b (SimLingo seeds 24-26) comes from one 4-route group.
+Three of its routes are seed copies of one Fail2Drive scenario pair, `f2d-86`. This session measured how much of each
+row's score, and of m23's lead over its rivals, depends on single pairs. A "pair" is one Fail2Drive scenario: its
+generalisation route and its base twin, under every seed. The rows were m23, m40, j92 and the two B3 baselines on
+H21b, and the same rows without j92 on H27 (fresh seeds 27-28).
+
+The method was leave-one-pair-out. For each of the 100 pairs, all of its routes were removed, and the stored groups
+were rescored on what was left. Nothing was refit. Then the 1, 2 and 3 most influential pairs were removed together.
+Unit admission was tested two ways: kept fixed, and re-decided on each smaller pool. The protocol and its decision
+rule were committed before any code ([protocol](../results/h21/pair-influence/protocol.md), bee7d45). The full pool
+reproduced every stored score to 1e-9. An independent checker recounted all 18,800 values and agreed.
+
+Result, measured ([report](../results/h21/pair-influence/report.md)). On H21b the locked reading is "few-pair":
+- Removing `f2d-86` takes 45% of m23's lead over B3-behaviour on the rank-averaged score and 47% on top-10.
+- Removing the top 3 pairs (`f2d-86`, `f2d-33`, `f2d-94`) takes 67% and 79%.
+- No single removal reverses the lead, and re-deciding unit admission gives the same band.
+- m23's own score is spread out: `f2d-86` holds 15% of it.
+- A lead of similar size between the two unfitted baselines loses only 6-8% to its top pair.
+
+On H27 the reading is "mixed": the +0.008 lead disappears without `f2d-32`, and on top-10 m23 is already behind. One
+bullet was added to `research/findings.md`. Not done: intervals, floor ratios, and a search for the worst 2- or 3-pair
+set. The top-k sets come from ranking single pairs, so those shares are lower bounds.
+
 ## 2026-12-11 — Method search j103-j104: wavelet energy of frame trajectories, no lead (exploratory, H21b)
 
 This session tried one more way to group SimLingo's failing routes on the dev pool H21b (593 routes, 174 failing). It

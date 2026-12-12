@@ -79,6 +79,12 @@ says what they mean together; every number below is copied from them.
     B3-infraction above B3-behaviour in 94% (H21b) and 75% (H27).
   - m23's H21b-to-H27 drop keeps its sign in every one-factor cell ("drop robust"). It ranges from 0.19 to 1.02 in
     floor ratio and never clears its interval.
+- Pair leverage (post hoc, protocol bee7d45, measured, `results/h21/pair-influence/report.md`): on H21b, m23's lead
+  over B3-behaviour is carried by a few pairs (locked reading "few-pair", same under re-evaluated admission).
+  Removing `f2d-86` (three seed copies of one PedestriansOnRoad scenario) takes 45% of the rank-averaged lead and 47%
+  of the top-10 lead; the top 3 pairs take 67% and 79%; no single removal reverses it. m23's own score is spread out
+  (`f2d-86` holds 15%), and an unfitted lead of similar size (B3-infraction over B3-behaviour) loses only 6-8% to its
+  top pair. On H27 the reading is "mixed": the +0.008 lead reverses without `f2d-32`.
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
 - The best-size floor picks the size after seeing scores: it is generous, which makes "above floor" conservative and
   "below floor" lenient.
