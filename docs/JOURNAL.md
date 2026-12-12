@@ -5,6 +5,30 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-11 — Method search j103-j104: wavelet energy of frame trajectories, no lead (exploratory, H21b)
+
+This session tried one more way to group SimLingo's failing routes on the dev pool H21b (593 routes, 174 failing). It
+asked whether failure shows at a particular time scale. Earlier families summarised a route's frames by averages,
+covariances, dynamics, signatures and motifs, but none by time scale. A wavelet transform splits each activation
+trajectory into movement at scales of 2, 4, 8 and 16 frames (0.5 to 4 s). The energy at each scale says how much the
+route moves at that speed. Ward clustering then groups the failing routes by these energy profiles, and the groups go
+into m23's pool in place of m15's.
+
+- **j103** used the log energy at every scale. Its profile turned out to be mostly one number, how much a route moves
+  overall (that factor carries 0.89 of the variance, measured), so it grouped by movement, not by scale. Rank-averaged
+  score 0.182 against m23's 0.288; difference −0.107 [−0.247, −0.004] (measured).
+- **j104** removed that overall level and kept only how the energy spreads across scales. It came closer: 0.201;
+  difference −0.088 [−0.218, +0.017] (measured). It was above m23 on CustomObstacles (descriptive), but far below it
+  on PedestriansOnRoad. That unit needs m15's small 4- and 7-route groups, and neither row has them.
+
+Neither row is a lead, so nothing is frozen, and H27 was not read. The family stopped after 2 of 5 tries under its
+stop rule. On the question itself, failing routes differ from passing ones by at most a quarter of a standard
+deviation at any scale (measured). So there is no sign on H21b that failure lives at one time scale. One design
+change came before any real data was read: a first version of the transform was too noisy on 50-frame routes, and a
+planted-data test caught it. Details: [report](../results/h21/j103/report.md); rows in
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md` (j103+ section). Left untried: a profile from one scale
+only, which would pick a scale after reading two scores.
+
 ## 2026-12-11 — Metric, weighting and admission check on H21b and H27: edge separations move, no order reverses (post hoc)
 
 The rankings on the two SimLingo dev pools (H21b, seeds 24-26; H27, fresh seeds 27-28) rest on three choices that
