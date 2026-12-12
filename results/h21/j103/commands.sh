@@ -52,3 +52,4 @@ score() {  # id, try number (as results/h21/j91/commands.sh)
 # source_pool j104 --shape > $OUT/j104-labelfree.txt 2>&1          # option committed in e968771 before this output; 61 s wall-clock
 # $PY $OUT/match.py $OUT/axes/j104-source.json $OUT/axes/j103-source.json >> $OUT/j104-labelfree.txt
 # $PY $OUT/match.py $OUT/axes/j104.json $OUT/axes/j103.json >> $OUT/j104-labelfree.txt
+# score j104 293 > $OUT/j104-score.txt 2>&1                         # 5 s; row committed before score (1e923e5). Stop rule holds.
