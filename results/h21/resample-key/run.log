@@ -1,0 +1,164 @@
+h21b scored, gate passed
+h27 scored, gate passed
+{
+ "overall": {
+  "keys": [
+   "route",
+   "scenario"
+  ],
+  "statements": 15,
+  "verdict": "key-sensitive",
+  "changes": [
+   {
+    "id": "D1",
+    "statement": "m23 - B3_behaviour (score)",
+    "pool": "h21b",
+    "key": "route",
+    "pair_class": "includes",
+    "class": "above",
+    "change": "stronger",
+    "marginal": false,
+    "direction_change": false
+   },
+   {
+    "id": "D7",
+    "statement": "m40 floor ratio",
+    "pool": "h21b",
+    "key": "route",
+    "pair_class": "includes",
+    "class": "above",
+    "change": "stronger",
+    "marginal": true,
+    "direction_change": false
+   },
+   {
+    "id": "D14",
+    "statement": "B3_behaviour floor ratio",
+    "pool": "h27",
+    "key": "route",
+    "pair_class": "includes",
+    "class": "includes",
+    "change": "",
+    "marginal": false,
+    "direction_change": true
+   },
+   {
+    "id": "D5",
+    "statement": "m23 ratio drop h21b - h27",
+    "pool": "both",
+    "key": "route",
+    "pair_class": "includes",
+    "class": "above",
+    "change": "stronger",
+    "marginal": false,
+    "direction_change": false
+   },
+   {
+    "id": "D7",
+    "statement": "m40 floor ratio",
+    "pool": "h21b",
+    "key": "scenario",
+    "pair_class": "includes",
+    "class": "above",
+    "change": "stronger",
+    "marginal": true,
+    "direction_change": false
+   },
+   {
+    "id": "D4",
+    "statement": "m23 - B3_infraction (score)",
+    "pool": "h27",
+    "key": "scenario",
+    "pair_class": "below",
+    "class": "includes",
+    "change": "weaker",
+    "marginal": false,
+    "direction_change": false
+   }
+  ]
+ },
+ "route": {
+  "keys": [
+   "route"
+  ],
+  "statements": 15,
+  "verdict": "key-sensitive",
+  "changes": [
+   {
+    "id": "D1",
+    "statement": "m23 - B3_behaviour (score)",
+    "pool": "h21b",
+    "key": "route",
+    "pair_class": "includes",
+    "class": "above",
+    "change": "stronger",
+    "marginal": false,
+    "direction_change": false
+   },
+   {
+    "id": "D7",
+    "statement": "m40 floor ratio",
+    "pool": "h21b",
+    "key": "route",
+    "pair_class": "includes",
+    "class": "above",
+    "change": "stronger",
+    "marginal": true,
+    "direction_change": false
+   },
+   {
+    "id": "D14",
+    "statement": "B3_behaviour floor ratio",
+    "pool": "h27",
+    "key": "route",
+    "pair_class": "includes",
+    "class": "includes",
+    "change": "",
+    "marginal": false,
+    "direction_change": true
+   },
+   {
+    "id": "D5",
+    "statement": "m23 ratio drop h21b - h27",
+    "pool": "both",
+    "key": "route",
+    "pair_class": "includes",
+    "class": "above",
+    "change": "stronger",
+    "marginal": false,
+    "direction_change": false
+   }
+  ]
+ },
+ "scenario": {
+  "keys": [
+   "scenario"
+  ],
+  "statements": 15,
+  "verdict": "key-sensitive",
+  "changes": [
+   {
+    "id": "D7",
+    "statement": "m40 floor ratio",
+    "pool": "h21b",
+    "key": "scenario",
+    "pair_class": "includes",
+    "class": "above",
+    "change": "stronger",
+    "marginal": true,
+    "direction_change": false
+   },
+   {
+    "id": "D4",
+    "statement": "m23 - B3_infraction (score)",
+    "pool": "h27",
+    "key": "scenario",
+    "pair_class": "below",
+    "class": "includes",
+    "change": "weaker",
+    "marginal": false,
+    "direction_change": false
+   }
+  ]
+ }
+}
