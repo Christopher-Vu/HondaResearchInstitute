@@ -1,0 +1,2700 @@
+{
+ "label": "post hoc, exploratory, descriptive; protocol results/h21/resample-key/protocol.md",
+ "draws": 2000,
+ "seed": 0,
+ "floor_draws": 2000,
+ "margin": 0.025,
+ "gate": {
+  "passed": true,
+  "tolerance": 1e-09
+ },
+ "pools": {
+  "h21b": {
+   "routes": 593,
+   "failing": 174,
+   "units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "scenario_of_pair": {
+    "f2d-75": "DynamicObjectCrossing",
+    "f2d-76": "VehicleTurningRoutePedestrian",
+    "f2d-77": "ParkingCrossingPedestrian",
+    "f2d-78": "ParkingCrossingPedestrian",
+    "f2d-79": "VehicleTurningRoutePedestrian",
+    "f2d-80": "VehicleTurningRoutePedestrian",
+    "f2d-81": "DynamicObjectCrossing",
+    "f2d-82": "DynamicObjectCrossing",
+    "f2d-83": "PedestrianCrossing",
+    "f2d-84": "ParkingCrossingPedestrian",
+    "f2d-0": "BadParkingObstacle",
+    "f2d-1": "BadParkingObstacle",
+    "f2d-2": "BadParkingObstacle",
+    "f2d-3": "BadParkingObstacle",
+    "f2d-4": "BadParkingObstacle",
+    "f2d-5": "BadParkingObstacleTwoWays",
+    "f2d-6": "BadParkingObstacleTwoWays",
+    "f2d-7": "BadParkingObstacleTwoWays",
+    "f2d-8": "BadParkingObstacleTwoWays",
+    "f2d-9": "BadParkingObstacleTwoWays",
+    "f2d-10": "ConstructionObstaclePedestrian",
+    "f2d-11": "ConstructionObstaclePedestrian",
+    "f2d-12": "ConstructionObstaclePedestrian",
+    "f2d-13": "ConstructionObstaclePedestrian",
+    "f2d-14": "ConstructionObstaclePedestrian",
+    "f2d-15": "PermutedConstructionObstacleTwoWays",
+    "f2d-16": "PermutedConstructionObstacleTwoWays",
+    "f2d-17": "PermutedConstructionObstacle",
+    "f2d-18": "PermutedConstructionObstacle",
+    "f2d-19": "PermutedConstructionObstacle",
+    "f2d-20": "CustomObstacleTwoWays",
+    "f2d-21": "CustomObstacleTwoWays",
+    "f2d-22": "CustomObstacleTwoWays",
+    "f2d-23": "CustomObstacleTwoWays",
+    "f2d-24": "CustomObstacle",
+    "f2d-25": "CustomObstacle",
+    "f2d-26": "CustomObstacle",
+    "f2d-27": "CustomObstacleTwoWays",
+    "f2d-28": "CustomObstacleTwoWays",
+    "f2d-29": "CustomObstacleTwoWays",
+    "f2d-30": "RoadBlocked",
+    "f2d-31": "RoadBlocked",
+    "f2d-32": "RoadBlocked",
+    "f2d-33": "RoadBlocked",
+    "f2d-34": "RoadBlocked",
+    "f2d-35": "HardBrakeNoLights",
+    "f2d-36": "HardBrakeNoLights",
+    "f2d-37": "HardBrakeNoLights",
+    "f2d-38": "HardBrakeNoLights",
+    "f2d-39": "HardBrakeNoLights",
+    "f2d-40": "ImageOnObject",
+    "f2d-41": "ImageOnObject",
+    "f2d-42": "ImageOnObject",
+    "f2d-43": "ImageOnObject",
+    "f2d-44": "ImageOnObject",
+    "f2d-45": "ObscuredStopSign",
+    "f2d-46": "ObscuredStopSign",
+    "f2d-47": "ObscuredStopSign",
+    "f2d-48": "ObscuredStopSign",
+    "f2d-49": "ObscuredStopSign",
+    "f2d-50": "ConstructionObstacleOppositeLane",
+    "f2d-51": "ConstructionObstacleOppositeLane",
+    "f2d-52": "ConstructionObstacleOppositeLane",
+    "f2d-53": "ConstructionObstacleOppositeLane",
+    "f2d-54": "ConstructionObstacleOppositeLane",
+    "f2d-60": "CustomObstacle",
+    "f2d-61": "CustomObstacle",
+    "f2d-62": "CustomObstacleTwoWays",
+    "f2d-63": "CustomObstacleTwoWays",
+    "f2d-64": "CustomObstacleTwoWays",
+    "f2d-65": "VehicleOpensDoorTwoWays",
+    "f2d-66": "ParkingExit",
+    "f2d-67": "ConstructionObstacle",
+    "f2d-68": "PedestrianCrowd",
+    "f2d-69": "ConstructionObstacleTwoWays",
+    "f2d-70": "DynamicObjectCrossing",
+    "f2d-71": "DynamicObjectCrossing",
+    "f2d-72": "DynamicObjectCrossing",
+    "f2d-73": "DynamicObjectCrossing",
+    "f2d-74": "DynamicObjectCrossing",
+    "f2d-85": "PedestriansOnRoad",
+    "f2d-86": "PedestriansOnRoad",
+    "f2d-87": "PedestriansOnRoad",
+    "f2d-88": "PedestriansOnRoad",
+    "f2d-89": "PedestriansOnRoad",
+    "f2d-90": "ConstructionObstacleRightLane",
+    "f2d-91": "ConstructionObstacleRightLane",
+    "f2d-92": "ConstructionObstacleRightLane",
+    "f2d-93": "ConstructionObstacleRightLane",
+    "f2d-94": "ConstructionObstacleRightLane",
+    "f2d-55": "NormalVehicleRunningRedLight",
+    "f2d-56": "NormalVehicleRunningRedLight",
+    "f2d-57": "NormalVehicleTakingPriority",
+    "f2d-58": "NormalVehicleRunningRedLight",
+    "f2d-59": "NormalVehicleTakingPriority",
+    "f2d-95": "RoadBlocked",
+    "f2d-96": "RoadBlocked",
+    "f2d-97": "RoadBlocked",
+    "f2d-98": "RoadBlocked",
+    "f2d-99": "RoadBlocked"
+   }
+  },
+  "h27": {
+   "routes": 393,
+   "failing": 126,
+   "units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_ConstructionPedestrian",
+    "F2D_ConstructionPermutations",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad"
+   ],
+   "scenario_of_pair": {
+    "f2d-75": "DynamicObjectCrossing",
+    "f2d-76": "VehicleTurningRoutePedestrian",
+    "f2d-77": "ParkingCrossingPedestrian",
+    "f2d-78": "ParkingCrossingPedestrian",
+    "f2d-79": "VehicleTurningRoutePedestrian",
+    "f2d-80": "VehicleTurningRoutePedestrian",
+    "f2d-81": "DynamicObjectCrossing",
+    "f2d-82": "DynamicObjectCrossing",
+    "f2d-83": "PedestrianCrossing",
+    "f2d-84": "ParkingCrossingPedestrian",
+    "f2d-0": "BadParkingObstacle",
+    "f2d-1": "BadParkingObstacle",
+    "f2d-2": "BadParkingObstacle",
+    "f2d-3": "BadParkingObstacle",
+    "f2d-4": "BadParkingObstacle",
+    "f2d-5": "BadParkingObstacleTwoWays",
+    "f2d-6": "BadParkingObstacleTwoWays",
+    "f2d-7": "BadParkingObstacleTwoWays",
+    "f2d-8": "BadParkingObstacleTwoWays",
+    "f2d-9": "BadParkingObstacleTwoWays",
+    "f2d-10": "ConstructionObstaclePedestrian",
+    "f2d-11": "ConstructionObstaclePedestrian",
+    "f2d-12": "ConstructionObstaclePedestrian",
+    "f2d-13": "ConstructionObstaclePedestrian",
+    "f2d-14": "ConstructionObstaclePedestrian",
+    "f2d-15": "PermutedConstructionObstacleTwoWays",
+    "f2d-16": "PermutedConstructionObstacleTwoWays",
+    "f2d-17": "PermutedConstructionObstacle",
+    "f2d-18": "PermutedConstructionObstacle",
+    "f2d-19": "PermutedConstructionObstacle",
+    "f2d-20": "CustomObstacleTwoWays",
+    "f2d-21": "CustomObstacleTwoWays",
+    "f2d-22": "CustomObstacleTwoWays",
+    "f2d-23": "CustomObstacleTwoWays",
+    "f2d-24": "CustomObstacle",
+    "f2d-25": "CustomObstacle",
+    "f2d-26": "CustomObstacle",
+    "f2d-27": "CustomObstacleTwoWays",
+    "f2d-28": "CustomObstacleTwoWays",
+    "f2d-29": "CustomObstacleTwoWays",
+    "f2d-30": "RoadBlocked",
+    "f2d-31": "RoadBlocked",
+    "f2d-32": "RoadBlocked",
+    "f2d-33": "RoadBlocked",
+    "f2d-34": "RoadBlocked",
+    "f2d-35": "HardBrakeNoLights",
+    "f2d-36": "HardBrakeNoLights",
+    "f2d-37": "HardBrakeNoLights",
+    "f2d-38": "HardBrakeNoLights",
+    "f2d-39": "HardBrakeNoLights",
+    "f2d-40": "ImageOnObject",
+    "f2d-41": "ImageOnObject",
+    "f2d-42": "ImageOnObject",
+    "f2d-43": "ImageOnObject",
+    "f2d-44": "ImageOnObject",
+    "f2d-45": "ObscuredStopSign",
+    "f2d-46": "ObscuredStopSign",
+    "f2d-47": "ObscuredStopSign",
+    "f2d-48": "ObscuredStopSign",
+    "f2d-49": "ObscuredStopSign",
+    "f2d-50": "ConstructionObstacleOppositeLane",
+    "f2d-51": "ConstructionObstacleOppositeLane",
+    "f2d-52": "ConstructionObstacleOppositeLane",
+    "f2d-53": "ConstructionObstacleOppositeLane",
+    "f2d-54": "ConstructionObstacleOppositeLane",
+    "f2d-60": "CustomObstacle",
+    "f2d-61": "CustomObstacle",
+    "f2d-62": "CustomObstacleTwoWays",
+    "f2d-63": "CustomObstacleTwoWays",
+    "f2d-64": "CustomObstacleTwoWays",
+    "f2d-65": "VehicleOpensDoorTwoWays",
+    "f2d-66": "ParkingExit",
+    "f2d-67": "ConstructionObstacle",
+    "f2d-68": "PedestrianCrowd",
+    "f2d-69": "ConstructionObstacleTwoWays",
+    "f2d-70": "DynamicObjectCrossing",
+    "f2d-71": "DynamicObjectCrossing",
+    "f2d-72": "DynamicObjectCrossing",
+    "f2d-73": "DynamicObjectCrossing",
+    "f2d-74": "DynamicObjectCrossing",
+    "f2d-85": "PedestriansOnRoad",
+    "f2d-86": "PedestriansOnRoad",
+    "f2d-87": "PedestriansOnRoad",
+    "f2d-88": "PedestriansOnRoad",
+    "f2d-89": "PedestriansOnRoad",
+    "f2d-90": "ConstructionObstacleRightLane",
+    "f2d-91": "ConstructionObstacleRightLane",
+    "f2d-92": "ConstructionObstacleRightLane",
+    "f2d-93": "ConstructionObstacleRightLane",
+    "f2d-94": "ConstructionObstacleRightLane",
+    "f2d-55": "NormalVehicleRunningRedLight",
+    "f2d-56": "NormalVehicleRunningRedLight",
+    "f2d-57": "NormalVehicleTakingPriority",
+    "f2d-58": "NormalVehicleRunningRedLight",
+    "f2d-59": "NormalVehicleTakingPriority",
+    "f2d-95": "RoadBlocked",
+    "f2d-96": "RoadBlocked",
+    "f2d-97": "RoadBlocked",
+    "f2d-98": "RoadBlocked",
+    "f2d-99": "RoadBlocked"
+   }
+  }
+ },
+ "by_key": {
+  "h21b": {
+   "route": {
+    "clusters": 593,
+    "failing_present_median": 110.0,
+    "unit_absent_share": {
+     "F2D_Animals": 0.0,
+     "F2D_BadParking": 0.0,
+     "F2D_CustomObstacles": 0.0,
+     "F2D_FullyBlocked": 0.0,
+     "F2D_PedestriansOnRoad": 0.0,
+     "F2D_RightConstruction": 0.0005
+    },
+    "floor": {
+     "point": 0.09014448270208222,
+     "median": 0.11480246679747161,
+     "interval": [
+      0.10218409637396823,
+      0.12759265301793896
+     ]
+    },
+    "ratios": {
+     "m23": {
+      "point": 2.107300066700586,
+      "median": 1.6884133417456941,
+      "interval": [
+       1.1550479022992486,
+       2.1804502575624607
+      ]
+     },
+     "m40": {
+      "point": 1.8639678698740973,
+      "median": 1.5324565006996664,
+      "interval": [
+       1.1022022743752913,
+       2.0792836725518726
+      ]
+     },
+     "j09": {
+      "point": 1.4774423892697068,
+      "median": 1.2140828874502938,
+      "interval": [
+       1.0234080539722654,
+       1.4241227751068275
+      ]
+     },
+     "B3_behaviour": {
+      "point": 1.4750807476987675,
+      "median": 1.1997006113221167,
+      "interval": [
+       0.8861902555399861,
+       1.5095906691182859
+      ]
+     },
+     "B3_infraction": {
+      "point": 2.376075284968451,
+      "median": 1.8780957896446961,
+      "interval": [
+       1.5837052723915064,
+       2.176056105935715
+      ]
+     }
+    },
+    "ratio_bias_median_minus_point": {
+     "m23": -0.41888672495489176,
+     "m40": -0.3315113691744309,
+     "j09": -0.26335950181941303,
+     "B3_behaviour": -0.2753801363766508,
+     "B3_infraction": -0.4979794953237551
+    }
+   },
+   "pair": {
+    "clusters": 100,
+    "failing_present_median": 110.0,
+    "unit_absent_share": {
+     "F2D_Animals": 0.0075,
+     "F2D_BadParking": 0.0015,
+     "F2D_CustomObstacles": 0.0005,
+     "F2D_FullyBlocked": 0.0155,
+     "F2D_PedestriansOnRoad": 0.0165,
+     "F2D_RightConstruction": 0.0545
+    },
+    "floor": {
+     "point": 0.09014448270208222,
+     "median": 0.10679976501390398,
+     "interval": [
+      0.08734707779269725,
+      0.12682851093241004
+     ]
+    },
+    "ratios": {
+     "m23": {
+      "point": 2.107300066700586,
+      "median": 1.8208252774451243,
+      "interval": [
+       1.0641825877832625,
+       2.626417420585422
+      ]
+     },
+     "m40": {
+      "point": 1.8639678698740973,
+      "median": 1.6631620778576088,
+      "interval": [
+       0.9796742077769166,
+       2.481943294783558
+      ]
+     },
+     "j09": {
+      "point": 1.4774423892697068,
+      "median": 1.363141796719192,
+      "interval": [
+       1.0966525819015118,
+       1.6532719424988178
+      ]
+     },
+     "B3_behaviour": {
+      "point": 1.4750807476987675,
+      "median": 1.2807149898467007,
+      "interval": [
+       0.8173228230357477,
+       1.6975306198996514
+      ]
+     },
+     "B3_infraction": {
+      "point": 2.376075284968451,
+      "median": 2.004466346955898,
+      "interval": [
+       1.5996881296795784,
+       2.460980039069525
+      ]
+     }
+    },
+    "ratio_bias_median_minus_point": {
+     "m23": -0.28647478925546155,
+     "m40": -0.20080579201648852,
+     "j09": -0.11430059255051495,
+     "B3_behaviour": -0.19436575785206678,
+     "B3_infraction": -0.3716089380125531
+    }
+   },
+   "scenario": {
+    "clusters": 25,
+    "failing_present_median": 112.0,
+    "unit_absent_share": {
+     "F2D_Animals": 0.0385,
+     "F2D_BadParking": 0.118,
+     "F2D_CustomObstacles": 0.129,
+     "F2D_FullyBlocked": 0.374,
+     "F2D_PedestriansOnRoad": 0.3615,
+     "F2D_RightConstruction": 0.3845
+    },
+    "floor": {
+     "point": 0.09014448270208222,
+     "median": 0.08311995390804627,
+     "interval": [
+      0.05387713319832892,
+      0.11069894218965903
+     ]
+    },
+    "ratios": {
+     "m23": {
+      "point": 2.107300066700586,
+      "median": 1.9081569150037037,
+      "interval": [
+       1.2194822034981165,
+       2.455517062490868
+      ]
+     },
+     "m40": {
+      "point": 1.8639678698740973,
+      "median": 1.6816877857922483,
+      "interval": [
+       1.0303768522001935,
+       2.2818936313653984
+      ]
+     },
+     "j09": {
+      "point": 1.4774423892697068,
+      "median": 1.633634789340686,
+      "interval": [
+       1.3243075852741932,
+       2.1617345311282583
+      ]
+     },
+     "B3_behaviour": {
+      "point": 1.4750807476987675,
+      "median": 1.48900785913141,
+      "interval": [
+       0.9193682296998118,
+       2.0050308820425156
+      ]
+     },
+     "B3_infraction": {
+      "point": 2.376075284968451,
+      "median": 2.396325348892443,
+      "interval": [
+       1.703644615225292,
+       3.4707031611098653
+      ]
+     }
+    },
+    "ratio_bias_median_minus_point": {
+     "m23": -0.19914315169688224,
+     "m40": -0.18228008408184904,
+     "j09": 0.15619240007097912,
+     "B3_behaviour": 0.01392711143264247,
+     "B3_infraction": 0.020250063923991757
+    }
+   }
+  },
+  "h27": {
+   "route": {
+    "clusters": 393,
+    "failing_present_median": 80.0,
+    "unit_absent_share": {
+     "F2D_Animals": 0.0,
+     "F2D_BadParking": 0.001,
+     "F2D_ConstructionPedestrian": 0.001,
+     "F2D_ConstructionPermutations": 0.0005,
+     "F2D_CustomObstacles": 0.0,
+     "F2D_FullyBlocked": 0.0015,
+     "F2D_PedestriansOnRoad": 0.003
+    },
+    "floor": {
+     "point": 0.09849996098899552,
+     "median": 0.12903320092147808,
+     "interval": [
+      0.11350035748773142,
+      0.14501329243254096
+     ]
+    },
+    "ratios": {
+     "m23": {
+      "point": 1.2706282526911354,
+      "median": 1.0022755000269283,
+      "interval": [
+       0.7900088173081191,
+       1.2297537650379433
+      ]
+     },
+     "m40": {
+      "point": 1.3754605798507025,
+      "median": 1.104920206498631,
+      "interval": [
+       0.7585784630024819,
+       1.4838797001001363
+      ]
+     },
+     "j09": {
+      "point": 1.6152315846068712,
+      "median": 1.2653546558394817,
+      "interval": [
+       1.042362275670066,
+       1.5095854830602091
+      ]
+     },
+     "B3_behaviour": {
+      "point": 1.1861231213775354,
+      "median": 0.9503042785020817,
+      "interval": [
+       0.7439781852914374,
+       1.3068478647570154
+      ]
+     },
+     "B3_infraction": {
+      "point": 1.8861063926487498,
+      "median": 1.492655242667734,
+      "interval": [
+       1.2296362076717549,
+       1.8170331533876918
+      ]
+     }
+    },
+    "ratio_bias_median_minus_point": {
+     "m23": -0.2683527526642071,
+     "m40": -0.2705403733520715,
+     "j09": -0.3498769287673895,
+     "B3_behaviour": -0.23581884287545374,
+     "B3_infraction": -0.3934511499810158
+    }
+   },
+   "pair": {
+    "clusters": 100,
+    "failing_present_median": 80.0,
+    "unit_absent_share": {
+     "F2D_Animals": 0.0055,
+     "F2D_BadParking": 0.0085,
+     "F2D_ConstructionPedestrian": 0.0175,
+     "F2D_ConstructionPermutations": 0.004,
+     "F2D_CustomObstacles": 0.0005,
+     "F2D_FullyBlocked": 0.0155,
+     "F2D_PedestriansOnRoad": 0.0045
+    },
+    "floor": {
+     "point": 0.09849996098899552,
+     "median": 0.12314446950974937,
+     "interval": [
+      0.10542833714971347,
+      0.14264381765571854
+     ]
+    },
+    "ratios": {
+     "m23": {
+      "point": 1.2706282526911354,
+      "median": 1.0768185393609544,
+      "interval": [
+       0.7964725854186346,
+       1.4073129814262777
+      ]
+     },
+     "m40": {
+      "point": 1.3754605798507025,
+      "median": 1.1742872886312128,
+      "interval": [
+       0.7171912656835606,
+       1.6706180058222686
+      ]
+     },
+     "j09": {
+      "point": 1.6152315846068712,
+      "median": 1.3663217054539933,
+      "interval": [
+       1.0944376818926151,
+       1.6657887444206108
+      ]
+     },
+     "B3_behaviour": {
+      "point": 1.1861231213775354,
+      "median": 1.0579598059797855,
+      "interval": [
+       0.791490475022538,
+       1.6794461677233214
+      ]
+     },
+     "B3_infraction": {
+      "point": 1.8861063926487498,
+      "median": 1.6050891530073934,
+      "interval": [
+       1.2845572273124948,
+       2.053155429084789
+      ]
+     }
+    },
+    "ratio_bias_median_minus_point": {
+     "m23": -0.19380971333018104,
+     "m40": -0.20117329121948968,
+     "j09": -0.24890987915287788,
+     "B3_behaviour": -0.12816331539774994,
+     "B3_infraction": -0.2810172396413564
+    }
+   },
+   "scenario": {
+    "clusters": 25,
+    "failing_present_median": 81.0,
+    "unit_absent_share": {
+     "F2D_Animals": 0.0305,
+     "F2D_BadParking": 0.118,
+     "F2D_ConstructionPedestrian": 0.355,
+     "F2D_ConstructionPermutations": 0.1125,
+     "F2D_CustomObstacles": 0.129,
+     "F2D_FullyBlocked": 0.374,
+     "F2D_PedestriansOnRoad": 0.3615
+    },
+    "floor": {
+     "point": 0.09849996098899552,
+     "median": 0.09594459998846624,
+     "interval": [
+      0.06850146280085816,
+      0.11820525977307662
+     ]
+    },
+    "ratios": {
+     "m23": {
+      "point": 1.2706282526911354,
+      "median": 1.2517451379280025,
+      "interval": [
+       0.8424025646723134,
+       1.6127348448795682
+      ]
+     },
+     "m40": {
+      "point": 1.3754605798507025,
+      "median": 1.219712807377748,
+      "interval": [
+       0.8372582407565151,
+       1.5924520987004096
+      ]
+     },
+     "j09": {
+      "point": 1.6152315846068712,
+      "median": 1.6386494365336632,
+      "interval": [
+       1.25144394014447,
+       1.987559820550407
+      ]
+     },
+     "B3_behaviour": {
+      "point": 1.1861231213775354,
+      "median": 1.1724786145757728,
+      "interval": [
+       0.8796269982927898,
+       1.5209577044522287
+      ]
+     },
+     "B3_infraction": {
+      "point": 1.8861063926487498,
+      "median": 1.8833638107388389,
+      "interval": [
+       1.2902477338851914,
+       2.8158768319239007
+      ]
+     }
+    },
+    "ratio_bias_median_minus_point": {
+     "m23": -0.01888311476313298,
+     "m40": -0.15574777247295457,
+     "j09": 0.02341785192679202,
+     "B3_behaviour": -0.013644506801762546,
+     "B3_infraction": -0.002742581909910946
+    }
+   }
+  }
+ },
+ "drops": {
+  "route": {
+   "joint": false,
+   "ratio": {
+    "m23": {
+     "point": 0.8366718140094505,
+     "median": 0.684809675557171,
+     "interval": [
+      0.10718539458733428,
+      1.2286946710361322
+     ]
+    },
+    "m40": {
+     "point": 0.4885072900233949,
+     "median": 0.43428823570153097,
+     "interval": [
+      -0.15644549936048643,
+      1.0664250596689275
+     ]
+    },
+    "j09": {
+     "point": -0.13778919533716438,
+     "median": -0.051563880063435374,
+     "interval": [
+      -0.36217705290683866,
+      0.2616794722667136
+     ]
+    },
+    "B3_behaviour": {
+     "point": 0.2889576263212321,
+     "median": 0.23316802992804792,
+     "interval": [
+      -0.22232132826158013,
+      0.6211079548481356
+     ]
+    },
+    "B3_infraction": {
+     "point": 0.4899688923197014,
+     "median": 0.3853706872882059,
+     "interval": [
+      -0.04487376806319722,
+      0.7959921881749168
+     ]
+    }
+   }
+  },
+  "pair": {
+   "joint": true,
+   "ratio": {
+    "m23": {
+     "point": 0.8366718140094505,
+     "median": 0.7361453333471073,
+     "interval": [
+      -0.050323847991813386,
+      1.6258227738327446
+     ]
+    },
+    "m40": {
+     "point": 0.4885072900233949,
+     "median": 0.4829968191633849,
+     "interval": [
+      -0.14747199704441555,
+      1.2752661233714782
+     ]
+    },
+    "j09": {
+     "point": -0.13778919533716438,
+     "median": -0.0036860054501123285,
+     "interval": [
+      -0.3080504554472528,
+      0.2836440113881234
+     ]
+    },
+    "B3_behaviour": {
+     "point": 0.2889576263212321,
+     "median": 0.1985436338761689,
+     "interval": [
+      -0.4455345274530715,
+      0.6755795778100665
+     ]
+    },
+    "B3_infraction": {
+     "point": 0.4899688923197014,
+     "median": 0.3921625919695252,
+     "interval": [
+      0.0014363981027993198,
+      0.7423012923014676
+     ]
+    }
+   }
+  },
+  "scenario": {
+   "joint": true,
+   "ratio": {
+    "m23": {
+     "point": 0.8366718140094505,
+     "median": 0.6538586446176986,
+     "interval": [
+      -0.07725169595825465,
+      1.2095122486417185
+     ]
+    },
+    "m40": {
+     "point": 0.4885072900233949,
+     "median": 0.4600847053888675,
+     "interval": [
+      -0.07100156116740483,
+      0.9514207054685273
+     ]
+    },
+    "j09": {
+     "point": -0.13778919533716438,
+     "median": 0.0029173196920669886,
+     "interval": [
+      -0.389036386402537,
+      0.5709391988190581
+     ]
+    },
+    "B3_behaviour": {
+     "point": 0.2889576263212321,
+     "median": 0.32152724500349983,
+     "interval": [
+      -0.08253551472360482,
+      0.6843279219011884
+     ]
+    },
+    "B3_infraction": {
+     "point": 0.4899688923197014,
+     "median": 0.5026141108650323,
+     "interval": [
+      0.06568479890841211,
+      1.0330668030098573
+     ]
+    }
+   }
+  }
+ },
+ "statements": [
+  {
+   "id": "D1",
+   "statement": "m23 - B3_behaviour (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.05699108346568163,
+   "median": 0.05596090062047764,
+   "lower": 0.0069638712849372795,
+   "upper": 0.10347001613295483,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": true,
+   "marginal": false,
+   "change": "stronger"
+  },
+  {
+   "id": "D2",
+   "statement": "m23 - B3_infraction (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "route",
+   "point": -0.024228603013895955,
+   "median": -0.021979654818907082,
+   "lower": -0.0766493845576133,
+   "upper": 0.03075432653686108,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 - B3_behaviour (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.035056028457996546,
+   "median": 0.03892697535770865,
+   "lower": 0.007772342860283512,
+   "upper": 0.07960378975906678,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": true,
+   "marginal": true,
+   "change": "stronger"
+  },
+  {
+   "id": "",
+   "statement": "m40 - B3_infraction (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "route",
+   "point": -0.04616365802158104,
+   "median": -0.040463684124615304,
+   "lower": -0.08519381093230714,
+   "upper": 0.018372752199281927,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 - B3_behaviour (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.00021288895774004835,
+   "median": 0.0025235996086317297,
+   "lower": -0.030811449111065252,
+   "upper": 0.03574457574053103,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 - B3_infraction (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "route",
+   "point": -0.08100679752183754,
+   "median": -0.0763319876353503,
+   "lower": -0.10950517789337343,
+   "upper": -0.042603579933103784,
+   "class": "below",
+   "direction_change": false,
+   "pair_class": "below",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_infraction - B3_behaviour (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.08121968647957759,
+   "median": 0.07800104305028949,
+   "lower": 0.046257638390496125,
+   "upper": 0.10938240563566462,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D6",
+   "statement": "m23 floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "route",
+   "point": 2.107300066700586,
+   "median": 1.6884133417456941,
+   "lower": 1.1550479022992486,
+   "upper": 2.1804502575624607,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D7",
+   "statement": "m40 floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "route",
+   "point": 1.8639678698740973,
+   "median": 1.5324565006996664,
+   "lower": 1.1022022743752913,
+   "upper": 2.0792836725518726,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": true,
+   "marginal": true,
+   "change": "stronger"
+  },
+  {
+   "id": "D8",
+   "statement": "j09 floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "route",
+   "point": 1.4774423892697068,
+   "median": 1.2140828874502938,
+   "lower": 1.0234080539722654,
+   "upper": 1.4241227751068275,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D9",
+   "statement": "B3_behaviour floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "route",
+   "point": 1.4750807476987675,
+   "median": 1.1997006113221167,
+   "lower": 0.8861902555399861,
+   "upper": 1.5095906691182859,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D10",
+   "statement": "B3_infraction floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "route",
+   "point": 2.376075284968451,
+   "median": 1.8780957896446961,
+   "lower": 1.5837052723915064,
+   "upper": 2.176056105935715,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D3",
+   "statement": "m23 - B3_behaviour (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.008323752137759544,
+   "median": 0.0052677608691571315,
+   "lower": -0.033194861942590886,
+   "upper": 0.03444735994667058,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D4",
+   "statement": "m23 - B3_infraction (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "route",
+   "point": -0.060624572775404534,
+   "median": -0.06383399363910275,
+   "lower": -0.09865979757502921,
+   "upper": -0.03033387192578197,
+   "class": "below",
+   "direction_change": false,
+   "pair_class": "below",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 - B3_behaviour (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.0186497322733625,
+   "median": 0.01714741628925523,
+   "lower": -0.03406441738666427,
+   "upper": 0.07235086567444739,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 - B3_infraction (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "route",
+   "point": -0.050298592639801576,
+   "median": -0.05133377131079263,
+   "lower": -0.10044824079807786,
+   "upper": 0.004323919112352079,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 - B3_behaviour (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.04226716688813739,
+   "median": 0.03940542598771773,
+   "lower": -0.007312103902020653,
+   "upper": 0.07414202618625015,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 - B3_infraction (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "route",
+   "point": -0.026681158025026686,
+   "median": -0.029267841487125065,
+   "lower": -0.06781549882744616,
+   "upper": 0.0082224353481881,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_infraction - B3_behaviour (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.06894832491316408,
+   "median": 0.06838782538239449,
+   "lower": 0.03741378930685931,
+   "upper": 0.09671286256042144,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D11",
+   "statement": "m23 floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "route",
+   "point": 1.2706282526911354,
+   "median": 1.0022755000269283,
+   "lower": 0.7900088173081191,
+   "upper": 1.2297537650379433,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D12",
+   "statement": "m40 floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "route",
+   "point": 1.3754605798507025,
+   "median": 1.104920206498631,
+   "lower": 0.7585784630024819,
+   "upper": 1.4838797001001363,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D13",
+   "statement": "j09 floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "route",
+   "point": 1.6152315846068712,
+   "median": 1.2653546558394817,
+   "lower": 1.042362275670066,
+   "upper": 1.5095854830602091,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D14",
+   "statement": "B3_behaviour floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "route",
+   "point": 1.1861231213775354,
+   "median": 0.9503042785020817,
+   "lower": 0.7439781852914374,
+   "upper": 1.3068478647570154,
+   "class": "includes",
+   "direction_change": true,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D15",
+   "statement": "B3_infraction floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "route",
+   "point": 1.8861063926487498,
+   "median": 1.492655242667734,
+   "lower": 1.2296362076717549,
+   "upper": 1.8170331533876918,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D5",
+   "statement": "m23 ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.8366718140094505,
+   "median": 0.684809675557171,
+   "lower": 0.10718539458733428,
+   "upper": 1.2286946710361322,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": true,
+   "marginal": false,
+   "change": "stronger"
+  },
+  {
+   "id": "",
+   "statement": "m23 score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.06480464108919531,
+   "median": 0.06425251024628355,
+   "lower": -0.0027171946668749277,
+   "upper": 0.12830476366293173,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.4885072900233949,
+   "median": 0.43428823570153097,
+   "lower": -0.15644549936048643,
+   "upper": 1.0664250596689275,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.03254360594590727,
+   "median": 0.03447410605383419,
+   "lower": -0.03593244771593705,
+   "upper": 0.1092803240707066,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "route",
+   "point": -0.13778919533716438,
+   "median": -0.051563880063435374,
+   "lower": -0.36217705290683866,
+   "upper": 0.2616794722667136,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "route",
+   "point": -0.025916968169124116,
+   "median": -0.023624193313370977,
+   "lower": -0.068120667676071,
+   "upper": 0.018628920197523057,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_behaviour ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.2889576263212321,
+   "median": 0.23316802992804792,
+   "lower": -0.22232132826158013,
+   "upper": 0.6211079548481356,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_behaviour score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.016137309761273227,
+   "median": 0.012964662369009602,
+   "lower": -0.04345057495128249,
+   "upper": 0.06115544363787197,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_infraction ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.4899688923197014,
+   "median": 0.3853706872882059,
+   "lower": -0.04487376806319722,
+   "upper": 0.7959921881749168,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": true,
+   "marginal": true,
+   "change": "weaker"
+  },
+  {
+   "id": "",
+   "statement": "B3_infraction score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "route",
+   "point": 0.028408671327686735,
+   "median": 0.022272297453184542,
+   "lower": -0.03284549674542521,
+   "upper": 0.07564951006295129,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D1",
+   "statement": "m23 - B3_behaviour (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.05699108346568163,
+   "median": 0.0575806067022368,
+   "lower": -0.004264943277461818,
+   "upper": 0.13490906169533082,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D2",
+   "statement": "m23 - B3_infraction (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "pair",
+   "point": -0.024228603013895955,
+   "median": -0.021143227775177298,
+   "lower": -0.09297904373836367,
+   "upper": 0.05997776581029565,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 - B3_behaviour (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.035056028457996546,
+   "median": 0.0401456523486457,
+   "lower": -0.0017820694706921695,
+   "upper": 0.1016785218150005,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 - B3_infraction (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "pair",
+   "point": -0.04616365802158104,
+   "median": -0.039007390952823545,
+   "lower": -0.10304193699559974,
+   "upper": 0.04289296677345714,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 - B3_behaviour (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.00021288895774004835,
+   "median": 0.008630058322626422,
+   "lower": -0.0391444550012587,
+   "upper": 0.05895616221494783,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 - B3_infraction (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "pair",
+   "point": -0.08100679752183754,
+   "median": -0.06988381159176005,
+   "lower": -0.11458302167071976,
+   "upper": -0.022890176999157293,
+   "class": "below",
+   "direction_change": false,
+   "pair_class": "below",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_infraction - B3_behaviour (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.08121968647957759,
+   "median": 0.07938148338287299,
+   "lower": 0.03557308683673996,
+   "upper": 0.12111501161991868,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D6",
+   "statement": "m23 floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "pair",
+   "point": 2.107300066700586,
+   "median": 1.8208252774451243,
+   "lower": 1.0641825877832625,
+   "upper": 2.626417420585422,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D7",
+   "statement": "m40 floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "pair",
+   "point": 1.8639678698740973,
+   "median": 1.6631620778576088,
+   "lower": 0.9796742077769166,
+   "upper": 2.481943294783558,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D8",
+   "statement": "j09 floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "pair",
+   "point": 1.4774423892697068,
+   "median": 1.363141796719192,
+   "lower": 1.0966525819015118,
+   "upper": 1.6532719424988178,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D9",
+   "statement": "B3_behaviour floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "pair",
+   "point": 1.4750807476987675,
+   "median": 1.2807149898467007,
+   "lower": 0.8173228230357477,
+   "upper": 1.6975306198996514,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D10",
+   "statement": "B3_infraction floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "pair",
+   "point": 2.376075284968451,
+   "median": 2.004466346955898,
+   "lower": 1.5996881296795784,
+   "upper": 2.460980039069525,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D3",
+   "statement": "m23 - B3_behaviour (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.008323752137759544,
+   "median": 0.0022403328062633662,
+   "lower": -0.07482237375597676,
+   "upper": 0.03850649879942653,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D4",
+   "statement": "m23 - B3_infraction (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "pair",
+   "point": -0.060624572775404534,
+   "median": -0.06572322490702362,
+   "lower": -0.11999196123705157,
+   "upper": -0.019083237523424015,
+   "class": "below",
+   "direction_change": false,
+   "pair_class": "below",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 - B3_behaviour (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.0186497322733625,
+   "median": 0.010454265834818503,
+   "lower": -0.06539623317908314,
+   "upper": 0.07626228674990818,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 - B3_infraction (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "pair",
+   "point": -0.050298592639801576,
+   "median": -0.05596388575517597,
+   "lower": -0.12076417895267273,
+   "upper": 0.01016459485493737,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 - B3_behaviour (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.04226716688813739,
+   "median": 0.03885273578530377,
+   "lower": -0.04193249279810699,
+   "upper": 0.07896656052457802,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 - B3_infraction (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "pair",
+   "point": -0.026681158025026686,
+   "median": -0.0295587735652455,
+   "lower": -0.08428235516586577,
+   "upper": 0.017258899916796817,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_infraction - B3_behaviour (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.06894832491316408,
+   "median": 0.0662666446095194,
+   "lower": 0.021137658830198226,
+   "upper": 0.1047312480822922,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D11",
+   "statement": "m23 floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "pair",
+   "point": 1.2706282526911354,
+   "median": 1.0768185393609544,
+   "lower": 0.7964725854186346,
+   "upper": 1.4073129814262777,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D12",
+   "statement": "m40 floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "pair",
+   "point": 1.3754605798507025,
+   "median": 1.1742872886312128,
+   "lower": 0.7171912656835606,
+   "upper": 1.6706180058222686,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D13",
+   "statement": "j09 floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "pair",
+   "point": 1.6152315846068712,
+   "median": 1.3663217054539933,
+   "lower": 1.0944376818926151,
+   "upper": 1.6657887444206108,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D14",
+   "statement": "B3_behaviour floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "pair",
+   "point": 1.1861231213775354,
+   "median": 1.0579598059797855,
+   "lower": 0.791490475022538,
+   "upper": 1.6794461677233214,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D15",
+   "statement": "B3_infraction floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "pair",
+   "point": 1.8861063926487498,
+   "median": 1.6050891530073934,
+   "lower": 1.2845572273124948,
+   "upper": 2.053155429084789,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D5",
+   "statement": "m23 ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.8366718140094505,
+   "median": 0.7361453333471073,
+   "lower": -0.050323847991813386,
+   "upper": 1.6258227738327446,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m23 score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.06480464108919531,
+   "median": 0.060135891652691925,
+   "lower": -0.03212825665557216,
+   "upper": 0.15962197384759932,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.4885072900233949,
+   "median": 0.4829968191633849,
+   "lower": -0.14747199704441555,
+   "upper": 1.2752661233714782,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.03254360594590727,
+   "median": 0.03272291111881365,
+   "lower": -0.04460711433444283,
+   "upper": 0.12085297422926422,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "pair",
+   "point": -0.13778919533716438,
+   "median": -0.0036860054501123285,
+   "lower": -0.3080504554472528,
+   "upper": 0.2836440113881234,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "pair",
+   "point": -0.025916968169124116,
+   "median": -0.02361594063678546,
+   "lower": -0.068446993057241,
+   "upper": 0.0205135560827121,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_behaviour ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.2889576263212321,
+   "median": 0.1985436338761689,
+   "lower": -0.4455345274530715,
+   "upper": 0.6755795778100665,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_behaviour score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.016137309761273227,
+   "median": 0.0034637915517829326,
+   "lower": -0.07220209415553584,
+   "upper": 0.06582181053193441,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_infraction ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.4899688923197014,
+   "median": 0.3921625919695252,
+   "lower": 0.0014363981027993198,
+   "upper": 0.7423012923014676,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_infraction score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "pair",
+   "point": 0.028408671327686735,
+   "median": 0.015878960155767993,
+   "lower": -0.03398112097128636,
+   "upper": 0.06316931127975793,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D1",
+   "statement": "m23 - B3_behaviour (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.05699108346568163,
+   "median": 0.03792053291400022,
+   "lower": -0.0076204068181632036,
+   "upper": 0.07123625402348369,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D2",
+   "statement": "m23 - B3_infraction (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "scenario",
+   "point": -0.024228603013895955,
+   "median": -0.04259238270906891,
+   "lower": -0.11251945411966616,
+   "upper": 0.018596194035510584,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 - B3_behaviour (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.035056028457996546,
+   "median": 0.015232706257460614,
+   "lower": -0.01398003383396116,
+   "upper": 0.0498953739481879,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 - B3_infraction (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "scenario",
+   "point": -0.04616365802158104,
+   "median": -0.0643309671243068,
+   "lower": -0.12458486601827067,
+   "upper": 0.008648276403333526,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 - B3_behaviour (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.00021288895774004835,
+   "median": 0.01095101942035423,
+   "lower": -0.019105811833374155,
+   "upper": 0.06393960552652991,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 - B3_infraction (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "scenario",
+   "point": -0.08100679752183754,
+   "median": -0.06563452250095655,
+   "lower": -0.12093928934957382,
+   "upper": -0.001206679339493525,
+   "class": "below",
+   "direction_change": false,
+   "pair_class": "below",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_infraction - B3_behaviour (score)",
+   "pool": "h21b",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.08121968647957759,
+   "median": 0.07880390091972024,
+   "lower": 0.021164736901478316,
+   "upper": 0.12963367520567992,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D6",
+   "statement": "m23 floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "scenario",
+   "point": 2.107300066700586,
+   "median": 1.9081569150037037,
+   "lower": 1.2194822034981165,
+   "upper": 2.455517062490868,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D7",
+   "statement": "m40 floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "scenario",
+   "point": 1.8639678698740973,
+   "median": 1.6816877857922483,
+   "lower": 1.0303768522001935,
+   "upper": 2.2818936313653984,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": true,
+   "marginal": true,
+   "change": "stronger"
+  },
+  {
+   "id": "D8",
+   "statement": "j09 floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "scenario",
+   "point": 1.4774423892697068,
+   "median": 1.633634789340686,
+   "lower": 1.3243075852741932,
+   "upper": 2.1617345311282583,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D9",
+   "statement": "B3_behaviour floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "scenario",
+   "point": 1.4750807476987675,
+   "median": 1.48900785913141,
+   "lower": 0.9193682296998118,
+   "upper": 2.0050308820425156,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D10",
+   "statement": "B3_infraction floor ratio",
+   "pool": "h21b",
+   "null": 1.0,
+   "key": "scenario",
+   "point": 2.376075284968451,
+   "median": 2.396325348892443,
+   "lower": 1.703644615225292,
+   "upper": 3.4707031611098653,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D3",
+   "statement": "m23 - B3_behaviour (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.008323752137759544,
+   "median": 0.006878105822493694,
+   "lower": -0.020117566178279478,
+   "upper": 0.03552424485989932,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D4",
+   "statement": "m23 - B3_infraction (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "scenario",
+   "point": -0.060624572775404534,
+   "median": -0.06192640109117344,
+   "lower": -0.13334682605534712,
+   "upper": 0.009519906937817176,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "below",
+   "verdict_change": true,
+   "marginal": false,
+   "change": "weaker"
+  },
+  {
+   "id": "",
+   "statement": "m40 - B3_behaviour (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.0186497322733625,
+   "median": 0.0042871060751012505,
+   "lower": -0.021963633882561884,
+   "upper": 0.03105582358106349,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 - B3_infraction (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "scenario",
+   "point": -0.050298592639801576,
+   "median": -0.0634324181937394,
+   "lower": -0.1283665013235962,
+   "upper": -0.012656520321943728,
+   "class": "below",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": true,
+   "marginal": false,
+   "change": "stronger"
+  },
+  {
+   "id": "",
+   "statement": "j09 - B3_behaviour (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.04226716688813739,
+   "median": 0.04454999111373218,
+   "lower": 0.005913618899114001,
+   "upper": 0.07914811597600041,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": true,
+   "marginal": false,
+   "change": "stronger"
+  },
+  {
+   "id": "",
+   "statement": "j09 - B3_infraction (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "scenario",
+   "point": -0.026681158025026686,
+   "median": -0.024983215893877392,
+   "lower": -0.08861904812023375,
+   "upper": 0.03351799858770499,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_infraction - B3_behaviour (score)",
+   "pool": "h27",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.06894832491316408,
+   "median": 0.06930352751512024,
+   "lower": 0.01910049256695085,
+   "upper": 0.12326570206854981,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D11",
+   "statement": "m23 floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "scenario",
+   "point": 1.2706282526911354,
+   "median": 1.2517451379280025,
+   "lower": 0.8424025646723134,
+   "upper": 1.6127348448795682,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D12",
+   "statement": "m40 floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "scenario",
+   "point": 1.3754605798507025,
+   "median": 1.219712807377748,
+   "lower": 0.8372582407565151,
+   "upper": 1.5924520987004096,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D13",
+   "statement": "j09 floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "scenario",
+   "point": 1.6152315846068712,
+   "median": 1.6386494365336632,
+   "lower": 1.25144394014447,
+   "upper": 1.987559820550407,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D14",
+   "statement": "B3_behaviour floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "scenario",
+   "point": 1.1861231213775354,
+   "median": 1.1724786145757728,
+   "lower": 0.8796269982927898,
+   "upper": 1.5209577044522287,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D15",
+   "statement": "B3_infraction floor ratio",
+   "pool": "h27",
+   "null": 1.0,
+   "key": "scenario",
+   "point": 1.8861063926487498,
+   "median": 1.8833638107388389,
+   "lower": 1.2902477338851914,
+   "upper": 2.8158768319239007,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "D5",
+   "statement": "m23 ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.8366718140094505,
+   "median": 0.6538586446176986,
+   "lower": -0.07725169595825465,
+   "upper": 1.2095122486417185,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m23 score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.06480464108919531,
+   "median": 0.042912455542683685,
+   "lower": -0.04906318809338994,
+   "upper": 0.11228749834564575,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.4885072900233949,
+   "median": 0.4600847053888675,
+   "lower": -0.07100156116740483,
+   "upper": 0.9514207054685273,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "m40 score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.03254360594590727,
+   "median": 0.027904710990397152,
+   "lower": -0.04023763108410563,
+   "upper": 0.079082600819983,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "scenario",
+   "point": -0.13778919533716438,
+   "median": 0.0029173196920669886,
+   "lower": -0.389036386402537,
+   "upper": 0.5709391988190581,
+   "class": "includes",
+   "direction_change": true,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "j09 score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "scenario",
+   "point": -0.025916968169124116,
+   "median": -0.017343715955578473,
+   "lower": -0.07616940318837924,
+   "upper": 0.04204746594047216,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_behaviour ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.2889576263212321,
+   "median": 0.32152724500349983,
+   "lower": -0.08253551472360482,
+   "upper": 0.6843279219011884,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_behaviour score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.016137309761273227,
+   "median": 0.012955588989239167,
+   "lower": -0.03905144128276625,
+   "upper": 0.06267233689835129,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_infraction ratio drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.4899688923197014,
+   "median": 0.5026141108650323,
+   "lower": 0.06568479890841211,
+   "upper": 1.0330668030098573,
+   "class": "above",
+   "direction_change": false,
+   "pair_class": "above",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  },
+  {
+   "id": "",
+   "statement": "B3_infraction score drop h21b - h27",
+   "pool": "both",
+   "null": 0.0,
+   "key": "scenario",
+   "point": 0.028408671327686735,
+   "median": 0.019613696048153204,
+   "lower": -0.032090732206818684,
+   "upper": 0.07404919577981858,
+   "class": "includes",
+   "direction_change": false,
+   "pair_class": "includes",
+   "verdict_change": false,
+   "marginal": false,
+   "change": ""
+  }
+ ],
+ "reading": {
+  "overall": {
+   "keys": [
+    "route",
+    "scenario"
+   ],
+   "statements": 15,
+   "verdict": "key-sensitive",
+   "changes": [
+    {
+     "id": "D1",
+     "statement": "m23 - B3_behaviour (score)",
+     "pool": "h21b",
+     "key": "route",
+     "pair_class": "includes",
+     "class": "above",
+     "change": "stronger",
+     "marginal": false,
+     "direction_change": false
+    },
+    {
+     "id": "D7",
+     "statement": "m40 floor ratio",
+     "pool": "h21b",
+     "key": "route",
+     "pair_class": "includes",
+     "class": "above",
+     "change": "stronger",
+     "marginal": true,
+     "direction_change": false
+    },
+    {
+     "id": "D14",
+     "statement": "B3_behaviour floor ratio",
+     "pool": "h27",
+     "key": "route",
+     "pair_class": "includes",
+     "class": "includes",
+     "change": "",
+     "marginal": false,
+     "direction_change": true
+    },
+    {
+     "id": "D5",
+     "statement": "m23 ratio drop h21b - h27",
+     "pool": "both",
+     "key": "route",
+     "pair_class": "includes",
+     "class": "above",
+     "change": "stronger",
+     "marginal": false,
+     "direction_change": false
+    },
+    {
+     "id": "D7",
+     "statement": "m40 floor ratio",
+     "pool": "h21b",
+     "key": "scenario",
+     "pair_class": "includes",
+     "class": "above",
+     "change": "stronger",
+     "marginal": true,
+     "direction_change": false
+    },
+    {
+     "id": "D4",
+     "statement": "m23 - B3_infraction (score)",
+     "pool": "h27",
+     "key": "scenario",
+     "pair_class": "below",
+     "class": "includes",
+     "change": "weaker",
+     "marginal": false,
+     "direction_change": false
+    }
+   ]
+  },
+  "route": {
+   "keys": [
+    "route"
+   ],
+   "statements": 15,
+   "verdict": "key-sensitive",
+   "changes": [
+    {
+     "id": "D1",
+     "statement": "m23 - B3_behaviour (score)",
+     "pool": "h21b",
+     "key": "route",
+     "pair_class": "includes",
+     "class": "above",
+     "change": "stronger",
+     "marginal": false,
+     "direction_change": false
+    },
+    {
+     "id": "D7",
+     "statement": "m40 floor ratio",
+     "pool": "h21b",
+     "key": "route",
+     "pair_class": "includes",
+     "class": "above",
+     "change": "stronger",
+     "marginal": true,
+     "direction_change": false
+    },
+    {
+     "id": "D14",
+     "statement": "B3_behaviour floor ratio",
+     "pool": "h27",
+     "key": "route",
+     "pair_class": "includes",
+     "class": "includes",
+     "change": "",
+     "marginal": false,
+     "direction_change": true
+    },
+    {
+     "id": "D5",
+     "statement": "m23 ratio drop h21b - h27",
+     "pool": "both",
+     "key": "route",
+     "pair_class": "includes",
+     "class": "above",
+     "change": "stronger",
+     "marginal": false,
+     "direction_change": false
+    }
+   ]
+  },
+  "scenario": {
+   "keys": [
+    "scenario"
+   ],
+   "statements": 15,
+   "verdict": "key-sensitive",
+   "changes": [
+    {
+     "id": "D7",
+     "statement": "m40 floor ratio",
+     "pool": "h21b",
+     "key": "scenario",
+     "pair_class": "includes",
+     "class": "above",
+     "change": "stronger",
+     "marginal": true,
+     "direction_change": false
+    },
+    {
+     "id": "D4",
+     "statement": "m23 - B3_infraction (score)",
+     "pool": "h27",
+     "key": "scenario",
+     "pair_class": "below",
+     "class": "includes",
+     "change": "weaker",
+     "marginal": false,
+     "direction_change": false
+    }
+   ]
+  }
+ }
+}

@@ -103,6 +103,33 @@ planted-data test caught it. Details: [report](../results/h21/j103/report.md); r
 `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md` (j103+ section). Left untried: a profile from one scale
 only, which would pick a scale after reading two scores.
 
+## 2026-12-11 — Resampling unit check on H21b and H27: the one m23 separation needs the pair key (post hoc)
+
+Every interval on the two SimLingo dev pools resamples Fail2Drive pairs. A pair is a generalisation route and its
+base twin under every traffic seed, and the prereg (A1) fixes it as the unit. This session asked whether the
+headline statements depend on that choice. It redid the 2,000-draw bootstrap with two other units:
+- the single route, which is finer;
+- the scenario, the CARLA scenario class of the pair's generalisation route (25 of them, 1 to 10 pairs each), which
+  is coarser.
+
+The statements were m23 against both B3 baselines, m23's drop from H21b to H27, and the floor ratios of m23, m40,
+j09 and both B3 rows. Nothing was refit. The protocol, which includes the decision rule, was committed before any
+code ([protocol](../results/h21/resample-key/protocol.md)). The pair key reproduced every stored score and interval
+to 1e-9, and an independent checker agreed.
+
+Result, measured ([report](../results/h21/resample-key/report.md)). The locked rule reads "key-sensitive":
+- **Scenario key.** The only interval that separates m23 from a baseline is B3-infraction above m23 on H27. Under
+  the scenario key it includes 0: −0.061 [−0.133, +0.010].
+- **Route key.** m23's lead over B3-behaviour on H21b and its H21b-to-H27 drop both clear 0. But routes of one pair
+  fail together, so these narrower intervals understate the noise. They do not support either claim.
+
+The ties and most floor-ratio verdicts hold under all three units. m40 on H21b moves from "includes 1" to "above 1",
+but the rule marks that change as marginal. One bullet was added to `research/findings.md`. The first run was
+stopped by a time limit, because three math threads made it four times slower. It was rerun unchanged with one
+thread.
+
+---
+
 ## 2026-12-11 — Metric, weighting and admission check on H21b and H27: edge separations move, no order reverses (post hoc)
 
 The rankings on the two SimLingo dev pools (H21b, seeds 24-26; H27, fresh seeds 27-28) rest on three choices that

@@ -92,6 +92,13 @@ says what they mean together; every number below is copied from them.
   of the top-10 lead; the top 3 pairs take 67% and 79%; no single removal reverses it. m23's own score is spread out
   (`f2d-86` holds 15%), and an unfitted lead of similar size (B3-infraction over B3-behaviour) loses only 6-8% to its
   top pair. On H27 the reading is "mixed": the +0.008 lead reverses without `f2d-32`.
+- Resampling unit (post hoc, protocol e678768, measured, `results/h21/resample-key/report.md`): the locked rule
+  reads "key-sensitive".
+  - Resampling the 25 scenario classes instead of the 100 pairs removes the only m23 separation: B3-infraction above
+    m23 on H27 becomes −0.061 [−0.133, +0.010].
+  - Resampling single routes makes m23 clear B3-behaviour on H21b (+0.057 [+0.007, +0.103]) and makes its H21b-to-H27
+    drop clear 0 (0.837 [0.107, 1.229]). Seed copies fail together, so these intervals are too narrow.
+  - The ties and most floor-ratio verdicts hold under all three units. The prereg pair key stands.
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
 - The best-size floor picks the size after seeing scores: it is generous, which makes "above floor" conservative and
   "below floor" lenient.
