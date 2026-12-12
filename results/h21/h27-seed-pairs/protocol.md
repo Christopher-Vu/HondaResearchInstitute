@@ -118,3 +118,11 @@ reading; if the U4 reading for m23 differs from the primary one, the report says
 `run.py`, `test_run.py`, `results.json`, `run.log`, `report.md`. Command:
 
     PYTHONPATH=src /opt/miniconda3/bin/python results/h21/h27-seed-pairs/run.py
+
+## Amendment 2026-12-12, before any new-pool number
+
+The reading rules are checked with **both** first, then seed 29, pool size, not seed 29 alone and no clear answer.
+`test_run.py` showed that in the listed order a pattern meeting both's four paired conditions, with points below M,
+reads "pool size" and hides the seed-29 part; with points at or above M it reads "seed 29" and hides the pool-size
+part. "Both" is the most specific pattern, so it goes first. Nothing else changes. This amendment is committed before
+`run.py` has run on any pool.
