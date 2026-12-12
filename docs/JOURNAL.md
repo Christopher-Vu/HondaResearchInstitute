@@ -54,6 +54,27 @@ One bullet was added to `research/findings.md`, as the protocol allows when verd
 variation across PCA random seeds, and re-evaluated unit admission. Details and limits are in
 `results/h21/pair-influence-refit/report.md`.
 
+## 2026-12-12 — Fusing four model layers does not beat m23 on H21b (j113-j114, stopped)
+
+The method search looks for a way to group failing driving routes so that each group matches one gap type. Over 30
+earlier tries changed how one model layer's frames are summarised, and all of them lost the PedestriansOnRoad gap the
+same way. This family tried combining four layers (L5, L8, L10 and L20) instead, by similarity network fusion (SNF:
+one nearest-neighbour network per layer, each smoothed through the others; Wang et al. 2014, not yet in the citation
+ledger). It ran on the H21b development pool only.
+
+- A first worker wrote the method and tests, ran j113 and scored it, then hit the usage limit. This session merged its
+  branch, reran the score (the reports are byte-identical) and ran one more try.
+- j113 grouped routes by average linkage on the fused network: rank-averaged difference from m23 −0.099
+  [−0.233, +0.018] (measured, 95% interval).
+- j114 changed only the grouping step, to Ward on the network's diffusion coordinates, because the fused network was so
+  sparse that j113's distances were nearly constant: −0.096 [−0.229, −0.006] (measured), wholly below zero.
+- So there is no lead, and the stop rule ended the family after 2 of 5 tries. The four layers' distances agree at
+  Spearman 0.87 to 0.95 (measured), so fusion had little to add. Both tries lose PedestriansOnRoad. A smaller
+  neighbourhood size was not tried, because it would be chosen from scores already read.
+
+Nothing was frozen and H27 was not read. Details: `results/h21/j113/report.md` and the j113+ section of
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
 ---
 
 ## 2026-12-12 — Round 2: the larger training dose passes the positive control on dev
