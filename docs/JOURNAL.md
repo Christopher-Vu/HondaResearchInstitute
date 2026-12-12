@@ -73,6 +73,27 @@ ledger). It ran on the H21b development pool only.
   neighbourhood size was not tried, because it would be chosen from scores already read.
 
 Nothing was frozen and H27 was not read. Details: `results/h21/j113/report.md` and the j113+ section of
+
+## 2026-12-12 — j118: grouping failures on the part of the planner that tracks the camera (no lead, stopped)
+
+This session finished a method-search try that an earlier laptop session had set up and could not run because it hit
+its usage limit. The idea: the planner's internal state (`driving_queries` layer 8, the input of m15 and m23) mixes
+what the car sees with how it moves, while captions win because they read what is in view. Canonical correlation
+analysis (CCA, a method that finds the directions two sets of numbers share) between the image input
+(`vision_bridge`) and the planner state should keep only the planner directions that follow the image. The failing
+routes were then grouped on those directions with m15's own clustering. The recipe was committed first (`40a0780`),
+the label-free output was logged (`1a79366`), and only then was it scored, on the dev pool H21b only.
+
+- 20 of the 32 planner directions passed a shuffle test (measured). The strongest shared direction is how the car
+  moves (behaviour features explain 72.5% of it), so the image site carries motion too, and the idea's premise fails.
+- The groups came out close to m15's own (co-membership agreement 0.60, measured), but m23's 7- and 4-route groups
+  dropped out of the final 10.
+- Score (measured): rank-averaged 0.212 against m23's 0.288, difference −0.077 [−0.219, +0.017]. That is above
+  behaviour (+0.096 [+0.019, +0.184]) but not a lead. PedestriansOnRoad is where it falls short.
+
+The family's stop rule ended it after this one try, because two earlier CCA tries (j32, j33) had also sat below m23
+and nothing in the label-free output pointed to a different grouping. Nothing was frozen and H27 was not read. The
+Hotelling 1936 citation is still unchecked against the ledger. Details: `results/h21/j118/report.md`; the row is in
 `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
 
 ---
