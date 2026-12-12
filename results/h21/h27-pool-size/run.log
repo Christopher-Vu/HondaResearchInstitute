@@ -1,0 +1,2 @@
+{"passed": true, "misses": [], "three_seed_draws_compared": 31, "three_seed_max_abs_diff": 0.0}
+{"a": {"h27": "does_not_replicate", "no24": "replicates", "no25": "does_not_replicate", "no26": "no_conclusion", "h21b3": "no_conclusion"}, "a_answer": "not_seen_at_two_seeds_per_pair", "b": {"verdict": "all_sizes", "lower_at": [34, 50, 67, 100], "untested": []}, "fragile": []}
