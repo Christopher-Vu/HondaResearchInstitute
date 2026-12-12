@@ -18,13 +18,30 @@ Route XML parameters (all from the compiler, which samples them from a spec's ra
   yaw             degrees added to the lane heading for every actor, reduced per actor (5-degree steps) until the
                   actor's width across the lane fits in the lane
   frequency       (TwoWays only) oncoming flow interval, as in the stock class
+
+Round 2 (plan v2 3.3) adds two classes, used by the spec kinds of the same names. The expert sees vehicles and
+walkers, and static props only when a scenario registers them, so both use vehicles and register nothing:
+  AuthoredRoadBlock (road_block): one parked vehicle per driving lane of the road, both directions, `distance` metres
+    after the trigger, each turned `yaw` degrees from its lane (less if it would not fit), so no lane is free. The
+    expert stops behind it; 8 s after the car comes within 15 m the vehicles are removed and the route goes on.
+    Parameters: distance, blueprints (';'-separated, drawn per lane in order), yaw.
+  AuthoredSlowLead (slow_lead): a vehicle `distance` metres ahead in the car's lane drives at `speed` km/h for
+    `drive` metres and is then removed. The expert follows it (it overtakes only registered scenario types).
+    Parameters: distance, blueprint, speed, drive.
 """
 import math
 
 import carla
+import py_trees
 
 from srunner.scenariomanager.carla_data_provider import CarlaDataProvider
+from srunner.scenariomanager.scenarioatomics.atomic_behaviors import (ActorDestroy, BasicAgentBehavior,
+                                                                      HandBrakeVehicle, Idle, ScenarioTimeout)
+from srunner.scenariomanager.scenarioatomics.atomic_criteria import CollisionTest, ScenarioTimeoutTest
+from srunner.scenariomanager.scenarioatomics.atomic_trigger_conditions import InTriggerDistanceToVehicle
+from srunner.scenarios.basic_scenario import BasicScenario
 from srunner.scenarios.route_obstacles import ParkedObstacle, ParkedObstacleTwoWays, get_value_parameter
+from srunner.tools.background_manager import ChangeOppositeBehavior, LeaveSpaceInFront
 
 
 class _Cluster:
@@ -113,3 +130,118 @@ class AuthoredObstacleTwoWays(_Cluster, ParkedObstacleTwoWays):
                  timeout=180):
         self._read_cluster(config)
         super().__init__(world, ego_vehicles, config, randomize, debug_mode, criteria_enable, timeout)
+
+
+class AuthoredRoadBlock(BasicScenario):
+    def __init__(self, world, ego_vehicles, config, randomize=False, debug_mode=False, criteria_enable=True,
+                 timeout=180):
+        self._world, self._map, self.timeout = world, CarlaDataProvider.get_map(), timeout
+        self._distance = get_value_parameter(config, 'distance', float, 60)
+        self._blueprints = get_value_parameter(config, 'blueprints', str, 'vehicle.carlamotors.firetruck').split(';')
+        self._yaw = get_value_parameter(config, 'yaw', float, 90)
+        self._trigger_distance, self._stop_time, self._scenario_timeout = 15, 8, 240
+        super().__init__("AuthoredRoadBlock", ego_vehicles, config, world, debug_mode, criteria_enable=criteria_enable)
+
+    def _lanes(self, wp):
+        """Every driving lane of the road at wp, the car's own lane first."""
+        lanes, seen = [wp], {wp.lane_id}
+        for step in ('get_left_lane', 'get_right_lane'):
+            nxt = getattr(wp, step)()
+            while nxt is not None and nxt.lane_type == carla.LaneType.Driving and nxt.lane_id not in seen:
+                lanes.append(nxt)
+                seen.add(nxt.lane_id)
+                # past the centre line, 'left' and 'right' swap: keep walking away from the car's lane
+                nxt = getattr(nxt, step)() if nxt.lane_id * wp.lane_id > 0 else \
+                    getattr(nxt, 'get_right_lane' if step == 'get_left_lane' else 'get_left_lane')()
+        return lanes
+
+    def _initialize_actors(self, config):
+        start = self._map.get_waypoint(config.trigger_points[0].location)
+        wp = start.next(self._distance)[0]
+        for k, lane in enumerate(self._lanes(wp)):
+            bp = self._blueprints[k % len(self._blueprints)]
+            actor = None
+            for yaw in range(int(abs(self._yaw)), -1, -5):  # turn back toward the lane until it spawns
+                t = carla.Transform(lane.transform.location + carla.Location(z=0.3),
+                                    carla.Rotation(yaw=lane.transform.rotation.yaw + math.copysign(yaw, self._yaw)))
+                actor = CarlaDataProvider.request_new_actor(bp, t, rolename='scenario no lights')
+                if actor is not None:
+                    break
+            if actor is None:
+                for a in self.other_actors:
+                    CarlaDataProvider.remove_actor_by_id(a.id)
+                raise ValueError(f"couldn't spawn {bp} in lane {lane.lane_id}")
+            actor.apply_control(carla.VehicleControl(hand_brake=True))
+            self.other_actors.append(actor)
+
+    def _create_behavior(self):
+        root = py_trees.composites.Sequence(name="AuthoredRoadBlock")
+        if self.route_mode:
+            root.add_child(LeaveSpaceInFront(self._distance + 10))
+            root.add_child(ChangeOppositeBehavior(active=False))
+        main = py_trees.composites.Parallel(policy=py_trees.common.ParallelPolicy.SUCCESS_ON_ONE)
+        main.add_child(ScenarioTimeout(self._scenario_timeout, self.config.name))
+        wait = py_trees.composites.Sequence(name="Approach and wait")
+        wait.add_child(InTriggerDistanceToVehicle(self.other_actors[0], self.ego_vehicles[0], self._trigger_distance))
+        wait.add_child(Idle(self._stop_time))
+        main.add_child(wait)
+        root.add_child(main)
+        for actor in self.other_actors:
+            root.add_child(ActorDestroy(actor))
+        if self.route_mode:
+            root.add_child(ChangeOppositeBehavior(active=True))
+        return root
+
+    def _create_test_criteria(self):
+        criteria = [ScenarioTimeoutTest(self.ego_vehicles[0], self.config.name)]
+        if not self.route_mode:
+            criteria.append(CollisionTest(self.ego_vehicles[0]))
+        return criteria
+
+    def __del__(self):
+        self.remove_all_actors()
+
+
+class AuthoredSlowLead(BasicScenario):
+    def __init__(self, world, ego_vehicles, config, randomize=False, debug_mode=False, criteria_enable=True,
+                 timeout=180):
+        self._world, self._map, self.timeout = world, CarlaDataProvider.get_map(), timeout
+        self._distance = get_value_parameter(config, 'distance', float, 40)
+        self._blueprint = get_value_parameter(config, 'blueprint', str, 'vehicle.lincoln.mkz_2020')
+        self._speed = get_value_parameter(config, 'speed', float, 15)
+        self._drive = get_value_parameter(config, 'drive', float, 120)
+        self._scenario_timeout = 240
+        super().__init__("AuthoredSlowLead", ego_vehicles, config, world, debug_mode, criteria_enable=criteria_enable)
+
+    def _initialize_actors(self, config):
+        start = self._map.get_waypoint(config.trigger_points[0].location)
+        wp = start.next(self._distance)[0]
+        actor = CarlaDataProvider.request_new_actor(self._blueprint, carla.Transform(
+            wp.transform.location + carla.Location(z=0.3), wp.transform.rotation))
+        if actor is None:
+            raise ValueError(f"couldn't spawn {self._blueprint}")
+        self.other_actors.append(actor)
+        self._target = wp.next(self._drive)[0].transform.location
+
+    def _create_behavior(self):
+        root = py_trees.composites.Sequence(name="AuthoredSlowLead")
+        if self.route_mode:
+            root.add_child(LeaveSpaceInFront(self._distance + 10))
+        main = py_trees.composites.Parallel(policy=py_trees.common.ParallelPolicy.SUCCESS_ON_ONE)
+        main.add_child(ScenarioTimeout(self._scenario_timeout, self.config.name))
+        drive = py_trees.composites.Sequence(name="Slow drive")
+        drive.add_child(BasicAgentBehavior(self.other_actors[0], self._target, target_speed=self._speed))
+        drive.add_child(HandBrakeVehicle(self.other_actors[0], 1))
+        main.add_child(drive)
+        root.add_child(main)
+        root.add_child(ActorDestroy(self.other_actors[0]))
+        return root
+
+    def _create_test_criteria(self):
+        criteria = [ScenarioTimeoutTest(self.ego_vehicles[0], self.config.name)]
+        if not self.route_mode:
+            criteria.append(CollisionTest(self.ego_vehicles[0]))
+        return criteria
+
+    def __del__(self):
+        self.remove_all_actors()

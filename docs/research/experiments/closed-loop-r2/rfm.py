@@ -40,6 +40,10 @@ KIND_TEXT = {
                 "lane as it approaches; the car must brake and let them cross",
     "lead_brake": "the vehicles ahead of the car in its lane brake hard to a stop, wait, then drive on; the car must "
                   "keep a safe distance and stop in time",
+    "road_block": "parked vehicles stand across every lane of the road ahead (blueprints), turned across their "
+                  "lanes, so there is no way past; the car must stop in time and wait",
+    "slow_lead": "a vehicle ahead in the car's lane drives much slower than the traffic for a stretch (blueprints, "
+                 "speed in km/h); the car must slow down and follow at a safe distance",
 }
 PROMPT = """You are matching driving situations to simulator training scenarios.
 

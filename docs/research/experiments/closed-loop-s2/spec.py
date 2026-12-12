@@ -26,7 +26,7 @@ HERE = Path(__file__).parent
 REPO = HERE.parents[3]
 MODEL = "claude-opus-5-5"
 EFFORT = "medium"
-KINDS = ("in_lane_obstacle", "crossing", "lead_brake", "stock")
+KINDS = ("in_lane_obstacle", "crossing", "lead_brake", "stock", "road_block", "slow_lead")
 # The round-2 "stock" kind (compile.py compile_stock): a stock scenario type from the leaderboard's training routes,
 # with the ranges those routes use (results/closed-loop/r2/stock-scenarios.json). Left out: ParkingExit (the car
 # starts parked, which a cut route breaks), PriorityAtJunction (no hazard), and the two types the other kinds build.
@@ -114,7 +114,7 @@ WEATHERS = ("ClearNoon", "CloudyNoon", "WetNoon", "WetCloudyNoon", "SoftRainNoon
             "MidRainyNight", "HardRainNight")
 RANGES = {"count": (1, 8), "spacing_m": (0.5, 8), "offset": (-0.6, 0.6), "yaw_deg": (-180, 180),
           "distance_m": None, "crossing_angle_deg": (-60, 60)}
-DISTANCE = {"in_lane_obstacle": (30, 150), "crossing": (8, 40)}
+DISTANCE = {"in_lane_obstacle": (30, 150), "crossing": (8, 40), "road_block": (30, 150), "slow_lead": (20, 80)}
 
 
 def whitelist() -> dict[str, list[str]]:
@@ -208,6 +208,16 @@ def validate(spec: dict, allowed: dict[str, list[str]]) -> list[str]:
                 _range(params, key, *stock["range"], errors)
             else:
                 errors.append(f"{params['scenario_type']} has no settable parameter {key}")
+    elif kind in ("road_block", "slow_lead"):  # round 2 plan v2 3.3; vehicles only: the expert sees no bare props
+        bps = params.get("blueprints")
+        if not (isinstance(bps, list) and bps and set(bps) <= set(allowed["vehicles"])):
+            errors.append("blueprints must be a non-empty list of listed vehicles")
+        _range(params, "distance_m", *DISTANCE[kind], errors)
+        if kind == "road_block":
+            _range(params, "yaw_deg", 0, 90, errors)
+        else:
+            _range(params, "speed_kmh", 5, 40, errors)
+            _range(params, "drive_m", 50, 200, errors)
     elif params:
         errors.append("lead_brake takes no params")
     return errors

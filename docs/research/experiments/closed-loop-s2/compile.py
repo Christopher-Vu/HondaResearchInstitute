@@ -13,6 +13,8 @@ preset, and a place on that town's roads where the scenario fits:
   - crossing: a lane with no junction for the crossing distance plus 20 m and a sidewalk on the chosen side; the
     stock DynamicObjectCrossing with the occluder as blocker_model.
   - lead_brake: a lane with no junction for 120 m; the stock HardBreakRoute (stops the traffic in front).
+  - road_block: a lane with no junction for the distance plus 40 m; AuthoredRoadBlock, one vehicle per driving lane.
+  - slow_lead: a lane with no junction for the distance plus the drive plus 20 m; AuthoredSlowLead.
 The route starts 60-120 m before the trigger (it may cross junctions to get there), passes the trigger and the
 scenario's end point, and ends 40 m later. Each file holds one route, numbered 0, named <OUT_DIR name>_v<variant>.xml; OUT_DIR/
 variants.json records every draw. Town13 is refused (Fail2Drive's town, EXECUTION-PLAN S2).
@@ -84,6 +86,18 @@ def has_sidewalk(wp, side: str) -> bool:
     return False
 
 
+def _side_lanes(wp):
+    """The other driving lanes of the road at wp, as authored_obstacle.AuthoredRoadBlock walks them."""
+    seen = {wp.lane_id}
+    for step in ("get_left_lane", "get_right_lane"):
+        nxt = getattr(wp, step)()
+        while nxt is not None and nxt.lane_type == carla.LaneType.Driving and nxt.lane_id not in seen:
+            seen.add(nxt.lane_id)
+            yield nxt
+            nxt = getattr(nxt, step)() if nxt.lane_id * wp.lane_id > 0 else \
+                getattr(nxt, "get_right_lane" if step == "get_left_lane" else "get_left_lane")()
+
+
 def draw(rng: random.Random, lo_hi, integer=False):
     lo, hi = lo_hi
     return rng.randint(int(lo), int(hi)) if integer else round(rng.uniform(lo, hi), 2)
@@ -119,6 +133,20 @@ def place(spec: dict, rng: random.Random, lanes: list, tries: int = 4000):
         if kind == "lead_brake":
             if clear_ahead(wp, 120) is not None:
                 return wp, "HardBreakRoute", {}, 120
+        if kind == "road_block":
+            distance = draw(rng, p["distance_m"])
+            if clear_ahead(wp, distance + 40) is None:
+                continue
+            lanes = 1 + sum(1 for _ in _side_lanes(clear_ahead(wp, distance)))
+            return wp, "AuthoredRoadBlock", {"distance": distance, "yaw": draw(rng, p["yaw_deg"]),
+                                             "blueprints": ";".join(rng.choice(p["blueprints"]) for _ in range(lanes))
+                                             }, distance + 40
+        if kind == "slow_lead":
+            distance, drive = draw(rng, p["distance_m"]), draw(rng, p["drive_m"])
+            if clear_ahead(wp, distance + drive + 20) is None:
+                continue
+            return wp, "AuthoredSlowLead", {"distance": distance, "drive": drive, "speed": draw(rng, p["speed_kmh"]),
+                                            "blueprint": rng.choice(p["blueprints"])}, distance + drive + 20
     return None
 
 
