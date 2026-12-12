@@ -18,6 +18,9 @@ routes (5.5%, the agent's coverage call) fall in situations the hazard list alre
 stop and report, so target data generation is on hold until Chris decides between stopping and competing on harder
 versions of shared situations. A voice-chat pack for that review is in `chris-plans/voice-context/` (git-ignored).
 API spend so far about $5 (estimate). Mode names and specs stay off git; `VARIANTS.md` rows 5 and 8 carry the numbers.
+
+---
+
 ## 2026-12-12 — H27 pool-size robustness check finished
 
 This session finished the check that the previous session left unfinished (entry below). It asked whether refit
