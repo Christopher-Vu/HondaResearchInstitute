@@ -8,10 +8,11 @@ from discovery.j76_sfa import load
 
 j09 = load("j09_hmm")
 MEANS = np.array([[0.0, 0.0, 0.0, 0.0], [3.0, 0.0, 0.0, 0.0], [0.0, 3.0, 0.0, 0.0]])  # three shared emission states
-PLANTS = [  # (start, transitions): A holds states 0 and 1, B holds 2 and 1, C cycles 0 -> 1 -> 2 -> 0
-    (np.array([1.0, 0, 0]), np.array([[0.9, 0.1, 0], [0.2, 0.8, 0], [0.5, 0.5, 0]])),
-    (np.array([0, 0, 1.0]), np.array([[0, 0.5, 0.5], [0, 0.8, 0.2], [0, 0.1, 0.9]])),
-    (np.full(3, 1 / 3), np.array([[0.8, 0.2, 0], [0, 0.8, 0.2], [0.2, 0, 0.8]]))]
+PLANTS = [  # (start, transitions). A dwells in states 0 and 1; B alternates between them, so it has A's occupancy and
+    # window mean but other transitions; C dwells in state 2 with short visits to state 1
+    (np.array([0.5, 0.5, 0]), np.array([[0.9, 0.1, 0], [0.1, 0.9, 0], [0.5, 0.5, 0]])),
+    (np.array([0.5, 0.5, 0]), np.array([[0.1, 0.9, 0], [0.9, 0.1, 0], [0.5, 0.5, 0]])),
+    (np.array([0, 0, 1.0]), np.array([[0, 0.5, 0.5], [0, 0.5, 0.5], [0, 0.1, 0.9]]))]
 
 
 def sample(rng, plant: int, length: int) -> np.ndarray:
@@ -33,7 +34,7 @@ def planted(seed: int, failing_sizes=(20, 12, 8), passing_each: int = 10):
 
 
 def test_routes_drawn_from_three_known_hmms_are_grouped_back():
-    for seed in range(3):
+    for seed in range(5):
         sequences, failing, labels, ids = planted(seed)
         axes, points, model, bics = j128_hmm.hmm_source(sequences, failing, ids, "t")
         truth = [sorted(ids[i] for i in np.flatnonzero(failing & (labels == g))) for g in range(3)]
@@ -77,7 +78,7 @@ def test_source_is_deterministic_and_groups_failing_routes_only():
     runs = [j128_hmm.hmm_source(sequences, failing, ids, "s") for _ in range(2)]
     axes = runs[0][0]
     assert axes == runs[1][0] and len(axes) == j128_hmm.BUDGET
-    assert np.array_equal(runs[0][1], runs[1][1])
+    assert np.allclose(runs[0][1], runs[1][1], rtol=0, atol=1e-10)  # threaded sums differ near 1e-14, never the axes
     failing_ids = {ids[i] for i in np.flatnonzero(failing)}
     assert all(set(a["rollouts"]) <= failing_ids for a in axes)
     cut2 = [set(a["rollouts"]) for a in axes if " cut 2 " in a["name"]]

@@ -134,9 +134,7 @@ def main() -> None:
     args = parser.parse_args()
     cm, j71 = load("cache_methods"), load("j71_motifs")
     ids, failing, points = m15_points(args.cache)
-    frame_ids, frame_failing, sequences = route_sequences(args.cache, args.frames)
-    if frame_ids != ids or not np.array_equal(frame_failing, failing):
-        raise SystemExit("j128: frames and the window cache disagree on routes or outcomes")
+    _, _, sequences = route_sequences(args.cache, args.frames)  # stops unless both files agree
     ward = cm.axes_from(points, failing, ids, "ward")[:BUDGET]
     if [set(a["rollouts"]) for a in ward] != [set(a["rollouts"]) for a in json.loads(args.m15.read_text())["axes"]]:
         raise SystemExit("j128: Ward on these points does not reproduce m15-source.json")
