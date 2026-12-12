@@ -13,6 +13,8 @@ def test_adjusted_rand_known_values():
     assert targets.adjusted_rand(a, {"1": 5, "2": 5, "3": 7, "4": 7}) == 1.0  # label names do not matter
     # sklearn.metrics.adjusted_rand_score([0,0,1,1],[0,1,0,1]) == -0.5
     assert abs(targets.adjusted_rand(a, {"1": 0, "2": 1, "3": 0, "4": 1}) + 0.5) < 1e-12
+    # a route one run left unassigned is dropped from that pair only
+    assert targets.adjusted_rand({**a, "5": 2}, a) == 1.0
 
 
 def test_consensus_is_the_run_agreeing_most_with_the_others():

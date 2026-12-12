@@ -14,9 +14,9 @@ from math import comb
 
 
 def adjusted_rand(a: dict[str, int], b: dict[str, int]) -> float:
-    ids = sorted(a)
-    if set(ids) != set(b):
-        raise ValueError("partitions cover different routes")
+    ids = sorted(set(a) & set(b))  # a route a grouping run left unassigned is compared only where both placed it
+    if len(ids) < 2:
+        raise ValueError("partitions share fewer than 2 routes")
     table: dict[tuple[int, int], int] = {}
     for i in ids:
         table[a[i], b[i]] = table.get((a[i], b[i]), 0) + 1
