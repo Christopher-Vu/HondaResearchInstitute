@@ -1,0 +1,5 @@
+h21b: f2d-86 retention V1 r=1.0888956947175263 V2 r=1.3600668349716818; labels {'V1': 'persists', 'V2': 'persists'}; verdict (a) persists
+h27: f2d-86 retention V1 r=None V2 r=None; labels {'V1': 'no fixed leverage', 'V2': 'no fixed leverage'}; verdict (a) no fixed leverage
+h21b mechanism: refit m23 PedestriansOnRoad top-10 without f2d-86 0.0732 (full 0.4444); equivalent axis rebuilt False
+h21b seed copies of f2d-86: {'fixed': 'copies together', 'refit': 'mixed', 'refit_m': 'mixed'}
+check passed: rows rebuilt from the caches equal the stored axes; every lopo.csv and seeds.csv value, top-k removal, share, band, flip, noise yardstick, retention, label, mechanism and verdict recounted to 1e-09
