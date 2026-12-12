@@ -29,6 +29,13 @@ says what they mean together; every number below is copied from them.
    ratio is 1.27, below every two-seed dev pool (1.64-2.00) and the lowest same-size dev draw (1.33);
    m40 1.38. The unsearched infraction log is at 1.89, just below its dev-pool range (2.00-2.18). The direction would fit selection inflation, but the infraction
    log also fell and the locked rule reads no conclusion; the unit set changed, and seed 28 drove on A5000s (`results/h27/report.md`).
+   A third fresh seed (29), read descriptively under a pre-run amendment, gives m23 2.78 on the three-seed pool
+   (in-sample three-seed 2.11), m40 2.00 (1.86) and the infraction log 2.11 (2.38); every interval against
+   behaviour includes 0 (`results/h27/report.md`, Three-seed read). A post hoc fixed-units rescore (protocol first,
+   descriptive; the locked decision stays `no_conclusion`) puts the larger share of that rise on the third seed: on
+   the four shared units m23 goes 1.35 to 2.92, the units move it 0.08 to 0.69 on a fixed pool, and the infraction
+   log stays at 1.89-2.23 in every cell. One pool per size and no intervals, so seed and pool size are not separable
+   (`results/h27/fixed-units/report.md`).
    Bias-corrected intervals (post hoc, measured) lift the seeds-25-26 pool's m23 lower end to 1.54 (BCa) or 1.44
    (basic), above H27's 1.27, so the percentile "inside its range" reading does not survive a bias correction; read
    it as that, not as "H27 is below", since the correction can overcorrect and every BCa upper end is unstable

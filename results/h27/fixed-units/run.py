@@ -44,8 +44,11 @@ def check(cells: dict) -> dict:
     for (pool_name, unit_name), reference in CHECKS.items():
         expected = json.loads((REPO / "results/h27" / reference).read_text())["ratios"]
         got = cells[pool_name][unit_name]["ratios"]
+        missing = sorted(set(expected) - set(got))
         gaps = {name: abs(got[name] - expected[name]) for name in expected if name in got}
-        out[f"{pool_name}/{unit_name} vs {reference}"] = {"max_gap": max(gaps.values()), "ok": max(gaps.values()) <= TOLERANCE}
+        worst = max(gaps.values(), default=float("inf"))
+        out[f"{pool_name}/{unit_name} vs {reference}"] = {"max_gap": worst, "missing_rows": missing,
+                                                          "ok": not missing and worst <= TOLERANCE}
     return out
 
 

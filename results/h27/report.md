@@ -87,6 +87,8 @@ On three fresh seeds both finalists score above their in-sample three-seed ratio
 against 1.86), and the infraction log scores below its own (2.11 against 2.38). B3-behaviour also rose (1.77 against
 1.48). So the gaps to the in-sample ratios point the other way from the two-seed read, where the finalists fell
 further than the infraction log, but all of these gaps are within noise. Two things limit the read:
-- the scored units changed between the two-seed and three-seed reads, so m23's rise from 1.27 to 2.78 is partly a
-  change of units, not only one more seed;
+- the scored units changed between the two-seed and three-seed reads. A post hoc rescore on fixed unit sets
+  (`fixed-units/report.md`) puts the larger share of m23's rise on the third seed (1.35 to 2.92 on the four shared
+  units), with the units also moving it by 0.08 to 0.69; one pool per size and no intervals, so seed and pool size are
+  not separable;
 - every interval against B3-behaviour includes 0.

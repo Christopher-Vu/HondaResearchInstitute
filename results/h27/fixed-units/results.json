@@ -27,10 +27,12 @@
  "checks": {
   "two_seed/U7 vs read.json": {
    "max_gap": 0.0,
+   "missing_rows": [],
    "ok": true
   },
   "three_seed/U5 vs read3.json": {
    "max_gap": 0.0,
+   "missing_rows": [],
    "ok": true
   }
  },

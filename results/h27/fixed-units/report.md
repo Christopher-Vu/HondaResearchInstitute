@@ -1,4 +1,4 @@
-# H27 fixed-units rescore: most of m23's rise comes with the third seed (descriptive)
+# H27 fixed-units rescore: the third seed is the larger share of m23's rise (descriptive)
 
 Protocol: `protocol.md` (87800f5, committed before the run). Script: `run.py`. Output: `results.json`. Post hoc and
 descriptive. **The locked H27 decision stays `no_conclusion`.**
@@ -6,9 +6,12 @@ descriptive. **The locked H27 decision stays `no_conclusion`.**
 ## Answer
 
 On the four units both reads share, m23's ratio to the random-group floor goes from **1.35** on the two-seed fresh pool
-to **2.92** on the three-seed pool. On a fixed pool, changing the unit set moves m23 by only 0.20 (two-seed, U7 to U5)
-and 0.55 (three-seed, U7 to U5). So most of m23's rise from 1.27 to 2.78 comes with adding seed 29, not with the change
-of units. The infraction log moves much less on the same units (2.10 to 2.23).
+to **2.92** on the three-seed pool. With the units fixed, the third seed raises m23 by 0.96 to 1.57. With the pool fixed,
+changing the units moves it by 0.08 to 0.20 on two seeds and by 0.55 to 0.69 on three. So the third seed is the larger
+share of m23's rise from 1.27 to 2.78, the unit set also contributes, and the two interact. The infraction log moves
+less on the same units (2.10 to 2.23).
+
+Limits: one pool of each size, so seed 29 and pool size cannot be told apart; no intervals are computed.
 
 ## Checks
 
@@ -33,13 +36,13 @@ CustomObstacles, FullyBlocked, PedestriansOnRoad).
 
 - **The seed effect is large for m23.** With the units fixed, the third seed raises m23 by 0.96 (U7), 1.31 (U5) and
   1.57 (U4).
-- **The unit effect is smaller.** With the pool fixed, U5 against U7 raises m23 by 0.20 on two seeds and 0.55 on three.
-- **The infraction log is stable.** It stays between 1.89 and 2.23 in all six cells. m23 ranges from 1.27 to 2.92.
+- **The unit effect is smaller but not small, and it grows with the third seed.** With the pool fixed, m23 moves by
+  +0.20 (U7 to U5) and +0.08 (U7 to U4) on two seeds, and by +0.55 and +0.69 on three. The two-seed comparison was not
+  in the protocol's read list; it is added here as description.
+- **Other rows move with the units too.** m40 rises 0.55 on two seeds from U7 to U5, and img-mean-allseq falls 0.42 to
+  0.74 when Animals and the Construction units leave.
+- **The infraction log moves less.** It stays between 1.89 and 2.23 in all six cells, while m23 ranges from 1.27 to 2.92.
 
-So m23's ratio depends strongly on which seeds are in the pool, and the infraction log's does not. This fits the
-earlier in-sample finding that m23's ratio grows with pool size (`docs/research/experiments/h27-fresh-seeds/protocol.md`,
-in-sample reference) and is noisy at two seeds. It weakens any reading of either H27 pool alone in both directions:
-the two-seed 1.27 and the three-seed 2.78 are both single draws of a quantity that swings this much.
-
-Limits: there is one pool of each size, so seed 29 itself and pool size cannot be told apart; no intervals are computed
-here.
+So on these two pools m23's ratio moves much more with the pools than the infraction log's does. A hypothesis, not
+tested here: this is the pool-size dependence the protocol's in-sample reference already shows for m23
+(`docs/research/experiments/h27-fresh-seeds/protocol.md`), in which case neither H27 pool alone pins m23's level.
