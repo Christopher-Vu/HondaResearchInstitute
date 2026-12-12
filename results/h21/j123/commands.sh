@@ -51,3 +51,4 @@ score() {  # id, try number (as results/h21/j98/commands.sh)
 # setup; time source_pool j123 > $OUT/j123-labelfree.txt 2>&1      # 15 s; byte-identical to the wip output; row committed before score
 # $PY $OUT/match.py $OUT/axes/j123-source.json results/h21/j108/axes/j108-source.json   # label-free, in the row
 # $PY $OUT/match.py $OUT/axes/j123-source.json results/h21/j108/axes/j109-source.json   # label-free, in the row
+# score j123 296 > $OUT/j123-score.txt 2>&1                         # 3.3 s; no lead
