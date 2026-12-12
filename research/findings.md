@@ -79,6 +79,13 @@ says what they mean together; every number below is copied from them.
     B3-infraction above B3-behaviour in 94% (H21b) and 75% (H27).
   - m23's H21b-to-H27 drop keeps its sign in every one-factor cell ("drop robust"). It ranges from 0.19 to 1.02 in
     floor ratio and never clears its interval.
+- Resampling unit (post hoc, protocol e678768, measured, `results/h21/resample-key/report.md`): the locked rule
+  reads "key-sensitive".
+  - Resampling the 25 scenario classes instead of the 100 pairs removes the only m23 separation: B3-infraction above
+    m23 on H27 becomes −0.061 [−0.133, +0.010].
+  - Resampling single routes makes m23 clear B3-behaviour on H21b (+0.057 [+0.007, +0.103]) and makes its H21b-to-H27
+    drop clear 0 (0.837 [0.107, 1.229]). Seed copies fail together, so these intervals are too narrow.
+  - The ties and most floor-ratio verdicts hold under all three units. The prereg pair key stands.
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
 - The best-size floor picks the size after seeing scores: it is generous, which makes "above floor" conservative and
   "below floor" lenient.
