@@ -1370,9 +1370,18 @@ From the dev pool to H27, m23 falls from 1.44 to 1.07, while the infraction log
 rises from 1.56 to 1.63 and behaviour from 1.12 to 1.23. So the infraction
 log falls from the dev pool to H27 when routes are counted
 (Table~\ref{tab:h27}) but not when pairs are. The intervals are wide (m23's drop 0.376,
-$[-0.162, 0.844]$), no interval was computed for the difference between
-drops, and the check's own rule gives no clear finding on m23's drop. H27's locked
-reading is unchanged.
+$[-0.162, 0.844]$), and that check computed no interval for the difference
+between drops.
+% measured (post hoc): scenario key (slice and twin kept apart, seed copies merged), 81 and 82 failing scenarios; ratio drops m23 0.530 [-0.194, 1.038], B3-infraction 0.086 [-0.282, 0.288], B3-behaviour 0.062 [-0.499, 0.510]; m23 drop share 0.55 "most" (pair) and 0.37 "part" (scenario), "no clear finding (bands differ)" (results/h21/seed-repeat-inflation/report.md:27-29, :92, :121-128; seed-repeat.json drop_h21b_minus_h27.scenario, read here); review 2026-12-11 r20 fix (c), seed-copy follow-up from r19, reapplied 2026-12-12 after d567ae8
+Counted by distinct scenarios (slice and twin kept apart), m23's drop is 0.530
+$[-0.194, 1.038]$ and the infraction log's 0.086 $[-0.282, 0.288]$. The two
+keys put m23's drop in different bands, so that check's rule gives no clear finding.
+% measured (post hoc, protocol cc8f97a before run.py): 144 cells per pool (6 admissions x 3 weightings x 8 metrics), 120 defined on both; route counts, stored axes; m23 falls more than B3-infraction in 114 of 120 (95.0%); that difference (floor-free, score units; protocol.md:138) has an interval above 0 in 1 of 120 (A2/W0/J-RA5, 2 units on H21b, 1 on H27); at the plan's cell A0/W0/J-RA10 +0.036 [-0.041, 0.136] (results/h21/metric-admission-sensitivity/report.md:23-31, :137-141; sensitivity.json cells["A0/W0/J-RA10"].drop.m23_drop_beyond_B3_infraction and full_grid.drop, read here); review 2026-12-11 r20 fix (c), concern 124, reapplied after d567ae8
+Counting routes under 120 choices of metric, unit weighting and unit
+admission (Appendix~\ref{app:limits}), m23 fell more than the infraction log in
+114, but that difference had an interval above 0 in only one, a choice with two
+units on the dev pool and one on H27; under the plan's choices it is $+0.036$
+$[-0.041, 0.136]$ in score. H27's locked reading is unchanged.
 
 \paragraph{Single seeds, the seeds-25-26 pool and the secondary metric.}
 % measured (post hoc): single-seed ratios, m23 1.09, 1.01, 1.04 on seeds 24-26 and 0.93, 1.32 on 27, 28; B3-infraction 2.11, 2.42, 2.01 against 1.88, 1.65; B3-behaviour 1.42, 1.65, 1.51 against 0.88, 1.07; no fresh seed below any row's rule bar; 1 or 2 primary units per seed (results/h21/per-seed-floor/report.md, Answer, table, Limits; protocol 9bab6aa, result 08202fb); review 2026-12-09 r8 fix (c), concern 45
@@ -1527,6 +1536,13 @@ same kind of control.
         % review 2026-12-09 r9 fix (a), concern 55: the "4-46" source line (docs/research/comparison-table.md:114) was written at the interim read and says "UniAD primary has 3 units"; a 4-route unit cannot pass the rule's 5-route minimum, and no committed file gives TF++'s per-unit counts. measured: SimLingo primary units 24, 46, 17, 7, 6, 22, 13 failing generalisation routes (results/h21/rescore-final/simlingo/score.json, units_rule.counts fail_slice); UniAD 16 and 11 (comparison-table.md:7)
         Units are small: UniAD's two hold 16 and 11 failing routes and
         SimLingo's seven hold 6 to 46, so intervals are wide.
+        % review 2026-12-11 r20 fix (c), concern 121, reapplied 2026-12-12 after d567ae8: UniAD units 16/30 and 11/30 (comparison-table.md:6-7); 5 pairs per type (recounted here from configs/rollout/f2d-test-simlingo.manifest.json, seeds 101-106, and results/h21/h21b/manifest.json; results/h21/metric-admission-sensitivity/report.md:65-66) x 6 seeds (docs/prereg-views.md:74); dev-pool PedestriansOnRoad 9 failing routes from 4 pairs (results/h21/seed-repeat-inflation/report.md:15); the plan fixes "a pair bootstrap" (docs/prereg-views.md:195); the test manifest's pair field has no seed, 100 distinct values (read here), and SimLingo's and TF++'s scorer resamples that field (docs/research/experiments/f2d-unpooled/table.sh:9, :34, :56; view_score.py:80, :107-108, :135-137); UniAD's read script was not opened, so its draw key is the plan's, not checked here; floors draw failing routes (results/h21/chance-floor/report.md, Nulls); no UniAD file read
+        The routes are also partly copies: each pair drives once per traffic
+        seed, and UniAD's two types have 5 pairs each under 6 seeds, so its 27
+        failing routes come from at most 10 pairs (on the dev pool,
+        PedestriansOnRoad's 9 come from 4). The plan's bootstrap resamples
+        pairs, so the intervals allow for the copies, but the scores and the
+        floors count routes.
         A tie does not show that there is no difference: the upper ends allow
         % measured: query-mean upper end 0.138, img-mean 0.160 on UniAD primary (comparison-table.md, Final UniAD read)
         activation leads of up to 0.138 and 0.160 on UniAD.
@@ -1581,6 +1597,14 @@ same kind of control.
         % review 2026-12-10 r13 fix (c), concern 82: the percentile lower end was never too high for m23 at 30, 50 or 70 pairs; 100 pairs untested (results/h21/interval-calibration-size/report.md, Answer)
         end, 1.06, supports ``above 1'', by 0.06, and only at the sub-pool sizes
         tested (30 to 70 pairs, not 100).
+        % measured (post hoc): m23 H21b ratio by distinct pairs 1.442 [0.723, 1.634], by distinct scenarios 1.580 [0.681, 1.824]; pair floor bootstrap median 0.185 against the point 0.134, "Read the intervals as spread, not as calibrated coverage" (results/h21/seed-repeat-inflation/report.md:89-104; seed-repeat.json pools.h21b.scoring.{pair,scenario}.rows.m23, read here); review 2026-12-11 r20 fix (c), concern 122, reapplied after d567ae8
+        % measured (post hoc, protocol e678768 before run.py): with routes counted, m23's H21b ratio 2.107 has interval [1.155, 2.180] resampling routes, [1.064, 2.626] pairs and [1.219, 2.456] the 25 scenario classes, above 1 under all three (results/h21/resample-key/report.md:25-27, :82, D6); added 2026-12-12 so that "only when routes are counted" is not read as a resampling choice
+        It does so only when routes are counted. Counted by distinct pairs or
+        scenarios, m23's dev-pool ratio is 1.44 ($[0.72, 1.63]$) or 1.58
+        ($[0.68, 1.82]$), and both intervals include 1, though merging copies
+        biases them lower still (Appendix~\ref{app:h27}). With routes counted,
+        resampling single routes, or the 25 CARLA scenario classes that hold
+        the pairs, instead of pairs keeps the lower end above 1 (1.16 and 1.22).
         % measured (post hoc): H21b m23 BCa [1.68, 3.27], basic [1.59, 3.15], lower end not unstable (level 0.35), upper end unstable (results/h21/bca-floor/report.md, Answer (c) and table; ratios.json pools.H21b.ratios.m23); review 2026-12-09 r9 fix (c)
         % measured (post hoc): "(c) survives. H21b's percentile m23 lower end is 1.06, above 1.0 ... The margin is 0.06"; BCa and basic overcorrect in m23; overcorrection at 100 pairs not tested (results/h21/interval-calibration/report.md:13-16, :114-115, :138-139); review 2026-12-09 r11 fix (a), concern 63
   % design: top-10 best match is the secondary metric (docs/prereg-views.md, Units, metric and intervals)
@@ -1593,6 +1617,21 @@ same kind of control.
         nearly the same under both metrics; one marginal pair is lost. On H27
         the top-10 metric separates no pair of rows, so the infraction log's
         lead there over behaviour and over m23 depends on the choice of metric.
+        % measured (post hoc, protocol e678768 before run.py; check.py agrees on all 45 cells): H27 m23 minus B3-infraction -0.061, pair key [-0.120, -0.019], 25-scenario-class key [-0.133, +0.010], "The scenario key removes the only m23 separation"; H27 B3-infraction minus B3-behaviour above 0 under all three keys, scenario [+0.019, +0.123]; locked reading "key-sensitive"; "Read the one m23 separation on H27, 'B3-infraction above m23', as holding under the pair key only" (results/h21/resample-key/report.md:12-16, :32-33, :80, :112, :116; resample-key.json); research/findings.md:95-101; added 2026-12-12
+        Its lead over m23 on H27 also depends on the resampling unit:
+        resampling the 25 CARLA scenario classes that hold the pairs, instead
+        of the pairs, turns m23 minus the infraction log, $-0.061$
+        $[-0.120, -0.019]$, into $[-0.133, 0.010]$, which includes 0. Its lead
+        over behaviour there holds under both.
+        % measured (post hoc, protocol cc8f97a committed before run.py): six rows (m23, m40, query-mean, img-mean-allseq, both B3 rows; no caption axes on these pools), 144 cells per pool = 6 unit admissions x 3 unit weightings x 8 metrics (Jaccard or Dice; rank average or best match over 5 or 10 axes), 120 defined on H27; reversals 0; locked verdict "metric/admission sensitive"; query-mean above B3-behaviour on H21b 10 of 144 (6.9%); B3-infraction above B3-behaviour 135 of 144 (93.8%) on H21b and 90 of 120 (75.0%) on H27; B3-infraction above m23 on H27 80 of 120 (66.7%) (results/h21/metric-admission-sensitivity/report.md:10-21, :35-45, :125-135, :155-156, :164-165; sensitivity.json full_grid, read here); review 2026-12-11 r20 fix (c), concern 124, reapplied 2026-12-12 after d567ae8, with the 66.7% added
+        A later check, whose protocol was also committed first, rescored six
+        rows on both pools under 144 choices of metric (Jaccard or Dice, rank
+        average or best match, over 5 or 10 axes), unit weighting and unit
+        admission. No ordering reversed, but its rule reads the rankings as
+        sensitive to these choices: on the dev pool \code{query-mean}'s lead
+        over behaviour held in 7\% of them, while the infraction log's held in
+        94\% there and in 75\% on H27, and its lead over m23 on H27 in 67\%.
+        The caption row has no groups on these pools and was not in it.
   % measured: the independent rescore matched SimLingo's coverage (1,185 routes, 357 failing), its 7 primary units and B3-infraction 0.147 (0.1474); every other SimLingo row, all UniAD and pooled cells not checked (results/h21/rescore-final/report.md:52-61, :86-97); review 2026-12-09 r8 fix (b), concern 49
   \item \textbf{Pending independent rescore.} An independent scorer has
         matched SimLingo's coverage, its units and one row, the infraction log.
