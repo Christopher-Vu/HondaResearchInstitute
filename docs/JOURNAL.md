@@ -94,6 +94,27 @@ the label-free output was logged (`1a79366`), and only then was it scored, on th
 The family's stop rule ended it after this one try, because two earlier CCA tries (j32, j33) had also sat below m23
 and nothing in the label-free output pointed to a different grouping. Nothing was frozen and H27 was not read. The
 Hotelling 1936 citation is still unchecked against the ledger. Details: `results/h21/j118/report.md`; the row is in
+
+## 2026-12-12 — Method search j123-j124: an information-based grouping of frame codewords finds no lead
+
+The search looks for a way to group SimLingo's failing routes that beats m23, the current best method, on the H21b
+dev pool. This session tried the agglomerative information bottleneck (aIB; Slonim and Tishby 1999, not yet in the
+citation ledger). Each frame becomes one of a fixed set of codewords. Each failing route becomes a distribution over
+those codewords. aIB then joins routes step by step, and each step loses as little information about the codewords as
+it can. It resumed a worker that hit its usage limit. That worker's recipe was merged, and its unsaved output was
+rerun and matched byte for byte.
+
+- **Two tries, both below m23 (measured).** The 128-codeword row (j123) scores 0.174 rank-averaged against m23's
+  0.288: −0.114 [−0.243, +0.007]. A 16-codeword row (j124) scores 0.173: −0.116 [−0.251, −0.007]. Both are above the
+  behaviour baseline and both lose the PedestriansOnRoad type, as the earlier rows did. The family stopped under its
+  rule.
+- **How j124 was chosen.** A label-free check picked 16 codewords by a rule committed before it ran: the grouping
+  was steadier under resampling (0.70 against 0.51). The steadier grouping scored the same.
+- **What it means.** Four rows now turn frames into codewords (j108, j109, j123, j124). They use three grouping rules
+  and two codebook sizes, and all four score 0.173 to 0.177. So on H21b neither the grouping rule nor the codebook
+  size moves the score.
+
+Nothing was frozen, and H27 was not read. Details: `results/h21/j123/report.md` and the j123+ section of
 `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
 
 ---
