@@ -893,8 +893,10 @@ readings; Appendix~\ref{app:limits} gives each in full.
 % review 2026-12-09 r12 fix (d), concern 72: the body ran to page 10 of nine; the full limitation list moved verbatim, tags included, to Appendix G (app:limits); every number below is copied from it with its tag
 \begin{itemize}
   % measured: 2 primary units, 27 failing routes, 837 failing (comparison-table.md, Final UniAD read); query-mean upper end 0.138, img-mean 0.160 on UniAD primary (comparison-table.md, Final UniAD read)
+  % review 2026-12-11 r20 fix (c), concern 121, reapplied 2026-12-12 after d567ae8: UniAD's units are PedestriansOnRoad (16/30 failing) and RightConstruction (11/30) (docs/research/comparison-table.md:6-7); each type has 5 pairs (recounted here from configs/rollout/f2d-test-simlingo.manifest.json, seeds 101-106, and results/h21/h21b/manifest.json, 5 seed-stripped pairs per type for both; results/h21/metric-admission-sensitivity/report.md:65-66), driven under 6 seeds (docs/prereg-views.md:74), 5 x 6 = 30; so the 27 failing routes come from at most 10 pairs; no UniAD file read
   \item \textbf{One blind model with small units.} The blind test rests on two
-        UniAD units with 27 failing routes among 837 failures, and one unit can
+        UniAD units whose 27 failing routes, among 837 failures, come from at
+        most 10 route pairs, and one unit can
         move a score a long way (Appendix~\ref{app:full}). A tie is not evidence of no difference: on
         UniAD the upper ends allow activation leads of up to 0.138 and 0.160.
   % measured: 42 intervals, B3-infraction lower end 0.002, m23 upper end -0.002 (comparison-table.md, Final UniAD read) -- tag reused from ../main.tex
@@ -908,7 +910,8 @@ readings; Appendix~\ref{app:limits} gives each in full.
   \item \textbf{Post hoc analyses.} The floors, the ratios and the family of 16
         comparisons were fixed after the scores were seen, the pre-registered
         chance rival has not run, and retention has no interval. m23's
-        three-seed dev-pool ratio interval clears 1 by only 0.06.
+        % review 2026-12-11 r20 fix (c), concern 122, reapplied after d567ae8 (which added "three-seed"): counted by distinct pairs m23's H21b ratio is 1.44 [0.72, 1.63], by distinct scenarios 1.58 [0.68, 1.82], both including 1 (results/h21/seed-repeat-inflation/report.md:89-104; seed-repeat.json pools.h21b.scoring.{pair,scenario}.rows.m23, read here); with routes counted the lower end stays above 1 when routes or the 25 scenario classes are resampled instead of pairs (results/h21/resample-key/report.md:25-27, :82, D6); Appendix G gives both
+        three-seed dev-pool ratio interval clears 1 by 0.06, and only if routes are counted.
   % measured (post hoc): top-10 on H21b and H27 only (results/h21/top10-secondary/report.md); independent rescore matched SimLingo coverage, units and B3-infraction only (results/h21/rescore-final/report.md:52-61)
   \item \textbf{Partial checks.} The secondary metric was computed only on
         SimLingo's dev pool and H27, not on UniAD, and an independent scorer
