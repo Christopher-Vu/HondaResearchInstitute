@@ -5,6 +5,12 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — Round 2 plan v2: hardness check scored, timed-out dose and collection jobs resumed
+
+- **Hardness check (plan v2 step 3.4) is done.** The base model (A0, released TF++) drove dev-town versions of the situations that A2 and the SafeBench baseline (A3-pub) share. A2's versions use failure-conditioned parameter ranges; A3-pub's use default ranges. Measured: crossing 41% vs 41%; passing an obstacle via the oncoming lane 91% (a2-mode07) and 28% (a2-mode01) vs 56% (pub-hazard04). So the conditioned "hard versions" are not harder in general, and any A2 edge will mostly come from which situations get frames. Write-up: `results/closed-loop/r2/hardness.md`, VARIANTS row 12.
+- **The 8-epoch dose runs timed out** at the 8-hour limit after 4 epochs, about 2x slower per epoch than the 6-epoch runs. The likely cause (a guess) is sharing a node with the collection jobs. `train_arm.sbatch` gained `RESUME=`, which uses the trainer's own `--continue_epoch` to restore optimiser, scheduler and scaler state. Both runs were resumed from epoch 4 (jobs 43219005-6). The dose decision still gates all arm training.
+- **Expert data collection** (`r2data`) reached 1,042 of 1,632 routes before its 8 jobs timed out. The same line ranges were resubmitted (43219007-17); finished routes are skipped.
+
 ## 2026-12-13 — Mock paper review round 23: best-of-N null, rival-fix disclosure, intro caveat and pool-size hedge
 
 A hostile reviewer round (`results/h21/review-20261213-r23.md`, worker `20261213-110021-19148`) decided round 22's open items, added the newly landed best-of-N null result (`results/h21/best-of-n-null/report.md`), and made a fresh pass over Sections 3–4 (including figure captions against `make_figures.py`) and Appendices A–D. Scores are unchanged (Soundness 2, Presentation 3, Contribution 2, Overall 4, Confidence 4).
