@@ -156,8 +156,9 @@ make four contributions.
   \item \textbf{Finding~1} (pre-registered; blind on UniAD only; Section~\ref{sec:f1}).
         Grouping a language model's descriptions of the camera frames before each
         failure is the only method that ranks above behaviour on all three
-        models and pooled. It describes what is in view, and every type admitted
-        as a unit is defined by an object placed in the scene.
+        % review 2026-12-13 r23 fix (c), concern 149 (r22 open item): the bullet dropped the abstract's caveat on the pooled claim; the pooled caption rule is recorded after the interim read and awaits confirmation (docs/prereg-views.md:55-57; docs/STATUS.md:15; Section 3 of this paper); paid for on the same lines by "every type admitted as a unit is defined by an object placed in the scene" -> "every admitted type places an object in the scene" (contribution 1 above defines admission; Section 4.1 keeps the long form) and "not yet confirmed" -> "unconfirmed", so the bullet keeps its four lines
+        models and, under an unconfirmed pooling rule, pooled. It describes what
+        is in view, and every admitted type places an object in the scene.
         % measured: admitted units per model (docs/research/comparison-table.md:7, :100-102; results/h27/report.md:23-24); review 2026-12-08 fix (b)
         % review 2026-12-08 r4 fix (b): "placed in view" -> "placed in the scene", to match Section 4.1 (r3 fix 28: in view is likely, not checked frame by frame)
   \item \textbf{Finding~2} (post hoc, descriptive; Section~\ref{sec:f2}).
@@ -629,7 +630,8 @@ views' intervals against behaviour include 0 (Table~\ref{tab:uniad}).
 % measured (post hoc): m23 ratio 1.09/1.01/1.04 on single seeds, 2.00/1.64/1.86 on two-seed pools, 2.11 on three; B3-infraction 2.00-2.42 throughout (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json)
 % review 2026-12-11 r18 tag fix: in-sample-reference.json holds the single-seed and two-seed pools only; the three-seed 2.11 is results/h27/read.json in_sample_ratio_m23 2.1088 and results/h21/pool-size/draws.json n100-full m23 2.107, where B3-infraction is 2.376, inside 2.00-2.42
 % measured: single seeds s24, s25, s26 admit 1, 2 and 2 primary units with 52, 56 and 66 failing routes (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json); review 2026-12-08 r3 fix (d)
-Pool size matters for these ratios. On the dev pool (seeds 24--26), m23's
+% review 2026-12-13 r23 fix (b), concern 154 (follows r22's concern 148): "Pool size matters for these ratios" stated a cause; the evidence below is a change with the pool that comes with a change in unit count (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json: s24-s26 m23 1.087, 1.011, 1.042 on 52-66 failing routes; two-seed 1.638-1.995; three-seed 2.11), and on 20 draws the subsets no longer clearly show a size effect (results/h21/h27-pool-size/report.md:10-16); one character shorter
+These ratios change with the pool. On the dev pool (seeds 24--26), m23's
 ratio is about 1.0 on a single seed, 1.64 to 2.00 on two seeds and 2.11 on all
 three, while the infraction log stays near 2 at every size. A single seed
 admits only one or two primary units (52 to 66 failing routes; UniAD has two
@@ -1168,6 +1170,21 @@ on H27, so by that check's rule the rise is not seen at two seeds per pair.
 Each rise rests on a single 100-pair pool, and the medians of overlapping
 sub-pools carry no interval.
 
+% measured (post hoc, protocol 27c8cc5 committed before run.py 0345644, outputs 14dadb2, report 0ef575c): dev pool H21b, units CustomObstacles, PedestriansOnRoad and Wall, rank-averaged best match; each null try pools its groups source first with whole-route L8, as m23 does; m15 = m23's approach-window list (L8, 50-frame window, m03); null A (random bijection of the 174 failing routes applied to m15's axes, sizes and nesting kept) reaches m23's 0.2884 in 0 of 20,000 single draws (maximum 0.280); null B (Ward on Gaussian random projections of m15's PCA-32 space, k in 2-32) reaches it in 927 of 20,000 (4.6%); best of 300 under null B has median 0.346; locked reading at N = 300 "ordinary for a best-of-300", stable under the pair bootstrap ([-0.290, -0.006]); at N = 53 "ordinary", "not stable under pair resampling" ([-0.194, +0.001]); m23 meets null B's best-of-N median at N about 15; independent draws overstate the chance maximum for correlated tries, which biases the reading towards "ordinary"; null B lives in m15's space, which carries signal (results/h21/best-of-n-null/report.md:9-32, Limits; protocol.md:30-58); review 2026-12-13 r23 fix (c), concern 153: landed on main after r22's read (8d63b9c) and was not in the paper; no lead over B3-behaviour is stated here (D13 guard)
+A last check, with its protocol committed first, asked how high the best of
+many label-free groupings scores by chance on the dev pool, on the dev reports'
+three units and the rank-averaged score. Each null grouping is pooled with
+m23's whole-route list, as m23 is. Random relabellings of m23's approach-window
+groups, sizes kept, never reached m23's 0.288 in 20{,}000 draws. Ward cuts of
+random projections of that window's activation space reached it in 4.6\% of
+draws, and the best of 300 such cuts has a median of 0.346. By that check's
+rule m23 is ordinary for the best of 300 tries; at 53 tries it reads the same,
+but not stably under pair resampling. The null's draws are independent, while
+real tries are correlated, which biases this reading towards ordinary: it holds
+only if the real tries act like more than about 15 independent draws. So m23's
+dev score is what picking the best of many cuts of its own activation space
+gives, which does not show that this space carries no signal.
+
 \section{Fresh SimLingo seeds (H27)}
 \label{app:h27}
 
@@ -1618,6 +1635,17 @@ same kind of control.
         on 200 SimLingo routes of the dev pool (seed 24). There it was the first
         method to score above behaviour but missed its own bar, and the plan then
         added it with its prompts unchanged.
+  % measured: cache_pool.py kept ego_speed and step for the first 100 frames, so B3-behaviour's 6-frame window differed from the true one on 645 of 1,185 sprint-pool routes (mostly passes), ending a median of about 10 s early (docs/WHAT_BROKE.md, 2026-11-16 entry "B3-behaviour's approach window sits at frame 100"); fixed at the freeze as a post hoc rival fix, cache_pool.py keeps every frame by default since e5a1a7f (2026-11-16 23:00 PT, tag f2d-freeze-1 at 23:03), before views-prereg-v1 (2026-11-19) (docs/prereg-fail2drive.md:203-211; cache_pool.py:48); rescored on the search's score: B3-behaviour 0.219, "was 0.189 under A2", m23 0.372, delta +0.153 [-0.064, +0.463] (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:942-943), against +0.183 [-0.035, +0.513] with the old rival (VARIANTS.md:615); fixed rival in use: score_simlingo.sh:20 and table.sh:26 read sprint/a3/b3_behaviour.json, transfer-spec.md:51-53 for TF++ and UniAD, the H21b cache keeps 1,492 frames (results/savio/f2d-h21b/pool/cache.npz ego_speed, read here), and no committed command sets --max-frames (git grep); review 2026-12-13 r23 fix (c), concern 150 (r22 open item)
+  \item \textbf{The primary rival was fixed after the search.} B3-behaviour cut
+        its speed window from a cache that kept only each route's first 100
+        frames, so on 645 of SimLingo's 1{,}185 test-pool routes, most of them
+        passing, the window ended a median of about 10\,s too early.
+        The cache was fixed when the finalists were frozen, before the
+        comparison plan, and every other B3-behaviour number in this paper comes
+        from caches that keep every frame. The search read its leads against the
+        old rival: on the search's own score the fix raised behaviour from 0.189
+        to 0.219 and cut m23's lead from $+0.183$ to $+0.153$, and both leads'
+        intervals include 0.
   % design: one family of 16 comparisons, fixed after the read (report.md, section C, Multiplicity)
   \item \textbf{Post hoc analyses.} The floors, the floor ratios, the family of
         16 comparisons and its bar were all fixed after the scores were seen.
@@ -1849,6 +1877,9 @@ tags, \code{closed-loop-freeze-P} (2026-12-04, 15:16 PT) and
   2 epochs and the trainers' default schedule are only in the plan
   (\code{docs/prereg-closed-loop.md}, sections 2, 5 and 6), which says each arm
   starts a fresh optimiser but does not name its type.
+  % review 2026-12-13 r23 (r22's 146 follow-up): the type is set inside the planners' own trainers, which docs/research/experiments/closed-loop-s4/train_arm.sbatch:11-14 calls (Fail2Drive's team_code/train.py for TF++; PlanT's LitHFLM through closed-loop-s0/plant_finetune.py:5-7); neither trainer file is in this repository (git ls-files), so the type cannot be named from a committed source
+  That type is set by the two planners' own training code, which
+  \code{closed-loop-s4/train\_arm.sbatch} calls and this repository does not hold.
 
 \item {\bf Experiment statistical significance}
   \item[] Question: Does the paper report error bars suitably and correctly
