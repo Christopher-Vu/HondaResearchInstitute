@@ -42,9 +42,36 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
   $PY $OUT/floor.py $1 $OUT/axes/$1.json
 }
 
+reproduce() {  # cheap check of the saved label-free output against the committed code: chosen fit, two grid cells, seeds
+  $PY - <<'PY'
+import json
+from pathlib import Path
+import numpy as np
+from discovery import j123_aib, j143_mppca as m
+from discovery.j76_sfa import load
+saved = json.loads(Path("results/h21/j143/j143-labelfree.txt").read_text().splitlines()[0])["diagnostics"]
+grid = {(r["k"], r["q"]): r for r in saved["bic_grid"]}
+ids, failing, _, clouds = j123_aib.route_clouds(Path("results/savio/f2d-h21b/pool/cache-w50.npz"),
+                                                Path("results/savio/f2d-h21b/pool/frames.npz"))
+x = np.concatenate(clouds)
+for k, q in [(2, 1), (8, 4)]:
+    fit = m.fit_mppca(x, k, q)
+    print(k, q, round(m.bic(fit, *x.shape), 1) == grid[(k, q)]["bic"], len(fit["trace"]) == grid[(k, q)]["iterations"])
+(axes, partition), mixtures, fit = m.source(clouds, failing, ids, "j143-mppca", 32, 8)
+src = json.loads(Path("results/h21/j143/axes/j143-source.json").read_text())["axes"]
+print(32, 8, round(m.bic(fit, *x.shape), 1) == grid[(32, 8)]["bic"], [a["rollouts"] for a in axes] == [a["rollouts"] for a in src],
+      m.fit_summary(fit, x) == saved["fit"], m.mixture_summary(mixtures[failing]) == saved["failing_mixtures"],
+      m.cut_summary(partition) == saved["cuts"])
+seeds = [[round(float(v), 2) for v in load("j71_motifs").best_match(src, m.source(clouds, failing, ids, "s", 32, 8, s)[0][0])]
+         for s in (1, 2)]
+print("seeds", seeds == saved["fit_seed_per_axis"])
+PY
+  $PY $D/pool_axes.py --name j143-mppcaL8+routeL8 --source $OUT/axes/j143-source.json --source $OUT/axes/route-L8.json --output $TMPDIR/j143-pool.json
+  cmp $TMPDIR/j143-pool.json $OUT/axes/j143.json && echo pool identical
+}
 
-
-
-# Run by this worker, in this order, under bash.
-# setup; time source_pool j143 > $OUT/j143-labelfree.txt 2>&1      # BIC picks K and q; row committed before score
-# score j143 306 > $OUT/j143-score.txt 2>&1
+# Run by worker 20261212-193628-22412, under bash:
+# setup; time source_pool j143 > $OUT/j143-labelfree.txt 2>&1      # BIC picks K and q
+# Run by worker 20261213-054626-31695 (outputs above copied from the first worker's saved folder), under bash:
+# reproduce; $PY $OUT/components.py $W50 $FRAMES 32 8 > $OUT/j143-components.txt   # row committed before score
+# score j143 305 > $OUT/j143-score.txt 2>&1
