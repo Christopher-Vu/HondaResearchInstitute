@@ -1266,6 +1266,10 @@ per pair: on random subsets of 34, 50 and 67 pairs (medians of 20 draws) and
 on the full pools, H27's m23 is below all three two-seed dev pools at every
 size, by 0.015 to 0.37. The infraction log is also lower at 34 and 100 pairs,
 so the gap is m23's own only at 50 and 67, and these medians carry no interval.
+% review 2026-12-13 r22 fix (c), concern 147 (r21's D14 open item): "At 34 pairs it is nominal" (results/h21/h27-pool-size/report.md:17-19); at 34 pairs the median draw admits one unit (report.md:55-61); paired check on the same pair set: H27's m23 below the mean of the three two-seed pools in 8 of 12 usable draws at 34 pairs (8 dropped for lack of units), 14 of 20 at 50 and 16 of 20 at 67, no size flagged fragile (report.md:47-49)
+The 34-pair gap is nominal, and there the median draw admits one unit. Draw by
+draw on the same pairs, H27's m23 is below the three pools' mean in 8 of 12
+usable draws at 34 pairs, 14 of 20 at 50 and 16 of 20 at 67.
 
 % measured (post hoc): fresh minus 67-pair draws m23 -0.70 [-1.70, -0.16]; share at or below 1.8% (m23), 4.2% (m40), 4.6% (B3-behaviour), 7.5% (B3-infraction) (results/h21/floor-ratio-ci/report.md, Answer, Part 2); details and tags in Appendix E
 % measured (post hoc): no24 m23 percentile lower end 1.02 (results/h21/two-seed-floor/report.md:10-13); BCa 1.54, basic 1.44 (results/h21/bca-floor/report.md:10-12); coverage on 300 real 50-pair H21b sub-pools against the full-pool ratio: m23 lower-end miss BCa 37/300 = 0.123, basic 31/300 = 0.103, percentile 0/300, calibrated about 0.025; "(a) does not survive. H27's m23 point, 1.27, is above no24's percentile m23 lower end, 1.02" (results/h21/interval-calibration/report.md:13-16, :37, :108-113; protocol b9b6d1d before run.py e5edee7; recounted from results.json records in this review); review 2026-12-09 r11 fix (a), concern 63
@@ -1838,9 +1842,11 @@ tags, \code{closed-loop-freeze-P} (2026-12-04, 15:16 PT) and
   (e.g., data splits, hyperparameters, how they were chosen, type of optimizer,
   etc.) necessary to understand the results?
   \item[] Answer: \answerYes{}
+  % review 2026-12-13 r22 fix (a), concern 146: Section 5 gives both lanes' learning rates, Lane P's 2 epochs, the 1:1 mix and the seeds (lines "All three were fine-tuned ..." and "Its learning rate is 3e-5"), not Lane T's epochs; the plan fixes 2 epochs for both lanes and "the trainers' default schedule otherwise" and names no optimiser (docs/prereg-closed-loop.md:127-133)
   \item[] Justification: Pools, seeds, units and the m03 recipe are in
-  Section~\ref{sec:setup}; the closed-loop learning rate, epochs, mix and seeds
-  are in Section~\ref{sec:loop}, fixed without tuning
+  Section~\ref{sec:setup}; the closed-loop learning rates, Lane P's epochs, the
+  mix and the seeds are in Section~\ref{sec:loop}, fixed without tuning. Lane T's
+  2 epochs and the trainers' default optimiser and schedule are only in the plan
   (\code{docs/prereg-closed-loop.md}, sections 2, 5 and 6).
 
 \item {\bf Experiment statistical significance}
@@ -1914,7 +1920,10 @@ tags, \code{closed-loop-freeze-P} (2026-12-04, 15:16 PT) and
   misuse (e.g., pretrained language models, image generators, or scraped
   datasets)?
   \item[] Answer: \answerNA{}
-  \item[] Justification: The draft releases no model or data (item 5).
+  % review 2026-12-13 r22 fix (a), concern 145: "releases no model or data" contradicted item 5, which says the repository is public and holds some per-route outcome files (git ls-files results: 1,709 tracked files, e.g. results/h27/routes.jsonl; .gitignore:17)
+  \item[] Justification: No model is released, and nothing is packaged as a
+  release (item 5). The public repository holds code, reports and some
+  simulated driving outcomes, none of the high-risk kinds this item names.
 
 \item {\bf Licenses for existing assets}
   \item[] Question: Are the creators or original owners of assets (e.g., code,
@@ -1938,8 +1947,10 @@ tags, \code{closed-loop-freeze-P} (2026-12-04, 15:16 PT) and
   \item[] Question: Are new assets introduced in the paper well documented and is
   the documentation provided alongside the assets?
   \item[] Answer: \answerNA{}
-  \item[] Justification: No asset is released (item 5). The protocol is
-  described in the paper and its plans.
+  % review 2026-12-13 r22 fix (a), concern 145: "No asset is released" contradicted item 5 (public repository with committed per-route outcomes); what holds is that nothing is packaged or documented as a release
+  \item[] Justification: Nothing is packaged as a release (item 5), so no asset
+  is offered for reuse; the public repository's code and outcome files are
+  working records. The protocol is described in the paper and its plans.
 
 \item {\bf Crowdsourcing and research with human subjects}
   \item[] Question: For crowdsourcing experiments and research with human
