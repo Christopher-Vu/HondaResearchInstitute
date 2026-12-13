@@ -1261,14 +1261,13 @@ their range and spare the others. The finalists fit that, but the infraction
 log, counted by route, does not. Counted by distinct pairs, it rose from the
 dev pool to H27 while m23 fell (Seed copies, below).
 % measured (post hoc, protocol efb2b82 committed before run.py): matched size and two seeds per pair, medians over 20 draws at 34, 50 and 67 pairs and the full pool at 100; H27 m23 minus the lowest two-seed dev pool -0.015, -0.20, -0.31, -0.37, "lower" at all four sizes (verdict all_sizes); B3-infraction -0.02, +0.10, +0.02, -0.12, lower at 34 and 100 only; m40 +0.04, +0.06, -0.14, -0.27; paired check, H27 m23 below the two-seed mean in 8 of 12 usable draws at 34 pairs, 14 of 20 at 50 and 16 of 20 at 67; at 34 pairs the median draw scores one unit; no intervals (results/h21/h27-pool-size/report.md:17-19, :36-51, :79-89; summary.json b, read here); review 2026-12-12 r21 fix (c), concern 131
+% review 2026-12-13 r22 fix (c), concern 147 (r21's D14 open item): "At 34 pairs it is nominal" (results/h21/h27-pool-size/report.md:17-19); at 34 pairs the median draw admits one unit (report.md:55-61); paired check on the same pair set: H27's m23 below the mean of the three two-seed pools in 8 of 12 usable draws at 34 pairs (8 dropped for lack of units), 14 of 20 at 50 and 16 of 20 at 67, no size flagged fragile (report.md:47-49); resumed worker 20261213-054634-18546 folded the counts into the existing sentence, since a separate three-line sentence pushed the next paragraph over and left a stretched page 15
 A later check, with its protocol committed first, matched size and two seeds
 per pair: on random subsets of 34, 50 and 67 pairs (medians of 20 draws) and
 on the full pools, H27's m23 is below all three two-seed dev pools at every
-size, by 0.015 to 0.37. The infraction log is also lower at 34 and 100 pairs,
-so the gap is m23's own only at 50 and 67, and these medians carry no interval.
-% review 2026-12-13 r22 fix (c), concern 147 (r21's D14 open item): "At 34 pairs it is nominal" (results/h21/h27-pool-size/report.md:17-19); at 34 pairs the median draw admits one unit (report.md:55-61); paired check on the same pair set: H27's m23 below the mean of the three two-seed pools in 8 of 12 usable draws at 34 pairs (8 dropped for lack of units), 14 of 20 at 50 and 16 of 20 at 67, no size flagged fragile (report.md:47-49)
-The 34-pair gap is nominal, and there the median draw admits one unit. Draw by
-draw on the same pairs, H27's m23 is below the three pools' mean in 8 of 12
+size, by 0.015 (nominal) to 0.37. The infraction log is also lower at 34 and
+100 pairs, so the gap is m23's own only at 50 and 67. These medians carry no
+interval; paired draw by draw, H27's m23 is below the pools' mean in 8 of 12
 usable draws at 34 pairs, 14 of 20 at 50 and 16 of 20 at 67.
 
 % measured (post hoc): fresh minus 67-pair draws m23 -0.70 [-1.70, -0.16]; share at or below 1.8% (m23), 4.2% (m40), 4.6% (B3-behaviour), 7.5% (B3-infraction) (results/h21/floor-ratio-ci/report.md, Answer, Part 2); details and tags in Appendix E
@@ -1842,12 +1841,13 @@ tags, \code{closed-loop-freeze-P} (2026-12-04, 15:16 PT) and
   (e.g., data splits, hyperparameters, how they were chosen, type of optimizer,
   etc.) necessary to understand the results?
   \item[] Answer: \answerYes{}
-  % review 2026-12-13 r22 fix (a), concern 146: Section 5 gives both lanes' learning rates, Lane P's 2 epochs, the 1:1 mix and the seeds (lines "All three were fine-tuned ..." and "Its learning rate is 3e-5"), not Lane T's epochs; the plan fixes 2 epochs for both lanes and "the trainers' default schedule otherwise" and names no optimiser (docs/prereg-closed-loop.md:127-133)
+  % review 2026-12-13 r22 fix (a), concern 146: Section 5 gives both lanes' learning rates, Lane P's 2 epochs, the 1:1 mix and the seeds (lines "All three were fine-tuned ..." and "Its learning rate is 3e-5"), not Lane T's epochs; the plan fixes 2 epochs for both lanes and "the trainers' default schedule otherwise" and names no optimiser (docs/prereg-closed-loop.md:127-133; its only mention is "fresh optimiser" at :127); resumed worker 20261213-054634-18546 dropped "default optimiser", which the plan does not say
   \item[] Justification: Pools, seeds, units and the m03 recipe are in
   Section~\ref{sec:setup}; the closed-loop learning rates, Lane P's epochs, the
   mix and the seeds are in Section~\ref{sec:loop}, fixed without tuning. Lane T's
-  2 epochs and the trainers' default optimiser and schedule are only in the plan
-  (\code{docs/prereg-closed-loop.md}, sections 2, 5 and 6).
+  2 epochs and the trainers' default schedule are only in the plan
+  (\code{docs/prereg-closed-loop.md}, sections 2, 5 and 6), which says each arm
+  starts a fresh optimiser but does not name its type.
 
 \item {\bf Experiment statistical significance}
   \item[] Question: Does the paper report error bars suitably and correctly
