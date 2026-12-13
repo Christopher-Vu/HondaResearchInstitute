@@ -1,0 +1,36 @@
+s27-28 393 100 pairs ['F2D_Animals', 'F2D_BadParking', 'F2D_ConstructionPedestrian', 'F2D_ConstructionPermutations', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestriansOnRoad'] {'m23': 1.271, 'm40': 1.375, 'B3_infraction': 1.886, 'B3_behaviour': 1.186} U4 {'m23': 1.353, 'm40': 1.671, 'B3_infraction': 2.099, 'B3_behaviour': 1.337}
+s27-29 395 100 pairs ['F2D_Animals', 'F2D_BadParking', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestriansOnRoad'] {'m23': 2.792, 'm40': 1.589, 'B3_infraction': 2.076, 'B3_behaviour': 1.191} U4 {'m23': 3.288, 'm40': 1.806, 'B3_infraction': 2.106, 'B3_behaviour': 1.296}
+s28-29 390 99 pairs ['F2D_BadParking', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestriansOnRoad'] {'m23': 2.665, 'm40': 1.326, 'B3_infraction': 1.821, 'B3_behaviour': 1.498} U4 {'m23': 2.665, 'm40': 1.326, 'B3_infraction': 1.821, 'B3_behaviour': 1.498}
+s27-28-29 589 100 pairs ['F2D_BadParking', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestriansOnRoad', 'F2D_RightConstruction'] {'m23': 2.778, 'm40': 1.995, 'B3_infraction': 2.107, 'B3_behaviour': 1.771} U4 {'m23': 2.916, 'm40': 2.084, 'B3_infraction': 2.234, 'B3_behaviour': 1.718}
+{
+ "axes_equal_committed": {
+  "s27-28": {
+   "m23": true,
+   "m40": true,
+   "B3_infraction": true,
+   "B3_behaviour": true
+  },
+  "s27-28-29": {
+   "m23": true,
+   "m40": true,
+   "B3_infraction": true,
+   "B3_behaviour": true
+  }
+ },
+ "readings": {
+  "primary": {
+   "m23": "seed 29",
+   "m40": "pool size",
+   "B3_infraction": "not seed 29 alone",
+   "B3_behaviour": "no clear answer"
+  },
+  "U4": {
+   "m23": "seed 29",
+   "m40": "no clear answer",
+   "B3_infraction": "not seed 29 alone",
+   "B3_behaviour": "pool size"
+  }
+ },
+ "clear": true
+}
+exit 0

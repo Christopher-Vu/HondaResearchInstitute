@@ -5,6 +5,7 @@
 % jin2026eventsae, babu2026depthwise, hanselmann2022king, zhang2024chatscene, safe2025, jia2024bench2drive;
 % each entry's comment gives the record), and 7 are cited only here (gerstenecker2025plant2, holm1979simple, efron1987better,
 % efron1993introduction, davison1997bootstrap, field2007bootstrapping, jaccard1912distribution).
+% Cite audit r17 (2026-12-13) added Renz2025cvpr's DOI, so now 21 match docs/paper/refs.bib and 10 differ.
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): fail2drive [confirmed]
 % verified 2026-12-10 (cite audit r10): crossref https://api.crossref.org/works/10.1109/iros61738.2026.11777025
@@ -28,12 +29,15 @@
 % verified 2026-12-10 (cite audit r10): https://openaccess.thecvf.com/content/CVPR2025/html/Renz_SimLingo_Vision-Only_Closed-Loop_Autonomous_Driving_with_Language-Action_Alignment_CVPR_2025_paper.html
 % (citation_* metadata: title, four authors, CVPR 2025, pp. 11993-12003); abstract: SimLingo "is based on a vision language
 % model (VLM)" and handles "(1) closed-loop driving, (2) vision-language understanding, and (3) language-action alignment"
+% doi added 2026-12-13 (cite audit r17): crossref https://api.crossref.org/works/10.1109/CVPR52734.2025.01120 (title, the
+% same four authors, 2025 IEEE/CVF CVPR, pp. 11993-12003, IEEE, 2025-06-10), as for the other CVPR entries
 @inproceedings{Renz2025cvpr,
   title     = {{SimLingo}: Vision-Only Closed-Loop Autonomous Driving with Language-Action Alignment},
   author    = {Renz, Katrin and Chen, Long and Arani, Elahe and Sinavski, Oleg},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   pages     = {11993--12003},
   year      = {2025},
+  doi       = {10.1109/CVPR52734.2025.01120},
   eprint    = {2503.09594},
   archivePrefix = {arXiv},
   note      = {Code (Apache-2.0): https://github.com/RenzKa/simlingo; dataset on Hugging Face under a Wayve non-commercial licence}
@@ -233,6 +237,9 @@
 % read 2026-12-11 (cite audit r13): arxiv.org/html/2603.19183v2, section 1 "We offer Dr. VLA, an open-source and user-friendly
 % software package for SAE training, feature evaluation, and policy steering"; section 3.2 defines the per-feature statistics
 % (episode coverage, onset count, activation magnitude, run length); PMLR index still lists CoRL only up to 2025 (v305)
+% checked 2026-12-13 (cite audit r17): the arXiv API lists "Monroe Kennedy", but the paper's own author line
+% (arxiv.org/html/2603.19183v2) reads "Monroe Kennedy III" and the authors' README BibTeX (github.com/swannaiden/drvla)
+% gives "Kennedy III, Monroe", so the suffix stays
 @inproceedings{swann2026sparse,
   title     = {Sparse Autoencoders Reveal Interpretable and Steerable Features in {VLA} Models},
   author    = {Swann, Aiden and McGranahan, Lachlain and Buurmeijer, Hugo and Kennedy III, Monroe and Schwager, Mac},
@@ -461,6 +468,17 @@
 % render without a browser; zbmath.org 403; api.zbmath.org TLS chain not verifiable (not bypassed). Step levels from a
 % secondary source only: en.wikipedia.org Holm-Bonferroni method, Formulation, "Is P_1 <= alpha/m? If so, reject H_1 and
 % continue to the next step, otherwise EXIT", then alpha/(m-1), "P_k <= alpha/(m+1-k)"; its cite gives issue 2, MR 538597
+% rechecked 2026-12-12 (cite audit r16): openalex still closed (only the www.ime.usp.br copy, not used). Peer-reviewed open
+% secondary (CC BY): Giacalone et al., BMC Med. Res. Methodol. 18:81, 2018 (PMC6054729, read via eutils): "if the first
+% p-value is greater than or equal to alpha/K, the procedure is stopped ... the second p-value is compared to alpha/(K-1)
+% ... until the i-th ordered p-value is such that: p(i) >= alpha/(K-i+1)"; its ref. 26 gives "Scand J Stat 1979 6 2 65
+% 70", so issue 2 now has a peer-reviewed reference list behind it; the primary text is still unread
+% rechecked 2026-12-13 (cite audit r17): openalex still closed (only the www.ime.usp.br copy, not used); crossref
+% bibliographic search finds no record (top hits are Holland and Copenhaver 1987 and Bretz et al. 2009); crossref
+% 10.2307/4615733 404; archive.org has no Scand. J. Stat. 1979 scan; semantic scholar search rate-limited (429)
+% semantic scholar retried 2026-12-13 (cite audit r17): paper b0ebbcf7, externalIds DOI 10.2307/4615733 (a JSTOR id that
+% crossref does not register, so no doi field here), isOpenAccess false; a web search found only JSTOR and the same
+% unauthorised www.ime.usp.br copy (not used); the primary text is still unread
 @article{holm1979simple,
   title   = {A Simple Sequentially Rejective Multiple Test Procedure},
   author  = {Holm, Sture},
@@ -490,6 +508,25 @@
 % tandfonline 403; DiCiccio and Efron 1996 (Statist. Sci. 11:189-228, openalex bronze OA) is behind a projecteuclid bot
 % check; the R boot package's boot.ci.Rd cites "Efron, B. (1987) Better bootstrap confidence intervals" for its "bca"
 % type (secondary); JASA text still not read
+% rechecked 2026-12-12 (cite audit r16): openalex still closed. Peer-reviewed open secondary: Hesterberg, The American
+% Statistician 69(4):371-386, 2015 (crossref 10.1080/00031305.2015.1089789; read as arXiv 1411.5279v1): "The bootstrap BCa
+% confidence interval (Efron, 1987) makes use of another kind of bias estimate, the fraction of the bootstrap distribution
+% that is <= theta-hat"; JASA text still not read
+% arXiv lists only v1 of 1411.5279 (2014-11-19; export.arxiv.org API, 2026-12-12), so the quote is the preprint's; the
+% peer-reviewed TAS wording was not read and may differ
+% corrected 2026-12-13 (cite audit r17): the r16 line above is wrong about the TAS paper. Its published text (PubMed
+% Central PMC4784504, Taylor & Francis Open Select, read via eutils) has no BCa sentence and does not cite Efron 1987;
+% it calls arXiv 1411.5279 "Hesterberg (2014)", "a longer version of this article", so the quote is from that longer,
+% not peer-reviewed version only. Peer-reviewed open secondary instead: Efron and Narasimhan, J. Comput. Graph. Stat.
+% 29(3):608-619, 2020 (doi 10.1080/10618600.2020.1714633; PMC7958418, author manuscript): "The bca level-alpha endpoints
+% (Efron, 1987), (2.2) theta-hat_bca(alpha) = G^-1 Phi(z0 + (z0 + z(alpha)) / (1 - a (z0 + z(alpha))))", and "Lemma 1
+% of Efron (1987) shows that (2.4)-(2.6) implies that the bca formula (2.2) gives correct confidence interval
+% endpoints"; (2.2) is what results/h21/bca-floor/run.py:155-158 computes; openalex and semantic scholar still closed
+% also 2026-12-13 (cite audit r17): the book's companion R package boot 1.3-32 (CRAN; "Functions and datasets for
+% bootstrapping from the book ... by A. C. Davison and D. V. Hinkley") computes BCa in bca.ci as
+% "adj.alpha <- pnorm(w + (w+zalpha)/(1-a*(w+zalpha)))", the same (2.2), and boot.ci.Rd lists "Efron, B. (1987) Better
+% bootstrap confidence intervals (with Discussion). JASA 82, 171--200" (pages with the discussion; crossref gives the
+% article alone as 171-185). JASA text still unread: no Stanford or DTIC report version found by web search
 @article{efron1987better,
   title   = {Better Bootstrap Confidence Intervals},
   author  = {Efron, Bradley},
@@ -533,6 +570,25 @@
 % boot.ci.Rd (boot 1.3-32) "the basic bootstrap interval", "The formulae ... can be found in Chapter 5 of Davison and
 % Hinkley (1997)"; the paper's own basic interval is [2t - q(0.975), 2t - q(0.025)] (results/h21/bca-floor/run.py:165-167),
 % equal to scipy's method="basic" (tests/test_bca_floor.py:29)
+% rechecked 2026-12-12 (cite audit r16): openalex still closed. Peer-reviewed open secondary: Hesterberg, The American
+% Statistician 69(4):371-386, 2015 (arXiv 1411.5279v1, Sec. 5.4): "the reverse bootstrap percentile interval, called 'basic
+% bootstrap confidence limits' in (Davison and Hinkley, 1997)", and "The reverse percentile interval is (2 theta-hat -
+% q_{1-alpha/2}, 2 theta-hat - q_{alpha/2})", which is the interval run.py:165-167 computes; the book's text is still unread
+% arXiv lists only v1 of 1411.5279 (2014-11-19; export.arxiv.org API, 2026-12-12), so the quote is the preprint's; the
+% peer-reviewed TAS wording was not read and may differ
+% rechecked 2026-12-13 (cite audit r17): the published TAS text, read from PubMed Central PMC4784504 (Taylor & Francis
+% Open Select), Sec. 4.2: "The reverse bootstrap percentile interval (called "basic bootstrap confidence interval" in
+% Davison and Hinkley 1997) is a common interval"; eq. (3): "(theta-hat - q_{1-alpha/2}, theta-hat - q_{alpha/2}) =
+% (2 theta-hat - Q_{1-alpha/2}, 2 theta-hat - Q_{alpha/2}), where Q_alpha is the quantile of the bootstrap distribution
+% of theta-hat*". So the peer-reviewed wording supports the name and the formula (r16's "limits" and Sec. 5.4 are the
+% longer arXiv version's); openalex and semantic scholar closed, archive.org no copy, statwww.epfl.ch TLS still fails;
+% the book's own text is still unread
+% also 2026-12-13 (cite audit r17): the book's companion R package boot 1.3-32 (CRAN, written by A. Canty for the book)
+% defines "basic.ci" with the comment "Basic bootstrap confidence method" and returns "2*t0-qq", the quantiles at
+% (1+conf)/2 and (1-conf)/2, i.e. (2 theta-hat - Q_{1-alpha/2}, 2 theta-hat - Q_{alpha/2}); boot.ci.Rd: "The formulae on
+% which the calculations are based can be found in Chapter 5 of Davison and Hinkley (1997)". Cambridge Core's chapter 5
+% page (doi 10.1017/CBO9780511802843.006) gives no summary or readable preview; the Google Books API refused (daily
+% quota 0); statwww.epfl.ch/davison/BMA still fails certificate checks (curl and a second fetcher)
 @book{davison1997bootstrap,
   title     = {Bootstrap Methods and their Application},
   author    = {Davison, A. C. and Hinkley, D. V.},

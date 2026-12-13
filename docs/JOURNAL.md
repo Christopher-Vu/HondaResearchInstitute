@@ -5,6 +5,243 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — Mock paper review round 23: best-of-N null, rival-fix disclosure, intro caveat and pool-size hedge
+
+A hostile reviewer round (`results/h21/review-20261213-r23.md`, worker `20261213-110021-19148`) decided round 22's open items, added the newly landed best-of-N null result (`results/h21/best-of-n-null/report.md`), and made a fresh pass over Sections 3–4 (including figure captions against `make_figures.py`) and Appendices A–D. Scores are unchanged (Soundness 2, Presentation 3, Contribution 2, Overall 4, Confidence 4).
+
+- **Four edits landed in `docs/mock-paper/neurips/main.tex` (`40db93c`).** Finding 1's introduction bullet now states that the pooled caption rule is unconfirmed while keeping its four lines (concern 149). Appendix D now reports the best-of-N null, where random projections of m23's approach-window space make m23 ordinary for a best-of-300 search (concern 153). Appendix G now discloses that the primary rival (B3-behaviour) had a 100-frame cache bug fixed at the freeze before the comparison plan (concern 150). Section 4.2's "Pool size matters for these ratios" is hedged to "These ratios change with the pool" (concern 154), and checklist item 6 notes that the optimiser type is set in the external planners' training code (146 follow-up).
+- **Build (measured by worker `20261213-110021-19148`).** `docs/mock-paper/neurips/mock-paper-neurips.pdf` rebuilt: 23 pages, body line counts on pages 1–9 unchanged, 0 undefined references, 0 overfull boxes, 0 BibTeX warnings.
+- **Left open for round 24.** Body citation of the best-of-N null if a line frees on page 6 (153), double-blind anonymity packaging (151), closed-loop round 2 once an interval exists (152), reconciled try count (144), and a fresh pass over Appendix E.
+
+No new score was computed, and nothing under `gaps/sealed/`, `docs/paper/` or UniAD data was read.
+
+---
+
+## 2026-12-13 — H27 seed pairs: m23's fresh-seed rise comes with seed 29, not with a third seed
+
+H27 tested the two frozen finalists (m23 and m40) on SimLingo seeds the selection never saw. m23's ratio to the
+random-group floor (how many times better than grouping failures at random) was 1.27 on seeds 27 + 28 and 2.78 once
+seed 29 was added. An earlier rescore could not say whether that rise came from seed 29 itself or from having three
+seeds per pair instead of two. This analysis (robustness item D15, post hoc and descriptive) scored every two-seed
+subset of the three fresh seeds with the locked read's rows, units rule, metric and floor, and 2,000 pair-bootstrap
+draws. It took five sessions because four workers hit the usage limit; this one merged the last branch, checked the
+saved outputs and finished.
+
+- **Answer (measured).** Both pools that hold seed 29 score m23 high: 2.79 (27 + 29) and 2.66 (28 + 29). Both paired
+  differences against 27 + 28 have intervals wholly above 0. Three seeds add no clear rise over either seed-29 pool.
+  The same reading holds on the four units every pool shares. Under the protocol's fixed rules m23 reads "seed 29",
+  which the protocol counts as a clear answer, so `research/findings.md` item 5 got one sentence.
+- **Controls.** The infraction log, a fixed rule with no fitting, shows no seed-29 rise. m40 and the two B3 logs rise
+  with the third seed instead, partly because the three-seed pool's floor is lower.
+- **Limit.** With three seeds, "seed 29 is high" and "seeds 27 + 28 together are low" are the same observation. One
+  model, three overlapping pools, no multiplicity correction. H27's locked `no_conclusion` does not change.
+- **Checks.** Three earlier runs saved byte-identical `results.json` files; this session recomputed the 27 + 29 pool on
+  both unit sets and matched every number exactly, then checked every number in the report against `results.json`.
+
+Files: `results/h21/h27-seed-pairs/` (protocol, amendments, `run.py`, `report.md`).
+
+---
+
+## 2026-12-13 — Mixture of probabilistic PCA (j143-j145): no lead, family stopped after 3 tries
+
+This family tried a new way to group SimLingo's 174 failing routes on the H21b dev pool. A mixture of probabilistic
+PCA (principal component analysis) is a model of all frames as K overlapping clouds. Each cloud lies near a flat
+q-dimensional subspace, with a little noise in every direction. Each route is described by the share of its frames
+that each cloud explains, and Ward then groups the routes. Four workers ran it in a chain, because three hit usage
+limits or a killed background job. This session merged the last branch, checked the work and wrote the report
+(`results/h21/j143/report.md`).
+
+- **No lead (measured).** The rank-averaged differences from m23 were j143 −0.093 [−0.227, +0.031], j144 −0.067
+  [−0.165, +0.024] and j145 −0.101 [−0.219, +0.002]. A lead needs the whole interval above zero. The three rows
+  score 0.187 to 0.222 against m23's 0.288. That is the same band as the earlier subspace, codeword and hidden Markov
+  rows, and like them it loses the PedestriansOnRoad gap.
+- **What the tries changed.** j143 chose the number of clouds by a fit criterion (BIC, Bayesian information
+  criterion) that counts every frame. It picked the largest grid corner, where some clouds fit only one or a few
+  routes. j144 counted each route once instead. j145 allowed bigger subspaces after a scout, whose rule was written
+  down before it ran, found a better fit there. A second scout found nothing better, so the stop rule ended the
+  family at 3 of 5 tries.
+- **What was found (measured).** The model is meant to give each frame a soft share over clouds. In practice almost
+  every frame falls wholly in one cloud (median largest share 1.00). The groupings are also less stable than the
+  hidden Markov rows (0.47 to 0.56 against 0.83 to 0.84).
+- **Checked here.** Each row in `VARIANTS.md` was committed before its score. Every stated score equals what the
+  saved score files print when rerun. No new score was computed.
+- **Try count.** `origin/main` counts 304. An unlanded branch (`origin/lw/20261213-054642-17529`) scored j148 and
+  also wrote 304 + 1. So j143 to j145 are 305 to 307 if this lands first, and 306 to 308 otherwise. The orchestrator
+  reconciles it.
+
+H27, `gaps/sealed/`, `docs/paper/` and UniAD data were not read.
+
+---
+
+## 2026-12-13 — Method search j133 to j134: routes placed in a curved (hyperbolic) space, no lead, stopped after two tries
+
+This search asked whether the failing routes of the SimLingo dev pool (H21b, 593 routes, 174 failing) form nested
+families, and whether a space shaped for nesting would group them better than m23, the current best method. A
+hyperbolic space has room that grows very fast with distance from its centre, so a tree fits into it with little
+squashing; Poincare embeddings (Nickel and Kiela 2017, citation unverified) place a graph in such a ball, with depth
+as distance from the centre and branch as direction. Each route was joined to its 10 nearest routes in m15's space,
+that graph was placed in a five-dimensional ball, and the failing routes were grouped by distance in the ball (j133)
+or, as the one-change follow-up, by direction only (j134). Six workers built this in turn because of usage limits;
+this session checked the last worker's saved, uncommitted output (one refit with the committed code gave identical
+groups), committed both rows before either score, then scored them. Details: `results/h21/j133/report.md`.
+
+- **No lead (measured).** Rank-averaged score minus m23: j133 −0.092 [−0.241, −0.000], j134 −0.114 [−0.241, −0.005];
+  both intervals end at or below zero. Both keep CustomObstacles and Wall at m23's level and lose PedestriansOnRoad
+  (top-10 0.068 and 0.085 against m23's 0.444), the same pattern as every family since j71.
+- **Why it failed, from checks that read no outcome.** The neighbour graph is only loosely tree-like, and the ball
+  keeps it barely better than a flat space of the same size (mean average precision 0.39 against 0.36; the original
+  points score 0.91). In the ball, the distance between two failing routes mostly tracks how deep they sit
+  (Spearman 0.78), not where they are, so j133 split them into one group of about 170 plus single routes. Grouping by
+  direction (j134) gave balanced groups, but they were unstable (0.63 over 80% subsamples) and unlike m15's.
+- **Stopped after 2 of 5 tries.** The stop rule's conditions hold: two tries below m23 and no label-free sign of a
+  third grouping (no dimension, neighbour count or seed brings back m15's small groups). Nothing was frozen and H27 was
+  not read. The try count written is 309 and 310: `origin/main` counts 304, and four unlanded rows (j143 to j145 on
+  `origin/lw/20261213-054626-31695`, j148 on `origin/lw/20261213-054642-17529`) come before; the orchestrator
+  reconciles.
+
+---
+
+## 2026-12-13 — Mock paper review round 22: blind only on the test pool, 304 tries, honest checklist
+
+The mock paper (`docs/mock-paper/neurips/main.tex`) is a practice NeurIPS submission that a hostile "reviewer" agent
+reads each round. Round 22 read the parts earlier rounds had read least: the abstract and introduction against the
+results they cite, the limitations against `docs/WHAT_BROKE.md`, and the checklist answers against the files they
+name. The first worker on this round hit its usage limit after writing the review and most fixes; this session
+merged its branch, checked every fix against its source, finished two of them, rebuilt the PDF and wrote the open
+items. The review is `results/h21/review-20261213-r22.md`; it raises ten concerns, numbered 143 to 152.
+
+- **Six factual fixes landed.** The abstract and introduction said UniAD's outcomes were all unseen before the
+  pre-registered read, but a one-seed dev screen had been driven and partly seen before the plan was tagged; they now
+  say the test pool was blind (143). The try count is now "at least 304", recounted here from `VARIANTS.md` (144).
+  Two checklist answers said nothing was released, which the open-access answer contradicts (145). The settings
+  answer claimed Section 5 gave Lane T's epochs, and the first fix then named a "default optimiser" that the plan
+  never names; it now says the plan does not name the optimiser type (146). Appendix E now gives the paired draw
+  counts behind the H27 matched-size result and marks the 34-pair gap as nominal (147). A sentence that stated as
+  settled that ratios compare cleanly only between pools of similar size is now hedged (148).
+- **One layout fix.** The first version of 147 added three lines that left page 15 with stretched gaps; the counts
+  now sit inside the existing sentence and add one line.
+- **Build (measured):** 23 pages, the body still ends on page 9 at the same line, no undefined references, no
+  overfull boxes, no BibTeX warnings. Comparing the old and new PDF text, only the intended sentences change.
+- **Left open (judgment calls for round 23):** the introduction's Finding 1 bullet lacks the abstract's caveat on the
+  pooled caption rule (no spare line on page 2); whether to disclose that the main rival's code was fixed before the
+  plan; strings that would break anonymity in a double-blind version; and whether to cite the unfinished closed-loop
+  round 2 once it has an interval. The checklist still answers "Yes" on settings although no cited file names the
+  optimiser type.
+
+No score was computed, and nothing under `gaps/sealed/`, `docs/paper/` or UniAD data was read.
+
+---
+
+## 2026-12-13 — Citation audit round 17 of the NeurIPS mock paper: no wrong citation, one wrong evidence note fixed
+
+A citation audit checks that each reference in the mock paper (`docs/mock-paper/neurips/main.tex`) says what the
+sentence claims, and that each bib entry's authors, year, venue and title match the publisher's record. A first worker
+began this round and hit its usage limit after saving a report skeleton and one fix; this session merged that branch
+and finished the round.
+
+- **Review round 21 added no citation, and the four it reworded around still hold.** The Jaccard definition was
+  checked against Jaccard's 1912 paper (p. 39, read from an archive.org scan), and the three bootstrap intervals
+  (percentile, BCa, basic) against the sources quoted below.
+- **One evidence note from round 16 was wrong, and it is fixed.** Round 16 recorded that Hesterberg's 2015 paper in
+  *The American Statistician* credits the BCa interval (the "bias-corrected and accelerated" bootstrap interval) to
+  Efron 1987. The published paper does not; only its longer arXiv version does. The note now points to Efron and
+  Narasimhan 2020, a peer-reviewed paper that states the BCa formula and credits Efron 1987. The citation in the paper
+  was never wrong; only the evidence behind it was.
+- **The original texts of Holm 1979, Efron 1987 and Davison and Hinkley 1997 are still unread.** Every open route
+  from this laptop failed (closed access, bot checks, a broken certificate, an API quota). New support came from the
+  R package `boot`, written for Davison and Hinkley's book: it computes the basic and BCa intervals with the same
+  formulas as our `results/h21/bca-floor/run.py` (measured by reading its source).
+- **All 38 bib entries match their Crossref or arXiv records (checked).** SimLingo's entry gained its DOI, which
+  changed only page 11 of the PDF. `docs/paper/refs.bib` still differs in 10 entries, among them SAFE's wrong page
+  range and Fail2Drive's out-of-date "To appear"; they are listed for Chris and that file was not edited.
+- The sources named by the j113 to j143 method families (SNF, aIB, CCA, HMM, consensus clustering, Poincaré
+  embeddings, mixtures of probabilistic PCA) now have checked metadata in the report, ready for a paper that names them.
+
+Report: `results/h21/cite-audit-neurips-20261213-r17.md`, including a "Still open" list for round 18.
+
+---
+
+## 2026-12-13 — Best-of-N null: m23's score is ordinary for a search of about 300 tries
+
+About 300 tries have now been scored on the H21b dev pool, and m23 (rank-averaged 0.288) is still the best. When you
+try many groupings and keep the best, the best one scores high partly by luck. This analysis (D16, post hoc and
+descriptive) asks how high the best of N groupings made **without failure labels** would score by chance on this
+pool. That reference is called a "best-of-N null". Two nulls were built. Null A shuffles which routes sit in m15's
+groups but keeps the group sizes (m23 is m15's groups pooled with whole-route L8). Null B cuts m15's own activation
+space with Ward clustering after a random projection, so its groups are spatially coherent but still label-free. The
+protocol and the reading rule were committed before any number (27c8cc5). The run itself was done by a worker that
+then hit its usage limit; this session copied its outputs, reran the committed code (identical draws, byte for
+byte), recomputed every quantile and reading separately, and wrote the report.
+
+- **The locked rule reads "ordinary for a best-of-300" (measured).** The best of 300 null B draws has median 0.346,
+  above m23's 0.288, and this holds in every one of 2,000 pair-resampling draws. At N = 1 m23 reads "unusual" by a
+  margin of 0.0004, at N = 5 "inconclusive", at N = 53 "ordinary"; the N = 1 and N = 53 labels are not stable under
+  pair resampling.
+- **The two nulls disagree (measured).** No null A draw reaches m23 (0 of 20,000; best 0.280), so the group sizes
+  alone do not explain it. Null B draws reach m23 in 4.6% of single draws, so cuts of the same space often do as well.
+  If the ~300 correlated tries behave like fewer than about 15 independent draws, the reading would weaken.
+- **Every j family's best row is ordinary by N = 53**, and all but three (j51, j53, j94) already by N = 5.
+
+Nothing was frozen and H27 was not read. One protocol deviation (a Monte Carlo seed label) is recorded in the report.
+Two later families (j128+, j138+) were placed outside the locked row set. A sentence was added to
+`research/findings.md` (Lessons). Details: `results/h21/best-of-n-null/report.md`.
+
+---
+
+## 2026-12-12 — Method search j128-j129: grouping failures by hidden driving regimes finds no lead
+
+The search looks for a way to group SimLingo's failing routes that beats m23, the current best method, on the H21b
+dev pool. This family used a hidden Markov model (HMM): a model that explains a route's sequence of frames as a walk
+through a few hidden regimes, each with its own typical activations. One HMM with 8 regimes was fitted on the frames
+of all 593 routes, with no pass/fail labels. Each failing route was then described by how long it sat in each regime
+and how it moved between them, and similar routes were grouped. An HMM had been tried before (j09) but only scored on
+its own, so j128 changed one thing: it pooled j09's groups with m23's whole-route groups, the way m23 is built. This
+session resumed a worker that hit its usage limit; its unsaved j128 score was rerun and matched byte for byte.
+
+- **Two tries, both below m23 (measured).** j128 (all frames) scores 0.185 rank-averaged against m23's 0.288:
+  −0.103 [−0.243, −0.004]. j129 (only the last 20 frames of each route) scores 0.180: −0.109 [−0.241, −0.001]. Both
+  are above the behaviour baseline and both lose the PedestriansOnRoad type, as the earlier rows did. The family
+  stopped under its rule.
+- **Why j129.** Three regimes last 22 to 37 frames, so an average over 50 frames mostly records the early part of a
+  route. Reading only the last 20 frames changed the main regime of 27% of failing routes and gave a different, equally
+  stable grouping. It scored the same.
+- **A bug fixed.** The previous worker's unfinished j129 code had a variable that hid a function of the same name, so
+  the script crashed. It was renamed (`d9b9ddd`); j128's output did not change.
+- **What it means.** The HMM groupings are the most stable of the recent families (0.83 to 0.84 under resampling),
+  but they never form the small groups that m15 forms, and the score does not move.
+
+Try count: this worker counts j128 and j129 as tries 303 and 304, after j138 and j139 on another unlanded branch;
+the orchestrator reconciles on landing. Nothing was frozen, and H27 was not read. Details:
+`results/h21/j128/report.md` and the j128+ section of `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
+---
+
+## 2026-12-12 — Mock paper review round 21: the pool-size rise is weaker than the paper said
+
+This session finished the 21st hostile review of the NeurIPS-format mock paper (`docs/mock-paper/neurips/main.tex`).
+Two earlier sessions had started it and stopped at a usage limit. Their commits and the citation audit round 16 were
+merged here, and the PDF was rebuilt once. Report: [`review-20261212-r21.md`](../results/h21/review-20261212-r21.md).
+
+- **One body sentence claimed too much after a new check.** It said that random subsets of the dev pool "show the
+  same rise" of m23's score-to-floor ratio as the pool grows. The new pool-size check (`results/h21/h27-pool-size/`)
+  used 20 random draws instead of 10. On those draws, the three-seed rise is 0.35, which reads no conclusion
+  (measured). At two seeds per pair, the rise is seen in one of three dev pools and not on the fresh seeds. The
+  sentence now says so, and Appendices D and E give the details.
+- **Two other new results went where the paper already made the claim.**
+  - m23, refit without pair `f2d-86`, builds no group to replace it (top-10 match 0.073 against 0.444, measured).
+  - H27's m23 is below every two-seed dev pool at every matched size. But the infraction log, which no search
+    touched, is also lower at 34 and 100 pairs.
+- **One factual error:** the checklist said that the body gives GPU types. Since the H27 section was shortened, only
+  Appendix E does.
+- **Six wording fixes.** One of them removes a person's name from the body, which a double-blind submission cannot
+  have.
+- **The try count is 300** (`VARIANTS.md:2760`, recounted).
+
+Fifteen concerns were raised (128 to 142), and all are fixed. The body still ends on page 9. Open for round 22: whether
+"so a ratio compares cleanly only between pools of similar size" still follows from the evidence, and an anonymised
+repository for any submission version.
+
+---
 
 ## 2026-12-12 — Round 2 plan v2: published baseline, failure-mass metric, two new scenario kinds
 
@@ -40,6 +277,31 @@ routes (5.5%, the agent's coverage call) fall in situations the hazard list alre
 stop and report, so target data generation is on hold until Chris decides between stopping and competing on harder
 versions of shared situations. A voice-chat pack for that review is in `chris-plans/voice-context/` (git-ignored).
 API spend so far about $5 (estimate). Mode names and specs stay off git; `VARIANTS.md` rows 5 and 8 carry the numbers.
+
+---
+
+## 2026-12-12 — Consensus clustering as m23's grouping step: no lead, family stopped (j138-j139)
+
+This session resumed a method search that an earlier worker had started before it hit its usage limit. The question
+was whether evidence-accumulation consensus clustering can group the 174 failing routes of the H21b dev pool better
+than m23 does. Consensus clustering runs many quick k-means clusterings and lets them vote: two routes count as
+close when many of the runs put them in one group. The earlier worker had scored one try, j138 (votes on m15's own
+layer-8 points). This session first checked j138's numbers against its saved outputs and reran its grouping. Both
+matched exactly.
+
+j138 re-found m15's grouping almost exactly. Its co-membership Spearman with m15's was 0.884, where 0.9 marks a
+collapse (measured). So the one next try, j139, let the votes come from four layers (5, 8, 10 and 20) in turn
+instead of layer 8 alone. The row was committed before scoring. j139 tied m23: its rank-averaged difference from m23
+is −0.000 [−0.051, +0.052], and its top-10 score equals m23's on every unit (measured). The four-layer vote moved the
+grouping back to m23's small groups. j138 was −0.055 [−0.165, +0.070]. Neither interval is above zero, so there is no
+lead, no held-out protocol and no H27 read. The family stopped after 2 of its 5 tries under its stop rule.
+
+The report also compares this method with j113, which fused the same four layers by similarity network fusion. j113
+fuses similarity networks and j139 fuses the votes of many groupings. On the same four layers they gave very
+different groupings (co-membership Spearman 0.326, measured). The Fred and Jain 2005 citation is still unverified.
+
+Report: `results/h21/j138/report.md`. Rows: j138 and j139 in `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`
+(tries 301 and 302 by this worker's count; the orchestrator reconciles them with the parallel j128+ and j133+).
 
 ---
 
