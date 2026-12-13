@@ -5,6 +5,35 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — Citation audit round 17 of the NeurIPS mock paper: no wrong citation, one wrong evidence note fixed
+
+A citation audit checks that each reference in the mock paper (`docs/mock-paper/neurips/main.tex`) says what the
+sentence claims, and that each bib entry's authors, year, venue and title match the publisher's record. A first worker
+began this round and hit its usage limit after saving a report skeleton and one fix; this session merged that branch
+and finished the round.
+
+- **Review round 21 added no citation, and the four it reworded around still hold.** The Jaccard definition was
+  checked against Jaccard's 1912 paper (p. 39, read from an archive.org scan), and the three bootstrap intervals
+  (percentile, BCa, basic) against the sources quoted below.
+- **One evidence note from round 16 was wrong, and it is fixed.** Round 16 recorded that Hesterberg's 2015 paper in
+  *The American Statistician* credits the BCa interval (the "bias-corrected and accelerated" bootstrap interval) to
+  Efron 1987. The published paper does not; only its longer arXiv version does. The note now points to Efron and
+  Narasimhan 2020, a peer-reviewed paper that states the BCa formula and credits Efron 1987. The citation in the paper
+  was never wrong; only the evidence behind it was.
+- **The original texts of Holm 1979, Efron 1987 and Davison and Hinkley 1997 are still unread.** Every open route
+  from this laptop failed (closed access, bot checks, a broken certificate, an API quota). New support came from the
+  R package `boot`, written for Davison and Hinkley's book: it computes the basic and BCa intervals with the same
+  formulas as our `results/h21/bca-floor/run.py` (measured by reading its source).
+- **All 38 bib entries match their Crossref or arXiv records (checked).** SimLingo's entry gained its DOI, which
+  changed only page 11 of the PDF. `docs/paper/refs.bib` still differs in 10 entries, among them SAFE's wrong page
+  range and Fail2Drive's out-of-date "To appear"; they are listed for Chris and that file was not edited.
+- The sources named by the j113 to j143 method families (SNF, aIB, CCA, HMM, consensus clustering, Poincaré
+  embeddings, mixtures of probabilistic PCA) now have checked metadata in the report, ready for a paper that names them.
+
+Report: `results/h21/cite-audit-neurips-20261213-r17.md`, including a "Still open" list for round 18.
+
+---
+
 ## 2026-12-13 — Best-of-N null: m23's score is ordinary for a search of about 300 tries
 
 About 300 tries have now been scored on the H21b dev pool, and m23 (rank-averaged 0.288) is still the best. When you
