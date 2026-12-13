@@ -70,6 +70,41 @@ PY
   cmp $TMPDIR/j143-pool.json $OUT/axes/j143.json && echo pool identical
 }
 
+# q_scout, rule fixed before it ran (label-free: activations and pass/fail only). j144's route BIC put q on the grid's edge
+# (q 8). Fit K 6, 8, 12 at q 10 and 12 (seed 0, j143's EM). If no cell beats j144's route BIC 66,926.2, q 8 stands and
+# there is no label-free sign of another grouping from this edge, so the section stops. If one does, the least such cell's
+# source is built; j145 is that cell only if its source's median best-match Jaccard to j144's source is below 0.7.
+q_scout() {
+  $PY - <<'PY'
+import json
+from pathlib import Path
+import numpy as np
+from discovery import j123_aib, j143_mppca as m
+from discovery.j76_sfa import load
+ids, failing, _, clouds = j123_aib.route_clouds(Path("results/savio/f2d-h21b/pool/cache-w50.npz"),
+                                                Path("results/savio/f2d-h21b/pool/frames.npz"))
+x = np.concatenate(clouds)
+n, d = x.shape
+rows = []
+for k in (6, 8, 12):
+    for q in (10, 12):
+        fit = m.fit_mppca(x, k, q)
+        row = {"k": k, "q": q, "loglik": round(fit["trace"][-1], 1), "params": m.parameter_count(d, k, q),
+               "iterations": len(fit["trace"]), "converged": fit["converged"]}
+        row["route_bic"] = round(m.route_bic(row, n, len(clouds)), 1)
+        rows.append(row)
+        print(json.dumps(row), flush=True)
+best = min(rows, key=lambda r: r["route_bic"])
+if best["route_bic"] >= 66926.2:
+    print("no cell beats j144's route BIC 66926.2: stop")
+else:
+    j144 = json.loads(Path("results/h21/j143/axes/j144-source.json").read_text())["axes"]
+    axes = m.source(clouds, failing, ids, "scout", best["k"], best["q"])[0][0]
+    match = [round(float(v), 2) for v in load("j71_motifs").best_match(axes, j144)]
+    print("least", best["k"], best["q"], "source to j144's source", match, "median", float(np.median(match)))
+PY
+}
+
 # Run by worker 20261212-193628-22412, under bash:
 # setup; time source_pool j143 > $OUT/j143-labelfree.txt 2>&1      # BIC picks K and q
 # Run by worker 20261213-054626-31695 (outputs above copied from the first worker's saved folder), under bash:
@@ -78,3 +113,4 @@ PY
 # source_pool j144 --select routes --grid $OUT/axes/j143-source.json > $OUT/j144-labelfree.txt 2>&1   # row before score
 # $PY $OUT/match.py $OUT/axes/j144-source.json $OUT/axes/j143-source.json; $PY $OUT/match.py $OUT/axes/j144.json $OUT/axes/j143.json
 # score j144 306 > $OUT/j144-score.txt 2>&1
+# q_scout > $OUT/j144-q-scout.txt 2>&1
