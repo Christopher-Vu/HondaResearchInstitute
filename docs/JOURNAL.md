@@ -5,6 +5,37 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — Mock paper review round 22: blind only on the test pool, 304 tries, honest checklist
+
+The mock paper (`docs/mock-paper/neurips/main.tex`) is a practice NeurIPS submission that a hostile "reviewer" agent
+reads each round. Round 22 read the parts earlier rounds had read least: the abstract and introduction against the
+results they cite, the limitations against `docs/WHAT_BROKE.md`, and the checklist answers against the files they
+name. The first worker on this round hit its usage limit after writing the review and most fixes; this session
+merged its branch, checked every fix against its source, finished two of them, rebuilt the PDF and wrote the open
+items. The review is `results/h21/review-20261213-r22.md`; it raises ten concerns, numbered 143 to 152.
+
+- **Six factual fixes landed.** The abstract and introduction said UniAD's outcomes were all unseen before the
+  pre-registered read, but a one-seed dev screen had been driven and partly seen before the plan was tagged; they now
+  say the test pool was blind (143). The try count is now "at least 304", recounted here from `VARIANTS.md` (144).
+  Two checklist answers said nothing was released, which the open-access answer contradicts (145). The settings
+  answer claimed Section 5 gave Lane T's epochs, and the first fix then named a "default optimiser" that the plan
+  never names; it now says the plan does not name the optimiser type (146). Appendix E now gives the paired draw
+  counts behind the H27 matched-size result and marks the 34-pair gap as nominal (147). A sentence that stated as
+  settled that ratios compare cleanly only between pools of similar size is now hedged (148).
+- **One layout fix.** The first version of 147 added three lines that left page 15 with stretched gaps; the counts
+  now sit inside the existing sentence and add one line.
+- **Build (measured):** 23 pages, the body still ends on page 9 at the same line, no undefined references, no
+  overfull boxes, no BibTeX warnings. Comparing the old and new PDF text, only the intended sentences change.
+- **Left open (judgment calls for round 23):** the introduction's Finding 1 bullet lacks the abstract's caveat on the
+  pooled caption rule (no spare line on page 2); whether to disclose that the main rival's code was fixed before the
+  plan; strings that would break anonymity in a double-blind version; and whether to cite the unfinished closed-loop
+  round 2 once it has an interval. The checklist still answers "Yes" on settings although no cited file names the
+  optimiser type.
+
+No score was computed, and nothing under `gaps/sealed/`, `docs/paper/` or UniAD data was read.
+
+---
+
 ## 2026-12-13 — Best-of-N null: m23's score is ordinary for a search of about 300 tries
 
 About 300 tries have now been scored on the H21b dev pool, and m23 (rank-averaged 0.288) is still the best. When you
