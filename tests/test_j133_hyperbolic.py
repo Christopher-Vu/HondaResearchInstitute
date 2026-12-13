@@ -93,3 +93,17 @@ def test_axes_hold_failing_routes_only_and_the_embedding_reads_no_outcome():
     assert set().union(*cut2) == failing_ids and sum(map(len, cut2)) == len(failing_ids)
     flipped = j133.source(points, ~failing, ids, "s", dim=3, k=5)
     assert np.array_equal(flipped["embedding"], fitted["embedding"])  # graph and embedding never read pass/fail
+
+
+def test_angle_grouping_ignores_radius_and_keeps_subtrees():
+    rng = np.random.default_rng(5)
+    embedding = rng.uniform(-0.5, 0.5, size=(12, 3))
+    rescaled = embedding * rng.uniform(0.1, 1.9, size=(12, 1))
+    assert np.allclose(j133.angle_distances(embedding), j133.angle_distances(rescaled), atol=1e-12)
+    edges, levels = balanced_tree()
+    n, leaves = sum(map(len, levels)), np.array(levels[-1])
+    embedding, _ = j133.fit_poincare(n, edges)
+    failing = np.zeros(n, bool)
+    failing[leaves] = True
+    _, partition = j133.average_linkage_axes(j133.angle_distances(embedding), failing, [str(i) for i in range(n)], "t")
+    assert as_groups(partition(3), leaves) == [leaves[i:i + 27].tolist() for i in range(0, 81, 27)]

@@ -31,12 +31,18 @@ The 174 failing routes are grouped by average linkage on their pairwise Poincare
 schedule (cache_methods.axes_from_partitions: cuts 2, 3, 5, then 6, 7, ... until 10 distinct axes, largest first
 within a cut). Reads activations and pass/fail only.
 
+j134 (`--grouping angle`) changes one thing: average linkage reads the angle at the ball's centre between the failing
+routes' directions, not their Poincare distance. In a Poincare embedding of a hierarchy the radius carries depth and
+the direction carries the branch; for two points near the rim d(u, v) is about d(0, u) + d(0, v) plus a term in their
+angle, so when the failing routes sit at different depths near the rim the summed depth can swamp the branch.
+
 Diagnostics: the Ward gate (Ward on the points must reproduce m15-source.json); graph edges, degree and components;
 Gromov's four-point delta of the graph's hop metric over sampled quadruples, relative to its diameter (0 for a tree);
 the final loss; the Spearman of Poincare distance with hop distance over all connected pairs; graph reconstruction
 mean average precision (MAP, Nickel and Kiela's measure) of the Poincare embedding beside a Euclidean PCA of the
 points with the same dimension and the 32-dimensional points themselves; radius quantiles of the failing routes; the
-Spearman of Poincare with m15's Euclidean distance; per cut 2 to 12 the group sizes and groups of 1 or 2 routes;
+Spearman of Poincare with m15's Euclidean distance, with the two routes' summed depth d(0, u) + d(0, v), and of the
+angle with m15's Euclidean distance (all over failing pairs); per cut 2 to 12 the group sizes and groups of 1 or 2 routes;
 axis sizes; stability over 5 random 80% subsamples of the failing routes (graph and embedding refitted, passing routes
 kept); best-match Jaccard to m15's axes and to average linkage on m15's Euclidean points; j65's co-membership checks
 and the co-membership Spearman with m23; and, report only, the source at other dimensions, neighbour counts and
@@ -87,6 +93,15 @@ def pairwise_distances(embedding: np.ndarray) -> np.ndarray:
     distance = poincare_distance(x[:, None], x[None]).numpy()
     np.fill_diagonal(distance, 0.0)
     return distance
+
+
+def angle_distances(embedding: np.ndarray) -> np.ndarray:
+    """Angle at the ball's centre between two routes' directions: which branch a route is on, with its radius (how deep
+    it sits) removed."""
+    unit = embedding / np.linalg.norm(embedding, axis=1, keepdims=True)
+    angle = np.arccos(np.clip(unit @ unit.T, -1.0, 1.0))
+    np.fill_diagonal(angle, 0.0)
+    return angle
 
 
 def rsgd_step(x: torch.Tensor, grad: torch.Tensor, lr: float) -> torch.Tensor:
@@ -169,7 +184,7 @@ def gromov_delta(edges: np.ndarray, n: int, samples: int = 20000, seed: int = 0)
 
 
 def average_linkage_axes(distance: np.ndarray, failing: np.ndarray, ids: list[str], name: str) -> tuple[list[dict], callable]:
-    """Average linkage on the failing routes' Poincare distances, cut on m15's schedule; the first BUDGET axes."""
+    """Average linkage on the failing routes' distances, cut on m15's schedule; the first BUDGET axes."""
     rows = np.flatnonzero(failing)
     sub = distance[np.ix_(rows, rows)]
     tree = linkage(sub[np.triu_indices(len(rows), 1)], method="average")
@@ -178,12 +193,14 @@ def average_linkage_axes(distance: np.ndarray, failing: np.ndarray, ids: list[st
 
 
 def source(points: np.ndarray, failing: np.ndarray, ids: list[str], name: str, dim: int = DIM, k: int = NEIGHBOURS,
-           seed: int = 0) -> dict:
-    """kNN graph on every route, Poincare embedding, average linkage on the failing routes."""
+           seed: int = 0, grouping: str = "poincare") -> dict:
+    """kNN graph on every route, Poincare embedding, average linkage on the failing routes by Poincare distance or, with
+    grouping "angle", by the angle between their directions."""
     edges = knn_edges(points, k)
     embedding, loss = fit_poincare(len(points), edges, dim, seed)
     distance = pairwise_distances(embedding)
-    axes, partition = average_linkage_axes(distance, failing, ids, name)
+    grouped_by = distance if grouping == "poincare" else angle_distances(embedding)
+    axes, partition = average_linkage_axes(grouped_by, failing, ids, name)
     return {"axes": axes, "partition": partition, "edges": edges, "embedding": embedding, "distance": distance,
             "loss": loss}
 
@@ -255,6 +272,8 @@ def main() -> None:
     parser.add_argument("--dim", type=int, default=DIM)
     parser.add_argument("--k", type=int, default=NEIGHBOURS)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--grouping", choices=("poincare", "angle"), default="poincare",
+                        help="average linkage on Poincare distance (j133) or on the angle between directions (j134)")
     parser.add_argument("--name", default="j133-poincare")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -263,18 +282,22 @@ def main() -> None:
     ward = cm.axes_from(points, failing, ids, "ward")[:BUDGET]
     if [set(a["rollouts"]) for a in ward] != [set(a["rollouts"]) for a in json.loads(args.m15.read_text())["axes"]]:
         raise SystemExit("j133: Ward on these points does not reproduce m15-source.json")
-    settings = {"dim": args.dim, "k": args.k, "seed": args.seed}
+    settings = {"dim": args.dim, "k": args.k, "seed": args.seed, "grouping": args.grouping}
     fitted = source(points, failing, ids, args.name, **settings)
     axes, rows = fitted["axes"], np.flatnonzero(failing)
     failing_points, failing_ids = failing_only(points, failing, ids)
     radius = np.linalg.norm(fitted["embedding"][rows], axis=1)
+    failing_pairs = np.triu_indices(len(rows), 1)
+    depth = 2 * np.arctanh(radius)  # Poincare distance from the centre
+    pair_spearman = lambda a, b: round(float(spearmanr(a[np.ix_(rows, rows)][failing_pairs], b)[0]), 4)
     average = cm.axes_from(points, failing, ids, "average", cluster="average")[:BUDGET]
     m23 = json.loads(args.m23.read_text())["axes"]
     checks = {"ward_reproduces_m15_source": True} | graph_summary(fitted["edges"], len(ids)) | {
         "final_loss": round(fitted["loss"], 4)} | reconstruction(points, fitted, args.dim) | {
         "failing_radius_quantiles": [round(float(v), 4) for v in np.quantile(radius, (0, 0.1, 0.5, 0.9, 1))],
-        "spearman_poincare_with_m15_distance": round(float(spearmanr(
-            fitted["distance"][np.ix_(rows, rows)][np.triu_indices(len(rows), 1)], pdist(failing_points))[0]), 4),
+        "spearman_poincare_with_m15_distance": pair_spearman(fitted["distance"], pdist(failing_points)),
+        "spearman_poincare_with_summed_depth": pair_spearman(fitted["distance"], (depth[:, None] + depth[None])[failing_pairs]),
+        "spearman_angle_with_m15_distance": pair_spearman(angle_distances(fitted["embedding"]), pdist(failing_points)),
         "cuts": cut_summary(fitted["partition"]), "axes": len(axes),
         "best_match_to_m15": [round(v, 2) for v in j71.best_match(axes, ward)],
         "m15_best_match_in_source": [round(v, 2) for v in j71.best_match(ward, axes)],
