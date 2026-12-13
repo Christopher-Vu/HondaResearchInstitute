@@ -107,4 +107,16 @@ def test_source_is_deterministic_and_uses_failing_routes_only():
 def test_parameter_count_and_bic_choice():
     assert j143_mppca.parameter_count(D, 3, D - 1) == 3 * (D + D * (D + 1) // 2) + 2  # full covariance GMM
     grid = [{"k": 2, "q": 1, "bic": 5.0}, {"k": 4, "q": 3, "bic": 1.0}, {"k": 32, "q": 8, "bic": 3.0}]
-    assert j143_mppca.choose(grid) == {"k": 4, "q": 3, "at_grid_edge_k": False, "at_grid_edge_q": False}
+    assert j143_mppca.choose(grid) == {"k": 4, "q": 3, "criterion": "frame BIC", "at_grid_edge_k": False,
+                                       "at_grid_edge_q": False}
+
+
+def test_route_bic_counts_each_route_once():
+    big = {"k": 32, "q": 8, "loglik": -10000.0, "params": 300}
+    small = {"k": 4, "q": 2, "loglik": -12000.0, "params": 20}
+    for row in (big, small):
+        row["bic"] = -2 * row["loglik"] + row["params"] * np.log(10000)
+        assert np.isclose(j143_mppca.route_bic(row, 10000, 10000), row["bic"])  # one frame per route: the frame BIC
+    assert j143_mppca.choose([big, small])["k"] == 32
+    assert j143_mppca.choose([big, small], 10000, 100) == {"k": 4, "q": 2, "criterion": "route BIC",
+                                                              "at_grid_edge_k": False, "at_grid_edge_q": False}

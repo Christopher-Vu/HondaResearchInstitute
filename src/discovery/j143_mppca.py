@@ -15,6 +15,8 @@ over its valid frames (the 50-frame window j123 reads, 21 to 50 frames); Ward on
 (Euclidean distance there is the Hellinger distance times sqrt 2, as j109) gives one tree, cut on m15's schedule
 (cache_methods.axes_from_partitions: cuts 2, 3, 5, then 6, 7, ... until 10 distinct axes, largest first within a cut).
 K and q are the pair of least BIC on the frames over a grid fixed before any output, unless --k and --q are given.
+j144 (--select routes): the pair of least BIC with each route counted as one observation (route_bic); --grid reuses the
+grid an earlier output saved, so the 54 fits are not repeated.
 Reads activations and pass/fail only.
 """
 from __future__ import annotations
@@ -196,10 +198,27 @@ def stability(clouds, failing, ids, axes, k: int, q: int, seeds: int = 5) -> dic
             "fit_seed_median": round(float(np.median(by_seed)), 3)}
 
 
-def choose(grid: list[dict]) -> dict:
-    best = min(grid, key=lambda r: r["bic"])
-    return {"k": best["k"], "q": best["q"], "at_grid_edge_k": best["k"] in (GRID_K[0], GRID_K[-1]),
-            "at_grid_edge_q": best["q"] in (GRID_Q[0], GRID_Q[-1])}
+def route_bic(row: dict, frames: int, routes: int) -> float:
+    """BIC with each route as one observation: the frames' log-likelihood scaled by routes / frames and the penalty
+    log(routes). Frames within a route are serially dependent, so the frame BIC counts each route's evidence about
+    frames / routes times over."""
+    return -2 * row["loglik"] * routes / frames + row["params"] * np.log(routes)
+
+
+def choose(grid: list[dict], frames: int | None = None, routes: int | None = None) -> dict:
+    """The grid pair of least frame BIC, or of least route BIC when routes is given."""
+    best = min(grid, key=lambda r: r["bic"] if routes is None else route_bic(r, frames, routes))
+    return {"k": best["k"], "q": best["q"], "criterion": "frame BIC" if routes is None else "route BIC",
+            "at_grid_edge_k": best["k"] in (GRID_K[0], GRID_K[-1]), "at_grid_edge_q": best["q"] in (GRID_Q[0], GRID_Q[-1])}
+
+
+def saved_grid(path: Path, frames: int, dims: int) -> list[dict]:
+    """The BIC grid an earlier output of this script saved, if it was fitted on the same frames over the same grid."""
+    saved = json.loads(path.read_text())["diagnostics"]
+    cells = {(r["k"], r["q"]) for r in saved["bic_grid"]}
+    if (saved["frames_all_routes"], saved["dims"]) != (frames, dims) or cells != {(k, q) for k in GRID_K for q in GRID_Q}:
+        raise SystemExit(f"j143: {path} holds a grid for other frames or another grid")
+    return saved["bic_grid"]
 
 
 def main() -> None:
@@ -210,6 +229,9 @@ def main() -> None:
     parser.add_argument("--m23", type=Path, required=True, help="m23.json, for the co-membership check")
     parser.add_argument("--k", type=int, help="components; with --q, skips the BIC choice (the grid is still reported)")
     parser.add_argument("--q", type=int, help="latent dimensions per component")
+    parser.add_argument("--select", choices=("frames", "routes"), default="frames",
+                        help="choose K and q by frame BIC (j143) or by route BIC, each route one observation (j144)")
+    parser.add_argument("--grid", type=Path, help="an earlier output whose BIC grid is reused instead of refitted")
     parser.add_argument("--name", default="j143-mppca")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -225,8 +247,11 @@ def main() -> None:
     if [set(a["rollouts"]) for a in ward] != [set(a["rollouts"]) for a in json.loads(args.m15.read_text())["axes"]]:
         raise SystemExit("j143: Ward on these points does not reproduce m15-source.json")
     x = np.concatenate(clouds)
-    grid = bic_grid(x)
-    chosen = choose(grid) | ({"k": args.k, "q": args.q, "overridden": True} if args.k and args.q else {})
+    grid = saved_grid(args.grid, *x.shape) if args.grid else bic_grid(x)
+    for row in grid:
+        row["route_bic"] = round(route_bic(row, len(x), len(clouds)), 1)
+    chosen = choose(grid, len(x), len(clouds) if args.select == "routes" else None)
+    chosen |= {"k": args.k, "q": args.q, "overridden": True} if args.k and args.q else {}
     (axes, partition), mixtures, fit = source(clouds, failing, ids, args.name, chosen["k"], chosen["q"])
     rows = np.flatnonzero(failing)
     failing_points, failing_ids = failing_only(points, failing, ids)
@@ -245,7 +270,8 @@ def main() -> None:
         clouds, failing, ids, axes, chosen["k"], chosen["q"])
     out = {"method": args.name, "settings": vars(args) | {
         "cache": str(args.cache), "frames": str(args.frames), "m15": str(args.m15), "m23": str(args.m23),
-        "output": str(args.output), "fit_seed": 0, "init": "k-means n_init 4, hard responsibilities",
+        "output": str(args.output), "grid": str(args.grid) if args.grid else None, "fit_seed": 0,
+        "init": "k-means n_init 4, hard responsibilities",
         "max_iter": MAX_ITER, "tol_per_frame": TOL, "noise_floor": NOISE_FLOOR, "grid_k": GRID_K, "grid_q": GRID_Q,
         "route_descriptor": "mean responsibility over all valid frames (window 50, 21 to 50 frames)",
         "cache_keys": "cache-w50.npz route_id, meta (success), driving_queries[:, 1 (window), 8]; frames.npz route_id, "
