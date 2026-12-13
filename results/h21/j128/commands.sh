@@ -48,3 +48,9 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 
 
 # Run by this worker, in this order, under bash.
+# Worker 20261212-143734-10861 ran: setup; source_pool j128 > $OUT/j128-labelfree.txt 2>&1 (about 90 s; row committed
+# before score, 318575c); score j128 302 into its uncommitted wip, then hit its usage limit.
+# Worker 20261212-193602-9658 merged that branch, fixed a name clash in the j129 code (d9b9ddd) and reran:
+# $PY -m pytest -q tests/test_j128_hmm.py                            # 5 pass, 51 s
+# time source_pool j128                                              # 96 s; source and pooled axes identical to the committed ones
+# score j128 303 > $OUT/j128-score.txt 2>&1                          # 3.9 s; byte-identical to the wip score; no lead
