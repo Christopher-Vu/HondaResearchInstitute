@@ -1,0 +1,4 @@
+{"k": 2, "q": 10, "loglik": -1664292.1, "params": 617, "iterations": 42, "converged": true, "route_bic": 71354.9}
+{"k": 3, "q": 10, "loglik": -1513319.1, "params": 926, "iterations": 54, "converged": true, "route_bic": 67212.5}
+{"k": 4, "q": 10, "loglik": -1461608.2, "params": 1235, "iterations": 51, "converged": true, "route_bic": 67090.9}
+no cell beats j145's route BIC 66238.3: stop
