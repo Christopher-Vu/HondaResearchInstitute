@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# LAPTOPWORKER 20261212-143738-6363, 2026-12-12, resumed from worker 20261212-093455-19536 (cfcaa2c). Exact commands,
+# LAPTOPWORKER 20261212-143738-6363, 2026-12-12, resumed from worker 20261212-093455-19536 (cfcaa2c); then
+# 20261212-193609-13444 (j134 option, 2bd288c) and 20261213-004116-14359 (this run). Exact commands,
 # in order, from the clone root. Exploratory, dev, H21b only. Built from results/h21/j123/commands.sh.
 # Source under bash (zsh does not split $GAPS): `source results/h21/j133/commands.sh`, then run the blocks at the end.
 set -euo pipefail
@@ -45,5 +46,10 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 
 
 
-# Run by this worker, in this order, under bash.
-# setup; time source_pool j133 > $OUT/j133-labelfree.txt 2>&1      # row committed before score
+# Run by worker 20261213-004116-14359, in this order, under bash (the earlier 18-minute j133 run in the saved wip was
+# rerun here with the committed code, not copied).
+# setup
+# { time source_pool j133; } > $OUT/j133-labelfree.txt 2>&1                    # j133 row committed before score
+# { time source_pool j134 --grouping angle; } > $OUT/j134-labelfree.txt 2>&1   # label-free only, run beside j133's
+# score j133 305 > $OUT/j133-score.txt 2>&1
+# score j134 306 > $OUT/j134-score.txt 2>&1                                    # only after j134's row is committed
