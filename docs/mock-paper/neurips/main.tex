@@ -91,10 +91,11 @@ describes what is in view and does not read the driving model.
 Second, in a descriptive analysis added after the read, we divide each score by
 a floor from random groups. From SimLingo's test pool, which the activation
 search had used, to the blind model, captions and two activation views that
-average the model's tokens over a window before each failure kept 0.93 or more
+% review 2026-12-12 r21 fix (d), concern 134 (r20 open item): the abstract gave retention as decimals (0.93; 0.27 to 0.45; 0.61) beside a floor ratio (0.95 times), while the introduction and Sections 4.2 and 6 say "93% or more"; shares now read as percentages everywhere, ratios as decimals; same values (transfer.json; research/findings.md:13-15)
+average the model's tokens over a window before each failure kept 93\% or more
 of their score-to-floor ratio. Behaviour, a sparse-dictionary rival and the two search
-finalists kept 0.27 to 0.45 of theirs, grouping by the simulator's infraction
-log kept 0.61, and behaviour sits at the floor on the blind model (0.95 times).
+finalists kept 27\% to 45\% of theirs, grouping by the simulator's infraction
+log kept 61\%, and behaviour sits at the floor on the blind model (0.95 times).
 % measured: A2 87.1%, A0 88.0%, +1.0 points [-4.1, 8.0], 34 routes (results/closed-loop/score-P.json)
 % measured: TF++ A2 79.8%, A0 87.4%, +7.7 points [0.0, 16.3], p 0.027, Holm level 0.025, not passed; 27 routes (results/closed-loop/score-T.json, holm.json)
 Third, in a pre-registered closed-loop test, retraining on scenarios written
@@ -291,7 +292,8 @@ Several details were recorded after the tag, among them these three. The layer a
 (the last) and the late timing of the interim read were both recorded before any
 UniAD outcome was read. The pooled caption rule (each model's median over its
 own runs) was recorded after the interim read but before any pooled caption
-score, and it still awaits Chris's confirmation.
+% review 2026-12-12 r21 fix (d), concern 142: a double-blind submission names no person; the rule is still unconfirmed (docs/STATUS.md:15, open box "confirm the pooled-caption reading recorded in the prereg"; docs/prereg-views.md:55-57, "for Chris to confirm"), worded as the abstract words it ("a pooling rule for the caption row that is not yet confirmed")
+score, and it is not yet confirmed.
 % design: "Nothing changes between the two reads: not the rows, units, metric or rules" (docs/prereg-views.md, UniAD reads); measured: interim 869 routes, final 1,198 on the full 6-seed pool (comparison-table.md:5, :64); review 2026-12-08 r3 fix (d)
 The final read's full pool contains the routes whose outcomes the interim read
 had already seen (869 routes), so ``blind'' for the result of record
@@ -341,7 +343,8 @@ was tagged. Exploratory tries on the dev pool continued after the tag, and the
 % measured: running count 283 after j85, "281 + 2 = 283 methods tried", diffusion-map family j78-j79 stopped after 2 of 5 tries ("279 + 2 = 281", VARIANTS.md:2400; results/h21/j78/report.md:3-6) and log-Euclidean covariance family j83-j85 stopped after 2 scored tries, j84 label-free only, not scored and not counted (VARIANTS.md:2460, :2463; results/h21/j83/report.md:3-7, "H21b has now been read by 283 tries"), all dated 2026-12-10; recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 53 counted try rows in the nineteen exploratory tables after it (55 rows, r17's 50 plus j78, j79 at :2395 and j83, j84, j85 at :2457, minus the unscored j72 and j84) = 283; "at least" kept because tries run in parallel worktrees; review 2026-12-11 r18 fix (a), concern 47
 % measured: running count 287 after j92, "285 + 2 = 287 methods tried, reconciled after parallel j86-j87": Grassmann family j86-j87 "283 + 2 = 285" (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2531) and affinity-propagation family j91-j92 (VARIANTS.md:2596), all four rows dated 2026-12-11; recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 57 counted try rows in the twenty-one exploratory tables after it (59 rows, r18's 55 plus j86, j87 at :2526 and j91, j92 at :2591, minus the unscored j72 and j84) = 287; "at least" kept because tries run in parallel worktrees; review 2026-12-11 r19 fix (a), concern 47
 % measured: running count 295 after j109, "293 + 2 = 295 methods tried, reconciled after parallel j103-j104": isolation-tree family j93-j94 "287 + 2 = 289" (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2665), OPTICS family j98-j99 "289 + 2 = 291" (:2681), wavelet-energy family j103-j104 "291 + 2 = 293" (:2697; results/h21/j103/report.md:5-6) and topic-model family j108-j109 (:2713; results/h21/j108/report.md:5-6), all eight rows dated 2026-12-11 (:2662-2663, :2678-2679, :2694-2695, :2710-2711), no lead; recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 65 counted try rows in the twenty-five exploratory tables after it (67 rows, r19's 59 plus j93, j94 at :2660, j98, j99 at :2676, j103, j104 at :2692 and j108, j109 at :2708, minus the unscored j72 and j84) = 295; the metric-admission, seed-repeat, pair-influence and resample-key checks are rescores, not tries (results/h21/metric-admission-sensitivity/report.md:3-4; results/h21/seed-repeat-inflation/report.md:5-6; results/h21/pair-influence/report.md:16; results/h21/resample-key/report.md:5-6); "at least" kept because tries run in parallel worktrees; review 2026-12-11 r20 fix (a), concern 47, reapplied 2026-12-12 after d567ae8 (r20 had 291)
-running count reached at least 295 by \mbox{2026-12-11}; none of them entered this
+% measured: running count 300 after j124, "298 + 2 = 300 methods tried, reconciled after parallel j113-j114 and j118": similarity-network-fusion family j113-j114 "295 + 2 = 297" (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2729; results/h21/j113/report.md:3-8), regularised-CCA family j118 "297 + 1 = 298" (:2744; results/h21/j118/report.md:3-8) and information-bottleneck family j123-j124 (:2760; results/h21/j123/report.md:3-9), all five rows dated 2026-12-12 (:2726-2727, :2742, :2757-2758), no lead; recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 70 counted try rows in the twenty-eight exploratory tables after it (72 rows, r20's 67 plus j113, j114 at :2724, j118 at :2740 and j123, j124 at :2755, minus the unscored j72 and j84) = 300; the h27-pool-size and pair-influence-refit checks are rescores and refits of frozen rows, not tries (results/h21/h27-pool-size/report.md:5-6; results/h21/pair-influence-refit/report.md:31-33); the paper states no count of families; "at least" kept because tries run in parallel worktrees; review 2026-12-12 r21 fix (a), concern 128
+running count reached at least 300 by \mbox{2026-12-12}; none of them entered this
 comparison.
 % measured: freeze record: finalists chosen "on the full dev record (A2's list)": score on SimLingo's test pool (sprint_score.py, mean over gaps of the best Jaccard among the first 10 distinct axes; gaps PedestriansOnRoad, FullyBlocked, BadParking; m23 0.372, m40 0.398), the H21 seed-24 replication as context (CustomObstacles, Wall, PedestriansOnRoad; m23 0.364, "the gain is on Wall"), stability under resampling (docs/prereg-fail2drive.md:145, :191-195, :212-217; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:8-9, :120-123, :615, :672, :706, :718, :864, :911-918); SimLingo primary units incl. all three gaps (docs/research/comparison-table.md, Where the leads come from); later dev reports use CustomObstacles, PedestriansOnRoad, Wall (results/h21/top10-secondary/protocol.md:22-23); review 2026-12-09 r6 fix (a)
 % date: tag f2d-freeze-1 2026-11-16 23:03 PT (git tag); dev-pool seeds 25 and 26 first cached 2026-11-19, job 41570198 (docs/JOURNAL.md, 2026-11-19 entry "H21b caches built"); review 2026-12-09 r6 fix (a)
@@ -410,11 +413,14 @@ B7-pool & Statistics of a sparse dictionary's latents on the queries, after
 % review 2026-12-10 r16 fix (d), concern 97: a unit is built from pilot_slice (generalisation) routes only, so a failing base twin is never in it (docs/research/experiments/f2d-unpooled/view_score.py:87-88)
 For one unit, the \emph{rank-averaged best match} takes, for each $k$ from 1 to
 10, the best Jaccard overlap between the unit's failing generalisation routes and any of the
-method's first $k$ axes, and averages those ten values. The Jaccard overlap~\citep{jaccard1912distribution} of
+method's first $k$ axes, and averages those ten values. It is 1 only when the
+first axis is exactly those routes.
+% review 2026-12-12 r21 fix (d), concern 133: "A method's score is the mean over units. It is 1 only when the first axis is exactly those routes" read as a claim about the method's mean, which cannot reach 1 when two disjoint units share one first axis; the sentence now follows the per-unit definition it is about (view_score.py: best Jaccard over the first k axes, averaged over k = 1..10, then the mean over units; docs/research/comparison-table.md:46-48)
+The Jaccard overlap~\citep{jaccard1912distribution} of
 two sets is the size of their intersection over the size of their union. A
-method's score is the mean over units. It is 1 only when the first axis is
-exactly those routes. Pooled scores are a fixed mean over the units
-of all three models.
+% review 2026-12-12 r21, concern 133 cost: "over the units of all three models" -> "over all three models' units", same meaning, wins back the line the moved sentence took (page 4 ends as before)
+method's score is the mean over units. Pooled scores are a fixed mean over all
+three models' units.
 
 \paragraph{Intervals and decision rule.}
 Routes in one Fail2Drive pair share a road, so they are not independent.
@@ -580,7 +586,8 @@ Captions and the two window-mean activation views kept 93\% or more of their lev
 chance on the blind model: retention is 1.16 for \code{img-mean}, 1.01 for
 \code{query-mean} and 0.93 for the caption row. Behaviour, the sparse
 dictionary and the two search finalists kept under half of theirs (B3-behaviour
-0.45, m40 0.36, B7-pool 0.35, m23 0.27), and the infraction log kept 0.61.
+% review 2026-12-12 r21 fix (d), concern 139 (concern 134 follow-up): "kept" takes a share and "retention is" a decimal everywhere else, but here "the infraction log kept 0.61" beside the abstract's "kept 61%"; same value, B3-infraction retention 0.61 (transfer.json, tag above; research/findings.md:15)
+0.45, m40 0.36, B7-pool 0.35, m23 0.27), and the infraction log kept 61\%.
 % measured (post hoc): m23 2.40 -> 0.65, m40 2.47 -> 0.88, B3-behaviour 2.10 -> 0.95 (docs/mock-paper/figures/make_figures.py; floors from results/h21/chance-floor/chance.json null2 best_size_mean; scores from report.md sections A and C)
 The two finalists fell from 2.40 (m23) and 2.47 (m40) times the floor on SimLingo to 0.65 and 0.88 times
 it on UniAD, at or below what random groups score.
@@ -626,12 +633,15 @@ units), so on single seeds few units and a small pool come together. (m23's 2.40
 Figure~\ref{fig:transfer} is on the test pool, with 7 units instead of 6.)
 % review 2026-12-10 r14 cut, paired with the rank-transfer sentence added below: the subset medians (m23 1.51 to 2.11, B3-infraction 2.09 to 2.38; results/h21/pool-size/report.md:13-16) are given only in Appendix D now, with their tags (r13 named this paragraph as a cut candidate)
 % review 2026-12-10 r14 fix (d), concern 91: "Its" and "confirm this" pointed back past a parenthetical; the 2.40 is m23's SimLingo test-pool ratio, 0.150 / 0.0625 (line 546 tag; results/h21/chance-floor/report.md, section A), and what the subsets show is m23's rise with pool size (Appendix D; results/h21/pool-size/report.md:13-16)
-Random subsets of 34, 50 and 67 pairs, checked protocol-first, show the same rise
-(Appendix~\ref{app:inflation}).
+% measured (post hoc, protocol efb2b82 before run.py): on 20 draws per size instead of 10, the three-seed pool's m23 34-pair median is 1.76 (the first 10 draws reproduce pool-size's 1.51), so the rise to the full pool's 2.11 falls from 0.60 to 0.35, "no_conclusion" under the 0.5 bar; at two seeds per pair m23 rises +0.72 (no24, "replicates"), +0.19 (no25) and +0.48 (no26), and +0.02 on H27 ("does_not_replicate"), so the locked reading is "not seen at two seeds per pair" (results/h21/h27-pool-size/report.md:10-16, :26-34; summary.json a.rise_34_to_100, cells.h21b3, read here); review 2026-12-12 r21 fix (b), concern 129: "show the same rise" held for the ten-draw check only
+Random subsets of 34 to 67 pairs, checked protocol-first, showed the same rise on
+ten draws, but not clearly on twenty, and at two seeds per pair only in one of
+three dev pools, not on H27 (Appendix~\ref{app:inflation}).
 So a ratio compares cleanly only between pools of similar size.
 % measured (post hoc): subsets grow from a median 59 failing routes and 2.5 units at 34 pairs to 174 and 6 at 100 (results/h21/pool-size/report.md:13-16); UniAD 837 failing, 2 units (docs/research/comparison-table.md:6-8); review 2026-12-08 fix (b)
 UniAD's pool has more failing routes than SimLingo's (837 against 357) but only
-two units, fewer than the smallest subsets' median of 2.5 units at 34 pairs.
+% review 2026-12-12 r21 fix (d), concern 135: once the sentence before names two-seed subsets, whose 34-pair median is 1 unit (results/h21/h27-pool-size/report.md:55-61), "the smallest subsets'" could mean them, and UniAD's 2 units are not fewer than 1; the 2.5 is the three-seed subsets' 34-pair median, over 10 draws and over 20 (results/h21/pool-size/report.md:13; h27-pool-size summary.json cells.h21b3.34.units 2.5)
+two units, fewer than the three-seed subsets' median of 2.5 units at 34 pairs.
 % review 2026-12-11 r18 fix (b), concern 113: "the finalists' ratio" applied the size caveat to the rows that fell only; the same subsets show query-mean, a window-mean view, rising more than m23 (1.46 to 2.32, +0.86, against +0.60; results/h21/pool-size/report.md:13-16; results/h21/pool-size-img/report.md:19), and the tagged img-mean is untested for size (pool-size-img/report.md:39-42), so the caveat covers the views that kept their level too
 The subsets change failing routes and unit count together, so they do not say
 which way pool size would move the finalists' or the window-mean views' ratios on UniAD.
@@ -1007,10 +1017,11 @@ the finalists have no resolved lead over behaviour (m23
 \ci{+0.019}{-0.036}{0.089}, Table~\ref{tab:dev}).
 
 % measured: per-unit points, caption / B3-behaviour, SimLingo BadParking 0.11 / 0.18, CustomObstacles 0.32 / 0.17, FullyBlocked 0.14 / 0.07, PedestrianCrowd 0.09 / 0.13, PedestrianOtherBlocker 0.07 / 0.05, PedestriansOnRoad 0.36 / 0.16, RightConstruction 0.09 / 0.17; TF++ caption above on all 6; UniAD final 0.11 / 0.04 and 0.03 / 0.02 (docs/research/comparison-table.md:30, :37, :100-103; unit names from results/h21/rescore-final/simlingo/score.json unit_sets.primary); B2 oracle 0.312 on SimLingo primary, "—" on TF++ and UniAD (comparison-table.md:63); the plan: "Each type's score is shown separately, beside B2's oracle ceiling" (docs/prereg-views.md:145-146); review 2026-12-10 r16 fix (b) and (c)
+% review 2026-12-12 r21 fix (d), concern 140: "points" elsewhere means percentage points of failure rate (Section 5); these are per-unit score point estimates (comparison-table.md:96-103 gives no per-unit interval)
 Per type, the caption row's lead over behaviour is an average. On SimLingo it
 scores below B3-behaviour on three of the seven primary units (BadParking 0.11
 against 0.18, PedestrianCrowd 0.09 against 0.13, RightConstruction 0.09 against
-0.17; points, with no per-unit interval), and above it on every TF++ and UniAD
+0.17; point estimates, with no per-unit interval), and above it on every TF++ and UniAD
 unit. The plan also asked for each type's caption score beside the oracle B2,
 which uses the labels and serves only as a ceiling. B2 was scored on SimLingo
 alone (0.312 on the primary units, against the caption row's 0.169), so that
@@ -1141,6 +1152,16 @@ separate pool size from selection;
 Behaviour, which is refit too, did not rise (1.57 at 34 pairs, 1.48 on the full
 pool), so the trend is not common to every refit row. At 34 pairs single draws ranged from
 0.83 to 2.71 for m23, so small pools are noisy.
+% measured (post hoc, protocol efb2b82 committed before run.py): 20 draws per size; three-seed pool 34-pair medians m23 1.76, m40 1.70, query-mean 1.70, full pool 2.11, 1.86, 2.32, so rises +0.35 ("no_conclusion"), +0.16 ("not_size_dependent") and +0.62 ("size_dependent"), bars above 0.5 and below 0.3; the first 10 draws equal ../pool-size/draws.json (largest difference 0.0); m23 34-pair range over 20 draws 0.83 to 2.71, as over 10; rises at two seeds per pair m23 +0.72 (no24, seeds 25-26), +0.19 (no25), +0.48 (no26), +0.02 (H27), query-mean +1.05, +0.15, +0.68, +0.59; refit verdicts replicates, does not, no conclusion, does not, so "not seen at two seeds per pair"; each rise rests on one 100-pair pool; medians over overlapping sub-pools, no intervals (results/h21/h27-pool-size/report.md:10-16, :26-34, :63-70, :79-89; summary.json a and cells, read here); review 2026-12-12 r21 fix (c), concern 130
+A follow-up with its own protocol committed first doubled the draws to 20 per
+size and ran the same check on the dev pool's three two-seed pools and on H27.
+On 20 draws the three-seed rise weakens: m23's 34-pair median is 1.76, so it
+rises 0.35 to the full pool, short of the 0.5 that the check calls
+size-dependent, and m40 rises 0.16; \code{query-mean} still rises 0.62. At two
+seeds per pair m23 rises 0.72, 0.19 and 0.48 on the three dev pools and 0.02
+on H27, so by that check's rule the rise is not seen at two seeds per pair.
+Each rise rests on a single 100-pair pool, and the medians of overlapping
+sub-pools carry no interval.
 
 \section{Fresh SimLingo seeds (H27)}
 \label{app:h27}
@@ -1235,14 +1256,21 @@ their range and spare the others. The finalists fit that, but the infraction
 % review 2026-12-11 r19 fix (c), concern 117: "does not" holds for route counts only; counted by distinct pairs (seed copies and slice/twin merged), the dev pool (all three seeds) to H27 gives m23 1.44 -> 1.07 at the point, B3-infraction 1.56 -> 1.63 and B3-behaviour 1.12 -> 1.23, floors 0.134 and 0.137; m23's drop 0.376 [-0.162, 0.844], B3-infraction's -0.068, no interval on the difference between drops (results/h21/seed-repeat-inflation/report.md:30-34, :96-101, :121-128; seed-repeat.json pools.*.scoring.pair, drop_h21b_minus_h27.pair, read in this review; protocol edc3999 before run.py 5663c3f); paid for by the B3-infraction sentence in "Behaviour is a weak bar" below, same page
 log, counted by route, does not. Counted by distinct pairs, it rose from the
 dev pool to H27 while m23 fell (Seed copies, below).
+% measured (post hoc, protocol efb2b82 committed before run.py): matched size and two seeds per pair, medians over 20 draws at 34, 50 and 67 pairs and the full pool at 100; H27 m23 minus the lowest two-seed dev pool -0.015, -0.20, -0.31, -0.37, "lower" at all four sizes (verdict all_sizes); B3-infraction -0.02, +0.10, +0.02, -0.12, lower at 34 and 100 only; m40 +0.04, +0.06, -0.14, -0.27; paired check, H27 m23 below the two-seed mean in 8 of 12 usable draws at 34 pairs, 14 of 20 at 50 and 16 of 20 at 67; at 34 pairs the median draw scores one unit; no intervals (results/h21/h27-pool-size/report.md:17-19, :36-51, :79-89; summary.json b, read here); review 2026-12-12 r21 fix (c), concern 131
+A later check, with its protocol committed first, matched size and two seeds
+per pair: on random subsets of 34, 50 and 67 pairs (medians of 20 draws) and
+on the full pools, H27's m23 is below all three two-seed dev pools at every
+size, by 0.015 to 0.37. The infraction log is also lower at 34 and 100 pairs,
+so the gap is m23's own only at 50 and 67, and these medians carry no interval.
 
 % measured (post hoc): fresh minus 67-pair draws m23 -0.70 [-1.70, -0.16]; share at or below 1.8% (m23), 4.2% (m40), 4.6% (B3-behaviour), 7.5% (B3-infraction) (results/h21/floor-ratio-ci/report.md, Answer, Part 2); details and tags in Appendix E
 % measured (post hoc): no24 m23 percentile lower end 1.02 (results/h21/two-seed-floor/report.md:10-13); BCa 1.54, basic 1.44 (results/h21/bca-floor/report.md:10-12); coverage on 300 real 50-pair H21b sub-pools against the full-pool ratio: m23 lower-end miss BCa 37/300 = 0.123, basic 31/300 = 0.103, percentile 0/300, calibrated about 0.025; "(a) does not survive. H27's m23 point, 1.27, is above no24's percentile m23 lower end, 1.02" (results/h21/interval-calibration/report.md:13-16, :37, :108-113; protocol b9b6d1d before run.py e5edee7; recounted from results.json records in this review); review 2026-12-09 r11 fix (a), concern 63
 % review 2026-12-09 r12 fix (d), concern 72: the interval details of this paragraph (2,000 sets of 67 pairs, 1.8% to 7.5%, -0.70 [-1.70, -0.16], percentile 1.02, BCa 1.54, basic 1.44, 300 sub-pools of 50 pairs, 12.3%, 10.3%, 2.5%) were already in Appendix E with their tags and are now given only there
 % review 2026-12-10 r17 fix (b), fresh pass: the summary named only the two checks that read "not apart"; the 67-pair check reads m23's drop as "outside H21b's matched-size noise" by its protocol's rule, -0.70 [-1.70, -0.16], while its sensitivity [-2.21, +0.29] and D1 [-1.50, +0.50] intervals include 0 and its report says "Read the m23 result as weak" (results/h21/floor-ratio-ci/report.md:10-16; protocol 07efa8e before run.py 97cbdb0, checked with git merge-base in this review); the numbers stay in Appendix E
 Post hoc interval checks, each with its protocol committed before it ran, do
+% review 2026-12-12 r21 fix (d), concern 136 (cite audit r14 fix 5, carried by r20 and cite audit r16): the report calls only the finite-population interval [-2.21, +0.29] "the sensitivity interval"; [-1.50, +0.50] is the D1 refit check (results/h21/floor-ratio-ci/report.md:13-14), as "Against random dev-pool sets" below names them
 not set m23 clearly apart. Against random 67-pair dev sets its drop has
-an interval below 0, but two sensitivity variants include 0. The fresh 1.27 lies inside m23's percentile
+an interval below 0, but a sensitivity variant and a refit check both include 0. The fresh 1.27 lies inside m23's percentile
 % review 2026-12-10 r13 fix (d), concern 81: the cite-r8 keys sat on "bias-corrected reading", which is this project's post hoc reading, not the cited works'; they now sit on the intervals the reading used (BCa, efron1987better; basic, davison1997bootstrap; results/h21/cite-audit-neurips-20261209-r8.md, Task 1). The 30- and 70-pair coverage test leaves the withdrawal standing (results/h21/interval-calibration-size/report.md, Answer: "not undercut by pool size within this range")
 interval~\citep{efron1993introduction} on all three
 two-seed dev pools, and a coverage test withdrew a reading from
@@ -1355,7 +1383,15 @@ distinct pairs than random groups of the same sizes, the never-fitted
 infraction log included, and the units are copies too: PedestriansOnRoad's 9
 failing routes come from 4 pairs. m23's best match on that unit is a 4-route group
 from its approach-window list (Table~\ref{tab:methods}), and 3 of its routes are
-one pair (\code{f2d-86}) under three seeds. A second check found that this unit
+one pair (\code{f2d-86}) under three seeds.
+% measured (post hoc, protocol 0cc98d8 committed before code): m23 refit by its frozen recipe without f2d-86; full-pool PedestriansOnRoad axis rank 9, 4 routes (f2d-86 3, f2d-88 1), Jaccard 0.444; refit best axis rank 8, 38 routes from 10 pairs, Jaccard 0.073; fixed axes without the pair 0.167; equivalent_axis_rebuilt false; the unit's top-10 drop 0.371 refit against 0.278 fixed, and no pair without a failing route moves that unit (yardstick 0); dropping the seed-24, -25 or -26 copy alone gives the same result for every seed, in both modes; m23's lead over B3-behaviour on this pool is not refit-stable (5 rank-averaged and 36 top-10 single refit removals reverse it), which the paper does not state as a claim (results/h21/pair-influence-refit/report.md:3-8, :19-23, :93-96, :107-110, :131-134; refit.json pools.h21b.mechanism, read here; code 0b383f0, check fcbd855); review 2026-12-12 r21 fix (c), concern 132
+% review 2026-12-12 r21, concern 132 follow-up: "dropping one copy alone has the same effect whichever seed it is" could be read as "the same effect as dropping the pair"; the source says each single-seed drop gives the same number for seeds 24, 25 and 26 (pair-influence-refit/report.md:19-20, :117-118); the yardstick clause shows the unit's drop is not refit noise (report.md:95-96, "No pair without failures moves that unit (yardstick 0)")
+% review 2026-12-12 r21 fix (d), concern 137: "gives the same result" named no result; with refit axes, dropping the seed-24, -25 or -26 copy alone lowers m23's top-10 on the unit by 0.069 each, against 0.371 for all three copies (results/h21/pair-influence-refit/seeds.csv, refit unit:m23:top10:F2D_PedestriansOnRoad, seeds 24, 25, 26 and 24+25+26; report.md:131-136, one copy 0.19 of the three-copy drop; read here)
+Refit without that pair in a later post hoc check, m23 builds no group to
+replace it (best top-10 match on the unit 0.073 against 0.444; removing a pair
+with no failing route never moves this unit). Dropping one seed's copy instead
+lowers that match by the same 0.069 whichever seed it is, against 0.371 for
+all three copies. Another check found that this unit
 carries the whole of m23's top-10 lead over the 35 later tries (j40 to j77)
 that, like m23, merge a list of their own with m23's whole-route list: the
 mean deficit is 0.086 ($[-0.037, 0.219]$, so not shown to differ from 0), and
@@ -1599,8 +1635,9 @@ same kind of control.
         tested (30 to 70 pairs, not 100).
         % measured (post hoc): m23 H21b ratio by distinct pairs 1.442 [0.723, 1.634], by distinct scenarios 1.580 [0.681, 1.824]; pair floor bootstrap median 0.185 against the point 0.134, "Read the intervals as spread, not as calibrated coverage" (results/h21/seed-repeat-inflation/report.md:89-104; seed-repeat.json pools.h21b.scoring.{pair,scenario}.rows.m23, read here); review 2026-12-11 r20 fix (c), concern 122, reapplied after d567ae8
         % measured (post hoc, protocol e678768 before run.py): with routes counted, m23's H21b ratio 2.107 has interval [1.155, 2.180] resampling routes, [1.064, 2.626] pairs and [1.219, 2.456] the 25 scenario classes, above 1 under all three (results/h21/resample-key/report.md:25-27, :82, D6); added 2026-12-12 so that "only when routes are counted" is not read as a resampling choice
-        It does so only when routes are counted. Counted by distinct pairs or
-        scenarios, m23's dev-pool ratio is 1.44 ($[0.72, 1.63]$) or 1.58
+        % review 2026-12-12 r21 fix (d), concern 138: two lines below, "the 25 scenario-runner classes" is a resampling key; "scenarios" here is seed-repeat's counting key, distinct scenarios with slice and twin kept apart and seed copies merged (results/h21/seed-repeat-inflation/report.md:18-19, :86-94, 81 failing scenarios), as Appendix E's "Seed copies" says
+        It does so only when routes are counted. Counted by distinct pairs, or
+        by distinct scenarios with slice and twin kept apart, m23's dev-pool ratio is 1.44 ($[0.72, 1.63]$) or 1.58
         ($[0.68, 1.82]$), and both intervals include 1, though merging copies
         biases them lower still (Appendix~\ref{app:h27}). With routes counted,
         % cite audit r16: the 25 classes are the slice routes' `scenario` field (results/h21/resample-key/protocol.md:43-48); 8 are defined in CARLA's scenario_runner, branch leaderboard-2.0 at d7bcaf0 (ConstructionObstacle, ConstructionObstacleTwoWays, DynamicObjectCrossing, ParkingCrossingPedestrian, ParkingExit, PedestrianCrossing, VehicleOpensDoorTwoWays, VehicleTurningRoutePedestrian), and 17 only in Fail2Drive's at bceb18a (e.g. PedestriansOnRoad, pedestrian_on_road.py; RoadBlocked, roadblocked.py; CustomObstacle, construction_crash_vehicle.py); "CARLA scenario classes" put all 25 on CARLA (results/h21/cite-audit-neurips-20261212-r16.md, Task 2)
@@ -1829,7 +1866,9 @@ tags, \code{closed-loop-freeze-P} (2026-12-04, 15:16 PT) and
   % measured: Lane T train wall 6,187-6,396 s each, trained on A40 (results/closed-loop/freeze-T.md, header paragraph); review 2026-12-09 r11 fix (c)
   % review 2026-12-09 r11 fix (a): item 1 listed score-P.json only, but the abstract now quotes Lane T from score-T.json and holm.json
   % measured: 7,307 of 10,000 SU, "measured 2026-12-07, sacct -u imhaohao -S 2026-10-31T22:30 CPU time x 3.67 / 3600" (docs/research/experiments/h27-fresh-seeds/protocol.md:55-56); H27 about 1,650 SU (estimate) (docs/STATUS.md, 2026-12-07 entry; docs/JOURNAL.md, 2026-12-07); no measured H27 cost and no cross-account or closed-loop total is committed; the only allocation-wide record is program-wide (60% of 200k, docs/STATUS.md, 2026-12-04), not the study's; review 2026-12-09 r8 fix (c), checklist follow-up
-  \item[] Justification: The body gives GPU types (A40, A5000) only for H27. The
+  % review 2026-12-12 r21 fix (a), concern 141: since r20's reviewer edit 1 shortened the H27 block (d567ae8), the body (pages 1-9) names no GPU type; A40 and A5000 appear only in Appendix E (H27 seeds 27 and 28), and A40 for Lane T only in this item (grep of main.tex outside comments, this review)
+  \item[] Justification: Apart from this item, the paper gives GPU types only for
+  H27 (A40 and A5000, Appendix~\ref{app:h27}). The
   project's records give partial spend in Savio service units (SU), measured:
   4{,}227 SU for SimLingo's test pool and about 1{,}590 SU (54.1 GPU-hours) for
   TF++'s (\code{docs/JOURNAL.md}, 2026-11-09 and 2026-11-10); about 17{,}800 SU

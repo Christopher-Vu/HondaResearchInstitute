@@ -33,6 +33,33 @@ the orchestrator reconciles on landing. Nothing was frozen, and H27 was not read
 
 ---
 
+## 2026-12-12 — Mock paper review round 21: the pool-size rise is weaker than the paper said
+
+This session finished the 21st hostile review of the NeurIPS-format mock paper (`docs/mock-paper/neurips/main.tex`).
+Two earlier sessions had started it and stopped at a usage limit. Their commits and the citation audit round 16 were
+merged here, and the PDF was rebuilt once. Report: [`review-20261212-r21.md`](../results/h21/review-20261212-r21.md).
+
+- **One body sentence claimed too much after a new check.** It said that random subsets of the dev pool "show the
+  same rise" of m23's score-to-floor ratio as the pool grows. The new pool-size check (`results/h21/h27-pool-size/`)
+  used 20 random draws instead of 10. On those draws, the three-seed rise is 0.35, which reads no conclusion
+  (measured). At two seeds per pair, the rise is seen in one of three dev pools and not on the fresh seeds. The
+  sentence now says so, and Appendices D and E give the details.
+- **Two other new results went where the paper already made the claim.**
+  - m23, refit without pair `f2d-86`, builds no group to replace it (top-10 match 0.073 against 0.444, measured).
+  - H27's m23 is below every two-seed dev pool at every matched size. But the infraction log, which no search
+    touched, is also lower at 34 and 100 pairs.
+- **One factual error:** the checklist said that the body gives GPU types. Since the H27 section was shortened, only
+  Appendix E does.
+- **Six wording fixes.** One of them removes a person's name from the body, which a double-blind submission cannot
+  have.
+- **The try count is 300** (`VARIANTS.md:2760`, recounted).
+
+Fifteen concerns were raised (128 to 142), and all are fixed. The body still ends on page 9. Open for round 22: whether
+"so a ratio compares cleanly only between pools of similar size" still follows from the evidence, and an anonymised
+repository for any submission version.
+
+---
+
 ## 2026-12-12 — Round 2 plan v2: published baseline, failure-mass metric, two new scenario kinds
 
 Chris replaced the round-2 method after the headroom stop (`chris-plans/round2-plan-v2.md`, logged as CONFLICTS C53).
