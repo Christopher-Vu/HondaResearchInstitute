@@ -36,9 +36,11 @@ import py_trees
 
 from srunner.scenariomanager.carla_data_provider import CarlaDataProvider
 from srunner.scenariomanager.scenarioatomics.atomic_behaviors import (ActorDestroy, BasicAgentBehavior,
-                                                                      HandBrakeVehicle, Idle, ScenarioTimeout)
+                                                                      HandBrakeVehicle, Idle, ScenarioTimeout,
+                                                                      WaitForever)
 from srunner.scenariomanager.scenarioatomics.atomic_criteria import CollisionTest, ScenarioTimeoutTest
-from srunner.scenariomanager.scenarioatomics.atomic_trigger_conditions import InTriggerDistanceToVehicle
+from srunner.scenariomanager.scenarioatomics.atomic_trigger_conditions import (InTriggerDistanceToLocation,
+                                                                               InTriggerDistanceToVehicle)
 from srunner.scenarios.basic_scenario import BasicScenario
 from srunner.scenarios.route_obstacles import ParkedObstacle, ParkedObstacleTwoWays, get_value_parameter
 from srunner.tools.background_manager import ChangeOppositeBehavior, LeaveSpaceInFront
@@ -160,17 +162,26 @@ class AuthoredRoadBlock(BasicScenario):
         wp = start.next(self._distance)[0]
         for k, lane in enumerate(self._lanes(wp)):
             bp = self._blueprints[k % len(self._blueprints)]
+            # Spawn along the lane first (a vehicle turned across overlaps the next lane and blocks its spawn; smoke
+            # job 43150357), retrying 1 m further on as _Cluster does, then turn it as far as its own lane allows.
             actor = None
-            for yaw in range(int(abs(self._yaw)), -1, -5):  # turn back toward the lane until it spawns
-                t = carla.Transform(lane.transform.location + carla.Location(z=0.3),
-                                    carla.Rotation(yaw=lane.transform.rotation.yaw + math.copysign(yaw, self._yaw)))
-                actor = CarlaDataProvider.request_new_actor(bp, t, rolename='scenario no lights')
+            for _ in range(10):
+                actor = CarlaDataProvider.request_new_actor(bp, carla.Transform(
+                    lane.transform.location + carla.Location(z=0.3), lane.transform.rotation),
+                    rolename='scenario no lights')
                 if actor is not None:
                     break
+                lane = lane.next(1.0)[0]
             if actor is None:
                 for a in self.other_actors:
                     CarlaDataProvider.remove_actor_by_id(a.id)
                 raise ValueError(f"couldn't spawn {bp} in lane {lane.lane_id}")
+            ext, yaw = actor.bounding_box.extent, abs(self._yaw)
+            across = lambda a: 2 * (ext.x * abs(math.sin(math.radians(a))) + ext.y * abs(math.cos(math.radians(a))))
+            while yaw > 0 and across(yaw) > lane.lane_width - 0.2:
+                yaw = max(0.0, yaw - 5)
+            actor.set_transform(carla.Transform(lane.transform.location + carla.Location(z=0.3), carla.Rotation(
+                yaw=lane.transform.rotation.yaw + math.copysign(yaw, self._yaw))))
             actor.apply_control(carla.VehicleControl(hand_brake=True))
             self.other_actors.append(actor)
 
@@ -229,10 +240,15 @@ class AuthoredSlowLead(BasicScenario):
             root.add_child(LeaveSpaceInFront(self._distance + 10))
         main = py_trees.composites.Parallel(policy=py_trees.common.ParallelPolicy.SUCCESS_ON_ONE)
         main.add_child(ScenarioTimeout(self._scenario_timeout, self.config.name))
+        # As the stock HazardAtSideLane: the driving branch never ends by itself (BasicAgentBehavior's terminate
+        # touches the actor, so it must be stopped while the actor exists; smoke job 43150357), and the scenario
+        # ends when the vehicle reaches its target.
         drive = py_trees.composites.Sequence(name="Slow drive")
         drive.add_child(BasicAgentBehavior(self.other_actors[0], self._target, target_speed=self._speed))
         drive.add_child(HandBrakeVehicle(self.other_actors[0], 1))
+        drive.add_child(WaitForever())
         main.add_child(drive)
+        main.add_child(InTriggerDistanceToLocation(self.other_actors[0], self._target, 5))
         root.add_child(main)
         root.add_child(ActorDestroy(self.other_actors[0]))
         return root
