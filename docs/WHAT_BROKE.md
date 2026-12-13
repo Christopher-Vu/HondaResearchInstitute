@@ -8,6 +8,13 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-13 — A long-running ssh wait loop locked the agent out of Savio
+
+A background `ssh savio 'while squeue ...; do sleep 30; done'` (waiting for a smoke job) holds the shared
+connection's one session. Every other `ssh savio` call then fails with "Session open refused by peer", the same
+message as when a person has a shell open. Stopping the local task does not end the remote loop, so the lock lasts
+until the loop's own condition ends it. Fix: never hold an ssh session to wait; check with short calls instead.
+
 ## 2026-12-10 — Round 2 discovery drives: wrong venv, then no frames
 
 Expected: the round-2 base-model discovery drives (73 unseen Fail2Drive routes x seeds 107-112, `route_sample.sbatch`)
