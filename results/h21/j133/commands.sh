@@ -43,13 +43,12 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
   $PY $OUT/floor.py $1 $OUT/axes/$1.json
 }
 
-
-
-
-# Run by worker 20261213-004116-14359, in this order, under bash (the earlier 18-minute j133 run in the saved wip was
-# rerun here with the committed code, not copied).
+# Run in this order, under bash. Worker 20261213-054630-10450 ran setup and both label-free passes (47 min each,
+# measured; saved uncommitted at the usage limit). Worker 20261213-110009-7273 copied them, refitted the embedding once
+# with the committed code (one fit, 72 s; same loss 1.037 and the same source and pool axes for both groupings), and
+# committed j133's row (ef8cda8) and j134's row (0920db6) before scoring either.
 # setup
-# { time source_pool j133; } > $OUT/j133-labelfree.txt 2>&1                    # j133 row committed before score
-# { time source_pool j134 --grouping angle; } > $OUT/j134-labelfree.txt 2>&1   # label-free only, run beside j133's
-# score j133 305 > $OUT/j133-score.txt 2>&1
-# score j134 306 > $OUT/j134-score.txt 2>&1                                    # only after j134's row is committed
+# { time source_pool j133; } > $OUT/j133-labelfree.txt 2>&1                    # 46 min 56 s
+# { time source_pool j134 --grouping angle; } > $OUT/j134-labelfree.txt 2>&1   # 46 min 46 s
+# { time score j133 309; } > $OUT/j133-score.txt 2>&1                          # 2.0 s; no lead
+# { time score j134 310; } > $OUT/j134-score.txt 2>&1                          # 2.3 s; no lead; stop rule holds after 2 of 5 tries
