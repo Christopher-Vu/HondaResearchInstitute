@@ -36,6 +36,11 @@ says what they mean together; every number below is copied from them.
    the four shared units m23 goes 1.35 to 2.92, the units move it 0.08 to 0.69 on a fixed pool, and the infraction
    log stays at 1.89-2.23 in every cell. One pool per size and no intervals, so seed and pool size are not separable
    (`results/h27/fixed-units/report.md`).
+   Scoring every two-seed subset (post hoc, protocol first, descriptive, measured) puts the rise on seed 29, not on a
+   third seed: m23 is 2.79 on seeds 27 + 29 and 2.66 on 28 + 29 against 1.27 on 27 + 28, both paired differences
+   against 27 + 28 have intervals above 0 (+1.52 [+0.31, +2.24], +1.39 [+0.38, +1.78]), the same holds on the four
+   shared units, three seeds add no clear rise over either seed-29 pair, and the infraction log shows no seed-29 rise;
+   with three seeds "seed 29 is high" and "27 + 28 is low" cannot be told apart (`results/h21/h27-seed-pairs/report.md`).
    Bias-corrected intervals (post hoc, measured) lift the seeds-25-26 pool's m23 lower end to 1.54 (BCa) or 1.44
    (basic), above H27's 1.27, so the percentile "inside its range" reading does not survive a bias correction; read
    it as that, not as "H27 is below", since the correction can overcorrect and every BCa upper end is unstable

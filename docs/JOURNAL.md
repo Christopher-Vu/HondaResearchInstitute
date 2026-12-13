@@ -5,6 +5,31 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — H27 seed pairs: m23's fresh-seed rise comes with seed 29, not with a third seed
+
+H27 tested the two frozen finalists (m23 and m40) on SimLingo seeds the selection never saw. m23's ratio to the
+random-group floor (how many times better than grouping failures at random) was 1.27 on seeds 27 + 28 and 2.78 once
+seed 29 was added. An earlier rescore could not say whether that rise came from seed 29 itself or from having three
+seeds per pair instead of two. This analysis (robustness item D15, post hoc and descriptive) scored every two-seed
+subset of the three fresh seeds with the locked read's rows, units rule, metric and floor, and 2,000 pair-bootstrap
+draws. It took five sessions because four workers hit the usage limit; this one merged the last branch, checked the
+saved outputs and finished.
+
+- **Answer (measured).** Both pools that hold seed 29 score m23 high: 2.79 (27 + 29) and 2.66 (28 + 29). Both paired
+  differences against 27 + 28 have intervals wholly above 0. Three seeds add no clear rise over either seed-29 pool.
+  The same reading holds on the four units every pool shares. Under the protocol's fixed rules m23 reads "seed 29",
+  which the protocol counts as a clear answer, so `research/findings.md` item 5 got one sentence.
+- **Controls.** The infraction log, a fixed rule with no fitting, shows no seed-29 rise. m40 and the two B3 logs rise
+  with the third seed instead, partly because the three-seed pool's floor is lower.
+- **Limit.** With three seeds, "seed 29 is high" and "seeds 27 + 28 together are low" are the same observation. One
+  model, three overlapping pools, no multiplicity correction. H27's locked `no_conclusion` does not change.
+- **Checks.** Three earlier runs saved byte-identical `results.json` files; this session recomputed the 27 + 29 pool on
+  both unit sets and matched every number exactly, then checked every number in the report against `results.json`.
+
+Files: `results/h21/h27-seed-pairs/` (protocol, amendments, `run.py`, `report.md`).
+
+---
+
 ## 2026-12-13 — Mock paper review round 22: blind only on the test pool, 304 tries, honest checklist
 
 The mock paper (`docs/mock-paper/neurips/main.tex`) is a practice NeurIPS submission that a hostile "reviewer" agent
