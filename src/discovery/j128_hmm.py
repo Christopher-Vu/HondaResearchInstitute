@@ -155,7 +155,7 @@ def main() -> None:
     ward = cm.axes_from(points, failing, ids, "ward")[:BUDGET]
     if [set(a["rollouts"]) for a in ward] != [set(a["rollouts"]) for a in json.loads(args.m15.read_text())["axes"]]:
         raise SystemExit("j128: Ward on these points does not reproduce m15-source.json")
-    failing_points, failing_ids = failing_only(points, failing, ids)
+    m15_failing, failing_ids = failing_only(points, failing, ids)
     axes, hellinger, model, bics = hmm_source(sequences, failing, ids, args.name, last=args.last)
     states = len(model["startprob"])
     dominant = lambda pts: np.argmax(pts[:, :states], axis=1)
@@ -164,12 +164,12 @@ def main() -> None:
         "failing_frames": int(sum(len(sequences[i]) for i in np.flatnonzero(failing))),
         "share_failing_dominant_state_differs_from_all_frames": round(float(np.mean(
             dominant(hellinger) != dominant(failing_points(sequences, failing, model)))), 3),
-        "spearman_hellinger_with_m15_distance": round(float(spearmanr(pdist(hellinger), pdist(failing_points))[0]), 4),
+        "spearman_hellinger_with_m15_distance": round(float(spearmanr(pdist(hellinger), pdist(m15_failing))[0]), 4),
         "cuts": cut_summary(hellinger), "axes": len(axes),
         "best_match_to_m15": [round(v, 2) for v in j71.best_match(axes, ward)],
         "m15_best_match_in_source": [round(v, 2) for v in j71.best_match(ward, axes)],
         "m15_axis_sizes": [len(a["rollouts"]) for a in ward]} | j71.comembership_checks(
-        axes, ward, failing_ids, failing_points) | {
+        axes, ward, failing_ids, m15_failing) | {
         f"spearman_comembership_with_{name}_comembership": comembership_with(axes, other, failing_ids)
         for name, other in rivals.items()} | stability(sequences, failing, ids, axes, args.last) | {
         "states_sensitivity_report_only": state_sensitivity(sequences, failing, ids, axes, ward, args.last)}
