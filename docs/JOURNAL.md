@@ -5,7 +5,6 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
-
 ## 2026-12-12 — Round 2 plan v2: published baseline, failure-mass metric, two new scenario kinds
 
 Chris replaced the round-2 method after the headroom stop (`chris-plans/round2-plan-v2.md`, logged as CONFLICTS C53).
@@ -40,6 +39,31 @@ routes (5.5%, the agent's coverage call) fall in situations the hazard list alre
 stop and report, so target data generation is on hold until Chris decides between stopping and competing on harder
 versions of shared situations. A voice-chat pack for that review is in `chris-plans/voice-context/` (git-ignored).
 API spend so far about $5 (estimate). Mode names and specs stay off git; `VARIANTS.md` rows 5 and 8 carry the numbers.
+
+---
+
+## 2026-12-12 — Consensus clustering as m23's grouping step: no lead, family stopped (j138-j139)
+
+This session resumed a method search that an earlier worker had started before it hit its usage limit. The question
+was whether evidence-accumulation consensus clustering can group the 174 failing routes of the H21b dev pool better
+than m23 does. Consensus clustering runs many quick k-means clusterings and lets them vote: two routes count as
+close when many of the runs put them in one group. The earlier worker had scored one try, j138 (votes on m15's own
+layer-8 points). This session first checked j138's numbers against its saved outputs and reran its grouping. Both
+matched exactly.
+
+j138 re-found m15's grouping almost exactly. Its co-membership Spearman with m15's was 0.884, where 0.9 marks a
+collapse (measured). So the one next try, j139, let the votes come from four layers (5, 8, 10 and 20) in turn
+instead of layer 8 alone. The row was committed before scoring. j139 tied m23: its rank-averaged difference from m23
+is −0.000 [−0.051, +0.052], and its top-10 score equals m23's on every unit (measured). The four-layer vote moved the
+grouping back to m23's small groups. j138 was −0.055 [−0.165, +0.070]. Neither interval is above zero, so there is no
+lead, no held-out protocol and no H27 read. The family stopped after 2 of its 5 tries under its stop rule.
+
+The report also compares this method with j113, which fused the same four layers by similarity network fusion. j113
+fuses similarity networks and j139 fuses the votes of many groupings. On the same four layers they gave very
+different groupings (co-membership Spearman 0.326, measured). The Fred and Jain 2005 citation is still unverified.
+
+Report: `results/h21/j138/report.md`. Rows: j138 and j139 in `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`
+(tries 301 and 302 by this worker's count; the orchestrator reconciles them with the parallel j128+ and j133+).
 
 ---
 
