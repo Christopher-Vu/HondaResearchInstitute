@@ -114,3 +114,5 @@ PY
 # $PY $OUT/match.py $OUT/axes/j144-source.json $OUT/axes/j143-source.json; $PY $OUT/match.py $OUT/axes/j144.json $OUT/axes/j143.json
 # score j144 306 > $OUT/j144-score.txt 2>&1
 # q_scout > $OUT/j144-q-scout.txt 2>&1
+# source_pool j145 --select routes --grid $OUT/axes/j143-source.json --k 6 --q 10 > $OUT/j145-labelfree.txt 2>&1   # row before score
+# score j145 307 > $OUT/j145-score.txt 2>&1

@@ -1,0 +1,7 @@
+{"k": 6, "q": 10, "loglik": -1343144.8, "params": 1853, "iterations": 29, "converged": true, "route_bic": 66238.3}
+{"k": 6, "q": 12, "loglik": -1322406.6, "params": 2111, "iterations": 43, "converged": true, "route_bic": 67045.7}
+{"k": 8, "q": 10, "loglik": -1265954.7, "params": 2471, "iterations": 69, "converged": true, "route_bic": 67057.6}
+{"k": 8, "q": 12, "loglik": -1223759.0, "params": 2815, "iterations": 256, "converged": true, "route_bic": 67544.9}
+{"k": 12, "q": 10, "loglik": -1182327.6, "params": 3707, "iterations": 110, "converged": true, "route_bic": 71562.3}
+{"k": 12, "q": 12, "loglik": -1138356.9, "params": 4223, "iterations": 82, "converged": true, "route_bic": 73075.9}
+least 6 10 source to j144's source [0.63, 0.7, 0.64, 0.57, 0.47, 0.56, 0.79, 0.77, 0.4, 0.51] median 0.6
