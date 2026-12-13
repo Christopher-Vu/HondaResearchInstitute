@@ -58,9 +58,9 @@ Secondary, top-10 best match (reported, never read by the rule):
 
 Single draws (N = 1 is the single-draw distribution): null A mean 0.202, sd 0.007; null B mean 0.209, sd 0.035.
 Null B's median rises with the projection size k: 0.188, 0.191, 0.195, 0.204 and 0.220 for k = 2, 4, 8, 16 and 32.
-Top-10 is discrete: 11.0% of null B single draws (2,209 of 20,000) score at or above m23's top-10 0.3946, and the same values (0.3946,
-0.4317) recur as quantiles. Why the same axes recur is **unverified**; a likely cause is that many projections keep
-m15's small source axes, but this was not checked.
+Top-10 is discrete: 11.0% of null B single draws (2,209 of 20,000) score at or above m23's top-10
+0.3946, and the same values (0.3946, 0.4317) recur as quantiles. Why the same axes recur is **unverified**; a likely cause is that
+many projections keep m15's small source axes, but this was not checked.
 
 ## Rows placed
 
