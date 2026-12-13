@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# LAPTOPWORKER 20261213-054642-17529, 2026-12-13. Exact commands, in order, from the clone root. Exploratory, dev, H21b only.
+# LAPTOPWORKER 20261213-054642-17529 (j148) and 20261213-110017-26607 (resume, j149 on), 2026-12-13. Exact commands, in order, from the clone root. Exploratory, dev, H21b only.
 # Template: results/h21/j123/commands.sh (scoring) and results/h21/j128/commands.sh (labelfree, pool).
 # Source under bash (zsh does not split $GAPS): `source results/h21/j148/commands.sh`, then run the blocks at the end.
 set -euo pipefail
@@ -42,6 +42,9 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
   $PY $OUT/summary.py $OUT $1
   $PY $OUT/floor.py $1 $OUT/axes/$1.json
 }
+stage() {  # id, stage (stability or sensitivity): adds that check to an existing source, as its own process
+  $PY src/discovery/j148_dpmm.py $W50 $FRAMES --m15 $OUT/axes/m15-source.json --m23 $OUT/axes/m23.json --name $1-dpmm --stage $2 --output $OUT/axes/$1-source.json
+}
 
 
 
@@ -49,3 +52,7 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 # Run by this worker, in this order, under bash.
 # setup; time source_pool j148 > $OUT/j148-labelfree.txt 2>&1        # 8 min 28 s; label-free; row committed before score
 # score j148 305 > $OUT/j148-score.txt 2>&1                          # 7.2 s; no lead
+# Resume worker 20261213-110017-26607, under bash, each line its own foreground process:
+# time source_pool j149 --restarts 4 --stage source > $OUT/j149-labelfree.txt 2>&1
+# time stage j149 stability >> $OUT/j149-labelfree.txt 2>&1
+# time stage j149 sensitivity >> $OUT/j149-labelfree.txt 2>&1

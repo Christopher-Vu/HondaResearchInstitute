@@ -79,3 +79,16 @@ def test_failing_routes_of_three_types_are_grouped_back_from_failing_rows_only()
         scrambled = vectors.copy()
         scrambled[~failing] = np.random.default_rng(seed).dirichlet(np.ones(vectors.shape[1]), size=(~failing).sum())
         assert j148_dpmm.failing_axes(scrambled, failing, ids, "t")[0] == axes  # passing rows never enter the grouping
+
+
+def test_restarts_keep_the_highest_bound_in_each_seed_block():
+    frames = gaussian_frames(np.random.default_rng(4), (60, 40, 20))
+    singles = j148_dpmm.fit_all([(frames, 6, 1.0, seed) for seed in range(6)])
+    best = j148_dpmm.fit_all([(frames, 6, 1.0, 0), (frames, 6, 1.0, 1)], restarts=3)
+    for block, model in zip((singles[:3], singles[3:]), best):
+        top = max(block, key=j148_dpmm.elbo)
+        assert model.random_state == top.random_state and j148_dpmm.elbo(model) == j148_dpmm.elbo(top)
+    assert [m.random_state for m in singles] == list(range(6))  # restarts 1 is the seed itself (j148)
+    model, grid, _ = j148_dpmm.choose(frames, truncations=(6,), concentrations=(1.0, 10.0), restarts=2)
+    assert [(row["gamma"], row["seed"]) for row in grid] == [(1.0, 0), (1.0, 1), (10.0, 0), (10.0, 1)]
+    assert j148_dpmm.fit_row(model)["elbo"] == max(row["elbo"] for row in grid)
