@@ -5,6 +5,37 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — Mixture of probabilistic PCA (j143-j145): no lead, family stopped after 3 tries
+
+This family tried a new way to group SimLingo's 174 failing routes on the H21b dev pool. A mixture of probabilistic
+PCA (principal component analysis) is a model of all frames as K overlapping clouds. Each cloud lies near a flat
+q-dimensional subspace, with a little noise in every direction. Each route is described by the share of its frames
+that each cloud explains, and Ward then groups the routes. Four workers ran it in a chain, because three hit usage
+limits or a killed background job. This session merged the last branch, checked the work and wrote the report
+(`results/h21/j143/report.md`).
+
+- **No lead (measured).** The rank-averaged differences from m23 were j143 −0.093 [−0.227, +0.031], j144 −0.067
+  [−0.165, +0.024] and j145 −0.101 [−0.219, +0.002]. A lead needs the whole interval above zero. The three rows
+  score 0.187 to 0.222 against m23's 0.288. That is the same band as the earlier subspace, codeword and hidden Markov
+  rows, and like them it loses the PedestriansOnRoad gap.
+- **What the tries changed.** j143 chose the number of clouds by a fit criterion (BIC, Bayesian information
+  criterion) that counts every frame. It picked the largest grid corner, where some clouds fit only one or a few
+  routes. j144 counted each route once instead. j145 allowed bigger subspaces after a scout, whose rule was written
+  down before it ran, found a better fit there. A second scout found nothing better, so the stop rule ended the
+  family at 3 of 5 tries.
+- **What was found (measured).** The model is meant to give each frame a soft share over clouds. In practice almost
+  every frame falls wholly in one cloud (median largest share 1.00). The groupings are also less stable than the
+  hidden Markov rows (0.47 to 0.56 against 0.83 to 0.84).
+- **Checked here.** Each row in `VARIANTS.md` was committed before its score. Every stated score equals what the
+  saved score files print when rerun. No new score was computed.
+- **Try count.** `origin/main` counts 304. An unlanded branch (`origin/lw/20261213-054642-17529`) scored j148 and
+  also wrote 304 + 1. So j143 to j145 are 305 to 307 if this lands first, and 306 to 308 otherwise. The orchestrator
+  reconciles it.
+
+H27, `gaps/sealed/`, `docs/paper/` and UniAD data were not read.
+
+---
+
 ## 2026-12-13 — Mock paper review round 22: blind only on the test pool, 304 tries, honest checklist
 
 The mock paper (`docs/mock-paper/neurips/main.tex`) is a practice NeurIPS submission that a hostile "reviewer" agent
