@@ -80,15 +80,20 @@ goal a significant, large win for discovered-failure targeting over the hazard a
   A4-rand = 8 seeded stock types; A3-llm side result. **RFM v1** (`results/closed-loop/r2/rfm-v1.md`, measured,
   blind rater): A2 0.396, A3-llm 0.362, A3-pub 0.214, A4-rand 0.103, A1 0. Gap to A3-pub 0.18 > 0.1 flag, so go.
   Step 3.1: seed-2 dose evals submitted (43142047-50, `r2dose-lr1e4-e6-s2`); the session cron scores them.
-- **Session ended mid-step 3.3 (2026-12-12 night):** kinds road_block and slow_lead are written and committed
-  (authored_obstacle.py, compile.py, spec.py, spec_writer prompt, rfm.py) but **untested on Savio**: next is a compile
-  smoke in dev towns (Town06/07/10HD/15) and an expert-solvability run of ~6 variants per kind (collect.sbatch, LANE=T,
-  no CKPT_DIR). Full pytest was not finished locally (spec and rfm tests pass). Seed-2 dose evals 43142047-50 were
-  running; score A0 vs e6 vs e6-s2 with `$S/r2/dose/score.sh` (the session cron that did this is gone).
-- **Next (plan v2 3.3-3.5):** new kinds "road_block" (group 10, stop and wait, blockers released after the stop) and
-  a slow lead car the expert overtakes (subclass of stock HazardAtSideLane; gives A3-pub's Lane Changing a faithful
-  build and A2 group 2 a better one), plus static.prop.advertisement as group 3's stand-in; then re-write every arm's
-  specs with the same kinds, RFM v2 before training, hardness check (3.4), data and 2-seed training for all arms.
+- **2026-12-13: plan v2 steps 3.1-3.5 in flight.**
+  - 3.1 dose reconfirm (measured): 6-epoch seed 2 fails 58.6% of dev runs vs A0 81.6% (-23.0, **short of the 25-pt
+    bar**; seed 1 -31.1). Per plan, 8 epochs tried, seeds 1-2 training (43150355-6, ~6.6 h each, estimate):
+    ckpts `results/savio/closed-loop-train/T/r2dose-lr1e4-e8-s{1,2}/`; then eval on `$S/r2/dose/dev-mode02.txt`
+    seeds 503-506 and score with `$S/r2/dose/score.sh`. Report to Chris either way.
+  - 3.3 kinds road_block and slow_lead pass the expert smoke (VARIANTS row 11). All arms' specs re-written (v2);
+    RFM v2 (`results/closed-loop/r2/rfm-v2.md`): A2 0.417, A3-llm 0.326, A3-pub 0.185, A4-rand 0.103, A1 0.
+  - 3.4 hardness check: A0 on 101 dev variants (A2 groups 1, 6, 7 vs A3-pub Straight Obstacle, Vehicle Passing;
+    `$S/r2/hard/`) x seeds 503-504, jobs 43154556-7.
+  - 3.5 data: 1,632 train variants for A2 (8 groups, routes by failure count), A3-pub, A4-rand, A3-llm
+    (`$S/r2/data/routes/`, specs in `$S/r2/data/data-specs/`), expert collection set `r2data`, jobs 43156740-48.
+    Then audit, `closed-loop-r2/assemble.py` F=45,000 with weights for A2, replay 1:3, and 2-seed training per arm
+    at the dose that passes.
+
 - **Representation follow-up (Chris, 2026-12-11; after the test read, lowest priority, no compute before it unless
   GPUs idle and the main line waits):** linear probes on identical replayed frames, trained on dev scenarios, tested on
   Fail2Drive frames, predicting target-scene presence, kind and distance; A1 and A3 as controls; per-route probe gain
