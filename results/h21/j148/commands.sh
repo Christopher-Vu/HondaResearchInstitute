@@ -48,3 +48,4 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 
 # Run by this worker, in this order, under bash.
 # setup; time source_pool j148 > $OUT/j148-labelfree.txt 2>&1        # 8 min 28 s; label-free; row committed before score
+# score j148 305 > $OUT/j148-score.txt 2>&1                          # 7.2 s; no lead
