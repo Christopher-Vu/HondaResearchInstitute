@@ -5,6 +5,34 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — Method search j133 to j134: routes placed in a curved (hyperbolic) space, no lead, stopped after two tries
+
+This search asked whether the failing routes of the SimLingo dev pool (H21b, 593 routes, 174 failing) form nested
+families, and whether a space shaped for nesting would group them better than m23, the current best method. A
+hyperbolic space has room that grows very fast with distance from its centre, so a tree fits into it with little
+squashing; Poincare embeddings (Nickel and Kiela 2017, citation unverified) place a graph in such a ball, with depth
+as distance from the centre and branch as direction. Each route was joined to its 10 nearest routes in m15's space,
+that graph was placed in a five-dimensional ball, and the failing routes were grouped by distance in the ball (j133)
+or, as the one-change follow-up, by direction only (j134). Six workers built this in turn because of usage limits;
+this session checked the last worker's saved, uncommitted output (one refit with the committed code gave identical
+groups), committed both rows before either score, then scored them. Details: `results/h21/j133/report.md`.
+
+- **No lead (measured).** Rank-averaged score minus m23: j133 −0.092 [−0.241, −0.000], j134 −0.114 [−0.241, −0.005];
+  both intervals end at or below zero. Both keep CustomObstacles and Wall at m23's level and lose PedestriansOnRoad
+  (top-10 0.068 and 0.085 against m23's 0.444), the same pattern as every family since j71.
+- **Why it failed, from checks that read no outcome.** The neighbour graph is only loosely tree-like, and the ball
+  keeps it barely better than a flat space of the same size (mean average precision 0.39 against 0.36; the original
+  points score 0.91). In the ball, the distance between two failing routes mostly tracks how deep they sit
+  (Spearman 0.78), not where they are, so j133 split them into one group of about 170 plus single routes. Grouping by
+  direction (j134) gave balanced groups, but they were unstable (0.63 over 80% subsamples) and unlike m15's.
+- **Stopped after 2 of 5 tries.** The stop rule's conditions hold: two tries below m23 and no label-free sign of a
+  third grouping (no dimension, neighbour count or seed brings back m15's small groups). Nothing was frozen and H27 was
+  not read. The try count written is 309 and 310: `origin/main` counts 304, and four unlanded rows (j143 to j145 on
+  `origin/lw/20261213-054626-31695`, j148 on `origin/lw/20261213-054642-17529`) come before; the orchestrator
+  reconciles.
+
+---
+
 ## 2026-12-13 — Mock paper review round 22: blind only on the test pool, 304 tries, honest checklist
 
 The mock paper (`docs/mock-paper/neurips/main.tex`) is a practice NeurIPS submission that a hostile "reviewer" agent
