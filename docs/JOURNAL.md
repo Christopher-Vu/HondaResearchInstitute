@@ -5,6 +5,18 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — Mock paper review round 23: best-of-N null, rival-fix disclosure, intro caveat and pool-size hedge
+
+A hostile reviewer round (`results/h21/review-20261213-r23.md`, worker `20261213-110021-19148`) decided round 22's open items, added the newly landed best-of-N null result (`results/h21/best-of-n-null/report.md`), and made a fresh pass over Sections 3–4 (including figure captions against `make_figures.py`) and Appendices A–D. Scores are unchanged (Soundness 2, Presentation 3, Contribution 2, Overall 4, Confidence 4).
+
+- **Four edits landed in `docs/mock-paper/neurips/main.tex` (`40db93c`).** Finding 1's introduction bullet now states that the pooled caption rule is unconfirmed while keeping its four lines (concern 149). Appendix D now reports the best-of-N null, where random projections of m23's approach-window space make m23 ordinary for a best-of-300 search (concern 153). Appendix G now discloses that the primary rival (B3-behaviour) had a 100-frame cache bug fixed at the freeze before the comparison plan (concern 150). Section 4.2's "Pool size matters for these ratios" is hedged to "These ratios change with the pool" (concern 154), and checklist item 6 notes that the optimiser type is set in the external planners' training code (146 follow-up).
+- **Build (measured by worker `20261213-110021-19148`).** `docs/mock-paper/neurips/mock-paper-neurips.pdf` rebuilt: 23 pages, body line counts on pages 1–9 unchanged, 0 undefined references, 0 overfull boxes, 0 BibTeX warnings.
+- **Left open for round 24.** Body citation of the best-of-N null if a line frees on page 6 (153), double-blind anonymity packaging (151), closed-loop round 2 once an interval exists (152), reconciled try count (144), and a fresh pass over Appendix E.
+
+No new score was computed, and nothing under `gaps/sealed/`, `docs/paper/` or UniAD data was read.
+
+---
+
 ## 2026-12-13 — H27 seed pairs: m23's fresh-seed rise comes with seed 29, not with a third seed
 
 H27 tested the two frozen finalists (m23 and m40) on SimLingo seeds the selection never saw. m23's ratio to the
