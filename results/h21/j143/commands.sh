@@ -75,3 +75,6 @@ PY
 # Run by worker 20261213-054626-31695 (outputs above copied from the first worker's saved folder), under bash:
 # reproduce; $PY $OUT/components.py $W50 $FRAMES 32 8 > $OUT/j143-components.txt   # row committed before score
 # score j143 305 > $OUT/j143-score.txt 2>&1
+# source_pool j144 --select routes --grid $OUT/axes/j143-source.json > $OUT/j144-labelfree.txt 2>&1   # row before score
+# $PY $OUT/match.py $OUT/axes/j144-source.json $OUT/axes/j143-source.json; $PY $OUT/match.py $OUT/axes/j144.json $OUT/axes/j143.json
+# score j144 306 > $OUT/j144-score.txt 2>&1
