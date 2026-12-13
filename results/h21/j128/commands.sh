@@ -57,3 +57,4 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 # time source_pool j129 --last 20 > $OUT/j129-labelfree.txt 2>&1     # 130 s; label-free; row committed before score
 # $PY $OUT/match.py $OUT/axes/j129-source.json $OUT/axes/j128-source.json >> $OUT/j129-labelfree.txt
 # $PY $OUT/match.py $OUT/axes/j129.json $OUT/axes/j128.json >> $OUT/j129-labelfree.txt
+# score j129 304 > $OUT/j129-score.txt 2>&1                          # 5.8 s; no lead; stop rule holds after 2 of 5 tries
