@@ -5,6 +5,34 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-12 — Method search j128-j129: grouping failures by hidden driving regimes finds no lead
+
+The search looks for a way to group SimLingo's failing routes that beats m23, the current best method, on the H21b
+dev pool. This family used a hidden Markov model (HMM): a model that explains a route's sequence of frames as a walk
+through a few hidden regimes, each with its own typical activations. One HMM with 8 regimes was fitted on the frames
+of all 593 routes, with no pass/fail labels. Each failing route was then described by how long it sat in each regime
+and how it moved between them, and similar routes were grouped. An HMM had been tried before (j09) but only scored on
+its own, so j128 changed one thing: it pooled j09's groups with m23's whole-route groups, the way m23 is built. This
+session resumed a worker that hit its usage limit; its unsaved j128 score was rerun and matched byte for byte.
+
+- **Two tries, both below m23 (measured).** j128 (all frames) scores 0.185 rank-averaged against m23's 0.288:
+  −0.103 [−0.243, −0.004]. j129 (only the last 20 frames of each route) scores 0.180: −0.109 [−0.241, −0.001]. Both
+  are above the behaviour baseline and both lose the PedestriansOnRoad type, as the earlier rows did. The family
+  stopped under its rule.
+- **Why j129.** Three regimes last 22 to 37 frames, so an average over 50 frames mostly records the early part of a
+  route. Reading only the last 20 frames changed the main regime of 27% of failing routes and gave a different, equally
+  stable grouping. It scored the same.
+- **A bug fixed.** The previous worker's unfinished j129 code had a variable that hid a function of the same name, so
+  the script crashed. It was renamed (`d9b9ddd`); j128's output did not change.
+- **What it means.** The HMM groupings are the most stable of the recent families (0.83 to 0.84 under resampling),
+  but they never form the small groups that m15 forms, and the score does not move.
+
+Try count: this worker counts j128 and j129 as tries 303 and 304, after j138 and j139 on another unlanded branch;
+the orchestrator reconciles on landing. Nothing was frozen, and H27 was not read. Details:
+`results/h21/j128/report.md` and the j128+ section of `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
+---
+
 ## 2026-12-12 — Round 2 plan v2: published baseline, failure-mass metric, two new scenario kinds
 
 Chris replaced the round-2 method after the headroom stop (`chris-plans/round2-plan-v2.md`, logged as CONFLICTS C53).
