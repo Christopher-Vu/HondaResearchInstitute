@@ -74,6 +74,9 @@ PY
 # (q 8). Fit K 6, 8, 12 at q 10 and 12 (seed 0, j143's EM). If no cell beats j144's route BIC 66,926.2, q 8 stands and
 # there is no label-free sign of another grouping from this edge, so the section stops. If one does, the least such cell's
 # source is built; j145 is that cell only if its source's median best-match Jaccard to j144's source is below 0.7.
+# K_SCOUT="2 3 4" Q_SCOUT=10 BEST=66238.3 AGAINST=j145 q_scout: the same check, rule fixed before it ran, for the
+# cells j145's row left unfitted (K 2, 3, 4 at q 10). j146 runs only if one beats j145's route BIC 66,238.3 and its
+# source's median best-match Jaccard to j145's source is below 0.7; otherwise the section stops.
 q_scout() {
   $PY - <<'PY'
 import json
@@ -86,8 +89,9 @@ ids, failing, _, clouds = j123_aib.route_clouds(Path("results/savio/f2d-h21b/poo
 x = np.concatenate(clouds)
 n, d = x.shape
 rows = []
-for k in (6, 8, 12):
-    for q in (10, 12):
+import os
+for k in map(int, os.environ.get("K_SCOUT", "6 8 12").split()):
+    for q in map(int, os.environ.get("Q_SCOUT", "10 12").split()):
         fit = m.fit_mppca(x, k, q)
         row = {"k": k, "q": q, "loglik": round(fit["trace"][-1], 1), "params": m.parameter_count(d, k, q),
                "iterations": len(fit["trace"]), "converged": fit["converged"]}
@@ -95,13 +99,14 @@ for k in (6, 8, 12):
         rows.append(row)
         print(json.dumps(row), flush=True)
 best = min(rows, key=lambda r: r["route_bic"])
-if best["route_bic"] >= 66926.2:
-    print("no cell beats j144's route BIC 66926.2: stop")
+bar, against = float(os.environ.get("BEST", "66926.2")), os.environ.get("AGAINST", "j144")
+if best["route_bic"] >= bar:
+    print(f"no cell beats {against}'s route BIC {bar}: stop")
 else:
-    j144 = json.loads(Path("results/h21/j143/axes/j144-source.json").read_text())["axes"]
+    earlier = json.loads(Path(f"results/h21/j143/axes/{against}-source.json").read_text())["axes"]
     axes = m.source(clouds, failing, ids, "scout", best["k"], best["q"])[0][0]
-    match = [round(float(v), 2) for v in load("j71_motifs").best_match(axes, j144)]
-    print("least", best["k"], best["q"], "source to j144's source", match, "median", float(np.median(match)))
+    match = [round(float(v), 2) for v in load("j71_motifs").best_match(axes, earlier)]
+    print("least", best["k"], best["q"], f"source to {against}'s source", match, "median", float(np.median(match)))
 PY
 }
 
@@ -116,3 +121,4 @@ PY
 # q_scout > $OUT/j144-q-scout.txt 2>&1
 # source_pool j145 --select routes --grid $OUT/axes/j143-source.json --k 6 --q 10 > $OUT/j145-labelfree.txt 2>&1   # row before score
 # score j145 307 > $OUT/j145-score.txt 2>&1
+# K_SCOUT="2 3 4" Q_SCOUT=10 BEST=66238.3 AGAINST=j145 q_scout > $OUT/j145-k-scout.txt 2>&1
