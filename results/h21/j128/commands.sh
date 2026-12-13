@@ -54,3 +54,6 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 # $PY -m pytest -q tests/test_j128_hmm.py                            # 5 pass, 51 s
 # time source_pool j128                                              # 96 s; source and pooled axes identical to the committed ones
 # score j128 303 > $OUT/j128-score.txt 2>&1                          # 3.9 s; byte-identical to the wip score; no lead
+# time source_pool j129 --last 20 > $OUT/j129-labelfree.txt 2>&1     # 130 s; label-free; row committed before score
+# $PY $OUT/match.py $OUT/axes/j129-source.json $OUT/axes/j128-source.json >> $OUT/j129-labelfree.txt
+# $PY $OUT/match.py $OUT/axes/j129.json $OUT/axes/j128.json >> $OUT/j129-labelfree.txt
