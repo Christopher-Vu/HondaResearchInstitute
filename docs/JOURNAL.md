@@ -5,6 +5,33 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — Best-of-N null: m23's score is ordinary for a search of about 300 tries
+
+About 300 tries have now been scored on the H21b dev pool, and m23 (rank-averaged 0.288) is still the best. When you
+try many groupings and keep the best, the best one scores high partly by luck. This analysis (D16, post hoc and
+descriptive) asks how high the best of N groupings made **without failure labels** would score by chance on this
+pool. That reference is called a "best-of-N null". Two nulls were built. Null A shuffles which routes sit in m15's
+groups but keeps the group sizes (m23 is m15's groups pooled with whole-route L8). Null B cuts m15's own activation
+space with Ward clustering after a random projection, so its groups are spatially coherent but still label-free. The
+protocol and the reading rule were committed before any number (27c8cc5). The run itself was done by a worker that
+then hit its usage limit; this session copied its outputs, reran the committed code (identical draws, byte for
+byte), recomputed every quantile and reading separately, and wrote the report.
+
+- **The locked rule reads "ordinary for a best-of-300" (measured).** The best of 300 null B draws has median 0.346,
+  above m23's 0.288, and this holds in every one of 2,000 pair-resampling draws. At N = 1 m23 reads "unusual" by a
+  margin of 0.0004, at N = 5 "inconclusive", at N = 53 "ordinary"; the N = 1 and N = 53 labels are not stable under
+  pair resampling.
+- **The two nulls disagree (measured).** No null A draw reaches m23 (0 of 20,000; best 0.280), so the group sizes
+  alone do not explain it. Null B draws reach m23 in 4.6% of single draws, so cuts of the same space often do as well.
+  If the ~300 correlated tries behave like fewer than about 15 independent draws, the reading would weaken.
+- **Every j family's best row is ordinary by N = 53**, and all but three (j51, j53, j94) already by N = 5.
+
+Nothing was frozen and H27 was not read. One protocol deviation (a Monte Carlo seed label) is recorded in the report.
+Two later families (j128+, j138+) were placed outside the locked row set. A sentence was added to
+`research/findings.md` (Lessons). Details: `results/h21/best-of-n-null/report.md`.
+
+---
+
 ## 2026-12-12 — Method search j128-j129: grouping failures by hidden driving regimes finds no lead
 
 The search looks for a way to group SimLingo's failing routes that beats m23, the current best method, on the H21b

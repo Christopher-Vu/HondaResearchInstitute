@@ -1,0 +1,26 @@
+G1 pass: identity relabelling of m15-source pooled with route-L8 gives m23.json exactly
+G2 pass: Ward on m15's unprojected points gives m15-source.json exactly
+G3 pass: vectorised scorer equals score_views on 31 rows x 2001 draws
+G4: 26 of 26 family-best rows match VARIANTS.md; flagged []
+null A: 100 of 20000 draws
+null A: 2100 of 20000 draws
+null A: 4100 of 20000 draws
+null A: 6100 of 20000 draws
+null A: 8100 of 20000 draws
+null A: 10100 of 20000 draws
+null A: 12100 of 20000 draws
+null A: 14100 of 20000 draws
+null A: 16100 of 20000 draws
+null A: 18100 of 20000 draws
+null B: 100 of 20000 draws
+null B: 2100 of 20000 draws
+null B: 4100 of 20000 draws
+null B: 6100 of 20000 draws
+null B: 8100 of 20000 draws
+null B: 10100 of 20000 draws
+null B: 12100 of 20000 draws
+null B: 14100 of 20000 draws
+null B: 16100 of 20000 draws
+null B: 18100 of 20000 draws
+{"1": "unusual", "5": "inconclusive", "53": "ordinary", "300": "ordinary"}
+PYTHONPATH=src /opt/miniconda3/bin/python results/h21/best-of-n-null/run.py  66.51s user 11.59s system 80% cpu 1:37.13 total
