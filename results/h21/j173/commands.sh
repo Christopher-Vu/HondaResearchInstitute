@@ -47,3 +47,5 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 
 
 # Run by this worker, in this order, under bash.
+# setup; time source_pool j173 > $OUT/j173-labelfree.txt 2>&1        # 3.5 s; label-free; rule dfdb5b3, row a5e1c73 committed before score
+# $PY $OUT/short_routes.py $W50 $FRAMES $OUT/axes/m15-source.json 8 4 1 > $OUT/j173-short-routes.txt   # label-free, in the row

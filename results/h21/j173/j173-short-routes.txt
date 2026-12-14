@@ -1,0 +1,1 @@
+{"frames_in_axes_under_10_routes": [[22], [21, 21], [50, 50, 50, 50], [25], [27]], "mean_js_to_others_short_vs_full_median": [0.4979, 0.4737], "spearman_frames_with_mean_js": -0.3293, "routes_under_50_frames_in_groups_under_10_at_cut_12": 11}
