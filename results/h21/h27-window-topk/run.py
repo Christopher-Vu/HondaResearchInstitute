@@ -88,6 +88,11 @@ def axes_of(path: Path) -> list:
     return json.loads(path.read_text())["axes"]
 
 
+def members(path: Path) -> list[list[str]]:
+    """Axis memberships without names: robust-h21b named its W 20 sources differently."""
+    return [axis["rollouts"] for axis in axes_of(path)]
+
+
 def refit(stem: str, cache: Path, output: Path) -> None:
     args = [a.format(cache=cache) for a in WINDOW_SOURCES[stem]] + ["--output", str(output)]
     subprocess.run([sys.executable, f"{D}/{args[0]}", *args[1:]], cwd=REPO, check=True, capture_output=True,
@@ -247,7 +252,7 @@ def h21b_in_sample(work: Path) -> tuple[dict, dict]:
             ratios[cell_key(w, k)] = read_cell(H21B["res"], rows, k)["rows"]["m23"]["ratio"]
         if w == 20:
             axes["m15-source-w20"] = d / "m15-source.json"
-    checks = {label: axes_of(axes[key]) == axes_of(ROBUST_H21B / f"{label}.json")
+    checks = {label: members(axes[key]) == members(ROBUST_H21B / f"{label}.json")
               for label, key in (("m15-source-w20", "m15-source-w20"), ("m23-W20", "W20_k10"),
                                  ("m23-M5", "W50_k5"), ("m23-M15", "W50_k15"))}
     return ratios, checks
