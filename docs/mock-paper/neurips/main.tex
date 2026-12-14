@@ -889,8 +889,8 @@ holds. Both fixes came after H4 was read.
 % measured: upper end 8.0 points (results/closed-loop/score-P.json)
 % measured: 8.04 / 88.04 = 9.1% of A0's failure rate (results/closed-loop/score-P.json, H1.ci95 and A0.failure_rate); review 2026-12-08 r4 fix (d)
 For PlanT, the 95\% interval excludes a reduction larger than 8.0 points on
-these % review 2026-12-14 r25 fix (a), concern 163: "the targeted version's gain is as large as the untargeted ones'" called A3 untargeted, but A3 is hazard-targeted (Section 5, Design; Appendix F, tab:lanet), and A2's gain lies between the other two: A0 - A2 +7.65, A0 - A1 +6.17, A0 - A3 +8.64 points (results/closed-loop/score-T.json H1.estimate, descriptive.A1_vs_A0.estimate, descriptive.A3_vs_A0.estimate, read here)
-routes, about 9\% of A0's failures. For TF++, the caption-targeted version's
+% review 2026-12-14 r25 fix (a), concern 163: "the targeted version's gain is as large as the untargeted ones'" called A3 untargeted, but A3 is hazard-targeted (Section 5, Design; Appendix F, tab:lanet), and A2's gain lies between the other two: A0 - A2 +7.65, A0 - A1 +6.17, A0 - A3 +8.64 points (results/closed-loop/score-T.json H1.estimate, descriptive.A1_vs_A0.estimate, descriptive.A3_vs_A0.estimate, read here)
+these routes, about 9\% of A0's failures. For TF++, the caption-targeted version's
 gain is about that of A1 and A3. Neither lane shows that discovered groups
 are useless for repair, and neither shows that they help beyond generic
 fine-tuning. The test has two planners, one training seed and one setting per
