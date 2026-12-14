@@ -5,6 +5,40 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Method search j173-j174: routes compared by their local up-and-down shapes find no lead
+
+This family asked whether failing routes group better when each route is described only by the shape of its local
+movement, with level and scale thrown away. It used ordinal patterns (Bandt and Pompe 2002; not in the citation
+ledger, so unverified). On each of m15's first 8 coordinates, every 4 consecutive frames become their rank order,
+for example "rising" or "middle, high, low". A route is then the share of each of the 24 possible orders. Two routes
+are compared by the Jensen-Shannon distance of these shares and grouped by average linkage. No row in the log had used
+ordinal patterns or permutation entropy before. The report sets out how it differs from SAX (j158), which keeps the
+level, and from motifs (j71) and DTW (j53).
+
+- **Answer (measured): no lead.** Rank-averaged difference from m23: j173 −0.092 [−0.241, −0.0004], an interval just
+  below zero, and j174 −0.076 [−0.224, +0.050]. j174 beats B3-behaviour (+0.096 [+0.004, +0.207]). Like the frame rows
+  before them, both keep m23's level on CustomObstacles and Wall and lose PedestriansOnRoad (top-10 0.068 against
+  m23's 0.444).
+- **The settings came from a rule written before any output.** It chose 4 frames per pattern, a delay of 1 frame and
+  8 coordinates from pattern counts, empty bins, group sizes and stability. It never read a score or an m15 or m23
+  match.
+- **j173 grouped short routes, not shapes.** Average linkage split off single routes, and most of them were the
+  routes with 21 to 27 frames. A short route has fewer patterns to fill 24 bins, so its shares are noisier and it sits
+  far from every route.
+- **j174 made one label-free change: every route reads only its last 21 frames.** The single-route splits went away,
+  but half of each route's 24 bins were then empty, and the grouping became less stable (0.74). It scored in the same
+  band (0.212 against j173's 0.197).
+- **Decided: the family stops after 2 of 5 tries** under its stop rule. One setting, a delay of 3 frames, groups
+  differently, but it leaves even fewer patterns per route. The orchestrator may judge otherwise. Nothing is frozen
+  and H27 was not read.
+- **Count.** By this worker's count H21b has been read by 317 tries: `origin/main`'s 315, then j173 and j174. The
+  orchestrator reconciles.
+
+Report: `results/h21/j173/report.md`. Rows and stop line: `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`
+(j173+ section). Commits `dfdb5b3` (script and rule before any output), `a5e1c73` (j173 row before scoring), `15ac8d5`
+(j173 score), `00da944` (j174 recipe before its output), `f217fae` (j174 row before scoring), `f5de7a4` (j174 score
+and stop line), `3368737` (report).
+
 ## 2026-12-14 — Selection inflation on H27: picking the best again shows no consistent drop on a held-out seed
 
 An earlier check on the dev pool H21b (seeds 24-26) asked whether picking the best of many groupings inflates the
