@@ -5,6 +5,37 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — Citation audit round 18 of the NeurIPS mock paper: three sentences said more than their sources, all fixed
+
+A citation audit checks that each reference in the mock paper (`docs/mock-paper/neurips/main.tex`) says what the
+sentence claims, and that each bib entry matches the publisher's record. Three workers did this round because two hit
+the usage limit. The first saved a skeleton and an unapplied patch; the second applied the patch, made the fixes and
+saved the report mid-write; this one checked that draft, corrected its line numbers and counts, re-fetched the quoted
+abstracts, rebuilt the PDF and finished the report.
+
+- **Review rounds 22 and 23 added no citation, and the 7 reworded sentences that name an outside source still hold
+  (checked).** One wording note stays open: "every admitted type places an object in the scene" also covers
+  pedestrians and animals, which Fail2Drive calls "actors".
+- **Three sentences said more than, or other than, their sources, and all three are fixed.** Slice discovery was said
+  to group "the inputs a model gets wrong"; the cited methods find groups where a model does worse, correct inputs
+  included. Babu et al. were said to have "pruned the planning token"; the words follow their title, but the paper
+  removes decoder layers. And the interval credited to Efron 1987 was called "bias-corrected", which names an older
+  interval; it is the "bias-corrected and accelerated" (BCa) interval, which our code computes. Each fix kept its
+  paragraph's line count, so the PDF stays at 23 pages and only pages 2, 10 and 15 changed (measured).
+- **Gupta et al. is now an IROS 2026 paper (checked against Crossref)**, so its bib entry and printed year changed. The
+  mock paper's bib now matches `docs/paper/refs.bib` in 20 of 38 entries; the 11 that differ, now including Gupta,
+  are listed for Chris, and that file was not edited.
+- **Decided: Holm 1979, Efron 1987 and Davison and Hinkley 1997 are "unreachable, keep hedged".** Three or more rounds
+  failed to reach an open copy, so they are no longer retried from a laptop. Their six uses only name a standard method,
+  and secondary sources support each one. A person with library access can close them.
+- Build (measured): 0 undefined references, 0 BibTeX warnings, 0 overfull boxes, 5 underfull boxes as on main. Still
+  open: j133's loss wording and the Tipping and Bishop paper behind j143, both outside the mock paper.
+
+Report: `results/h21/cite-audit-neurips-20261213-r18.md`. Commits `e9fd701` (fixes, Gupta, PDF), `b491a7b` (hedge
+marks), `e1fe43c` (finished report).
+
+---
+
 ## 2026-12-13 — Method search j148-j149: a mixture that picks its own number of frame states finds no lead
 
 This family asked whether failing routes group better when each video frame is assigned to one of a set of
