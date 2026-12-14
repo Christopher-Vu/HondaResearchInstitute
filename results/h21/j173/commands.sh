@@ -54,3 +54,4 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 # time source_pool j174 --fixed 8 4 1 --last 21 > $OUT/j174-labelfree.txt 2>&1   # 2.5 s; label-free
 # $PY $OUT/match.py $OUT/axes/j174-source.json $OUT/axes/j173-source.json >> $OUT/j174-labelfree.txt
 # $PY $OUT/match.py $OUT/axes/j174.json $OUT/axes/j173.json >> $OUT/j174-labelfree.txt
+# score j174 317 > $OUT/j174-score.txt 2>&1                          # 2.3 s; no lead; stop rule holds, family stops
