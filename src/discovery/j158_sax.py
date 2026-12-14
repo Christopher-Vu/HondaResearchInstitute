@@ -25,7 +25,7 @@ d, w and a come from a label-free rule fixed before any H21b output, in this ord
      failing-route pairs are at MINDIST 0 (words that tell routes apart); none -> the largest.
   d: with that w and a, the d in COMPONENTS with the fewest groups of 1 or 2 routes summed over cuts 2 to 12, then
      the highest median stability over 5 random 80% subsamples (rounded to 0.01), then the larger d.
-Never by score. Reads activations and pass/fail only.
+Never by score. Reads activations and pass/fail only. j159 (--fixed 32 10 3): j158's d and a with w = 10.
 
 Diagnostics: the three gates (the two files agree on routes and outcomes; the frame space's route points equal m15's
 points; Ward on m15's points reproduces m15-source.json; the script stops otherwise); the rule's numbers; symbol use;
@@ -230,13 +230,15 @@ def main() -> None:
     parser.add_argument("frames", type=Path, help="frames.npz (per-frame layers 5, 8, 10, 20, last 50 frames)")
     parser.add_argument("--m15", type=Path, required=True, help="m15-source.json, which Ward on the points must reproduce")
     parser.add_argument("--m23", type=Path, required=True, help="m23.json, for the co-membership check")
+    parser.add_argument("--fixed", type=int, nargs=3, metavar=("D", "W", "A"),
+                        help="j159: use these components, segments and alphabet instead of the rule")
     parser.add_argument("--name", default="j158-sax")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     j71 = load("j71_motifs")
     ids, failing, points, clouds, ward, gap = gated_inputs(args.cache, args.frames, args.m15)
     failing_points, failing_ids = failing_only(points, failing, ids)
-    rule = choose(clouds, failing, ids)
+    rule = choose(clouds, failing, ids) if args.fixed is None else dict(zip("dwa", args.fixed)) | {"fixed_by_flag": True}
     d, w, a = rule["d"], rule["w"], rule["a"]
     axes, distances, words, partition = source(clouds, failing, ids, args.name, d, w, a)
     tree = linkage(squareform(distances, checks=False), method="average")
@@ -257,7 +259,7 @@ def main() -> None:
         "sensitivity_report_only": sensitivity(clouds, failing, ids, axes, d, w, a)}
     out = {"method": args.name, "settings": {
         "cache": str(args.cache), "frames": str(args.frames), "m15": str(args.m15), "m23": str(args.m23),
-        "output": str(args.output), "components": d, "segments": w, "alphabet": a, "linkage": "average",
+        "output": str(args.output), "fixed": args.fixed, "components": d, "segments": w, "alphabet": a, "linkage": "average",
         "nominal_length": NOMINAL_LENGTH, "pool_statistics": "all valid frames of all routes",
         "cache_keys": "cache-w50.npz route_id, meta (success), driving_queries[:, 1 (window), 8]; frames.npz route_id, "
                       "meta, site, layers, frames[:, layers.index(8), 50 - n_frames:]"},

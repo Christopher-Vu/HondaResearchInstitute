@@ -47,3 +47,7 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 
 
 # Run by this worker, in this order, under bash.
+# setup; time source_pool j158 > $OUT/j158-labelfree.txt 2>&1        # 4.8 s; label-free; recipe f60a14d, row d138c7d committed before score
+# score j158 313 > $OUT/j158-score.txt 2>&1                          # 3.8 s; no lead
+# j159 rule committed before its output:
+# time source_pool j159 --fixed 32 10 3 > $OUT/j159-labelfree.txt 2>&1
