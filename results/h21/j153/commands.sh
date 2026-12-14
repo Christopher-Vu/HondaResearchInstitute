@@ -50,3 +50,7 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 setup
 source_pool j153 > $OUT/j153-labelfree.txt   # worker 20261213-111045-4693; reproduced by worker 20261213-160247-19876
 score j153 311                               # after the j153 row was committed
+# Worker 20261213-211634-21877 (j154 rule committed at fa6dcdd before any j154 output). Run the functions without the lines above:
+#   sed '/^# Run by this worker/,$d' results/h21/j153/commands.sh > $TMPDIR/j153-fns.sh; source $TMPDIR/j153-fns.sh
+source_pool j154 --linkage ward > $OUT/j154-labelfree.txt
+score j154 313                               # after the j154 row was committed
