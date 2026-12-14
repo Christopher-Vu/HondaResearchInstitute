@@ -5,6 +5,34 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — H27 window and top-k: the locked no-conclusion read depends on both settings
+
+H27 tested the frozen finalist m23 on fresh SimLingo seeds 27 and 28, and its locked read was `no_conclusion`: m23's
+ratio to the random-group floor (how many times better than grouping failures at random) was 1.27, between the bars
+of 1.2 (`fell`) and 1.7 (`held`). That ratio was read at two settings the search had fixed: the approach window W = 50
+frames and the axis budget k = 10 (how many of a method's groups are scored). This analysis (robustness item D17,
+post hoc and descriptive) reread it at W 20 or 50 and k 5, 10 or 15, under the locked bars and under bars re-derived
+per setting from m23's in-sample level. It took three sessions because two workers hit the usage limit; this one
+merged the last branch, reran every part against the saved output, fixed one descriptive label and wrote the report.
+
+- **Answer (measured): the read depends on W and k.** At W 50 / k 5 m23 reads `fell` (1.14); at W 20 / k 15 it reads
+  `held` (1.73). Both readings hold under both sets of bars, but each is within 0.07 of a bar and inside the ratio's
+  own bootstrap interval. So the locked setting sits between two readings; no other setting gives a firm answer.
+  m23 never separates from B3-behaviour (the behaviour-log baseline) in any cell.
+- **A pattern, descriptive only.** On the fresh two-seed pool m23 scores higher at W 20 than at W 50 at every k, but
+  on the in-sample pool (H21b) and on the three-seed fresh pool it scores lower at W 20. Larger k raises every row.
+- **Checks.** The locked cell reproduces `results/h27/read.json` and `read3.json` to 1e-12. Every part of the run was
+  recomputed and matched the saved `results.json` exactly.
+- **One label fixed after seeing numbers.** The answer function counted any reading other than `no_conclusion` as a
+  change, which mislabelled the three-seed pool (its locked cell reads `held`). It now compares each cell with the
+  locked cell. The two-seed answer did not change. `research/findings.md` item 5 got one sentence, because the
+  protocol's rule gives a clear answer. H27's locked `no_conclusion` does not change.
+
+Files: `results/h21/h27-window-topk/` (protocol 31da20f, `run.py`, `report.md`). Commits `81c4da8` (label fix),
+`6f1dbec` (report), `dfe14ce` (findings).
+
+---
+
 ## 2026-12-13 — Method search j148-j149: a mixture that picks its own number of frame states finds no lead
 
 This family asked whether failing routes group better when each video frame is assigned to one of a set of
