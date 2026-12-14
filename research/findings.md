@@ -41,6 +41,10 @@ says what they mean together; every number below is copied from them.
    against 27 + 28 have intervals above 0 (+1.52 [+0.31, +2.24], +1.39 [+0.38, +1.78]), the same holds on the four
    shared units, three seeds add no clear rise over either seed-29 pair, and the infraction log shows no seed-29 rise;
    with three seeds "seed 29 is high" and "27 + 28 is low" cannot be told apart (`results/h21/h27-seed-pairs/report.md`).
+   Rereading the locked two-seed ratio at window W 20 or 50 and top-k 5, 10 or 15 (post hoc, protocol first,
+   descriptive, measured) shows the read depends on both settings: m23 reads `fell` at W 50 / k 5 (1.14) and `held`
+   at W 20 / k 15 (1.73), each within 0.07 of a bar and inside its own ratio interval, so the locked setting sits
+   between two readings rather than another setting giving a firm one (`results/h21/h27-window-topk/report.md`).
    Bias-corrected intervals (post hoc, measured) lift the seeds-25-26 pool's m23 lower end to 1.54 (BCa) or 1.44
    (basic), above H27's 1.27, so the percentile "inside its range" reading does not survive a bias correction; read
    it as that, not as "H27 is below", since the correction can overcorrect and every BCa upper end is unstable
