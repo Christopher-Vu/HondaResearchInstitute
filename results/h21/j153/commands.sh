@@ -47,3 +47,6 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 
 # Run by this worker, in this order, under bash.
 # Recipe, rule and rows' rules committed before any H21b output.
+setup
+source_pool j153 > $OUT/j153-labelfree.txt   # worker 20261213-111045-4693; reproduced by worker 20261213-160247-19876
+score j153 311                               # after the j153 row was committed
