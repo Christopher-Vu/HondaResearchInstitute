@@ -5,6 +5,29 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Method search j168: the VLAD encoding of route frames stops at its own label-free rule
+
+This family asked whether failing routes group better when each route is described by VLAD (vector of locally
+aggregated descriptors). Earlier codebook rows (j108, j123) and mixture rows (j143, j148) record only which codeword or
+component each frame falls in. VLAD also keeps how far each frame sits from its codeword, and in which direction. So two
+routes that visit the same codewords from different sides can be told apart.
+
+- **Answer (measured, label-free): no score, the family stops.** Before any output, a rule was committed to pick the
+  codebook size and dimension. It needs a setting where at most 5% of failing-route pairs share no codeword. At all six
+  settings tried, 12% to 45% of pairs shared none, so the rule stopped the family.
+- **Why it failed.** A route's frames fall in only 5 to 8 codewords (median). Two routes with no shared codeword get
+  VLAD vectors at right angles, so their distance is exactly the same whatever their frames look like. The grouping
+  would rest on a large block of ties.
+- **Decided: no further tries.** A smaller codebook or a different line would be picked to pass the rule after reading
+  its output. A Fisher vector, which spreads each frame over every component, removes the cause by design. It is left
+  for the orchestrator as a separate family, not run here. H27 was not read and nothing was scored.
+
+Report: [`results/h21/j168/report.md`](../results/h21/j168/report.md). Row and rules: section j168+ of
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`. The worker before this one wrote the script and rule; this
+session restored its saved scout output, recorded the negative result and wrote the report.
+
+---
+
 ## 2026-12-13 — Method search j158-j159: routes compared as short symbolic words of their trajectory find no lead
 
 This family asked whether failing routes group better when each route's recent activation trajectory is turned into
