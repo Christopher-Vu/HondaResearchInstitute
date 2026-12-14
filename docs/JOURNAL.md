@@ -5,6 +5,36 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Mock paper review round 25: H27's "no conclusion" depends on two settings, and the paper now says so
+
+This round played a hostile NeurIPS reviewer against the mock paper (`docs/mock-paper/neurips/main.tex`, an agent
+draft, not the paper). It started from round 24's open items, read Section 5 and Appendix F number by number against
+`results/closed-loop/`, and checked whether results that landed on main since round 24 change any sentence. A first
+session committed only the report skeleton before a usage limit; this session merged `origin/main` and finished the
+round. Full report: `results/h21/review-20261213-r25.md`.
+
+- **H27's reading is not robust to the window and the number of axes (measured, post hoc).** H27 is the protocol-first
+  check on two fresh SimLingo seeds; its locked reading is "no conclusion". A rescore at other settings
+  (`results/h21/h27-window-topk/report.md`) reads "fell" with 5 axes instead of 10 (1.14) and "held" with a
+  20-frame window and 15 axes (1.73), each within 0.07 of a bar and inside its own interval. The paper never called
+  the reading robust, but it never said this either. The body now has two lines on it, and Appendix E has the
+  numbers.
+- **The interval check on the three fresh seeds weakens one half of an earlier withdrawal (measured, post hoc).**
+  A coverage test is a check of how often an interval contains the true value. On the dev pool it found the
+  bias-corrected intervals too high for m23, which is why the paper withdrew a reading that rested on them. Repeated
+  on the three fresh seeds (`results/h21/h27-interval-calibration/report.md`), it again found the plain percentile
+  interval never too high, but it did not show both corrections too high. Appendices E and G now say that the
+  withdrawal rests on the dev pool alone.
+- **Section 5 and Appendix F: every number matches its source file.** One word was wrong: the paper called the
+  hazard-targeted TF++ version "untargeted". The sentence now says the caption-targeted gain is about that of the
+  other two versions.
+- **Try count: at least 314 (measured from the newest count line).** A recount of the log's rows gives 315, because
+  the newest count line missed j154. The paper keeps "at least" until the orchestrator reconciles the count.
+- **Build (measured):** 24 pages (was 23; the body still ends on page 9), no undefined reference, no overfull box, no
+  BibTeX warning. Scores are unchanged (overall 4, borderline reject).
+- **Left open:** seed 29's GPU type, which needs the Savio job record; closed-loop round 2, which has no interval
+  yet; and a fresh pass over the rest of Appendix G and Sections 1-3.
+
 ## 2026-12-14 — Citation audit round 19 of the NeurIPS mock paper finds no wrong citation and closes one old gap
 
 This round checked the mock paper (`docs/mock-paper/neurips/main.tex`) after review round 24 and the merge that
