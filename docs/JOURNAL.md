@@ -5,6 +5,41 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — Method search j158-j159: routes compared as short symbolic words of their trajectory find no lead
+
+This family asked whether failing routes group better when each route's recent activation trajectory is turned into
+a short word. It used symbolic aggregate approximation (SAX). Each of m15's 32 components is cut into a few equal time
+segments, and each segment's mean becomes one of a few letters. The letters are cut so that each is equally likely
+under a standard normal. Two routes are then compared by MINDIST, a distance that ignores differences smaller than one
+letter. No row in the log had compared routes as symbols or strings before. The closest earlier families were DTW
+(j53 to j55), the codebook bags (j108 to j124) and the Haar wavelet rows (j103 and j104). The report sets out how SAX
+differs from each.
+
+- **Answer (measured): no lead.** Rank-averaged difference from m23: j158 −0.086 [−0.221, +0.003], j159 −0.090
+  [−0.237, +0.001]. j158 beats B3-behaviour (+0.087 [+0.003, +0.189]). Like the frame rows before it, both keep m23's
+  level on CustomObstacles and Wall and lose PedestriansOnRoad (top-10 0.119 and 0.068 against m23's 0.444).
+- **The settings came from a rule written before any output.** The rule picks the number of segments by how much of
+  each route's motion the segments keep. It picks the number of letters by whether the words tell routes apart. It
+  picks the number of components by group sizes and stability. It chose 32 components, 5 segments and 3 letters, and
+  it never read a score or an m15 or m23 match.
+- **The grouping is new and stable but scores lower.** Its overlap with m23's groups is about zero (co-membership
+  Spearman −0.01), and 80% subsamples reproduce it (0.96). So SAX finds a different structure, and that structure
+  does not track the failure types better.
+- **j159 made one label-free change.** The segment count had passed its line by only 0.018, so j159 doubled it to 10.
+  It peeled off more groups of 2 routes and scored the same (0.198 against 0.203).
+- **Decided: the family stops after 2 of 5 tries** under its stop rule. One untried setting, 8 components, groups
+  differently. The rule passed it over by one small group. The report explains why this worker did not try it, and
+  the orchestrator may judge otherwise. Nothing is frozen and H27 was not read.
+- **Count.** By this worker's count H21b has been read by 314 tries: `origin/main`'s 311, then j153 (scored on an
+  unlanded branch), j158 and j159. The orchestrator reconciles.
+
+Report: `results/h21/j158/report.md`. Rows and stop line: `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`
+(j158+ section). Commits `f60a14d` (recipe and rule before any output), `d138c7d` (j158 row before scoring), `e1fb525`
+(j158 score), `0299563` (j159 rule), `27cf2ab` (j159 row before scoring), `cd84afa` (j159 score and stop line),
+`f08aca2` (report).
+
+---
+
 ## 2026-12-13 — Interval calibration on H27: the m23 overcorrection does not repeat on the fresh pool
 
 An earlier test on the dev pool H21b asked whether the bootstrap intervals around the floor ratios are right. It cut
