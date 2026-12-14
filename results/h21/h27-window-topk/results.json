@@ -2039,13 +2039,8 @@
   ]
  },
  "three_seed_descriptive": {
-  "answer": "depends on W or k",
-  "flips_under_both": [
-   "W20_k10",
-   "W20_k15",
-   "W50_k15",
-   "W50_k5"
-  ],
+  "answer": "depends only through the bar",
+  "flips_under_both": [],
   "flips_under_one": [
    "W20_k5"
   ]

@@ -84,3 +84,25 @@ three W50_k15: m23 ratio 3.052 A held B held (held bar B 1.821)
  }
 }
 PYTHONPATH=src /opt/miniconda3/bin/python results/h21/h27-window-topk/run.py  628.72s user 117.35s system 88% cpu 14:06.34 total
+
+# 2026-12-13 21:29 PST rerun after answer() compares each cell with the locked cell's reading; every part was already in results.json, so only the two answer fields were recomputed
+{
+ "answer": {
+  "answer": "depends on W or k",
+  "flips_under_both": [
+   "W20_k15",
+   "W50_k5"
+  ],
+  "flips_under_one": [
+   "W20_k10",
+   "W20_k5"
+  ]
+ },
+ "three_seed_descriptive": {
+  "answer": "depends only through the bar",
+  "flips_under_both": [],
+  "flips_under_one": [
+   "W20_k5"
+  ]
+ }
+}

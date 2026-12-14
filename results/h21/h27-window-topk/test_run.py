@@ -51,11 +51,14 @@ def reading(a, b):
 
 def test_answer_follows_the_protocol_rule():
     nc, locked = run.NO_CONCLUSION, run.cell_key(*run.LOCKED)
-    cells = {locked: reading("held", "held"), "W20_k10": reading(nc, nc), "W50_k5": reading(nc, nc)}
+    cells = {locked: reading(nc, nc), "W20_k10": reading(nc, nc), "W50_k5": reading(nc, nc)}
     assert run.answer(cells)["answer"] == "does not depend on W or k"
     cells["W50_k5"] = reading("held", nc)
     assert run.answer(cells) == {"answer": "depends only through the bar", "flips_under_both": [],
                                  "flips_under_one": ["W50_k5"]}
     cells["W20_k10"] = reading("fell", "fell")
     assert run.answer(cells)["answer"] == "depends on W or k"
+    held = {locked: reading("held", "held"), "W20_k10": reading("held", "held"), "W20_k5": reading(nc, "held")}
+    assert run.answer(held) == {"answer": "depends only through the bar", "flips_under_both": [],
+                                "flips_under_one": ["W20_k5"]}
     assert run.read_at(1.2, 1.7) == "fell" and run.read_at(1.7, 1.7) == "held" and run.read_at(1.5, 1.7) == nc

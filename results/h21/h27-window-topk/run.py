@@ -197,9 +197,12 @@ def m23_reading(cell: dict, in_sample: float) -> dict:
 
 
 def answer(readings: dict[str, dict]) -> dict:
-    """protocol.md, "How it will be read": m23 on the two-seed pool, the five cells other than W 50 / k 10."""
+    """protocol.md, "How it will be read": m23 on the two-seed pool, the five cells other than W 50 / k 10.
+    A cell flips under a rule when it reads differently from the locked cell under that rule. On the two-seed pool the
+    locked cell reads no_conclusion under both rules, as the protocol assumes; the three-seed locked cell reads held."""
+    locked = readings[cell_key(*LOCKED)]
     others = {key: r for key, r in readings.items() if key != cell_key(*LOCKED)}
-    flips = {key: (r["rule_a"] != NO_CONCLUSION, r["rule_b"] != NO_CONCLUSION) for key, r in others.items()}
+    flips = {key: (r["rule_a"] != locked["rule_a"], r["rule_b"] != locked["rule_b"]) for key, r in others.items()}
     both = sorted(key for key, (a, b) in flips.items() if a and b)
     one = sorted(key for key, (a, b) in flips.items() if a != b)
     text = ("depends on W or k" if both else "depends only through the bar" if one
