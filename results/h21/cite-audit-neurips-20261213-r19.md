@@ -10,9 +10,34 @@ since 20d1acd, but `git log 20d1acd..origin/main -- docs/mock-paper/ docs/paper/
 same. **Line numbers refer to `main.tex` at origin/main** (identical to 20d1acd) unless marked "new", which means this
 round's last commit.
 
-Status: in progress.
+Status: done.
 
 ## Summary
+
+- **r24 added or removed no `\citep`/`\citet` and changed no bib entry** (Task 1). It changed 8 printed passages; 4
+  name an outside method (the pair bootstrap twice, BCa, BCa and basic), each through a citation already there, and
+  all 4 hold against the reports they summarise. The merge 20d1acd kept every line of both r18's and r24's edits, and
+  the committed PDF matches a fresh build of the merged source on all 23 pages (Task 5).
+- **r18's Tipping and Bishop item is closed** (Task 2). The 1998 technical report NCRG/97/003 was reached through the
+  Internet Archive, and j143's M-step matches its eqs. (14), (15) and (22)-(24). Holm, Efron 1987 and Davison stay
+  **unreachable, keep hedged** and were not retried.
+- **The claims sweep of the sections r18 did not read found 0 overstatements** (Task 3): the abstract, Sections 4 and
+  6, Appendices A-H outside the H27 interval paragraphs, and the checklist. 14 lines say something about an outside
+  work or name an outside method. All hold. Two were checked against a live source for the first time: "PlanT's
+  released training set" (the PlanT 2.0 README) and the checklist's four recorded licences (GitHub and Hugging Face).
+  One understatement is noted and not changed: Bench2Drive's README puts "all assets and code", not only its training
+  data, under CC BY-NC-ND. The printed text is unchanged; two evidence comments were added (44e442d).
+- **Metadata:** no bib entry is new or edited since r18 (Task 4).
+- **Build:** 23 pages, 0 undefined references, 0 BibTeX warnings, 0 `[?]`, 0 overfull boxes, 4 underfull boxes (r18:
+  5). The body ends on page 9 and References start on page 9, as in r18. No page changed in this round; against r18's
+  PDF, r24 changed pages 4, 7 and 12-21.
+
+**Counts.** `main.tex` still has 39 citation commands, 46 uses and 38 keys, and every bib entry is cited.
+- Citation uses added or reworded since r18: 0. Uncited attributions checked: 4 in r24's passages (Task 1) and 14 lines
+  in the newly swept sections (Task 3). Wrong: 0. Fixed in print: 0. Evidence comments added: 2.
+- Open items closed with a quoted primary source: 1 (Tipping and Bishop).
+- Unverified: 6 uses still rest on secondary sources (Holm ×2, Efron 1987 ×2, Davison and Hinkley ×2); Tipping and
+  Bishop's journal version (the report was read, not the typeset article); UniAD's and CARLA's licences (not looked up).
 
 ## Task 1: r24's edits
 
@@ -77,7 +102,7 @@ what an outside work did. The 14 lines below say something about an outside work
 | 1397, 1739 | Spearman correlation; "Jaccard or Dice" | standard statistics; Jaccard is cited at L427 | not an attribution. Spearman and Dice stay uncited, like the other textbook statistics |
 | 1572, 1596-1602 | Holm's level over the two lanes | r18 (secondary, Giacalone et al. 2018) | supported, **unreachable primary, keep hedged** |
 | 1699 | "(BCa)" | r18 (Efron 1987 abstract, Efron and Narasimhan 2020) | supported, **unreachable primary, keep hedged** |
-| 1577-1581 | "The Bench2Drive scenario runner used for TF++ logs a minimum-speed event even when the car is faster than traffic. The factor that Fail2Drive's leaderboard gives that event (Bench2Drive's own scorer gives none) is then above 1" | r15 (quoted in the L1576 comment): Fail2Drive `statistics_manager_local.py:38` "[0.7, 'decreases']"; Bench2Drive 0.0.4 `statistics_manager.py:37` marks the event 'unused'; `adapters/simlingo/sweep_local.py:113-125` | supported (r15, r18) |
+| 1576-1581 | "The Bench2Drive scenario runner used for TF++ logs a minimum-speed event even when the car is faster than traffic. The factor that Fail2Drive's leaderboard gives that event (Bench2Drive's own scorer gives none) is then above 1" | r15 (quoted in the L1577 comment): Fail2Drive `statistics_manager_local.py:38` "[0.7, 'decreases']"; Bench2Drive 0.0.4 `statistics_manager.py:37` marks the event 'unused'; `adapters/simlingo/sweep_local.py:113-125` | supported (r15, r18) |
 | 1612 | "TF++'s own training data, which is public" | r10 (L1611 comment): CARLA Garage README, "We released the dataset we used to train the released model" | supported (r10) |
 | 1616-1617 | "Lane P's replay is a sample of PlanT's released training set" | **new, fetched 2026-12-14**: `raw.githubusercontent.com/autonomousvision/plant2/main/README.md`: "The dataset used in the paper is available on Hugging Face: https://huggingface.co/datasets/SimonGer/PlanT2_Dataset"; `docs/prereg-closed-loop.md:53-54`: "Lane P, a seeded sample of the released PlanT 2.0 dataset excluding Town13" | **supported**. Evidence comment added (44e442d) |
 | 1714-1716 | "25 scenario-runner classes ... (8 from CARLA's Leaderboard 2.0, 17 from Fail2Drive" | r16 code count (r18) | supported (r16) |
@@ -176,5 +201,6 @@ pdfinfo main.pdf; grep -c -i undefined main.log; grep -c -i warning main.blg; gr
 pdftotext -layout main.pdf main.txt; grep -c '\[?\]' main.txt; cmp build/main.txt build2/main.txt
 pdftotext -layout docs/mock-paper/neurips/mock-paper-neurips.pdf committed.txt; cmp committed.txt build/main.txt   # same
 for i in 1..23: pdftotext -f $i -l $i -layout <pdf> - | md5     # against committed: none differ; against 4943036: 4, 7, 12-21
-PYTHONPATH=src /opt/miniconda3/bin/python scripts/check_sealed_imports.py
+PYTHONPATH=src /opt/miniconda3/bin/python scripts/check_sealed_imports.py   # ok: 38 files clean
+# no Python file touched, so pytest was not run
 ```
