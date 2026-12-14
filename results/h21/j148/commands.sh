@@ -56,3 +56,7 @@ stage() {  # id, stage (stability or sensitivity): adds that check to an existin
 # time source_pool j149 --restarts 4 --stage source > $OUT/j149-labelfree.txt 2>&1
 # time stage j149 stability >> $OUT/j149-labelfree.txt 2>&1
 # time stage j149 sensitivity >> $OUT/j149-labelfree.txt 2>&1
+# Resume worker 20261213-160240-25482: checked the saved j149 output (one refit at T 60, gamma 10, seed 1 with
+# j148_dpmm.source(..., 60, 10.0, seed=1) gave the same bound and axes; pool_axes.py and the four match.py lines
+# recompute identically), committed the j149 row, then, under bash:
+# score j149 311 > $OUT/j149-score.txt 2>&1                          # 6.3 s; no lead; stop rule holds, family stops
