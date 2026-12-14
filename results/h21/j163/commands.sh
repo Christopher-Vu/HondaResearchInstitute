@@ -49,3 +49,7 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 # Run by this worker, in this order, under bash.
 # setup; time source_pool j163 > $OUT/j163-labelfree.txt 2>&1        # 7.9 s; label-free; recipe and rule bd95631, row 9b439fd committed before score
 # score j163 316 > $OUT/j163-score.txt 2>&1                          # 2.3 s; no lead
+# j164 rule committed before its output (e502bc0):
+# time source_pool j164 --fixed 32 0.2 2 --per-route > $OUT/j164-labelfree.txt 2>&1   # 2.3 s
+# $PY $OUT/match.py $OUT/axes/j164-source.json $OUT/axes/j163-source.json >> $OUT/j164-labelfree.txt
+# $PY $OUT/match.py $OUT/axes/j164.json $OUT/axes/j163.json >> $OUT/j164-labelfree.txt
