@@ -6,6 +6,7 @@
 % each entry's comment gives the record), and 7 are cited only here (gerstenecker2025plant2, holm1979simple, efron1987better,
 % efron1993introduction, davison1997bootstrap, field2007bootstrapping, jaccard1912distribution).
 % Cite audit r17 (2026-12-13) added Renz2025cvpr's DOI, so now 21 match docs/paper/refs.bib and 10 differ.
+% Cite audit r18 (2026-12-13) updated gupta2025caption to its IROS 2026 record, so now 20 match and 11 differ.
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): fail2drive [confirmed]
 % verified 2026-12-10 (cite audit r10): crossref https://api.crossref.org/works/10.1109/iros61738.2026.11777025
@@ -219,13 +220,21 @@
 }
 
 % verified arxiv 2026-11-20 (not found in crossref or openalex; arXiv only, no journal_ref)
-@misc{gupta2025caption,
+% published since (cite audit r18, 2026-12-13): crossref https://api.crossref.org/works/10.1109/iros61738.2026.11777128
+% (proceedings-article, same title, Aryaman Gupta, Yusuf Umut Ciftci, Somil Bansal, 2026 IEEE/RSJ IROS, pp. 14577-14584,
+% IEEE, published 2026-09); found through OpenAlex, which merges arXiv 2506.06570 into that work; its abstract: "Our
+% approach first infers structured failure explanations from multimodal inputs using vision-language reasoning, then
+% clusters them in the resulting semantic reasoning space, discovering recurring failure modes"; key kept, year now 2026
+@inproceedings{gupta2025caption,
   title         = {Unsupervised Discovery of Failure Taxonomies from Deployment Logs},
   author        = {Gupta, Aryaman and Ciftci, Yusuf Umut and Bansal, Somil},
-  year          = {2025},
+  booktitle     = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages         = {14577--14584},
+  year          = {2026},
+  doi           = {10.1109/IROS61738.2026.11777128},
   eprint        = {2506.06570},
   archivePrefix = {arXiv},
-  note          = {arXiv v4 title; v1 was titled ``Enhancing Robot Safety via MLLM-Based Semantic Interpretation of Failure Data''}
+  note          = {arXiv v1 was titled ``Enhancing Robot Safety via MLLM-Based Semantic Interpretation of Failure Data''}
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): swann-sae-vla-2026 [confirmed]; drvla-sae-pi05 [confirmed]
