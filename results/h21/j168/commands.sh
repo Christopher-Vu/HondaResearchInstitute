@@ -48,3 +48,7 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 
 # Run by this worker, in this order, under bash.
 # Recipe and label-free rule (K, d) saved by worker 20261213-214152-25912 before any H21b output (9e96e1d), merged here.
+setup
+source_pool j168   # 2026-12-14, 02:06-02:54 PT: gates pass, scout printed, rule stops (no cell at or under 5% no-overlap);
+                   # pool_axes.py and match.py then fail on the missing source file. Output: $OUT/j168-labelfree.txt
+# Not run: score j168 1, and any j169-j172. The rule committed in 9e96e1d stops the family before a source exists.
