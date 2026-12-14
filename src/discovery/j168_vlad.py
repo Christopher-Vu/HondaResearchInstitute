@@ -27,7 +27,9 @@ stability (mean of the 80% subsample stability and the codebook-seed stability o
 best, take the smallest K * d. If no cell passes, drop the second condition and say so; if still none passes, stop.
 
 Diagnostics: the three gates (routes and outcomes agree, the frame space's route points equal m15's points, Ward on
-m15's points reproduces m15's source; the script stops otherwise); the scout table; codeword use over the failing
+m15's points reproduces m15's source; the script stops otherwise); the scout table, printed before the rule runs so
+that a stop leaves it behind (it adds, per cell, the share of failing-route pairs whose cosine distance is above 1,
+which VLAD puts farther apart than two routes that share no codeword); codeword use over the failing
 routes; the share of failing-route pairs sharing no codeword; the cosine distance quantiles and their Spearman with the
 distance between m15 points; per cut 2 to 12 the group sizes and the groups of 1 or 2 routes; axis sizes; best-match
 Jaccard both ways to m15's axes; j65's co-membership checks against m15, and the co-membership Spearman with m23;
@@ -139,12 +141,14 @@ def scout(clouds, failing, ids) -> list[dict]:
     out, rows = [], np.flatnonzero(failing)
     for size in SCOUT_SIZES:
         for dims in SCOUT_DIMS:
-            (axes, _, partition), _, counts, _ = source(clouds, failing, ids, "scout", size, dims)
+            (axes, distances, partition), _, counts, _ = source(clouds, failing, ids, "scout", size, dims)
             cuts = cut_summary(partition, len(rows))
             out.append({"size": size, "dims": dims,
                         "codewords_used_by_failing": int((counts[rows].sum(0) > 0).sum()),
                         "routes_per_codeword_median": float(np.median((counts[rows] > 0).sum(0))),
+                        "distinct_codewords_per_route_median": float(np.median((counts[rows] > 0).sum(1))),
                         "no_overlap_share": round(no_overlap_share(counts[rows]), 4),
+                        "beyond_disjoint_share": round(float((squareform(distances) > 1 + 1e-9).mean()), 4),
                         "small_groups_at_cuts_2_3_5": sum(c["groups_of_1_or_2"] for c in cuts if c["k"] in
                                                           SCHEDULED_CUTS),
                         "small_groups_at_cuts_2_to_12": [c["groups_of_1_or_2"] for c in cuts],
@@ -212,6 +216,7 @@ def main() -> None:
     j71 = load("j71_motifs")
     ids, failing, points, clouds, ward, gap = gated_clouds(args.cache, args.frames, args.m15)
     scouted = scout(clouds, failing, ids)
+    print(json.dumps({"method": args.name, "scout": scouted}), flush=True)
     picked = choose(scouted)
     size, dims = args.size or picked["size"], args.dims or picked["dims"]
     (axes, distances, partition), _, counts, codes = source(clouds, failing, ids, args.name, size, dims)
