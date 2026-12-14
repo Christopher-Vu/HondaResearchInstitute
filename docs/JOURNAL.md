@@ -88,6 +88,36 @@ abstracts, rebuilt the PDF and finished the report.
 Report: `results/h21/cite-audit-neurips-20261213-r18.md`. Commits `e9fd701` (fixes, Gupta, PDF), `b491a7b` (hedge
 marks), `e1fe43c` (finished report).
 
+## 2026-12-13 — Mock paper review round 24: seed-pairs result in the paper, try count 311, three overclaims fixed
+
+Round 24 of the hostile reviewer pass on the NeurIPS-format mock paper (`docs/mock-paper/neurips/main.tex`, an agent
+draft, not the paper) took two workers. The first, `20261213-160259-3784`, hit the usage limit after one commit
+(`6be722b`) and left no review file. The second, `20261213-211717-17958`, merged that branch, checked its edit and
+finished the round in `results/h21/review-20261213-r24.md`.
+
+- **The H27 seed-pairs result is now in the paper.** The paper used to say that seed and pool size could not be told
+  apart on the fresh seeds. The seed-pairs check scores every two-seed pool, so the pool size stays fixed. It finds
+  that m23's rise comes with seed 29 (measured: 2.79 and 2.66 with seed 29, against 1.27 without it). The first
+  worker rewrote the Section 4.2 sentence and added an Appendix E paragraph. Both match the report, including its
+  caveat that three seeds cannot tell "seed 29 is high" from "seeds 27 and 28 are low".
+- **Try count.** The paper now says "at least 311" tries. That number comes from `origin/main`'s `VARIANTS.md` (j148
+  and j149 landed; j153 has no row there yet). Nobody has reconciled the count, so "at least" stays.
+- **Fresh pass over Appendix E.** A read-only helper checked every number against its source, and I rechecked a
+  sample and every mismatch by hand. No number was wrong. Three sentences said more than their sources, and each
+  is fixed with a source tag:
+  - only the BCa (bias-corrected) upper ends are unstable, not every corrected one;
+  - the bias corrections were shown to be too high at 50 pairs only;
+  - the control rows show no seed-29 rise "with an interval above 0", because some of their points do rise.
+- **A conflict in a source, not in the paper.** The seed-pairs report says seed 29 drove on A40 GPUs. The H27
+  protocol's amendment and `docs/STATUS.md` say A5000. The paper's sentence holds either way, so only its tag
+  changed. The report needs correcting from the Savio job record. That is listed for round 25.
+- **Build (measured).** 23 pages, 0 undefined references, 0 overfull boxes, 0 BibTeX warnings, and the same line
+  count on every body page. The PDF is rebuilt.
+- **Left open.** Round 23's best-of-N body sentence, anonymity and closed-loop round 2 stay open, with reasons in the
+  review. Closed-loop round 2's new hardness check is report only and needs no sentence.
+
+No new score was computed. Nothing under `gaps/sealed/`, `docs/paper/` or UniAD data was read.
+
 ---
 
 ## 2026-12-13 — Method search j148-j149: a mixture that picks its own number of frame states finds no lead
