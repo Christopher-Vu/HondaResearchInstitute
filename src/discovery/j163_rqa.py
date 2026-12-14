@@ -34,6 +34,10 @@ d, q and lmin come from a label-free rule fixed before any H21b output (`choose`
       nearest 0.10, then the larger d. If none is admissible, the same order over every setting.
 Never by score. Reads activations and pass/fail only.
 
+j164 (--fixed 32 0.2 2 --per-route): j163's d, q and lmin, with one change: each route gets its own eps, the q-quantile
+of its own within-route frame distances, so every route's recurrence rate is about q (a fixed recurrence rate) and
+the other five measures describe how the revisits are arranged, not how far the route moves.
+
 Diagnostics: the three gates (j158's gated_inputs); the rule's numbers; eps and the realised recurrence rate; per
 measure its spread, skew, undefined share and Spearman with the route's frame count; the Spearman matrix of the six
 measures; the share of recurrence points within 3 frames of the line of identity; the Spearman of the RQA distance
@@ -121,8 +125,15 @@ def measures(plot: np.ndarray, lmin: int) -> tuple[np.ndarray, bool]:
     return np.array(values, float), not (long_d.size and long_v.size)
 
 
-def rqa_table(distances: list[np.ndarray], eps: float, lmin: int) -> tuple[np.ndarray, np.ndarray]:
-    rows = [measures(recurrence_plot(m, eps), lmin) for m in distances]
+def thresholds(distances: list[np.ndarray], q: float, per_route: bool = False) -> np.ndarray:
+    """One eps per route: the pooled q-quantile for every route, or (per_route) each route's own q-quantile."""
+    if per_route:
+        return np.array([threshold([m], q) for m in distances])
+    return np.full(len(distances), threshold(distances, q))
+
+
+def rqa_table(distances: list[np.ndarray], eps: np.ndarray, lmin: int) -> tuple[np.ndarray, np.ndarray]:
+    rows = [measures(recurrence_plot(m, e), lmin) for m, e in zip(distances, eps)]
     return np.stack([r[0] for r in rows]), np.array([r[1] for r in rows])
 
 
@@ -131,10 +142,11 @@ def standardise(values: np.ndarray) -> np.ndarray:
     return (values - values.mean(0)) / np.where(sd > 0, sd, 1.0)
 
 
-def source(distances: list[np.ndarray], failing: np.ndarray, ids: list[str], name: str, q: float, lmin: int):
+def source(distances: list[np.ndarray], failing: np.ndarray, ids: list[str], name: str, q: float, lmin: int,
+           per_route: bool = False):
     """Axes of the failing routes from their standardised RQA vectors; also the failing-route distances, every
-    route's raw measures, the undefined mask, eps and partition(k)."""
-    eps = threshold(distances, q)
+    route's raw measures, the undefined mask, every route's eps and partition(k)."""
+    eps = thresholds(distances, q, per_route)
     values, undefined = rqa_table(distances, eps, lmin)
     gaps = squareform(pdist(standardise(values)[np.flatnonzero(failing)]))
     partition = load("j53_dtw").linkage_partition(gaps, "average")
@@ -142,7 +154,7 @@ def source(distances: list[np.ndarray], failing: np.ndarray, ids: list[str], nam
     return axes, gaps, values, undefined, eps, partition
 
 
-def stability(distances, failing, ids, axes, q: float, lmin: int, seeds: int = 5) -> dict:
+def stability(distances, failing, ids, axes, q: float, lmin: int, per_route: bool = False, seeds: int = 5) -> dict:
     """Best-match Jaccard of the axes to those from random 80% subsamples of the failing routes (passing routes kept,
     eps and standardisation recomputed on the kept routes), on the kept failing routes."""
     j71, rows = load("j71_motifs"), np.flatnonzero(failing)
@@ -150,7 +162,7 @@ def stability(distances, failing, ids, axes, q: float, lmin: int, seeds: int = 5
     for seed in range(1, seeds + 1):
         drop = set(np.random.default_rng(seed).choice(rows, len(rows) - int(0.8 * len(rows)), replace=False).tolist())
         keep = [i for i in range(len(ids)) if i not in drop]
-        again = source([distances[i] for i in keep], failing[keep], [ids[i] for i in keep], "sub", q, lmin)[0]
+        again = source([distances[i] for i in keep], failing[keep], [ids[i] for i in keep], "sub", q, lmin, per_route)[0]
         sub.append(j71.best_match(axes, again, {ids[i] for i in keep if failing[i]}))
     return {"subsample_per_axis_median": [round(float(v), 2) for v in np.median(sub, axis=0)],
             "subsample_median": round(float(np.median(sub)), 3)}
@@ -161,7 +173,7 @@ def setting_summary(by_d: dict, failing, ids, d: int, q: float, lmin: int) -> di
     rows = np.flatnonzero(failing)
     iqr = np.subtract(*np.quantile(values[rows], [0.75, 0.25], axis=0))
     undefined_share = float(undefined[rows].mean())
-    return {"d": d, "q": q, "lmin": lmin, "eps": round(eps, 4), "undefined_share_failing": round(undefined_share, 3),
+    return {"d": d, "q": q, "lmin": lmin, "eps": round(float(eps[0]), 4), "undefined_share_failing": round(undefined_share, 3),
             "iqr_failing": dict(zip(NAMES, np.round(iqr, 4).tolist())),
             "admissible": bool(undefined_share <= MAX_UNDEFINED and (iqr > 0).all()),
             "groups_of_1_or_2_cuts_2_to_12": sum(c["groups_of_1_or_2"] for c in cut_summary(partition)),
@@ -194,14 +206,14 @@ def measure_checks(values: np.ndarray, undefined: np.ndarray, failing: np.ndarra
             "spearman_between_measures_all_routes": np.round(rho, 3).tolist()}
 
 
-def near_diagonal_share(distances: list[np.ndarray], rows, eps: float, lag: int = NEAR_LAG) -> dict:
+def near_diagonal_share(distances: list[np.ndarray], rows, eps: np.ndarray, lag: int = NEAR_LAG) -> dict:
     """Share of the failing routes' recurrence points within `lag` frames of the line of identity, beside the share
     of all cells there (what recurrences spread evenly over the plot would give)."""
     near = total = cells_near = cells = 0
     for i in rows:
         n = len(distances[i])
         a, b = np.triu_indices(n, 1)
-        hit = distances[i][a, b] <= eps
+        hit = distances[i][a, b] <= eps[i]
         close = (b - a) <= lag
         near, total = near + int((hit & close).sum()), total + int(hit.sum())
         cells_near, cells = cells_near + int(close.sum()), cells + len(a)
@@ -219,14 +231,14 @@ def short_routes(partition, failing, n_frames: np.ndarray, k: int = 5) -> dict:
             "sizes_of_their_groups": sorted(sizes[labels[short]].tolist(), reverse=True)}
 
 
-def sensitivity(by_d, failing, ids, axes, d: int, q: float, lmin: int) -> list[dict]:
+def sensitivity(by_d, failing, ids, axes, d: int, q: float, lmin: int, per_route: bool = False) -> list[dict]:
     """Report only: the chosen axes' best match at the other q, the other lmin and the other d."""
     j71 = load("j71_motifs")
     settings = ([(d, v, lmin) for v in RATES if v != q] + [(d, q, v) for v in MIN_LINES if v != lmin]
                 + [(v, q, lmin) for v in COMPONENTS if v != d])
     out = []
     for sd, sq, sl in settings:
-        other = source(by_d[sd], failing, ids, "other", sq, sl)[0]
+        other = source(by_d[sd], failing, ids, "other", sq, sl, per_route)[0]
         out.append({"d": sd, "q": sq, "lmin": sl, "axis_sizes": [len(x["rollouts"]) for x in other],
                     "chosen_axes_best_match_here": [round(v, 2) for v in j71.best_match(axes, other)]})
     return out
@@ -238,6 +250,9 @@ def main() -> None:
     parser.add_argument("frames", type=Path, help="frames.npz (per-frame layers 5, 8, 10, 20, last 50 frames)")
     parser.add_argument("--m15", type=Path, required=True, help="m15-source.json, which Ward on the points must reproduce")
     parser.add_argument("--m23", type=Path, required=True, help="m23.json, for the co-membership check")
+    parser.add_argument("--fixed", nargs=3, metavar=("D", "Q", "LMIN"),
+                        help="j164: use these components, recurrence-rate quantile and minimum line instead of the rule")
+    parser.add_argument("--per-route", action="store_true", help="j164: each route's own q-quantile as its eps")
     parser.add_argument("--name", default="j163-rqa")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -246,16 +261,20 @@ def main() -> None:
     failing_points, failing_ids = failing_only(points, failing, ids)
     n_frames = np.array([len(c) for c in clouds])
     by_d = {d: frame_distances(clouds, d) for d in COMPONENTS}
-    rule = choose(by_d, failing, ids)
-    d, q, lmin = rule["d"], rule["q"], rule["lmin"]
-    axes, gaps, values, undefined, eps, partition = source(by_d[d], failing, ids, args.name, q, lmin)
+    if args.fixed is None:
+        rule = choose(by_d, failing, ids)
+    else:
+        rule = {"d": int(args.fixed[0]), "q": float(args.fixed[1]), "lmin": int(args.fixed[2]), "fixed_by_flag": True}
+    d, q, lmin, per_route = rule["d"], rule["q"], rule["lmin"], args.per_route
+    axes, gaps, values, undefined, eps, partition = source(by_d[d], failing, ids, args.name, q, lmin, per_route)
     tree = linkage(squareform(gaps, checks=False), method="average")
     rows = np.flatnonzero(failing)
     upper = np.triu_indices(len(rows), 1)
     checks = {"ward_reproduces_m15_source": True, "frame_space_max_gap_to_m15_points": round(gap, 6),
               "frames_all_routes": int(n_frames.sum()), "frames_failing": int(n_frames[rows].sum()),
               "failing_routes_under_50_frames": int((n_frames[rows] < 50).sum()), "rule": rule,
-              "eps": round(eps, 4)} | measure_checks(values, undefined, failing, n_frames) | {
+              "eps_min_median_max": np.round(np.quantile(eps, [0, 0.5, 1]), 4).tolist()} | measure_checks(
+        values, undefined, failing, n_frames) | {
         "near_line_of_identity": near_diagonal_share(by_d[d], rows, eps),
         "spearman_rqa_with_m15_distance": round(float(spearmanr(gaps[upper], pdist(failing_points))[0]), 4),
         "cuts": cut_summary(partition), "last_12_merge_heights": np.round(tree[-12:, 2], 3).tolist(),
@@ -266,14 +285,16 @@ def main() -> None:
         axes, ward, failing_ids, failing_points) | {
         "spearman_comembership_with_m23_comembership": comembership_with(
             axes, json.loads(args.m23.read_text())["axes"], failing_ids)} | stability(
-        by_d[d], failing, ids, axes, q, lmin) | {
-        "sensitivity_report_only": sensitivity(by_d, failing, ids, axes, d, q, lmin)}
+        by_d[d], failing, ids, axes, q, lmin, per_route) | {
+        "sensitivity_report_only": sensitivity(by_d, failing, ids, axes, d, q, lmin, per_route)}
     out = {"method": args.name, "settings": {
         "cache": str(args.cache), "frames": str(args.frames), "m15": str(args.m15), "m23": str(args.m23),
         "output": str(args.output), "components": d, "recurrence_rate_quantile": q, "min_line": lmin,
         "linkage": "average", "measures": list(NAMES), "line_of_identity": "excluded (Theiler window 1)",
         "embedding": "none (each frame a d-dimensional state)",
-        "threshold": "q-quantile of within-route frame distances of all routes",
+        "fixed": args.fixed, "per_route": per_route,
+        "threshold": ("q-quantile of each route's own within-route frame distances" if per_route
+                      else "q-quantile of within-route frame distances of all routes"),
         "standardisation": "each measure over all routes",
         "cache_keys": "cache-w50.npz route_id, meta (success), driving_queries[:, 1 (window), 8]; frames.npz route_id, "
                       "meta, site, layers, n_frames, frames[:, layers.index(8), 50 - n_frames:]"},

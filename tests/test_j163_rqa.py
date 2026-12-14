@@ -123,7 +123,17 @@ def test_source_reads_failing_routes_only_but_takes_eps_from_every_route():
     assert first[0] == j163_rqa.source(distances, failing, ids, "t", 0.1, 2)[0]
     order = list(np.flatnonzero(failing)) + list(np.flatnonzero(~failing))[::-1]  # passing routes reordered
     again = j163_rqa.source([distances[i] for i in order], failing[order], [ids[i] for i in order], "t", 0.1, 2)
-    assert again[0] == first[0] and again[4] == first[4]
+    assert again[0] == first[0] and np.array_equal(np.sort(again[4]), np.sort(first[4]))
     rows = np.flatnonzero(failing)
     alone = j163_rqa.source([distances[i] for i in rows], failing[rows], [ids[i] for i in rows], "t", 0.1, 2)
-    assert alone[4] != first[4]  # passing routes enter eps (and the standardisation), never the axes
+    assert alone[4][0] != first[4][0]  # passing routes enter eps (and the standardisation), never the axes
+
+
+def test_per_route_threshold_fixes_every_route_recurrence_rate():
+    clouds, failing, ids, _ = routes(2)
+    distances = j163_rqa.frame_distances(clouds, 3)
+    pooled = j163_rqa.source(distances, failing, ids, "t", 0.2, 2)
+    own = j163_rqa.source(distances, failing, ids, "t", 0.2, 2, per_route=True)
+    assert np.ptp(pooled[4]) == 0 and np.ptp(own[4]) > 0
+    assert np.ptp(pooled[2][:, 0]) > 0.1  # pooled eps: the rate tracks how far each route moves
+    assert np.allclose(own[2][:, 0], 0.2, atol=0.03)  # own eps: every route revisits at about q
