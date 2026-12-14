@@ -1,0 +1,7 @@
+top10 0.282 {'F2D_CustomObstacles': 0.21, 'F2D_Wall': 0.529, 'F2D_PedestriansOnRoad': 0.105} chance 0.119 recall 0.3333333333333333 decoy 0.0
+  top10 minus B3_behaviour +0.129 [-0.009, +0.289], p 0.039
+  top10 minus m23 -0.113 [-0.300, +0.006], p 0.941
+  top10 minus B3_infraction -0.005 [-0.163, +0.173], p 0.495
+  rankavg 0.201 minus B3_behaviour +0.085 [-0.001, +0.184] | rivals {'j153': 0.201, 'B3_behaviour': 0.116, 'm23': 0.288, 'B3_infraction': 0.252}
+  rankavg 0.201 minus m23 -0.088 [-0.229, -0.000] | rivals {'j153': 0.201, 'B3_behaviour': 0.116, 'm23': 0.288, 'B3_infraction': 0.252}
+floor ratio j153 1.276, m23 2.107; margin -0.831 [-1.626, +0.155] (descriptive, H21b, pair bootstrap)

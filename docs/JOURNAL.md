@@ -5,6 +5,32 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — Method search j153-j154: a map of frame states with a sense of "nearby" finds no lead
+
+This family asked whether failing routes group better when the frame states they visit have a neighbourhood. A
+self-organising map is a grid of frame prototypes trained so that neighbouring grid cells hold similar frames. It was
+fitted on every frame of all 593 H21b routes, so no failure label entered the fit. Each failing route became the
+histogram of its frames over the 12×12 grid. Two routes were compared by the earth mover's distance: the least total
+grid distance needed to move one histogram onto the other. So two routes that sit on adjacent cells count as close,
+which earlier codebook rows (j108-j109, j123-j124) could not express. Three workers did it in a chain because two hit
+the usage limit; this one checked the saved j153 outputs, ran and scored j154, and wrote the report.
+
+- **Answer (measured): no lead.** Rank-averaged difference from m23: j153 −0.088 [−0.229, −0.0002], j154 −0.086
+  [−0.198, −0.0001], both wholly below zero. Both beat B3-behaviour (+0.085 and +0.087), but not m23 (0.201 and 0.202
+  against 0.288).
+- **The saved j153 outputs hold up.** A rerun of the whole recipe gave the same groups and byte-identical score files.
+- **j154 changed only the grouping, and the score did not move.** j153's average-linkage tree chained: one group of 170
+  routes and near-singletons. j154 used Ward clustering on a Euclidean embedding of the same distances (classical
+  scaling, which keeps the distance order at Spearman 0.997). The groups became even, with none under 4 routes, but less
+  stable. The score went from 0.201 to 0.202, trading Wall for PedestriansOnRoad.
+- **Decided: the family stops after 2 of 5 tries** under its stop rule. No label-free output pointed to a third
+  grouping. Nothing is frozen and H27 was not read.
+- **Count.** By this worker's count H21b has been read by 313 tries (`origin/main` at `f482bef` holds 311). The
+  orchestrator reconciles.
+
+Report: [`results/h21/j153/report.md`](../results/h21/j153/report.md). Rows and stop line:
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`, section "laptop j153+".
+
 ## 2026-12-13 — Method search j148-j149: a mixture that picks its own number of frame states finds no lead
 
 This family asked whether failing routes group better when each video frame is assigned to one of a set of
