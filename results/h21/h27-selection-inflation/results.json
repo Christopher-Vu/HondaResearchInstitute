@@ -1,0 +1,861 @@
+{
+ "label": "post hoc, exploratory, descriptive; protocol.md committed before this ran",
+ "pool": {
+  "routes": 589,
+  "failing": 188,
+  "failing_by_seed": {
+   "27": 61,
+   "28": 65,
+   "29": 62
+  }
+ },
+ "bar": 0.02,
+ "gates": {
+  "h27_full_pool": {
+   "m23": 0.23440944120366475,
+   "m40": 0.16835138137163205,
+   "j09": 0.1456457587523846,
+   "query-mean": 0.23222681853052002,
+   "img-mean-allseq": 0.1043924472853289,
+   "B3-behaviour": 0.14945458756571367,
+   "B3-infraction": 0.1778092914471981
+  },
+  "h21b_full_pool": {
+   "m23": 0.1899614744107877,
+   "m40": 0.16802641940310262,
+   "j09": 0.13318327990284612,
+   "B3-behaviour": 0.13297039094510607,
+   "B3-infraction": 0.21419007742468366,
+   "query-mean": 0.20895701693975477,
+   "img-mean-allseq": 0.16274473960350366
+  }
+ },
+ "rows": {
+  "h27_primary": {
+   "units": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "candidates": [
+    "img-mean-allseq",
+    "j09",
+    "m15-source",
+    "m23",
+    "m39-source",
+    "m40",
+    "query-mean",
+    "route-L20",
+    "route-L8"
+   ],
+   "folds": [
+    {
+     "held_out_seed": "27",
+     "candidates": 9,
+     "winner": "m15-source",
+     "winner_in": 0.26920985003784037,
+     "winner_out": 0.2565774225003178,
+     "winner_rank_on_held_out": 1,
+     "best_on_held_out": {
+      "name": "m15-source",
+      "score": 0.2565774225003178
+     },
+     "winner_shrinkage": 0.012632427537522584,
+     "median_shrinkage": 0.0007246416436934577,
+     "selection_inflation": 0.011907785893829126,
+     "baselines": {
+      "B3-behaviour": {
+       "in": 0.14258847413064624,
+       "out": 0.22174618323572895
+      },
+      "B3-infraction": {
+       "in": 0.16561604431448962,
+       "out": 0.2295582703387581
+      }
+     },
+     "scores": {
+      "img-mean-allseq": {
+       "in": 0.10692055427048767,
+       "out": 0.10650600226158036
+      },
+      "j09": {
+       "in": 0.14651403797015822,
+       "out": 0.14413590695019263
+      },
+      "m15-source": {
+       "in": 0.26920985003784037,
+       "out": 0.2565774225003178
+      },
+      "m23": {
+       "in": 0.2397399776078697,
+       "out": 0.22448330851637327
+      },
+      "m39-source": {
+       "in": 0.1804021179641782,
+       "out": 0.18917625007205446
+      },
+      "m40": {
+       "in": 0.1740429545259838,
+       "out": 0.18748360655737706
+      },
+      "query-mean": {
+       "in": 0.2350410242628985,
+       "out": 0.24846320346320344
+      },
+      "route-L20": {
+       "in": 0.09647734381634351,
+       "out": 0.09148976567565063
+      },
+      "route-L8": {
+       "in": 0.11667095050105351,
+       "out": 0.11594630885736006
+      }
+     },
+     "units_scored": {
+      "in": [
+       "F2D_BadParking",
+       "F2D_CustomObstacles",
+       "F2D_FullyBlocked",
+       "F2D_PedestriansOnRoad",
+       "F2D_RightConstruction"
+      ],
+      "out": [
+       "F2D_BadParking",
+       "F2D_CustomObstacles",
+       "F2D_FullyBlocked",
+       "F2D_PedestriansOnRoad",
+       "F2D_RightConstruction"
+      ]
+     }
+    },
+    {
+     "held_out_seed": "28",
+     "candidates": 9,
+     "winner": "m15-source",
+     "winner_in": 0.2548421965679949,
+     "winner_out": 0.29058736913204997,
+     "winner_rank_on_held_out": 1,
+     "best_on_held_out": {
+      "name": "m15-source",
+      "score": 0.29058736913204997
+     },
+     "winner_shrinkage": -0.03574517256405507,
+     "median_shrinkage": -0.01115497692373009,
+     "selection_inflation": -0.024590195640324983,
+     "baselines": {
+      "B3-behaviour": {
+       "in": 0.18103395440673015,
+       "out": 0.15120662146146185
+      },
+      "B3-infraction": {
+       "in": 0.18985086649013164,
+       "out": 0.17408366131911934
+      }
+     },
+     "scores": {
+      "img-mean-allseq": {
+       "in": 0.1029130458324031,
+       "out": 0.10940076899947289
+      },
+      "j09": {
+       "in": 0.1353392481516193,
+       "out": 0.17625640307325532
+      },
+      "m15-source": {
+       "in": 0.2548421965679949,
+       "out": 0.29058736913204997
+      },
+      "m23": {
+       "in": 0.22703897922794444,
+       "out": 0.26254472409311114
+      },
+      "m39-source": {
+       "in": 0.19420770339065974,
+       "out": 0.1616878729940844
+      },
+      "m40": {
+       "in": 0.18619567765350503,
+       "out": 0.1701672335600907
+      },
+      "query-mean": {
+       "in": 0.2277574679122852,
+       "out": 0.2495707906128959
+      },
+      "route-L20": {
+       "in": 0.08896162869287551,
+       "out": 0.1001166056166056
+      },
+      "route-L8": {
+       "in": 0.12369919588605038,
+       "out": 0.11124760498950229
+      }
+     },
+     "units_scored": {
+      "in": [
+       "F2D_BadParking",
+       "F2D_CustomObstacles",
+       "F2D_FullyBlocked",
+       "F2D_PedestriansOnRoad",
+       "F2D_RightConstruction"
+      ],
+      "out": [
+       "F2D_BadParking",
+       "F2D_CustomObstacles",
+       "F2D_FullyBlocked",
+       "F2D_PedestriansOnRoad",
+       "F2D_RightConstruction"
+      ]
+     }
+    },
+    {
+     "held_out_seed": "29",
+     "candidates": 9,
+     "winner": "m15-source",
+     "winner_in": 0.2668705952395792,
+     "winner_out": 0.2614643261581467,
+     "winner_rank_on_held_out": 1,
+     "best_on_held_out": {
+      "name": "m15-source",
+      "score": 0.2614643261581467
+     },
+     "winner_shrinkage": 0.005406269081432491,
+     "median_shrinkage": -0.0009240855934878195,
+     "selection_inflation": 0.0063303546749203105,
+     "baselines": {
+      "B3-behaviour": {
+       "in": 0.15856890154880998,
+       "out": 0.16054906204906208
+      },
+      "B3-infraction": {
+       "in": 0.18770568435620721,
+       "out": 0.16386215538847118
+      }
+     },
+     "scores": {
+      "img-mean-allseq": {
+       "in": 0.1066767490648916,
+       "out": 0.10760083465837941
+      },
+      "j09": {
+       "in": 0.15927945720415457,
+       "out": 0.1366508039579468
+      },
+      "m15-source": {
+       "in": 0.2668705952395792,
+       "out": 0.2614643261581467
+      },
+      "m23": {
+       "in": 0.2395040985950077,
+       "out": 0.23031093036170575
+      },
+      "m39-source": {
+       "in": 0.1689862466037472,
+       "out": 0.23885666661568794
+      },
+      "m40": {
+       "in": 0.1760644710922063,
+       "out": 0.23465470734199387
+      },
+      "query-mean": {
+       "in": 0.23885348252053057,
+       "out": 0.22409827518506126
+      },
+      "route-L20": {
+       "in": 0.09255348063673081,
+       "out": 0.10056214059507826
+      },
+      "route-L8": {
+       "in": 0.10854675621169144,
+       "out": 0.1337773290050876
+      }
+     },
+     "units_scored": {
+      "in": [
+       "F2D_BadParking",
+       "F2D_CustomObstacles",
+       "F2D_FullyBlocked",
+       "F2D_PedestriansOnRoad",
+       "F2D_RightConstruction"
+      ],
+      "out": [
+       "F2D_BadParking",
+       "F2D_CustomObstacles",
+       "F2D_FullyBlocked",
+       "F2D_PedestriansOnRoad",
+       "F2D_RightConstruction"
+      ]
+     }
+    }
+   ],
+   "inflation": [
+    0.011907785893829126,
+    -0.024590195640324983,
+    0.0063303546749203105
+   ],
+   "mean_selection_inflation": -0.002117351690525182,
+   "reading": "no conclusion",
+   "m23_wins": 0
+  },
+  "h27_reports_units": {
+   "units": [
+    "F2D_CustomObstacles",
+    "F2D_PedestriansOnRoad",
+    "F2D_Wall"
+   ],
+   "candidates": [
+    "img-mean-allseq",
+    "j09",
+    "m15-source",
+    "m23",
+    "m39-source",
+    "m40",
+    "query-mean",
+    "route-L20",
+    "route-L8"
+   ],
+   "folds": [
+    {
+     "held_out_seed": "27",
+     "candidates": 9,
+     "winner": "m23",
+     "winner_in": 0.3985565921604833,
+     "winner_out": 0.3768408128563727,
+     "winner_rank_on_held_out": 1,
+     "best_on_held_out": {
+      "name": "m23",
+      "score": 0.3768408128563727
+     },
+     "winner_shrinkage": 0.02171577930411056,
+     "median_shrinkage": 0.0029727088421514225,
+     "selection_inflation": 0.018743070461959138,
+     "baselines": {
+      "B3-behaviour": {
+       "in": 0.15531214076738656,
+       "out": 0.23342686193575388
+      },
+      "B3-infraction": {
+       "in": 0.2546105339448993,
+       "out": 0.3349593495934959
+      }
+     },
+     "scores": {
+      "img-mean-allseq": {
+       "in": 0.14573680318881846,
+       "out": 0.14276409434666704
+      },
+      "j09": {
+       "in": 0.21777932850252216,
+       "out": 0.2105454545454545
+      },
+      "m15-source": {
+       "in": 0.36441252148408615,
+       "out": 0.2929532724102472
+      },
+      "m23": {
+       "in": 0.3985565921604833,
+       "out": 0.3768408128563727
+      },
+      "m39-source": {
+       "in": 0.16240854671401822,
+       "out": 0.16688436155906416
+      },
+      "m40": {
+       "in": 0.2159747949767079,
+       "out": 0.2498888888888889
+      },
+      "query-mean": {
+       "in": 0.2664051250293476,
+       "out": 0.21109180035650624
+      },
+      "route-L20": {
+       "in": 0.17633873746970105,
+       "out": 0.19835016928570692
+      },
+      "route-L8": {
+       "in": 0.22442865955271848,
+       "out": 0.25530902959474383
+      }
+     },
+     "units_scored": {
+      "in": [
+       "F2D_CustomObstacles",
+       "F2D_PedestriansOnRoad",
+       "F2D_Wall"
+      ],
+      "out": [
+       "F2D_CustomObstacles",
+       "F2D_PedestriansOnRoad",
+       "F2D_Wall"
+      ]
+     }
+    },
+    {
+     "held_out_seed": "28",
+     "candidates": 9,
+     "winner": "m23",
+     "winner_in": 0.38402649557930174,
+     "winner_out": 0.42700578990901567,
+     "winner_rank_on_held_out": 1,
+     "best_on_held_out": {
+      "name": "m23",
+      "score": 0.42700578990901567
+     },
+     "winner_shrinkage": -0.042979294329713924,
+     "median_shrinkage": -0.031286874713056356,
+     "selection_inflation": -0.011692419616657568,
+     "baselines": {
+      "B3-behaviour": {
+       "in": 0.20309285831609603,
+       "out": 0.1413871186634057
+      },
+      "B3-infraction": {
+       "in": 0.29560310762842407,
+       "out": 0.24062874577748716
+      }
+     },
+     "scores": {
+      "img-mean-allseq": {
+       "in": 0.14955519429203637,
+       "out": 0.1326164654554485
+      },
+      "j09": {
+       "in": 0.20711640211640212,
+       "out": 0.25218815656197063
+      },
+      "m15-source": {
+       "in": 0.3265193308819157,
+       "out": 0.39299702585220775
+      },
+      "m23": {
+       "in": 0.38402649557930174,
+       "out": 0.42700578990901567
+      },
+      "m39-source": {
+       "in": 0.156854258793801,
+       "out": 0.16390677372146142
+      },
+      "m40": {
+       "in": 0.21236269780824235,
+       "out": 0.24503401360544216
+      },
+      "query-mean": {
+       "in": 0.24164254137425445,
+       "out": 0.2729294160873108
+      },
+      "route-L20": {
+       "in": 0.1766840674955402,
+       "out": 0.18332570207570206
+      },
+      "route-L8": {
+       "in": 0.24237050462465834,
+       "out": 0.21733739837398378
+      }
+     },
+     "units_scored": {
+      "in": [
+       "F2D_CustomObstacles",
+       "F2D_PedestriansOnRoad",
+       "F2D_Wall"
+      ],
+      "out": [
+       "F2D_CustomObstacles",
+       "F2D_PedestriansOnRoad",
+       "F2D_Wall"
+      ]
+     }
+    },
+    {
+     "held_out_seed": "29",
+     "candidates": 9,
+     "winner": "m23",
+     "winner_in": 0.39864697591970316,
+     "winner_out": 0.38505952676010907,
+     "winner_rank_on_held_out": 1,
+     "best_on_held_out": {
+      "name": "m23",
+      "score": 0.38505952676010907
+     },
+     "winner_shrinkage": 0.01358744915959409,
+     "median_shrinkage": 0.0008613200213328509,
+     "selection_inflation": 0.012726129138261238,
+     "baselines": {
+      "B3-behaviour": {
+       "in": 0.15487523536989942,
+       "out": 0.1982828282828283
+      },
+      "B3-infraction": {
+       "in": 0.27217491369390107,
+       "out": 0.27149540517961573
+      }
+     },
+     "scores": {
+      "img-mean-allseq": {
+       "in": 0.13632559957538834,
+       "out": 0.16291861188920012
+      },
+      "j09": {
+       "in": 0.2305772060648099,
+       "out": 0.21541117052881756
+      },
+      "m15-source": {
+       "in": 0.342911209568101,
+       "out": 0.3516972866907782
+      },
+      "m23": {
+       "in": 0.39864697591970316,
+       "out": 0.38505952676010907
+      },
+      "m39-source": {
+       "in": 0.1652552686169738,
+       "out": 0.17734237749068257
+      },
+      "m40": {
+       "in": 0.24745996550874602,
+       "out": 0.2248868778280543
+      },
+      "query-mean": {
+       "in": 0.24132302441286782,
+       "out": 0.2681001888182739
+      },
+      "route-L20": {
+       "in": 0.1832734842570908,
+       "out": 0.18150784147938107
+      },
+      "route-L8": {
+       "in": 0.23329942113590452,
+       "out": 0.23243810111457167
+      }
+     },
+     "units_scored": {
+      "in": [
+       "F2D_CustomObstacles",
+       "F2D_PedestriansOnRoad",
+       "F2D_Wall"
+      ],
+      "out": [
+       "F2D_CustomObstacles",
+       "F2D_PedestriansOnRoad",
+       "F2D_Wall"
+      ]
+     }
+    }
+   ],
+   "inflation": [
+    0.018743070461959138,
+    -0.011692419616657568,
+    0.012726129138261238
+   ],
+   "mean_selection_inflation": 0.006592259994520937,
+   "reading": "near 0",
+   "m23_wins": 3
+  },
+  "h21b_matched": {
+   "units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "candidates": [
+    "img-mean-allseq",
+    "j09",
+    "m15-source",
+    "m23",
+    "m39-source",
+    "m40",
+    "query-mean",
+    "route-L20",
+    "route-L8"
+   ],
+   "folds": [
+    {
+     "held_out_seed": "24",
+     "candidates": 9,
+     "winner": "query-mean",
+     "winner_in": 0.23271816117948543,
+     "winner_out": 0.17628599196385308,
+     "winner_rank_on_held_out": 2,
+     "best_on_held_out": {
+      "name": "m40",
+      "score": 0.17686791383219955
+     },
+     "winner_shrinkage": 0.05643216921563235,
+     "median_shrinkage": 0.004672734927247346,
+     "selection_inflation": 0.051759434288385,
+     "baselines": {
+      "B3-behaviour": {
+       "in": 0.14035049559864984,
+       "out": 0.12746113440739779
+      },
+      "B3-infraction": {
+       "in": 0.22155307029953683,
+       "out": 0.1998867243867244
+      }
+     },
+     "scores": {
+      "img-mean-allseq": {
+       "in": 0.16462346280710619,
+       "out": 0.1672930243960893
+      },
+      "j09": {
+       "in": 0.13149769554211577,
+       "out": 0.1518403167712319
+      },
+      "m15-source": {
+       "in": 0.2041732307929601,
+       "out": 0.17005142517802363
+      },
+      "m23": {
+       "in": 0.2058807018742456,
+       "out": 0.167437908496732
+      },
+      "m39-source": {
+       "in": 0.18572888307923172,
+       "out": 0.17033804000736033
+      },
+      "m40": {
+       "in": 0.1815406487594469,
+       "out": 0.17686791383219955
+      },
+      "query-mean": {
+       "in": 0.23271816117948543,
+       "out": 0.17628599196385308
+      },
+      "route-L20": {
+       "in": 0.09789812000323932,
+       "out": 0.09901926317699827
+      },
+      "route-L8": {
+       "in": 0.11815184170198466,
+       "out": 0.12527684103693862
+      }
+     },
+     "units_scored": {
+      "in": [
+       "F2D_Animals",
+       "F2D_BadParking",
+       "F2D_CustomObstacles",
+       "F2D_FullyBlocked",
+       "F2D_PedestriansOnRoad",
+       "F2D_RightConstruction"
+      ],
+      "out": [
+       "F2D_Animals",
+       "F2D_BadParking",
+       "F2D_CustomObstacles",
+       "F2D_FullyBlocked",
+       "F2D_PedestriansOnRoad",
+       "F2D_RightConstruction"
+      ]
+     }
+    },
+    {
+     "held_out_seed": "25",
+     "candidates": 9,
+     "winner": "query-mean",
+     "winner_in": 0.1724585532157383,
+     "winner_out": 0.2872871958178032,
+     "winner_rank_on_held_out": 1,
+     "best_on_held_out": {
+      "name": "query-mean",
+      "score": 0.2872871958178032
+     },
+     "winner_shrinkage": -0.1148286426020649,
+     "median_shrinkage": -0.0795643213084212,
+     "selection_inflation": -0.03526432129364371,
+     "baselines": {
+      "B3-behaviour": {
+       "in": 0.12527471845814567,
+       "out": 0.18280138882923228
+      },
+      "B3-infraction": {
+       "in": 0.20337119858387476,
+       "out": 0.23348932676518883
+      }
+     },
+     "scores": {
+      "img-mean-allseq": {
+       "in": 0.15292653229879208,
+       "out": 0.19461712907162976
+      },
+      "j09": {
+       "in": 0.13129720908027218,
+       "out": 0.15281725524211992
+      },
+      "m15-source": {
+       "in": 0.16401560884091834,
+       "out": 0.24957339823583446
+      },
+      "m23": {
+       "in": 0.16509299196242255,
+       "out": 0.2557314808671975
+      },
+      "m39-source": {
+       "in": 0.15724182847504217,
+       "out": 0.23680614978346337
+      },
+      "m40": {
+       "in": 0.15720056137819297,
+       "out": 0.23856922398589067
+      },
+      "query-mean": {
+       "in": 0.1724585532157383,
+       "out": 0.2872871958178032
+      },
+      "route-L20": {
+       "in": 0.09791997568764323,
+       "out": 0.10556388717103003
+      },
+      "route-L8": {
+       "in": 0.11083305579710755,
+       "out": 0.1437107560111946
+      }
+     },
+     "units_scored": {
+      "in": [
+       "F2D_Animals",
+       "F2D_BadParking",
+       "F2D_CustomObstacles",
+       "F2D_FullyBlocked",
+       "F2D_PedestriansOnRoad",
+       "F2D_RightConstruction"
+      ],
+      "out": [
+       "F2D_Animals",
+       "F2D_BadParking",
+       "F2D_CustomObstacles",
+       "F2D_FullyBlocked",
+       "F2D_PedestriansOnRoad",
+       "F2D_RightConstruction"
+      ]
+     }
+    },
+    {
+     "held_out_seed": "26",
+     "candidates": 9,
+     "winner": "query-mean",
+     "winner_in": 0.2242849859241942,
+     "winner_out": 0.18092933686683688,
+     "winner_rank_on_held_out": 1,
+     "best_on_held_out": {
+      "name": "query-mean",
+      "score": 0.18092933686683688
+     },
+     "winner_shrinkage": 0.04335564905735734,
+     "median_shrinkage": 0.030292624274814522,
+     "selection_inflation": 0.013063024782542815,
+     "baselines": {
+      "B3-behaviour": {
+       "in": 0.14967912034138947,
+       "out": 0.1334941578246258
+      },
+      "B3-infraction": {
+       "in": 0.21711344080447856,
+       "out": 0.2078014685690124
+      }
+     },
+     "scores": {
+      "img-mean-allseq": {
+       "in": 0.1741746566972636,
+       "out": 0.14388203242244907
+      },
+      "j09": {
+       "in": 0.142833375112222,
+       "out": 0.11887556681314736
+      },
+      "m15-source": {
+       "in": 0.20332984186252334,
+       "out": 0.1695380878228441
+      },
+      "m23": {
+       "in": 0.20255444239732392,
+       "out": 0.17042630804179715
+      },
+      "m39-source": {
+       "in": 0.19360943411811124,
+       "out": 0.15685910108494047
+      },
+      "m40": {
+       "in": 0.19594187675070027,
+       "out": 0.17015567765567763
+      },
+      "query-mean": {
+       "in": 0.2242849859241942,
+       "out": 0.18092933686683688
+      },
+      "route-L20": {
+       "in": 0.09675121250665714,
+       "out": 0.11423735906494527
+      },
+      "route-L8": {
+       "in": 0.1334274235301979,
+       "out": 0.1035796695704811
+      }
+     },
+     "units_scored": {
+      "in": [
+       "F2D_Animals",
+       "F2D_BadParking",
+       "F2D_CustomObstacles",
+       "F2D_FullyBlocked",
+       "F2D_PedestriansOnRoad",
+       "F2D_RightConstruction"
+      ],
+      "out": [
+       "F2D_Animals",
+       "F2D_BadParking",
+       "F2D_CustomObstacles",
+       "F2D_FullyBlocked",
+       "F2D_PedestriansOnRoad",
+       "F2D_RightConstruction"
+      ]
+     }
+    }
+   ],
+   "inflation": [
+    0.051759434288385,
+    -0.03526432129364371,
+    0.013063024782542815
+   ],
+   "mean_selection_inflation": 0.009852712592428037,
+   "reading": "no conclusion",
+   "m23_wins": 0
+  }
+ },
+ "agreement": "agrees",
+ "h21b_recorded": {
+  "source": "results/h21/selection-inflation/inflation.json",
+  "candidates": 46,
+  "folds": [
+   {
+    "held_out_seed": "24",
+    "winner": "h21b/m23",
+    "winner_in": 0.2058807018742456,
+    "winner_out": 0.167437908496732,
+    "winner_rank_on_held_out": 9,
+    "selection_inflation": 0.04051114850986943
+   },
+   {
+    "held_out_seed": "25",
+    "winner": "h21b/m23",
+    "winner_in": 0.16509299196242255,
+    "winner_out": 0.2557314808671975,
+    "winner_rank_on_held_out": 1,
+    "selection_inflation": -0.05915583630615742
+   },
+   {
+    "held_out_seed": "26",
+    "winner": "h21b/m15-source",
+    "winner_in": 0.20332984186252334,
+    "winner_out": 0.1695380878228441,
+    "winner_rank_on_held_out": 3,
+    "selection_inflation": 0.009902744555054098
+   }
+  ],
+  "mean_selection_inflation": -0.0029139810804112987
+ }
+}
