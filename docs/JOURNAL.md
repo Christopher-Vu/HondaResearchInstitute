@@ -5,6 +5,40 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Method search j163-j164: routes described by how they revisit their own states find no lead
+
+This family asked whether failing routes group better when each route is described by how its activation trajectory
+revisits its own earlier states. It used recurrence quantification analysis (RQA). A route's recurrence plot marks
+every pair of its frames that lie close together in m15's 32-component space. Six standard numbers sum the plot up:
+how often the route revisits (recurrence rate), how much of that is retracing a stretch in step (determinism, line
+length and its entropy), and how much is staying put (laminarity and trapping time). No row in the log had used a
+recurrence plot before. The report says how RQA differs from the nearest families: DTW (j53), temporal motifs (j71),
+DMD (j56), persistent homology (j59) and SAX (j158).
+
+- **Answer (measured): no lead.** Rank-averaged difference from m23: j163 −0.091 [−0.221, −0.002], wholly below
+  zero; j164 −0.081 [−0.222, +0.021]. Both beat B3-behaviour (+0.082 [+0.012, +0.163] and +0.092 [+0.010, +0.204]).
+  Like the frame rows before them, both keep Wall at m23's level and lose PedestriansOnRoad.
+- **The settings came from a rule written before any output.** The rule picks the number of components, the closeness
+  threshold and the minimum line length from line coverage, group sizes and stability. It chose 32 components, a
+  threshold that makes 20% of frame pairs close across the pool, and lines of 2 frames or more. It never read a score.
+- **With one threshold for every route, RQA partly measures how far a route moves.** A route that barely moves has
+  every frame pair close, so its recurrence rate reaches 1.0. That grouping followed m15's distances (Spearman 0.55).
+- **j164 made one label-free change: each route gets its own threshold.** Every route then revisits at the same rate.
+  The grouping no longer follows m15 (0.065), but it peels small groups of short routes off one large group, and it
+  scored the same (0.207 against 0.198).
+- **Decided: the family stops after 2 of 5 tries** under its stop rule. The one knob the output still points at, a
+  wider exclusion band around the plot's diagonal, has no sign that it would group routes differently. Nothing is
+  frozen and H27 was not read.
+- **Count.** By this worker's count H21b has been read by 317 tries: `origin/main`'s 315, then j163 and j164. The
+  orchestrator reconciles.
+
+Report: `results/h21/j163/report.md`. Rows and stop line: `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`
+(j163+ section). Commits `bd95631` (recipe, rule and tests before any output), `9b439fd` (j163 row before scoring),
+`73f4f83` (j163 score), `e502bc0` (j164 rule), `7efb701` (j164 row before scoring), `7b23edf` (j164 score and stop
+line), `d62f797` (report).
+
+---
+
 ## 2026-12-13 — Method search j158-j159: routes compared as short symbolic words of their trajectory find no lead
 
 This family asked whether failing routes group better when each route's recent activation trajectory is turned into
