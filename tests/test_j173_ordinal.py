@@ -24,7 +24,7 @@ def test_a_hand_built_series_gives_the_hand_counted_histogram():
     assert np.allclose(j173_ordinal.ordinal_histograms(x, 3, 2)[0], [1 / 3, 1 / 3, 0, 0, 0, 1 / 3])
     # A tie goes to first occurrence: (5, 5, 1) sorts as 201, like (5, 6, 1); (2, 2, 2) is the identity.
     assert j173_ordinal.pattern_index(np.array([[5.0, 5.0, 1.0], [5.0, 6.0, 1.0], [2.0, 2.0, 2.0]])).tolist() == [4, 4, 0]
-    assert j173_ordinal.pattern_index(np.array([[1.0, 3.0, 2.0, 0.0]])).tolist() == [21]  # 3021: 3*3! + 0 + 1*1!
+    assert j173_ordinal.pattern_index(np.array([[1.0, 3.0, 2.0, 0.0]])).tolist() == [19]  # 3021: 3*3! + 0*2! + 1*1!
 
 
 def test_permutation_entropy_of_the_uniform_histogram_is_log_d_factorial():
