@@ -1,6 +1,6 @@
 {
- "label": "EXPLORATORY DEV: SimLingo H21b pool only, seeds 24-26; j164, try 317; pair seed suffix stripped",
- "methods_tried": 317,
+ "label": "EXPLORATORY DEV: SimLingo H21b pool only, seeds 24-26; j164, try 319; pair seed suffix stripped",
+ "methods_tried": 319,
  "budget_m": 10,
  "gaps": {
   "F2D_CustomObstacles": 28,

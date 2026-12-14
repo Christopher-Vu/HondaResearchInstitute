@@ -3,7 +3,7 @@
 Laptop worker 20261214-020422-10375, 2026-12-14. **No lead.** Neither scored row's rank-averaged difference from m23
 has its 95% interval above zero: j163 −0.091 [−0.221, −0.002] (wholly below zero) and j164 −0.081 [−0.222, +0.021]
 (both measured). So there is no `heldout-protocol.md`. The family stopped after 2 of its 5 tries under its stop rule.
-By this worker's count H21b has now been read by 317 tries (`origin/main` at `725c6c9` holds 315). So nothing here is a
+H21b has now been read by 319 tries (j163 and j164 are tries 318 and 319; renumbered 2026-12-14 because j173 and j174 (another worker) landed on main first as tries 316 and 317). So nothing here is a
 result. H27 was not read.
 
 Describing each route by how its trajectory revisits its own earlier states gives groupings unlike m23's. They score
@@ -124,8 +124,8 @@ from `floor.py`. It is descriptive and did not enter any decision.
 
 | id | top-10 (CustomObstacles / Wall / PedestriansOnRoad) | top-10 minus B3-behaviour | top-10 minus m23 | rank-averaged (per unit), minus B3-behaviour / minus m23 | floor ratio; margin over m23 | methods tried |
 |---|---|---|---|---|---|---|
-| j163 | 0.293 (0.242 / 0.529 / 0.107) | +0.141 [+0.008, +0.304], p 0.016 | −0.102 [−0.262, +0.030], p 0.831 | 0.198 (0.191 / 0.313 / 0.089): +0.082 [+0.012, +0.163] / −0.091 [−0.221, −0.002] | 1.533; −0.574 [−1.301, +0.201] | 315 + 1 |
-| j164 | 0.290 (0.210 / 0.529 / 0.130) | +0.138 [+0.003, +0.307], p 0.019 | −0.105 [−0.289, +0.040], p 0.866 | 0.207 (0.178 / 0.351 / 0.093): +0.092 [+0.010, +0.204] / −0.081 [−0.222, +0.021] | 1.305; −0.802 [−1.655, +0.015] | 315 + 2 |
+| j163 | 0.293 (0.242 / 0.529 / 0.107) | +0.141 [+0.008, +0.304], p 0.016 | −0.102 [−0.262, +0.030], p 0.831 | 0.198 (0.191 / 0.313 / 0.089): +0.082 [+0.012, +0.163] / −0.091 [−0.221, −0.002] | 1.533; −0.574 [−1.301, +0.201] | 317 + 1 |
+| j164 | 0.290 (0.210 / 0.529 / 0.130) | +0.138 [+0.003, +0.307], p 0.019 | −0.105 [−0.289, +0.040], p 0.866 | 0.207 (0.178 / 0.351 / 0.093): +0.092 [+0.010, +0.204] / −0.081 [−0.222, +0.021] | 1.305; −0.802 [−1.655, +0.015] | 317 + 2 |
 
 The rivals were scored on the same manifest and bootstrap. m23 is at 0.288 rank-averaged (0.189 / 0.351 / 0.325;
 top-10 0.395). B3-behaviour is at 0.116 and B3-infraction at 0.252. Both rows have a recall at Jaccard 0.5 of 0.33 and
@@ -164,7 +164,7 @@ with no label-free sign of a different grouping.
 
 ## Limits
 
-- This is dev-only and post-selection. By this worker's count, H21b has been read by 317 tries. SimLingo's outcomes
+- This is dev-only and post-selection. H21b has been read by 319 tries. SimLingo's outcomes
   were read before scoring.
 - The RQA citations (Marwan et al. 2007; Webber and Zbilut 1994) are not in the citation ledger.
 - Pooling within-route distances to set eps weights long routes more, since a route of N frames gives N(N − 1)/2
@@ -174,7 +174,7 @@ with no label-free sign of a different grouping.
 - j164 was chosen after j163's score. Its reason is label-free, and its rule was committed before its output. But its
   author had read j163's score.
 - Pair copies across seeds inflate route-level groupings on H21b (`results/h21/seed-repeat-inflation/report.md`).
-- The tried count is this worker's own. `origin/main` (`725c6c9`) holds 315 after j159. Of the `origin/lw/*` branches
+- The tried count: `origin/main` (`725c6c9`) held 315 after j159, then j173 and j174 landed first as 316 and 317, so j163 and j164 are 318 and 319 (renumbered 2026-12-14 because j173 and j174 (another worker) landed on main first as tries 316 and 317; scores rerun, byte-identical apart from the try number). Of the `origin/lw/*` branches
   ahead of it (fetched 2026-12-14), none adds a scored row. The orchestrator reconciles.
 
 ## Files and cost

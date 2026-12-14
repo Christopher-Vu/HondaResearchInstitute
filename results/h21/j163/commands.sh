@@ -54,3 +54,6 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 # $PY $OUT/match.py $OUT/axes/j164-source.json $OUT/axes/j163-source.json >> $OUT/j164-labelfree.txt
 # $PY $OUT/match.py $OUT/axes/j164.json $OUT/axes/j163.json >> $OUT/j164-labelfree.txt
 # score j164 317 > $OUT/j164-score.txt 2>&1                          # 2.1 s; no lead; stop rule holds, family stops
+# renumbered 2026-12-14 because j173 and j174 (another worker) landed on main first as tries 316 and 317; rerun with the new label, outputs byte-identical apart from the try number:
+# score j163 318 > $OUT/j163-score.txt 2>&1
+# score j164 319 > $OUT/j164-score.txt 2>&1

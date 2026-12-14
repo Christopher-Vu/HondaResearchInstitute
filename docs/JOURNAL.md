@@ -29,8 +29,8 @@ DMD (j56), persistent homology (j59) and SAX (j158).
 - **Decided: the family stops after 2 of 5 tries** under its stop rule. The one knob the output still points at, a
   wider exclusion band around the plot's diagonal, has no sign that it would group routes differently. Nothing is
   frozen and H27 was not read.
-- **Count.** By this worker's count H21b has been read by 317 tries: `origin/main`'s 315, then j163 and j164. The
-  orchestrator reconciles.
+- **Count.** H21b has been read by 319 tries. j163 and j164 are tries 318 and 319, renumbered from 316 and 317
+  because j173 and j174 (another worker) landed on main first as 316 and 317.
 
 Report: `results/h21/j163/report.md`. Rows and stop line: `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`
 (j163+ section). Commits `bd95631` (recipe, rule and tests before any output), `9b439fd` (j163 row before scoring),
