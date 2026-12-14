@@ -51,3 +51,4 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 # score j158 313 > $OUT/j158-score.txt 2>&1                          # 3.8 s; no lead
 # j159 rule committed before its output:
 # time source_pool j159 --fixed 32 10 3 > $OUT/j159-labelfree.txt 2>&1
+# score j159 314 > $OUT/j159-score.txt 2>&1                          # 2.5 s; no lead; stop rule holds, family stops
