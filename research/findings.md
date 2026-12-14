@@ -20,6 +20,9 @@ says what they mean together; every number below is copied from them.
    +0.008 over 53 candidates, mixed signs, so no conclusion; m23 stays on top in most folds. Weak test: candidates
    built after 2026-11-19 had all three seeds visible. m23 and m40 were frozen on seed 24's scores alone; whether
    seeds 25-26 outcomes were seen before the freeze is unrecorded (results/h21/freeze-provenance.md).
+   The same check on the fresh three-seed H27 pool (D19, protocol 09f98d9, results/h21/h27-selection-inflation/)
+   also shows no consistent drop: +0.012, -0.025, +0.006 over 9 stored groupings (measured), but there m23
+   wins no fold and its ingredient m15-source wins all three.
 3. **Behaviour monitoring is at chance on the blind model** (0.95x), so "beats behaviour" is a weak bar there.
 4. **Targeted retraining did not measurably help PlanT 2.0** (+1.0 points [-4.1, 8.0], p 0.43). Layout
    collisions dominate (581 of 821 infractions for the released model), and targeted arms had more of them
