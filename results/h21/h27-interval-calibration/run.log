@@ -1,0 +1,146 @@
+# gate 2026-12-13 11:15:46
+gate 1 passed: floor and 5 ratios equal read3.json within 1e-06; gate 2 passed: 114 H21b sub-pool-0 values within 1e-09
+real 59.79
+user 34.58
+sys 8.62
+# shards piece 1 11:17:01, load 14.40 12.43 10.41
+shard 4: sub-pool 4 done (1, 140 s)
+shard 1: sub-pool 1 done (1, 141 s)
+shard 0: sub-pool 0 done (1, 141 s)
+shard 2: sub-pool 2 done (1, 148 s)
+shard 3: sub-pool 3 done (1, 151 s)
+shard 5: sub-pool 5 done (1, 161 s)
+shard 0: sub-pool 6 done (2, 74 s)
+shard 2: sub-pool 8 done (2, 69 s)
+shard 3: sub-pool 9 done (2, 67 s)
+shard 1: sub-pool 7 done (2, 78 s)
+shard 4: sub-pool 10 done (2, 80 s)
+shard 5: sub-pool 11 done (2, 60 s)
+shard 1: sub-pool 13 done (3, 55 s)
+shard 2: sub-pool 14 done (3, 57 s)
+shard 0: sub-pool 12 done (3, 62 s)
+shard 5: sub-pool 17 done (3, 56 s)
+shard 3: sub-pool 15 done (3, 61 s)
+shard 4: sub-pool 16 done (3, 68 s)
+shard 1: sub-pool 19 done (4, 50 s)
+shard 2: sub-pool 20 done (4, 56 s)
+shard 5: sub-pool 23 done (4, 55 s)
+shard 3: sub-pool 21 done (4, 56 s)
+shard 0: sub-pool 18 done (4, 65 s)
+shard 4: sub-pool 22 done (4, 56 s)
+shard 5: sub-pool 29 done (5, 49 s)
+shard 5: stopped for time with 5 done
+shard 1: sub-pool 25 done (5, 67 s)
+shard 1: stopped for time with 5 done
+shard 0: sub-pool 24 done (5, 49 s)
+shard 0: stopped for time with 5 done
+shard 2: sub-pool 26 done (5, 62 s)
+shard 2: stopped for time with 5 done
+shard 4: sub-pool 28 done (5, 54 s)
+shard 4: stopped for time with 5 done
+shard 3: sub-pool 27 done (5, 69 s)
+shard 3: stopped for time with 5 done
+# piece 1 ended 11:23:47
+# gate rerun 16:03:37 (resume session)
+gate 1 passed: floor and 5 ratios equal read3.json within 1e-06; gate 2 passed: 114 H21b sub-pool-0 values within 1e-09
+real 38.43
+user 30.39
+sys 6.14
+# shards piece 2 16:04:29, load 20.44 9.53 6.27
+shard 3: sub-pool 33 done (6, 48 s)
+shard 4: sub-pool 34 done (6, 53 s)
+shard 1: sub-pool 31 done (6, 54 s)
+shard 5: sub-pool 35 done (6, 58 s)
+shard 0: sub-pool 30 done (6, 63 s)
+shard 2: sub-pool 32 done (6, 75 s)
+shard 4: sub-pool 40 done (7, 71 s)
+shard 1: sub-pool 37 done (7, 74 s)
+shard 3: sub-pool 39 done (7, 81 s)
+shard 0: sub-pool 36 done (7, 74 s)
+shard 5: sub-pool 41 done (7, 88 s)
+shard 2: sub-pool 38 done (7, 73 s)
+shard 3: sub-pool 45 done (8, 80 s)
+shard 1: sub-pool 43 done (8, 82 s)
+shard 2: sub-pool 44 done (8, 64 s)
+shard 0: sub-pool 42 done (8, 87 s)
+shard 4: sub-pool 46 done (8, 101 s)
+shard 5: sub-pool 47 done (8, 84 s)
+shard 2: sub-pool 50 done (9, 68 s)
+shard 1: sub-pool 49 done (9, 75 s)
+shard 3: sub-pool 51 done (9, 84 s)
+shard 0: sub-pool 48 done (9, 71 s)
+shard 4: sub-pool 52 done (9, 71 s)
+shard 5: sub-pool 53 done (9, 72 s)
+shard 1: sub-pool 55 done (10, 65 s)
+shard 4: sub-pool 58 done (10, 57 s)
+shard 2: sub-pool 56 done (10, 84 s)
+shard 0: sub-pool 54 done (10, 71 s)
+shard 5: sub-pool 59 done (10, 76 s)
+shard 3: sub-pool 57 done (10, 93 s)
+shard 1: sub-pool 61 done (11, 67 s)
+shard 4: sub-pool 64 done (11, 72 s)
+shard 4: stopped for time with 11 done
+shard 0: sub-pool 60 done (11, 60 s)
+shard 2: sub-pool 62 done (11, 67 s)
+shard 5: sub-pool 65 done (11, 70 s)
+shard 5: stopped for time with 11 done
+shard 3: sub-pool 63 done (11, 66 s)
+shard 3: stopped for time with 11 done
+shard 1: sub-pool 67 done (12, 55 s)
+shard 1: stopped for time with 12 done
+shard 0: sub-pool 66 done (12, 53 s)
+shard 0: stopped for time with 12 done
+shard 2: sub-pool 68 done (12, 60 s)
+shard 2: stopped for time with 12 done
+# piece 2 ended 16:12:40
+# shards piece 3 16:12:45, load 10.76 14.12 10.44
+shard 3: sub-pool 69 done (12, 60 s)
+shard 2: sub-pool 74 done (13, 67 s)
+shard 1: sub-pool 73 done (13, 69 s)
+shard 0: sub-pool 72 done (13, 70 s)
+shard 4: sub-pool 70 done (12, 78 s)
+shard 5: sub-pool 71 done (12, 79 s)
+shard 0: sub-pool 78 done (14, 60 s)
+shard 3: sub-pool 75 done (13, 74 s)
+shard 1: sub-pool 79 done (14, 74 s)
+shard 4: sub-pool 76 done (13, 65 s)
+shard 2: sub-pool 80 done (14, 79 s)
+shard 5: sub-pool 77 done (13, 71 s)
+shard 0: sub-pool 84 done (15, 66 s)
+shard 1: sub-pool 85 done (15, 63 s)
+shard 2: sub-pool 86 done (15, 62 s)
+shard 4: sub-pool 82 done (14, 66 s)
+shard 3: sub-pool 81 done (14, 79 s)
+shard 5: sub-pool 83 done (14, 74 s)
+shard 0: sub-pool 90 done (16, 74 s)
+shard 4: sub-pool 88 done (15, 61 s)
+shard 5: sub-pool 89 done (15, 52 s)
+shard 1: sub-pool 91 done (16, 78 s)
+shard 3: sub-pool 87 done (15, 73 s)
+shard 2: sub-pool 92 done (16, 82 s)
+shard 4: sub-pool 94 done (16, 59 s)
+shard 1: sub-pool 97 done (17, 49 s)
+shard 3: sub-pool 93 done (16, 53 s)
+shard 5: sub-pool 95 done (16, 75 s)
+shard 0: sub-pool 96 done (17, 82 s)
+shard 2: sub-pool 98 done (17, 66 s)
+shard 4: sub-pool 100 done (17, 67 s)
+shard 3: sub-pool 99 done (17, 59 s)
+shard 1: sub-pool 103 done (18, 66 s)
+shard 0: sub-pool 102 done (18, 50 s)
+shard 5: sub-pool 101 done (17, 60 s)
+shard 2: sub-pool 104 done (18, 56 s)
+shard 4: sub-pool 106 done (18, 44 s)
+shard 3: sub-pool 105 done (18, 59 s)
+shard 3: stopped for time with 18 done
+shard 0: sub-pool 108 done (19, 56 s)
+shard 0: stopped for time with 19 done
+shard 1: sub-pool 109 done (19, 58 s)
+shard 1: stopped for time with 19 done
+shard 2: sub-pool 110 done (19, 49 s)
+shard 2: stopped for time with 19 done
+shard 5: sub-pool 107 done (18, 59 s)
+shard 5: stopped for time with 18 done
+shard 4: sub-pool 112 done (19, 39 s)
+shard 4: stopped for time with 19 done
+# piece 3 ended 16:20:45
