@@ -95,3 +95,10 @@ def test_source_is_deterministic_and_uses_failing_routes_only():
     assert again == first
     changed = [c if f else c * 0 + 7.0 for c, f in zip(clouds, failing)]  # passing routes replaced by constants
     assert j173_ordinal.source(changed, failing, ids, "t", 3, 4, 1)[0] == first
+
+
+def test_last_frames_keeps_each_routes_last_frames():
+    clouds = [np.arange(50.0)[:, None], np.arange(21.0)[:, None], np.arange(30.0)[:, None]]
+    kept = j173_ordinal.last_frames(clouds, 21)
+    assert [len(c) for c in kept] == [21, 21, 21] and kept[0][0, 0] == 29 and kept[1][0, 0] == 0
+    assert j173_ordinal.last_frames(clouds, None) is clouds

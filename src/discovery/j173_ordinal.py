@@ -96,6 +96,11 @@ def permutation_entropy(histogram: np.ndarray) -> np.ndarray:
     return -np.where(h > 0, h * np.log(np.where(h > 0, h, 1.0)), 0.0).sum(-1)
 
 
+def last_frames(clouds: list[np.ndarray], n: int | None) -> list[np.ndarray]:
+    """j174: every route keeps only its last n valid frames, so every route has the same number of windows."""
+    return clouds if n is None else [c[-n:] for c in clouds]
+
+
 def encode(clouds: list[np.ndarray], rows, p: int, d: int, tau: int) -> np.ndarray:
     """(len(rows), p, d!) histograms of the first p coordinates."""
     return np.stack([ordinal_histograms(clouds[i][:, :p], d, tau) for i in rows])
@@ -213,12 +218,14 @@ def main() -> None:
     parser.add_argument("--m23", type=Path, required=True, help="m23.json, for the co-membership check")
     parser.add_argument("--fixed", type=int, nargs=3, metavar=("P", "D", "TAU"),
                         help="a later try: use these coordinates, dimension and delay instead of the rule")
+    parser.add_argument("--last", type=int, help="j174: read only each route's last LAST valid frames (after the gates)")
     parser.add_argument("--name", default="j173-ordinal")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     j71 = load("j71_motifs")
     ids, failing, points, clouds, ward, gap = gated_inputs(args.cache, args.frames, args.m15)
     failing_points, failing_ids = failing_only(points, failing, ids)
+    clouds = last_frames(clouds, args.last)
     rule = choose(clouds, failing, ids) if args.fixed is None else dict(zip(("P", "D", "tau"), args.fixed)) | {
         "fixed_by_flag": True}
     p, d, tau = rule["P"], rule["D"], rule["tau"]
@@ -241,7 +248,7 @@ def main() -> None:
         "sensitivity_report_only": sensitivity(clouds, failing, ids, axes, p, d, tau)}
     out = {"method": args.name, "settings": {
         "cache": str(args.cache), "frames": str(args.frames), "m15": str(args.m15), "m23": str(args.m23),
-        "output": str(args.output), "fixed": args.fixed, "coordinates": p, "dimension": d, "delay": tau,
+        "output": str(args.output), "fixed": args.fixed, "last": args.last, "coordinates": p, "dimension": d, "delay": tau,
         "linkage": "average", "distance": "Jensen-Shannon distance, base 2, of concatenated histograms / P",
         "ties": "stable argsort: first occurrence ranks lower",
         "cache_keys": "cache-w50.npz route_id, meta (success), driving_queries[:, 1 (window), 8]; frames.npz route_id, "
