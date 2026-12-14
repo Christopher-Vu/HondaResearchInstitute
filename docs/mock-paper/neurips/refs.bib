@@ -488,6 +488,9 @@
 % semantic scholar retried 2026-12-13 (cite audit r17): paper b0ebbcf7, externalIds DOI 10.2307/4615733 (a JSTOR id that
 % crossref does not register, so no doi field here), isOpenAccess false; a web search found only JSTOR and the same
 % unauthorised www.ime.usp.br copy (not used); the primary text is still unread
+% cite audit r18 (2026-12-13): unreachable, keep hedged. Rounds r10 to r17 found no authorised open copy (OpenAlex,
+% Crossref, JSTOR, zbMATH, archive.org, Semantic Scholar, web search), so it was not retried. Both uses name the
+% procedure only, and the step levels they apply rest on Giacalone et al. 2018 (above)
 @article{holm1979simple,
   title   = {A Simple Sequentially Rejective Multiple Test Procedure},
   author  = {Holm, Sture},
@@ -536,6 +539,10 @@
 % "adj.alpha <- pnorm(w + (w+zalpha)/(1-a*(w+zalpha)))", the same (2.2), and boot.ci.Rd lists "Efron, B. (1987) Better
 % bootstrap confidence intervals (with Discussion). JASA 82, 171--200" (pages with the discussion; crossref gives the
 % article alone as 171-185). JASA text still unread: no Stanford or DTIC report version found by web search
+% cite audit r18 (2026-12-13): unreachable, keep hedged. Rounds r8 to r17 found no open JASA text (OpenAlex, Semantic
+% Scholar, JSTOR, Taylor & Francis, web search for a report version) and DiCiccio and Efron 1996 stayed behind Project
+% Euclid's bot check in r15, r16 and r17, so neither was retried. The abstract (r8) and Efron and Narasimhan 2020
+% (above) support the uses, which name the BCa interval only
 @article{efron1987better,
   title   = {Better Bootstrap Confidence Intervals},
   author  = {Efron, Bradley},
@@ -598,6 +605,9 @@
 % which the calculations are based can be found in Chapter 5 of Davison and Hinkley (1997)". Cambridge Core's chapter 5
 % page (doi 10.1017/CBO9780511802843.006) gives no summary or readable preview; the Google Books API refused (daily
 % quota 0); statwww.epfl.ch/davison/BMA still fails certificate checks (curl and a second fetcher)
+% cite audit r18 (2026-12-13): unreachable, keep hedged. Rounds r12 to r17 found no open copy of the book (OpenAlex,
+% EPFL Infoscience, CERN, Cambridge Core, Google Books, archive.org) and statwww.epfl.ch/davison/BMA failed TLS in r15,
+% r16 and r17, so neither was retried. Hesterberg 2015 (TAS) and the book's companion R package boot (above) support the name and the formula
 @book{davison1997bootstrap,
   title     = {Bootstrap Methods and their Application},
   author    = {Davison, A. C. and Hinkley, D. V.},
