@@ -50,3 +50,7 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 # setup; time source_pool j173 > $OUT/j173-labelfree.txt 2>&1        # 3.5 s; label-free; rule dfdb5b3, row a5e1c73 committed before score
 # $PY $OUT/short_routes.py $W50 $FRAMES $OUT/axes/m15-source.json 8 4 1 > $OUT/j173-short-routes.txt   # label-free, in the row
 # score j173 316 > $OUT/j173-score.txt 2>&1                          # 2.1 s; no lead
+# j174 recipe and row committed before its output (00da944):
+# time source_pool j174 --fixed 8 4 1 --last 21 > $OUT/j174-labelfree.txt 2>&1   # 2.5 s; label-free
+# $PY $OUT/match.py $OUT/axes/j174-source.json $OUT/axes/j173-source.json >> $OUT/j174-labelfree.txt
+# $PY $OUT/match.py $OUT/axes/j174.json $OUT/axes/j173.json >> $OUT/j174-labelfree.txt
