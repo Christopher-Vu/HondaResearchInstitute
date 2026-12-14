@@ -5,6 +5,34 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — Interval calibration on H27: the m23 overcorrection does not repeat on the fresh pool
+
+An earlier test on the dev pool H21b asked whether the bootstrap intervals around the floor ratios are right. It cut
+the pool into 300 real half-size sub-pools and counted how often each interval held the full pool's ratio. It found
+that no interval method is calibrated, and that two bias-corrected methods (BCa and basic) put m23's lower end too high
+("overcorrect"), while the plain percentile end never did. That result is why `research/findings.md` item 5 says the
+"inside" reading stands and the bias-corrected reversal of it does not. This analysis (robustness item D18, post hoc,
+descriptive) ran the same test on the fresh three-seed H27 pool, to see whether that finding belongs to the methods or
+to one pool. Three workers ran it in a chain because two hit the usage limit; this one ran the last 188 sub-pools,
+merged, checked and reported.
+
+- **Answer (measured): H27 disagrees in part, and the answer is clear by the protocol's fixed rule.** No method is
+  calibrated on H27 either, and the percentile lower end again overcorrects in no row. But both corrections are not
+  shown to overcorrect m23: the truth fell below the BCa lower end in 18 of 300 sub-pools and below the basic one in
+  15 (H21b: 37 and 31). The rule needed both to be called, and basic's interval reaches the 0.025 target.
+- **The overcorrection moves to other rows.** Both corrections overcorrect m40 on both pools. On H27 they also
+  overcorrect B3-behaviour and, on rescaled ends only, B3-infraction, which they did not on H21b.
+- **Decided: one sentence added to `research/findings.md` item 5.** The "inside" reading keeps its support on two
+  pools; "the reversal does not stand" now rests on H21b alone. H27's locked `no_conclusion` is unchanged, and no
+  method was chosen or tuned.
+- **Checks.** The full-pool ratios equal `results/h27/read3.json`. A saved sub-pool from the stopped session was
+  recomputed and matched in all 114 values. An independent recount of every cell found 0 mismatches.
+
+Report: `results/h21/h27-interval-calibration/report.md`. Protocol `be81cc0`, code and test `de6f3d1`, results
+`336ae23`, report `a39351e`.
+
+---
+
 ## 2026-12-13 — Method search j148-j149: a mixture that picks its own number of frame states finds no lead
 
 This family asked whether failing routes group better when each video frame is assigned to one of a set of

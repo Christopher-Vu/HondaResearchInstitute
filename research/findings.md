@@ -47,6 +47,11 @@ says what they mean together; every number below is copied from them.
    (`results/h21/bca-floor/report.md`). A later coverage test on real 50-pair H21b sub-pools (post hoc, measured)
    found that BCa and basic do overcorrect in m23 (lower-end miss 0.123 and 0.103 against 0.025) while the percentile
    end never did, so the "inside" reading stands and the reversal does not (`results/h21/interval-calibration/report.md`).
+   The same test on the three-seed H27 pool (post hoc, protocol first, measured) again finds no method calibrated and
+   a percentile lower end that never overcorrects, but it does not show both corrections overcorrecting m23 (BCa 18
+   and basic 15 lower-end misses of 300; both do overcorrect m40 on both pools), so the "inside" reading keeps its
+   support on two pools while "the reversal does not stand" rests on H21b alone
+   (`results/h21/h27-interval-calibration/report.md`).
    m23 and m40 were frozen on seed 24's scores alone: for seeds 25-26 the audit
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
 6. **Lane T (TF++) retraining: A2 below A0 but misses the Holm level; A1 and A3 dropped as much (descriptive) (pre-registered, scored once 2026-12-09).**
