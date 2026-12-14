@@ -5,6 +5,35 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-13 — Method search j148-j149: a mixture that picks its own number of frame states finds no lead
+
+This family asked whether failing routes group better when each video frame is assigned to one of a set of
+recurring "frame states" whose number the model infers itself. The model is a Dirichlet-process mixture: a Gaussian
+mixture with a prior that switches off components the data do not need, fitted by variational Bayes (an approximate
+fit that maximises a lower bound on the evidence, the ELBO). It was fitted on every frame of all 593 H21b routes, so no
+failure label entered the fit. Each failing route became the share of its frames in each state, and Ward clustering
+on those shares made the groups. Three workers did it in a chain because two hit the usage limit; this one checked the
+saved j149 output, scored it and wrote the report.
+
+- **Answer (measured): no lead.** Rank-averaged difference from m23: j148 −0.112 [−0.243, +0.012], j149 −0.107
+  [−0.242, +0.017]. Both beat B3-behaviour but not m23. Like j71 to j145, both keep m23's level on CustomObstacles and
+  Wall and lose PedestriansOnRoad (top-10 0.081 and 0.114 against m23's 0.444).
+- **j149 fixed a poor optimum and the score did not move.** j148's seed-0 fit had the worst bound of the seeds it
+  reported, so j149 kept the best of four seeds. The bound rose by 6,430.7, m15's 8-route group became stable across
+  seed blocks and entered the pool, and the score went from 0.176 to 0.182.
+- **The prior does not settle the number of states here.** The count of components above 1% weight followed the
+  truncation (27, 41 and 34 at T 30, 60 and 120), so the label-free truncation rule, not the prior, set it.
+- **Decided: the family stops after 2 of 5 tries** under its stop rule. No label-free output pointed to a different
+  grouping, and no setting tried formed m15's 7- or 4-route groups. Nothing is frozen and H27 was not read.
+- **Count.** By this worker's count H21b has been read by 311 tries (`origin/main`'s 310 already counts j148). The
+  orchestrator reconciles it with the parallel j153 worker.
+
+Report: `results/h21/j148/report.md`. Rows and stop line: `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`
+(j148+ section). Commits `a59e1b0` (j149 row before scoring), `a709e03` (j149 score), `3f35108` (stop line),
+`7fa1e49` (report).
+
+---
+
 ## 2026-12-13 — Round 2 plan v2: hardness check scored, timed-out dose and collection jobs resumed
 
 - **Hardness check (plan v2 step 3.4) is done.** The base model (A0, released TF++) drove dev-town versions of the situations that A2 and the SafeBench baseline (A3-pub) share. A2's versions use failure-conditioned parameter ranges; A3-pub's use default ranges. Measured: crossing 41% vs 41%; passing an obstacle via the oncoming lane 91% (a2-mode07) and 28% (a2-mode01) vs 56% (pub-hazard04). So the conditioned "hard versions" are not harder in general, and any A2 edge will mostly come from which situations get frames. Write-up: `results/closed-loop/r2/hardness.md`, VARIANTS row 12.
