@@ -1,0 +1,15 @@
+9 H27 candidates (content-distinct): img-mean-allseq, j09, m15-source, m23, m39-source, m40, query-mean, route-L20, route-L8
+gates passed: H27 full-pool scores equal read3.json; H21b matched rows equal their records
+h27_primary          held 27: winner m15-source       in 0.269 out 0.257 rank 1/9 median shrink +0.001 inflation +0.012
+h27_primary          held 28: winner m15-source       in 0.255 out 0.291 rank 1/9 median shrink -0.011 inflation -0.025
+h27_primary          held 29: winner m15-source       in 0.267 out 0.261 rank 1/9 median shrink -0.001 inflation +0.006
+h27_primary          mean -0.002 reading: no conclusion
+h27_reports_units    held 27: winner m23              in 0.399 out 0.377 rank 1/9 median shrink +0.003 inflation +0.019
+h27_reports_units    held 28: winner m23              in 0.384 out 0.427 rank 1/9 median shrink -0.031 inflation -0.012
+h27_reports_units    held 29: winner m23              in 0.399 out 0.385 rank 1/9 median shrink +0.001 inflation +0.013
+h27_reports_units    mean +0.007 reading: near 0
+h21b_matched         held 24: winner query-mean       in 0.233 out 0.176 rank 2/9 median shrink +0.005 inflation +0.052
+h21b_matched         held 25: winner query-mean       in 0.172 out 0.287 rank 1/9 median shrink -0.080 inflation -0.035
+h21b_matched         held 26: winner query-mean       in 0.224 out 0.181 rank 1/9 median shrink +0.030 inflation +0.013
+h21b_matched         mean +0.010 reading: no conclusion
+H27 against H21b: agrees

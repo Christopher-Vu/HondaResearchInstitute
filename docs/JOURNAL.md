@@ -5,6 +5,31 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Selection inflation on H27: picking the best again shows no consistent drop on a held-out seed
+
+An earlier check on the dev pool H21b (seeds 24-26) asked whether picking the best of many groupings inflates the
+winner's score. "Selection inflation" there means how much more the winner's score drops on a held-out seed than the
+median candidate's does. Its folds disagreed in sign, so it read "no conclusion". This analysis (robustness item D19,
+post hoc, descriptive) ran the same test on the fresh three-seed H27 pool (seeds 27-29, 589 routes, 188 failing), to
+see whether that reading belongs to the method or to one pool. Two laptop workers did it: the first wrote the
+protocol, the code and the run before a usage limit; the second verified the numbers and wrote the report.
+
+- **Answer (measured): H27 agrees with H21b by the protocol's fixed rule.** Over the 9 stored groupings on H27, the
+  folds are +0.012, −0.025 and +0.006. One fold is negative, so there is no consistent winner's-curse drop. On the
+  reports' units all three folds are within 0.02 of 0 (+0.019, −0.012, +0.013).
+- **The winner changed.** m23 wins no primary fold (it won 2 of 3 on H21b). m15-source, one of the two groupings that
+  m23 pools, wins every fold and is the best candidate on every held-out seed. Nothing was chosen from this.
+- **A small field is not the cause.** H21b rerun on the same 9 recipes still reads no conclusion (+0.052, −0.035,
+  +0.013).
+- **Verified twice.** `check.py` recounts every fold without the run code. A second recount, written in this
+  session from the protocol and using the manifest's seed field, matched every number to 4 decimals.
+- **Limits.** One model, three seeds, 5 units, no intervals. Every grouping was fit with the held-out seed in view,
+  so inflation is a lower bound. The negative fold (held-out 28) is also the seed that drove on other GPUs.
+- **Decided:** one sentence added to `research/findings.md` item 2. H27's locked `no_conclusion` is unchanged.
+
+Report: `results/h21/h27-selection-inflation/report.md`. Commits `09f98d9` (protocol before any number), `c0f214f`
+(run and test), `db0e4e3` (results, check and report).
+
 ## 2026-12-14 — Method search j168: the VLAD encoding of route frames stops at its own label-free rule
 
 This family asked whether failing routes group better when each route is described by VLAD (vector of locally
