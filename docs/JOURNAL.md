@@ -5,6 +5,30 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Citation audit round 19 of the NeurIPS mock paper finds no wrong citation and closes one old gap
+
+This round checked the mock paper (`docs/mock-paper/neurips/main.tex`) after review round 24 and the merge that
+joined it with citation round 18 (20d1acd). A citation audit asks whether each sentence that names an outside work
+says only what that work says. The first session hit the usage limit after the report skeleton; this session did the
+rest. The report is `results/h21/cite-audit-neurips-20261213-r19.md`.
+
+- **Review 24 added no citation and changed no reference entry.** Four of its reworded passages name an outside method
+  (the pair bootstrap, which resamples matched route pairs, and two bootstrap interval types). All four hold. The
+  merge kept every line of both rounds' edits, and the committed PDF matches a fresh build of the source.
+- **One old open item is closed.** j143 fits a mixture of probabilistic PCA models (Tipping and Bishop 1999). Earlier
+  rounds could not reach that paper. This round found its 1998 technical report in the Internet Archive, and j143's
+  update step matches the report's equations. The journal version is still behind a paywall, so its equation numbers
+  were not checked.
+- **A sweep of the sections round 18 did not read found no overstatement.** Those are the abstract, Results,
+  Discussion, most appendices and the checklist. Two claims were checked against live sources for the first time
+  (measured, 2026-12-14): PlanT 2.0's training data is public, and the licences the checklist reports (Fail2Drive MIT,
+  SimLingo code Apache-2.0, SimLingo data Wayve non-commercial, Bench2Drive CC BY-NC-ND) match GitHub and Hugging
+  Face. Bench2Drive's licence covers its code too, which the checklist does not say. That is left to the paper's owner.
+- **Nothing printed changed.** Two evidence comments were added to `main.tex` (44e442d). The build is 23 pages with no
+  undefined reference and no overfull box.
+- **Still open:** Holm 1979, Efron 1987 and Davison and Hinkley 1997 are unreachable from a laptop, so their uses stay
+  hedged; `docs/paper/refs.bib` has 11 entries to fix, for Chris; j133's wording of its loss, for its owner.
+
 ## 2026-12-14 — Method search j163-j164: routes described by how they revisit their own states find no lead
 
 This family asked whether failing routes group better when each route is described by how its activation trajectory
