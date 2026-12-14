@@ -78,3 +78,21 @@ def test_rule_takes_the_largest_lattice_that_passes_and_the_fewest_converged_epo
     assert j153_som.choose(rows) == row(8, 50, 1.80, 0.13)  # 10x10's topographic error is too high
     rows[4]["nodes_used_by_failing"] = 0.5  # 8x8's converged pick now uses too few nodes
     assert j153_som.choose(rows) == row(6, 20, 2.00, 0.10)
+
+
+def test_classical_scaling_of_euclidean_distances_is_exact_and_ward_on_it_is_ward_on_the_points():
+    from scipy.cluster.hierarchy import fcluster, linkage
+    points = np.random.default_rng(5).normal(size=(40, 6))
+    distances = squareform(pdist(points))
+    coords, negative = j153_som.classical_mds(distances)
+    assert negative < 1e-9 and np.allclose(squareform(pdist(coords)), distances)
+    tree = linkage(points, method="ward")
+    partition = j153_som.partition_of(distances, "ward")
+    for k in (2, 3, 5, 8):
+        assert (np.unique(np.c_[partition(k), fcluster(tree, t=k, criterion="maxclust")], axis=0).shape[0] == k)
+
+
+def test_classical_scaling_reports_a_negative_share_for_a_non_euclidean_distance():
+    star = np.array([[0, 1, 1, 1], [1, 0, 2, 2], [1, 2, 0, 2], [1, 2, 2, 0]], dtype=float)  # three leaves on one hub
+    coords, negative = j153_som.classical_mds(star)
+    assert negative > 0.01 and coords.shape[0] == 4

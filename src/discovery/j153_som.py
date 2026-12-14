@@ -19,7 +19,9 @@ distance between nodes on the lattice, so frames on adjacent nodes count as clos
 flat codebooks of j108, j109 and j123: there, two different codewords are equally far apart. The transport problem is
 solved exactly by linear programming on the two histograms' supports (scipy's HiGHS). Average linkage on the failing
 routes' distances gives one tree, cut on m15's schedule (cache_methods.axes_from_partitions: cuts 2, 3, 5, then 6, 7,
-... until 10 distinct axes, largest first within a cut).
+... until 10 distinct axes, largest first within a cut). With `--linkage ward` (j154), Ward linkage runs instead on
+the routes' classical multidimensional scaling coordinates (`classical_mds`), since Ward needs a Euclidean space and the
+earth mover's distance on a 2-D lattice is not Euclidean in general.
 
 Lattice size and epochs come from a label-free rule over a scout (`choose`), unless given. Reads activations and
 pass/fail only.
@@ -32,6 +34,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy import sparse
+from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.optimize import linprog
 from scipy.spatial.distance import pdist, squareform
 from scipy.stats import spearmanr
@@ -118,21 +121,42 @@ def emd_matrix(hists: np.ndarray, ground: np.ndarray) -> np.ndarray:
     return out
 
 
-def som_axes(hists: np.ndarray, failing: np.ndarray, ids: list[str], name: str, ground: np.ndarray):
-    """Axes of the failing routes from average linkage on their earth mover's distances; also the distances and
+def classical_mds(distances: np.ndarray) -> tuple[np.ndarray, float]:
+    """Torgerson's classical scaling: coordinates on every positive eigenvalue of -1/2 J D^2 J, and the share of the
+    eigenvalues' absolute mass that is negative (0 when the distances are exactly Euclidean)."""
+    n = len(distances)
+    centring = np.eye(n) - 1.0 / n
+    values, vectors = np.linalg.eigh(-0.5 * centring @ (distances ** 2) @ centring)
+    keep = values > 1e-9 * np.abs(values).max()
+    negative = float(-values[values < 0].sum() / np.abs(values).sum())
+    return vectors[:, keep] * np.sqrt(values[keep]), negative
+
+
+def partition_of(distances: np.ndarray, method: str):
+    """partition(k) of the routes: average linkage on the distances, or Ward on their classical scaling coordinates."""
+    if method == "average":
+        return load("j51_swd").average_linkage_partition(distances)
+    tree = linkage(classical_mds(distances)[0], method="ward")
+    return lambda k: fcluster(tree, t=k, criterion="maxclust")
+
+
+def som_axes(hists: np.ndarray, failing: np.ndarray, ids: list[str], name: str, ground: np.ndarray,
+             method: str = "average"):
+    """Axes of the failing routes from `method` linkage on their earth mover's distances; also the distances and
     partition(k)."""
     rows = np.flatnonzero(failing)
     distances = emd_matrix(hists[rows], ground)
-    partition = load("j51_swd").average_linkage_partition(distances)
+    partition = partition_of(distances, method)
     axes = load("cache_methods").axes_from_partitions(partition, failing, ids, name, budget=BUDGET)
     return axes[:BUDGET], distances, partition
 
 
-def source(clouds, failing, ids, name: str, rows: int, cols: int, epochs: int, seed: int = 0):
+def source(clouds, failing, ids, name: str, rows: int, cols: int, epochs: int, seed: int = 0,
+           method: str = "average"):
     """Map on every route's frames, then the failing routes' histograms grouped by earth mover's distance."""
     weights = train_som(np.concatenate(clouds), rows, cols, epochs, seed)
     hists, codes = histograms(clouds, weights)
-    return som_axes(hists, failing, ids, name, squareform(pdist(lattice(rows, cols)))), weights, hists, codes
+    return som_axes(hists, failing, ids, name, squareform(pdist(lattice(rows, cols))), method), weights, hists, codes
 
 
 def scout(clouds: list[np.ndarray], failing: np.ndarray, grids=SCOUT_GRIDS, epochs=SCOUT_EPOCHS) -> list[dict]:
@@ -169,6 +193,14 @@ def choose(rows: list[dict]) -> dict:
     return max(passing, key=lambda p: p["grid"][0] * p["grid"][1])
 
 
+def mds_summary(distances: np.ndarray) -> dict:
+    """How far the distances are from Euclidean: dimensions kept by classical scaling, the negative eigenvalue share,
+    and the Spearman of the coordinates' Euclidean distances with the distances."""
+    coords, negative = classical_mds(distances)
+    return {"dimensions": int(coords.shape[1]), "negative_eigenvalue_share": round(negative, 4),
+            "spearman_with_distance": round(float(spearmanr(pdist(coords), squareform(distances))[0]), 4)}
+
+
 def cut_summary(partition, n: int, cuts=range(2, 13)) -> list[dict]:
     out = []
     for k in cuts:
@@ -178,12 +210,13 @@ def cut_summary(partition, n: int, cuts=range(2, 13)) -> list[dict]:
     return out
 
 
-def flat_control(hists: np.ndarray, failing: np.ndarray, ids: list[str], distances: np.ndarray, axes: list[dict]):
+def flat_control(hists: np.ndarray, failing: np.ndarray, ids: list[str], distances: np.ndarray, axes: list[dict],
+                 method: str):
     """Report only: the same histograms with every pair of distinct nodes equally far apart (total variation, the
     earth mover's distance under a 0/1 ground cost), grouped the same way. Shows what the lattice adds."""
     rows = np.flatnonzero(failing)
     flat = squareform(pdist(hists[rows], "cityblock")) / 2
-    partition = load("j51_swd").average_linkage_partition(flat)
+    partition = partition_of(flat, method)
     flat_axes = load("cache_methods").axes_from_partitions(partition, failing, ids, "flat", budget=BUDGET)[:BUDGET]
     j71, failing_ids = load("j71_motifs"), [ids[i] for i in rows]
     return {"spearman_emd_with_total_variation": round(float(spearmanr(squareform(distances), squareform(flat))[0]), 4),
@@ -193,7 +226,7 @@ def flat_control(hists: np.ndarray, failing: np.ndarray, ids: list[str], distanc
             "spearman_comembership_with_flat_comembership": comembership_with(axes, flat_axes, failing_ids)}
 
 
-def stability(clouds, failing, ids, axes, rows: int, cols: int, epochs: int, seeds: int = 5) -> dict:
+def stability(clouds, failing, ids, axes, rows: int, cols: int, epochs: int, method: str, seeds: int = 5) -> dict:
     """Best-match Jaccard of the axes to those from random 80% subsamples of the failing routes (passing routes kept,
     map refitted on the kept routes' frames), on the kept failing routes; and to those from map seeds 1 and 2."""
     j71, fail_rows = load("j71_motifs"), np.flatnonzero(failing)
@@ -202,20 +235,22 @@ def stability(clouds, failing, ids, axes, rows: int, cols: int, epochs: int, see
         drop = set(np.random.default_rng(seed).choice(fail_rows, len(fail_rows) - int(0.8 * len(fail_rows)),
                                                       replace=False).tolist())
         keep = [i for i in range(len(ids)) if i not in drop]
-        again = source([clouds[i] for i in keep], failing[keep], [ids[i] for i in keep], "sub", rows, cols, epochs)
+        again = source([clouds[i] for i in keep], failing[keep], [ids[i] for i in keep], "sub", rows, cols, epochs,
+                       method=method)
         sub.append(j71.best_match(axes, again[0][0], {ids[i] for i in keep if failing[i]}))
-    by_seed = [j71.best_match(axes, source(clouds, failing, ids, "seed", rows, cols, epochs, s)[0][0]) for s in (1, 2)]
+    by_seed = [j71.best_match(axes, source(clouds, failing, ids, "seed", rows, cols, epochs, s, method)[0][0])
+               for s in (1, 2)]
     return {"subsample_per_axis_median": [round(float(v), 2) for v in np.median(sub, axis=0)],
             "subsample_median": round(float(np.median(sub)), 3),
             "map_seed_per_axis": [[round(v, 2) for v in s] for s in by_seed],
             "map_seed_median": round(float(np.median(by_seed)), 3)}
 
 
-def sensitivity(clouds, failing, ids, axes, ward, chosen: list[int], epochs: int) -> list[dict]:
+def sensitivity(clouds, failing, ids, axes, ward, chosen: list[int], epochs: int, method: str) -> list[dict]:
     """Report only: the source at the scout's other lattices, at the chosen epochs, against the chosen axes and m15's."""
     j71, out = load("j71_motifs"), []
     for r, c in (g for g in SCOUT_GRIDS if list(g) != list(chosen)):
-        (other, _, partition), _, _, _ = source(clouds, failing, ids, f"grid{r}x{c}", r, c, epochs)
+        (other, _, partition), _, _, _ = source(clouds, failing, ids, f"grid{r}x{c}", r, c, epochs, method=method)
         out.append({"grid": [r, c], "axis_sizes": [len(a["rollouts"]) for a in other],
                     "groups_of_1_or_2_at_cuts_2_to_12": [x["groups_of_1_or_2"]
                                                          for x in cut_summary(partition, int(failing.sum()))],
@@ -232,6 +267,8 @@ def main() -> None:
     parser.add_argument("--m23", type=Path, required=True, help="m23.json, for the co-membership check")
     parser.add_argument("--grid", type=int, nargs=2, help="lattice rows and columns (default: the label-free rule)")
     parser.add_argument("--epochs", type=int, help="training epochs (default: the label-free rule)")
+    parser.add_argument("--linkage", choices=("average", "ward"), default="average",
+                        help="average linkage on the distances, or Ward on their classical scaling coordinates (j154)")
     parser.add_argument("--name", default="j153-som")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -250,7 +287,8 @@ def main() -> None:
     picked = choose(scouted)
     rows_, cols_ = args.grid or picked["grid"]
     epochs = args.epochs or picked["epochs"]
-    (axes, distances, partition), weights, hists, codes = source(clouds, failing, ids, args.name, rows_, cols_, epochs)
+    (axes, distances, partition), weights, hists, codes = source(clouds, failing, ids, args.name, rows_, cols_, epochs,
+                                                                 method=args.linkage)
     fail_rows = np.flatnonzero(failing)
     failing_points, failing_ids = failing_only(points, failing, ids)
     counts = np.stack([np.bincount(c, minlength=len(weights)) for c in codes])
@@ -262,19 +300,21 @@ def main() -> None:
         f"failing_{k}": v for k, v in codeword_use(counts[fail_rows], [codes[i] for i in fail_rows]).items()} | {
         "emd_quantiles": quantiles(squareform(distances)),
         "spearman_emd_with_m15_distance": round(float(spearmanr(squareform(distances), pdist(failing_points))[0]), 4),
+        "classical_scaling": mds_summary(distances),
         "cuts": cut_summary(partition, len(fail_rows)), "axes": len(axes),
         "best_match_to_m15": [round(v, 2) for v in j71.best_match(axes, ward)],
         "m15_best_match_in_source": [round(v, 2) for v in j71.best_match(ward, axes)],
         "m15_axis_sizes": [len(a["rollouts"]) for a in ward]} | j71.comembership_checks(
         axes, ward, failing_ids, failing_points) | {
         "spearman_comembership_with_m23_comembership": comembership_with(axes, m23, failing_ids),
-        "flat_codebook_control_report_only": flat_control(hists, failing, ids, distances, axes)} | stability(
-        clouds, failing, ids, axes, rows_, cols_, epochs) | {
-        "grid_sensitivity_report_only": sensitivity(clouds, failing, ids, axes, ward, [rows_, cols_], epochs)}
+        "flat_codebook_control_report_only": flat_control(hists, failing, ids, distances, axes, args.linkage)} | (
+        stability(clouds, failing, ids, axes, rows_, cols_, epochs, args.linkage)) | {
+        "grid_sensitivity_report_only": sensitivity(clouds, failing, ids, axes, ward, [rows_, cols_], epochs,
+                                                    args.linkage)}
     out = {"method": args.name, "settings": vars(args) | {
         "cache": str(args.cache), "frames": str(args.frames), "m15": str(args.m15), "m23": str(args.m23),
         "output": str(args.output), "grid": [rows_, cols_], "epochs": epochs, "map_seed": 0, "sigma_end": SIGMA_END,
-        "ground_cost": "Euclidean lattice distance", "linkage": "average",
+        "ground_cost": "Euclidean lattice distance", "linkage": args.linkage,
         "cache_keys": "cache-w50.npz route_id, meta (success), driving_queries[:, 1 (window), 8]; frames.npz route_id, "
                       "meta, site, layers, frames[:, layers.index(8), 50 - n_frames:]"},
         "diagnostics": checks, "axes": axes}
