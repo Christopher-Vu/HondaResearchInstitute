@@ -6,7 +6,7 @@
 
 Every valid frame of every route (all 593, passing ones included; frames.npz `frames` at layer 8 of
 `driving_queries`, the last `n_frames` of 50) is put in m15's space by j51's m15_frame_clouds, exactly as j123 does.
-A mixture of K probabilistic PCA models (Tipping and Bishop 1999, not checked against the citation ledger) is fitted
+A mixture of K probabilistic PCA models (Tipping and Bishop 1999; M-step checked against their 1998 report in cite audit r19) is fitted
 to all those frames by EM. Component i is a Gaussian with mean mu_i and covariance W_i W_i^T + sigma_i^2 I: a
 q-dimensional linear subspace plus isotropic noise. The M-step is closed form: from the responsibility-weighted scatter
 S_i, W_i spans the top q eigenvectors of S_i and sigma_i^2 is the mean of the other d - q eigenvalues. Initialisation is
