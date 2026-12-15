@@ -5,6 +5,27 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Crash-type check on SimLingo's test pool: blocked, the rows' groups are not here
+
+Review round 27 suggested a follow-up to D20 and D22. Those two checks asked how much of each row's score comes only
+from sorting failed routes by how they crashed (a "crash-type null": shuffle routes only among routes with the same
+crash type and see how much score is left). They ran on the development pool, which has no caption groups. The
+suggestion was to run the same check on SimLingo's test pool, which does have caption groups. That would show
+whether the caption row's lead over the behaviour baseline (Finding 1 of the mock paper) is also crash type.
+
+This session (task D24) first listed what is on disk. The pool's 1,185 scored routes and their crash records are
+here, and so is the manifest with the gap labels. Neither is under `gaps/sealed/`. But the stored groups ("axes") of
+the caption row and of B3-behaviour for this pool are not on this laptop. They are on Savio, in the folders that the
+comparison table was scored from, and the copy that would bring them here (`share-imhaohao/f2d-views-final/`) was
+never made. The only test-pool row here is B3-infraction, which was rebuilt on 2026-11-28. Finding 1 compares caption
+with B3-behaviour, so no protocol was written and nothing was computed. The paths checked, the files needed and
+notes for a later protocol are in `results/h21/failure-type-null-testpool/report.md`.
+
+Left open: someone with Savio access has to copy `caption-c/axes.json` and `sprint/a3/b3_behaviour.json`. After
+that, the check can reuse D20's and D22's code.
+
+---
+
 ## 2026-12-14 — Method family j193-j194, m23's own axes in a label-free order: no lead
 
 This session tested whether the order of m23's ten groups ("axes") matters enough to improve on m23 without changing
