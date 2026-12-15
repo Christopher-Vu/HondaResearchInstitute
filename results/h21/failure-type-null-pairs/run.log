@@ -1,0 +1,166 @@
+/opt/miniconda3/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:4597: RuntimeWarning: invalid value encountered in add
+  lerp_interpolation = add(a, diff_b_a * t, out=... if out is None else out)
+{
+ "locked": {
+  "cell": "rescore_primary / priority pair strata / RA",
+  "readings": {
+   "m23": "no reading",
+   "m40": "no reading",
+   "j09": "no reading",
+   "B3_behaviour": "no reading",
+   "B3_infraction": "mixed"
+  },
+  "m23_lead_over_B3_behaviour": "lead not shown",
+  "raw_lead_interval_includes_0": true
+ },
+ "checks": {
+  "max_abs_gap_obs": 0.0,
+  "max_abs_gap_N_U": 0.0,
+  "max_abs_gap_N_S": 0.0
+ },
+ "pair_strata": {
+  "unstratified": {
+   "strata": 6,
+   "single_pair_strata": 0,
+   "failing_routes_fixed": 0
+  },
+  "priority": {
+   "strata": 14,
+   "single_pair_strata": 3,
+   "failing_routes_fixed": 8
+  },
+  "exact": {
+   "strata": 32,
+   "single_pair_strata": 21,
+   "failing_routes_fixed": 68
+  }
+ }
+}
+
+== reports priority/RA
+m23            route obs 0.2884 N_U 0.1117 N_S 0.1241 E_U +0.1767 E_S +0.1643 R 0.9298502521171392 inv {'interval': [0.7, 0.98], 'one_stretch': True} D +0.0760 [0.0048 0.1542] beyond type (ratio rule: beyond type)
+m23            pair  obs 0.2884 N_U 0.1362 N_S 0.1430 E_U +0.1522 E_S +0.1454 R 0.9555505602859127 inv {'interval': [0.915, 1.875], 'one_stretch': True} D +0.0693 [0.0043 0.1292] beyond type (ratio rule: beyond type)
+m40            route obs 0.1992 N_U 0.1086 N_S 0.1155 E_U +0.0906 E_S +0.0837 R 0.9243272032556379 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0384 [-0.0085  0.0943] no reading (ratio rule: no reading)
+m40            pair  obs 0.1992 N_U 0.1327 N_S 0.1278 E_U +0.0665 E_S +0.0714 R 1.0733797861933314 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': False} D +0.0381 [-0.0126  0.0934] no reading (ratio rule: no reading)
+j09            route obs 0.1871 N_U 0.1140 N_S 0.1371 E_U +0.0731 E_S +0.0501 R 0.6848593888606451 inv {'interval': [-0.075, 0.855], 'one_stretch': True} D +0.0135 [-0.009   0.0448] mixed (ratio rule: mixed)
+j09            pair  obs 0.1871 N_U 0.1330 N_S 0.1479 E_U +0.0541 E_S +0.0392 R 0.7239014645310269 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0121 [-0.0136  0.0326] no reading (ratio rule: no reading)
+B3_behaviour   route obs 0.1157 N_U 0.1085 N_S 0.1159 E_U +0.0073 E_S -0.0002 R -0.027592443897711788 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D -0.0038 [-0.0086  0.0032] no reading (ratio rule: no reading)
+B3_behaviour   pair  obs 0.1157 N_U 0.1182 N_S 0.1123 E_U -0.0025 E_S +0.0034 R None inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0046 [-0.0129  0.013 ] no reading (ratio rule: no reading)
+B3_infraction  route obs 0.2523 N_U 0.1111 N_S 0.2451 E_U +0.1412 E_S +0.0072 R 0.0508244935386535 inv {'interval': [-0.215, 0.235], 'one_stretch': True} D -0.0634 [-0.0896 -0.0287] type-explained (ratio rule: type-explained)
+B3_infraction  pair  obs 0.2523 N_U 0.1255 N_S 0.1992 E_U +0.1268 E_S +0.0531 R 0.41896370636264985 inv {'interval': [0.17, 0.79], 'one_stretch': True} D -0.0103 [-0.0331  0.0251] mixed (ratio rule: mixed)
+  m23 - B3_behaviour: raw +0.1727 [0.0333 0.3401] route +0.1645 [0.0223 0.3237] pair +0.1420 [0.0145 0.2703]
+  m23 - B3_infraction: raw +0.0361 [-0.1009  0.2077] route +0.1572 [0.0033 0.319 ] pair +0.0923 [-0.0525  0.2343]
+  m40 - B3_behaviour: raw +0.0834 [-0.0082  0.1996] route +0.0839 [-0.0101  0.1954] pair +0.0680 [-0.0233  0.1716]
+  B3_infraction - B3_behaviour: raw +0.1366 [0.0743 0.2004] route +0.0074 [-0.0175  0.0409] pair +0.0497 [0.0134 0.0918]
+
+== reports priority/T10
+m23            route obs 0.3946 N_U 0.1218 N_S 0.1383 E_U +0.2728 E_S +0.2563 R 0.9394545338741332 inv {'interval': [0.77, 0.985], 'one_stretch': True} D +0.1199 [0.0118 0.2246] beyond type (ratio rule: beyond type)
+m23            pair  obs 0.3946 N_U 0.1576 N_S 0.1698 E_U +0.2370 E_S +0.2248 R 0.9485338865303357 inv {'interval': [0.465, 1.15], 'one_stretch': True} D +0.1063 [-0.0006  0.1896] mixed (ratio rule: mixed)
+m40            route obs 0.3102 N_U 0.1172 N_S 0.1296 E_U +0.1930 E_S +0.1806 R 0.9356615335945015 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': False} D +0.0841 [-0.015   0.2013] no reading (ratio rule: no reading)
+m40            pair  obs 0.3102 N_U 0.1595 N_S 0.1570 E_U +0.1506 E_S +0.1532 R 1.0172393858783007 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0779 [-0.0144  0.179 ] no reading (ratio rule: no reading)
+j09            route obs 0.2983 N_U 0.1247 N_S 0.1659 E_U +0.1736 E_S +0.1324 R 0.7626985420166525 inv {'interval': [0.315, 0.88], 'one_stretch': True} D +0.0456 [-0.0087  0.1149] mixed (ratio rule: mixed)
+j09            pair  obs 0.2983 N_U 0.1599 N_S 0.1882 E_U +0.1384 E_S +0.1101 R 0.7957136246659356 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0409 [-0.0104  0.0855] no reading (ratio rule: no reading)
+B3_behaviour   route obs 0.1523 N_U 0.1179 N_S 0.1435 E_U +0.0344 E_S +0.0088 R 0.2556775360614814 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': False} D -0.0084 [-0.0214  0.0083] no reading (ratio rule: no reading)
+B3_behaviour   pair  obs 0.1523 N_U 0.1330 N_S 0.1305 E_U +0.0192 E_S +0.0218 R 1.1338192706761485 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0122 [-0.0138  0.0284] no reading (ratio rule: no reading)
+B3_infraction  route obs 0.2869 N_U 0.1176 N_S 0.2789 E_U +0.1693 E_S +0.0079 R 0.04678193741279065 inv {'interval': [-0.24, 0.215], 'one_stretch': True} D -0.0767 [-0.1099 -0.0353] type-explained (ratio rule: type-explained)
+B3_infraction  pair  obs 0.2869 N_U 0.1366 N_S 0.2235 E_U +0.1502 E_S +0.0633 R 0.42151860926894985 inv {'interval': [0.18, 0.85], 'one_stretch': True} D -0.0118 [-0.0393  0.031 ] mixed (ratio rule: mixed)
+  m23 - B3_behaviour: raw +0.2424 [0.0406 0.4501] route +0.2475 [0.0383 0.4478] pair +0.2030 [0.0017 0.3701]
+  m23 - B3_infraction: raw +0.1078 [-0.0906  0.3349] route +0.2484 [0.0213 0.4496] pair +0.1615 [-0.0628  0.341 ]
+  m40 - B3_behaviour: raw +0.1579 [-0.0314  0.4059] route +0.1718 [-0.0261  0.4062] pair +0.1314 [-0.0493  0.3302]
+  B3_infraction - B3_behaviour: raw +0.1346 [0.0599 0.2026] route -0.0009 [-0.041   0.0446] pair +0.0415 [-0.0018  0.0938]
+
+== reports exact/RA
+m23            route obs 0.2884 N_U 0.1117 N_S 0.1273 E_U +0.1767 E_S +0.1611 R 0.9115707517343433 inv {'interval': [0.72, 1.0], 'one_stretch': True} D +0.0727 [0.0062 0.1471] beyond type (ratio rule: beyond type)
+m23            pair  obs 0.2884 N_U 0.1362 N_S 0.1397 E_U +0.1522 E_S +0.1487 R 0.9772942486781508 inv {'interval': [0.915, '>= 2'], 'one_stretch': True} D +0.0726 [0.0163 0.1297] beyond type (ratio rule: beyond type)
+m40            route obs 0.1992 N_U 0.1086 N_S 0.1138 E_U +0.0906 E_S +0.0854 R 0.9429750649986884 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0401 [-0.0029  0.0959] no reading (ratio rule: no reading)
+m40            pair  obs 0.1992 N_U 0.1327 N_S 0.1219 E_U +0.0665 E_S +0.0772 R 1.1612821641805051 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': False} D +0.0440 [0.001  0.0969] no reading (ratio rule: no reading)
+j09            route obs 0.1871 N_U 0.1140 N_S 0.1391 E_U +0.0731 E_S +0.0480 R 0.6568941689805943 inv {'interval': [-0.15, 0.835], 'one_stretch': True} D +0.0115 [-0.0111  0.0424] mixed (ratio rule: mixed)
+j09            pair  obs 0.1871 N_U 0.1330 N_S 0.1537 E_U +0.0541 E_S +0.0335 R 0.6185305571577661 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0064 [-0.0137  0.0264] no reading (ratio rule: no reading)
+B3_behaviour   route obs 0.1157 N_U 0.1085 N_S 0.1152 E_U +0.0073 E_S +0.0005 R 0.07236432520437266 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D -0.0031 [-0.006   0.0076] no reading (ratio rule: no reading)
+B3_behaviour   pair  obs 0.1157 N_U 0.1182 N_S 0.1106 E_U -0.0025 E_S +0.0051 R None inv {'interval': ['<= -1', 0.17], 'one_stretch': True} D +0.0064 [0.0021 0.0174] no reading (ratio rule: no reading)
+B3_infraction  route obs 0.2523 N_U 0.1111 N_S 0.2523 E_U +0.1412 E_S -0.0000 R -1.690939824138049e-14 inv {'interval': [0.0, 0.0], 'one_stretch': True} D -0.0706 [-0.0988 -0.0333] type-explained (ratio rule: type-explained)
+B3_infraction  pair  obs 0.2523 N_U 0.1255 N_S 0.2285 E_U +0.1268 E_S +0.0238 R 0.18751687013362295 inv {'interval': [-0.06, 0.495], 'one_stretch': True} D -0.0396 [-0.0618 -0.0001] type-explained (ratio rule: type-explained)
+  m23 - B3_behaviour: raw +0.1727 [0.0333 0.3401] route +0.1606 [0.0162 0.3103] pair +0.1436 [0.0142 0.267 ]
+  m23 - B3_infraction: raw +0.0361 [-0.1009  0.2077] route +0.1611 [0.0166 0.3115] pair +0.1250 [-0.0094  0.2567]
+  m40 - B3_behaviour: raw +0.0834 [-0.0082  0.1996] route +0.0849 [-0.0101  0.1927] pair +0.0721 [-0.0182  0.1691]
+  B3_infraction - B3_behaviour: raw +0.1366 [0.0743 0.2004] route -0.0005 [-0.003   0.0014] pair +0.0186 [-0.0062  0.0456]
+
+== reports exact/T10
+m23            route obs 0.3946 N_U 0.1218 N_S 0.1434 E_U +0.2728 E_S +0.2512 R 0.9207995197056212 inv {'interval': [0.715, 0.99], 'one_stretch': True} D +0.1148 [0.0113 0.2123] beyond type (ratio rule: beyond type)
+m23            pair  obs 0.3946 N_U 0.1576 N_S 0.1638 E_U +0.2370 E_S +0.2308 R 0.9738695059303857 inv {'interval': [0.845, '>= 2'], 'one_stretch': True} D +0.1123 [0.0185 0.192 ] beyond type (ratio rule: beyond type)
+m40            route obs 0.3102 N_U 0.1172 N_S 0.1303 E_U +0.1930 E_S +0.1799 R 0.9324316546912753 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0834 [-0.0085  0.2018] no reading (ratio rule: no reading)
+m40            pair  obs 0.3102 N_U 0.1595 N_S 0.1515 E_U +0.1506 E_S +0.1587 R 1.0534844724922776 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0834 [-0.0125  0.1837] no reading (ratio rule: no reading)
+j09            route obs 0.2983 N_U 0.1247 N_S 0.1706 E_U +0.1736 E_S +0.1277 R 0.7352138659247783 inv {'interval': [0.29, 0.865], 'one_stretch': True} D +0.0408 [-0.009   0.1091] mixed (ratio rule: mixed)
+j09            pair  obs 0.2983 N_U 0.1599 N_S 0.2006 E_U +0.1384 E_S +0.0977 R 0.7059617255687295 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0285 [-0.0172  0.0719] no reading (ratio rule: no reading)
+B3_behaviour   route obs 0.1523 N_U 0.1179 N_S 0.1470 E_U +0.0344 E_S +0.0053 R 0.15250145351660901 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D -0.0120 [-0.0207  0.0115] no reading (ratio rule: no reading)
+B3_behaviour   pair  obs 0.1523 N_U 0.1330 N_S 0.1394 E_U +0.0192 E_S +0.0129 R 0.6683644177018747 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0032 [-0.0082  0.0244] no reading (ratio rule: no reading)
+B3_infraction  route obs 0.2869 N_U 0.1176 N_S 0.2869 E_U +0.1693 E_S -0.0000 R -2.622838876498012e-14 inv {'interval': [0.0, 0.0], 'one_stretch': True} D -0.0847 [-0.1193 -0.0374] type-explained (ratio rule: type-explained)
+B3_infraction  pair  obs 0.2869 N_U 0.1366 N_S 0.2584 E_U +0.1502 E_S +0.0285 R 0.1895308574229812 inv {'interval': [-0.045, 0.52], 'one_stretch': True} D -0.0466 [-0.0734  0.0021] mixed (ratio rule: mixed)
+  m23 - B3_behaviour: raw +0.2424 [0.0406 0.4501] route +0.2460 [0.0301 0.4368] pair +0.2180 [0.0201 0.3748]
+  m23 - B3_infraction: raw +0.1078 [-0.0906  0.3349] route +0.2512 [0.033  0.4498] pair +0.2024 [-0.0079  0.3669]
+  m40 - B3_behaviour: raw +0.1579 [-0.0314  0.4059] route +0.1747 [-0.0267  0.4017] pair +0.1458 [-0.0325  0.3381]
+  B3_infraction - B3_behaviour: raw +0.1346 [0.0599 0.2026] route -0.0053 [-0.0292  0.0122] pair +0.0156 [-0.0149  0.0509]
+
+== rescore_primary priority/RA
+m23            route obs 0.1900 N_U 0.0950 N_S 0.1151 E_U +0.0949 E_S +0.0748 R 0.7883041071504057 inv {'interval': [-0.785, 0.895], 'one_stretch': True} D +0.0274 [-0.0093  0.0623] mixed (ratio rule: mixed)
+m23            pair  obs 0.1900 N_U 0.1264 N_S 0.1399 E_U +0.0635 E_S +0.0501 R 0.7884424172659358 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0183 [-0.0237  0.0502] no reading (ratio rule: no reading)
+m40            route obs 0.1680 N_U 0.0924 N_S 0.1097 E_U +0.0756 E_S +0.0583 R 0.7711984819802382 inv {'interval': ['<= -1', 1.07], 'one_stretch': True} D +0.0205 [-0.0041  0.0554] mixed (ratio rule: mixed)
+m40            pair  obs 0.1680 N_U 0.1271 N_S 0.1364 E_U +0.0410 E_S +0.0317 R 0.7730779906295384 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0112 [-0.0249  0.0487] no reading (ratio rule: no reading)
+j09            route obs 0.1332 N_U 0.0968 N_S 0.1124 E_U +0.0364 E_S +0.0208 R 0.5717212002512743 inv {'interval': [-0.01, 0.825], 'one_stretch': True} D +0.0026 [-0.0077  0.0202] mixed (ratio rule: mixed)
+j09            pair  obs 0.1332 N_U 0.1161 N_S 0.1242 E_U +0.0171 E_S +0.0090 R 0.523719087966141 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0004 [-0.014   0.0127] no reading (ratio rule: no reading)
+B3_behaviour   route obs 0.1330 N_U 0.0919 N_S 0.1161 E_U +0.0410 E_S +0.0169 R 0.4118653518368821 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': False} D -0.0036 [-0.0168  0.012 ] no reading (ratio rule: no reading)
+B3_behaviour   pair  obs 0.1330 N_U 0.0988 N_S 0.1102 E_U +0.0341 E_S +0.0228 R 0.6671609778542958 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0057 [-0.0178  0.0282] no reading (ratio rule: no reading)
+B3_infraction  route obs 0.2142 N_U 0.0963 N_S 0.2054 E_U +0.1179 E_S +0.0088 R 0.07496895939963187 inv {'interval': [-0.175, 0.2], 'one_stretch': True} D -0.0501 [-0.0669 -0.0294] type-explained (ratio rule: type-explained)
+B3_infraction  pair  obs 0.2142 N_U 0.1100 N_S 0.1781 E_U +0.1042 E_S +0.0361 R 0.34670137149403063 inv {'interval': [0.115, 0.59], 'one_stretch': True} D -0.0160 [-0.0317  0.0071] mixed (ratio rule: mixed)
+  m23 - B3_behaviour: raw +0.0570 [-0.0043  0.1349] route +0.0579 [-0.0097  0.1318] pair +0.0273 [-0.0344  0.0843]
+  m23 - B3_infraction: raw -0.0242 [-0.093  0.06 ] route +0.0660 [-0.0045  0.1393] pair +0.0140 [-0.0504  0.0741]
+  m40 - B3_behaviour: raw +0.0351 [-0.0018  0.1017] route +0.0414 [0.0006 0.1049] pair +0.0089 [-0.0251  0.0605]
+  B3_infraction - B3_behaviour: raw +0.0812 [0.0356 0.1211] route -0.0081 [-0.0326  0.0122] pair +0.0134 [-0.0154  0.0416]
+
+== rescore_primary priority/T10
+m23            route obs 0.2381 N_U 0.1076 N_S 0.1332 E_U +0.1306 E_S +0.1050 R 0.8038524202174462 inv {'interval': [-0.16, 0.9], 'one_stretch': True} D +0.0397 [-0.0096  0.0897] mixed (ratio rule: mixed)
+m23            pair  obs 0.2381 N_U 0.1530 N_S 0.1667 E_U +0.0851 E_S +0.0715 R 0.8398127451429666 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0289 [-0.0321  0.069 ] no reading (ratio rule: no reading)
+m40            route obs 0.2242 N_U 0.1044 N_S 0.1296 E_U +0.1198 E_S +0.0946 R 0.7894120673688328 inv {'interval': ['<= -1', 0.945], 'one_stretch': True} D +0.0347 [-0.0108  0.1031] mixed (ratio rule: mixed)
+m40            pair  obs 0.2242 N_U 0.1646 N_S 0.1793 E_U +0.0596 E_S +0.0449 R 0.7537005725794329 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0151 [-0.0351  0.081 ] no reading (ratio rule: no reading)
+j09            route obs 0.1648 N_U 0.1106 N_S 0.1370 E_U +0.0542 E_S +0.0278 R 0.5123955305808581 inv {'interval': [-0.575, 0.8], 'one_stretch': True} D +0.0007 [-0.0155  0.0342] mixed (ratio rule: mixed)
+j09            pair  obs 0.1648 N_U 0.1449 N_S 0.1541 E_U +0.0199 E_S +0.0107 R 0.5359426082376529 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0007 [-0.025   0.0204] no reading (ratio rule: no reading)
+B3_behaviour   route obs 0.1657 N_U 0.1031 N_S 0.1450 E_U +0.0626 E_S +0.0207 R 0.33122273101184874 inv {'interval': ['<= -1', 0.62], 'one_stretch': True} D -0.0106 [-0.0281  0.0108] no reading (ratio rule: no reading)
+B3_behaviour   pair  obs 0.1657 N_U 0.1148 N_S 0.1334 E_U +0.0509 E_S +0.0323 R 0.6352677569826863 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0069 [-0.0226  0.0352] no reading (ratio rule: no reading)
+B3_infraction  route obs 0.2580 N_U 0.1048 N_S 0.2431 E_U +0.1532 E_S +0.0149 R 0.09719319536022326 inv {'interval': [-0.245, 0.25], 'one_stretch': True} D -0.0617 [-0.0847 -0.0342] type-explained (ratio rule: type-explained)
+B3_infraction  pair  obs 0.2580 N_U 0.1222 N_S 0.2101 E_U +0.1358 E_S +0.0479 R 0.3527984268347779 inv {'interval': [0.065, 0.615], 'one_stretch': True} D -0.0200 [-0.0445  0.0133] mixed (ratio rule: mixed)
+  m23 - B3_behaviour: raw +0.0725 [-0.0049  0.1831] route +0.0842 [-0.0027  0.1898] pair +0.0391 [-0.0537  0.1167]
+  m23 - B3_infraction: raw -0.0198 [-0.1039  0.0967] route +0.0901 [0.0013 0.1939] pair +0.0236 [-0.0706  0.1042]
+  m40 - B3_behaviour: raw +0.0585 [-0.0152  0.2093] route +0.0738 [-0.0073  0.2164] pair +0.0126 [-0.0505  0.1297]
+  B3_infraction - B3_behaviour: raw +0.0923 [0.0427 0.1343] route -0.0058 [-0.0352  0.0182] pair +0.0156 [-0.0142  0.0439]
+
+== rescore_primary exact/RA
+m23            route obs 0.1900 N_U 0.0950 N_S 0.1250 E_U +0.0949 E_S +0.0650 R 0.6849508988281803 inv {'interval': [-0.59, 0.915], 'one_stretch': True} D +0.0176 [-0.013  0.048] mixed (ratio rule: mixed)
+m23            pair  obs 0.1900 N_U 0.1264 N_S 0.1440 E_U +0.0635 E_S +0.0460 R 0.7240954051493067 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0142 [-0.0228  0.0416] no reading (ratio rule: no reading)
+m40            route obs 0.1680 N_U 0.0924 N_S 0.1221 E_U +0.0756 E_S +0.0460 R 0.6077851375153245 inv {'interval': [-0.18, '>= 2'], 'one_stretch': True} D +0.0082 [-0.0106  0.0321] mixed (ratio rule: mixed)
+m40            pair  obs 0.1680 N_U 0.1271 N_S 0.1467 E_U +0.0410 E_S +0.0213 R 0.5204471420956994 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0008 [-0.0322  0.0261] no reading (ratio rule: no reading)
+j09            route obs 0.1332 N_U 0.0968 N_S 0.1186 E_U +0.0364 E_S +0.0146 R 0.40003499971454637 inv {'interval': [-0.475, 0.8], 'one_stretch': True} D -0.0036 [-0.0165  0.0172] mixed (ratio rule: mixed)
+j09            pair  obs 0.1332 N_U 0.1161 N_S 0.1271 E_U +0.0171 E_S +0.0061 R 0.35622351433352206 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D -0.0025 [-0.0159  0.0124] no reading (ratio rule: no reading)
+B3_behaviour   route obs 0.1330 N_U 0.0919 N_S 0.1332 E_U +0.0410 E_S -0.0002 R -0.005161032881873562 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D -0.0207 [-0.0385  0.0059] no reading (ratio rule: no reading)
+B3_behaviour   pair  obs 0.1330 N_U 0.0988 N_S 0.1302 E_U +0.0341 E_S +0.0027 R 0.08021015404910162 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D -0.0143 [-0.0341  0.0097] no reading (ratio rule: no reading)
+B3_infraction  route obs 0.2142 N_U 0.0963 N_S 0.2142 E_U +0.1179 E_S -0.0000 R -3.012968349880713e-14 inv {'interval': [0.0, 0.0], 'one_stretch': True} D -0.0590 [-0.0745 -0.0317] type-explained (ratio rule: type-explained)
+B3_infraction  pair  obs 0.2142 N_U 0.1100 N_S 0.1993 E_U +0.1042 E_S +0.0149 R 0.14335355195487362 inv {'interval': [-0.045, 0.375], 'one_stretch': True} D -0.0372 [-0.0514 -0.0079] type-explained (ratio rule: type-explained)
+  m23 - B3_behaviour: raw +0.0570 [-0.0043  0.1349] route +0.0652 [-0.0064  0.1304] pair +0.0433 [-0.0196  0.0876]
+  m23 - B3_infraction: raw -0.0242 [-0.093  0.06 ] route +0.0650 [-0.0062  0.1311] pair +0.0311 [-0.0353  0.0795]
+  m40 - B3_behaviour: raw +0.0351 [-0.0018  0.1017] route +0.0462 [-0.0007  0.1049] pair +0.0186 [-0.0168  0.0479]
+  B3_infraction - B3_behaviour: raw +0.0812 [0.0356 0.1211] route +0.0002 [-0.0011  0.001 ] pair +0.0122 [-0.0026  0.0285]
+
+== rescore_primary exact/T10
+m23            route obs 0.2381 N_U 0.1076 N_S 0.1464 E_U +0.1306 E_S +0.0918 R 0.7027750443234217 inv {'interval': [-0.115, 0.925], 'one_stretch': True} D +0.0265 [-0.0127  0.0698] mixed (ratio rule: mixed)
+m23            pair  obs 0.2381 N_U 0.1530 N_S 0.1719 E_U +0.0851 E_S +0.0662 R 0.7780795306756975 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0237 [-0.0298  0.0591] no reading (ratio rule: no reading)
+m40            route obs 0.2242 N_U 0.1044 N_S 0.1430 E_U +0.1198 E_S +0.0812 R 0.6776049953035285 inv {'interval': ['<= -1', 1.105], 'one_stretch': True} D +0.0213 [-0.0144  0.0838] mixed (ratio rule: mixed)
+m40            pair  obs 0.2242 N_U 0.1646 N_S 0.1930 E_U +0.0596 E_S +0.0311 R 0.5224612717288903 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0013 [-0.0517  0.0545] no reading (ratio rule: no reading)
+j09            route obs 0.1648 N_U 0.1106 N_S 0.1444 E_U +0.0542 E_S +0.0204 R 0.3757115073183523 inv {'interval': [-0.96, 0.75], 'one_stretch': True} D -0.0067 [-0.0244  0.0263] mixed (ratio rule: mixed)
+j09            pair  obs 0.1648 N_U 0.1449 N_S 0.1527 E_U +0.0199 E_S +0.0121 R 0.6077941190764484 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D +0.0021 [-0.0231  0.0247] no reading (ratio rule: no reading)
+B3_behaviour   route obs 0.1657 N_U 0.1031 N_S 0.1678 E_U +0.0626 E_S -0.0021 R -0.033833345840929674 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D -0.0334 [-0.0521  0.0053] no reading (ratio rule: no reading)
+B3_behaviour   pair  obs 0.1657 N_U 0.1148 N_S 0.1606 E_U +0.0509 E_S +0.0051 R 0.1005861054737427 inv {'interval': ['<= -1', '>= 2'], 'one_stretch': True} D -0.0203 [-0.0428  0.0122] no reading (ratio rule: no reading)
+B3_infraction  route obs 0.2580 N_U 0.1048 N_S 0.2580 E_U +0.1532 E_S +0.0000 R 3.2613552491169056e-14 inv {'interval': [0.0, 0.0], 'one_stretch': True} D -0.0766 [-0.0972 -0.0377] type-explained (ratio rule: type-explained)
+B3_infraction  pair  obs 0.2580 N_U 0.1222 N_S 0.2397 E_U +0.1358 E_S +0.0183 R 0.13480923716475032 inv {'interval': [-0.095, 0.38], 'one_stretch': True} D -0.0496 [-0.0706 -0.0098] type-explained (ratio rule: type-explained)
+  m23 - B3_behaviour: raw +0.0725 [-0.0049  0.1831] route +0.0939 [-0.0023  0.186 ] pair +0.0611 [-0.0313  0.1242]
+  m23 - B3_infraction: raw -0.0198 [-0.1039  0.0967] route +0.0918 [-0.0019  0.1875] pair +0.0479 [-0.0472  0.1156]
+  m40 - B3_behaviour: raw +0.0585 [-0.0152  0.2093] route +0.0833 [-0.0073  0.2107] pair +0.0260 [-0.0494  0.1204]
+  B3_infraction - B3_behaviour: raw +0.0923 [0.0427 0.1343] route +0.0021 [-0.0104  0.0077] pair +0.0132 [-0.0038  0.0309]
