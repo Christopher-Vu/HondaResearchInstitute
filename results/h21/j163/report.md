@@ -16,9 +16,13 @@ Wall at m23's level and CustomObstacles near it, and both lose PedestriansOnRoad
 "RQA". So no row had described a route by its recurrence plot.
 
 A recurrence plot of a route marks every pair of its frames (i, j) that lie within a distance eps of each other.
-Recurrence quantification analysis (Marwan, Romano, Thiel and Kurths 2007, Physics Reports 438:237-329; Webber and
-Zbilut 1994, J. Appl. Physiol. 76:965-973; neither is in `upstream-99p/docs/CITATION_AUDIT.md`, so both are
-unverified) sums the plot up in six numbers:
+Recurrence quantification analysis sums the plot up in six numbers. Marwan, Romano, Thiel and Kurths 2007 (Physics
+Reports 438:237-329) defines all six. The measures built on recurrence density and diagonal lines go back to Zbilut and
+Webber, among them Webber and Zbilut 1994 (J. Appl. Physiol. 76:965-973). Laminarity and trapping time come from
+Marwan, Wessel, Meyerfeldt, Schirdewan and Kurths 2002 (Phys. Rev. E 66:026702). None of the three is in
+`upstream-99p/docs/CITATION_AUDIT.md`. The attributions were checked against the 2002 and 2007 texts in
+`results/h21/cite-audit-methods-20261214-r21.md`. Which of RR, DET, L and ENTR the 1994 paper itself defines is
+unverified, because its body is closed:
 
 - **RR**, recurrence rate: the share of frame pairs that are close.
 - **DET**, determinism: the share of close pairs that lie on diagonal lines. A diagonal line means the route retraces
@@ -166,7 +170,9 @@ with no label-free sign of a different grouping.
 
 - This is dev-only and post-selection. H21b has been read by 319 tries. SimLingo's outcomes
   were read before scoring.
-- The RQA citations (Marwan et al. 2007; Webber and Zbilut 1994) are not in the citation ledger.
+- The RQA citations (Marwan et al. 2007; Marwan et al. 2002; Webber and Zbilut 1994) are not in the citation ledger.
+  Their attributions were checked on 2026-12-14 (`results/h21/cite-audit-methods-20261214-r21.md`). What the 1994
+  paper itself defines is unverified.
 - Pooling within-route distances to set eps weights long routes more, since a route of N frames gives N(N − 1)/2
   pairs.
 - The rule's chosen setting had the lowest stability of the admissible ones (0.86 against 0.90 to 1.00), because

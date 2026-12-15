@@ -8,7 +8,8 @@ Every valid frame of every route (frames.npz `frames` at layer 8 of `driving_que
 W = all valid frames, 21 to 50, as j123) is put in m15's space by j51's m15_frame_clouds (through j123's route_clouds,
 behind j158's three gates). For each of the first P of m15's 32 coordinates, every window of D values at delay tau,
 (x_t, x_t+tau, ..., x_t+(D-1)tau), becomes its ordinal pattern: the permutation that sorts it (Bandt and Pompe 2002,
-Physical Review Letters; not in the citation ledger, so unverified). Ties in a window are broken by first occurrence:
+Phys. Rev. Lett. 88, 174102, for tau = 1; the delay is a later extension; not in the citation ledger; see
+results/h21/cite-audit-methods-20261214-r21.md). Ties in a window are broken by first occurrence:
 of two equal values, the earlier one ranks lower (a stable argsort). A pattern is numbered by its lexicographic rank
 among the D! permutations, so a strictly rising window is pattern 0. A route is its P normalised D!-bin histograms.
 Only the rank order inside each window counts, so the encoding ignores the level and the scale of every coordinate
