@@ -20,8 +20,6 @@ baseline is 0.34. This agrees with the probe diagnostic (2026-11-18 entry): with
 types no better than telemetry. The captions name the inserted objects, so their lead here is partly by
 construction. Nothing new is claimed and the comparison table does not change.
 
-## 2026-12-15 — Citation audit round 22: the density-peak and axis-order reports
-
 ## 2026-12-14 — Stale lines on the research page, posters and comparison table brought up to date
 
 The consistency pass earlier today (`results/h21/consistency-20261214/report.md`) listed eleven lines on user-facing
