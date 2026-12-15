@@ -20,13 +20,14 @@ then 6, 7, ... until 10 distinct axes, largest first within a cut).
 Why this family. m15 (and so m23's window source) is Ward on each route's mean frame, which is the mean embedding under
 the linear kernel. Under the Gaussian kernel, as sigma grows MMD^2 * sigma^2 tends to the squared distance between the
 cloud means, so Ward on the MMD tends to m15 (the gate below checks this on the data). At a finite sigma the Gaussian
-kernel is characteristic: the embedding sees the whole distribution of the frames, and two routes are near when their
-frames fill the same regions, not only when their averages agree. A route that spends a few frames in a rare state
-(for example the frames when a hazard comes into view) and many in ordinary driving has nearly the same mean as a
-route that never does; under a local kernel those few frames share mass only with routes that also visit that state.
-Sigma moves the grouping continuously from m15 (large) to pure overlap of frame support (small). j51's sliced
-Wasserstein distance kept the mean's ranking of pairs (Spearman 0.97) and was then grouped by average linkage, which
-is a second change; here the linkage stays Ward and only the embedding changes.
+kernel is characteristic (Fukumizu et al. 2008, as cited by Gretton et al.; unverified): the embedding sees the whole
+distribution of the frames, and two routes are near when their frames fill the same regions, not only when their
+averages agree. A route that spends a few frames in a rare state (for example the frames when a hazard comes into view)
+and many in ordinary driving has nearly the same mean as a route that never does; under a local kernel those few frames
+share mass only with routes that also visit that state. Sigma moves the grouping continuously from m15 (large) to pure
+overlap of frame support (small). j51's sliced Wasserstein distance kept the mean's ranking of pairs (Spearman 0.97) and
+was then grouped by average linkage, which is a second change; here the linkage stays Ward and only the embedding
+changes.
 
 sigma = c * h, where h is the median heuristic: the median Euclidean distance over all pairs of distinct frames of the
 failing routes (exact, no sample). c comes from a label-free rule fixed before any H21b output (`choose`):

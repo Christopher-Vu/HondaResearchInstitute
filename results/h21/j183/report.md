@@ -17,8 +17,9 @@ found only j51's family note, which named MMD among its search words and then ra
 Diffusion maps (j78-j79), sliced optimal transport (j51-j52) and earth mover's distance on a self-organising map
 (j153-j154) are tried. Fisher vectors belong to another worker. So the MMD is a new family.
 
-The maximum mean discrepancy (MMD; Gretton, Borgwardt, Rasch, Schoelkopf and Smola 2012, JMLR; not in
-`upstream-99p/docs/CITATION_AUDIT.md`, so unverified) is the distance between two distributions' average positions in a
+The maximum mean discrepancy (MMD; Gretton, Borgwardt, Rasch, Schoelkopf and Smola 2012, JMLR 13:723-773; not in
+`upstream-99p/docs/CITATION_AUDIT.md`; record and abstract verified, formulas partly verified, see
+`results/h21/cite-audit-methods-20261214-r21.md`) is the distance between two distributions' average positions in a
 kernel's feature space (their "mean embeddings"). With a Gaussian kernel of width sigma:
 
     MMD²(i, j) = G_ii + G_jj − 2 G_ij,   G_ij = the mean kernel value between a frame of route i and a frame of route j.
@@ -165,7 +166,10 @@ no label-free sign of a different grouping.
 
 - This is dev-only and post-selection. H21b has been read by 321 tries. SimLingo's outcomes
   were read before scoring.
-- The Gretton et al. 2012 citation is not in the citation ledger, so it is unverified.
+- The Gretton et al. 2012 citation is not in the citation ledger. Its record and abstract were verified on the JMLR
+  page on 2026-12-14. The MMD as the distance between mean embeddings, the biased form used here and the median
+  distance as kernel width match the authors' 2008 arXiv version (0805.2368). The 2012 body was not read
+  (`results/h21/cite-audit-methods-20261214-r21.md`).
 - The rule's grid is coarse (factors of 2). The pick, c = 0.25, was the only scale under the line.
 - j184 was chosen after j183's score. Its reason is label-free, and its row was committed before its output. But its
   author had read j183's score.
