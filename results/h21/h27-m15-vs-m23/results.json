@@ -1,0 +1,1299 @@
+{
+ "label": "post hoc, descriptive; protocol.md committed before this ran",
+ "bar": 0.02,
+ "gates": {
+  "round_robin_equals_stored_m23": true,
+  "primary_units_equal_read3": true,
+  "m23_full_pool": 0.23440944120366475,
+  "single_seed_scores_equal_d19": true,
+  "terms_sum_to_G": true
+ },
+ "full_pool": {
+  "routes": 589,
+  "failing": 188,
+  "units": [
+   "F2D_BadParking",
+   "F2D_CustomObstacles",
+   "F2D_FullyBlocked",
+   "F2D_PedestriansOnRoad",
+   "F2D_RightConstruction"
+  ],
+  "row": {
+   "rank_averaged": {
+    "S_src": 0.26151124065458825,
+    "S_kept": 0.2515125511617885,
+    "S_slots": 0.21735413324921585,
+    "S_m23": 0.23440944120366475,
+    "G": 0.027101799450923503,
+    "dropped": 0.009998689492799796,
+    "delay": 0.03415841791257261,
+    "route_L8": -0.0170553079544489
+   },
+   "top10": {
+    "S_src": 0.3327320018916658,
+    "S_kept": 0.28567096907436107,
+    "S_slots": 0.28567096907436107,
+    "S_m23": 0.3110873440285205,
+    "G": 0.021644657863145258,
+    "dropped": 0.04706103281730472,
+    "delay": 0.0,
+    "route_L8": -0.02541637495415946
+   }
+  },
+  "per_unit": {
+   "F2D_BadParking": {
+    "failing": 12,
+    "rank_averaged": {
+     "S_src": 0.1251117318435754,
+     "S_kept": 0.09340782122905027,
+     "S_slots": 0.08681564245810056,
+     "S_m23": 0.08986782940455101,
+     "G": 0.035243902439024394,
+     "dropped": 0.03170391061452514,
+     "delay": 0.006592178770949711,
+     "route_L8": -0.003052186946450458
+    },
+    "top10": {
+     "S_src": 0.25,
+     "S_kept": 0.1,
+     "S_slots": 0.1,
+     "S_m23": 0.1,
+     "G": 0.15,
+     "dropped": 0.15,
+     "delay": 0.0,
+     "route_L8": 0.0
+    },
+    "m15_best": {
+     "position": 10,
+     "source": "m15-source",
+     "source_rank": 10,
+     "size": 3,
+     "holds": 3,
+     "unit_failing": 12,
+     "jaccard": 0.25,
+     "in_m23": false,
+     "fate": "budget"
+    },
+    "m23_best": {
+     "position": 5,
+     "source": "m15-source",
+     "source_rank": 4,
+     "size": 32,
+     "holds": 4,
+     "unit_failing": 12,
+     "jaccard": 0.1
+    }
+   },
+   "F2D_CustomObstacles": {
+    "failing": 27,
+    "rank_averaged": {
+     "S_src": 0.1920043324592407,
+     "S_kept": 0.15083798882681565,
+     "S_slots": 0.15083798882681565,
+     "S_m23": 0.16508379888268157,
+     "G": 0.02692053357655913,
+     "dropped": 0.04116634363242505,
+     "delay": 0.0,
+     "route_L8": -0.01424581005586592
+    },
+    "top10": {
+     "S_src": 0.23333333333333334,
+     "S_kept": 0.15083798882681565,
+     "S_slots": 0.15083798882681565,
+     "S_m23": 0.16666666666666666,
+     "G": 0.06666666666666668,
+     "dropped": 0.08249534450651769,
+     "delay": 0.0,
+     "route_L8": -0.015828677839851008
+    },
+    "m15_best": {
+     "position": 8,
+     "source": "m15-source",
+     "source_rank": 8,
+     "size": 10,
+     "holds": 7,
+     "unit_failing": 27,
+     "jaccard": 0.23333333333333334,
+     "in_m23": false,
+     "fate": "budget"
+    },
+    "m23_best": {
+     "position": 2,
+     "source": "route-L8",
+     "source_rank": 1,
+     "size": 155,
+     "holds": 26,
+     "unit_failing": 27,
+     "jaccard": 0.16666666666666666
+    }
+   },
+   "F2D_FullyBlocked": {
+    "failing": 10,
+    "rank_averaged": {
+     "S_src": 0.0655949530650249,
+     "S_kept": 0.062411950449356324,
+     "S_slots": 0.05960650959436482,
+     "S_m23": 0.11999507065395991,
+     "G": -0.05440011758893501,
+     "dropped": 0.003183002615668576,
+     "delay": 0.0028054408549915005,
+     "route_L8": -0.060388561059595086
+    },
+    "top10": {
+     "S_src": 0.06802721088435375,
+     "S_kept": 0.06521739130434782,
+     "S_slots": 0.06521739130434782,
+     "S_m23": 0.17647058823529413,
+     "G": -0.10844337735094038,
+     "dropped": 0.0028098195800059234,
+     "delay": 0.0,
+     "route_L8": -0.1112531969309463
+    },
+    "m15_best": {
+     "position": 3,
+     "source": "m15-source",
+     "source_rank": 3,
+     "size": 147,
+     "holds": 10,
+     "unit_failing": 10,
+     "jaccard": 0.06802721088435375,
+     "in_m23": false,
+     "fate": "duplicate"
+    },
+    "m23_best": {
+     "position": 6,
+     "source": "route-L8",
+     "source_rank": 4,
+     "size": 10,
+     "holds": 3,
+     "unit_failing": 10,
+     "jaccard": 0.17647058823529413
+    }
+   },
+   "F2D_PedestriansOnRoad": {
+    "failing": 11,
+    "rank_averaged": {
+     "S_src": 0.7374274661508705,
+     "S_kept": 0.7374274661508705,
+     "S_slots": 0.6566731141199227,
+     "S_m23": 0.662706058526237,
+     "G": 0.07472140762463353,
+     "dropped": 0.0,
+     "delay": 0.08075435203094783,
+     "route_L8": -0.0060329444063143
+    },
+    "top10": {
+     "S_src": 0.8181818181818182,
+     "S_kept": 0.8181818181818182,
+     "S_slots": 0.8181818181818182,
+     "S_m23": 0.8181818181818182,
+     "G": 0.0,
+     "dropped": 0.0,
+     "delay": 0.0,
+     "route_L8": 0.0
+    },
+    "m15_best": {
+     "position": 2,
+     "source": "m15-source",
+     "source_rank": 2,
+     "size": 9,
+     "holds": 9,
+     "unit_failing": 11,
+     "jaccard": 0.8181818181818182,
+     "in_m23": true,
+     "fate": "kept"
+    },
+    "m23_best": {
+     "position": 3,
+     "source": "m15-source",
+     "source_rank": 2,
+     "size": 9,
+     "holds": 9,
+     "unit_failing": 11,
+     "jaccard": 0.8181818181818182
+    }
+   },
+   "F2D_RightConstruction": {
+    "failing": 6,
+    "rank_averaged": {
+     "S_src": 0.1874177197542298,
+     "S_kept": 0.2134775291528496,
+     "S_slots": 0.1328374112468756,
+     "S_m23": 0.13439444855089433,
+     "G": 0.05302327120333547,
+     "dropped": -0.026059809398619793,
+     "delay": 0.080640117905974,
+     "route_L8": -0.001557037304018738
+    },
+    "top10": {
+     "S_src": 0.29411764705882354,
+     "S_kept": 0.29411764705882354,
+     "S_slots": 0.29411764705882354,
+     "S_m23": 0.29411764705882354,
+     "G": 0.0,
+     "dropped": 0.0,
+     "delay": 0.0,
+     "route_L8": 0.0
+    },
+    "m15_best": {
+     "position": 6,
+     "source": "m15-source",
+     "source_rank": 6,
+     "size": 16,
+     "holds": 5,
+     "unit_failing": 6,
+     "jaccard": 0.29411764705882354,
+     "in_m23": true,
+     "fate": "kept"
+    },
+    "m23_best": {
+     "position": 9,
+     "source": "m15-source",
+     "source_rank": 6,
+     "size": 16,
+     "holds": 5,
+     "unit_failing": 6,
+     "jaccard": 0.29411764705882354
+    }
+   }
+  },
+  "m15_dropped_from_m23": [
+   {
+    "rank": 3,
+    "size": 147,
+    "fate": "duplicate"
+   },
+   {
+    "rank": 7,
+    "size": 16,
+    "fate": "budget"
+   },
+   {
+    "rank": 8,
+    "size": 10,
+    "fate": "budget"
+   },
+   {
+    "rank": 9,
+    "size": 13,
+    "fate": "budget"
+   },
+   {
+    "rank": 10,
+    "size": 3,
+    "fate": "budget"
+   }
+  ],
+  "m23_order": [
+   "m15-source #1 (179)",
+   "route-L8 #1 (155)",
+   "m15-source #2 (9)",
+   "route-L8 #2 (33)",
+   "m15-source #4 (32)",
+   "route-L8 #4 (10)",
+   "m15-source #5 (137)",
+   "route-L8 #5 (15)",
+   "m15-source #6 (16)",
+   "route-L8 #6 (11)"
+  ]
+ },
+ "single_seed": {
+  "27": {
+   "routes": 199,
+   "failing": 61,
+   "units": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "row": {
+    "rank_averaged": {
+     "S_src": 0.2565774225003178,
+     "S_kept": 0.24729585378654564,
+     "S_slots": 0.20391374147139638,
+     "S_m23": 0.22448330851637327,
+     "G": 0.032094113983944496,
+     "dropped": 0.009281568713772101,
+     "delay": 0.04338211231514927,
+     "route_L8": -0.02056956704497688
+    },
+    "top10": {
+     "S_src": 0.353030303030303,
+     "S_kept": 0.2906779661016949,
+     "S_slots": 0.2906779661016949,
+     "S_m23": 0.32461538461538464,
+     "G": 0.028414918414918416,
+     "dropped": 0.06235233692860811,
+     "delay": 0.0,
+     "route_L8": -0.0339374185136897
+    }
+   },
+   "per_unit": {
+    "F2D_BadParking": {
+     "failing": 4,
+     "rank_averaged": {
+      "S_src": 0.11141041162227601,
+      "S_kept": 0.08022598870056498,
+      "S_slots": 0.07711864406779662,
+      "S_m23": 0.07867231638418079,
+      "G": 0.03273809523809522,
+      "dropped": 0.03118442292171103,
+      "delay": 0.0031073446327683635,
+      "route_L8": -0.0015536723163841748
+     },
+     "top10": {
+      "S_src": 0.25,
+      "S_kept": 0.08333333333333333,
+      "S_slots": 0.08333333333333333,
+      "S_m23": 0.08333333333333333,
+      "G": 0.16666666666666669,
+      "dropped": 0.16666666666666669,
+      "delay": 0.0,
+      "route_L8": 0.0
+     },
+     "m15_best": {
+      "position": 10,
+      "source": "m15-source",
+      "source_rank": 10,
+      "size": 1,
+      "holds": 1,
+      "unit_failing": 4,
+      "jaccard": 0.25,
+      "in_m23": false,
+      "fate": "budget"
+     },
+     "m23_best": {
+      "position": 4,
+      "source": "route-L8",
+      "source_rank": 2,
+      "size": 9,
+      "holds": 1,
+      "unit_failing": 4,
+      "jaccard": 0.08333333333333333
+     }
+    },
+    "F2D_CustomObstacles": {
+     "failing": 9,
+     "rank_averaged": {
+      "S_src": 0.17505392912172574,
+      "S_kept": 0.15254237288135594,
+      "S_slots": 0.15254237288135594,
+      "S_m23": 0.1710234680573664,
+      "G": 0.004030461064359336,
+      "dropped": 0.022511556240369796,
+      "delay": 0.0,
+      "route_L8": -0.01848109517601046
+     },
+     "top10": {
+      "S_src": 0.18181818181818182,
+      "S_kept": 0.15254237288135594,
+      "S_slots": 0.15254237288135594,
+      "S_m23": 0.17307692307692307,
+      "G": 0.00874125874125875,
+      "dropped": 0.02927580893682588,
+      "delay": 0.0,
+      "route_L8": -0.02053455019556713
+     },
+     "m15_best": {
+      "position": 8,
+      "source": "m15-source",
+      "source_rank": 8,
+      "size": 4,
+      "holds": 2,
+      "unit_failing": 9,
+      "jaccard": 0.18181818181818182,
+      "in_m23": false,
+      "fate": "budget"
+     },
+     "m23_best": {
+      "position": 2,
+      "source": "route-L8",
+      "source_rank": 1,
+      "size": 52,
+      "holds": 9,
+      "unit_failing": 9,
+      "jaccard": 0.17307692307692307
+     }
+    },
+    "F2D_FullyBlocked": {
+     "failing": 3,
+     "rank_averaged": {
+      "S_src": 0.09016949152542372,
+      "S_kept": 0.050847457627118633,
+      "S_slots": 0.050847457627118633,
+      "S_m23": 0.12816166883963492,
+      "G": -0.0379921773142112,
+      "dropped": 0.03932203389830509,
+      "delay": 0.0,
+      "route_L8": -0.07731421121251629
+     },
+     "top10": {
+      "S_src": 0.16666666666666666,
+      "S_kept": 0.05084745762711865,
+      "S_slots": 0.05084745762711865,
+      "S_m23": 0.2,
+      "G": -0.033333333333333354,
+      "dropped": 0.11581920903954801,
+      "delay": 0.0,
+      "route_L8": -0.14915254237288136
+     },
+     "m15_best": {
+      "position": 8,
+      "source": "m15-source",
+      "source_rank": 8,
+      "size": 4,
+      "holds": 1,
+      "unit_failing": 3,
+      "jaccard": 0.16666666666666666,
+      "in_m23": false,
+      "fate": "budget"
+     },
+     "m23_best": {
+      "position": 6,
+      "source": "route-L8",
+      "source_rank": 4,
+      "size": 3,
+      "holds": 1,
+      "unit_failing": 3,
+      "jaccard": 0.2
+     }
+    },
+    "F2D_PedestriansOnRoad": {
+     "failing": 3,
+     "rank_averaged": {
+      "S_src": 0.6016393442622952,
+      "S_kept": 0.6016393442622952,
+      "S_slots": 0.5366120218579236,
+      "S_m23": 0.5407419083648592,
+      "G": 0.0608974358974359,
+      "dropped": 0.0,
+      "delay": 0.06502732240437159,
+      "route_L8": -0.004129886506935687
+     },
+     "top10": {
+      "S_src": 0.6666666666666666,
+      "S_kept": 0.6666666666666666,
+      "S_slots": 0.6666666666666666,
+      "S_m23": 0.6666666666666666,
+      "G": 0.0,
+      "dropped": 0.0,
+      "delay": 0.0,
+      "route_L8": 0.0
+     },
+     "m15_best": {
+      "position": 2,
+      "source": "m15-source",
+      "source_rank": 2,
+      "size": 2,
+      "holds": 2,
+      "unit_failing": 3,
+      "jaccard": 0.6666666666666666,
+      "in_m23": true,
+      "fate": "kept"
+     },
+     "m23_best": {
+      "position": 3,
+      "source": "m15-source",
+      "source_rank": 2,
+      "size": 2,
+      "holds": 2,
+      "unit_failing": 3,
+      "jaccard": 0.6666666666666666
+     }
+    },
+    "F2D_RightConstruction": {
+     "failing": 2,
+     "rank_averaged": {
+      "S_src": 0.3046139359698682,
+      "S_kept": 0.3512241054613936,
+      "S_slots": 0.2024482109227872,
+      "S_m23": 0.203817180935825,
+      "G": 0.1007967550340432,
+      "dropped": -0.04661016949152541,
+      "delay": 0.1487758945386064,
+      "route_L8": -0.0013689700130377902
+     },
+     "top10": {
+      "S_src": 0.5,
+      "S_kept": 0.5,
+      "S_slots": 0.5,
+      "S_m23": 0.5,
+      "G": 0.0,
+      "dropped": 0.0,
+      "delay": 0.0,
+      "route_L8": 0.0
+     },
+     "m15_best": {
+      "position": 6,
+      "source": "m15-source",
+      "source_rank": 6,
+      "size": 4,
+      "holds": 2,
+      "unit_failing": 2,
+      "jaccard": 0.5,
+      "in_m23": true,
+      "fate": "kept"
+     },
+     "m23_best": {
+      "position": 9,
+      "source": "m15-source",
+      "source_rank": 6,
+      "size": 4,
+      "holds": 2,
+      "unit_failing": 2,
+      "jaccard": 0.5
+     }
+    }
+   },
+   "m15_dropped_from_m23": [
+    {
+     "rank": 3,
+     "size": 147,
+     "fate": "duplicate"
+    },
+    {
+     "rank": 7,
+     "size": 16,
+     "fate": "budget"
+    },
+    {
+     "rank": 8,
+     "size": 10,
+     "fate": "budget"
+    },
+    {
+     "rank": 9,
+     "size": 13,
+     "fate": "budget"
+    },
+    {
+     "rank": 10,
+     "size": 3,
+     "fate": "budget"
+    }
+   ],
+   "m23_order": [
+    "m15-source #1 (59)",
+    "route-L8 #1 (52)",
+    "m15-source #2 (2)",
+    "route-L8 #2 (9)",
+    "m15-source #4 (9)",
+    "route-L8 #4 (3)",
+    "m15-source #5 (46)",
+    "route-L8 #5 (4)",
+    "m15-source #6 (4)",
+    "route-L8 #6 (3)"
+   ]
+  },
+  "28": {
+   "routes": 194,
+   "failing": 65,
+   "units": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "row": {
+    "rank_averaged": {
+     "S_src": 0.29058736913204997,
+     "S_kept": 0.2831898552145635,
+     "S_slots": 0.24705428636794458,
+     "S_m23": 0.2625447240931112,
+     "G": 0.02804264503893881,
+     "dropped": 0.007397513917486445,
+     "delay": 0.03613556884661894,
+     "route_L8": -0.015490437725166584
+    },
+    "top10": {
+     "S_src": 0.3541641337386018,
+     "S_kept": 0.3193254240611825,
+     "S_slots": 0.3193254240611825,
+     "S_m23": 0.33645870258773486,
+     "G": 0.017705431150866986,
+     "dropped": 0.03483870967741935,
+     "delay": 0.0,
+     "route_L8": -0.017133278526552373
+    }
+   },
+   "per_unit": {
+    "F2D_BadParking": {
+     "failing": 5,
+     "rank_averaged": {
+      "S_src": 0.10806963645673322,
+      "S_kept": 0.08064516129032259,
+      "S_slots": 0.08064516129032259,
+      "S_m23": 0.08064516129032259,
+      "G": 0.027424475166410625,
+      "dropped": 0.027424475166410625,
+      "delay": 0.0,
+      "route_L8": 0.0
+     },
+     "top10": {
+      "S_src": 0.2,
+      "S_kept": 0.08064516129032258,
+      "S_slots": 0.08064516129032258,
+      "S_m23": 0.08064516129032258,
+      "G": 0.11935483870967743,
+      "dropped": 0.11935483870967743,
+      "delay": 0.0,
+      "route_L8": 0.0
+     },
+     "m15_best": {
+      "position": 10,
+      "source": "m15-source",
+      "source_rank": 10,
+      "size": 1,
+      "holds": 1,
+      "unit_failing": 5,
+      "jaccard": 0.2,
+      "in_m23": false,
+      "fate": "budget"
+     },
+     "m23_best": {
+      "position": 1,
+      "source": "m15-source",
+      "source_rank": 1,
+      "size": 62,
+      "holds": 5,
+      "unit_failing": 5,
+      "jaccard": 0.08064516129032258
+     }
+    },
+    "F2D_CustomObstacles": {
+     "failing": 9,
+     "rank_averaged": {
+      "S_src": 0.17903225806451611,
+      "S_kept": 0.14516129032258068,
+      "S_slots": 0.14516129032258068,
+      "S_m23": 0.17028535980148887,
+      "G": 0.008746898263027242,
+      "dropped": 0.03387096774193543,
+      "delay": 0.0,
+      "route_L8": -0.02512406947890819
+     },
+     "top10": {
+      "S_src": 0.2,
+      "S_kept": 0.14516129032258066,
+      "S_slots": 0.14516129032258066,
+      "S_m23": 0.17307692307692307,
+      "G": 0.02692307692307694,
+      "dropped": 0.054838709677419356,
+      "delay": 0.0,
+      "route_L8": -0.027915632754342418
+     },
+     "m15_best": {
+      "position": 8,
+      "source": "m15-source",
+      "source_rank": 8,
+      "size": 3,
+      "holds": 2,
+      "unit_failing": 9,
+      "jaccard": 0.2,
+      "in_m23": false,
+      "fate": "budget"
+     },
+     "m23_best": {
+      "position": 2,
+      "source": "route-L8",
+      "source_rank": 1,
+      "size": 52,
+      "holds": 9,
+      "unit_failing": 9,
+      "jaccard": 0.17307692307692307
+     }
+    },
+    "F2D_FullyBlocked": {
+     "failing": 4,
+     "rank_averaged": {
+      "S_src": 0.07996705559368567,
+      "S_kept": 0.0789293067947838,
+      "S_slots": 0.07275223061084421,
+      "S_m23": 0.11745007680491548,
+      "G": -0.03748302121122982,
+      "dropped": 0.0010377487989018663,
+      "delay": 0.006177076183939589,
+      "route_L8": -0.04469784619407127
+     },
+     "top10": {
+      "S_src": 0.0851063829787234,
+      "S_kept": 0.0851063829787234,
+      "S_slots": 0.0851063829787234,
+      "S_m23": 0.14285714285714285,
+      "G": -0.05775075987841945,
+      "dropped": 0.0,
+      "delay": 0.0,
+      "route_L8": -0.05775075987841945
+     },
+     "m15_best": {
+      "position": 5,
+      "source": "m15-source",
+      "source_rank": 5,
+      "size": 47,
+      "holds": 4,
+      "unit_failing": 4,
+      "jaccard": 0.0851063829787234,
+      "in_m23": true,
+      "fate": "kept"
+     },
+     "m23_best": {
+      "position": 6,
+      "source": "route-L8",
+      "source_rank": 4,
+      "size": 4,
+      "holds": 1,
+      "unit_failing": 4,
+      "jaccard": 0.14285714285714285
+     }
+    },
+    "F2D_PedestriansOnRoad": {
+     "failing": 3,
+     "rank_averaged": {
+      "S_src": 0.9,
+      "S_kept": 0.9,
+      "S_slots": 0.8,
+      "S_m23": 0.8057692307692307,
+      "G": 0.09423076923076934,
+      "dropped": 0.0,
+      "delay": 0.09999999999999998,
+      "route_L8": -0.005769230769230638
+     },
+     "top10": {
+      "S_src": 1.0,
+      "S_kept": 1.0,
+      "S_slots": 1.0,
+      "S_m23": 1.0,
+      "G": 0.0,
+      "dropped": 0.0,
+      "delay": 0.0,
+      "route_L8": 0.0
+     },
+     "m15_best": {
+      "position": 2,
+      "source": "m15-source",
+      "source_rank": 2,
+      "size": 3,
+      "holds": 3,
+      "unit_failing": 3,
+      "jaccard": 1.0,
+      "in_m23": true,
+      "fate": "kept"
+     },
+     "m23_best": {
+      "position": 3,
+      "source": "m15-source",
+      "source_rank": 2,
+      "size": 3,
+      "holds": 3,
+      "unit_failing": 3,
+      "jaccard": 1.0
+     }
+    },
+    "F2D_RightConstruction": {
+     "failing": 2,
+     "rank_averaged": {
+      "S_src": 0.18586789554531485,
+      "S_kept": 0.21121351766513055,
+      "S_slots": 0.1367127496159754,
+      "S_m23": 0.13857379179959822,
+      "G": 0.04729410374571663,
+      "dropped": -0.025345622119815697,
+      "delay": 0.07450076804915515,
+      "route_L8": -0.0018610421836228186
+     },
+     "top10": {
+      "S_src": 0.2857142857142857,
+      "S_kept": 0.2857142857142857,
+      "S_slots": 0.2857142857142857,
+      "S_m23": 0.2857142857142857,
+      "G": 0.0,
+      "dropped": 0.0,
+      "delay": 0.0,
+      "route_L8": 0.0
+     },
+     "m15_best": {
+      "position": 6,
+      "source": "m15-source",
+      "source_rank": 6,
+      "size": 7,
+      "holds": 2,
+      "unit_failing": 2,
+      "jaccard": 0.2857142857142857,
+      "in_m23": true,
+      "fate": "kept"
+     },
+     "m23_best": {
+      "position": 9,
+      "source": "m15-source",
+      "source_rank": 6,
+      "size": 7,
+      "holds": 2,
+      "unit_failing": 2,
+      "jaccard": 0.2857142857142857
+     }
+    }
+   },
+   "m15_dropped_from_m23": [
+    {
+     "rank": 3,
+     "size": 147,
+     "fate": "duplicate"
+    },
+    {
+     "rank": 7,
+     "size": 16,
+     "fate": "budget"
+    },
+    {
+     "rank": 8,
+     "size": 10,
+     "fate": "budget"
+    },
+    {
+     "rank": 9,
+     "size": 13,
+     "fate": "budget"
+    },
+    {
+     "rank": 10,
+     "size": 3,
+     "fate": "budget"
+    }
+   ],
+   "m23_order": [
+    "m15-source #1 (62)",
+    "route-L8 #1 (52)",
+    "m15-source #2 (3)",
+    "route-L8 #2 (13)",
+    "m15-source #4 (12)",
+    "route-L8 #4 (4)",
+    "m15-source #5 (47)",
+    "route-L8 #5 (6)",
+    "m15-source #6 (7)",
+    "route-L8 #6 (4)"
+   ]
+  },
+  "29": {
+   "routes": 196,
+   "failing": 62,
+   "units": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "row": {
+    "rank_averaged": {
+     "S_src": 0.2614643261581467,
+     "S_kept": 0.24145424208716754,
+     "S_slots": 0.21157097111268414,
+     "S_m23": 0.23031093036170575,
+     "G": 0.031153395796440952,
+     "dropped": 0.020010084070979133,
+     "delay": 0.029883270974483418,
+     "route_L8": -0.018739959249021602
+    },
+    "top10": {
+     "S_src": 0.3403030303030303,
+     "S_kept": 0.271337513061651,
+     "S_slots": 0.271337513061651,
+     "S_m23": 0.29770114942528736,
+     "G": 0.042601880877742936,
+     "dropped": 0.06896551724137931,
+     "delay": 0.0,
+     "route_L8": -0.026363636363636367
+    }
+   },
+   "per_unit": {
+    "F2D_BadParking": {
+     "failing": 3,
+     "rank_averaged": {
+      "S_src": 0.18456486042692938,
+      "S_kept": 0.14367816091954025,
+      "S_slots": 0.12068965517241378,
+      "S_m23": 0.13218390804597702,
+      "G": 0.05238095238095236,
+      "dropped": 0.04088669950738913,
+      "delay": 0.022988505747126464,
+      "route_L8": -0.011494252873563232
+     },
+     "top10": {
+      "S_src": 0.3333333333333333,
+      "S_kept": 0.16666666666666666,
+      "S_slots": 0.16666666666666666,
+      "S_m23": 0.16666666666666666,
+      "G": 0.16666666666666666,
+      "dropped": 0.16666666666666666,
+      "delay": 0.0,
+      "route_L8": 0.0
+     },
+     "m15_best": {
+      "position": 10,
+      "source": "m15-source",
+      "source_rank": 10,
+      "size": 1,
+      "holds": 1,
+      "unit_failing": 3,
+      "jaccard": 0.3333333333333333,
+      "in_m23": false,
+      "fate": "budget"
+     },
+     "m23_best": {
+      "position": 4,
+      "source": "route-L8",
+      "source_rank": 2,
+      "size": 11,
+      "holds": 2,
+      "unit_failing": 3,
+      "jaccard": 0.16666666666666666
+     }
+    },
+    "F2D_CustomObstacles": {
+     "failing": 9,
+     "rank_averaged": {
+      "S_src": 0.22677916360968448,
+      "S_kept": 0.15517241379310345,
+      "S_slots": 0.15517241379310345,
+      "S_m23": 0.15517241379310345,
+      "G": 0.07160674981658102,
+      "dropped": 0.07160674981658102,
+      "delay": 0.0,
+      "route_L8": 0.0
+     },
+     "top10": {
+      "S_src": 0.3333333333333333,
+      "S_kept": 0.15517241379310345,
+      "S_slots": 0.15517241379310345,
+      "S_m23": 0.15517241379310345,
+      "G": 0.17816091954022986,
+      "dropped": 0.17816091954022986,
+      "delay": 0.0,
+      "route_L8": 0.0
+     },
+     "m15_best": {
+      "position": 8,
+      "source": "m15-source",
+      "source_rank": 8,
+      "size": 3,
+      "holds": 3,
+      "unit_failing": 9,
+      "jaccard": 0.3333333333333333,
+      "in_m23": false,
+      "fate": "budget"
+     },
+     "m23_best": {
+      "position": 1,
+      "source": "m15-source",
+      "source_rank": 1,
+      "size": 58,
+      "holds": 9,
+      "unit_failing": 9,
+      "jaccard": 0.15517241379310345
+     }
+    },
+    "F2D_FullyBlocked": {
+     "failing": 3,
+     "rank_averaged": {
+      "S_src": 0.0640198759421063,
+      "S_kept": 0.06324451410658308,
+      "S_slots": 0.05830721003134796,
+      "S_m23": 0.1309018567639257,
+      "G": -0.06688198082181941,
+      "dropped": 0.0007753618355232222,
+      "delay": 0.00493730407523512,
+      "route_L8": -0.07259464673257776
+     },
+     "top10": {
+      "S_src": 0.06818181818181818,
+      "S_kept": 0.06818181818181818,
+      "S_slots": 0.06818181818181818,
+      "S_m23": 0.2,
+      "G": -0.13181818181818183,
+      "dropped": 0.0,
+      "delay": 0.0,
+      "route_L8": -0.13181818181818183
+     },
+     "m15_best": {
+      "position": 5,
+      "source": "m15-source",
+      "source_rank": 5,
+      "size": 44,
+      "holds": 3,
+      "unit_failing": 3,
+      "jaccard": 0.06818181818181818,
+      "in_m23": true,
+      "fate": "kept"
+     },
+     "m23_best": {
+      "position": 6,
+      "source": "route-L8",
+      "source_rank": 4,
+      "size": 3,
+      "holds": 1,
+      "unit_failing": 3,
+      "jaccard": 0.2
+     }
+    },
+    "F2D_PedestriansOnRoad": {
+     "failing": 5,
+     "rank_averaged": {
+      "S_src": 0.7216129032258063,
+      "S_kept": 0.7216129032258063,
+      "S_slots": 0.6432258064516129,
+      "S_m23": 0.6514168247944339,
+      "G": 0.07019607843137243,
+      "dropped": 0.0,
+      "delay": 0.07838709677419342,
+      "route_L8": -0.008191018342820988
+     },
+     "top10": {
+      "S_src": 0.8,
+      "S_kept": 0.8,
+      "S_slots": 0.8,
+      "S_m23": 0.8,
+      "G": 0.0,
+      "dropped": 0.0,
+      "delay": 0.0,
+      "route_L8": 0.0
+     },
+     "m15_best": {
+      "position": 2,
+      "source": "m15-source",
+      "source_rank": 2,
+      "size": 4,
+      "holds": 4,
+      "unit_failing": 5,
+      "jaccard": 0.8,
+      "in_m23": true,
+      "fate": "kept"
+     },
+     "m23_best": {
+      "position": 3,
+      "source": "m15-source",
+      "source_rank": 2,
+      "size": 4,
+      "holds": 4,
+      "unit_failing": 5,
+      "jaccard": 0.8
+     }
+    },
+    "F2D_RightConstruction": {
+     "failing": 2,
+     "rank_averaged": {
+      "S_src": 0.1103448275862069,
+      "S_kept": 0.1235632183908046,
+      "S_slots": 0.08045977011494251,
+      "S_m23": 0.08187964841108855,
+      "G": 0.028465179175118344,
+      "dropped": -0.013218390804597704,
+      "delay": 0.043103448275862086,
+      "route_L8": -0.0014198782961460377
+     },
+     "top10": {
+      "S_src": 0.16666666666666666,
+      "S_kept": 0.16666666666666666,
+      "S_slots": 0.16666666666666666,
+      "S_m23": 0.16666666666666666,
+      "G": 0.0,
+      "dropped": 0.0,
+      "delay": 0.0,
+      "route_L8": 0.0
+     },
+     "m15_best": {
+      "position": 6,
+      "source": "m15-source",
+      "source_rank": 6,
+      "size": 5,
+      "holds": 1,
+      "unit_failing": 2,
+      "jaccard": 0.16666666666666666,
+      "in_m23": true,
+      "fate": "kept"
+     },
+     "m23_best": {
+      "position": 9,
+      "source": "m15-source",
+      "source_rank": 6,
+      "size": 5,
+      "holds": 1,
+      "unit_failing": 2,
+      "jaccard": 0.16666666666666666
+     }
+    }
+   },
+   "m15_dropped_from_m23": [
+    {
+     "rank": 3,
+     "size": 147,
+     "fate": "duplicate"
+    },
+    {
+     "rank": 7,
+     "size": 16,
+     "fate": "budget"
+    },
+    {
+     "rank": 8,
+     "size": 10,
+     "fate": "budget"
+    },
+    {
+     "rank": 9,
+     "size": 13,
+     "fate": "budget"
+    },
+    {
+     "rank": 10,
+     "size": 3,
+     "fate": "budget"
+    }
+   ],
+   "m23_order": [
+    "m15-source #1 (58)",
+    "route-L8 #1 (51)",
+    "m15-source #2 (4)",
+    "route-L8 #2 (11)",
+    "m15-source #4 (11)",
+    "route-L8 #4 (3)",
+    "m15-source #5 (44)",
+    "route-L8 #5 (5)",
+    "m15-source #6 (5)",
+    "route-L8 #6 (4)"
+   ]
+  }
+ },
+ "reading": {
+  "G": 0.027101799450923503,
+  "lead": true,
+  "leading_term": "delay",
+  "leading_term_share": 1.2603745361789493,
+  "unit_parts": {
+   "F2D_BadParking": 0.007048780487804879,
+   "F2D_CustomObstacles": 0.005384106715311826,
+   "F2D_FullyBlocked": -0.010880023517787002,
+   "F2D_PedestriansOnRoad": 0.014944281524926707,
+   "F2D_RightConstruction": 0.010604654240667094
+  },
+  "leading_unit": "F2D_PedestriansOnRoad",
+  "leading_unit_share": 0.5514128887267474,
+  "mechanism": "delay",
+  "unit": "one unit",
+  "per_seed": {
+   "27": {
+    "G": 0.032094113983944496,
+    "leading_term": "delay",
+    "counted": true
+   },
+   "28": {
+    "G": 0.02804264503893881,
+    "leading_term": "delay",
+    "counted": true
+   },
+   "29": {
+    "G": 0.031153395796440952,
+    "leading_term": "delay",
+    "counted": true
+   }
+  },
+  "seeds": "same on every seed",
+  "clear": true
+ },
+ "leading_unit_routes": {
+  "unit": "F2D_PedestriansOnRoad",
+  "routes": [
+   {
+    "id": "2701085",
+    "seed": "27",
+    "pair": "f2d-85",
+    "in_m15_best": false,
+    "in_m23_best": false
+   },
+   {
+    "id": "2701086",
+    "seed": "27",
+    "pair": "f2d-86",
+    "in_m15_best": true,
+    "in_m23_best": true
+   },
+   {
+    "id": "2701089",
+    "seed": "27",
+    "pair": "f2d-89",
+    "in_m15_best": true,
+    "in_m23_best": true
+   },
+   {
+    "id": "2801086",
+    "seed": "28",
+    "pair": "f2d-86",
+    "in_m15_best": true,
+    "in_m23_best": true
+   },
+   {
+    "id": "2801087",
+    "seed": "28",
+    "pair": "f2d-87",
+    "in_m15_best": true,
+    "in_m23_best": true
+   },
+   {
+    "id": "2801088",
+    "seed": "28",
+    "pair": "f2d-88",
+    "in_m15_best": true,
+    "in_m23_best": true
+   },
+   {
+    "id": "2901085",
+    "seed": "29",
+    "pair": "f2d-85",
+    "in_m15_best": false,
+    "in_m23_best": false
+   },
+   {
+    "id": "2901086",
+    "seed": "29",
+    "pair": "f2d-86",
+    "in_m15_best": true,
+    "in_m23_best": true
+   },
+   {
+    "id": "2901087",
+    "seed": "29",
+    "pair": "f2d-87",
+    "in_m15_best": true,
+    "in_m23_best": true
+   },
+   {
+    "id": "2901088",
+    "seed": "29",
+    "pair": "f2d-88",
+    "in_m15_best": true,
+    "in_m23_best": true
+   },
+   {
+    "id": "2901089",
+    "seed": "29",
+    "pair": "f2d-89",
+    "in_m15_best": true,
+    "in_m23_best": true
+   }
+  ],
+  "by_seed": {
+   "27": 3,
+   "28": 3,
+   "29": 5
+  },
+  "by_pair": {
+   "f2d-86": 3,
+   "f2d-85": 2,
+   "f2d-89": 2,
+   "f2d-87": 2,
+   "f2d-88": 2
+  }
+ }
+}

@@ -1,0 +1,7 @@
+F2D_BadParking             G +0.0352 dropped +0.0317 delay +0.0066 L8 -0.0031
+F2D_CustomObstacles        G +0.0269 dropped +0.0412 delay +0.0000 L8 -0.0142
+F2D_FullyBlocked           G -0.0544 dropped +0.0032 delay +0.0028 L8 -0.0604
+F2D_PedestriansOnRoad      G +0.0747 dropped +0.0000 delay +0.0808 L8 -0.0060
+F2D_RightConstruction      G +0.0530 dropped -0.0261 delay +0.0806 L8 -0.0016
+row                        G +0.0271 dropped +0.0100 delay +0.0342 L8 -0.0171
+m15-source 0.2615  m23 0.2344  largest gap to results.json 4.5e-17
