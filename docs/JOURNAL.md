@@ -5,6 +5,14 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Method family j183-j184, kernel two-sample distance (MMD) between frame clouds: no lead
+
+This session tried one new way to group SimLingo's failing routes on the H21b development pool (593 routes, seeds 24 to 26), to see whether it ranks the failure types better than m23. m23's window part is Ward clustering on each route's average activation frame. The maximum mean discrepancy (MMD) instead compares two routes by the whole spread of their frames: it measures the distance between their average positions in a Gaussian kernel's feature space, so two routes are close when their frames fill the same regions, not only when their averages agree. With a wide kernel it turns back into m15's grouping (a gate checks this), so the kernel width is the only thing that changes.
+
+A rule fixed before any output picked the width (`b6a4d29`). At the usual width and wider, the MMD gave m15's groups back but for one route, so the spread of the frames adds nothing there (measured). Only a narrow kernel moved away from the averages, and there 77% of route pairs shared no kernel mass, so the distance mostly measured how tightly each route's own frames cluster (j183). Scaling each route's embedding to unit length removed that and gave a balanced grouping unlike m23's (j184). Both scored the same: 0.200 and 0.199 rank-averaged against m23's 0.288; the differences from m23 are −0.089 [−0.236, +0.003] and −0.089 [−0.229, +0.014] (measured). Neither keeps the 4-route group that carries m23's PedestriansOnRoad score.
+
+No lead, so nothing was frozen and H27 was not read. The family stopped after 2 of its 5 allowed tries. They are tries 320 and 321 (main holds 319). They were first numbered 325 and 326 because another worker held 320 to 324, but that Fisher-vector worker (j178) stopped before scoring; the rescore with the new numbers is byte-identical apart from the label. Details: `results/h21/j183/report.md`, rows in `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
 ## 2026-12-14 — Seed 29 of H27 drove on A5000 GPUs, confirmed from the Savio job records
 
 Review round 26 inferred from peak GPU memory that seed 29 drove on A5000 GPUs, while two reports said A40s. The Savio job records (`sacct`, the allocated GPU type) settle it: all 100 seed-29 jobs, and all seed-28 jobs, ran on A5000s; seed 27 ran on A40s. The seed-pairs report and the H27 selection-inflation report are corrected. One reading changes: in the selection-inflation check, the fold whose held-out seed differs in GPU type from both fitting seeds is held-out 27 (+0.012), not the negative held-out-28 fold. In the seed-pairs check, the pair with only A5000 seeds (28 + 29) is high, so A5000 seeds alone do not make a pool low. The mock paper's printed text names no GPU for seed 29, so only a source comment changed; concern 161 is closed.
