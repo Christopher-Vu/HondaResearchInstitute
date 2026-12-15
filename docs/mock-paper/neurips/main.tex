@@ -1197,14 +1197,16 @@ list's in turn, so the lead splits into three parts: 0.034 ($[0.014, 0.059]$,
 wholly above 0) because m23 places
 m15-source's own axes later, which the rank-averaged score penalises; 0.010
 from m15-source axes that m23 drops; and $-0.017$ from the whole-route list's
-axes. By that check's rule the lead is axis order, on each seed alike, and
+axes.
+% review 2026-12-14 r28 fix (d), concern 178: after D23's interval was inserted, "that check's rule" could mean D23's; the reading "delay" is D21's (results/h21/h27-m15-vs-m23/report.md:9-34), and D23 selects nothing either (results/h21/h27-m15-vs-m23-ci/report.md, Limits)
+By the decomposition's rule the lead is axis order, on each seed alike, and
 55\% of it is PedestriansOnRoad, where both rows hold the same 9-route axis,
 second in m15-source and third in m23. On the top-10 best match, which ignores
 order, the lead (0.022) comes instead from dropped axes. So m15-source's wins
 above mostly reflect how m23 merges its lists, not a different grouping. All
 axes were fit on the whole pool, so the per-seed numbers are not held out; one
-route moved in or out of a best axis could change the reading; and the check
-selects nothing.
+route moved in or out of a best axis could change the reading; and neither
+check selects anything.
 
 % measured (post hoc): medians over 10 draws; m23 1.51, 1.85, 2.02 at 34, 50, 67 pairs and 2.11 at 100; m40 1.50, 1.83, 1.82, 1.86; query-mean 1.46, 1.84, 2.06, 2.32; B3-behaviour 1.57, 1.65, 1.46, 1.48; B3-infraction 2.20, 2.11, 2.09, 2.38 (results/h21/pool-size/report.md)
 A second check, also committed before it ran, varied pool size alone. It cut
@@ -1491,12 +1493,7 @@ and \code{query-mean}, which is a try but was fixed by the plan. So a lead on th
 weak evidence of a lead on fresh seeds, and the larger fall of the best rows is
 not limited to rows chosen on the dev pool.
 % measured (post hoc, exploratory): 24 rows rescored on H21b and H27; the H21b top 5 lose more than the other 19, 0.091 [0.018, 0.158] on the VARIANTS.md three-unit score and 0.30 [0.17, 0.45] on the floor ratio; the floor-ratio top 5 are j68, B3-infraction, query-mean, m23 and j66 (results/h21/rank-transfer/report.md, Answer, Scores, Statistics; rank-transfer.json, statistics.*.drop, recomputed in this review); review 2026-12-10 r14 fix (c), concern 87; query-mean is a try fixed by the plan, not picked on H21b (docs/prereg-views.md, Rows; Section 4.2 above), so "not chosen on the dev pool", not "never searched"
-In short, this rescore of 24 dev-pool rows on H27 shows the same mix as Table~\ref{tab:h27}:
-% review 2026-12-10 r15 fix (d), concern 87 nit: "on both scores" now names them, as Appendix E does
-the dev pool's five best lost more than the other 19 on both the dev reports'
-top-10 score and the floor ratio, but two of the floor
-ratio's five best, the infraction log and \code{query-mean}, were not chosen
-on the dev pool.
+% review 2026-12-14 r28 fix (d), concern 179: cut "In short, this rescore of 24 dev-pool rows on H27 shows the same mix as Table 5: the dev pool's five best lost more than the other 19 on both the dev reports' top-10 score and the floor ratio, but two of the floor ratio's five best, the infraction log and query-mean, were not chosen on the dev pool." It restated the two sentences above (same numbers, same two rows, same caveat), so nothing it said is lost
 % measured (post hoc, exploratory): among the 20 searched rows, PedestriansOnRoad's term carries 1.00 of the VARIANTS.md score's variance across rows on H21b and 0.98 on H27 (cov(term, total)/var(total); added after the first run, outside the protocol, post_protocol_descriptive in why.json); PedestriansOnRoad has 9 failing routes on H21b and 6 on H27; slope of H27 on H21b floor ratio 0.56 [0.32, 0.72], wholly inside (0, 1), "about half of an H21b lead survives on H27" (in the protocol); selection on H21b "produces part of the slope below 1 by itself" (results/h21/rank-transfer-why/report.md, Answer, "Why one unit decides", (b) table, Limits; protocol cd31474 before run.py c1822cd, result 07d62cb); the protocol's rule for part (a) gives no conclusion, so no causal word is used; review 2026-12-10 r14 fix (c), concern 90
 A follow-up on the same rows, also post hoc, finds that one small unit sets
 the order of the dev reports' score: among the 20 searched rows,
@@ -1682,14 +1679,14 @@ hazard targets (the crossing pedestrian and the construction zone), although the
 hazard list saw no failure and no benchmark name. A flag therefore marks a
 shared driving word; it does not by itself show a leak, in either arm.
 % design: Holm over the two lanes' H1 tests (docs/prereg-closed-loop.md, section 7); measured: H1 fails at any Holm level (docs/STATUS.md, 2026-12-06 ~03:50)
-Across lanes, the plan corrects the two lanes' H1 tests with Holm's method~\citep{holm1979simple}. H1
-on Lane P fails at any level that correction could set, so H2 is not tested.
+Across lanes, the plan corrects the two lanes' H1 tests with Holm's method~\citep{holm1979simple}.
 % measured: Lane T H1 p 0.027 against Holm level 0.025, not passed; H2 not tested (results/closed-loop/holm.json)
 % measured: holm.json T.H1_p 0.0270 < P.H1_p 0.428, so Holm's first step tests Lane T at 0.05/2 = 0.025; T.H1_passes false, so the procedure stops; P.H1_level 0.05 is the second step's level, never reached (results/closed-loop/holm.json); review 2026-12-10 r13 fix (d), concern 79
-Lane T's $p$ is the smaller, so Holm's first step tests it at 0.025; its
-$p = 0.027$ misses that level, the procedure stops there, and Lane T's H2 is
-not tested either. The 0.05 that \code{holm.json} lists for Lane P is the level
-of the second step, which was never reached.
+% review 2026-12-14 r28 fix (d), concern 180: Section 5 (Result) already gives Holm's first step; kept here: the procedure stops, neither H2 is tested, the listed 0.05 is the unreached second step, and Lane P's p fails any level (holm.json P.H1_p 0.428, T.H1_p 0.0270, T.H1_passes false)
+As Section~\ref{sec:loop} gives, Lane T's $p = 0.027$ misses the first step's
+0.025, so the procedure stops and neither H2 is tested. The 0.05 that
+\code{holm.json} lists for Lane P is the unreached second step's level; Lane
+P's $p = 0.43$ fails any level the correction could set.
 % design: the plan fixes the negative H4 sentence "Driving score on Bench2Drive dropped by more than the 2-point margin (lower bound L)" (docs/prereg-closed-loop.md:192, section 8); measured: Lane P H4 -0.19 [-2.80, 2.40], bound -2.35 (checks-P.json) and -1.39 [-3.81, 1.01], bound -3.42 (checks-P-fixed.json): both point estimates are drops smaller than 2 and both intervals include 0; review 2026-12-11 r18 fix (c), concern 111
 For Lane P's H4 we write that non-inferiority is not shown, in place of the
 plan's fixed sentence that the score ``dropped by more than the 2-point
@@ -1857,11 +1854,10 @@ same kind of control.
         arm (83.7\%), and TF++'s less often (79.8\% against 81.2\%). No
         interval exists for either difference, so we give only
         % review 2026-12-10 r17 fix (a): Lane P H4 -0.19, bound -2.35 on 47 routes (checks-P.json) and -1.39, bound -3.42 on 59 after the rerun (checks-P-fixed.json); Lane T H4 first run invalid (checks-T.json), corrected bound -1.18 (checks-T-fixed.json); both fixes after the first read (docs/JOURNAL.md, 2026-12-10 "Closed-loop scoring finished")
-        the raw rates. On Bench2Drive, PlanT's non-inferiority is not shown,
-        either on the first read (47 of 60 routes, 12 having run without their
-        scenario) or after those 12 were rerun (59 routes). TF++'s is shown
-        only after a correction to its driving score, made after H4 was read,
-        because the first read was invalid.
+        % review 2026-12-14 r28 fix (d), concern 180: route counts and the rerun are in Section 5 (Secondary checks) and the captions of Tables 6 and 7; every caveat kept: not shown on either read, TF++ shown only after a post hoc fix to an invalid first read
+        the raw rates. On Bench2Drive, PlanT's non-inferiority is not shown on
+        either read, and TF++'s only after a fix, made after H4 was read, to
+        an invalid first read (Tables~\ref{tab:lanep} and~\ref{tab:lanet}).
         % measured: "Rule audit ran late": audit/P.json (2026-12-04) passed with no violations, after Lane P's fine-tunes of 2026-12-02 (results/closed-loop/freeze-P.md:18-20; results/closed-loop/audit/P.json:14 "passed": true; commit 3406792, 2026-12-04 15:16 PT); review 2026-12-11 r20 fix (d), concern 126, reapplied 2026-12-12 after d567ae8: this sentence had no tag
         Lane P's audit of its training data against Fail2Drive's routes and
         assets ran after its fine-tunes; it passed.
@@ -1877,17 +1873,19 @@ same kind of control.
         check, its protocol committed first, kept each row's stored groups and
         drew chance groups only among failing routes of the same crash type.
         On that null the infraction log's lead over behaviour, $+0.081$
+        % review 2026-12-14 r28 fix (b), concern 176: cut "as is most of behaviour's own excess over chance": D20's rule reads behaviour "no reading" (E_U <= 0 in 9.2% of draws; E_S +0.017 against E_U +0.041 is a point share, results/h21/failure-type-null/report.md:19-20, :67, :87-88), and under D22's pair null the point share kept rises to R 0.67, so about a third is type (results/h21/failure-type-null-pairs/report.md, side-by-side table, B3-behaviour row)
         $[0.036, 0.121]$, falls to $-0.008$ $[-0.033, 0.012]$: on the dev
-        pool that lead is crash type, as is most of behaviour's own excess
-        over chance. For m23 it reads mixed: 0.79 of its excess survives at
+        pool that lead is crash type. For m23 it reads mixed: 0.79 of its excess survives at
         the point, but the interval, $[-0.79, 0.90]$, settles neither side,
         and its lead over behaviour was not shown before conditioning
 % measured (post hoc, descriptive; D22, protocol 16602de committed before run.py b301bf9, outputs 17a2f52, report a8175bb): whole pairs (-sNN stripped) shuffled together within crash type and block size; m23 excess over chance +0.064 [-0.022, +0.128], at or below 0 in 8.3% of draws, so "no reading"; point R 0.79; m23 minus B3-behaviour after conditioning +0.027 [-0.034, +0.084]; B3-infraction "mixed" under union pair typing, "type-explained" under exact pair strata (results/h21/failure-type-null-pairs/report.md, results.json); orchestrator 2026-12-14
         ($+0.057$ $[-0.004, 0.135]$). A second check, moving each pair's
         seed copies together, gives m23 no reading: its excess over chance,
-        $+0.064$ $[-0.022, 0.128]$, no longer clears zero. The check is
-        descriptive, on the dev pool only and with no caption groups, so it
-        says nothing directly about Finding~1 or UniAD.
+        $+0.064$ $[-0.022, 0.128]$, no longer clears zero, while the
+        % review 2026-12-14 r28 fix (c), concern 177: D22 leads table, "B3-infraction − B3-behaviour", pair-null conditioned +0.013 [-0.015, +0.042]; "The infraction log's raw lead over behaviour still disappears when crash type is kept" (results/h21/failure-type-null-pairs/report.md, Leads); B3-infraction's own reading turns "mixed" there only because union pair strata are coarser (same report, "B3-infraction under pair strata"); "The check is" -> "Both checks are": D22 is also dev-pool only with no caption groups
+        infraction log's lead still vanishes ($+0.013$ $[-0.015, 0.042]$).
+        Both checks are descriptive, on the dev pool only and with no caption
+        groups, so they say nothing directly about Finding~1 or UniAD.
 \end{itemize}
 
 \section{Timeline}
