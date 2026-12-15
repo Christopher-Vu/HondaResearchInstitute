@@ -10,8 +10,10 @@ space by j51's m15_frame_clouds (through j123's route_clouds). On the first d of
 recurrence plot is R_ij = [|x_i - x_j| <= eps] over its own valid frames, Euclidean, with the line of identity
 (i = j) left out and no time-delay embedding (each frame is already a d-dimensional state). eps is the q-quantile of
 all within-route frame distances (i < j) of all 593 routes, so the pool's recurrence rate is q and no failure label
-enters. Six standard measures per route (Marwan, Romano, Thiel and Kurths 2007, Physics Reports 438:237-329; Webber
-and Zbilut 1994, J. Appl. Physiol. 76:965-973; neither is in the citation ledger, so both are unverified), with one
+enters. Six standard measures per route (all six in Marwan, Romano, Thiel and Kurths 2007, Physics Reports 438:237-329;
+the recurrence-density and diagonal-line measures go back to Zbilut and Webber, among them Webber and Zbilut 1994,
+J. Appl. Physiol. 76:965-973; LAM and TT come from Marwan, Wessel, Meyerfeldt, Schirdewan and Kurths 2002, Phys. Rev. E
+66:026702; none is in the citation ledger; checked in results/h21/cite-audit-methods-20261214-r21.md), with one
 minimum line length lmin for diagonal and vertical lines:
   RR    recurrence rate, recurrence points over the N(N - 1) cells off the line of identity;
   DET   determinism, share of recurrence points on diagonal lines of length >= lmin;

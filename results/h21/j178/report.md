@@ -19,8 +19,13 @@ Recipe: `src/discovery/j178_fisher.py` (tests `tests/test_j178_fisher.py`, 9 pas
 `results/h21/j178/commands.sh`. Row and rules: `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`, section j178+.
 
 Citation: the bibliographic record was checked on the web on 2026-12-14. It is ECCV 2010, LNCS 6314, pp. 143-156,
-doi 10.1007/978-3-642-15561-1_11. The gradient formulas were not checked against the paper's text, because no PDF
-was read. The paper is not in `upstream-99p/docs/CITATION_AUDIT.md`, so treat the formulas as unverified.
+doi 10.1007/978-3-642-15561-1_11, verified against Crossref, OpenAlex and Semantic Scholar
+(`results/h21/cite-audit-methods-20261214-r21.md`).
+The paper's body was not read. Two secondary sources credit this paper with the same recipe: the gradients for the
+means and variances with their factors 1/(T sqrt(w_k)) and 1/(T sqrt(2 w_k)), then a signed square root and scaling
+to unit length. They are the VLFeat documentation and Chatfield et al. 2014. So the formulas are partly verified. The
+paper is not in `upstream-99p/docs/CITATION_AUDIT.md`. "Improved Fisher kernel" follows the paper's title. The
+secondary sources call the result the improved Fisher vector.
 
 ## Label-free scout (measured, one run, `j178-labelfree.txt`)
 

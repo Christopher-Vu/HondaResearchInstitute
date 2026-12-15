@@ -16,7 +16,8 @@ def test_a_strictly_rising_series_puts_all_mass_on_the_identity_pattern():
 
 
 def test_a_hand_built_series_gives_the_hand_counted_histogram():
-    # Bandt and Pompe's example series. D = 3, tau = 1: (4,7,9) and (7,9,10) rise (012, rank 0); (9,10,6) and
+    # A 7-value series often used as Bandt and Pompe's example (unverified against their paper).
+    # D = 3, tau = 1: (4,7,9) and (7,9,10) rise (012, rank 0); (9,10,6) and
     # (6,11,3) sort as 201 (rank 4); (10,6,11) sorts as 102 (rank 2). Ranks of 012 021 102 120 201 210 are 0 to 5.
     x = np.array([4, 7, 9, 10, 6, 11, 3], float)[:, None]
     assert np.allclose(j173_ordinal.ordinal_histograms(x, 3, 1)[0], [2 / 5, 0, 1 / 5, 0, 2 / 5, 0])

@@ -5,6 +5,25 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Citation round 21: method reports' attributions fixed, Fisher-vector and MMD sources checked
+
+Round 20 of the citation audit found three attribution problems in the method reports, and this session fixed them
+in the reports, their `VARIANTS.md` rows and their script docstrings. The recurrence report (j163) credited Webber and
+Zbilut 1994 with all six recurrence measures. Two of them, laminarity and trapping time, are defined in Marwan et al.
+2002 (Phys. Rev. E 66:026702), which was verified from its record and its arXiv full text. The ordinal-pattern report
+(j173) credited the time delay to Bandt and Pompe 2002. A review says their original used consecutive values only, so
+the delay is now called a later extension, and "PRL 88, 174102" was added. The VLAD script (j168) applied a signed
+square root with no source. It is now traced, through two secondary sources, to Perronnin et al. 2010, and its use on
+VLAD is marked as unsourced.
+
+The session also checked the outside works behind the two newest families. Perronnin, Sanchez and Mensink 2010
+(Fisher vectors, j178) and Gretton et al. 2012 (the maximum mean discrepancy, j183) have verified records. Their
+method claims are partly verified: the primary texts were behind a bot check or only available as PDFs, so the
+formulas were matched against the VLFeat documentation, Chatfield et al. 2014 and the authors' 2008 arXiv version.
+No claim was found wrong, and no score changes. Still unverified: whether the test series (4, 7, 9, 10, 6, 11, 3) is
+Bandt and Pompe's example, and what Webber and Zbilut 1994 defines itself. Full record:
+`results/h21/cite-audit-methods-20261214-r21.md`.
+
 ## 2026-12-14 — Failure-type null by pair (D22): with seed copies kept together, m23's share cannot be read
 
 D20 asked how much of each H21b row's score above chance is only the kind of crash (pedestrian, vehicle, layout or

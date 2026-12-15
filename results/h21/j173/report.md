@@ -16,8 +16,12 @@ keeps m23's level on CustomObstacles and Wall and loses PedestriansOnRoad.
 only a candidate list, not a row, and recurrence quantification (RQA, j163) is an unscored script on another branch.
 So this is a new family.
 
-An ordinal pattern (Bandt and Pompe 2002, Physical Review Letters; not in `upstream-99p/docs/CITATION_AUDIT.md`, so
-unverified) takes D values of a series at a fixed delay tau and keeps only their rank order. For example, (4, 7, 9) and
+An ordinal pattern takes D values of a series at a fixed delay tau and keeps only their rank order. Bandt and Pompe
+2002 (Phys. Rev. Lett. 88, 174102) introduced the patterns and the permutation entropy for consecutive values. Its
+abstract speaks of comparing neighbouring values. A delay tau above 1 is a later extension. The ordpy paper (Pessa and
+Ribeiro 2021, Chaos 31, 063110) says the original was restricted to tau = 1 and credits the delay to Cao et al. 2004 and
+Zunino et al. 2010, which were not checked. None of these is in `upstream-99p/docs/CITATION_AUDIT.md`; see
+`results/h21/cite-audit-methods-20261214-r21.md`. For example, (4, 7, 9) and
 (1, 50, 51) are both "rising", and (9, 10, 6) is "middle, high, low". With D values there are D! possible orders. A
 series becomes a histogram over these orders. The entropy of that histogram is the permutation entropy.
 
@@ -157,7 +161,9 @@ no label-free sign of a different grouping.
 
 - This is dev-only and post-selection. By this worker's count, H21b has been read by 317 tries. SimLingo's outcomes
   were read before scoring.
-- The Bandt and Pompe 2002 citation is not in the citation ledger, so it is unverified.
+- The Bandt and Pompe 2002 citation is not in the citation ledger. Its record and abstract were checked on 2026-12-14
+  (`results/h21/cite-audit-methods-20261214-r21.md`). Its body was not read. The report credits it with tau = 1
+  only. That the test's series (4, 7, 9, 10, 6, 11, 3) is the paper's example is unverified.
 - The rule's tau choice sits on its line (0.488 against 0.5), so it is fragile.
 - j174 was chosen after j173's score. Its reason is label-free, and its row was committed before its output. But its
   author had read j173's score.

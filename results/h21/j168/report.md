@@ -12,7 +12,12 @@ over quantised frames (j108), the information bottleneck over quantised frames (
 (j143) and the Dirichlet-process mixture (j148). VLAD (vector of locally aggregated descriptors) keeps more: per
 codeword, it sums how far the route's frames sit from that codeword (the residuals). So two routes that visit the same
 codewords from different sides get different vectors. The citations (Jegou et al. 2010; Arandjelovic and Zisserman
-2013) are not in `upstream-99p/docs/CITATION_AUDIT.md`, so they are unverified.
+2013) are not in `upstream-99p/docs/CITATION_AUDIT.md`, so they are unverified. The script also replaces every entry
+by its signed square root after the intra-normalisation. No source is cited for that step. It is the power
+normalisation of Perronnin, Sanchez and Mensink 2010's improved Fisher vector, by two secondary sources (the VLFeat
+documentation and Chatfield et al. 2014; `results/h21/cite-audit-methods-20261214-r21.md`). Its use on VLAD, and its
+place after the intra-normalisation, have no verified source. VLFeat's VLAD documentation applies the square root
+before the per-block normalisation.
 
 Recipe: `src/discovery/j168_vlad.py`; commands: `results/h21/j168/commands.sh`; row and rules:
 `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`, section j168+.
