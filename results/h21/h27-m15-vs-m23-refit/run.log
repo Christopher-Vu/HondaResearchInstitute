@@ -1,0 +1,47 @@
+routes 589, pairs 100, draws 2000; 76.9 s
+gates {'draw0_refit_equals_stored_axes': True, 'draw0_equals_d21_max_abs_diff': 0.0, 'cache_ids_and_failing_equal_pool': True, 'terms_sum_to_G_every_draw': True, 'units_equal_d21': True, 'fixed_axes_recount_equals_d23_max_abs_diff': 0.0}
+boot seed 0 rank_averaged (refit | fixed axes):
+   S_src     +0.2615 [+0.1250, +0.3309]   | [+0.1604, +0.3406]
+   S_m23     +0.2344 [+0.1214, +0.3767]   | [+0.1502, +0.3092]
+   G         +0.0271 [-0.1034, +0.0453]   | [-0.0118, +0.0559]
+   dropped   +0.0100 [-0.0392, +0.0375]   | [-0.0025, +0.0362]
+   delay     +0.0342 [+0.0015, +0.0779]   | [+0.0140, +0.0592]
+   route_L8  -0.0171 [-0.1303, -0.0002]   | [-0.0558, -0.0044]
+boot seed 0 top10 (refit | fixed axes):
+   S_src     +0.3327 [+0.1662, +0.4631]   | [+0.2071, +0.4819]
+   S_m23     +0.3111 [+0.1693, +0.5171]   | [+0.1925, +0.4442]
+   G         +0.0216 [-0.1529, +0.0924]   | [-0.0601, +0.1257]
+   dropped   +0.0471 [+0.0000, +0.1462]   | [+0.0092, +0.1539]
+   delay     +0.0000 [+0.0000, +0.0000]   | [+0.0000, +0.0000]
+   route_L8  -0.0254 [-0.1743, +0.0000]   | [-0.1039, -0.0021]
+   F2D_BadParking               G +0.035 [-0.069, +0.100]  delay +0.007 [+0.000, +0.159]
+   F2D_CustomObstacles          G +0.027 [-0.018, +0.064]  delay +0.000 [+0.000, +0.104]
+   F2D_FullyBlocked             G -0.054 [-0.593, +0.007]  delay +0.003 [+0.000, +0.021]
+   F2D_PedestriansOnRoad        G +0.075 [-0.067, +0.191]  delay +0.081 [+0.000, +0.287]
+   F2D_RightConstruction        G +0.053 [-0.021, +0.102]  delay +0.081 [+0.000, +0.126]
+   reading {'lead': 'not shown', 'terms': {'dropped': 'includes 0', 'delay': 'above 0', 'route_L8': 'below 0'}, 'delay_shown': True}
+   descriptive {'share_G_above_bar': 0.1435, 'share_G_above_0': 0.424, 'share_delay_largest_term': 0.8775, 'share_equal_stored': {'m15-source': 0.0, 'route-L8': 0.0, 'm23': 0.0}}
+   against D23 {"G": {"refit_label": "includes 0", "fixed_label": "includes 0", "same_label": true, "width_ratio": 2.1961319601913285, "refit_minus_fixed_per_draw": {"median": -0.03541928664785484, "interval": [-0.10617953491970288, 0.015888494922159668]}}, "dropped": {"refit_label": "includes 0", "fixed_label": "includes 0", "same_label": true, "width_ratio": 1.9844293436578084, "refit_minus_fixed_per_draw": {"median": -0.019834152035978492, "interval": [-0.06341132765316335, 0.023910042088870525]}}, "delay": {"refit_label": "above 0", "fixed_label": "above 0", "same_label": true, "width_ratio": 1.6903015908812924, "refit_minus_fixed_per_draw": {"median": -0.010025880530933241, "interval": [-0.04136913776135289, 0.045908923857143076]}}, "route_L8": {"refit_label": "below 0", "fixed_label": "below 0", "same_label": true, "width_ratio": 2.532767862805584, "refit_minus_fixed_per_draw": {"median": -0.005636332973782796, "interval": [-0.08032261249041138, 0.0255983542489779]}}}
+boot seed 1 rank_averaged (refit | fixed axes):
+   S_src     +0.2615 [+0.1244, +0.3359]   | [+0.1566, +0.3470]
+   S_m23     +0.2344 [+0.1207, +0.3779]   | [+0.1415, +0.3142]
+   G         +0.0271 [-0.1019, +0.0433]   | [-0.0175, +0.0582]
+   dropped   +0.0100 [-0.0384, +0.0383]   | [-0.0034, +0.0362]
+   delay     +0.0342 [+0.0018, +0.0769]   | [+0.0141, +0.0605]
+   route_L8  -0.0171 [-0.1261, +0.0000]   | [-0.0597, -0.0042]
+boot seed 1 top10 (refit | fixed axes):
+   S_src     +0.3327 [+0.1610, +0.4652]   | [+0.2052, +0.4880]
+   S_m23     +0.3111 [+0.1652, +0.5186]   | [+0.1910, +0.4499]
+   G         +0.0216 [-0.1467, +0.1000]   | [-0.0679, +0.1241]
+   dropped   +0.0471 [+0.0000, +0.1418]   | [+0.0090, +0.1565]
+   delay     +0.0000 [+0.0000, +0.0000]   | [+0.0000, +0.0000]
+   route_L8  -0.0254 [-0.1778, +0.0000]   | [-0.1112, -0.0021]
+   F2D_BadParking               G +0.035 [-0.068, +0.111]  delay +0.007 [+0.000, +0.180]
+   F2D_CustomObstacles          G +0.027 [-0.016, +0.059]  delay +0.000 [+0.000, +0.093]
+   F2D_FullyBlocked             G -0.054 [-0.557, +0.008]  delay +0.003 [+0.000, +0.020]
+   F2D_PedestriansOnRoad        G +0.075 [-0.073, +0.193]  delay +0.081 [+0.000, +0.290]
+   F2D_RightConstruction        G +0.053 [-0.020, +0.110]  delay +0.081 [+0.000, +0.140]
+   reading {'lead': 'not shown', 'terms': {'dropped': 'includes 0', 'delay': 'above 0', 'route_L8': 'includes 0'}, 'delay_shown': True}
+   descriptive {'share_G_above_bar': 0.149, 'share_G_above_0': 0.452, 'share_delay_largest_term': 0.879, 'share_equal_stored': {'m15-source': 0.0, 'route-L8': 0.0, 'm23': 0.0}}
+   against D23 {"G": {"refit_label": "includes 0", "fixed_label": "includes 0", "same_label": true, "width_ratio": 1.9199399731669566, "refit_minus_fixed_per_draw": {"median": -0.03407444424699073, "interval": [-0.10530013965086374, 0.016818678982075706]}}, "dropped": {"refit_label": "includes 0", "fixed_label": "includes 0", "same_label": true, "width_ratio": 1.9355359062093938, "refit_minus_fixed_per_draw": {"median": -0.019385665824750133, "interval": [-0.060478912870227886, 0.024316516258708027]}}, "delay": {"refit_label": "above 0", "fixed_label": "above 0", "same_label": true, "width_ratio": 1.6184311920952263, "refit_minus_fixed_per_draw": {"median": -0.009089657671714652, "interval": [-0.04389406750717319, 0.045068256347641264]}}, "route_L8": {"refit_label": "includes 0", "fixed_label": "below 0", "same_label": false, "width_ratio": 2.274122858446286, "refit_minus_fixed_per_draw": {"median": -0.004461353012085376, "interval": [-0.07948659915504859, 0.025441824026141674]}}}
+final reading {"lead": "not shown", "terms": {"dropped": "includes 0", "delay": "above 0", "route_L8": "below 0"}, "delay_shown": true, "same_on_bootstrap_seed_1": false, "clear": false}

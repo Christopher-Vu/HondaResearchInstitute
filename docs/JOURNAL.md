@@ -5,6 +5,26 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — D25: m15-source's lead over m23 on H27 with the groupings refit on each resample
+
+An earlier analysis (D23, `results/h21/h27-m15-vs-m23-ci/report.md`) put a pair-bootstrap interval on m15-source's
+lead over m23 on the fresh three-seed H27 pool, but it held the stored groups ("axes") fixed, so it covered only the
+resampling of routes. This session first checked that the three recipes (m15-source, route-L8 and m23, the round
+robin of the two) can be rerun on the laptop: rerun on the full pool, each gives the stored axes exactly. The protocol
+(`249a7cc`) was committed next, and then the run refit all three recipes on each of D23's own 2,000 resamples, on two
+bootstrap seeds (77 s in all).
+
+- **The lead is still not shown (measured).** +0.027 [−0.103, +0.045], about twice as wide as D23's fixed-axes
+  interval on the same draws, and above 0 in only 42% of draws (D23: 92%). On most draws, refitting gives
+  m15-source a smaller lead than holding the axes fixed (median difference −0.035).
+- **The delay term is still shown, but only just (measured):** +0.034 [+0.001, +0.078].
+- **The fixed rule reads "not clear"**, because route-L8's upper bound is −0.0002 on one bootstrap seed and exactly 0
+  on the other, so its label changes. `research/findings.md` was therefore not changed. Nothing was selected and
+  H27's locked `no_conclusion` stands.
+
+Report: `results/h21/h27-m15-vs-m23-refit/report.md`. One limit is stated there: a pair drawn twice puts identical
+rows into the Ward tree, and how much of the extra width comes from that was not measured.
+
 ## 2026-12-14 — Mock paper review round 28: three new sentences checked, appendix repeats cut
 
 This session played a hostile NeurIPS reviewer of the mock paper (`docs/mock-paper/neurips/main.tex`), round 28. It

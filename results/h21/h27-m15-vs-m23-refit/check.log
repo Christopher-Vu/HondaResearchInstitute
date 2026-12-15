@@ -1,0 +1,3 @@
+pairs 100, routes 589, draws checked 0..50; draw 0 refit equals stored axes
+largest difference from results.json (row G and terms, rank-averaged): 8.33e-17
+check passed
