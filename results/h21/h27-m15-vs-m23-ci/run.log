@@ -1,0 +1,42 @@
+routes 589, pairs 100, draws 2000; gates {'draw0_equals_d21_max_abs_diff': 0.0, 'restrict_is_noop': True, 'terms_sum_to_G_every_draw': True, 'units_equal_d21': True}
+boot seed 0 rank_averaged:
+   S_src     +0.2615 [+0.1604, +0.3406]
+   S_m23     +0.2344 [+0.1502, +0.3092]
+   G         +0.0271 [-0.0118, +0.0559]
+   dropped   +0.0100 [-0.0025, +0.0362]
+   delay     +0.0342 [+0.0140, +0.0592]
+   route_L8  -0.0171 [-0.0558, -0.0044]
+boot seed 0 top10:
+   S_src     +0.3327 [+0.2071, +0.4819]
+   S_m23     +0.3111 [+0.1925, +0.4442]
+   G         +0.0216 [-0.0601, +0.1257]
+   dropped   +0.0471 [+0.0092, +0.1539]
+   delay     +0.0000 [+0.0000, +0.0000]
+   route_L8  -0.0254 [-0.1039, -0.0021]
+   F2D_BadParking               G +0.035 [-0.004, +0.117]  delay +0.007 [+0.000, +0.037]
+   F2D_CustomObstacles          G +0.027 [-0.008, +0.127]  delay +0.000 [+0.000, +0.010]
+   F2D_FullyBlocked             G -0.054 [-0.238, +0.006]  delay +0.003 [+0.000, +0.009]
+   F2D_PedestriansOnRoad        G +0.075 [+0.028, +0.098]  delay +0.081 [+0.031, +0.100]
+   F2D_RightConstruction        G +0.053 [-0.000, +0.127]  delay +0.081 [+0.000, +0.188]
+   reading {'lead': 'not shown', 'terms': {'dropped': 'includes 0', 'delay': 'above 0', 'route_L8': 'below 0'}, 'delay_shown': True} descriptive {'share_G_above_bar': 0.677, 'share_G_above_0': 0.917, 'share_delay_largest_term': 0.8655}
+boot seed 1 rank_averaged:
+   S_src     +0.2615 [+0.1566, +0.3470]
+   S_m23     +0.2344 [+0.1415, +0.3142]
+   G         +0.0271 [-0.0175, +0.0582]
+   dropped   +0.0100 [-0.0034, +0.0362]
+   delay     +0.0342 [+0.0141, +0.0605]
+   route_L8  -0.0171 [-0.0597, -0.0042]
+boot seed 1 top10:
+   S_src     +0.3327 [+0.2052, +0.4880]
+   S_m23     +0.3111 [+0.1910, +0.4499]
+   G         +0.0216 [-0.0679, +0.1241]
+   dropped   +0.0471 [+0.0090, +0.1565]
+   delay     +0.0000 [+0.0000, +0.0000]
+   route_L8  -0.0254 [-0.1112, -0.0021]
+   F2D_BadParking               G +0.035 [-0.007, +0.113]  delay +0.007 [+0.000, +0.037]
+   F2D_CustomObstacles          G +0.027 [-0.008, +0.122]  delay +0.000 [+0.000, +0.010]
+   F2D_FullyBlocked             G -0.054 [-0.253, +0.007]  delay +0.003 [+0.000, +0.009]
+   F2D_PedestriansOnRoad        G +0.075 [+0.025, +0.098]  delay +0.081 [+0.029, +0.100]
+   F2D_RightConstruction        G +0.053 [-0.000, +0.134]  delay +0.081 [+0.000, +0.195]
+   reading {'lead': 'not shown', 'terms': {'dropped': 'includes 0', 'delay': 'above 0', 'route_L8': 'below 0'}, 'delay_shown': True} descriptive {'share_G_above_bar': 0.6855, 'share_G_above_0': 0.9205, 'share_delay_largest_term': 0.892}
+final reading {"lead": "not shown", "terms": {"dropped": "includes 0", "delay": "above 0", "route_L8": "below 0"}, "delay_shown": true, "same_on_bootstrap_seed_1": true, "clear": true}

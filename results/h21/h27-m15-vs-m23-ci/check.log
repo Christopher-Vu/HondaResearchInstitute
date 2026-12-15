@@ -1,0 +1,5 @@
+draw  0 G +0.0271 dropped +0.0100 delay +0.0342 L8 -0.0171
+draw  1 G +0.0237 dropped +0.0311 delay +0.0182 L8 -0.0256
+draw  2 G +0.0579 dropped +0.0154 delay +0.0513 L8 -0.0088
+draw  3 G +0.0142 dropped +0.0001 delay +0.0556 L8 -0.0415
+pairs 100, draws checked 51, largest gap to results.json 1.0e-16
