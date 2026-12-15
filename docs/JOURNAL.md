@@ -5,6 +5,10 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — The H21b method search is stopped and m23 stays frozen
+
+Jerry decided to stop adding new grouping methods on the dev pool H21b. The synthesis (`results/h21/method-search-synthesis-20261214/report.md`) counted 325 tries, none with a point estimate above m23, and showed that the 52 tries since j71 fail for one shared reason: they keep the whole-route axes that already fix Wall and CustomObstacles, and then win or lose only on PedestriansOnRoad, which depends on a single 4-route group from m15. It also found no untried direction with a label-free reason to expect a different result, and that the dev pool can no longer test one cleanly. The search reopens only with scoring units that count a pair's seed copies once, a change to the template's fixed parts, and a pool nobody has read, which needs Savio time and Chris. The laptop's standing backlog (`~/autoresearch-local/role.md`) now sends agent slots to citation audits, review rounds and descriptive robustness checks instead.
+
 ## 2026-12-14 — Method-search synthesis after 325 tries: why every recent family loses to m23
 
 The method search on the H21b development pool (SimLingo seeds 24 to 26) has now scored 325 tries with no lead. This

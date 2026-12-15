@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-12 PT evening (round 2 plan v2 adopted: allocation thesis, SafeBench baseline, RFM v1 computed)
+Last updated: 2026-12-14 PT late (H21b method search stopped; m23 frozen)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -29,6 +29,14 @@ Last updated: 2026-12-12 PT evening (round 2 plan v2 adopted: allocation thesis,
 ---
 
 ## Current position
+
+**2026-12-14 ~23:50 PT: the H21b method search is stopped (Jerry's decision); m23 stays frozen.** The synthesis
+`results/h21/method-search-synthesis-20261214/report.md` found 0 of 325 tries above m23 at the point estimate; the 52
+tries since j71 all lose the same way (route-L8 fixes Wall, every row turns on PedestriansOnRoad and m15's 4-route
+group). Reopen only with pair-collapsed units, a changed template and an unread pool (needs Savio time and Chris).
+Agent slots now go to citation audits, review rounds and descriptive robustness checks. Blocked on Chris: the
+test-pool crash-type check (`results/h21/failure-type-null-testpool/report.md`) needs `caption-c/axes.json`,
+`sprint/a3/b3_behaviour.json` and `caption-c/score-nowall.json` copied from `hri-tfpp`.
 
 **2026-12-08 ~11:00 PT: H27 read, locked result `no_conclusion`** (m23 ratio 1.27 on fresh SimLingo seeds 27+28;
 `results/h27/report.md`). In the NeurIPS mock paper, findings and research page. Seed 29 (A5000) still driving for the
