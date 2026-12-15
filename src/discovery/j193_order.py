@@ -19,6 +19,12 @@ else, near 0 when it barely outlives its own formation. It is the dendrogram ver
 (as in scale-space and HDBSCAN cluster selection), and it reads only the tree. Order: score descending, ties by
 m23's position.
 
+Score (j194, `--score stability`, one change): the axis's cluster-wise stability (Hennig 2007, Computational
+Statistics and Data Analysis; not in the citation ledger, so unverified) in its own source: over DRAWS random 80%
+subsamples of all routes (seeds 1..DRAWS), the source's recipe is refitted (standardise, PCA 32, standardise, Ward on
+the kept failing routes, m15's cut schedule, first 10 axes), and the score is the mean over draws of the axis's best
+Jaccard with a refitted axis, both restricted to the kept failing routes. Same order rule.
+
 Spaces, gated (the script stops otherwise): m15-source is Ward on m15's points (cache-w50.npz, `driving_queries` L8,
 50-frame window mean, standardised, PCA 32 on all routes, by j91's m15_points); route-L8 is the same recipe on the
 whole-route mean (cache.npz, summary `route`). Ward on each must reproduce its stored source file, and pool_axes.py's
@@ -39,16 +45,38 @@ from scipy.stats import spearmanr
 from discovery.j76_sfa import BUDGET, LAYER, load
 
 DUPLICATE_JACCARD = 0.8
+DRAWS = 20
 
 
-def source_points(cache_path: Path, summary: str) -> tuple[list[str], np.ndarray, np.ndarray]:
-    """Route ids, failing mask and every route's point by cache_methods' m03 recipe (m15-source and route-L8)."""
-    cm = load("cache_methods")
+def source_inputs(cache_path: Path, summary: str) -> tuple[list[str], np.ndarray, np.ndarray]:
+    """Route ids, failing mask and every route's activations (layer 8 of `driving_queries`, the given summary)."""
     with np.load(cache_path) as cache:
         ids = cache["route_id"].tolist()
         failing = np.array([not json.loads(m)["success"] for m in cache["meta"]])
-        x = cm.activations(cache, "driving_queries", [LAYER], summary)
-    return ids, failing, cm.standardise(cm.embed("m03", x, failing, 32, 16, 0))
+        x = load("cache_methods").activations(cache, "driving_queries", [LAYER], summary)
+    return ids, failing, x
+
+
+def source_axes(x: np.ndarray, failing: np.ndarray, ids: list[str]) -> tuple[np.ndarray, list[frozenset]]:
+    """cache_methods' m03 recipe (m15-source and route-L8): the points and Ward's first 10 axes."""
+    cm = load("cache_methods")
+    points = cm.standardise(cm.embed("m03", x, failing, 32, 16, 0))
+    return points, [frozenset(a["rollouts"]) for a in cm.axes_from(points, failing, ids, "ward")[:BUDGET]]
+
+
+def stability(x: np.ndarray, failing: np.ndarray, ids: list[str], axes: list[frozenset], draws: int) -> list[float]:
+    """Per axis, the mean over `draws` random 80% subsamples of all routes of its best Jaccard with the refitted
+    source's axes, both restricted to the kept failing routes (0 when the axis loses every route)."""
+    totals = np.zeros(len(axes))
+    for seed in range(1, draws + 1):
+        keep = np.sort(np.random.default_rng(seed).choice(len(ids), int(0.8 * len(ids)), replace=False))
+        kept_ids = [ids[i] for i in keep]
+        _, again = source_axes(x[keep], failing[keep], kept_ids)
+        within = {ids[i] for i in keep if failing[i]}
+        for k, axis in enumerate(axes):
+            a = axis & within
+            totals[k] += max((len(a & b) / len(a | b) for b in again if a | b), default=0.0) if a else 0.0
+    return (totals / draws).tolist()
 
 
 def tree_nodes(points: np.ndarray, ids: list[str]) -> dict[frozenset, tuple[float, float]]:
@@ -91,21 +119,22 @@ def axes_of(path: Path) -> list[frozenset]:
     return [frozenset(a["rollouts"]) for a in json.loads(path.read_text())["axes"]]
 
 
-def gated_trees(cache_w50: Path, cache: Path, stored: dict[str, Path]) -> dict[str, dict]:
-    cm = load("cache_methods")
-    trees, reference = {}, None
+def gated_sources(cache_w50: Path, cache: Path, stored: dict[str, Path]) -> dict[str, dict]:
+    """Per source: its inputs and its failing routes' Ward tree, after the gates."""
+    sources, reference = {}, None
     for name, (path, summary) in {"m15-source": (cache_w50, "window"), "route-L8": (cache, "route")}.items():
-        ids, failing, points = source_points(path, summary)
+        ids, failing, x = source_inputs(path, summary)
         if reference is None:
             reference = (ids, failing)
         elif ids != reference[0] or not np.array_equal(failing, reference[1]):
             raise SystemExit("j193: the two caches disagree on routes or outcomes")
-        ward = [frozenset(a["rollouts"]) for a in cm.axes_from(points, failing, ids, "ward")[:BUDGET]]
+        points, ward = source_axes(x, failing, ids)
         if ward != axes_of(stored[name]):
             raise SystemExit(f"j193: Ward on the {name} points does not reproduce {stored[name]}")
         rows = np.flatnonzero(failing)
-        trees[name] = tree_nodes(points[rows], [ids[i] for i in rows])
-    return trees
+        sources[name] = {"ids": ids, "failing": failing, "x": x,
+                         "tree": tree_nodes(points[rows], [ids[i] for i in rows])}
+    return sources
 
 
 def main() -> None:
@@ -115,23 +144,29 @@ def main() -> None:
     parser.add_argument("--m15", type=Path, required=True)
     parser.add_argument("--route-l8", type=Path, required=True)
     parser.add_argument("--m23", type=Path, required=True)
+    parser.add_argument("--score", choices=("lifetime", "stability"), default="lifetime")
+    parser.add_argument("--draws", type=int, default=DRAWS)
     parser.add_argument("--name", default="j193-lifetime")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     stored = {"m15-source": args.m15, "route-L8": args.route_l8}
-    trees = gated_trees(args.cache_w50, args.cache, stored)
+    sources = gated_sources(args.cache_w50, args.cache, stored)
     m23 = axes_of(args.m23)
     kept = replay({name: axes_of(path) for name, path in stored.items()})
     if [k[0] for k in kept] != m23:
         raise SystemExit("j193: the round robin on the stored sources does not reproduce m23.json")
-    rows = []
+    stable = {name: dict(zip(axes, stability(src["x"], src["failing"], src["ids"], axes, args.draws)))
+              for name, src in sources.items() for axes in [[a for a, s, _ in kept if s == name]]}
+    rows, scores = [], []
     for position, (axis, source, rank) in enumerate(kept, start=1):
-        if axis not in trees[source]:
+        if axis not in sources[source]["tree"]:
             raise SystemExit(f"j193: m23 axis {position} is not a node of {source}'s Ward tree")
-        birth, death = trees[source][axis]
+        birth, death = sources[source]["tree"][axis]
+        scores.append(lifetime(birth, death) if args.score == "lifetime" else stable[source][axis])
         rows.append({"m23_position": position, "source": source, "source_rank": rank, "size": len(axis),
-                     "birth": round(birth, 4), "death": round(death, 4), "score": round(lifetime(birth, death), 4)})
-    order = ordered([lifetime(*trees[s][a]) for a, s, _ in kept])
+                     "birth": round(birth, 4), "death": round(death, 4), "lifetime": round(lifetime(birth, death), 4),
+                     "stability": round(stable[source][axis], 4), "score": round(scores[-1], 4)})
+    order = ordered(scores)
     out = {"method": args.name, "sources": [str(args.m23)], "order_of_m23_positions": [i + 1 for i in order],
            "axes": [{"name": f"{args.name} axis {k + 1} (m23 axis {i + 1}, {kept[i][1]} #{kept[i][2]})",
                      "rollouts": sorted(kept[i][0])} for k, i in enumerate(order)]}
@@ -141,7 +176,10 @@ def main() -> None:
     print(json.dumps({"method": args.name, "gates": "passed (two Ward sources, m23 replay, every axis a tree node)",
                       "m23_axes": rows, "new_order_of_m23_positions": out["order_of_m23_positions"],
                       "new_sizes": [sizes[i] for i in order],
-                      "spearman_score_size": round(float(spearmanr([r["score"] for r in rows], sizes)[0]), 3)},
+                      "score": args.score,
+                      "spearman_score_size": round(float(spearmanr(scores, sizes)[0]), 3),
+                      "spearman_lifetime_stability": round(float(spearmanr([r["lifetime"] for r in rows],
+                                                                           [r["stability"] for r in rows])[0]), 3)},
                      indent=1))
 
 

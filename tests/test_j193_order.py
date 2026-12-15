@@ -29,3 +29,24 @@ def test_replay_matches_pool_axes_round_robin_with_duplicates_and_budget():
     # second's first axis is a near-copy (10/11 >= 0.8) and first's third axis too (9/10)
     assert [(s, r) for _, s, r in kept] == [("one", 1), ("one", 2), ("two", 2), ("two", 3), ("one", 4),
                                             ("two", 4), ("one", 5), ("two", 5), ("one", 6), ("two", 6)]
+
+
+def test_stability_is_one_for_a_planted_group_and_lower_for_a_random_one(monkeypatch):
+    # the subsample-refit-match logic, with plain Ward cuts in place of the m03 recipe
+    from scipy.cluster.hierarchy import fcluster, linkage
+
+    def ward_cuts(x, failing, ids):
+        tree = linkage(x, method="ward")
+        groups = [frozenset(i for i, c in zip(ids, fcluster(tree, t=k, criterion="maxclust")) if c == g)
+                  for k in (2, 3) for g in range(1, k + 1)]
+        return x, groups
+
+    monkeypatch.setattr(j193_order, "source_axes", ward_cuts)
+    rng = np.random.default_rng(0)
+    centres = np.array([[0.0, 0.0], [20.0, 0.0], [0.0, 20.0]])
+    x = np.vstack([centres[i % 3] + rng.standard_normal(2) for i in range(120)])
+    ids = [f"r{i}" for i in range(120)]
+    planted = frozenset(ids[i] for i in range(0, 120, 3))
+    noise = frozenset(ids[i] for i in rng.choice(120, 40, replace=False))
+    planted_score, noise_score = j193_order.stability(x, np.ones(120, bool), ids, [planted, noise], draws=3)
+    assert planted_score == 1.0 and noise_score < 0.6
