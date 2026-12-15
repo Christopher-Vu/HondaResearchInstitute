@@ -141,6 +141,16 @@ says what they mean together; every number below is copied from them.
   its rank-averaged 0.288 (0 of 20,000 draws), Ward cuts on random projections of m15's own space reach it in 4.6% of
   single draws and their best of 300 has median 0.346; independent draws overstate the chance maximum for correlated
   tries, which leans this reading towards "ordinary".
+- Method-search synthesis after 325 tries (post hoc, descriptive, protocol 94f78db, tallies of committed JSON,
+  `results/h21/method-search-synthesis-20261214/report.md`): the 52 tries since j71 (26 scored families) all pool a new
+  source with m23's whole-route L8 axes, so all 52 hold Wall's 12-route axis and match m23's Wall top-10 (0.529).
+  None has a point estimate above m23. 46 lose on PedestriansOnRoad, which holds a median 82% of each row's deficit.
+  m23's score there rests on m15's 7- and 4-route groups, and the 4-route group is three seed copies of `f2d-86` plus
+  one `f2d-88` route. The six rows that match m23 on that unit all hold that group and were all built on m15's own
+  points or m23's own axes. With m23's ten axes fixed, order alone moves the score from 0.217 to 0.288. No untried
+  direction with a label-free reason was found. Intervals against m23 reach a median 0.134 below the point, so only a
+  lead of about 0.13 could show (an extrapolation). The report recommends, as a judgment and not a result, stopping
+  the H21b-only search in its current form.
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
 - The best-size floor picks the size after seeing scores: it is generous, which makes "above floor" conservative and
   "below floor" lenient.

@@ -5,6 +5,34 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Method-search synthesis after 325 tries: why every recent family loses to m23
+
+The method search on the H21b development pool (SimLingo seeds 24 to 26) has now scored 325 tries with no lead. This
+session ran no new method. It read the reports from j123 to j193, the D19 to D23 checks and the selection-inflation
+checks, and counted what the committed score files and axis files show. A protocol came first (`94f78db`). The
+report is `results/h21/method-search-synthesis-20261214/report.md`, and the counts are in `tally.txt` beside it.
+
+- **What the families share (measured, plain counts).** All 52 tries since j71 (26 scored families) put a new
+  grouping in front of the same partner, m23's whole-route L8 axes. That partner fixes two of the three failure types
+  ("units"): every row holds the same 12-route Wall axis, and every row's Wall score is m23's. So the rows can only
+  differ on PedestriansOnRoad, and 46 of 52 lose there. That unit holds a median 82% of each row's deficit.
+- **Why (from the reports).** m23's PedestriansOnRoad score comes from two small groups in m15's own tree. The
+  4-route one is three seed copies of one scenario (`f2d-86`) plus one route of another (`f2d-88`). Only rows built
+  on m15's own points or on m23's own axes hold it. Among those, the earlier the group sits in the list, the higher
+  the score, because the rank-averaged score rewards an early match. On the fresh H27 seeds the same thing drives
+  m15-source's lead over m23 (D21, D23).
+- **What the pool can still tell.** On the fixed pool, m23 is not chance. But once seed copies move together, its
+  excess over chance and its lead over the behaviour baseline are not shown (D20, D22). Against m23, a new row's
+  interval reaches a median 0.134 below its point estimate, so only a lead of about 0.13 could show. That is an
+  extrapolation, not a measurement.
+- **Recommendation (a judgment, not a result).** Stop adding families on H21b in the current form. Reopen the search
+  only with a scoring unit that counts a pair's seed copies once and a pool nobody has read. That needs Jerry and
+  Chris to decide, because a new seed set means Savio time.
+
+No untried direction with a label-free reason turned up. The options the reports left unrun were either edges of
+rules fixed before output, or chosen because of scores already read. `research/findings.md` has a short bullet under
+"Lessons and constraints". Nothing was frozen, and nothing was scored.
+
 ## 2026-12-14 — D25: m15-source's lead over m23 on H27 with the groupings refit on each resample
 
 An earlier analysis (D23, `results/h21/h27-m15-vs-m23-ci/report.md`) put a pair-bootstrap interval on m15-source's
