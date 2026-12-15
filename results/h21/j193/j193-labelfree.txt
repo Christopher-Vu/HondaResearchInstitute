@@ -1,0 +1,123 @@
+{
+ "method": "j193-order",
+ "gates": "passed (two Ward sources, m23 replay, every axis a tree node)",
+ "m23_axes": [
+  {
+   "m23_position": 1,
+   "source": "m15-source",
+   "source_rank": 1,
+   "size": 167,
+   "birth": 31.2735,
+   "death": 31.4276,
+   "score": 0.0049
+  },
+  {
+   "m23_position": 2,
+   "source": "m15-source",
+   "source_rank": 2,
+   "size": 7,
+   "birth": 30.6376,
+   "death": 31.4276,
+   "score": 0.0251
+  },
+  {
+   "m23_position": 3,
+   "source": "route-L8",
+   "source_rank": 2,
+   "size": 8,
+   "birth": 27.4804,
+   "death": 30.1825,
+   "score": 0.0895
+  },
+  {
+   "m23_position": 4,
+   "source": "m15-source",
+   "source_rank": 4,
+   "size": 8,
+   "birth": 9.2262,
+   "death": 31.2735,
+   "score": 0.705
+  },
+  {
+   "m23_position": 5,
+   "source": "route-L8",
+   "source_rank": 4,
+   "size": 12,
+   "birth": 22.7992,
+   "death": 28.1436,
+   "score": 0.1899
+  },
+  {
+   "m23_position": 6,
+   "source": "route-L8",
+   "source_rank": 5,
+   "size": 116,
+   "birth": 24.6044,
+   "death": 25.9499,
+   "score": 0.0518
+  },
+  {
+   "m23_position": 7,
+   "source": "m15-source",
+   "source_rank": 6,
+   "size": 20,
+   "birth": 22.0362,
+   "death": 28.7583,
+   "score": 0.2337
+  },
+  {
+   "m23_position": 8,
+   "source": "route-L8",
+   "source_rank": 6,
+   "size": 38,
+   "birth": 20.6352,
+   "death": 25.9499,
+   "score": 0.2048
+  },
+  {
+   "m23_position": 9,
+   "source": "m15-source",
+   "source_rank": 7,
+   "size": 4,
+   "birth": 8.4024,
+   "death": 30.6376,
+   "score": 0.7257
+  },
+  {
+   "m23_position": 10,
+   "source": "route-L8",
+   "source_rank": 7,
+   "size": 5,
+   "birth": 9.0627,
+   "death": 27.4804,
+   "score": 0.6702
+  }
+ ],
+ "new_order_of_m23_positions": [
+  9,
+  4,
+  10,
+  7,
+  8,
+  5,
+  3,
+  6,
+  2,
+  1
+ ],
+ "new_sizes": [
+  4,
+  8,
+  5,
+  20,
+  38,
+  12,
+  8,
+  116,
+  7,
+  167
+ ],
+ "spearman_score_size": -0.584
+}
+[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
