@@ -5,6 +5,31 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Method family j193-j194, m23's own axes in a label-free order: no lead
+
+This session tested whether the order of m23's ten groups ("axes") matters enough to improve on m23 without changing
+the groups. An earlier analysis (D21, `results/h21/h27-m15-vs-m23/report.md`) found that on the fresh H27 seeds most of
+m15-source's lead over m23 comes from where m23 puts a useful group, not from different groups, because the score
+rewards a group that matches a failure type early in the list. m23's order comes from alternating its two sources, so
+this family kept the ten groups and re-ordered them by a score that reads no outcome labels. It ran on the H21b
+development pool only (593 routes, seeds 24 to 26).
+
+- **j193** ordered the groups by how tight each is in its source's Ward tree (its "lifetime": formed low, joins
+  anything else much higher). **j194**, one change, ordered them by how reliably the source gives each group back when
+  a fifth of the routes is dropped and the source refitted ("stability"). Each rule was committed before its output
+  (`a864902`, `5cc7fe2`); the code is `src/discovery/j193_order.py`.
+- **No lead (measured).** The rank-averaged score minus m23 is −0.022 [−0.081, +0.063] for j193 and −0.072 [−0.160,
+  +0.018] for j194; m23 scores 0.288, j193 0.266, j194 0.217. The top-10 score is m23's in both by construction.
+- **Why (measured, read after scoring).** Each order moves one failure type's match earlier and another's later. Both
+  lift PedestriansOnRoad, whose 4-route group (three seed copies of one scenario and one near-twin) is tight and
+  stable. j193 loses CustomObstacles, which only the broadest groups match, and j194 loses Wall, whose 12-route group
+  is the least stable. So order alone moves the score by up to 0.07 on H21b, but neither label-free score knows which
+  group a failure type needs.
+
+The family stopped after 2 of its 5 tries under its stop rule. Nothing was frozen and H27 was not read. The tries are
+written as 327 and 328 for the orchestrator to renumber. Report: `results/h21/j193/report.md`; rows in
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
 ## 2026-12-14 — Method family j183-j184, kernel two-sample distance (MMD) between frame clouds: no lead
 
 This session tried one new way to group SimLingo's failing routes on the H21b development pool (593 routes, seeds 24 to 26), to see whether it ranks the failure types better than m23. m23's window part is Ward clustering on each route's average activation frame. The maximum mean discrepancy (MMD) instead compares two routes by the whole spread of their frames: it measures the distance between their average positions in a Gaussian kernel's feature space, so two routes are close when their frames fill the same regions, not only when their averages agree. With a wide kernel it turns back into m15's grouping (a gate checks this), so the kernel width is the only thing that changes.
