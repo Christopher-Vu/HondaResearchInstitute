@@ -83,7 +83,8 @@ goal a significant, large win for discovered-failure targeting over the hazard a
 - **2026-12-13: plan v2 steps 3.1-3.5 in flight.**
   - 3.1 dose reconfirm (measured): 6-epoch seed 2 fails 58.6% of dev runs vs A0 81.6% (-23.0, **short of the 25-pt
     bar**; seed 1 -31.1). Per plan, 8 epochs tried: first jobs timed out after 4 epochs (1.7 h/epoch on a shared
-    node); resumed from model_0003 with RESUME= in train_arm.sbatch (43219005-6). Ckpts
+    node); resumed from model_0003 with RESUME= in train_arm.sbatch (43219005-6), done (model_0007); dev evals 43310653-6
+    (seed 1) and 43310659-60, 43310680-1 (seed 2). Ckpts
     `results/savio/closed-loop-train/T/r2dose-lr1e4-e8-s{1,2}/`; then eval on `$S/r2/dose/dev-mode02.txt` seeds 503-506
     and score with `$S/r2/dose/score.sh`. Report to Chris either way. No arm training before this decision.
   - 3.3 kinds road_block and slow_lead pass the expert smoke (VARIANTS row 11). All arms' specs re-written (v2);
@@ -92,7 +93,7 @@ goal a significant, large win for discovered-failure targeting over the hazard a
     91%, a2-mode01 28% vs pub-hazard04 56%. Conditioned versions not harder in general.
   - 3.5 data: 1,632 train variants for A2 (8 groups, routes by failure count), A3-pub, A4-rand, A3-llm
     (`$S/r2/data/routes/`, specs in `$S/r2/data/data-specs/`), expert collection set `r2data`: first 8 jobs timed out with 1,042 of 1,632 routes; same ranges resubmitted
-    (43219007-17; finished routes are skipped).
+    (43219007-17); 1,617 of 1,632 reached; ranges 0, 1, 4, 5 timed out again, resubmitted 43310682-85.
     Then audit, `closed-loop-r2/assemble.py` F=45,000 with weights for A2, replay 1:3, and 2-seed training per arm
     at the dose that passes.
 
