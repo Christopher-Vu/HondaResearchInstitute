@@ -69,3 +69,13 @@ def test_axes_follow_the_m15_cut_schedule():
     assert len(axes) == 10 and len({frozenset(a["rollouts"]) for a in axes}) == 10
     cut2 = sorted((set(np.array(ids)[dp.partition(fit, 2) == c]) for c in range(2)), key=len, reverse=True)
     assert [set(a["rollouts"]) for a in axes[:2]] == cut2
+
+
+def test_centre_axes_are_the_budget_partition_in_gamma_order():
+    points, ids = planted(3)
+    axes, fit = dp.dp_axes(points, ids, "t", KNN | {"axes": "centres"})
+    labels = dp.partition(fit, 10)
+    assert len(axes) == 10 and sum(len(a["rollouts"]) for a in axes) == len(ids)
+    for c, (axis, centre) in enumerate(zip(axes, fit["centres"][:10])):
+        assert ids[centre] in axis["rollouts"]
+        assert set(axis["rollouts"]) == set(np.array(ids)[labels == c])

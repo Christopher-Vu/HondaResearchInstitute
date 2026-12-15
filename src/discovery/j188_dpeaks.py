@@ -78,12 +78,22 @@ def partition(fit: dict, k: int) -> np.ndarray:
     return labels
 
 
+def centre_axes(fit: dict, ids: list[str], name: str, k: int = BUDGET) -> list[dict]:
+    """j189: the k groups of the k-centre partition, in centre order (highest gamma first; the densest route first)."""
+    labels = partition(fit, k)
+    return [{"name": f"{name} centre {c + 1}", "rollouts": sorted(ids[i] for i in np.flatnonzero(labels == c))}
+            for c in range(k)]
+
+
 def dp_axes(points: np.ndarray, ids: list[str], name: str, settings: dict) -> tuple[list[dict], dict]:
-    """settings: kind ("knn" or "gaussian"), neighbours, percent, rank ("gamma" or "delta")."""
+    """settings: kind ("knn" or "gaussian"), neighbours, percent, rank ("gamma" or "delta"), axes ("schedule" or
+    "centres")."""
     cm = load("cache_methods")
     distance = squareform(pdist(points))
     fit = peaks(distance, density(distance, settings["kind"], settings["neighbours"], settings["percent"]),
                 settings["rank"])
+    if settings.get("axes") == "centres":
+        return centre_axes(fit, ids, name), fit
     failing = np.ones(len(ids), dtype=bool)
     axes = cm.axes_from_partitions(lambda k: partition(fit, k), failing, ids, name)[:BUDGET]
     return axes, fit
@@ -126,6 +136,8 @@ def main() -> None:
     parser.add_argument("--density", choices=("knn", "gaussian"), default="knn")
     parser.add_argument("--neighbours", type=int, default=NEIGHBOURS, help="knn density: 1 / distance to this neighbour")
     parser.add_argument("--percent", type=float, default=PERCENT, help="gaussian density: d_c as this quantile (%%)")
+    parser.add_argument("--axes", choices=("schedule", "centres"), default="schedule",
+                        help="m15's cut schedule (j188) or the k = 10 partition's groups in centre order (j189)")
     parser.add_argument("--name", default="j188-dpeaks")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -136,7 +148,8 @@ def main() -> None:
     m15 = [set(a["rollouts"]) for a in json.loads(args.m15.read_text())["axes"]]
     if [set(a["rollouts"]) for a in ward] != m15:
         raise SystemExit("j188: Ward on these points does not reproduce m15-source.json")
-    settings = {"kind": args.density, "neighbours": args.neighbours, "percent": args.percent, "rank": args.rank}
+    settings = {"kind": args.density, "neighbours": args.neighbours, "percent": args.percent, "rank": args.rank,
+                "axes": args.axes}
     axes, fit = dp_axes(failing_points, failing_ids, args.name, settings)
     distance = pdist(failing_points)
     checks = {"ward_reproduces_m15_source": True, "failing_routes": len(failing_ids),
