@@ -47,3 +47,12 @@ score() {  # id, try number (as results/h21/j173/commands.sh)
 
 
 # Run by this worker, in this order, under bash.
+# setup; time source_pool j183 > $OUT/j183-labelfree.txt 2>&1        # 5.3 s; label-free; rule b6a4d29, row 795fdcf committed before score
+# score j183 325 > $OUT/j183-score.txt 2>&1                          # 2.1 s; no lead
+# label-free diagnostic rerun of j183 with two added diagnostics (same axes; not scored, not a try):
+# $PY src/discovery/j183_mmd.py $W50 $FRAMES --m15 $OUT/axes/m15-source.json --m23 $OUT/axes/m23.json --fixed 0.25 --name j183-diag --output $OUT/diag/j183-rerun-source.json > $OUT/diag/j183-rerun.txt 2>&1
+# j184 recipe and row committed before its output (43a2a8f):
+# time source_pool j184 --fixed 0.25 --normalised > $OUT/j184-labelfree.txt 2>&1   # 4.7 s; label-free
+# $PY $OUT/match.py $OUT/axes/j184-source.json $OUT/axes/j183-source.json >> $OUT/j184-labelfree.txt
+# $PY $OUT/match.py $OUT/axes/j184.json $OUT/axes/j183.json >> $OUT/j184-labelfree.txt
+# score j184 326 > $OUT/j184-score.txt 2>&1                          # 2.3 s; no lead; stop rule holds, family stops
