@@ -5,6 +5,31 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Mock paper review round 29: the search stop goes in, scoped to what was tallied
+
+This session reviewed the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`) again as a hostile reviewer. Two
+things were new since round 28: D25, the refit interval on m15-source's lead over m23 on the fresh H27 seeds, which
+the orchestrator had added to Appendix D, and Jerry's decision to stop the method search on the H21b dev pool. The
+review is `results/h21/review-20261215-r29.md`. No score was computed and no score in the review moved.
+
+- **D25 checked.** The printed intervals match the report and `results.json`. One limit from the report is now
+  printed: a resample that draws a pair twice puts identical rows into the refit, which may widen the interval (not
+  measured). "Neither check" became "no check", since three checks now stand behind it.
+- **The stop is in the paper, written as a decision.** Section 3's running count says the search was stopped on
+  2026-12-14. One sentence in the Discussion and two in Appendix E's "Seed copies" paragraph give the tally: none of
+  the 52 tries since j71 has a point estimate above m23 on the rank-averaged score, and most lose on one unit whose
+  score for m23 rests mostly on one pair's seed copies (measured, from the synthesis's `tally.json`).
+- **One claim was narrowed.** `docs/STATUS.md` and the task brief say "0 of 325". The synthesis tallied only the 52
+  tries since j71, and on the top-10 score one of them, j138, is above m23 at the point (0.432 against 0.395,
+  interval including 0). The paper says 52 and names the metric. STATUS was left for the orchestrator to reword.
+- **Fresh pass.** The abstract and introduction numbers, Appendix A (all 126 table numbers, compared by script) and
+  Appendix C match their sources.
+- **Build.** 24 pages, body ends on page 9, no undefined references, no overfull boxes. Two small cuts in Appendix G
+  (a clause that repeated its heading, and a printed repository path) kept the Timeline from spilling onto page 25.
+
+Left open: anonymity packaging (concern 151), closed-loop round 2 (152), and the crash-type check on a pool with
+caption groups, which waits on files from Chris.
+
 ## 2026-12-14 — The H21b method search is stopped and m23 stays frozen
 
 Jerry decided to stop adding new grouping methods on the dev pool H21b. The synthesis (`results/h21/method-search-synthesis-20261214/report.md`) counted 325 tries, none with a point estimate above m23, and showed that the 52 tries since j71 fail for one shared reason: they keep the whole-route axes that already fix Wall and CustomObstacles, and then win or lose only on PedestriansOnRoad, which depends on a single 4-route group from m15. It also found no untried direction with a label-free reason to expect a different result, and that the dev pool can no longer test one cleanly. The search reopens only with scoring units that count a pair's seed copies once, a change to the template's fixed parts, and a pool nobody has read, which needs Savio time and Chris. The laptop's standing backlog (`~/autoresearch-local/role.md`) now sends agent slots to citation audits, review rounds and descriptive robustness checks instead.
