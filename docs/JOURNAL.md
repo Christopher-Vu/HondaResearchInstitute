@@ -5,6 +5,31 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Mock paper review round 27: crash type and m23's axis order go into the appendices
+
+This round played a hostile NeurIPS reviewer against the mock paper (`docs/mock-paper/neurips/main.tex`, an agent
+draft, not the paper). It took two new results and round 26's open items, and it reread Sections 1-3 and Appendix B
+against their sources. Full report: `results/h21/review-20261214-r27.md`.
+
+- **D20 is in Appendix G (post hoc, descriptive, measured).** Fail2Drive's types are close to single crash types. On
+  the dev pool, the infraction log's lead over behaviour (+0.081 [0.036, 0.121]) falls to −0.008 [−0.033, 0.012] when
+  chance keeps each route's crash type, so that lead is crash type. For m23 the check gives no reading. It had no
+  caption groups, so it says nothing directly about Finding 1. It stays out of the body, because the body never
+  uses the dev pool as evidence.
+- **D21 is in Appendix D (post hoc, descriptive, measured).** m15-source leads m23 on H27 by 0.027, only 0.007 above
+  its bar and with no interval. Most of that comes from m23's merge, which puts m15-source's own axes later in its
+  list. So D19's "m15-source wins every fold" is not a different grouping. The paragraph keeps every caveat and
+  selects nothing.
+- **Seed 29's GPU.** Appendix E now says that seed 29 drove on A5000 GPUs, from the job records, and that A5000 GPUs
+  alone do not make a pool low.
+- **Fresh pass.** Every number checked in Sections 1-3 and Appendix B matches its source. Two small fixes:
+  "172 of 257 pairs" now says "per-seed" (Fail2Drive has 100 pairs), and the claim that the finalists gained mostly
+  through Wall now has a source tag.
+- **Build (measured).** 24 pages, 0 undefined references, 0 overfull boxes, and the same line count on every body
+  page. The PDF is rebuilt.
+- **Left open.** Anonymity: the printed text names the cluster and the repository. Closed-loop round 2 still has no
+  interval. A crash-type check on a pool that has caption groups is suggested, not run.
+
 ## 2026-12-14 — D23: m15-source's lead over m23 on H27 is not shown by a pair bootstrap; the delay is
 
 D21 found that on the three-seed H27 pool (589 SimLingo routes, seeds 27 to 29) m15-source scores 0.027 above m23,
