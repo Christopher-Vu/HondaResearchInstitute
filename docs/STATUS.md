@@ -31,8 +31,8 @@ Last updated: 2026-12-14 PT late (H21b method search stopped; m23 frozen)
 ## Current position
 
 **2026-12-14 ~23:50 PT: the H21b method search is stopped (Jerry's decision); m23 stays frozen.** The synthesis
-`results/h21/method-search-synthesis-20261214/report.md` found 0 of 325 tries above m23 at the point estimate; the 52
-tries since j71 all lose the same way (route-L8 fixes Wall, every row turns on PedestriansOnRoad and m15's 4-route
+`results/h21/method-search-synthesis-20261214/report.md` tallied the 52 tries since j71 (of 325 in all): none is above m23's rank-averaged
+score even at the point (on top-10, j138 is above at the point, interval [-0.001, +0.327]), and all lose the same way (route-L8 fixes Wall, every row turns on PedestriansOnRoad and m15's 4-route
 group). Reopen only with pair-collapsed units, a changed template and an unread pool (needs Savio time and Chris).
 Agent slots now go to citation audits, review rounds and descriptive robustness checks. Blocked on Chris: the
 test-pool crash-type check (`results/h21/failure-type-null-testpool/report.md`) needs `caption-c/axes.json`,
