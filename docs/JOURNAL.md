@@ -5,6 +5,31 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Pair-collapsed rescore: the main rows when a pair's seed copies count once (D26)
+
+The scorer counts each failing route on its own, so the three seed copies of one Fail2Drive pair count three times,
+and a group made mostly of copies of one pair (m15's 4-route PedestriansOnRoad group, three copies of `f2d-86`) can
+carry a unit. This session rescored the stored axes of the main rows (m23, m40, j09, m15-source, route-L8 and the two
+B3 baselines) and the 27 rows since j123, counting each pair's slice route and twin route once. "Any copy" decided
+membership in the main rule; a majority rule and a rule that also merges slice and twin were checks. Nothing was
+refit and no method was scored; the protocol came first (`ba06cd4`). Report:
+`results/h21/pair-collapsed-rescore/report.md`.
+
+- **Locked reading: no clear answer (measured).** On H21b's three report units with the rank-averaged score, m23
+  stays first (0.283, then j139 0.277 and j193 0.273) and the order is kept (Kendall tau-b 0.810, bar 0.8). But
+  top-10, the majority rule and the six prereg units each have some row above m23 by point, mostly as they already
+  did at route level. No row's interval is above m23 on H21b. No sentence went to `research/findings.md`.
+- **What changes is separation, not order.** At pair level the intervals widen, and 9 of the 11 rows that were
+  below m23 are no longer separated from it; only j189 and B3-behaviour stay below.
+- **The `f2d-86` group still carries PedestriansOnRoad.** That unit is only 4 pairs, so the group, now 2 pairs, still
+  matches half of it (m23's top-10 there 0.444 to 0.500; 0.333 under the majority rule).
+- **H27 (seeds 27-29, 7 rows):** m23 is first on the report units in every cell. On the prereg units m15-source's
+  lead becomes +0.034 with a lower end of 0.00005 under the any-copy rule, and is not separated under the other two
+  rules: a lower end on the edge of 0, not a new result.
+
+Two gate values matched committed files only to rounding (up to 9e-17, different summation order), not bit for bit
+as the protocol said; the report records this.
+
 ## 2026-12-14 — The H21b method search is stopped and m23 stays frozen
 
 Jerry decided to stop adding new grouping methods on the dev pool H21b. The synthesis (`results/h21/method-search-synthesis-20261214/report.md`) counted 325 tries, none with a point estimate above m23, and showed that the 52 tries since j71 fail for one shared reason: they keep the whole-route axes that already fix Wall and CustomObstacles, and then win or lose only on PedestriansOnRoad, which depends on a single 4-route group from m15. It also found no untried direction with a label-free reason to expect a different result, and that the dev pool can no longer test one cleanly. The search reopens only with scoring units that count a pair's seed copies once, a change to the template's fixed parts, and a pool nobody has read, which needs Savio time and Chris. The laptop's standing backlog (`~/autoresearch-local/role.md`) now sends agent slots to citation audits, review rounds and descriptive robustness checks instead.
