@@ -27,6 +27,9 @@ says what they mean together; every number below is copied from them.
    just over the 0.02 bar), +0.034 of it because m23's round robin places m15-source's own axes later (dropped axes
    +0.010, route-L8 −0.017), the same on each seed; 55% is PedestriansOnRoad, where both rows hold the same 9-route
    axis but m23 puts it third instead of second (`results/h21/h27-m15-vs-m23/report.md`).
+   A pair-bootstrap interval on that lead (D23, post hoc, protocol aade95c, measured) reads "not shown": +0.027
+   [-0.012, +0.056] includes 0, while the delay term alone is shown at +0.034 [+0.014, +0.059]
+   (`results/h21/h27-m15-vs-m23-ci/report.md`).
 3. **Behaviour monitoring is at chance on the blind model** (0.95x), so "beats behaviour" is a weak bar there.
 4. **Targeted retraining did not measurably help PlanT 2.0** (+1.0 points [-4.1, 8.0], p 0.43). Layout
    collisions dominate (581 of 821 infractions for the released model), and targeted arms had more of them
