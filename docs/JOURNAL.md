@@ -5,6 +5,23 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Why m15-source beats m23 on the three-seed H27 pool: m23 places the same axes later
+
+D19 had found that on the three-seed H27 pool (fresh SimLingo seeds 27 to 29), m15-source wins every
+leave-one-seed-out fold and m23 wins none. m23 is built from m15-source. It takes one axis from m15-source, then one
+from route-L8, and so on, up to 10 axes. So this session asked where m23 loses to its own ingredient. It wrote the
+protocol first (911673e). It then split the gap on the stored axes into three exact parts: axes m23 drops, axes m23
+holds but places later, and what route-L8's axes add back (`results/h21/h27-m15-vs-m23/report.md`).
+
+The answer is clear by the fixed rule, though the lead is small (measured). m15-source scores 0.262 and m23 0.234, a
+lead of 0.027 against a bar of 0.02. Later placement accounts for +0.034, dropped axes for +0.010, and route-L8 for
+−0.017. The same part leads on each seed. Over half the lead is one unit, PedestriansOnRoad. Both rows hold the same
+9-route axis for it, but m23 puts that axis third instead of second. The top-10 metric, which ignores order, puts the
+smaller lead (0.022) on dropped small axes instead. Nothing was refit or selected, and H27's locked reading is
+unchanged. One sentence was added to `research/findings.md` item 2.
+
+---
+
 ## 2026-12-14 — Six stalled worker branches finished and landed while the laptop account is rate-limited
 
 The laptop's command-line Claude account hit its weekly limit at 02:54 and stopped six workers mid-task. This session runs on a different account, so it resumed all six as subagents, each in its own clone, then reviewed and merged them. What landed: the H27 selection-inflation check (it agrees with the H21b reading; see `results/h21/h27-selection-inflation/report.md`), three method families with no lead (j163-j164 recurrence, j173-j174 ordinal patterns, j168 VLAD stopped before scoring), citation audit round 19 and mock-paper review round 25.

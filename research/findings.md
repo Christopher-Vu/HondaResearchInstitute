@@ -22,7 +22,11 @@ says what they mean together; every number below is copied from them.
    seeds 25-26 outcomes were seen before the freeze is unrecorded (results/h21/freeze-provenance.md).
    The same check on the fresh three-seed H27 pool (D19, protocol 09f98d9, results/h21/h27-selection-inflation/)
    also shows no consistent drop: +0.012, -0.025, +0.006 over 9 stored groupings (measured), but there m23
-   wins no fold and its ingredient m15-source wins all three.
+   wins no fold and its ingredient m15-source wins all three. Decomposing that lead on the full pool (D21, post hoc,
+   protocol 911673e, measured) reads "delay" by the fixed rule: m15-source leads m23 by 0.027 (0.262 against 0.234,
+   just over the 0.02 bar), +0.034 of it because m23's round robin places m15-source's own axes later (dropped axes
+   +0.010, route-L8 −0.017), the same on each seed; 55% is PedestriansOnRoad, where both rows hold the same 9-route
+   axis but m23 puts it third instead of second (`results/h21/h27-m15-vs-m23/report.md`).
 3. **Behaviour monitoring is at chance on the blind model** (0.95x), so "beats behaviour" is a weak bar there.
 4. **Targeted retraining did not measurably help PlanT 2.0** (+1.0 points [-4.1, 8.0], p 0.43). Layout
    collisions dominate (581 of 821 infractions for the released model), and targeted arms had more of them
