@@ -5,6 +5,28 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-15 — Consistency pass: findings checked against the 2026-12-14/15 results
+
+Many results landed on 2026-12-14 and 15. This session (task O2) checked that `research/findings.md` states each one
+no wider than its source report. It computed nothing. Full record: `results/h21/consistency-20261215/report.md`.
+
+- **Four sentences said more than their sources, and each was narrowed in place.** (a) D19's "m23 wins no fold" holds
+  on the prereg primary units only; on the reports' three units m23 wins all three folds. (b) D21's "m15-source leads
+  m23 by 0.027" is now marked as a point estimate, superseded by D23, which finds the lead not shown; D23's sentence
+  now says its axes were held fixed. (c) The pair-leverage bullet spoke of m23's "lead" over behaviour; it now says
+  that lead's pair-bootstrap interval, +0.057 [−0.004, +0.135], already includes 0. (d) The search-synthesis bullet
+  said "none above m23" with no metric; it now says rank-averaged, names j138 as above m23 on top-10 at the point
+  (0.432 against 0.395, interval including 0), and says j193 and j194 reorder m23's axes instead of pooling a new
+  source.
+- **Two facts were added.** Jerry's 2026-12-14 decision to stop the method search, with its reopening conditions, and
+  the seed-29 GPU correction (A5000, from the Savio job records), placed beside the seed-pairs sentence.
+- **D20, D22, D25 and D26 stay out of findings on purpose.** Each protocol allows a findings sentence only for a clear
+  reading, and none had one. Their labels do not contradict anything findings now says.
+- **Stale lines elsewhere were listed, not fixed:** the research page still calls the TF++ retraining test queued and
+  its secondary checks pending, and its method-search section says 242 tries; the v3 poster says m23 "fell to 1.27x"
+  on fresh seeds, while the locked reading is no conclusion; the comparison table's "219 tries" is the prereg-tag
+  count. Eleven items in all, in the report.
+
 ## 2026-12-15 — Citation audit round 22: the density-peak and axis-order reports
 
 This session checked the outside works cited by the two newest method reports, j188 (density-peak clustering) and
