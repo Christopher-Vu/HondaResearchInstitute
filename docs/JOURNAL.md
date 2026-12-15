@@ -5,6 +5,14 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Method family j188-j189, density-peak clustering: no lead
+
+This session tried one new way to group SimLingo's failing routes on the H21b development pool (593 routes, seeds 24 to 26). The aim was to keep the small, separate groups that m23 depends on. Every recent try has lost the PedestriansOnRoad failure type, because none keeps m15's 4-route group; m15 is the Ward clustering that m23's window part comes from. Density-peak clustering (Rodriguez and Laio 2014; unverified, not in the citation ledger) gives each route a density and a distance to the nearest denser route. It then makes centres of the routes that score high on both. With a density taken from the distance to the 3rd nearest route, a group's size drops out of the score. The reason, the rule and a synthetic test were committed before any H21b output (`b38a556`).
+
+The method did make small separate groups (measured: nine groups of 4 to 9 routes by cut 12, none of 1 or 2). It still scored below m23: rank-averaged 0.197 for j188 and 0.154 for j189, against 0.288, with intervals for the difference of [−0.234, +0.006] and [−0.276, −0.025]. Both rows kept m23's Wall score and lost PedestriansOnRoad. m15's 4-route group is one of the method's own groups. It is very far from the other routes but sparse inside, so the method ranks it 10th of 10, and it never reaches the pooled axes.
+
+No lead, so nothing was frozen and H27 was not read. The family stopped after 2 of its 5 tries, which are tries 322 and 323 (main holds 321). The only remaining move would rank that group higher, and the choice to do so would come from the scores already read. So it was not run, as in j68 and j99. Details: `results/h21/j188/report.md` and the j188 section of `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
 ## 2026-12-14 — Mock paper review round 27: crash type and m23's axis order go into the appendices
 
 This round played a hostile NeurIPS reviewer against the mock paper (`docs/mock-paper/neurips/main.tex`, an agent
