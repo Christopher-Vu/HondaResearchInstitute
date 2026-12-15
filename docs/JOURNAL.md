@@ -5,6 +5,28 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-15 — Stale lines on the research page, posters and comparison table brought up to date
+
+The consistency pass earlier today (`results/h21/consistency-20261215/report.md`) listed eleven lines on user-facing
+pages that no longer matched their sources. This session (task P1) fixed them in wording and numbers only, with no
+change to layout, styling or images. Each line, before and after, with its source, is in
+`results/h21/consistency-20261215/fixes.md`.
+
+- **Research page (`dashboard/`).** The TransFuser++ (TF++) retraining test no longer reads as queued, and its
+  secondary checks now carry their scores from `results/closed-loop/checks-T-fixed.json`. The method-search section
+  now says the pool was read by 325 tries when the search stopped on 2026-12-14. "No new method above 0.167 on
+  pedestrians" is scoped to the ten methods of 2026-12-01; of the 52 later tries tallied, six reach m23's 0.444 there,
+  all with m23's own 4-route group (a count of `tally.txt`). The fresh-seed text adds the descriptive three-seed read
+  (m23 2.78) and that the two-seed reading depends on window and top-k. The intro mentions TF++, and the timeline
+  gains the H27 read, the TF++ read and the search stop. The "independent rescore" items stay: they are still open.
+- **Posters.** Poster v3 no longer says m23 "fell to 1.27×"; it gives 1.27 (two seeds), 2.78 (three) and the locked
+  no conclusion, in one word fewer. `poster/README.md` now names `score-T.json` among the figure sources and says the
+  committed v3 PDF and preview predate this fix. Poster v2 is history and is not linked as current, so it was left.
+- **Comparison table.** "219 tries" stays as the count at the prereg tag, with 325 added beside it.
+
+Not done: the dashboard typecheck and build, because `dashboard/node_modules` is missing and nothing was installed.
+Poster v3 was rendered headless and nothing overflows; the PDF and PNG exports were not regenerated.
+
 ## 2026-12-15 — Mock review round 30: how the paper frames its post hoc checks
 
 This session reviewed the mock NeurIPS paper (`docs/mock-paper/neurips/main.tex`) as a hostile statistician. A
