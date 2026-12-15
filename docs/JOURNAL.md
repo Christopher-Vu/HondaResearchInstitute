@@ -5,6 +5,31 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Mock paper review round 29: the search stop goes in, scoped to what was tallied
+
+This session reviewed the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`) again as a hostile reviewer. Two
+things were new since round 28: D25, the refit interval on m15-source's lead over m23 on the fresh H27 seeds, which
+the orchestrator had added to Appendix D, and Jerry's decision to stop the method search on the H21b dev pool. The
+review is `results/h21/review-20261215-r29.md`. No score was computed and no score in the review moved.
+
+- **D25 checked.** The printed intervals match the report and `results.json`. One limit from the report is now
+  printed: a resample that draws a pair twice puts identical rows into the refit, which may widen the interval (not
+  measured). "Neither check" became "no check", since three checks now stand behind it.
+- **The stop is in the paper, written as a decision.** Section 3's running count says the search was stopped on
+  2026-12-14. One sentence in the Discussion and two in Appendix E's "Seed copies" paragraph give the tally: none of
+  the 52 tries since j71 has a point estimate above m23 on the rank-averaged score, and most lose on one unit whose
+  score for m23 rests mostly on one pair's seed copies (measured, from the synthesis's `tally.json`).
+- **One claim was narrowed.** `docs/STATUS.md` and the task brief say "0 of 325". The synthesis tallied only the 52
+  tries since j71, and on the top-10 score one of them, j138, is above m23 at the point (0.432 against 0.395,
+  interval including 0). The paper says 52 and names the metric. STATUS was left for the orchestrator to reword.
+- **Fresh pass.** The abstract and introduction numbers, Appendix A (all 126 table numbers, compared by script) and
+  Appendix C match their sources.
+- **Build.** 24 pages, body ends on page 9, no undefined references, no overfull boxes. Two small cuts in Appendix G
+  (a clause that repeated its heading, and a printed repository path) kept the Timeline from spilling onto page 25.
+
+Left open: anonymity packaging (concern 151), closed-loop round 2 (152), and the crash-type check on a pool with
+caption groups, which waits on files from Chris.
+
 ## 2026-12-14 — Pair-collapsed rescore: the main rows when a pair's seed copies count once (D26)
 
 The scorer counts each failing route on its own, so the three seed copies of one Fail2Drive pair count three times,

@@ -361,13 +361,15 @@ was tagged. Exploratory tries on the dev pool continued after the tag, and the
 % measured (review 2026-12-14 r26, concern 164 follow-up): the orchestrator's first reconciled line since :1415, "[Orchestrator count reconciliation on main: j153 = 312, j154 = 313, so j158 = 314 and j159 = 315; 315 methods tried in total.]" (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2883); the newest count line "317 + 2 = 319 methods tried" after j164 (:2937); j173-j174 "315 + 2 = 317" (:2918); j168 "315 methods tried, unchanged", not scored (:2898); recounted here: after "230 methods tried in total" (:1415), 37 exploratory tables hold 92 try rows, minus the unscored j72, j84 and j168, 230 + 89 = 319; "at least" stays because tries run in parallel worktrees and 319 is not an orchestrator-reconciled line
 % measured: running count after j184 on main: Fisher-vector family j178 stopped at its label-free rule (not scored); kernel two-sample (MMD) family j183-j184 scored as tries 320-321, no lead (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md, j178+ and j183+ sections; results/h21/j178/report.md, results/h21/j183/report.md); 319 + 2 = 321; not reconciled, so "at least" stays; orchestrator 2026-12-14
 % measured: running count after j194 on main: density-peak family j188-j189 (tries 322-323) and label-free axis-order family j193-j194 (tries 324-325), no lead (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md, j188+ and j193+ sections; results/h21/j188/report.md, results/h21/j193/report.md); 321 + 4 = 325; not reconciled, so "at least" stays; orchestrator 2026-12-14
-running count reached at least 325 by \mbox{2026-12-14}; none of them entered this
-comparison.
+% decision, not a result: the H21b method search was stopped on 2026-12-14 and m23 stays frozen (docs/STATUS.md, "2026-12-14 ~23:50 PT: the H21b method search is stopped (Jerry's decision); m23 stays frozen"; docs/JOURNAL.md, 2026-12-14 entry "The H21b method search is stopped and m23 stays frozen"; commit 4a09287); VARIANTS.md ends with the j193-j194 stop line, "323 + 2 = 325 methods tried", and holds no later try; "at least" stays, as 325 is still not an orchestrator-reconciled line; review 2026-12-15 r29 fix (c), concern 184
+running count reached at least 325 by \mbox{2026-12-14}, when the search was
+stopped; none of them entered this comparison.
 % measured: freeze record: finalists chosen "on the full dev record (A2's list)": score on SimLingo's test pool (sprint_score.py, mean over gaps of the best Jaccard among the first 10 distinct axes; gaps PedestriansOnRoad, FullyBlocked, BadParking; m23 0.372, m40 0.398), the H21 seed-24 replication as context (CustomObstacles, Wall, PedestriansOnRoad; m23 0.364, "the gain is on Wall"), stability under resampling (docs/prereg-fail2drive.md:145, :191-195, :212-217; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:8-9, :120-123, :615, :672, :706, :718, :864, :911-918); SimLingo primary units incl. all three gaps (docs/research/comparison-table.md, Where the leads come from); later dev reports use CustomObstacles, PedestriansOnRoad, Wall (results/h21/top10-secondary/protocol.md:22-23); review 2026-12-09 r6 fix (a)
 % date: tag f2d-freeze-1 2026-11-16 23:03 PT (git tag); dev-pool seeds 25 and 26 first cached 2026-11-19, job 41570198 (docs/JOURNAL.md, 2026-11-19 entry "H21b caches built"); review 2026-12-09 r6 fix (a)
 % date: tag f2d-freeze-1 tagger date 2026-11-16 23:03:05 -0800, i.e. 2026-11-17 07:03 UTC; docs/paper/prereg.tex:27 and docs/JOURNAL.md (2026-11-17 entry "The freeze: m23 and m40 go to TransFuser++") use 2026-11-17 (git for-each-ref refs/tags/f2d-freeze-1); review 2026-12-09 r7 fix (d)
 % review 2026-12-11 r20 (reviewer edit 5): the Pacific/UTC detail is cut; the tags above and below are kept; the date is the UTC date, as in docs/paper/prereg.tex:27 and docs/JOURNAL.md
-The finalists were frozen on 2026-11-17 (UTC, tag \code{f2d-freeze-1}) by top-10
+% review 2026-12-15 r29 fix (d): the added clause above moved a line break into this date ("2026-" / "11-17"); \mbox keeps it and the tag name whole, as for 2026-12-14 above
+The finalists were frozen on \mbox{2026-11-17} (UTC, tag \mbox{\code{f2d-freeze-1}}) by top-10
 best match (the best Jaccard among a row's first 10 distinct axes, averaged over
 units) on SimLingo's test pool over three types fixed before the search,
 PedestriansOnRoad, FullyBlocked and BadParking (m23 0.372, m40 0.398), with
@@ -929,7 +931,12 @@ That pattern fits selection on SimLingo's pools, but three things stop us
 calling it selection. The infraction log, which no search touched, also fell. TF++ has no floor, and its
 comparison with behaviour does not support the pattern. On fresh seeds the
 locked test read no conclusion, and m23's ratio moved with the pool more than
-the infraction log's did. We draw two lessons: a method chosen on one model's
+the infraction log's did.
+% measured (post hoc, descriptive; synthesis protocol 94f78db committed before tally and report 8eed9c5, 90e3231): over the 52 scored tries since j71 (tries 274-325, 26 families), rank-averaged minus m23 on the dev reports' three units, point above 0 in 0 of 52; PedestriansOnRoad top-10 below m23's 0.444 in 46 of 52; f2d-86 holds 62% to 65% of m23's PedestriansOnRoad unit score (results/h21/method-search-synthesis-20261214/tally.txt, tally.json counts; report.md, Answers 1-4; results/h21/pair-influence/report.md:6-7); the tally covers 52 tries, not all 325, and on top-10 j138 is above m23 at the point (Appendix E, Seed copies); the stop is a decision, not a result (docs/STATUS.md, 2026-12-14 ~23:50 PT; commit 4a09287); review 2026-12-15 r29 fix (c), concern 184
+We stopped the dev-pool search when none of its last 52 tries beat m23's
+rank-averaged score even at the point; most lost on one unit, on which m23's
+score rests mostly on one pair's seed copies (Appendix~\ref{app:h27}).
+We draw two lessons: a method chosen on one model's
 pool needs a blind model, and a rival baseline needs a chance floor, because
 beating behaviour can be a weak bar. We list what limits these
 readings; Appendix~\ref{app:limits} gives each in full.
@@ -1200,6 +1207,7 @@ wholly above 0, and $[0.001, 0.078]$ with refitting) because m23 places
 m15-source's own axes later, which the rank-averaged score penalises; 0.010
 from m15-source axes that m23 drops; and $-0.017$ from the whole-route list's
 axes.
+% review 2026-12-15 r29 check, concern 185: the orchestrator's D25 clauses match results/h21/h27-m15-vs-m23-refit/report.md (Answer; Row table, bootstrap seed 0: G [-0.103, +0.045], delay [+0.001, +0.078]; seed 1 [-0.102, +0.043], [+0.002, +0.077]); protocol 249a7cc before run 53c8ded before report f2f0a0d (git log); fix (c): the report's limit "A pair drawn twice puts identical rows into the PCA and the Ward tree ... Part of that change may come from the duplicate rows rather than from the pairs themselves (not measured)" is added below; fix (d): "neither check" had three referents (D21, D23, D25), now "no check"; the report's overall label "not clear" (route-L8's upper bound -0.0002 on seed 0, 0.000 on seed 1) is not printed, since the paragraph prints no route-L8 interval and the lead and delay labels match D23's on both seeds
 % review 2026-12-14 r28 fix (d), concern 178: after D23's interval was inserted, "that check's rule" could mean D23's; the reading "delay" is D21's (results/h21/h27-m15-vs-m23/report.md:9-34), and D23 selects nothing either (results/h21/h27-m15-vs-m23-ci/report.md, Limits)
 By the decomposition's rule the lead is axis order, on each seed alike, and
 55\% of it is PedestriansOnRoad, where both rows hold the same 9-route axis,
@@ -1207,8 +1215,9 @@ second in m15-source and third in m23. On the top-10 best match, which ignores
 order, the lead (0.022) comes instead from dropped axes. So m15-source's wins
 above mostly reflect how m23 merges its lists, not a different grouping. All
 axes were fit on the whole pool, so the per-seed numbers are not held out; one
-route moved in or out of a best axis could change the reading; and neither
-check selects anything.
+route moved in or out of a best axis could change the reading; a refit takes
+a pair drawn twice as identical rows, which may widen it; and no check
+selects anything.
 
 % measured (post hoc): medians over 10 draws; m23 1.51, 1.85, 2.02 at 34, 50, 67 pairs and 2.11 at 100; m40 1.50, 1.83, 1.82, 1.86; query-mean 1.46, 1.84, 2.06, 2.32; B3-behaviour 1.57, 1.65, 1.46, 1.48; B3-infraction 2.20, 2.11, 2.09, 2.38 (results/h21/pool-size/report.md)
 A second check, also committed before it ran, varied pool size alone. It cut
@@ -1542,6 +1551,13 @@ that, like m23, merge a list of their own with m23's whole-route list: the
 mean deficit is 0.086 ($[-0.037, 0.219]$, so not shown to differ from 0), and
 it is 0.263 on PedestriansOnRoad against $-0.004$ and 0.000 on the other two
 units. No group of the whole-route list scores above 0.068 on that unit.
+% measured (post hoc, descriptive; protocol 94f78db committed before tally.py, tally and report 8eed9c5, family-count fix 90e3231; git log -- results/h21/method-search-synthesis-20261214/): rows = every scored try with id 71 or more holding rankavg-<id>-vs-m23.json and report-<id>.json: 52 rows, 26 families, tries 274-325 after reconciliation; rank-averaged on CustomObstacles, Wall, PedestriansOnRoad, m23 0.2884, rows 0.154-0.288; minus m23 point above 0 in 0 of 52 (largest -0.0001, j139), interval wholly below 0 in 21, above 0 in 0; PedestriansOnRoad top-10 below m23's 0.444 in 46 of 52; median PedestriansOnRoad share of the rank-averaged deficit 0.82; Wall top-10 equal to m23's 0.529 in 52 of 52; top-10 m23 0.395 (0.210 / 0.529 / 0.444), j138 0.432 (0.210 / 0.529 / 0.556), the only row above at the point, minus m23 +0.037 [-0.001, +0.327] (results/h21/j138/report.md, score table); the six rows matching 0.444 on the unit all hold the 4-route group and were built on m15's own points or m23's own axes; intervals against m23 reach a median 0.134 below the point, "an extrapolation, not a measurement", not printed; recommendation to stop "a judgment and not a result" (results/h21/method-search-synthesis-20261214/report.md, Answers 1-4, section 1 counts table, Limits; tally.txt; tally.json counts and rows, recounted here); the stop: docs/STATUS.md 2026-12-14 ~23:50 PT, commit 4a09287; review 2026-12-15 r29 fix (c), concern 184
+% review 2026-12-15 r29 fix (a), concern 186: docs/STATUS.md and the brief say 0 of 325 tries above m23 at the point; the synthesis tallies only the 52 tries since j71, and only the rank-averaged score holds 0 (top-10: j138 above), so the paper states 52 and the metric
+A tally of the 52 tries since j71, its protocol committed first, found the
+same: none has a rank-averaged point estimate above m23 (21 are wholly below),
+and 46 match this unit worse, which holds a median 82\% of each lower row's
+deficit. On top-10, j138 is above at the point (0.432 against 0.395; interval
+includes 0). We then stopped the search, a decision that selects nothing.
 % measured (post hoc): pair key = base_id with -sNN stripped; floors H21b 0.0901 (route) and 0.1336 (pair), H27 0.0985 and 0.1367; m23 score 0.190 -> 0.193, ratio 2.107 -> 1.442; 174 failing routes -> 59 failing pairs; pair ratios H21b -> H27: m23 1.442 -> 1.067, B3-infraction 1.562 -> 1.630, B3-behaviour 1.116 -> 1.225; drops m23 0.376 [-0.162, 0.844], B3-infraction -0.068, B3-behaviour -0.109; "no interval was computed for the difference between drops"; drop reading "no clear finding (bands differ)"; H27 no_conclusion unchanged (results/h21/seed-repeat-inflation/report.md:20-34, :94-101, :121-128, :158; seed-repeat.json, read in this review); review 2026-12-11 r19 fix (c), concern 117
 Counted by distinct pairs instead of routes, m23's dev-pool score barely moves
 (0.190 to 0.193), but its ratio falls from 2.11 to 1.44, because 174 failing
@@ -1730,8 +1746,9 @@ same kind of control.
         % measured: query-mean upper end 0.138, img-mean 0.160 on UniAD primary (comparison-table.md, Final UniAD read)
         activation leads of up to 0.138 and 0.160 on UniAD.
   % measured: 42 intervals, B3-infraction lower end 0.002, m23 upper end -0.002 (comparison-table.md, Final UniAD read) -- tag reused from ../main.tex
+  % review 2026-12-15 r29 fix (d), concern 187: ", and none is corrected for the others" repeated the bullet's own heading; cut to keep the Timeline on page 21
   \item \textbf{Many intervals, none corrected.} The final table holds 42
-        intervals, and none is corrected for the others. Two cells exclude 0 by
+        intervals. Two cells exclude 0 by
         only 0.002 (B3-infraction's lower end and m23's upper end on UniAD's
         primary units). Their sign could change under another bootstrap run.
   % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
@@ -1776,8 +1793,8 @@ same kind of control.
         groups with each row's own sizes, needs the rows' groups and has not run.
         The floor scores each row as a single grouping, while the caption row is
         a median over six runs. Whether UniAD rows' axes hold passing routes,
-        which would make the floor more generous, is unverified
-        (\code{results/h21/chance-floor/report.md}, Caveats).
+        which would make the floor more generous, is unverified.
+        % review 2026-12-15 r29 fix (d), concern 187: the printed repository path "(results/h21/chance-floor/report.md, Caveats)" is cut; it is a source pointer that belongs in a tag (concern 151, anonymity), and the cut frees the line that the r29 additions took; source: results/h21/chance-floor/report.md, Caveats
         % measured (post hoc): ratio intervals exist for the dev pool and H27 only; H21b m23 2.11, bootstrap median 1.82 [1.06, 2.63]; percentile intervals biased low because a resampled pool's floor rises (results/h21/floor-ratio-ci/report.md, Part 1); UniAD floor from table counts only, no UniAD file read (results/h21/chance-floor/report.md:116-118); review 2026-12-09 r6 fix (c)
         Retention and the test-pool and UniAD floor ratios have no interval.
         The UniAD floor was built from counts alone, and an interval would need
