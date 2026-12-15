@@ -56,3 +56,6 @@ score() {  # id, try number (as results/h21/j173/commands.sh)
 # $PY $OUT/match.py $OUT/axes/j184-source.json $OUT/axes/j183-source.json >> $OUT/j184-labelfree.txt
 # $PY $OUT/match.py $OUT/axes/j184.json $OUT/axes/j183.json >> $OUT/j184-labelfree.txt
 # score j184 326 > $OUT/j184-score.txt 2>&1                          # 2.3 s; no lead; stop rule holds, family stops
+# Renumbered (coordinator, 2026-12-14): the Fisher-vector worker (j178) stopped before scoring, so no try used 320-324.
+# score j183 320 > $OUT/j183-score.txt 2>&1                          # byte-identical to try 325 apart from the try label
+# score j184 321 > $OUT/j184-score.txt 2>&1                          # byte-identical to try 326 apart from the try label

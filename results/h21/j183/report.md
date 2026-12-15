@@ -3,8 +3,7 @@
 Laptop worker 20261214-180000-a31 (task A31), 2026-12-14. **No lead.** Neither scored row's rank-averaged difference
 from m23 has its 95% interval above zero: j183 −0.089 [−0.236, +0.003] and j184 −0.089 [−0.229, +0.014] (both
 measured). There is no `heldout-protocol.md`, and H27 was not read. The family stopped after 2 of its 5 tries under its
-stop rule. By this worker's count H21b has now been read by 326 tries (`origin/main` holds 319; another worker holds 320
-to 324; the orchestrator renumbers on landing). So nothing here is a result.
+stop rule. H21b has now been read by 321 tries (`origin/main` holds 319; j183 and j184 are tries 320 and 321, renumbered 2026-12-14 from 325-326: the Fisher-vector worker (j178) stopped before scoring, so no try used 320-324). So nothing here is a result.
 
 Comparing routes by the whole distribution of their frames, through a Gaussian kernel, gives m15's grouping back until
 the kernel is narrow. When it is narrow enough to see past the mean, the grouping changes, but the score falls into the
@@ -121,8 +120,8 @@ from `floor.py`. It is descriptive and did not enter any decision.
 
 | id | top-10 (CustomObstacles / Wall / PedestriansOnRoad) | top-10 minus B3-behaviour | top-10 minus m23 | rank-averaged (per unit), minus B3-behaviour / minus m23 | floor ratio; margin over m23 | try |
 |---|---|---|---|---|---|---|
-| j183 | 0.269 (0.210 / 0.529 / 0.068) | +0.117 [−0.025, +0.276], p 0.062 | −0.125 [−0.318, +0.000], p 0.999 | 0.200 (0.189 / 0.351 / 0.058): +0.084 [−0.003, +0.185] / −0.089 [−0.236, +0.003] | 1.919; −0.189 [−1.085, +0.635] | 325 |
-| j184 | 0.271 (0.210 / 0.529 / 0.073) | +0.119 [−0.004, +0.281], p 0.032 | −0.124 [−0.312, +0.021], p 0.902 | 0.199 (0.178 / 0.356 / 0.064): +0.084 [+0.007, +0.172] / −0.089 [−0.229, +0.014] | 1.189; −0.919 [−1.733, −0.114] | 326 |
+| j183 | 0.269 (0.210 / 0.529 / 0.068) | +0.117 [−0.025, +0.276], p 0.062 | −0.125 [−0.318, +0.000], p 0.999 | 0.200 (0.189 / 0.351 / 0.058): +0.084 [−0.003, +0.185] / −0.089 [−0.236, +0.003] | 1.919; −0.189 [−1.085, +0.635] | 320 |
+| j184 | 0.271 (0.210 / 0.529 / 0.073) | +0.119 [−0.004, +0.281], p 0.032 | −0.124 [−0.312, +0.021], p 0.902 | 0.199 (0.178 / 0.356 / 0.064): +0.084 [+0.007, +0.172] / −0.089 [−0.229, +0.014] | 1.189; −0.919 [−1.733, −0.114] | 321 |
 
 The rivals were scored on the same manifest and bootstrap. m23 is at 0.288 rank-averaged (0.189 / 0.351 / 0.325;
 top-10 0.395). B3-behaviour is at 0.116 and B3-infraction at 0.252. Both rows have a recall at Jaccard 0.5 of 0.33 and
@@ -164,7 +163,7 @@ no label-free sign of a different grouping.
 
 ## Limits
 
-- This is dev-only and post-selection. By this worker's count, H21b has been read by 326 tries. SimLingo's outcomes
+- This is dev-only and post-selection. H21b has been read by 321 tries. SimLingo's outcomes
   were read before scoring.
 - The Gretton et al. 2012 citation is not in the citation ledger, so it is unverified.
 - The rule's grid is coarse (factors of 2). The pick, c = 0.25, was the only scale under the line.
@@ -173,8 +172,8 @@ no label-free sign of a different grouping.
 - The diagnostic rerun of j183 (`diag/`) was made after j183's score and before j184's row. It added two printed
   numbers and reproduced j183's axes exactly (best match 1.00 for all 10).
 - Pair copies across seeds inflate route-level groupings on H21b (`results/h21/seed-repeat-inflation/report.md`).
-- The tried count is this worker's own (319 on `origin/main` `ca0448d`, plus 5 held by another worker). The orchestrator
-  reconciles.
+- The tried count: 319 on `origin/main` (`ca0448d`), then j183 and j184 as 320 and 321. They were first scored as 325 and
+  326; the rescore under the new numbers is byte-identical apart from the try label (checked with `diff`).
 
 ## Files and cost
 
