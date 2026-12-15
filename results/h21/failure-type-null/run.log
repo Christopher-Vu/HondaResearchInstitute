@@ -1,0 +1,144 @@
+/opt/miniconda3/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:4597: RuntimeWarning: invalid value encountered in add
+  lerp_interpolation = add(a, diff_b_a * t, out=... if out is None else out)
+{
+ "cell": "rescore_primary / priority / RA",
+ "readings": {
+  "m23": "mixed",
+  "m40": "mixed",
+  "j09": "mixed",
+  "B3_behaviour": "no reading",
+  "B3_infraction": "type-explained"
+ },
+ "m23_lead_over_B3_behaviour": "lead not shown",
+ "raw_lead_interval_includes_0": true
+}
+{
+ "reports/m23": {
+  "N_U_minus_chance_json": 6.819205211604229e-05,
+  "passes": true
+ },
+ "reports/m40": {
+  "N_U_minus_chance_json": 0.00031503879935382284,
+  "passes": true
+ },
+ "reports/j09": {
+  "N_U_minus_chance_json": 3.5596870562162874e-05,
+  "passes": true
+ },
+ "reports/B3_behaviour": {
+  "N_U_minus_chance_json": 0.0002474083256863435,
+  "passes": true
+ },
+ "reports/B3_infraction": {
+  "N_U_minus_chance_json": 0.00019172714506877908,
+  "passes": true
+ },
+ "rescore_primary/m23": {
+  "N_U_minus_chance_json": 0.0001650411570882221,
+  "passes": true
+ },
+ "rescore_primary/m40": {
+  "N_U_minus_chance_json": 5.5756836532736e-05,
+  "passes": true
+ },
+ "rescore_primary/j09": {
+  "N_U_minus_chance_json": 0.00011759232816326015,
+  "passes": true
+ },
+ "rescore_primary/B3_behaviour": {
+  "N_U_minus_chance_json": 3.1132934458152905e-05,
+  "passes": true
+ },
+ "rescore_primary/B3_infraction": {
+  "N_U_minus_chance_json": 0.00013065522847810485,
+  "passes": true
+ }
+}
+
+== reports priority/RA
+m23            obs 0.2884 N_U 0.1117 N_S 0.1241 E_U +0.1767 E_S +0.1643 R 0.9298502521171392 [0.698188414752992, 0.9828270069162925] beyond type
+m40            obs 0.1992 N_U 0.1086 N_S 0.1155 E_U +0.0906 E_S +0.0837 R 0.9243272032556379 undefined no reading
+j09            obs 0.1871 N_U 0.1140 N_S 0.1371 E_U +0.0731 E_S +0.0501 R 0.6848593888606451 [-0.07591370157942123, 0.8580481542178485] mixed
+B3_behaviour   obs 0.1157 N_U 0.1085 N_S 0.1159 E_U +0.0073 E_S -0.0002 R -0.027592443897711788 undefined no reading
+B3_infraction  obs 0.2523 N_U 0.1111 N_S 0.2451 E_U +0.1412 E_S +0.0072 R 0.0508244935386535 [-0.21525545962563225, 0.23749314054109794] type-explained
+  m23 - B3_behaviour: raw +0.1727 [0.0333 0.3401] cond +0.1645 [0.0223 0.3237]
+  m23 - B3_infraction: raw +0.0361 [-0.1009  0.2077] cond +0.1572 [0.0033 0.319 ]
+  m40 - B3_behaviour: raw +0.0834 [-0.0082  0.1996] cond +0.0839 [-0.0101  0.1954]
+  B3_infraction - B3_behaviour: raw +0.1366 [0.0743 0.2004] cond +0.0074 [-0.0175  0.0409]
+
+== reports priority/T10
+m23            obs 0.3946 N_U 0.1218 N_S 0.1383 E_U +0.2728 E_S +0.2563 R 0.9394545338741332 [0.7663598758369229, 0.988497362267107] beyond type
+m40            obs 0.3102 N_U 0.1172 N_S 0.1296 E_U +0.1930 E_S +0.1806 R 0.9356615335945015 undefined no reading
+j09            obs 0.2983 N_U 0.1247 N_S 0.1659 E_U +0.1736 E_S +0.1324 R 0.7626985420166525 [0.31325707747126286, 0.8824142268027936] mixed
+B3_behaviour   obs 0.1523 N_U 0.1179 N_S 0.1435 E_U +0.0344 E_S +0.0088 R 0.2556775360614814 undefined no reading
+B3_infraction  obs 0.2869 N_U 0.1176 N_S 0.2789 E_U +0.1693 E_S +0.0079 R 0.04678193741279065 [-0.2413622338904701, 0.2189177739825161] type-explained
+  m23 - B3_behaviour: raw +0.2424 [0.0406 0.4501] cond +0.2475 [0.0383 0.4478]
+  m23 - B3_infraction: raw +0.1078 [-0.0906  0.3349] cond +0.2484 [0.0213 0.4496]
+  m40 - B3_behaviour: raw +0.1579 [-0.0314  0.4059] cond +0.1718 [-0.0261  0.4062]
+  B3_infraction - B3_behaviour: raw +0.1346 [0.0599 0.2026] cond -0.0009 [-0.041   0.0446]
+
+== reports exact/RA
+m23            obs 0.2884 N_U 0.1117 N_S 0.1273 E_U +0.1767 E_S +0.1611 R 0.9115707517343433 [0.7167565305139831, 0.9986161750881087] beyond type
+m40            obs 0.1992 N_U 0.1086 N_S 0.1138 E_U +0.0906 E_S +0.0854 R 0.9429750649986884 undefined no reading
+j09            obs 0.1871 N_U 0.1140 N_S 0.1391 E_U +0.0731 E_S +0.0480 R 0.6568941689805943 [-0.153769739011688, 0.8379381291018873] mixed
+B3_behaviour   obs 0.1157 N_U 0.1085 N_S 0.1152 E_U +0.0073 E_S +0.0005 R 0.07236432520437266 undefined no reading
+B3_infraction  obs 0.2523 N_U 0.1111 N_S 0.2523 E_U +0.1412 E_S -0.0000 R -1.690939824138049e-14 [-4.754264561654948e-14, 5.117744507743066e-14] type-explained
+  m23 - B3_behaviour: raw +0.1727 [0.0333 0.3401] cond +0.1606 [0.0162 0.3103]
+  m23 - B3_infraction: raw +0.0361 [-0.1009  0.2077] cond +0.1611 [0.0166 0.3115]
+  m40 - B3_behaviour: raw +0.0834 [-0.0082  0.1996] cond +0.0849 [-0.0101  0.1927]
+  B3_infraction - B3_behaviour: raw +0.1366 [0.0743 0.2004] cond -0.0005 [-0.003   0.0014]
+
+== reports exact/T10
+m23            obs 0.3946 N_U 0.1218 N_S 0.1434 E_U +0.2728 E_S +0.2512 R 0.9207995197056212 [0.7068688742449452, 0.9895839010726684] beyond type
+m40            obs 0.3102 N_U 0.1172 N_S 0.1303 E_U +0.1930 E_S +0.1799 R 0.9324316546912753 undefined no reading
+j09            obs 0.2983 N_U 0.1247 N_S 0.1706 E_U +0.1736 E_S +0.1277 R 0.7352138659247783 [0.2895565955504911, 0.8651402838960002] mixed
+B3_behaviour   obs 0.1523 N_U 0.1179 N_S 0.1470 E_U +0.0344 E_S +0.0053 R 0.15250145351660901 undefined no reading
+B3_infraction  obs 0.2869 N_U 0.1176 N_S 0.2869 E_U +0.1693 E_S -0.0000 R -2.622838876498012e-14 [-4.844607683500677e-14, 4.605827290334243e-14] type-explained
+  m23 - B3_behaviour: raw +0.2424 [0.0406 0.4501] cond +0.2460 [0.0301 0.4368]
+  m23 - B3_infraction: raw +0.1078 [-0.0906  0.3349] cond +0.2512 [0.033  0.4498]
+  m40 - B3_behaviour: raw +0.1579 [-0.0314  0.4059] cond +0.1747 [-0.0267  0.4017]
+  B3_infraction - B3_behaviour: raw +0.1346 [0.0599 0.2026] cond -0.0053 [-0.0292  0.0122]
+
+== rescore_primary priority/RA
+m23            obs 0.1900 N_U 0.0950 N_S 0.1151 E_U +0.0949 E_S +0.0748 R 0.7883041071504057 [-0.7882305453631814, 0.8990297314909997] mixed
+m40            obs 0.1680 N_U 0.0924 N_S 0.1097 E_U +0.0756 E_S +0.0583 R 0.7711984819802382 [-24.035901371566094, 0.9705293354087288] mixed
+j09            obs 0.1332 N_U 0.0968 N_S 0.1124 E_U +0.0364 E_S +0.0208 R 0.5717212002512743 [-0.011467010442255931, 0.8279639694064592] mixed
+B3_behaviour   obs 0.1330 N_U 0.0919 N_S 0.1161 E_U +0.0410 E_S +0.0169 R 0.4118653518368821 undefined no reading
+B3_infraction  obs 0.2142 N_U 0.0963 N_S 0.2054 E_U +0.1179 E_S +0.0088 R 0.07496895939963187 [-0.17753993370430524, 0.20496429201924804] type-explained
+  m23 - B3_behaviour: raw +0.0570 [-0.0043  0.1349] cond +0.0579 [-0.0097  0.1318]
+  m23 - B3_infraction: raw -0.0242 [-0.093  0.06 ] cond +0.0660 [-0.0045  0.1393]
+  m40 - B3_behaviour: raw +0.0351 [-0.0018  0.1017] cond +0.0414 [0.0006 0.1049]
+  B3_infraction - B3_behaviour: raw +0.0812 [0.0356 0.1211] cond -0.0081 [-0.0326  0.0122]
+
+== rescore_primary priority/T10
+m23            obs 0.2381 N_U 0.1076 N_S 0.1332 E_U +0.1306 E_S +0.1050 R 0.8038524202174462 [-0.1610426814668091, 0.9036876526769259] mixed
+m40            obs 0.2242 N_U 0.1044 N_S 0.1296 E_U +0.1198 E_S +0.0946 R 0.7894120673688328 [-inf, 0.9465685242361718] mixed
+j09            obs 0.1648 N_U 0.1106 N_S 0.1370 E_U +0.0542 E_S +0.0278 R 0.5123955305808581 [-0.5758880703315625, 0.8034302441200529] mixed
+B3_behaviour   obs 0.1657 N_U 0.1031 N_S 0.1450 E_U +0.0626 E_S +0.0207 R 0.33122273101184874 undefined no reading
+B3_infraction  obs 0.2580 N_U 0.1048 N_S 0.2431 E_U +0.1532 E_S +0.0149 R 0.09719319536022326 [-0.24653346250007457, 0.2511983510255924] type-explained
+  m23 - B3_behaviour: raw +0.0725 [-0.0049  0.1831] cond +0.0842 [-0.0027  0.1898]
+  m23 - B3_infraction: raw -0.0198 [-0.1039  0.0967] cond +0.0901 [0.0013 0.1939]
+  m40 - B3_behaviour: raw +0.0585 [-0.0152  0.2093] cond +0.0738 [-0.0073  0.2164]
+  B3_infraction - B3_behaviour: raw +0.0923 [0.0427 0.1343] cond -0.0058 [-0.0352  0.0182]
+
+== rescore_primary exact/RA
+m23            obs 0.1900 N_U 0.0950 N_S 0.1250 E_U +0.0949 E_S +0.0650 R 0.6849508988281803 [-0.6007397458894932, 0.9108901765270199] mixed
+m40            obs 0.1680 N_U 0.0924 N_S 0.1221 E_U +0.0756 E_S +0.0460 R 0.6077851375153245 [-1.9148932014492772, 1.1768691981775388] mixed
+j09            obs 0.1332 N_U 0.0968 N_S 0.1186 E_U +0.0364 E_S +0.0146 R 0.40003499971454637 [-0.47950276235386174, 0.8005792724589282] mixed
+B3_behaviour   obs 0.1330 N_U 0.0919 N_S 0.1332 E_U +0.0410 E_S -0.0002 R -0.005161032881873562 undefined no reading
+B3_infraction  obs 0.2142 N_U 0.0963 N_S 0.2142 E_U +0.1179 E_S -0.0000 R -3.012968349880713e-14 [-4.833029617857187e-14, 4.93785349774358e-14] type-explained
+  m23 - B3_behaviour: raw +0.0570 [-0.0043  0.1349] cond +0.0652 [-0.0064  0.1304]
+  m23 - B3_infraction: raw -0.0242 [-0.093  0.06 ] cond +0.0650 [-0.0062  0.1311]
+  m40 - B3_behaviour: raw +0.0351 [-0.0018  0.1017] cond +0.0462 [-0.0007  0.1049]
+  B3_infraction - B3_behaviour: raw +0.0812 [0.0356 0.1211] cond +0.0002 [-0.0011  0.001 ]
+
+== rescore_primary exact/T10
+m23            obs 0.2381 N_U 0.1076 N_S 0.1464 E_U +0.1306 E_S +0.0918 R 0.7027750443234217 [-0.1981366392608408, 0.9238825297573777] mixed
+m40            obs 0.2242 N_U 0.1044 N_S 0.1430 E_U +0.1198 E_S +0.0812 R 0.6776049953035285 [-inf, 1.0076803192603192] mixed
+j09            obs 0.1648 N_U 0.1106 N_S 0.1444 E_U +0.0542 E_S +0.0204 R 0.3757115073183523 [-0.9647301669265159, 0.7534286894143862] mixed
+B3_behaviour   obs 0.1657 N_U 0.1031 N_S 0.1678 E_U +0.0626 E_S -0.0021 R -0.033833345840929674 undefined no reading
+B3_infraction  obs 0.2580 N_U 0.1048 N_S 0.2580 E_U +0.1532 E_S +0.0000 R 3.2613552491169056e-14 [-4.722740233531649e-14, 4.935546097013447e-14] type-explained
+  m23 - B3_behaviour: raw +0.0725 [-0.0049  0.1831] cond +0.0939 [-0.0023  0.186 ]
+  m23 - B3_infraction: raw -0.0198 [-0.1039  0.0967] cond +0.0918 [-0.0019  0.1875]
+  m40 - B3_behaviour: raw +0.0585 [-0.0152  0.2093] cond +0.0833 [-0.0073  0.2107]
+  B3_infraction - B3_behaviour: raw +0.0923 [0.0427 0.1343] cond +0.0021 [-0.0104  0.0077]

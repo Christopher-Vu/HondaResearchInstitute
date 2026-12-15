@@ -5,6 +5,25 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Does the H21b table reward crash type? A failure-type null (D20)
+
+This session asked a question a reviewer would ask of the H21b development table: Fail2Drive's units (the scenario
+types whose failures a method should group) are nearly single crash types on H21b. For example, all 12 failing Animals
+routes are pedestrian collisions, and 25 of 28 CustomObstacles routes are layout collisions. So a row might score well
+only by sorting routes by how they crashed. The test keeps each row's stored axes and permutes route identities only
+among failing routes with the same crash type. It then asks how much of the row's score above plain chance survives.
+The protocol was committed first (9ca4332). Report: `results/h21/failure-type-null/report.md`.
+
+- **Locked reading (post hoc, measured): m23 "mixed".** On the prereg primary units, 0.79 of m23's excess over
+  chance survives at the point estimate, but the pair-bootstrap interval [−0.79, 0.90] is too wide for either side of
+  the 0.5 bar. m23's lead over B3-behaviour is "not shown": the raw lead's interval already includes 0
+  (+0.057 [−0.004, +0.135]).
+- **Both rivals' scores above chance are crash type (descriptive).** The infraction log keeps its full score under the
+  crash-type null. Its clear lead over B3-behaviour (+0.081 [+0.036, +0.121]) shrinks to −0.008 [−0.033, +0.012].
+  B3-behaviour, whose features include infraction counts, keeps almost nothing above crash type.
+- No sentence goes to `research/findings.md`, because the reading is "mixed". The protocol says that 8 crash-key sets
+  hold one route; there are 6. No rule uses that number, and the report records the correction.
+
 ## 2026-12-14 — Citation audit round 20: no new citations in the mock paper; five method citations checked
 
 This round audited the citations of the mock paper (`docs/mock-paper/neurips/main.tex`, an agent draft, not the
