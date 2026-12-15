@@ -73,7 +73,7 @@ const MEANING = [
   },
   {
     term: "Pedestrians stay out of reach",
-    text: "No new method scores above 0.167 on the pedestrian failures. The finalist scores 0.444 there, but this is the pool it was picked on, and on the blind model it scored no better than random groups.",
+    text: "None of these ten scores above 0.167 on the pedestrian failures. The finalist scores 0.444 there, but this is the pool it was picked on, and on the blind model it scored no better than random groups. Of the 52 later tries tallied, six reach 0.444 or more there, and all six hold the finalist's own 4-route group.",
   },
   {
     term: "One lead worth checking",
@@ -81,7 +81,7 @@ const MEANING = [
   },
   {
     term: "Why none of this counts yet",
-    text: `This pool has now been read by ${search.pool.triesAfter} methods, so a winner here would only be a candidate. A claim needs a method frozen in advance and scored on routes that no method was tuned on, and none exist yet.`,
+    text: `This pool had been read by ${search.pool.triesAfter} methods after this batch and by 325 when the search was stopped on 2026-12-14, so a winner here would only be a candidate. A claim needs a method frozen in advance and scored on routes that no method was tuned on, and none exist yet.`,
   },
 ];
 

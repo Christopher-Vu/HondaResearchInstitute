@@ -100,7 +100,7 @@ const MEANING = [
   },
   {
     term: "Read once, as planned",
-    text: `Each lane was scored once after its freeze, ${PLANT.model} on ${PLANT.scored} and ${TFPP.model} on ${TFPP.scored}. The secondary checks for ${TFPP.model} wait on three resubmitted drives.`,
+    text: `Each lane was scored once after its freeze, ${PLANT.model} on ${PLANT.scored} and ${TFPP.model} on ${TFPP.scored}. The secondary checks for ${TFPP.model} are scored too: on authored development routes the caption-targeted version failed +2.8 points [−4.2, +9.7] less often (descriptive; the interval includes 0), and on the Bench2Drive routes its driving score was +1.9 [−1.8, +5.3], within the planned margin, on a post hoc corrected rescore after the first read was invalid.`,
   },
 ];
 

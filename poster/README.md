@@ -19,8 +19,9 @@ are exports of `poster-v2.html`.
 its source tag. The three figures are `fig-forest.svg`, `fig-transfer.svg` and
 `fig-closed-loop.svg`, inlined unchanged except for scale and font (Alegreya); they are made by
 `docs/mock-paper/figures/make_figures.py` from `docs/research/comparison-table.md`,
-`results/h21/chance-floor/chance.json`, `results/h21/chance-floor/report.md` and
-`results/closed-loop/score-P.json`. The head, styles,
+`results/h21/chance-floor/chance.json`, `results/h21/chance-floor/report.md`,
+`results/closed-loop/score-P.json` and `results/closed-loop/score-T.json` (TF++). The head, styles,
 title band, logos, author line and footer are copied from `poster-v2.html`. The column A diagram
 is hand-drawn and carries no data. `poster-v3.pdf` and `poster-v3-preview.png` are headless
-Chrome exports of `poster-v3.html`.
+Chrome exports of `poster-v3.html`. They predate the 2026-12-15 text fix to the "What held on the blind model"
+caption and were not regenerated.
