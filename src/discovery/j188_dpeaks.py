@@ -12,7 +12,7 @@ its k - 1 highest-gamma links cut, so the partitions are nested in k.
 Density (default, fixed before any H21b output): rho = 1 / (distance to the k-th nearest other failing route), k = 3
 (a k-nearest-neighbour density, as density-peak variants such as DPC-KNN use in place of the 2014 paper's cutoff
 count; DPC-KNN's own formula, exp(-mean squared distance to the k nearest neighbours) by a secondary source, differs;
-attribution corrected 2026-12-15). Then gamma = delta / d_k, the gap from a
+attribution corrected 2026-12-14). Then gamma = delta / d_k, the gap from a
 route to the nearest denser route counted in the route's own neighbour spacings. For a group of k + 1 = 4 routes or
 more, a member's d_k is set by the spacing inside the group, so gamma does not grow or shrink with the group's size.
 Ward splits two groups at a height that grows with sqrt(n_a n_b / (n_a + n_b)) times the gap between their means, so a
@@ -21,8 +21,8 @@ this grouping could keep small, separate groups that Ward merges. An isolated si
 so gamma near 1, which keeps lone outliers from becoming centres.
 
 --density gaussian gives a Gaussian-kernel rho (a Gaussian kernel of width d_c summed over the other routes, d_c the
---percent quantile of pairwise distances, 2 by default). Attribution corrected 2026-12-15
-(results/h21/cite-audit-methods-20261215-r22.md): the 2014 paper's main rho is a cutoff count of routes within d_c; its
+--percent quantile of pairwise distances, 2 by default). Attribution corrected 2026-12-14
+(results/h21/cite-audit-methods-20261214-r22.md): the 2014 paper's main rho is a cutoff count of routes within d_c; its
 authors later ran it with an exponential kernel and d_c set so the mean neighbour count is 2% of the points, which the
 2% quantile gives. Ties in rho go to the lower index. The cut schedule is m15's (cache_methods.axes_from_partitions:
 k = 2, 3, 5, then on until 10 distinct axes, largest first within a cut).

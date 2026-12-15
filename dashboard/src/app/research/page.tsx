@@ -30,13 +30,16 @@ const TIMELINE = [
   { date: "2026-12-04", event: "Retraining plan tagged as closed-loop-prereg-v1, before any retrained model drove." },
   { date: "2026-12-06", event: "PlanT 2.0 retraining test read once: targeted retraining did not help." },
   { date: "2026-12-07", event: "Scores divided by the random-group floor: the search finalists fell below it on the blind model, and behaviour fell to it." },
+  { date: "2026-12-08", event: "Fresh SimLingo seeds read once: the test fixed in advance reads no conclusion." },
+  { date: "2026-12-09", event: "TransFuser++ retraining test read once: the caption-targeted version missed the corrected level." },
+  { date: "2026-12-14", event: "Method search on the development pool stopped after 325 tries; the finalist stays frozen." },
 ];
 
 const OPEN = [
   "The independent rescore waits for each method's groups from the cluster.",
   "The matching chance tests, random groups of each method's own sizes, are owed until those groups arrive.",
   "A new method counts only on a fresh blind pool, since this one has now been read.",
-  "The TransFuser++ retraining test is frozen and queued to drive; it is read once when its drives finish.",
+  "The TransFuser++ retraining test was read once; whether targeting adds anything over generic fine-tuning needs an interval the plan does not compute.",
 ];
 
 function MethodList() {
@@ -104,7 +107,8 @@ export default function ResearchPage() {
           described in words, then grouped) is ahead of behaviour monitoring there; apart from it, only the infraction log is
           ahead, by a small margin. The activation methods tie with behaviour monitoring or trail it. Against random groups,
           no method on UniAD is clearly better than luck. In a separate test, retraining PlanT 2.0 on the failures the
-          caption method found did not make it fail measurably less.
+          caption method found did not make it fail measurably less. On TransFuser++ the caption-targeted version failed
+          less, but it missed the corrected level, and generic fine-tuning gained about as much.
         </p>
       </div>
 

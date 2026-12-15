@@ -1,11 +1,11 @@
-# Citation audit round 22: method reports, 2026-12-15
+# Citation audit round 22: method reports, 2026-12-14
 
 Scope: the outside works cited by the newest method reports and the claims each report attributes to them.
 `results/h21/j188/report.md` cites Rodriguez and Laio 2014 (density peaks) and Du, Ding and Jia 2016 (a
 k-nearest-neighbour density). `results/h21/j193/report.md` cites Hennig 2007 (cluster-wise stability) and frames
 Ward-tree lifetime as a form of persistence. The synthesis `results/h21/method-search-synthesis-20261214/` was
 checked too. This round follows `results/h21/cite-audit-methods-20261214-r21.md`. Worker branch
-`lw/20261215-000000-c18`, cloned from `~/autoresearch-local/land` at `4a09287`. The paper (`docs/paper/`,
+`lw/20261214-000000-c18`, cloned from `~/autoresearch-local/land` at `4a09287`. The paper (`docs/paper/`,
 `docs/mock-paper/`) and `upstream-99p/` were not touched. None of these works is cited in the paper.
 
 Status: done.
@@ -13,7 +13,7 @@ Status: done.
 ## Summary
 
 - **Fixed: 3 attribution problems**, in the two reports, their `VARIANTS.md` sections and their script docstrings.
-  Every edit is marked "attribution corrected 2026-12-15". No rule, grid, threshold or number changed.
+  Every edit is marked "attribution corrected 2026-12-14". No rule, grid, threshold or number changed.
   (a) j188 said its density rho = 1 / d_3 "is from DPC-KNN". DPC-KNN does put a k-nearest-neighbour density into
   density peaks. But its formula, by a secondary source, is exp(−mean squared distance to the k nearest neighbours),
   not 1 / d_k. So the text now says that rho = 1 / d_3 is j188's own choice. (b) j188 called its `--density gaussian`
@@ -30,7 +30,7 @@ Status: done.
   or a PDF.
 - **The synthesis cites no outside work.** There was nothing to check.
 
-All web requests were made on 2026-12-15, one per page, with no file downloads (HTML pages and API JSON only).
+All web requests were made on 2026-12-14, one per page, with no file downloads (HTML pages and API JSON only).
 
 ## Rodriguez and Laio 2014 (j188)
 
@@ -143,7 +143,7 @@ item, line 217). **Nothing to verify.**
 | `results/h21/j193/report.md` Limits | "The Hennig 2007 citation and the persistence framing of lifetime are not in the citation ledger, so they are unverified." | the two verdicts |
 | `VARIANTS.md` j193 recipe item | "This is the dendrogram form of a cluster's persistence (scale-space and HDBSCAN cluster selection; ...)" | the identity and the two "is not" statements |
 
-The edits are attribution text only, each marked "attribution corrected 2026-12-15". They change no recipe, rule,
+The edits are attribution text only, each marked "attribution corrected 2026-12-14". They change no recipe, rule,
 grid, threshold or number, and they govern no new output. The j188 and j193 tests still pass (9 passed, measured).
 
 Counts. Bibliographic records: 3 of 3 verified. Of the 15 claim rows above: 1 verified (the abstract), 5 partly
@@ -195,7 +195,7 @@ From r19 (and earlier, carried):
 
 ## Commands
 
-Clone `~/autoresearch-local/wt/20261215-000000-c18` (from `~/autoresearch-local/land` at `4a09287`). Scratch:
+Clone `~/autoresearch-local/wt/20261214-000000-c18` (from `~/autoresearch-local/land` at `4a09287`). Scratch:
 `/tmp/claude-501/c18`; scripts are in `/tmp/claude-501/c18tools` and were run with `python3 -I`.
 
 ```bash

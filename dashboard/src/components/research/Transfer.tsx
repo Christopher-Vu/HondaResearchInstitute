@@ -97,7 +97,7 @@ const MEANING = [
   },
   {
     term: "Fresh seeds, same model",
-    text: `On ${transfer.freshSeeds.routes} SimLingo drives no one had seen, m23 scored ${ratio(transfer.freshSeeds.ratios.m23)} the random floor and the infraction log ${ratio(transfer.freshSeeds.ratios.B3_infraction)}. The test fixed in advance reads no conclusion.`,
+    text: `On ${transfer.freshSeeds.routes} SimLingo drives no one had seen, m23 scored ${ratio(transfer.freshSeeds.ratios.m23)} the random floor and the infraction log ${ratio(transfer.freshSeeds.ratios.B3_infraction)}. The test fixed in advance reads no conclusion. A third fresh seed, read descriptively, puts m23 at 2.8×; the rise comes with that seed, and the two-seed reading moves between fell and held with the scoring window and the number of groups scored.`,
   },
   {
     term: "Not on every model",

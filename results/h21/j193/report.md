@@ -45,7 +45,7 @@ The script is `src/discovery/j193_order.py`. The tests are in `tests/test_j193_o
   The rule has no parameter. It was committed (`a864902`) before any H21b output of this family.
 - **j194: one change, cluster-wise stability** (Hennig 2007, Computational Statistics and Data Analysis 52:258-271;
   record verified and the method matched to the author's own `clusterboot` documentation, body not read, so partly
-  verified; attribution corrected 2026-12-15). The source's whole recipe is refitted on 20 random 80% subsamples of all
+  verified; attribution corrected 2026-12-14). The source's whole recipe is refitted on 20 random 80% subsamples of all
   593 routes. The score is the mean of the axis's best Jaccard with a refitted axis, both restricted to the kept failing
   routes. The row was committed (`5cc7fe2`) before any j194 output. Its reason is below.
 
@@ -140,7 +140,7 @@ label-free sign of a different order worth testing.
   its H21b test is not blind to them.
 - Hennig 2007 is partly verified: the record, and the method by the author's `clusterboot` documentation; the body
   was not read. Relative lifetime is not HDBSCAN's cluster stability nor a topological persistence; it orders axes by
-  lifetime on a log-height scale (attribution corrected 2026-12-15, `results/h21/cite-audit-methods-20261215-r22.md`).
+  lifetime on a log-height scale (attribution corrected 2026-12-14, `results/h21/cite-audit-methods-20261214-r22.md`).
 - Pair copies across seeds inflate route-level groupings on H21b (`results/h21/seed-repeat-inflation/report.md`). The
   tight 4-route PedestriansOnRoad axis is three seed copies of pair f2d-86 and one route of f2d-88 (measured from the
   manifest). The lifetime score favours such copies, because they are born at a low height.

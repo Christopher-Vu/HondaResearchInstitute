@@ -1,6 +1,6 @@
 # Pair-collapsed rescore: how do the main rows rank when a pair's seed copies count once? (protocol)
 
-**Post hoc, descriptive, protocol first.** Written 2026-12-14 by laptop worker 20261215-000000-d26 (task D26,
+**Post hoc, descriptive, protocol first.** Written 2026-12-14 by laptop worker 20261214-000000-d26 (task D26,
 robustness) and committed before `run.py` exists and before any number governed here is computed. The method search is
 stopped (`4a09287`): no new method is scored, nothing is refit, `VARIANTS.md` is unchanged. Stored axes only. Dev data
 only; nothing reads `gaps/sealed/` or any UniAD file. H27 is only rescored with stored axes, never used to choose

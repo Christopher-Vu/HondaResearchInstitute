@@ -22,13 +22,79 @@ construction. Nothing new is claimed and the comparison table does not change.
 
 ## 2026-12-15 — Citation audit round 22: the density-peak and axis-order reports
 
+## 2026-12-14 — Stale lines on the research page, posters and comparison table brought up to date
+
+The consistency pass earlier today (`results/h21/consistency-20261214/report.md`) listed eleven lines on user-facing
+pages that no longer matched their sources. This session (task P1) fixed them in wording and numbers only, with no
+change to layout, styling or images. Each line, before and after, with its source, is in
+`results/h21/consistency-20261214/fixes.md`.
+
+- **Research page (`dashboard/`).** The TransFuser++ (TF++) retraining test no longer reads as queued, and its
+  secondary checks now carry their scores from `results/closed-loop/checks-T-fixed.json`. The method-search section
+  now says the pool was read by 325 tries when the search stopped on 2026-12-14. "No new method above 0.167 on
+  pedestrians" is scoped to the ten methods of 2026-12-01; of the 52 later tries tallied, six reach m23's 0.444 there,
+  all with m23's own 4-route group (a count of `tally.txt`). The fresh-seed text adds the descriptive three-seed read
+  (m23 2.78) and that the two-seed reading depends on window and top-k. The intro mentions TF++, and the timeline
+  gains the H27 read, the TF++ read and the search stop. The "independent rescore" items stay: they are still open.
+- **Posters.** Poster v3 no longer says m23 "fell to 1.27×"; it gives 1.27 (two seeds), 2.78 (three) and the locked
+  no conclusion, in one word fewer. `poster/README.md` now names `score-T.json` among the figure sources and says the
+  committed v3 PDF and preview predate this fix. Poster v2 is history and is not linked as current, so it was left.
+- **Comparison table.** "219 tries" stays as the count at the prereg tag, with 325 added beside it.
+
+Not done: the dashboard typecheck and build, because `dashboard/node_modules` is missing and nothing was installed.
+Poster v3 was rendered headless and nothing overflows; the PDF and PNG exports were not regenerated.
+
+## 2026-12-14 — Mock review round 30: how the paper frames its post hoc checks
+
+This session reviewed the mock NeurIPS paper (`docs/mock-paper/neurips/main.tex`) as a hostile statistician. A
+"post hoc" check is one designed after the main results were seen. The question was whether the many such checks
+are framed as descriptive, whether any sentence reads an interval that touches zero as a finding, and whether the
+bootstrap resamples the unit the paper names. The review is `results/h21/review-20261214-r30.md`.
+
+The paper reports 33 post hoc checks of the SimLingo dev pool and the fresh-seed pool H27, one result folder each
+(counted here), but it never said how many. The count now sits in the "Many intervals, none corrected" bullet of
+Section 6 and of Appendix G. Four sentences were reworded because they read a post hoc interval more firmly than it
+allows. One was the body's seed-29 sentence ("finds"), one was "wholly above 0" next to a refit lower end of 0.001,
+one said a lead "is crash type" from an interval that includes 0, and one was Section 6's "seed copies".
+
+The newest check, D26 (`results/h21/pair-collapsed-rescore/`), counts each pair's seed copies once. It gets one
+sentence in Appendix E. It keeps m23 first, but only 2 of 33 rows stay below m23 by interval, against 11 when routes
+are counted, and its locked rule reads no clear answer. That qualifies the paper's "21 are wholly below". D26's one
+"above" cell, on H27, has a lower end of 0.00005 and is deliberately not printed. Every printed dev-pool and H27
+interval was found to resample pairs with the seed suffix stripped. No score changed; the build stays at 24 pages
+with the body ending on page 9, and the PDF was recopied.
+
+## 2026-12-14 — Consistency pass: findings checked against the 2026-12-14 results
+
+Many results landed on 2026-12-14 and 15. This session (task O2) checked that `research/findings.md` states each one
+no wider than its source report. It computed nothing. Full record: `results/h21/consistency-20261214/report.md`.
+
+- **Four sentences said more than their sources, and each was narrowed in place.** (a) D19's "m23 wins no fold" holds
+  on the prereg primary units only; on the reports' three units m23 wins all three folds. (b) D21's "m15-source leads
+  m23 by 0.027" is now marked as a point estimate, superseded by D23, which finds the lead not shown; D23's sentence
+  now says its axes were held fixed. (c) The pair-leverage bullet spoke of m23's "lead" over behaviour; it now says
+  that lead's pair-bootstrap interval, +0.057 [−0.004, +0.135], already includes 0. (d) The search-synthesis bullet
+  said "none above m23" with no metric; it now says rank-averaged, names j138 as above m23 on top-10 at the point
+  (0.432 against 0.395, interval including 0), and says j193 and j194 reorder m23's axes instead of pooling a new
+  source.
+- **Two facts were added.** Jerry's 2026-12-14 decision to stop the method search, with its reopening conditions, and
+  the seed-29 GPU correction (A5000, from the Savio job records), placed beside the seed-pairs sentence.
+- **D20, D22, D25 and D26 stay out of findings on purpose.** Each protocol allows a findings sentence only for a clear
+  reading, and none had one. Their labels do not contradict anything findings now says.
+- **Stale lines elsewhere were listed, not fixed:** the research page still calls the TF++ retraining test queued and
+  its secondary checks pending, and its method-search section says 242 tries; the v3 poster says m23 "fell to 1.27x"
+  on fresh seeds, while the locked reading is no conclusion; the comparison table's "219 tries" is the prereg-tag
+  count. Eleven items in all, in the report.
+
+## 2026-12-14 — Citation audit round 22: the density-peak and axis-order reports
+
 This session checked the outside works cited by the two newest method reports, j188 (density-peak clustering) and
 j193 (putting m23's axes in a new order), and the claims each report credits to them. The audit is
-`results/h21/cite-audit-methods-20261215-r22.md`. Only metadata services and HTML pages were read, with no file
+`results/h21/cite-audit-methods-20261214-r22.md`. Only metadata services and HTML pages were read, with no file
 downloads. The method-search synthesis cites no outside work, so it needed nothing.
 
 - **Three wrong or too-broad credits were fixed.** These were in the reports, their `VARIANTS.md` sections and their
-  script docstrings, and each edit is marked "attribution corrected 2026-12-15". (a) j188's density, one over the
+  script docstrings, and each edit is marked "attribution corrected 2026-12-14". (a) j188's density, one over the
   distance to the 3rd nearest failing route, was said to come from DPC-KNN (Du, Ding and Jia 2016). A secondary source
   gives DPC-KNN's density as a different formula, so the rule is now called j188's own. (b) j188's optional Gaussian
   density was called "the original paper's". The 2014 paper's main density is a cutoff count. (c) j193 called its
@@ -47,7 +113,7 @@ downloads. The method-search synthesis cites no outside work, so it needed nothi
 This session reviewed the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`) again as a hostile reviewer. Two
 things were new since round 28: D25, the refit interval on m15-source's lead over m23 on the fresh H27 seeds, which
 the orchestrator had added to Appendix D, and Jerry's decision to stop the method search on the H21b dev pool. The
-review is `results/h21/review-20261215-r29.md`. No score was computed and no score in the review moved.
+review is `results/h21/review-20261214-r29.md`. No score was computed and no score in the review moved.
 
 - **D25 checked.** The printed intervals match the report and `results.json`. One limit from the report is now
   printed: a resample that draws a pair twice puts identical rows into the refit, which may widen the interval (not
@@ -94,7 +160,7 @@ as the protocol said; the report records this.
 
 ## 2026-12-14 — The H21b method search is stopped and m23 stays frozen
 
-Jerry decided to stop adding new grouping methods on the dev pool H21b. The synthesis (`results/h21/method-search-synthesis-20261214/report.md`) tallied the 52 tries since j71 (of 325 in all), none with a rank-averaged point estimate above m23 (corrected 2026-12-15: an earlier version of this entry said none of all 325; on the top-10 score j138 is above m23 at the point, and tries before j71 were not tallied), and showed that they fail for one shared reason: they keep the whole-route axes that already fix Wall and CustomObstacles, and then win or lose only on PedestriansOnRoad, which depends on a single 4-route group from m15. It also found no untried direction with a label-free reason to expect a different result, and that the dev pool can no longer test one cleanly. The search reopens only with scoring units that count a pair's seed copies once, a change to the template's fixed parts, and a pool nobody has read, which needs Savio time and Chris. The laptop's standing backlog (`~/autoresearch-local/role.md`) now sends agent slots to citation audits, review rounds and descriptive robustness checks instead.
+Jerry decided to stop adding new grouping methods on the dev pool H21b. The synthesis (`results/h21/method-search-synthesis-20261214/report.md`) tallied the 52 tries since j71 (of 325 in all), none with a rank-averaged point estimate above m23 (corrected 2026-12-14: an earlier version of this entry said none of all 325; on the top-10 score j138 is above m23 at the point, and tries before j71 were not tallied), and showed that they fail for one shared reason: they keep the whole-route axes that already fix Wall and CustomObstacles, and then win or lose only on PedestriansOnRoad, which depends on a single 4-route group from m15. It also found no untried direction with a label-free reason to expect a different result, and that the dev pool can no longer test one cleanly. The search reopens only with scoring units that count a pair's seed copies once, a change to the template's fixed parts, and a pool nobody has read, which needs Savio time and Chris. The laptop's standing backlog (`~/autoresearch-local/role.md`) now sends agent slots to citation audits, review rounds and descriptive robustness checks instead.
 
 ## 2026-12-14 — Method-search synthesis after 325 tries: why every recent family loses to m23
 

@@ -108,8 +108,10 @@ m23/m40 gain on "all rule" units mostly through Wall, which is why Wall is out o
   inserted object is in view), so axes are flagged as expected by the prereg; per-type scores sit beside B2's ceiling.
 
 ## Caveats to state with the table
-- 219 tries in total across the project (prereg count); the views are 3 of them. Selection is corrected by
-  re-selecting the best new view in every bootstrap draw.
+- 219 tries in total across the project (prereg count, at the `views-prereg-v1` tag); 325 by 2026-12-14, when the
+  H21b method search stopped (`results/h21/method-search-synthesis-20261214/report.md`); the later tries are not in
+  this table. The views are 3 of the 219. Selection is corrected by re-selecting the best new view in every bootstrap
+  draw.
 - SimLingo and TF++ outcomes were read before these rows were scored; only UniAD is blind.
 - Units are small (4–46 failing routes per gap; UniAD primary has 3 units), so intervals are wide and per-unit swings
   are large.

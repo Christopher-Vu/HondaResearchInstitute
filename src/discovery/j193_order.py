@@ -18,12 +18,12 @@ cluster (an fcluster maxclust cut), so it is a node of the tree: it is born at t
 else, near 0 when it barely outlives its own formation. It equals 1 - exp(-(ln h_death - ln h_birth)), so it orders
 axes by lifetime on a log-height scale. It is not HDBSCAN's cluster stability (a sum over members of lambda_p -
 lambda_birth, lambda = 1 / height) nor a topological persistence (a difference of heights); attribution corrected
-2026-12-15 (results/h21/cite-audit-methods-20261215-r22.md). It reads only the tree. Order: score descending, ties by
+2026-12-14 (results/h21/cite-audit-methods-20261214-r22.md). It reads only the tree. Order: score descending, ties by
 m23's position.
 
 Score (j194, `--score stability`, one change): the axis's cluster-wise stability (Hennig 2007, Computational
 Statistics and Data Analysis 52:258-271; record verified, method as in the author's fpc clusterboot documentation, body
-not read; attribution corrected 2026-12-15) in its own source: over DRAWS random 80%
+not read; attribution corrected 2026-12-14) in its own source: over DRAWS random 80%
 subsamples of all routes (seeds 1..DRAWS), the source's recipe is refitted (standardise, PCA 32, standardise, Ward on
 the kept failing routes, m15's cut schedule, first 10 axes), and the score is the mean over draws of the axis's best
 Jaccard with a refitted axis, both restricted to the kept failing routes. Same order rule.
