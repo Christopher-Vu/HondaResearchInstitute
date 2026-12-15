@@ -42,3 +42,7 @@ order() {  # id; j193_order.py stops unless the two Ward gates and the m23 repla
 # setup  (with tests/test_j193_order.py in place of the j183 test)
 # time order j193 > $OUT/j193-labelfree.txt 2>&1
 # score j193 327 > $OUT/j193-score.txt 2>&1
+# j194 row and recipe committed before its output (5cc7fe2):
+# time order j194 --score stability > $OUT/j194-labelfree.txt 2>&1
+# $PY $OUT/match.py $OUT/axes/j194.json $OUT/axes/j193.json >> $OUT/j194-labelfree.txt
+# score j194 328 > $OUT/j194-score.txt 2>&1
