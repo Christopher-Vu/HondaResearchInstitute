@@ -1881,8 +1881,10 @@ same kind of control.
         over chance. For m23 it reads mixed: 0.79 of its excess survives at
         the point, but the interval, $[-0.79, 0.90]$, settles neither side,
         and its lead over behaviour was not shown before conditioning
-        ($+0.057$ $[-0.004, 0.135]$). Routes were permuted one at a time,
-        though seed copies usually share a crash type. The check is
+% measured (post hoc, descriptive; D22, protocol 16602de committed before run.py b301bf9, outputs 17a2f52, report a8175bb): whole pairs (-sNN stripped) shuffled together within crash type and block size; m23 excess over chance +0.064 [-0.022, +0.128], at or below 0 in 8.3% of draws, so "no reading"; point R 0.79; m23 minus B3-behaviour after conditioning +0.027 [-0.034, +0.084]; B3-infraction "mixed" under union pair typing, "type-explained" under exact pair strata (results/h21/failure-type-null-pairs/report.md, results.json); orchestrator 2026-12-14
+        ($+0.057$ $[-0.004, 0.135]$). A second check, moving each pair's
+        seed copies together, gives m23 no reading: its excess over chance,
+        $+0.064$ $[-0.022, 0.128]$, no longer clears zero. The check is
         descriptive, on the dev pool only and with no caption groups, so it
         says nothing directly about Finding~1 or UniAD.
 \end{itemize}
