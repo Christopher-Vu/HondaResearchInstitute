@@ -82,10 +82,11 @@ m23, the PedestriansOnRoad share of the deficit, (unit difference / 3) / row dif
 - **Only m15's own geometry forms that group.** The six rows that reach 0.444 on the unit are j92 and j94 (affinity
   propagation and isolation-tree mass on m15's exact points), j138 and j139 (consensus clustering on m15's points),
   and j193 and j194 (m23's own axes, reordered). j138 holds the 4 routes inside a 5-route group
-  (`results/h21/j138/report.md`). The 20 other families used other inputs: frames, codewords, mixtures, graphs,
-  embeddings, symbolic words or recurrence measures. None of them re-formed the group. Several reports say so
-  directly. j148: "this family never forms the 7- and 4-route ones". j183: the 4-route group comes back only when the
-  distance ranks pairs as m15's means do. j188: the group is isolated but sparse, so a density rule ranks it last.
+  (`results/h21/j138/report.md`). These six rows come from four families. In the other 22, the group either never
+  formed (frames, codewords, mixtures, graphs, embeddings, symbolic words, recurrence measures) or formed but was
+  ranked out of the pool. j148: "this family never forms the 7- and 4-route ones". j183: the 4-route group comes back
+  only when the distance ranks pairs as m15's means do. j188: the group is one of the method's own groups, but it is
+  isolated and sparse, so a density rule ranks it last, "as OPTICS did in j99".
 - **Different groupings, one score band.** The reports repeat that groupings with almost no shared structure score
   alike. Examples are SAX (co-membership Spearman with m23 about 0), j183 and j184 (0.26 and 0.017), and j153 and j154
   (two very different trees of the same distances, 0.201 and 0.202). The frame rows sit at 0.17 to 0.22 rank-averaged
