@@ -5,6 +5,23 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — D23: m15-source's lead over m23 on H27 is not shown by a pair bootstrap; the delay is
+
+D21 found that on the three-seed H27 pool (589 SimLingo routes, seeds 27 to 29) m15-source scores 0.027 above m23,
+and that most of that lead is "delay": m23's round robin puts m15-source's own axes later in its list. D21 had no
+interval, and the lead was only 0.007 above the 0.02 bar. This session put a pair-bootstrap interval on the lead and
+on its three parts. A pair bootstrap redraws the 100 Fail2Drive pairs with replacement 2,000 times and rescores the
+stored axes on each draw. The protocol and its reading rule were committed first (`aade95c`). Nothing was refit or
+selected, and H27's locked `no_conclusion` is unchanged.
+
+Measured (`results/h21/h27-m15-vs-m23-ci/report.md`, `7051ac0`): the lead is +0.027 [−0.012, +0.056], which
+includes 0, so by the rule it is "not shown". The delay term alone, +0.034 [+0.014, +0.059], lies wholly above 0, and
+route-L8's term, −0.017 [−0.056, −0.004], wholly below. A second bootstrap seed gives the same labels, so the answer
+is clear and one sentence went into `research/findings.md` item 2. The undrawn point reproduces D21 exactly, and an
+independent plain-Python recount of 51 draws agrees to 1e-16. Only PedestriansOnRoad has a unit lead that is wholly
+above 0. In short, D21's mechanism holds, but "m15-source scores above m23 on H27" is a point estimate, not a shown
+difference.
+
 ## 2026-12-14 — Method family j183-j184, kernel two-sample distance (MMD) between frame clouds: no lead
 
 This session tried one new way to group SimLingo's failing routes on the H21b development pool (593 routes, seeds 24 to 26), to see whether it ranks the failure types better than m23. m23's window part is Ward clustering on each route's average activation frame. The maximum mean discrepancy (MMD) instead compares two routes by the whole spread of their frames: it measures the distance between their average positions in a Gaussian kernel's feature space, so two routes are close when their frames fill the same regions, not only when their averages agree. With a wide kernel it turns back into m15's grouping (a gate checks this), so the kernel width is the only thing that changes.
