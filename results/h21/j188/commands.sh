@@ -44,3 +44,9 @@ score() {  # id, try number (as results/h21/j183/commands.sh)
 }
 
 # Run by this worker, in this order, under bash.
+# setup; time source_pool j188 > $OUT/j188-labelfree.txt 2>&1        # 1.9 s; label-free; recipe, rule and tests b38a556, row 1d62077 committed before score
+# time score j188 322 > $OUT/j188-score.txt 2>&1                     # 2.3 s; no lead
+# j189 recipe committed before its output (5fd9fc6), option and test 9c4f95c:
+# source_pool j189 --axes centres > $OUT/j189-labelfree.txt 2>&1     # label-free; row 59238b5 committed before score
+# $PY $OUT/match.py $OUT/axes/j189-source.json $OUT/axes/j188-source.json >> $OUT/j189-labelfree.txt
+# score j189 323 > $OUT/j189-score.txt 2>&1                          # no lead; stop rule holds, family stops
