@@ -46,3 +46,6 @@ order() {  # id; j193_order.py stops unless the two Ward gates and the m23 repla
 # time order j194 --score stability > $OUT/j194-labelfree.txt 2>&1
 # $PY $OUT/match.py $OUT/axes/j194.json $OUT/axes/j193.json >> $OUT/j194-labelfree.txt
 # score j194 328 > $OUT/j194-score.txt 2>&1
+# Renumbered (coordinator, 2026-12-14): the density-peak worker landed j188-j189 as tries 322-323, so main holds 323.
+# score j193 324 > $OUT/j193-score.txt 2>&1                          # byte-identical to try 327 apart from the try label
+# score j194 325 > $OUT/j194-score.txt 2>&1                          # byte-identical to try 328 apart from the try label

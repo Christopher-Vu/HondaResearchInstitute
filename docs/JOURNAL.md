@@ -26,8 +26,9 @@ development pool only (593 routes, seeds 24 to 26).
   is the least stable. So order alone moves the score by up to 0.07 on H21b, but neither label-free score knows which
   group a failure type needs.
 
-The family stopped after 2 of its 5 tries under its stop rule. Nothing was frozen and H27 was not read. The tries are
-written as 327 and 328 for the orchestrator to renumber. Report: `results/h21/j193/report.md`; rows in
+The family stopped after 2 of its 5 tries under its stop rule. Nothing was frozen and H27 was not read. They are tries
+324 and 325 (main holds 323). They were first scored as 327 and 328 and renumbered after the density-peak worker
+landed j188-j189 as tries 322-323; the rescores are identical apart from the try label. Report: `results/h21/j193/report.md`; rows in
 `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
 
 ## 2026-12-14 — Method family j183-j184, kernel two-sample distance (MMD) between frame clouds: no lead

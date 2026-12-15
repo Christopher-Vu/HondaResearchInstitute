@@ -1,4 +1,4 @@
-{"method": "j194-order", "mean_best": 0.395, "per_gap": {"F2D_CustomObstacles": 0.21, "F2D_Wall": 0.529, "F2D_PedestriansOnRoad": 0.444}, "vs_primary": {"delta": 0.24236874066619649, "interval": [0.0375482600683586, 0.45119742116823025], "p_one_sided": 0.006}, "vs_best_rival": {"delta": 0.0, "interval": [0.0, 0.0], "p_one_sided": 1.0}, "tried": 328}
+{"method": "j194-order", "mean_best": 0.395, "per_gap": {"F2D_CustomObstacles": 0.21, "F2D_Wall": 0.529, "F2D_PedestriansOnRoad": 0.444}, "vs_primary": {"delta": 0.24236874066619649, "interval": [0.0375482600683586, 0.45119742116823025], "p_one_sided": 0.006}, "vs_best_rival": {"delta": 0.0, "interval": [0.0, 0.0], "p_one_sided": 1.0}, "tried": 325}
 {"rival": "B3_behaviour", "mean_best": 0.152, "per_gap": {"F2D_CustomObstacles": 0.191, "F2D_Wall": 0.165, "F2D_PedestriansOnRoad": 0.101}}
 {"rival": "m23", "mean_best": 0.395, "per_gap": {"F2D_CustomObstacles": 0.21, "F2D_Wall": 0.529, "F2D_PedestriansOnRoad": 0.444}}
 {"rival": "B3_infraction", "mean_best": 0.287, "per_gap": {"F2D_CustomObstacles": 0.394, "F2D_Wall": 0.2, "F2D_PedestriansOnRoad": 0.267}}

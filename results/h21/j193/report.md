@@ -3,8 +3,9 @@
 Laptop worker 20261214-194500-a33 (task A33), 2026-12-14. **No lead.** Neither row's rank-averaged difference from
 m23 has its 95% interval above zero: j193 −0.022 [−0.081, +0.063] and j194 −0.072 [−0.160, +0.018] (both measured).
 There is no `heldout-protocol.md`, and H27 was not read. The family stopped after 2 of its 5 tries under its stop rule.
-The tries are written as 327 and 328 (`origin/main` holds 321; another worker uses 322 to 326; the orchestrator
-renumbers). So nothing here is a result.
+j193 and j194 are tries 324 and 325 (main holds 323). They were first scored as 327 and 328; they were renumbered
+because the density-peak worker landed j188-j189 as tries 322-323. The rescores are byte-identical apart from the try
+label (checked with `diff`). So nothing here is a result.
 
 Both rows keep m23's ten axes and change only their order. A label-free order can move one unit's match earlier, but on
 H21b it moves another unit's match later, and both orders scored below m23's own round robin.
@@ -78,8 +79,8 @@ axes is the same.
 | id | rank-averaged (CustomObstacles / Wall / PedestriansOnRoad) | minus m23 | minus B3-behaviour | floor ratio; margin over m23 (descriptive) | try |
 |---|---|---|---|---|---|
 | m23 | 0.288 (0.189 / 0.351 / 0.325) | | +0.173 [+0.033, +0.340] | 2.107 | |
-| j193 | 0.266 (0.090 / 0.265 / 0.444) | −0.022 [−0.081, +0.063] | +0.151 [−0.011, +0.334] | 1.911; −0.196 [−0.815, +0.174] | 327 |
-| j194 | 0.217 (0.172 / 0.120 / 0.358) | −0.072 [−0.160, +0.018] | +0.101 [−0.003, +0.245] | 2.052; −0.056 [−0.651, +0.279] | 328 |
+| j193 | 0.266 (0.090 / 0.265 / 0.444) | −0.022 [−0.081, +0.063] | +0.151 [−0.011, +0.334] | 1.911; −0.196 [−0.815, +0.174] | 324 |
+| j194 | 0.217 (0.172 / 0.120 / 0.358) | −0.072 [−0.160, +0.018] | +0.101 [−0.003, +0.245] | 2.052; −0.056 [−0.651, +0.279] | 325 |
 
 Top-10 for both rows (and m23) is 0.395 (0.210 / 0.529 / 0.444); top-10 minus B3-behaviour is +0.242 [+0.038,
 +0.451]. B3-behaviour is at 0.116 rank-averaged and B3-infraction at 0.252.
