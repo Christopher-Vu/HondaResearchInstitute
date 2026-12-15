@@ -47,3 +47,8 @@ score() {  # id, try number (as results/h21/j123/commands.sh)
 
 
 # Run by this worker, in this order, under bash.
+# Recipe, tests and label-free rule committed before any H21b output (3847995).
+setup
+source_pool j178 > $OUT/j178-labelfree.txt 2>&1   # 2026-12-14: gates pass, scout printed, rule stops (no cell at or under 5% of
+                                                  # failing-route pairs with soft overlap under 0.01); set -e ends the block there.
+# Not run: score j178 320, and any j179-j182. The rule committed in 3847995 stops the family before a source exists.
