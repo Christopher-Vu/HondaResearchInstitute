@@ -5,6 +5,26 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Citation audit round 20: no new citations in the mock paper; five method citations checked
+
+This round audited the citations of the mock paper (`docs/mock-paper/neurips/main.tex`, an agent draft, not the
+paper) after review round 25, and checked the five outside works that three new method reports cite. Full report:
+`results/h21/cite-audit-neurips-20261214-r20.md`.
+
+- **No citation was added or reworded since round 19.** Round 25's six changed passages name the pair bootstrap, BCa
+  and the basic interval only through citations already in the paper, and each matches the report it summarises.
+- **The five new works do not reach the paper**; they are cited only in method reports and docstrings. Their
+  bibliographic facts all match Crossref. Marwan et al. 2007 (recurrence measures) was read in the authors' arXiv
+  full text and verified. The two VLAD papers (Jegou et al. 2010; Arandjelovic and Zisserman 2013) and Bandt and
+  Pompe 2002 (ordinal patterns) are partly verified from abstracts and secondary sources, because their full texts
+  are closed or behind bot checks. One attribution is too broad: j163 credits Webber and Zbilut 1994 for all six
+  recurrence measures, but two of them (laminarity and trapping time) come from Marwan et al. 2002.
+- **The build is clean (measured):** 24 pages, 0 undefined references, 0 BibTeX warnings, 0 overfull boxes. The
+  committed PDF matches a fresh build, so no PDF was committed.
+
+Left open: the primary texts of Holm, Efron 1987 and Davison (unreachable), the two VLAD papers' bodies, and whether
+Bandt and Pompe's paper uses a delay and the example series that `tests/test_j173_ordinal.py` attributes to it.
+
 ## 2026-12-14 — Fisher vectors (j178) stop before scoring for the same reason VLAD did
 
 j168 (VLAD, a way to describe a route by how its frames sit around a set of codewords) stopped before any score. Its hard codeword assignment left many failing routes sharing no codeword, so their vectors were exactly orthogonal. Task A30 tried the fix j168's report named: a Fisher vector, which assigns each frame softly to the components of a Gaussian mixture. On paper, softness means no two routes are fully disjoint. The recipe and a label-free rule for the mixture size and dimension were committed before any H21b output (`3847995`). The rule is the soft form of j168's: it needs a setting where at most 5% of failing-route pairs share under 1% of their component mass.
