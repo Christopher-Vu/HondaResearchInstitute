@@ -5,6 +5,12 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Fisher vectors (j178) stop before scoring for the same reason VLAD did
+
+j168 (VLAD, a way to describe a route by how its frames sit around a set of codewords) stopped before any score. Its hard codeword assignment left many failing routes sharing no codeword, so their vectors were exactly orthogonal. Task A30 tried the fix j168's report named: a Fisher vector, which assigns each frame softly to the components of a Gaussian mixture. On paper, softness means no two routes are fully disjoint. The recipe and a label-free rule for the mixture size and dimension were committed before any H21b output (`3847995`). The rule is the soft form of j168's: it needs a setting where at most 5% of failing-route pairs share under 1% of their component mass.
+
+No setting passed (measured, `results/h21/j178/report.md`). In m15's space, the mixture gives the median frame 0.9999 or more of its weight on one component, so the soft assignment is in practice hard. Between 13.5% and 40.5% of failing-route pairs share under 1% of their mass, close to j168's figures at the same settings. The family stopped with no source and no score. Nothing was frozen and H27 was not read. The tried count stays at 319. Changes that might pass (tempered posteriors, fewer components) were not tried, because they would be chosen to pass the rule after seeing its output; that choice is left to the orchestrator.
+
 ## 2026-12-14 — Six stalled worker branches finished and landed while the laptop account is rate-limited
 
 The laptop's command-line Claude account hit its weekly limit at 02:54 and stopped six workers mid-task. This session runs on a different account, so it resumed all six as subagents, each in its own clone, then reviewed and merged them. What landed: the H27 selection-inflation check (it agrees with the H21b reading; see `results/h21/h27-selection-inflation/report.md`), three method families with no lead (j163-j164 recurrence, j173-j174 ordinal patterns, j168 VLAD stopped before scoring), citation audit round 19 and mock-paper review round 25.

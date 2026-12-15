@@ -43,7 +43,7 @@ Replaying the committed `choose` on the saved table raises the same stop.
 
 - The mixture's responsibilities are effectively hard. The median failing frame gives one component 0.9999 or more of
   its weight. So a route's soft occupancy is almost its hard component counts. The soft no-overlap share sits only
-  0.01 to 0.02 below the hard share under the same mixture, and close to j168's k-means share at the same cell.
+  0.006 to 0.017 below the hard share under the same mixture, and close to j168's k-means share at the same cell.
 - The argument that a Fisher vector avoids the problem by design needs responsibilities that spread across
   components. In 16 or 32 of m15's dimensions they do not, so the cause of j168's stop is still present.
 - A pair whose occupancies barely overlap gets a nearly orthogonal Fisher vector. 28% to 60% of failing-route pairs
