@@ -106,3 +106,26 @@ def test_the_source_is_deterministic_and_lists_only_the_given_routes():
     again, _ = j183_mmd.source(distance.copy(), ids, "t")
     assert first == again and len(first) <= j183_mmd.BUDGET
     assert set().union(*(set(a["rollouts"]) for a in first)) <= set(ids)
+
+
+def test_the_normalised_distance_is_the_distance_between_unit_length_embeddings():
+    clouds, sigma = clouds_of(7), 1.3
+    rows = range(len(clouds))
+    shifted = j183_mmd.route_gram(clouds, rows, sigma)
+    gram = shifted + 1.0
+    distance = j183_mmd.normalised_distance(shifted)
+    for i in rows:
+        for j in rows:
+            cosine = gram[i, j] / np.sqrt(gram[i, i] * gram[j, j])
+            assert np.isclose(distance[i, j], np.sqrt(max(2 - 2 * cosine, 0)), atol=1e-7)
+    assert np.allclose(np.diag(distance), 0) and (distance <= np.sqrt(2) + 1e-12).all()
+
+
+def test_with_no_shared_mass_the_normalised_distance_ignores_how_concentrated_each_route_is():
+    rng = np.random.default_rng(8)
+    tight, loose = rng.standard_normal((30, 3)) * 0.01, rng.standard_normal((30, 3)) * 0.5
+    far = rng.standard_normal((30, 3)) * 0.5 + 100.0
+    shifted = j183_mmd.route_gram([tight, loose, far], range(3), 0.3)
+    plain, normalised = j183_mmd.mmd_distance(shifted), j183_mmd.normalised_distance(shifted)
+    assert not np.isclose(plain[0, 2], plain[1, 2], rtol=0.1)  # the plain MMD ranks by each route's own concentration
+    assert np.isclose(normalised[0, 2], np.sqrt(2)) and np.isclose(normalised[1, 2], np.sqrt(2))

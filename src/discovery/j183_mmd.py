@@ -107,6 +107,18 @@ def mmd_distance(gram: np.ndarray) -> np.ndarray:
     return out
 
 
+def normalised_distance(shifted: np.ndarray) -> np.ndarray:
+    """j184: distance between the unit-length mean embeddings, sqrt(2 - 2 G_ij / sqrt(G_ii G_jj)). Still Euclidean in
+    the feature space, so Ward stays exact; two routes with no shared kernel mass are at sqrt(2) whatever their own
+    concentration G_ii."""
+    gram = shifted + 1.0
+    diagonal = np.diag(gram)
+    out = np.sqrt(np.clip(2.0 - 2.0 * gram / np.sqrt(np.outer(diagonal, diagonal)), 0.0, None))
+    out = 0.5 * (out + out.T)
+    np.fill_diagonal(out, 0.0)
+    return out
+
+
 def source(distances: np.ndarray, failing_ids: list[str], name: str):
     """Ward axes of the failing routes on a distance matrix over them; also partition(k)."""
     partition = load("j53_dtw").linkage_partition(distances, "ward")
@@ -159,6 +171,8 @@ def kernel_checks(shifted: np.ndarray, distances: np.ndarray, failing_points: np
     diagonal = np.diag(gram)
     normalised = gram / np.sqrt(np.outer(diagonal, diagonal))
     others = distances.sum(1) / (len(distances) - 1)
+    self_sum = (diagonal[:, None] + diagonal[None, :])[upper]
+    plain_squared = self_sum - 2.0 * gram[upper]
     q = lambda v: [round(float(f(v)), 4) for f in (np.min, np.median, np.max)]
     return {"self_similarity_min_median_max": q(diagonal),
             "spearman_self_similarity_with_frame_count": round(float(spearmanr(diagonal, sizes)[0]), 4),
@@ -167,6 +181,8 @@ def kernel_checks(shifted: np.ndarray, distances: np.ndarray, failing_points: np
             "share_of_pairs_with_no_shared_mass": round(float((normalised[upper] < NO_SHARED_MASS).mean()), 4),
             "distance_min_median_max": q(distances[upper]),
             "spearman_mmd_with_m15_distance": round(mean_spearman(distances, failing_points), 4),
+            "spearman_plain_mmd2_with_self_sum": round(float(spearmanr(plain_squared, self_sum)[0]), 4),
+            "spearman_plain_mmd2_with_cross_kernel": round(float(spearmanr(plain_squared, gram[upper])[0]), 4),
             "spearman_frame_count_with_mean_distance": round(float(spearmanr(sizes, others)[0]), 4)}
 
 
@@ -190,6 +206,8 @@ def main() -> None:
     parser.add_argument("--m15", type=Path, required=True, help="m15-source.json, which Ward on the points must reproduce")
     parser.add_argument("--m23", type=Path, required=True, help="m23.json, for the co-membership check")
     parser.add_argument("--fixed", type=float, help="a later try: use this scale c instead of the rule")
+    parser.add_argument("--normalised", action="store_true",
+                        help="j184: group on the unit-length mean embeddings (the rule still reads the plain MMD)")
     parser.add_argument("--name", default="j183-mmd")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -210,10 +228,13 @@ def main() -> None:
     checks = {"ward_reproduces_m15_source": True, "frame_space_max_gap_to_m15_points": round(gap, 6),
               "large_bandwidth_gate_reproduces_m15_source": True, "gate_scale": GATE_SCALE,
               "frames_failing": int(sizes.sum()), "failing_routes_under_50_frames": int((sizes < 50).sum()),
-              "median_heuristic_h": round(h, 4), "rule": rule, "fixed_by_flag": args.fixed}
+              "median_heuristic_h": round(h, 4), "rule": rule, "fixed_by_flag": args.fixed,
+              "normalised": args.normalised}
     if scale is None:
         print(json.dumps({"method": args.name, "stopped": "no scale passes the rule", "diagnostics": checks}))
         raise SystemExit(3)
+    if args.normalised:
+        distances_by_scale = {c: normalised_distance(g) for c, g in grams.items()}
     distances = distances_by_scale[scale]
     axes, partition = source(distances, failing_ids, args.name)
     tree = linkage(squareform(distances, checks=False), method="ward")
@@ -229,7 +250,7 @@ def main() -> None:
         "sensitivity_report_only": sensitivity(distances_by_scale, scale, failing_ids, axes)}
     out = {"method": args.name, "settings": {
         "cache": str(args.cache), "frames": str(args.frames), "m15": str(args.m15), "m23": str(args.m23),
-        "output": str(args.output), "fixed": args.fixed, "scale": scale, "sigma": scale * h, "linkage": "ward",
+        "output": str(args.output), "fixed": args.fixed, "normalised": args.normalised, "scale": scale, "sigma": scale * h, "linkage": "ward",
         "kernel": "Gaussian, sigma = scale * median heuristic over failing frames",
         "distance": "biased MMD between the routes' frame clouds in m15's space",
         "cache_keys": "cache-w50.npz route_id, meta (success), driving_queries[:, 1 (window), 8]; frames.npz route_id, "
