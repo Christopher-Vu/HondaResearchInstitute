@@ -5,6 +5,22 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Failure-type null by pair (D22): with seed copies kept together, m23's share cannot be read
+
+D20 asked how much of each H21b row's score above chance is only the kind of crash (pedestrian, vehicle, layout or
+other). Its chance model shuffled single routes, which splits the three seed copies of a Fail2Drive pair, and its
+retained share R = E_S / E_U was unstable where the excess over chance E_U was near 0. This session wrote a protocol
+first (`16602de`) that shuffles whole pairs (suffix stripped, prereg A1) among pairs of the same crash type and the
+same number of failing copies, and reads the 0.5 bar through `E_S − 0.5·E_U`, which needs no division.
+
+Measured: keeping copies together raises the chance level for m23 from 0.095 to 0.126 and doubles its spread, so
+m23's excess over chance falls to +0.064 [−0.022, +0.128]. It is at or below 0 in 8.3% of bootstrap draws, so the
+locked rule gives "no reading" for m23 (D20: "mixed"), and for m40, j09 and B3-behaviour too. m23's lead over
+B3-behaviour is still not shown. The new rule alone changes none of D20's readings. B3-infraction moves from
+"type-explained" to "mixed", mostly because a pair whose copies crashed differently takes one type. No sentence went
+to `research/findings.md`, since the rule gave no clear answer. Details and a side-by-side table:
+`results/h21/failure-type-null-pairs/report.md`.
+
 ## 2026-12-14 — Method family j188-j189, density-peak clustering: no lead
 
 This session tried one new way to group SimLingo's failing routes on the H21b development pool (593 routes, seeds 24 to 26). The aim was to keep the small, separate groups that m23 depends on. Every recent try has lost the PedestriansOnRoad failure type, because none keeps m15's 4-route group; m15 is the Ward clustering that m23's window part comes from. Density-peak clustering (Rodriguez and Laio 2014; unverified, not in the citation ledger) gives each route a density and a distance to the nearest denser route. It then makes centres of the routes that score high on both. With a density taken from the distance to the 3rd nearest route, a group's size drops out of the score. The reason, the rule and a synthetic test were committed before any H21b output (`b38a556`).
