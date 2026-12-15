@@ -1,0 +1,67 @@
+m23 order: m15-source #1 (179), route-L8 #1 (155), m15-source #2 (9), route-L8 #2 (33), m15-source #4 (32), route-L8 #4 (10), m15-source #5 (137), route-L8 #5 (15), m15-source #6 (16), route-L8 #6 (11)
+m15-source axes not in m23: [{'rank': 3, 'size': 147, 'fate': 'duplicate'}, {'rank': 7, 'size': 16, 'fate': 'budget'}, {'rank': 8, 'size': 10, 'fate': 'budget'}, {'rank': 9, 'size': 13, 'fate': 'budget'}, {'rank': 10, 'size': 3, 'fate': 'budget'}]
+full     rank_averaged src 0.2615 m23 0.2344 G +0.0271 dropped +0.0100 delay +0.0342 route-L8 -0.0171
+full     top10         src 0.3327 m23 0.3111 G +0.0216 dropped +0.0471 delay +0.0000 route-L8 -0.0254
+   F2D_BadParking               n 12 G +0.035 (dropped +0.032 delay +0.007 L8 -0.003)  m15 best #10 size 3 holds 3 J 0.250 budget; m23 best pos 5 m15-source #4 size 32 holds 4 J 0.100
+   F2D_CustomObstacles          n 27 G +0.027 (dropped +0.041 delay +0.000 L8 -0.014)  m15 best #8 size 10 holds 7 J 0.233 budget; m23 best pos 2 route-L8 #1 size 155 holds 26 J 0.167
+   F2D_FullyBlocked             n 10 G -0.054 (dropped +0.003 delay +0.003 L8 -0.060)  m15 best #3 size 147 holds 10 J 0.068 duplicate; m23 best pos 6 route-L8 #4 size 10 holds 3 J 0.176
+   F2D_PedestriansOnRoad        n 11 G +0.075 (dropped +0.000 delay +0.081 L8 -0.006)  m15 best #2 size 9 holds 9 J 0.818 kept; m23 best pos 3 m15-source #2 size 9 holds 9 J 0.818
+   F2D_RightConstruction        n  6 G +0.053 (dropped -0.026 delay +0.081 L8 -0.002)  m15 best #6 size 16 holds 5 J 0.294 kept; m23 best pos 9 m15-source #6 size 16 holds 5 J 0.294
+seed 27  rank_averaged src 0.2566 m23 0.2245 G +0.0321 dropped +0.0093 delay +0.0434 route-L8 -0.0206
+seed 27  top10         src 0.3530 m23 0.3246 G +0.0284 dropped +0.0624 delay +0.0000 route-L8 -0.0339
+   F2D_BadParking               n  4 G +0.033 (dropped +0.031 delay +0.003 L8 -0.002)  m15 best #10 size 1 holds 1 J 0.250 budget; m23 best pos 4 route-L8 #2 size 9 holds 1 J 0.083
+   F2D_CustomObstacles          n  9 G +0.004 (dropped +0.023 delay +0.000 L8 -0.018)  m15 best #8 size 4 holds 2 J 0.182 budget; m23 best pos 2 route-L8 #1 size 52 holds 9 J 0.173
+   F2D_FullyBlocked             n  3 G -0.038 (dropped +0.039 delay +0.000 L8 -0.077)  m15 best #8 size 4 holds 1 J 0.167 budget; m23 best pos 6 route-L8 #4 size 3 holds 1 J 0.200
+   F2D_PedestriansOnRoad        n  3 G +0.061 (dropped +0.000 delay +0.065 L8 -0.004)  m15 best #2 size 2 holds 2 J 0.667 kept; m23 best pos 3 m15-source #2 size 2 holds 2 J 0.667
+   F2D_RightConstruction        n  2 G +0.101 (dropped -0.047 delay +0.149 L8 -0.001)  m15 best #6 size 4 holds 2 J 0.500 kept; m23 best pos 9 m15-source #6 size 4 holds 2 J 0.500
+seed 28  rank_averaged src 0.2906 m23 0.2625 G +0.0280 dropped +0.0074 delay +0.0361 route-L8 -0.0155
+seed 28  top10         src 0.3542 m23 0.3365 G +0.0177 dropped +0.0348 delay +0.0000 route-L8 -0.0171
+   F2D_BadParking               n  5 G +0.027 (dropped +0.027 delay +0.000 L8 +0.000)  m15 best #10 size 1 holds 1 J 0.200 budget; m23 best pos 1 m15-source #1 size 62 holds 5 J 0.081
+   F2D_CustomObstacles          n  9 G +0.009 (dropped +0.034 delay +0.000 L8 -0.025)  m15 best #8 size 3 holds 2 J 0.200 budget; m23 best pos 2 route-L8 #1 size 52 holds 9 J 0.173
+   F2D_FullyBlocked             n  4 G -0.037 (dropped +0.001 delay +0.006 L8 -0.045)  m15 best #5 size 47 holds 4 J 0.085 kept; m23 best pos 6 route-L8 #4 size 4 holds 1 J 0.143
+   F2D_PedestriansOnRoad        n  3 G +0.094 (dropped +0.000 delay +0.100 L8 -0.006)  m15 best #2 size 3 holds 3 J 1.000 kept; m23 best pos 3 m15-source #2 size 3 holds 3 J 1.000
+   F2D_RightConstruction        n  2 G +0.047 (dropped -0.025 delay +0.075 L8 -0.002)  m15 best #6 size 7 holds 2 J 0.286 kept; m23 best pos 9 m15-source #6 size 7 holds 2 J 0.286
+seed 29  rank_averaged src 0.2615 m23 0.2303 G +0.0312 dropped +0.0200 delay +0.0299 route-L8 -0.0187
+seed 29  top10         src 0.3403 m23 0.2977 G +0.0426 dropped +0.0690 delay +0.0000 route-L8 -0.0264
+   F2D_BadParking               n  3 G +0.052 (dropped +0.041 delay +0.023 L8 -0.011)  m15 best #10 size 1 holds 1 J 0.333 budget; m23 best pos 4 route-L8 #2 size 11 holds 2 J 0.167
+   F2D_CustomObstacles          n  9 G +0.072 (dropped +0.072 delay +0.000 L8 +0.000)  m15 best #8 size 3 holds 3 J 0.333 budget; m23 best pos 1 m15-source #1 size 58 holds 9 J 0.155
+   F2D_FullyBlocked             n  3 G -0.067 (dropped +0.001 delay +0.005 L8 -0.073)  m15 best #5 size 44 holds 3 J 0.068 kept; m23 best pos 6 route-L8 #4 size 3 holds 1 J 0.200
+   F2D_PedestriansOnRoad        n  5 G +0.070 (dropped +0.000 delay +0.078 L8 -0.008)  m15 best #2 size 4 holds 4 J 0.800 kept; m23 best pos 3 m15-source #2 size 4 holds 4 J 0.800
+   F2D_RightConstruction        n  2 G +0.028 (dropped -0.013 delay +0.043 L8 -0.001)  m15 best #6 size 5 holds 1 J 0.167 kept; m23 best pos 9 m15-source #6 size 5 holds 1 J 0.167
+{
+ "G": 0.027101799450923503,
+ "lead": true,
+ "leading_term": "delay",
+ "leading_term_share": 1.2603745361789493,
+ "unit_parts": {
+  "F2D_BadParking": 0.007048780487804879,
+  "F2D_CustomObstacles": 0.005384106715311826,
+  "F2D_FullyBlocked": -0.010880023517787002,
+  "F2D_PedestriansOnRoad": 0.014944281524926707,
+  "F2D_RightConstruction": 0.010604654240667094
+ },
+ "leading_unit": "F2D_PedestriansOnRoad",
+ "leading_unit_share": 0.5514128887267474,
+ "mechanism": "delay",
+ "unit": "one unit",
+ "per_seed": {
+  "27": {
+   "G": 0.032094113983944496,
+   "leading_term": "delay",
+   "counted": true
+  },
+  "28": {
+   "G": 0.02804264503893881,
+   "leading_term": "delay",
+   "counted": true
+  },
+  "29": {
+   "G": 0.031153395796440952,
+   "leading_term": "delay",
+   "counted": true
+  }
+ },
+ "seeds": "same on every seed",
+ "clear": true
+}
+{"unit": "F2D_PedestriansOnRoad", "by_seed": {"27": 3, "28": 3, "29": 5}, "by_pair": {"f2d-86": 3, "f2d-85": 2, "f2d-89": 2, "f2d-87": 2, "f2d-88": 2}}

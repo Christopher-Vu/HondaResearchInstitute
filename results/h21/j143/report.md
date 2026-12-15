@@ -159,7 +159,9 @@ or below zero, and no label-free sign of a different grouping.
 
 - This is dev-only and post-selection. H21b has been read by 307 tries by this chain's count, and SimLingo's outcomes
   were read before scoring.
-- The citation (Tipping and Bishop 1999) is not in the citation ledger, so it is unverified.
+- The citation (Tipping and Bishop 1999) is not in the citation ledger. Citation audit round 19
+  (`results/h21/cite-audit-neurips-20261213-r19.md`) checked the M-step against the 1998 technical report NCRG/97/003
+  (eqs. 14, 15, 22-24) and found it matches; the printed journal version was not checked (updated 2026-12-15).
 - j144 and j145 were written after the earlier scores had been read. Their rules were fixed from label-free output,
   and the scouts' rules were committed before the scouts ran.
 - The route BIC is a heuristic. It treats a route's frames as fully dependent, the opposite extreme from the frame

@@ -1,0 +1,15 @@
+F2D_CustomObstacles 28 failing routes
+  m23 axis 1 (167 routes): Jaccard 0.168; j193 position 10, j194 position 2
+  m23 axis 6 (116 routes): Jaccard 0.210; j193 position 8, j194 position 6
+  m23 axis 7 (20 routes): Jaccard 0.067; j193 position 4, j194 position 7
+  m23 axis 8 (38 routes): Jaccard 0.048; j193 position 5, j194 position 5
+F2D_Wall 14 failing routes
+  m23 axis 1 (167 routes): Jaccard 0.084; j193 position 10, j194 position 2
+  m23 axis 5 (12 routes): Jaccard 0.529; j193 position 6, j194 position 10
+  m23 axis 6 (116 routes): Jaccard 0.040; j193 position 8, j194 position 6
+F2D_PedestriansOnRoad 9 failing routes
+  m23 axis 1 (167 routes): Jaccard 0.029; j193 position 10, j194 position 2
+  m23 axis 2 (7 routes): Jaccard 0.333; j193 position 9, j194 position 9
+  m23 axis 6 (116 routes): Jaccard 0.050; j193 position 8, j194 position 6
+  m23 axis 8 (38 routes): Jaccard 0.068; j193 position 5, j194 position 5
+  m23 axis 9 (4 routes): Jaccard 0.444; j193 position 1, j194 position 3

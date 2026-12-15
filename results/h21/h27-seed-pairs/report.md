@@ -115,8 +115,9 @@ seed-29 points are at or above 2.02 and both differences against 27 + 28 are who
 - **The controls rise with the third seed, not with seed 29.** m40, B3-infraction and B3-behaviour have at least one
   three-seed difference wholly above 0, and no difference against 27 + 28 is wholly above 0. Part of their three-seed
   rise can come from the lower floor. m23 shows the opposite pattern.
-- **Seed 28 alone does not pull m23 down.** Seed 28 drove on A5000 GPUs and seeds 27 and 29 on A40s. 28 + 29 is
-  high (2.66), so the A5000 seed is not enough to give a low pool. Only the pair without seed 29 is low.
+- **Seed 28 alone does not pull m23 down.** Seeds 28 and 29 drove on A5000 GPUs and seed 27 on A40s (Savio job
+  records, `sacct` AllocTRES, read 2026-12-14; this line said seed 29 drove on A40s until then). 28 + 29, the pair with
+  only A5000 seeds, is high (2.66), so A5000 seeds are not enough to give a low pool. Only the pair without seed 29 is low.
 - **The two seed-29 pools agree.** 27 + 29 minus 28 + 29 is +0.13 [−0.51, +0.90] on primary units and +0.62
   [−0.25, +1.52] on U4.
 - **The swing between fresh two-seed pools is wide.** m23 ranges from 1.27 to 2.79 across them. The H27 report

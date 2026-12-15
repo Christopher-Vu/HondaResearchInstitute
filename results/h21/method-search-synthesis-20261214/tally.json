@@ -1,0 +1,3677 @@
+{
+ "m23_axis_labels": [
+  "m15-source #1 (167)",
+  "m15-source #2 (7)",
+  "route-L8 #2 (8)",
+  "m15-source #4 (8)",
+  "route-L8 #4 (12)",
+  "route-L8 #5 (116)",
+  "m15-source #6 (20)",
+  "route-L8 #6 (38)",
+  "m15-source #7 (4)",
+  "route-L8 #7 (5)"
+ ],
+ "reference_axes_check": {
+  "m23": {
+   "family_copies": 37,
+   "same_ordered_axes": 37
+  },
+  "m15-source": {
+   "family_copies": 37,
+   "same_ordered_axes": 37
+  },
+  "route-L8": {
+   "family_copies": 44,
+   "same_ordered_axes": 44
+  }
+ },
+ "counts": {
+  "rows": 52,
+  "families": 26,
+  "m23_identical_across_files": true,
+  "wall_top10_equals_m23": 52,
+  "custom_top10_within_0.02_of_m23": 45,
+  "ped_top10_below_m23": 46,
+  "ped_top10_at_or_below_0.068": 15,
+  "ped_ra_unit_range": [
+   0.04879518072289157,
+   0.44444444444444453
+  ],
+  "ra_range": [
+   0.15427255239445176,
+   0.28830433183374354
+  ],
+  "minus_m23_interval_above_0": 0,
+  "minus_m23_interval_below_0": 21,
+  "minus_m23_point_above_0": 0,
+  "minus_b3_behaviour_interval_above_0": 37,
+  "ped_share_of_deficit_median": 0.8166054221580356,
+  "point_minus_lower_end_median": 0.13404852163432687,
+  "point_minus_lower_end_median_rows_without_m15_4": 0.13476162035797049,
+  "rows_with_axes_files": 52,
+  "rows_pool_holds_every_route_L8_axis_of_m23": 12,
+  "rows_holding_each_m23_axis": {
+   "m15-source #1 (167)": 2,
+   "m15-source #2 (7)": 2,
+   "route-L8 #2 (8)": 52,
+   "m15-source #4 (8)": 10,
+   "route-L8 #4 (12)": 52,
+   "route-L8 #5 (116)": 50,
+   "m15-source #6 (20)": 5,
+   "route-L8 #6 (38)": 29,
+   "m15-source #7 (4)": 5,
+   "route-L8 #7 (5)": 12
+  },
+  "m15_4_route_axis": "m15-source #7 (4)",
+  "m15_7_route_axis": "m15-source #2 (7)",
+  "rows_holding_m15_4": [
+   "j92",
+   "j94",
+   "j139",
+   "j193",
+   "j194"
+  ],
+  "rows_holding_m15_7": [
+   "j193",
+   "j194"
+  ],
+  "rows_ped_top10_at_least_m23": [
+   "j92",
+   "j94",
+   "j138",
+   "j139",
+   "j193",
+   "j194"
+  ]
+ },
+ "rows": [
+  {
+   "family": "j71",
+   "id": "j71",
+   "try": 274,
+   "ra": 0.1688230607247907,
+   "ra_unit": {
+    "CustomObstacles": 0.17215806139655693,
+    "Wall": 0.26454367891735003,
+    "PedestriansOnRoad": 0.06976744186046512
+   },
+   "minus_m23": {
+    "delta": -0.11957712058245568,
+    "interval": [
+     -0.2665287302862312,
+     -0.0017180408823155152
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.053104133202138915,
+    "interval": [
+     -0.003989196629499894,
+     0.12813601548513376
+    ]
+   },
+   "top10": 0.2697544133932643,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.06976744186046512
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    37,
+    166,
+    32,
+    8,
+    6,
+    8,
+    12,
+    42,
+    116,
+    14
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j71",
+   "id": "j73",
+   "try": 275,
+   "ra": 0.16537586397514456,
+   "ra_unit": {
+    "CustomObstacles": 0.17329664304912687,
+    "Wall": 0.2689075630252101,
+    "PedestriansOnRoad": 0.0539233858510967
+   },
+   "minus_m23": {
+    "delta": -0.12302431733210181,
+    "interval": [
+     -0.2640336468118067,
+     -0.0023727933851226688
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.04965693645249278,
+    "interval": [
+     -0.005193022346998465,
+     0.12774464268084545
+    ]
+   },
+   "top10": 0.26457088859640243,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.05421686746987952
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    32,
+    166,
+    21,
+    8,
+    13,
+    5,
+    12,
+    19,
+    116,
+    14
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j74",
+   "id": "j74",
+   "try": 276,
+   "ra": 0.2093641794067024,
+   "ra_unit": {
+    "CustomObstacles": 0.164230029361142,
+    "Wall": 0.2984408221119773,
+    "PedestriansOnRoad": 0.16542168674698793
+   },
+   "minus_m23": {
+    "delta": -0.07903600190054397,
+    "interval": [
+     -0.18909996585913616,
+     -0.0178667044883154
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.09364525188405062,
+    "interval": [
+     0.007637071401129934,
+     0.19316099654914912
+    ]
+   },
+   "top10": 0.3131652661064426,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.2
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    7,
+    166,
+    15,
+    8,
+    7,
+    12,
+    4,
+    116,
+    38,
+    5
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 6,
+    "route-L8 #5 (116)": 8,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 9,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j74",
+   "id": "j75",
+   "try": 277,
+   "ra": 0.16732476122979312,
+   "ra_unit": {
+    "CustomObstacles": 0.16008909587931558,
+    "Wall": 0.2907866761162296,
+    "PedestriansOnRoad": 0.051098511693834156
+   },
+   "minus_m23": {
+    "delta": -0.12107542007745326,
+    "interval": [
+     -0.2630061274002746,
+     0.013162158794528606
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.051605833707141335,
+    "interval": [
+     -0.013549685360126924,
+     0.1481179894414927
+    ]
+   },
+   "top10": 0.2661064425770308,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.058823529411764705
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    2,
+    166,
+    6,
+    8,
+    2,
+    9,
+    12,
+    6,
+    116,
+    8
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j76",
+   "id": "j76",
+   "try": 278,
+   "ra": 0.1857832434539232,
+   "ra_unit": {
+    "CustomObstacles": 0.21752053435633983,
+    "Wall": 0.2728850264602064,
+    "PedestriansOnRoad": 0.0669441695452233
+   },
+   "minus_m23": {
+    "delta": -0.10261693785332318,
+    "interval": [
+     -0.23597192589331284,
+     0.012608409950018752
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.07006431593127141,
+    "interval": [
+     0.020428457492659983,
+     0.14447185652155325
+    ]
+   },
+   "top10": 0.3001476996692016,
+   "top10_unit": {
+    "CustomObstacles": 0.29508196721311475,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.0759493670886076
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    135,
+    166,
+    39,
+    8,
+    76,
+    59,
+    12,
+    51,
+    116,
+    44
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j76",
+   "id": "j77",
+   "try": 279,
+   "ra": 0.18398604481007938,
+   "ra_unit": {
+    "CustomObstacles": 0.19052421808445905,
+    "Wall": 0.30624224055169363,
+    "PedestriansOnRoad": 0.05519167579408544
+   },
+   "minus_m23": {
+    "delta": -0.10441413649716699,
+    "interval": [
+     -0.23946193669123908,
+     0.006982283773678913
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.0682671172874276,
+    "interval": [
+     0.012284646592208374,
+     0.15576790036909974
+    ]
+   },
+   "top10": 0.2749554367201426,
+   "top10_unit": {
+    "CustomObstacles": 0.22727272727272727,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.06818181818181818
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    138,
+    166,
+    36,
+    8,
+    18,
+    12,
+    53,
+    116,
+    41,
+    38
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 6,
+    "route-L8 #5 (116)": 8,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 10,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j78",
+   "id": "j78",
+   "try": 280,
+   "ra": 0.2034288414160845,
+   "ra_unit": {
+    "CustomObstacles": 0.18523843272248655,
+    "Wall": 0.3513819985825655,
+    "PedestriansOnRoad": 0.07366609294320138
+   },
+   "minus_m23": {
+    "delta": -0.08497133989116187,
+    "interval": [
+     -0.22032748528362928,
+     0.006843090962624572
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.08770991389343272,
+    "interval": [
+     0.005464430647412679,
+     0.18956473811583519
+    ]
+   },
+   "top10": 0.28618113912231563,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.11904761904761904
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    166,
+    8,
+    8,
+    11,
+    12,
+    90,
+    116,
+    38,
+    38,
+    27
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": 2,
+    "route-L8 #4 (12)": 5,
+    "route-L8 #5 (116)": 7,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 9,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j78",
+   "id": "j79",
+   "try": 281,
+   "ra": 0.19849885408708934,
+   "ra_unit": {
+    "CustomObstacles": 0.18739495798319322,
+    "Wall": 0.3505882352941176,
+    "PedestriansOnRoad": 0.0575133689839572
+   },
+   "minus_m23": {
+    "delta": -0.08990132722015703,
+    "interval": [
+     -0.23473157783226253,
+     0.003653648667790174
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.08277992656443756,
+    "interval": [
+     -0.004149957929218414,
+     0.18315664934753198
+    ]
+   },
+   "top10": 0.26922587216704863,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.06818181818181818
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    170,
+    4,
+    8,
+    6,
+    12,
+    116,
+    6,
+    38,
+    4,
+    5
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 5,
+    "route-L8 #5 (116)": 6,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 8,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": 10
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j83",
+   "id": "j83",
+   "try": 280,
+   "ra": 0.18291937797572952,
+   "ra_unit": {
+    "CustomObstacles": 0.18797769947402226,
+    "Wall": 0.27878257120530303,
+    "PedestriansOnRoad": 0.08199786324786323
+   },
+   "minus_m23": {
+    "delta": -0.10548080333151685,
+    "interval": [
+     -0.22925235744795358,
+     -0.005054720566112426
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.06720045045307774,
+    "interval": [
+     0.011999634869672267,
+     0.14067522748850778
+    ]
+   },
+   "top10": 0.28122082166199813,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.10416666666666667
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    115,
+    166,
+    59,
+    8,
+    71,
+    44,
+    12,
+    45,
+    116,
+    38
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j83",
+   "id": "j85",
+   "try": 281,
+   "ra": 0.18922509927351563,
+   "ra_unit": {
+    "CustomObstacles": 0.19911392405063294,
+    "Wall": 0.2844897518100933,
+    "PedestriansOnRoad": 0.08407162195982072
+   },
+   "minus_m23": {
+    "delta": -0.09917508203373074,
+    "interval": [
+     -0.22418284190313292,
+     -0.0011207429037295015
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.07350617175086385,
+    "interval": [
+     0.012698105020120464,
+     0.14751997348464307
+    ]
+   },
+   "top10": 0.29093558877624404,
+   "top10_unit": {
+    "CustomObstacles": 0.21518987341772153,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.1282051282051282
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    113,
+    166,
+    61,
+    8,
+    68,
+    45,
+    12,
+    35,
+    116,
+    35
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j86",
+   "id": "j86",
+   "try": 284,
+   "ra": 0.18692490745637227,
+   "ra_unit": {
+    "CustomObstacles": 0.198963133640553,
+    "Wall": 0.2802176608348257,
+    "PedestriansOnRoad": 0.08159392789373815
+   },
+   "minus_m23": {
+    "delta": -0.1014752738508741,
+    "interval": [
+     -0.23330602643430912,
+     -0.00031710573070115207
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.07120597993372049,
+    "interval": [
+     0.01312801501801873,
+     0.1412542862354691
+    ]
+   },
+   "top10": 0.28491912894189936,
+   "top10_unit": {
+    "CustomObstacles": 0.22857142857142856,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.0967741935483871
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    117,
+    166,
+    57,
+    8,
+    59,
+    58,
+    12,
+    41,
+    116,
+    39
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j86",
+   "id": "j87",
+   "try": 285,
+   "ra": 0.18204765927560126,
+   "ra_unit": {
+    "CustomObstacles": 0.18560360729657716,
+    "Wall": 0.27768686421937194,
+    "PedestriansOnRoad": 0.08285250631085468
+   },
+   "minus_m23": {
+    "delta": -0.10635252203164511,
+    "interval": [
+     -0.22885356703978024,
+     -0.006781706718139956
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.06632873175294948,
+    "interval": [
+     0.01191260006889004,
+     0.13938219604725752
+    ]
+   },
+   "top10": 0.28195959234757734,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.10638297872340426
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    116,
+    166,
+    58,
+    8,
+    73,
+    43,
+    12,
+    47,
+    116,
+    32
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j91",
+   "id": "j91",
+   "try": 284,
+   "ra": 0.20736031917463527,
+   "ra_unit": {
+    "CustomObstacles": 0.22972972972972977,
+    "Wall": 0.3225339366515837,
+    "PedestriansOnRoad": 0.06981729114259234
+   },
+   "minus_m23": {
+    "delta": -0.0810398621326111,
+    "interval": [
+     -0.23485197625720103,
+     0.044476332998820714
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.09164139165198348,
+    "interval": [
+     0.02207508525908843,
+     0.16988578563231937
+    ]
+   },
+   "top10": 0.27868819045289633,
+   "top10_unit": {
+    "CustomObstacles": 0.22972972972972974,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.07692307692307693
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    63,
+    166,
+    33,
+    8,
+    19,
+    11,
+    12,
+    10,
+    116,
+    8
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j91",
+   "id": "j92",
+   "try": 285,
+   "ra": 0.24635040137590355,
+   "ra_unit": {
+    "CustomObstacles": 0.202066400330624,
+    "Wall": 0.361344537815126,
+    "PedestriansOnRoad": 0.17564026598196064
+   },
+   "minus_m23": {
+    "delta": -0.04204977993134282,
+    "interval": [
+     -0.14833781021800502,
+     0.02627614043975926
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.13063147385325177,
+    "interval": [
+     0.036153634091478745,
+     0.23207456272604962
+    ]
+   },
+   "top10": 0.39464674758792406,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.4444444444444444
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    118,
+    166,
+    56,
+    8,
+    12,
+    8,
+    116,
+    4,
+    38,
+    5
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": 6,
+    "route-L8 #4 (12)": 5,
+    "route-L8 #5 (116)": 7,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 9,
+    "m15-source #7 (4)": 8,
+    "route-L8 #7 (5)": 10
+   },
+   "pool_axes_equal_route_L8": 6
+  },
+  {
+   "family": "j93",
+   "id": "j93",
+   "try": 288,
+   "ra": 0.20207970076925585,
+   "ra_unit": {
+    "CustomObstacles": 0.18020225158336423,
+    "Wall": 0.2721963605586119,
+    "PedestriansOnRoad": 0.15384049016579135
+   },
+   "minus_m23": {
+    "delta": -0.08632048053799052,
+    "interval": [
+     -0.19520225354443693,
+     -0.000738520559299117
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.08636077324660407,
+    "interval": [
+     0.01937559219870296,
+     0.17442756671071075
+    ]
+   },
+   "top10": 0.3131652661064426,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.2
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    139,
+    166,
+    35,
+    8,
+    21,
+    14,
+    12,
+    116,
+    5,
+    38
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 8,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 10,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j93",
+   "id": "j94",
+   "try": 289,
+   "ra": 0.2637747154782711,
+   "ra_unit": {
+    "CustomObstacles": 0.18077679195107008,
+    "Wall": 0.3128540305010893,
+    "PedestriansOnRoad": 0.29769332398265397
+   },
+   "minus_m23": {
+    "delta": -0.02462546582897529,
+    "interval": [
+     -0.08266258962796334,
+     0.02394882257890696
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.1480557879556193,
+    "interval": [
+     0.030101704875608242,
+     0.2782039563841268
+    ]
+   },
+   "top10": 0.39464674758792406,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.4444444444444444
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    134,
+    166,
+    40,
+    8,
+    4,
+    12,
+    20,
+    116,
+    12,
+    38
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 6,
+    "route-L8 #5 (116)": 8,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 10,
+    "m15-source #7 (4)": 5,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j98",
+   "id": "j98",
+   "try": 288,
+   "ra": 0.19441927010038462,
+   "ra_unit": {
+    "CustomObstacles": 0.1822566219470244,
+    "Wall": 0.3468145854833161,
+    "PedestriansOnRoad": 0.054186602870813394
+   },
+   "minus_m23": {
+    "delta": -0.09398091120686175,
+    "interval": [
+     -0.23045165126602957,
+     0.026730411885862723
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.07870034257773284,
+    "interval": [
+     0.025668749796337136,
+     0.16641997874392744
+    ]
+   },
+   "top10": 0.26922587216704863,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.06818181818181818
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    171,
+    136,
+    8,
+    24,
+    16,
+    12,
+    15,
+    116,
+    10,
+    38
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 6,
+    "route-L8 #5 (116)": 8,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 10,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j98",
+   "id": "j99",
+   "try": 289,
+   "ra": 0.15427255239445176,
+   "ra_unit": {
+    "CustomObstacles": 0.16008909587931558,
+    "Wall": 0.2539333805811481,
+    "PedestriansOnRoad": 0.04879518072289157
+   },
+   "minus_m23": {
+    "delta": -0.13412762891279462,
+    "interval": [
+     -0.2789338145218378,
+     -0.026875748670042564
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.038553624871799974,
+    "interval": [
+     -0.015235879246210181,
+     0.10567521238218534
+    ]
+   },
+   "top10": 0.26457088859640243,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.05421686746987952
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    4,
+    166,
+    5,
+    8,
+    9,
+    3,
+    12,
+    10,
+    116,
+    16
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j103",
+   "id": "j103",
+   "try": 292,
+   "ra": 0.18189849256765955,
+   "ra_unit": {
+    "CustomObstacles": 0.17282913165266106,
+    "Wall": 0.31168574812475325,
+    "PedestriansOnRoad": 0.061180597925564385
+   },
+   "minus_m23": {
+    "delta": -0.10650168873958682,
+    "interval": [
+     -0.2470301629598779,
+     -0.003956986788460396
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.06617956504500777,
+    "interval": [
+     -0.003155095708529862,
+     0.15081289314986376
+    ]
+   },
+   "top10": 0.26922587216704863,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.06818181818181818
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    149,
+    25,
+    8,
+    15,
+    10,
+    12,
+    90,
+    116,
+    35,
+    38
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 6,
+    "route-L8 #5 (116)": 8,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 10,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j103",
+   "id": "j104",
+   "try": 293,
+   "ra": 0.20053390520730982,
+   "ra_unit": {
+    "CustomObstacles": 0.21214952116156938,
+    "Wall": 0.2812333049161693,
+    "PedestriansOnRoad": 0.10821888954419075
+   },
+   "minus_m23": {
+    "delta": -0.08786627609993655,
+    "interval": [
+     -0.21791923101602514,
+     0.01700207580768297
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.08481497768465804,
+    "interval": [
+     0.021656752031717838,
+     0.1627120335683286
+    ]
+   },
+   "top10": 0.2950603318250377,
+   "top10_unit": {
+    "CustomObstacles": 0.23076923076923078,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.125
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    138,
+    166,
+    36,
+    8,
+    89,
+    49,
+    12,
+    41,
+    116,
+    27
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j108",
+   "id": "j108",
+   "try": 292,
+   "ra": 0.17505152580470348,
+   "ra_unit": {
+    "CustomObstacles": 0.1870364950367508,
+    "Wall": 0.2763037129745515,
+    "PedestriansOnRoad": 0.061814369402808114
+   },
+   "minus_m23": {
+    "delta": -0.11334865550254289,
+    "interval": [
+     -0.24003502878662608,
+     0.0015117429164509932
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.0593325982820517,
+    "interval": [
+     0.008550555857510076,
+     0.13511219649662512
+    ]
+   },
+   "top10": 0.2742483660130719,
+   "top10_unit": {
+    "CustomObstacles": 0.21333333333333335,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.08
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    89,
+    166,
+    85,
+    8,
+    66,
+    63,
+    12,
+    45,
+    116,
+    44
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j108",
+   "id": "j109",
+   "try": 293,
+   "ra": 0.17721718294192038,
+   "ra_unit": {
+    "CustomObstacles": 0.17576249141774086,
+    "Wall": 0.2956589366515837,
+    "PedestriansOnRoad": 0.06023012075643654
+   },
+   "minus_m23": {
+    "delta": -0.111182998365326,
+    "interval": [
+     -0.24408657634158643,
+     0.02580660111303885
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.061498255419268594,
+    "interval": [
+     0.011649081327762578,
+     0.147944310823377
+    ]
+   },
+   "top10": 0.2687208216619981,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.06666666666666667
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    151,
+    23,
+    8,
+    112,
+    154,
+    39,
+    12,
+    75,
+    116,
+    19
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j113",
+   "id": "j113",
+   "try": 296,
+   "ra": 0.18950751105018945,
+   "ra_unit": {
+    "CustomObstacles": 0.20703525392141633,
+    "Wall": 0.2831012052039269,
+    "PedestriansOnRoad": 0.07838607402522517
+   },
+   "minus_m23": {
+    "delta": -0.09889267025705692,
+    "interval": [
+     -0.23326481822300768,
+     0.018164311031622013
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.07378858352753767,
+    "interval": [
+     0.022414514969401996,
+     0.14920218829257542
+    ]
+   },
+   "top10": 0.28361841190376863,
+   "top10_unit": {
+    "CustomObstacles": 0.22340425531914893,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.09803921568627451
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    134,
+    166,
+    40,
+    8,
+    87,
+    47,
+    12,
+    36,
+    30,
+    21
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": null,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 3
+  },
+  {
+   "family": "j113",
+   "id": "j114",
+   "try": 297,
+   "ra": 0.19249129834867315,
+   "ra_unit": {
+    "CustomObstacles": 0.183523183448249,
+    "Wall": 0.31016042780748665,
+    "PedestriansOnRoad": 0.08379028379028379
+   },
+   "minus_m23": {
+    "delta": -0.09590888295857322,
+    "interval": [
+     -0.22911819929208088,
+     -0.005614773777920926
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.07677237082602137,
+    "interval": [
+     0.003070659238377416,
+     0.16016707072887287
+    ]
+   },
+   "top10": 0.3082269945015043,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.18518518518518517
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    154,
+    20,
+    8,
+    154,
+    8,
+    12,
+    113,
+    116,
+    23,
+    38
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": 5,
+    "route-L8 #4 (12)": 6,
+    "route-L8 #5 (116)": 8,
+    "m15-source #6 (20)": 2,
+    "route-L8 #6 (38)": 10,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j118",
+   "id": "j118",
+   "try": 296,
+   "ra": 0.2115952040052155,
+   "ra_unit": {
+    "CustomObstacles": 0.19102700052754135,
+    "Wall": 0.3115455487106798,
+    "PedestriansOnRoad": 0.13221306277742548
+   },
+   "minus_m23": {
+    "delta": -0.07680497730203087,
+    "interval": [
+     -0.21910538194185633,
+     0.016662923738879898
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.09587627648256372,
+    "interval": [
+     0.018915160120928375,
+     0.18377167764971317
+    ]
+   },
+   "top10": 0.30790210821170577,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.18421052631578946
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    166,
+    8,
+    8,
+    130,
+    36,
+    12,
+    116,
+    38,
+    8,
+    5
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": 2,
+    "route-L8 #4 (12)": 6,
+    "route-L8 #5 (116)": 7,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 8,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": 10
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j123",
+   "id": "j123",
+   "try": 296,
+   "ra": 0.17410895384572744,
+   "ra_unit": {
+    "CustomObstacles": 0.17701472944807334,
+    "Wall": 0.2714097479573141,
+    "PedestriansOnRoad": 0.07390238413179492
+   },
+   "minus_m23": {
+    "delta": -0.11429122746151893,
+    "interval": [
+     -0.24346433994692995,
+     0.007448553068767397
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.05839002632307566,
+    "interval": [
+     0.014330028880014471,
+     0.13865252300356806
+    ]
+   },
+   "top10": 0.2738958597137485,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.0821917808219178
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    104,
+    166,
+    70,
+    8,
+    64,
+    40,
+    12,
+    44,
+    116,
+    33
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j123",
+   "id": "j124",
+   "try": 297,
+   "ra": 0.17250066049143542,
+   "ra_unit": {
+    "CustomObstacles": 0.17715194185782418,
+    "Wall": 0.27143676897907354,
+    "PedestriansOnRoad": 0.06891327063740857
+   },
+   "minus_m23": {
+    "delta": -0.11589952081581095,
+    "interval": [
+     -0.25053600358405637,
+     -0.007205880420026115
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.05678173296878364,
+    "interval": [
+     0.004909814617950663,
+     0.12815707697854722
+    ]
+   },
+   "top10": 0.27175112469230117,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.07575757575757576
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    145,
+    166,
+    29,
+    8,
+    83,
+    62,
+    12,
+    63,
+    116,
+    20
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j128",
+   "id": "j128",
+   "try": 303,
+   "ra": 0.18534109647572206,
+   "ra_unit": {
+    "CustomObstacles": 0.18426472635281366,
+    "Wall": 0.2785714285714285,
+    "PedestriansOnRoad": 0.09318713450292399
+   },
+   "minus_m23": {
+    "delta": -0.10305908483152432,
+    "interval": [
+     -0.24277954332876786,
+     -0.0035506135867342274
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.06962216895307027,
+    "interval": [
+     0.01253600302251894,
+     0.13782898741061797
+    ]
+   },
+   "top10": 0.2897084759829858,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.12962962962962962
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    135,
+    166,
+    39,
+    8,
+    74,
+    61,
+    12,
+    52,
+    116,
+    44
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j128",
+   "id": "j129",
+   "try": 304,
+   "ra": 0.17978976556297246,
+   "ra_unit": {
+    "CustomObstacles": 0.1841655670532676,
+    "Wall": 0.2772196447550133,
+    "PedestriansOnRoad": 0.0779840848806366
+   },
+   "minus_m23": {
+    "delta": -0.10861041574427391,
+    "interval": [
+     -0.24124585364712153,
+     -0.0009795633467345386
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.06407083804032068,
+    "interval": [
+     0.014528264778442894,
+     0.13569260416489756
+    ]
+   },
+   "top10": 0.27641312935430584,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.08974358974358974
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    114,
+    166,
+    60,
+    8,
+    76,
+    38,
+    12,
+    28,
+    116,
+    26
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j133",
+   "id": "j133",
+   "try": 309,
+   "ra": 0.1965053183829931,
+   "ra_unit": {
+    "CustomObstacles": 0.1826282237032744,
+    "Wall": 0.35001700102006117,
+    "PedestriansOnRoad": 0.05687073042564372
+   },
+   "minus_m23": {
+    "delta": -0.09189486292425328,
+    "interval": [
+     -0.24127454424686576,
+     -6.85161166870374e-05
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.08078639086034131,
+    "interval": [
+     -0.00570044888098691,
+     0.1796403897858869
+    ]
+   },
+   "top10": 0.26922587216704863,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.06818181818181818
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    173,
+    1,
+    8,
+    1,
+    12,
+    116,
+    1,
+    38,
+    1,
+    5
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 5,
+    "route-L8 #5 (116)": 6,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 8,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": 10
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j133",
+   "id": "j134",
+   "try": 310,
+   "ra": 0.17474046037576252,
+   "ra_unit": {
+    "CustomObstacles": 0.17673002936114202,
+    "Wall": 0.2744279490188333,
+    "PedestriansOnRoad": 0.07306340274731234
+   },
+   "minus_m23": {
+    "delta": -0.11365972093148385,
+    "interval": [
+     -0.24105405615224237,
+     -0.005281553412496632
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.059021532853110736,
+    "interval": [
+     0.005490167399408885,
+     0.13566278632543885
+    ]
+   },
+   "top10": 0.2747471870103974,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.0847457627118644
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    89,
+    166,
+    85,
+    8,
+    55,
+    30,
+    12,
+    116,
+    2,
+    38
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 8,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 10,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j138",
+   "id": "j138",
+   "try": 301,
+   "ra": 0.23373621053359614,
+   "ra_unit": {
+    "CustomObstacles": 0.18773731714908182,
+    "Wall": 0.307915758896151,
+    "PedestriansOnRoad": 0.20555555555555555
+   },
+   "minus_m23": {
+    "delta": -0.05466397077365023,
+    "interval": [
+     -0.16491682137926084,
+     0.06995514252219799
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.11801728301094436,
+    "interval": [
+     0.03142124388193659,
+     0.207729460673634
+    ]
+   },
+   "top10": 0.4316837846249611,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.5555555555555556
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    162,
+    12,
+    8,
+    9,
+    3,
+    12,
+    116,
+    5,
+    38,
+    2
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 6,
+    "route-L8 #5 (116)": 7,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 9,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j138",
+   "id": "j139",
+   "try": 302,
+   "ra": 0.28830433183374354,
+   "ra_unit": {
+    "CustomObstacles": 0.18585179526355994,
+    "Wall": 0.35158645276292333,
+    "PedestriansOnRoad": 0.3274747474747475
+   },
+   "minus_m23": {
+    "delta": -9.584947350282924e-05,
+    "interval": [
+     -0.05133982333508942,
+     0.05216907326986675
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.17258540431109176,
+    "interval": [
+     0.03502616835023295,
+     0.3161169638425893
+    ]
+   },
+   "top10": 0.39464674758792406,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.4444444444444444
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    165,
+    9,
+    8,
+    4,
+    12,
+    120,
+    116,
+    21,
+    38,
+    20
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 5,
+    "route-L8 #5 (116)": 7,
+    "m15-source #6 (20)": 10,
+    "route-L8 #6 (38)": 9,
+    "m15-source #7 (4)": 4,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j143",
+   "id": "j143",
+   "try": 305,
+   "ra": 0.19534905560561744,
+   "ra_unit": {
+    "CustomObstacles": 0.1808966960278087,
+    "Wall": 0.34073215493093784,
+    "PedestriansOnRoad": 0.06441831585810583
+   },
+   "minus_m23": {
+    "delta": -0.09305112570162893,
+    "interval": [
+     -0.22677602100433192,
+     0.031021637527059335
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.07963012808296566,
+    "interval": [
+     0.014179514861631909,
+     0.1700069776457319
+    ]
+   },
+   "top10": 0.27213962508080153,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.07692307692307693
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    147,
+    166,
+    27,
+    8,
+    26,
+    12,
+    75,
+    116,
+    28,
+    38
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 6,
+    "route-L8 #5 (116)": 8,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 10,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j143",
+   "id": "j144",
+   "try": 306,
+   "ra": 0.22169189037408069,
+   "ra_unit": {
+    "CustomObstacles": 0.24202499628031543,
+    "Wall": 0.3153828649448173,
+    "PedestriansOnRoad": 0.10766780989710927
+   },
+   "minus_m23": {
+    "delta": -0.06670829093316569,
+    "interval": [
+     -0.1645933087910897,
+     0.024029723002521278
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.1059729628514289,
+    "interval": [
+     0.037689398487778164,
+     0.2183690052023937
+    ]
+   },
+   "top10": 0.30467571644042235,
+   "top10_unit": {
+    "CustomObstacles": 0.2692307692307692,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.11538461538461539
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    154,
+    20,
+    8,
+    91,
+    63,
+    12,
+    38,
+    116,
+    33,
+    38
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 6,
+    "route-L8 #5 (116)": 8,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 10,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j143",
+   "id": "j145",
+   "try": 307,
+   "ra": 0.18729695353050158,
+   "ra_unit": {
+    "CustomObstacles": 0.22056347861885572,
+    "Wall": 0.26888305922712136,
+    "PedestriansOnRoad": 0.07244432274552758
+   },
+   "minus_m23": {
+    "delta": -0.1011032277767448,
+    "interval": [
+     -0.21910611700897348,
+     0.002321360982512764
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.0715780260078498,
+    "interval": [
+     0.01816664176142562,
+     0.14617719664436424
+    ]
+   },
+   "top10": 0.29827688651218065,
+   "top10_unit": {
+    "CustomObstacles": 0.27450980392156865,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.09090909090909091
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    130,
+    166,
+    44,
+    8,
+    103,
+    27,
+    12,
+    40,
+    116,
+    37
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j148",
+   "id": "j148",
+   "try": 305,
+   "ra": 0.1761799917725357,
+   "ra_unit": {
+    "CustomObstacles": 0.17437481016502984,
+    "Wall": 0.29271708683473385,
+    "PedestriansOnRoad": 0.061448078317843394
+   },
+   "minus_m23": {
+    "delta": -0.11222018953471066,
+    "interval": [
+     -0.24327108150042756,
+     0.011702055734349586
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.06046106424988393,
+    "interval": [
+     0.013640271773263856,
+     0.14258020788733447
+    ]
+   },
+   "top10": 0.2733803198698835,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.08064516129032258
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    124,
+    166,
+    50,
+    8,
+    94,
+    30,
+    12,
+    58,
+    116,
+    28
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j148",
+   "id": "j149",
+   "try": 311,
+   "ra": 0.18155784408734568,
+   "ra_unit": {
+    "CustomObstacles": 0.17857142857142858,
+    "Wall": 0.2918069648143545,
+    "PedestriansOnRoad": 0.07429513887625404
+   },
+   "minus_m23": {
+    "delta": -0.10684233721990069,
+    "interval": [
+     -0.24160395757787118,
+     0.016776332730192817
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.0658389165646939,
+    "interval": [
+     0.015256114986792598,
+     0.14434258330704433
+    ]
+   },
+   "top10": 0.27387318563789154,
+   "top10_unit": {
+    "CustomObstacles": 0.17857142857142858,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.11363636363636363
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    137,
+    166,
+    37,
+    8,
+    102,
+    35,
+    12,
+    54,
+    40,
+    8
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": 10,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": null,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 3
+  },
+  {
+   "family": "j153",
+   "id": "j153",
+   "try": 311,
+   "ra": 0.2007597424934886,
+   "ra_unit": {
+    "CustomObstacles": 0.18305322128851537,
+    "Wall": 0.3505882352941176,
+    "PedestriansOnRoad": 0.06863777089783282
+   },
+   "minus_m23": {
+    "delta": -0.08764043881375777,
+    "interval": [
+     -0.22900248117805638,
+     -0.00019443620572365348
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.08504081497083682,
+    "interval": [
+     -0.0013121826882442433,
+     0.1844083668551346
+    ]
+   },
+   "top10": 0.28158631873802153,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.10526315789473684
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    170,
+    4,
+    8,
+    1,
+    12,
+    112,
+    116,
+    54,
+    38,
+    3
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 5,
+    "route-L8 #5 (116)": 7,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 9,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j153",
+   "id": "j154",
+   "try": 313,
+   "ra": 0.20236799177468257,
+   "ra_unit": {
+    "CustomObstacles": 0.18454273716808262,
+    "Wall": 0.2747683688860159,
+    "PedestriansOnRoad": 0.14779286926994908
+   },
+   "minus_m23": {
+    "delta": -0.08603218953256381,
+    "interval": [
+     -0.19783138077090837,
+     -0.00012895656608273606
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.08664906425203078,
+    "interval": [
+     0.02018792759999729,
+     0.16913813384637938
+    ]
+   },
+   "top10": 0.300262040299991,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.16129032258064516
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    147,
+    27,
+    8,
+    116,
+    154,
+    31,
+    12,
+    85,
+    116,
+    19
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j158",
+   "id": "j158",
+   "try": 313,
+   "ra": 0.20272822579324123,
+   "ra_unit": {
+    "CustomObstacles": 0.18523268956705485,
+    "Wall": 0.3503955968352253,
+    "PedestriansOnRoad": 0.07255639097744361
+   },
+   "minus_m23": {
+    "delta": -0.08567195551400514,
+    "interval": [
+     -0.2214368907242407,
+     0.0033191022371000948
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.08700929827058945,
+    "interval": [
+     0.003344105706894715,
+     0.18861284861199099
+    ]
+   },
+   "top10": 0.28618113912231563,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.11904761904761904
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    171,
+    3,
+    8,
+    12,
+    12,
+    114,
+    116,
+    38,
+    38,
+    7
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 5,
+    "route-L8 #5 (116)": 7,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 9,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j158",
+   "id": "j159",
+   "try": 314,
+   "ra": 0.19849885408708934,
+   "ra_unit": {
+    "CustomObstacles": 0.18739495798319322,
+    "Wall": 0.3505882352941176,
+    "PedestriansOnRoad": 0.0575133689839572
+   },
+   "minus_m23": {
+    "delta": -0.08990132722015703,
+    "interval": [
+     -0.2368131344042887,
+     0.001123312277931319
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.08277992656443756,
+    "interval": [
+     -0.004557199173266847,
+     0.18229931327242216
+    ]
+   },
+   "top10": 0.26922587216704863,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.06818181818181818
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    170,
+    4,
+    8,
+    5,
+    12,
+    116,
+    11,
+    38,
+    2,
+    5
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 5,
+    "route-L8 #5 (116)": 6,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 8,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": 10
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j163",
+   "id": "j163",
+   "try": 318,
+   "ra": 0.19754590571299666,
+   "ra_unit": {
+    "CustomObstacles": 0.19054267222447246,
+    "Wall": 0.3129817444219066,
+    "PedestriansOnRoad": 0.08911330049261082
+   },
+   "minus_m23": {
+    "delta": -0.09085427559424972,
+    "interval": [
+     -0.22090680774289437,
+     -0.001805798226140105
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.08182697819034487,
+    "interval": [
+     0.012414387420862743,
+     0.16343382981750287
+    ]
+   },
+   "top10": 0.29299295475766063,
+   "top10_unit": {
+    "CustomObstacles": 0.24242424242424243,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.10714285714285714
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    145,
+    29,
+    8,
+    154,
+    22,
+    12,
+    69,
+    116,
+    54,
+    38
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 6,
+    "route-L8 #5 (116)": 8,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 10,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j163",
+   "id": "j164",
+   "try": 319,
+   "ra": 0.20724791691222622,
+   "ra_unit": {
+    "CustomObstacles": 0.17814143201140104,
+    "Wall": 0.3509803921568627,
+    "PedestriansOnRoad": 0.09262192656841486
+   },
+   "minus_m23": {
+    "delta": -0.08115226439502016,
+    "interval": [
+     -0.22237945259727915,
+     0.02129150416450279
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.09152898938957443,
+    "interval": [
+     0.00973370368194823,
+     0.20407841813000535
+    ]
+   },
+   "top10": 0.28997686030934117,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.13043478260869565
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    168,
+    6,
+    8,
+    1,
+    12,
+    116,
+    17,
+    38,
+    5,
+    1
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 5,
+    "route-L8 #5 (116)": 6,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 8,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": 9
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j173",
+   "id": "j173",
+   "try": 316,
+   "ra": 0.1965053183829931,
+   "ra_unit": {
+    "CustomObstacles": 0.1826282237032744,
+    "Wall": 0.35001700102006117,
+    "PedestriansOnRoad": 0.05687073042564372
+   },
+   "minus_m23": {
+    "delta": -0.09189486292425328,
+    "interval": [
+     -0.24127454424686576,
+     -0.00038994863946880846
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.08078639086034131,
+    "interval": [
+     -0.006264627121346743,
+     0.17930649238741048
+    ]
+   },
+   "top10": 0.26922587216704863,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.06818181818181818
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    173,
+    1,
+    8,
+    2,
+    12,
+    116,
+    4,
+    38,
+    1,
+    5
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 5,
+    "route-L8 #5 (116)": 6,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 8,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": 10
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j173",
+   "id": "j174",
+   "try": 317,
+   "ra": 0.21204869068839657,
+   "ra_unit": {
+    "CustomObstacles": 0.22366946778711486,
+    "Wall": 0.35264705882352937,
+    "PedestriansOnRoad": 0.05982954545454546
+   },
+   "minus_m23": {
+    "delta": -0.0763514906188498,
+    "interval": [
+     -0.22373644042220026,
+     0.050214627987651764
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.09632976316574479,
+    "interval": [
+     0.0036343788639382787,
+     0.20681419846307064
+    ]
+   },
+   "top10": 0.2776292335115864,
+   "top10_unit": {
+    "CustomObstacles": 0.23529411764705882,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.06818181818181818
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    160,
+    14,
+    8,
+    1,
+    12,
+    116,
+    8,
+    38,
+    5,
+    5
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 5,
+    "route-L8 #5 (116)": 6,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 8,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": 10
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j183",
+   "id": "j183",
+   "try": 320,
+   "ra": 0.1997225724901132,
+   "ra_unit": {
+    "CustomObstacles": 0.189379366204313,
+    "Wall": 0.3513819985825655,
+    "PedestriansOnRoad": 0.0584063526834611
+   },
+   "minus_m23": {
+    "delta": -0.08867760881713319,
+    "interval": [
+     -0.23649821482246836,
+     0.0025778585973533536
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.0840036449674614,
+    "interval": [
+     -0.0028685863007452505,
+     0.1846431670692259
+    ]
+   },
+   "top10": 0.26922587216704863,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.06818181818181818
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    166,
+    8,
+    8,
+    3,
+    12,
+    116,
+    4,
+    38,
+    4,
+    5
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": 2,
+    "route-L8 #4 (12)": 5,
+    "route-L8 #5 (116)": 6,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 8,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": 10
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j183",
+   "id": "j184",
+   "try": 321,
+   "ra": 0.19939381708760437,
+   "ra_unit": {
+    "CustomObstacles": 0.17811891825003093,
+    "Wall": 0.3556682384972796,
+    "PedestriansOnRoad": 0.06439429451550258
+   },
+   "minus_m23": {
+    "delta": -0.089006364219642,
+    "interval": [
+     -0.22886416837891,
+     0.01433313888966879
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.08367488956495259,
+    "interval": [
+     0.006517147514008999,
+     0.17167737215885231
+    ]
+   },
+   "top10": 0.27096343124405725,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.07339449541284404
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    136,
+    166,
+    38,
+    8,
+    9,
+    12,
+    108,
+    116,
+    11,
+    38
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": null,
+    "route-L8 #4 (12)": 6,
+    "route-L8 #5 (116)": 8,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": 10,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j188",
+   "id": "j188",
+   "try": 322,
+   "ra": 0.19655653170359053,
+   "ra_unit": {
+    "CustomObstacles": 0.17944677871148457,
+    "Wall": 0.35158645276292333,
+    "PedestriansOnRoad": 0.05863636363636364
+   },
+   "minus_m23": {
+    "delta": -0.09184364960365585,
+    "interval": [
+     -0.23443899320790162,
+     0.005908674449542438
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.08083760418093874,
+    "interval": [
+     -0.004520660049741955,
+     0.18311899501500017
+    ]
+   },
+   "top10": 0.26922587216704863,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.06818181818181818
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    165,
+    9,
+    8,
+    20,
+    12,
+    116,
+    12,
+    38,
+    8,
+    5
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 3,
+    "m15-source #4 (8)": 9,
+    "route-L8 #4 (12)": 5,
+    "route-L8 #5 (116)": 6,
+    "m15-source #6 (20)": 4,
+    "route-L8 #6 (38)": 8,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": 10
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j188",
+   "id": "j189",
+   "try": 323,
+   "ra": 0.15441260841686072,
+   "ra_unit": {
+    "CustomObstacles": 0.16050926394654247,
+    "Wall": 0.2539333805811481,
+    "PedestriansOnRoad": 0.04879518072289157
+   },
+   "minus_m23": {
+    "delta": -0.13398757289038565,
+    "interval": [
+     -0.2759781151328758,
+     -0.02484686565099959
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.03869368089420894,
+    "interval": [
+     -0.016673529067331987,
+     0.10835176806087059
+    ]
+   },
+   "top10": 0.26597144882049206,
+   "top10_unit": {
+    "CustomObstacles": 0.21428571428571427,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.05421686746987952
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    7,
+    166,
+    9,
+    8,
+    12,
+    8,
+    12,
+    8,
+    116,
+    6
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": null,
+    "m15-source #2 (7)": null,
+    "route-L8 #2 (8)": 4,
+    "m15-source #4 (8)": 6,
+    "route-L8 #4 (12)": 7,
+    "route-L8 #5 (116)": 9,
+    "m15-source #6 (20)": null,
+    "route-L8 #6 (38)": null,
+    "m15-source #7 (4)": null,
+    "route-L8 #7 (5)": null
+   },
+   "pool_axes_equal_route_L8": 4
+  },
+  {
+   "family": "j193",
+   "id": "j193",
+   "try": 324,
+   "ra": 0.2662807345160287,
+   "ra_unit": {
+    "CustomObstacles": 0.08969187675070028,
+    "Wall": 0.2647058823529412,
+    "PedestriansOnRoad": 0.44444444444444453
+   },
+   "minus_m23": {
+    "delta": -0.02211944679121769,
+    "interval": [
+     -0.0812299409761694,
+     0.06285957050990316
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.1505618069933769,
+    "interval": [
+     -0.010773999028165735,
+     0.33383409653750984
+    ]
+   },
+   "top10": 0.39464674758792406,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.4444444444444444
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    4,
+    8,
+    5,
+    20,
+    38,
+    12,
+    8,
+    116,
+    7,
+    167
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": 10,
+    "m15-source #2 (7)": 9,
+    "route-L8 #2 (8)": 7,
+    "m15-source #4 (8)": 2,
+    "route-L8 #4 (12)": 6,
+    "route-L8 #5 (116)": 8,
+    "m15-source #6 (20)": 4,
+    "route-L8 #6 (38)": 5,
+    "m15-source #7 (4)": 1,
+    "route-L8 #7 (5)": 3
+   },
+   "pool_axes_equal_route_L8": 5
+  },
+  {
+   "family": "j193",
+   "id": "j194",
+   "try": 325,
+   "ra": 0.2168648206559999,
+   "ra_unit": {
+    "CustomObstacles": 0.17210788507019573,
+    "Wall": 0.12000704473406128,
+    "PedestriansOnRoad": 0.35847953216374273
+   },
+   "minus_m23": {
+    "delta": -0.07153536065124647,
+    "interval": [
+     -0.16003779508083402,
+     0.01755769117751993
+    ]
+   },
+   "minus_b3_behaviour": {
+    "delta": 0.10114589313334812,
+    "interval": [
+     -0.0033500029003905294,
+     0.24478414798504597
+    ]
+   },
+   "top10": 0.39464674758792406,
+   "top10_unit": {
+    "CustomObstacles": 0.21008403361344538,
+    "Wall": 0.5294117647058824,
+    "PedestriansOnRoad": 0.4444444444444444
+   },
+   "m23": {
+    "ra": 0.2884001813072464,
+    "ra_unit": {
+     "CustomObstacles": 0.18887435213606396,
+     "Wall": 0.3511799929552659,
+     "PedestriansOnRoad": 0.32514619883040935
+    },
+    "top10_unit": {
+     "CustomObstacles": 0.21008403361344538,
+     "Wall": 0.5294117647058824,
+     "PedestriansOnRoad": 0.4444444444444444
+    }
+   },
+   "pool_sizes": [
+    8,
+    167,
+    4,
+    5,
+    38,
+    116,
+    20,
+    8,
+    7,
+    12
+   ],
+   "m23_axes_held_at": {
+    "m15-source #1 (167)": 2,
+    "m15-source #2 (7)": 9,
+    "route-L8 #2 (8)": 8,
+    "m15-source #4 (8)": 1,
+    "route-L8 #4 (12)": 10,
+    "route-L8 #5 (116)": 6,
+    "m15-source #6 (20)": 7,
+    "route-L8 #6 (38)": 5,
+    "m15-source #7 (4)": 3,
+    "route-L8 #7 (5)": 4
+   },
+   "pool_axes_equal_route_L8": 5
+  }
+ ]
+}

@@ -5,6 +5,767 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-15 — Citation audit round 22: the density-peak and axis-order reports
+
+This session checked the outside works cited by the two newest method reports, j188 (density-peak clustering) and
+j193 (putting m23's axes in a new order), and the claims each report credits to them. The audit is
+`results/h21/cite-audit-methods-20261215-r22.md`. Only metadata services and HTML pages were read, with no file
+downloads. The method-search synthesis cites no outside work, so it needed nothing.
+
+- **Three wrong or too-broad credits were fixed.** These were in the reports, their `VARIANTS.md` sections and their
+  script docstrings, and each edit is marked "attribution corrected 2026-12-15". (a) j188's density, one over the
+  distance to the 3rd nearest failing route, was said to come from DPC-KNN (Du, Ding and Jia 2016). A secondary source
+  gives DPC-KNN's density as a different formula, so the rule is now called j188's own. (b) j188's optional Gaussian
+  density was called "the original paper's". The 2014 paper's main density is a cutoff count. (c) j193 called its
+  lifetime score a form of persistence "as in scale-space and HDBSCAN". It is neither HDBSCAN's stability nor a
+  topological persistence. It rises with the lifetime on a log-height scale, and the text now says that.
+- **What holds.** All three cited records are verified: Rodriguez and Laio 2014, Science 344:1492-1496; Du et al.
+  2016, Knowledge-Based Systems 99:135-145; Hennig 2007, Computational Statistics and Data Analysis 52:258-271. The
+  method claims are partly verified from secondary sources, which include a later paper by the density-peak authors
+  and Hennig's own software documentation. No primary body was read. A bot check stopped the Hennig publisher page,
+  and it was not bypassed.
+- **No rule, grid, threshold or number changed.** The j188 and j193 tests still pass (9, measured). The audit also
+  lists every citation item still open from rounds 19 to 22 in one place.
+
+## 2026-12-14 — Mock paper review round 29: the search stop goes in, scoped to what was tallied
+
+This session reviewed the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`) again as a hostile reviewer. Two
+things were new since round 28: D25, the refit interval on m15-source's lead over m23 on the fresh H27 seeds, which
+the orchestrator had added to Appendix D, and Jerry's decision to stop the method search on the H21b dev pool. The
+review is `results/h21/review-20261215-r29.md`. No score was computed and no score in the review moved.
+
+- **D25 checked.** The printed intervals match the report and `results.json`. One limit from the report is now
+  printed: a resample that draws a pair twice puts identical rows into the refit, which may widen the interval (not
+  measured). "Neither check" became "no check", since three checks now stand behind it.
+- **The stop is in the paper, written as a decision.** Section 3's running count says the search was stopped on
+  2026-12-14. One sentence in the Discussion and two in Appendix E's "Seed copies" paragraph give the tally: none of
+  the 52 tries since j71 has a point estimate above m23 on the rank-averaged score, and most lose on one unit whose
+  score for m23 rests mostly on one pair's seed copies (measured, from the synthesis's `tally.json`).
+- **One claim was narrowed.** `docs/STATUS.md` and the task brief say "0 of 325". The synthesis tallied only the 52
+  tries since j71, and on the top-10 score one of them, j138, is above m23 at the point (0.432 against 0.395,
+  interval including 0). The paper says 52 and names the metric. STATUS was left for the orchestrator to reword.
+- **Fresh pass.** The abstract and introduction numbers, Appendix A (all 126 table numbers, compared by script) and
+  Appendix C match their sources.
+- **Build.** 24 pages, body ends on page 9, no undefined references, no overfull boxes. Two small cuts in Appendix G
+  (a clause that repeated its heading, and a printed repository path) kept the Timeline from spilling onto page 25.
+
+Left open: anonymity packaging (concern 151), closed-loop round 2 (152), and the crash-type check on a pool with
+caption groups, which waits on files from Chris.
+
+## 2026-12-14 — Pair-collapsed rescore: the main rows when a pair's seed copies count once (D26)
+
+The scorer counts each failing route on its own, so the three seed copies of one Fail2Drive pair count three times,
+and a group made mostly of copies of one pair (m15's 4-route PedestriansOnRoad group, three copies of `f2d-86`) can
+carry a unit. This session rescored the stored axes of the main rows (m23, m40, j09, m15-source, route-L8 and the two
+B3 baselines) and the 27 rows since j123, counting each pair's slice route and twin route once. "Any copy" decided
+membership in the main rule; a majority rule and a rule that also merges slice and twin were checks. Nothing was
+refit and no method was scored; the protocol came first (`ba06cd4`). Report:
+`results/h21/pair-collapsed-rescore/report.md`.
+
+- **Locked reading: no clear answer (measured).** On H21b's three report units with the rank-averaged score, m23
+  stays first (0.283, then j139 0.277 and j193 0.273) and the order is kept (Kendall tau-b 0.810, bar 0.8). But
+  top-10, the majority rule and the six prereg units each have some row above m23 by point, mostly as they already
+  did at route level. No row's interval is above m23 on H21b. No sentence went to `research/findings.md`.
+- **What changes is separation, not order.** At pair level the intervals widen, and 9 of the 11 rows that were
+  below m23 are no longer separated from it; only j189 and B3-behaviour stay below.
+- **The `f2d-86` group still carries PedestriansOnRoad.** That unit is only 4 pairs, so the group, now 2 pairs, still
+  matches half of it (m23's top-10 there 0.444 to 0.500; 0.333 under the majority rule).
+- **H27 (seeds 27-29, 7 rows):** m23 is first on the report units in every cell. On the prereg units m15-source's
+  lead becomes +0.034 with a lower end of 0.00005 under the any-copy rule, and is not separated under the other two
+  rules: a lower end on the edge of 0, not a new result.
+
+Two gate values matched committed files only to rounding (up to 9e-17, different summation order), not bit for bit
+as the protocol said; the report records this.
+
+## 2026-12-14 — The H21b method search is stopped and m23 stays frozen
+
+Jerry decided to stop adding new grouping methods on the dev pool H21b. The synthesis (`results/h21/method-search-synthesis-20261214/report.md`) tallied the 52 tries since j71 (of 325 in all), none with a rank-averaged point estimate above m23 (corrected 2026-12-15: an earlier version of this entry said none of all 325; on the top-10 score j138 is above m23 at the point, and tries before j71 were not tallied), and showed that they fail for one shared reason: they keep the whole-route axes that already fix Wall and CustomObstacles, and then win or lose only on PedestriansOnRoad, which depends on a single 4-route group from m15. It also found no untried direction with a label-free reason to expect a different result, and that the dev pool can no longer test one cleanly. The search reopens only with scoring units that count a pair's seed copies once, a change to the template's fixed parts, and a pool nobody has read, which needs Savio time and Chris. The laptop's standing backlog (`~/autoresearch-local/role.md`) now sends agent slots to citation audits, review rounds and descriptive robustness checks instead.
+
+## 2026-12-14 — Method-search synthesis after 325 tries: why every recent family loses to m23
+
+The method search on the H21b development pool (SimLingo seeds 24 to 26) has now scored 325 tries with no lead. This
+session ran no new method. It read the reports from j123 to j193, the D19 to D23 checks and the selection-inflation
+checks, and counted what the committed score files and axis files show. A protocol came first (`94f78db`). The
+report is `results/h21/method-search-synthesis-20261214/report.md`, and the counts are in `tally.txt` beside it.
+
+- **What the families share (measured, plain counts).** All 52 tries since j71 (26 scored families) put a new
+  grouping in front of the same partner, m23's whole-route L8 axes. That partner fixes two of the three failure types
+  ("units"): every row holds the same 12-route Wall axis, and every row's Wall score is m23's. So the rows can only
+  differ on PedestriansOnRoad, and 46 of 52 lose there. That unit holds a median 82% of each row's deficit.
+- **Why (from the reports).** m23's PedestriansOnRoad score comes from two small groups in m15's own tree. The
+  4-route one is three seed copies of one scenario (`f2d-86`) plus one route of another (`f2d-88`). Only rows built
+  on m15's own points or on m23's own axes hold it. Among those, the earlier the group sits in the list, the higher
+  the score, because the rank-averaged score rewards an early match. On the fresh H27 seeds the same thing drives
+  m15-source's lead over m23 (D21, D23).
+- **What the pool can still tell.** On the fixed pool, m23 is not chance. But once seed copies move together, its
+  excess over chance and its lead over the behaviour baseline are not shown (D20, D22). Against m23, a new row's
+  interval reaches a median 0.134 below its point estimate, so only a lead of about 0.13 could show. That is an
+  extrapolation, not a measurement.
+- **Recommendation (a judgment, not a result).** Stop adding families on H21b in the current form. Reopen the search
+  only with a scoring unit that counts a pair's seed copies once and a pool nobody has read. That needs Jerry and
+  Chris to decide, because a new seed set means Savio time.
+
+No untried direction with a label-free reason turned up. The options the reports left unrun were either edges of
+rules fixed before output, or chosen because of scores already read. `research/findings.md` has a short bullet under
+"Lessons and constraints". Nothing was frozen, and nothing was scored.
+
+## 2026-12-14 — D25: m15-source's lead over m23 on H27 with the groupings refit on each resample
+
+An earlier analysis (D23, `results/h21/h27-m15-vs-m23-ci/report.md`) put a pair-bootstrap interval on m15-source's
+lead over m23 on the fresh three-seed H27 pool, but it held the stored groups ("axes") fixed, so it covered only the
+resampling of routes. This session first checked that the three recipes (m15-source, route-L8 and m23, the round
+robin of the two) can be rerun on the laptop: rerun on the full pool, each gives the stored axes exactly. The protocol
+(`249a7cc`) was committed next, and then the run refit all three recipes on each of D23's own 2,000 resamples, on two
+bootstrap seeds (77 s in all).
+
+- **The lead is still not shown (measured).** +0.027 [−0.103, +0.045], about twice as wide as D23's fixed-axes
+  interval on the same draws, and above 0 in only 42% of draws (D23: 92%). On most draws, refitting gives
+  m15-source a smaller lead than holding the axes fixed (median difference −0.035).
+- **The delay term is still shown, but only just (measured):** +0.034 [+0.001, +0.078].
+- **The fixed rule reads "not clear"**, because route-L8's upper bound is −0.0002 on one bootstrap seed and exactly 0
+  on the other, so its label changes. `research/findings.md` was therefore not changed. Nothing was selected and
+  H27's locked `no_conclusion` stands.
+
+Report: `results/h21/h27-m15-vs-m23-refit/report.md`. One limit is stated there: a pair drawn twice puts identical
+rows into the Ward tree, and how much of the extra width comes from that was not measured.
+
+## 2026-12-14 — Mock paper review round 28: three new sentences checked, appendix repeats cut
+
+This session played a hostile NeurIPS reviewer of the mock paper (`docs/mock-paper/neurips/main.tex`), round 28. It
+checked the three sentences the orchestrator added after round 27 against their sources: the interval on
+m15-source's lead over m23 on the fresh H27 seeds (D23), the per-pair crash-type check (D22), and the running count
+of tries, "at least 325". All three match (measured; the count recomputes to 230 + 95 = 325 from `VARIANTS.md`).
+
+- **One clause was too strong.** Appendix G said that most of the behaviour baseline's own score above chance is the
+  kind of crash. The crash-type check's fixed rule gives behaviour no reading there, and D22's per-pair version moves
+  the point estimate to about a third. The clause is cut.
+- **One side of D22 was missing.** The paper said D22 leaves m23 with no reading, but not that the infraction log's
+  lead over behaviour still vanishes under it (+0.013 [−0.015, 0.042], measured). That half is now printed.
+- **The appendices repeated themselves** in four places (one sentence twice in a row, the Holm correction told twice,
+  the Bench2Drive check told three times). Each repeat is cut or shortened, and every caveat is still printed once.
+  The PDF is back to 24 pages from 25 (the 25th held two lines), and the body still ends on page 9.
+- A fresh pass over Section 4.1 (Finding 1), Section 5 (closed loop) and Appendix F found every number matching its
+  source. No score moves: 2 / 3 / 2, overall 4, confidence 4.
+
+Report: `results/h21/review-20261214-r28.md`. Still open: anonymity for a double-blind build, closed-loop round 2,
+and the crash-type check on a pool that has caption groups.
+
+## 2026-12-14 — Crash-type check on SimLingo's test pool: blocked, the rows' groups are not here
+
+Review round 27 suggested a follow-up to D20 and D22. Those two checks asked how much of each row's score comes only
+from sorting failed routes by how they crashed (a "crash-type null": shuffle routes only among routes with the same
+crash type and see how much score is left). They ran on the development pool, which has no caption groups. The
+suggestion was to run the same check on SimLingo's test pool, which does have caption groups. That would show
+whether the caption row's lead over the behaviour baseline (Finding 1 of the mock paper) is also crash type.
+
+This session (task D24) first listed what is on disk. The pool's 1,185 scored routes and their crash records are
+here, and so is the manifest with the gap labels. Neither is under `gaps/sealed/`. But the stored groups ("axes") of
+the caption row and of B3-behaviour for this pool are not on this laptop. They are on Savio, in the folders that the
+comparison table was scored from, and the copy that would bring them here (`share-imhaohao/f2d-views-final/`) was
+never made. The only test-pool row here is B3-infraction, which was rebuilt on 2026-11-28. Finding 1 compares caption
+with B3-behaviour, so no protocol was written and nothing was computed. The paths checked, the files needed and
+notes for a later protocol are in `results/h21/failure-type-null-testpool/report.md`.
+
+Left open: someone with Savio access has to copy `caption-c/axes.json` and `sprint/a3/b3_behaviour.json`. After
+that, the check can reuse D20's and D22's code.
+
+---
+
+## 2026-12-14 — Method family j193-j194, m23's own axes in a label-free order: no lead
+
+This session tested whether the order of m23's ten groups ("axes") matters enough to improve on m23 without changing
+the groups. An earlier analysis (D21, `results/h21/h27-m15-vs-m23/report.md`) found that on the fresh H27 seeds most of
+m15-source's lead over m23 comes from where m23 puts a useful group, not from different groups, because the score
+rewards a group that matches a failure type early in the list. m23's order comes from alternating its two sources, so
+this family kept the ten groups and re-ordered them by a score that reads no outcome labels. It ran on the H21b
+development pool only (593 routes, seeds 24 to 26).
+
+- **j193** ordered the groups by how tight each is in its source's Ward tree (its "lifetime": formed low, joins
+  anything else much higher). **j194**, one change, ordered them by how reliably the source gives each group back when
+  a fifth of the routes is dropped and the source refitted ("stability"). Each rule was committed before its output
+  (`a864902`, `5cc7fe2`); the code is `src/discovery/j193_order.py`.
+- **No lead (measured).** The rank-averaged score minus m23 is −0.022 [−0.081, +0.063] for j193 and −0.072 [−0.160,
+  +0.018] for j194; m23 scores 0.288, j193 0.266, j194 0.217. The top-10 score is m23's in both by construction.
+- **Why (measured, read after scoring).** Each order moves one failure type's match earlier and another's later. Both
+  lift PedestriansOnRoad, whose 4-route group (three seed copies of one scenario and one near-twin) is tight and
+  stable. j193 loses CustomObstacles, which only the broadest groups match, and j194 loses Wall, whose 12-route group
+  is the least stable. So order alone moves the score by up to 0.07 on H21b, but neither label-free score knows which
+  group a failure type needs.
+
+The family stopped after 2 of its 5 tries under its stop rule. Nothing was frozen and H27 was not read. They are tries
+324 and 325 (main holds 323). They were first scored as 327 and 328 and renumbered after the density-peak worker
+landed j188-j189 as tries 322-323; the rescores are identical apart from the try label. Report: `results/h21/j193/report.md`; rows in
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
+## 2026-12-14 — Citation round 21: method reports' attributions fixed, Fisher-vector and MMD sources checked
+
+Round 20 of the citation audit found three attribution problems in the method reports, and this session fixed them
+in the reports, their `VARIANTS.md` rows and their script docstrings. The recurrence report (j163) credited Webber and
+Zbilut 1994 with all six recurrence measures. Two of them, laminarity and trapping time, are defined in Marwan et al.
+2002 (Phys. Rev. E 66:026702), which was verified from its record and its arXiv full text. The ordinal-pattern report
+(j173) credited the time delay to Bandt and Pompe 2002. A review says their original used consecutive values only, so
+the delay is now called a later extension, and "PRL 88, 174102" was added. The VLAD script (j168) applied a signed
+square root with no source. It is now traced, through two secondary sources, to Perronnin et al. 2010, and its use on
+VLAD is marked as unsourced.
+
+The session also checked the outside works behind the two newest families. Perronnin, Sanchez and Mensink 2010
+(Fisher vectors, j178) and Gretton et al. 2012 (the maximum mean discrepancy, j183) have verified records. Their
+method claims are partly verified: the primary texts were behind a bot check or only available as PDFs, so the
+formulas were matched against the VLFeat documentation, Chatfield et al. 2014 and the authors' 2008 arXiv version.
+No claim was found wrong, and no score changes. Still unverified: whether the test series (4, 7, 9, 10, 6, 11, 3) is
+Bandt and Pompe's example, and what Webber and Zbilut 1994 defines itself. Full record:
+`results/h21/cite-audit-methods-20261214-r21.md`.
+
+## 2026-12-14 — Failure-type null by pair (D22): with seed copies kept together, m23's share cannot be read
+
+D20 asked how much of each H21b row's score above chance is only the kind of crash (pedestrian, vehicle, layout or
+other). Its chance model shuffled single routes, which splits the three seed copies of a Fail2Drive pair, and its
+retained share R = E_S / E_U was unstable where the excess over chance E_U was near 0. This session wrote a protocol
+first (`16602de`) that shuffles whole pairs (suffix stripped, prereg A1) among pairs of the same crash type and the
+same number of failing copies, and reads the 0.5 bar through `E_S − 0.5·E_U`, which needs no division.
+
+Measured: keeping copies together raises the chance level for m23 from 0.095 to 0.126 and doubles its spread, so
+m23's excess over chance falls to +0.064 [−0.022, +0.128]. It is at or below 0 in 8.3% of bootstrap draws, so the
+locked rule gives "no reading" for m23 (D20: "mixed"), and for m40, j09 and B3-behaviour too. m23's lead over
+B3-behaviour is still not shown. The new rule alone changes none of D20's readings. B3-infraction moves from
+"type-explained" to "mixed", mostly because a pair whose copies crashed differently takes one type. No sentence went
+to `research/findings.md`, since the rule gave no clear answer. Details and a side-by-side table:
+`results/h21/failure-type-null-pairs/report.md`.
+
+## 2026-12-14 — Method family j188-j189, density-peak clustering: no lead
+
+This session tried one new way to group SimLingo's failing routes on the H21b development pool (593 routes, seeds 24 to 26). The aim was to keep the small, separate groups that m23 depends on. Every recent try has lost the PedestriansOnRoad failure type, because none keeps m15's 4-route group; m15 is the Ward clustering that m23's window part comes from. Density-peak clustering (Rodriguez and Laio 2014; unverified, not in the citation ledger) gives each route a density and a distance to the nearest denser route. It then makes centres of the routes that score high on both. With a density taken from the distance to the 3rd nearest route, a group's size drops out of the score. The reason, the rule and a synthetic test were committed before any H21b output (`b38a556`).
+
+The method did make small separate groups (measured: nine groups of 4 to 9 routes by cut 12, none of 1 or 2). It still scored below m23: rank-averaged 0.197 for j188 and 0.154 for j189, against 0.288, with intervals for the difference of [−0.234, +0.006] and [−0.276, −0.025]. Both rows kept m23's Wall score and lost PedestriansOnRoad. m15's 4-route group is one of the method's own groups. It is very far from the other routes but sparse inside, so the method ranks it 10th of 10, and it never reaches the pooled axes.
+
+No lead, so nothing was frozen and H27 was not read. The family stopped after 2 of its 5 tries, which are tries 322 and 323 (main holds 321). The only remaining move would rank that group higher, and the choice to do so would come from the scores already read. So it was not run, as in j68 and j99. Details: `results/h21/j188/report.md` and the j188 section of `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
+## 2026-12-14 — Mock paper review round 27: crash type and m23's axis order go into the appendices
+
+This round played a hostile NeurIPS reviewer against the mock paper (`docs/mock-paper/neurips/main.tex`, an agent
+draft, not the paper). It took two new results and round 26's open items, and it reread Sections 1-3 and Appendix B
+against their sources. Full report: `results/h21/review-20261214-r27.md`.
+
+- **D20 is in Appendix G (post hoc, descriptive, measured).** Fail2Drive's types are close to single crash types. On
+  the dev pool, the infraction log's lead over behaviour (+0.081 [0.036, 0.121]) falls to −0.008 [−0.033, 0.012] when
+  chance keeps each route's crash type, so that lead is crash type. For m23 the check gives no reading. It had no
+  caption groups, so it says nothing directly about Finding 1. It stays out of the body, because the body never
+  uses the dev pool as evidence.
+- **D21 is in Appendix D (post hoc, descriptive, measured).** m15-source leads m23 on H27 by 0.027, only 0.007 above
+  its bar and with no interval. Most of that comes from m23's merge, which puts m15-source's own axes later in its
+  list. So D19's "m15-source wins every fold" is not a different grouping. The paragraph keeps every caveat and
+  selects nothing.
+- **Seed 29's GPU.** Appendix E now says that seed 29 drove on A5000 GPUs, from the job records, and that A5000 GPUs
+  alone do not make a pool low.
+- **Fresh pass.** Every number checked in Sections 1-3 and Appendix B matches its source. Two small fixes:
+  "172 of 257 pairs" now says "per-seed" (Fail2Drive has 100 pairs), and the claim that the finalists gained mostly
+  through Wall now has a source tag.
+- **Build (measured).** 24 pages, 0 undefined references, 0 overfull boxes, and the same line count on every body
+  page. The PDF is rebuilt.
+- **Left open.** Anonymity: the printed text names the cluster and the repository. Closed-loop round 2 still has no
+  interval. A crash-type check on a pool that has caption groups is suggested, not run.
+
+## 2026-12-14 — D23: m15-source's lead over m23 on H27 is not shown by a pair bootstrap; the delay is
+
+D21 found that on the three-seed H27 pool (589 SimLingo routes, seeds 27 to 29) m15-source scores 0.027 above m23,
+and that most of that lead is "delay": m23's round robin puts m15-source's own axes later in its list. D21 had no
+interval, and the lead was only 0.007 above the 0.02 bar. This session put a pair-bootstrap interval on the lead and
+on its three parts. A pair bootstrap redraws the 100 Fail2Drive pairs with replacement 2,000 times and rescores the
+stored axes on each draw. The protocol and its reading rule were committed first (`aade95c`). Nothing was refit or
+selected, and H27's locked `no_conclusion` is unchanged.
+
+Measured (`results/h21/h27-m15-vs-m23-ci/report.md`, `7051ac0`): the lead is +0.027 [−0.012, +0.056], which
+includes 0, so by the rule it is "not shown". The delay term alone, +0.034 [+0.014, +0.059], lies wholly above 0, and
+route-L8's term, −0.017 [−0.056, −0.004], wholly below. A second bootstrap seed gives the same labels, so the answer
+is clear and one sentence went into `research/findings.md` item 2. The undrawn point reproduces D21 exactly, and an
+independent plain-Python recount of 51 draws agrees to 1e-16. Only PedestriansOnRoad has a unit lead that is wholly
+above 0. In short, D21's mechanism holds, but "m15-source scores above m23 on H27" is a point estimate, not a shown
+difference.
+
+## 2026-12-14 — Method family j183-j184, kernel two-sample distance (MMD) between frame clouds: no lead
+
+This session tried one new way to group SimLingo's failing routes on the H21b development pool (593 routes, seeds 24 to 26), to see whether it ranks the failure types better than m23. m23's window part is Ward clustering on each route's average activation frame. The maximum mean discrepancy (MMD) instead compares two routes by the whole spread of their frames: it measures the distance between their average positions in a Gaussian kernel's feature space, so two routes are close when their frames fill the same regions, not only when their averages agree. With a wide kernel it turns back into m15's grouping (a gate checks this), so the kernel width is the only thing that changes.
+
+A rule fixed before any output picked the width (`b6a4d29`). At the usual width and wider, the MMD gave m15's groups back but for one route, so the spread of the frames adds nothing there (measured). Only a narrow kernel moved away from the averages, and there 77% of route pairs shared no kernel mass, so the distance mostly measured how tightly each route's own frames cluster (j183). Scaling each route's embedding to unit length removed that and gave a balanced grouping unlike m23's (j184). Both scored the same: 0.200 and 0.199 rank-averaged against m23's 0.288; the differences from m23 are −0.089 [−0.236, +0.003] and −0.089 [−0.229, +0.014] (measured). Neither keeps the 4-route group that carries m23's PedestriansOnRoad score.
+
+No lead, so nothing was frozen and H27 was not read. The family stopped after 2 of its 5 allowed tries. They are tries 320 and 321 (main holds 319). They were first numbered 325 and 326 because another worker held 320 to 324, but that Fisher-vector worker (j178) stopped before scoring; the rescore with the new numbers is byte-identical apart from the label. Details: `results/h21/j183/report.md`, rows in `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
+## 2026-12-14 — Seed 29 of H27 drove on A5000 GPUs, confirmed from the Savio job records
+
+Review round 26 inferred from peak GPU memory that seed 29 drove on A5000 GPUs, while two reports said A40s. The Savio job records (`sacct`, the allocated GPU type) settle it: all 100 seed-29 jobs, and all seed-28 jobs, ran on A5000s; seed 27 ran on A40s. The seed-pairs report and the H27 selection-inflation report are corrected. One reading changes: in the selection-inflation check, the fold whose held-out seed differs in GPU type from both fitting seeds is held-out 27 (+0.012), not the negative held-out-28 fold. In the seed-pairs check, the pair with only A5000 seeds (28 + 29) is high, so A5000 seeds alone do not make a pool low. The mock paper's printed text names no GPU for seed 29, so only a source comment changed; concern 161 is closed.
+
+## 2026-12-14 — Mock paper review round 26: the selection checks are now in the body, and seed 29's GPU looks like an A5000
+
+This round played a hostile NeurIPS reviewer against the mock paper (`docs/mock-paper/neurips/main.tex`, an agent
+draft, not the paper). It started from round 25's open items and from what landed since: D19, a selection-inflation
+check on the three fresh H27 seeds, and the j163, j168 and j173 tries. Full report:
+`results/h21/review-20261214-r26.md`.
+
+- **D19 is in the paper (measured, post hoc, descriptive).** "Selection inflation" asks how much the best of many
+  groupings drops when it is scored on a traffic seed that the choice did not see. On H27 the drops are +0.012,
+  −0.025 and +0.006. The signs are mixed, so the rule reads no conclusion, as on the dev pool. m15-source, which is
+  m23's approach-window list on its own, wins every fold, and m23 wins none. The body has one sentence on this, and
+  Appendix D has a paragraph. The paper says that the check selects no method.
+- **The body now names the one check that points to selection.** The best-of-N chance check finds m23's dev score
+  ordinary for the best of 300 random cuts of its own activation space. This was only in Appendix D. Round 23 had
+  left it open for lack of space. Both new body sentences fit in four lines, and no body page changed length.
+- **Seed 29 probably drove on A5000 GPUs (inference from measured memory).** Peak GPU memory per route never goes
+  above 23.54 GB on seed 29. The same holds on seed 28 (A5000, 24 GB cards). On seed 27 (A40) the median is 34 GB.
+  Two reports say that seed 29 drove on A40s (`results/h21/h27-seed-pairs/report.md:118` and
+  `results/h21/h27-selection-inflation/report.md:86-87`). The owners of those reports should correct them from the
+  job record. The paper names no GPU for seed 29, so only a source tag changed.
+- **Try count checked.** A recount gives 319, the number the paper states. The orchestrator's reconciled line is
+  315 after j159.
+- **Build (measured).** 24 pages, 0 undefined references, 0 overfull boxes, 4 underfull boxes as before, and the
+  same line count on every body page. The PDF is rebuilt.
+- **Left open.** Anonymity, closed-loop round 2 (still no interval), and the source corrections for seed 29. The
+  next fresh pass is Sections 1-3 and Appendix B.
+
+## 2026-12-14 — Does the H21b table reward crash type? A failure-type null (D20)
+
+This session asked a question a reviewer would ask of the H21b development table: Fail2Drive's units (the scenario
+types whose failures a method should group) are nearly single crash types on H21b. For example, all 12 failing Animals
+routes are pedestrian collisions, and 25 of 28 CustomObstacles routes are layout collisions. So a row might score well
+only by sorting routes by how they crashed. The test keeps each row's stored axes and permutes route identities only
+among failing routes with the same crash type. It then asks how much of the row's score above plain chance survives.
+The protocol was committed first (9ca4332). Report: `results/h21/failure-type-null/report.md`.
+
+- **Locked reading (post hoc, measured): m23 "mixed".** On the prereg primary units, 0.79 of m23's excess over
+  chance survives at the point estimate, but the pair-bootstrap interval [−0.79, 0.90] is too wide for either side of
+  the 0.5 bar. m23's lead over B3-behaviour is "not shown": the raw lead's interval already includes 0
+  (+0.057 [−0.004, +0.135]).
+- **Both rivals' scores above chance are crash type (descriptive).** The infraction log keeps its full score under the
+  crash-type null. Its clear lead over B3-behaviour (+0.081 [+0.036, +0.121]) shrinks to −0.008 [−0.033, +0.012].
+  B3-behaviour, whose features include infraction counts, keeps almost nothing above crash type.
+- No sentence goes to `research/findings.md`, because the reading is "mixed". The protocol says that 8 crash-key sets
+  hold one route; there are 6. No rule uses that number, and the report records the correction.
+
+## 2026-12-14 — Citation audit round 20: no new citations in the mock paper; five method citations checked
+
+This round audited the citations of the mock paper (`docs/mock-paper/neurips/main.tex`, an agent draft, not the
+paper) after review round 25, and checked the five outside works that three new method reports cite. Full report:
+`results/h21/cite-audit-neurips-20261214-r20.md`.
+
+- **No citation was added or reworded since round 19.** Round 25's six changed passages name the pair bootstrap, BCa
+  and the basic interval only through citations already in the paper, and each matches the report it summarises.
+- **The five new works do not reach the paper**; they are cited only in method reports and docstrings. Their
+  bibliographic facts all match Crossref. Marwan et al. 2007 (recurrence measures) was read in the authors' arXiv
+  full text and verified. The two VLAD papers (Jegou et al. 2010; Arandjelovic and Zisserman 2013) and Bandt and
+  Pompe 2002 (ordinal patterns) are partly verified from abstracts and secondary sources, because their full texts
+  are closed or behind bot checks. One attribution is too broad: j163 credits Webber and Zbilut 1994 for all six
+  recurrence measures, but two of them (laminarity and trapping time) come from Marwan et al. 2002.
+- **The build is clean (measured):** 24 pages, 0 undefined references, 0 BibTeX warnings, 0 overfull boxes. The
+  committed PDF matches a fresh build, so no PDF was committed.
+
+Left open: the primary texts of Holm, Efron 1987 and Davison (unreachable), the two VLAD papers' bodies, and whether
+Bandt and Pompe's paper uses a delay and the example series that `tests/test_j173_ordinal.py` attributes to it.
+
+## 2026-12-14 — Fisher vectors (j178) stop before scoring for the same reason VLAD did
+
+j168 (VLAD, a way to describe a route by how its frames sit around a set of codewords) stopped before any score. Its hard codeword assignment left many failing routes sharing no codeword, so their vectors were exactly orthogonal. Task A30 tried the fix j168's report named: a Fisher vector, which assigns each frame softly to the components of a Gaussian mixture. On paper, softness means no two routes are fully disjoint. The recipe and a label-free rule for the mixture size and dimension were committed before any H21b output (`3847995`). The rule is the soft form of j168's: it needs a setting where at most 5% of failing-route pairs share under 1% of their component mass.
+
+No setting passed (measured, `results/h21/j178/report.md`). In m15's space, the mixture gives the median frame 0.9999 or more of its weight on one component, so the soft assignment is in practice hard. Between 13.5% and 40.5% of failing-route pairs share under 1% of their mass, close to j168's figures at the same settings. The family stopped with no source and no score. Nothing was frozen and H27 was not read. The tried count stays at 319. Changes that might pass (tempered posteriors, fewer components) were not tried, because they would be chosen to pass the rule after seeing its output; that choice is left to the orchestrator.
+
+## 2026-12-14 — Why m15-source beats m23 on the three-seed H27 pool: m23 places the same axes later
+
+D19 had found that on the three-seed H27 pool (fresh SimLingo seeds 27 to 29), m15-source wins every
+leave-one-seed-out fold and m23 wins none. m23 is built from m15-source. It takes one axis from m15-source, then one
+from route-L8, and so on, up to 10 axes. So this session asked where m23 loses to its own ingredient. It wrote the
+protocol first (911673e). It then split the gap on the stored axes into three exact parts: axes m23 drops, axes m23
+holds but places later, and what route-L8's axes add back (`results/h21/h27-m15-vs-m23/report.md`).
+
+The answer is clear by the fixed rule, though the lead is small (measured). m15-source scores 0.262 and m23 0.234, a
+lead of 0.027 against a bar of 0.02. Later placement accounts for +0.034, dropped axes for +0.010, and route-L8 for
+−0.017. The same part leads on each seed. Over half the lead is one unit, PedestriansOnRoad. Both rows hold the same
+9-route axis for it, but m23 puts that axis third instead of second. The top-10 metric, which ignores order, puts the
+smaller lead (0.022) on dropped small axes instead. Nothing was refit or selected, and H27's locked reading is
+unchanged. One sentence was added to `research/findings.md` item 2.
+
+---
+
+## 2026-12-14 — Six stalled worker branches finished and landed while the laptop account is rate-limited
+
+The laptop's command-line Claude account hit its weekly limit at 02:54 and stopped six workers mid-task. This session runs on a different account, so it resumed all six as subagents, each in its own clone, then reviewed and merged them. What landed: the H27 selection-inflation check (it agrees with the H21b reading; see `results/h21/h27-selection-inflation/report.md`), three method families with no lead (j163-j164 recurrence, j173-j174 ordinal patterns, j168 VLAD stopped before scoring), citation audit round 19 and mock-paper review round 25.
+
+Two workers had both counted their tries as 316 and 317. Because j173-j174 landed first, j163-j164 were renumbered 318-319 and rescored; the scores were byte-identical apart from the label. The running count is now 319 (measured from the committed rows, not yet reconciled), and the mock paper says "at least 319".
+
+The full test suite has 20 failures, but the same 20 fail on the previous main `725c6c9`, so these merges did not cause them. Eleven come from `adapters/simlingo/sweep_local.py` reading a `score_composed` key that the test fixtures lack since `2c33d3f`; that file is Chris's, so it is left for him. The other nine fail with permission errors on this laptop only.
+
+## 2026-12-14 — Mock paper review round 25: H27's "no conclusion" depends on two settings, and the paper now says so
+
+This round played a hostile NeurIPS reviewer against the mock paper (`docs/mock-paper/neurips/main.tex`, an agent
+draft, not the paper). It started from round 24's open items, read Section 5 and Appendix F number by number against
+`results/closed-loop/`, and checked whether results that landed on main since round 24 change any sentence. A first
+session committed only the report skeleton before a usage limit; this session merged `origin/main` and finished the
+round. Full report: `results/h21/review-20261213-r25.md`.
+
+- **H27's reading is not robust to the window and the number of axes (measured, post hoc).** H27 is the protocol-first
+  check on two fresh SimLingo seeds; its locked reading is "no conclusion". A rescore at other settings
+  (`results/h21/h27-window-topk/report.md`) reads "fell" with 5 axes instead of 10 (1.14) and "held" with a
+  20-frame window and 15 axes (1.73), each within 0.07 of a bar and inside its own interval. The paper never called
+  the reading robust, but it never said this either. The body now has two lines on it, and Appendix E has the
+  numbers.
+- **The interval check on the three fresh seeds weakens one half of an earlier withdrawal (measured, post hoc).**
+  A coverage test is a check of how often an interval contains the true value. On the dev pool it found the
+  bias-corrected intervals too high for m23, which is why the paper withdrew a reading that rested on them. Repeated
+  on the three fresh seeds (`results/h21/h27-interval-calibration/report.md`), it again found the plain percentile
+  interval never too high, but it did not show both corrections too high. Appendices E and G now say that the
+  withdrawal rests on the dev pool alone.
+- **Section 5 and Appendix F: every number matches its source file.** One word was wrong: the paper called the
+  hazard-targeted TF++ version "untargeted". The sentence now says the caption-targeted gain is about that of the
+  other two versions.
+- **Try count: at least 314 (measured from the newest count line).** A recount of the log's rows gives 315, because
+  the newest count line missed j154. The paper keeps "at least" until the orchestrator reconciles the count.
+- **Build (measured):** 24 pages (was 23; the body still ends on page 9), no undefined reference, no overfull box, no
+  BibTeX warning. Scores are unchanged (overall 4, borderline reject).
+- **Left open:** seed 29's GPU type, which needs the Savio job record; closed-loop round 2, which has no interval
+  yet; and a fresh pass over the rest of Appendix G and Sections 1-3.
+
+## 2026-12-14 — Citation audit round 19 of the NeurIPS mock paper finds no wrong citation and closes one old gap
+
+This round checked the mock paper (`docs/mock-paper/neurips/main.tex`) after review round 24 and the merge that
+joined it with citation round 18 (20d1acd). A citation audit asks whether each sentence that names an outside work
+says only what that work says. The first session hit the usage limit after the report skeleton; this session did the
+rest. The report is `results/h21/cite-audit-neurips-20261213-r19.md`.
+
+- **Review 24 added no citation and changed no reference entry.** Four of its reworded passages name an outside method
+  (the pair bootstrap, which resamples matched route pairs, and two bootstrap interval types). All four hold. The
+  merge kept every line of both rounds' edits, and the committed PDF matches a fresh build of the source.
+- **One old open item is closed.** j143 fits a mixture of probabilistic PCA models (Tipping and Bishop 1999). Earlier
+  rounds could not reach that paper. This round found its 1998 technical report in the Internet Archive, and j143's
+  update step matches the report's equations. The journal version is still behind a paywall, so its equation numbers
+  were not checked.
+- **A sweep of the sections round 18 did not read found no overstatement.** Those are the abstract, Results,
+  Discussion, most appendices and the checklist. Two claims were checked against live sources for the first time
+  (measured, 2026-12-14): PlanT 2.0's training data is public, and the licences the checklist reports (Fail2Drive MIT,
+  SimLingo code Apache-2.0, SimLingo data Wayve non-commercial, Bench2Drive CC BY-NC-ND) match GitHub and Hugging
+  Face. Bench2Drive's licence covers its code too, which the checklist does not say. That is left to the paper's owner.
+- **Nothing printed changed.** Two evidence comments were added to `main.tex` (44e442d). The build is 23 pages with no
+  undefined reference and no overfull box.
+- **Still open:** Holm 1979, Efron 1987 and Davison and Hinkley 1997 are unreachable from a laptop, so their uses stay
+  hedged; `docs/paper/refs.bib` has 11 entries to fix, for Chris; j133's wording of its loss, for its owner.
+
+## 2026-12-14 — Method search j163-j164: routes described by how they revisit their own states find no lead
+
+This family asked whether failing routes group better when each route is described by how its activation trajectory
+revisits its own earlier states. It used recurrence quantification analysis (RQA). A route's recurrence plot marks
+every pair of its frames that lie close together in m15's 32-component space. Six standard numbers sum the plot up:
+how often the route revisits (recurrence rate), how much of that is retracing a stretch in step (determinism, line
+length and its entropy), and how much is staying put (laminarity and trapping time). No row in the log had used a
+recurrence plot before. The report says how RQA differs from the nearest families: DTW (j53), temporal motifs (j71),
+DMD (j56), persistent homology (j59) and SAX (j158).
+
+- **Answer (measured): no lead.** Rank-averaged difference from m23: j163 −0.091 [−0.221, −0.002], wholly below
+  zero; j164 −0.081 [−0.222, +0.021]. Both beat B3-behaviour (+0.082 [+0.012, +0.163] and +0.092 [+0.010, +0.204]).
+  Like the frame rows before them, both keep Wall at m23's level and lose PedestriansOnRoad.
+- **The settings came from a rule written before any output.** The rule picks the number of components, the closeness
+  threshold and the minimum line length from line coverage, group sizes and stability. It chose 32 components, a
+  threshold that makes 20% of frame pairs close across the pool, and lines of 2 frames or more. It never read a score.
+- **With one threshold for every route, RQA partly measures how far a route moves.** A route that barely moves has
+  every frame pair close, so its recurrence rate reaches 1.0. That grouping followed m15's distances (Spearman 0.55).
+- **j164 made one label-free change: each route gets its own threshold.** Every route then revisits at the same rate.
+  The grouping no longer follows m15 (0.065), but it peels small groups of short routes off one large group, and it
+  scored the same (0.207 against 0.198).
+- **Decided: the family stops after 2 of 5 tries** under its stop rule. The one knob the output still points at, a
+  wider exclusion band around the plot's diagonal, has no sign that it would group routes differently. Nothing is
+  frozen and H27 was not read.
+- **Count.** H21b has been read by 319 tries. j163 and j164 are tries 318 and 319, renumbered from 316 and 317
+  because j173 and j174 (another worker) landed on main first as 316 and 317.
+
+Report: `results/h21/j163/report.md`. Rows and stop line: `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`
+(j163+ section). Commits `bd95631` (recipe, rule and tests before any output), `9b439fd` (j163 row before scoring),
+`73f4f83` (j163 score), `e502bc0` (j164 rule), `7efb701` (j164 row before scoring), `7b23edf` (j164 score and stop
+line), `d62f797` (report).
+
+## 2026-12-14 — Method search j173-j174: routes compared by their local up-and-down shapes find no lead
+
+This family asked whether failing routes group better when each route is described only by the shape of its local
+movement, with level and scale thrown away. It used ordinal patterns (Bandt and Pompe 2002; not in the citation
+ledger, so unverified). On each of m15's first 8 coordinates, every 4 consecutive frames become their rank order,
+for example "rising" or "middle, high, low". A route is then the share of each of the 24 possible orders. Two routes
+are compared by the Jensen-Shannon distance of these shares and grouped by average linkage. No row in the log had used
+ordinal patterns or permutation entropy before. The report sets out how it differs from SAX (j158), which keeps the
+level, and from motifs (j71) and DTW (j53).
+
+- **Answer (measured): no lead.** Rank-averaged difference from m23: j173 −0.092 [−0.241, −0.0004], an interval just
+  below zero, and j174 −0.076 [−0.224, +0.050]. j174 beats B3-behaviour (+0.096 [+0.004, +0.207]). Like the frame rows
+  before them, both keep m23's level on CustomObstacles and Wall and lose PedestriansOnRoad (top-10 0.068 against
+  m23's 0.444).
+- **The settings came from a rule written before any output.** It chose 4 frames per pattern, a delay of 1 frame and
+  8 coordinates from pattern counts, empty bins, group sizes and stability. It never read a score or an m15 or m23
+  match.
+- **j173 grouped short routes, not shapes.** Average linkage split off single routes, and most of them were the
+  routes with 21 to 27 frames. A short route has fewer patterns to fill 24 bins, so its shares are noisier and it sits
+  far from every route.
+- **j174 made one label-free change: every route reads only its last 21 frames.** The single-route splits went away,
+  but half of each route's 24 bins were then empty, and the grouping became less stable (0.74). It scored in the same
+  band (0.212 against j173's 0.197).
+- **Decided: the family stops after 2 of 5 tries** under its stop rule. One setting, a delay of 3 frames, groups
+  differently, but it leaves even fewer patterns per route. The orchestrator may judge otherwise. Nothing is frozen
+  and H27 was not read.
+- **Count.** By this worker's count H21b has been read by 317 tries: `origin/main`'s 315, then j173 and j174. The
+  orchestrator reconciles.
+
+Report: `results/h21/j173/report.md`. Rows and stop line: `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`
+(j173+ section). Commits `dfdb5b3` (script and rule before any output), `a5e1c73` (j173 row before scoring), `15ac8d5`
+(j173 score), `00da944` (j174 recipe before its output), `f217fae` (j174 row before scoring), `f5de7a4` (j174 score
+and stop line), `3368737` (report).
+
+## 2026-12-14 — Selection inflation on H27: picking the best again shows no consistent drop on a held-out seed
+
+An earlier check on the dev pool H21b (seeds 24-26) asked whether picking the best of many groupings inflates the
+winner's score. "Selection inflation" there means how much more the winner's score drops on a held-out seed than the
+median candidate's does. Its folds disagreed in sign, so it read "no conclusion". This analysis (robustness item D19,
+post hoc, descriptive) ran the same test on the fresh three-seed H27 pool (seeds 27-29, 589 routes, 188 failing), to
+see whether that reading belongs to the method or to one pool. Two laptop workers did it: the first wrote the
+protocol, the code and the run before a usage limit; the second verified the numbers and wrote the report.
+
+- **Answer (measured): H27 agrees with H21b by the protocol's fixed rule.** Over the 9 stored groupings on H27, the
+  folds are +0.012, −0.025 and +0.006. One fold is negative, so there is no consistent winner's-curse drop. On the
+  reports' units all three folds are within 0.02 of 0 (+0.019, −0.012, +0.013).
+- **The winner changed.** m23 wins no primary fold (it won 2 of 3 on H21b). m15-source, one of the two groupings that
+  m23 pools, wins every fold and is the best candidate on every held-out seed. Nothing was chosen from this.
+- **A small field is not the cause.** H21b rerun on the same 9 recipes still reads no conclusion (+0.052, −0.035,
+  +0.013).
+- **Verified twice.** `check.py` recounts every fold without the run code. A second recount, written in this
+  session from the protocol and using the manifest's seed field, matched every number to 4 decimals.
+- **Limits.** One model, three seeds, 5 units, no intervals. Every grouping was fit with the held-out seed in view,
+  so inflation is a lower bound. The negative fold (held-out 28) is also the seed that drove on other GPUs.
+- **Decided:** one sentence added to `research/findings.md` item 2. H27's locked `no_conclusion` is unchanged.
+
+Report: `results/h21/h27-selection-inflation/report.md`. Commits `09f98d9` (protocol before any number), `c0f214f`
+(run and test), `db0e4e3` (results, check and report).
+
+## 2026-12-14 — Method search j168: the VLAD encoding of route frames stops at its own label-free rule
+
+This family asked whether failing routes group better when each route is described by VLAD (vector of locally
+aggregated descriptors). Earlier codebook rows (j108, j123) and mixture rows (j143, j148) record only which codeword or
+component each frame falls in. VLAD also keeps how far each frame sits from its codeword, and in which direction. So two
+routes that visit the same codewords from different sides can be told apart.
+
+- **Answer (measured, label-free): no score, the family stops.** Before any output, a rule was committed to pick the
+  codebook size and dimension. It needs a setting where at most 5% of failing-route pairs share no codeword. At all six
+  settings tried, 12% to 45% of pairs shared none, so the rule stopped the family.
+- **Why it failed.** A route's frames fall in only 5 to 8 codewords (median). Two routes with no shared codeword get
+  VLAD vectors at right angles, so their distance is exactly the same whatever their frames look like. The grouping
+  would rest on a large block of ties.
+- **Decided: no further tries.** A smaller codebook or a different line would be picked to pass the rule after reading
+  its output. A Fisher vector, which spreads each frame over every component, removes the cause by design. It is left
+  for the orchestrator as a separate family, not run here. H27 was not read and nothing was scored.
+
+Report: [`results/h21/j168/report.md`](../results/h21/j168/report.md). Row and rules: section j168+ of
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`. The worker before this one wrote the script and rule; this
+session restored its saved scout output, recorded the negative result and wrote the report.
+
+---
+
+## 2026-12-13 — Method search j158-j159: routes compared as short symbolic words of their trajectory find no lead
+
+This family asked whether failing routes group better when each route's recent activation trajectory is turned into
+a short word. It used symbolic aggregate approximation (SAX). Each of m15's 32 components is cut into a few equal time
+segments, and each segment's mean becomes one of a few letters. The letters are cut so that each is equally likely
+under a standard normal. Two routes are then compared by MINDIST, a distance that ignores differences smaller than one
+letter. No row in the log had compared routes as symbols or strings before. The closest earlier families were DTW
+(j53 to j55), the codebook bags (j108 to j124) and the Haar wavelet rows (j103 and j104). The report sets out how SAX
+differs from each.
+
+- **Answer (measured): no lead.** Rank-averaged difference from m23: j158 −0.086 [−0.221, +0.003], j159 −0.090
+  [−0.237, +0.001]. j158 beats B3-behaviour (+0.087 [+0.003, +0.189]). Like the frame rows before it, both keep m23's
+  level on CustomObstacles and Wall and lose PedestriansOnRoad (top-10 0.119 and 0.068 against m23's 0.444).
+- **The settings came from a rule written before any output.** The rule picks the number of segments by how much of
+  each route's motion the segments keep. It picks the number of letters by whether the words tell routes apart. It
+  picks the number of components by group sizes and stability. It chose 32 components, 5 segments and 3 letters, and
+  it never read a score or an m15 or m23 match.
+- **The grouping is new and stable but scores lower.** Its overlap with m23's groups is about zero (co-membership
+  Spearman −0.01), and 80% subsamples reproduce it (0.96). So SAX finds a different structure, and that structure
+  does not track the failure types better.
+- **j159 made one label-free change.** The segment count had passed its line by only 0.018, so j159 doubled it to 10.
+  It peeled off more groups of 2 routes and scored the same (0.198 against 0.203).
+- **Decided: the family stops after 2 of 5 tries** under its stop rule. One untried setting, 8 components, groups
+  differently. The rule passed it over by one small group. The report explains why this worker did not try it, and
+  the orchestrator may judge otherwise. Nothing is frozen and H27 was not read.
+- **Count.** By this worker's count H21b has been read by 314 tries: `origin/main`'s 311, then j153 (scored on an
+  unlanded branch), j158 and j159. The orchestrator reconciles.
+
+Report: `results/h21/j158/report.md`. Rows and stop line: `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`
+(j158+ section). Commits `f60a14d` (recipe and rule before any output), `d138c7d` (j158 row before scoring), `e1fb525`
+(j158 score), `0299563` (j159 rule), `27cf2ab` (j159 row before scoring), `cd84afa` (j159 score and stop line),
+`f08aca2` (report).
+
+---
+
+## 2026-12-13 — Interval calibration on H27: the m23 overcorrection does not repeat on the fresh pool
+
+An earlier test on the dev pool H21b asked whether the bootstrap intervals around the floor ratios are right. It cut
+the pool into 300 real half-size sub-pools and counted how often each interval held the full pool's ratio. It found
+that no interval method is calibrated, and that two bias-corrected methods (BCa and basic) put m23's lower end too high
+("overcorrect"), while the plain percentile end never did. That result is why `research/findings.md` item 5 says the
+"inside" reading stands and the bias-corrected reversal of it does not. This analysis (robustness item D18, post hoc,
+descriptive) ran the same test on the fresh three-seed H27 pool, to see whether that finding belongs to the methods or
+to one pool. Three workers ran it in a chain because two hit the usage limit; this one ran the last 188 sub-pools,
+merged, checked and reported.
+
+- **Answer (measured): H27 disagrees in part, and the answer is clear by the protocol's fixed rule.** No method is
+  calibrated on H27 either, and the percentile lower end again overcorrects in no row. But both corrections are not
+  shown to overcorrect m23: the truth fell below the BCa lower end in 18 of 300 sub-pools and below the basic one in
+  15 (H21b: 37 and 31). The rule needed both to be called, and basic's interval reaches the 0.025 target.
+- **The overcorrection moves to other rows.** Both corrections overcorrect m40 on both pools. On H27 they also
+  overcorrect B3-behaviour and, on rescaled ends only, B3-infraction, which they did not on H21b.
+- **Decided: one sentence added to `research/findings.md` item 5.** The "inside" reading keeps its support on two
+  pools; "the reversal does not stand" now rests on H21b alone. H27's locked `no_conclusion` is unchanged, and no
+  method was chosen or tuned.
+- **Checks.** The full-pool ratios equal `results/h27/read3.json`. A saved sub-pool from the stopped session was
+  recomputed and matched in all 114 values. An independent recount of every cell found 0 mismatches.
+
+Report: `results/h21/h27-interval-calibration/report.md`. Protocol `be81cc0`, code and test `de6f3d1`, results
+`336ae23`, report `a39351e`.
+
+---
+
+## 2026-12-13 — H27 window and top-k: the locked no-conclusion read depends on both settings
+
+H27 tested the frozen finalist m23 on fresh SimLingo seeds 27 and 28, and its locked read was `no_conclusion`: m23's
+ratio to the random-group floor (how many times better than grouping failures at random) was 1.27, between the bars
+of 1.2 (`fell`) and 1.7 (`held`). That ratio was read at two settings the search had fixed: the approach window W = 50
+frames and the axis budget k = 10 (how many of a method's groups are scored). This analysis (robustness item D17,
+post hoc and descriptive) reread it at W 20 or 50 and k 5, 10 or 15, under the locked bars and under bars re-derived
+per setting from m23's in-sample level. It took three sessions because two workers hit the usage limit; this one
+merged the last branch, reran every part against the saved output, fixed one descriptive label and wrote the report.
+
+- **Answer (measured): the read depends on W and k.** At W 50 / k 5 m23 reads `fell` (1.14); at W 20 / k 15 it reads
+  `held` (1.73). Both readings hold under both sets of bars, but each is within 0.07 of a bar and inside the ratio's
+  own bootstrap interval. So the locked setting sits between two readings; no other setting gives a firm answer.
+  m23 never separates from B3-behaviour (the behaviour-log baseline) in any cell.
+- **A pattern, descriptive only.** On the fresh two-seed pool m23 scores higher at W 20 than at W 50 at every k, but
+  on the in-sample pool (H21b) and on the three-seed fresh pool it scores lower at W 20. Larger k raises every row.
+- **Checks.** The locked cell reproduces `results/h27/read.json` and `read3.json` to 1e-12. Every part of the run was
+  recomputed and matched the saved `results.json` exactly.
+- **One label fixed after seeing numbers.** The answer function counted any reading other than `no_conclusion` as a
+  change, which mislabelled the three-seed pool (its locked cell reads `held`). It now compares each cell with the
+  locked cell. The two-seed answer did not change. `research/findings.md` item 5 got one sentence, because the
+  protocol's rule gives a clear answer. H27's locked `no_conclusion` does not change.
+
+Files: `results/h21/h27-window-topk/` (protocol 31da20f, `run.py`, `report.md`). Commits `81c4da8` (label fix),
+`6f1dbec` (report), `dfe14ce` (findings).
+
+---
+
+## 2026-12-13 — Method search j153-j154: a map of frame states with a sense of "nearby" finds no lead
+
+This family asked whether failing routes group better when the frame states they visit have a neighbourhood. A
+self-organising map is a grid of frame prototypes trained so that neighbouring grid cells hold similar frames. It was
+fitted on every frame of all 593 H21b routes, so no failure label entered the fit. Each failing route became the
+histogram of its frames over the 12×12 grid. Two routes were compared by the earth mover's distance: the least total
+grid distance needed to move one histogram onto the other. So two routes that sit on adjacent cells count as close,
+which earlier codebook rows (j108-j109, j123-j124) could not express. Three workers did it in a chain because two hit
+the usage limit; this one checked the saved j153 outputs, ran and scored j154, and wrote the report.
+
+- **Answer (measured): no lead.** Rank-averaged difference from m23: j153 −0.088 [−0.229, −0.0002], j154 −0.086
+  [−0.198, −0.0001], both wholly below zero. Both beat B3-behaviour (+0.085 and +0.087), but not m23 (0.201 and 0.202
+  against 0.288).
+- **The saved j153 outputs hold up.** A rerun of the whole recipe gave the same groups and byte-identical score files.
+- **j154 changed only the grouping, and the score did not move.** j153's average-linkage tree chained: one group of 170
+  routes and near-singletons. j154 used Ward clustering on a Euclidean embedding of the same distances (classical
+  scaling, which keeps the distance order at Spearman 0.997). The groups became even, with none under 4 routes, but less
+  stable. The score went from 0.201 to 0.202, trading Wall for PedestriansOnRoad.
+- **Decided: the family stops after 2 of 5 tries** under its stop rule. No label-free output pointed to a third
+  grouping. Nothing is frozen and H27 was not read.
+- **Count.** By this worker's count H21b has been read by 313 tries (`origin/main` at `f482bef` holds 311). The
+  orchestrator reconciles.
+
+Report: [`results/h21/j153/report.md`](../results/h21/j153/report.md). Rows and stop line:
+`docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`, section "laptop j153+".
+
+## 2026-12-13 — Citation audit round 18 of the NeurIPS mock paper: three sentences said more than their sources, all fixed
+
+A citation audit checks that each reference in the mock paper (`docs/mock-paper/neurips/main.tex`) says what the
+sentence claims, and that each bib entry matches the publisher's record. Three workers did this round because two hit
+the usage limit. The first saved a skeleton and an unapplied patch; the second applied the patch, made the fixes and
+saved the report mid-write; this one checked that draft, corrected its line numbers and counts, re-fetched the quoted
+abstracts, rebuilt the PDF and finished the report.
+
+- **Review rounds 22 and 23 added no citation, and the 7 reworded sentences that name an outside source still hold
+  (checked).** One wording note stays open: "every admitted type places an object in the scene" also covers
+  pedestrians and animals, which Fail2Drive calls "actors".
+- **Three sentences said more than, or other than, their sources, and all three are fixed.** Slice discovery was said
+  to group "the inputs a model gets wrong"; the cited methods find groups where a model does worse, correct inputs
+  included. Babu et al. were said to have "pruned the planning token"; the words follow their title, but the paper
+  removes decoder layers. And the interval credited to Efron 1987 was called "bias-corrected", which names an older
+  interval; it is the "bias-corrected and accelerated" (BCa) interval, which our code computes. Each fix kept its
+  paragraph's line count, so the PDF stays at 23 pages and only pages 2, 10 and 15 changed (measured).
+- **Gupta et al. is now an IROS 2026 paper (checked against Crossref)**, so its bib entry and printed year changed. The
+  mock paper's bib now matches `docs/paper/refs.bib` in 20 of 38 entries; the 11 that differ, now including Gupta,
+  are listed for Chris, and that file was not edited.
+- **Decided: Holm 1979, Efron 1987 and Davison and Hinkley 1997 are "unreachable, keep hedged".** Three or more rounds
+  failed to reach an open copy, so they are no longer retried from a laptop. Their six uses only name a standard method,
+  and secondary sources support each one. A person with library access can close them.
+- Build (measured): 0 undefined references, 0 BibTeX warnings, 0 overfull boxes, 5 underfull boxes as on main. Still
+  open: j133's loss wording and the Tipping and Bishop paper behind j143, both outside the mock paper.
+
+Report: `results/h21/cite-audit-neurips-20261213-r18.md`. Commits `e9fd701` (fixes, Gupta, PDF), `b491a7b` (hedge
+marks), `e1fe43c` (finished report).
+
+## 2026-12-13 — Mock paper review round 24: seed-pairs result in the paper, try count 311, three overclaims fixed
+
+Round 24 of the hostile reviewer pass on the NeurIPS-format mock paper (`docs/mock-paper/neurips/main.tex`, an agent
+draft, not the paper) took two workers. The first, `20261213-160259-3784`, hit the usage limit after one commit
+(`6be722b`) and left no review file. The second, `20261213-211717-17958`, merged that branch, checked its edit and
+finished the round in `results/h21/review-20261213-r24.md`.
+
+- **The H27 seed-pairs result is now in the paper.** The paper used to say that seed and pool size could not be told
+  apart on the fresh seeds. The seed-pairs check scores every two-seed pool, so the pool size stays fixed. It finds
+  that m23's rise comes with seed 29 (measured: 2.79 and 2.66 with seed 29, against 1.27 without it). The first
+  worker rewrote the Section 4.2 sentence and added an Appendix E paragraph. Both match the report, including its
+  caveat that three seeds cannot tell "seed 29 is high" from "seeds 27 and 28 are low".
+- **Try count.** The paper now says "at least 311" tries. That number comes from `origin/main`'s `VARIANTS.md` (j148
+  and j149 landed; j153 has no row there yet). Nobody has reconciled the count, so "at least" stays.
+- **Fresh pass over Appendix E.** A read-only helper checked every number against its source, and I rechecked a
+  sample and every mismatch by hand. No number was wrong. Three sentences said more than their sources, and each
+  is fixed with a source tag:
+  - only the BCa (bias-corrected) upper ends are unstable, not every corrected one;
+  - the bias corrections were shown to be too high at 50 pairs only;
+  - the control rows show no seed-29 rise "with an interval above 0", because some of their points do rise.
+- **A conflict in a source, not in the paper.** The seed-pairs report says seed 29 drove on A40 GPUs. The H27
+  protocol's amendment and `docs/STATUS.md` say A5000. The paper's sentence holds either way, so only its tag
+  changed. The report needs correcting from the Savio job record. That is listed for round 25.
+- **Build (measured).** 23 pages, 0 undefined references, 0 overfull boxes, 0 BibTeX warnings, and the same line
+  count on every body page. The PDF is rebuilt.
+- **Left open.** Round 23's best-of-N body sentence, anonymity and closed-loop round 2 stay open, with reasons in the
+  review. Closed-loop round 2's new hardness check is report only and needs no sentence.
+
+No new score was computed. Nothing under `gaps/sealed/`, `docs/paper/` or UniAD data was read.
+
+---
+
+## 2026-12-13 — Method search j148-j149: a mixture that picks its own number of frame states finds no lead
+
+This family asked whether failing routes group better when each video frame is assigned to one of a set of
+recurring "frame states" whose number the model infers itself. The model is a Dirichlet-process mixture: a Gaussian
+mixture with a prior that switches off components the data do not need, fitted by variational Bayes (an approximate
+fit that maximises a lower bound on the evidence, the ELBO). It was fitted on every frame of all 593 H21b routes, so no
+failure label entered the fit. Each failing route became the share of its frames in each state, and Ward clustering
+on those shares made the groups. Three workers did it in a chain because two hit the usage limit; this one checked the
+saved j149 output, scored it and wrote the report.
+
+- **Answer (measured): no lead.** Rank-averaged difference from m23: j148 −0.112 [−0.243, +0.012], j149 −0.107
+  [−0.242, +0.017]. Both beat B3-behaviour but not m23. Like j71 to j145, both keep m23's level on CustomObstacles and
+  Wall and lose PedestriansOnRoad (top-10 0.081 and 0.114 against m23's 0.444).
+- **j149 fixed a poor optimum and the score did not move.** j148's seed-0 fit had the worst bound of the seeds it
+  reported, so j149 kept the best of four seeds. The bound rose by 6,430.7, m15's 8-route group became stable across
+  seed blocks and entered the pool, and the score went from 0.176 to 0.182.
+- **The prior does not settle the number of states here.** The count of components above 1% weight followed the
+  truncation (27, 41 and 34 at T 30, 60 and 120), so the label-free truncation rule, not the prior, set it.
+- **Decided: the family stops after 2 of 5 tries** under its stop rule. No label-free output pointed to a different
+  grouping, and no setting tried formed m15's 7- or 4-route groups. Nothing is frozen and H27 was not read.
+- **Count.** By this worker's count H21b has been read by 311 tries (`origin/main`'s 310 already counts j148). The
+  orchestrator reconciles it with the parallel j153 worker.
+
+Report: `results/h21/j148/report.md`. Rows and stop line: `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`
+(j148+ section). Commits `a59e1b0` (j149 row before scoring), `a709e03` (j149 score), `3f35108` (stop line),
+`7fa1e49` (report).
+
+---
+
 ## 2026-12-13 — Round 2 plan v2: hardness check scored, timed-out dose and collection jobs resumed
 
 - **Hardness check (plan v2 step 3.4) is done.** The base model (A0, released TF++) drove dev-town versions of the situations that A2 and the SafeBench baseline (A3-pub) share. A2's versions use failure-conditioned parameter ranges; A3-pub's use default ranges. Measured: crossing 41% vs 41%; passing an obstacle via the oncoming lane 91% (a2-mode07) and 28% (a2-mode01) vs 56% (pub-hazard04). So the conditioned "hard versions" are not harder in general, and any A2 edge will mostly come from which situations get frames. Write-up: `results/closed-loop/r2/hardness.md`, VARIANTS row 12.

@@ -54,15 +54,20 @@ SHARDS = HERE / "shards"
 GATE = SHARDS / "gate.json"
 
 
-def h21b() -> dict:
-    model = load_model("p", H21B / "manifest.json", H21B / "routes.jsonl", None)
+def pool_data(res: Path, axes: Path) -> dict:
+    """A pool's routes, primary units, pairs and failing gaps, with the folder of its fixed axes."""
+    model = load_model("p", res / "manifest.json", res / "routes.jsonl", None)
     units = ci.primary_units(model)
     pairs = sorted({pair_key(r) for r in model.routes})
     position = {p: i for i, p in enumerate(pairs)}
-    return {"model": model, "units": units, "pairs": pairs,
+    return {"model": model, "units": units, "pairs": pairs, "axes": axes,
             "route_pair": np.array([position[pair_key(r)] for r in model.routes]),
             "failing": np.array([r["failed"] for r in model.routes]),
             "failing_gaps": real_pool(model, units)["failing_gaps"]}
+
+
+def h21b() -> dict:
+    return pool_data(H21B, H21B / "axes")
 
 
 def subpool_pairs(pairs: list[str]) -> list[np.ndarray]:
@@ -76,7 +81,7 @@ def subpool_pairs(pairs: list[str]) -> list[np.ndarray]:
 def ratio_draws(data: dict, route_weights: np.ndarray, floor_rng) -> dict[str, np.ndarray]:
     """Ratios per row over weight rows; row 0 is a 0/1 pool scored with the point floor, rows 1.. are draws."""
     pool = Pool({"p": data["model"]}, {"p": route_weights}, len(data["pairs"]))
-    scores = ci.row_scores(pool, data["units"], H21B / "axes")
+    scores = ci.row_scores(pool, data["units"], data["axes"])
     gaps, weights = data["failing_gaps"], route_weights[:, data["failing"]]
     floors = np.array([method_free_floor(gaps[:, weights[0] > 0], ci.FLOOR_DRAWS, 0)["best_size_mean"]] +
                       [ci.weighted_floor(gaps, weights[b], floor_rng(b)) for b in range(1, len(weights))])
@@ -88,7 +93,7 @@ def jackknife(data: dict, chosen: np.ndarray, keys: np.ndarray) -> dict[str, np.
     """Each row's ratio on the sub-pool with one of its pairs removed (bca-floor's jackknife, within the sub-pool)."""
     present = np.isin(data["route_pair"], chosen)
     weights = np.array([present & (data["route_pair"] != p) for p in chosen], dtype=float)
-    scores = ci.row_scores(Pool({"p": data["model"]}, {"p": weights}, len(chosen)), data["units"], H21B / "axes")
+    scores = ci.row_scores(Pool({"p": data["model"]}, {"p": weights}, len(chosen)), data["units"], data["axes"])
     floors = np.array([bca_floor.common_keys_floor(data["failing_gaps"], w[data["failing"]], keys) for w in weights])
     with np.errstate(invalid="ignore", divide="ignore"):
         return {row: scores[row] / floors for row in ROWS}

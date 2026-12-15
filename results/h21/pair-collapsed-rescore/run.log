@@ -1,0 +1,91 @@
+{
+ "primary_cell": "h21b named/rank_averaged/any",
+ "top": "m23 first",
+ "order": "order kept",
+ "tau_b": 0.8099914016777914,
+ "label_changes": {
+  "j124": [
+   "below m23",
+   "not separated"
+  ],
+  "j128": [
+   "below m23",
+   "not separated"
+  ],
+  "j129": [
+   "below m23",
+   "not separated"
+  ],
+  "j133": [
+   "below m23",
+   "not separated"
+  ],
+  "j134": [
+   "below m23",
+   "not separated"
+  ],
+  "j153": [
+   "below m23",
+   "not separated"
+  ],
+  "j154": [
+   "below m23",
+   "not separated"
+  ],
+  "j163": [
+   "below m23",
+   "not separated"
+  ],
+  "j173": [
+   "below m23",
+   "not separated"
+  ]
+ },
+ "robustness_cells": {
+  "named/top10/any": [
+   "m23 passed, not shown",
+   "order partly changed"
+  ],
+  "named/rank_averaged/majority": [
+   "m23 passed, not shown",
+   "order partly changed"
+  ],
+  "primary/rank_averaged/any": [
+   "m23 passed, not shown",
+   "order kept"
+  ]
+ },
+ "clear": false,
+ "h27_top": "m23 first",
+ "h27_top_differs": false
+}
+
+== h21b: routes 593, failing 174, items {'route': 593, 'any': 200, 'majority': 200, 'merged': 100}
+gates: {'identity_key_equals_pooled_row': True, 'j_rows_reproduced_exactly': 27, 'report_mean_best_abs_gap': {'m23': 0.0, 'm40': 5.551115123125783e-17, 'j09': 5.551115123125783e-17}}
+named/rank_averaged/any          tau +0.810 order kept             m23 first                changes {'j124': ['below m23', 'not separated'], 'j128': ['below m23', 'not separated'], 'j129': ['below m23', 'not separated'], 'j133': ['below m23', 'not separated'], 'j134': ['below m23', 'not separated'], 'j153': ['below m23', 'not separated'], 'j154': ['below m23', 'not separated'], 'j163': ['below m23', 'not separated'], 'j173': ['below m23', 'not separated']}
+named/rank_averaged/majority     tau +0.624 order partly changed   m23 passed, not shown    changes {'j124': ['below m23', 'not separated'], 'j128': ['below m23', 'not separated'], 'j129': ['below m23', 'not separated'], 'j133': ['below m23', 'not separated'], 'j134': ['below m23', 'not separated'], 'j138': ['not separated', 'below m23'], 'j153': ['below m23', 'not separated'], 'j154': ['below m23', 'not separated'], 'j163': ['below m23', 'not separated'], 'j173': ['below m23', 'not separated']}
+named/rank_averaged/merged       tau +0.777 order partly changed   m23 first                changes {'j124': ['below m23', 'not separated'], 'j128': ['below m23', 'not separated'], 'j129': ['below m23', 'not separated'], 'j133': ['below m23', 'not separated'], 'j145': ['not separated', 'below m23'], 'j153': ['below m23', 'not separated'], 'j154': ['below m23', 'not separated'], 'j159': ['not separated', 'below m23'], 'j163': ['below m23', 'not separated'], 'j173': ['below m23', 'not separated']}
+named/top10/any                  tau +0.687 order partly changed   m23 passed, not shown    changes {}
+named/top10/majority             tau +0.725 order partly changed   m23 first                changes {'B3_behaviour': ['below m23', 'not separated']}
+named/top10/merged               tau +0.806 order kept             m23 passed, not shown    changes {}
+primary/rank_averaged/any        tau +0.807 order kept             m23 passed, not shown    changes {'route-L8': ['not separated', 'below m23'], 'j143': ['below m23', 'not separated']}
+primary/rank_averaged/majority   tau +0.758 order partly changed   m23 passed, not shown    changes {'j133': ['below m23', 'not separated'], 'j143': ['below m23', 'not separated'], 'j184': ['below m23', 'not separated'], 'j188': ['below m23', 'not separated']}
+primary/rank_averaged/merged     tau +0.743 order partly changed   m23 passed, not shown    changes {'route-L8': ['not separated', 'below m23'], 'j124': ['not separated', 'below m23'], 'j128': ['not separated', 'below m23'], 'j134': ['not separated', 'below m23'], 'j143': ['below m23', 'not separated'], 'j148': ['not separated', 'below m23'], 'j154': ['not separated', 'below m23']}
+primary/top10/any                tau +0.835 order kept             m23 passed, not shown    changes {'j154': ['below m23', 'not separated'], 'j184': ['below m23', 'not separated']}
+primary/top10/majority           tau +0.780 order partly changed   m23 passed, not shown    changes {'j133': ['below m23', 'not separated'], 'j154': ['below m23', 'not separated'], 'j184': ['below m23', 'not separated']}
+primary/top10/merged             tau +0.753 order partly changed   m23 passed, not shown    changes {'j124': ['not separated', 'below m23'], 'j128': ['not separated', 'below m23'], 'j148': ['not separated', 'below m23']}
+
+== h27: routes 589, failing 188, items {'route': 589, 'any': 200, 'majority': 200, 'merged': 100}
+gates: {'identity_key_equals_pooled_row': True, 'read3_d21_d23_point_reproduced_exactly': True, 'd23_interval_abs_gap': 9.020562075079397e-17}
+named/rank_averaged/any          tau +0.810 order kept             m23 first                changes {'route-L8': ['below m23', 'not separated']}
+named/rank_averaged/majority     tau +0.905 order kept             m23 first                changes {'route-L8': ['below m23', 'not separated']}
+named/rank_averaged/merged       tau +0.905 order kept             m23 first                changes {'route-L8': ['below m23', 'not separated']}
+named/top10/any                  tau +0.810 order kept             m23 first                changes {'B3_infraction': ['below m23', 'not separated']}
+named/top10/majority             tau +0.905 order kept             m23 first                changes {'j09': ['below m23', 'not separated'], 'm15-source': ['not separated', 'below m23']}
+named/top10/merged               tau +0.810 order kept             m23 first                changes {'m15-source': ['not separated', 'below m23'], 'B3_infraction': ['below m23', 'not separated']}
+primary/rank_averaged/any        tau +0.905 order kept             m23 passed               changes {'m15-source': ['not separated', 'above m23']}
+primary/rank_averaged/majority   tau +0.810 order kept             m23 passed, not shown    changes {'j09': ['below m23', 'not separated'], 'B3_behaviour': ['not separated', 'below m23']}
+primary/rank_averaged/merged     tau +0.905 order kept             m23 passed, not shown    changes {}
+primary/top10/any                tau +0.810 order kept             m23 passed, not shown    changes {'route-L8': ['below m23', 'not separated']}
+primary/top10/majority           tau +0.905 order kept             m23 passed, not shown    changes {'j09': ['below m23', 'not separated'], 'B3_behaviour': ['not separated', 'below m23'], 'B3_infraction': ['not separated', 'below m23']}
+primary/top10/merged             tau +0.810 order kept             m23 passed, not shown    changes {}

@@ -20,6 +20,16 @@ says what they mean together; every number below is copied from them.
    +0.008 over 53 candidates, mixed signs, so no conclusion; m23 stays on top in most folds. Weak test: candidates
    built after 2026-11-19 had all three seeds visible. m23 and m40 were frozen on seed 24's scores alone; whether
    seeds 25-26 outcomes were seen before the freeze is unrecorded (results/h21/freeze-provenance.md).
+   The same check on the fresh three-seed H27 pool (D19, protocol 09f98d9, results/h21/h27-selection-inflation/)
+   also shows no consistent drop: +0.012, -0.025, +0.006 over 9 stored groupings (measured), but there m23
+   wins no fold and its ingredient m15-source wins all three. Decomposing that lead on the full pool (D21, post hoc,
+   protocol 911673e, measured) reads "delay" by the fixed rule: m15-source leads m23 by 0.027 (0.262 against 0.234,
+   just over the 0.02 bar), +0.034 of it because m23's round robin places m15-source's own axes later (dropped axes
+   +0.010, route-L8 −0.017), the same on each seed; 55% is PedestriansOnRoad, where both rows hold the same 9-route
+   axis but m23 puts it third instead of second (`results/h21/h27-m15-vs-m23/report.md`).
+   A pair-bootstrap interval on that lead (D23, post hoc, protocol aade95c, measured) reads "not shown": +0.027
+   [-0.012, +0.056] includes 0, while the delay term alone is shown at +0.034 [+0.014, +0.059]
+   (`results/h21/h27-m15-vs-m23-ci/report.md`).
 3. **Behaviour monitoring is at chance on the blind model** (0.95x), so "beats behaviour" is a weak bar there.
 4. **Targeted retraining did not measurably help PlanT 2.0** (+1.0 points [-4.1, 8.0], p 0.43). Layout
    collisions dominate (581 of 821 infractions for the released model), and targeted arms had more of them
@@ -41,12 +51,21 @@ says what they mean together; every number below is copied from them.
    against 27 + 28 have intervals above 0 (+1.52 [+0.31, +2.24], +1.39 [+0.38, +1.78]), the same holds on the four
    shared units, three seeds add no clear rise over either seed-29 pair, and the infraction log shows no seed-29 rise;
    with three seeds "seed 29 is high" and "27 + 28 is low" cannot be told apart (`results/h21/h27-seed-pairs/report.md`).
+   Rereading the locked two-seed ratio at window W 20 or 50 and top-k 5, 10 or 15 (post hoc, protocol first,
+   descriptive, measured) shows the read depends on both settings: m23 reads `fell` at W 50 / k 5 (1.14) and `held`
+   at W 20 / k 15 (1.73), each within 0.07 of a bar and inside its own ratio interval, so the locked setting sits
+   between two readings rather than another setting giving a firm one (`results/h21/h27-window-topk/report.md`).
    Bias-corrected intervals (post hoc, measured) lift the seeds-25-26 pool's m23 lower end to 1.54 (BCa) or 1.44
    (basic), above H27's 1.27, so the percentile "inside its range" reading does not survive a bias correction; read
    it as that, not as "H27 is below", since the correction can overcorrect and every BCa upper end is unstable
    (`results/h21/bca-floor/report.md`). A later coverage test on real 50-pair H21b sub-pools (post hoc, measured)
    found that BCa and basic do overcorrect in m23 (lower-end miss 0.123 and 0.103 against 0.025) while the percentile
    end never did, so the "inside" reading stands and the reversal does not (`results/h21/interval-calibration/report.md`).
+   The same test on the three-seed H27 pool (post hoc, protocol first, measured) again finds no method calibrated and
+   a percentile lower end that never overcorrects, but it does not show both corrections overcorrecting m23 (BCa 18
+   and basic 15 lower-end misses of 300; both do overcorrect m40 on both pools), so the "inside" reading keeps its
+   support on two pools while "the reversal does not stand" rests on H21b alone
+   (`results/h21/h27-interval-calibration/report.md`).
    m23 and m40 were frozen on seed 24's scores alone: for seeds 25-26 the audit
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
 6. **Lane T (TF++) retraining: A2 below A0 but misses the Holm level; A1 and A3 dropped as much (descriptive) (pre-registered, scored once 2026-12-09).**
@@ -122,6 +141,16 @@ says what they mean together; every number below is copied from them.
   its rank-averaged 0.288 (0 of 20,000 draws), Ward cuts on random projections of m15's own space reach it in 4.6% of
   single draws and their best of 300 has median 0.346; independent draws overstate the chance maximum for correlated
   tries, which leans this reading towards "ordinary".
+- Method-search synthesis after 325 tries (post hoc, descriptive, protocol 94f78db, tallies of committed JSON,
+  `results/h21/method-search-synthesis-20261214/report.md`): the 52 tries since j71 (26 scored families) all pool a new
+  source with m23's whole-route L8 axes, so all 52 hold Wall's 12-route axis and match m23's Wall top-10 (0.529).
+  None has a point estimate above m23. 46 lose on PedestriansOnRoad, which holds a median 82% of each row's deficit.
+  m23's score there rests on m15's 7- and 4-route groups, and the 4-route group is three seed copies of `f2d-86` plus
+  one `f2d-88` route. The six rows that match m23 on that unit all hold that group and were all built on m15's own
+  points or m23's own axes. With m23's ten axes fixed, order alone moves the score from 0.217 to 0.288. No untried
+  direction with a label-free reason was found. Intervals against m23 reach a median 0.134 below the point, so only a
+  lead of about 0.13 could show (an extrapolation). The report recommends, as a judgment and not a result, stopping
+  the H21b-only search in its current form.
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
 - The best-size floor picks the size after seeing scores: it is generous, which makes "above floor" conservative and
   "below floor" lenient.
