@@ -5,6 +5,29 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Mock paper review round 28: three new sentences checked, appendix repeats cut
+
+This session played a hostile NeurIPS reviewer of the mock paper (`docs/mock-paper/neurips/main.tex`), round 28. It
+checked the three sentences the orchestrator added after round 27 against their sources: the interval on
+m15-source's lead over m23 on the fresh H27 seeds (D23), the per-pair crash-type check (D22), and the running count
+of tries, "at least 325". All three match (measured; the count recomputes to 230 + 95 = 325 from `VARIANTS.md`).
+
+- **One clause was too strong.** Appendix G said that most of the behaviour baseline's own score above chance is the
+  kind of crash. The crash-type check's fixed rule gives behaviour no reading there, and D22's per-pair version moves
+  the point estimate to about a third. The clause is cut.
+- **One side of D22 was missing.** The paper said D22 leaves m23 with no reading, but not that the infraction log's
+  lead over behaviour still vanishes under it (+0.013 [−0.015, 0.042], measured). That half is now printed.
+- **The appendices repeated themselves** in four places (one sentence twice in a row, the Holm correction told twice,
+  the Bench2Drive check told three times). Each repeat is cut or shortened, and every caveat is still printed once.
+  The PDF is back to 24 pages from 25 (the 25th held two lines), and the body still ends on page 9.
+- A fresh pass over Section 4.1 (Finding 1), Section 5 (closed loop) and Appendix F found every number matching its
+  source. No score moves: 2 / 3 / 2, overall 4, confidence 4.
+
+Report: `results/h21/review-20261214-r28.md`. Still open: anonymity for a double-blind build, closed-loop round 2,
+and the crash-type check on a pool that has caption groups.
+
+---
+
 ## 2026-12-14 — Method family j193-j194, m23's own axes in a label-free order: no lead
 
 This session tested whether the order of m23's ten groups ("axes") matters enough to improve on m23 without changing
