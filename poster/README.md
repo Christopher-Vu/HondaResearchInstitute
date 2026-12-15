@@ -23,5 +23,5 @@ its source tag. The three figures are `fig-forest.svg`, `fig-transfer.svg` and
 `results/closed-loop/score-P.json` and `results/closed-loop/score-T.json` (TF++). The head, styles,
 title band, logos, author line and footer are copied from `poster-v2.html`. The column A diagram
 is hand-drawn and carries no data. `poster-v3.pdf` and `poster-v3-preview.png` are headless
-Chrome exports of `poster-v3.html`. They predate the 2026-12-15 text fix to the "What held on the blind model"
+Chrome exports of `poster-v3.html`. They predate the 2026-12-14 text fix to the "What held on the blind model"
 caption and were not regenerated.

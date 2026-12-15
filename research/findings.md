@@ -28,7 +28,7 @@ says what they mean together; every number below is copied from them.
    just over the 0.02 bar), +0.034 of it because m23's round robin places m15-source's own axes later (dropped axes
    +0.010, route-L8 −0.017), the same on each seed; 55% is PedestriansOnRoad, where both rows hold the same 9-route
    axis but m23 puts it third instead of second (`results/h21/h27-m15-vs-m23/report.md`). (Superseded in part
-   2026-12-15: D21 had no interval, so "leads by 0.027" is a point estimate only; the next sentence finds the lead
+   2026-12-14: D21 had no interval, so "leads by 0.027" is a point estimate only; the next sentence finds the lead
    not shown.)
    A pair-bootstrap interval on that lead with the stored axes held fixed (D23, post hoc, protocol aade95c, measured)
    reads "not shown": +0.027 [-0.012, +0.056] includes 0, while the delay term alone is shown at +0.034
@@ -155,7 +155,7 @@ says what they mean together; every number below is copied from them.
   whole-route L8 axes (50 pool a new source with them; j193 and j194 only reorder m23's own ten axes), so all 52 hold
   Wall's 12-route axis and match m23's Wall top-10 (0.529). None has a point estimate above m23 on the rank-averaged
   score over the reports' three units; on the top-10 score j138 is above m23 at the point (0.432 against 0.395, +0.037
-  [−0.001, +0.327], `results/h21/j138/report.md`), and tries before j71 were not tallied (corrected 2026-12-15: this
+  [−0.001, +0.327], `results/h21/j138/report.md`), and tries before j71 were not tallied (corrected 2026-12-14: this
   sentence read "None has a point estimate above m23" without the metric). 46 are below m23's top-10 on
   PedestriansOnRoad, which holds a median 82% of each row's rank-averaged deficit.
   m23's score there rests on m15's 7- and 4-route groups, and the 4-route group is three seed copies of `f2d-86` plus

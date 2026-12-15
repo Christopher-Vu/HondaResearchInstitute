@@ -8,6 +8,10 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-14 — The orchestrator stamped a day of work with the next day's date
+
+The orchestrator session wrote times and dates from its own sense of elapsed time instead of reading the clock. It put "2026-12-15" and stamps like `20261215` on work done on 2026-12-14 PT: four result files or folders (`review-...-r29`, `-r30`, `cite-audit-methods-...-r22`, `consistency-...`), journal headings, "attribution corrected" markers, mock-paper source tags, and clock times such as "23:50" and "00:55" in `docs/STATUS.md` and the laptop's `status.md` when the clock read about 21:00-21:50. Found when `date` printed Mon Dec 14 21:52 PST. Fixed the same evening: the four paths were renamed to `20261214` and every "2026-12-15" written that day was changed to "2026-12-14". Commit hashes, not these dates, remain the evidence of order. Lesson: read `date` before writing any timestamp.
+
 ## 2026-12-13 — A long-running ssh wait loop locked the agent out of Savio
 
 A background `ssh savio 'while squeue ...; do sleep 30; done'` (waiting for a smoke job) holds the shared

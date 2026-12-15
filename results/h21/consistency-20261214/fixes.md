@@ -1,4 +1,4 @@
-# Fixes to the stale lines listed in `report.md` (task P1, 2026-12-15)
+# Fixes to the stale lines listed in `report.md` (task P1, 2026-12-14)
 
 Text-only. Each fix changes wording and numbers. No layout, styling, component or image was changed. Numbers are
 copied from the cited source. The one new count (10 of the 52 tallied tries above 0.167 on PedestriansOnRoad top-10,
