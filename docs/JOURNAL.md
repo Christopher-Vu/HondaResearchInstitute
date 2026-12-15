@@ -5,6 +5,28 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-15 — Citation audit round 22: the density-peak and axis-order reports
+
+This session checked the outside works cited by the two newest method reports, j188 (density-peak clustering) and
+j193 (putting m23's axes in a new order), and the claims each report credits to them. The audit is
+`results/h21/cite-audit-methods-20261215-r22.md`. Only metadata services and HTML pages were read, with no file
+downloads. The method-search synthesis cites no outside work, so it needed nothing.
+
+- **Three wrong or too-broad credits were fixed.** These were in the reports, their `VARIANTS.md` sections and their
+  script docstrings, and each edit is marked "attribution corrected 2026-12-15". (a) j188's density, one over the
+  distance to the 3rd nearest failing route, was said to come from DPC-KNN (Du, Ding and Jia 2016). A secondary source
+  gives DPC-KNN's density as a different formula, so the rule is now called j188's own. (b) j188's optional Gaussian
+  density was called "the original paper's". The 2014 paper's main density is a cutoff count. (c) j193 called its
+  lifetime score a form of persistence "as in scale-space and HDBSCAN". It is neither HDBSCAN's stability nor a
+  topological persistence. It rises with the lifetime on a log-height scale, and the text now says that.
+- **What holds.** All three cited records are verified: Rodriguez and Laio 2014, Science 344:1492-1496; Du et al.
+  2016, Knowledge-Based Systems 99:135-145; Hennig 2007, Computational Statistics and Data Analysis 52:258-271. The
+  method claims are partly verified from secondary sources, which include a later paper by the density-peak authors
+  and Hennig's own software documentation. No primary body was read. A bot check stopped the Hennig publisher page,
+  and it was not bypassed.
+- **No rule, grid, threshold or number changed.** The j188 and j193 tests still pass (9, measured). The audit also
+  lists every citation item still open from rounds 19 to 22 in one place.
+
 ## 2026-12-14 — Mock paper review round 29: the search stop goes in, scoped to what was tallied
 
 This session reviewed the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`) again as a hostile reviewer. Two

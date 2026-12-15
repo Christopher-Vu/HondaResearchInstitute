@@ -20,11 +20,15 @@ kernel is close to j78, which used the same self-tuning kernel. HDBSCAN on m15's
 runs on m15's exact points. j98 also showed that m15's 4-route group is the least dense group in OPTICS's hierarchy. So
 a method that rewards density alone would not keep it.
 
-Density-peak clustering (Rodriguez and Laio 2014, Science; the k-nearest-neighbour density is from DPC-KNN, Du, Ding
-and Jia 2016; neither paper is in the citation ledger, so both are unverified) gives each route two numbers. rho is its
+Density-peak clustering (Rodriguez and Laio 2014, Science 344:1492-1496) gives each route two numbers. rho is its
 density, and delta is its distance to the nearest denser route. Each route points to that denser route, which makes one
-tree. The routes with the largest gamma = rho × delta become centres, and every route joins the centre that its chain
-of pointers reaches.
+tree. The routes with the largest gamma = rho × delta become centres, and every route joins the centre that its chain of
+pointers reaches. Attribution corrected 2026-12-15 (`results/h21/cite-audit-methods-20261215-r22.md`): the record and
+abstract are verified, and the method is partly verified from secondary sources. The 2014 paper picks centres on a plot
+of rho against delta; ranking them by gamma is how its authors ran it in a later comparison. Du, Ding and Jia 2016
+(DPC-KNN, Knowledge-Based Systems 99:135-145) replaced the paper's cutoff count by a k-nearest-neighbour density, but
+their density is, by a secondary source, exp(−mean squared distance to the k nearest neighbours). The rho = 1 / d_3 used
+here is this report's own choice, not DPC-KNN's formula.
 
 **The mechanistic reason, written before any H21b output (commit `b38a556`).** Ward splits two groups at a height of
 sqrt(2 n_a n_b / (n_a + n_b)) times the distance between their means. So a group of 4 routes must lie about sqrt(n)
@@ -33,8 +37,9 @@ distance to a route's 3rd nearest failing route. Then gamma = delta / d_3. This 
 denser route, counted in the route's own neighbour spacings. For a group of 4 routes or more, d_3 is set by the spacing
 inside the group, so the group's size does not enter. A lone outlier has d_3 close to its gap, so its gamma is near 1.
 In a synthetic check (planted data only, no H21b), this version split a planted 4-route group at cut 2 to 4, and Ward
-split it at cut 3 to 12. The original paper's Gaussian density split it late or never, because that density counts
-neighbours and so favours big groups. `tests/test_j188_dpeaks.py` keeps this check.
+split it at cut 3 to 12. A Gaussian-kernel density split it late or never, because that density counts neighbours
+and so favours big groups. (Attribution corrected 2026-12-15: this was called "the original paper's" density. The
+2014 paper's main density is a cutoff count; its authors later ran it with an exponential kernel.) `tests/test_j188_dpeaks.py` keeps this check.
 
 The brief asked for this kind of family because m15's 4-route group carries m23's PedestriansOnRoad score. So the
 family and k = 3 were chosen with a fact that came from the labels, but the rule itself reads no label and no match to
@@ -114,7 +119,9 @@ that those groups carry PedestriansOnRoad. So it would fit the score, and it was
 - The family and k = 3 were chosen knowing that m15's 4-route group matters, which is a fact derived from the labels.
 - j189 was chosen after j188's score. Its reason is label-free and its row was committed before its output, but its
   author had read j188's score.
-- The citations (Rodriguez and Laio 2014; Du et al. 2016) are not in the citation ledger and are unverified.
+- The citations (Rodriguez and Laio 2014; Du et al. 2016) are not in the citation ledger. Their records are verified
+  and their method claims partly verified from secondary sources; neither body was read. rho = 1 / d_3 is not
+  DPC-KNN's formula (attribution corrected 2026-12-15, `results/h21/cite-audit-methods-20261215-r22.md`).
 - Pair copies across seeds inflate route-level groupings on H21b (`results/h21/seed-repeat-inflation/report.md`).
 
 ## Files and cost
