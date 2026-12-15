@@ -5,6 +5,26 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-15 — Mock review round 30: how the paper frames its post hoc checks
+
+This session reviewed the mock NeurIPS paper (`docs/mock-paper/neurips/main.tex`) as a hostile statistician. A
+"post hoc" check is one designed after the main results were seen. The question was whether the many such checks
+are framed as descriptive, whether any sentence reads an interval that touches zero as a finding, and whether the
+bootstrap resamples the unit the paper names. The review is `results/h21/review-20261215-r30.md`.
+
+The paper reports 33 post hoc checks of the SimLingo dev pool and the fresh-seed pool H27, one result folder each
+(counted here), but it never said how many. The count now sits in the "Many intervals, none corrected" bullet of
+Section 6 and of Appendix G. Four sentences were reworded because they read a post hoc interval more firmly than it
+allows. One was the body's seed-29 sentence ("finds"), one was "wholly above 0" next to a refit lower end of 0.001,
+one said a lead "is crash type" from an interval that includes 0, and one was Section 6's "seed copies".
+
+The newest check, D26 (`results/h21/pair-collapsed-rescore/`), counts each pair's seed copies once. It gets one
+sentence in Appendix E. It keeps m23 first, but only 2 of 33 rows stay below m23 by interval, against 11 when routes
+are counted, and its locked rule reads no clear answer. That qualifies the paper's "21 are wholly below". D26's one
+"above" cell, on H27, has a lower end of 0.00005 and is deliberately not printed. Every printed dev-pool and H27
+interval was found to resample pairs with the seed suffix stripped. No score changed; the build stays at 24 pages
+with the body ending on page 9, and the PDF was recopied.
+
 ## 2026-12-15 — Consistency pass: findings checked against the 2026-12-14/15 results
 
 Many results landed on 2026-12-14 and 15. This session (task O2) checked that `research/findings.md` states each one
