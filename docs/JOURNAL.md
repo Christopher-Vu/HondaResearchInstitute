@@ -5,6 +5,21 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-15 — A three-panel picture of SimLingo's failures for Chris's write-up
+
+Chris is drafting a public write-up of the project (kept in his private notes). For it, this session made one
+illustrative figure: SimLingo's 357 failing test-pool routes placed in three signal spaces (activations, telemetry and
+captions) and projected with t-SNE, a method that flattens many-dimensional points onto a 2D map. It ran as Savio
+CPU job 43317750 (14 s). The job read only the window cache, the public Fail2Drive manifest, the rule units and the
+round-1 caption groups. No caption text was written out.
+
+Measured, post hoc and descriptive only. A 10-nearest-neighbour classifier, cross-validated over the seven admitted
+failure types (135 routes), reaches 0.63 on the activations (driving queries, layer 10, approach window), 0.60 on
+image tokens, 0.64 on telemetry and 0.81 on caption text (TF-IDF, a word-frequency encoding). The majority-class
+baseline is 0.34. This agrees with the probe diagnostic (2026-11-18 entry): with labels, the activations separate the
+types no better than telemetry. The captions name the inserted objects, so their lead here is partly by
+construction. Nothing new is claimed and the comparison table does not change.
+
 ## 2026-12-15 — Citation audit round 22: the density-peak and axis-order reports
 
 This session checked the outside works cited by the two newest method reports, j188 (density-peak clustering) and
