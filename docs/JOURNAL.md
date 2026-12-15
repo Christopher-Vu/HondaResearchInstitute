@@ -5,6 +5,14 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Method family j183-j184, kernel two-sample distance (MMD) between frame clouds: no lead
+
+This session tried one new way to group SimLingo's failing routes on the H21b development pool (593 routes, seeds 24 to 26), to see whether it ranks the failure types better than m23. m23's window part is Ward clustering on each route's average activation frame. The maximum mean discrepancy (MMD) instead compares two routes by the whole spread of their frames: it measures the distance between their average positions in a Gaussian kernel's feature space, so two routes are close when their frames fill the same regions, not only when their averages agree. With a wide kernel it turns back into m15's grouping (a gate checks this), so the kernel width is the only thing that changes.
+
+A rule fixed before any output picked the width (`b6a4d29`). At the usual width and wider, the MMD gave m15's groups back but for one route, so the spread of the frames adds nothing there (measured). Only a narrow kernel moved away from the averages, and there 77% of route pairs shared no kernel mass, so the distance mostly measured how tightly each route's own frames cluster (j183). Scaling each route's embedding to unit length removed that and gave a balanced grouping unlike m23's (j184). Both scored the same: 0.200 and 0.199 rank-averaged against m23's 0.288; the differences from m23 are −0.089 [−0.236, +0.003] and −0.089 [−0.229, +0.014] (measured). Neither keeps the 4-route group that carries m23's PedestriansOnRoad score.
+
+No lead, so nothing was frozen and H27 was not read. The family stopped after 2 of its 5 allowed tries. They are tries 325 and 326 by this worker's count (main holds 319, and another worker holds 320 to 324); the orchestrator renumbers on landing. Details: `results/h21/j183/report.md`, rows in `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`.
+
 ## 2026-12-14 — Six stalled worker branches finished and landed while the laptop account is rate-limited
 
 The laptop's command-line Claude account hit its weekly limit at 02:54 and stopped six workers mid-task. This session runs on a different account, so it resumed all six as subagents, each in its own clone, then reviewed and merged them. What landed: the H27 selection-inflation check (it agrees with the H21b reading; see `results/h21/h27-selection-inflation/report.md`), three method families with no lead (j163-j164 recurrence, j173-j174 ordinal patterns, j168 VLAD stopped before scoring), citation audit round 19 and mock-paper review round 25.
