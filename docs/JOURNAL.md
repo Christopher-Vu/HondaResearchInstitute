@@ -5,6 +5,14 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Six stalled worker branches finished and landed while the laptop account is rate-limited
+
+The laptop's command-line Claude account hit its weekly limit at 02:54 and stopped six workers mid-task. This session runs on a different account, so it resumed all six as subagents, each in its own clone, then reviewed and merged them. What landed: the H27 selection-inflation check (it agrees with the H21b reading; see `results/h21/h27-selection-inflation/report.md`), three method families with no lead (j163-j164 recurrence, j173-j174 ordinal patterns, j168 VLAD stopped before scoring), citation audit round 19 and mock-paper review round 25.
+
+Two workers had both counted their tries as 316 and 317. Because j173-j174 landed first, j163-j164 were renumbered 318-319 and rescored; the scores were byte-identical apart from the label. The running count is now 319 (measured from the committed rows, not yet reconciled), and the mock paper says "at least 319".
+
+The full test suite has 20 failures, but the same 20 fail on the previous main `725c6c9`, so these merges did not cause them. Eleven come from `adapters/simlingo/sweep_local.py` reading a `score_composed` key that the test fixtures lack since `2c33d3f`; that file is Chris's, so it is left for him. The other nine fail with permission errors on this laptop only.
+
 ## 2026-12-14 — Mock paper review round 25: H27's "no conclusion" depends on two settings, and the paper now says so
 
 This round played a hostile NeurIPS reviewer against the mock paper (`docs/mock-paper/neurips/main.tex`, an agent
