@@ -83,8 +83,9 @@ None found. The tie rule was not exercised: every fold has a single top scorer o
   lower bound. Unlike on H21b, no recipe was designed, chosen or tuned on H27.
 - **The 0.02 bar is a judgment.** The raw folds are reported, so a reader can apply another bar. The primary row has
   one negative fold, so the agreement call does not depend on the bar.
-- **Seed 28 drove on A5000 GPUs**, and seeds 27 and 29 drove on A40s. The held-out-28 fold, which is the negative
-  one, also changes GPU type.
+- **Seeds 28 and 29 drove on A5000 GPUs and seed 27 on A40s** (Savio job records, `sacct` AllocTRES, read
+  2026-12-14; this line said seed 29 drove on A40s until then). So the fold whose held-out seed differs in GPU type
+  from both fitting seeds is held-out 27 (+0.012), not the negative held-out-28 fold.
 - **The recorded H21b rows were not rerun here.** They are read from `selection-inflation/inflation.json`.
 
 ## What it means

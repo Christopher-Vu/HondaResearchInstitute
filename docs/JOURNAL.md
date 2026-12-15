@@ -5,6 +5,10 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Seed 29 of H27 drove on A5000 GPUs, confirmed from the Savio job records
+
+Review round 26 inferred from peak GPU memory that seed 29 drove on A5000 GPUs, while two reports said A40s. The Savio job records (`sacct`, the allocated GPU type) settle it: all 100 seed-29 jobs, and all seed-28 jobs, ran on A5000s; seed 27 ran on A40s. The seed-pairs report and the H27 selection-inflation report are corrected. One reading changes: in the selection-inflation check, the fold whose held-out seed differs in GPU type from both fitting seeds is held-out 27 (+0.012), not the negative held-out-28 fold. In the seed-pairs check, the pair with only A5000 seeds (28 + 29) is high, so A5000 seeds alone do not make a pool low. The mock paper's printed text names no GPU for seed 29, so only a source comment changed; concern 161 is closed.
+
 ## 2026-12-14 — Mock paper review round 26: the selection checks are now in the body, and seed 29's GPU looks like an A5000
 
 This round played a hostile NeurIPS reviewer against the mock paper (`docs/mock-paper/neurips/main.tex`, an agent
