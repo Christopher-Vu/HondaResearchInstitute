@@ -5,6 +5,33 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-14 — Mock paper review round 26: the selection checks are now in the body, and seed 29's GPU looks like an A5000
+
+This round played a hostile NeurIPS reviewer against the mock paper (`docs/mock-paper/neurips/main.tex`, an agent
+draft, not the paper). It started from round 25's open items and from what landed since: D19, a selection-inflation
+check on the three fresh H27 seeds, and the j163, j168 and j173 tries. Full report:
+`results/h21/review-20261214-r26.md`.
+
+- **D19 is in the paper (measured, post hoc, descriptive).** "Selection inflation" asks how much the best of many
+  groupings drops when it is scored on a traffic seed that the choice did not see. On H27 the drops are +0.012,
+  −0.025 and +0.006. The signs are mixed, so the rule reads no conclusion, as on the dev pool. m15-source, which is
+  m23's approach-window list on its own, wins every fold, and m23 wins none. The body has one sentence on this, and
+  Appendix D has a paragraph. The paper says that the check selects no method.
+- **The body now names the one check that points to selection.** The best-of-N chance check finds m23's dev score
+  ordinary for the best of 300 random cuts of its own activation space. This was only in Appendix D. Round 23 had
+  left it open for lack of space. Both new body sentences fit in four lines, and no body page changed length.
+- **Seed 29 probably drove on A5000 GPUs (inference from measured memory).** Peak GPU memory per route never goes
+  above 23.54 GB on seed 29. The same holds on seed 28 (A5000, 24 GB cards). On seed 27 (A40) the median is 34 GB.
+  Two reports say that seed 29 drove on A40s (`results/h21/h27-seed-pairs/report.md:118` and
+  `results/h21/h27-selection-inflation/report.md:86-87`). The owners of those reports should correct them from the
+  job record. The paper names no GPU for seed 29, so only a source tag changed.
+- **Try count checked.** A recount gives 319, the number the paper states. The orchestrator's reconciled line is
+  315 after j159.
+- **Build (measured).** 24 pages, 0 undefined references, 0 overfull boxes, 4 underfull boxes as before, and the
+  same line count on every body page. The PDF is rebuilt.
+- **Left open.** Anonymity, closed-loop round 2 (still no interval), and the source corrections for seed 29. The
+  next fresh pass is Sections 1-3 and Appendix B.
+
 ## 2026-12-14 — Does the H21b table reward crash type? A failure-type null (D20)
 
 This session asked a question a reviewer would ask of the H21b development table: Fail2Drive's units (the scenario
