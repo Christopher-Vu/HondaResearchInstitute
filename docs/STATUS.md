@@ -102,6 +102,10 @@ goal a significant, large win for discovered-failure targeting over the hazard a
   - 3.5 data: 1,632 train variants for A2 (8 groups, routes by failure count), A3-pub, A4-rand, A3-llm
     (`$S/r2/data/routes/`, specs in `$S/r2/data/data-specs/`), expert collection set `r2data`: first 8 jobs timed out with 1,042 of 1,632 routes; same ranges resubmitted
     (43219007-17); 1,617 of 1,632 reached; ranges 0, 1, 4, 5 timed out again, resubmitted 43310682-85.
+  - **2026-12-15 queue stall:** fair-share fell to 0.15; the 6 remaining e8 evals and 4 collection jobs forecast to
+    start ~Dec 18-19 (A5000 Dec 24, V100 Dec 18 by --test-only). Dry-run arm build + rule audit on the 1,617 collected
+    routes running as CPU job 43353140 (`$S/r2/data/dry.sh` -> `$S/r2/arms-dry`, per-item lists `$S/r2/data/lists/`);
+    check its output `f2d-dev-cpu-43353140.out`. Paused mid-check by Chris.
     Then audit, `closed-loop-r2/assemble.py` F=45,000 with weights for A2, replay 1:3, and 2-seed training per arm
     at the dose that passes.
 
