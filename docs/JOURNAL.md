@@ -5,6 +5,27 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-18 — Citation audit round 23 of the NeurIPS mock paper finds nothing wrong
+
+Reviews r26 to r30 added about 145 lines to the mock paper (`docs/mock-paper/neurips/main.tex`) after round 20's
+citation audit. This session checked every citation sentence that changed after that audit. It also checked the
+method credits in the newest method-search rows of `VARIANTS.md` (j188 onward). The report is
+`results/h21/cite-audit-neurips-20261218-r23.md`.
+
+Only one citation sentence changed, and only by a line break: the one that says the two retraining lanes are corrected
+with Holm's method (a step-by-step rule for testing several hypotheses together). The sentence after it was rewritten
+and now names the rule's step levels, 0.025 and then 0.05. A peer-reviewed description of the rule (Giacalone et al.
+2018), read again today, supports both. Five other new passages use the paper's pair bootstrap (resampling whole route
+pairs to get an interval) or Ward clustering, and each one matches its source report. The four bibliography entries
+behind them match their publisher records. No citation was added or removed (still 39 commands, 46 uses, 38 keys),
+and none was found wrong.
+
+The only fix is a comment in the mock paper's `refs.bib` that records this check. The printed text did not change: the
+rebuilt paper is still 24 pages with no undefined references, and its text equals the committed PDF's, so the PDF was
+not replaced. In `VARIANTS.md`, the j188 row still credits the 2014 density-peak paper with choosing centres by
+gamma (density times separation). Round 22 corrected this in the j188 report but not in the row. The proposed wording
+is in the report, for the row's owner, because this round edits only the paper's folder.
+
 ## 2026-12-15 — A three-panel picture of SimLingo's failures for Chris's write-up
 
 Chris is drafting a public write-up of the project (kept in his private notes). For it, this session made one
