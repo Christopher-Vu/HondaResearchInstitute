@@ -3,6 +3,36 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-19 — Mock review round 33: three-seed counterparts in Appendix E, and the setup checked against the plan
+
+Laptop worker 20261219-025802-19213 played a hostile NeurIPS reviewer for the mock paper
+(`docs/mock-paper/neurips/main.tex`). Nothing new was computed. Every number below was read from a committed file.
+
+- **Appendix E now shows what three seeds say.** Two readings in Appendix E came from only two fresh seeds. The first
+  is the infraction log's bold lead over behaviour in Table 5. The second is m23's −0.70 gap to random dev-pool sets.
+  D27 (`results/h21/h27-three-seed-robust/`) shows that neither reading carries to three seeds. On all three seeds no
+  row's interval against behaviour excludes 0; for the infraction log it is +0.028 [−0.034, 0.077]. m23's paired gap
+  to the dev pool includes 0: +0.67 [−0.21, 1.38]. Both numbers now sit beside the two-seed ones, marked "post hoc,
+  descriptive". Two repeated clauses on the same page were cut to pay for them.
+- **Section 3 had two small errors about timing.** The paper said that Wall was "excluded by name before the
+  method-search sprint". In fact Wall was set aside as a ceiling control before the sprint, and only the views plan
+  (tagged 2026-11-19) excluded it by name. The paper also said that one detail was recorded between the interim and
+  final UniAD reads. The plan's entry holds two: the pooled caption rule and a note on reporting the best new view.
+  Both sentences are fixed, and no number changes.
+- **Appendix A has no error.** All 42 intervals and all 6 baseline scores in the full comparison table match
+  `docs/research/comparison-table.md`. Five cells are bold here and plain in the source. The paper's caption bolds
+  every interval that excludes 0, while the source bolds only those above 0, so this is by design.
+- **Left for round 34.** The plan says that four labelled extra rows are reported (`vit-mean`, UniAD's FPN rows, and
+  the whole-sequence and last-join means). The paper neither reports them nor says why. Appendix G also still reads
+  H27's infraction-log leads on two seeds only. Both edits need a line on a full page.
+- The build stays at 24 pages, and every page keeps its line count. The PDF is copied to
+  `docs/mock-paper/neurips/mock-paper-neurips.pdf`.
+
+The review, with the sentence-by-sentence table for Section 3, the cell check for Appendix A and the open items, is
+`results/h21/review-20261219-r33.md`. Commits 713cf7e6 (Appendix E) and 65f0fdac (Section 3).
+
+---
+
 ## 2026-12-18 — Mock review round 32: the three-seed gap gets its interval, and the closed loop is checked line by line
 
 Laptop worker 20261218-231629-2510 played a hostile NeurIPS reviewer for the mock paper
