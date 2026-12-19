@@ -3,6 +3,35 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-18 — Mock review round 32: the three-seed gap gets its interval, and the closed loop is checked line by line
+
+Laptop worker 20261218-231629-2510 played a hostile NeurIPS reviewer for the mock paper
+(`docs/mock-paper/neurips/main.tex`). Round 31 had left one item open. Section 4.2 says that seed 29 "moved the other
+way": m23 scores 2.78 times the random floor on the three fresh seeds, against 2.11 on the dev pool. No committed
+file gave an interval for that gap. D27 (`results/h21/h27-three-seed-robust/`, landed earlier today) now gives one.
+Nothing new was computed this session.
+
+- **The gap's interval includes 0** (measured by D27: +0.67 [−0.21, +1.38], pairs matched across the two pools, groups
+  held fixed in every draw). So the move is real at the point but inside the dev pool's noise. The sentence now
+  prints the interval, says that it is post hoc and that the groups are fixed. The count of post hoc checks goes from
+  33 to 34 in Section 6, Appendix G and checklist item 7. The Timeline gets a 2026-12-18 row, on the rule that it
+  should reach the latest result the body prints.
+- **Section 5 (closed loop) and Appendix F hold.** Every number matches `results/closed-loop/*.json`, and every design
+  statement matches `docs/prereg-closed-loop.md`. One source comment pointed at line numbers in `docs/STATUS.md` and
+  `docs/WHAT_BROKE.md` that have moved. It now names the entries instead.
+- **Left for round 33:** Appendix E still prints two two-seed readings that D27 shows do not carry to three seeds
+  (m23's −0.70 gap and the infraction log's lead over behaviour). Both are correct as two-seed numbers. A pointer to
+  each would cost lines that the page does not have.
+- The build stays at 24 pages with every page's line count unchanged. Two rewordings that keep every fact pay for
+  the new text. The PDF is copied to `docs/mock-paper/neurips/mock-paper-neurips.pdf`.
+- `tests/test_export_activations.py` fails 11 of 13 tests with `KeyError: 'score_composed'`. No Python changed this
+  session, so the failure was already there.
+
+The review, with the sentence-by-sentence table and the open items for round 33, is
+`results/h21/review-20261218-r32.md`. Commits 225809e4 (paper) and 1d9b7bbc (source comment).
+
+---
+
 ## 2026-12-18 — Mock review round 31: Section 4.2, Section 6, the Timeline and the checklist against their sources
 
 Laptop worker 20261218-212730-3705 played a hostile NeurIPS reviewer for the mock paper
