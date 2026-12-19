@@ -143,6 +143,12 @@ says what they mean together; every number below is copied from them.
   it by up to 0.064 and 0.097, mostly through B3-behaviour regrouping. 5 (rank-averaged) and 36 (top-10) single
   refit removals reverse it. Seed copies: each of the three copies acts the same; the reading is "copies together"
   with fixed axes and "mixed" with refit axes.
+- Pair leverage on the three-seed H27 pool (D30, post hoc, descriptive, protocol 039ea994, measured,
+  `results/h21/h27-pair-influence/report.md`): the locked reading is "spread" for both m23's lead over B3-behaviour
+  and m23's floor ratio. The top 3 pairs move them by 0.032 and 0.053 (rank-averaged, top-10) and 0.24, all under
+  their pair-bootstrap half-widths (0.099, 0.144, 0.81). PedestriansOnRoad's pairs pull both ways: `f2d-86` is the
+  top pair for the ratio (−0.098) but barely moves the lead, and `f2d-85` raises both. The three-seed lead is less
+  concentrated than H21b's (top pair 17-21% against `f2d-86`'s 45-47%).
 - Resampling unit (post hoc, protocol e678768, measured, `results/h21/resample-key/report.md`): the locked rule
   reads "key-sensitive".
   - Resampling the 25 scenario classes instead of the 100 pairs removes the only m23 separation: B3-infraction above
