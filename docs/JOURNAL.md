@@ -5,6 +5,34 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ---
 
+## 2026-12-18 — D27: the two-seed H27 checks do not carry over to three seeds for m23
+
+Three checks had been run on the two-seed H27 pool (fresh SimLingo seeds 27 and 28): an interval on each row's ratio
+to the random-group floor, the prereg's secondary top-10 metric, and a per-unit split of m23's ratio change. The
+three-seed read (seeds 27 to 29) had reversed m23's two-seed drop, so this session reran all three on the three-seed
+pool. The protocol was committed first (40294856), with the readings fixed in advance; results followed (0d35cd8d).
+It is post hoc and descriptive. No method was chosen or tuned, and H27's locked `no_conclusion` stands.
+
+What was measured (`results/h21/h27-three-seed-robust/report.md`):
+
+- **Floor-ratio interval.** m23's ratio interval is 2.78 [1.51, 3.13], above the floor; on two seeds it was
+  [0.80, 1.41]. This fixed-axes interval reproduces the seed-pairs report exactly, so it is not new. What is new is
+  the paired difference from H21b, the dev pool m23 was chosen on: +0.67 [−0.21, +1.38]. The two-seed check had read
+  m23's drop as outside H21b's noise (−0.70 [−1.70, −0.16]). That reading does not hold on three seeds.
+- **Top-10 metric.** B3-infraction, the infraction log, was the one row that cleared B3-behaviour on two seeds,
+  under the rank-averaged metric only. On three seeds no row clears B3-behaviour under either metric. The partial
+  order still depends on the metric, but in a different pair (m40 above img-mean-allseq, under top-10 only).
+- **Per-unit split.** PedestriansOnRoad carried 70% of m23's two-seed drop from H21b. It carries 112% of the
+  three-seed rise. On three seeds m23's best match for that unit is a 9-route axis made entirely of failing
+  PedestriansOnRoad routes from pairs f2d-86 to f2d-89. It is not H21b's 4-route group, which leaned on f2d-86's
+  seed copies.
+
+Left out on purpose: refitting the rows inside every bootstrap draw (about 10 CPU-hours on a shared laptop). So
+every interval here omits fit noise, and all of them lean low, with medians 0.22 to 0.39 below the points. One line
+was added under Finding 5 in `research/findings.md`. The full test suite shows 36 failures, all in files this session
+did not touch (`test_export_activations`, `test_j10_hmmfisher` (no hmmlearn), `test_savio_runtime`,
+`test_slow_watchdog`, `test_submit`). The tests this work touches pass, and so does the sealed guard.
+
 ## 2026-12-15 — A three-panel picture of SimLingo's failures for Chris's write-up
 
 Chris is drafting a public write-up of the project (kept in his private notes). For it, this session made one
