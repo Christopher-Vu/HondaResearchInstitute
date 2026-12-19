@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-19 — Citation audit round 24: four method papers read in full, and the paper's citations still hold
+
+Laptop worker 20261219-024254-25452 checked the mock paper's citations (`docs/mock-paper/neurips/main.tex`) for the
+24th time. A citation audit asks one question of each sentence that names an outside work: does that work really say
+this? The full report is `results/h21/cite-audit-neurips-20261219-r24.md`.
+
+- **Review rounds 31 and 32 added no citation.** Their one new interval, m23's three-seed gap of +0.67 [−0.21, 1.38],
+  uses the pair bootstrap that the paper already cites, and it matches its source file.
+- **The Introduction, Related work, Setup and Section 5 hold.** The last five rounds had read almost none of these
+  sections. All 39 citations there were checked, most against the cited papers' abstracts or full texts read
+  today and the rest against quotes that earlier rounds recorded. None claims more than its source says. Two source notes were added as comments, so the printed paper is unchanged.
+- **Four method papers that earlier rounds could not open were read in full today:** Gretton et al. 2012 (the maximum
+  mean discrepancy), Perronnin et al. 2010 (Fisher vectors), Jégou et al. 2010 (VLAD) and Arandjelović and Zisserman
+  2013. Every formula the method reports took from secondary sources matches the original. The 2013 paper uses two
+  normalisation steps as alternatives, so j168's choice to apply both in a row is its own, as its code already says.
+- **One attribution in j188 is wrong.** The released 2014 code by the authors of density-peak clustering (Rodriguez
+  and Laio) uses by default the same Gaussian density that j188 offers as an option. A correction on 2026-12-14
+  said that the authors only "later" used it. The code also picks cluster centres from a hand-drawn rectangle, not by
+  the gamma ranking that j188 credits to them. The fixes are proposed in the report for the j188 owner, because they
+  are outside this round's files.
+- **Still unreachable:** the Science text of Rodriguez and Laio, Du et al. 2016, Hennig 2007's body, Webber and
+  Zbilut 1994, Bandt and Pompe 2002, and (not retried) Holm 1979, Efron 1987, Davison and Hinkley 1997.
+- The build is unchanged: 24 pages, body ends on page 9, no undefined reference, no overfull box. The PDF was copied.
+
 ## 2026-12-18 — Mock review round 32: the three-seed gap gets its interval, and the closed loop is checked line by line
 
 Laptop worker 20261218-231629-2510 played a hostile NeurIPS reviewer for the mock paper
