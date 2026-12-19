@@ -1372,8 +1372,12 @@ fixed before any H27 outcome (seed 24 entered the finalists' selection; for seed
 25 and 26 see Section~\ref{sec:setup}). Only m23's ratio is the locked reading; every
 other entry is descriptive. Intervals are 2{,}000-draw pair bootstraps; bold marks an interval
 that excludes 0. Under the secondary metric, top-10 best match, no interval
-excludes 0. j09, a hidden Markov model over the last 50 frames that the
-search scored but did not select, is refit with the same commands.}
+excludes 0, nor under either metric on all three fresh seeds (post hoc, descriptive;
+infraction log $+0.028$ $[-0.034, 0.077]$).
+% review 2026-12-19 r33 fix (d), concern 217: cut ", is refit with the same commands" after j09; the appendix's first paragraph says "Every row was refit on the fresh pool with commands fixed in the protocol", so no fact is lost; pays for the clause above
+j09 is a hidden Markov model over the last 50 frames, searched but not
+selected.}
+% measured (post hoc, descriptive; D27, protocol 40294856 committed before run.py, results and report 0d35cd8d): on seeds 27-29 (589 routes, 188 failing, 5 primary units) the same seven rows, 2,000 pair-bootstrap draws; minus B3-behaviour, rank-averaged: m23 +0.085 [-0.041, +0.157], m40 +0.019 [-0.090, +0.123], j09 -0.004 [-0.128, +0.044], query-mean +0.083 [-0.022, +0.148], img-mean-allseq -0.045 [-0.156, +0.010], B3-infraction +0.028 [-0.034, +0.077]; top-10: every interval includes 0 (B3-infraction +0.014 [-0.032, +0.067]); "B3-infraction no longer clears B3-behaviour"; B3 reading "differs" (results/h21/h27-three-seed-robust/report.md, Answer and Part B; results.json, read here); review 2026-12-19 r33 fix (c), concern 216 (r32's open item 212)
 % measured (post hoc): top-10 minus B3-behaviour on H27, every interval includes 0 (results/h21/top10-secondary/report.md, H27 table); review 2026-12-09 r5 fix (c)
 % design: j09 described (docs/STATUS.md, 2026-11-16 entry "temporal lane opened on Jerry's H21 pool"); refit list (docs/research/experiments/h27-fresh-seeds/protocol.md:25); review 2026-12-08 r2 fix (c)
 \label{tab:h27}
@@ -1381,9 +1385,9 @@ search scored but did not select, is refit with the same commands.}
 
 % measured: 7 primary units incl. ConstructionPedestrian and ConstructionPermutations, no RightConstruction; seed 27 A40, seed 28 A5000; 7 of 400 lost to startup crashes (results/h27/report.md, Pool)
 The fresh pool admits a different unit set from the dev pool's (7 units,
-including two Construction units and no RightConstruction), seed 28 drove on
-A5000 GPUs and seed 27 on A40s, 7 of 400 routes were lost to startup crashes,
-and the pool is small.
+including two Construction units and no RightConstruction), 7 of 400 routes
+% review 2026-12-19 r33 fix (d), concern 217: cut "seed 28 drove on A5000 GPUs and seed 27 on A40s"; the appendix's first sentence already gives both GPU types (27 A40, 28 A5000) beside each seed's counts, so no fact is lost; pays for concern 216 on this page
+were lost to startup crashes, and the pool is small.
 % review 2026-12-11 r20 (reviewer edit 1): the next three paragraphs moved here from Section 4.2 with their tags and citations; the third-seed "has not been read" sentence was deleted, since seed 29 was read (results/h27/read3.json; paragraph above Table 5)
 \paragraph{Reading against the dev pool.}
 % review 2026-12-09 r10 fix (d), concern 62: the locked sentence is now quoted verbatim, so its "in-sample" (the three-seed 2.11) reads as the protocol's word, not as this paper's label for the two-seed dev pools (docs/research/experiments/h27-fresh-seeds/protocol.md:41; results/h27/read.json:391)
@@ -1445,7 +1449,10 @@ below the fresh ratio is 1.8\% for m23, 4.2\% for m40, 4.6\% for behaviour and
 7.5\% for the infraction log, so the fresh pool is hard for every row and for m23
 most. The fresh ratio minus the draws is \ci{-0.70}{-1.70}{-0.16} for m23, and
 the intervals of m40, behaviour and the infraction log include 0. The m23
-result is weak. The 67-pair draws overlap, and stretching their spread by the
+result is weak,
+% measured (post hoc, descriptive; D27, protocol 40294856 committed before run.py, results and report 0d35cd8d): three-seed H27 minus full H21b for m23, paired by pair on the same 100 seed-stripped keys, axes fixed, floor recomputed per draw: +0.6706, median +0.5367, [-0.2124, +1.3848], "includes"; against this paragraph's two-seed -0.70 [-1.70, -0.16] the reading "differs"; the comparators differ (67-pair refit draws there, the full pool's own bootstrap with fixed axes here), and both ask whether H27 is outside H21b's noise at matched size (results/h21/h27-three-seed-robust/report.md, Answer and Part A, "Against H21b"; results.json A.rows.m23.three_minus_h21b, read here); review 2026-12-19 r33 fix (c), concern 216 (r32's open item 212)
+and on all three fresh seeds (post hoc, descriptive) its paired gap to the
+full dev pool includes 0 (\ci{+0.67}{-0.21}{1.38}). The 67-pair draws overlap, and stretching their spread by the
 finite-population factor (1.74) widens m23's interval to $[-2.21, 0.29]$.
 Refitting m23 on the fresh pool inside every draw also gives an interval that
 includes 0 ($[-1.50, 0.50]$). The fresh pool's own bootstrap sits below its
