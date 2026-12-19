@@ -55,14 +55,16 @@ says what they mean together; every number below is copied from them.
    against 27 + 28 have intervals above 0 (+1.52 [+0.31, +2.24], +1.39 [+0.38, +1.78]), the same holds on the four
    shared units, three seeds add no clear rise over either seed-29 pair, and the infraction log shows no seed-29 rise;
    with three seeds "seed 29 is high" and "27 + 28 is low" cannot be told apart (`results/h21/h27-seed-pairs/report.md`).
-   Three earlier two-seed checks rerun on the three-seed pool (D27, post hoc, protocol 40294856, measured) do not
-   carry over for m23: its difference from H21b at matched size is +0.67 [−0.21, +1.38], so the two-seed "outside
-   H21b's noise" reading (−0.70 [−1.70, −0.16]) does not hold on three seeds; B3-infraction no longer clears
-   B3-behaviour under either metric; and PedestriansOnRoad, which carried 70% of the two-seed drop, carries 112% of
-   the three-seed rise through a 9-route axis of pairs f2d-86 to f2d-89 (`results/h21/h27-three-seed-robust/report.md`).
+   Three earlier two-seed checks rerun on the three-seed pool (D27, post hoc, protocol 40294856, measured, axes fixed
+   in every draw): two do not carry over. m23's difference from H21b at matched size is +0.67 [−0.21, +1.38], so the
+   two-seed "outside H21b's noise" reading (−0.70 [−1.70, −0.16]) does not hold on three seeds, and B3-infraction no
+   longer clears B3-behaviour under either metric. The third names the same carrier with the sign flipped:
+   PedestriansOnRoad, which carried 70% of the two-seed drop, carries 112% of the three-seed rise through a 9-route
+   axis of pairs f2d-86 to f2d-89 (`results/h21/h27-three-seed-robust/report.md`; corrected 2026-12-19: this sentence
+   read "do not carry over for m23" for all three, while the protocol labels the carrier check "agrees").
    Seeds 28 and 29 drove on A5000 GPUs and seed 27 on A40s (Savio job records, read 2026-12-14; two reports said A40
    for seed 29 until then). So 28 + 29, the only pair with no A40 seed, is high, and A5000 seeds alone do not make a
-   pool low; seed 28 and GPU type still cannot be told apart (same report).
+   pool low; seed 28 and GPU type still cannot be told apart (`results/h21/h27-seed-pairs/report.md`).
    Rereading the locked two-seed ratio at window W 20 or 50 and top-k 5, 10 or 15 (post hoc, protocol first,
    descriptive, measured) shows the read depends on both settings: m23 reads `fell` at W 50 / k 5 (1.14) and `held`
    at W 20 / k 15 (1.73), each within 0.07 of a bar and inside its own ratio interval, so the locked setting sits
@@ -167,7 +169,9 @@ says what they mean together; every number below is copied from them.
   one `f2d-88` route. The six rows that match m23 on that unit all hold that group and were all built on m15's own
   points or m23's own axes. With m23's ten axes fixed, the three orders tried score 0.217, 0.266 and 0.288 (m23's). No
   untried direction with a label-free reason to expect a different result was found; the one label-free change named,
-  counting a pair's seed copies once, changes what is measured and is expected to lower every score. Intervals against
+  counting a pair's seed copies once, changes what is measured, and the report expects it to move the H21b score down,
+  not up, since merging copies raised the chance floor from 0.090 to 0.134 (corrected 2026-12-19: this read "is
+  expected to lower every score", more than the report says). Intervals against
   m23 reach a median 0.134 below the point, so only a lead of about 0.13 could show (an extrapolation). The report
   recommends, as a judgment and not a result, stopping the H21b-only search in its current form. Jerry stopped it on
   2026-12-14 and m23 stays frozen; it reopens only with units that count a pair's seed copies once, a changed
