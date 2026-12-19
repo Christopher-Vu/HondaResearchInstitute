@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-18 — Mock review round 31: Section 4.2, Section 6, the Timeline and the checklist against their sources
+
+Laptop worker 20261218-212730-3705 played a hostile NeurIPS reviewer for the mock paper
+(`docs/mock-paper/neurips/main.tex`). Rounds 29 and 30 had asked for one pass not yet done. That pass checks every
+sentence in Section 4.2 (the post hoc Finding 2) and Section 6 (discussion and limitations) against the file its
+source comment names, and then checks the Timeline and the NeurIPS checklist. Nothing new was computed.
+
+- **Section 4.2 and Section 6 hold.** Every number, unit count and date matches its source, for example the retention
+  values recomputed from `dashboard/src/data/transfer.json` and the chance shares in
+  `results/h21/chance-floor/report.md`. Two sentences were judged and left as they are. The first is "moved the other
+  way" for seed 29. The source adds "within noise" but gives no interval for it, so that phrase was not copied in.
+  The second is the best-of-300 chance check, which the body gives under the null that sets its rule.
+- **The Timeline stopped on 2026-12-10.** So it left out the descriptive three-seed H27 read (committed 2026-12-11)
+  and the stop of the dev-pool method search (2026-12-14), and the body reports both. Two rows were added.
+- **Checklist item 7 named only the 42 final intervals as uncorrected.** Section 6 has counted the 33 post hoc checks
+  since round 30, so item 7 now names them too. The count was rechecked: 34 cited result folders hold a protocol, but
+  one (`median-reversal`) is cited only in a source comment, so 33 stands.
+- The build stays at 24 pages with pages 1-21 unchanged. A wider Timeline column and two shorter phrases under the
+  table pay for the new rows. The PDF is copied to `docs/mock-paper/neurips/mock-paper-neurips.pdf`.
+
+The review, with the sentence-by-sentence table and the open items for round 32, is
+`results/h21/review-20261218-r31.md`. Still open: the crash-type check on the test pool (blocked on files from Chris),
+anonymity (151) and closed-loop round 2 (152, nothing committed).
+
 ---
 
 ## 2026-12-18 — Citation audit round 23 of the NeurIPS mock paper finds nothing wrong

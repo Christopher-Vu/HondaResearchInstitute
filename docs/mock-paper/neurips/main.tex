@@ -1928,7 +1928,8 @@ same kind of control.
 
 \begin{center}
 \small
-\begin{tabular}{@{}lp{0.74\linewidth}@{}}
+% review 2026-12-18 r31 fix (d), concern 201: event column 0.74 -> 0.80 of the line (the date column plus one column gap is under 0.2), so the 2026-12-06 row fits one line; no text change
+\begin{tabular}{@{}lp{0.80\linewidth}@{}}
 \toprule
 Date & Event \\
 \midrule
@@ -1956,6 +1957,10 @@ Date & Event \\
 2026-12-09 & Lane T's Fail2Drive test scored once: H1 not supported after Holm, H2 not tested \\
 % date: 2026-12-10, Lane P H4 rescored after the scenario-file fix (commit 4b3d72e, results/closed-loop/checks-P-fixed.json); Lane T H3 and H4 scored, H4 after a driving-score correction (commit 3a15710, results/closed-loop/checks-T-fixed.json; docs/STATUS.md, 2026-12-10 ~02:30 PT entry); review 2026-12-10 r17 fix (a): the "Open: Lane T H3 and H4" row is removed
 2026-12-10 & Lane P H4 rescored and Lane T H3 and H4 scored, each H4 after a post hoc fix \\
+% date: 2026-12-11, the date the read was copied from Savio and committed: commit 5402347 "h27: add descriptive three-seed read" (git log -- results/h27/read3.json; Savio job 42759542; docs/JOURNAL.md, 2026-12-11 entry "H27 three-seed read (descriptive)"); when the job itself ran is not in a committed file, and the 2026-12-08 row likewise dates the two-seed read by its commit; seed 29 added by the protocol's 2026-12-07 amendment "before any H27 route has an outcome" (results/h27/report.md, Three-seed read and Amendment 2026-12-07; docs/research/experiments/h27-fresh-seeds/protocol.md:103-110); review 2026-12-18 r31 fix (c), concern 200: Section 4.2 and Appendix E report this read, but the Timeline ended on 2026-12-10
+2026-12-11 & Descriptive H27 read with seed 29, which was added before any H27 outcome \\
+% date: 2026-12-14, commit 4a09287 "stop h21b method search; m23 frozen" (21:18 PT); "at least 325", as in Section 3 (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md stop line "323 + 2 = 325 methods tried", not an orchestrator-reconciled line); the 33 post hoc checks counted in Section 6 were first committed 2026-12-07 20:24 to 2026-12-14 21:22 PT (git log --reverse per folder, this review); review 2026-12-18 r31 fix (c), concern 200
+2026-12-14 & Dev-pool search stopped after at least 325 tries; m23 stays frozen \\
 % review 2026-12-09 r11 fix (d): the open row moved below the last dated row
 Open & Independent rescore and the chance rival: wait for the rows' groups \\
 \bottomrule
@@ -1965,9 +1970,10 @@ Open & Independent rescore and the chance rival: wait for the rows' groups \\
 % verified (review 2026-12-11 r19, concern 118): see the tag comment in Section 5; git ls-remote --tags on the GitHub repo; git log -- docs/prereg-closed-loop.md; git rev-parse 9b9bb92:docs/prereg-closed-loop.md = 9312a82 = the tagged commit's blob; freeze tags from git for-each-ref refs/tags
 The plan's tag, \code{closed-loop-prereg-v1} (2026-12-04, 14:22 PT), is on the
 project's GitHub repository but points to a commit outside its main history.
+% review 2026-12-18 r31 fix (d), concern 201: "which no later commit has changed" -> "unchanged since" and "(2026-12-04, 15:16 PT)" -> "(15:16 PT that day)", same facts (git log -- docs/prereg-closed-loop.md; git for-each-ref refs/tags/closed-loop-freeze-P: 2026-12-04 15:16:50 -0800), to keep the Timeline on page 21
 The main history's approval commit, \code{9b9bb92}, has the same author time
-and a byte-identical plan file, which no later commit has changed. Both freeze
-tags, \code{closed-loop-freeze-P} (2026-12-04, 15:16 PT) and
+and a byte-identical plan file, unchanged since. Both freeze
+tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
 \code{closed-loop-freeze-T} (2026-12-06), come after it.
 
 % review 2026-12-09 r7 fix (d), concern 29: NeurIPS paper checklist. Questions follow the official
@@ -2072,8 +2078,10 @@ tags, \code{closed-loop-freeze-P} (2026-12-04, 15:16 PT) and
   Finding~2 does not: retention and the test-pool and UniAD floor ratios, which
   the abstract reports, have no interval; ratio intervals exist only for
   SimLingo's dev pool, its subsets and H27 (\code{results/h21/floor-ratio-ci/},
-  \code{two-seed-floor/}, \code{per-seed-floor/} and \code{bca-floor/}). The 42 final
-  intervals are not corrected for each other (Section~\ref{sec:discussion}).
+  \code{two-seed-floor/}, \code{per-seed-floor/} and \code{bca-floor/}).
+  % review 2026-12-18 r31 fix (c), concern 202: Section 6 and Appendix G give the 33 post hoc checks since r30 (concern 193), but this item named only the 42 final intervals; no correction across the checks is computed anywhere (the Section 6 tag lists the 33 folders)
+  Neither the 42 final intervals nor those of the 33 post hoc checks are
+  corrected for each other (Section~\ref{sec:discussion}).
 
 \item {\bf Experiments compute resources}
   \item[] Question: For each experiment, does the paper provide sufficient
