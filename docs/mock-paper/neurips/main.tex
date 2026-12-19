@@ -254,8 +254,9 @@ often as their base twins, with at least 5 failing generalisation routes. The
 rule runs inside each read. The \emph{primary units} are the admitted types
 without Wall.
 % design: Wall excluded by name, set aside as a ceiling control before the sprint, fails on every slice (docs/prereg-views.md, Decisions)
-Wall was excluded by name before the method-search sprint as a ceiling control;
-it fails on every slice. It is reported beside the primary units. On
+% review 2026-12-19 r33 fix (a), concern 218: "Wall was excluded by name before the method-search sprint as a ceiling control" put the by-name exclusion before the sprint; before the sprint Wall was set aside as a ceiling control ("Wall stays a ceiling control", docs/prd-discovery-sprint.md:43, commit 60e5533e 2026-11-14; ceiling = slice fails at least 95% and neighbourhood at most 20%, docs/prereg-fail2drive.md:33), and the by-name exclusion from the primary units is the views plan's, tagged 2026-11-19 ("Wall is excluded by name, not by a rule that reads outcomes. Wall was set aside as a ceiling control before the sprint", docs/prereg-views.md:12-14)
+Wall, a ceiling control since before the method-search sprint, is excluded by
+name; it fails on every slice. It is reported beside the primary units. On
 % measured (review 2026-12-14 r27, concern 171, tag only): "The gain is on Wall. m23 scores 0.57 on Wall against 0.12 for m15 alone" on the dev pool's seed 24 (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:718); "m23/m40 again lead only when Wall is in (pooled all-rule), as on dev and TF++" (docs/research/comparison-table.md:39); SimLingo test pool m23 +0.055 [0.002, 0.118] all rule against +0.019 [-0.036, 0.089] primary (Appendix A, Table 4)
 development data the finalists gained mostly through it.
 
@@ -306,8 +307,9 @@ score, and it is not yet confirmed.
 The final read's full pool contains the routes whose outcomes the interim read
 had already seen (869 routes), so ``blind'' for the result of record
 means that the plan fixed the rows, units, metric and rules before any UniAD
-outcome and changed none of them between the reads; the pooled caption rule
-above is the one detail recorded in between.
+outcome and changed none of them between the reads; only the pooled caption rule
+% review 2026-12-19 r33 fix (a), concern 219: "the one detail recorded in between" left out the second sentence of the same 2026-11-22 ~05:45 entry, "'the best new view' re-selected per draw is reported beside each row's own interval, and a row is said to rank above the fleet only from its own interval" (docs/prereg-views.md:55-60); Section 4.1 applies it ("it makes no ranking claim from this"); it restates the tagged decision rule (docs/prereg-views.md:199, :202) and changes no number
+above and a note on reporting the best new view came in between.
 % measured: SimLingo 1,185 routes, 357 failing, 7 units; TF++ 1,071 routes, 230 failing, 6 units, 172 of 257 pairs (comparison-table.md, Primary units table)
 % measured: UniAD 1,198 of 1,200 routes, 837 failing; PedestriansOnRoad 16/30 vs 0/30, RightConstruction 11/30 vs 6/30 (comparison-table.md, Final UniAD read)
 Coverage is 1{,}185 routes with 357 failing and 7 primary units on SimLingo, and
