@@ -55,6 +55,11 @@ says what they mean together; every number below is copied from them.
    against 27 + 28 have intervals above 0 (+1.52 [+0.31, +2.24], +1.39 [+0.38, +1.78]), the same holds on the four
    shared units, three seeds add no clear rise over either seed-29 pair, and the infraction log shows no seed-29 rise;
    with three seeds "seed 29 is high" and "27 + 28 is low" cannot be told apart (`results/h21/h27-seed-pairs/report.md`).
+   Three earlier two-seed checks rerun on the three-seed pool (D27, post hoc, protocol 40294856, measured) do not
+   carry over for m23: its difference from H21b at matched size is +0.67 [−0.21, +1.38], so the two-seed "outside
+   H21b's noise" reading (−0.70 [−1.70, −0.16]) does not hold on three seeds; B3-infraction no longer clears
+   B3-behaviour under either metric; and PedestriansOnRoad, which carried 70% of the two-seed drop, carries 112% of
+   the three-seed rise through a 9-route axis of pairs f2d-86 to f2d-89 (`results/h21/h27-three-seed-robust/report.md`).
    Seeds 28 and 29 drove on A5000 GPUs and seed 27 on A40s (Savio job records, read 2026-12-14; two reports said A40
    for seed 29 until then). So 28 + 29, the only pair with no A40 seed, is high, and A5000 seeds alone do not make a
    pool low; seed 28 and GPU type still cannot be told apart (same report).
