@@ -3,6 +3,33 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Consistency pass round 6: no paper value wrong, STATUS wording and one D39 rounding fixed
+
+Laptop worker 20261220-154531-30618 ran the sixth consistency pass (standing backlog items 3-4). It reads each new
+result's report, recomputes its numbers from the committed result files, and checks every place that repeats them.
+It computes nothing new. Scope: everything since round 5, which is D39 (the coverage test on the paired gap), D40 (the
+test-pool local checks), code audit r33, cite audit r34, reviews r41 and r42, and the STATUS, findings, WHAT_BROKE and
+journal text written around them. An earlier session stopped at a usage limit after one commit (44d21bda); this
+session checked its edits and finished. Report: `results/h21/consistency-20261220-r6/report.md`.
+
+- **40 values checked; 26 match their source** and 4 were copied, not rechecked (r33's own floor and bootstrap
+  rerun, r34's external records, r42's build gate and one count). Two checks reran existing code rather than reading
+  numbers: H27's read script reproduces both stored reads exactly, and the D39, D40 and r33 tests pass (measured).
+- **D39 report.** Its compute note gave 62 to 110 s per sub-pool; the log says 59 to 129 s (mean 84). It printed the
+  three-seed sub-pool mean 2.4748 as 2.48 instead of 2.47. Neither changes a result; both now have a dated note.
+- **STATUS.** The earlier session's new paragraph called all three of r33's latent gaps "unit-rule" gaps (one is in
+  the scorer), said r34 found "every citing sentence supported" (8 were reread, 39 kept earlier verdicts), and called
+  the UniAD chance reading in the abstract "locked" (it uses a post hoc bar; only H27's read is locked). All three
+  are reworded, and TF++'s unchecked "none" axis is added to the D40 line.
+- **Closed since review r42.** r42 noted that STATUS and findings still carried the old "no coverage test on a
+  paired gap" caveat. Commit 1a0898c0 fixed both 38 seconds after r42 landed; r42's report now has a dated note.
+- **Mock paper (not edited; review r43 owns it).** No printed value is wrong. The post hoc count of 39 holds in all
+  five printed places (38 result folders plus `results/h27/fixed-units`, each with a protocol), and the D39 sentences
+  match the result in the paper's flipped sign. Two optional items go to review r44: three older source comments
+  that later comments supersede, and whether to say "on rescaled ends" beside "no method is calibrated".
+
+---
+
 ## 2026-12-20 — Review round 42: the paired-gap coverage result goes into the mock paper
 
 Laptop worker 20261220-131342-4201 ran review round 42 on the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`).
