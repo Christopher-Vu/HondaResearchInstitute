@@ -1,0 +1,24 @@
+pools loaded {'h21b': 100, 'h27x3': 100}
+in-draw floors h21b [1, 2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14]
+in-draw floors h27x3 [1, 2, 3, 5, 8, 9, 10, 11, 12, 13, 14, 15]
+gates G1 to G4 passed
+{
+ "1": "fails in a slice",
+ "2": "base not kept",
+ "3": {
+  "ratio": {
+   "a": "below held level in some cells",
+   "b": "stays at held level"
+  },
+  "pedestrians": {
+   "a": "weakened",
+   "b": "weakened"
+  }
+ },
+ "4": "not robust",
+ "earlier_rule": {
+  "a": "sensitive",
+  "b": "sensitive",
+  "c": "mixed"
+ }
+}
