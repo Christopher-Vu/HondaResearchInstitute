@@ -3,15 +3,16 @@
 
     PYTHONPATH=src python src/discovery/j93_isolation.py CACHE_W50 --m15 m15-source.json --output j93-source.json
 
-Every family from j40 to j92 measured how close two failing routes are by a distance in some representation. A mass-
-based dissimilarity (Ting et al. 2016, built on Liu, Ting and Zhou's 2008 isolation trees) measures it by how many
-routes lie between them instead. An isolation tree splits a random subsample of the failing routes on a random
-coordinate at a uniform random threshold between the node's minimum and maximum, until a node holds one subsample route
-or reaches depth ceil(log2(psi)). Every failing route is then passed down the tree. For two routes, the lowest node that
-holds both is the smallest region of the tree that covers them, and its mass is the fraction of all failing routes that
-reach it. D_mass is that mass averaged over the trees, with a zero diagonal. Two routes in a tight group far from the
-rest share a low node holding few routes, so they are close; two routes the same distance apart in a dense region share
-a node holding many, so they are further apart.
+Every family from j40 to j92 measured how close two failing routes are by a distance in some representation. A
+mass-based dissimilarity (Ting et al. 2016, KDD, pp. 1205-1214, built on Liu, Ting and Zhou's 2008 isolation trees,
+ICDM, pp. 413-422; records verified 2026-12-19, bodies not read, results/h21/cite-audit-neurips-20261219-r26.md)
+measures it by how many routes lie between them instead. An isolation tree splits a random subsample of the failing
+routes on a random coordinate at a uniform random threshold between the node's minimum and maximum, until a node holds
+one subsample route or reaches depth ceil(log2(psi)). Every failing route is then passed down the tree. For two routes,
+the lowest node that holds both is the smallest region of the tree that covers them, and its mass is the fraction of all
+failing routes that reach it. D_mass is that mass averaged over the trees, with a zero diagonal. Two routes in a tight
+group far from the rest share a low node holding few routes, so they are close; two routes the same distance apart in a
+dense region share a node holding many, so they are further apart.
 
 The input is m15's exact Ward input (j91_affinity.m15_points: cache_methods method m03, the 50-frame window mean of
 `driving_queries` L8, standardised, PCA 32 on all routes, scores standardised), so the only change from m15 is the

@@ -9,12 +9,17 @@ coefficients at scales of 2, 4, 8 and 16 frames (0.5, 1, 2 and 4 s at 4 Hz). The
 level is the trajectory's energy (wavelet variance) at that scale. It ignores the route's level, which m15's window
 mean already holds, and keeps only how much the route moves at each scale.
 
-The transform is the maximal-overlap (undecimated) Haar DWT, the standard wavelet-variance estimator (Percival and
-Walden 2000): at level j, every frame t with 2^j frames up to it gives one coefficient, the sum of the last 2^(j-1)
-frames minus the sum of the 2^(j-1) before, over sqrt(2^j), so white noise of variance s2 has energy s2 at every level,
-and only boundary-free coefficients are kept. The decimated DWT was dropped before any H21b output: on 50 frames it
-leaves 3 coefficients at 16 frames (1 for a 21-frame route), and in the planted test that noise, not the planted scale,
-set Ward's first split. The undecimated energy does not depend on where a pattern falls against block edges.
+The transform is the maximal-overlap (undecimated) Haar DWT (Percival and Walden 2000, Cambridge University Press;
+record verified 2026-12-19, book not read), rescaled: at level j, every frame t with 2^j frames up to it gives one
+coefficient, the sum of the last 2^(j-1) frames minus the sum of the 2^(j-1) before, over sqrt(2^j), so white noise of
+variance s2 has energy s2 at every level, and only boundary-free coefficients are kept. Percival and Walden's MODWT
+filters divide by 2^j instead (each pyramid level uses the DWT filter over sqrt(2), as waveslim's modwt code does), so
+these coefficients are theirs times 2^(j/2), a level energy here is 2^j times their wavelet variance, and their white
+noise variance falls as s2 / 2^j. The factor is the same for every route, so it drops out of the standardised log
+profile (corrected 2026-12-19, results/h21/cite-audit-neurips-20261219-r26.md). The decimated DWT was dropped before any
+H21b output: on 50 frames it leaves 3 coefficients at 16 frames (1 for a 21-frame route), and in the planted test that
+noise, not the planted scale, set Ward's first split. The undecimated energy does not depend on where a pattern falls
+against block edges.
 
 Each route is its valid `driving_queries` L8 frames (frames.npz), one RMS scale and unwhitened PCA 16 fitted on every
 valid frame of every route (j09.scale_and_project, as j16, j42, j71, j74 and j76). A route's profile is the log of its

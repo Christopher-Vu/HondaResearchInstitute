@@ -11,11 +11,11 @@ states. A route holds one codeword for a median of 2 frames. Each route sits in 
 
 ## Which family, and why
 
-Every family so far summarises a route as a point, a trajectory or a distance to other routes. This family asks
-whether failure is a mix of recurring discrete states instead. Each frame is quantised to one codeword, so a route
-becomes a bag of codeword counts, as a document is a bag of words. Latent Dirichlet allocation (LDA; Blei, Ng and
-Jordan 2003, not yet checked against the citation ledger) then models each bag as a mix of topics. A topic is a
-distribution over codewords. The nearest earlier rows, u01 to u14, used a k-means codebook over the tokens inside a
+Every family so far summarises a route as a point, a trajectory or a distance to other routes. This family asks whether
+failure is a mix of recurring discrete states instead. Each frame is quantised to one codeword, so a route becomes a bag
+of codeword counts, as a document is a bag of words. Latent Dirichlet allocation (LDA; Blei, Ng and Jordan 2003, JMLR
+3:993-1022; record and abstract verified 2026-12-19, body not read) then models each bag as a mix of topics. A topic is
+a distribution over codewords. The nearest earlier rows, u01 to u14, used a k-means codebook over the tokens inside a
 frame as a feature for m03. None quantised frames over time or fitted a topic model.
 
 ## Method
@@ -113,7 +113,9 @@ hit rate of 0.0.
 
 - This is dev-only and post-selection. By this worker's count, H21b has been read by 293 tries, and SimLingo's outcomes
   were read before scoring.
-- The LDA citation is not yet in the citation ledger.
+- The LDA citation is not in the citation ledger. Its record and abstract were verified on 2026-12-19; the body was not
+  read. sklearn's batch variational LDA names Hoffman, Blei and Bach 2010 as its source
+  (`results/h21/cite-audit-neurips-20261219-r26.md`).
 - j109 was chosen after j108's score, from label-free output. This worker had read the post hoc findings that m15's
   small groups carry PedestriansOnRoad, and Ward makes uneven groups. So j109 is not blind to them.
 - j108 and j109 share one codebook (128 codewords, seed 0). The codebook seed moves j108's groups (0.21 to 0.64), and

@@ -9,13 +9,13 @@ worker adds rows from j98, and the orchestrator reconciles the count), so nothin
 ## Which family, and why
 
 Every family from j40 to j92 measured how close two failing routes are by a distance in some representation. A
-mass-based dissimilarity (Ting et al. 2016, built on the isolation trees of Liu, Ting and Zhou 2008; neither yet
-checked against the citation ledger) measures it by how many routes lie between them. Random isolation trees cut the
-space on random coordinates at random thresholds. For two routes, the smallest tree node that holds both is the
-smallest region that covers them, and its mass is the share of all failing routes that fall in it. Two routes in a
-tight group far from the rest share a small node, so they are close. Two routes the same distance apart inside a dense
-region share a node with many routes, so they are further apart. To test this alone, the input is m15's exact Ward
-input, so each try is m15 with its grouping swapped out, pooled as m23 is.
+mass-based dissimilarity (Ting et al. 2016, KDD, pp. 1205-1214, built on the isolation trees of Liu, Ting and Zhou 2008,
+ICDM, pp. 413-422; both records verified 2026-12-19, bodies not read) measures it by how many routes lie between them.
+Random isolation trees cut the space on random coordinates at random thresholds. For two routes, the smallest tree node
+that holds both is the smallest region that covers them, and its mass is the share of all failing routes that fall in
+it. Two routes in a tight group far from the rest share a small node, so they are close. Two routes the same distance
+apart inside a dense region share a node with many routes, so they are further apart. To test this alone, the input is
+m15's exact Ward input, so each try is m15 with its grouping swapped out, pooled as m23 is.
 
 ## Method
 
@@ -88,7 +88,10 @@ each would fit the score.
 
 - Exploratory and in-sample: H21b outcomes were read by 289 tries before these, and these rows were tuned on it.
 - Pair copies across seeds inflate route-level groupings on H21b (`results/h21/seed-repeat-inflation/report.md`).
-- The citations above have not been checked against the citation ledger.
+- The citations above are not in the citation ledger. Their records were verified on 2026-12-19; neither body was
+  read. The tree rule (random coordinate, uniform threshold between the node's minimum and maximum, depth
+  ceil(log2 psi)) matches sklearn's `IsolationForest`, which cites Liu et al. 2008. The mass definition is taken on
+  trust from Ting et al. 2016, whose abstract does not state it (`results/h21/cite-audit-neurips-20261219-r26.md`).
 - The 5,000-tree setting is one draw of the forest; at seeds 1 and 2 two of its axes change (0.30 to 0.84), and those
   refits were not scored.
 

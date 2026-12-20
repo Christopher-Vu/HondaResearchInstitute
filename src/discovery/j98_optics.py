@@ -5,11 +5,15 @@
 
 Ward minimises within-group variance over the whole pool, HDBSCAN (j15) keeps the most stable clusters of a
 single-linkage condensed tree, and affinity propagation (j91, j92) sweeps one global preference. OPTICS (Ankerst et al.
-1999) walks the failing routes in a reachability order: each next route is the one closest to the routes already
-walked, where a route's reachability is at least its core distance (the distance to its min_samples-th nearest
-neighbour, itself included). A dense group is a valley in the reachability plot. The xi method cuts a cluster from
-a steep drop (reachability falls by a factor of at least 1 - xi) to a matching steep rise, at every depth, so the
-clusters are nested intervals of the ordering at whatever local density each group has, with no global cut.
+1999, SIGMOD, pp. 49-60; record and abstract verified 2026-12-19, body not read,
+results/h21/cite-audit-neurips-20261219-r26.md) walks the failing routes in a reachability order: each next route is the
+unwalked one with the lowest reachability, which is the smallest, over the walked routes o, of the larger of o's core
+distance and the distance to o (sklearn's _set_reach_dist). A core distance is the distance to the min_samples-th
+nearest neighbour, itself included. So a route's reachability is at least the core distance of the route it is reached
+from, not its own: on j98's 174 failing routes, 115 of the 173 finite reachabilities are below the route's own core
+distance (checked 2026-12-19). A dense group is a valley in the reachability plot. The xi method cuts a cluster from a
+steep drop (reachability falls by a factor of at least 1 - xi) to a matching steep rise, at every depth, so the clusters
+are nested intervals of the ordering at whatever local density each group has, with no global cut.
 
 The input is m15's exact Ward input (j91's m15_points: cache_methods m03, the 50-frame window mean of
 `driving_queries` L8, standardised, PCA 32 on all routes, scores standardised), so the only change from m15 is the

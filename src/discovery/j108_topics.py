@@ -8,12 +8,14 @@ whether failure is instead a mix of recurring discrete states. Each valid frame 
 `driving_queries` L8) is put in m15's space: m15's projection, fitted on the route window means, applied to the frame
 (j51's m15_frame_clouds, standardised PCA 32 scores; a route's window mean maps to its m15 point). k-means on every
 frame of the failing routes quantises each frame to one codeword, and a route becomes a document of codeword counts.
-Latent Dirichlet allocation (Blei, Ng and Jordan 2003; sklearn's batch variational version, default priors 1/k) models
-each document as a mix of k topics, each topic a distribution over codewords. A route's group is its dominant topic.
-Axes follow m15's cut schedule (cache_methods.axes_from_partitions): one LDA per cut k = 2, 3, 5, then 6, 7, ... until
-10 distinct axes, largest first within a cut. Topics at different k are separate fits, so they need not nest.
-`--group ward` (j109) drops the topic model: Ward on the routes' bags, each the square root of its codeword frequencies
-(Euclidean distance there is the Hellinger distance times sqrt 2), at the same cut schedule, so only the grouping changes.
+Latent Dirichlet allocation (Blei, Ng and Jordan 2003, JMLR 3:993-1022; record and abstract verified 2026-12-19, body
+not read, results/h21/cite-audit-neurips-20261219-r26.md; sklearn's batch variational version, which names Hoffman, Blei
+and Bach 2010 as its source, default priors 1/k) models each document as a mix of k topics, each topic a distribution
+over codewords. A route's group is its dominant topic. Axes follow m15's cut schedule
+(cache_methods.axes_from_partitions): one LDA per cut k = 2, 3, 5, then 6, 7, ... until 10 distinct axes, largest first
+within a cut. Topics at different k are separate fits, so they need not nest. `--group ward` (j109) drops the topic
+model: Ward on the routes' bags, each the square root of its codeword frequencies (Euclidean distance there is the
+Hellinger distance times sqrt 2), at the same cut schedule, so only the grouping changes.
 
 The codebook size is chosen without labels from CODEBOOK_SIZES: the size whose frame assignments agree most across
 k-means seeds 0, 1 and 2 (mean pairwise adjusted Rand index; ties go to the smaller size). The codebook used is seed 0

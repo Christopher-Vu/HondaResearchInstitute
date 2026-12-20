@@ -10,12 +10,17 @@ H27 was not read.
 ## Which family, and why
 
 Ward (m15) builds one tree over the whole pool. j15's HDBSCAN kept the most stable clusters of a single-linkage tree,
-and j91-j92's affinity propagation swept one global preference. OPTICS (Ankerst et al. 1999; not yet checked against
-the citation ledger) walks the failing routes in a reachability order: each next route is the one closest to the
-routes already walked. A route's reachability is at least its core distance, which is the distance to its 4th nearest
-neighbour (itself included). A dense group shows as a valley in the reachability plot. The xi method cuts a cluster
-from a steep drop to a matching steep rise, at every depth. So the clusters are nested intervals, each at its own
-density, with no global cut. The input is m15's exact Ward input, so each try is m23 with only its grouping changed.
+and j91-j92's affinity propagation swept one global preference. OPTICS (Ankerst et al. 1999, SIGMOD, pp. 49-60; record
+and abstract verified 2026-12-19, body not read) walks the failing routes in a reachability order: each next route is
+the unwalked one with the lowest reachability. A route's reachability is the smallest, over the routes already walked,
+of the larger of that route's core distance and the distance between the two. A core distance is the distance to the 4th
+nearest neighbour (itself included). So a reachability is at least the core distance of the route it is reached from,
+not its own: 115 of the 173 finite reachabilities here are below the route's own core distance (checked 2026-12-19 on
+sklearn 1.9.0; an earlier version of this paragraph said the opposite,
+`results/h21/cite-audit-neurips-20261219-r26.md`). A dense group shows as a valley in the reachability plot. The xi
+method cuts a cluster from a steep drop to a matching steep rise, at every depth. So the clusters are nested intervals,
+each at its own density, with no global cut. The input is m15's exact Ward input, so each try is m23 with only its
+grouping changed.
 
 ## Method
 
@@ -98,7 +103,9 @@ j99 and 0.189 / 0.351 / 0.325 for m23.
 
 - This is dev-only and post-selection. H21b has been read by 289 tries, and SimLingo's outcomes were read before
   scoring.
-- The OPTICS citation is not yet in the citation ledger.
+- The OPTICS citation is not in the citation ledger. Its record and abstract were verified on 2026-12-19; the body was
+  not read, so the reachability rule above is taken from sklearn's code
+  (`results/h21/cite-audit-neurips-20261219-r26.md`).
 - The two rows share one hierarchy. Only the order changed, so they are not two independent tests of OPTICS.
 - The pool's round-robin keeps only source axes 1 to 6 in both rows. A source axis at position 7 to 10 cannot affect
   the score.

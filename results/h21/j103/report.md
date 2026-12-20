@@ -26,12 +26,14 @@ and scipy and adds no dependency (pywt is not installed).
 - **Frames.** Each route is its valid `driving_queries` L8 frames (21 to 50; 26 of 174 failing routes have fewer than
   50). One RMS scale and unwhitened PCA 16 are fitted on every valid frame of all 593 routes, as j16 to j76 did.
 - **Transform.** Each of the 16 component trajectories goes through a maximal-overlap (undecimated) Haar wavelet
-  transform with 4 levels, at scales of 2, 4, 8 and 16 frames (0.5, 1, 2 and 4 s at 4 Hz). At level j, each frame
-  that has 2^j frames up to it gives one detail coefficient. The coefficient is the sum of the last 2^(j−1) frames
-  minus the sum of the 2^(j−1) frames before them, divided by √2^j. With this scaling, white noise has the same
-  energy at every level. Only coefficients that lie wholly inside the route are kept. A route's energy at a level is
-  its mean squared coefficient, which is called the wavelet variance (Percival and Walden 2000; this citation is not
-  yet checked against the citation ledger).
+  transform with 4 levels, at scales of 2, 4, 8 and 16 frames (0.5, 1, 2 and 4 s at 4 Hz). At level j, each frame that
+  has 2^j frames up to it gives one detail coefficient. The coefficient is the sum of the last 2^(j−1) frames minus the
+  sum of the 2^(j−1) frames before them, divided by √2^j. With this scaling, white noise has the same energy at every
+  level. Only coefficients that lie wholly inside the route are kept. A route's energy at a level is its mean squared
+  coefficient. That is 2^j times what Percival and Walden (2000) call the wavelet variance: their maximal-overlap
+  filters divide by 2^j, not √2^j, so white noise of variance σ² has wavelet variance σ²/2^j there. The factor is the
+  same for every route, so it drops out once each log energy is standardised, and the groups do not change (corrected
+  2026-12-19; the book's record was verified and its body not read; `results/h21/cite-audit-neurips-20261219-r26.md`).
 - **Why undecimated.** A decimated transform was written first and replaced before any H21b output. On 50 frames it
   leaves 3 coefficients at the 16-frame scale, and only 1 for a 21-frame route. In the planted test, that sampling
   noise, not the planted scale, set Ward's first split.
@@ -55,9 +57,11 @@ them in 17 of 20 draws at amplitude 6.
 
 Ward on m15's own points reproduces `m15-source.json` exactly, for both rows; the script stops otherwise. Over all
 routes, the detail energy is split 0.042, 0.086, 0.219 and 0.654 across the 2-, 4-, 8- and 16-frame scales, so most
-movement is slow. The median over components of the failing-minus-passing difference in log energy is −0.251,
-−0.222, −0.062 and +0.040 pooled standard deviations at those scales. So failing routes move slightly less at fast
-scales and about the same at slow ones.
+movement is slow in this scaling, where white noise would give 0.25 at each scale. In Percival and Walden's scaling,
+which splits the variance by scale, the same energies give about 0.19, 0.19, 0.25 and 0.37 (derived 2026-12-19 from the
+rounded shares), so movement still grows with scale but the slowest scale holds about a third. The median over
+components of the failing-minus-passing difference in log energy is −0.251, −0.222, −0.062 and +0.040 pooled standard
+deviations at those scales. So failing routes move slightly less at fast scales and about the same at slow ones.
 
 | id | source sizes | between-group share at cut 5, per level (2/4/8/16 frames) | stability, 80% subsamples, median | profile distance vs m15 distance (Spearman) | co-membership with Ward's | m15's 7-, 8-, 4-, 3-route groups in the source | m23's 7-, 8-, 4-route axes in the pool |
 |---|---|---|---|---|---|---|---|
@@ -116,7 +120,8 @@ hit rate of 0.0.
 
 - This is dev-only and post-selection. H21b has been read by 293 tries by this count, and SimLingo's outcomes were read
   before scoring.
-- The wavelet-variance citation is not yet in the citation ledger.
+- The wavelet-variance citation is not in the citation ledger. The book's record was verified on 2026-12-19; the book
+  was not read, and the 2^j scaling was checked against waveslim's MODWT code.
 - The two rows share their frames, transform and Ward grouping, so they are not two independent tests of wavelet
   energy.
 - Route length enters the profile. Routes with fewer frames have fewer coefficients at every level, so their energy
