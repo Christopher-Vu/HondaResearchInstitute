@@ -150,6 +150,11 @@ says what they mean together; every number below is copied from them.
   - Resampling single routes makes m23 clear B3-behaviour on H21b (+0.057 [+0.007, +0.103]) and makes its H21b-to-H27
     drop clear 0 (0.837 [0.107, 1.229]). Seed copies fail together, so these intervals are too narrow.
   - The ties and most floor-ratio verdicts hold under all three units. The prereg pair key stands.
+  - On the three-seed H27 pool (D31, post hoc, protocol 9b69fe7b, measured,
+    `results/h21/h27-three-seed-resample-key/report.md`) the rule again reads "key-sensitive": none of D27's 10
+    pair-key row separations (5 rank-averaged, 5 top-10) survives resampling the 25 scenario classes, while every
+    floor-ratio verdict holds under all three units (m23, m40 and both logs above the floor; m23 three seeds minus
+    H21b +0.67, scenario key [−0.68, +1.44]). Row orderings on three seeds hold under the pair key only.
 - Best-of-N null (post hoc, protocol 27c8cc5, measured, `results/h21/best-of-n-null/report.md`): the locked rule
   reads m23 "ordinary for a best-of-300", because although no size-matched random relabelling of m15's groups reaches
   its rank-averaged 0.288 (0 of 20,000 draws), Ward cuts on random projections of m15's own space reach it in 4.6% of

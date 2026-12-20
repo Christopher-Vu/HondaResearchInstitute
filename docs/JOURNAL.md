@@ -3,6 +3,32 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-19 — D31: does the three-seed H27 read depend on what the bootstrap resamples?
+
+Laptop worker 20261219-193836-17155 ran standing backlog item 4. A bootstrap interval depends on the unit it redraws.
+The study's rule (prereg A1) redraws Fail2Drive pairs. An earlier check (`results/h21/resample-key/`) found that
+redrawing single routes or whole CARLA scenario classes changed some two-seed verdicts. This session asked the same
+question of D27's three-seed intervals (`results/h21/h27-three-seed-robust/`). It used 2,000 draws per unit, with
+the protocol committed first (9b69fe7b). Nothing was refit or chosen; H27 stays `no_conclusion` and m23 stays frozen.
+
+- **The locked reading is "key-sensitive"** (measured). The pair-key cells reproduced D27 and `resample-key` to 1e-9.
+  Under the scenario key (25 clusters), none of D27's 10 row separations survives: all 10 now include 0, 2 of them
+  marginally. Under the route key (589 routes), all 10 survive and 15 more appear. Seed copies fail together, so
+  route-key intervals are too narrow and those 15 are not evidence.
+- **The floor-ratio verdicts do not depend on the unit** (measured). m23, m40 and both behaviour logs stay above the
+  random floor under all three units. m23's three-seed minus H21b gap includes 0 under all three: +0.67, scenario key
+  [−0.68, +1.44].
+- **What it means:** "m23 is above the floor" and "m23 is not outside the dev pool's noise" hold for any unit.
+  Every row ordering on three seeds holds under the pair key only. One line was added to `research/findings.md`.
+- **One deviation.** One scenario-key draw contains no unit at all, so its floor ratio is 0/0. The first run carried
+  the NaN through and misread the floor family. The fix drops that draw from the ratio summaries and checks that
+  placing it at either extreme changes no class (2a8b0e9c). Details in the report.
+
+Report: `results/h21/h27-three-seed-resample-key/report.md`. Commits 9b69fe7b (protocol), c559cd10 (code),
+2a8b0e9c (fix), f783ccee (results).
+
+---
+
 ## 2026-12-18 — Mock review round 32: the three-seed gap gets its interval, and the closed loop is checked line by line
 
 Laptop worker 20261218-231629-2510 played a hostile NeurIPS reviewer for the mock paper
