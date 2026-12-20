@@ -125,6 +125,33 @@ had audited the methods; this round audits what scores them. Report: `results/h2
 
 ---
 
+## 2026-12-20 — D39: the bias-corrected interval's "three seeds above H21b" does not hold up on a coverage test
+
+Laptop worker 20261220-104804-28840 took up review round 40's open item, a coverage test on a paired gap. D34 had
+found that m23's floor-ratio gap between H21b (dev seeds 24 to 26) and the three fresh H27 seeds, −0.67, includes 0
+under the percentile and basic bootstrap intervals but not under BCa (the bias-corrected and accelerated interval), so
+"three seeds above H21b" depended on which interval you trust. No test had checked any of the three on a difference
+between two pools. Protocol first (8d5ca84d), then `run.py` and tests (67c8b884), then the run. Report:
+`results/h21/paired-gap-coverage/report.md`.
+
+- **Design.** 300 sub-pools, each the same 50 of the 100 pairs taken from both pools. On each, the rows were refit
+  exactly as the frozen method does, D34's bootstrap and three intervals were run, and each interval was checked for
+  whether it holds the full-pool gap. A gate first confirmed that the refit rebuilds the stored axes and that the code
+  reproduces D34's gap and both earlier coverage tests' numbers.
+- **Result (measured).** BCa's upper end on m23's gap sat below the full-pool gap in 37 of 300 sub-pools (0.123,
+  against 0.025 for a calibrated end); basic's in 33, percentile's in 2. That is the protocol's case 1, fixed in
+  advance: BCa's "below 0" is not supported, so the test supports "the gap is not shown". Unrescaled ends give the
+  same case, and the unsearched B3-behaviour baseline shows the same pattern, so it is a property of the intervals on
+  these pools, not of m23.
+- **Caveat.** No method is calibrated on the gap: every lower end of m23's gap, the percentile one included, sits too
+  high. The percentile reading wins because the one end it rests on was not shown off, not because the interval is
+  right. Half-size pools, one pair of pools, in-sample.
+- **Open.** `research/findings.md` item 5 has the post hoc line. The mock paper still says no coverage test has scored
+  a paired gap (about lines 722 and 1515 of `docs/mock-paper/neurips/main.tex`); a review round should print this
+  result and raise the post hoc count to 39. This worker did not edit the paper.
+
+---
+
 ## 2026-12-20 — Review round 40: the mock paper's Section 3 now matches the code
 
 Laptop worker 20261220-085231-4001 took code audit round 32's list of five places where the NeurIPS mock paper's

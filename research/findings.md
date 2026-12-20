@@ -102,6 +102,11 @@ says what they mean together; every number below is copied from them.
    H21b-minus-three-seed m23 gap, −0.67, includes 0 under percentile [−1.38, +0.21] and basic [−1.55, +0.04] and not
    under BCa [−1.68, −0.10], so "three seeds above H21b" depends on the interval method, and no coverage test has
    scored a correction on a paired gap.
+   A coverage test on that paired gap (D39, post hoc, descriptive, protocol 8d5ca84d, measured, 300 real 50-pair
+   sub-pools with the rows refit on each) gives the protocol's case 1, clear on raw ends too: BCa's upper end sits too
+   low, so its "below 0" is not supported, and the test supports the percentile and basic reading that the gap is not
+   shown; m23 upper-end miss rates against 0.025 were percentile 0.007, basic 0.110 and BCa 0.123 (no method is
+   calibrated on the gap; `results/h21/paired-gap-coverage/report.md`).
    m23 and m40 were frozen on seed 24's scores alone: for seeds 25-26 the audit
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
 6. **Lane T (TF++) retraining: A2 below A0 but misses the Holm level; A1 and A3 dropped as much (descriptive) (pre-registered, scored once 2026-12-09).**
