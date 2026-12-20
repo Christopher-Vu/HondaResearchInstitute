@@ -24,6 +24,32 @@ failure) were counted on the dev pools only. Protocol first (f9993b4b), then `ru
 
 ---
 
+## 2026-12-20 — Citation audit round 34: every citation in the mock paper, after review r38's edits
+
+Laptop worker 20261220-104758-4230 checked every citation in the NeurIPS mock paper again. It looked most closely at
+the sentences that review round 38 changed. That round added a new reference, SPHINX, and rewrote the related-work
+paragraph on finding failures by search, so that it says which cited works also retrain on the failures they find.
+The worker hit a usage limit after one commit (00bcdff4, an evidence comment). It resumed and finished without any
+further edit to the paper, because review round 41 now owns that file. Report:
+`results/h21/cite-audit-neurips-20261220-r34.md`.
+
+- **What was checked (measured).** The paper has 40 citation commands, 47 uses and 39 references. Each reference
+  resolves, and each matches a primary record read today: arXiv's catalogue for 25, Crossref for 22 DOIs (digital
+  object identifiers), the PMLR (Proceedings of Machine Learning Research) pages for 3, and OpenAlex for 4. No
+  title, author list, venue or page range is wrong.
+- **What was found.** No citing sentence claims more than its source supports. The new and reworded claims were
+  read against each work's abstract or full text today. Examples: Gupta et al.'s targeted data cut navigation
+  failures from 46% to 18%, against 34% for the same amount of uniform data. SPHINX retrains a driving policy on
+  scenarios that a vision-language model writes from its account of the policy's failures. One loose fit is noted
+  and not changed: RoboART collects new data where it predicts failure, rather than training on what it scored.
+- **Build (measured, scratch copy).** 24 pages, references from page 9, no undefined references, no overfull lines.
+  The text is identical to the committed PDF's, so that PDF did not need to be rebuilt.
+- **Still open.** SPHINX has no line in the upstream evidence ledger. Three older items still have no primary
+  record: Swann et al.'s CoRL 2026 pages, Holm 1979's issue number, and the full texts of Holm 1979 and Davison and
+  Hinkley 1997.
+
+---
+
 ## 2026-12-20 — Review round 40: the mock paper's Section 3 now matches the code
 
 Laptop worker 20261220-085231-4001 took code audit round 32's list of five places where the NeurIPS mock paper's
