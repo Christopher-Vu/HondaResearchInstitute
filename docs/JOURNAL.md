@@ -159,6 +159,29 @@ audit checks that each outside work the project names exists as cited and says w
 - Left open: several bodies were not read (closed access or PDF), and the sklearn version j148 ran under is not
   recorded. Details: `results/h21/cite-audit-neurips-20261219-r25.md`.
 
+---
+
+## 2026-12-19 — D28: a second, independent computation reproduces D27's printed numbers
+
+Laptop workers 20261219-025803-23856 and 20261219-193800-3683 checked D27 (`results/h21/h27-three-seed-robust/`), the
+check whose m23 gap the mock paper prints in Section 4.2. Every D27 number came from one script that imports the
+shared scorers, so a bug there would reach the paper unseen. D28 wrote a new scorer from the prose definitions alone
+(`results/h21/d27-repro/score.py`), with its protocol and results committed before D27's code or results were opened.
+
+- **D27 reproduces** (measured). Of 207 numbers, 199 are within the protocol's tolerance and 8 differ by Monte Carlo
+  noise only (inside three times the spread over five independent runs). None is a mismatch. The 71 numbers with no
+  randomness agree to 6e-17. 31 of 33 counts, sizes, ranks and labels are equal; the two labels that differ sit on an
+  edge band and are not printed in the paper.
+- **The printed gap holds.** The paper prints +0.67 [−0.21, 1.38]; D28 gives +0.668 [−0.242, +1.429], and the label
+  "includes 0" holds on all five runs. No heads-up for the mock paper; `docs/mock-paper/` was not touched.
+- **A lesson about the protocol.** Its ratio tolerance (0.02) was scaled for ratios near 2 to 3. A per-unit ratio of
+  8 carries several times more noise (σ 0.043 against 0.006 for m23's row ratio), so three per-unit ratios came out
+  as noise rather than match.
+- The first scorer took 16 minutes for one seed and the run was stopped at the time limit. A vectorised version gives
+  the same definitions in about a minute per seed, and a rerun from a clean clone gave a byte-identical results file.
+
+Report: `results/h21/d27-repro/report.md`.
+
 ## 2026-12-18 — Mock review round 32: the three-seed gap gets its interval, and the closed loop is checked line by line
 
 Laptop worker 20261218-231629-2510 played a hostile NeurIPS reviewer for the mock paper

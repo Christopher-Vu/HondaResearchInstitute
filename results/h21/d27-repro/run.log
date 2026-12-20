@@ -1,0 +1,310 @@
+{"three": {"routes": 589, "failing": 188, "pairs": 100, "primary": ["BadParking", "CustomObstacles", "FullyBlocked", "PedestriansOnRoad", "RightConstruction"], "admitted": ["BadParking", "CustomObstacles", "FullyBlocked", "PedestriansOnRoad", "RightConstruction", "Wall"]}, "h21b": {"routes": 593, "failing": 174, "pairs": 100, "primary": ["Animals", "BadParking", "CustomObstacles", "FullyBlocked", "PedestriansOnRoad", "RightConstruction"], "admitted": ["Animals", "BadParking", "CustomObstacles", "FullyBlocked", "PedestriansOnRoad", "RightConstruction", "Wall"]}, "two": {"routes": 393, "failing": 126, "pairs": 100, "primary": ["Animals", "BadParking", "ConstructionPedestrian", "ConstructionPermutations", "CustomObstacles", "FullyBlocked", "PedestriansOnRoad"], "admitted": ["Animals", "BadParking", "ConstructionPedestrian", "ConstructionPermutations", "CustomObstacles", "FullyBlocked", "PedestriansOnRoad", "Wall"]}}
+seed 20261219: 52 s
+seed 20261220: 52 s
+seed 20261221: 52 s
+seed 20261222: 52 s
+seed 20261223: 52 s
+A.floor.three.point                                     +0.0842  sd 0.0002
+A.floor.three.median                                    +0.1013  sd 0.0003
+A.floor.three.lo                                        +0.0790  sd 0.0004
+A.floor.three.hi                                        +0.1210  sd 0.0005
+A.m23.three.point                                       +2.7856  sd 0.0058
+A.m23.three.median                                      +2.3839  sd 0.0101
+A.m23.three.lo                                          +1.5105  sd 0.0681
+A.m23.three.hi                                          +3.1381  sd 0.0286
+A.m40.three.point                                       +2.0006  sd 0.0042
+A.m40.three.median                                      +1.7185  sd 0.0159
+A.m40.three.lo                                          +1.0972  sd 0.0069
+A.m40.three.hi                                          +2.8387  sd 0.0332
+A.B3-infraction.three.point                             +2.1130  sd 0.0044
+A.B3-infraction.three.median                            +1.8516  sd 0.0113
+A.B3-infraction.three.lo                                +1.3462  sd 0.0115
+A.B3-infraction.three.hi                                +2.4469  sd 0.0457
+A.B3-behaviour.three.point                              +1.7760  sd 0.0037
+A.B3-behaviour.three.median                             +1.5463  sd 0.0087
+A.B3-behaviour.three.lo                                 +0.9758  sd 0.0116
+A.B3-behaviour.three.hi                                 +2.4869  sd 0.1771
+A.floor.h21b.point                                      +0.0897  sd 0.0002
+A.floor.h21b.median                                     +0.1072  sd 0.0002
+A.floor.h21b.lo                                         +0.0872  sd 0.0008
+A.floor.h21b.hi                                         +0.1264  sd 0.0006
+A.m23.h21b.point                                        +2.1172  sd 0.0048
+A.m23.h21b.median                                       +1.7899  sd 0.0182
+A.m23.h21b.lo                                           +1.0937  sd 0.0151
+A.m23.h21b.hi                                           +2.5972  sd 0.0244
+A.m40.h21b.point                                        +1.8727  sd 0.0043
+A.m40.h21b.median                                       +1.6411  sd 0.0110
+A.m40.h21b.lo                                           +0.9775  sd 0.0163
+A.m40.h21b.hi                                           +2.4702  sd 0.0419
+A.B3-infraction.h21b.point                              +2.3872  sd 0.0054
+A.B3-infraction.h21b.median                             +2.0082  sd 0.0065
+A.B3-infraction.h21b.lo                                 +1.6038  sd 0.0064
+A.B3-infraction.h21b.hi                                 +2.4535  sd 0.0120
+A.B3-behaviour.h21b.point                               +1.4820  sd 0.0034
+A.B3-behaviour.h21b.median                              +1.2821  sd 0.0025
+A.B3-behaviour.h21b.lo                                  +0.8103  sd 0.0102
+A.B3-behaviour.h21b.hi                                  +1.7277  sd 0.0154
+A.m23.gap.point                                         +0.6684  sd 0.0062
+A.m23.gap.median                                        +0.5280  sd 0.0208
+A.m23.gap.lo                                            -0.2424  sd 0.0341
+A.m23.gap.hi                                            +1.4293  sd 0.0141
+A.m40.gap.point                                         +0.1279  sd 0.0048
+A.m40.gap.median                                        +0.0994  sd 0.0164
+A.m40.gap.lo                                            -0.6691  sd 0.0088
+A.m40.gap.hi                                            +0.9965  sd 0.0329
+A.B3-infraction.gap.point                               -0.2742  sd 0.0057
+A.B3-infraction.gap.median                              -0.1554  sd 0.0109
+A.B3-infraction.gap.lo                                  -0.6243  sd 0.0131
+A.B3-infraction.gap.hi                                  +0.3282  sd 0.0290
+A.B3-behaviour.gap.point                                +0.2940  sd 0.0041
+A.B3-behaviour.gap.median                               +0.2598  sd 0.0073
+A.B3-behaviour.gap.lo                                   -0.1792  sd 0.0209
+A.B3-behaviour.gap.hi                                   +1.2515  sd 0.1569
+B.floor.rank.value                                      +0.0842  sd 0.0002
+B.floor.rank.p975                                       +0.1060  sd 0.0005
+B.m23.rank.score                                        +0.2344  sd 0.0000
+B.m23.rank.ratio                                        +2.7856  sd 0.0058
+B.m40.rank.score                                        +0.1684  sd 0.0000
+B.m40.rank.ratio                                        +2.0006  sd 0.0042
+B.j09.rank.score                                        +0.1456  sd 0.0000
+B.j09.rank.ratio                                        +1.7308  sd 0.0036
+B.query-mean.rank.score                                 +0.2322  sd 0.0000
+B.query-mean.rank.ratio                                 +2.7596  sd 0.0058
+B.img-mean-allseq.rank.score                            +0.1044  sd 0.0000
+B.img-mean-allseq.rank.ratio                            +1.2405  sd 0.0026
+B.B3-behaviour.rank.score                               +0.1495  sd 0.0000
+B.B3-behaviour.rank.ratio                               +1.7760  sd 0.0037
+B.B3-infraction.rank.score                              +0.1778  sd 0.0000
+B.B3-infraction.rank.ratio                              +2.1130  sd 0.0044
+B.m23 - B3-behaviour.rank.point                         +0.0850  sd 0.0000
+B.m23 - B3-behaviour.rank.median                        +0.0804  sd 0.0008
+B.m23 - B3-behaviour.rank.lo                            -0.0319  sd 0.0078
+B.m23 - B3-behaviour.rank.hi                            +0.1567  sd 0.0025
+B.m40 - B3-behaviour.rank.point                         +0.0189  sd 0.0000
+B.m40 - B3-behaviour.rank.median                        +0.0187  sd 0.0005
+B.m40 - B3-behaviour.rank.lo                            -0.0804  sd 0.0079
+B.m40 - B3-behaviour.rank.hi                            +0.1167  sd 0.0048
+B.j09 - B3-behaviour.rank.point                         -0.0038  sd 0.0000
+B.j09 - B3-behaviour.rank.median                        -0.0044  sd 0.0007
+B.j09 - B3-behaviour.rank.lo                            -0.1050  sd 0.0135
+B.j09 - B3-behaviour.rank.hi                            +0.0414  sd 0.0013
+B.query-mean - B3-behaviour.rank.point                  +0.0828  sd 0.0000
+B.query-mean - B3-behaviour.rank.median                 +0.0782  sd 0.0011
+B.query-mean - B3-behaviour.rank.lo                     -0.0157  sd 0.0119
+B.query-mean - B3-behaviour.rank.hi                     +0.1457  sd 0.0018
+B.img-mean-allseq - B3-behaviour.rank.point             -0.0451  sd 0.0000
+B.img-mean-allseq - B3-behaviour.rank.median            -0.0431  sd 0.0004
+B.img-mean-allseq - B3-behaviour.rank.lo                -0.1407  sd 0.0097
+B.img-mean-allseq - B3-behaviour.rank.hi                +0.0118  sd 0.0013
+B.B3-infraction - B3-behaviour.rank.point               +0.0284  sd 0.0000
+B.B3-infraction - B3-behaviour.rank.median              +0.0296  sd 0.0006
+B.B3-infraction - B3-behaviour.rank.lo                  -0.0296  sd 0.0050
+B.B3-infraction - B3-behaviour.rank.hi                  +0.0751  sd 0.0011
+B.m23 - j09.rank.point                                  +0.0888  sd 0.0000
+B.m23 - j09.rank.median                                 +0.0870  sd 0.0008
+B.m23 - j09.rank.lo                                     +0.0245  sd 0.0034
+B.m23 - j09.rank.hi                                     +0.1487  sd 0.0016
+B.m23 - img-mean-allseq.rank.point                      +0.1300  sd 0.0000
+B.m23 - img-mean-allseq.rank.median                     +0.1260  sd 0.0016
+B.m23 - img-mean-allseq.rank.lo                         +0.0397  sd 0.0054
+B.m23 - img-mean-allseq.rank.hi                         +0.1898  sd 0.0016
+B.query-mean - j09.rank.point                           +0.0866  sd 0.0000
+B.query-mean - j09.rank.median                          +0.0847  sd 0.0009
+B.query-mean - j09.rank.lo                              +0.0321  sd 0.0015
+B.query-mean - j09.rank.hi                              +0.1375  sd 0.0015
+B.query-mean - img-mean-allseq.rank.point               +0.1278  sd 0.0000
+B.query-mean - img-mean-allseq.rank.median              +0.1212  sd 0.0011
+B.query-mean - img-mean-allseq.rank.lo                  +0.0455  sd 0.0022
+B.query-mean - img-mean-allseq.rank.hi                  +0.1949  sd 0.0029
+B.m40 - img-mean-allseq.rank.point                      +0.0640  sd 0.0000
+B.m40 - img-mean-allseq.rank.median                     +0.0601  sd 0.0009
+B.m40 - img-mean-allseq.rank.lo                         -0.0067  sd 0.0016
+B.m40 - img-mean-allseq.rank.hi                         +0.1675  sd 0.0017
+B.B3-infraction - img-mean-allseq.rank.point            +0.0734  sd 0.0000
+B.B3-infraction - img-mean-allseq.rank.median           +0.0721  sd 0.0010
+B.B3-infraction - img-mean-allseq.rank.lo               +0.0265  sd 0.0007
+B.B3-infraction - img-mean-allseq.rank.hi               +0.1309  sd 0.0030
+B.floor.top10.value                                     +0.1068  sd 0.0003
+B.floor.top10.p975                                      +0.1356  sd 0.0008
+B.m23.top10.score                                       +0.3111  sd 0.0000
+B.m23.top10.ratio                                       +2.9116  sd 0.0077
+B.m40.top10.score                                       +0.2578  sd 0.0000
+B.m40.top10.ratio                                       +2.4129  sd 0.0064
+B.j09.top10.score                                       +0.2031  sd 0.0000
+B.j09.top10.ratio                                       +1.9011  sd 0.0050
+B.query-mean.top10.score                                +0.3360  sd 0.0000
+B.query-mean.top10.ratio                                +3.1444  sd 0.0083
+B.img-mean-allseq.top10.score                           +0.1307  sd 0.0000
+B.img-mean-allseq.top10.ratio                           +1.2236  sd 0.0032
+B.B3-behaviour.top10.score                              +0.2024  sd 0.0000
+B.B3-behaviour.top10.ratio                              +1.8944  sd 0.0050
+B.B3-infraction.top10.score                             +0.2163  sd 0.0000
+B.B3-infraction.top10.ratio                             +2.0247  sd 0.0053
+B.m23 - B3-behaviour.top10.point                        +0.1087  sd 0.0000
+B.m23 - B3-behaviour.top10.median                       +0.1068  sd 0.0017
+B.m23 - B3-behaviour.top10.lo                           -0.0504  sd 0.0079
+B.m23 - B3-behaviour.top10.hi                           +0.2285  sd 0.0043
+B.m40 - B3-behaviour.top10.point                        +0.0554  sd 0.0000
+B.m40 - B3-behaviour.top10.median                       +0.0669  sd 0.0012
+B.m40 - B3-behaviour.top10.lo                           -0.0810  sd 0.0089
+B.m40 - B3-behaviour.top10.hi                           +0.2173  sd 0.0068
+B.j09 - B3-behaviour.top10.point                        +0.0007  sd 0.0000
+B.j09 - B3-behaviour.top10.median                       -0.0022  sd 0.0008
+B.j09 - B3-behaviour.top10.lo                           -0.1405  sd 0.0147
+B.j09 - B3-behaviour.top10.hi                           +0.0773  sd 0.0012
+B.query-mean - B3-behaviour.top10.point                 +0.1336  sd 0.0000
+B.query-mean - B3-behaviour.top10.median                +0.1317  sd 0.0015
+B.query-mean - B3-behaviour.top10.lo                    -0.0111  sd 0.0106
+B.query-mean - B3-behaviour.top10.hi                    +0.2451  sd 0.0046
+B.img-mean-allseq - B3-behaviour.top10.point            -0.0717  sd 0.0000
+B.img-mean-allseq - B3-behaviour.top10.median           -0.0571  sd 0.0011
+B.img-mean-allseq - B3-behaviour.top10.lo               -0.1997  sd 0.0113
+B.img-mean-allseq - B3-behaviour.top10.hi               +0.0240  sd 0.0012
+B.B3-infraction - B3-behaviour.top10.point              +0.0139  sd 0.0000
+B.B3-infraction - B3-behaviour.top10.median             +0.0172  sd 0.0003
+B.B3-infraction - B3-behaviour.top10.lo                 -0.0308  sd 0.0016
+B.B3-infraction - B3-behaviour.top10.hi                 +0.0672  sd 0.0026
+B.m23 - j09.top10.point                                 +0.1080  sd 0.0000
+B.m23 - j09.top10.median                                +0.1095  sd 0.0015
+B.m23 - j09.top10.lo                                    +0.0217  sd 0.0023
+B.m23 - j09.top10.hi                                    +0.2140  sd 0.0044
+B.m23 - img-mean-allseq.top10.point                     +0.1803  sd 0.0000
+B.m23 - img-mean-allseq.top10.median                    +0.1670  sd 0.0025
+B.m23 - img-mean-allseq.top10.lo                        +0.0376  sd 0.0061
+B.m23 - img-mean-allseq.top10.hi                        +0.2799  sd 0.0039
+B.query-mean - j09.top10.point                          +0.1328  sd 0.0000
+B.query-mean - j09.top10.median                         +0.1347  sd 0.0012
+B.query-mean - j09.top10.lo                             +0.0511  sd 0.0008
+B.query-mean - j09.top10.hi                             +0.2335  sd 0.0024
+B.query-mean - img-mean-allseq.top10.point              +0.2052  sd 0.0000
+B.query-mean - img-mean-allseq.top10.median             +0.1926  sd 0.0016
+B.query-mean - img-mean-allseq.top10.lo                 +0.0627  sd 0.0053
+B.query-mean - img-mean-allseq.top10.hi                 +0.3040  sd 0.0042
+B.m40 - img-mean-allseq.top10.point                     +0.1271  sd 0.0000
+B.m40 - img-mean-allseq.top10.median                    +0.1241  sd 0.0021
+B.m40 - img-mean-allseq.top10.lo                        +0.0121  sd 0.0013
+B.m40 - img-mean-allseq.top10.hi                        +0.2727  sd 0.0045
+B.B3-infraction - img-mean-allseq.top10.point           +0.0856  sd 0.0000
+B.B3-infraction - img-mean-allseq.top10.median          +0.0740  sd 0.0013
+B.B3-infraction - img-mean-allseq.top10.lo              -0.0025  sd 0.0018
+B.B3-infraction - img-mean-allseq.top10.hi              +0.2234  sd 0.0114
+C.BadParking.score                                      +0.0899  sd 0.0000
+C.BadParking.top10                                      +0.1000  sd 0.0000
+C.BadParking.floor                                      +0.0858  sd 0.0006
+C.BadParking.ratio                                      +1.0474  sd 0.0070
+C.BadParking.share                                      +0.0767  sd 0.0000
+C.CustomObstacles.score                                 +0.1651  sd 0.0000
+C.CustomObstacles.top10                                 +0.1667  sd 0.0000
+C.CustomObstacles.floor                                 +0.1057  sd 0.0004
+C.CustomObstacles.ratio                                 +1.5624  sd 0.0063
+C.CustomObstacles.share                                 +0.1409  sd 0.0000
+C.FullyBlocked.score                                    +0.1200  sd 0.0000
+C.FullyBlocked.top10                                    +0.1765  sd 0.0000
+C.FullyBlocked.floor                                    +0.0793  sd 0.0005
+C.FullyBlocked.ratio                                    +1.5124  sd 0.0103
+C.FullyBlocked.share                                    +0.1024  sd 0.0000
+C.PedestriansOnRoad.score                               +0.6627  sd 0.0000
+C.PedestriansOnRoad.top10                               +0.8182  sd 0.0000
+C.PedestriansOnRoad.floor                               +0.0836  sd 0.0005
+C.PedestriansOnRoad.ratio                               +7.9246  sd 0.0433
+C.PedestriansOnRoad.share                               +0.5654  sd 0.0000
+C.RightConstruction.score                               +0.1344  sd 0.0000
+C.RightConstruction.top10                               +0.2941  sd 0.0000
+C.RightConstruction.floor                               +0.0663  sd 0.0004
+C.RightConstruction.ratio                               +2.0263  sd 0.0133
+C.RightConstruction.share                               +0.1147  sd 0.0000
+C.Animals.score                                         +0.0703  sd 0.0000
+C.Animals.top10                                         +0.0803  sd 0.0000
+C.Animals.floor                                         +0.0833  sd 0.0004
+C.Animals.ratio                                         +0.8436  sd 0.0045
+C.Wall.score                                            +0.3508  sd 0.0000
+C.Wall.top10                                            +0.5294  sd 0.0000
+C.Wall.floor                                            +0.0923  sd 0.0005
+C.Wall.ratio                                            +3.7997  sd 0.0206
+C.BadParking.h21b                                       +0.1740  sd 0.0000
+C.CustomObstacles.h21b                                  +0.1889  sd 0.0000
+C.FullyBlocked.h21b                                     +0.1163  sd 0.0000
+C.PedestriansOnRoad.h21b                                +0.3251  sd 0.0000
+C.RightConstruction.h21b                                +0.2477  sd 0.0000
+C.Animals.h21b                                          +0.0877  sd 0.0000
+C.Wall.h21b                                             +0.3512  sd 0.0000
+C.BadParking.two                                        +0.1745  sd 0.0000
+C.CustomObstacles.two                                   +0.1766  sd 0.0000
+C.FullyBlocked.two                                      +0.1288  sd 0.0000
+C.PedestriansOnRoad.two                                 +0.0612  sd 0.0000
+C.RightConstruction.two                                 +0.1588  sd 0.0000
+C.Animals.two                                           +0.0816  sd 0.0000
+C.Wall.two                                              +0.2876  sd 0.0000
+{
+ "A.floor.three.size": 18,
+ "A.floor.h21b.size": 17,
+ "A.m23.three.label": "above",
+ "A.m23.gap.label": "includes",
+ "A.m40.three.label": "above",
+ "A.m40.gap.label": "includes",
+ "A.B3-infraction.three.label": "above",
+ "A.B3-infraction.gap.label": "includes",
+ "A.B3-behaviour.three.label": "includes",
+ "A.B3-behaviour.gap.label": "includes",
+ "B.floor.rank.size": 18,
+ "B.rank.separated": [
+  "B3-infraction - img-mean-allseq",
+  "m23 - img-mean-allseq",
+  "m23 - j09",
+  "query-mean - img-mean-allseq",
+  "query-mean - j09"
+ ],
+ "B.rank.edge": [],
+ "B.floor.top10.size": 18,
+ "B.top10.separated": [
+  "m23 - img-mean-allseq",
+  "m23 - j09",
+  "m40 - img-mean-allseq",
+  "query-mean - img-mean-allseq",
+  "query-mean - j09"
+ ],
+ "B.top10.edge": [],
+ "C.joint_size": 18,
+ "C.BadParking.best": {
+  "rank": 5,
+  "size": 32,
+  "held": 4,
+  "unit_failing": 12
+ },
+ "C.CustomObstacles.best": {
+  "rank": 2,
+  "size": 155,
+  "held": 26,
+  "unit_failing": 27
+ },
+ "C.FullyBlocked.best": {
+  "rank": 6,
+  "size": 10,
+  "held": 3,
+  "unit_failing": 10
+ },
+ "C.PedestriansOnRoad.best": {
+  "rank": 3,
+  "size": 9,
+  "held": 9,
+  "unit_failing": 11
+ },
+ "C.RightConstruction.best": {
+  "rank": 9,
+  "size": 16,
+  "held": 5,
+  "unit_failing": 6
+ },
+ "C.Animals.best": {
+  "rank": 7,
+  "size": 137,
+  "held": 11,
+  "unit_failing": 11
+ },
+ "C.Wall.best": {
+  "rank": 10,
+  "size": 11,
+  "held": 9,
+  "unit_failing": 15
+ }
+}
