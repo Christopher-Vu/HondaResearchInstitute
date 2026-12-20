@@ -3,6 +3,28 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Cite audit r31: methods j16 to j29, two fit defects found
+
+Laptop worker 20261220-055336-3101 ran round 31 of the citation audit (standing backlog item 2) on the method block
+j16 to j29: frame-change statistics, an all-route Gaussian mixture, a contrastive route encoder, a sparse dictionary,
+autoregressive surprise, probe attributions and co-association fusion. It checked 12 records of the works behind these
+methods at Crossref, the arXiv API and OpenAlex, read the library code the methods rely on, and reran each method on
+the H21b pool without labels (only activations and the pass/fail flag). Report:
+`results/h21/cite-audit-neurips-20261220-r31.md`.
+
+- **Two code defects, logged and not fixed** (`docs/WHAT_BROKE.md`). j22 and j23's dictionary did not train for 20
+  epochs: sklearn's default early stop ended every fit after 101 small batches, 0.88 of one pass over the frames
+  (measured). j18's model choice by BIC (the Bayesian information criterion) was won by four mixture components that
+  hold fewer routes than dimensions, so their covariances are singular; with a slightly larger covariance floor BIC
+  picks a different mixture (adjusted Rand 0.26 with the scored one, measured). The same collapse explains j19's
+  stated reason.
+- **Wording fixed or noted:** j26's docstring said four position targets where three are fitted; j26's report said
+  Domino clusters explanations, which its abstract does not support; j24's report said about 27,000 frame pairs where
+  there are 28,093; j29's reason quoted co-association with the diagonal included.
+- Every stored source axis file in the block reproduced, and a retrain reproduced j20's embedding exactly. No code,
+  score or tagged row changed (syntax trees equal with docstrings removed). Whether the fixed fits would score
+  differently was not run, since that would be a new try on H21b.
+
 ## 2026-12-20 — D34: bias-corrected intervals on the three-seed H27 pool; the m23 gap to H21b depends on the method
 
 Laptop workers 20261220-004001-27615 and 20261220-053701-15913 ran robustness check D34 (standing backlog item 4).
