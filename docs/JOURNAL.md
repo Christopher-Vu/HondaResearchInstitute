@@ -3,6 +3,36 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-19 — Consistency pass round 3: findings and the mock paper against the results since 2026-12-14
+
+Laptop worker 20261219-024252-21930 traced every number that `research/findings.md` and the mock paper
+(`docs/mock-paper/neurips/main.tex`) print for results that landed since 2026-12-14, back to its source file.
+The sources were D19 to D27, the method-search synthesis, and four older reports that the brief named. Nothing new
+was computed. Where a committed JSON file held a value, it was read again with one line of Python. All 31 such
+values match their reports. The report is `results/h21/consistency-20261219/report.md`.
+
+- **No printed number is wrong.** 53 claims were checked: 29 in findings and 24 in the paper. Every problem was
+  scope, wording, a label or a missing pointer.
+- **Findings, three fixes** (2f5b5348). The D27 sentence said that all three rerun checks "do not carry over for
+  m23". But the protocol labels the third check, which names the unit that carries m23's change, "agrees" with the
+  sign flipped. The sentence now says that two do not carry over, and it states that the groups were held fixed. The
+  GPU sentence ended "(same report)", which pointed at D27 after D27's sentence was put in front of it. It now cites
+  the seed-pairs report. The synthesis bullet said that counting a pair's seed copies once "is expected to lower
+  every score". The report says only that the H21b score is expected to go down, so the bullet now uses its words.
+- **Mock paper, listed and not edited** (another worker owns it). Section 6 and Appendix E say that none of the last
+  52 tries beat m23 "even at the point" but do not name the unit set. That holds on the dev reports' three units. On
+  the plan's own primary units, j139 is above m23 at the point (+0.009, interval includes 0; measured by D26). Two
+  post hoc checks have no "post hoc" label where Appendix E prints them. Three two-seed statements have no pointer to
+  their three-seed counterparts. The report gives the printed text, the source text and a corrected sentence for
+  each of the eight.
+- **The post hoc count holds at 34.** It was recounted from the folders that the paper cites and that hold a
+  protocol.
+
+Left open: the next review round applies or rejects the eight paper items. The 52-try tally on the primary units is
+unknown for tries j71 to j122, because they were never scored on those units.
+
+---
+
 ## 2026-12-18 — Mock review round 32: the three-seed gap gets its interval, and the closed loop is checked line by line
 
 Laptop worker 20261218-231629-2510 played a hostile NeurIPS reviewer for the mock paper
