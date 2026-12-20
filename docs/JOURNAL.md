@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Code audit round 32: the paper's rows reproduce, but their PCA is an approximation
+
+Laptop worker 20261220-075234-3201 read the code behind the rows the NeurIPS mock paper reports (m23, m40, their
+sources m15 and m03, B3-behaviour, B3-infraction and the chance floor) against each docstring, its `VARIANTS.md` row
+and the paper's Section 3. Report: `results/h21/code-audit-20261220-r32.md`.
+
+- **Reproduced.** All 24 stored axis files of the three local dev pools (H21b, and the fresh-seed H27 pool on two and
+  three seeds) rebuild exactly from today's code, and H27's from the code at the freeze tag. The chance floors of
+  SimLingo's test pool (0.0625) and H21b reproduce exactly. The two deliberate scoring subtleties are in place.
+- **Defect (logged, not fixed).** m03 asks sklearn for "32 principal components" without naming a solver, so sklearn
+  uses its randomized solver with 7 power iterations (4 at 64 components). The failing-route Ward tree is sensitive
+  enough that this shows: with an exact PCA, which every converged solver agrees on, m23 on the two-seed H27 pool
+  differs in 3 of its 10 groups and m40 on the three-seed pool in 1; the H21b groups do not change. Other PCA seeds
+  change m40 on every pool (measured, label-free; `docs/WHAT_BROKE.md`). Nothing was rescored, so whether any score
+  moves is unknown, and the test-pool, TF++ and UniAD groups were not checked.
+- **Wording.** B3-behaviour's docstring said its window is "about 3 s" (it is about 1.5 s) and that it logs the step
+  count (it logs about twice that; the groups do not change). Both are fixed. m03's batch-1 row describes HDBSCAN and a
+  cohesion ranking that the code never had; a note now says so.
+- **For the paper's owner.** Five Section 3 wordings are close but not exact: the PCA, how the two lists merge, the
+  "none" infraction group that never forms, the floor being capped by its disjoint-groups rule (by about 0.001), and
+  windows shorter than 12.5 s on 4 to 5% of routes. No paper file was edited.
+
+---
+
 ## 2026-12-20 — Review round 39: the nine faulty tries change no printed sentence; D34's bias-corrected interval is printed
 
 Laptop worker 20261220-065232-3901 ran the 39th hostile review of the NeurIPS mock paper

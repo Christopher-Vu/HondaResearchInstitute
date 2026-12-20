@@ -15,9 +15,9 @@ standardised route summaries, as `cache_methods.py`, `VARIANTS.md` and the mock 
 (measured, label-free, sklearn 1.9.0): `PCA(n_components, random_state=0)` leaves the solver on "auto", which for
 these shapes picks sklearn's randomized solver with 7 power iterations at 32 components and 4 at 64. The scores are
 then standardised per component and clustered with Ward, and the failing-route tree is sensitive enough that the
-approximation shows. Every converged solver (full SVD, arpack, covariance_eigh, randomized with 20 iterations at seed
-0 or 1, float32 or float64) gives the same axes. On H27's two-seed pool they differ from the stored m15-source in 6
-of 10 axes, although every randomized component has cosine 0.9995 or more with its exact counterpart, and from the
+approximation shows. On H27's two-seed pool every converged solver (full SVD, arpack, covariance_eigh, randomized with
+20 iterations at seed 0 or 1, float32 or float64) gives the same window axes, and they differ from the stored
+m15-source in 6 of 10 axes, although every randomized component has cosine 0.9995 or more with its exact counterpart, and from the
 stored m23 in 3 of 10 (the 98-, 28- and 19-route axes; best match 0.85, 0.39, 0.58). On H27's three-seed pool the
 stored m40 loses its 20-route axis (best match 0.65). H21b's m23 and m40 and H27-3's m23 equal the exact result.
 PCA seeds 1 to 4 change m40 on all three pools (5 to 10 of 10 stored axes kept) and m23 on H27 (7 or 10). The stored
