@@ -79,8 +79,8 @@ says what they mean together; every number below is copied from them.
    refit W 20 / k 5 (1.44, recorded from D17); without seed 29 it rests on groups fit with seed 29 (1.93 fixed, 1.27
    refit, recorded from D15), and fixed and refit axes differ in both directions (dropping seed 28: 2.14 fixed, 2.79
    refit). D27's "no row clears B3-behaviour" depends on the seeds: B3-infraction clears it when seed 28 is dropped
-   (+0.039 [+0.003, +0.087]) (D29, post hoc, descriptive, protocol 3e2f5b93, measured,
-   `results/h21/h27-three-seed-sens/report.md`).
+   (+0.039 [+0.003, +0.087]), and its lower end sits on the edge band when seed 29 is dropped (+0.002) (D29, post
+   hoc, descriptive, protocol 3e2f5b93, measured, `results/h21/h27-three-seed-sens/report.md`).
    Bias-corrected intervals (post hoc, measured) lift the seeds-25-26 pool's m23 lower end to 1.54 (BCa) or 1.44
    (basic), above H27's 1.27, so the percentile "inside its range" reading does not survive a bias correction; read
    it as that, not as "H27 is below", since the correction can overcorrect and every BCa upper end is unstable
@@ -92,11 +92,12 @@ says what they mean together; every number below is copied from them.
    and basic 15 lower-end misses of 300; both do overcorrect m40 on both pools), so the "inside" reading keeps its
    support on two pools while "the reversal does not stand" rests on H21b alone
    (`results/h21/h27-interval-calibration/report.md`).
-   Bias-corrected intervals on the three-seed pool (D34, post hoc, protocol 46f6842f, measured,
+   Bias-corrected intervals on the three-seed pool (D34, post hoc, descriptive, protocol 46f6842f, measured,
    `results/h21/h27-three-seed-bca/report.md`) keep m23's floor ratio above 1 under all three methods (BCa
-   [2.40, 3.57], basic [2.43, 4.04]), but the paired H21b-minus-three-seed m23 gap, −0.67, includes 0 under percentile
-   [−1.38, +0.21] and basic [−1.55, +0.04] and not under BCa [−1.68, −0.10], so "three seeds above H21b" depends on
-   the interval method, and no coverage test has scored a correction on a paired gap.
+   [2.40, 3.57], basic [2.43, 4.04]; every single-pool BCa upper end is unstable), but the paired
+   H21b-minus-three-seed m23 gap, −0.67, includes 0 under percentile [−1.38, +0.21] and basic [−1.55, +0.04] and not
+   under BCa [−1.68, −0.10], so "three seeds above H21b" depends on the interval method, and no coverage test has
+   scored a correction on a paired gap.
    m23 and m40 were frozen on seed 24's scores alone: for seeds 25-26 the audit
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
 6. **Lane T (TF++) retraining: A2 below A0 but misses the Holm level; A1 and A3 dropped as much (descriptive) (pre-registered, scored once 2026-12-09).**
@@ -142,8 +143,9 @@ says what they mean together; every number below is copied from them.
   cut follows pool size, not copies. The H21b-to-H27 drop (two seeds) has no clear reading.
 - Seed copies on the three-seed H27 pool (D33, post hoc, protocol 5cb35616, measured,
   `results/h21/h27-three-seed-seed-repeat/report.md`): on H21b and three-seed H27 alike, every row, the unfitted logs
-  included, groups a route's seed copies above size-matched random axes (no random draw of 2,000 reached any row), and
-  m23 does so more than B3-behaviour and less than B3-infraction on both pools ("clear").
+  included, groups a route's seed copies above size-matched random axes (no random draw of 2,000 reached any row;
+  "clear"; corrected 2026-12-20: this line also gave m23's place between the two logs as "clear", a reading the
+  protocol calls descriptive and keeps out of this line).
   Counting copies once raises the floor 1.25 to 1.60 times and cuts m23's ratio by 0.53 to 0.98, and the floor carries
   the cut in every cell on both pools ("clear"; corrected 2026-12-20: this read 1.61, the report's Answer rounding of
   a stored 1.6047). m23's three-seed-minus-H21b gap keeps an interval that includes 0 in every collapsed cell (+0.36
@@ -170,9 +172,10 @@ says what they mean together; every number below is copied from them.
     113, m23 19, all under A5, query-mean 11, all weighted): "base not kept". With repeated scorings merged,
     B3-infraction clears in 49 of 80 distinct cells (61%, against 78.5% per cell; `grid-shares-merged/counts.json`).
     (3) m23's floor ratio stays at the held level under weighting (2.47, 2.60) and drops to 1.57, between the bars, at
-    A2 to A4 ("below held level in some cells"); PedestriansOnRoad's share is "weakened" (0.37 to 0.64 in the slices
-    that admit it). (4) m23's three-seed minus H21b gap includes 0 in every one-factor cell (A1 at the edge) but turns
-    negative at A2 to A4 (−0.24, −0.15): "not robust".
+    A2 to A4 ("below held level in some cells"); PedestriansOnRoad's share is "weakened" (0.36 to 0.64 in the slices
+    that admit it; corrected 2026-12-20: this read 0.37, the report's rounding of a stored 0.3646). (4) m23's
+    three-seed minus H21b gap includes 0 in every one-factor cell (A1 at the edge) but turns negative at A2 to A4
+    (−0.24, −0.15): "not robust".
 - Pair leverage (post hoc, protocol bee7d45, measured, `results/h21/pair-influence/report.md`): on H21b, m23's lead
   over B3-behaviour is carried by a few pairs (locked reading "few-pair", same under re-evaluated admission). This is
   a point lead on the six prereg units (0.190 against 0.133); its pair-bootstrap interval, +0.057 [−0.004, +0.135],
@@ -201,7 +204,8 @@ says what they mean together; every number below is copied from them.
 - Unit and axis-size split of m23's lead (D36, post hoc, descriptive, protocol 05ab021b, measured,
   `results/h21/h27-three-seed-unit-size/report.md`): PedestriansOnRoad carries most of m23's rank-averaged lead over
   B3-behaviour on both pools (+0.090 of +0.085 on three-seed H27, +0.043 of +0.057 on H21b), and axes of 5 routes or
-  fewer do not (shares −0.17 and 0.24). The locked answer is "differs: U_score": the unit is the majority of m23's
+  fewer do not (shares −0.16 and 0.24; corrected 2026-12-20: this read −0.17, a second rounding of the report's
+  −0.165 for a stored −0.1648). The locked answer is "differs: U_score": the unit is the majority of m23's
   own three-seed score (0.57) but only its largest unit on H21b (0.29). m23 has no axis of 5 routes or fewer on three
   seeds; there a 9-route m15-source axis carries the unit (0.655 of 0.663). On H21b the 4-route axis supplies 0.089 of
   the unit's rank-averaged 0.325 but all of its top-10 0.444, so "a 4-route axis carries PedestriansOnRoad" is a
@@ -214,12 +218,13 @@ says what they mean together; every number below is copied from them.
     H21b-to-two-seed-H27 drop clear 0 (0.837 [0.107, 1.229]). Seed copies fail together, so these intervals are too
     narrow.
   - The ties and most floor-ratio verdicts hold under all three units. The prereg pair key stands.
-  - On the three-seed H27 pool (D31, post hoc, protocol 9b69fe7b, measured,
+  - On the three-seed H27 pool (D31, post hoc, descriptive, protocol 9b69fe7b, measured,
     `results/h21/h27-three-seed-resample-key/report.md`) the rule again reads "key-sensitive": none of D27's 10
     pair-key row separations (5 rank-averaged, 5 top-10) survives resampling the 25 scenario classes, while every
     floor-ratio verdict holds under all three units (m23, m40 and both logs above the floor; m23 three seeds minus
-    H21b +0.67, scenario key [−0.68, +1.44]). Row orderings on three seeds hold under the pair key only; the scenario
-    key adds one marginal separation, query-mean above B3-behaviour (+0.059 [+0.002, +0.148], bootstrap median).
+    H21b +0.67, scenario key [−0.67, +1.44]; corrected 2026-12-20: this read −0.68, the report's second rounding of a
+    stored −0.6748). Row orderings on three seeds hold under the pair key only; the scenario key adds one marginal
+    separation, query-mean above B3-behaviour (+0.059 [+0.002, +0.148], bootstrap median).
 - Best-of-N null (post hoc, protocol 27c8cc5, measured, `results/h21/best-of-n-null/report.md`): the locked rule
   reads m23 "ordinary for a best-of-300", because although no size-matched random relabelling of m15's groups reaches
   its rank-averaged 0.288 (0 of 20,000 draws), Ward cuts on random projections of m15's own space reach it in 4.6% of
