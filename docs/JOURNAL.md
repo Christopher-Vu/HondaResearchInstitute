@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-19 — Citation audit round 26: methods j93-j112 and the related-work section checked
+
+Laptop worker 20261219-215252-2601 checked the sources behind one more block of the dev-pool search's methods and
+behind every citation in Section 2 (Related work) of the mock paper. Nothing was rescored, and no algorithm, score or
+table row changed.
+
+- **Methods j93 to j112** (isolation-tree mass dissimilarity, OPTICS, Haar wavelet energy and a topic model). No
+  earlier audit had checked their citations. The five outside works (Ting et al. 2016, Liu, Ting and Zhou 2008,
+  Ankerst et al. 1999, Percival and Walden 2000, Blei, Ng and Jordan 2003) all have correct records at Crossref or
+  OpenAlex.
+- **Two descriptions were wrong and are fixed** in the docstrings, reports and `VARIANTS.md`. OPTICS (a clustering
+  method that orders points by how reachable each is from the points before it) was described as giving each route a
+  reachability at least as large as its own core distance. The reachability is bounded by the core distance of the
+  route it is reached from instead. On j98's own data, 115 of 173 routes break the old statement (measured). The
+  wavelet family called its level energy the "wavelet variance" of Percival and Walden. It is 2^j times that
+  quantity. The factor is the same for every route, so it cancels in the standardised profile and no grouping or score
+  changes; one sentence that read the raw energy shares now gives them in both scalings.
+- **Section 2 of the mock paper holds.** All 24 citation uses (22 works) say what the cited abstracts say, and every
+  record matches. Nothing in the paper was edited. One optional addition stays with the owner: Gupta et al. and
+  RoboART also retrain on the failures they find, as Section 5 does, and Section 2 does not say so.
+
+Commits `812f79d5` (fixes) and the report commit. Details, the evidence table and what is still unread:
+`results/h21/cite-audit-neurips-20261219-r26.md`.
+
 ## 2026-12-19 — Mock review round 34: which units the search stop holds on, and Finding 1 checked against its sources
 
 Laptop worker 20261219-193813-21445 played a hostile NeurIPS reviewer for the mock paper
