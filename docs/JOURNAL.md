@@ -3,6 +3,35 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Mock review round 38: related work now says the cited search work also retrains
+
+Laptop worker 20261220-035232-3801 ran round 38 of the hostile mock review of `docs/mock-paper/neurips/main.tex`,
+with a fresh pass of Section 2 (related work), Appendix D (selection checks inside SimLingo) and Appendix H (the
+Timeline). No score was computed and no score moved.
+
+- **Section 2 named only one work that retrains on what it finds; four of the five it cites do too.** The abstracts
+  of RoboART, KING, AdvSim and ChatScene (read today through the arXiv API) all report training the policy on their
+  found scenarios. SPHINX, which the project's own `PRD.md` calls the closest driving paper that closes the loop, was
+  not cited at all and now is, with a checked record. The paragraph also says that Gupta et al., whose method the
+  caption row follows, found that data targeted by their failure modes cut failures more than as much uniform data
+  (from the project's earlier full-text read). This matters for Finding 3: the closest published loop reports the
+  gain over generic data that this paper's retraining test does not show.
+- **Two earlier owner items are closed.** The optional retraining sentence from citation audits r26 and r27 is in,
+  in a stronger form. The "none of these" sentence about interpretability work turned out to rest on full reads of
+  Jin et al. and Motzkus and Bernhard and a PDF read of Swann et al., recorded in `docs/step0-trackA-findings.md`
+  before the audits began, not on a keyword scan; a source comment now says so and the text is unchanged.
+- **Appendices D and H hold against their sources** (measured: every fold, rank, ratio, null share, tag time and
+  commit date matches). One word in Appendix D is fixed ("refit every row" became "rebuilt", since the infraction log
+  is not fitted). The reference list had printed a note telling authors which Bench2Drive version to state; it and
+  RoboART's internal remarks are cut, and two provenance notes moved into `refs.bib` comments to make room for SPHINX.
+- **Merged grid shares now appear beside the per-cell ones** in `research/findings.md` and the two metric-admission
+  reports, closing round 37's open item.
+
+The build passes its gate (24 pages, body and references meeting on page 9, no undefined references, no overfull
+boxes). Report, with ranked concerns and open items for round 39: `results/h21/review-20261220-r38.md`.
+
+---
+
 ## 2026-12-20 — Citation audit round 28: methods j56-j66 and the mock paper's Sections 4 and 5 checked
 
 Laptop worker 20261220-025230-2801 checked the sources behind the next block of the dev-pool search's methods and
