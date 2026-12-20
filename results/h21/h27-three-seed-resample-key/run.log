@@ -1,0 +1,55 @@
+h27x3 scored
+h21b scored
+gates passed: {'d27': 74, 'resample_key': 27, 'key_free': 6, 'structure': 9}
+{
+ "A": {
+  "route": "key-sensitive",
+  "scenario": "key-sensitive",
+  "both": "key-sensitive"
+ },
+ "B": {
+  "route": "key-sensitive",
+  "scenario": "key-sensitive",
+  "both": "key-sensitive"
+ },
+ "C": {
+  "route": "robust to the resampling unit",
+  "scenario": "robust to the resampling unit",
+  "both": "robust to the resampling unit"
+ },
+ "overall": {
+  "route": "key-sensitive",
+  "scenario": "key-sensitive",
+  "both": "key-sensitive"
+ }
+}
+{
+ "route": {
+  "rank_averaged": {
+   "kept": 5,
+   "lost": 0,
+   "flipped": 0,
+   "new": 8
+  },
+  "top10": {
+   "kept": 5,
+   "lost": 0,
+   "flipped": 0,
+   "new": 7
+  }
+ },
+ "scenario": {
+  "rank_averaged": {
+   "kept": 0,
+   "lost": 5,
+   "flipped": 0,
+   "new": 1
+  },
+  "top10": {
+   "kept": 0,
+   "lost": 5,
+   "flipped": 0,
+   "new": 0
+  }
+ }
+}
