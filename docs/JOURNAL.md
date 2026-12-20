@@ -27,6 +27,35 @@ audits r24-r30. Report: `results/h21/consistency-20261220/report.md`.
 
 Unverified: D28's five-run labels were copied, not recomputed, and nothing was built to check page fit.
 
+---
+
+## 2026-12-20 — D37: m23's three-seed rise over H21b rests on one unit, and that unit's term interval includes 0
+
+Laptop worker 20261220-055336-3701d ran robustness check D37 (standing backlog item 4). D27 had split m23's change in
+floor ratio (score over the random-group floor) from the dev pool H21b to the three-seed H27 pool into one term per
+scoring unit (a Fail2Drive scenario type the scoring rule admits), and found that PedestriansOnRoad carries 112% of a
+rise from 2.11 to 2.78. Those were point terms only. This check added three things: whether the two-seed
+decomposition's top units keep their rank, the ratio with each unit left out, and pair-bootstrap intervals on the
+largest terms. m40 and j09 were secondary rows. An earlier attempt was lost before any number existed, so the protocol
+was written fresh and committed first (be8b607b); `run.py`, tests and outputs followed (0dccaf10). Stored axes only;
+H27's locked `no_conclusion` stays.
+
+- **Rank (measured):** "top keeps" for m23, m40 and j09. For m23, PedestriansOnRoad stays the largest term with its
+  sign flipped (−0.586 on two seeds, +0.749 on three). This was already fixed by D27's recorded terms.
+- **Leave one unit out (measured):** without PedestriansOnRoad in either pool, m23 is 1.50 on three seeds against 1.78
+  on H21b, so the rise becomes a fall. Leaving out any other unit keeps the rise. j09 and B3-behaviour also lose their
+  rise without that unit.
+- **Intervals (measured):** m23's PedestriansOnRoad term is +0.749 [−0.036, +1.554], so it includes 0, though it keeps
+  its sign in 97% of draws. No top-3 term of m23, m40 or j09 is clear of 0. The only separated term is B3-behaviour's
+  PedestriansOnRoad term, and B3-behaviour is the comparator, not a read row.
+- All gates passed: the two-seed per-unit numbers of `h27-unit-decomp`, D27's three-seed numbers and paired interval,
+  and j09's recorded scores, all to 1e-9.
+
+The protocol's rule called for a findings line, so one sentence was added to `research/findings.md` item 5 to say the
+112% is a point share. Report: `results/h21/h27-three-seed-unit-decomp/report.md`. Nothing is left unfinished.
+
+---
+
 ## 2026-12-20 — D34: bias-corrected intervals on the three-seed H27 pool; the m23 gap to H21b depends on the method
 
 Laptop workers 20261220-004001-27615 and 20261220-053701-15913 ran robustness check D34 (standing backlog item 4).

@@ -62,6 +62,10 @@ says what they mean together; every number below is copied from them.
    PedestriansOnRoad, which carried 70% of the two-seed drop, carries 112% of the three-seed rise through a 9-route
    axis of pairs f2d-86 to f2d-89 (`results/h21/h27-three-seed-robust/report.md`; corrected 2026-12-19: this sentence
    read "do not carry over for m23" for all three, while the protocol labels the carrier check "agrees").
+   That 112% is a point share (D37, post hoc, protocol be8b607b, measured, axes fixed): the PedestriansOnRoad term
+   is +0.749 [−0.036, +1.554], its interval includes 0, and with that unit left out of both pools m23 reads 1.50 on
+   three seeds against 1.78 on H21b, so the rise over H21b turns into a fall; leaving out any other unit keeps it
+   (`results/h21/h27-three-seed-unit-decomp/report.md`).
    A second scorer written from the prose definitions alone, sharing no code or random stream with D27, reproduces it
    (D28, descriptive reproduction, not a new post hoc check, protocol 31abe4ef, measured,
    `results/h21/d27-repro/report.md`): of 207 numbers, 199 match within tolerance, 8 are Monte Carlo noise (5 bootstrap
