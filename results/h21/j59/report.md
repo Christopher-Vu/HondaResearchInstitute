@@ -101,8 +101,12 @@ Each row was committed before its score: j59 in `ef564df`, j60 in `9063af0` and 
 - **Stability.** How much a route's diagram changes when its frames are resampled was not checked.
 - **Which axis gives m23 its 0.444.** j61's source contains m15's 7-route axis exactly, as its tenth group, so pooling
   leaves it out. Whether that is m23's pedestrian axis was not checked.
-- **Citations.** Edelsbrunner, Letscher and Zomorodian 2002 (the reduction) and Bubenik 2015 (JMLR 16:77-102,
-  landscapes) have not been checked against the citation ledger.
+- **Citations.** Edelsbrunner, Letscher and Zomorodian 2002 (Discrete Comput. Geom. 28(4):511-533, the reduction)
+  and Bubenik 2015 (JMLR 16(3):77-102, landscapes): records verified on 2026-12-20 (cite audit r28,
+  `results/h21/cite-audit-neurips-20261220-r28.md`). The abstracts support the attributions ("fast algorithms for
+  computing persistence"; "a new topological summary ... the persistence landscape"). The bodies were not read, so
+  the tent formula of a landscape and Z/2 coefficients in the 2002 algorithm are from memory. The enclosing radius
+  matches Ripser's code (the smallest over points of the largest distance).
 
 ## Files
 

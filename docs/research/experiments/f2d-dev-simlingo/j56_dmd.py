@@ -4,13 +4,17 @@
     PYTHONPATH=src python docs/research/experiments/f2d-dev-simlingo/j56_dmd.py CACHE_W50 FRAMES --output j56-source.json
 
 j52 and j55 compared the motion part of the frame sequence frame by frame. Here each failing route is summarised by
-the operator A of exact dynamic mode decomposition (DMD): the least-squares linear map from frame t to frame t+1. The
+a dynamic mode decomposition (DMD) operator A: a rank-limited least-squares linear map from frame t to frame t+1. The
 frames are m15's PCA scores exactly as j51 and j53 (j51_swd.m15_frame_clouds). The fit has an intercept (x[t+1] =
 A x[t] + b), so A does not change when the whole route is moved and reads none of the route's location. The snapshot
-matrix is truncated to its --rank leading singular directions (Tu et al. 2014's exact DMD), and A is lifted back into
-the shared PCA basis, A = U Atilde U^T, so routes are comparable. The feature is A itself and the distance between
-routes is the Frobenius distance between their operators, which is Euclidean, so Ward linkage (m15's and m23's) is
-exact. Ward on the failing routes at k = 2, 3, 5, continued to 10 distinct axes (cache_methods.axes_from_partitions,
+matrix is truncated to its --rank leading singular directions U, and Tu et al.'s reduced operator Atilde = U^T Y V S^-1
+(Tu et al. 2014, J. Comput. Dyn. 1(2):391-421; record verified 2026-12-20, cite audit r28) is lifted back into the
+shared PCA basis, A = U Atilde U^T, so routes are comparable. That lift is the projected-DMD operator, the
+least-squares map Y X_r^+ compressed onto U. Exact DMD's operator Y X_r^+ has the same nonzero eigenvalues (so j58's
+moduli are exact DMD's), but it keeps the part of the next frames that lies outside U. On H21b's failing routes the
+two operators differ by a median 20% in Frobenius norm (cite audit r28, measured). The feature is A itself and the
+distance between routes is the Frobenius distance between their operators, which is Euclidean, so Ward linkage (m15's
+and m23's) is exact. Ward on the failing routes at k = 2, 3, 5, continued to 10 distinct axes (cache_methods.axes_from_partitions,
 A2), largest first within a k. j57 (--with-point) puts m15's point beside A, each block centred and scaled to unit
 total variance over the failing routes, so both carry equal weight and each keeps its own geometry. j58
 (--feature moduli) replaces A by its eigenvalue moduli sorted largest first, which carry no basis, so routes are
@@ -41,7 +45,8 @@ def load(name: str):
 
 
 def exact_dmd(sequence: np.ndarray, rank: int) -> dict:
-    """Exact DMD with an intercept on one sequence (n, d): operator A (d, d), eigenvalues, conditioning, fit error."""
+    """DMD with an intercept on one sequence (n, d): the lifted operator U Atilde U^T (d, d; projected DMD, not exact
+    DMD's Y X_r^+), Atilde's eigenvalues (shared by exact and projected DMD), conditioning, one-step fit error."""
     before, after = sequence[:-1], sequence[1:]
     before, after = before - before.mean(0), after - after.mean(0)
     u, s, vt = np.linalg.svd(before.T, full_matrices=False)

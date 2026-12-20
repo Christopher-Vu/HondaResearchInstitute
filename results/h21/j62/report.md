@@ -90,8 +90,11 @@ Each row was committed before its score: j62 in `a81208f`, j63 in `4e222b8`, j64
 - **Lead-lag.** Implemented and tested but not run as a try.
 - **Which axis gives m23 its 0.444.** j64's source contains m15's 8-route axis exactly, as its eighth group, so pooling
   leaves it out. Whether that is m23's pedestrian axis was not checked.
-- **Citations.** Lyons 1998 and Chevyrev and Kormilitzin 2016 (arXiv:1603.03788) have not been checked against the
-  citation ledger.
+- **Citations.** Lyons 1998 (Rev. Mat. Iberoam. 14(2):215-310) and Chevyrev and Kormilitzin 2016
+  (arXiv:1603.03788): records verified on 2026-12-20 (cite audit r28,
+  `results/h21/cite-audit-neurips-20261220-r28.md`). The primer's arXiv HTML (v2) was read: Chen's identity
+  (Theorem 1.3), the Lévy area as half the difference of the two mixed level-2 terms (eq. 12), the log-signature as
+  the tensor logarithm, and the lead-lag area as half the quadratic variation all match this method's description.
 
 ## Files
 

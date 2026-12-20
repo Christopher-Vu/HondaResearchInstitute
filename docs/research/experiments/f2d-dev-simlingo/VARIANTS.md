@@ -1812,8 +1812,10 @@ the UniAD read, and H27 is not read here.
   - **m30, j16-j17** read a trend, step sizes and net displacement, not a map from one frame to the next.
 - **Recipe.** `j56_dmd.py`: each failing route is the sequence of its valid frames in
   `results/savio/f2d-h21b/pool/frames.npz` (`driving_queries` L8, last 50 frames at most, 21 to 50), projected with
-  m15's PCA 32 exactly as `j51_swd.m15_frame_clouds` (as j53). Exact DMD (Tu et al. 2014, J. Comput. Dyn. 1:391-421;
-  citation not yet checked against the ledger) with an intercept: the frames before and after each step are centred on
+  m15's PCA 32 exactly as `j51_swd.m15_frame_clouds` (as j53). DMD (Tu et al. 2014, J. Comput. Dyn. 1(2):391-421;
+  record verified 2026-12-20, cite audit r28; first written "exact DMD", but the lifted operator below is the
+  projected-DMD one, which shares exact DMD's eigenvalues and differs from its operator Y X_r^+ by a median 20% here,
+  measured) with an intercept: the frames before and after each step are centred on
   their own means, so the operator A does not change when the whole route is moved and carries none of m15's
   location. The snapshot matrix is truncated to rank r = 8 and A is lifted back to the shared PCA 32 basis
   (A = U Atilde U^T, 32 x 32 of rank 8), so all routes' operators live in one basis. **Why r = 8, fixed before any
@@ -1877,9 +1879,9 @@ the UniAD read, and H27 is not read here.
   with Euclidean frame distances. No persistence library is installed (ripser, gudhi, giotto-tda, persim and dionysus
   checked on 2026-12-09; installing needs the network), so this is a small numpy version: H0 from Kruskal's union-find,
   H1 by Z/2 reduction of the triangle boundary matrix (the standard algorithm; Edelsbrunner, Letscher and Zomorodian
-  2002; citation not yet checked against the ledger), triangles only up to the enclosing radius, where the complex is a
+  2002, Discrete Comput. Geom. 28(4):511-533; record verified 2026-12-20, cite audit r28), triangles only up to the enclosing radius, where the complex is a
   cone and every loop has died (asserted). Each diagram becomes a persistence landscape (Bubenik 2015, JMLR 16:77-102;
-  not yet checked against the ledger): 5 layers sampled at 50 radii from 0 to the largest finite death over all failing
+  record verified 2026-12-20, cite audit r28): 5 layers sampled at 50 radii from 0 to the largest finite death over all failing
   routes, per dimension. The H0 and H1 blocks are each centred and scaled to unit total variance (j56's
   `equal_blocks`), so loops and branches carry equal weight. The distance is Euclidean, so Ward (m15's and m23's
   linkage) is exact. Ward at k = 2, 3, 5, continued to 10 distinct axes (A2), largest first within a k; pooled window
@@ -1926,8 +1928,8 @@ Laptop worker 20261209-142750-25572. One family, at most 5 tries. Exploratory, d
 the UniAD read, and H27 is not read here.
 - **Family choice.** No row in this log describes a route by the signature of its frame path (`grep -i` for
   signature, lead-lag and iisig found nothing on 2026-12-09), and j59's report names a version that uses the order
-  of frames as not run. The truncated path signature (Lyons 1998; Chevyrev and Kormilitzin 2016, arXiv:1603.03788;
-  neither yet checked against the citation ledger) lists the iterated integrals of the path through activation
+  of frames as not run. The truncated path signature (Lyons 1998, Rev. Mat. Iberoam. 14(2):215-310;
+  Chevyrev and Kormilitzin 2016, arXiv:1603.03788; both records verified 2026-12-20, cite audit r28) lists the iterated integrals of the path through activation
   space. Level 1 is the total increment. Level 2 holds the ordered products of increments, and its antisymmetric part
   is the signed area swept between each pair of coordinates, which changes when frames are reordered. Level 3 holds
   ordered triples. The nearest rows differ as follows:
@@ -2001,12 +2003,15 @@ the UniAD read, and H27 is not read here.
     be aligned with the components.
 - **Recipe.** `j65_bicluster.py`: each failing route is m15's point (window mean of `driving_queries` L8, standardised,
   PCA 32 on all routes, scores standardised; `j59_topo.failing_clouds`). Spectral co-clustering (Dhillon 2001,
-  sklearn `SpectralCoclustering`, `random_state` 0; not yet checked against the citation ledger) needs a non-negative
+  KDD pp. 269-274, sklearn `SpectralCoclustering`, `random_state` 0; record verified 2026-12-20, cite audit r28) needs a non-negative
   matrix, so each score is split into its positive and negative parts (64 columns, as j40): a column is one component
   in one direction. Co-clustering at k cuts routes and columns into k paired blocks. Each route is in exactly one
   block at each k; an axis is a block's routes. k = 2, 3, 5, continued to 10 distinct axes (A2), largest first within
   a k; pooled window source first, then whole-route L8 (m23's order, as j59 and j62). Co-clustering scales each route
-  by its total mass, so it reads a route's profile over the columns, not its size. Tests: `tests/test_j65_bicluster.py`
+  by its total mass, so it reads a route's profile over the columns, not its size. (Corrected 2026-12-20, cite audit
+  r28: the scaling does not make the grouping blind to size. Rescaling every failing route to unit mass changes the
+  k = 2 and k = 3 partitions almost completely, adjusted Rand index −0.04 and 0.03, and k = 5 to 0.32, while other
+  seeds and a global rescaling leave them unchanged, 0.97 to 1.00; measured.) Tests: `tests/test_j65_bicluster.py`
   (planted 15-route, 3-component block recovered with all its routes and components in 10 of 10 draws, at most 2 noise
   routes joining; sign split; co-membership distance; determinism under a seed).
 - **Label-free checks** printed by the script before scoring: the co-membership distance between two routes is the

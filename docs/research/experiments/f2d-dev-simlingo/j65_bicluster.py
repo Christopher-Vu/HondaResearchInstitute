@@ -13,16 +13,23 @@ matrix, so each score is split into its positive and negative parts (64 columns,
 component in one direction. Co-clustering at k cuts the routes and the columns into k blocks at once, each route
 block paired with one column block. A route's axis is its block; blocks at k = 2, 3, 5, continued to 10 distinct
 axes (cache_methods.axes_from_partitions, A2). Every route is in exactly one block at each k.
+sklearn scales the matrix as D_r^-1/2 X D_c^-1/2 (row and column sums D_r, D_c) and divides the row singular vectors
+by sqrt(D_r) again before k-means. That does not make the grouping blind to a route's size: on H21b's failing routes,
+rescaling every route to unit mass gives adjusted Rand index -0.04, 0.03 and 0.32 against the original partition at
+k = 2, 3, 5, while other seeds and a global rescaling give 0.97 to 1.00 (cite audit r28, 2026-12-20, measured).
 
 --method plaid (j66): a plaid layer search (Lazzeroni and Owen 2002; binary least squares as Turner et al. 2005) on the
 same sign-split matrix minus its grand mean (a constant background; no route effect is removed, so a route's size is
-kept, which co-clustering's scaling drops). A layer is a block of routes and columns with one constant excess mu > 0.
+kept; j66's reason said co-clustering's scaling drops size, which cite audit r28 found it does not, see above).
+A layer is a block of routes and columns with one constant excess mu > 0.
 It is grown from one start per route (that route's high-side columns, and the routes whose mean over them is above
 half the route's own; a start from the leading singular pair of the residual gave a diffuse block that the release
 rule emptied, so no layer, on H21b and on its shuffles) and the best by importance is kept. Growing alternates: a route joins if its mean
 over the block's columns exceeds mu / 2 (adding the layer lowers its squared residual), a column likewise over the
 block's routes, and at each update a route or column whose block residual is above 30% of its block sum of squares is
-dropped (release 0.7, biclust's default). A layer is kept if its importance |R| |C| mu^2 exceeds that of a layer fitted on
+dropped (release 0.7, biclust's default; biclust instead prunes in a separate phase after its membership updates
+and divides each sum by its degrees of freedom, R/plaid.r, checked by cite audit r28). A layer is kept if its
+importance |R| |C| mu^2 exceeds that of a layer fitted on
 each of 3 shuffles of the residual; then mu is subtracted on the block and the next layer is fitted, up to 10. A route
 may be in several layers or none; an axis is one layer's routes, in the order the layers were fitted.
 
@@ -61,7 +68,8 @@ def split_signs(points: np.ndarray) -> np.ndarray:
 
 def cocluster(matrix: np.ndarray, k: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
     """Row and column labels of spectral co-clustering into k blocks. A tiny constant keeps empty rows or columns
-    (all zero) from dividing by zero in the bistochastic scaling."""
+    (all zero) from dividing by zero in the row and column scaling D_r^-1/2 X D_c^-1/2 (sklearn's _scale_normalize;
+    named "bistochastic" here until cite audit r28, but bistochastic scaling is SpectralBiclustering's option)."""
     model = SpectralCoclustering(n_clusters=k, random_state=seed).fit(matrix + 1e-9)
     return model.row_labels_, model.column_labels_
 
