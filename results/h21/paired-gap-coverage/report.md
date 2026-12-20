@@ -168,6 +168,11 @@ Gate and sub-pool 0: 66 s. Six shard processes, BLAS pinned to one thread, 62 to
 sessions of the 3,000 s budget per shard (33 to 35 sub-pools, then the rest), about 75 minutes wall time in all.
 Disk: one cut cache pair (about 145 MB) per shard at a time in `$TMPDIR`; `results.json` is 3.1 MB.
 
+(Note 2026-12-20, consistency r6: `run.log` records 59 to 129 s per sub-pool, mean 84 s over all 300, not 62 to 110
+s, and 63 s for gate 3's sub-pool 0, the value `results.json` stores as `gate.subpool0_seconds`; the log does not
+time the whole gate, so "66 s" is not checked. No result depends on these times. Review r42 (bf22bafb) printed this
+result at `main.tex`:736 and :1531 and raised the post hoc count to 39.)
+
 Commands:
 
     PYTHONPATH=src /opt/miniconda3/bin/python results/h21/paired-gap-coverage/run.py gate
