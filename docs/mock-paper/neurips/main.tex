@@ -335,20 +335,26 @@ m03.
 % cite audit r11 (r10 item 4): principal components stay uncited on purpose: a standard step that makes no claim about any paper, and docs/paper cites no PCA source for it (header, lines 15-16)
 % design: PCA 32, cuts 2, 3, 5, up to 10 axes (docs/paper/methods.tex, The core recipe, m03) -- tag reused from ../main.tex
 % review 2026-12-10 r15 fix (a), concern 92: the code standardises the 32 components again before Ward, lists the clusters in cut order, largest first within a cut, and under amendment A2 continues the cuts (6, 7, ...) until 10 distinct clusters; "the distinct clusters, largest first ... up to 10" described none of the three (docs/research/experiments/f2d-dev-simlingo/cache_methods.py:15-16, :50-54, :76-77, :180; f2d-unpooled/unpooled_methods.py:78-79; docs/prereg-fail2drive.md:174-177; docs/prereg-views.md:104, "A2 distinct axes"; uniad_read.sh:128-134 builds every UniAD activation row with cache_methods.py)
-It standardises one summary vector per route, keeps 32 principal components fit
-on all routes and standardises them, builds a Ward hierarchical
+% review 2026-12-20 r40 fix (a), concern 247 (code audit r32 item 1): cache_methods.py calls PCA(n_components, random_state=seed) with the solver left on "auto"; sklearn 1.9.0's rule picks "randomized" when max(shape) > 500, n_components < 0.8 min(shape) and not (features <= 1000 and samples >= 10 x features), which holds for 593 x 896 and 393 x 896 (measured by r32: 7 power iterations at 32 components, 4 at 64); exact PCA keeps the stored m23 axes on H21b and H27-3 but not 3 of 10 on two-seed H27 (results/h21/code-audit-20261220-r32.md, item (a); docs/WHAT_BROKE.md 2026-12-20); test-pool, TF++ and UniAD shapes not run (inference from the rule only), so the text names the solver without a pool
+It standardises one summary vector per route, keeps 32 approximate principal
+components fit on all routes (sklearn's seeded randomized solver) and
+standardises them, builds a Ward hierarchical
 clustering~\citep{ward1963hierarchical} of the failing routes alone, and cuts
 the tree into 2, 3 and 5 clusters, then 6, 7 and so on until 10 distinct
 clusters are listed. These are the method's ranked \emph{axes}, in cut order and
 largest first within a cut.
 An axis is a set of failing routes that the method claims belong together.
+% review 2026-12-20 r40 fix (a), concern 247 (code audit r32 item 5): the 50-frame window slot equals the mean of the last 50 valid L8 frames before the failure (0 differences on all three pools); fewer than 50 frames precede the failure on 26 of 593 H21b routes (4.4%), 18 of 393 two-seed H27 (4.6%) and 29 of 589 three-seed H27 (4.9%), as few as 21, 27 and 12 frames; frames 0.25 s apart (results/h21/code-audit-20261220-r32.md, Method claims, window row; frames finding (b)); the SimLingo test pool was not checked
+On 4--5\% of dev-pool and H27 routes, fewer than 50 frames precede the failure,
+so the window is shorter.
 % measured: try count 216 -> 219 (docs/prereg-views.md, Rows) -- tag reused from ../main.tex
 % measured: running try count 250 after j47 ("247 + 3"), "H21b has now been read by 250 tries", no lead, nothing added to the comparison (results/h21/j45/report.md:4, Scores table, "methods tried"); review 2026-12-09 r5 fix (a)
 % measured: running count 258 after j55, "H21b has now been read by 258 tries", no lead (results/h21/j53/report.md:5; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1795, "255 + 3 = 258"; commit 9170eec, 2026-12-09); review 2026-12-09 r8 fix (a), concern 47
 % measured: running count 261 after j58, "H21b has now been read by 261 tries", no lead (results/h21/j56/report.md:5, :105; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1858, "258 + 3 = 261"; commit ca25307, 2026-12-09 09:20 PT); "at least" because tries run in parallel worktrees; review 2026-12-09 r9 fix (a), concern 47
 The finalists m23 and m40 came out of a search on SimLingo. Counting the three
-rows this plan added, the project had scored 219 configurations when the plan
-was tagged. Exploratory tries on the dev pool continued after the tag, and the
+% review 2026-12-20 r40 cut, paying for concern 247: "the project had scored 219 configurations when the plan was tagged. Exploratory tries on the dev pool continued after the tag, and the running count reached at least 325 by 2026-12-14, when the search was stopped; none of them entered this comparison" -> the text below; no fact lost
+rows this plan added, 219 configurations had been scored when it was tagged.
+Exploratory dev-pool tries continued after the tag, reaching
 % measured: running count 264 after j61, "H21b has now been read by 264 tries", no lead (results/h21/j59/report.md:5; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1918, "261 + 3 = 264"; commit 23ec23b, 2026-12-09 10:25 PT); recounted: the orchestrator's reconciled 230 (VARIANTS.md:1415) plus 34 try rows in the ten exploratory tables after it (VARIANTS.md:1477, :1506, :1545, :1576, :1625, :1675, :1728, :1780, :1842, :1901 hold 2, 10, 2, 3, 3, 3, 2, 3, 3, 3 rows, j26-j61) = 264; review 2026-12-09 r10 fix (a), concern 47
 % measured: running count 268 after j65, "267 + 1" (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2030; j62-j64 "264 + 3 = 267", :1985, results/h21/j62/report.md:5; j65 has no report.md, its row and score are VARIANTS.md:2030 only, commit 6ecc57d, 2026-12-09 15:49 PT); recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 38 try rows in the twelve exploratory tables after it (j26-j65; r10's ten tables hold 34, then :1968 holds 3 and :2028 holds 1) = 268; review 2026-12-09 r11 fix (a), concern 47
 % measured: running count 269 after j66, "267 + 2 = 269 methods tried", family stopped, no lead (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2031, :2033; results/h21/j65/report.md:3-6; commit 14b63eb, 2026-12-09 19:05 PT); recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1415), plus 39 try rows in the twelve exploratory tables after it (r11's 38, and the j65 table at :2028 now holds j65 and j66) = 269; review 2026-12-09 r12 fix (a), concern 47
@@ -370,8 +376,8 @@ was tagged. Exploratory tries on the dev pool continued after the tag, and the
 % measured: running count after j184 on main: Fisher-vector family j178 stopped at its label-free rule (not scored); kernel two-sample (MMD) family j183-j184 scored as tries 320-321, no lead (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md, j178+ and j183+ sections; results/h21/j178/report.md, results/h21/j183/report.md); 319 + 2 = 321; not reconciled, so "at least" stays; orchestrator 2026-12-14
 % measured: running count after j194 on main: density-peak family j188-j189 (tries 322-323) and label-free axis-order family j193-j194 (tries 324-325), no lead (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md, j188+ and j193+ sections; results/h21/j188/report.md, results/h21/j193/report.md); 321 + 4 = 325; not reconciled, so "at least" stays; orchestrator 2026-12-14
 % decision, not a result: the H21b method search was stopped on 2026-12-14 and m23 stays frozen (docs/STATUS.md, "2026-12-14 ~21:00 PT: the H21b method search is stopped (Jerry's decision); m23 stays frozen"; docs/JOURNAL.md, 2026-12-14 entry "The H21b method search is stopped and m23 stays frozen"; commit 4a09287); VARIANTS.md ends with the j193-j194 stop line, "323 + 2 = 325 methods tried", and holds no later try; "at least" stays, as 325 is still not an orchestrator-reconciled line; review 2026-12-14 r29 fix (c), concern 184; review 2026-12-19 r35 fix (d), concern 228 (r34 open item 225): the quoted STATUS time was ~23:50, the line reads ~21:00 (docs/STATUS.md:42), stop commit 4a09287 at 21:18:45 PT
-running count reached at least 325 by \mbox{2026-12-14}, when the search was
-stopped; none of them entered this comparison.
+at least 325 by \mbox{2026-12-14}, when the search stopped; none entered this
+comparison.
 % review 2026-12-20 r39, concern 244 (tag only): cite audits r29-r31 found nine scored tries whose code did not run as their rows describe: j18 (BIC choice bought by singular mixture components), j22 and j23 (dictionaries stopped after 0.88 of one pass, not 20 epochs), j36 (two-state cycles cut by the round cap), j38 and j39 (candidates not m03's groups) and j48-j50 (archetype fits stopped after one sweep) (docs/WHAT_BROKE.md, 2026-12-20 entries; results/h21/cite-audit-neurips-20261220-r29.md, -r30.md, -r31.md); each was still a scored reading of the dev pool, none was a candidate or entered this comparison, and no axis or score changed, so the counts 219 and at least 325, which count scored readings, stand; the paper names none of the nine, so no printed sentence counts them as tries of a named method
 % measured: freeze record: finalists chosen "on the full dev record (A2's list)": score on SimLingo's test pool (sprint_score.py, mean over gaps of the best Jaccard among the first 10 distinct axes; gaps PedestriansOnRoad, FullyBlocked, BadParking; m23 0.372, m40 0.398), the H21 seed-24 replication as context (CustomObstacles, Wall, PedestriansOnRoad; m23 0.364, "the gain is on Wall"), stability under resampling (docs/prereg-fail2drive.md:145, :191-195, :212-217; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:8-9, :120-123, :615, :672, :706, :718, :864, :911-918); SimLingo primary units incl. all three gaps (docs/research/comparison-table.md, Where the leads come from); later dev reports use CustomObstacles, PedestriansOnRoad, Wall (results/h21/top10-secondary/protocol.md:22-23); review 2026-12-09 r6 fix (a)
 % date: tag f2d-freeze-1 2026-11-16 23:03 PT (git tag); dev-pool seeds 25 and 26 first cached 2026-11-19, job 41570198 (docs/JOURNAL.md, 2026-11-19 entry "H21b caches built"); review 2026-12-09 r6 fix (a)
@@ -383,15 +389,16 @@ best match (the best Jaccard among a row's first 10 distinct axes, averaged over
 units) on SimLingo's test pool over three types fixed before the search,
 PedestriansOnRoad, FullyBlocked and BadParking (m23 0.372, m40 0.398), with
 stability under resampling and a replication on the dev pool's seed 24 as
-context. All three types are among this comparison's seven SimLingo primary
-units, but the score differs from this comparison's. Later dev reports use a
+% review 2026-12-20 r40 cut, paying for concern 247: "All three types are among this comparison's seven SimLingo primary units, but the score differs from this comparison's" -> "All three are ... units, but the score differs"; no fact lost
+context. All three are among this comparison's seven SimLingo primary
+units, but the score differs. Later dev reports use a
 different three, CustomObstacles, PedestriansOnRoad and Wall.
 % measured: seeds 25-26 caches built by Savio job 41570198 at main 090f0fa (2026-11-19 02:30 PT), journal commit eab6cc7 2026-11-19 10:36 PT (docs/JOURNAL.md, 2026-11-19 entry "H21b caches built"); drives queued, arrays 41405003/41405006 with scoring 41405007/41405008, recorded in commit 71cf60a 2026-11-16 17:00 PT, "before Chris freezes finalists" (docs/STATUS.md:442; docs/JOURNAL.md, 2026-11-16 entry "H21b: Jerry's second dev pool gets two more traffic seeds"); review 2026-12-09 r7 fix (c)
 % measured: audit verdict for seeds 25 and 26: "Cannot tell whether outcomes were read. Not used by the selection"; no score on seed 25 or 26 entered the selection of m23 or m40 (V); drive end times and any read before the tag unrecorded (U) (results/h21/freeze-provenance.md:10-14, :18-21, :32-52); review 2026-12-09 r9 fix (c), concern 42
-The dev pool's seeds 25 and 26 were queued before the tag and first cached two
-days after it.
-No score on them entered the freeze, and the record cannot tell whether their
-outcomes were seen.
+% review 2026-12-20 r40 cut, paying for concern 247: two sentences joined ("were queued before the tag and first cached two days after it. No score" -> ", queued before the tag, were first cached two days after it; no score"); no fact lost
+The dev pool's seeds 25 and 26, queued before the tag, were first cached two
+days after it; no score on them entered the freeze, and the record cannot tell
+whether their outcomes were seen.
 
 \begin{table}[t]
 \centering
@@ -416,20 +423,23 @@ Row & What it reads & How it groups \\
   modes \\
 % review 2026-12-10 r16 cut: "the score is the median over runs" dropped here; the Intervals paragraph says it (docs/prereg-views.md:129; r19 pointer fix, cite audit r13 open item 2)
 \code{query-mean} & The query tokens (SimLingo driving queries, TF++ decoder
-  tokens, UniAD track queries), averaged over the 12.5\,s approach window & m03 \\
+  tokens, UniAD track queries), averaged over the 50-frame (12.5\,s) approach window & m03 \\
 \code{img-mean} & The image tokens (a SimLingo language-model layer, the TF++
   fused backbone grid, UniAD's last bird's-eye-view grid), averaged the same
   way & m03 \\
 % design: m23 = m03 on the 50-frame window at L8 plus the whole-route summary at L8; m40 = the window at L8 with PCA 64 plus the whole-route summary at L20 (docs/paper/methods.tex:114-124, from docs/prereg-fail2drive.md section 9); SimLingo has 24 layers (docs/JOURNAL.md, discovery sprint cache pass, "all 24 layers"); review 2026-12-09 r8 fix (d), concern 48
+% review 2026-12-20 r40 fix (c), concern 247 (code audit r32 item 2): pool_axes.py takes the two lists in turn (window first for m23 and m40) and skips an axis whose Jaccard with one already kept is 0.8 or more, stopping at 10; on H21b m23 skips 4 near-copies of its first axis (166, 159, 154, 139 routes) and m40 skips 5 (results/h21/code-audit-20261220-r32.md, Method claims, m23 row); "the two ranked lists merged" did not say how
 m23 (finalist) & SimLingo driving queries at layer 8 of 24, over the approach
-  window and over the whole route & m03 on each; the two ranked lists merged \\
+  window and over the whole route & m03 on each, alternated, skipping
+  near-copies (Jaccard $\geq 0.8$) \\
 m40 (finalist) & As m23, with 64 components for the window and layer 20 for
   the whole-route mean & As m23 \\
 % review 2026-12-10 r16 fix (d), concern 98: whole-route features are mean speed, share of frames below 0.5 m/s and log step count; acceleration only in the last 6 frames (b3_behaviour.py:7-10, :38-41); B3-infraction adds an axis for failing routes with no recorded infraction and ranks axes by size (b3_infractions.py:6-7)
 B3-behaviour & Logged speed and acceleration near the end, speed over the
   route, and infraction counts & Ward tree cut as in m03 \\
-B3-infraction & The infraction log & One axis per type and one for none,
-  largest first \\
+% review 2026-12-20 r40 fix (c), concern 247 (code audit r32 item 3): the "none" axis rule is right, but on H21b, both H27 pools and the stored SimLingo test-pool file every failing route has at least one infraction, so that axis is never formed (results/h21/code-audit-20261220-r32.md, Method claims, B3-infraction row); TF++ and UniAD not checked
+B3-infraction & The infraction log & One axis per type and one for none
+  (empty on SimLingo), largest first \\
 B7-pool & Statistics of a sparse dictionary's latents on the queries, after
   Dr.~VLA~\citep{swann2026sparse} & Latents ranked as a failure signal \\
 \bottomrule
@@ -467,7 +477,9 @@ random groups. After the final read we added a floor.
 % design: 10 disjoint axes, 100,000 draws per size on UniAD, 2,000 on SimLingo (results/h21/chance-floor/report.md, Nulls)
 It draws 10 disjoint random axes of one size from the failing routes and scores
 them with the same metric, 100{,}000 times per size on UniAD and 2{,}000 times
-on SimLingo. The \emph{floor} is the best mean over sizes.
+on SimLingo. The \emph{floor} is the best mean over sizes; on SimLingo, the
+% review 2026-12-20 r40 fix (c), concern 247 (code audit r32 item 4): chance.json simlingo.null2 sizes run 1 to 35 (357 failing // 10; 48-128 skipped as undrawable) and best_size is 35, the largest; uniad.null2 sizes 1 to 83, best_size 32, an interior peak (read here); the mean rises with size over SimLingo's whole drawable range (r32 floor rerun); a post hoc overlapping-axes variant in r32 (scratch, no protocol, not printed) peaks at size 96, 0.0638 against 0.0625, so the cap is about 0.001
+largest that fits (35 routes).
 % measured: floors 0.06246 (s = 35, SimLingo) and 0.03064 (s = 32, UniAD) (results/h21/chance-floor/chance.json simlingo.null2 and uniad.null2 best_size_mean; report.md sections A and C)
 It is 0.062 on SimLingo's primary units and 0.031 on UniAD's. Within disjoint,
 single-size draws, picking the best size after seeing the scores makes this
@@ -978,14 +990,15 @@ limit below in full.
         move a score a long way (Appendix~\ref{app:full}). A tie is not evidence of no difference: on
         UniAD the upper ends allow activation leads of up to 0.138 and 0.160.
   % measured: 42 intervals, B3-infraction lower end 0.002, m23 upper end -0.002 (comparison-table.md, Final UniAD read) -- tag reused from ../main.tex
-  % measured (review 2026-12-14 r30, concern 193): the further checks this paper reports, one result folder each, every one with a protocol.md and first committed 2026-12-07 to 2026-12-20 (r35: was 2026-12-18, before D29; r39: was 2026-12-19, before D34), after the final read (2026-11-25): results/h21/{selection-inflation, h27-selection-inflation, h27-m15-vs-m23, h27-m15-vs-m23-ci, h27-m15-vs-m23-refit, pool-size, pool-size-img, h27-pool-size, best-of-n-null, h27-seed-pairs, h27-window-topk, floor-ratio-ci, two-seed-floor, bca-floor, interval-calibration, interval-calibration-size, h27-interval-calibration, rank-transfer, rank-transfer-why, freeze-rule, seed-repeat-inflation, pair-influence, pair-influence-refit, small-axis-displacement, method-search-synthesis-20261214, metric-admission-sensitivity, per-seed-floor, top10-secondary, resample-key, failure-type-null, failure-type-null-pairs, pair-collapsed-rescore, h27-three-seed-robust, h27-three-seed-sens, h27-three-seed-metric-admission, h27-three-seed-bca} and results/h27/fixed-units = 37 (git log --reverse per folder; ls; review 2026-12-18 r32, concern 208: h27-three-seed-robust, protocol 40294856 2026-12-18 21:52 PT, added when Section 4.2 printed its interval; review 2026-12-19 r35, concern 229: h27-three-seed-sens (D29), protocol 3e2f5b93 2026-12-19 03:41 PT, added when Appendix E printed its fold result; review 2026-12-20 r36, concern 232: h27-three-seed-metric-admission (D32), protocol 8cc7ebe2 2026-12-19 19:43 PT, added when Appendix G printed its three-seed grid share; review 2026-12-20 r39, concern 245: h27-three-seed-bca (D34), protocol 46f6842f 2026-12-20 00:43 PT, added when Section 4.2 and Appendix E printed its BCa interval for the paired gap); chance-floor, freeze-provenance.md (an audit) and rescore-final (the independent rescore) are not counted; no correction across them is computed anywhere
+  % measured (review 2026-12-14 r30, concern 193): the further checks this paper reports, one result folder each, every one with a protocol.md and first committed 2026-12-07 to 2026-12-20 (r35: was 2026-12-18, before D29; r39: was 2026-12-19, before D34), after the final read (2026-11-25): results/h21/{selection-inflation, h27-selection-inflation, h27-m15-vs-m23, h27-m15-vs-m23-ci, h27-m15-vs-m23-refit, pool-size, pool-size-img, h27-pool-size, best-of-n-null, h27-seed-pairs, h27-window-topk, floor-ratio-ci, two-seed-floor, bca-floor, interval-calibration, interval-calibration-size, h27-interval-calibration, rank-transfer, rank-transfer-why, freeze-rule, seed-repeat-inflation, pair-influence, pair-influence-refit, small-axis-displacement, method-search-synthesis-20261214, metric-admission-sensitivity, per-seed-floor, top10-secondary, resample-key, failure-type-null, failure-type-null-pairs, pair-collapsed-rescore, h27-three-seed-robust, h27-three-seed-sens, h27-three-seed-metric-admission, h27-three-seed-bca, pca-solver-sensitivity} and results/h27/fixed-units = 38 (git log --reverse per folder; ls; review 2026-12-18 r32, concern 208: h27-three-seed-robust, protocol 40294856 2026-12-18 21:52 PT, added when Section 4.2 printed its interval; review 2026-12-19 r35, concern 229: h27-three-seed-sens (D29), protocol 3e2f5b93 2026-12-19 03:41 PT, added when Appendix E printed its fold result; review 2026-12-20 r36, concern 232: h27-three-seed-metric-admission (D32), protocol 8cc7ebe2 2026-12-19 19:43 PT, added when Appendix G printed its three-seed grid share; review 2026-12-20 r39, concern 245: h27-three-seed-bca (D34), protocol 46f6842f 2026-12-20 00:43 PT, added when Section 4.2 and Appendix E printed its BCa interval for the paired gap; review 2026-12-20 r40, concern 248: pca-solver-sensitivity (D38), protocol 4b95a595 2026-12-20 08:13 PT, added when Appendix E printed its exact-PCA reading); chance-floor, freeze-provenance.md (an audit) and rescore-final (the independent rescore) are not counted; no correction across them is computed anywhere
   % review 2026-12-14 r30 fix (c), concern 193: the paper reported many post hoc checks but gave their number nowhere; the count goes into this bullet, on the line "0.002." already took, and into Appendix G's matching bullet
   % review 2026-12-18 r32 fix (c), concern 208: 33 -> 34, D27 (results/h21/h27-three-seed-robust/) is now printed in Section 4.2; the same count is in Appendix G and checklist item 7
   % review 2026-12-19 r35 fix (c), concern 229: 34 -> 35, D29 (results/h21/h27-three-seed-sens/) is now printed in Appendix E's three-seed paragraph; the same count is in Appendix G and checklist item 7
   % review 2026-12-20 r36 fix (c), concern 232: 35 -> 36, D32 (results/h21/h27-three-seed-metric-admission/) is now printed in Appendix G's secondary-metric item; the same count is in Appendix G and checklist item 7
   % review 2026-12-20 r39 fix (c), concern 245: 36 -> 37, D34 (results/h21/h27-three-seed-bca/) is now printed in Section 4.2 and Appendix E (the BCa interval of m23's three-seed paired gap); the same count is in Appendix G, checklist item 7 and the Timeline row, now dated 2026-12-20
+  % review 2026-12-20 r40 fix (c), concern 248: 37 -> 38 (D38, results/h21/pca-solver-sensitivity/, the exact-PCA reading printed in Appendix E; folder list in Section 6's tag)
   \item \textbf{Many intervals, none corrected.} The final table holds 42
-        intervals; two exclude 0 by only 0.002. The 37 post hoc checks of the
+        intervals; two exclude 0 by only 0.002. The 38 post hoc checks of the
         dev pool and H27 add more, all descriptive.
   % design: spec writer and hazard list claude-opus-5-5 (docs/prereg-closed-loop.md:66-71); caption row is H25's method, run once on 200 SimLingo seed-24 routes (docs/prereg-views.md:26, :109; docs/STATUS.md, 2026-11-13 entry "H24 and H25 are read")
   \item \textbf{One outside language model.} It describes the frames, wrote
@@ -1282,14 +1295,15 @@ Behaviour, which is refit too, did not rise (1.57 at 34 pairs, 1.48 on the full
 pool), so the trend is not common to every refit row. At 34 pairs single draws ranged from
 0.83 to 2.71 for m23, so small pools are noisy.
 % measured (post hoc, protocol efb2b82 committed before run.py): 20 draws per size; three-seed pool 34-pair medians m23 1.76, m40 1.70, query-mean 1.70, full pool 2.11, 1.86, 2.32, so rises +0.35 ("no_conclusion"), +0.16 ("not_size_dependent") and +0.62 ("size_dependent"), bars above 0.5 and below 0.3; the first 10 draws equal ../pool-size/draws.json (largest difference 0.0); m23 34-pair range over 20 draws 0.83 to 2.71, as over 10; rises at two seeds per pair m23 +0.72 (no24, seeds 25-26), +0.19 (no25), +0.48 (no26), +0.02 (H27), query-mean +1.05, +0.15, +0.68, +0.59; refit verdicts replicates, does not, no conclusion, does not, so "not seen at two seeds per pair"; each rise rests on one 100-pair pool; medians over overlapping sub-pools, no intervals (results/h21/h27-pool-size/report.md:10-16, :26-34, :63-70, :79-89; summary.json a and cells, read here); review 2026-12-12 r21 fix (c), concern 130
-A follow-up with its own protocol committed first doubled the draws to 20 per
+% review 2026-12-20 r40 cut, paying for concern 248 (Appendix E's exact-PCA sentence): "A follow-up with its own protocol committed first" -> "A follow-up, protocol first,", the wording used elsewhere in the appendices; "a single" -> "one"; no fact lost
+A follow-up, protocol first, doubled the draws to 20 per
 size and ran the same check on the dev pool's three two-seed pools and on H27.
 On 20 draws the three-seed rise weakens: m23's 34-pair median is 1.76, so it
 rises 0.35 to the full pool, short of the 0.5 that the check calls
 size-dependent, and m40 rises 0.16; \code{query-mean} still rises 0.62. At two
 seeds per pair m23 rises 0.72, 0.19 and 0.48 on the three dev pools and 0.02
 on H27, so by that check's rule the rise is not seen at two seeds per pair.
-Each rise rests on a single 100-pair pool, and the medians of overlapping
+Each rise rests on one 100-pair pool, and the medians of overlapping
 sub-pools carry no interval.
 
 % measured (post hoc, protocol 27c8cc5 committed before run.py 0345644, outputs 14dadb2, report 0ef575c): dev pool H21b, units CustomObstacles, PedestriansOnRoad and Wall, rank-averaged best match; each null try pools its groups source first with whole-route L8, as m23 does; m15 = m23's approach-window list (L8, 50-frame window, m03); null A (random bijection of the 174 failing routes applied to m15's axes, sizes and nesting kept) reaches m23's 0.2884 in 0 of 20,000 single draws (maximum 0.280); null B (Ward on Gaussian random projections of m15's PCA-32 space, k in 2-32) reaches it in 927 of 20,000 (4.6%); best of 300 under null B has median 0.346; locked reading at N = 300 "ordinary for a best-of-300", stable under the pair bootstrap ([-0.290, -0.006]); at N = 53 "ordinary", "not stable under pair resampling" ([-0.194, +0.001]); m23 meets null B's best-of-N median at N about 15; independent draws overstate the chance maximum for correlated tries, which biases the reading towards "ordinary"; null B lives in m15's space, which carries signal (results/h21/best-of-n-null/report.md:9-32, Limits; protocol.md:30-58); review 2026-12-13 r23 fix (c), concern 153: landed on main after r22's read (8d63b9c) and was not in the paper; no lead over B3-behaviour is stated here (D13 guard)
@@ -1439,8 +1453,10 @@ Five rows have a dev-pool reference: their ratios on the dev pool's three
 two-seed pools, which are close to the fresh pool in size (393 to 398 routes, 108 to
 122 failing). Table~\ref{tab:h27} sets each fresh ratio beside that range. The
 two finalists fell below theirs (m23 1.27 against 1.64 to 2.00; m40 1.38 against
-1.65 to 1.95), and so did the infraction log, which is never fitted or selected
-(1.89 against 2.00 to 2.18). j09, a searched configuration that was not
+% review 2026-12-20 r40 cut, paying for concern 248: "which is never fitted or selected" -> "never fitted or selected"; no fact lost
+1.65 to 1.95), and so did the infraction log, never fitted or selected
+% review 2026-12-20 r40 cut, paying for concern 248: "j09, a searched configuration that was not selected," -> "j09, searched but not selected,"; no fact lost
+(1.89 against 2.00 to 2.18). j09, searched but not
 selected, and behaviour stayed within 0.02 of their lower ends (1.62 against
 1.60 to 1.77; 1.19 against 1.17 to 1.51). \code{query-mean} has no two-seed
 reference and is at 1.70. A winner's curse would push the selected rows below
@@ -1451,7 +1467,8 @@ dev pool to H27 while m23 fell (Seed copies, below).
 % measured (post hoc, protocol efb2b82 committed before run.py): matched size and two seeds per pair, medians over 20 draws at 34, 50 and 67 pairs and the full pool at 100; H27 m23 minus the lowest two-seed dev pool -0.015, -0.20, -0.31, -0.37, "lower" at all four sizes (verdict all_sizes); B3-infraction -0.02, +0.10, +0.02, -0.12, lower at 34 and 100 only; m40 +0.04, +0.06, -0.14, -0.27; paired check, H27 m23 below the two-seed mean in 8 of 12 usable draws at 34 pairs, 14 of 20 at 50 and 16 of 20 at 67; at 34 pairs the median draw scores one unit; no intervals (results/h21/h27-pool-size/report.md:17-19, :36-51, :79-89; summary.json b, read here); review 2026-12-12 r21 fix (c), concern 131
 % review 2026-12-13 r22 fix (c), concern 147 (r21's D14 open item): "At 34 pairs it is nominal" (results/h21/h27-pool-size/report.md:17-19); at 34 pairs the median draw admits one unit (report.md:55-61); paired check on the same pair set: H27's m23 below the mean of the three two-seed pools in 8 of 12 usable draws at 34 pairs (8 dropped for lack of units), 14 of 20 at 50 and 16 of 20 at 67, no size flagged fragile (report.md:47-49); resumed worker 20261213-054634-18546 folded the counts into the existing sentence, since a separate three-line sentence pushed the next paragraph over and left a stretched page 15
 % review 2026-12-19 r34 fix (c), concern 223: the sentence below had no post hoc label; the report opens "Post hoc, exploratory" (results/h21/h27-pool-size/report.md:3); "later" alone read as a planned step
-A later post hoc check, with its protocol committed first, matched size and two seeds
+% review 2026-12-20 r40 cut, paying for concern 248: "with its protocol committed first" -> "protocol first", as elsewhere in this appendix; no fact lost
+A later post hoc check, protocol first, matched size and two seeds
 per pair: on random subsets of 34, 50 and 67 pairs (medians of 20 draws) and
 on the full pools, H27's m23 is below all three two-seed dev pools at every
 size, by 0.015 (nominal) to 0.37. The infraction log is also lower at 34 and
@@ -1463,7 +1480,8 @@ usable draws at 34 pairs, 14 of 20 at 50 and 16 of 20 at 67.
 % measured (post hoc): no24 m23 percentile lower end 1.02 (results/h21/two-seed-floor/report.md:10-13); BCa 1.54, basic 1.44 (results/h21/bca-floor/report.md:10-12); coverage on 300 real 50-pair H21b sub-pools against the full-pool ratio: m23 lower-end miss BCa 37/300 = 0.123, basic 31/300 = 0.103, percentile 0/300, calibrated about 0.025; "(a) does not survive. H27's m23 point, 1.27, is above no24's percentile m23 lower end, 1.02" (results/h21/interval-calibration/report.md:13-16, :37, :108-113; protocol b9b6d1d before run.py e5edee7; recounted from results.json records in this review); review 2026-12-09 r11 fix (a), concern 63
 % review 2026-12-09 r12 fix (d), concern 72: the interval details of this paragraph (2,000 sets of 67 pairs, 1.8% to 7.5%, -0.70 [-1.70, -0.16], percentile 1.02, BCa 1.54, basic 1.44, 300 sub-pools of 50 pairs, 12.3%, 10.3%, 2.5%) were already in Appendix E with their tags and are now given only there
 % review 2026-12-10 r17 fix (b), fresh pass: the summary named only the two checks that read "not apart"; the 67-pair check reads m23's drop as "outside H21b's matched-size noise" by its protocol's rule, -0.70 [-1.70, -0.16], while its sensitivity [-2.21, +0.29] and D1 [-1.50, +0.50] intervals include 0 and its report says "Read the m23 result as weak" (results/h21/floor-ratio-ci/report.md:10-16; protocol 07efa8e before run.py 97cbdb0, checked with git merge-base in this review); the numbers stay in Appendix E
-Post hoc interval checks, each with its protocol committed before it ran, do
+% review 2026-12-20 r40 cut, paying for concern 248: "each with its protocol committed before it ran" -> "each protocol first", the wording used elsewhere in this appendix; no fact lost
+Post hoc interval checks, each protocol first, do
 % review 2026-12-12 r21 fix (d), concern 136 (cite audit r14 fix 5, carried by r20 and cite audit r16): the report calls only the finite-population interval [-2.21, +0.29] "the sensitivity interval"; [-1.50, +0.50] is the D1 refit check (results/h21/floor-ratio-ci/report.md:13-14), as "Against random dev-pool sets" below names them
 not set m23 clearly apart. Against random 67-pair dev sets its drop has
 an interval below 0, but a sensitivity variant and a refit check both include 0. The fresh 1.27 lies inside m23's percentile
@@ -1475,6 +1493,11 @@ two-seed dev pools, and a coverage test withdrew a reading from
 bias-corrected and accelerated (BCa)~\citep{efron1987better} and basic intervals~\citep{davison1997bootstrap}, which had put it below (details below). With the
 unit set and GPU type changed, the locked reading is no conclusion and
 these comparisons are descriptive.
+% measured (post hoc, descriptive; D38, protocol 4b95a595 committed 2026-12-20 08:13 PT before run.py 9ed6d1c2, report f3a3266b): rebuilt under exact PCA (svd_solver full) and PCA seeds 1-4, m23's two-seed H27 ratio is 1.2706 [0.796, 1.407] under seeds 0, 2, 4 and 1.2524 [0.792, 1.373] under exact PCA and seeds 1, 3, class no_conclusion in all six arms; m40's three-seed ratio interval excludes 1 under seed 0 [1.085, 2.936], exact [1.029, 3.030], seeds 1 and 4, and includes 1 under seeds 2 [0.830, 2.797] and 3 [0.949, 2.984] (results/h21/pca-solver-sensitivity/results.json pools.h27.arms.*.m23.ratio, pools.h27x3.arms.*.m40.ratio, read here; report.md, Answer and table); test pool, TF++ and UniAD axes not rebuilt (report.md, What this cannot show)
+% review 2026-12-20 r40 fix (c), concern 248: D38 printed here, one sentence, because Section 3 now says the PCA is approximate and the locked reading rests on it; the post hoc count goes 37 -> 38 in Section 6, Appendix G, checklist item 7 and the Timeline row (already dated 2026-12-20)
+Post hoc, exact PCA gives m23 1.25, still no conclusion; m40's three-seed
+interval against 1 moves with the PCA seed; test-pool, TF++ and UniAD axes are
+unchecked.
 
 \paragraph{Against random dev-pool sets.}
 % measured (post hoc): 2,000 refit draws of 67 dev-pool pairs; share of draws at or below the fresh point m23 1.8%, m40 4.2%, B3-infraction 7.5%, B3-behaviour 4.6%; fresh minus draws m23 -0.70 [-1.70, -0.16], m40 -0.53 [-1.61, +0.03], B3-infraction -0.32 [-1.16, +0.04], B3-behaviour -0.38 [-1.10, +0.21]; m23 sensitivity (draws stretched by 1/sqrt(0.33) = 1.74) [-2.21, +0.29]; D1 (fresh rows refit per draw) [-1.50, +0.50]; fresh m23 fixed-axes bootstrap median 1.08 [0.80, 1.41]; 1,805 of 2,000 draws admit 4 to 6 units; rows m23, m40, B3-infraction, B3-behaviour only (results/h21/floor-ratio-ci/report.md, Answer, Parts 1-2, Deviations; protocol 07efa8e committed before run.py 97cbdb0, report 6c50131); replaces the ten-draw comparison; review 2026-12-09 r6 fix (c)
@@ -1664,6 +1687,7 @@ their ranges, and m23 would have read ``held''.
 % measured (post hoc): H27 top-10 ratios m23 1.29, m40 1.32, B3-behaviour 1.57, B3-infraction 1.73; top-10 separates no pair; B3-infraction minus B3-behaviour top-10 +0.021 [-0.023, 0.051] (results/h21/top10-secondary/report.md, H27 table and reading 1-3; protocol 1fa0f5a committed before run.py); review 2026-12-09 r5 fix (c)
 % review 2026-12-19 r34 fix (c), concern 223: the sentence below had no post hoc label; the report opens "Post hoc, exploratory", exploratory, descriptive" (results/h21/top10-secondary/report.md:3; protocol 1fa0f5a committed before run.py); Appendix G already calls it post hoc
 Under the plan's secondary metric, computed post hoc (Appendix~\ref{app:limits}), m23's fresh
+% review 2026-12-20 r40, concern 248 (tag only): under exact PCA (D38, post hoc) m23's two-seed top-10 ratio is 1.664 rather than the stored 1.289, which would put it above behaviour's 1.57 at the point; its top-10 interval against behaviour includes 0 in every arm (-0.036 [-0.144, +0.038] stored, +0.012 [-0.112, +0.106] exact; results/h21/pca-solver-sensitivity/report.md, What changes), so "no pair of the seven rows is separated" holds; the sentence describes the stored axes and is left as printed
 ratio is about the same (1.29), but behaviour's rises to 1.57, above both
 finalists, and no pair of the seven rows is separated, the infraction log's
 lead over behaviour included.
@@ -1823,7 +1847,8 @@ sample of PlanT's released training set, is a different kind of control.
         % review 2026-12-19 r35 fix (c), concern 229: 34 -> 35 (D29, printed in Appendix E's three-seed paragraph; folder list in Section 6's tag)
         % review 2026-12-20 r36 fix (c), concern 232: 35 -> 36 (D32, printed in the secondary-metric item below; folder list in Section 6's tag)
         % review 2026-12-20 r39 fix (c), concern 245: 36 -> 37 (D34, the BCa interval of m23's three-seed paired gap, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
-        The 37 post hoc checks add more.
+        % review 2026-12-20 r40 fix (c), concern 248: 37 -> 38 (D38, results/h21/pca-solver-sensitivity/, the exact-PCA reading printed in Appendix E; folder list in Section 6's tag)
+        The 38 post hoc checks add more.
   % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
   \item \textbf{Rounding.} The UniAD scores used for the floors are recomputed
         from table values printed to three decimals. Behaviour's gap to the floor
@@ -2041,7 +2066,7 @@ Date & Event \\
 % date: 2026-12-18, D27 protocol 40294856 (21:52 PT) before run.py, results and report 0d35cd8d (22:48 PT) (git log --reverse -- results/h21/h27-three-seed-robust); post hoc and descriptive, no method chosen, VARIANTS.md unchanged (results/h21/h27-three-seed-robust/report.md, header); review 2026-12-18 r32 fix (c), concern 208: Section 4.2 now prints this interval, the latest result the body reports, so the Timeline gets a row under r31's rule; the other 33 post hoc checks have no row (r31, concern 200: each is called post hoc where printed, and all fall on or before the 2026-12-14 row); r37: that row is folded into the 2026-12-19 row below
 % review 2026-12-20 r37 fix (d), r36 open item (Timeline): D29 and D32 (2026-12-19) fell after the last row, which broke r31's rule that every post hoc check falls on or before a dated row; rule from r37: rows are the plans, freezes, reads, the chance floor and the search stop, and the 36 post hoc checks of Section 6 are one row, dated by the last of them; the 2026-12-18 row (D27's interval, which Section 4.2 prints) is one of the 36 and folds into it; first commits 2026-12-07 (pool-size, selection-inflation) to 2026-12-19 (h27-three-seed-metric-admission, h27-three-seed-sens) (git log --reverse per folder of Section 6's tag, this review)
 % review 2026-12-20 r39, concern 245: D34 (h27-three-seed-bca, protocol 46f6842f 2026-12-20 00:43 PT; git log --reverse -- results/h21/h27-three-seed-bca) is now printed, so it joins the post hoc row under r37's rule: 37 checks, the last first committed 2026-12-20, so the row's date moves from 2026-12-19 to 2026-12-20
-2026-12-20 & 37 post hoc checks of the dev pool and H27 since 2026-12-07, all descriptive \\
+2026-12-20 & 38 post hoc checks of the dev pool and H27 since 2026-12-07, all descriptive \\
 % review 2026-12-09 r11 fix (d): the open row moved below the last dated row
 Open & Independent rescore and the chance rival: wait for the rows' groups \\
 \bottomrule
@@ -2165,7 +2190,8 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   % review 2026-12-19 r35 fix (c), concern 229: 34 -> 35 (D29, printed in Appendix E's three-seed paragraph; folder list in Section 6's tag)
   % review 2026-12-20 r36 fix (c), concern 232: 35 -> 36 (D32, printed in Appendix G's secondary-metric item; folder list in Section 6's tag)
   % review 2026-12-20 r39 fix (c), concern 245: 36 -> 37 (D34, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
-  Neither the 42 final intervals nor those of the 37 post hoc checks are
+  % review 2026-12-20 r40 fix (c), concern 248: 37 -> 38 (D38, results/h21/pca-solver-sensitivity/, the exact-PCA reading printed in Appendix E; folder list in Section 6's tag)
+  Neither the 42 final intervals nor those of the 38 post hoc checks are
   corrected for each other (Section~\ref{sec:discussion}).
 
 \item {\bf Experiments compute resources}
