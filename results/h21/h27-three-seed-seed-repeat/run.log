@@ -1,0 +1,102 @@
+h21b part 2 scored
+h21b part 3 scored
+h21b part 1 scored
+h27x3 part 2 scored
+h27x3 part 3 scored
+h27x3 part 1 scored
+all gates passed
+{
+ "part1": {
+  "pools": {
+   "h21b": {
+    "R1_random": "all rows",
+    "R1_random_rows": [
+     "B3_behaviour",
+     "B3_infraction",
+     "img-mean-allseq",
+     "j09",
+     "m23",
+     "m40",
+     "query-mean"
+    ],
+    "R1_m23": "between"
+   },
+   "h27x3": {
+    "R1_random": "all rows",
+    "R1_random_rows": [
+     "B3_behaviour",
+     "B3_infraction",
+     "img-mean-allseq",
+     "j09",
+     "m23",
+     "m40",
+     "query-mean"
+    ],
+    "R1_m23": "between"
+   }
+  },
+  "R1_random": "agrees",
+  "R1_m23": "agrees",
+  "clear": true
+ },
+ "part2": {
+  "R2_carrier": {
+   "h21b": {
+    "cells": {
+     "scenario-any": "floor",
+     "scenario-majority": "floor",
+     "pair-any": "floor"
+    },
+    "clear": true,
+    "reading": "floor"
+   },
+   "h27x3": {
+    "cells": {
+     "scenario-any": "floor",
+     "scenario-majority": "floor",
+     "pair-any": "floor"
+    },
+    "clear": true,
+    "reading": "floor"
+   }
+  },
+  "R2_gap": {
+   "route_label": "includes",
+   "cells": {
+    "scenario-any": {
+     "label": "includes",
+     "versus_route": "agrees",
+     "share_of_route_gap": 0.6243804235296471
+    },
+    "scenario-majority": {
+     "label": "includes",
+     "versus_route": "agrees",
+     "share_of_route_gap": 0.8362229429062081
+    },
+    "pair-any": {
+     "label": "includes",
+     "versus_route": "agrees",
+     "share_of_route_gap": 0.5377422384142928
+    }
+   },
+   "clear": true,
+   "label": "includes"
+  }
+ },
+ "part3": {
+  "m23_ratio": {
+   "pools": {
+    "h21b": "pool size carries it",
+    "h27x3": "seed copies carry part of it"
+   },
+   "clear": false
+  },
+  "m23_lead_over_B3_behaviour": {
+   "pools": {
+    "h21b": "pool size carries it",
+    "h27x3": "pool size carries it"
+   },
+   "clear": true
+  }
+ }
+}

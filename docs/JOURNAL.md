@@ -241,6 +241,36 @@ alone have a 0/0 ratio in that draw. That draw is left out of those cells' ratio
 "Deviation D1"). A `research/findings.md` sub-bullet records the four readings under the metric-admission bullet.
 Nothing is left unfinished.
 
+
+---
+
+## 2026-12-19 — D33: seed copies on the three-seed H27 pool count for little beyond the floor
+
+Laptop worker 20261219-193900-14839 ran robustness check D33 (standing backlog item 4). Each Fail2Drive pair runs
+under three seeds, so most failing routes have **seed copies**: the same pair and role under another seed. An earlier
+check (`results/h21/seed-repeat-inflation/`) asked whether those copies inflate the scores, but it compared H21b
+(three seeds) with a two-seed H27 pool. The three-seed H27 pool has H21b's shape, so this session asked the same
+questions at matched seed count. The protocol was committed first (5cb35616); `run.py` and tests are 5410b427. Stored
+axes only: nothing was refit, no method was chosen, and no locked reading changed.
+
+- **Every row groups seed copies** (measured). On both pools, all seven rows put a route's copies in the same top-10
+  axis more often than random axes of the same sizes do; none of 2,000 random draws reached any row. m23 sits between
+  the two unfitted logs (B3-behaviour and B3-infraction) on both pools, so this is a property of the pool, not of m23.
+- **Counting copies once lowers ratios through the floor** (measured). The random floor rises 1.25 to 1.61 times while
+  m23's score moves by at most 0.022, so its ratio falls by 0.53 to 0.98. The floor term carries that fall in every
+  cell on both pools.
+- **The three-seed-minus-H21b gap for m23 keeps its reading** (measured). It is +0.67 [−0.21, +1.38] at route level
+  (D27) and +0.36 to +0.56 with copies collapsed, every interval including 0.
+- **m23's lead over B3-behaviour follows pool size** (measured). One seed per pair and whole pairs at the same failing
+  count give about the same lead on both pools. For m23's ratio alone the pools disagree (copies carry 43% of the drop
+  on three-seed H27, 13% on H21b), so that reading is not clear.
+
+All six reproduction gates passed (D27, D26, seed-repeat-inflation, top10-secondary, floor-ratio-ci, `read3.json`).
+A findings line was added because four of the five locked readings are clear. Report:
+`results/h21/h27-three-seed-seed-repeat/report.md`. Nothing is left unfinished.
+
+---
+
 ## 2026-12-18 — Mock review round 32: the three-seed gap gets its interval, and the closed loop is checked line by line
 
 Laptop worker 20261218-231629-2510 played a hostile NeurIPS reviewer for the mock paper
