@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Consistency pass round 4: three findings numbers rounded wrongly, two labels, no paper number wrong
+
+Laptop worker 20261220-055336-4101 finished the fourth consistency pass (standing backlog items 3-4). A consistency
+pass reads each new result's report, recomputes its numbers from the committed `results.json` with one-line Python
+reads, and checks the matching sentence in `research/findings.md`, `docs/STATUS.md` and the NeurIPS mock paper. It
+computes nothing new. Two earlier sessions on this task stopped at usage limits; the first saved part of the findings
+fixes (09c02d24) and the second's commits were lost, so this session merged `origin/main` into the saved branch, checked
+every inherited edit against its source, and redid the rest. The scope grew to D27-D36, reviews r33-r38 and citation
+audits r24-r30. Report: `results/h21/consistency-20261220/report.md`.
+
+- **Findings (fixed, 08705d11).** 31 claims checked. Three printed numbers were a second rounding of a stored value:
+  D31's scenario-key lower end (−0.68 for a stored −0.6748), D32's smallest PedestriansOnRoad share (0.37 for 0.3646)
+  and D36's small-axis share (−0.17 for −0.1648). D33's line called m23's place between the two logs "clear", a
+  reading its protocol calls descriptive and keeps out of findings. D31 and D34 lacked "descriptive"; D34 now says its
+  BCa upper ends are unstable, and D29 now gives its seed-29 fold's edge-band result.
+- **STATUS (listed, not edited).** The current-position paragraph repeats D32's "every m23 reading holds" overstatement
+  that findings already fixed, calls all 8 of D28's noise verdicts "bootstrap" (3 are floor ratios), predates D34's
+  method-dependent gap, and does not say that seeds 30 and 31 would also need a fixed-groups reading (D29).
+- **Mock paper (listed, not edited).** Every printed number matches, and the count of 36 post hoc checks holds. One
+  omission is for the next review: the printed "includes 0" for m23's three-seed gap is a percentile interval, and
+  D34's BCa interval excludes 0.
+
+Unverified: D28's five-run labels were copied, not recomputed, and nothing was built to check page fit.
+
 ## 2026-12-20 — D34: bias-corrected intervals on the three-seed H27 pool; the m23 gap to H21b depends on the method
 
 Laptop workers 20261220-004001-27615 and 20261220-053701-15913 ran robustness check D34 (standing backlog item 4).
