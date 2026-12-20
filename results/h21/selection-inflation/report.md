@@ -40,3 +40,12 @@ and m23 mostly stays on top. This does not show that selection played no part in
 candidate, m23 included, was built while all three seeds were visible, so held-out scores are not clean, and the
 protocol marks any inflation found here as a lower bound. The test cannot separate selection from the change of
 model; it only fails to find selection inside one model.
+
+## Review note, 2026-12-20 (mock-paper review r40)
+
+"Every candidate, m23 included, was built while all three seeds were visible" (What it means, above) is too broad for
+the two finalists. m23 and m40 were frozen at tag `f2d-freeze-1` (2026-11-16 23:03 PT); the dev pool's seeds 25 and 26
+were first cached on 2026-11-19 (Savio job 41570198; `docs/JOURNAL.md`, 2026-11-19), so no score on those seeds entered
+their selection, though the record cannot tell whether those outcomes were seen (`results/h21/freeze-provenance.md`).
+Their axis files in this check are still fit on all 593 routes. Candidates built after 2026-11-19 did have all three
+seeds in view. The mock paper uses this narrower reading (Appendix D). No number in this report changes.
