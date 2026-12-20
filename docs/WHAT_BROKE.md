@@ -8,6 +8,16 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-20 — A rank correlation's point fell outside its own pair-bootstrap interval
+
+Expected: D35 (`results/h21/h27-three-seed-rank-transfer/`) resamples Fail2Drive pairs, the same draw in H21b and
+H27, and reads Spearman's rho between the 24 rows' scores; the full-pool point should sit inside its 95% interval.
+What happened (measured): on two seeds the floor-ratio rho is 0.777 and its interval [−0.081, 0.747]; 9 of 11
+positive points sit in the upper half of their interval. Likely reason, not tested: each draw adds resampling noise
+to both sides, which pulls a rank correlation toward 0. What we did: kept the locked rule as run, and the report
+says the "includes 0" readings lean conservative. Lesson: a percentile interval of a correlation between two noisy
+estimates is not centred on the point; check where the point sits before reading the interval.
+
 ## 2026-12-20 — j38's candidate groups were not m03's groups
 
 Expected: `j38_verify.py` (j38, j39) forms its candidates as "m03 clusterings", so whole-route L8's groups are among
