@@ -100,8 +100,8 @@ says what they mean together; every number below is copied from them.
    `results/h21/h27-three-seed-bca/report.md`) keep m23's floor ratio above 1 under all three methods (BCa
    [2.40, 3.57], basic [2.43, 4.04]; every single-pool BCa upper end is unstable), but the paired
    H21b-minus-three-seed m23 gap, −0.67, includes 0 under percentile [−1.38, +0.21] and basic [−1.55, +0.04] and not
-   under BCa [−1.68, −0.10], so "three seeds above H21b" depends on the interval method, and no coverage test has
-   scored a correction on a paired gap.
+   under BCa [−1.68, −0.10], so "three seeds above H21b" depends on the interval method (corrected 2026-12-20: this said no coverage test had
+   scored a paired gap; D39, next line, has).
    A coverage test on that paired gap (D39, post hoc, descriptive, protocol 8d5ca84d, measured, 300 real 50-pair
    sub-pools with the rows refit on each) gives the protocol's case 1, clear on raw ends too: BCa's upper end sits too
    low, so its "below 0" is not supported, and the test supports the percentile and basic reading that the gap is not

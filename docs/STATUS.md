@@ -48,8 +48,8 @@ m23's three-seed result sits on PedestriansOnRoad: its lead over behaviour, its 
 hold in every cell that admits that unit and all go when only CustomObstacles is admitted (D32; "no row clears
 behaviour" breaks in some of those cells). Its gap to H21b, +0.67 [-0.21, +1.38], includes 0 under route, pair and
 scenario resampling (D31) and with seed copies counted once (D33), but not under a BCa interval (D34: [-1.68, -0.10]
-for H21b minus three seeds), so "three seeds above H21b" depends on the interval method; no coverage test has scored
-a correction on a paired gap. An independent rescore
+for H21b minus three seeds); a coverage test on that gap (D39, post hoc, 300 half pools) finds BCa's deciding end too
+low, so the percentile reading stands (gap not shown) and no interval method is calibrated on it. An independent rescore
 reproduces D27 (D28: 199 of 207 numbers within tolerance, 8 noise, 0 mismatches). Under scenario-class resampling none of D27's 10 row
 separations survives. Reviews r34-r38 and cite audits r25-r30 found no wrong printed number; r29 and r30 found code defects in j36, j38, j39 and j48-j50, logged in WHAT_BROKE with scores unchanged. Savio is reachable; `ic_cdss170fall` runs to
 2027-01-30 with 165,023 of 200,000 SU used program-wide (measured 2026-12-19 20:18). **Next (Jerry):** whether to drive
