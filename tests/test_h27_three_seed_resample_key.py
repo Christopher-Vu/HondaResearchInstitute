@@ -161,3 +161,14 @@ def test_survival_labels():
         ("kept", "kept"), ("lost", "lost"), ("flipped", "flipped"), ("new", "new")]
     assert out["scenario"]["counts"]["top10"] == {"kept": 0, "lost": 0, "flipped": 1, "new": 0}
     assert out["route"]["counts"]["rank_averaged"] == {"kept": 2, "lost": 0, "flipped": 0, "new": 0}
+
+
+def test_an_undefined_ratio_draw_is_dropped_and_bounded():
+    values = np.array([1.5, *np.linspace(0.5, 2.5, 40), np.nan])
+    cell = run.ratio_cell("C1", "x floor ratio", run.POOL, 1.0, "scenario", values)
+    assert cell["undefined_draws"] == 1
+    assert cell["point"] == 1.5 and not np.isnan(cell["lower"]) and not np.isnan(cell["upper"])
+    assert cell["lower"] == summary(values[:-1])["interval"][0]
+    assert cell["class_if_undefined_at_ends"] == ["includes", "includes"]
+    with pytest.raises(AssertionError):
+        run.defined(np.array([np.nan, 1.0]))

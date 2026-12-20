@@ -80,8 +80,9 @@ def score_key(model: Model, units: list[str], axes: Path, stems: dict[str, str],
     scores = {row: {m: s[m] for m in METRICS} for row, s in scored.items()}
     floors = rk.floors(model, units, weights)
     absent = (weights[1:] @ real_pool(model, units)["gaps"].T.astype(float) == 0).mean(axis=0)
-    return {**drawn, "scores": scores, "floors": floors,
-            "ratios": {row: scores[row]["rank_averaged"] / floors for row in stems},
+    with np.errstate(invalid="ignore"):
+        ratios = {row: scores[row]["rank_averaged"] / floors for row in stems}
+    return {**drawn, "scores": scores, "floors": floors, "ratios": ratios,
             "unit_absent_share": dict(zip(units, absent.tolist()))}
 
 
@@ -165,6 +166,23 @@ def structure_gate(models: dict[str, Model], drawn: dict[str, dict]) -> dict[str
 
 # ---------- cells, readings, survival ----------
 
+def defined(values: np.ndarray) -> np.ndarray:
+    """Drops draws whose ratio is 0/0: no unit has a failing route in the draw, so every row and the floor are 0
+    (deviation from protocol.md: one scenario-key draw on three seeds, see report.md)."""
+    assert not np.isnan(values[0])
+    return values[~np.isnan(values)]
+
+
+def ratio_cell(sid: str, text: str, pool: str, null: float, key: str, values: np.ndarray) -> dict:
+    """resample-key's cell over the defined draws, with the class it would have if each undefined draw sat at
+    either extreme instead."""
+    undefined = np.isnan(values)
+    bounds = [rk.interval_class(*rk.summary(np.where(undefined, end, values))["interval"], null)
+              for end in (-np.inf, np.inf)]
+    return {**rk.cell(sid, text, pool, null, key, defined(values)), "undefined_draws": int(undefined.sum()),
+            "class_if_undefined_at_ends": bounds}
+
+
 def contrast_cell(sid: str, a: str, b: str, metric: str, key: str, scores: dict) -> dict:
     cell = rk.cell(sid, f"{a} - {b} [{metric}]", POOL, 0.0, key, scores[a][metric] - scores[b][metric])
     return {**cell, "metric": metric, "a": a, "b": b}
@@ -179,9 +197,9 @@ def families(three: dict, h21b: dict) -> dict[str, list[dict]]:
         s, h = three[key], h21b[key]
         out["A"] += [contrast_cell(f"A{i}", row, RIVAL, m, key, s["scores"]) for i, (m, row) in enumerate(rival_rows, 1)]
         out["B"] += [contrast_cell(f"B{i}", a, b, m, key, s["scores"]) for i, (m, a, b) in enumerate(pairs, 1)]
-        out["C"] += [rk.cell(f"C{i}", f"{row} floor ratio", POOL, 1.0, key, s["ratios"][row])
+        out["C"] += [ratio_cell(f"C{i}", f"{row} floor ratio", POOL, 1.0, key, s["ratios"][row])
                      for i, row in enumerate(FLOOR_ROWS, 1)]
-        out["C"] += [rk.cell(f"C{i}", f"{row} floor ratio, three seeds - h21b", CROSS, 0.0, key,
+        out["C"] += [ratio_cell(f"C{i}", f"{row} floor ratio, three seeds - h21b", CROSS, 0.0, key,
                              s["ratios"][row] - h["ratios"][row]) for i, row in enumerate(FLOOR_ROWS, 5)]
     for cells in out.values():
         rk.compare_with_pair(cells)
@@ -238,9 +256,10 @@ def describe(model: Model, units: list[str], by_key: dict) -> dict:
                     "routes_per_cluster": {"min": sizes[0], "median": float(np.median(sizes)), "max": sizes[-1]},
                     "floor": rk.summary(s["floors"]),
                     "floor_bias_median_minus_point": float(np.median(s["floors"][1:]) - s["floors"][0]),
-                    "ratios": {row: rk.summary(r) for row, r in s["ratios"].items()},
-                    "ratio_bias_median_minus_point": {row: float(np.median(r[1:]) - r[0])
+                    "ratios": {row: rk.summary(defined(r)) for row, r in s["ratios"].items()},
+                    "ratio_bias_median_minus_point": {row: float(np.median(defined(r)[1:]) - r[0])
                                                       for row, r in s["ratios"].items()},
+                    "undefined_ratio_draws": int(np.isnan(s["ratios"][ROWS[0]]).sum()),
                     "unit_absent_share": s["unit_absent_share"]}
     out["pairs_per_scenario"] = dict(sorted(pairs_per_scenario.items()))
     return out
@@ -271,7 +290,7 @@ def main() -> None:
            "pools": {name: describe(models[name], units[name], scored[name]) for name in POOLS},
            "families": fams, "readings": readings(fams), "survival": survival(fams["B"]),
            "two_seed_beside_three_seed": beside(fams, recorded)}
-    args.output.write_text(json.dumps(out, indent=1) + "\n")
+    args.output.write_text(json.dumps(out, indent=1, allow_nan=False) + "\n")
     print(json.dumps({f: {k: r["verdict"] for k, r in v.items()} for f, v in out["readings"].items()}, indent=1))
     print(json.dumps({k: v["counts"] for k, v in out["survival"].items()}, indent=1))
 
