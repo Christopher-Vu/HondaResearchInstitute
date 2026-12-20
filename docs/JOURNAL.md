@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Review round 39: the nine faulty tries change no printed sentence; D34's bias-corrected interval is printed
+
+Laptop worker 20261220-065232-3901 ran the 39th hostile review of the NeurIPS mock paper
+(`docs/mock-paper/neurips/main.tex`). Report: `results/h21/review-20261220-r39.md`.
+
+- **Faulty tries.** Cite audits r29-r31 found that nine scored tries (j18, j22, j23, j36, j38, j39, j48, j49, j50) ran
+  code that did not do what their notes said (`docs/WHAT_BROKE.md`, 2026-12-20). The paper names none of them, and
+  every printed count that holds them (the "at least 325" tries, the 53 files of the selection check, the 20 rows of
+  rank transfer, the 35 rows j40-j77) counts scored readings of the dev pool, which they still are. The "none beat
+  m23" tally covers only the 52 tries since j71. So no printed sentence changed; eight source tags record where each
+  try sits. The review also notes that j19 reuses j18's faulty mixture fit, which the audits did not list.
+- **D34 printed.** The paper said m23's three-seed gap to the dev pool "includes 0" without naming the interval
+  method. D34 (post hoc) found that a bias-corrected (BCa) interval, [0.10, 1.68], excludes 0, while the percentile
+  and basic ones include it, and that no coverage test has ever scored a paired gap. Section 4.2 and Appendix E now say
+  so, with that caveat. The post hoc count rises from 36 to 37 everywhere it is printed, and the Timeline row moves to
+  2026-12-20. Three short rewordings that lose no fact keep every page's line count.
+- **Owner items.** r38's two items for Jerry and Chris (an interval for A2 against A1, and Fail2Drive's rule against
+  training on its routes) stay open; nothing printed contradicts either.
+
+Measured: the build is 24 pages, the body ends and the references start on page 9, with 0 undefined references and
+0 overfull boxes. No score was computed and no method was rerun.
+
+---
+
 ## 2026-12-20 — Consistency pass round 4: three findings numbers rounded wrongly, two labels, no paper number wrong
 
 Laptop worker 20261220-055336-4101 finished the fourth consistency pass (standing backlog items 3-4). A consistency
