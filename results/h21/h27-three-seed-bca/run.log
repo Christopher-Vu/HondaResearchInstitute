@@ -1,0 +1,133 @@
+bootstrap done: /Users/yanzihao/autoresearch-local/wt/20261220-004001-27615/results/h21/h21b
+bootstrap done: /Users/yanzihao/autoresearch-local/wt/20261220-004001-27615/results/savio/f2d-h27/res3
+gates 1-6 passed: every recorded point, percentile summary and H21b corrected interval reproduced
+{
+ "R1": {
+  "m23": [
+   "method-stable",
+   {
+    "percentile": "above",
+    "basic": "above",
+    "bca": "above"
+   }
+  ],
+  "m40": [
+   "method-stable",
+   {
+    "percentile": "above",
+    "basic": "above",
+    "bca": "above"
+   }
+  ],
+  "j09": [
+   "method-stable",
+   {
+    "percentile": "above",
+    "basic": "above",
+    "bca": "above"
+   }
+  ],
+  "query-mean": [
+   "method-stable",
+   {
+    "percentile": "above",
+    "basic": "above",
+    "bca": "above"
+   }
+  ],
+  "img-mean-allseq": [
+   "method-dependent",
+   {
+    "percentile": "includes",
+    "basic": "above",
+    "bca": "above"
+   }
+  ],
+  "B3_behaviour": [
+   "method-dependent",
+   {
+    "percentile": "edge",
+    "basic": "includes",
+    "bca": "above"
+   }
+  ],
+  "B3_infraction": [
+   "method-stable",
+   {
+    "percentile": "above",
+    "basic": "above",
+    "bca": "above"
+   }
+  ]
+ },
+ "R2": {
+  "percentile": "above",
+  "basic": "inside",
+  "bca": "inside"
+ },
+ "R3": {
+  "m23": [
+   "method-dependent",
+   {
+    "percentile": "includes",
+    "basic": "includes",
+    "bca": "below"
+   }
+  ],
+  "m40": [
+   "method-stable",
+   {
+    "percentile": "includes",
+    "basic": "includes",
+    "bca": "includes"
+   }
+  ],
+  "j09": [
+   "method-dependent",
+   {
+    "percentile": "includes",
+    "basic": "below",
+    "bca": "below"
+   }
+  ],
+  "query-mean": [
+   "method-stable",
+   {
+    "percentile": "includes",
+    "basic": "includes",
+    "bca": "includes"
+   }
+  ],
+  "img-mean-allseq": [
+   "method-dependent",
+   {
+    "percentile": "includes",
+    "basic": "includes",
+    "bca": "above"
+   }
+  ],
+  "B3_behaviour": [
+   "method-stable",
+   {
+    "percentile": "includes",
+    "basic": "includes",
+    "bca": "includes"
+   }
+  ],
+  "B3_infraction": [
+   "method-stable",
+   {
+    "percentile": "includes",
+    "basic": "includes",
+    "bca": "includes"
+   }
+  ]
+ },
+ "R4": {
+  "cells": 21,
+  "undefined": 0,
+  "unstable_lower": 1,
+  "unstable_upper": 15
+ },
+ "findings_line": true
+}
