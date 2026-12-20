@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Citation audit round 27: methods j67-j75 and the mock paper's method section checked
+
+Laptop worker 20261220-015228-2701 checked the sources behind the next block of the dev-pool search's methods and
+behind every citation in Section 3 (Setup) and Appendix A of the mock paper. Nothing was rescored, and no algorithm,
+score or table row changed.
+
+- **Methods j67 to j75** (community detection on a nearest-neighbour graph, independent component analysis, temporal
+  motifs and a CP tensor decomposition, which writes a routes x frames x components array as a sum of simple
+  products). No earlier audit had checked their citations. The three cited works (Blondel et al. 2008 for Louvain,
+  Traag et al. 2019 for Leiden, Hyvärinen 1999 for FastICA) all have correct records at Crossref and OpenAlex.
+- **Four descriptions were imprecise or wrong and are fixed** in docstrings, reports and `VARIANTS.md` recipe bullets.
+  The Louvain method's flaw is badly connected communities, of which disconnected ones are only the worst case, and
+  j67's split fixes only that case. Conductance divides by the smaller side's edge volume (on this data always the
+  part's own, measured). j72's time exclusion zone is a whole window wide, wider than the matrix-profile tool STUMPY's default, but it covers only the kept window's own route. And j74
+  said a congruence near 1 "in absolute value" means two terms cancel; only a value near −1 does. Rerunning j74's fit
+  gives −0.917 and −0.944 (measured), so its reading of a near-degenerate fit still holds. No axis or score changes.
+- **Section 3 and Appendix A of the mock paper hold.** All 11 citation uses say what the cited abstracts (or earlier
+  full-text reads) say, and every record matches. Appendix A cites nothing. Nothing in the paper was edited.
+
+Commits `be1e0a93` (fixes) and the report commit. Details, the evidence tables and what is still unread:
+`results/h21/cite-audit-neurips-20261220-r27.md`.
+
+---
+
 ## 2026-12-19 — Citation audit round 26: methods j93-j112 and the related-work section checked
 
 Laptop worker 20261219-215252-2601 checked the sources behind one more block of the dev-pool search's methods and
