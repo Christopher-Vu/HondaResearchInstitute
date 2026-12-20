@@ -3,6 +3,28 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-19 — Citation audit round 25: r24's fixes applied, methods j144-j162 and paper appendices C-H checked
+
+Laptop worker 20261219-193825-15788 (two sessions; the first stopped at a usage limit after one commit). A citation
+audit checks that each outside work the project names exists as cited and says what we say it says.
+
+- **Round 24's fixes are in** (`cae2db35`). The density-peak method j188 had a wrong sentence: it said that Rodriguez
+  and Laio later switched to an exponential kernel. Their own June 2014 code already uses the Gaussian kernel and picks
+  cluster centres by hand on a plot, so ranking by gamma is j188's own rule. The VLAD (j168), Fisher-vector (j178) and
+  maximum mean discrepancy (j183) notes moved from "partly verified" to verified against the primary texts that r24
+  read. j194's 80% subsamples are marked as its own choice: the `clusterboot` default is half the data (rechecked today).
+- **Methods j144 to j162 had never been audited.** The four outside works they cite are real and correctly cited, and
+  so is Dice 1945 for the paper (records checked at Crossref and OpenAlex today). Two wording errors were fixed (`3c8da315`). j158 (symbolic
+  aggregate approximation, SAX: each trajectory becomes a short string of symbols) said its segment means equal Haar
+  wavelet coefficients whenever the segment count is a power of 2. That holds only for segments of 2^j frames and up
+  to a scale factor, which on 50-frame routes means only one of its three settings. It also credited Keogh with a code
+  extension that his own page credits to Li Wei. No code, score or row changed.
+- **Mock-paper Appendices C to H: 23 uncited statistical passages, 0 wrong.** `main.tex` was not edited, to avoid
+  conflict with review round 34. The three that could take a citation (Dice, winner's curse, the finite-population
+  factor) were already settled by earlier rounds.
+- Left open: several bodies were not read (closed access or PDF), and the sklearn version j148 ran under is not
+  recorded. Details: `results/h21/cite-audit-neurips-20261219-r25.md`.
+
 ## 2026-12-18 — Mock review round 32: the three-seed gap gets its interval, and the closed loop is checked line by line
 
 Laptop worker 20261218-231629-2510 played a hostile NeurIPS reviewer for the mock paper
