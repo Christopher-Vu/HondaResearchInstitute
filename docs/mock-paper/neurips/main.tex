@@ -84,9 +84,9 @@ First, in the pre-registered comparison, grouping a language model's description
 of the camera frames before each failure is the only method that ranks above
 behaviour on all three models and pooled, though only UniAD was blind
 (UniAD, two units with 27 failing routes, $+0.048$ $[0.010, 0.114]$;
-pooled $+0.065$ $[0.030, 0.095]$, under a pooling rule for the caption row that
-is not yet confirmed). It
-describes what is in view and does not read the driving model.
+pooled $+0.065$ $[0.030, 0.095]$, under an unconfirmed pooling rule for the
+caption row). It reads what is in view, not the driving model.
+% review 2026-12-20 r41 fix (d), concern 250 (paid for here, no fact lost): "under a pooling rule for the caption row that is not yet confirmed" -> "under an unconfirmed pooling rule for the caption row", the introduction's wording; "It describes what is in view and does not read the driving model" -> "It reads what is in view, not the driving model"; the two cuts pay for the two clauses added under Second below
 % measured (post hoc): retention = UniAD floor ratio / SimLingo floor ratio: img-mean 1.16, query-mean 1.01, caption 0.93, B3-infraction 0.61, B3-behaviour 0.45, m40 0.36, B7-pool 0.35, m23 0.27 (dashboard/src/data/transfer.json, made by docs/mock-paper/figures/make_figures.py)
 % measured (post hoc): B3-behaviour 0.95 on UniAD (docs/mock-paper/figures/make_figures.py; floors from results/h21/chance-floor/chance.json null2 best_size_mean; scores from report.md section C)
 % design: each window-mean view is "the mean over the approach window: 12.5 s before the failure step" (docs/prereg-views.md:103); retention defined in place as the share of the score-to-floor ratio kept (Section 4.2)
@@ -98,7 +98,10 @@ search had used, to the blind model, captions and two activation views that
 average the model's tokens over a window before each failure kept 93\% or more
 of their score-to-floor ratio. Behaviour, a sparse-dictionary rival and the two search
 finalists kept 27\% to 45\% of theirs, grouping by the simulator's infraction
-log kept 61\%, and behaviour sits at the floor on the blind model (0.95 times).
+log kept 61\%, and behaviour sits at the floor on the blind model (0.95 times),
+where no row is clearly past chance. A locked test of one finalist on two fresh
+SimLingo seeds read no conclusion.
+% review 2026-12-20 r41 fix (c), concern 250: the abstract gave Finding 1's blind lead over behaviour and Finding 2's retention without the two reads that bound them; both are in the body (Section 4.2) and neither was in the abstract or Section 1. (1) "No row is clearly past chance on UniAD" (Section 4.2 heading): under null 2 and the post hoc bar 0.05/16 = 0.003125, query-mean's share is 0.00304 and the caption row's 0.00325, and both sampling intervals contain the bar (results/h21/chance-floor/report.md:21-27); the caption row's floor ratio is 2.51 (Table 2), so without this clause a reader takes the blind lead as clear of chance. (2) H27, the only locked test of whether a finalist's level held off its search pool, read no_conclusion: m23 1.27 times the floor on fresh seeds 27 and 28, between the bars 1.2 and 1.7 (results/h27/report.md:7-12; Section 4.2, Fresh seeds); the abstract reported the post hoc fall of the finalists and not the locked read of it. "one finalist": only m23's ratio decides (Appendix E)
 % measured: A2 87.1%, A0 88.0%, +1.0 points [-4.1, 8.0], 34 routes (results/closed-loop/score-P.json)
 % measured: TF++ A2 79.8%, A0 87.4%, +7.7 points [0.0, 16.3], p 0.027, Holm level 0.025, not passed; 27 routes (results/closed-loop/score-T.json, holm.json)
 Third, in a pre-registered closed-loop test, retraining on scenarios written
@@ -168,15 +171,18 @@ make four contributions.
         activation views kept 93\% or more of their level from SimLingo to the blind model,
         while behaviour, a sparse-dictionary rival and the two search finalists
         kept under half of theirs and the infraction log about three fifths. On
-        UniAD, behaviour itself scores at the floor.
+        UniAD, behaviour scores at the floor and no row is clearly past chance.
+        A locked test of one finalist on two fresh SimLingo seeds read no conclusion.
+        % review 2026-12-20 r41 fix (c), concern 250: as in the abstract (results/h21/chance-floor/report.md:21-27; results/h27/report.md:7-12); "behaviour itself scores" -> "behaviour scores"
   \item \textbf{Finding~3} (pre-registered, closed loop; Section~\ref{sec:loop}).
         Retraining two planners on scenarios written from the caption groups
         passed on neither after correction for the two tests. On TF++ every
         fine-tuned version failed less by a similar amount (descriptive), so the
         gain is not shown to come from the caption groups.
 \end{enumerate}
-The study makes no claim about real vehicles or about other domains. It tests
-the recovery of known groups, not the discovery of unknown ones.
+% review 2026-12-20 r41 fix (d), concern 250 (paid for here, no fact lost): "The study makes no claim about real vehicles or about other domains. It tests the recovery of known groups, not the discovery of unknown ones." -> one sentence; recovery of known groups as the proxy is stated in the second paragraph ("We therefore score the recovery of failure groups that a benchmark knows"); checklist item 10 quotes this sentence's first part, which is unchanged in content
+The study makes no claim about real vehicles, other domains or the discovery
+of unknown failure groups.
 
 \section{Related work}
 \label{sec:related}
