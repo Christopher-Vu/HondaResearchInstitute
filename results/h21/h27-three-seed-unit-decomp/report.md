@@ -184,3 +184,12 @@ export OMP_NUM_THREADS=3 MKL_NUM_THREADS=3 OPENBLAS_NUM_THREADS=3 VECLIB_MAXIMUM
 /opt/miniconda3/bin/python results/h21/h27-three-seed-unit-decomp/run.py > results/h21/h27-three-seed-unit-decomp/run.log 2>&1   # 4 min 12 s
 /opt/miniconda3/bin/python scripts/check_sealed_imports.py
 ```
+
+## Consistency note, 2026-12-20 (consistency round 5)
+
+Code audit r32 (`results/h21/code-audit-20261220-r32.md`, Still open) listed this check's PedestriansOnRoad axis
+among H27 analyses that rest on the seed-0 randomized PCA. D38 (`results/h21/pca-solver-sensitivity/`) has since
+rebuilt m23 on H21b and on the three-seed pool under exact PCA and PCA seeds 1 to 4: on both pools all six arms give
+the same 10 axes (`axes/<pool>/<arm>/m23.json`), so every m23 number above is the same under any of those arms. m40's
+axes change with the PCA seed on both pools (D38, `cross_check.kept`), so its rows here describe the stored seed-0
+axes. No number or label in this report changes.

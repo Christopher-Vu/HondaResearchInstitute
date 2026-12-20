@@ -50,6 +50,35 @@ further edit to the paper, because review round 41 now owns that file. Report:
 
 ---
 
+## 2026-12-20 — Consistency pass round 5: three report roundings and four STATUS gaps, no paper value wrong
+
+Laptop worker 20261220-104814-68 finished the fifth consistency pass (standing backlog items 3-4). A consistency pass
+reads each new result's report, recomputes its numbers from the committed result files with one-line Python reads,
+and checks every place that repeats them. It computes nothing new. The scope was everything since round 4: D37 (m23's
+per-unit decomposition on three seeds), D38 (the PCA solver check), code audit r32, cite audit r31, reviews r39 and
+r40, and the 2026-12-20 STATUS, WHAT_BROKE and journal entries. An earlier session on this task stopped at a usage
+limit after one commit (617423ae); this session checked each of its edits against the source and did the rest.
+Report: `results/h21/consistency-20261220-r5/report.md`.
+
+- **38 values checked; 25 match their source** (recomputed from the stored files where one exists). Three result
+  reports printed a second rounding of a stored value (D31's −0.6748 as −0.68, D32's 0.3646 as 0.37, D33's 1.6047
+  as 1.61); each now has a dated note. Findings lacked "descriptive" on D37 and did not say that m40's three-seed "above the floor" holds
+  in only four of D38's six PCA arms.
+- **STATUS** was missing D37, the "measured" label on D38, the paired-gap caveat on D34 and j39 in the list of faulty
+  tries, and called D28 post hoc; all fixed.
+- **Stale audit text.** Code audit r32 listed D37 among analyses resting on the approximate PCA. D38's axis files
+  show m23's groups are the same under all six PCA arms on the two pools D37 uses, so D37's m23 numbers do not depend
+  on the PCA; dated notes in both reports say so.
+- **Mock paper (not edited; review r41 owns it).** Every printed number matches, and the post hoc count of 38 holds
+  (37 folders plus `results/h27/fixed-units`, each with a protocol). Two optional items go to review r42: the
+  sentence that behaviour's top-10 ratio (1.57) is "above both finalists" holds for the stored groups but not under
+  exact PCA (m23 1.66), and D37 is not printed.
+
+Unverified: code audit r32's short-window counts and the cite audits' fit numbers were copied, since their scripts
+were never committed; review r40's 42-cell check was not redone.
+
+---
+
 ## 2026-12-20 — Review round 40: the mock paper's Section 3 now matches the code
 
 Laptop worker 20261220-085231-4001 took code audit round 32's list of five places where the NeurIPS mock paper's

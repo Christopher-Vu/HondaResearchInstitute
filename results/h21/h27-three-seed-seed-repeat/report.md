@@ -26,7 +26,7 @@ routes, 188 failing, 5 units). Both hold the same 100 pairs, so the bootstrap dr
   seed copies in the same top-10 axis more often than random axes of the same sizes do. No random draw out of 2,000
   reached any row's observed rate. m23 does this more than B3-behaviour and less than B3-infraction on both pools. So
   grouping copies is a property of the pool, not something m23 adds.
-- **Counting copies once lowers every ratio, and the floor does it.** The floor rises by a factor of 1.25 to 1.61.
+- **Counting copies once lowers every ratio, and the floor does it.** The floor rises by a factor of 1.25 to 1.60.
   m23's score moves by at most 0.022, so its ratio falls by 0.53 to 0.98, and in every pool and cell the floor part of
   that fall is the larger one.
 - **The three-seed-minus-H21b gap for m23 keeps its label.** At route level it is +0.67 [−0.21, +1.38] (D27,
@@ -203,3 +203,8 @@ here is new and replaces that report's 33-pair control, which did not match the 
     /opt/miniconda3/bin/python -m pytest -q tests/test_h27_three_seed_seed_repeat.py
 
 One run took 10.5 minutes on the laptop.
+
+## Consistency note, 2026-12-20 (consistency round 5)
+
+Part 2's bullet read "a factor of 1.25 to 1.61"; the largest stored factor is 1.6047 (three-seed pair-any floor
+over the route floor, `results.json`, `part2.cells`), so it is 1.60, as the table prints. No other number changes.

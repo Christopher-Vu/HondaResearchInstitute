@@ -20,7 +20,7 @@ inside every one of the 2,000 pair-bootstrap draws for every cell, so ratio inte
 | 2. rows that clear B3-behaviour | **base not kept** | no row clears at the base; some row clears in 118 of 144 cells, B3-infraction in 113 |
 | 3a. m23 floor ratio across admission | **below held level in some cells** | A2 to A4 (CustomObstacles alone): 1.57, "between" |
 | 3b. m23 floor ratio across weighting | **stays at held level** | 2.47 (W1) and 2.60 (W2), against 2.78 at the base |
-| 3a. PedestriansOnRoad dominance across admission | **weakened** | share 0.64 at A1 (dominant), 0.37 at A5 (largest, not dominant); absent at A2 to A4 |
+| 3a. PedestriansOnRoad dominance across admission | **weakened** | share 0.64 at A1 (dominant), 0.36 at A5 (largest, not dominant); absent at A2 to A4 |
 | 3b. PedestriansOnRoad dominance across weighting | **weakened** | share 0.49 at W1 (largest), 0.53 at W2 (dominant) |
 | 4. m23 ratio gap, three-seed H27 minus H21b | **not robust** | sign changes at A2 to A4 (−0.24, −0.15, −0.15); A1 is an edge case; no slice cell separates from 0 |
 
@@ -139,7 +139,7 @@ ratio with PedestriansOnRoad left out of the cell's units (its own floor).
 | **base** | 2.78, 2.39 [1.51, 3.13] | held | 0.57 | dominant | 0.090 / 0.085 | 1.50 |
 | A1 | 2.92, 2.50 [1.49, 3.39] | held | 0.64 | dominant | 0.113 / 0.107 | 1.37 |
 | A2, A3, A4 | 1.57, 1.30 [0.76, 1.89] (1 draw undefined) | between | | absent | | |
-| A5 | 2.40, 2.05 [1.54, 2.46] | held | 0.37 | largest | 0.050 / 0.073 | 1.71 |
+| A5 | 2.40, 2.05 [1.54, 2.46] | held | 0.36 | largest | 0.050 / 0.073 | 1.71 |
 | W1 | 2.47, 2.09 [1.38, 2.87] | held | 0.49 | largest | 0.075 / 0.069 | 1.48 |
 | W2 | 2.60, 2.16 [1.41, 3.00] | held | 0.53 | dominant | 0.084 / 0.077 | 1.48 |
 | J-RA5 | 2.55, 2.30 [1.47, 2.97] | held | 0.58 | dominant | 0.088 / 0.069 | 1.33 |
@@ -153,7 +153,7 @@ ratio with PedestriansOnRoad left out of the cell's units (its own floor).
 - **Ratio, factor (a): below held level in some cells.** Only A2 to A4, at 1.57 ("between"). Its interval includes 1.
   A1 and A5 stay held.
 - **Ratio, factor (b): stays at held level.** W1 2.47 and W2 2.60.
-- **PedestriansOnRoad, factor (a): weakened.** Dominant at A1 (0.64); largest but not dominant at A5 (0.37), where
+- **PedestriansOnRoad, factor (a): weakened.** Dominant at A1 (0.64); largest but not dominant at A5 (0.36), where
   nine units share the score. Absent at A2 to A4, which counts neither way.
 - **PedestriansOnRoad, factor (b): weakened.** W1 gives 0.49, just under the 0.5 bar; W2 gives 0.53.
 - Every interval of a cell that keeps PedestriansOnRoad has a lower end of 1.27 or more. Across the grid, m23's point
@@ -217,3 +217,9 @@ each above img-mean-allseq.
 - There are many cells and no multiplicity correction. Two of the six slice clearings in reading 2, and the A1 edge
   in reading 4, sit within the edge band.
 - Seeds 28 and 29 drove on A5000s and seed 27 on A40s. H21b is the pool m23 was selected on.
+
+## Consistency note, 2026-12-20 (consistency round 5)
+
+The A5 PedestriansOnRoad share read 0.37 in the Answer, the reading-3 table and its bullet; the stored value is
+0.3646 (`results.json`, `readings.3.slices.A5/W0/J-RA10.pedestrians.share`), so it is 0.36. The W1 range "0.23 to
+0.37" is a different set of cells (stored 0.2331 to 0.3731) and stays. No label changes.
