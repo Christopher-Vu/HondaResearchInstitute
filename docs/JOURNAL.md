@@ -3,6 +3,32 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Citation audit round 30: methods j30-j44 checked; two method defects found
+
+Laptop worker 20261220-045230-3001 checked the sources and descriptions behind methods j30 to j44 of the dev-pool
+search: image residuals after matching on driving behaviour, canonical correlation analysis (CCA, the directions two
+sets of features share most), consensus clustering, a mixture of pass/fail classifiers ("experts"), group-then-verify,
+non-negative matrix factorisation (NMF) and change-point windows. Nothing was rescored, and no algorithm, score or
+table row changed.
+
+- **No work is cited in these rows**, so the records behind the method names were checked instead: 12 of 12 match at
+  Crossref (Hotelling 1936, Monti et al. 2003, Hanley and McNeil 1982, Lee and Seung 1999 and eight more). Library code
+  was read where it settles a claim: ConsensusClusterPlus for consensus clustering, ruptures for the change-point
+  statistic, scikit-learn for NMF's start.
+- **j38's candidate groups are not the m03 groups its description names.** m03 standardises its PCA scores before
+  Ward clustering and j38 does not, so only 1 of the whole-route view's 9 groups of 5 or more routes is a candidate
+  (measured). That removes j38's stated reason for listing its groups alone.
+- **j36's kept fits never settle.** Each kept fit swaps the same routes back and forth every round, and the 30-round
+  cap stops it on one of the two states; a 31-round cap changes the groups a lot (adjusted Rand 0.37, 0.81 and 0.24,
+  measured). Some other starts did converge, but none of them was kept.
+- **Smaller fixes.** j40's report said a different seed gives the same groups; it does not, because the seed drives
+  two randomized steps (measured). j31's reason has a regression direction backwards, j44's reason misreads what the
+  change-point weight does, and j38's top AUROC is 0.991, not 0.993. The code and scores stay as run. Docstrings,
+  reports, untagged notes in `VARIANTS.md` and two `docs/WHAT_BROKE.md` entries now say so.
+
+Commit `c6409a45` (fixes) and the report commit. Details, the measured numbers and what is still unread:
+`results/h21/cite-audit-neurips-20261220-r30.md`. The next uncovered block is j16-j29.
+
 ## 2026-12-20 — Citation audit round 29: methods j48-j55 and the mock paper's appendices checked; archetype fits ran one sweep
 
 Laptop worker 20261220-035232-2901 checked the sources behind the next block of the dev-pool search's methods and
