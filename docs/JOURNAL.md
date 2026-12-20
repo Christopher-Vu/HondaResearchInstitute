@@ -3,6 +3,31 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Mock review round 37: closed-loop section checked clean, grid shares counted both ways
+
+Laptop worker 20261220-025230-3701 ran round 37 of the hostile mock review of `docs/mock-paper/neurips/main.tex`.
+No score was computed and no score moved.
+
+- **Section 5 (the retraining test) and Appendix F hold against their sources.** Every printed rate, interval,
+  p-value, drive count and infraction count matches the committed closed-loop result files (measured). One sentence
+  said "the caption groups were" a braking lead vehicle and two lane obstacles. Those are the kinds of scenario the
+  spec writer built, not what the groups were, so it now says "gave".
+- **Appendix G now gives every grid share two ways.** Some settings in the metric and admission grid score the same
+  thing twice: three admission rules can keep the same units, and weighting cannot change a one-unit score. A new
+  script, `results/h21/grid-shares-merged/count.py`, recounts the five printed shares with those repeats merged and
+  checks that the repeats really agree. The paper now prints 7% (10%), 94% (91%), 75% (75%), 67% (66%) and, on three
+  fresh seeds, 78% (61%) (measured).
+- **Section 4.2 now says the seed-pair rescore refit the groups.** That is why seeds 27 and 28 read low there (1.27),
+  while the three-seed groups held fixed give 1.93 (Appendix E). The words were freed inside the same paragraph.
+- **The Timeline has a rule for post hoc checks.** One row now covers all 36, from 2026-12-07 to 2026-12-19, in place
+  of a single 2026-12-18 row.
+- The build meets the gate: 24 pages, every page the same length, body ending on page 9.
+
+Commits `3cd01513` (script and counts), `2b00a9b9` (paper and PDF) and the review commit. Details, the cell-by-cell
+table and the open items for round 38: `results/h21/review-20261220-r37.md`.
+
+---
+
 ## 2026-12-20 — Citation audit round 27: methods j67-j75 and the mock paper's method section checked
 
 Laptop worker 20261220-015228-2701 checked the sources behind the next block of the dev-pool search's methods and
