@@ -7,7 +7,8 @@ Laptop worker 20261120-055955-27931, 2026-11-20. These are dev numbers. None of 
 - **Prior dictionary work.** m14 trained a top-64 dictionary on 6-frame windows and read it with B7's statistics. It scored 0.000, because those statistics fail on short episodes. j22 does not use B7's statistics or B7-pool.
 - **j22.** It reads `frames.npz`, layer 8, using every valid frame of every route (21 to 50 frames per route, right-aligned).
   - Each unit is standardised over all frames. PCA 32 is fit on all frames, and the scores are divided by their global root-mean-square.
-  - `MiniBatchDictionaryLearning` learns 64 atoms with alpha 1.0, batch 256, 20 epochs and `random_state` 0. The codes come from lasso_lars at alpha 1.0.
+  - `MiniBatchDictionaryLearning` learns 64 atoms with alpha 1.0, batch 256, at most 20 epochs (`max_iter` 20) and `random_state` 0. The codes come from lasso_lars at alpha 1.0.
+  - Audit note (2026-12-20, cite audit r31, `results/h21/cite-audit-neurips-20261220-r31.md`; measured label-free): the fit did not run 20 epochs. sklearn's default early stop (`tol` 1e-3 on the dictionary change) ended every j22 and j23 fit, at seeds 0 to 3, after 101 minibatch steps, 0.88 of one pass over the 29,279 frames. Run for the full 20 passes, the objective per frame falls from 6.68 to 6.62 and the source axes match the scored ones at best-match Jaccard 0.34 to 1.0. Logged in `docs/WHAT_BROKE.md`.
   - Two statistics are computed per route and atom. The first is the mean absolute code over the last 10 frames minus the mean over the earlier frames. The second is the share of the last 10 frames where the atom is active.
   - The 128 columns are standardised over all routes. The failing routes are Ward-clustered at cuts 2/3/5, ranked by cut and then by size (m15's label-free order), and the top 10 are kept.
   - The result is pooled with whole-route L8 (m03), with the whole-route view first.

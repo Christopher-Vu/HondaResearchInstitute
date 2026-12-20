@@ -19,6 +19,16 @@ their routes are under that density.
 Only the cache is read (route ids, meta.success, the activation site), in its salted row order.
 
     PYTHONPATH=src python docs/research/experiments/f2d-dev-simlingo/j18_gmm.py CACHE-W50 --output OUT.json
+
+Audit note (2026-12-20, cite audit r31, results/h21/cite-audit-neurips-20261220-r31.md; no code or score changed;
+measured label-free on H21b): all 8 grid fits converge (5 to 24 EM iterations, under the 100 cap). BIC (Schwarz 1978)
+picks full-12, but 4 of its 12 components hold 15 to 32 routes, fewer than the 33 needed for a full 32-dim covariance.
+Their covariances are singular and held only by sklearn's reg_covar (1e-6; their smallest eigenvalue is exactly 1e-6).
+Those 86 routes add +4,967 to a total log-likelihood of +763, so the singular components buy the BIC win: with
+reg_covar 1e-4 BIC picks full-8 (adjusted Rand 0.26 with the scored partition), with 1e-2 diag-12. The same collapse
+sets the density order: the three smallest components have the highest mean log density (67, 81, 97) and rank last,
+the 15-route, 14-failing one at the very end, which is j19's stated reason. --seed also seeds the randomized PCA in
+embed(); seeds 1 and 2 move the PCA subspace little (smallest principal-angle cosine 0.9997).
 """
 from __future__ import annotations
 

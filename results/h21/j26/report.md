@@ -4,7 +4,7 @@ Laptop worker 20261120-155431-29349, 2026-11-20. These are dev numbers. None of 
 
 ## What the methods do
 
-- **Idea.** InfEmbed and Domino cluster per-example explanations instead of raw features. If routes fail for the same reason, a pass/fail probe should lean on the same input directions to call them failing, even when their raw activations differ.
+- **Idea.** InfEmbed clusters per-example influence embeddings instead of raw features, and Domino clusters cross-modal embeddings with a mixture model that also reads labels and predictions. (Corrected 2026-12-20 by cite audit r31: the first draft said both cluster per-example explanations, which does not fit Domino.) If routes fail for the same reason, a pass/fail probe should lean on the same input directions to call them failing, even when their raw activations differ.
 - **Input.** Each route's mean of layer 8 over its 50-frame window (`frames.npz`), standardised over all routes, then PCA 32 fit on all routes. This is m15's input.
 - **Position removal.** This handles the m19 confound. A passing route's window ends at the route end and a failing route's window ends at the failure. Each window frame gets two positions from the cache's `step` array: log(step since start) and log(1 + steps to the route's end). Each route then takes the mean over its window. Directions that predict a position within either outcome are removed one at a time (iterative nullspace projection), until no position has cross-fitted ridge R² above 0.05. That took 13 of the 32 directions.
 - **Probe.** An MLP (19 → 64 → 64 → 1) is trained with 5 folds over the salted row order. Every route is explained by a fold model that never saw it.

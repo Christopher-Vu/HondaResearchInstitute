@@ -9,7 +9,8 @@
 2. Position removal (the m19 confound). A passing route's window ends at the route end and a failing route's at the
    failure, so window position differs by outcome. Each window frame gets two positions from the cache's step array,
    log(step since start) and log(1 + steps to the route's end); each route takes their mean over its window. Each
-   position is fitted within each outcome separately (four targets), so the outcome gap itself is not what is fitted.
+   position is fitted within each outcome separately (four pairs; steps to the route's end is constant on passing
+   routes and is dropped, so three targets are fitted), so the outcome gap itself is not what is fitted.
    Directions that predict a target (ridge, 5 folds over the salted order) are removed one at a time, iterative
    nullspace projection, until no target has cross-fitted R2 above TOLERANCE or MAX_DIRECTIONS are gone. The probe sees
    the window features in the remaining orthonormal basis. --keep-position skips this step (diagnostic only).
@@ -25,6 +26,12 @@
 
 Reads frames.npz (route_id, meta.success, meta.failure_step, layers, frames, n_frames) and cache.npz (route_id,
 step). No scenario, town, route-config or category field is read. Rows keep the files' salted order.
+
+Audit note (2026-12-20, cite audit r31, results/h21/cite-audit-neurips-20261220-r31.md; no code changed): the target
+count above said "four"; measured, steps to the route's end has range 0 on the 419 passing routes, so 3 targets are
+fitted (the VARIANTS row says three). Iterative nullspace projection is Ravfogel et al. 2020 (ACL, INLP), which
+removes the weight directions of repeated linear classifiers; here each removed direction is a ridge regression's
+weight on a continuous target. A rerun reproduces 13 directions, out-of-fold AUROC 0.9295 and the j26 source axes.
 """
 from __future__ import annotations
 

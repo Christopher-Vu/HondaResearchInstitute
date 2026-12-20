@@ -20,6 +20,15 @@ in the last frames before the route ends, against the same route's earlier frame
 Only route_id, meta.success, layers, site, frames and n_frames are read, in the file's salted row order.
 
     PYTHONPATH=src python docs/research/experiments/f2d-dev-simlingo/j22_dict.py FRAMES --output OUT.json
+
+Audit note (2026-12-20, cite audit r31, results/h21/cite-audit-neurips-20261220-r31.md; no code or score changed;
+measured label-free on H21b): --epochs is sklearn's max_iter, a cap, not a count. sklearn 1.9.0 stops early on its
+defaults (tol 1e-3 on the per-atom dictionary change, max_no_improvement 10): every j22 and j23 fit, at seeds 0 to 3,
+stopped after 101 minibatch steps of 256 frames, 0.88 of one pass over the 29,279 frames (n_iter_ 1). With both
+stops off, the 20 passes (2,300 steps) lower the objective per frame from 6.68 to 6.62, and their source axes match
+the scored ones at best-match Jaccard 0.34 to 1.0. "Codes by lasso_lars at the same alpha (the training objective)"
+holds: training and transform both call _sparse_encode, which divides alpha by n_features for LassoLars, so both
+minimise 0.5 ||x - u D||^2 + alpha |u|_1 per frame (Mairal et al. 2009 online learning; Efron et al. 2004 LARS).
 """
 from __future__ import annotations
 
