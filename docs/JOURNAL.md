@@ -83,6 +83,35 @@ values match their reports. The report is `results/h21/consistency-20261219/repo
 Left open: the next review round applies or rejects the eight paper items. The 52-try tally on the primary units is
 unknown for tries j71 to j122, because they were never scored on those units.
 
+## 2026-12-19 — D30: no single pair carries m23's three-seed H27 result
+
+Laptop worker 20261219-025806-9626 ran robustness check D30 (standing backlog item 4). D27 had found that one unit,
+PedestriansOnRoad, moves m23 in both directions between the H27 reads. This check asks whether one or two Fail2Drive
+pairs carry m23's three-seed result, or whether it is spread over many. A pair is one scenario with its slice and
+twin routes over every seed. Each of the 100 pairs was removed in turn, and the stored axes were rescored on the
+smaller pool. The random-group floor was recomputed each time. Nothing was refit or chosen.
+
+- **The protocol came first** (039ea994). It fixed the rule before any number was computed. The result is "one pair"
+  if removing the top pair moves the quantity by more than half the width of its recorded 95% pair-bootstrap
+  interval; "two or three pairs" if the top 3 together do; and "spread" otherwise.
+- **The verdict is "spread" for both quantities** (measured). The top 3 pairs move m23's lead over B3-behaviour by
+  0.032 (rank-averaged) and 0.053 (top-10). They move m23's floor ratio by 0.24. The half-widths are 0.099, 0.144 and
+  0.81. Re-evaluated unit admission gives the same labels.
+- **PedestriansOnRoad's five pairs pull both ways.** `f2d-86` is the top pair for the ratio (−0.098 without it), but
+  it hardly moves the lead, because B3-behaviour loses as much on the unit as m23. `f2d-85` is the pair whose removal
+  raises the lead most: its 2 routes are the ones m23's 9-route axis misses. Only removing all five pairs together
+  takes the ratio to 1.48.
+- **The lead is less concentrated than it was on H21b.** There `f2d-86` alone carried 45-47% of it. On three seeds the
+  top pair carries 17-21%, and those top pairs come from FullyBlocked and RightConstruction. The half-width rule also
+  reads H21b as "spread". This was known before the run and is disclosed in the protocol.
+- **The run reproduced earlier numbers first.** It matched read3.json and D27 to 1e-9, and it reproduced 6,000 of the
+  H21b study's leave-one-out values. It took 17 minutes because the laptop was busy.
+- `results/h27/report.md` prints B3-behaviour's three-seed score as 0.150; the measured 0.14945 rounds to 0.149, as D27
+  prints it. This is not fixed here and is left for the orchestrator.
+
+Report: `results/h21/h27-pair-influence/report.md`. Commits 039ea994 (protocol), 4a62fcab (code, test, outputs),
+b9fbfaa6 (report).
+
 ## 2026-12-18 — Mock review round 32: the three-seed gap gets its interval, and the closed loop is checked line by line
 
 Laptop worker 20261218-231629-2510 played a hostile NeurIPS reviewer for the mock paper

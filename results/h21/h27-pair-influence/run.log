@@ -1,0 +1,128 @@
+post hoc, descriptive; protocol results/h21/h27-pair-influence/protocol.md
+gate passed: {"h27x3": {"checks": 58, "pairs": 100, "routes": 589, "failing": 188}, "h21b": {"checks": 6009, "pairs": 100, "routes": 593, "failing": 174}} floors computed: 246
+
+== h27x3: units ['BadParking', 'CustomObstacles', 'FullyBlocked', 'PedestriansOnRoad', 'RightConstruction']
+verdict: {"lead": "spread", "ratio": "spread", "labels": {"F": {"V1": "spread", "V2": "spread", "V3": "spread"}, "R": {"V1": "spread", "V2": "spread", "V3": "spread"}}, "admission_sensitive": false}
+admission changes (R): {"f2d-75": {"dropped": [], "added": ["F2D_Animals"]}, "f2d-77": {"dropped": [], "added": ["F2D_Animals"]}, "f2d-82": {"dropped": [], "added": ["F2D_Animals"]}, "f2d-90": {"dropped": ["F2D_RightConstruction"], "added": []}, "f2d-94": {"dropped": ["F2D_RightConstruction"], "added": []}}
+F V1 contrast:m23-B3_behaviour:rank_averaged    full +0.0850 h 0.0986 drops +0.0145 +0.0258 +0.0316 -> spread (k None); share band distributed; top sets ['f2d-32', 'f2d-90', 'f2d-3']
+    #1  f2d-32 +0.0145  failing 4: FullyBlocked 3
+    #2  f2d-90 +0.0113  failing 2: RightConstruction 2
+    #3   f2d-3 +0.0057  failing 4: BadParking 2
+    #4  f2d-83 +0.0055  failing 5: none primary
+    #5  f2d-30 +0.0042  failing 1: FullyBlocked 1
+F V2 contrast:m23-B3_behaviour:top10            full +0.1087 h 0.1437 drops +0.0224 +0.0418 +0.0531 -> spread (k None); share band distributed; top sets ['f2d-90', 'f2d-32', 'f2d-83']
+    #1  f2d-90 +0.0224  failing 2: RightConstruction 2
+    #2  f2d-32 +0.0194  failing 4: FullyBlocked 3
+    #3  f2d-83 +0.0114  failing 5: none primary
+    #4   f2d-3 +0.0086  failing 4: BadParking 2
+    #5  f2d-75 +0.0079  failing 3: none primary
+F V3 ratio:m23:rank_averaged                    full +2.7779 h 0.8086 drops +0.0979 +0.1718 +0.2411 -> spread (k None); share band distributed; top sets ['f2d-86', 'f2d-24', 'f2d-32']
+    #1  f2d-86 +0.0979  failing 3: PedestriansOnRoad 3
+    #2  f2d-24 +0.0710  failing 5: CustomObstacles 3
+    #3  f2d-32 +0.0687  failing 4: FullyBlocked 3
+    #4  f2d-25 +0.0607  failing 5: CustomObstacles 3
+    #5  f2d-19 +0.0585  failing 6: none primary
+R V1 contrast:m23-B3_behaviour:rank_averaged    full +0.0850 h 0.0986 drops +0.0318 +0.0359 +0.0383 -> spread (k None); share band distributed; top sets ['f2d-75', 'f2d-77', 'f2d-82']
+R V2 contrast:m23-B3_behaviour:top10            full +0.1087 h 0.1437 drops +0.0527 +0.0611 +0.0659 -> spread (k None); share band few-pair; top sets ['f2d-75', 'f2d-77', 'f2d-82']
+R V3 ratio:m23:rank_averaged                    full +2.7779 h 0.8086 drops +0.3452 +0.3473 +0.3636 -> spread (k None); share band distributed; top sets ['f2d-75', 'f2d-77', 'f2d-82']
+PedestriansOnRoad pairs (F):
+     f2d-85 failing slice 2: V1 -0.0310 #100  V2 -0.0384 #100  V3 -0.3445 #100
+     f2d-86 failing slice 3: V1 +0.0015 #18  V2 -0.0024 #90  V3 +0.0979 #1
+     f2d-87 failing slice 2: V1 +0.0004 #24  V2 -0.0022 #87  V3 +0.0441 #13
+     f2d-88 failing slice 2: V1 +0.0004 #25  V2 -0.0022 #88  V3 +0.0441 #14
+     f2d-89 failing slice 2: V1 +0.0004 #26  V2 -0.0022 #89  V3 +0.0424 #15
+  all removed together: {"contrast:m23-B3_behaviour:rank_averaged": {"full": 0.08495485363795108, "without": -0.003960504453682012}, "contrast:m23-B3_behaviour:top10": {"full": 0.10868477927301456, "without": 0.01847265221878225}, "ratio:m23:rank_averaged": {"full": 2.777918986737807, "without": 1.482648710197546}, "floor:rank_averaged": {"full": 0.08438310919892546, "without": 0.0708603226953575}, "unit:m23:top10:F2D_PedestriansOnRoad": {"full": 0.8181818181818182, "without": 0.0}}
+
+== h21b: units ['Animals', 'BadParking', 'CustomObstacles', 'FullyBlocked', 'PedestriansOnRoad', 'RightConstruction']
+verdict: {"lead": "spread", "ratio": "spread", "labels": {"F": {"V1": "spread", "V2": "spread", "V3": "spread"}, "R": {"V1": "spread", "V2": "spread", "V3": "spread"}}, "admission_sensitive": false}
+admission changes (R): {"f2d-11": {"dropped": [], "added": ["F2D_ConstructionPedestrian"]}, "f2d-13": {"dropped": [], "added": ["F2D_ConstructionPedestrian"]}}
+F V1 contrast:m23-B3_behaviour:rank_averaged    full +0.0570 h 0.0696 drops +0.0257 +0.0325 +0.0381 -> spread (k None); share band few-pair; top sets ['f2d-86', 'f2d-33', 'f2d-94']
+    #1  f2d-86 +0.0257  failing 3: PedestriansOnRoad 3
+    #2  f2d-33 +0.0070  failing 3: FullyBlocked 3
+    #3  f2d-94 +0.0058  failing 3: RightConstruction 3
+    #4  f2d-25 +0.0043  failing 6: CustomObstacles 3
+    #5  f2d-79 +0.0043  failing 3: Animals 3
+F V2 contrast:m23-B3_behaviour:top10            full +0.0725 h 0.0940 drops +0.0344 +0.0457 +0.0570 -> spread (k None); share band few-pair; top sets ['f2d-86', 'f2d-33', 'f2d-94']
+    #1  f2d-86 +0.0344  failing 3: PedestriansOnRoad 3
+    #2  f2d-33 +0.0120  failing 3: FullyBlocked 3
+    #3  f2d-94 +0.0117  failing 3: RightConstruction 3
+    #4  f2d-12 +0.0047  failing 1: none primary
+    #5  f2d-66 +0.0047  failing 1: none primary
+F V3 ratio:m23:rank_averaged                    full +2.1073 h 0.7811 drops +0.2914 +0.5361 +0.6280 -> spread (k None); share band distributed; top sets ['f2d-86', 'f2d-94', 'f2d-33']
+    #1  f2d-86 +0.2914  failing 3: PedestriansOnRoad 3
+    #2  f2d-94 +0.2569  failing 3: RightConstruction 3
+    #3  f2d-33 +0.0959  failing 3: FullyBlocked 3
+    #4   f2d-9 +0.0571  failing 3: BadParking 3
+    #5  f2d-23 +0.0495  failing 3: CustomObstacles 3
+R V1 contrast:m23-B3_behaviour:rank_averaged    full +0.0570 h 0.0696 drops +0.0257 +0.0457 +0.0272 -> spread (k None); share band few-pair; top sets ['f2d-86', 'f2d-13', 'f2d-11']
+R V2 contrast:m23-B3_behaviour:top10            full +0.0725 h 0.0940 drops +0.0344 +0.0657 +0.0325 -> spread (k None); share band few-pair; top sets ['f2d-86', 'f2d-13', 'f2d-11']
+R V3 ratio:m23:rank_averaged                    full +2.1073 h 0.7811 drops +0.2914 +0.5361 +0.6824 -> spread (k None); share band distributed; top sets ['f2d-86', 'f2d-94', 'f2d-13']
+PedestriansOnRoad pairs (F):
+     f2d-85 failing slice 3: V1 -0.0225 #100  V2 -0.0391 #100  V3 -0.2555 #100
+     f2d-86 failing slice 3: V1 +0.0257 #1  V2 +0.0344 #1  V3 +0.2914 #1
+     f2d-88 failing slice 2: V1 +0.0005 #20  V2 -0.0025 #90  V3 +0.0066 #29
+     f2d-89 failing slice 1: V1 -0.0064 #96  V2 -0.0108 #99  V3 -0.0724 #96
+  all removed together: {"contrast:m23-B3_behaviour:rank_averaged": {"full": 0.05699108346568163, "without": 0.021312682511682557}, "contrast:m23-B3_behaviour:top10": {"full": 0.07245561434493913, "without": 0.021178247125323235}, "ratio:m23:rank_averaged": {"full": 2.107300066700586, "without": 1.8621214470692515}, "floor:rank_averaged": {"full": 0.09014448270208222, "without": 0.07925062124762411}, "unit:m23:top10:F2D_PedestriansOnRoad": {"full": 0.4444444444444444, "without": 0.0}}
+
+comparison: {
+ "V1": {
+  "h27x3": {
+   "full": 0.08495485363795108,
+   "label": "spread",
+   "k_needed": null,
+   "h": 0.09862726848890321,
+   "share_band": "distributed",
+   "top_pair": "f2d-32",
+   "focus_rank": 18
+  },
+  "h21b": {
+   "full": 0.05699108346568163,
+   "label": "spread",
+   "k_needed": null,
+   "h": 0.06958700248639632,
+   "share_band": "few-pair",
+   "top_pair": "f2d-86",
+   "focus_rank": 1
+  }
+ },
+ "V2": {
+  "h27x3": {
+   "full": 0.10868477927301456,
+   "label": "spread",
+   "k_needed": null,
+   "h": 0.14368320506942123,
+   "share_band": "distributed",
+   "top_pair": "f2d-90",
+   "focus_rank": 90
+  },
+  "h21b": {
+   "full": 0.07245561434493913,
+   "label": "spread",
+   "k_needed": null,
+   "h": 0.0940185350890947,
+   "share_band": "few-pair",
+   "top_pair": "f2d-86",
+   "focus_rank": 1
+  }
+ },
+ "V3": {
+  "h27x3": {
+   "full": 2.777918986737807,
+   "label": "spread",
+   "k_needed": null,
+   "h": 0.8085911841657306,
+   "share_band": "distributed",
+   "top_pair": "f2d-86",
+   "focus_rank": 1
+  },
+  "h21b": {
+   "full": 2.107300066700586,
+   "label": "spread",
+   "k_needed": null,
+   "h": 0.7811174164010798,
+   "share_band": "distributed",
+   "top_pair": "f2d-86",
+   "focus_rank": 1
+  }
+ }
+}
