@@ -3,6 +3,35 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Citation audit round 29: methods j48-j55 and the mock paper's appendices checked; archetype fits ran one sweep
+
+Laptop worker 20261220-035232-2901 checked the sources behind the next block of the dev-pool search's methods and
+every citation in the mock paper's Appendices A to H. Nothing was rescored, and no algorithm, score or table row
+changed.
+
+- **Methods j48 to j55** use archetypal analysis (each failing route written as a mix of a few extreme routes),
+  sliced Wasserstein distances between routes' frame clouds, and dynamic time warping (DTW, a distance that lets two
+  frame sequences stretch in time). Both cited works now have checked records (Cutler and Breiman 1994; Mørup and
+  Hansen 2012), and so do two uncited ones behind method names (Sakoe and Chiba 1978; Bonneel et al. 2015).
+- **The archetype fit stopped after one sweep.** Its convergence test compares with an infinite starting error, so
+  it passes at once. Run to the end with the same steps, the fit explains more of the failing set (0.736 left at
+  k = 5 instead of 0.832) and the typical route sits near one archetype (largest weight 0.90, not 0.39), which
+  removes the premise of j50's stated reason (measured). The code and scores stay as run; the docstring, report,
+  recipe and `docs/WHAT_BROKE.md` now say so. Whether converged fits score differently was not run.
+- **Three descriptions are fixed.** The one-archetype-at-a-time step was credited to Cutler and Breiman, but the R
+  package that implements their method moves all archetypes at once. The start was called FurthestSum, but it is a
+  deterministic variant of the released code's random start. And j51's docstring gave its control run the name j52.
+  Two guesses in j53's report were measured: its DTW matrix happens to satisfy the triangle inequality but is not
+  Euclidean, and its small groups are mostly one route driven on several seeds.
+- **The appendices hold.** Their 7 citations (bootstrap intervals in Appendix E, Holm's procedure in Appendix F)
+  were all covered by earlier rounds and have not changed; they were rechecked and still match their records and
+  sources. Nothing in the paper was edited.
+
+Commit `1524d282` (fixes) and the report commit. Details and what is still unread:
+`results/h21/cite-audit-neurips-20261220-r29.md`.
+
+---
+
 ## 2026-12-20 — Citation audit round 28: methods j56-j66 and the mock paper's Sections 4 and 5 checked
 
 Laptop worker 20261220-025230-2801 checked the sources behind the next block of the dev-pool search's methods and
