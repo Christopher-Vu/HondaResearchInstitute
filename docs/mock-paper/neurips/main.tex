@@ -372,6 +372,7 @@ was tagged. Exploratory tries on the dev pool continued after the tag, and the
 % decision, not a result: the H21b method search was stopped on 2026-12-14 and m23 stays frozen (docs/STATUS.md, "2026-12-14 ~21:00 PT: the H21b method search is stopped (Jerry's decision); m23 stays frozen"; docs/JOURNAL.md, 2026-12-14 entry "The H21b method search is stopped and m23 stays frozen"; commit 4a09287); VARIANTS.md ends with the j193-j194 stop line, "323 + 2 = 325 methods tried", and holds no later try; "at least" stays, as 325 is still not an orchestrator-reconciled line; review 2026-12-14 r29 fix (c), concern 184; review 2026-12-19 r35 fix (d), concern 228 (r34 open item 225): the quoted STATUS time was ~23:50, the line reads ~21:00 (docs/STATUS.md:42), stop commit 4a09287 at 21:18:45 PT
 running count reached at least 325 by \mbox{2026-12-14}, when the search was
 stopped; none of them entered this comparison.
+% review 2026-12-20 r39, concern 244 (tag only): cite audits r29-r31 found nine scored tries whose code did not run as their rows describe: j18 (BIC choice bought by singular mixture components), j22 and j23 (dictionaries stopped after 0.88 of one pass, not 20 epochs), j36 (two-state cycles cut by the round cap), j38 and j39 (candidates not m03's groups) and j48-j50 (archetype fits stopped after one sweep) (docs/WHAT_BROKE.md, 2026-12-20 entries; results/h21/cite-audit-neurips-20261220-r29.md, -r30.md, -r31.md); each was still a scored reading of the dev pool, none was a candidate or entered this comparison, and no axis or score changed, so the counts 219 and at least 325, which count scored readings, stand; the paper names none of the nine, so no printed sentence counts them as tries of a named method
 % measured: freeze record: finalists chosen "on the full dev record (A2's list)": score on SimLingo's test pool (sprint_score.py, mean over gaps of the best Jaccard among the first 10 distinct axes; gaps PedestriansOnRoad, FullyBlocked, BadParking; m23 0.372, m40 0.398), the H21 seed-24 replication as context (CustomObstacles, Wall, PedestriansOnRoad; m23 0.364, "the gain is on Wall"), stability under resampling (docs/prereg-fail2drive.md:145, :191-195, :212-217; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:8-9, :120-123, :615, :672, :706, :718, :864, :911-918); SimLingo primary units incl. all three gaps (docs/research/comparison-table.md, Where the leads come from); later dev reports use CustomObstacles, PedestriansOnRoad, Wall (results/h21/top10-secondary/protocol.md:22-23); review 2026-12-09 r6 fix (a)
 % date: tag f2d-freeze-1 2026-11-16 23:03 PT (git tag); dev-pool seeds 25 and 26 first cached 2026-11-19, job 41570198 (docs/JOURNAL.md, 2026-11-19 entry "H21b caches built"); review 2026-12-09 r6 fix (a)
 % date: tag f2d-freeze-1 tagger date 2026-11-16 23:03:05 -0800, i.e. 2026-11-17 07:03 UTC; docs/paper/prereg.tex:27 and docs/JOURNAL.md (2026-11-17 entry "The freeze: m23 and m40 go to TransFuser++") use 2026-11-17 (git for-each-ref refs/tags/f2d-freeze-1); review 2026-12-09 r7 fix (d)
@@ -631,6 +632,7 @@ units (7 units on SimLingo against 2 on UniAD).
 A check inside SimLingo gave no conclusion either way. We held
 out one of the dev pool's three traffic seeds at a time, picked the best
 of 53 activation grouping files (46 distinct groupings) on the other two, and compared its drop on the
+% review 2026-12-20 r39, concern 244 (tag only): six of the 53 files are tries whose code did not run as described, j18, j22, j23, j36, j38 and j39 (results/h21/selection-inflation/inflation.json candidates, grep here; docs/WHAT_BROKE.md, 2026-12-20 entries; results/h21/cite-audit-neurips-20261220-r29.md, -r30.md, -r31.md); the check uses their stored axes as scored and asks only what selecting among files does, so no number changes
 held-out seed with the median candidate's drop. The excess was $+0.042$,
 $-0.058$ and $+0.008$, mixed in sign, so the check gives no conclusion
 (Appendix~\ref{app:inflation}).
@@ -704,8 +706,10 @@ finalists fell below their dev-pool range (Table~\ref{tab:h27}), but so did the
 infraction log, which no search touched (1.89 against 2.00 to 2.18). A third
 fresh seed, added before any outcome and read only descriptively, moved the
 other way: m23 2.78 against its 2.11 on the three-seed dev pool, a gap whose
-post hoc paired interval, groups fixed, includes 0 (\ci{+0.67}{-0.21}{1.38}),
+post hoc paired percentile interval, groups fixed, includes 0
+(\ci{+0.67}{-0.21}{1.38}; a bias-corrected one does not; no coverage test covers gaps),
 and the infraction log 2.11 against 2.38.
+% review 2026-12-20 r39 fix (c), concern 245 (consistency r4 item P1): D34 (post hoc, descriptive; protocol 46f6842f 2026-12-20 00:43 PT before run.py d340e828) gives the same paired gap, H21b minus three seeds, as percentile [-1.3848, +0.2124] (D27's, sign flipped), basic [-1.5536, +0.0436] and BCa [-1.6815, -0.1047] (results/h21/h27-three-seed-bca/results.json gap_h21b_minus_three_seed.m23, read here; report.md, Answer R3); flipped to this sentence's three-minus-H21b sign, BCa is [+0.10, +1.68] and excludes 0, basic [-0.04, +1.55] includes it; "Nothing has tested a correction on the paired gap" (report.md, How far to trust); research/findings.md item 5 gives the same caveat; "paired interval" -> "paired percentile interval" names the method; "no coverage test covers gaps" holds for all three methods (the two coverage tests scored single-pool ratios only); paid for by "That rescore, interval checks and the unit and GPU changes are in Appendix E" -> "Appendix E has more" (Appendix E's paragraphs give each of the three) and the infraction-log clause below, so the paragraph keeps its line count
 % measured (post hoc, descriptive; D27, protocol 40294856 committed before run.py, results and report 0d35cd8d, 2026-12-18): m23 three-seed H27 minus full H21b, paired by pair (both pools hold the same 100 seed-stripped pair keys), axes fixed in every draw, floor recomputed per draw, 2,000 draws: +0.6706, median +0.5367, [-0.2124, +1.3848], label "includes", reading "differs" from the two-seed -0.70 [-1.70, -0.16] (results/h21/h27-three-seed-robust/results.json A.rows.m23.three_minus_h21b, read here; report.md, Answer and Part A); no refit per draw, which on two seeds moved m23's median 1.08 -> 1.48 and widened the interval, so fixed-axes intervals lean narrow; this one already includes 0 (report.md, Limits); descriptive, no multiplicity correction (same); review 2026-12-18 r32 fix (c), concern 208: r31's open item 203 asked for this interval beside "moved the other way"
 % measured (post hoc, descriptive, protocol bddef9c with amendments 34a26e8 and c14eed3 before run.py 5cb5823/a2cf00e, outputs f059d2c): m23 on seeds 27+29 2.79 and 28+29 2.66 against 27+28 1.27; paired differences against 27+28 +1.52 [+0.31, +2.24] and +1.39 [+0.38, +1.78]; the same on the four shared units (U4); B3-infraction against 27+28 +0.19 [-0.20, +0.42] and -0.06 [-0.38, +0.30]; "With three seeds, 'seed 29 raises m23' and 'seeds 27 and 28 together are low for m23' describe the same observation" (results/h21/h27-seed-pairs/report.md:10-24, :48-56, :80-85; results.json); review 2026-12-13 r24 fix (a), concern 155: "seed and pool size cannot be told apart" is superseded by this check, which holds pool size fixed; the fixed-units numbers (1.35 to 2.92, 0.08 to 0.69, 1.89 to 2.23) stay in Appendix E with their tags
 % review 2026-12-13 r24 open item (presentation nit), fixed in r25 with the edit below: "not a third seed" -> "not with a third seed", as Appendix E says
@@ -713,13 +717,13 @@ and the infraction log 2.11 against 2.38.
 % review 2026-12-20 r37 fix (d), concern 235 (r36 open item): the subset scores are D15's, with m23's groups refit on each two-seed pool ("A rescore and refit of frozen rows", results/h21/h27-seed-pairs/protocol.md:4; its 27 + 28 axes equal results/h27/axes, report.md:32); held fixed at the three-seed groups, 27 + 28 gives 1.93, not 1.27 (D29, Appendix E); "rescore of every two-seed subset" -> "refit and rescore of each two-seed pool" says so, paid for by "both pools with seed 29" -> "both seed-29 pools" and "shows" -> "has"; no fact lost
 A post hoc, descriptive refit and rescore of each two-seed pool puts m23's rise on seed
 29, not on a third seed: both seed-29 pools (2.79 and 2.66) lie above the
-pool of seeds 27 and 28 by paired intervals that exclude 0, and the infraction log has no
-such rise. Three seeds cannot tell a high seed 29 from a low pair 27 and 28.
+pool of seeds 27 and 28 by paired intervals that exclude 0, and the infraction
+log's do not. Three seeds cannot tell a high seed 29 from a low pair 27 and 28.
+% review 2026-12-20 r39 (concern 245, layout): "the infraction log has no such rise" -> "the infraction log's do not" (its paired intervals against 27 + 28, +0.19 [-0.20, +0.42] and -0.06 [-0.38, +0.30], include 0; results/h21/h27-seed-pairs/report.md:10-24, as tagged above), same fact, to pay for D34's clause
 % measured (post hoc, descriptive; protocol 31da20f before run.py 577882f): m23's two-seed ratio at W in {20, 50} frames and k in {5, 10, 15} axes; under the locked bars "fell" at W 50 / k 5 (1.14, 0.065 under 1.2) and "held" at W 20 / k 15 (1.73, 0.033 over 1.7), no_conclusion in the other three; "Both flips are within 0.07 of a bar"; "the locked setting sits between two readings, not that another setting gives a firm one" (results/h21/h27-window-topk/report.md:15-27, :79-86); review 2026-12-14 r25 fix (c), concern 162: the body gave the locked reading with no word that it depends on the window and the axis count; details and tags in Appendix E
 Rescored with other window lengths and axis counts, the two-seed reading turns to
 ``fell'' in one setting and ``held'' in another, each within 0.07 of a bar.
-That rescore, interval checks and the unit and GPU changes are in
-Appendix~\ref{app:h27}.
+Appendix~\ref{app:h27} has more.
 
 % review 2026-12-09 r12 fix (d), concern 72: the procedural-lesson paragraph was removed here; Section 6 and contribution 2 state the same two lessons, and the caveats it repeated are in Section 3 and the opening of this subsection. It held no number
 
@@ -953,6 +957,7 @@ locked test read no conclusion, and m23's ratio moved with the pool more than
 the infraction log's did.
 % measured (post hoc, descriptive; synthesis protocol 94f78db committed before tally and report 8eed9c5, 90e3231): over the 52 scored tries since j71 (tries 274-325, 26 families), rank-averaged minus m23 on the dev reports' three units, point above 0 in 0 of 52; PedestriansOnRoad top-10 below m23's 0.444 in 46 of 52; f2d-86 holds 62% to 65% of m23's PedestriansOnRoad unit score (results/h21/method-search-synthesis-20261214/tally.txt, tally.json counts; report.md, Answers 1-4; results/h21/pair-influence/report.md:6-7); the tally covers 52 tries, not all 325, and on top-10 j138 is above m23 at the point (Appendix E, Seed copies); the stop is a decision, not a result (docs/STATUS.md, 2026-12-14 ~21:00 PT; commit 4a09287, 21:18 PT); review 2026-12-14 r29 fix (c), concern 184
 % review 2026-12-19 r34 fix (a), concern 222: "none of its last 52 tries beat m23" held on the dev reports' three units (CustomObstacles, PedestriansOnRoad, Wall; tally.py UNITS, unit_sets.named) only; on the plan's six primary units j139 is +0.009 [-0.026, +0.031] and j74 +0.019 [-0.064, +0.114] above m23 at the point (results/h21/j138/rankavg-j139-vs-m23.json and results/h21/j74/rankavg-j74-vs-m23.json, unit_sets.primary.rows.<id>.minus_m23, read and counted over all 52 rows here; the pair-collapsed rescore reproduces j139's, results/h21/pair-collapsed-rescore/report.md, Answer); "on which" -> "where" and "We list what limits these readings; Appendix G gives each in full." -> "Appendix G gives each limit below in full." to keep page 9
+% review 2026-12-20 r39, concern 244 (tag only): the 52 tries since j71 hold none of the nine tries that cite audits r29-r31 found did not run as described (j18, j22, j23, j36, j38, j39, j48-j50; docs/WHAT_BROKE.md, 2026-12-20 entries; results/h21/cite-audit-neurips-20261220-r29.md, -r30.md, -r31.md), so this sentence is unaffected
 We stopped the dev-pool search when none of its last 52 tries beat m23's
 rank-averaged score on the dev reports' three units even at the point (on the
 plan's primary units two did, both intervals including 0); most lost on one unit, where m23's
@@ -973,13 +978,14 @@ limit below in full.
         move a score a long way (Appendix~\ref{app:full}). A tie is not evidence of no difference: on
         UniAD the upper ends allow activation leads of up to 0.138 and 0.160.
   % measured: 42 intervals, B3-infraction lower end 0.002, m23 upper end -0.002 (comparison-table.md, Final UniAD read) -- tag reused from ../main.tex
-  % measured (review 2026-12-14 r30, concern 193): the further checks this paper reports, one result folder each, every one with a protocol.md and first committed 2026-12-07 to 2026-12-19 (r35: was 2026-12-18, before D29), after the final read (2026-11-25): results/h21/{selection-inflation, h27-selection-inflation, h27-m15-vs-m23, h27-m15-vs-m23-ci, h27-m15-vs-m23-refit, pool-size, pool-size-img, h27-pool-size, best-of-n-null, h27-seed-pairs, h27-window-topk, floor-ratio-ci, two-seed-floor, bca-floor, interval-calibration, interval-calibration-size, h27-interval-calibration, rank-transfer, rank-transfer-why, freeze-rule, seed-repeat-inflation, pair-influence, pair-influence-refit, small-axis-displacement, method-search-synthesis-20261214, metric-admission-sensitivity, per-seed-floor, top10-secondary, resample-key, failure-type-null, failure-type-null-pairs, pair-collapsed-rescore, h27-three-seed-robust, h27-three-seed-sens, h27-three-seed-metric-admission} and results/h27/fixed-units = 36 (git log --reverse per folder; ls; review 2026-12-18 r32, concern 208: h27-three-seed-robust, protocol 40294856 2026-12-18 21:52 PT, added when Section 4.2 printed its interval; review 2026-12-19 r35, concern 229: h27-three-seed-sens (D29), protocol 3e2f5b93 2026-12-19 03:41 PT, added when Appendix E printed its fold result; review 2026-12-20 r36, concern 232: h27-three-seed-metric-admission (D32), protocol 8cc7ebe2 2026-12-19 19:43 PT, added when Appendix G printed its three-seed grid share); chance-floor, freeze-provenance.md (an audit) and rescore-final (the independent rescore) are not counted; no correction across them is computed anywhere
+  % measured (review 2026-12-14 r30, concern 193): the further checks this paper reports, one result folder each, every one with a protocol.md and first committed 2026-12-07 to 2026-12-20 (r35: was 2026-12-18, before D29; r39: was 2026-12-19, before D34), after the final read (2026-11-25): results/h21/{selection-inflation, h27-selection-inflation, h27-m15-vs-m23, h27-m15-vs-m23-ci, h27-m15-vs-m23-refit, pool-size, pool-size-img, h27-pool-size, best-of-n-null, h27-seed-pairs, h27-window-topk, floor-ratio-ci, two-seed-floor, bca-floor, interval-calibration, interval-calibration-size, h27-interval-calibration, rank-transfer, rank-transfer-why, freeze-rule, seed-repeat-inflation, pair-influence, pair-influence-refit, small-axis-displacement, method-search-synthesis-20261214, metric-admission-sensitivity, per-seed-floor, top10-secondary, resample-key, failure-type-null, failure-type-null-pairs, pair-collapsed-rescore, h27-three-seed-robust, h27-three-seed-sens, h27-three-seed-metric-admission, h27-three-seed-bca} and results/h27/fixed-units = 37 (git log --reverse per folder; ls; review 2026-12-18 r32, concern 208: h27-three-seed-robust, protocol 40294856 2026-12-18 21:52 PT, added when Section 4.2 printed its interval; review 2026-12-19 r35, concern 229: h27-three-seed-sens (D29), protocol 3e2f5b93 2026-12-19 03:41 PT, added when Appendix E printed its fold result; review 2026-12-20 r36, concern 232: h27-three-seed-metric-admission (D32), protocol 8cc7ebe2 2026-12-19 19:43 PT, added when Appendix G printed its three-seed grid share; review 2026-12-20 r39, concern 245: h27-three-seed-bca (D34), protocol 46f6842f 2026-12-20 00:43 PT, added when Section 4.2 and Appendix E printed its BCa interval for the paired gap); chance-floor, freeze-provenance.md (an audit) and rescore-final (the independent rescore) are not counted; no correction across them is computed anywhere
   % review 2026-12-14 r30 fix (c), concern 193: the paper reported many post hoc checks but gave their number nowhere; the count goes into this bullet, on the line "0.002." already took, and into Appendix G's matching bullet
   % review 2026-12-18 r32 fix (c), concern 208: 33 -> 34, D27 (results/h21/h27-three-seed-robust/) is now printed in Section 4.2; the same count is in Appendix G and checklist item 7
   % review 2026-12-19 r35 fix (c), concern 229: 34 -> 35, D29 (results/h21/h27-three-seed-sens/) is now printed in Appendix E's three-seed paragraph; the same count is in Appendix G and checklist item 7
   % review 2026-12-20 r36 fix (c), concern 232: 35 -> 36, D32 (results/h21/h27-three-seed-metric-admission/) is now printed in Appendix G's secondary-metric item; the same count is in Appendix G and checklist item 7
+  % review 2026-12-20 r39 fix (c), concern 245: 36 -> 37, D34 (results/h21/h27-three-seed-bca/) is now printed in Section 4.2 and Appendix E (the BCa interval of m23's three-seed paired gap); the same count is in Appendix G, checklist item 7 and the Timeline row, now dated 2026-12-20
   \item \textbf{Many intervals, none corrected.} The final table holds 42
-        intervals; two exclude 0 by only 0.002. The 36 post hoc checks of the
+        intervals; two exclude 0 by only 0.002. The 37 post hoc checks of the
         dev pool and H27 add more, all descriptive.
   % design: spec writer and hazard list claude-opus-5-5 (docs/prereg-closed-loop.md:66-71); caption row is H25's method, run once on 200 SimLingo seed-24 routes (docs/prereg-views.md:26, :109; docs/STATUS.md, 2026-11-13 entry "H24 and H25 are read")
   \item \textbf{One outside language model.} It describes the frames, wrote
@@ -1185,6 +1191,7 @@ This check was planned and committed before it ran, after the results above. The
 pool is SimLingo's dev pool (traffic seeds 24, 25 and 26; 593 routes). The
 candidates are every activation grouping on disk that covers failing routes of
 all three seeds, taken as they are: 53 files, 46 of them distinct. For each
+% review 2026-12-20 r39, concern 244 (tag only): j18, j22, j23, j36, j38 and j39 are among these 53 files and did not run as their rows describe (docs/WHAT_BROKE.md, 2026-12-20 entries; results/h21/cite-audit-neurips-20261220-r29.md, -r30.md, -r31.md); stored axes as scored, so no number here changes
 held-out seed, the best candidate on the other two seeds is the winner. Its
 selection inflation is its drop from those seeds to the held-out one, minus the
 median candidate's drop. Units are the rescore primary set, fixed for every fold.
@@ -1293,6 +1300,7 @@ m23's whole-route list, as m23 is. Random relabellings of m23's approach-window
 groups, sizes kept, never reached m23's 0.288 in 20{,}000 draws. Ward cuts of
 random projections of that window's activation space reached it in 4.6\% of
 draws, and the best of 300 such cuts has a median of 0.346. By that check's
+% review 2026-12-20 r39, concern 244 (tag only): "tries" here counts scored readings of the dev pool, which the nine tries that did not run as described still are (j48-j50 are rows of the null's report; docs/WHAT_BROKE.md, 2026-12-20 entries; results/h21/cite-audit-neurips-20261220-r29.md, -r30.md, -r31.md); the null's draws are random cuts, not tries of a named method, so nothing changes
 rule m23 is ordinary for the best of 300 tries; at 53 tries it reads the same,
 but not stably under pair resampling. The null's draws are independent, while
 real tries are correlated, which biases this reading towards ordinary: it holds
@@ -1480,7 +1488,10 @@ the intervals of m40, behaviour and the infraction log include 0. The m23
 result is weak,
 % measured (post hoc, descriptive; D27, protocol 40294856 committed before run.py, results and report 0d35cd8d): three-seed H27 minus full H21b for m23, paired by pair on the same 100 seed-stripped keys, axes fixed, floor recomputed per draw: +0.6706, median +0.5367, [-0.2124, +1.3848], "includes"; against this paragraph's two-seed -0.70 [-1.70, -0.16] the reading "differs"; the comparators differ (67-pair refit draws there, the full pool's own bootstrap with fixed axes here), and both ask whether H27 is outside H21b's noise at matched size (results/h21/h27-three-seed-robust/report.md, Answer and Part A, "Against H21b"; results.json A.rows.m23.three_minus_h21b, read here); review 2026-12-19 r33 fix (c), concern 216 (r32's open item 212)
 and on all three fresh seeds (post hoc, descriptive) its paired gap to the
-full dev pool includes 0 (\ci{+0.67}{-0.21}{1.38}). The 67-pair draws overlap, and stretching their spread by the
+full dev pool includes 0 (\ci{+0.67}{-0.21}{1.38}), unlike a later post hoc
+check's BCa interval, $[0.10, 1.68]$; no coverage test has scored a paired gap.
+% measured (post hoc, descriptive; D34, protocol 46f6842f committed 2026-12-20 00:43 PT before run.py and test d340e828): the same 2,000 pair draws as D27, axes fixed, floor recomputed per draw; H21b minus three seeds for m23: percentile [-1.3848, +0.2124], basic [-1.5536, +0.0436], BCa [-1.6815, -0.1047] (levels 0.0051 and 0.8960, neither end unstable; z0 -0.396), reading "method-dependent"; printed here with the sign flipped to this sentence's three-minus-H21b; "Nothing has tested a correction on the paired gap. The two coverage tests ... scored single-pool floor ratios on 50-pair sub-pools; neither scored a difference between two pools" (results/h21/h27-three-seed-bca/results.json gap_h21b_minus_three_seed.m23, read here; report.md, Answer R3 and "How far to trust the corrections"); research/findings.md item 5 says the same; review 2026-12-20 r39 fix (c), concern 245: printing it adds h27-three-seed-bca to the post hoc count (36 -> 37) and moves the Timeline row to 2026-12-20 (r37's rule)
+The 67-pair draws overlap, and stretching their spread by the
 finite-population factor (1.74) widens m23's interval to $[-2.21, 0.29]$.
 Refitting m23 on the fresh pool inside every draw also gives an interval that
 includes 0 ($[-1.50, 0.50]$). The fresh pool's own bootstrap sits below its
@@ -1563,6 +1574,7 @@ of the 20 searched rows share m23's whole-route view, so they are too narrow;
 choosing the 20 on the dev pool pulls the correlation toward 0 and the slope
 below 1. The check fit 17 searched rows on H27 after its read, so H27 is no
 longer unseen for them.
+% review 2026-12-20 r39, concern 244 (tag only): five of the 20 searched rows, j18, j36, j38, j48 and j50, are among the nine tries whose code did not run as described (results/h21/rank-transfer/rank-transfer.json rows; docs/WHAT_BROKE.md, 2026-12-20 entries; results/h21/cite-audit-neurips-20261220-r29.md, -r30.md, -r31.md); j19 reuses j18's mixture fit unchanged (VARIANTS.md j19 row), so it carries the same singular-component choice though the audits list only j18; their H27 fits ran the same code, so each row is rescored as run and no printed number changes; j38 is one of the 3 rows that do not pool the whole-route view (rank-transfer.json fits.j38.pool null), so the 17 stands; no row is named in the text
 % measured (post hoc, exploratory): on four candidate dev-pool scores, none of the 23 other rows has a pair-bootstrap interval against m23 wholly above 0 (highest lower ends -0.004, -0.29, 0.000, -0.004), so the protocol's interval-gated rule freezes 0 rows and decides nothing; median interval width against m23 on the floor ratio 1.59, largest lead +0.40 (j68); "With 100 pairs, H21b cannot separate any logged row from m23 on the primary metric"; Spearman of the per-unit median margin -0.69 [-0.89, -0.35]; H27 scores known before the protocol; 24 rows not independent (results/h21/freeze-rule/report.md, Answer, Full counts, Limits; protocol 39c90c1 before run.py da1492c, outputs 7547349, recount check.py e1e17ab); review 2026-12-10 r15 fix (c), concern 95
 A third post hoc check asked which dev-pool score should freeze a new row
 against m23. On none of four candidate scores does any of the other 23 rows
@@ -1592,6 +1604,7 @@ with no failing route never moves this unit). Dropping one seed's copy instead
 lowers that match by the same 0.069 whichever seed it is, against 0.371 for
 all three copies. Another check found that this unit
 carries the whole of m23's top-10 lead over the 35 later tries (j40 to j77)
+% review 2026-12-20 r39, concern 244 (tag only): j48, j49 and j50, whose archetype fits stopped after one sweep, are among these rows (results/h21/small-axis-displacement/displacement.json, grep here; docs/WHAT_BROKE.md, 2026-12-20 entries; results/h21/cite-audit-neurips-20261220-r29.md, -r30.md, -r31.md); as run they still merge their own list with m23's whole-route list, so the sentence and its numbers stand
 that, like m23, merge a list of their own with m23's whole-route list: the
 mean deficit is 0.086 ($[-0.037, 0.219]$, which includes 0), and
 it is 0.263 on PedestriansOnRoad against $-0.004$ and 0.000 on the other two
@@ -1769,12 +1782,12 @@ and both intervals include 0.
 % cite audit r10: "private" withdrawn; the checkpoint (huggingface.co/SimonGer/TFv5, all_towns) re-uploads CARLA Garage's pretrained models, whose README says "We released the dataset we used to train the released model" (CC BY 4.0; raw.githubusercontent.com/autonomousvision/carla_garage/master/README.md, fetched 2026-12-10) (results/h21/cite-audit-neurips-20261210-r10.md, Task 1)
 % cite audit r19: "PlanT's released training set" checked: github.com/autonomousvision/plant2 README (raw, fetched 2026-12-14): "The dataset used in the paper is available on Hugging Face: https://huggingface.co/datasets/SimonGer/PlanT2_Dataset"; the plan's Lane P replay is "a seeded sample of the released PlanT 2.0 dataset excluding Town13" (docs/prereg-closed-loop.md:53-54)
 In Lane T the replay is not TF++'s own training data, which is public. It
-is more expert driving collected for this test from the same Town12 route list
-as the generic data, and every arm gets the same replay. So each TF++ fine-tune
+is more expert driving collected for this test from the generic data's Town12
+route list, and every arm gets the same replay. So each TF++ fine-tune
 adds about 64{,}500 newly collected frames (an estimate from the dry run), and
-A1, A2 and A3 differ only in the targeted tenth of them. Lane P's replay is a
-sample of PlanT's released training set, so the two lanes' replay is not the
-same kind of control.
+A1, A2 and A3 differ only in the targeted tenth of them. Lane P's replay, a
+sample of PlanT's released training set, is a different kind of control.
+% review 2026-12-20 r39 (concern 245, layout): "from the same Town12 route list as the generic data" -> "from the generic data's Town12 route list" and "Lane P's replay is a sample ..., so the two lanes' replay is not the same kind of control" -> "Lane P's replay, a sample ..., is a different kind of control", same facts, to pay for D34's line in Appendix E without moving the Timeline's page
 
 \section{Limitations in full}
 \label{app:limits}
@@ -1809,7 +1822,8 @@ same kind of control.
         % review 2026-12-18 r32 fix (c), concern 208: 33 -> 34 (D27, printed in Section 4.2; folder list in Section 6's tag)
         % review 2026-12-19 r35 fix (c), concern 229: 34 -> 35 (D29, printed in Appendix E's three-seed paragraph; folder list in Section 6's tag)
         % review 2026-12-20 r36 fix (c), concern 232: 35 -> 36 (D32, printed in the secondary-metric item below; folder list in Section 6's tag)
-        The 36 post hoc checks add more.
+        % review 2026-12-20 r39 fix (c), concern 245: 36 -> 37 (D34, the BCa interval of m23's three-seed paired gap, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
+        The 37 post hoc checks add more.
   % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
   \item \textbf{Rounding.} The UniAD scores used for the floors are recomputed
         from table values printed to three decimals. Behaviour's gap to the floor
@@ -2023,9 +2037,11 @@ Date & Event \\
 2026-12-11 & Descriptive H27 read with seed 29, which was added before any H27 outcome \\
 % date: 2026-12-14, commit 4a09287 "stop h21b method search; m23 frozen" (21:18 PT); "at least 325", as in Section 3 (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md stop line "323 + 2 = 325 methods tried", not an orchestrator-reconciled line); the 33 post hoc checks counted in Section 6 were first committed 2026-12-07 20:24 to 2026-12-14 21:22 PT (git log --reverse per folder, this review); review 2026-12-18 r31 fix (c), concern 200; r32: the count is now 34 and the span ends 2026-12-18 21:52 PT (row below)
 2026-12-14 & Dev-pool search stopped after at least 325 tries; m23 stays frozen \\
+% review 2026-12-20 r39, concern 244 (tag only): the at-least-325 count includes nine tries whose code did not run as described (Section 3's tag); it counts scored readings, which they are, so the row stands
 % date: 2026-12-18, D27 protocol 40294856 (21:52 PT) before run.py, results and report 0d35cd8d (22:48 PT) (git log --reverse -- results/h21/h27-three-seed-robust); post hoc and descriptive, no method chosen, VARIANTS.md unchanged (results/h21/h27-three-seed-robust/report.md, header); review 2026-12-18 r32 fix (c), concern 208: Section 4.2 now prints this interval, the latest result the body reports, so the Timeline gets a row under r31's rule; the other 33 post hoc checks have no row (r31, concern 200: each is called post hoc where printed, and all fall on or before the 2026-12-14 row); r37: that row is folded into the 2026-12-19 row below
 % review 2026-12-20 r37 fix (d), r36 open item (Timeline): D29 and D32 (2026-12-19) fell after the last row, which broke r31's rule that every post hoc check falls on or before a dated row; rule from r37: rows are the plans, freezes, reads, the chance floor and the search stop, and the 36 post hoc checks of Section 6 are one row, dated by the last of them; the 2026-12-18 row (D27's interval, which Section 4.2 prints) is one of the 36 and folds into it; first commits 2026-12-07 (pool-size, selection-inflation) to 2026-12-19 (h27-three-seed-metric-admission, h27-three-seed-sens) (git log --reverse per folder of Section 6's tag, this review)
-2026-12-19 & 36 post hoc checks of the dev pool and H27 since 2026-12-07, all descriptive \\
+% review 2026-12-20 r39, concern 245: D34 (h27-three-seed-bca, protocol 46f6842f 2026-12-20 00:43 PT; git log --reverse -- results/h21/h27-three-seed-bca) is now printed, so it joins the post hoc row under r37's rule: 37 checks, the last first committed 2026-12-20, so the row's date moves from 2026-12-19 to 2026-12-20
+2026-12-20 & 37 post hoc checks of the dev pool and H27 since 2026-12-07, all descriptive \\
 % review 2026-12-09 r11 fix (d): the open row moved below the last dated row
 Open & Independent rescore and the chance rival: wait for the rows' groups \\
 \bottomrule
@@ -2148,7 +2164,8 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   % review 2026-12-18 r32 fix (c), concern 208: 33 -> 34 (D27, printed in Section 4.2; folder list in Section 6's tag)
   % review 2026-12-19 r35 fix (c), concern 229: 34 -> 35 (D29, printed in Appendix E's three-seed paragraph; folder list in Section 6's tag)
   % review 2026-12-20 r36 fix (c), concern 232: 35 -> 36 (D32, printed in Appendix G's secondary-metric item; folder list in Section 6's tag)
-  Neither the 42 final intervals nor those of the 36 post hoc checks are
+  % review 2026-12-20 r39 fix (c), concern 245: 36 -> 37 (D34, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
+  Neither the 42 final intervals nor those of the 37 post hoc checks are
   corrected for each other (Section~\ref{sec:discussion}).
 
 \item {\bf Experiments compute resources}
