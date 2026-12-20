@@ -178,6 +178,14 @@ says what they mean together; every number below is copied from them.
   their pair-bootstrap half-widths (0.099, 0.144, 0.81). PedestriansOnRoad's pairs pull both ways: `f2d-86` is the
   top pair for the ratio (−0.098) but barely moves the lead, and `f2d-85` raises both. The three-seed lead is less
   concentrated than H21b's (top pair 17-21% against `f2d-86`'s 45-47%).
+- Unit and axis-size split of m23's lead (D36, post hoc, descriptive, protocol 05ab021b, measured,
+  `results/h21/h27-three-seed-unit-size/report.md`): PedestriansOnRoad carries most of m23's rank-averaged lead over
+  B3-behaviour on both pools (+0.090 of +0.085 on three-seed H27, +0.043 of +0.057 on H21b), and axes of 5 routes or
+  fewer do not (shares −0.17 and 0.24). The locked answer is "differs: U_score": the unit is the majority of m23's
+  own three-seed score (0.57) but only its largest unit on H21b (0.29). m23 has no axis of 5 routes or fewer on three
+  seeds; there a 9-route m15-source axis carries the unit (0.655 of 0.663). On H21b the 4-route axis supplies 0.089 of
+  the unit's rank-averaged 0.325 but all of its top-10 0.444, so "a 4-route axis carries PedestriansOnRoad" is a
+  top-10 statement. At a 10-route cut small axes carry the lead on both pools (1.58, 2.10).
 - Resampling unit (post hoc, protocol e678768, measured, `results/h21/resample-key/report.md`): the locked rule
   reads "key-sensitive".
   - Resampling the 25 scenario classes instead of the 100 pairs removes the only m23 separation: B3-infraction above
