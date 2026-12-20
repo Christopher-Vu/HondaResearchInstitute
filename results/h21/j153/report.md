@@ -20,7 +20,8 @@ PedestriansOnRoad.
 ## Which family, and why
 
 `grep -i` of `VARIANTS.md` for "self-organ", "Kohonen" and "SOM " found no row (2026-12-13). A self-organising map
-(Kohonen 1982, Biological Cybernetics; not in `upstream-99p/docs/CITATION_AUDIT.md`, so unverified) is a codebook whose
+(Kohonen 1982, Biological Cybernetics 43:59-69; not in `upstream-99p/docs/CITATION_AUDIT.md`; record verified
+2026-12-19, body not read, `results/h21/cite-audit-neurips-20261219-r25.md`) is a codebook whose
 nodes sit on a 2-D grid (the lattice). Training pulls each node and its lattice neighbours toward the frames that land
 on it, so nodes that are near each other on the lattice hold similar frames.
 
@@ -65,7 +66,8 @@ and scipy only and adds no dependency. `commands.sh` lists every command in orde
   j123) over the nodes. The distance between two routes is the exact earth mover's distance between their histograms,
   ground cost the Euclidean lattice distance, solved as a linear program on the two supports (scipy HiGHS).
 - **Grouping.** j153: average linkage on the 174 × 174 distances. j154: Ward linkage on the routes' classical
-  multidimensional scaling coordinates (Torgerson scaling: coordinates on every positive eigenvalue of −½ J D² J, with D
+  multidimensional scaling coordinates (Torgerson 1952, Psychometrika 17:401-419, record and abstract verified 2026-12-19; Torgerson scaling: coordinates on
+every positive eigenvalue of −½ J D² J, with D
   the distance matrix and J the centring matrix), since Ward needs a Euclidean space. Both cut on m15's schedule (cuts
   2, 3, 5, then 6, 7, ... until 10 distinct axes) and pool source first, then whole-route L8, as j123.
 - **Scoring** exactly as `results/h21/j123/commands.sh`: `sprint_score.py` with gaps CustomObstacles, Wall and
@@ -130,7 +132,9 @@ have no label-free reason either, and choosing one now would follow the scores a
 
 - This is dev-only and post-selection. By this worker's count H21b has been read by 313 tries. SimLingo's outcomes
   were read before scoring.
-- The Kohonen 1982 citation is not in the citation ledger.
+- The Kohonen 1982 citation is not in the citation ledger. Its record was verified on 2026-12-19; no abstract was
+  reachable and the body was not read, so the SOM description is not checked against it. The batch map and the
+  topographic error are named here without a source (`results/h21/cite-audit-neurips-20261219-r25.md`).
 - j154 was chosen after j153's score was read. Its reason is label-free (the chaining in j153's tree), and its rule
   was committed before its output, but its author had read j153's score.
 - j154's coordinates drop the negative eigenvalues (0.11 of the absolute mass), so Ward groups an approximation of the

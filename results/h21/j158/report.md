@@ -15,8 +15,8 @@ the same band as the other frame rows. j158 and j159 score 0.203 and 0.198 rank-
 `grep -i` in `VARIANTS.md` (2026-12-13) for symbolic, SAX, PAA, string, edit distance, Levenshtein and n-gram found
 nothing. It found 18 DTW lines and 8 bag lines. So this is a new family.
 
-SAX (Lin, Keogh, Lonardi and Chiu 2003, DMKD workshop; not in `upstream-99p/docs/CITATION_AUDIT.md`, so unverified)
-turns a time series into a short word in two steps:
+SAX (Lin, Keogh, Lonardi and Chiu 2003, DMKD workshop, pp. 2-11; not in `upstream-99p/docs/CITATION_AUDIT.md`; record
+and abstract verified 2026-12-19, body not read, `results/h21/cite-audit-neurips-20261219-r25.md`) turns a time series into a short word in two steps:
 
 1. **Piecewise aggregate approximation (PAA)** cuts the series into w equal segments and keeps each segment's mean.
 2. **Discretisation** maps each mean to one of a symbols. The cut points (breakpoints) split a standard normal
@@ -33,8 +33,10 @@ than a segment or a symbol step costs nothing.
 | Haar wavelet energy, j103-j104 | how much it moves at each time scale | Ward on log energies; where it sits and in which direction are dropped |
 | **SAX, j158-j159** | **one word per component, in time order** | **sum over components of MINDIST; no alignment; differences inside one symbol step cost nothing** |
 
-PAA at w = 2^k segments equals the Haar approximation coefficients. j103 kept the detail energy, and SAX keeps the
-approximation itself, discretised.
+PAA means over segments of 2^j frames are the Haar approximation coefficients at level j, up to the factor √(2^j)
+of the orthonormal transform. On a 50-frame route only j158's w = 25 (2-frame segments) gives such segments; w = 5
+and 10 do not (wording corrected 2026-12-19, `results/h21/cite-audit-neurips-20261219-r25.md`; it said "w = 2^k segments", which holds only for
+series of 2^m frames). j103 kept the detail energy, and SAX keeps the approximation itself, discretised.
 
 ## Method
 
@@ -177,7 +179,11 @@ no label-free sign of a different grouping.
 
 - This is dev-only and post-selection. By this worker's count, H21b has been read by 314 tries. SimLingo's outcomes
   were read before scoring.
-- The SAX citation (Lin, Keogh, Lonardi and Chiu 2003) is not in the citation ledger.
+- The SAX citation (Lin, Keogh, Lonardi and Chiu 2003) is not in the citation ledger. Its record and abstract were
+  verified on 2026-12-19, and the Gaussian breakpoints match the authors' code snippet on Keogh's SAX page; the body
+  was not read. Splitting a frame between two segments is this script's way of handling lengths that w does not
+  divide. That page credits a generalised SAX code for that case to Li Wei; the code was not read, so whether it does
+  the same is unverified (`results/h21/cite-audit-neurips-20261219-r25.md`).
 - The rule's w and a choices sit on their lines (0.518 against 0.5, 0.484 against 0.5), so they are fragile.
 - j159 was chosen after j158's score. Its reason is label-free, and its rule was committed before its output. But its
   author had read j158's score and the post hoc findings on m15's small groups.

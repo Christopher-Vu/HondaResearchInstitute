@@ -25,8 +25,9 @@ components are in use. The prior breaks a stick of length 1 into pieces: each co
 what is left. A larger concentration γ favours more pieces. In practice the stick is cut off at T components (the
 truncation), and variational Bayes (an approximate posterior fitted by maximising the evidence lower bound, ELBO)
 drives unneeded components to near-zero weight. sklearn's `BayesianGaussianMixture` implements this (Blei and Jordan
-2006, variational inference for Dirichlet process mixtures; not in `upstream-99p/docs/CITATION_AUDIT.md`, so
-unverified).
+2006, variational inference for Dirichlet process mixtures, Bayesian Analysis 1(1):121-143; not in
+`upstream-99p/docs/CITATION_AUDIT.md`; record and abstract verified 2026-12-19, and sklearn's own reference list names
+it; body not read; `results/h21/cite-audit-neurips-20261219-r25.md`).
 
 It differs from the nearest earlier rows as follows:
 
@@ -176,7 +177,9 @@ with no label-free sign of a different grouping. Both conditions hold:
 
 - This is dev-only and post-selection. By this worker's count, H21b has been read by 311 tries. SimLingo's outcomes
   were read before scoring.
-- The Blei and Jordan 2006 citation is not in the citation ledger.
+- The Blei and Jordan 2006 citation is not in the citation ledger. Its record and abstract were verified on
+  2026-12-19; the body was not read. The ELBO correction T log γ was rederived from sklearn 1.9.0's code: its bound
+  keeps the T sticks' posterior Beta normalisers and drops each Beta(1, γ) prior's log γ (`results/h21/cite-audit-neurips-20261219-r25.md`).
 - j149 was chosen after j148's score. Its reason is label-free (the bound), and its rule was committed before its
   output, but its author had read j148's score and the post hoc findings on m15's small groups.
 - The number of components in use depends on the truncation, so the prior's "inferred" count is weaker than its name
