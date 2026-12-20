@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-20 PT 12:00 (consistency r5, `results/h21/consistency-20261220-r5/report.md`: D37 and reviews r39-r40 added, labels and three report roundings fixed; the answer is unchanged)
+Last updated: 2026-12-20 PT 16:10 (consistency r6, `results/h21/consistency-20261220-r6/report.md`: D40, code audit r33, cite audit r34, reviews r41-r42 and the post hoc count 39 added, D39's labels fixed; the answer is unchanged)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -41,15 +41,23 @@ arms and not under two. Unchecked: the SimLingo test-pool, TF++ and UniAD axes (
 documented (none a candidate). D37 (post hoc, descriptive, measured, protocol be8b607b,
 `results/h21/h27-three-seed-unit-decomp/`): m23's three-seed rise over H21b rests on PedestriansOnRoad, whose term
 +0.749 [-0.036, +1.554] includes 0; without that unit m23 reads 1.50 on three seeds against 1.78 on H21b. Reviews r39
-and r40 printed D34's BCa gap and D38 in the mock paper (post hoc count 38) and made Section 3 match the code.
+and r40 printed D34's BCa gap and D38 in the mock paper (post hoc count then 38) and made Section 3 match the code.
+D40 (post hoc, descriptive, measured, protocol f9993b4b, `results/h21/test-pool-local-checks/`): B3-infraction's
+"none" axis is empty on the SimLingo test pool (0 of 357 failing routes); exact PCA and the short window there and on
+TF++, and TF++'s none axis, stay unchecked (inputs not local). Code audit r33: the scorer, floor, bootstrap and H27 rule match their preregs;
+three latent gaps in the unit rule and the scorer change no local number (UniAD's blind read not checked; WHAT_BROKE).
+Cite audit r34: 39 of 39 references match a primary record and no citing sentence is unsupported. Review r41 put
+two bounds in the abstract and Section 1 (no row clearly past chance on UniAD, a post hoc bar; H27's locked
+`no_conclusion`); r42 printed D39, so the post hoc count is 39 (D40 is a source tag, not counted).
 
 **2026-12-19 ~20:46 PT: the three-seed H27 checks are done (D27 and D29-D33 post hoc and descriptive, D28 a descriptive reproduction; all measured).**
 m23's three-seed result sits on PedestriansOnRoad: its lead over behaviour, its floor ratio and its gap over H21b
 hold in every cell that admits that unit and all go when only CustomObstacles is admitted (D32; "no row clears
 behaviour" breaks in some of those cells). Its gap to H21b, +0.67 [-0.21, +1.38], includes 0 under route, pair and
 scenario resampling (D31) and with seed copies counted once (D33), but not under a BCa interval (D34: [-1.68, -0.10]
-for H21b minus three seeds); a coverage test on that gap (D39, post hoc, 300 half pools) finds BCa's deciding end too
-low, so the percentile reading stands (gap not shown) and no interval method is calibrated on it. An independent rescore
+for H21b minus three seeds); a coverage test on that gap (D39, 2026-12-20, post hoc, descriptive, measured,
+protocol 8d5ca84d, 300 half pools) finds BCa's deciding end too low, so the percentile reading stands (gap not
+shown) and no interval method is calibrated on it. An independent rescore
 reproduces D27 (D28: 199 of 207 numbers within tolerance, 8 noise, 0 mismatches). Under scenario-class resampling none of D27's 10 row
 separations survives. Reviews r34-r38 and cite audits r25-r30 found no wrong printed number; r29 and r30 found code defects in j36, j38, j39 and j48-j50, logged in WHAT_BROKE with scores unchanged. Savio is reachable; `ic_cdss170fall` runs to
 2027-01-30 with 165,023 of 200,000 SU used program-wide (measured 2026-12-19 20:18). **Next (Jerry):** whether to drive

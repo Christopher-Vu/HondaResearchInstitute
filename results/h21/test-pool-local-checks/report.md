@@ -85,6 +85,10 @@ protocol.
 
 No printed sentence must change.
 
+(Note 2026-12-20, consistency r6: review r42 (bf22bafb, concern 259) decided that D40 is a source tag on Table 1, not
+a printed post hoc check. The count is 39 because r42 printed D39, and since review r41 it is printed in five places,
+not four.)
+
 ## What this cannot show
 
 - Anything on TF++ or UniAD.
