@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-20 PT 08:25 (code audit r32 and D38: randomized PCA, locked H27 read solver-stable)
+Last updated: 2026-12-20 PT 10:55 (consistency r5: D37, reviews r39-r40 and labels added; the answer is unchanged)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -33,21 +33,25 @@ Last updated: 2026-12-20 PT 08:25 (code audit r32 and D38: randomized PCA, locke
 **2026-12-20 ~08:25 PT: m23's PCA is a seeded randomized approximation, and the locked H27 read survives it.**
 Code audit r32 (`results/h21/code-audit-20261220-r32.md`) found that m15-source, m23 and m40 run sklearn PCA with the
 default solver, which for these shapes is randomized, not the exact PCA the docs and paper describe; the stored axes
-rebuild exactly from the code. D38 (post hoc, descriptive, protocol 4b95a595, `results/h21/pca-solver-sensitivity/`)
+rebuild exactly from the code. D38 (post hoc, descriptive, measured, protocol 4b95a595, `results/h21/pca-solver-sensitivity/`)
 scored exact PCA and seeds 1-4: every pool and row keeps its prereg class; locked H27 m23 reads 1.271 (stored) and
 1.252 (exact), both `no_conclusion`. One label moves: m40's three-seed interval against the floor clears 1 under four
 arms and not under two. Unchecked: the SimLingo test-pool, TF++ and UniAD axes (no local caches), so the freeze scores
 0.372 and 0.398 rest on the same approximation. Cite audits r29-r31 also logged nine j-tries whose code did not run as
-documented (none a candidate).
+documented (none a candidate). D37 (post hoc, descriptive, measured, protocol be8b607b,
+`results/h21/h27-three-seed-unit-decomp/`): m23's three-seed rise over H21b rests on PedestriansOnRoad, whose term
++0.749 [-0.036, +1.554] includes 0; without that unit m23 reads 1.50 on three seeds against 1.78 on H21b. Reviews r39
+and r40 printed D34's BCa gap and D38 in the mock paper (post hoc count 38) and made Section 3 match the code.
 
-**2026-12-19 ~20:46 PT: the three-seed H27 checks are done (D27-D33, all post hoc and descriptive, measured).**
+**2026-12-19 ~20:46 PT: the three-seed H27 checks are done (D27 and D29-D33 post hoc and descriptive, D28 a descriptive reproduction; all measured).**
 m23's three-seed result sits on PedestriansOnRoad: its lead over behaviour, its floor ratio and its gap over H21b
 hold in every cell that admits that unit and all go when only CustomObstacles is admitted (D32; "no row clears
 behaviour" breaks in some of those cells). Its gap to H21b, +0.67 [-0.21, +1.38], includes 0 under route, pair and
 scenario resampling (D31) and with seed copies counted once (D33), but not under a BCa interval (D34: [-1.68, -0.10]
-for H21b minus three seeds), so "three seeds above H21b" depends on the interval method. An independent rescore
+for H21b minus three seeds), so "three seeds above H21b" depends on the interval method; no coverage test has scored
+a correction on a paired gap. An independent rescore
 reproduces D27 (D28: 199 of 207 numbers within tolerance, 8 noise, 0 mismatches). Under scenario-class resampling none of D27's 10 row
-separations survives. Reviews r34-r38 and cite audits r25-r30 found no wrong printed number; r29 and r30 found code defects in j36, j38 and j48-j50, logged in WHAT_BROKE with scores unchanged. Savio is reachable; `ic_cdss170fall` runs to
+separations survives. Reviews r34-r38 and cite audits r25-r30 found no wrong printed number; r29 and r30 found code defects in j36, j38, j39 and j48-j50, logged in WHAT_BROKE with scores unchanged. Savio is reachable; `ic_cdss170fall` runs to
 2027-01-30 with 165,023 of 200,000 SU used program-wide (measured 2026-12-19 20:18). **Next (Jerry):** whether to drive
 H27 seeds 30 and 31 (about 800 SU, estimate from seed 29) to separate "seed 29 high" from "27+28 low" and GPU type; reading them needs both refit and fixed-group scores (D29).
 

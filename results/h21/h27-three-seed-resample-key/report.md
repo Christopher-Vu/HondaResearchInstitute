@@ -24,7 +24,7 @@ is **measured** by `run.py` unless it is marked "recorded" (copied from an earli
 - **The floor-ratio verdicts hold under all three keys (family C: robust).** m23, m40, B3-infraction and B3-behaviour
   each sit above the random floor under route, pair and scenario resampling. Each of their three-seed minus H21b
   differences includes 0 under all three keys. For m23 that difference is +0.67: route [−0.19, +1.20], pair
-  [−0.21, +1.38] (D27, recorded and reproduced), scenario [−0.68, +1.44].
+  [−0.21, +1.38] (D27, recorded and reproduced), scenario [−0.67, +1.44].
 - **So:** on three seeds the claims "m23 is above the floor" and "m23 is not outside H21b's noise" do not depend on
   the resampling unit. Every ordering of rows that D27 found depends on it, and holds under the pair key (the prereg
   A1 unit) only.
@@ -205,3 +205,8 @@ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM
   > results/h21/h27-three-seed-resample-key/run.log                                   # 510 s, gates passed
 /opt/miniconda3/bin/python scripts/check_sealed_imports.py
 ```
+
+## Consistency note, 2026-12-20 (consistency round 5)
+
+The Answer read "scenario [−0.68, +1.44]"; the stored lower end is −0.6748 (`results.json`, `families.C`), so it
+is −0.67 at two decimals. The table keeps −0.675. No other number changes.

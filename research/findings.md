@@ -62,7 +62,7 @@ says what they mean together; every number below is copied from them.
    PedestriansOnRoad, which carried 70% of the two-seed drop, carries 112% of the three-seed rise through a 9-route
    axis of pairs f2d-86 to f2d-89 (`results/h21/h27-three-seed-robust/report.md`; corrected 2026-12-19: this sentence
    read "do not carry over for m23" for all three, while the protocol labels the carrier check "agrees").
-   That 112% is a point share (D37, post hoc, protocol be8b607b, measured, axes fixed): the PedestriansOnRoad term
+   That 112% is a point share (D37, post hoc, descriptive, protocol be8b607b, measured, axes fixed): the PedestriansOnRoad term
    is +0.749 [−0.036, +1.554], its interval includes 0, and with that unit left out of both pools m23 reads 1.50 on
    three seeds against 1.78 on H21b, so the rise over H21b turns into a fall; leaving out any other unit keeps it
    (`results/h21/h27-three-seed-unit-decomp/report.md`).
@@ -227,7 +227,9 @@ says what they mean together; every number below is copied from them.
     pair-key row separations (5 rank-averaged, 5 top-10) survives resampling the 25 scenario classes, while every
     floor-ratio verdict holds under all three units (m23, m40 and both logs above the floor; m23 three seeds minus
     H21b +0.67, scenario key [−0.67, +1.44]; corrected 2026-12-20: this read −0.68, the report's second rounding of a
-    stored −0.6748). Row orderings on three seeds hold under the pair key only; the scenario key adds one marginal
+    stored −0.6748; m40's "above" uses the stored seed-0 axes, and under the pair key it holds in four of six PCA
+    arms, D38 below).
+    Row orderings on three seeds hold under the pair key only; the scenario key adds one marginal
     separation, query-mean above B3-behaviour (+0.059 [+0.002, +0.148], bootstrap median).
 - Best-of-N null (post hoc, protocol 27c8cc5, measured, `results/h21/best-of-n-null/report.md`): the locked rule
   reads m23 "ordinary for a best-of-300", because although no size-matched random relabelling of m15's groups reaches
