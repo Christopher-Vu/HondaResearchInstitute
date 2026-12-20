@@ -33,6 +33,8 @@ components last by density, so j19's reason (the 14-of-15 component "ranks last"
 a typical group. All eight grid fits converged. Found by cite audit r31. What we did: no code or score changed; the
 docstring, the report and a note in `VARIANTS.md` say so. Lesson: a full-covariance mixture needs more points per
 component than dimensions, or a covariance floor chosen on purpose, before its likelihood or BIC means anything.
+j19 reuses j18's mixture unchanged (`VARIANTS.md` j19 row: same features, grid, seed and fit; only the ranking
+changes), so it carries the same fit; noted by review r39, 2026-12-20.
 
 ## 2026-12-20 — A rank correlation's point fell outside its own pair-bootstrap interval
 
