@@ -9,12 +9,16 @@ Every valid frame of every route (all 593, passing ones included; frames.npz `fr
 j51's m15_frame_clouds (through j123's route_clouds). Each of the first d of m15's 32 components is z-normalised with
 the mean and standard deviation of all valid frames of all routes (pool statistics, no failure label). Each failing
 route's trajectory on each component is cut into w equal segments over its own valid frames by piecewise aggregate
-approximation (PAA; a frame split between two segments counts in each by its overlap, Keogh's generalisation for
-lengths w does not divide), and each segment mean becomes one of a symbols with Gaussian equiprobable breakpoints
-(Lin, Keogh, Lonardi and Chiu 2003, not in the citation ledger). The distance between two routes is the sum over the d
-components of SAX's MINDIST, sqrt(n / w) * sqrt(sum_i cell(p_i, q_i)^2), where cell is 0 for equal or adjacent
-symbols and otherwise the gap between the breakpoints that separate them; n is fixed at 50, which scales every
-distance alike. Average linkage on the failing routes (j53's linkage_partition), cut on m15's schedule
+approximation (PAA; a frame split between two segments counts in each by its overlap, this script's way of handling
+lengths w does not divide; Keogh's SAX page credits a generalised SAX code for that case to Li Wei, and that code was
+not read, so whether it splits frames the same way is unverified), and each segment mean becomes one of a symbols with
+Gaussian equiprobable breakpoints (Lin, Keogh, Lonardi and Chiu 2003, DMKD workshop, pp. 2-11; record and abstract
+verified, breakpoints as in the authors' norminv((1:a-1)/a) snippet on that page, body not read; noted 2026-12-19,
+results/h21/cite-audit-neurips-20261219-r25.md). The pool statistics above are this script's choice (the j158 report
+calls per-series z-normalisation classic SAX; not checked against the paper's body). The distance between two routes
+is the sum over the d components of SAX's MINDIST, sqrt(n / w) * sqrt(sum_i cell(p_i, q_i)^2), where cell is 0 for
+equal or adjacent symbols and otherwise the gap between the breakpoints that separate them; n is fixed at 50, which
+scales every distance alike. Average linkage on the failing routes (j53's linkage_partition), cut on m15's schedule
 (cache_methods.axes_from_partitions: cuts 2, 3, 5, then 6, 7, ... until 10 distinct axes, largest first within a cut).
 
 d, w and a come from a label-free rule fixed before any H21b output, in this order (`choose`):

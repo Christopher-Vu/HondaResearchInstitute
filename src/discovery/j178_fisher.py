@@ -8,9 +8,12 @@ Every valid frame of every route (all 593, passing ones included; frames.npz `fr
 the last `n_frames` of 50, as j123 and j168) is put in m15's space by j51's m15_frame_clouds (j123's route_clouds) and
 cut to its first d standardised principal components. One Gaussian mixture of K components with diagonal covariances
 (sklearn GaussianMixture, seed 0, n_init 2, reg_covar 1e-3, max_iter 300) is fitted on those frames, so no failure label
-enters it. Each route's T frames become one Fisher vector (Perronnin, Sanchez and Mensink 2010, "improved Fisher
-kernel"; not in upstream-99p/docs/CITATION_AUDIT.md, so unverified): with responsibilities g_tk of frame t for
-component k, weights w_k, means m_k and standard deviations s_k,
+enters it. Each route's T frames become one Fisher vector (Perronnin, Sanchez and Mensink 2010, "Improving the
+Fisher kernel for large-scale image classification"; not in upstream-99p/docs/CITATION_AUDIT.md; eqs. 7, 8 and 15
+and the power-then-L2 order verified against the authors' copy, 2026-12-19,
+results/h21/cite-audit-neurips-20261219-r25.md): with responsibilities g_tk of frame t for component k, weights w_k,
+means m_k and standard deviations s_k, the gradients with respect to the means (eq. 7) and the standard deviations
+(eq. 8, named G_var here),
 
     G_mean_k = sum_t g_tk (x_t - m_k) / s_k / (T sqrt(w_k))
     G_var_k  = sum_t g_tk ((x_t - m_k)^2 / s_k^2 - 1) / (T sqrt(2 w_k))

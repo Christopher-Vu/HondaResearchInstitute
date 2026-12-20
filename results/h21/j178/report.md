@@ -10,8 +10,9 @@ There is no source, no pool, no score and no lead. j179 to j182 were not run. Th
 j168 (VLAD) stopped because hard codeword assignment left many failing-route pairs sharing no codeword. Their vectors
 were orthogonal, so their cosine distance was exactly 1 (`results/h21/j168/report.md`). A Fisher vector replaces the
 hard assignment with soft responsibilities from a diagonal Gaussian mixture. Each route is described by the gradient
-of its frames' average log-likelihood with respect to each component's mean and variance (Perronnin, Sanchez and
-Mensink 2010, the improved Fisher kernel). In principle every frame gives every component a share, so no pair is
+of its frames' average log-likelihood with respect to each component's mean and standard deviation, whitened by the
+diagonal Fisher information (Perronnin, Sanchez and Mensink 2010, eqs. 5 to 8; the paper's title is "Improving the
+Fisher kernel for large-scale image classification"). In principle every frame gives every component a share, so no pair is
 exactly disjoint. The rule tests whether that holds in practice. A route's soft occupancy is its mean responsibility
 per component, and two routes' soft overlap is the sum over components of the smaller of their two occupancies.
 
@@ -21,11 +22,13 @@ Recipe: `src/discovery/j178_fisher.py` (tests `tests/test_j178_fisher.py`, 9 pas
 Citation: the bibliographic record was checked on the web on 2026-12-14. It is ECCV 2010, LNCS 6314, pp. 143-156,
 doi 10.1007/978-3-642-15561-1_11, verified against Crossref, OpenAlex and Semantic Scholar
 (`results/h21/cite-audit-methods-20261214-r21.md`).
-The paper's body was not read. Two secondary sources credit this paper with the same recipe: the gradients for the
-means and variances with their factors 1/(T sqrt(w_k)) and 1/(T sqrt(2 w_k)), then a signed square root and scaling
-to unit length. They are the VLFeat documentation and Chatfield et al. 2014. So the formulas are partly verified. The
-paper is not in `upstream-99p/docs/CITATION_AUDIT.md`. "Improved Fisher kernel" follows the paper's title. The
-secondary sources call the result the improved Fisher vector.
+The paper's body was read on 2026-12-19 in the authors' copy (`results/h21/cite-audit-neurips-20261219-r25.md`). Its eqs. 7 and 8 are
+the gradients for the means and standard deviations with their factors 1/(T sqrt(w_k)) and 1/(T sqrt(2 w_k)); eq. 15
+is the power normalisation sign(z)|z|^alpha, with alpha = 0.5 found "a reasonable value"; and "we apply the power
+normalization first and then the L2 normalization". So the formulas and the order used here are verified (before that
+read they were partly verified from the VLFeat documentation and Chatfield et al. 2014). The paper is not in
+`upstream-99p/docs/CITATION_AUDIT.md`. It says "power normalization"; "improved Fisher kernel" and "improved Fisher
+vector" paraphrase its title.
 
 ## Label-free scout (measured, one run, `j178-labelfree.txt`)
 

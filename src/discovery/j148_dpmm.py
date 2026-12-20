@@ -7,11 +7,12 @@
 Every valid frame of every route (all 593, passing ones included; frames.npz `frames` at layer 8 of
 `driving_queries`, the last `n_frames` of 50) is put in m15's space by j51's m15_frame_clouds, as in j123. One
 Dirichlet-process mixture of diagonal Gaussians (sklearn BayesianGaussianMixture, stick-breaking prior with
-concentration gamma, truncated at T components, fitted by variational Bayes; Blei and Jordan 2006, not checked against
-the citation ledger) is fitted on all those frames, so no failure label enters the fit. Each failing route is its mean
-posterior responsibility over its valid frames (W = all of them, 21 to 50, as j123). Its point is the square root of
-that vector (the Hellinger embedding: unit-length rows, Euclidean distance = sqrt 2 times Hellinger distance). Ward on
-the 174 failing points, cut on m15's schedule (cuts 2, 3, 5, then 6, 7, ... until 10 distinct axes, largest first).
+concentration gamma, truncated at T components, fitted by variational Bayes; Blei and Jordan 2006, Bayesian Analysis
+1:121-143, record and abstract verified 2026-12-19, body not read, cite audit r25) is fitted on all those frames, so
+no failure label enters the fit. Each failing route is its mean posterior responsibility over its valid frames (W = all
+of them, 21 to 50, as j123). Its point is the square root of that vector (the Hellinger embedding: unit-length rows,
+Euclidean distance = sqrt 2 times Hellinger distance). Ward on the 174 failing points, cut on m15's schedule (cuts 2,
+3, 5, then 6, 7, ... until 10 distinct axes, largest first).
 
 Label-free choice of T and gamma, fixed before any H21b output: at each T in 30, 60, 120, fit gamma in 0.1, 1, 10 and
 keep the gamma with the highest evidence lower bound (ELBO, corrected as in `elbo`); accept the first T at which that

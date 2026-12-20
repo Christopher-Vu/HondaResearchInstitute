@@ -11,11 +11,13 @@ first d standardised principal components (d = 32 keeps all of m15's space). One
 (vector of locally aggregated descriptors; Jegou et al. 2010): for each codeword, the sum of the residuals x - c_k of
 the route's frames whose nearest codeword is c_k, K blocks of d numbers. Each block is then scaled to unit length on its
 own (intra-normalisation; Arandjelovic and Zisserman 2013), every entry is replaced by its signed square root (power
-normalisation, from Perronnin et al. 2010's improved Fisher vector by secondary sources; its use here, after the
-intra-normalisation, has no verified source), and the whole vector is scaled to unit length. Neither paper is in
-upstream-99p/docs/CITATION_AUDIT.md, so both citations are unverified. Average linkage on the cosine distance between
-the failing routes' vectors gives one tree, cut on m15's schedule (cache_methods.axes_from_partitions: cuts 2, 3, 5,
-then 6, 7, ... until 10 distinct axes, largest first within a cut).
+normalisation, Perronnin et al. 2010, eq. 15 with alpha = 0.5), and the whole vector is scaled to unit length. Neither
+paper is in upstream-99p/docs/CITATION_AUDIT.md; their primary texts, read 2026-12-19, verify the residual sum with
+final L2 (Jegou et al., eq. 1) and the per-block then whole-vector L2 (Arandjelovic and Zisserman, Sec. 4).
+Arandjelovic and Zisserman use the signed square root and intra-normalisation as alternatives, never one after the
+other, so the order here is this script's own choice (results/h21/cite-audit-neurips-20261219-r25.md). Average linkage
+on the cosine distance between the failing routes' vectors gives one tree, cut on m15's schedule
+(cache_methods.axes_from_partitions: cuts 2, 3, 5, then 6, 7, ... until 10 distinct axes, largest first within a cut).
 
 The bag rows (j108, j109, j123) keep only which codeword each frame falls in. VLAD keeps where each frame sits relative
 to its codeword, so two routes that visit the same codewords from different sides get different vectors.

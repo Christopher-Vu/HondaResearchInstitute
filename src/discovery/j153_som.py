@@ -6,8 +6,9 @@
 
 Every valid frame of every route (all 593, passing ones included; frames.npz `frames` at layer 8 of `driving_queries`,
 the last `n_frames` of 50) is put in m15's space by j51's m15_frame_clouds, exactly as j123. A self-organising map
-(Kohonen 1982, not checked against the citation ledger) is fitted on all those frames: a rectangular lattice of nodes,
-each with a weight vector in m15's space, trained by the batch map. Weights start at distinct frames drawn with a fixed
+(Kohonen 1982, Biological Cybernetics 43:59-69; record verified 2026-12-19, body not read, cite audit r25) is fitted
+on all those frames: a rectangular lattice of nodes, each with a weight vector in m15's space, trained by the batch
+map (named here without a source). Weights start at distinct frames drawn with a fixed
 seed; each epoch assigns every frame to its best-matching node and sets every node to the mean of the frames weighted
 by a Gaussian of the lattice distance between the node and each frame's node. The Gaussian's width shrinks
 geometrically from half the lattice's longer side to 1 node over a fixed number of epochs. No failure label enters
