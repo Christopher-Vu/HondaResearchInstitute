@@ -3,7 +3,9 @@
 Not derived from f2d-unpooled/view_score.py or units_rule.py, which were not read. Rules implemented:
 
 - Scored routes: a manifest entry whose routes.jsonl record carries an outcome (`success`). `--keep` limits a
-  model to the listed route ids (the caption row's coverage, e.g. TF++'s reproduced pairs).
+  model to the listed route ids (the caption row's coverage, e.g. TF++'s reproduced pairs). Audit r33: the test is
+  the key's presence, so a record with `"success": null` would count as failing (harness.efficacy skips it); no
+  local pool has one.
 - Units, per model, on its own scored routes: a Fail2Drive type is admitted when at least 5 of its generalisation
   (slice) routes fail and their failure rate is at least 1.5x that of its base twins, tested in integers as
   2 * fail_slice * n_twin >= 3 * fail_twin * n_slice. Types sitting exactly on either edge are listed.
@@ -15,7 +17,8 @@ Not derived from f2d-unpooled/view_score.py or units_rule.py, which were not rea
   mean over the model's units; pooled, the unit-weighted mean of those medians (reaudit N1).
 - Intervals: 2,000 bootstrap draws resampling Fail2Drive pairs (the manifest pair with any -sNN suffix stripped),
   jointly across models; a drawn pair brings all its routes with weight = times drawn. Row minus rival, 95%
-  percentile interval.
+  percentile interval. Axes and units stay as on the full pool in every draw (no refit, no re-admission); a unit
+  none of whose failing slice routes is drawn scores 0 for every row in that draw (audit r33).
 
     python score_views.py --model simlingo MANIFEST ROUTES --named simlingo=F2D_PedestriansOnRoad,F2D_FullyBlocked \\
         --row B3_infraction simlingo=axes.json --rival B3_behaviour --output score.json

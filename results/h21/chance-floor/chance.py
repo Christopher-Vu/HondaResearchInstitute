@@ -6,8 +6,9 @@ Null 1, label permutation: a real row's first 10 distinct axes are kept, and one
 identities is applied to them, failing routes among failing routes and passing routes among passing routes.
 Axis sizes and overlaps survive; the link to Fail2Drive types does not. p = (1 + #null >= observed) / (1 + draws).
 
-Null 2, method-free floor: 10 disjoint random axes of s failing routes each. Sizes with 10 * s above the failing
-pool cannot be drawn and are listed as skipped. The max over s ("best-size random") is a generous floor: it picks
+Null 2, method-free floor: 10 disjoint random axes of s failing routes each, for s in SIZES plus n // 10 (n the
+failing pool; the largest size that fits). Sizes with 10 * s above the failing pool cannot be drawn and are listed
+as skipped. Every size uses the same seed, so the sizes share one stream of permutations. The max over s ("best-size random") is a generous floor: it picks
 the size after seeing the scores. On UniAD it is also run on each unit alone.
 
 Null 3, mixed sizes: 10 disjoint random axes of failing routes whose sizes are drawn independently, log-uniform on
