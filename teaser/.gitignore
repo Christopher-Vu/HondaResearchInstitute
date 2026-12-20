@@ -1,0 +1,8 @@
+node_modules
+out
+# Third-party news footage, CARLA frames and the draft voice stay local; FACTS.md and tools/ say how to rebuild them.
+public/news
+public/stills
+public/grid
+public/frames
+public/voice
