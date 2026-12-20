@@ -3,6 +3,37 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Review round 43: the abstract and Section 4.1 now claim only what the blind read shows
+
+Laptop worker 20261220-154518-12118 finished review round 43 on the NeurIPS mock paper
+(`docs/mock-paper/neurips/main.tex`). An earlier attempt had stopped at a usage limit and left its edits in commit
+139a53c2. This session checked each of those edits against its source, kept them, and fixed one scope error in them.
+Report: `results/h21/review-20261220-r43.md`. No score was computed.
+
+- **Why.** Three items from round 41 had waited for free lines. The abstract gave UniAD's caption lead without
+  saying that most of it comes from one of the two units. It also gave retention without saying that it has no
+  interval. (Retention is a row's floor ratio on UniAD divided by its floor ratio on SimLingo.) Section 4.1's heading
+  said "on every model", which is a pattern with no correction and only one blind model.
+- **What changed in the paper.** The abstract now says "mostly from one unit" (measured: per-unit caption 0.11 and
+  0.03 against behaviour's 0.04 and 0.02, `results/h21/chance-floor/report.md`), and "the ratios below have no
+  interval". The Section 1 bullet says "with no interval". Section 4.1's heading now reads "Finding 1
+  (pre-registered): frame captions rank above behaviour on the blind model". Section 4.2's fresh-seed sentence was
+  reordered for readability. An Appendix E sentence no longer says that every coverage test held the groups fixed,
+  because D39 refits them.
+- **Fixed in the earlier attempt's work.** Its abstract clause "these ratios have no interval" covered every floor
+  ratio, but the dev pool and H27 do have ratio intervals. It now covers only the ratios that the abstract prints.
+- **Decided.** m40's and B3-behaviour's D39 gap rows stay out of the paper. The paper prints no gap for either row,
+  and both rows agree with "no method is calibrated on the gap" (measured from
+  `results/h21/paired-gap-coverage/results.json`).
+- **Already done elsewhere.** The old caveat in `docs/STATUS.md` and `research/findings.md` was fixed on `main` by
+  1a0898c0 before this branch was cut.
+- **Kept.** 24 pages, references on page 9, 0 undefined references, 0 overfull boxes, and every page's line count
+  unchanged (measured).
+- **Left open.** Two minor wording points (265, 266) wait for free lines. The work of the consistency pass, the
+  appendix fact check and the citation audit that ran at the same time goes to round 44.
+
+---
+
 ## 2026-12-20 — Review round 42: the paired-gap coverage result goes into the mock paper
 
 Laptop worker 20261220-131342-4201 ran review round 42 on the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`).
