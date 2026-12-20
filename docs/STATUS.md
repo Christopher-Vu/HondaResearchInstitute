@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-14 PT late (H21b method search stopped; m23 frozen)
+Last updated: 2026-12-19 PT 20:46 (three-seed H27 robustness checks D27-D33 landed; Savio reachable)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -29,6 +29,15 @@ Last updated: 2026-12-14 PT late (H21b method search stopped; m23 frozen)
 ---
 
 ## Current position
+
+**2026-12-19 ~20:46 PT: the three-seed H27 checks are done (D27-D33, all post hoc and descriptive, measured).**
+m23's three-seed result sits on PedestriansOnRoad: every m23 reading holds while that unit is scored and breaks when
+only CustomObstacles is admitted (D32). Its gap to H21b, +0.67 [-0.21, +1.38], includes 0 under route, pair and
+scenario resampling (D31) and with seed copies counted once (D33); an independent rescore reproduces D27 (D28: 199 of
+207 numbers within tolerance, 8 bootstrap noise, 0 mismatches). Under scenario-class resampling none of D27's 10 row
+separations survives. Review r34 and cite audit r25 found no wrong number. Savio is reachable; `ic_cdss170fall` runs to
+2027-01-30 with 165,023 of 200,000 SU used program-wide (measured 2026-12-19 20:18). **Next (Jerry):** whether to drive
+H27 seeds 30 and 31 (about 800 SU, estimate from seed 29) to separate "seed 29 high" from "27+28 low" and GPU type.
 
 **2026-12-14 ~21:00 PT: the H21b method search is stopped (Jerry's decision); m23 stays frozen.** The synthesis
 `results/h21/method-search-synthesis-20261214/report.md` tallied the 52 tries since j71 (of 325 in all): none is above m23's rank-averaged
