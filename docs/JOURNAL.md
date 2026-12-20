@@ -3,6 +3,38 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — D36: where m23's lead over the unfitted baselines comes from, by unit and by axis size
+
+Laptop worker 20261220-053710-22111 finished robustness check D36 (standing backlog item 4), which an earlier worker
+(20261220-004008-21929) had started: it committed the protocol (`05ab021b`) and a draft `run.py`, then hit the usage
+limit. This session merged that branch, tightened the draft's gate (all three recorded contrasts must be found, and
+the per-unit and size splits are checked against the scorer on every draw, where the draft's size check could not
+fail), added tests, ran it and wrote the report. Post hoc and descriptive: stored axes only, nothing refit or chosen,
+H27's locked `no_conclusion` unchanged.
+
+The question: m23 leads B3-behaviour and B3-infraction (the two unfitted baselines, which group routes by driving
+behaviour and by logged infractions) on the three-seed H27 pool. Which units does that lead come from, which axis
+(group of routes) supplies each unit's score, and do small axes carry it, as earlier H21b reports suggested? An
+axis's "supply" is the part of a unit's score credited to it: each rank's running best match goes to the earliest
+axis that reaches it, so supplies add up exactly to the score.
+
+- **Gate passed (measured).** The three rows' scores, per-unit scores and the three contrasts with intervals
+  reproduce D27 and the H21b record to 1e-9 (94 checks).
+- **PedestriansOnRoad carries the lead over B3-behaviour on both pools (measured):** +0.090 of +0.085 on three seeds
+  and +0.043 of +0.057 on H21b. Neither whole gap's interval excludes 0.
+- **Small axes (5 routes or fewer) do not carry it under the decision metric (measured):** their share is −0.17 on
+  three seeds and 0.24 on H21b. m23 has no small axis at all on three seeds; a 9-route m15-source axis carries
+  PedestriansOnRoad there. At a 10-route cut, or under the top-10 metric on H21b, small axes do carry it.
+- **The locked answer to "as on H21b?" is "differs: U_score".** PedestriansOnRoad is the majority of m23's own
+  three-seed score (0.57) but only the largest of six units on H21b (0.29). The B3-infraction comparison has no
+  reading because that gap changes sign between the pools.
+- **A correction in reading, not in any number:** earlier reports said m23's H21b PedestriansOnRoad match is a
+  4-route axis. That is true under top-10 (0.444); under rank-averaged the 7-route axis supplies 0.233 of 0.325 and
+  the 4-route axis 0.089. `research/findings.md` has a new bullet under "Lessons and constraints".
+
+Commits `0d75c934` (run.py and tests) and `344eef57` (results and report). Everything else is in
+`results/h21/h27-three-seed-unit-size/report.md`.
+
 ## 2026-12-20 — Citation audit round 30: methods j30-j44 checked; two method defects found
 
 Laptop worker 20261220-045230-3001 checked the sources and descriptions behind methods j30 to j44 of the dev-pool
