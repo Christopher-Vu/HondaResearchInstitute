@@ -62,6 +62,10 @@ says what they mean together; every number below is copied from them.
    PedestriansOnRoad, which carried 70% of the two-seed drop, carries 112% of the three-seed rise through a 9-route
    axis of pairs f2d-86 to f2d-89 (`results/h21/h27-three-seed-robust/report.md`; corrected 2026-12-19: this sentence
    read "do not carry over for m23" for all three, while the protocol labels the carrier check "agrees").
+   That 112% is a point share (D37, post hoc, protocol be8b607b, measured, axes fixed): the PedestriansOnRoad term
+   is +0.749 [−0.036, +1.554], its interval includes 0, and with that unit left out of both pools m23 reads 1.50 on
+   three seeds against 1.78 on H21b, so the rise over H21b turns into a fall; leaving out any other unit keeps it
+   (`results/h21/h27-three-seed-unit-decomp/report.md`).
    Seeds 28 and 29 drove on A5000 GPUs and seed 27 on A40s (Savio job records, read 2026-12-14; two reports said A40
    for seed 29 until then). So 28 + 29, the only pair with no A40 seed, is high, and A5000 seeds alone do not make a
    pool low; seed 28 and GPU type still cannot be told apart (`results/h21/h27-seed-pairs/report.md`).
