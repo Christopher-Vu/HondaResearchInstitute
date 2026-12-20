@@ -964,11 +964,12 @@ limit below in full.
         move a score a long way (Appendix~\ref{app:full}). A tie is not evidence of no difference: on
         UniAD the upper ends allow activation leads of up to 0.138 and 0.160.
   % measured: 42 intervals, B3-infraction lower end 0.002, m23 upper end -0.002 (comparison-table.md, Final UniAD read) -- tag reused from ../main.tex
-  % measured (review 2026-12-14 r30, concern 193): the further checks this paper reports, one result folder each, every one with a protocol.md and first committed 2026-12-07 to 2026-12-18, after the final read (2026-11-25): results/h21/{selection-inflation, h27-selection-inflation, h27-m15-vs-m23, h27-m15-vs-m23-ci, h27-m15-vs-m23-refit, pool-size, pool-size-img, h27-pool-size, best-of-n-null, h27-seed-pairs, h27-window-topk, floor-ratio-ci, two-seed-floor, bca-floor, interval-calibration, interval-calibration-size, h27-interval-calibration, rank-transfer, rank-transfer-why, freeze-rule, seed-repeat-inflation, pair-influence, pair-influence-refit, small-axis-displacement, method-search-synthesis-20261214, metric-admission-sensitivity, per-seed-floor, top10-secondary, resample-key, failure-type-null, failure-type-null-pairs, pair-collapsed-rescore, h27-three-seed-robust} and results/h27/fixed-units = 34 (git log --reverse per folder; ls; review 2026-12-18 r32, concern 208: h27-three-seed-robust, protocol 40294856 2026-12-18 21:52 PT, added when Section 4.2 printed its interval); chance-floor, freeze-provenance.md (an audit) and rescore-final (the independent rescore) are not counted; no correction across them is computed anywhere
+  % measured (review 2026-12-14 r30, concern 193): the further checks this paper reports, one result folder each, every one with a protocol.md and first committed 2026-12-07 to 2026-12-18, after the final read (2026-11-25): results/h21/{selection-inflation, h27-selection-inflation, h27-m15-vs-m23, h27-m15-vs-m23-ci, h27-m15-vs-m23-refit, pool-size, pool-size-img, h27-pool-size, best-of-n-null, h27-seed-pairs, h27-window-topk, floor-ratio-ci, two-seed-floor, bca-floor, interval-calibration, interval-calibration-size, h27-interval-calibration, rank-transfer, rank-transfer-why, freeze-rule, seed-repeat-inflation, pair-influence, pair-influence-refit, small-axis-displacement, method-search-synthesis-20261214, metric-admission-sensitivity, per-seed-floor, top10-secondary, resample-key, failure-type-null, failure-type-null-pairs, pair-collapsed-rescore, h27-three-seed-robust, h27-three-seed-sens} and results/h27/fixed-units = 35 (git log --reverse per folder; ls; review 2026-12-18 r32, concern 208: h27-three-seed-robust, protocol 40294856 2026-12-18 21:52 PT, added when Section 4.2 printed its interval; review 2026-12-19 r35, concern 229: h27-three-seed-sens (D29), protocol 3e2f5b93 2026-12-19 03:41 PT, added when Appendix E printed its fold result); chance-floor, freeze-provenance.md (an audit) and rescore-final (the independent rescore) are not counted; no correction across them is computed anywhere
   % review 2026-12-14 r30 fix (c), concern 193: the paper reported many post hoc checks but gave their number nowhere; the count goes into this bullet, on the line "0.002." already took, and into Appendix G's matching bullet
   % review 2026-12-18 r32 fix (c), concern 208: 33 -> 34, D27 (results/h21/h27-three-seed-robust/) is now printed in Section 4.2; the same count is in Appendix G and checklist item 7
+  % review 2026-12-19 r35 fix (c), concern 229: 34 -> 35, D29 (results/h21/h27-three-seed-sens/) is now printed in Appendix E's three-seed paragraph; the same count is in Appendix G and checklist item 7
   \item \textbf{Many intervals, none corrected.} The final table holds 42
-        intervals; two exclude 0 by only 0.002. The 34 post hoc checks of the
+        intervals; two exclude 0 by only 0.002. The 35 post hoc checks of the
         dev pool and H27 add more, all descriptive.
   % design: spec writer and hazard list claude-opus-5-5 (docs/prereg-closed-loop.md:66-71); caption row is H25's method, run once on 200 SimLingo seed-24 routes (docs/prereg-views.md:26, :109; docs/STATUS.md, 2026-11-13 entry "H24 and H25 are read")
   \item \textbf{One outside language model.} It describes the frames, wrote
@@ -1310,13 +1311,16 @@ the floor against its in-sample three-seed 2.11, m40 2.00 against 1.86, and the
 infraction log 2.11 against 2.38, and m23's lead over behaviour,
 $+0.085$ $[-0.041, 0.157]$, includes 0. Its five primary units drop Animals and
 both Construction units, and RightConstruction returns.
+% measured (post hoc, descriptive; D29, protocol 3e2f5b93 committed before run.py, results 782823d1, report c53f8acd): three-seed axes (results/h27/axes3) held fixed, one seed dropped per fold, W 50 / k 10, each fold's own primary units: m23 ratio 2.68 (drop 27), 2.14 (drop 28), 1.93 (drop 29: seeds 27+28, 393 routes, 126 failing, 7 units, floor 0.0985); m23 minus B3-behaviour +0.126 [-0.017, +0.201], +0.046 [-0.033, +0.142], +0.057 [-0.037, +0.108], above at the point and including 0 in every fold, locked label "stable"; D15's refit on seeds 27+28 gives 1.27 (recorded there; equals results/h27/axes, Table 5); "the whole difference is the groups"; fixed and refit axes differ in both directions (drop 28: 2.14 fixed against 2.79 refit); the fold axes were fit with the dropped seed's routes, so a fold is not a held-out test (results/h21/h27-three-seed-sens/report.md, Answer, Family 2, Limits; results.json family_2.folds, read here); not printed: the per-unit check run after the main run, outside the protocol (PedestriansOnRoad 0.673 against 0.061); review 2026-12-19 r35 fix (c), concern 229
+Held fixed (post hoc), the three-seed groups give m23 1.93 on seeds 27 and
+28, against 1.27 with groups fit on those seeds.
 % measured (post hoc, descriptive): on the four shared units m23 1.35 two-seed, 2.92 three-seed; seed effect with units fixed +0.96 to +1.57; with the pool fixed the units move m23 +0.08 to +0.20 (two-seed) and +0.55 to +0.69 (three-seed); B3-infraction 1.89-2.23 in all six cells; one pool per size, no intervals; critic pass 2026-12-11 softened "most"  (results/h27/fixed-units/report.md, results.json; protocol 87800f5 before run.py 236b088); added 2026-12-11
 A post hoc rescore on fixed unit sets puts the larger share of m23's rise on
 adding seed 29: on the four shared units m23 goes from 1.35 to 2.92, while
 changing the units on a fixed pool moves it by 0.08 to 0.69, and the
-infraction log stays between 1.89 and 2.23 throughout. With one pool of each
+infraction log stays at 1.89 to 2.23 throughout. With one pool per
 % review 2026-12-13 r24 fix (a), concern 155: "the seed and the pool size cannot be told apart" held for the fixed-units rescore alone; h27-seed-pairs (below) holds pool size fixed and tells them apart for m23
-size and no intervals, it could not tell the seed from the pool size.
+size and no intervals, it could not tell seed from pool size.
 
 % measured (post hoc, descriptive; protocol bddef9c, amendments 34a26e8 and c14eed3, all before run.py 5cb5823 and a2cf00e; outputs and report f059d2c): primary units m23 27+29 2.79, 28+29 2.66, 27+28 1.27, 27-29 2.78; paired 27+29 - 27+28 +1.52 [+0.31, +2.24], 28+29 - 27+28 +1.39 [+0.38, +1.78], 27-29 - 27+29 -0.01 [-0.62, +0.63], 27-29 - 28+29 +0.11 [-0.17, +0.48]; U4 m23 3.29, 2.66 against 1.35, paired +1.93 [+0.46, +2.75], +1.31 [+0.28, +1.69], reading "seed 29" on both unit sets; floors 0.098, 0.099, 0.101 (two-seed), 0.084 (three-seed); m40, B3-infraction and B3-behaviour: no difference against 27+28 wholly above 0, at least one three-seed difference wholly above 0 ("The controls rise with the third seed, not with seed 29"); B3-infraction against 27+28 +0.19 [-0.20, +0.42], -0.06 [-0.38, +0.30]; seed 28 A5000, seeds 27 and 29 A40 (the report as first committed; corrected in 49efeed to seeds 28 and 29 on A5000, tags below; review r27), 28+29 high; m23 1.27 to 2.79 across fresh two-seed pools against 2.00, 1.64, 1.86 on the dev two-seed pools, "Those are dev seeds, so the comparison is loose"; seed 29's outcomes known before the protocol; axes fixed in the bootstrap, every median below its point (results/h21/h27-seed-pairs/report.md:3-24, :48-56, :80-94, :98-103, :111-124, :128-140; results.json); review 2026-12-13 r24 fix (a), concern 155
 A later post hoc check, with its protocol committed first, held the size fixed
@@ -1340,7 +1344,7 @@ a low pair 27 and 28; seed 29's outcomes were known before the protocol, and
 the intervals hold groups fixed and lean low.
 
 % measured (post hoc, descriptive; protocol 31da20f before run.py 577882f; 3d46c14 and 81c4da8 change only a cross-check and a three-seed label): two-seed pool (seeds 27 + 28, 393 routes, 126 failing), m23 ratio at W 50 / k 10 1.27 (locked), W 50 / k 5 1.14 [0.85, 1.22] "fell", W 50 / k 15 1.54, W 20 / k 5 1.32, W 20 / k 10 1.50, W 20 / k 15 1.73 [0.99, 1.78] "held" under Rule A (locked bars 1.7 and 1.2); distances -0.065 under 1.2 and +0.033 over 1.7; "Both flips are within 0.07 of a bar, and each lies inside the ratio's own bootstrap interval"; "the locked setting sits between two readings, not that another setting gives a firm one"; Rule B (held bar 0.8 x m23's H21b ratio in the same cell) reads held in all three W 20 cells and in no W 50 cell; k raises every row's ratio, "At k 15 only m23 and m40 can add axes"; m23 minus B3-behaviour includes 0 in every cell of both pools; three-seed pool (descriptive) held under Rule A in five of six cells (W 20 / k 5 1.44 no_conclusion); reproduction gate at W 50 / k 10 equals results/h27/read.json and read3.json to 1e-12; W 100 not computable (results/h21/h27-window-topk/report.md:3-47, :51-56, :69, :79-97, :145-154; results.json); review 2026-12-14 r25 fix (c), concern 162
-A third post hoc rescore, its protocol committed before its code, reread
+A third post hoc rescore, protocol first, reread
 m23's two-seed ratio with approach windows of 20 and 50 frames and with 5, 10
 and 15 axes; the locked reading uses 50 frames and 10 axes. Against the locked
 bars it reads ``fell'' with 50 frames and 5 axes (1.14, 0.065 under 1.2) and
@@ -1789,7 +1793,8 @@ same kind of control.
         primary units). Their sign could change under another bootstrap run.
         % review 2026-12-14 r30 fix (c), concern 193: the count of post hoc checks; the list of 34 result folders (33 at r30, h27-three-seed-robust added at r32; corrected in review 2026-12-19 r34, concern 225) is tagged in Section 6's matching bullet
         % review 2026-12-18 r32 fix (c), concern 208: 33 -> 34 (D27, printed in Section 4.2; folder list in Section 6's tag)
-        The 34 post hoc checks add more.
+        % review 2026-12-19 r35 fix (c), concern 229: 34 -> 35 (D29, printed in Appendix E's three-seed paragraph; folder list in Section 6's tag)
+        The 35 post hoc checks add more.
   % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
   \item \textbf{Rounding.} The UniAD scores used for the floors are recomputed
         from table values printed to three decimals. Behaviour's gap to the floor
@@ -2112,7 +2117,8 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   \code{two-seed-floor/}, \code{per-seed-floor/} and \code{bca-floor/}).
   % review 2026-12-18 r31 fix (c), concern 202: Section 6 and Appendix G give the 33 post hoc checks since r30 (concern 193), but this item named only the 42 final intervals; no correction across the checks is computed anywhere (the Section 6 tag lists the 33 folders)
   % review 2026-12-18 r32 fix (c), concern 208: 33 -> 34 (D27, printed in Section 4.2; folder list in Section 6's tag)
-  Neither the 42 final intervals nor those of the 34 post hoc checks are
+  % review 2026-12-19 r35 fix (c), concern 229: 34 -> 35 (D29, printed in Appendix E's three-seed paragraph; folder list in Section 6's tag)
+  Neither the 42 final intervals nor those of the 35 post hoc checks are
   corrected for each other (Section~\ref{sec:discussion}).
 
 \item {\bf Experiments compute resources}
