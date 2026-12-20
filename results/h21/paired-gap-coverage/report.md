@@ -170,8 +170,10 @@ Disk: one cut cache pair (about 145 MB) per shard at a time in `$TMPDIR`; `resul
 
 (Note 2026-12-20, consistency r6: `run.log` records 59 to 129 s per sub-pool, mean 84 s over all 300, not 62 to 110
 s, and 63 s for gate 3's sub-pool 0, the value `results.json` stores as `gate.subpool0_seconds`; the log does not
-time the whole gate, so "66 s" is not checked. No result depends on these times. Review r42 (bf22bafb) printed this
-result at `main.tex`:736 and :1531 and raised the post hoc count to 39.)
+time the whole gate, so "66 s" is not checked. No result depends on these times. Under "Why the corrections miss
+high", the refit three-seed m23 mean over the 300 sub-pools is 2.4748 (`records[*].arms.refit.three_seed.m23.point`),
+so 2.47, not 2.48; the shift +0.183 is unchanged. Review r42 (bf22bafb) printed this result at `main.tex`:736 and
+:1531 and raised the post hoc count to 39.)
 
 Commands:
 
