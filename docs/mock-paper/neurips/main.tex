@@ -479,9 +479,10 @@ no UniAD data file was opened for it.
 \centering
 \includegraphics[width=\linewidth]{../figures/fig-forest.pdf}
 % measured: every interval (docs/research/comparison-table.md: SimLingo and TF++ from the Primary units table, UniAD and pooled from the Final UniAD read)
+% review 2026-12-19 r34 fix (a), concern 226: Section 3 says "Every SimLingo number names its pool", but this caption, Section 4.1 and Table 4 did not; the SimLingo column is the test pool, seeds 101-106, 1,185 routes, 357 failing (docs/research/comparison-table.md, Primary units table, Coverage row; Section 3, "Models and what was blind")
 \caption{Each row's score minus B3-behaviour's on the primary units, with its
 95\% pair-bootstrap interval. A filled dot marks an interval that excludes 0.
-SimLingo is the development model and TF++ the finalists' first held-out
+SimLingo, on its test pool, is the development model and TF++ the finalists' first held-out
 model; both outcomes had been read. UniAD is the blind model. Only the caption row (top) lies above 0 in all four
 panels.}
 \label{fig:forest}
@@ -491,8 +492,9 @@ panels.}
 \label{sec:f1}
 
 % measured: caption SimLingo +0.038 [0.006, 0.077], TF++ +0.103 [0.033, 0.143] (comparison-table.md, Primary units table); UniAD +0.048 [0.010, 0.114], pooled +0.065 [0.030, 0.095] (Final UniAD read)
+% review 2026-12-19 r34 fix (a), concern 226: SimLingo's pool named here too (tag at Figure 1)
 Figure~\ref{fig:forest} shows every row against behaviour. The caption row's
-interval lies above 0 on SimLingo (\ci{+0.038}{0.006}{0.077}), on TF++
+interval lies above 0 on SimLingo's test pool (\ci{+0.038}{0.006}{0.077}), on TF++
 (\ci{+0.103}{0.033}{0.143}), on the blind UniAD (\ci{+0.048}{0.010}{0.114}) and
 pooled (\ci{+0.065}{0.030}{0.095}). It is the only row to do so in all four.
 % measured: best new view re-selected per draw: UniAD primary caption 51%, img-mean 31%, query-mean 17%, +0.049 [0.014, 0.165]; pooled primary caption 98%, +0.065 [0.032, 0.095]; activation views only, query-mean 59%, +0.049 [-0.003, 0.163] (docs/research/comparison-table.md:31-34; rule docs/prereg-views.md:202); review 2026-12-08 r2 fix (c)
@@ -940,15 +942,17 @@ calling it selection. The infraction log, which no search touched, also fell. TF
 comparison with behaviour does not support the pattern. On fresh seeds the
 locked test read no conclusion, and m23's ratio moved with the pool more than
 the infraction log's did.
-% measured (post hoc, descriptive; synthesis protocol 94f78db committed before tally and report 8eed9c5, 90e3231): over the 52 scored tries since j71 (tries 274-325, 26 families), rank-averaged minus m23 on the dev reports' three units, point above 0 in 0 of 52; PedestriansOnRoad top-10 below m23's 0.444 in 46 of 52; f2d-86 holds 62% to 65% of m23's PedestriansOnRoad unit score (results/h21/method-search-synthesis-20261214/tally.txt, tally.json counts; report.md, Answers 1-4; results/h21/pair-influence/report.md:6-7); the tally covers 52 tries, not all 325, and on top-10 j138 is above m23 at the point (Appendix E, Seed copies); the stop is a decision, not a result (docs/STATUS.md, 2026-12-14 ~23:50 PT; commit 4a09287); review 2026-12-14 r29 fix (c), concern 184
+% measured (post hoc, descriptive; synthesis protocol 94f78db committed before tally and report 8eed9c5, 90e3231): over the 52 scored tries since j71 (tries 274-325, 26 families), rank-averaged minus m23 on the dev reports' three units, point above 0 in 0 of 52; PedestriansOnRoad top-10 below m23's 0.444 in 46 of 52; f2d-86 holds 62% to 65% of m23's PedestriansOnRoad unit score (results/h21/method-search-synthesis-20261214/tally.txt, tally.json counts; report.md, Answers 1-4; results/h21/pair-influence/report.md:6-7); the tally covers 52 tries, not all 325, and on top-10 j138 is above m23 at the point (Appendix E, Seed copies); the stop is a decision, not a result (docs/STATUS.md, 2026-12-14 ~21:00 PT; commit 4a09287, 21:18 PT); review 2026-12-14 r29 fix (c), concern 184
+% review 2026-12-19 r34 fix (a), concern 222: "none of its last 52 tries beat m23" held on the dev reports' three units (CustomObstacles, PedestriansOnRoad, Wall; tally.py UNITS, unit_sets.named) only; on the plan's six primary units j139 is +0.009 [-0.026, +0.031] and j74 +0.019 [-0.064, +0.114] above m23 at the point (results/h21/j138/rankavg-j139-vs-m23.json and results/h21/j74/rankavg-j74-vs-m23.json, unit_sets.primary.rows.<id>.minus_m23, read and counted over all 52 rows here; the pair-collapsed rescore reproduces j139's, results/h21/pair-collapsed-rescore/report.md, Answer); "on which" -> "where" and "We list what limits these readings; Appendix G gives each in full." -> "Appendix G gives each limit below in full." to keep page 9
 We stopped the dev-pool search when none of its last 52 tries beat m23's
-rank-averaged score even at the point; most lost on one unit, on which m23's
+rank-averaged score on the dev reports' three units even at the point (on the
+plan's primary units two did, both intervals including 0); most lost on one unit, where m23's
 % review 2026-12-14 r30 fix (b), concern 191: "one pair's seed copies" implied that copying carries the unit; counting each pair once, the f2d-86 group still holds 2 of PedestriansOnRoad's 4 items and m23's top-10 there rises 0.444 -> 0.500 (any-copy) or falls to 0.333 (majority), "The group's weight came from the unit being made of few pairs, not only from the copies" (results/h21/pair-collapsed-rescore/report.md, Answer and "What changes in the units"; results.json pools.h21b.cells.named.top10.{route,any,majority}.rows.m23.per_unit, read here); f2d-86 holds 62% to 65% of m23's unit score (results/h21/pair-influence/report.md:6-7)
 score rests mostly on one pair (Appendix~\ref{app:h27}).
 We draw two lessons: a method chosen on one model's
 pool needs a blind model, and a rival baseline needs a chance floor, because
-beating behaviour can be a weak bar. We list what limits these
-readings; Appendix~\ref{app:limits} gives each in full.
+beating behaviour can be a weak bar. Appendix~\ref{app:limits} gives each
+limit below in full.
 
 % review 2026-12-09 r12 fix (d), concern 72: the body ran to page 10 of nine; the full limitation list moved verbatim, tags included, to Appendix G (app:limits); every number below is copied from it with its tag
 \begin{itemize}
@@ -972,10 +976,10 @@ readings; Appendix~\ref{app:limits} gives each in full.
         once on 200 SimLingo dev routes before the plan added it.
   % design: one family of 16 comparisons, fixed after the read (report.md, section C, Multiplicity); measured (post hoc): H21b m23 percentile lower end 1.06, margin 0.06 (results/h21/interval-calibration/report.md:114-115)
   \item \textbf{Post hoc analyses.} The floors, the ratios and the family of 16
-        comparisons were fixed after the scores were seen, the pre-registered
+        comparisons came after the scores were seen, the pre-registered
         chance rival has not run, and retention has no interval. m23's
         % review 2026-12-11 r20 fix (c), concern 122, reapplied after d567ae8 (which added "three-seed"): counted by distinct pairs m23's H21b ratio is 1.44 [0.72, 1.63], by distinct scenarios 1.58 [0.68, 1.82], both including 1 (results/h21/seed-repeat-inflation/report.md:89-104; seed-repeat.json pools.h21b.scoring.{pair,scenario}.rows.m23, read here); with routes counted the lower end stays above 1 when routes or the 25 scenario classes are resampled instead of pairs (results/h21/resample-key/report.md:25-27, :82, D6); Appendix G gives both
-        three-seed dev-pool ratio interval clears 1 by 0.06, and only if routes are counted.
+        three-seed dev-pool ratio interval clears 1 by 0.06, only if routes are counted.
   % measured (post hoc): top-10 on H21b and H27 only (results/h21/top10-secondary/report.md); independent rescore matched SimLingo coverage, units and B3-infraction only (results/h21/rescore-final/report.md:52-61)
   \item \textbf{Partial checks.} The secondary metric was computed only on
         SimLingo's dev pool and H27, not on UniAD, and an independent scorer
@@ -1124,9 +1128,10 @@ B7-pool & 0.076 & \dci{-0.055}{-0.106}{0.001} & 0.022 & \dcib{-0.044}{-0.086}{-0
 B3-behaviour & 0.131 & --- & 0.066 & --- \\
 \bottomrule
 \end{tabular}
-\caption{Primary units on the two non-blind models, from the table built at the
-interim UniAD read. Score is the rank-averaged best match; bold marks an
-interval that excludes 0.}
+% review 2026-12-19 r34 fix (a), concern 226: SimLingo's pool named (comparison-table.md, Coverage row, 1,185 routes, 357 failing = the test pool); "bold marks an interval that excludes 0" -> "bold intervals exclude 0" to keep the caption at two lines
+\caption{Primary units on the two non-blind models (SimLingo's test pool),
+from the table built at the interim UniAD read. Score is the rank-averaged best match; bold intervals
+exclude 0.}
 \label{tab:dev}
 \end{table}
 
@@ -1419,7 +1424,8 @@ log, counted by route, does not. Counted by distinct pairs, it rose from the
 dev pool to H27 while m23 fell (Seed copies, below).
 % measured (post hoc, protocol efb2b82 committed before run.py): matched size and two seeds per pair, medians over 20 draws at 34, 50 and 67 pairs and the full pool at 100; H27 m23 minus the lowest two-seed dev pool -0.015, -0.20, -0.31, -0.37, "lower" at all four sizes (verdict all_sizes); B3-infraction -0.02, +0.10, +0.02, -0.12, lower at 34 and 100 only; m40 +0.04, +0.06, -0.14, -0.27; paired check, H27 m23 below the two-seed mean in 8 of 12 usable draws at 34 pairs, 14 of 20 at 50 and 16 of 20 at 67; at 34 pairs the median draw scores one unit; no intervals (results/h21/h27-pool-size/report.md:17-19, :36-51, :79-89; summary.json b, read here); review 2026-12-12 r21 fix (c), concern 131
 % review 2026-12-13 r22 fix (c), concern 147 (r21's D14 open item): "At 34 pairs it is nominal" (results/h21/h27-pool-size/report.md:17-19); at 34 pairs the median draw admits one unit (report.md:55-61); paired check on the same pair set: H27's m23 below the mean of the three two-seed pools in 8 of 12 usable draws at 34 pairs (8 dropped for lack of units), 14 of 20 at 50 and 16 of 20 at 67, no size flagged fragile (report.md:47-49); resumed worker 20261213-054634-18546 folded the counts into the existing sentence, since a separate three-line sentence pushed the next paragraph over and left a stretched page 15
-A later check, with its protocol committed first, matched size and two seeds
+% review 2026-12-19 r34 fix (c), concern 223: the sentence below had no post hoc label; the report opens "Post hoc, exploratory" (results/h21/h27-pool-size/report.md:3); "later" alone read as a planned step
+A later post hoc check, with its protocol committed first, matched size and two seeds
 per pair: on random subsets of 34, 50 and 67 pairs (medians of 20 draws) and
 on the full pools, H27's m23 is below all three two-seed dev pools at every
 size, by 0.015 (nominal) to 0.37. The infraction log is also lower at 34 and
@@ -1569,19 +1575,22 @@ lowers that match by the same 0.069 whichever seed it is, against 0.371 for
 all three copies. Another check found that this unit
 carries the whole of m23's top-10 lead over the 35 later tries (j40 to j77)
 that, like m23, merge a list of their own with m23's whole-route list: the
-mean deficit is 0.086 ($[-0.037, 0.219]$, so not shown to differ from 0), and
+mean deficit is 0.086 ($[-0.037, 0.219]$, which includes 0), and
 it is 0.263 on PedestriansOnRoad against $-0.004$ and 0.000 on the other two
 units. No group of the whole-route list scores above 0.068 on that unit.
-% measured (post hoc, descriptive; protocol 94f78db committed before tally.py, tally and report 8eed9c5, family-count fix 90e3231; git log -- results/h21/method-search-synthesis-20261214/): rows = every scored try with id 71 or more holding rankavg-<id>-vs-m23.json and report-<id>.json: 52 rows, 26 families, tries 274-325 after reconciliation; rank-averaged on CustomObstacles, Wall, PedestriansOnRoad, m23 0.2884, rows 0.154-0.288; minus m23 point above 0 in 0 of 52 (largest -0.0001, j139), interval wholly below 0 in 21, above 0 in 0; PedestriansOnRoad top-10 below m23's 0.444 in 46 of 52; median PedestriansOnRoad share of the rank-averaged deficit 0.82; Wall top-10 equal to m23's 0.529 in 52 of 52; top-10 m23 0.395 (0.210 / 0.529 / 0.444), j138 0.432 (0.210 / 0.529 / 0.556), the only row above at the point, minus m23 +0.037 [-0.001, +0.327] (results/h21/j138/report.md, score table); the six rows matching 0.444 on the unit all hold the 4-route group and were built on m15's own points or m23's own axes; intervals against m23 reach a median 0.134 below the point, "an extrapolation, not a measurement", not printed; recommendation to stop "a judgment and not a result" (results/h21/method-search-synthesis-20261214/report.md, Answers 1-4, section 1 counts table, Limits; tally.txt; tally.json counts and rows, recounted here); the stop: docs/STATUS.md 2026-12-14 ~23:50 PT, commit 4a09287; review 2026-12-14 r29 fix (c), concern 184
+% measured (post hoc, descriptive; protocol 94f78db committed before tally.py, tally and report 8eed9c5, family-count fix 90e3231; git log -- results/h21/method-search-synthesis-20261214/): rows = every scored try with id 71 or more holding rankavg-<id>-vs-m23.json and report-<id>.json: 52 rows, 26 families, tries 274-325 after reconciliation; rank-averaged on CustomObstacles, Wall, PedestriansOnRoad, m23 0.2884, rows 0.154-0.288; minus m23 point above 0 in 0 of 52 (largest -0.0001, j139), interval wholly below 0 in 21, above 0 in 0; PedestriansOnRoad top-10 below m23's 0.444 in 46 of 52; median PedestriansOnRoad share of the rank-averaged deficit 0.82; Wall top-10 equal to m23's 0.529 in 52 of 52; top-10 m23 0.395 (0.210 / 0.529 / 0.444), j138 0.432 (0.210 / 0.529 / 0.556), the only row above at the point, minus m23 +0.037 [-0.001, +0.327] (results/h21/j138/report.md, score table); the six rows matching 0.444 on the unit all hold the 4-route group and were built on m15's own points or m23's own axes; intervals against m23 reach a median 0.134 below the point, "an extrapolation, not a measurement", not printed; recommendation to stop "a judgment and not a result" (results/h21/method-search-synthesis-20261214/report.md, Answers 1-4, section 1 counts table, Limits; tally.txt; tally.json counts and rows, recounted here); the stop: docs/STATUS.md 2026-12-14 ~21:00 PT (r34 fix, concern 225: was ~23:50), commit 4a09287 (21:18 PT); review 2026-12-14 r29 fix (c), concern 184
 % review 2026-12-14 r29 fix (a), concern 186: docs/STATUS.md and the brief say 0 of 325 tries above m23 at the point; the synthesis tallies only the 52 tries since j71, and only the rank-averaged score holds 0 (top-10: j138 above), so the paper states 52 and the metric
+% review 2026-12-19 r34 fix (a), concern 222: the tally and the rescore below hold on the dev reports' three units only (tally.py UNITS; rankavg-<id>-vs-m23.json unit_sets.named); on the plan's six primary units (unit_sets.primary, Animals, BadParking, CustomObstacles, FullyBlocked, PedestriansOnRoad, RightConstruction) j74 is +0.019 [-0.064, +0.114] and j139 +0.009 [-0.026, +0.031] above m23 at the point, the other 50 below (results/h21/j74/rankavg-j74-vs-m23.json, results/h21/j138/rankavg-j139-vs-m23.json, unit_sets.primary.rows.<id>.minus_m23, read for all 52 rows here); the rescore's primary-unit cell reads "m23 passed, not shown" (B3-infraction +0.013, j139 +0.001 at pair level; +0.024 and +0.009 at route level) (results/h21/pair-collapsed-rescore/report.md, Answer; results.json pools.h21b.cells.primary.rank_averaged.{route,any}, read here)
 A tally of the 52 tries since j71, its protocol committed first, found the
-same: none has a rank-averaged point estimate above m23 (21 are wholly below),
-and 46 match this unit worse, which holds a median 82\% of each lower row's
-deficit. On top-10, j138 is above at the point (0.432 against 0.395; interval
-includes 0). We then stopped the search, a decision that selects nothing.
+same on the dev reports' three units: none has a rank-averaged point estimate
+above m23 (21 are wholly below), and 46 match this unit worse, which holds a
+median 82\% of each lower row's deficit. On top-10 j138 is above at the
+point (0.432 against 0.395), and on the primary units j74 and j139 are
+($+0.019$, $+0.009$); all three intervals include 0. We then stopped the
+search, a decision that selects nothing.
 % measured (post hoc, descriptive; D26, protocol ba06cd4 committed before run.py ae2eb92, outputs ac2882b, report 44881a4): H21b, the dev reports' three units, rank-averaged, any-copy rule (item = pair with -sNN stripped and role; a unit or axis holds an item if it holds any copy), stored axes, 2,000 pair-bootstrap draws seed 0 on the stripped key; 33 rows besides m23 (27 j-rows j123-j194 with stored axes, m40, j09, m15-source, route-L8, B3-behaviour, B3-infraction); m23 0.288 -> 0.283, first at both levels, no row's point above it ("m23 first"); "below m23" at route level 11 (B3-behaviour, j124, j128, j129, j133, j134, j153, j154, j163, j173, j189), at pair level 2 (B3-behaviour, j189); PedestriansOnRoad 9 failing routes -> 4 items, m15's 4-route group -> 2 items (f2d-86, f2d-88), m23 top-10 there 0.444 -> 0.500; locked reading "no clear answer" because the top-10, majority-rule and prereg-unit cells disagree, mostly already at route level; Kendall tau-b 0.810 against the 0.8 bar; on H27's prereg units m15-source minus m23 is +0.034 [+0.00005, +0.057] under the any-copy rule, "a lower end on the edge of 0, not ... a new result", not printed here (results/h21/pair-collapsed-rescore/report.md, Answer, Readings, tables; results.json pools.h21b.cells.named.rank_averaged.{route,any}.rows, recounted in review 2026-12-14 r30); review r30 fix (c), concern 192
 After the stop, a rescore counting each pair once (protocol first) kept m23
-first on the rank-averaged score and \code{f2d-86}'s group at half the unit;
+first on those units' rank-averaged score and \code{f2d-86}'s group at half the unit;
 2 of 33 rows stayed wholly below m23, against 11 with routes counted, and its
 rule gives no clear answer.
 % measured (post hoc): pair key = base_id with -sNN stripped; floors H21b 0.0901 (route) and 0.1336 (pair), H27 0.0985 and 0.1367; m23 score 0.190 -> 0.193, ratio 2.107 -> 1.442; 174 failing routes -> 59 failing pairs; pair ratios H21b -> H27: m23 1.442 -> 1.067, B3-infraction 1.562 -> 1.630, B3-behaviour 1.116 -> 1.225; drops m23 0.376 [-0.162, 0.844], B3-infraction -0.068, B3-behaviour -0.109; "no interval was computed for the difference between drops"; drop reading "no clear finding (bands differ)"; H27 no_conclusion unchanged (results/h21/seed-repeat-inflation/report.md:20-34, :94-101, :121-128, :158; seed-repeat.json, read in this review); review 2026-12-11 r19 fix (c), concern 117
@@ -1590,9 +1599,8 @@ Counted by distinct pairs instead of routes, m23's dev-pool score barely moves
 routes become 59 failing pairs and the floor rises (0.090 to 0.134). Both
 pools then hold the same 100 pairs and almost the same floor (0.134 and 0.137).
 From the dev pool to H27, m23 falls from 1.44 to 1.07, while the infraction log
-rises from 1.56 to 1.63 and behaviour from 1.12 to 1.23. So the infraction
-log falls from the dev pool to H27 when routes are counted
-(Table~\ref{tab:h27}) but not when pairs are. The intervals are wide (m23's drop 0.376,
+rises from 1.56 to 1.63 and behaviour from 1.12 to 1.23. Counted by route,
+the infraction log falls instead (Table~\ref{tab:h27}). The intervals are wide (m23's drop 0.376,
 $[-0.162, 0.844]$), and that check computed no interval for the difference
 between drops.
 % measured (post hoc): scenario key (slice and twin kept apart, seed copies merged), 81 and 82 failing scenarios; ratio drops m23 0.530 [-0.194, 1.038], B3-infraction 0.086 [-0.282, 0.288], B3-behaviour 0.062 [-0.499, 0.510]; m23 drop share 0.55 "most" (pair) and 0.37 "part" (scenario), "no clear finding (bands differ)" (results/h21/seed-repeat-inflation/report.md:27-29, :92, :121-128; seed-repeat.json drop_h21b_minus_h27.scenario, read here); review 2026-12-11 r20 fix (c), seed-copy follow-up from r19, reapplied 2026-12-12 after d567ae8
@@ -1623,7 +1631,8 @@ No score on seeds 25 and 26 entered the finalists' selection
 (Section~\ref{sec:setup}). On that pool m23 reads 2.00 and m40 1.95, the top of
 their ranges, and m23 would have read ``held''.
 % measured (post hoc): H27 top-10 ratios m23 1.29, m40 1.32, B3-behaviour 1.57, B3-infraction 1.73; top-10 separates no pair; B3-infraction minus B3-behaviour top-10 +0.021 [-0.023, 0.051] (results/h21/top10-secondary/report.md, H27 table and reading 1-3; protocol 1fa0f5a committed before run.py); review 2026-12-09 r5 fix (c)
-Under the plan's secondary metric (Appendix~\ref{app:limits}), m23's fresh
+% review 2026-12-19 r34 fix (c), concern 223: the sentence below had no post hoc label; the report opens "Post hoc, exploratory", exploratory, descriptive" (results/h21/top10-secondary/report.md:3; protocol 1fa0f5a committed before run.py); Appendix G already calls it post hoc
+Under the plan's secondary metric, computed post hoc (Appendix~\ref{app:limits}), m23's fresh
 ratio is about the same (1.29), but behaviour's rises to 1.57, above both
 finalists, and no pair of the seven rows is separated, the infraction log's
 lead over behaviour included.
@@ -1778,7 +1787,7 @@ same kind of control.
         intervals. Two cells exclude 0 by
         only 0.002 (B3-infraction's lower end and m23's upper end on UniAD's
         primary units). Their sign could change under another bootstrap run.
-        % review 2026-12-14 r30 fix (c), concern 193: the count of post hoc checks; the list of 33 result folders is tagged in Section 6's matching bullet
+        % review 2026-12-14 r30 fix (c), concern 193: the count of post hoc checks; the list of 34 result folders (33 at r30, h27-three-seed-robust added at r32; corrected in review 2026-12-19 r34, concern 225) is tagged in Section 6's matching bullet
         % review 2026-12-18 r32 fix (c), concern 208: 33 -> 34 (D27, printed in Section 4.2; folder list in Section 6's tag)
         The 34 post hoc checks add more.
   % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
@@ -1858,21 +1867,24 @@ same kind of control.
         % measured (post hoc): "(c) survives. H21b's percentile m23 lower end is 1.06, above 1.0 ... The margin is 0.06"; BCa and basic overcorrect in m23; overcorrection at 100 pairs not tested (results/h21/interval-calibration/report.md:13-16, :114-115, :138-139); review 2026-12-09 r11 fix (a), concern 63
   % design: top-10 best match is the secondary metric (docs/prereg-views.md, Units, metric and intervals)
   % measured (post hoc): top-10 on H21b and H27 only; H21b separations nearly unchanged, B3-infraction above j09 lost (upper end +0.002); H27 rank-average separates B3-infraction above B3-behaviour and above m23, top-10 separates no pair (results/h21/top10-secondary/report.md, readings and "What this means"; protocol 1fa0f5a before run.py, report b23e650); review 2026-12-09 r5 fix (c)
+  % review 2026-12-19 r34 fix (c), concern 224 (r33's open item 220): the H27 leads below are two-seed (seeds 27-28; top10-secondary ran before seed 29); on seeds 27-29 B3-infraction minus B3-behaviour is +0.028 [-0.034, +0.077] rank-averaged and +0.014 [-0.032, +0.067] top-10, and "B3-infraction above m23 and above B3-behaviour ... Neither of those is separated on three seeds under either metric" (results/h21/h27-three-seed-robust/report.md, Part B table and reading 2; protocol 40294856 before run.py; D27 is already in the count of 34); "(the best Jaccard among a row's first 10 axes)" cut to pay for it, since Section 3 defines top-10 best match
   \item \textbf{Secondary metric on SimLingo pools only.} The plan names
-        top-10 best match (the best Jaccard among a row's first 10 axes) as a
+        top-10 best match as a
         secondary metric. A post hoc check, whose protocol was committed before
         it ran, computed it on SimLingo's dev pool and on H27, not on UniAD or
         pooled. On the dev pool, the pairs that the decision rule separates are
-        nearly the same under both metrics; one marginal pair is lost. On H27
-        the top-10 metric separates no pair of rows, so the infraction log's
-        lead there over behaviour and over m23 depends on the choice of metric.
+        nearly the same under both metrics; one marginal pair is lost. On H27's
+        two seeds the top-10 metric separates no pair of rows, so the infraction
+        log's lead there over behaviour and over m23 depends on the choice of
+        metric; on all three fresh seeds a post hoc rerun separates neither
+        lead under either metric.
         % measured (post hoc, protocol e678768 before run.py; check.py agrees on all 45 cells): H27 m23 minus B3-infraction -0.061, pair key [-0.120, -0.019], 25-scenario-class key [-0.133, +0.010], "The scenario key removes the only m23 separation"; H27 B3-infraction minus B3-behaviour above 0 under all three keys, scenario [+0.019, +0.123]; locked reading "key-sensitive"; "Read the one m23 separation on H27, 'B3-infraction above m23', as holding under the pair key only" (results/h21/resample-key/report.md:12-16, :32-33, :80, :112, :116; resample-key.json); research/findings.md:95-101; added 2026-12-12
-        Its lead over m23 on H27 also depends on the resampling unit:
+        Its two-seed lead over m23 also depends on the resampling unit:
         % cite audit r16: "CARLA" dropped; 17 of the 25 classes are Fail2Drive's (tag in the item above)
         resampling the 25 scenario-runner classes, instead
         of the pairs, turns m23 minus the infraction log, $-0.061$
-        $[-0.120, -0.019]$, into $[-0.133, 0.010]$, which includes 0. Its lead
-        over behaviour there holds under both.
+        $[-0.120, -0.019]$, into $[-0.133, 0.010]$, which includes 0. Its two-seed
+        lead over behaviour holds under both.
         % measured (post hoc, protocol cc8f97a committed before run.py): six rows (m23, m40, query-mean, img-mean-allseq, both B3 rows; no caption axes on these pools), 144 cells per pool = 6 unit admissions x 3 unit weightings x 8 metrics (Jaccard or Dice; rank average or best match over 5 or 10 axes), 120 defined on H27; reversals 0; locked verdict "metric/admission sensitive"; query-mean above B3-behaviour on H21b 10 of 144 (6.9%); B3-infraction above B3-behaviour 135 of 144 (93.8%) on H21b and 90 of 120 (75.0%) on H27; B3-infraction above m23 on H27 80 of 120 (66.7%) (results/h21/metric-admission-sensitivity/report.md:10-21, :35-45, :125-135, :155-156, :164-165; sensitivity.json full_grid, read here); review 2026-12-11 r20 fix (c), concern 124, reapplied 2026-12-12 after d567ae8, with the 66.7% added
         A later check, whose protocol was also committed first, rescored six
         rows on both pools under 144 choices of metric (Jaccard or Dice, rank

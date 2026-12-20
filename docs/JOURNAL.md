@@ -3,6 +3,34 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-19 — Mock review round 34: which units the search stop holds on, and Finding 1 checked against its sources
+
+Laptop worker 20261219-193813-21445 played a hostile NeurIPS reviewer for the mock paper
+(`docs/mock-paper/neurips/main.tex`) for the 34th time. It stopped once at a usage limit and was resumed. Nothing new
+was computed. Every number below was read from a committed file or recounted from one.
+
+- **The search-stop sentence now names its units.** The paper said that none of the last 52 tries of the dev-pool
+  search beat m23's score "even at the point", meaning even before any interval is considered. That holds only on
+  the three units the dev reports use (CustomObstacles, PedestriansOnRoad and Wall). On the plan's six primary units,
+  two tries are above m23 at the point: j74 by +0.019 and j139 by +0.009 [−0.026, +0.031]. Both intervals include 0.
+  The later rescore that counts each route pair once also keeps m23 first only on those three units. Section 6 and
+  Appendix E now say so.
+- **Two more post hoc labels, and the three-seed rerun in Appendix G.** Two Appendix E sentences (the pool-size check
+  and the top-10 check) now say that the check was post hoc. Appendix G read the infraction log's H27 leads on two
+  fresh seeds only. It now adds that on all three fresh seeds a post hoc rerun (D27) separates neither lead under
+  either metric. This was round 33's open item.
+- **Finding 1, Figure 1 and the non-blind table have no wrong number.** Every interval, score, floor ratio and
+  chance share matches `docs/research/comparison-table.md` and `results/h21/chance-floor/`. One promise did not hold.
+  Section 3 says that every SimLingo number names its pool, but these three places did not. They now say "test pool".
+- Two comment tags were wrong: a folder count (33, now 34) and the time of the search stop (~23:50, now ~21:00). A
+  third copy of the time sits in Section 3, which this round was told to leave alone, so it is open.
+- The branch was rebased onto `main` before any further edit, so the page check includes round 33's edits. The build
+  stays at 24 pages, and every page keeps its line count. Two rewordings on page 18 paid for the new text. The count
+  of post hoc checks stays at 34. D29 and D30 landed on `main` since round 33, and the paper prints neither.
+
+The review, with the cell check for Section 4.1, Table 2 and Table 4 and the open items, is
+`results/h21/review-20261219-r34.md`. Commits d54400f8 (Section 6) and adebcb47 (the other edits and the PDF).
+
 ## 2026-12-19 — Mock review round 33: three-seed counterparts in Appendix E, and the setup checked against the plan
 
 Laptop worker 20261219-025802-19213 played a hostile NeurIPS reviewer for the mock paper
