@@ -32,6 +32,32 @@ to `research/findings.md` item 5. Report: `results/h21/h27-three-seed-bca/report
 
 ---
 
+---
+
+## 2026-12-20 — D35: an H21b rank is weak evidence of a three-seed H27 rank
+
+Laptop workers 20261220-004005-13886 and 20261220-053706-4538 (the second resumed after the first hit its usage limit)
+asked whether the 24 rows of `results/h21/rank-transfer/` keep their order from the dev pool H21b (seeds 24 to 26) to
+the fresh three-seed H27 pool (seeds 27 to 29). Rank-transfer had asked this on two seeds and got no conclusion. This
+check is post hoc and descriptive: the protocol (4631d44b) was committed before any three-seed number, nothing was
+chosen or tuned, `VARIANTS.md` is unchanged and H27's locked `no_conclusion` stands.
+
+- **Fits.** Seven of the 24 rows already had three-seed groupings ("axes") from the locked three-seed read. The other
+  17 were fit with rank-transfer's frozen code and settings, unchanged; a gate showed that code still reproduces
+  rank-transfer's two-seed axes exactly. No row was dropped.
+- **New interval.** Rank-transfer resampled the 24 rows. Here the 100 Fail2Drive pairs are resampled instead, the
+  same draw in every pool, so the interval carries route-sampling noise.
+- **Result (measured): no conclusion again.** Spearman's rho (a rank correlation, 1 means the same order) is 0.40
+  [0.06, 0.65] on the score `VARIANTS.md` records and 0.60 [−0.0004, 0.76] on the floor ratio, so the two scores
+  disagree. Without seed 29's outcomes both clear 0, but on axes fit with seed 29. The three single seeds give three
+  different readings, and two-seed and three-seed rho are not shown to differ.
+- **Also found:** rank-transfer's one clear two-seed result (floor ratio 0.78 [0.47, 0.92]) does not survive pair
+  resampling ([−0.08, 0.75]), and its point lies above that interval, which suggests the pair intervals here lean
+  toward 0 (not tested).
+
+No line goes into `research/findings.md`, as the protocol required. Report:
+`results/h21/h27-three-seed-rank-transfer/report.md`.
+
 ## 2026-12-20 — Citation audit round 30: methods j30-j44 checked; two method defects found
 
 Laptop worker 20261220-045230-3001 checked the sources and descriptions behind methods j30 to j44 of the dev-pool
