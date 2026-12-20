@@ -3,6 +3,31 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Review round 42: the paired-gap coverage result goes into the mock paper
+
+Laptop worker 20261220-131342-4201 ran review round 42 on the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`).
+Report: `results/h21/review-20261220-r42.md`. No score was computed.
+
+- **Why.** The paper said twice that no coverage test had scored a paired gap (a difference between two pools'
+  floor ratios). D39 (`results/h21/paired-gap-coverage/`, post hoc, descriptive) has now done that for m23's gap
+  between the dev pool and the three fresh seeds. A coverage test asks how often an interval holds a known true
+  value on real sub-pools.
+- **What changed in the paper.** Section 4.2 and Appendix E now say what D39 measured: on half-size pools the
+  bias-corrected (BCa) interval's deciding end missed the truth in 37 of 300 sub-pools, against about 8 for a
+  calibrated end, so its "excludes 0" is not supported, the percentile reading "includes 0" stands, and no interval
+  method is calibrated on the gap (measured). The post hoc count went from 38 to 39 in the five places it is printed.
+  The appendix sentence "behaviour's rises to 1.57, above both finalists" now says it holds on the stored groups,
+  since under exact PCA m23 reads 1.66 (measured, D38).
+- **Decided.** D40 (the "none" axis is empty on the SimLingo test pool) is cited as a source comment on Table 1, not
+  counted as a printed post hoc check, because it scores nothing and only reproduces a stored file.
+- **Kept.** 24 pages, body and references start on page 9, 0 undefined references, 0 overfull boxes, every page's
+  line count unchanged (measured). The new words were paid for by cutting two numbers that Table 5 already prints
+  and by writing "protocol first" where the appendix spelled it out.
+- **Left open.** `docs/STATUS.md` and `research/findings.md` still carry the old "no coverage test" caveat (for the
+  consistency pass); r41's items 253-255 stay open because no line in the abstract or Section 1 was freed.
+
+---
+
 ## 2026-12-20 — D40: what the laptop can check on the SimLingo test pool and TF++
 
 Laptop worker 20261220-104809-9071 took review round 40's two open items that D38 could not reach. (i) The test
