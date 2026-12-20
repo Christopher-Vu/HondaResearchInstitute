@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-20 PT 08:30 (code audit r32 and D38: randomized PCA, locked H27 read solver-stable)
+Last updated: 2026-12-20 PT 08:25 (code audit r32 and D38: randomized PCA, locked H27 read solver-stable)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -30,7 +30,7 @@ Last updated: 2026-12-20 PT 08:30 (code audit r32 and D38: randomized PCA, locke
 
 ## Current position
 
-**2026-12-20 ~08:30 PT: m23's PCA is a seeded randomized approximation, and the locked H27 read survives it.**
+**2026-12-20 ~08:25 PT: m23's PCA is a seeded randomized approximation, and the locked H27 read survives it.**
 Code audit r32 (`results/h21/code-audit-20261220-r32.md`) found that m15-source, m23 and m40 run sklearn PCA with the
 default solver, which for these shapes is randomized, not the exact PCA the docs and paper describe; the stored axes
 rebuild exactly from the code. D38 (post hoc, descriptive, protocol 4b95a595, `results/h21/pca-solver-sensitivity/`)
