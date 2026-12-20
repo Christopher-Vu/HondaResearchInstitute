@@ -30,9 +30,9 @@ const SCENE: Record<SceneId, FC> = {
   close: Close,
 };
 
-const Fade = ({ length, children }: { length: number; children: React.ReactNode }) => {
+const Fade = ({ length, last, children }: { length: number; last: boolean; children: React.ReactNode }) => {
   const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, 10, length - 8, length], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const opacity = interpolate(frame, [0, 10, length - 8, length], [0, 1, 1, last ? 1 : 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <AbsoluteFill style={{ opacity }}>{children}</AbsoluteFill>;
 };
 
@@ -43,7 +43,7 @@ export const Main = () => (
       const Scene = SCENE[slot.id];
       return (
         <Sequence key={slot.id} from={slot.from} durationInFrames={slot.length} name={slot.id}>
-          <Fade length={slot.length}>
+          <Fade length={slot.length} last={slot === SLOTS[SLOTS.length - 1]}>
             <Scene />
           </Fade>
           <Sequence from={VOICE_LEAD} layout="none">

@@ -32,7 +32,11 @@ const framing = (c: number, r: number) => {
 
 export const Grid = () => {
   const frame = useCurrentFrame();
-  const times = [0, cue("grid", "simulator") - 10, cue("grid", "738") - 30, cue("grid", "738") + 6];
+  // 16 drives, then 128, 512 and all 738, each step at least a beat after the last.
+  const times = [0, cue("grid", "simlingo"), cue("grid", "simulator"), cue("grid", "738")].reduce<number[]>(
+    (acc, t, i) => [...acc, i === 0 ? t : Math.max(t - 6, acc[i - 1] + 34)],
+    [],
+  );
   const fr = STAGES.map((st) => framing(st.c, st.r));
   const ext = { easing: ease, extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
   const keys = [0, ...times.slice(1).flatMap((t) => [t, t + 30])];
