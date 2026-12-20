@@ -1,0 +1,48 @@
+{
+ "h21b": {
+  "B3_infraction > B3_behaviour": {
+   "cells": 144,
+   "held": 135,
+   "share": 0.9375,
+   "distinct": 104,
+   "held_distinct": 95,
+   "share_distinct": 0.9134615384615384
+  },
+  "query-mean > B3_behaviour": {
+   "cells": 144,
+   "held": 10,
+   "share": 0.06944444444444445,
+   "distinct": 104,
+   "held_distinct": 10,
+   "share_distinct": 0.09615384615384616
+  }
+ },
+ "h27_two_seed": {
+  "B3_infraction > B3_behaviour": {
+   "cells": 120,
+   "held": 90,
+   "share": 0.75,
+   "distinct": 56,
+   "held_distinct": 42,
+   "share_distinct": 0.75
+  },
+  "B3_infraction > m23": {
+   "cells": 120,
+   "held": 80,
+   "share": 0.6666666666666666,
+   "distinct": 56,
+   "held_distinct": 37,
+   "share_distinct": 0.6607142857142857
+  }
+ },
+ "h27_three_seed": {
+  "B3_infraction > B3_behaviour": {
+   "cells": 144,
+   "held": 113,
+   "share": 0.7847222222222222,
+   "distinct": 80,
+   "held_distinct": 49,
+   "share_distinct": 0.6125
+  }
+ }
+}
