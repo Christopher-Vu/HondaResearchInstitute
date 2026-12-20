@@ -128,6 +128,15 @@ says what they mean together; every number below is copied from them.
     B3-infraction above B3-behaviour in 94% (H21b) and 75% (H27).
   - m23's H21b-to-H27 drop keeps its sign in every one-factor cell ("drop robust"). It ranges from 0.19 to 1.02 in
     floor ratio and never clears its interval.
+  - Three-seed H27 (D32, post hoc, protocol 8cc7ebe2, measured, descriptive,
+    `results/h21/h27-three-seed-metric-admission/report.md`): every reading holds while PedestriansOnRoad is
+    admitted and breaks when admission cuts the units to CustomObstacles alone (A2 to A4, one cell on this pool).
+    (1) m23 leads B3-behaviour at the point in all 72 A0 / A1 / A5 cells, but "fails in a slice" at A2 to A4 (−0.001,
+    a near tie). (2) No row clears B3-behaviour at the base, but some row clears in 118 of 144 cells (B3-infraction
+    113, m23 19, all under A5, query-mean 11, all weighted): "base not kept". (3) m23's floor ratio stays at the held
+    level under weighting (2.47, 2.60) and falls to 1.57 at A2 to A4; PedestriansOnRoad's share is "weakened" (0.37
+    to 0.64 in the slices that admit it). (4) m23's three-seed minus H21b gap includes 0 in every one-factor cell (A1 at the edge)
+    but turns negative at A2 to A4 (−0.24, −0.15): "not robust".
 - Pair leverage (post hoc, protocol bee7d45, measured, `results/h21/pair-influence/report.md`): on H21b, m23's lead
   over B3-behaviour is carried by a few pairs (locked reading "few-pair", same under re-evaluated admission). This is
   a point lead on the six prereg units (0.190 against 0.133); its pair-bootstrap interval, +0.057 [−0.004, +0.135],

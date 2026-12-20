@@ -3,6 +3,35 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-19 — D32: the three-seed H27 readings depend on which failure types are admitted
+
+Laptop worker 20261219-193848-24393 ran standing backlog item 4: the 144-cell sensitivity grid of
+`results/h21/metric-admission-sensitivity/` (6 rules for which failure types count as scored units, 3 ways to weight
+them, 8 similarity metrics) on the three-seed H27 pool (fresh SimLingo seeds 27 to 29). The protocol
+(`results/h21/h27-three-seed-metric-admission/protocol.md`, 8cc7ebe2) was committed before any code. Post hoc and
+descriptive: stored axes only, nothing refit or chosen, no locked reading changed. New in this run: the random floor
+is recomputed inside every one of the 2,000 bootstrap draws for every cell, so every cell has a ratio interval. All
+four reproduction gates passed to 1e-9 (the earlier grid's 144 H21b cells, `read3.json`, and D27's points, floors and
+intervals).
+
+What it found (measured, `report.md`):
+
+- **Everything holds while PedestriansOnRoad is scored, and breaks when only CustomObstacles is.** On this pool the
+  stricter admission rules A2 to A4 keep only CustomObstacles, the one type with at least 6 failing pairs. There, m23
+  ties B3-behaviour at the point (−0.001). Its floor ratio drops from 2.78 to 1.57. Its gap over H21b turns negative
+  (−0.24 and −0.15, both intervals include 0). Locked labels: reading 1 "fails in a slice", reading 4 "not robust".
+- **Weighting and metric matter less.** m23 stays at the held ratio level under both weightings (2.47, 2.60). Its gap
+  over H21b includes 0 in every metric and weighting slice. PedestriansOnRoad's share of m23's score moves from 0.37
+  to 0.64 in the one-factor cells that admit it, so its dominance is "weakened" but never lost in a slice.
+- **The base's "no row clears B3-behaviour" does not carry.** Some row clears in 118 of 144 cells: B3-infraction in
+  113, m23 in 19 (only when Wall and the other decoys are added), query-mean in 11 (only weighted). Two of the six
+  slice clearings sit within 0.002 of 0.
+
+One deviation from the protocol: in draw 1,783 no failing CustomObstacles pair is drawn, so cells with that unit
+alone have a 0/0 ratio in that draw. That draw is left out of those cells' ratio intervals and counted (report,
+"Deviation D1"). A `research/findings.md` sub-bullet records the four readings under the metric-admission bullet.
+Nothing is left unfinished.
+
 ## 2026-12-18 — Mock review round 32: the three-seed gap gets its interval, and the closed loop is checked line by line
 
 Laptop worker 20261218-231629-2510 played a hostile NeurIPS reviewer for the mock paper
