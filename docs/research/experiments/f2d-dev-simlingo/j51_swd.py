@@ -10,10 +10,17 @@ is pushed through the same standardisation, projection and score scaling. Two ro
 2-Wasserstein distance between their clouds: the root mean, over --projections random unit directions (seed 0), of the
 exact squared 2-Wasserstein distance between the two projected empirical distributions (equal weight per frame).
 Failing routes are grouped by average linkage on that distance matrix at k = 2, 3, 5, continued to 10 distinct axes
-(cache_methods.axes_from_partitions, A2), largest first within a k. j52 (--distance mean) replaces the sliced
-distance by the Euclidean distance between the clouds' means (m15's points), as a control. j52 (--centre) subtracts each cloud's own mean first,
+(cache_methods.axes_from_partitions, A2), largest first within a k. --distance mean replaces the sliced
+distance by the Euclidean distance between the clouds' means (m15's points), as a label-free control run after j51's
+score (results/h21/j51/diag/meandist*.json; not a try). j52 (--centre) subtracts each cloud's own mean first,
 so the distance reads only the shape and spread of the frames, not where the route sits. Reads activations and the
 pass/fail flag only.
+
+Audit note (2026-12-20, results/h21/cite-audit-neurips-20261220-r29.md; no code changed): this docstring called the
+--distance mean control "j52"; j52 is --centre (results/h21/j51/commands.sh). The sliced distance matches POT's
+`sliced_wasserstein_distance` at p = 2 (Gaussian directions normalised to unit length; the p-th root of the mean of
+the one-dimensional W_p^p), which cites Bonneel, Rabin, Peyre and Pfister 2015 (J. Math. Imaging Vis. 51(1):22-45;
+record verified, body not read).
 """
 from __future__ import annotations
 

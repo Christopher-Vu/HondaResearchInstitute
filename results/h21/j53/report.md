@@ -14,8 +14,8 @@ stretch against each other. On 2026-12-09, `grep -i` for dtw, dynamic time and w
 ## Method
 
 The script is `docs/research/experiments/f2d-dev-simlingo/j53_dtw.py`. It imports j51's projection and writes its own
-DTW in numpy, with no new dependency. The tests are in `tests/test_j53_dtw.py`. They use 4 toy cases with known
-answers:
+DTW in numpy, with no new dependency. The tests are in `tests/test_j53_dtw.py`. They hold 4 tests on toy
+cases with known answers (corrected 2026-12-20, cite audit r29: this said "4 toy cases"; the list has 6 cases):
 
 - Identical sequences give 0.
 - A ramp held flat at both ends, shifted by 3 frames, gives 0 inside a 5-frame band. Shifted by 8 frames, it gives a
@@ -98,9 +98,20 @@ matches in j54's row were corrected in `8da16bb`, also before its score.
 - **Other settings.** Only L8 with m15's whitened PCA 32 and a 5-frame band was run. Other layers, an unwhitened input
   (the j46 and j49 lever), other bands, and smoothing were not run.
 - **Ward on a non-Euclidean matrix.** Ward was run on the DTW matrix through the Lance-Williams update, as if the matrix
-  were Euclidean. DTW is not a metric. Whether this distorts the groups was not checked.
-- **Replicate structure.** It was not checked whether the tiny groups that average linkage peels off are the same
-  route driven on different seeds. Their near-equal frame scatter suggests it, but this is a guess.
+  were Euclidean. DTW is not a metric in general. Measured 2026-12-20 (cite audit r29): on j53's own 174-route matrix
+  the triangle inequality holds in all 5,177,544 ordered triples, and so does j55's; but neither matrix is Euclidean:
+  classical scaling of the squared distances puts 3.8% (j53) and 5.4% (j55) of the eigenvalues' absolute mass on
+  negative eigenvalues. Whether this distorts the groups was not checked.
+- **Citation (cite audit r29, 2026-12-20).** The band is named for Sakoe and Chiba 1978, IEEE Trans. Acoust. Speech
+  Signal Process. 26(1):43-49 (Crossref and OpenAlex record verified; the abstract names symmetric and asymmetric
+  time-normalised distances and a slope constraint, not the band, and the body was not read). For unequal lengths
+  this script's band on rescaled time is its own form: tslearn's `sakoe_chiba_mask`, which cites the same paper,
+  anchors the band at the start and widens it by the length difference. Dividing by the path's step count is also this
+  script's choice; the abstract does not say how Sakoe and Chiba normalise.
+- **Replicate structure.** Checked 2026-12-20 (cite audit r29, `results/h21/j18/manifest-pair-fixed.json`): j53's five
+  small groups (2, 3, 5, 3 and 2 routes) hold 1, 1, 3, 2 and 1 distinct routes, so three are one route driven on two
+  or three seeds and every one repeats a route across seeds (the 5-route group is f2d-86's slice route on three seeds
+  plus two other PedestriansOnRoad routes). j51's small groups read the same way.
 
 ## Files
 

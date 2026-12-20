@@ -104,6 +104,11 @@ Each row was committed before its score: j51 in `7a07458` and j52 in `f923da8`.
   layers and other numbers of directions were not run.
 - **Exact transport.** The sliced distance on 200 directions was not compared with the exact multivariate
   2-Wasserstein distance.
+- **Citation (cite audit r29, 2026-12-20).** No work is cited. The distance matches POT's
+  `sliced_wasserstein_distance` at p = 2 (unit Gaussian directions; square root of the mean squared one-dimensional
+  distance), which cites Bonneel, Rabin, Peyré and Pfister 2015, J. Math. Imaging Vis. 51(1):22-45 (Crossref record
+  verified, body not read). The plumbing gap was rechecked: the largest difference between a cloud's mean and its m15
+  point is 0.0017 (measured).
 - **Average linkage on m15's points.** It was not scored. Its axes are j51's in all but one pooled axis, so its score
   is expected to be close to j51's, but this was not measured.
 

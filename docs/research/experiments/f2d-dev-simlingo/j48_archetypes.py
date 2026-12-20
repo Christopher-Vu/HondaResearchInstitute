@@ -9,12 +9,26 @@ Archetypal analysis (Cutler and Breiman 1994) is fitted on the failing routes on
 row of A and of B is a convex weight vector, so each route is a convex mix of k archetypes and each archetype is a
 convex mix of failing routes. The archetypes sit on the corners of the failing set, not at its centres. The fit
 alternates simplex-constrained least squares (non-negative least squares with a heavily weighted sum-to-one row): all
-mixing weights A, then each archetype in turn (its least-squares point projected onto the failing set's hull, Cutler and
-Breiman's step, which never raises the error), from a FurthestSum start (Morup and Hansen 2012), so it has no random
-seed. A route joins the group of its dominant archetype (largest weight in A); with --corner T (j50) only routes whose
+mixing weights A, then each archetype in turn (its least-squares point projected onto the failing set's hull; with A
+fixed the error is isotropic in one archetype, so this step never raises it), from a deterministic FurthestSum start, so
+it has no random seed. A route joins the group of its dominant archetype (largest weight in A); with --corner T (j50) only routes whose
 largest weight is at least T join, and mixed routes are left out. k = 2, 3, 5, continued 6, 7, ... to
 10 distinct axes (cache_methods.axes_from_partitions, A2), largest first within a k. Label-free: reads activations
 and the pass/fail flag only.
+
+Audit note (2026-12-20, results/h21/cite-audit-neurips-20261220-r29.md; no code changed):
+- As written, `archetypes` stops after its first sweep: `previous` starts at inf and inf - rss <= tol * inf is true, so
+  the convergence test passes at once. The j48-j50 fits are one sweep from the start. Run to convergence with the same
+  steps (measured on H21b's 174 failing routes), the whitened share of variance left is 0.930 / 0.868 / 0.736 at
+  k 2 / 3 / 5 (one sweep: 0.959 / 0.922 / 0.832), the median largest weight at k 5 is 0.90 (one sweep: 0.39) and the
+  dominant-archetype partitions agree with the scored ones at adjusted Rand 0.56 / 0.38 / 0.25.
+- The one-archetype-at-a-time step is not the step of the R archetypes package, which cites Cutler and Breiman 1994
+  (Technometrics 36(4):338-347) and refits all archetypes at once by least squares before fitting each with convex
+  weights (`qrsolve.zalphasfn`, `nnls.betasfn`); Cutler and Breiman's own text was not read. It never raised the error
+  in 484 steps of six converged fits (measured).
+- Morup and Hansen's FurthestSum (Neurocomputing 80:54-63, 2012), as their released code runs it, starts from a random
+  route and then drops that route and takes 10 more replacement steps. Here the first route is the one furthest from the
+  mean and nothing is dropped, a deterministic variant of it.
 """
 from __future__ import annotations
 

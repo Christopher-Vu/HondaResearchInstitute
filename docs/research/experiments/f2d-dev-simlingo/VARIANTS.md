@@ -1646,8 +1646,8 @@ enter the UniAD read, and H27 is not read here.
 - **Family choice.** No row in this log describes the failing set by its extreme points (`grep -i` for archetyp,
   convex, extrem and corner found nothing on 2026-12-09). Every grouping so far puts its groups at centres (Ward,
   k-means, Gaussian mixtures, HDBSCAN), at shared parts (NMF j40-j41, dictionaries j22, B7) or at shared subspaces
-  (sparse subspace clustering j45-j47). Archetypal analysis (Cutler and Breiman 1994, Technometrics 36:338-347;
-  citation not yet checked against the ledger) writes each failing route as a convex mix of k archetypes, and each
+  (sparse subspace clustering j45-j47). Archetypal analysis (Cutler and Breiman 1994, Technometrics 36(4):338-347;
+  record verified 2026-12-20, cite audit r29) writes each failing route as a convex mix of k archetypes, and each
   archetype as a convex mix of failing routes, so the archetypes sit on the corners of the failing set. The nearest
   rows differ as follows:
   - **j40-j41 NMF** also groups routes by their largest weight, but its atoms are fitted to all routes, are only
@@ -1657,8 +1657,12 @@ enter the UniAD read, and H27 is not read here.
 - **Recipe.** `j48_archetypes.py`: m15's input exactly (L8, 50-frame window mean, standardised, PCA 32 on all
   routes, scores standardised), failing routes only. The fit alternates convex least squares (non-negative least
   squares with a heavily weighted sum-to-one row): all mixing weights, then each archetype in turn, from a
-  FurthestSum start (Mørup and Hansen 2012, Neurocomputing 80:54-63; citation not yet checked), so it has no random
-  seed. A route joins its dominant archetype (largest weight). k = 2, 3, 5, continued to 10 distinct axes (A2,
+  FurthestSum start (Mørup and Hansen 2012, Neurocomputing 80:54-63; record verified 2026-12-20; a deterministic
+  variant, since their released code starts from a random route and later drops it), so it has no random
+  seed. (Audit 2026-12-20, `results/h21/cite-audit-neurips-20261220-r29.md`: as written, the loop stops after its first
+  sweep, because its convergence test compares with an infinite previous error, so j48-j50 were scored on one-sweep
+  fits; converged, the whitened fits leave 0.930 / 0.868 / 0.736 of the variance at k 2 / 3 / 5 against 0.959 / 0.922
+  / 0.832, measured. The rows below stand as run.) A route joins its dominant archetype (largest weight). k = 2, 3, 5, continued to 10 distinct axes (A2,
   `cache_methods.axes_from_partitions`). Pooled window source first, then whole-route L8 (m23's order), so each try
   is m23 with its window grouping replaced. Tests: `tests/test_j48_archetypes.py` (on a toy triangle the fit finds
   the three corners and groups points by their nearest corner).

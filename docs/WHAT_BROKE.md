@@ -8,6 +8,20 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-20 — The j48-j50 archetype fits stopped after one sweep
+
+Expected: `j48_archetypes.py` alternates its two convex least-squares steps until the error stops falling (up to 500
+sweeps, tolerance 1e-7). What happened: the loop's previous error starts at infinity, and `inf - rss <= tol * inf` is
+true, so the convergence test passes after the first sweep. Every j48-j50 fit was one sweep from the FurthestSum start.
+Found by cite audit r29 while tracing the error after every step. Run to convergence (measured, label-free), the
+whitened fits leave 0.930 / 0.868 / 0.736 of the variance at k 2 / 3 / 5 instead of 0.959 / 0.922 / 0.832, the
+median route's largest weight at k 5 is 0.90 instead of 0.39, and the dominant-archetype groups agree with the scored
+ones at adjusted Rand 0.56 / 0.38 / 0.25. j50's reason ("the typical route is a mix") rests on the one-sweep number.
+What we did: no code or score changed; the docstring, report and recipe now say so
+(`results/h21/cite-audit-neurips-20261220-r29.md`). The toy-triangle test passes after one sweep, so it could not catch
+this. Lesson: a convergence test needs a finite first reference, and a test should check that the loop runs more than
+once.
+
 ## 2026-12-14 — The orchestrator stamped a day of work with the next day's date
 
 The orchestrator session wrote times and dates from its own sense of elapsed time instead of reading the clock. It put "2026-12-15" and stamps like `20261215` on work done on 2026-12-14 PT: four result files or folders (`review-...-r29`, `-r30`, `cite-audit-methods-...-r22`, `consistency-...`), journal headings, "attribution corrected" markers, mock-paper source tags, and clock times such as "23:50" and "00:55" in `docs/STATUS.md` and the laptop's `status.md` when the clock read about 21:00-21:50. Found when `date` printed Mon Dec 14 21:52 PST. Fixed the same evening: the four paths were renamed to `20261214` and every "2026-12-15" written that day was changed to "2026-12-14". Commit hashes, not these dates, remain the evidence of order. Lesson: read `date` before writing any timestamp.
