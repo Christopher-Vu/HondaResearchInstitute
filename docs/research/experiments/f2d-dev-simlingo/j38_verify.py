@@ -3,7 +3,8 @@
 
     PYTHONPATH=src python docs/research/experiments/f2d-dev-simlingo/j38_verify.py CACHE CACHE_W50 --output j38.json
 
-Candidates: m03 clusterings (standardise, PCA 32 on all routes, Ward on the failing routes) of eight views, the route
+Candidates: m03-like clusterings (standardise, PCA 32 on all routes, Ward on the failing routes; unlike m03, the PCA
+scores are not standardised before Ward, see the audit note below) of eight views, the route
 mean and the 50-frame window mean at `driving_queries` L5, L8, L10 and L20; every cluster at cuts 2 to 10 with at
 least MIN_SIZE routes. Verification: can a classifier tell the group from the other failing routes on held-out folds,
 reading only the other summary? A group formed on a route view is verified on the four window views, and the
@@ -15,6 +16,14 @@ small group needs more evidence; a candidate within Jaccard 0.8 of one kept is s
 `--verifier early` (j39) verifies every group on the early-route summary (`cache.npz` slot 2) at the same four
 layers instead, which shares no frames with the 50-frame approach window.
 Label-free: reads activations and the pass/fail flag only.
+
+Audit note (2026-12-20, `results/h21/cite-audit-neurips-20261220-r30.md`; code and scores unchanged): m03
+(`cache_methods.py`) standardises the PCA scores before Ward and this script does not, so the candidates are not m03's
+groups. Measured on H21b: of whole-route L8's 9 axes with 5 or more routes, 1 is a candidate (best-match Jaccard of
+the others 0.56 to 0.86; the 12-route axis 0.857); with standardised scores all 9 would be, and the candidate count
+would be 107, not 123. The Hanley-McNeil (1982) standard error pairs Q1 with the group's count (the paper's body was
+not read); under the exponential model behind Q1 and Q2 it matches a Monte Carlo SD within 0.0004, and swapping the
+two counts would not (measured).
 """
 from __future__ import annotations
 

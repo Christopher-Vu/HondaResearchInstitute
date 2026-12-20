@@ -1522,6 +1522,14 @@ row on this pool (m23 0.210, B3-infraction 0.394); whether it holds under pair r
 cache has no per-token image features and captions cover only seed 24's 52 failing routes, so a spatial readout and
 a caption fusion were not possible here. The section stops here (232 + 10 = 242 methods tried).
 
+Audit note (2026-12-20, cite audit r30, `results/h21/cite-audit-neurips-20261220-r30.md`; rows and scores unchanged,
+measured label-free): (1) j38's and j39's candidates are not m03's groups, because `j38_verify.py` runs Ward on
+unstandardised PCA scores; only 1 of whole-route L8's 9 axes of 5 or more routes is a candidate, so j38's reason for
+listing standalone does not hold (`docs/WHAT_BROKE.md`). j38's top-10 AUROC runs from 0.991, not 0.993. (2) j36's
+kept fits end in two-state cycles that the 30-round cap cuts at one phase; a 31-round cap moves the kept partitions
+(adjusted Rand 0.37 / 0.81 / 0.24). (3) j31's reason reverses one direction: j30's residuals predict behaviour
+(R² 0.57 against 0.38), not the other way. (4) j34 under seeds 1 and 2 keeps 5 and 2 axes.
+
 
 ### Exploratory, H21b pool, laptop j40+ (2026-12-08), rows written before any score
 
@@ -1548,6 +1556,11 @@ dev, H21b only; nothing here can enter the UniAD read, and H27 is not read.
 | j41 | 2026-12-08 | H21b | `j40_nmf.py --ks 10`: j40 with one change, a single NMF with K = 10 atoms (the axis budget), so each atom is one axis; input, signed parts, NMF settings, dominant-atom rule, largest-first order and pool (whole-route L8 first) as j40. Reason, from j40's own outputs with no key read (`results/h21/j40/diag/j40-diagnostic.json`): at K 2 to 6 every dominant-atom group of failing routes has at least 5 routes and most have 20 or more, while m15's Ward window view (m23's window source) lists groups of 7, 8, 4 and 3 routes; those have no counterpart in j40 (best-match Jaccard 0.12 to 0.27). At larger K the failing groups shrink to that scale (K 8: 8 to 33; K 12: 5 to 39) and the atoms fit better (relative reconstruction error 0.65 at K 2, 0.52 at K 8, 0.46 at K 12). Label-free output before scoring: NMF hit its 5000-iteration cap at K 10 (sklearn ConvergenceWarning); source sizes 35, 29, 23, 22, 15, 14, 13, 9, 8, 6; pooled 166, 35, 8, 29, 23, 12, 22, 116, 15, 38 | 0.269 (0.210 / 0.529 / 0.068); rank-averaged 0.196; failing-only chance 0.126; recall at 0.5 0.33; decoy hits 0 | top-10: +0.117 [−0.005, +0.278], p 0.033 / −0.125 [−0.314, +0.014], p 0.948; rank-averaged: +0.080 [+0.012, +0.166] / −0.092 [−0.236, +0.016] | 242 + 2 |
 
 Scored 2026-12-08 on the laptop (measured; exploratory, dev, H21b only; `results/h21/j40/report.md`). **No lead.** Both rows score 0.269 with the same per-gap values: CustomObstacles and Wall are the whole-route L8 view's (0.210, 0.529), and PedestriansOnRoad is 0.068 against m23's 0.444, near failing-only chance. Both are below m23 (intervals include 0) and level with B3-infraction (−0.018). After j41's score, a label-free check (`diag/j41-diagnostic.json`) shows K 10 did bring atoms closer to m15's small window groups (best match 0.57 for the 8-route group, 0.50 for the 4-route group, 0.91 for the 20-route group), and the gap scores still did not move. Reading: grouping routes by the dominant NMF atom of the window view adds nothing over the whole-route view on this pool. The section stops at two tries (242 + 2 = 244 methods tried). A third change would have to steer the atoms toward m15's groups, which j34's reading already called fitting to m23's axes.
+
+Audit note (2026-12-20, cite audit r30; rows unchanged, measured): the seed is not inert. It drives PCA's randomized
+solver and the randomized SVD inside `nndsvda`, so `--seed 1` or `2` gives different axis files (j40: at most one
+failing route changes atom at K 2, 3, 5; j41: adjusted Rand 0.45 to 0.71 at K 10). j41's "relative reconstruction
+error" is the share of the squared norm left.
 
 
 ### Exploratory, H21b pool, laptop j42+ (2026-12-08), change-point windows, rows written before any score
@@ -1587,6 +1600,12 @@ jump), 0.109 (j43, the segment after the split), against m23's 0.444. Reading: o
 comes from the whole 50-frame run-up, not from the frames around where the activations shift. The section stops at
 three tries (244 + 3 = 247 methods tried): the moves left in the family (a wider window, more segments) bring the
 window back toward m15's, which would be fitting to m23. Nothing is frozen and H27 was not read.
+
+Audit note (2026-12-20, cite audit r30; rows unchanged, measured): j44's reason says the weight t (T - t) / T favours
+splits near the middle. It does not: the statistic is the drop in within-segment sum of squares (ruptures' `Binseg`
+gain with `CostL2`), its expected value under no change is the same at every split, and its maximum falls in the
+outer 20% of each side 45.5% of the time against 29.3% for a uniform split (T 50, 16 dimensions). The rest of the
+reason, that a short late event can lose to a slow drift, holds in a toy (78% against 98% found).
 
 
 ### Exploratory, H21b pool, laptop j45+ (2026-12-08), sparse subspace clustering, rows written before any score

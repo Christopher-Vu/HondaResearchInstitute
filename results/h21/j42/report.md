@@ -85,6 +85,18 @@ Decoy hits are 0 for all three tries, and recall at Jaccard 0.5 is 0.33.
   axis supplies it is unknown.
 - **Other layers were not tried.** The change point was found on L8 only. The frames file also has L5, L10 and L20.
 - **Smoothing was not tried.** The local jump uses raw 5-frame means, and smoothing before detection might move it.
+- **j44's stated reason** (audit r30, 2026-12-20, measured; the row is unchanged). The row says the weight
+  t (T − t) / T "favours splits near the middle". The statistic equals the drop in within-segment sum of squares from
+  the split (the gain ruptures' `Binseg` maximises with `CostL2`; equal to 1.7e-13 on a real route), and under no
+  change its expected value is the same at every split. Simulated with T 50 and 16 dimensions, its maximum lands in
+  the outer 20% of each side 45.5% of the time against 29.3% for a uniform split. A short late event can still lose
+  to a slow drift, because its gain grows with its length: in a toy with a shift in the last 5 frames and an equal
+  linear drift, the global split found the event (within 2 frames) in 78% of draws and the local jump in 98%. On H21b, j42's split lies
+  at a median 0.54 of the route's valid frames, with 38.8% in the outer 20% of each side.
+- **Plumbing and outputs rechecked** (audit r30): the 50-frame window gives m15-source's axes, all three sources and
+  their `frames_from_split_to_end` maps reproduce, and the split statistics in the rows reproduce (median 23,
+  quartiles 11 and 33; local jump median 24, 10th to 90th percentile 5 to 44; same frame on 33.9% of routes, within
+  5 frames on 64.9%).
 - **Longer histories were not available.** The local frames file keeps at most 50 frames, so a change point earlier
   in the route could not be found.
 

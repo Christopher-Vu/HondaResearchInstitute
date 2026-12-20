@@ -10,6 +10,14 @@ pass/fail. Each atom is scaled to unit length and its loadings rescaled to match
 how much of that atom it holds; a route's dominant atom is its largest loading. An axis is the failing routes whose
 dominant atom is k. K runs 2, 3, 5 (the Ward cuts) and continues 6, 7, ... until 10 distinct axes (A2); within a K,
 largest group first. Label-free: reads activations and the pass/fail flag only.
+
+Audit note (2026-12-20, `results/h21/cite-audit-neurips-20261220-r30.md`; code and scores unchanged): the seed is
+not inert. PCA here uses sklearn's randomized solver, and `nndsvda` starts from a randomized SVD (sklearn 1.9.0
+`_initialize_nmf`), both seeded by `random_state`. Measured on H21b: `--seed 1` and `--seed 2` give different axis
+files for j40 (at K 2, 3 and 5 at most one failing route changes atom, adjusted Rand 0.98 or more) and for j41
+(adjusted Rand 0.45 to 0.71 at K 10 with only the NMF seed changed). Of K 2, 3, 5, 8, 10 and 12, only K 10 hit the
+5000-iteration cap (the others stop after 246 to 684). NNDSVD is Boutsidis and Gallopoulos (2008); NMF, Lee and
+Seung (1999) and Paatero and Tapper (1994). None of the three is cited in the j40 rows.
 """
 from __future__ import annotations
 

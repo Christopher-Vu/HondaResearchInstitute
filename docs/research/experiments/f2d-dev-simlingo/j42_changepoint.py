@@ -14,6 +14,12 @@ valid frames; j43 (--place after) takes the whole segment from t to the last fra
 the mean of its raw L8 frames in that window; then m03 as m15: standardise over all routes, PCA 32 fitted on all
 routes, scores standardised, Ward on the failing routes at cuts 2/3/5 continued to 10 distinct axes
 (cache_methods.axes_from, A2). Reads activations and the pass/fail flag only; ego_speed is not read.
+
+Audit note (2026-12-20, `results/h21/cite-audit-neurips-20261220-r30.md`): the mean-shift statistic equals the drop
+in within-segment sum of squares from the split, the gain that ruptures' `Binseg` maximises with its `CostL2`
+(checked to 1.7e-13 on a real route). Under no change its expected value is the same at every split, and its maximum
+falls in the outer 20% of each side more often than a uniform split would (45.5% against 29.3%, T 50, 16 dimensions,
+measured), so the weight t (T - t) / T does not favour middle splits.
 """
 from __future__ import annotations
 

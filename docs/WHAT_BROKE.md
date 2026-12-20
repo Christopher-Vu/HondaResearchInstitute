@@ -8,6 +8,28 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-20 — j38's candidate groups were not m03's groups
+
+Expected: `j38_verify.py` (j38, j39) forms its candidates as "m03 clusterings", so whole-route L8's groups are among
+them; j38's row lists it standalone, not pooled with whole-route L8, for that reason. What happened: m03
+(`cache_methods.py`) standardises the PCA scores before Ward, and `j38_verify.py` does not. On H21b only 1 of
+whole-route L8's 9 axes of 5 or more routes is a j38 candidate (the 12-route axis's best match is 0.857); with
+standardised scores all 9 would be, and there would be 107 candidates instead of 123 (measured, label-free). Found by
+cite audit r30 while comparing the candidate step with m03's code. What we did: no code or score changed; the
+docstring, the report and a note in `VARIANTS.md` now say so (`results/h21/cite-audit-neurips-20261220-r30.md`).
+Lesson: a claim that one step "is" another method's step needs a check that it reproduces that method's output.
+
+## 2026-12-20 — j36's kept fits were two-state cycles cut by the round cap
+
+Expected: `j36_experts.py` moves each failing route to its best expert until nothing moves (cap 30 rounds); the
+report said every fit hit the cap, so "assignments oscillate". What happened (measured, label-free): 5 of 11 starts
+converged at K 2, 1 of 11 at K 3 and 0 of 11 at K 5, but the start-selection rule (highest mean held-out best score)
+kept a non-converged start at every K. Each kept start alternates between two states (34, 12 and 21 routes swap every
+round), so the cap's parity picks the state: with a 31-round cap the kept partitions agree with the scored ones at
+adjusted Rand 0.37 / 0.81 / 0.24. The rounds are not an EM: the mean held-out best score fell in 13 to 17 of the 30
+rounds. Found by cite audit r30. What we did: no code or score changed; the docstring and report now say so. Lesson:
+a hard-assignment loop with cross-fitted scores needs a cycle check, and a cap should not decide the answer.
+
 ## 2026-12-20 — The j48-j50 archetype fits stopped after one sweep
 
 Expected: `j48_archetypes.py` alternates its two convex least-squares steps until the error stops falling (up to 500
