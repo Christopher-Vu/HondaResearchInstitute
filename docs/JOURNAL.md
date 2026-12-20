@@ -3,6 +3,29 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-19 — D29: the three-seed H27 reading under W, top-k and leaving one seed out
+
+Laptop worker 20261219-025805-18893 ran robustness check D29 (standing backlog item 4). The question was whether the
+three-seed H27 reading of m23 survives the choices that D27 held fixed: the window W and the axis budget k (top-k),
+and which seeds are in the pool. The reading has three parts: m23 is above B3-behaviour at the point, the 95%
+interval of that difference includes 0, and m23's ratio to the random floor is at least 1.7. The protocol
+(3e2f5b93) fixed what "stable" means before any fold number existed. Only stored axes were scored; nothing was refit.
+
+- **Feasibility.** The W 50 cells at k 5, 10 and 15 can be rescored from stored axes. The W 20 cells cannot, because
+  m23 and m40 would need a refit on a 20-frame window, so D17's W 20 numbers are quoted as recorded. No caption row
+  is stored for H27. D17 had already measured the whole grid on this pool, so Family 1 adds labels, not numbers.
+- **Measured.** The reading is stable at W 50 for all three k, and in all three leave-one-seed-out folds (m23 2.68,
+  2.14 and 1.93 when seed 27, 28 or 29 is dropped). It breaks only at D17's W 20 / k 5 cell, where m23's ratio is
+  1.44. m23 never separates from B3-behaviour in any cell or fold.
+- **What it means.** The fold result holds the three-seed groups fixed. Without seed 29, those groups give m23 1.93,
+  while D15's refit on the same routes gave 1.27. Almost all of that gap is PedestriansOnRoad (0.673 against 0.061),
+  in a check run after the main run and labelled so. So the seed-29 effect D15 found sits in the groups the fit
+  builds, not in the outcomes scored. B3-infraction clears B3-behaviour in the fold without seed 28, which it does
+  not do on the full pool.
+
+Gates passed: the full pool reproduces `read3.json` and D27 to 1e-12, the W 50 cells reproduce D17, and the fold cuts
+match D15. Report: `results/h21/h27-three-seed-sens/report.md`. Nothing is left unfinished.
+
 ## 2026-12-18 — Mock review round 32: the three-seed gap gets its interval, and the closed loop is checked line by line
 
 Laptop worker 20261218-231629-2510 played a hostile NeurIPS reviewer for the mock paper

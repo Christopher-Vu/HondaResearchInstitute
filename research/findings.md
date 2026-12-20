@@ -67,6 +67,9 @@ says what they mean together; every number below is copied from them.
    descriptive, measured) shows the read depends on both settings: m23 reads `fell` at W 50 / k 5 (1.14) and `held`
    at W 20 / k 15 (1.73), each within 0.07 of a bar and inside its own ratio interval, so the locked setting sits
    between two readings rather than another setting giving a firm one (`results/h21/h27-window-topk/report.md`).
+   The three-seed reading holds at W 50 for k 5 to 15 and in every leave-one-seed-out fold on fixed three-seed axes,
+   breaking only at D17's refit W 20 / k 5 (1.44); without seed 29 it rests on groups fit with seed 29 (1.93 fixed,
+   1.27 refit) (D29, post hoc, descriptive, measured, `results/h21/h27-three-seed-sens/report.md`).
    Bias-corrected intervals (post hoc, measured) lift the seeds-25-26 pool's m23 lower end to 1.54 (BCa) or 1.44
    (basic), above H27's 1.27, so the percentile "inside its range" reading does not survive a bias correction; read
    it as that, not as "H27 is below", since the correction can overcorrect and every BCa upper end is unstable
