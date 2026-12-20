@@ -10,7 +10,8 @@ routes should show up as one.
 
 Each failing route is m15's point: its window mean (`driving_queries` L8, last 50 frames) standardised, projected on
 PCA 32 fitted on all routes, scores standardised (j59_topo.failing_clouds). FastICA (Hyvarinen 1999, sklearn,
-logcosh contrast, unit-variance whitening) is fitted on the failing routes. Each component's source is turned so its
+logcosh contrast, unit-variance whitening) is fitted on the failing routes. sklearn's own reference is Hyvarinen and
+Oja 2000; both records verified at Crossref, 2026-12-20 (results/h21/cite-audit-neurips-20261220-r27.md). Each component's source is turned so its
 longer tail is positive (sign of its skewness), and its routes are given a robust z score: (source - median) /
 (1.4826 x median absolute deviation). The axis of a component is the routes with robust z above 2. Components are taken
 in order of excess kurtosis, highest first; an axis of fewer than 2 routes, or one equal to an axis already kept, is

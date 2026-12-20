@@ -30,7 +30,9 @@ source. The recipe was committed (`191d40b`) before any H21b output was seen.
 
 - **j71**: 10-frame windows (2.5 s).
 - **j72**: j71 plus an exclusion zone in time (a window overlapping a kept motif window on the same route is
-  skipped). Not scored: its pool matched j71's at 1.00 for 9 axes and 0.88 for one, so a score would repeat j71's.
+  skipped). This borrows the trivial-match exclusion zone of motif search (Patel et al. 2002; the matrix profile,
+  Yeh et al. 2016; records verified 2026-12-20, cite audit r27). j72's zone is a whole window either side of the kept
+  window and covers only that window's own route; STUMPY's default zone is a quarter window around every match. Not scored: its pool matched j71's at 1.00 for 9 axes and 0.88 for one, so a score would repeat j71's.
   The exclusion zone stayed in the recipe; the count did not move.
 - **j73**: j72 with 20-frame windows (5 s).
 

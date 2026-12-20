@@ -15,8 +15,10 @@ SVD start (numpy; tensorly is not installed). Factors are taken by weight, large
 so its longer tail is positive (j69's rule), and the factor's axis is the routes beyond robust z `threshold` on it.
 Axes of fewer than 2 routes or equal to a kept one are skipped. Reads activations and pass/fail only.
 
-Diagnostics: fit, factor weights, where each time profile peaks, the largest Tucker congruence between two factors
-(near 1 in absolute value means two factors cancel, a degenerate fit), axis sizes, routes in no axis and in two or
+Diagnostics: fit, factor weights, where each time profile peaks, the largest absolute Tucker congruence between two
+factors (the product over modes of their cosines; near −1 signed means two large factors nearly cancel, a degenerate
+fit, while near +1 would mean two near-copies; on H21b both runs' pairs are signed −0.917 and −0.944, measured by cite
+audit r27, 2026-12-20), axis sizes, routes in no axis and in two or
 more, stability of the axes over 5 random ALS starts and 5 random 80% subsamples of the failing routes (best-match
 Jaccard), and j65's co-membership checks against m15's points (above 0.9 means it collapses to m15).
 """

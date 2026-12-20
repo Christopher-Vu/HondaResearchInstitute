@@ -24,7 +24,10 @@ unit-variance whitening, seed 0) is fitted on the failing routes. Each source is
 (the sign of its skewness). Each route gets a robust z score on it: (source − median) / (1.4826 × median absolute
 deviation). A component's axis is the routes with robust z above 2. Components go in order of excess kurtosis, highest
 first, until 10 distinct axes of at least 2 routes. Each source is pooled round-robin with whole-route L8, the source
-first, so each try is m23 with one change, its source. The citation has not been checked against the citation ledger.
+first, so each try is m23 with one change, its source. The citation is verified (Crossref and OpenAlex, 2026-12-20,
+`results/h21/cite-audit-neurips-20261220-r27.md`): Hyvarinen 1999, IEEE Trans. Neural Netw. 10(3):626-634, whose
+abstract introduces the contrast functions and the fixed-point algorithm. sklearn's FastICA names Hyvarinen and Oja
+2000 (Neural Netw. 13(4-5):411-430) as its source.
 The recipe was committed (`b82350e`) before any H21b output was seen.
 
 The brief's first suggested try scored the source alone. This section pooled from the first try instead, because m23

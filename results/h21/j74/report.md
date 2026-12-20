@@ -36,7 +36,10 @@ first, so each try is m23 with one change. The recipe was committed (`bf57ed5`) 
 
 In j74 every component profile peaks on PCA component 0 or 1, so the unwhitened component mode carries little beyond
 the two largest directions. j75 spreads the profiles over components 2 to 14. Both fits are near-degenerate: two terms
-nearly cancel and ALS does not meet its tolerance in 2,000 iterations. Five random starts reach the same fit (0.502 to
+nearly cancel and ALS does not meet its tolerance in 2,000 iterations. The table prints the absolute congruence; the
+signed values are −0.917 (j74, terms 2 and 3, weights 1,274.5 and 964.9 against a tensor norm of 528.3) and −0.944 (j75,
+terms 5 and 7), and the norm of each pair's sum is 0.25 and 0.17 of the sum of their norms (measured 2026-12-20, cite
+audit r27). A signed value near −1 is what cancelling means; near +1 would be two near-copies. Five random starts reach the same fit (0.502 to
 0.503 and 0.325) but different axes. j75's source matched to j74's at 0.00 to 0.88 (checked after both scores).
 
 ## Scores (measured, H21b, 593 routes, 174 failing)

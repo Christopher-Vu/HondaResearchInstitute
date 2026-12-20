@@ -2056,10 +2056,11 @@ the UniAD read, and H27 is not read here.
 - **Recipe.** `j67_community.py`: each failing route is m15's point (window mean of `driving_queries` L8, standardised,
   PCA 32 on all routes, scores standardised; `j59_topo.failing_clouds`). Two failing routes are linked when each is
   among the other's k = 10 nearest (Euclidean, unweighted). Louvain (Blondel et al. 2008, networkx 3.6.1
-  `louvain_communities`, seed 0; not yet checked against the citation ledger). Leiden (Traag et al. 2019) is not
-  installed (no leidenalg or igraph; networkx's `leiden_communities` only dispatches to backends that are absent), so
-  the defect Leiden fixes, a Louvain community that is internally disconnected, is handled by splitting each community
-  into its connected parts. One-route parts are not axes. Axes: communities at resolution gamma = 1, then 2, 4, 8, ...
+  `louvain_communities`, seed 0; record verified 2026-12-20, cite audit r27). Leiden (Traag et al. 2019, record
+  verified) is not installed (no leidenalg or igraph; networkx's `leiden_communities` only dispatches to backends that
+  are absent). Louvain communities can be badly connected and, in the worst case, disconnected (Traag's abstract);
+  splitting each community into its connected parts removes only the disconnected case (wording corrected 2026-12-20,
+  r27). One-route parts are not axes. Axes: communities at resolution gamma = 1, then 2, 4, 8, ...
   (finer as gamma grows), largest first within a gamma, distinct ones only, until 10 (A2's coarse-to-fine schedule
   with gamma in place of k). Pooled window source first, then whole-route L8 (m23's order, as j59, j62 and j65).
   k = 10, unweighted edges, the gamma schedule and the split rule were fixed before any H21b output was seen. Tests:
@@ -2113,8 +2114,8 @@ the UniAD read, and H27 is not read here.
   as directions; m47 (random-forest leaves) is the fallback family, already run once.
 - **Recipe.** `j69_ica.py`: each failing route is m15's point (window mean of `driving_queries` L8, standardised, PCA
   32 on all routes, scores standardised; `j59_topo.failing_clouds`). FastICA (Hyvarinen 1999, sklearn 1.9.0, logcosh
-  contrast, unit-variance whitening, `random_state` 0, at most 2,000 iterations; not yet checked against the citation
-  ledger) is fitted on the 174 failing routes with 32 components. Each source is turned so its longer tail is positive
+  contrast, unit-variance whitening, `random_state` 0, at most 2,000 iterations; record verified 2026-12-20, cite
+  audit r27; sklearn's own reference is Hyvarinen and Oja 2000) is fitted on the 174 failing routes with 32 components. Each source is turned so its longer tail is positive
   (the sign of its skewness), and each route gets a robust z score on it: (source − median) / (1.4826 × median
   absolute deviation). A component's axis is the routes with robust z above 2. Components are taken in order of
   excess kurtosis, highest first; an axis of fewer than 2 routes or equal to one already kept is skipped, until 10
@@ -2247,7 +2248,8 @@ the UniAD read, and H27 is not read here.
   at most 2 others, in 5 of 5 draws; axes distinct and deterministic).
 - **Label-free checks** printed by the script before scoring: fit (1 minus relative residual norm), iterations,
   term weights, the frame where each time profile peaks and the largest entry of each component profile, the
-  largest absolute Tucker congruence between two terms (near 1 means two terms nearly cancel, a degenerate fit), axis
+  largest absolute Tucker congruence between two terms (near −1 signed means two terms nearly cancel, a degenerate
+  fit; near +1 would mean two near-copies; corrected 2026-12-20, r27: the signed values are −0.917 and −0.944), axis
   sizes, routes in no axis and in two or more, stability (best-match Jaccard of the axes to those from 5 random ALS
   starts and from 5 random 80% subsamples of the failing routes), and j65's co-membership checks against m15's points
   beside Ward's yardstick. `match.py` gives best-match Jaccard to m15's and m23's axes.
