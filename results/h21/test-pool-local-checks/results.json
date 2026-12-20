@@ -1,0 +1,92 @@
+{
+ "label": "post hoc, descriptive; protocol results/h21/test-pool-local-checks/protocol.md",
+ "gates": {
+  "I0": {
+   "simlingo_test": [],
+   "tfpp": []
+  },
+  "N1": {
+   "scored": 1185,
+   "failing": 357
+  },
+  "N2": true,
+  "W1": {
+   "h21b": true,
+   "h27": true,
+   "h27x3": true
+  }
+ },
+ "none_axis_simlingo_test": {
+  "failing_without_infraction": 0,
+  "routes": [],
+  "axes": {
+   "infraction: collisions_vehicle": 172,
+   "infraction: collisions_layout": 133,
+   "infraction: collisions_pedestrian": 62,
+   "infraction: outside_route_lanes": 56,
+   "infraction: scenario_timeouts": 41,
+   "infraction: route_timeout": 6,
+   "infraction: route_dev": 3,
+   "infraction: vehicle_blocked": 1
+  },
+  "reading": "the 'none' axis is empty on the SimLingo test pool"
+ },
+ "window": {
+  "dev": {
+   "h21b": {
+    "routes": 593,
+    "short_window": 26,
+    "short_window_failing": 26,
+    "proxy_flagged": 0,
+    "proxy_flagged_short": 0,
+    "proxy_flagged_not_short": 0,
+    "shortest_duration_of_short_routes_s": 17.55,
+    "shortest_duration_s": 13.45
+   },
+   "h27": {
+    "routes": 393,
+    "short_window": 18,
+    "short_window_failing": 18,
+    "proxy_flagged": 0,
+    "proxy_flagged_short": 0,
+    "proxy_flagged_not_short": 0,
+    "shortest_duration_of_short_routes_s": 17.9,
+    "shortest_duration_s": 13.75
+   },
+   "h27x3": {
+    "routes": 589,
+    "short_window": 29,
+    "short_window_failing": 29,
+    "proxy_flagged": 0,
+    "proxy_flagged_short": 0,
+    "proxy_flagged_not_short": 0,
+    "shortest_duration_of_short_routes_s": 17.9,
+    "shortest_duration_s": 13.75
+   }
+  },
+  "test_pool": {
+   "routes": 1185,
+   "proxy_flagged": 0,
+   "proxy_flagged_failing": 0,
+   "shortest_duration_s": 13.35,
+   "shortest_failing_duration_s": 15.1,
+   "count": "open"
+  }
+ },
+ "open": {
+  "exact_pca": [
+   "simlingo_test",
+   "tfpp",
+   "uniad"
+  ],
+  "none_axis": [
+   "tfpp",
+   "uniad"
+  ],
+  "short_window": [
+   "simlingo_test",
+   "tfpp",
+   "uniad"
+  ]
+ }
+}
