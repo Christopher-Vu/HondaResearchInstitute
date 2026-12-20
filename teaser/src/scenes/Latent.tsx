@@ -42,7 +42,7 @@ const Points = ({ frame }: { frame: number }) => {
     if (!m) return;
     for (let i = 0; i < N; i++) {
       const g = GROUP[i];
-      const p = PCA[i].map((v, k) => mix(v, TSNE[i][k], morph) * 0.95);
+      const p = PCA[i].map((v, k) => mix(v, TSNE[i][k], morph) * 1.05);
       helper.position.set(p[0], p[1], p[2]);
       const isCrash = g !== "safe";
       const isGold = g === "occluded";
@@ -73,23 +73,24 @@ export const Latent = () => {
   const gold = rise(frame, cue("latent", "27") - 2, 16);
   return (
     <AbsoluteFill>
-      <ThreeCanvas width={width} height={height} camera={{ fov: 40, position: [0, 0.6, 3.4] }} style={{ opacity: rise(frame, 0, 20), translate: "-240px 0" }}>
+      <ThreeCanvas width={width} height={height} camera={{ fov: 40, position: [0, 0.6, 3.4] }} style={{ opacity: rise(frame, 0, 20), translate: "-200px 0" }}>
         <Orbit frame={frame} />
         <Points frame={frame} />
       </ThreeCanvas>
-      <div style={{ position: "absolute", left: 110, top: 90, display: "flex", flexDirection: "column", gap: 14 }}>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,26,82,0.9) 0%, rgba(0,26,82,0) 20%)" }} />
+      <div style={{ position: "absolute", left: 110, top: 60, display: "flex", flexDirection: "column", gap: 14 }}>
         <div style={{ opacity: rise(frame, 4, 18) }}>
-          <Label tone={color.white}>738 drives, by what layer 10 saw</Label>
+          <Label tone={color.white} size={52}>738 drives, placed by layer 10</Label>
         </div>
       </div>
       <div style={{ position: "absolute", right: 110, top: 360, display: "flex", flexDirection: "column", gap: 30, alignItems: "flex-end" }}>
         <div style={{ opacity: found, display: "flex", alignItems: "baseline", gap: 16 }}>
-          <Label tone={color.white} size={96}>31</Label>
-          <Label>pulled out</Label>
+          <Label tone={color.white} size={150}>31</Label>
+          <Label size={52}>pulled out</Label>
         </div>
         <div style={{ opacity: gold, display: "flex", alignItems: "baseline", gap: 16 }}>
-          <Label tone={color.gold} size={96}>27</Label>
-          <Label tone={color.gold}>blacked-out camera</Label>
+          <Label tone={color.gold} size={150}>27</Label>
+          <Label tone={color.gold} size={52}>blacked-out camera</Label>
         </div>
       </div>
     </AbsoluteFill>

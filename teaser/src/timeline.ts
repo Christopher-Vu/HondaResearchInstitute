@@ -1,14 +1,15 @@
 import { Easing, interpolate } from "remotion";
-import { SCENES, type SceneId } from "./script";
-import { FPS } from "./theme";
-import voice from "./voice.json";
+import { SCENES, type SceneId } from "./script.ts";
+import voice from "./voice.json" with { type: "json" };
+
+export const FPS = 30;
 
 type Word = { text: string; start: number; end: number };
 const VOICE = voice as Record<SceneId, { seconds: number; words: Word[] }>;
 
 const LEAD = Math.round(0.3 * FPS);
 const TAIL = Math.round(0.4 * FPS);
-const EXTRA: Partial<Record<SceneId, number>> = { recall: 10, montage: 30, grid: 40, latent: 20, close: 80 };
+const EXTRA: Partial<Record<SceneId, number>> = { recall: 10, montage: 30, grid: 40, latent: 20, jaccard: 30, fresh: 24, words: 12, close: 80 };
 
 export type Slot = { id: SceneId; from: number; length: number };
 

@@ -1,11 +1,13 @@
 import { useCurrentFrame } from "remotion";
 import { SCENES } from "./script";
-import { color, fontFamily, FPS } from "./theme";
-import { SLOTS, VOICE_LEAD, words } from "./timeline";
+import { color, fontFamily } from "./theme";
+import { FPS, SLOTS, VOICE_LEAD, words } from "./timeline";
 
-type Line = { text: string; from: number; to: number };
+type Line = { text: string; from: number; to: number; high: boolean };
 
 const MAX_WORDS = 6;
+// News footage carries its own caption bar at the bottom, so our line sits above it there.
+const OVER_FOOTAGE = new Set(["recall", "montage", "close"]);
 
 // Short lines that break at punctuation, so a muted viewer reads one thought at a time.
 const lines: Line[] = SLOTS.flatMap((slot) => {
@@ -18,6 +20,7 @@ const lines: Line[] = SLOTS.flatMap((slot) => {
       text: chunk.map((w) => w.text).join(" "),
       from: slot.from + VOICE_LEAD + Math.round(chunk[0].start * FPS),
       to: slot.from + VOICE_LEAD + Math.round(chunk[chunk.length - 1].end * FPS) + 8,
+      high: OVER_FOOTAGE.has(slot.id),
     });
     chunk = [];
   };
@@ -50,7 +53,7 @@ export const Subtitles = () => {
         position: "absolute",
         left: 0,
         right: 0,
-        bottom: 64,
+        bottom: line.high ? 220 : 64,
         display: "flex",
         justifyContent: "center",
       }}

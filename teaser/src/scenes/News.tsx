@@ -3,66 +3,62 @@ import { AbsoluteFill, Img, interpolate, Sequence, staticFile, useCurrentFrame }
 import { color, fontFamily, type } from "../theme";
 import { cue, mix, move, rise } from "../timeline";
 
-type Card = { clip: string; at: number; credit: string; x: number; y: number; tilt: number; width: number };
+type Shot = { clip: string; at: number; credit: string; from: "left" | "right" };
 
-// One news clip as a print on the desk: it lands, then sinks back as the next one lands on top.
-const ClipCard = ({ card, next }: { card: Card; next: number | null }) => {
+// One news clip filling the frame. It slams in over the last one, which falls back into the dark.
+const NewsShot = ({ shot, next }: { shot: Shot; next: number | null }) => {
   const frame = useCurrentFrame();
-  const land = rise(frame, card.at, 16);
-  const sink = next === null ? 0 : move(frame, next, 20);
-  const push = interpolate(frame, [card.at, card.at + 150], [1, 1.04]);
-  if (frame < card.at - 1) return null;
+  const land = rise(frame, shot.at, 12);
+  const sink = next === null ? 0 : move(frame, next, 14);
+  const drift = interpolate(frame, [shot.at, shot.at + 180], [1.06, 1.0], { extrapolateRight: "clamp" });
+  const side = shot.from === "left" ? -1 : 1;
+  if (frame < shot.at - 1 || sink >= 1) return null;
   return (
-    <div
+    <AbsoluteFill
       style={{
-        position: "absolute",
-        left: card.x,
-        top: card.y,
-        width: card.width,
-        aspectRatio: "16 / 9",
-        translate: `${mix(240, 0, land)}px ${mix(60, 0, land)}px`,
-        rotate: `${mix(card.tilt + 6, card.tilt, land)}deg`,
+        translate: `${mix(side * 420, 0, land)}px 0`,
+        rotate: `${mix(side * 4, 0, land)}deg`,
         scale: String(mix(1, 0.9, sink)),
-        opacity: land * mix(1, 0.45, sink),
-        boxShadow: "0 30px 80px rgba(0, 8, 30, 0.55)",
+        opacity: Math.min(1, land * 1.6) * mix(1, 0.35, sink),
+        boxShadow: "0 40px 120px rgba(0, 8, 30, 0.6)",
         overflow: "hidden",
         background: "#000",
       }}
     >
-      <Sequence from={card.at} layout="none">
-        <Video src={staticFile(`news/${card.clip}.mp4`)} volume={0.12} style={{ width: "100%", height: "100%", objectFit: "cover", scale: String(push) }} />
+      <Sequence from={shot.at} layout="none">
+        <Video src={staticFile(`news/${shot.clip}.mp4`)} volume={0.12} objectFit="cover" style={{ width: "100%", height: "100%", scale: String(drift) }} />
       </Sequence>
-      <div style={{ position: "absolute", left: 18, top: 16, fontFamily, fontWeight: 600, fontSize: 22, color: color.white, background: "rgba(0, 38, 118, 0.85)", padding: "4px 10px", borderRadius: 4 }}>
-        {card.credit}
+      <div style={{ position: "absolute", left: 40, top: 36, fontFamily, fontWeight: 600, fontSize: 26, color: color.white, background: "rgba(0, 38, 118, 0.88)", padding: "6px 14px", borderRadius: 4 }}>
+        {shot.credit}
       </div>
-    </div>
+    </AbsoluteFill>
   );
 };
 
-const Desk = ({ cards }: { cards: Card[] }) => (
+const Reel = ({ shots }: { shots: Shot[] }) => (
   <AbsoluteFill>
-    {cards.map((card, i) => (
-      <ClipCard key={card.clip} card={card} next={cards[i + 1]?.at ?? null} />
+    {shots.map((shot, i) => (
+      <NewsShot key={`${shot.clip}-${shot.at}`} shot={shot} next={shots[i + 1]?.at ?? null} />
     ))}
   </AbsoluteFill>
 );
 
 export const Recall = () => (
-  <Desk
-    cards={[
-      { clip: "bus1", at: 0, credit: "CBS News Chicago", x: 170, y: 70, tilt: -1.5, width: 1580 },
-      { clip: "bus2", at: cue("recall", "passed"), credit: "CBS News Chicago", x: 420, y: 150, tilt: 2, width: 1180 },
+  <Reel
+    shots={[
+      { clip: "bus1", at: 0, credit: "CBS News Chicago", from: "right" },
+      { clip: "bus2", at: cue("recall", "passed"), credit: "CBS News Chicago", from: "left" },
     ]}
   />
 );
 
 export const Montage = () => (
-  <Desk
-    cards={[
-      { clip: "bus3", at: 0, credit: "CBS News Chicago", x: 160, y: 90, tilt: -2, width: 1100 },
-      { clip: "flood", at: cue("montage", "floods") - 4, credit: "CBS News Atlanta", x: 640, y: 60, tilt: 2.5, width: 1100 },
-      { clip: "closure", at: cue("montage", "closed") - 4, credit: "9News", x: 260, y: 200, tilt: -1, width: 1100 },
-      { clip: "honk", at: cue("montage", "robotaxis") - 4, credit: "USA Today", x: 560, y: 120, tilt: 1.5, width: 1180 },
+  <Reel
+    shots={[
+      { clip: "bus3", at: 0, credit: "CBS News Chicago", from: "right" },
+      { clip: "flood", at: cue("montage", "floods") - 3, credit: "CBS News Atlanta", from: "left" },
+      { clip: "closure", at: cue("montage", "closed") - 3, credit: "9News", from: "right" },
+      { clip: "honk", at: cue("montage", "robotaxis") - 3, credit: "USA Today", from: "left" },
     ]}
   />
 );
@@ -76,13 +72,13 @@ export const Edge = () => {
   const tiles = Array.from({ length: cols * 7 }, (_, i) => i);
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
-      <div style={{ position: "absolute", inset: 0, scale: String(mix(1.9, 0.82, out)), display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 10, padding: 10, alignContent: "center", opacity: mix(1, 0.32, title) }}>
+      <div style={{ position: "absolute", inset: 0, scale: String(mix(2.4, 1.02, out)), display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 8, alignContent: "center", opacity: mix(1, 0.3, title) }}>
         {tiles.map((i) => (
           <Img key={i} src={staticFile(`stills/${String((i * 5) % 21).padStart(2, "0")}.jpg`)} style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", opacity: interpolate(frame, [i % 17, (i % 17) + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />
         ))}
       </div>
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-        <div style={{ fontFamily, fontWeight: 800, fontSize: type.hero * 1.3, color: color.white, opacity: title, translate: `0 ${mix(30, 0, title)}px` }}>Edge cases</div>
+        <div style={{ fontFamily, fontWeight: 800, fontSize: type.hero * 1.5, color: color.white, opacity: title, translate: `0 ${mix(30, 0, title)}px` }}>Edge cases</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -95,17 +91,16 @@ export const Close = () => {
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ opacity: 1 - card }}>
-        <Desk cards={[{ clip: "bus1", at: 0, credit: "CBS News Chicago", x: 170, y: 70, tilt: -1.5, width: 1580 }]} />
+        <Reel shots={[{ clip: "bus1", at: 0, credit: "CBS News Chicago", from: "right" }]} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", gap: 28, opacity: card }}>
-        <div style={{ fontFamily, fontWeight: 800, fontSize: type.headline, color: color.white, textAlign: "center", lineHeight: 1.1 }}>
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", gap: 32, opacity: card }}>
+        <div style={{ fontFamily, fontWeight: 800, fontSize: type.hero, color: color.white, textAlign: "center", lineHeight: 1.05, maxWidth: 1500 }}>
           Unsupervised failure-axis discovery
         </div>
-        <div style={{ fontFamily, fontWeight: 600, fontSize: type.label, color: color.gold, translate: `0 ${mix(16, 0, rise(frame, end + 20, 24))}px`, opacity: rise(frame, end + 20, 24) }}>
+        <div style={{ fontFamily, fontWeight: 600, fontSize: type.body, color: color.gold, translate: `0 ${mix(16, 0, rise(frame, end + 20, 24))}px`, opacity: rise(frame, end + 20, 24) }}>
           Read the study below
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
 };
-

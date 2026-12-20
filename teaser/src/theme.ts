@@ -16,4 +16,3 @@ export const color = {
 
 export const type = { hero: 112, headline: 84, body: 52, label: 38, small: 30 };
 
-export const FPS = 30;

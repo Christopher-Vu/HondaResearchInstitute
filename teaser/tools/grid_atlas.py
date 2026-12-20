@@ -1,4 +1,4 @@
-"""Pack the 738 pool drives into 41 x 18 atlases, one per moment, for the grid scene.
+"""Pack the 738 pool drives into 26 x 29 atlases (16:9, so the last stage fills the frame), one per moment, for the grid scene.
 
 Usage: python3 tools/grid_atlas.py <frames dir from Savio> <h1-features.npz> public/grid
 Each atlas shows every drive at the same fraction of its run, so the wall of drives moves together.
@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 
 frames_dir, features, out = sys.argv[1:4]
-COLS, ROWS, TW, TH, GAP, STEPS = 41, 18, 224, 112, 6, 12
+COLS, ROWS, TW, TH, GAP, STEPS = 26, 29, 224, 112, 6, 12
 BG = (0, 38, 118)
 
 f = np.load(features)

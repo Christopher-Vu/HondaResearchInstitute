@@ -1,6 +1,6 @@
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import neurons from "../../public/data/neurons.json";
-import { color } from "../theme";
+import { color, type } from "../theme";
 import { cue, mix, move, rise } from "../timeline";
 import { Label } from "./Story";
 
@@ -14,10 +14,10 @@ const RANK = (() => {
 })();
 
 const COLS = 12;
-const PER = 9;
+const PER = 11;
 const HIGHLIGHT = 9;
-const colX = (c: number) => 640 + c * 104;
-const rowY = (r: number) => 210 + r * 62;
+const colX = (c: number) => 600 + c * 112;
+const rowY = (r: number) => 90 + r * 72;
 const hash = (n: number) => {
   const x = Math.sin(n * 127.1) * 43758.5453;
   return x - Math.floor(x);
@@ -40,12 +40,13 @@ export const NeuronField = ({ x, y, cell, appear, frame }: { x: number; y: numbe
 
 export const Layer = () => {
   const frame = useCurrentFrame();
-  const enter = rise(frame, 0, 24);
+  const shrink = move(frame, 0, 30);
+  const enter = rise(frame, 14, 24);
   const zoom = move(frame, cue("layer", "896") - 8, 34);
   const wave = (c: number) => Math.max(0, 1 - Math.abs(frame / 4 - c * 2.2 - 3) / 4);
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", left: 90, top: 330, width: 440, opacity: enter * (1 - zoom), boxShadow: "0 24px 60px rgba(0,8,30,0.5)" }}>
+      <div style={{ position: "absolute", left: mix(0, 60, shrink), top: mix(-60, 380, shrink), width: mix(2400, 460, shrink), opacity: 1 - zoom, boxShadow: "0 24px 60px rgba(0,8,30,0.5)" }}>
         <Img src={staticFile("frames/occluded/012.jpg")} style={{ width: "100%", display: "block" }} />
       </div>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
@@ -60,18 +61,18 @@ export const Layer = () => {
           )}
           {Array.from({ length: COLS }, (_, c) =>
             Array.from({ length: PER }, (_, r) => (
-              <circle key={`${c}-${r}`} cx={colX(c)} cy={rowY(r)} r={17} fill={color.white} fillOpacity={hash(c * 31 + r) * 0.5 + wave(c) * 0.5} stroke={c === HIGHLIGHT ? color.white : color.pink} strokeWidth={c === HIGHLIGHT ? 3 : 1.5} />
+              <circle key={`${c}-${r}`} cx={colX(c)} cy={rowY(r)} r={21} fill={color.white} fillOpacity={hash(c * 31 + r) * 0.5 + wave(c) * 0.5} stroke={c === HIGHLIGHT ? color.white : color.pink} strokeWidth={c === HIGHLIGHT ? 3 : 1.5} />
             )),
           )}
         </g>
-        <NeuronField x={mix(colX(HIGHLIGHT) - 400, 560, zoom)} y={mix(rowY(4) - 360, 150, zoom)} cell={mix(8, 26, zoom)} appear={zoom} frame={frame} />
+        <NeuronField x={mix(colX(HIGHLIGHT) - 400, 790, zoom)} y={mix(rowY(5) - 360, 60, zoom)} cell={mix(8, 31, zoom)} appear={zoom} frame={frame} />
       </svg>
       <div style={{ position: "absolute", left: colX(HIGHLIGHT) - 80, top: rowY(PER - 1) + 46, width: 160, textAlign: "center", opacity: enter * (1 - zoom) }}>
         <Label tone={color.white}>Layer 10</Label>
       </div>
-      <div style={{ position: "absolute", left: 150, top: 380, opacity: zoom, display: "flex", flexDirection: "column", gap: 10 }}>
-        <Label tone={color.white} size={96}>896</Label>
-        <Label>numbers, layer 10</Label>
+      <div style={{ position: "absolute", left: 110, top: 330, opacity: zoom, display: "flex", flexDirection: "column", gap: 14 }}>
+        <Label tone={color.white} size={200}>896</Label>
+        <Label size={type.body}>numbers, layer 10</Label>
       </div>
     </AbsoluteFill>
   );
@@ -89,8 +90,8 @@ export const Sae = () => {
   const enter = rise(frame, 0, 24);
   const encode = move(frame, cue("sae", "rewrites") - 4, 30);
   const lit = (k: number) => rise(frame, cue("sae", "few") + k * 1.5, 10);
-  const field = { x: 120, y: 250, cell: 15 };
-  const dict = { x: 1100, y: 250, cell: 22 };
+  const field = { x: 90, y: 240, cell: 23 };
+  const dict = { x: 1010, y: 240, cell: 24 };
   return (
     <AbsoluteFill>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
@@ -104,20 +105,20 @@ export const Sae = () => {
           {Array.from({ length: 896 }, (_, i) => {
             const k = LIT.indexOf(i);
             const on = k >= 0 ? lit(k) : 0;
-            const x = dict.x + (i % 32) * dict.cell * 0.84;
+            const x = dict.x + (i % 32) * dict.cell * 1.08;
             const y = dict.y + Math.floor(i / 32) * dict.cell;
-            return <rect key={i} x={x - on * 3} y={y - 7 - on * 3} width={dict.cell * 0.62 + on * 6} height={14 + on * 6} rx={2} fill={on ? color.white : color.pinkSoft} fillOpacity={on ? 0.35 + on * 0.65 : 0.5} />;
+            return <rect key={i} x={x - on * 4} y={y - 8 - on * 4} width={dict.cell * 0.72 + on * 8} height={16 + on * 8} rx={2} fill={on ? color.white : color.pinkSoft} fillOpacity={on ? 0.35 + on * 0.65 : 0.5} />;
           })}
         </g>
       </svg>
       <div style={{ position: "absolute", left: field.x, top: 150, opacity: enter }}>
-        <Label>896 numbers</Label>
+        <Label size={type.body}>896 numbers</Label>
       </div>
       <div style={{ position: "absolute", left: dict.x, top: 150, opacity: encode }}>
-        <Label tone={color.white}>32 of 896 patterns on</Label>
+        <Label tone={color.white} size={type.body}>32 patterns on</Label>
       </div>
-      <div style={{ position: "absolute", left: 120, top: 80, opacity: rise(frame, cue("sae", "sae") - 2, 18) }}>
-        <Label tone={color.white} size={52}>Sparse autoencoder (SAE)</Label>
+      <div style={{ position: "absolute", left: 90, top: 40, opacity: rise(frame, cue("sae", "sae") - 2, 18) }}>
+        <Label tone={color.white} size={type.headline}>Sparse autoencoder (SAE)</Label>
       </div>
     </AbsoluteFill>
   );
