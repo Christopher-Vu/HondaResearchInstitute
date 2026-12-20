@@ -27,6 +27,39 @@ table row changed.
 Commits `812f79d5` (fixes) and the report commit. Details, the evidence table and what is still unread:
 `results/h21/cite-audit-neurips-20261219-r26.md`.
 
+---
+
+## 2026-12-19 — Mock review round 35: the two-seed H27 dip partly sits in the groups, and the abstract rechecked
+
+Laptop worker 20261219-215252-3501 played a hostile NeurIPS reviewer for the mock paper
+(`docs/mock-paper/neurips/main.tex`) for the 35th time. Nothing new was computed. Every number below was read from a
+committed file or recounted from one.
+
+- **One of the six new H27 checks changes what the paper says.** H27 is the read on fresh SimLingo traffic seeds.
+  The paper says that m23's rise on three seeds "comes with seed 29", and that seeds 27 and 28 together are low. The
+  D29 check (`results/h21/h27-three-seed-sens/`, post hoc) kept the groups that m23 builds on all three seeds and
+  scored seeds 27 and 28 alone. m23 then scores 1.93 times the random floor (measured), not the 1.27 it scores with
+  groups fit on those two seeds. So part of the low two-seed reading comes from the groups the fit builds, not only
+  from those seeds' outcomes. Appendix E now says this in one sentence, and the count of post hoc checks goes from 34
+  to 35 everywhere it is printed.
+- **The other new checks change no printed sentence.** D28 reproduces the printed three-seed numbers with an
+  independent scorer. D30, D31 and D33 leave every printed sentence true. D32 shows that the infraction log's
+  three-seed lead over behaviour clears 0 in 113 of 144 cells once the unit admission or weighting changes, though
+  never under the plan's own choices. Appendix G does not say that yet; it is open for round 36, because the brief
+  allowed one added sentence and Appendix G has no free line.
+- **The abstract, introduction and discussion have no wrong number.** One clause was too broad: "an independent scorer
+  has matched one row" is true of the main comparison only, since D28 now matched D27's H27 numbers too. It now says
+  "one row of the comparison". The paper has no Section 7; Section 6 is its closing section.
+- **Round 34's two open items are closed.** A comment tag in Section 3 gave the search stop as ~23:50; it is ~21:00.
+  The plan's four labelled extra rows are not reported, and the review says why. Three have no number that this
+  worker may read, and the committed read scripts do not score `vit-mean` or UniAD's FPN rows at all (unverified
+  beyond the scripts). The fourth, TF++'s last join call, equals the printed `query-mean` row exactly.
+- The build stays at 24 pages, and every page keeps its line count. Four small rewordings in Appendix E paid for the
+  new sentence. The PDF is copied to `docs/mock-paper/neurips/mock-paper-neurips.pdf`.
+
+The review, with the D28-D33 table, the cell checks for the three sections and the open items, is
+`results/h21/review-20261219-r35.md`.
+
 ## 2026-12-19 — Mock review round 34: which units the search stop holds on, and Finding 1 checked against its sources
 
 Laptop worker 20261219-193813-21445 played a hostile NeurIPS reviewer for the mock paper
