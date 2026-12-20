@@ -26,7 +26,10 @@ Statistics and Data Analysis 52:258-271; record verified, method as in the autho
 not read; attribution corrected 2026-12-14) in its own source: over DRAWS random 80%
 subsamples of all routes (seeds 1..DRAWS), the source's recipe is refitted (standardise, PCA 32, standardise, Ward on
 the kept failing routes, m15's cut schedule, first 10 axes), and the score is the mean over draws of the axis's best
-Jaccard with a refitted axis, both restricted to the kept failing routes. Same order rule.
+Jaccard with a refitted axis, both restricted to the kept failing routes. Same order rule. fpc's clusterboot resamples
+by the bootstrap by default, and its "subset" scheme keeps floor(n / 2) points by default (subtuning); so the 80%
+subsets are this script's choice, and the documentation's Jaccard guides (0.6, 0.75, 0.85), which it says refer to the
+bootstrap, apply here only loosely (noted 2026-12-19, results/h21/cite-audit-neurips-20261219-r25.md).
 
 Spaces, gated (the script stops otherwise): m15-source is Ward on m15's points (cache-w50.npz, `driving_queries` L8,
 50-frame window mean, standardised, PCA 32 on all routes, by j91's m15_points); route-L8 is the same recipe on the

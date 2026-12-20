@@ -8,29 +8,32 @@ Every valid frame of every route (frames.npz `frames` at layer 8 of `driving_que
 W = all valid frames, 21 to 50, as j123) is put in m15's space by j51's m15_frame_clouds (through j123's route_clouds,
 behind j158's three gates). A failing route is the empirical distribution of its frames. Two routes are as far apart as
 their kernel mean embeddings: the maximum mean discrepancy (MMD; Gretton, Borgwardt, Rasch, Schoelkopf and Smola 2012,
-JMLR; not in the citation ledger, so unverified) with a Gaussian kernel k(x, y) = exp(-|x - y|^2 / (2 sigma^2)),
+JMLR 13:723-773; not in the citation ledger; Lemma 4, eq. 5 and Sec. 8 read 2026-12-19,
+results/h21/cite-audit-neurips-20261219-r25.md) with a Gaussian kernel k(x, y) = exp(-|x - y|^2 / (2 sigma^2)),
 
     MMD^2(i, j) = G_ii + G_jj - 2 G_ij,   G_ij = mean over frames a of route i and b of route j of k(a, b),
 
-the biased (V-statistic) form, which is exactly the squared distance between the two empirical mean embeddings in the
-kernel's feature space. So the MMD is a Euclidean distance there, and Ward's update is exact on it. Ward linkage on the
-174 failing routes (j53's linkage_partition), cut on m15's schedule (cache_methods.axes_from_partitions: cuts 2, 3, 5,
-then 6, 7, ... until 10 distinct axes, largest first within a cut).
+the biased (V-statistic) form (Gretton et al., eq. 5), which is exactly the squared distance between the two empirical
+mean embeddings in the kernel's feature space (their Lemma 4). So the MMD is a Euclidean distance there, and Ward's
+update is exact on it. Ward linkage on the 174 failing routes (j53's linkage_partition), cut on m15's schedule
+(cache_methods.axes_from_partitions: cuts 2, 3, 5, then 6, 7, ... until 10 distinct axes, largest first within a cut).
 
 Why this family. m15 (and so m23's window source) is Ward on each route's mean frame, which is the mean embedding under
 the linear kernel. Under the Gaussian kernel, as sigma grows MMD^2 * sigma^2 tends to the squared distance between the
 cloud means, so Ward on the MMD tends to m15 (the gate below checks this on the data). At a finite sigma the Gaussian
-kernel is characteristic (Fukumizu et al. 2008, as cited by Gretton et al.; unverified): the embedding sees the whole
-distribution of the frames, and two routes are near when their frames fill the same regions, not only when their
-averages agree. A route that spends a few frames in a rare state (for example the frames when a hazard comes into view)
-and many in ordinary driving has nearly the same mean as a route that never does; under a local kernel those few frames
-share mass only with routes that also visit that state. Sigma moves the grouping continuously from m15 (large) to pure
-overlap of frame support (small). j51's sliced Wasserstein distance kept the mean's ranking of pairs (Spearman 0.97) and
-was then grouped by average linkage, which is a second change; here the linkage stays Ward and only the embedding
-changes.
+kernel is characteristic (Fukumizu et al. 2008, as cited in Gretton et al. 2012, Sec. 2, read 2026-12-19; Fukumizu et
+al. not read): the embedding sees the whole distribution of the frames, and two routes are near when their frames fill
+the same regions, not only when their averages agree. A route that spends a few frames in a rare state (for example the
+frames when a hazard comes into view) and many in ordinary driving has nearly the same mean as a route that never does;
+under a local kernel those few frames share mass only with routes that also visit that state. Sigma moves the grouping
+continuously from m15 (large) to pure overlap of frame support (small). j51's sliced Wasserstein distance kept the
+mean's ranking of pairs (Spearman 0.97) and was then grouped by average linkage, which is a second change; here the
+linkage stays Ward and only the embedding changes.
 
 sigma = c * h, where h is the median heuristic: the median Euclidean distance over all pairs of distinct frames of the
-failing routes (exact, no sample). c comes from a label-free rule fixed before any H21b output (`choose`):
+failing routes (exact, no sample). Gretton et al. (Sec. 8) take the median over the two samples being compared and call
+it a heuristic; one h over all failing routes, shared by every pair, is this script's choice. c comes from a
+label-free rule fixed before any H21b output (`choose`):
   For each c in SCALES (largest first): rho(c) = the Spearman correlation of the MMD distance with the distance
   between m15's points over the failing-route pairs, and the median stability of the Ward axes over 5 random 80%
   subsamples of the failing routes (best-match Jaccard, as j173). The pick is the largest c with rho(c) <= 0.9 (below

@@ -46,7 +46,9 @@ The script is `src/discovery/j193_order.py`. The tests are in `tests/test_j193_o
 - **j194: one change, cluster-wise stability** (Hennig 2007, Computational Statistics and Data Analysis 52:258-271;
   record verified and the method matched to the author's own `clusterboot` documentation, body not read, so partly
   verified; attribution corrected 2026-12-14). The source's whole recipe is refitted on 20 random 80% subsamples of all
-  593 routes. The score is the mean of the axis's best Jaccard with a refitted axis, both restricted to the kept failing
+  593 routes. The 80% is this report's choice: `clusterboot` resamples by the bootstrap by default, and its "subset"
+  scheme keeps floor(n / 2) points by default (`subtuning`; noted 2026-12-19,
+  `results/h21/cite-audit-neurips-20261219-r25.md`). The score is the mean of the axis's best Jaccard with a refitted axis, both restricted to the kept failing
   routes. The row was committed (`5cc7fe2`) before any j194 output. Its reason is below.
 
 ## Label-free output before each score (measured)
@@ -139,7 +141,9 @@ label-free sign of a different order worth testing.
 - The family's reason came from H21b and H27 scores already read. j194's reason came from j193's per-unit scores, so
   its H21b test is not blind to them.
 - Hennig 2007 is partly verified: the record, and the method by the author's `clusterboot` documentation; the body
-  was not read. Relative lifetime is not HDBSCAN's cluster stability nor a topological persistence; it orders axes by
+  was not read. That documentation's default subset is half the data, not 80%, and its Jaccard guides (below 0.6,
+  "should not be trusted") refer to the bootstrap, so they fit j194's 80% subsets, and its 0.537 Wall axis, only
+  loosely. Relative lifetime is not HDBSCAN's cluster stability nor a topological persistence; it orders axes by
   lifetime on a log-height scale (attribution corrected 2026-12-14, `results/h21/cite-audit-methods-20261214-r22.md`).
 - Pair copies across seeds inflate route-level groupings on H21b (`results/h21/seed-repeat-inflation/report.md`). The
   tight 4-route PedestriansOnRoad axis is three seed copies of pair f2d-86 and one route of f2d-88 (measured from the

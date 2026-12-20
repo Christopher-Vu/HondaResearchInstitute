@@ -12,11 +12,15 @@ over quantised frames (j108), the information bottleneck over quantised frames (
 (j143) and the Dirichlet-process mixture (j148). VLAD (vector of locally aggregated descriptors) keeps more: per
 codeword, it sums how far the route's frames sit from that codeword (the residuals). So two routes that visit the same
 codewords from different sides get different vectors. The citations (Jegou et al. 2010; Arandjelovic and Zisserman
-2013) are not in `upstream-99p/docs/CITATION_AUDIT.md`, so they are unverified. The script also replaces every entry
-by its signed square root after the intra-normalisation. No source is cited for that step. It is the power
-normalisation of Perronnin, Sanchez and Mensink 2010's improved Fisher vector, by two secondary sources (the VLFeat
-documentation and Chatfield et al. 2014; `results/h21/cite-audit-methods-20261214-r21.md`). Its use on VLAD, and its
-place after the intra-normalisation, have no verified source. VLFeat's VLAD documentation applies the square root
+2013) are not in `upstream-99p/docs/CITATION_AUDIT.md`. Both primary texts were read on 2026-12-19
+(`results/h21/cite-audit-neurips-20261219-r25.md`): Jegou et al. 2010, eq. 1, sums the residuals x − c_i per
+codeword, and the next line scales the vector to unit length; Arandjelovic and Zisserman 2013, Sec. 4, scale each codeword's
+block to unit length and then the whole vector. Both steps as used here are verified. The script also replaces every
+entry by its signed square root after the intra-normalisation. That is the power normalisation of Perronnin, Sanchez
+and Mensink 2010 (eq. 15, sign(z)|z|^alpha with alpha = 0.5; primary read 2026-12-19). Arandjelovic and Zisserman 2013,
+Sec. 2.1, credit its use on VLAD to Jegou and Chum 2012 and Jegou et al. 2012 (neither read), and they compare it with
+intra-normalisation as an alternative, never one after the other. So its place after the intra-normalisation is this
+report's own choice. VLFeat's VLAD documentation applies the square root
 before the per-block normalisation.
 
 Recipe: `src/discovery/j168_vlad.py`; commands: `results/h21/j168/commands.sh`; row and rules:

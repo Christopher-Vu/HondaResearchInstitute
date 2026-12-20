@@ -7,7 +7,10 @@ Each failing route gets a local density rho and a separation delta, its distance
 density (the densest route gets its largest distance to any route). Every route except the densest points to its
 nearest denser route, so the routes form one tree. Centres are the routes with the largest gamma = rho x delta. With
 k centres every route joins the centre it reaches by following its pointers: the k-group partition is the tree with
-its k - 1 highest-gamma links cut, so the partitions are nested in k.
+its k - 1 highest-gamma links cut, so the partitions are nested in k. Ranking centres by gamma is this script's rule:
+the authors' released June 2014 code (cluster_dp.m) computes gamma but picks centres with thresholds on rho and delta
+drawn as a rectangle on the decision graph (attribution corrected 2026-12-19,
+results/h21/cite-audit-neurips-20261219-r25.md).
 
 Density (default, fixed before any H21b output): rho = 1 / (distance to the k-th nearest other failing route), k = 3
 (a k-nearest-neighbour density, as density-peak variants such as DPC-KNN use in place of the 2014 paper's cutoff
@@ -21,10 +24,12 @@ this grouping could keep small, separate groups that Ward merges. An isolated si
 so gamma near 1, which keeps lone outliers from becoming centres.
 
 --density gaussian gives a Gaussian-kernel rho (a Gaussian kernel of width d_c summed over the other routes, d_c the
---percent quantile of pairwise distances, 2 by default). Attribution corrected 2026-12-14
-(results/h21/cite-audit-methods-20261214-r22.md): the 2014 paper's main rho is a cutoff count of routes within d_c; its
-authors later ran it with an exponential kernel and d_c set so the mean neighbour count is 2% of the points, which the
-2% quantile gives. Ties in rho go to the lower index. The cut schedule is m15's (cache_methods.axes_from_partitions:
+--percent quantile of pairwise distances, 2 by default). Attribution corrected 2026-12-14 and 2026-12-19
+(results/h21/cite-audit-methods-20261214-r22.md, results/h21/cite-audit-neurips-20261219-r25.md): this is the default
+density of the authors' released June 2014 code (cluster_dp.m), which sums exp(-(d/d_c)^2) over the other points with
+d_c the 2% point of the sorted pairwise distances ("average percentage of neighbours", 2.0) and leaves a cutoff count
+commented out. Secondary sources say the paper's own text gives a cutoff count of routes within d_c; the paper was not
+read. Ties in rho go to the lower index. The cut schedule is m15's (cache_methods.axes_from_partitions:
 k = 2, 3, 5, then on until 10 distinct axes, largest first within a cut).
 The input is m15's exact Ward input (j91's m15_points), so the only change from m15 is the grouping. Reads activations
 and pass/fail only.

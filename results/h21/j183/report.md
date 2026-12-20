@@ -18,8 +18,8 @@ Diffusion maps (j78-j79), sliced optimal transport (j51-j52) and earth mover's d
 (j153-j154) are tried. Fisher vectors belong to another worker. So the MMD is a new family.
 
 The maximum mean discrepancy (MMD; Gretton, Borgwardt, Rasch, Schoelkopf and Smola 2012, JMLR 13:723-773; not in
-`upstream-99p/docs/CITATION_AUDIT.md`; record and abstract verified, formulas partly verified, see
-`results/h21/cite-audit-methods-20261214-r21.md`) is the distance between two distributions' average positions in a
+`upstream-99p/docs/CITATION_AUDIT.md`; record and abstract verified in `results/h21/cite-audit-methods-20261214-r21.md`;
+formulas verified against the 2012 text, Lemma 4, eq. 5 and Sec. 8, in `results/h21/cite-audit-neurips-20261219-r25.md`) is the distance between two distributions' average positions in a
 kernel's feature space (their "mean embeddings"). With a Gaussian kernel of width sigma:
 
     MMD²(i, j) = G_ii + G_jj − 2 G_ij,   G_ij = the mean kernel value between a frame of route i and a frame of route j.
@@ -167,9 +167,10 @@ no label-free sign of a different grouping.
 - This is dev-only and post-selection. H21b has been read by 321 tries. SimLingo's outcomes
   were read before scoring.
 - The Gretton et al. 2012 citation is not in the citation ledger. Its record and abstract were verified on the JMLR
-  page on 2026-12-14. The MMD as the distance between mean embeddings, the biased form used here and the median
-  distance as kernel width match the authors' 2008 arXiv version (0805.2368). The 2012 body was not read
-  (`results/h21/cite-audit-methods-20261214-r21.md`).
+  page on 2026-12-14. The 2012 body was read on 2026-12-19 (`results/h21/cite-audit-neurips-20261219-r25.md`): the MMD as the distance
+  between mean embeddings (Lemma 4), the biased V-statistic form used here (eq. 5) and the median distance as kernel
+  width (Sec. 8, "this remains a heuristic") all hold. Gretton et al. take that median over the two samples being
+  compared; one median over all failing routes' frames, shared by every pair, is this report's choice.
 - The rule's grid is coarse (factors of 2). The pick, c = 0.25, was the only scale under the line.
 - j184 was chosen after j183's score. Its reason is label-free, and its row was committed before its output. But its
   author had read j183's score.

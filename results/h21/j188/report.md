@@ -25,7 +25,10 @@ density, and delta is its distance to the nearest denser route. Each route point
 tree. The routes with the largest gamma = rho × delta become centres, and every route joins the centre that its chain of
 pointers reaches. Attribution corrected 2026-12-14 (`results/h21/cite-audit-methods-20261214-r22.md`): the record and
 abstract are verified, and the method is partly verified from secondary sources. The 2014 paper picks centres on a plot
-of rho against delta; ranking them by gamma is how its authors ran it in a later comparison. Du, Ding and Jia 2016
+of rho against delta; ranking them by gamma is how its authors ran it in a later comparison. The authors' released
+June 2014 code (`cluster_dp.m`, read 2026-12-19) agrees: it computes gamma, but the user draws a rectangle on the
+decision graph, and the centres are the routes above its rho and delta thresholds. So ranking by gamma is this report's
+rule, not the 2014 method (attribution corrected 2026-12-19, `results/h21/cite-audit-neurips-20261219-r25.md`). Du, Ding and Jia 2016
 (DPC-KNN, Knowledge-Based Systems 99:135-145) replaced the paper's cutoff count by a k-nearest-neighbour density, but
 their density is, by a secondary source, exp(−mean squared distance to the k nearest neighbours). The rho = 1 / d_3 used
 here is this report's own choice, not DPC-KNN's formula.
@@ -38,8 +41,10 @@ denser route, counted in the route's own neighbour spacings. For a group of 4 ro
 inside the group, so the group's size does not enter. A lone outlier has d_3 close to its gap, so its gamma is near 1.
 In a synthetic check (planted data only, no H21b), this version split a planted 4-route group at cut 2 to 4, and Ward
 split it at cut 3 to 12. A Gaussian-kernel density split it late or never, because that density counts neighbours
-and so favours big groups. (Attribution corrected 2026-12-14: this was called "the original paper's" density. The
-2014 paper's main density is a cutoff count; its authors later ran it with an exponential kernel.) `tests/test_j188_dpeaks.py` keeps this check.
+and so favours big groups. (Attribution corrected 2026-12-14 and 2026-12-19: this was called "the original paper's" density.
+It is the default density of the authors' released June 2014 code, `cluster_dp.m`, which sums exp(−(d/d_c)²) with d_c
+at the 2% point of the pairwise distances and leaves a cutoff count commented out. Secondary sources say the paper's
+own text gives a cutoff count; the paper was not read. `results/h21/cite-audit-neurips-20261219-r25.md`.) `tests/test_j188_dpeaks.py` keeps this check.
 
 The brief asked for this kind of family because m15's 4-route group carries m23's PedestriansOnRoad score. So the
 family and k = 3 were chosen with a fact that came from the labels, but the rule itself reads no label and no match to
