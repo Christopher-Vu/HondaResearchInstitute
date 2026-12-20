@@ -3,6 +3,27 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — D40: what the laptop can check on the SimLingo test pool and TF++
+
+Laptop worker 20261220-104809-9071 took review round 40's two open items that D38 could not reach. (i) The test
+pool's and TF++'s m23 and m40 axes were built with a seeded approximate PCA (principal component analysis, the step
+that compresses each route's summary) and were never rebuilt with the exact solver. (ii) The infraction log's "none"
+axis (failing routes with no recorded infraction) and the short approach window (fewer than 50 frames before the
+failure) were counted on the dev pools only. Protocol first (f9993b4b), then `run.py` and tests (d4748a59). Report:
+`results/h21/test-pool-local-checks/report.md`. Post hoc and descriptive; nothing is scored.
+
+- **What is local.** The test pool's per-route outcome records are here; its activations, frames and failure steps
+  are not. Nothing of TF++ is here but rollout configs. So exact PCA cannot be checked on either pool.
+- **Closed (measured).** On the SimLingo test pool the frozen infraction-log code rebuilds the stored axes exactly,
+  and every one of the 357 failing routes has at least one infraction: the "none" axis is empty, as the mock paper
+  prints.
+- **Still open.** Exact PCA on the test pool and TF++; the short window on both (the only test-pool timing field, the
+  whole route's game time, flags 0 routes, and on the dev pools it misses all 26, 18 and 29 real cases); the none
+  axis on TF++. UniAD was not looked at. The test-pool caches have to come from Savio first.
+- **Mock paper.** Not edited. No printed sentence has to change; round 42 may cite D40 in Table 1's source comment.
+
+---
+
 ## 2026-12-20 — Review round 40: the mock paper's Section 3 now matches the code
 
 Laptop worker 20261220-085231-4001 took code audit round 32's list of five places where the NeurIPS mock paper's

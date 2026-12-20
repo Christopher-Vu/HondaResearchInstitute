@@ -262,6 +262,10 @@ says what they mean together; every number below is copied from them.
   included) and includes 1 under seeds 2 and 3, so "m40 above the floor on three seeds" depends on the PCA seed.
   m15-source on two-seed H27 drops from 1.589 to 1.330 under exact PCA (paired difference −0.260 [−0.483, −0.004]);
   its class holds. The test pool, TF++ and UniAD axes were built the same way and are not checked.
+- Test pool and TF++, local checks (D40, post hoc, descriptive, protocol f9993b4b, measured,
+  `results/h21/test-pool-local-checks/report.md`): B3-infraction's "none" axis is empty on the SimLingo test pool
+  (0 of 357 failing routes; the frozen code rebuilds the stored axes exactly). Exact PCA on the test pool and TF++,
+  the short window on both, and the none axis on TF++ stay open: their inputs are not local. UniAD not looked at.
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
 - The best-size floor picks the size after seeing scores: it is generous, which makes "above floor" conservative and
   "below floor" lenient.
