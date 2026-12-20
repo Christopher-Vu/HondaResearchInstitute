@@ -3,6 +3,35 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — D34: bias-corrected intervals on the three-seed H27 pool; the m23 gap to H21b depends on the method
+
+Laptop workers 20261220-004001-27615 and 20261220-053701-15913 ran robustness check D34 (standing backlog item 4).
+The bootstrap intervals of the floor ratios lean low, because a resampled pool holds fewer distinct failing routes
+and so has a higher random floor. `results/h21/bca-floor/` had corrected for that on H21b and the two-seed pools with
+two standard methods: BCa (bias-corrected and accelerated) and basic (reverse-percentile). D27's three-seed H27
+intervals still used the plain percentile method. This check puts both corrections on the seven three-seed rows and on
+the paired H21b-minus-three-seed gap. The first worker committed the protocol (46f6842f), `run.py` and tests
+(d340e828), and ran it, then stopped on a usage limit; the second reran it (every number reproduced) and wrote the
+report. Stored axes only: nothing was refit or chosen, and H27's locked `no_conclusion` stays.
+
+- **m23's three-seed ratio is above 1 under all three methods** (measured): point 2.78, percentile [1.51, 3.13], basic
+  [2.43, 4.04], BCa [2.40, 3.57]. So are m40, j09, query-mean and B3-infraction. Only img-mean-allseq and
+  B3-behaviour change with the method: BCa puts both above 1 where the percentile interval does not, and basic puts
+  img-mean-allseq above 1 but not B3-behaviour.
+- **Three-seed m23 lies inside H21b's BCa range**, as recorded numbers already showed before the run. The reverse does
+  not hold: H21b's m23 point, 2.11, is below the three-seed BCa range by 0.30 (measured).
+- **The m23 gap to H21b depends on the method** (measured): −0.67, with percentile [−1.38, +0.21] and basic
+  [−1.55, +0.04] including 0 and BCa [−1.68, −0.10] below it. No coverage test has ever scored a correction on a
+  paired gap, and on single pools the corrections have overcorrected, so this is not read as "three seeds above
+  H21b".
+- All six reproduction gates passed (D27's points and draws, bca-floor's H21b cells, `pool-size` n100-full, D27's
+  paired gap, the shared pair keys). Every BCa upper end on a single pool is unstable, as in bca-floor.
+
+The protocol's rule called for a findings line because the m23 gap is method-dependent, so one sentence was added
+to `research/findings.md` item 5. Report: `results/h21/h27-three-seed-bca/report.md`. Nothing is left unfinished.
+
+---
+
 ## 2026-12-20 — Citation audit round 30: methods j30-j44 checked; two method defects found
 
 Laptop worker 20261220-045230-3001 checked the sources and descriptions behind methods j30 to j44 of the dev-pool
