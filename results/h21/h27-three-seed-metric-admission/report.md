@@ -112,6 +112,11 @@ A row clears when its pair-bootstrap interval against B3-behaviour has a lower e
 | m40 | 0, never | 0 | 0 |
 | img-mean-allseq | 0, never | 1 (0.7%) | 3 (2.5%) |
 
+Added 2026-12-20 (review r38, r37 open item): some cells repeat one scoring, since admissions A2 to A4 can admit the
+same units and a one-unit set scores the same under every weighting. Counted once per distinct scoring
+(`results/h21/grid-shares-merged/count.py`, `counts.json`), B3-infraction clears in 49 of 80 distinct cells here
+(61.3%), 95 of 104 on H21b (91.3%) and 42 of 56 on two seeds (75.0%). The per-cell shares above are unchanged.
+
 - Slice label: **base not kept**. No row clears at the base (as D27 found). Rows clear in six slices: B3-infraction at
   A2 to A4 (+0.184 [+0.064, +0.322]); B3-infraction and m23 at A5; B3-infraction and query-mean at W1; query-mean at
   W2. No row clears in the seven metric slices.

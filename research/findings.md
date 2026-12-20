@@ -137,7 +137,9 @@ says what they mean together; every number below is copied from them.
   `results/h21/metric-admission-sensitivity/report.md`):
   - On H21b and H27, 144 rescorings per pool reverse no ordering, but the locked rule reads "metric/admission
     sensitive". Edge separations come and go: query-mean above B3-behaviour on H21b survives in 7% of cells, and
-    B3-infraction above B3-behaviour in 94% (H21b) and 75% (H27).
+    B3-infraction above B3-behaviour in 94% (H21b) and 75% (H27). With repeated scorings of one unit set merged, the
+    shares are 10% (10 of 104), 91% (95 of 104) and 75% (42 of 56) (`results/h21/grid-shares-merged/counts.json`,
+    review r37; added 2026-12-20 by review r38).
   - m23's H21b-to-H27 drop keeps its sign in every one-factor cell ("drop robust"). It ranges from 0.19 to 1.02 in
     floor ratio and never clears its interval.
   - Three-seed H27 (D32, post hoc, protocol 8cc7ebe2, measured, descriptive,
@@ -145,9 +147,10 @@ says what they mean together; every number below is copied from them.
     admitted and breaks when admission cuts the units to CustomObstacles alone (A2 to A4, one cell on this pool).
     (1) m23 leads B3-behaviour at the point in all 72 A0 / A1 / A5 cells, but "fails in a slice" at A2 to A4 (−0.001,
     a near tie). (2) No row clears B3-behaviour at the base, but some row clears in 118 of 144 cells (B3-infraction
-    113, m23 19, all under A5, query-mean 11, all weighted): "base not kept". (3) m23's floor ratio stays at the held
-    level under weighting (2.47, 2.60) and falls to 1.57 at A2 to A4; PedestriansOnRoad's share is "weakened" (0.37
-    to 0.64 in the slices that admit it). (4) m23's three-seed minus H21b gap includes 0 in every one-factor cell (A1 at the edge)
+    113, m23 19, all under A5, query-mean 11, all weighted): "base not kept". With repeated scorings merged,
+    B3-infraction clears in 49 of 80 distinct cells (61%, against 78.5% per cell; `grid-shares-merged/counts.json`).
+    (3) m23's floor ratio stays at the held level under weighting (2.47, 2.60) and falls to 1.57 at A2 to A4;
+    PedestriansOnRoad's share is "weakened" (0.37 to 0.64 in the slices that admit it). (4) m23's three-seed minus H21b gap includes 0 in every one-factor cell (A1 at the edge)
     but turns negative at A2 to A4 (−0.24, −0.15): "not robust".
 - Pair leverage (post hoc, protocol bee7d45, measured, `results/h21/pair-influence/report.md`): on H21b, m23's lead
   over B3-behaviour is carried by a few pairs (locked reading "few-pair", same under re-evaluated admission). This is
