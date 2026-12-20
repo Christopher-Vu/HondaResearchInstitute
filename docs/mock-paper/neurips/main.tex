@@ -940,15 +940,17 @@ calling it selection. The infraction log, which no search touched, also fell. TF
 comparison with behaviour does not support the pattern. On fresh seeds the
 locked test read no conclusion, and m23's ratio moved with the pool more than
 the infraction log's did.
-% measured (post hoc, descriptive; synthesis protocol 94f78db committed before tally and report 8eed9c5, 90e3231): over the 52 scored tries since j71 (tries 274-325, 26 families), rank-averaged minus m23 on the dev reports' three units, point above 0 in 0 of 52; PedestriansOnRoad top-10 below m23's 0.444 in 46 of 52; f2d-86 holds 62% to 65% of m23's PedestriansOnRoad unit score (results/h21/method-search-synthesis-20261214/tally.txt, tally.json counts; report.md, Answers 1-4; results/h21/pair-influence/report.md:6-7); the tally covers 52 tries, not all 325, and on top-10 j138 is above m23 at the point (Appendix E, Seed copies); the stop is a decision, not a result (docs/STATUS.md, 2026-12-14 ~23:50 PT; commit 4a09287); review 2026-12-14 r29 fix (c), concern 184
+% measured (post hoc, descriptive; synthesis protocol 94f78db committed before tally and report 8eed9c5, 90e3231): over the 52 scored tries since j71 (tries 274-325, 26 families), rank-averaged minus m23 on the dev reports' three units, point above 0 in 0 of 52; PedestriansOnRoad top-10 below m23's 0.444 in 46 of 52; f2d-86 holds 62% to 65% of m23's PedestriansOnRoad unit score (results/h21/method-search-synthesis-20261214/tally.txt, tally.json counts; report.md, Answers 1-4; results/h21/pair-influence/report.md:6-7); the tally covers 52 tries, not all 325, and on top-10 j138 is above m23 at the point (Appendix E, Seed copies); the stop is a decision, not a result (docs/STATUS.md, 2026-12-14 ~21:00 PT; commit 4a09287, 21:18 PT); review 2026-12-14 r29 fix (c), concern 184
+% review 2026-12-19 r34 fix (a), concern 211: "none of its last 52 tries beat m23" held on the dev reports' three units (CustomObstacles, PedestriansOnRoad, Wall; tally.py UNITS, unit_sets.named) only; on the plan's six primary units j139 is +0.009 [-0.026, +0.031] and j74 +0.019 [-0.064, +0.114] above m23 at the point (results/h21/j138/rankavg-j139-vs-m23.json and results/h21/j74/rankavg-j74-vs-m23.json, unit_sets.primary.rows.<id>.minus_m23, read and counted over all 52 rows here; the pair-collapsed rescore reproduces j139's, results/h21/pair-collapsed-rescore/report.md, Answer); "on which" -> "where" and "We list what limits these readings; Appendix G gives each in full." -> "Appendix G gives each limit below in full." to keep page 9
 We stopped the dev-pool search when none of its last 52 tries beat m23's
-rank-averaged score even at the point; most lost on one unit, on which m23's
+rank-averaged score on the dev reports' three units even at the point (on the
+plan's primary units two did, both intervals including 0); most lost on one unit, where m23's
 % review 2026-12-14 r30 fix (b), concern 191: "one pair's seed copies" implied that copying carries the unit; counting each pair once, the f2d-86 group still holds 2 of PedestriansOnRoad's 4 items and m23's top-10 there rises 0.444 -> 0.500 (any-copy) or falls to 0.333 (majority), "The group's weight came from the unit being made of few pairs, not only from the copies" (results/h21/pair-collapsed-rescore/report.md, Answer and "What changes in the units"; results.json pools.h21b.cells.named.top10.{route,any,majority}.rows.m23.per_unit, read here); f2d-86 holds 62% to 65% of m23's unit score (results/h21/pair-influence/report.md:6-7)
 score rests mostly on one pair (Appendix~\ref{app:h27}).
 We draw two lessons: a method chosen on one model's
 pool needs a blind model, and a rival baseline needs a chance floor, because
-beating behaviour can be a weak bar. We list what limits these
-readings; Appendix~\ref{app:limits} gives each in full.
+beating behaviour can be a weak bar. Appendix~\ref{app:limits} gives each
+limit below in full.
 
 % review 2026-12-09 r12 fix (d), concern 72: the body ran to page 10 of nine; the full limitation list moved verbatim, tags included, to Appendix G (app:limits); every number below is copied from it with its tag
 \begin{itemize}
@@ -972,10 +974,10 @@ readings; Appendix~\ref{app:limits} gives each in full.
         once on 200 SimLingo dev routes before the plan added it.
   % design: one family of 16 comparisons, fixed after the read (report.md, section C, Multiplicity); measured (post hoc): H21b m23 percentile lower end 1.06, margin 0.06 (results/h21/interval-calibration/report.md:114-115)
   \item \textbf{Post hoc analyses.} The floors, the ratios and the family of 16
-        comparisons were fixed after the scores were seen, the pre-registered
+        comparisons came after the scores were seen, the pre-registered
         chance rival has not run, and retention has no interval. m23's
         % review 2026-12-11 r20 fix (c), concern 122, reapplied after d567ae8 (which added "three-seed"): counted by distinct pairs m23's H21b ratio is 1.44 [0.72, 1.63], by distinct scenarios 1.58 [0.68, 1.82], both including 1 (results/h21/seed-repeat-inflation/report.md:89-104; seed-repeat.json pools.h21b.scoring.{pair,scenario}.rows.m23, read here); with routes counted the lower end stays above 1 when routes or the 25 scenario classes are resampled instead of pairs (results/h21/resample-key/report.md:25-27, :82, D6); Appendix G gives both
-        three-seed dev-pool ratio interval clears 1 by 0.06, and only if routes are counted.
+        three-seed dev-pool ratio interval clears 1 by 0.06, only if routes are counted.
   % measured (post hoc): top-10 on H21b and H27 only (results/h21/top10-secondary/report.md); independent rescore matched SimLingo coverage, units and B3-infraction only (results/h21/rescore-final/report.md:52-61)
   \item \textbf{Partial checks.} The secondary metric was computed only on
         SimLingo's dev pool and H27, not on UniAD, and an independent scorer
