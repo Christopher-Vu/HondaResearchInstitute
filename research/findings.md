@@ -121,6 +121,13 @@ says what they mean together; every number below is copied from them.
   locked rule reads "seed repeats carry part of it". At matched pool size removing repeats does not shrink the lead
   (0.38 one seed per pair, 0.37 with repeats kept), so the cut follows pool size, not copies. The H21b-to-H27 drop
   has no clear reading.
+- Seed copies on the three-seed H27 pool (D33, post hoc, protocol 5cb35616, measured,
+  `results/h21/h27-three-seed-seed-repeat/report.md`): on H21b and three-seed H27 alike, every row, the unfitted logs
+  included, groups a route's seed copies above size-matched random axes (no random draw of 2,000 reached any row).
+  Counting copies once raises the floor 1.25 to 1.61 times and cuts m23's ratio by 0.53 to 0.98, and the floor carries
+  the cut in every cell on both pools. m23's three-seed-minus-H21b gap stays inside its interval in every collapsed
+  cell (+0.36 to +0.56, against +0.67 [−0.21, +1.38] at route level). At a matched failing-route count, m23's lead over
+  B3-behaviour follows pool size on both pools (one seed per pair 0.38 and 0.57; whole pairs 0.34 and 0.63).
 - Metric, unit-weighting and unit-admission choices (post hoc, protocol cc8f97a, measured,
   `results/h21/metric-admission-sensitivity/report.md`):
   - On H21b and H27, 144 rescorings per pool reverse no ordering, but the locked rule reads "metric/admission
