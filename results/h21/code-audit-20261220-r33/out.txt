@@ -1,0 +1,81 @@
+## gate
+routes 393 failing 126 units ['F2D_Animals', 'F2D_BadParking', 'F2D_ConstructionPedestrian', 'F2D_ConstructionPermutations', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestriansOnRoad'] floor 0.0985
+result: no_conclusion. On fresh SimLingo seeds the search finalist's level is between its in-sample level and random groups; H27 does not separate selection from the change of model.
+read.json equal: True
+read3.json equal: True
+## hand (two-seed)
+units True primary True
+m23              n_axes 10 dups_in_first10 0 ra 0.125157 top10 0.165620 max|diff| 5.55e-17 ratio 1.2706
+m40              n_axes 10 dups_in_first10 0 ra 0.135483 top10 0.169115 max|diff| 2.78e-17 ratio 1.3755
+j09              n_axes 10 dups_in_first10 0 ra 0.159100 top10 0.260683 max|diff| 2.78e-17 ratio 1.6152
+B3_behaviour     n_axes 10 dups_in_first10 0 ra 0.116833 top10 0.201926 max|diff| 2.78e-17 ratio 1.1861
+B3_infraction    n_axes 7 dups_in_first10 0 ra 0.185781 top10 0.222509 max|diff| 5.55e-17 ratio 1.8861
+query-mean       n_axes 10 dups_in_first10 0 ra 0.167204 top10 0.240410 max|diff| 2.78e-17 ratio 1.6975
+img-mean-allseq  n_axes 10 dups_in_first10 0 ra 0.163427 top10 0.214530 max|diff| 5.55e-17 ratio 1.6592
+worst 5.551115123125783e-17
+## hand (three-seed)
+units True primary True
+m23              n_axes 10 dups_in_first10 0 ra 0.234409 top10 0.311087 max|diff| 2.78e-17 ratio 2.7779
+m40              n_axes 10 dups_in_first10 0 ra 0.168351 top10 0.257807 max|diff| 5.55e-17 ratio 1.9951
+j09              n_axes 10 dups_in_first10 0 ra 0.145646 top10 0.203122 max|diff| 2.78e-17 ratio 1.7260
+B3_behaviour     n_axes 10 dups_in_first10 0 ra 0.149455 top10 0.202403 max|diff| 2.78e-17 ratio 1.7711
+B3_infraction    n_axes 8 dups_in_first10 0 ra 0.177809 top10 0.216325 max|diff| 1.39e-17 ratio 2.1072
+query-mean       n_axes 10 dups_in_first10 0 ra 0.232227 top10 0.335965 max|diff| 5.55e-17 ratio 2.7521
+img-mean-allseq  n_axes 10 dups_in_first10 0 ra 0.104392 top10 0.130740 max|diff| 2.78e-17 ratio 1.2371
+worst 5.551115123125783e-17
+## units
+h21b: scored 593 failing 174 records 593 success=None 0 dup-ids 0 roles {'pilot_slice': 300, 'pilot_neighbourhood': 300} raw-pair-keys 300 e.g. ['f2d-0', 'f2d-0-s25']
+  score_views ['F2D_Animals', 'F2D_BadParking', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestriansOnRoad', 'F2D_RightConstruction', 'F2D_Wall']
+  units_rule.py ['F2D_Animals', 'F2D_BadParking', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestriansOnRoad', 'F2D_RightConstruction', 'F2D_Wall']
+  same True ratio_edge [] count_edge [] types-without-twins []
+h27-2: scored 393 failing 126 records 393 success=None 0 dup-ids 0 roles {'pilot_slice': 200, 'pilot_neighbourhood': 200} raw-pair-keys 100 e.g. ['f2d-0', 'f2d-1']
+  score_views ['F2D_Animals', 'F2D_BadParking', 'F2D_ConstructionPedestrian', 'F2D_ConstructionPermutations', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestriansOnRoad', 'F2D_Wall']
+  units_rule.py ['F2D_Animals', 'F2D_BadParking', 'F2D_ConstructionPedestrian', 'F2D_ConstructionPermutations', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestriansOnRoad', 'F2D_Wall']
+  same True ratio_edge [] count_edge ['F2D_HardBrake'] types-without-twins []
+h27-3: scored 589 failing 188 records 589 success=None 0 dup-ids 0 roles {'pilot_slice': 300, 'pilot_neighbourhood': 300} raw-pair-keys 100 e.g. ['f2d-0', 'f2d-1']
+  score_views ['F2D_BadParking', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestriansOnRoad', 'F2D_RightConstruction', 'F2D_Wall']
+  units_rule.py ['F2D_BadParking', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestriansOnRoad', 'F2D_RightConstruction', 'F2D_Wall']
+  same True ratio_edge [] count_edge [] types-without-twins []
+simlingo-test: scored 1185 failing 357 records 1188 success=None 0 dup-ids 0 roles {'pilot_slice': 600, 'pilot_neighbourhood': 600} raw-pair-keys 100 e.g. ['f2d-0', 'f2d-1']
+  score_views ['F2D_BadParking', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestrianCrowd', 'F2D_PedestrianOtherBlocker', 'F2D_PedestriansOnRoad', 'F2D_RightConstruction', 'F2D_Wall']
+  units_rule.py ['F2D_BadParking', 'F2D_CustomObstacles', 'F2D_FullyBlocked', 'F2D_PedestrianCrowd', 'F2D_PedestrianOtherBlocker', 'F2D_PedestriansOnRoad', 'F2D_RightConstruction', 'F2D_Wall']
+  same True ratio_edge [] count_edge ['F2D_RightOfWay'] types-without-twins []
+## boot
+h27: pairs 100 draw0 ones True routes-of-a-pair share weights True sum of pair counts per draw min/max 100/100 routes per pair [2, 3, 4] route-weight total per draw min/max 380/400
+h21b: pairs 100 draw0 ones True routes-of-a-pair share weights True sum of pair counts per draw min/max 100/100 routes per pair [4, 5, 6] route-weight total per draw min/max 582/600
+h27-3: pairs 100 draw0 ones True routes-of-a-pair share weights True sum of pair counts per draw min/max 100/100 routes per pair [2, 4, 5, 6] route-weight total per draw min/max 566/600
+weighted Jaccard vs replicated sets, draws 1-5, max |diff| 0.0
+draws with an empty unit: {'F2D_Animals': 11, 'F2D_BadParking': 17, 'F2D_ConstructionPedestrian': 35, 'F2D_ConstructionPermutations': 8, 'F2D_CustomObstacles': 1, 'F2D_FullyBlocked': 31, 'F2D_PedestriansOnRoad': 9} pairs holding each unit's failing slice routes: {'F2D_Animals': 5, 'F2D_BadParking': 5, 'F2D_ConstructionPedestrian': 4, 'F2D_ConstructionPermutations': 5, 'F2D_CustomObstacles': 9, 'F2D_FullyBlocked': 4, 'F2D_PedestriansOnRoad': 5}
+independent 1,000-draw m23 - B3-behaviour: point 0.008324 interval [-0.067  0.038] stored 0.008324 [-0.075  0.039]
+linear [-0.0748  0.0385]
+lower [-0.0762  0.0385]
+higher [-0.0748  0.0386]
+nearest [-0.0748  0.0385]
+## boot2
+seed 0: stored rule [-0.075  0.039]  empty units dropped [-0.075  0.039]
+seed 1: stored rule [-0.075  0.039]  empty units dropped [-0.075  0.039]
+seed 2: stored rule [-0.067  0.04 ]  empty units dropped [-0.067  0.04 ]
+seed 3: stored rule [-0.061  0.041]  empty units dropped [-0.061  0.041]
+seed 4: stored rule [-0.077  0.038]  empty units dropped [-0.077  0.038]
+seed 5: stored rule [-0.076  0.04 ]  empty units dropped [-0.076  0.04 ]
+## floor (two-seed)
+failing 126 stored sizes ['1', '2', '3', '5', '8', '12'] skipped [16, 24, 32, 48, 64, 96, 128] best 12
+size   1: own mean 0.03649  stored 0.03642  diff -0.00007  in combined SEs -0.19  stored mean's SE 0.00033
+size   2: own mean 0.05638  stored 0.05672  diff +0.00034  in combined SEs +0.83  stored mean's SE 0.00033
+size   3: own mean 0.06872  stored 0.06888  diff +0.00016  in combined SEs +0.42  stored mean's SE 0.00032
+size   5: own mean 0.08168  stored 0.08186  diff +0.00018  in combined SEs +0.49  stored mean's SE 0.00030
+size   8: own mean 0.09132  stored 0.09170  diff +0.00038  in combined SEs +1.10  stored mean's SE 0.00029
+size  12: own mean 0.09820  stored 0.09850  diff +0.00030  in combined SEs +0.97  stored mean's SE 0.00025
+## floor (three-seed)
+failing 188 stored sizes ['1', '2', '3', '5', '8', '12', '16', '18'] skipped [24, 32, 48, 64, 96, 128] best 18
+size   1: own mean 0.02437  stored 0.02418  diff -0.00020  in combined SEs -0.52  stored mean's SE 0.00030
+size   2: own mean 0.03892  stored 0.03873  diff -0.00019  in combined SEs -0.47  stored mean's SE 0.00033
+size   3: own mean 0.04828  stored 0.04831  diff +0.00003  in combined SEs +0.07  stored mean's SE 0.00033
+size   5: own mean 0.06026  stored 0.06000  diff -0.00026  in combined SEs -0.69  stored mean's SE 0.00031
+size   8: own mean 0.07011  stored 0.07004  diff -0.00007  in combined SEs -0.20  stored mean's SE 0.00029
+size  12: own mean 0.07788  stored 0.07781  diff -0.00007  in combined SEs -0.23  stored mean's SE 0.00026
+size  16: own mean 0.08247  stored 0.08265  diff +0.00018  in combined SEs +0.60  stored mean's SE 0.00024
+size  18: own mean 0.08394  stored 0.08438  diff +0.00045  in combined SEs +1.68  stored mean's SE 0.00022
+## ast
+results/h21/rescore-final/score_views.py True
+results/h21/chance-floor/chance.py True

@@ -8,6 +8,23 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-20 — Three latent gaps in the unit rule and the scorer; none changes a number
+
+Expected: the two implementations of the units rule (`f2d-unpooled/units_rule.py`, which `docs/prereg-views.md`
+names, and `results/h21/rescore-final/score_views.py`, which H27's protocol names) apply "at least 1.5× as often as
+their base twins, with at least 5 failing" the same way, and the scorer counts a route as scored when its record
+"carries an outcome". What happened (code audit r33): (1) `units_rule.py` tests the ratio in floats
+(`rs >= RATIO * rt`), so it rejects an exact 1.5× ratio such as 6/10 against 4/10, which the text admits;
+`score_views` tests it in integers. (2) A type with no scored twin is admitted by `units_rule.py` and rejected by
+`score_views`; the preregistration does not say which. (3) `score_views.load_model` counts any record with a
+`success` key, so `"success": null` would count as a failure, while `harness.efficacy` skips it. Measured: on H21b,
+H27 (two and three seeds) and SimLingo's test pool no type sits on the 1.5× edge, none lacks twins, no record has a
+null `success`, and both rules admit the same units, so no stored or printed number moves. Not checked: UniAD's
+blind read, which used `units_rule.py` (UniAD files are out of bounds for the audit worker). What we did: no code
+changed; `score_views.py`'s docstring now says how a null outcome counts, and the report lists the gaps
+(`results/h21/code-audit-20261220-r33.md`). Lesson: two implementations of one rule written from prose will differ
+exactly where the prose is silent; compare them on edge cases, not only on the pools at hand.
+
 ## 2026-12-20 — m23's and m40's "32 principal components" are an unconverged randomized approximation
 
 Expected: m03, the recipe behind m15, m23 and m40, keeps the leading 32 (m40's window: 64) principal components of the

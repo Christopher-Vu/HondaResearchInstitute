@@ -104,6 +104,27 @@ and finished the round. Review: `results/h21/review-20261220-r41.md`.
 
 ---
 
+## 2026-12-20 — Code audit round 33: the scoring, floor and interval code matches its rules
+
+Laptop worker 20261220-115233-3301 read the code that turns a method's groups of routes ("axes") into H27's locked
+numbers, line by line against the preregistrations: the rank-averaged best-match score, the rule that admits a
+failure type as a scored unit, the random-group chance floor, the pair bootstrap and H27's decision rule. Round 32
+had audited the methods; this round audits what scores them. Report: `results/h21/code-audit-20261220-r33.md`.
+
+- **Gate (measured).** The read script, rerun on the stored inputs, writes a result identical to the stored one:
+  m23's ratio to the floor is 1.2706 and the reading is `no_conclusion`. The three-seed read also reproduces.
+- **Independent checks (measured).** A script sharing no code with the scorer recomputes every score of 7 rows on
+  both H27 pools to 6e-17. The bootstrap resamples the 100 Fail2Drive pairs, and every seed copy of a pair moves with
+  it. A separately written floor and bootstrap agree with the stored ones within Monte Carlo noise.
+- **Finding.** Nothing that changes a number. Three latent gaps (a float test at the exact 1.5× edge and the
+  no-twin case in the older `units_rule.py`, and how the scorer would count a null outcome) never occur in any
+  local pool; logged in `docs/WHAT_BROKE.md`. Two docstrings now say what the code does, proven unchanged in
+  behaviour by comparing syntax trees, and a test pins H27's decision bars.
+- **Still open.** Whether UniAD's blind read hit either unit-rule edge was not checked, since UniAD files are out of
+  bounds for this worker.
+
+---
+
 ## 2026-12-20 — Review round 40: the mock paper's Section 3 now matches the code
 
 Laptop worker 20261220-085231-4001 took code audit round 32's list of five places where the NeurIPS mock paper's
