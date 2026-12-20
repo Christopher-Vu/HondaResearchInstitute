@@ -23,17 +23,21 @@ The script is `docs/research/experiments/f2d-dev-simlingo/j67_community.py`; tes
 `driving_queries`, standardised, PCA 32 fitted on all routes, scores standardised). Two failing routes are linked when
 each is among the other's 10 nearest (Euclidean, unweighted). Louvain (Blondel et al. 2008, networkx 3.6.1
 `louvain_communities`, seed 0) splits the graph. Leiden (Traag et al. 2019) is not installed here: there is no
-leidenalg or igraph, and networkx's `leiden_communities` only hands the work to backends that are absent. The defect
-Leiden fixes, a Louvain community that is internally disconnected, is handled by splitting each community into its
-connected parts. One-route parts are not axes. Axes come from resolution gamma = 1, then 2, 4, 8, ... until 10
+leidenalg or igraph, and networkx's `leiden_communities` only hands the work to backends that are absent. Traag et
+al. show that Louvain communities can be badly connected and, in the worst case, disconnected; Leiden guarantees
+connected communities. Here each community is split into its connected parts, which removes only the disconnected case
+(corrected 2026-12-20, cite audit r27; this text said the split handles "the defect Leiden fixes"). One-route parts are not axes. Axes come from resolution gamma = 1, then 2, 4, 8, ... until 10
 distinct ones (on H21b all 10 came from gamma 1). Each source is pooled round-robin with whole-route L8, the source
 first, as j59, j62 and j65 did. The pool keeps 10 axes, so only the source's first 5 enter it.
 
 - **j67** orders the parts largest first.
-- **j68** orders them most self-contained first: lowest conductance (the edges leaving a part over its edge volume; 0
-  for a part that is a whole connected component of the graph), then largest.
+- **j68** orders them most self-contained first: lowest conductance (the edges leaving a part over the smaller of its
+  edge volume and the rest of the graph's, networkx's definition; 0 for a part that is a whole connected component of
+  the graph), then largest. On H21b the largest gamma 1 part has edge volume 153 of 992, so the part's own volume is
+  always the smaller (measured 2026-12-20, cite audit r27).
 
-Neither citation has been checked against the citation ledger yet. k = 10, unweighted edges, the gamma schedule and
+Both records are verified (Crossref and OpenAlex, 2026-12-20, `results/h21/cite-audit-neurips-20261220-r27.md`):
+Blondel et al. 2008, J. Stat. Mech. P10008, and Traag, Waltman and van Eck 2019, Sci. Rep. 9:5233. k = 10, unweighted edges, the gamma schedule and
 the split rule were fixed and committed (`6135a4f`) before any H21b output was seen.
 
 ## Label-free checks before each score (measured)

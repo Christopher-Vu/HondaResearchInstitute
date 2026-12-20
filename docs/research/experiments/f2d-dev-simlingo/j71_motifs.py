@@ -21,7 +21,9 @@ other failing route within r of it. Windows are ranked by a score, highest first
 A window becomes a motif unless it lies within r of a kept motif window (the same motif), its axis has fewer than 2
 routes, or its axis has Jaccard 0.8 or more with a kept axis (pool_axes.py's rule). The first 10 motifs are the axes.
 With --exclusion (j72), a window that overlaps a kept motif window in time on the same route is also skipped (the
-trivial-match exclusion zone of matrix-profile motif search).
+idea of the trivial-match exclusion zone of matrix-profile motif search, Patel et al. 2002, Yeh et al. 2016; here
+the zone is a whole window either side, wider than STUMPY's default of a quarter window, and only the kept window's
+own route is excluded, not its matches; cite audit r27, 2026-12-20).
 
 Diagnostics: window counts, the radius, motif count without the cap of 10, axis sizes, routes in no axis and in two or
 more, where each motif sits (frames from its end to the route's last frame), stability of the axes against stride 1

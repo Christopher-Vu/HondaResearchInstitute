@@ -78,8 +78,14 @@ Decoy hits are 0 for both tries, and recall at Jaccard 0.5 is 0.33.
 
 - **j41's fit did not converge.** NMF reached its 5,000-iteration cap at K 10 (sklearn ConvergenceWarning). A fully
   converged fit might give different atoms. This was not run.
-- **Random starts were not tried.** The fit is deterministic: the `nndsvda` start and coordinate descent without
-  shuffling. A seed rerun would give the same axes, so only a random start could test this.
+- **Random starts were not tried.** The fit is deterministic for a given seed: the `nndsvda` start and coordinate
+  descent without shuffling. A seed rerun does not give the same axes, though (corrected by audit r30, 2026-12-20,
+  measured): the seed drives PCA's randomized solver and the randomized SVD inside `nndsvda`. With `--seed 1` or
+  `--seed 2`, at most one failing route changes atom at K 2, 3 and 5 (adjusted Rand 0.98 or more), but j41's K 10
+  partition moves (adjusted Rand 0.45 to 0.71 with only the NMF seed changed). Neither rerun was scored.
+- **What "relative reconstruction error" means** (audit r30): `diag/j40_diag.py` reports the share of the squared
+  norm left, ‖X − WH‖² / ‖X‖² (0.646 at K 2, 0.521 at K 8, 0.455 at K 12, which j41's row rounds to 0.65, 0.52 and
+  0.46). sklearn's `reconstruction_err_` is the unsquared norm (about 0.80, 0.72 and 0.67 of ‖X‖).
 - **Other inputs were not tried.** NMF on the raw 896 units (no PCA), or on the failing routes only, may group routes
   differently.
 - **Unknown which axis gives PedestriansOnRoad 0.068.** Both pooled rows give exactly 0.068. Whether that axis is

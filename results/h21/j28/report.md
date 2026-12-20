@@ -66,6 +66,18 @@ plane (j13), with unit length (j11), and with neighbours matched on the early ro
 | j32 | 2026-12-01 | H21b | `j28_scene.py cca`, D 8, ridge 0.1. CCA between `win-vb` and `win-dq8` PCA 32 scores, fit on all 593 routes: each view's covariance plus 0.1 × its mean variance on the diagonal, whitened, and the SVD of the whitened cross-covariance. Per route, the mean of the two views' standardised canonical variates over the top 8 pairs. Ward 2/3/5, A2 continuation. Pooled with whole-route L8 first | 0.310 (0.244 / 0.529 / 0.156); failing-only chance 0.127; recall at 0.5 0.33; decoy hits 0 | +0.158 [+0.028, +0.318], p 0.006 / −0.085 [−0.241, +0.061], p 0.799 | 0.206: +0.090 [+0.009, +0.194] / −0.083 [−0.225, +0.021] | 232 + 5 |
 | j33 | 2026-12-01 | H21b | `j28_scene.py cca --partial`, D 8, ridge 0.1: j32 with one change, partial CCA. Before the CCA, each view's PCA 32 scores lose their ridge prediction (alpha 1, fit on all 593 routes, no labels) from the behaviour block (B3's nine kinematic features plus log window-end step). Then the same CCA, the same mean of standardised canonical variates over the top 8 pairs, Ward 2/3/5 with A2 continuation, pooled with whole-route L8 first. Reason, from j32's own outputs with no key read (`diag/j33-reason.json`): j32's strongest canonical pair (correlation 0.95) is mostly ego-motion. Behaviour predicts it at cross-fitted R² 0.72, against 0.05 to 0.19 for pairs 2 to 8, so the shared readout spends its first direction on how the car moved. Last row for idea 3 and last try of this batch, whatever it scores | 0.282 (0.243 / 0.529 / 0.075); failing-only chance 0.125; recall at 0.5 0.33; decoy hits 0 | +0.130 [+0.013, +0.300], p 0.013 / −0.112 [−0.293, +0.048], p 0.780 | 0.202: +0.086 [+0.019, +0.176] / −0.086 [−0.230, +0.031] | 232 + 6 |
 
+Audit note (2026-12-20, `results/h21/cite-audit-neurips-20261220-r30.md`; rows unchanged): j31's reason has one
+direction reversed. `diag/j31_reason.py` fits ridge regressions **from** j30's residuals (and from the raw image
+view) **to** each of the ten behaviour columns and averages the cross-fitted R² (0.567 against 0.376, rerun today).
+So the residuals predict behaviour better than the raw view does; the row's "kinematics predict j30's failing
+residuals" reads it the other way. The other numbers in j31's and j33's reasons reproduce (2.12, 0.902, 1.598;
+canonical correlations 0.951 to 0.681; R² 0.723 for pair 1 and 0.049 to 0.188 for pairs 2 to 8, which is behaviour
+predicting each pair, as j33's row says). No work is cited in these rows. The method names were checked as records:
+CCA is Hotelling (1936, Biometrika 28(3-4):321-377), and adding a multiple of the identity to each covariance is
+the "canonical ridge" of Vinod's title (1976, J. Econometrics 4(2):147-166; body not read). j33's "partial CCA" removes a ridge (alpha 1)
+prediction from the behaviour block, which differs from the ordinary least-squares residual by 3.0% in Frobenius norm
+on the image view (measured).
+
 Rivals on the same manifest and bootstrap (measured; they equal the recorded H21b values to six decimals): top-10
 B3-behaviour 0.152, m23 0.395, B3-infraction 0.287; rank-averaged B3-behaviour 0.116, m23 0.288, B3-infraction
 0.252. Each row's p is one-sided against the rival. B3-infraction deltas are in `report-<id>.json` (`vs`).

@@ -134,6 +134,11 @@ What the three factors do:
 | Same set of separated pairs as the prereg cell | 9 (6.3%) | 7 (5.8%) |
 | Cells with any reversal | 0 | 0 |
 
+Added 2026-12-20 (review r38, r37 open item): with repeated scorings of one unit set merged
+(`results/h21/grid-shares-merged/counts.json`), B3-infraction above B3-behaviour is 95 of 104 distinct cells on H21b
+(91.3%) and 42 of 56 on H27 (75.0%), query-mean above B3-behaviour on H21b is 10 of 104 (9.6%), and B3-infraction above
+m23 on H27 is 37 of 56 (66.1%). The per-cell counts above are unchanged.
+
 m23's ratio to the floor ranges from 1.42 to 2.29 on H21b and from 1.17 to 1.76 on H27. Its ratio drop is 0.38 at
 the median of the 120 cells defined on both pools, and positive in 117 of them (97.5%). The three exceptions are the
 A3 / D-T5 cells (all three weightings), where the drop is -0.001, a tie on the single unit CustomObstacles.

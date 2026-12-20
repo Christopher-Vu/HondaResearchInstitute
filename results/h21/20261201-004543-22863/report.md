@@ -74,14 +74,15 @@ All numbers in the table are measured on H21b (593 routes, 174 failing, 100 pair
   threshold toward m23's axes would be fitting to them.
 - **Several pass/fail boundaries (j36) do not split the gaps either.** With a separate boundary per failing group,
   PedestriansOnRoad stays at 0.099, next to j26's 0.079 and j27's 0.068. CustomObstacles rises to 0.258 (m23 0.210)
-  and Wall is the pooled whole-route axis (0.529). The fits never converged: every K hit the 30-round cap, so
-  assignments oscillate between states. Idea 2 stopped after one try (no j37). Three outcome-supervised designs (j26, j27, j36) now agree that
+  and Wall is the pooled whole-route axis (0.529). The kept fits never converged: at every K the kept start hit the
+  30-round cap in a two-state cycle (audit r30, measured: 5 of 11 starts converged at K 2, 1 of 11 at K 3, 0 of 11
+  at K 5, and none of those was kept). Idea 2 stopped after one try (no j37). Three outcome-supervised designs (j26, j27, j36) now agree that
   supervision by pass/fail does not find the pedestrian group on this pool.
 - **Cross-view verification (j38) finds the best CustomObstacles axis of any activation method so far (0.387**,
   against m23's 0.210, j20's 0.243, and B3-infraction's 0.394), but loses Wall (0.429 against 0.529) and
   PedestriansOnRoad (0.167 against 0.444). Its rank-averaged score is low (0.154) because the matching axes sit late
-  in its ranking: verification AUROC is saturated at the top (0.993 to 1.000), so the order there is set by size and
-  noise. j39 verified on the early-route summary instead; it keeps CustomObstacles (0.387) and loses Wall entirely
+  in its ranking: verification AUROC is saturated at the top (0.991 to 1.000 in `axes/j38.json`; the row and j39's
+  reason say 0.993, audit r30), so the order there is set by size and noise. j39 verified on the early-route summary instead; it keeps CustomObstacles (0.387) and loses Wall entirely
   (0.000).
 - **What this says about stability.** Groups that are stable under resampling and view changes are not the gap
   groups here. The one gap axis whose source is known, whole-route L8's 12-route Wall axis, is among the least
@@ -95,8 +96,16 @@ All numbers in the table are measured on H21b (593 routes, 174 failing, 100 pair
 - j38's CustomObstacles 0.387 is one axis on one read pool. Which candidate supplies it, and whether it holds under
   pair resampling or another seed, was not checked. It is a pointer only.
 - j36's non-convergence: whether a converging variant (damped moves, or a fixed number of restarts per round) would
-  score differently was not run.
-- j34 used one consensus seed. Whether a second seed gives the same 4 groups was not run.
+  score differently was not run. Audit r30 (2026-12-20, label-free, measured): the kept fits alternate between two
+  states, so the cap's parity decides which is returned; a 31-round cap gives kept partitions that agree with the
+  scored ones at adjusted Rand 0.37 / 0.81 / 0.24 (K 2 / 3 / 5). See `docs/WHAT_BROKE.md`.
+- j34 used one consensus seed. Audit r30 (label-free, measured): seed 1 keeps 5 axes (29, 48, 37, 19, 62) and seed 2
+  keeps 2 (34, 37); seed 0's 29-, 37- and 19-route axes recur exactly under seed 1, and its 5-route axis under
+  neither seed.
+- Audit r30 (measured): j38's and j39's candidates are not m03's groups. `j38_verify.py` runs Ward on unstandardised
+  PCA scores, while m03 standardises them, so only 1 of whole-route L8's 9 axes of 5 or more routes is a candidate
+  (the 12-route axis's best match is 0.857). The row's reason for listing j38 standalone ("the candidates already
+  include whole-route L8's groups") does not hold. Scores stand as run; see `docs/WHAT_BROKE.md`.
 - Rank-averaged contrasts come from `view_score.py`, whose bootstrap stream differs from `sprint_score.py`'s; the
   top-10 points agree between the two (m23 0.395, B3-behaviour 0.152 in both).
 

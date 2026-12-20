@@ -5,7 +5,8 @@
 
 j26 and j27 found that one pass/fail probe's signal is shared across failure types. Here each failing group gets its
 own linear pass/fail boundary, and a failing route belongs to the boundary that separates it best from passing
-routes on held-out folds (hard-assignment EM over logistic experts, cross-fitted).
+routes on held-out folds (EM-style hard-assignment rounds over logistic experts, cross-fitted; not an EM, since no
+objective is guaranteed to rise from round to round).
 
 Input: j26's, unchanged: `frames.npz` L8, mean over each route's valid window frames, standardised, PCA 32 on all
 routes, then the directions that predict window position within either outcome removed (j26.position_directions).
@@ -16,6 +17,15 @@ mean over passing routes, divided by their SD. Each failing route moves to its h
 when no route moves (cap 30). The start whose final fit has the highest mean held-out best score is kept. An expert left with fewer than 2 training routes in a fold scores -inf there.
 Axes: K = 2, 3, 5, then 6, 7, ... until 10 distinct groups; within K, largest first (axes_from's order).
 Label-free: reads activations, the pass/fail flag and the failure step (to place the window, as j26).
+
+Audit note (2026-12-20, `results/h21/cite-audit-neurips-20261220-r30.md`; code and scores unchanged): on H21b the
+rounds converged from 5 of 11 starts at K 2, 1 of 11 at K 3 and 0 of 11 at K 5, and every kept fit is a start that
+did not converge. Those starts end in a two-state cycle (34, 12 and 21 failing routes swap back and forth each round
+in the kept fits), so the cap's parity picks which state is returned: with a 31-round cap the kept partitions agree
+with the scored ones at adjusted Rand 0.37 / 0.81 / 0.24 (measured). The mean held-out best score fell in 13 to 17
+of the 30 rounds of the kept fits. The step that moves each route to its best expert follows the classification EM
+of Celeux and Govaert (1992) only in form; mixtures of experts with a gate are Jacobs et al. (1991). Neither is cited
+as the source of this procedure.
 """
 from __future__ import annotations
 

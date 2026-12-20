@@ -15,6 +15,13 @@ average-linkage tree on 1 - C with at least MIN_SIZE routes. A candidate's recur
 its drawn members with any of that run's clusters; it is kept if that is at least 0.5 in more than half the runs that
 drew at least MIN_SIZE of its members, and ranked by mean recurrence. A candidate whose Jaccard with one already kept
 is at least 0.8 is skipped (pool_axes.py's rule). Top 10.
+
+Audit note (2026-12-20, `results/h21/cite-audit-neurips-20261220-r30.md`): the co-association (together / drawn
+together, 0 if never drawn together), the 80% route draw and average linkage on 1 - C match ConsensusClusterPlus's
+defaults for Monti et al. (2003)'s consensus clustering, except that it keeps one matrix per k, where this pools runs
+with different k and algorithms into one matrix, as Fred and Jain (2005)'s evidence accumulation does. Neither work
+is cited as the source. Other seeds (measured): seed 1 keeps 5 axes and seed 2 keeps 2; seed 0's 29-, 37- and
+19-route axes recur exactly under seed 1, and its 5-route axis under neither.
 """
 from __future__ import annotations
 

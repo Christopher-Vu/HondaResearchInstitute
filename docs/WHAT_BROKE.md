@@ -8,6 +8,52 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-20 — A rank correlation's point fell outside its own pair-bootstrap interval
+
+Expected: D35 (`results/h21/h27-three-seed-rank-transfer/`) resamples Fail2Drive pairs, the same draw in H21b and
+H27, and reads Spearman's rho between the 24 rows' scores; the full-pool point should sit inside its 95% interval.
+What happened (measured): on two seeds the floor-ratio rho is 0.777 and its interval [−0.081, 0.747]; 9 of 11
+positive points sit in the upper half of their interval. Likely reason, not tested: each draw adds resampling noise
+to both sides, which pulls a rank correlation toward 0. What we did: kept the locked rule as run, and the report
+says the "includes 0" readings lean conservative. Lesson: a percentile interval of a correlation between two noisy
+estimates is not centred on the point; check where the point sits before reading the interval.
+
+## 2026-12-20 — j38's candidate groups were not m03's groups
+
+Expected: `j38_verify.py` (j38, j39) forms its candidates as "m03 clusterings", so whole-route L8's groups are among
+them; j38's row lists it standalone, not pooled with whole-route L8, for that reason. What happened: m03
+(`cache_methods.py`) standardises the PCA scores before Ward, and `j38_verify.py` does not. On H21b only 1 of
+whole-route L8's 9 axes of 5 or more routes is a j38 candidate (the 12-route axis's best match is 0.857); with
+standardised scores all 9 would be, and there would be 107 candidates instead of 123 (measured, label-free). Found by
+cite audit r30 while comparing the candidate step with m03's code. What we did: no code or score changed; the
+docstring, the report and a note in `VARIANTS.md` now say so (`results/h21/cite-audit-neurips-20261220-r30.md`).
+Lesson: a claim that one step "is" another method's step needs a check that it reproduces that method's output.
+
+## 2026-12-20 — j36's kept fits were two-state cycles cut by the round cap
+
+Expected: `j36_experts.py` moves each failing route to its best expert until nothing moves (cap 30 rounds); the
+report said every fit hit the cap, so "assignments oscillate". What happened (measured, label-free): 5 of 11 starts
+converged at K 2, 1 of 11 at K 3 and 0 of 11 at K 5, but the start-selection rule (highest mean held-out best score)
+kept a non-converged start at every K. Each kept start alternates between two states (34, 12 and 21 routes swap every
+round), so the cap's parity picks the state: with a 31-round cap the kept partitions agree with the scored ones at
+adjusted Rand 0.37 / 0.81 / 0.24. The rounds are not an EM: the mean held-out best score fell in 13 to 17 of the 30
+rounds. Found by cite audit r30. What we did: no code or score changed; the docstring and report now say so. Lesson:
+a hard-assignment loop with cross-fitted scores needs a cycle check, and a cap should not decide the answer.
+
+## 2026-12-20 — The j48-j50 archetype fits stopped after one sweep
+
+Expected: `j48_archetypes.py` alternates its two convex least-squares steps until the error stops falling (up to 500
+sweeps, tolerance 1e-7). What happened: the loop's previous error starts at infinity, and `inf - rss <= tol * inf` is
+true, so the convergence test passes after the first sweep. Every j48-j50 fit was one sweep from the FurthestSum start.
+Found by cite audit r29 while tracing the error after every step. Run to convergence (measured, label-free), the
+whitened fits leave 0.930 / 0.868 / 0.736 of the variance at k 2 / 3 / 5 instead of 0.959 / 0.922 / 0.832, the
+median route's largest weight at k 5 is 0.90 instead of 0.39, and the dominant-archetype groups agree with the scored
+ones at adjusted Rand 0.56 / 0.38 / 0.25. j50's reason ("the typical route is a mix") rests on the one-sweep number.
+What we did: no code or score changed; the docstring, report and recipe now say so
+(`results/h21/cite-audit-neurips-20261220-r29.md`). The toy-triangle test passes after one sweep, so it could not catch
+this. Lesson: a convergence test needs a finite first reference, and a test should check that the loop runs more than
+once.
+
 ## 2026-12-14 — The orchestrator stamped a day of work with the next day's date
 
 The orchestrator session wrote times and dates from its own sense of elapsed time instead of reading the clock. It put "2026-12-15" and stamps like `20261215` on work done on 2026-12-14 PT: four result files or folders (`review-...-r29`, `-r30`, `cite-audit-methods-...-r22`, `consistency-...`), journal headings, "attribution corrected" markers, mock-paper source tags, and clock times such as "23:50" and "00:55" in `docs/STATUS.md` and the laptop's `status.md` when the clock read about 21:00-21:50. Found when `date` printed Mon Dec 14 21:52 PST. Fixed the same evening: the four paths were renamed to `20261214` and every "2026-12-15" written that day was changed to "2026-12-14". Commit hashes, not these dates, remain the evidence of order. Lesson: read `date` before writing any timestamp.

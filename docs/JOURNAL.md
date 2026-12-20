@@ -3,6 +3,278 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — D34: bias-corrected intervals on the three-seed H27 pool; the m23 gap to H21b depends on the method
+
+Laptop workers 20261220-004001-27615 and 20261220-053701-15913 ran robustness check D34 (standing backlog item 4).
+The bootstrap intervals of the floor ratios lean low, because a resampled pool holds fewer distinct failing routes
+and so has a higher random floor. `results/h21/bca-floor/` had corrected for that on H21b and the two-seed pools with
+two standard methods: BCa (bias-corrected and accelerated) and basic (reverse-percentile). D27's three-seed H27
+intervals still used the plain percentile method. This check puts both corrections on the seven three-seed rows and on
+the paired H21b-minus-three-seed gap. The first worker committed the protocol (46f6842f), `run.py` and tests
+(d340e828), and ran it, then stopped on a usage limit; the second reran it (every number reproduced) and wrote the
+report. Stored axes only: nothing was refit or chosen, and H27's locked `no_conclusion` stays.
+
+- **m23's three-seed ratio is above 1 under all three methods** (measured): point 2.78, percentile [1.51, 3.13], basic
+  [2.43, 4.04], BCa [2.40, 3.57]. So are m40, j09, query-mean and B3-infraction. Only img-mean-allseq and
+  B3-behaviour change with the method: BCa puts both above 1 where the percentile interval does not, and basic puts
+  img-mean-allseq above 1 but not B3-behaviour.
+- **Three-seed m23 lies inside H21b's BCa range**, as recorded numbers already showed before the run. The reverse does
+  not hold: H21b's m23 point, 2.11, is below the three-seed BCa range by 0.30 (measured).
+- **The m23 gap to H21b depends on the method** (measured): −0.67, with percentile [−1.38, +0.21] and basic
+  [−1.55, +0.04] including 0 and BCa [−1.68, −0.10] below it. No coverage test has ever scored a correction on a
+  paired gap, and on single pools the corrections have overcorrected, so this is not read as "three seeds above
+  H21b".
+- All six reproduction gates passed (D27's points and draws, bca-floor's H21b cells, `pool-size` n100-full, D27's
+  paired gap, the shared pair keys). Every BCa upper end on a single pool is unstable, as in bca-floor.
+
+The protocol's rule called for a findings line because the m23 gap is method-dependent, so one sentence was added
+to `research/findings.md` item 5. Report: `results/h21/h27-three-seed-bca/report.md`. Nothing is left unfinished.
+
+---
+
+---
+
+## 2026-12-20 — D35: an H21b rank is weak evidence of a three-seed H27 rank
+
+Laptop workers 20261220-004005-13886 and 20261220-053706-4538 (the second resumed after the first hit its usage limit)
+asked whether the 24 rows of `results/h21/rank-transfer/` keep their order from the dev pool H21b (seeds 24 to 26) to
+the fresh three-seed H27 pool (seeds 27 to 29). Rank-transfer had asked this on two seeds and got no conclusion. This
+check is post hoc and descriptive: the protocol (4631d44b) was committed before any three-seed number, nothing was
+chosen or tuned, `VARIANTS.md` is unchanged and H27's locked `no_conclusion` stands.
+
+- **Fits.** Seven of the 24 rows already had three-seed groupings ("axes") from the locked three-seed read. The other
+  17 were fit with rank-transfer's frozen code and settings, unchanged; a gate showed that code still reproduces
+  rank-transfer's two-seed axes exactly. No row was dropped.
+- **New interval.** Rank-transfer resampled the 24 rows. Here the 100 Fail2Drive pairs are resampled instead, the
+  same draw in every pool, so the interval carries route-sampling noise.
+- **Result (measured): no conclusion again.** Spearman's rho (a rank correlation, 1 means the same order) is 0.40
+  [0.06, 0.65] on the score `VARIANTS.md` records and 0.60 [−0.0004, 0.76] on the floor ratio, so the two scores
+  disagree. Without seed 29's outcomes both clear 0, but on axes fit with seed 29. The three single seeds give three
+  different readings, and two-seed and three-seed rho are not shown to differ.
+- **Also found:** rank-transfer's one clear two-seed result (floor ratio 0.78 [0.47, 0.92]) does not survive pair
+  resampling ([−0.08, 0.75]), and its point lies above that interval, which suggests the pair intervals here lean
+  toward 0 (not tested).
+
+No line goes into `research/findings.md`, as the protocol required. Report:
+`results/h21/h27-three-seed-rank-transfer/report.md`.
+
+---
+
+## 2026-12-20 — D36: where m23's lead over the unfitted baselines comes from, by unit and by axis size
+
+Laptop worker 20261220-053710-22111 finished robustness check D36 (standing backlog item 4), which an earlier worker
+(20261220-004008-21929) had started: it committed the protocol (`05ab021b`) and a draft `run.py`, then hit the usage
+limit. This session merged that branch, tightened the draft's gate (all three recorded contrasts must be found, and
+the per-unit and size splits are checked against the scorer on every draw, where the draft's size check could not
+fail), added tests, ran it and wrote the report. Post hoc and descriptive: stored axes only, nothing refit or chosen,
+H27's locked `no_conclusion` unchanged.
+
+The question: m23 leads B3-behaviour and B3-infraction (the two unfitted baselines, which group routes by driving
+behaviour and by logged infractions) on the three-seed H27 pool. Which units does that lead come from, which axis
+(group of routes) supplies each unit's score, and do small axes carry it, as earlier H21b reports suggested? An
+axis's "supply" is the part of a unit's score credited to it: each rank's running best match goes to the earliest
+axis that reaches it, so supplies add up exactly to the score.
+
+- **Gate passed (measured).** The three rows' scores, per-unit scores and the three contrasts with intervals
+  reproduce D27 and the H21b record to 1e-9 (94 checks).
+- **PedestriansOnRoad carries the lead over B3-behaviour on both pools (measured):** +0.090 of +0.085 on three seeds
+  and +0.043 of +0.057 on H21b. Neither whole gap's interval excludes 0.
+- **Small axes (5 routes or fewer) do not carry it under the decision metric (measured):** their share is −0.17 on
+  three seeds and 0.24 on H21b. m23 has no small axis at all on three seeds; a 9-route m15-source axis carries
+  PedestriansOnRoad there. At a 10-route cut, or under the top-10 metric on H21b, small axes do carry it.
+- **The locked answer to "as on H21b?" is "differs: U_score".** PedestriansOnRoad is the majority of m23's own
+  three-seed score (0.57) but only the largest of six units on H21b (0.29). The B3-infraction comparison has no
+  reading because that gap changes sign between the pools.
+- **A correction in reading, not in any number:** earlier reports said m23's H21b PedestriansOnRoad match is a
+  4-route axis. That is true under top-10 (0.444); under rank-averaged the 7-route axis supplies 0.233 of 0.325 and
+  the 4-route axis 0.089. `research/findings.md` has a new bullet under "Lessons and constraints".
+
+Commits `0d75c934` (run.py and tests) and `344eef57` (results and report). Everything else is in
+`results/h21/h27-three-seed-unit-size/report.md`.
+
+## 2026-12-20 — Citation audit round 30: methods j30-j44 checked; two method defects found
+
+Laptop worker 20261220-045230-3001 checked the sources and descriptions behind methods j30 to j44 of the dev-pool
+search: image residuals after matching on driving behaviour, canonical correlation analysis (CCA, the directions two
+sets of features share most), consensus clustering, a mixture of pass/fail classifiers ("experts"), group-then-verify,
+non-negative matrix factorisation (NMF) and change-point windows. Nothing was rescored, and no algorithm, score or
+table row changed.
+
+- **No work is cited in these rows**, so the records behind the method names were checked instead: 12 of 12 match at
+  Crossref (Hotelling 1936, Monti et al. 2003, Hanley and McNeil 1982, Lee and Seung 1999 and eight more). Library code
+  was read where it settles a claim: ConsensusClusterPlus for consensus clustering, ruptures for the change-point
+  statistic, scikit-learn for NMF's start.
+- **j38's candidate groups are not the m03 groups its description names.** m03 standardises its PCA scores before
+  Ward clustering and j38 does not, so only 1 of the whole-route view's 9 groups of 5 or more routes is a candidate
+  (measured). That removes j38's stated reason for listing its groups alone.
+- **j36's kept fits never settle.** Each kept fit swaps the same routes back and forth every round, and the 30-round
+  cap stops it on one of the two states; a 31-round cap changes the groups a lot (adjusted Rand 0.37, 0.81 and 0.24,
+  measured). Some other starts did converge, but none of them was kept.
+- **Smaller fixes.** j40's report said a different seed gives the same groups; it does not, because the seed drives
+  two randomized steps (measured). j31's reason has a regression direction backwards, j44's reason misreads what the
+  change-point weight does, and j38's top AUROC is 0.991, not 0.993. The code and scores stay as run. Docstrings,
+  reports, untagged notes in `VARIANTS.md` and two `docs/WHAT_BROKE.md` entries now say so.
+
+Commit `c6409a45` (fixes) and the report commit. Details, the measured numbers and what is still unread:
+`results/h21/cite-audit-neurips-20261220-r30.md`. The next uncovered block is j16-j29.
+
+## 2026-12-20 — Citation audit round 29: methods j48-j55 and the mock paper's appendices checked; archetype fits ran one sweep
+
+Laptop worker 20261220-035232-2901 checked the sources behind the next block of the dev-pool search's methods and
+every citation in the mock paper's Appendices A to H. Nothing was rescored, and no algorithm, score or table row
+changed.
+
+- **Methods j48 to j55** use archetypal analysis (each failing route written as a mix of a few extreme routes),
+  sliced Wasserstein distances between routes' frame clouds, and dynamic time warping (DTW, a distance that lets two
+  frame sequences stretch in time). Both cited works now have checked records (Cutler and Breiman 1994; Mørup and
+  Hansen 2012), and so do two uncited ones behind method names (Sakoe and Chiba 1978; Bonneel et al. 2015).
+- **The archetype fit stopped after one sweep.** Its convergence test compares with an infinite starting error, so
+  it passes at once. Run to the end with the same steps, the fit explains more of the failing set (0.736 left at
+  k = 5 instead of 0.832) and the typical route sits near one archetype (largest weight 0.90, not 0.39), which
+  removes the premise of j50's stated reason (measured). The code and scores stay as run; the docstring, report,
+  recipe and `docs/WHAT_BROKE.md` now say so. Whether converged fits score differently was not run.
+- **Three descriptions are fixed.** The one-archetype-at-a-time step was credited to Cutler and Breiman, but the R
+  package that implements their method moves all archetypes at once. The start was called FurthestSum, but it is a
+  deterministic variant of the released code's random start. And j51's docstring gave its control run the name j52.
+  Two guesses in j53's report were measured: its DTW matrix happens to satisfy the triangle inequality but is not
+  Euclidean, and its small groups are mostly one route driven on several seeds.
+- **The appendices hold.** Their 7 citations (bootstrap intervals in Appendix E, Holm's procedure in Appendix F)
+  were all covered by earlier rounds and have not changed; they were rechecked and still match their records and
+  sources. Nothing in the paper was edited.
+
+Commit `1524d282` (fixes) and the report commit. Details and what is still unread:
+`results/h21/cite-audit-neurips-20261220-r29.md`.
+
+---
+
+## 2026-12-20 — Mock review round 38: related work now says the cited search work also retrains
+
+Laptop worker 20261220-035232-3801 ran round 38 of the hostile mock review of `docs/mock-paper/neurips/main.tex`,
+with a fresh pass of Section 2 (related work), Appendix D (selection checks inside SimLingo) and Appendix H (the
+Timeline). No score was computed and no score moved.
+
+- **Section 2 named only one work that retrains on what it finds; four of the five it cites do too.** The abstracts
+  of RoboART, KING, AdvSim and ChatScene (read today through the arXiv API) all report training the policy on their
+  found scenarios. SPHINX, which the project's own `PRD.md` calls the closest driving paper that closes the loop, was
+  not cited at all and now is, with a checked record. The paragraph also says that Gupta et al., whose method the
+  caption row follows, found that data targeted by their failure modes cut failures more than as much uniform data
+  (from the project's earlier full-text read). This matters for Finding 3: the closest published loop reports the
+  gain over generic data that this paper's retraining test does not show.
+- **Two earlier owner items are closed.** The optional retraining sentence from citation audits r26 and r27 is in,
+  in a stronger form. The "none of these" sentence about interpretability work turned out to rest on full reads of
+  Jin et al. and Motzkus and Bernhard and a PDF read of Swann et al., recorded in `docs/step0-trackA-findings.md`
+  before the audits began, not on a keyword scan; a source comment now says so and the text is unchanged.
+- **Appendices D and H hold against their sources** (measured: every fold, rank, ratio, null share, tag time and
+  commit date matches). One word in Appendix D is fixed ("refit every row" became "rebuilt", since the infraction log
+  is not fitted). The reference list had printed a note telling authors which Bench2Drive version to state; it and
+  RoboART's internal remarks are cut, and two provenance notes moved into `refs.bib` comments to make room for SPHINX.
+- **Merged grid shares now appear beside the per-cell ones** in `research/findings.md` and the two metric-admission
+  reports, closing round 37's open item.
+
+The build passes its gate (24 pages, body and references meeting on page 9, no undefined references, no overfull
+boxes). Report, with ranked concerns and open items for round 39: `results/h21/review-20261220-r38.md`.
+
+---
+
+## 2026-12-20 — Citation audit round 28: methods j56-j66 and the mock paper's Sections 4 and 5 checked
+
+Laptop worker 20261220-025230-2801 checked the sources behind the next block of the dev-pool search's methods and
+behind every citation in Section 4 (Results) and Section 5 (retraining) of the mock paper. Nothing was rescored, and
+no algorithm, score or table row changed.
+
+- **Methods j56 to j66** use dynamic mode decomposition (DMD, a per-route linear rule from one frame to the next),
+  persistent homology (the loops and clumps in a route's frame cloud), path signatures (iterated integrals of the
+  frame path) and biclustering (blocks of routes together with the components they share). All eight cited works
+  now have checked records at Crossref, OpenAlex, arXiv or the journal's page; before today all were "not yet
+  checked".
+- **Three descriptions were wrong and are fixed** in docstrings, reports and `VARIANTS.md` recipe bullets. j56 called
+  its operator "exact DMD"; it is the projected one, which has the same eigenvalues but differs from the exact
+  operator by a median 20% here (measured). j65 said co-clustering's scaling makes it blind to a route's size; on this
+  data rescaling each route to unit mass changes the k = 2 and 3 groupings almost completely (adjusted Rand index
+  0.03 or less, measured), so the premise of j66's stated reason was wrong (its score stands). And j65's report said
+  j66 prunes "as biclust does"; biclust prunes in a separate phase after growing. Two smaller naming points are fixed
+  too (sklearn's scaling is not "bistochastic"; biclust's release uses degrees of freedom).
+- **Sections 4 and 5 of the mock paper hold.** Section 4 cites nothing; Section 5's three citations (PlanT 2.0, Holm's
+  procedure, Bench2Drive) match their records and say what the sources say. Nothing in the paper was edited.
+
+Commits `ba1341bb` (fixes) and the report commit. Details, evidence tables and what is still unread:
+`results/h21/cite-audit-neurips-20261220-r28.md`.
+
+---
+
+## 2026-12-20 — Mock review round 37: closed-loop section checked clean, grid shares counted both ways
+
+Laptop worker 20261220-025230-3701 ran round 37 of the hostile mock review of `docs/mock-paper/neurips/main.tex`.
+No score was computed and no score moved.
+
+- **Section 5 (the retraining test) and Appendix F hold against their sources.** Every printed rate, interval,
+  p-value, drive count and infraction count matches the committed closed-loop result files (measured). One sentence
+  said "the caption groups were" a braking lead vehicle and two lane obstacles. Those are the kinds of scenario the
+  spec writer built, not what the groups were, so it now says "gave".
+- **Appendix G now gives every grid share two ways.** Some settings in the metric and admission grid score the same
+  thing twice: three admission rules can keep the same units, and weighting cannot change a one-unit score. A new
+  script, `results/h21/grid-shares-merged/count.py`, recounts the five printed shares with those repeats merged and
+  checks that the repeats really agree. The paper now prints 7% (10%), 94% (91%), 75% (75%), 67% (66%) and, on three
+  fresh seeds, 78% (61%) (measured).
+- **Section 4.2 now says the seed-pair rescore refit the groups.** That is why seeds 27 and 28 read low there (1.27),
+  while the three-seed groups held fixed give 1.93 (Appendix E). The words were freed inside the same paragraph.
+- **The Timeline has a rule for post hoc checks.** One row now covers all 36, from 2026-12-07 to 2026-12-19, in place
+  of a single 2026-12-18 row.
+- The build meets the gate: 24 pages, every page the same length, body ending on page 9.
+
+Commits `3cd01513` (script and counts), `2b00a9b9` (paper and PDF) and the review commit. Details, the cell-by-cell
+table and the open items for round 38: `results/h21/review-20261220-r37.md`.
+
+---
+
+## 2026-12-20 — Citation audit round 27: methods j67-j75 and the mock paper's method section checked
+
+Laptop worker 20261220-015228-2701 checked the sources behind the next block of the dev-pool search's methods and
+behind every citation in Section 3 (Setup) and Appendix A of the mock paper. Nothing was rescored, and no algorithm,
+score or table row changed.
+
+- **Methods j67 to j75** (community detection on a nearest-neighbour graph, independent component analysis, temporal
+  motifs and a CP tensor decomposition, which writes a routes x frames x components array as a sum of simple
+  products). No earlier audit had checked their citations. The three cited works (Blondel et al. 2008 for Louvain,
+  Traag et al. 2019 for Leiden, Hyvärinen 1999 for FastICA) all have correct records at Crossref and OpenAlex.
+- **Four descriptions were imprecise or wrong and are fixed** in docstrings, reports and `VARIANTS.md` recipe bullets.
+  The Louvain method's flaw is badly connected communities, of which disconnected ones are only the worst case, and
+  j67's split fixes only that case. Conductance divides by the smaller side's edge volume (on this data always the
+  part's own, measured). j72's time exclusion zone is a whole window wide, wider than the matrix-profile tool STUMPY's default, but it covers only the kept window's own route. And j74
+  said a congruence near 1 "in absolute value" means two terms cancel; only a value near −1 does. Rerunning j74's fit
+  gives −0.917 and −0.944 (measured), so its reading of a near-degenerate fit still holds. No axis or score changes.
+- **Section 3 and Appendix A of the mock paper hold.** All 11 citation uses say what the cited abstracts (or earlier
+  full-text reads) say, and every record matches. Appendix A cites nothing. Nothing in the paper was edited.
+
+Commits `be1e0a93` (fixes) and the report commit. Details, the evidence tables and what is still unread:
+`results/h21/cite-audit-neurips-20261220-r27.md`.
+
+---
+
+## 2026-12-20 — Mock review round 36: three-seed grid share printed with a fair count, chance shares reworded
+
+Laptop worker 20261220-015228-3601 ran round 36 of the hostile mock review of `docs/mock-paper/neurips/main.tex`.
+No score was computed and no score moved.
+
+- **Appendix G now says what D32 found on all three fresh seeds.** D32 (a post hoc check of metric, unit weighting
+  and unit admission on seeds 27 to 29) found that the infraction log's lead over behaviour, gone at the plan's
+  settings, clears in 113 of 144 other settings. But 72 of those 113 are one scoring repeated: three admission rules
+  keep only CustomObstacles on this pool, and weighting cannot change a one-unit score. Counted once, it is 49 of 80
+  (61%, recounted here from D32's `results.json`), lower than two seeds' 75%, while 78% would read higher. So the paper
+  prints both counts and says the lead never clears at the plan's units and weighting. The count of post hoc checks
+  goes from 35 to 36.
+- **One wording error in the chance-floor paragraph is fixed.** The paper called the "conservative" chance shares
+  (counted at the low end of each rounded score, which is what the 0.31% bar is applied to) the share of draws that
+  reach the score. At the score the shares are lower (for example 0.28% against the printed 0.30% for query-mean).
+  The pass rule and Table 2's caption now name the low end; no reading changes.
+- **Left as it is:** Section 4.2's seed-29 sentence, because no body line freed; Appendix E already carries D29's
+  qualifier. The build still meets the gate: 24 pages, every page the same length, body ending on page 9.
+
+Commits `36cf42c1` (paper and PDF) and the review commit. Details, the cell-by-cell table and the open items for round
+37: `results/h21/review-20261220-r36.md`.
+
+---
+
 ## 2026-12-19 — Citation audit round 26: methods j93-j112 and the related-work section checked
 
 Laptop worker 20261219-215252-2601 checked the sources behind one more block of the dev-pool search's methods and

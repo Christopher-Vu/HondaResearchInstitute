@@ -7,6 +7,9 @@
 % efron1993introduction, davison1997bootstrap, field2007bootstrapping, jaccard1912distribution).
 % Cite audit r17 (2026-12-13) added Renz2025cvpr's DOI, so now 21 match docs/paper/refs.bib and 10 differ.
 % Cite audit r18 (2026-12-13) updated gupta2025caption to its IROS 2026 record, so now 20 match and 11 differ.
+% Review r38 (2026-12-20) added do2026sphinx (cited only here, now 8) and cut printed notes that were instructions or
+% internal remarks from jia2024bench2drive and roboart2025, and moved the printed notes of gerstenecker2026fail2drive
+% and gupta2025caption into comments, so now 19 match and 12 differ, of 39 entries.
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): fail2drive [confirmed]
 % verified 2026-12-10 (cite audit r10): crossref https://api.crossref.org/works/10.1109/iros61738.2026.11777025
@@ -21,9 +24,10 @@
   year      = {2026},
   doi       = {10.1109/IROS61738.2026.11777025},
   eprint    = {2604.08535},
-  archivePrefix = {arXiv},
-  note      = {Code: https://github.com/autonomousvision/fail2drive}
+  archivePrefix = {arXiv}
 }
+% review r38 (2026-12-20): printed note "Code: https://github.com/autonomousvision/fail2drive" moved here to free a
+% reference-list line for do2026sphinx; the code link stays recorded in this comment
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): Renz2025cvpr [confirmed]; simlingo [confirmed]
 % verified arxiv 2026-11-20 (spot check, matches)
@@ -114,9 +118,10 @@
   year      = {2024},
   doi       = {10.52202/079017-0025},
   eprint    = {2406.03877},
-  archivePrefix = {arXiv},
-  note      = {CARLA 0.9.15; state the benchmark version (v0.0.3 vs v0.0.4) when reporting numbers}
+  archivePrefix = {arXiv}
 }
+% review r38 (2026-12-20): note cut, since it printed an instruction to authors in the reference list: "CARLA 0.9.15;
+% state the benchmark version (v0.0.3 vs v0.0.4) when reporting numbers"
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): eyuboglu2022domino [corrected]; domino [corrected]
 % checked 2026-12-11 (cite audit r13): arXiv 2203.14960v3 (8 authors, comment "ICLR 2022 (Oral)"); PDF p. 4 "a framework for
@@ -233,9 +238,10 @@
   year          = {2026},
   doi           = {10.1109/IROS61738.2026.11777128},
   eprint        = {2506.06570},
-  archivePrefix = {arXiv},
-  note          = {arXiv v1 was titled ``Enhancing Robot Safety via MLLM-Based Semantic Interpretation of Failure Data''}
+  archivePrefix = {arXiv}
 }
+% review r38 (2026-12-20): printed note moved here to free a reference-list line for do2026sphinx: arXiv v1 was titled
+% "Enhancing Robot Safety via MLLM-Based Semantic Interpretation of Failure Data"
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): swann-sae-vla-2026 [confirmed]; drvla-sae-pi05 [confirmed]
 % venue checked 2026-12-08: listed at https://www.corl.org/program/accepted-papers (OpenReview LfugZN8AN2);
@@ -271,6 +277,17 @@
   year          = {2026},
   eprint        = {2605.17204},
   archivePrefix = {arXiv}
+}
+
+% added by review r38 (2026-12-20): record from the arXiv API (2606.17482v2, first posted 2026-06-16; six authors as
+% listed there, title "SPHINX: First Explain, Then Explore", comment "13 pages") and OpenAlex (arXiv only, no venue);
+% Crossref has no record; read 2026-10-12 from the arXiv HTML (docs/step0-trackA-findings.md:227; PRD.md:324-340, which
+% lists the first four authors only)
+@article{do2026sphinx,
+  title   = {{SPHINX}: First Explain, Then Explore},
+  author  = {Do, Nguyen and Cao, Tue M. and Van Do, Tien and Hajdu, Andr{\'a}s and B{\'e}rczes, Tam{\'a}s and Thai, My T.},
+  journal = {arXiv preprint arXiv:2606.17482},
+  year    = {2026}
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): driving-wrong-way-sae-e2e [confirmed]
@@ -339,8 +356,10 @@
   year      = {2025},
   eprint    = {2502.06575},
   archivePrefix = {arXiv},
-  note      = {RoboART is the name of the pipeline; manipulation (bimanual Kuka, diffusion policies); no code released}
+  note      = {RoboART is the name of the pipeline}
 }
+% review r38 (2026-12-20): note cut to its first clause; it also printed "manipulation (bimanual Kuka, diffusion
+% policies); no code released", internal remarks with no source in the paper
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): king [confirmed]
 % verified 2026-12-10 (cite audit r9): crossref 10.1007/978-3-031-19839-7_20 (title, five authors,

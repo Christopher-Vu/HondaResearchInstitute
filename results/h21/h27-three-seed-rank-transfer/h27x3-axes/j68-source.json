@@ -1,0 +1,172 @@
+{
+ "method": "j68-louvain-conductance",
+ "settings": {
+  "cache": "results/savio/f2d-h27/pooled3/cache-w50.npz",
+  "frames": "results/savio/f2d-h27/pooled3/frames.npz",
+  "k": 10,
+  "dims": 32,
+  "order": "conductance",
+  "seed": 0,
+  "name": "j68-louvain-conductance",
+  "output": "/Users/yanzihao/autoresearch-local/wt/20261220-004005-13886/results/h21/h27-three-seed-rank-transfer/h27x3-axes/j68-source.json"
+ },
+ "diagnostics": {
+  "edges": 595,
+  "median_degree": 7.0,
+  "isolated_routes": 2,
+  "component_sizes": [
+   151,
+   10,
+   7,
+   4,
+   4,
+   3,
+   3,
+   2,
+   2,
+   1,
+   1
+  ],
+  "gamma1_sizes": [
+   28,
+   22,
+   20,
+   17,
+   17,
+   16,
+   12,
+   11,
+   10,
+   8,
+   7,
+   4,
+   4,
+   3,
+   3,
+   2,
+   2
+  ],
+  "gamma1_modularity": 0.8194,
+  "gamma1_ari_over_seeds_median": 0.9557,
+  "spearman_comembership_with_mean_distance": 0.6532,
+  "spearman_comembership_with_mean_distance_covered_pairs": 0.5018,
+  "ward_yardstick_spearman_comembership_with_mean_distance": 0.6677,
+  "spearman_comembership_with_ward_comembership": 0.5365,
+  "routes_in_no_axis": 125
+ },
+ "axes": [
+  {
+   "name": "j68-louvain-conductance gamma 1 group 1",
+   "rollouts": [
+    "2701008",
+    "2701020",
+    "2701022",
+    "2701033",
+    "2801008",
+    "2801020",
+    "2801022",
+    "2901020",
+    "2901022",
+    "2901028"
+   ]
+  },
+  {
+   "name": "j68-louvain-conductance gamma 1 group 2",
+   "rollouts": [
+    "2701086",
+    "2701089",
+    "2801086",
+    "2801088",
+    "2901086",
+    "2901088",
+    "2901089"
+   ]
+  },
+  {
+   "name": "j68-louvain-conductance gamma 1 group 3",
+   "rollouts": [
+    "2701009",
+    "2801009",
+    "2901003",
+    "2901009"
+   ]
+  },
+  {
+   "name": "j68-louvain-conductance gamma 1 group 4",
+   "rollouts": [
+    "2700028",
+    "2700067",
+    "2801012",
+    "2901012"
+   ]
+  },
+  {
+   "name": "j68-louvain-conductance gamma 1 group 5",
+   "rollouts": [
+    "2801076",
+    "2801079",
+    "2901079"
+   ]
+  },
+  {
+   "name": "j68-louvain-conductance gamma 1 group 6",
+   "rollouts": [
+    "2701080",
+    "2801080",
+    "2901080"
+   ]
+  },
+  {
+   "name": "j68-louvain-conductance gamma 1 group 7",
+   "rollouts": [
+    "2800036",
+    "2801036"
+   ]
+  },
+  {
+   "name": "j68-louvain-conductance gamma 1 group 8",
+   "rollouts": [
+    "2801087",
+    "2901087"
+   ]
+  },
+  {
+   "name": "j68-louvain-conductance gamma 1 group 9",
+   "rollouts": [
+    "2700020",
+    "2701069",
+    "2701090",
+    "2701094",
+    "2800016",
+    "2800020",
+    "2800022",
+    "2800023",
+    "2801069",
+    "2801090",
+    "2801094",
+    "2900015",
+    "2900020",
+    "2900022",
+    "2901069",
+    "2901094"
+   ]
+  },
+  {
+   "name": "j68-louvain-conductance gamma 1 group 10",
+   "rollouts": [
+    "2700018",
+    "2701017",
+    "2701018",
+    "2701037",
+    "2701067",
+    "2701083",
+    "2800083",
+    "2801083",
+    "2900017",
+    "2900018",
+    "2900083",
+    "2901083"
+   ]
+  }
+ ]
+}

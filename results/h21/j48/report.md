@@ -13,8 +13,8 @@ convex, extrem and corner found nothing. Every grouping so far puts its groups a
 - **Shared parts.** NMF (j40, j41), dictionaries (j22) and B7.
 - **Shared subspaces.** Sparse subspace clustering (j45 to j47).
 
-Archetypal analysis (Cutler and Breiman 1994, Technometrics 36:338-347; the citation has not been checked against the
-ledger) writes each failing route as a convex mix of k archetypes. A convex mix has non-negative weights that sum to
+Archetypal analysis (Cutler and Breiman 1994, Technometrics 36(4):338-347; record verified at Crossref and OpenAlex on
+2026-12-20, cite audit r29) writes each failing route as a convex mix of k archetypes. A convex mix has non-negative weights that sum to
 one. Each archetype is itself a convex mix of failing routes, so the archetypes sit on the corners of the failing set.
 The nearest rows differ as follows:
 
@@ -34,9 +34,19 @@ groups points by their nearest corner. No archetype package was installed, so th
   leaves them unwhitened. Only the 174 failing routes enter the fit.
 - **Fit:** the fit alternates two convex least-squares steps. Each step is non-negative least squares with a heavily
   weighted sum-to-one row. First all mixing weights are refitted. Then each archetype in turn moves to its
-  least-squares point, projected onto the failing set's hull (Cutler and Breiman's step, which never raises the
-  error). The start is FurthestSum (Mørup and Hansen 2012, Neurocomputing 80:54-63; not checked against the ledger), so
-  the fit has no random seed.
+  least-squares point, projected onto the failing set's hull. With the weights fixed, the error is isotropic in one
+  archetype, so this step never raises it. (Corrected 2026-12-20, cite audit r29: this said "Cutler and Breiman's
+  step". The R archetypes package, which cites Cutler and Breiman, refits all archetypes at once and then projects
+  them, which is the first draft's step described below; their own text was not read.) The start is a deterministic
+  variant of FurthestSum (Mørup and Hansen 2012, Neurocomputing 80:54-63; record verified 2026-12-20): their released
+  code starts from a random route and then drops it, while here the first route is the one furthest from the mean.
+  So the fit has no random seed.
+- **Audit note (2026-12-20, cite audit r29): the fit stops after one sweep.** In `archetypes`, the error of the
+  previous sweep starts at infinity, and the convergence test (previous − rss ≤ tol × previous) is then true at once.
+  So every j48-j50 fit is one sweep from the start, and every fit number in this report is a one-sweep number. Run to
+  convergence with the same steps (measured, label-free), the whitened fits leave 0.930, 0.868 and 0.736 of the
+  variance at k 2, 3 and 5, and the dominant-archetype partitions agree with the scored ones at adjusted Rand 0.56,
+  0.38 and 0.25. The scores and the tagged rows stand as run.
 - **Groups:** a route joins its dominant archetype, the one with the largest weight. In j50 it joins only if that
   weight is at least 0.5, and mixed routes join no axis. For this, `cache_methods.axes_from_partitions` now skips a
   negative label. No earlier caller produced one, and j45's tests still pass.
@@ -88,6 +98,12 @@ The label-free check behind j49 and j50 is `diag/corner-diag.json` (measured; ac
 | whitened (j48, j50) | 0.958 / 0.922 / 0.832 | 0.71 / 0.59 / 0.39 | 25% |
 | unwhitened (j49) | 0.702 / 0.601 / 0.350 | 0.77 / 0.65 / 0.76 | 81% |
 
+These are one-sweep fits (audit note above). Converged (measured 2026-12-20), the whitened fits leave 0.930 / 0.868 /
+0.736 with median largest weight 0.94 / 0.89 / 0.90 and 98% of routes at 0.5 or more at k 5; the unwhitened fits leave
+0.654 / 0.461 / 0.338 with median largest weight 0.92 / 0.86 / 0.82. So the reasons below rest on one-sweep numbers:
+j49's direction holds (unwhitened still fits better), but j50's premise does not, since converged whitened routes
+mostly sit near one corner.
+
 - **j49.** Nine of the 32 components hold 85% of the window variance, but whitening gives all 32 the same variance.
   So the whitened failing set is a round cloud with weak corners, and archetypes leave 83% of its variance at k 5.
   Unwhitened, they leave 35%, and the typical route sits near one corner. This is the same scaling problem j46 found
@@ -112,12 +128,17 @@ The label-free check behind j49 and j50 is `diag/corner-diag.json` (measured; ac
 
 ## Unverified
 
-- **Other starts.** FurthestSum is one deterministic start. Archetypal analysis has local optima, and other starts
-  were not run.
+- **Other starts.** FurthestSum is one deterministic start. Archetypal analysis has local optima. Measured 2026-12-20
+  (cite audit r29, converged fits, whitened): from the released code's FurthestSum with 10 random first routes, k 5
+  reaches j48's start's fit every time, k 3 agrees at adjusted Rand 0.35 to 1.00, and at k 2 three of the ten reach a
+  different optimum (0.936 left against 0.930, adjusted Rand −0.08). The scored one-sweep fits were not rerun.
 - **Pooling.** Whether j50's dropped small axes would score if pooled first was not run; that would tune the pooling
   order by the score.
 - **Other layers.** Only L8 was tried.
-- **Citations.** Cutler and Breiman 1994 and Mørup and Hansen 2012 are not in the citation ledger.
+- **Citations.** Both records were verified on 2026-12-20 (cite audit r29): Crossref 10.1080/00401706.1994.10485840
+  (Technometrics 36(4):338-347) and 10.1016/j.neucom.2011.06.033 (Neurocomputing 80:54-63). Neither body was read.
+  Cutler and Breiman's abstract says the fit uses "an alternating minimizing algorithm"; whether they move one
+  archetype or all at once was not read.
 
 ## Files
 

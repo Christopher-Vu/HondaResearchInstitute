@@ -29,10 +29,15 @@ These are the steps:
 
 - **Sequences.** Each failing route is the sequence of its valid frames in `frames.npz` (L8 `driving_queries`, the last
   50 frames at most, 0.25 s apart). The frames go through m15's PCA 32 exactly as in j51 and j53.
-- **Fit.** Exact DMD with an intercept. The frames before each step and the frames after it are each centred on their
+- **Fit.** DMD with an intercept. The frames before each step and the frames after it are each centred on their
   own mean, so the operator A does not change when the whole route is moved. A carries none of the route's location,
   which is m15's whole input. The snapshot matrix is cut to rank r = 8. A is then lifted back into the shared PCA basis
-  (A = U Atilde U^T), so all routes' operators can be compared.
+  (A = U Atilde U^T), so all routes' operators can be compared. (Corrected 2026-12-20, cite audit r28: this section
+  first called the fit "exact DMD". The lifted A is the projected-DMD operator, the least-squares map compressed onto
+  the 8 leading directions U of the frames before each step. Tu et al.'s exact-DMD operator Y X_r^+ has the same
+  nonzero eigenvalues, so j58's moduli are exact DMD's, but it keeps the part of the next frames outside U. On these
+  174 routes the two operators differ by a median 20% in Frobenius norm (10th to 90th percentile 16% to 29%), and the
+  one-step fit error is 0.514 for A against 0.505 for Y X_r^+ (measured). j56 and j57 use the projected operator.)
 - **Why r = 8.** This was fixed before any score, from activations only. The shortest failing route has 21 frames, so
   20 steps. A 32 x 32 operator cannot be fit from that. Rank 8 leaves at least 20 / 8 = 2.5 equations per unknown in
   each row. The first 8 singular directions hold a median 95% of each route's motion energy (10th percentile 93%; rank
@@ -109,12 +114,14 @@ for its collapse diagnostic was wrong when first written. It was corrected in `f
 
 - **Other settings.** Only L8 with m15's whitened PCA 32 and rank 8 was run. Other layers, an unwhitened input (the
   j46 and j49 lever), other ranks, and a fit with smoothing or a penalty were not run.
-- **Exact DMD on short, noisy windows.** The operator is fit from 20 to 49 steps per route. The fit error says the
+- **DMD on short, noisy windows.** The operator is fit from 20 to 49 steps per route. The fit error says the
   rule is coarse, but how stable each route's operator is under resampling of its frames was not checked.
 - **Eigenvalues above 1.** On 26% of routes one mode grows over the window. Whether that is real growth near the end
   of the route or a fitting artefact was not checked.
-- **Citation.** Tu et al. 2014 (J. Comput. Dyn. 1:391-421) is named for exact DMD and has not been checked against
-  the citation ledger.
+- **Citation.** Tu et al. 2014 (J. Comput. Dyn. 1(2):391-421, doi 10.3934/jcd.2014.1.391): record verified at
+  Crossref and OpenAlex on 2026-12-20 (cite audit r28, `results/h21/cite-audit-neurips-20261220-r28.md`). The
+  exact-versus-projected distinction above was checked against PyDMD's code (exact modes Y V S^-1 W, projected modes
+  U W, the same eigenvalues), not against the paper's body, which was not read.
 
 ## Files
 

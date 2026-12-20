@@ -10,12 +10,15 @@ Each failing route is m15's point: its window mean (`driving_queries` L8, last 5
 PCA 32 fitted on all routes, scores standardised (j59_topo.failing_clouds). Two failing routes are linked when each is
 among the other's k nearest (Euclidean, unweighted edges). Louvain (Blondel et al. 2008, networkx
 `louvain_communities`) splits the graph into communities that maximise modularity at resolution gamma. A Louvain
-community can be internally disconnected (Traag et al. 2019, the reason for Leiden; Leiden is not installed here), so
-each community is split into its connected parts. A one-route community is not a group and is not an axis.
+community can be badly connected and, in the worst case, disconnected (Traag et al. 2019, the reason for Leiden; Leiden
+is not installed here). Each community is split into its connected parts, which removes only the disconnected case.
+A one-route community is not a group and is not an axis. Both records verified at Crossref, 2026-12-20 (cite audit
+r27, results/h21/cite-audit-neurips-20261220-r27.md).
 
 Axes: the communities at gamma = 1, then 2, 4, 8, ... (finer as gamma grows), largest first within a gamma, distinct
 ones only, until 10 (A2's coarse-to-fine schedule with gamma in place of k). --order conductance (j68): within a
-gamma, the most self-contained part first (lowest conductance: edges leaving it over its edge volume), then largest.
+gamma, the most self-contained part first (lowest conductance: edges leaving it over the smaller of its edge volume
+and the rest of the graph's, networkx's definition; on H21b the part's own volume is always the smaller), then largest.
 
 Diagnostics (label-free): graph size, isolated routes, connected components, modularity, the stability of the gamma 1
 partition over Louvain seeds (adjusted Rand index against seed 0), and j65's co-membership checks: the Spearman

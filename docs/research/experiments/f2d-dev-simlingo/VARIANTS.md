@@ -1522,6 +1522,14 @@ row on this pool (m23 0.210, B3-infraction 0.394); whether it holds under pair r
 cache has no per-token image features and captions cover only seed 24's 52 failing routes, so a spatial readout and
 a caption fusion were not possible here. The section stops here (232 + 10 = 242 methods tried).
 
+Audit note (2026-12-20, cite audit r30, `results/h21/cite-audit-neurips-20261220-r30.md`; rows and scores unchanged,
+measured label-free): (1) j38's and j39's candidates are not m03's groups, because `j38_verify.py` runs Ward on
+unstandardised PCA scores; only 1 of whole-route L8's 9 axes of 5 or more routes is a candidate, so j38's reason for
+listing standalone does not hold (`docs/WHAT_BROKE.md`). j38's top-10 AUROC runs from 0.991, not 0.993. (2) j36's
+kept fits end in two-state cycles that the 30-round cap cuts at one phase; a 31-round cap moves the kept partitions
+(adjusted Rand 0.37 / 0.81 / 0.24). (3) j31's reason reverses one direction: j30's residuals predict behaviour
+(R² 0.57 against 0.38), not the other way. (4) j34 under seeds 1 and 2 keeps 5 and 2 axes.
+
 
 ### Exploratory, H21b pool, laptop j40+ (2026-12-08), rows written before any score
 
@@ -1548,6 +1556,11 @@ dev, H21b only; nothing here can enter the UniAD read, and H27 is not read.
 | j41 | 2026-12-08 | H21b | `j40_nmf.py --ks 10`: j40 with one change, a single NMF with K = 10 atoms (the axis budget), so each atom is one axis; input, signed parts, NMF settings, dominant-atom rule, largest-first order and pool (whole-route L8 first) as j40. Reason, from j40's own outputs with no key read (`results/h21/j40/diag/j40-diagnostic.json`): at K 2 to 6 every dominant-atom group of failing routes has at least 5 routes and most have 20 or more, while m15's Ward window view (m23's window source) lists groups of 7, 8, 4 and 3 routes; those have no counterpart in j40 (best-match Jaccard 0.12 to 0.27). At larger K the failing groups shrink to that scale (K 8: 8 to 33; K 12: 5 to 39) and the atoms fit better (relative reconstruction error 0.65 at K 2, 0.52 at K 8, 0.46 at K 12). Label-free output before scoring: NMF hit its 5000-iteration cap at K 10 (sklearn ConvergenceWarning); source sizes 35, 29, 23, 22, 15, 14, 13, 9, 8, 6; pooled 166, 35, 8, 29, 23, 12, 22, 116, 15, 38 | 0.269 (0.210 / 0.529 / 0.068); rank-averaged 0.196; failing-only chance 0.126; recall at 0.5 0.33; decoy hits 0 | top-10: +0.117 [−0.005, +0.278], p 0.033 / −0.125 [−0.314, +0.014], p 0.948; rank-averaged: +0.080 [+0.012, +0.166] / −0.092 [−0.236, +0.016] | 242 + 2 |
 
 Scored 2026-12-08 on the laptop (measured; exploratory, dev, H21b only; `results/h21/j40/report.md`). **No lead.** Both rows score 0.269 with the same per-gap values: CustomObstacles and Wall are the whole-route L8 view's (0.210, 0.529), and PedestriansOnRoad is 0.068 against m23's 0.444, near failing-only chance. Both are below m23 (intervals include 0) and level with B3-infraction (−0.018). After j41's score, a label-free check (`diag/j41-diagnostic.json`) shows K 10 did bring atoms closer to m15's small window groups (best match 0.57 for the 8-route group, 0.50 for the 4-route group, 0.91 for the 20-route group), and the gap scores still did not move. Reading: grouping routes by the dominant NMF atom of the window view adds nothing over the whole-route view on this pool. The section stops at two tries (242 + 2 = 244 methods tried). A third change would have to steer the atoms toward m15's groups, which j34's reading already called fitting to m23's axes.
+
+Audit note (2026-12-20, cite audit r30; rows unchanged, measured): the seed is not inert. It drives PCA's randomized
+solver and the randomized SVD inside `nndsvda`, so `--seed 1` or `2` gives different axis files (j40: at most one
+failing route changes atom at K 2, 3, 5; j41: adjusted Rand 0.45 to 0.71 at K 10). j41's "relative reconstruction
+error" is the share of the squared norm left.
 
 
 ### Exploratory, H21b pool, laptop j42+ (2026-12-08), change-point windows, rows written before any score
@@ -1587,6 +1600,12 @@ jump), 0.109 (j43, the segment after the split), against m23's 0.444. Reading: o
 comes from the whole 50-frame run-up, not from the frames around where the activations shift. The section stops at
 three tries (244 + 3 = 247 methods tried): the moves left in the family (a wider window, more segments) bring the
 window back toward m15's, which would be fitting to m23. Nothing is frozen and H27 was not read.
+
+Audit note (2026-12-20, cite audit r30; rows unchanged, measured): j44's reason says the weight t (T - t) / T favours
+splits near the middle. It does not: the statistic is the drop in within-segment sum of squares (ruptures' `Binseg`
+gain with `CostL2`), its expected value under no change is the same at every split, and its maximum falls in the
+outer 20% of each side 45.5% of the time against 29.3% for a uniform split (T 50, 16 dimensions). The rest of the
+reason, that a short late event can lose to a slow drift, holds in a toy (78% against 98% found).
 
 
 ### Exploratory, H21b pool, laptop j45+ (2026-12-08), sparse subspace clustering, rows written before any score
@@ -1646,8 +1665,8 @@ enter the UniAD read, and H27 is not read here.
 - **Family choice.** No row in this log describes the failing set by its extreme points (`grep -i` for archetyp,
   convex, extrem and corner found nothing on 2026-12-09). Every grouping so far puts its groups at centres (Ward,
   k-means, Gaussian mixtures, HDBSCAN), at shared parts (NMF j40-j41, dictionaries j22, B7) or at shared subspaces
-  (sparse subspace clustering j45-j47). Archetypal analysis (Cutler and Breiman 1994, Technometrics 36:338-347;
-  citation not yet checked against the ledger) writes each failing route as a convex mix of k archetypes, and each
+  (sparse subspace clustering j45-j47). Archetypal analysis (Cutler and Breiman 1994, Technometrics 36(4):338-347;
+  record verified 2026-12-20, cite audit r29) writes each failing route as a convex mix of k archetypes, and each
   archetype as a convex mix of failing routes, so the archetypes sit on the corners of the failing set. The nearest
   rows differ as follows:
   - **j40-j41 NMF** also groups routes by their largest weight, but its atoms are fitted to all routes, are only
@@ -1657,8 +1676,12 @@ enter the UniAD read, and H27 is not read here.
 - **Recipe.** `j48_archetypes.py`: m15's input exactly (L8, 50-frame window mean, standardised, PCA 32 on all
   routes, scores standardised), failing routes only. The fit alternates convex least squares (non-negative least
   squares with a heavily weighted sum-to-one row): all mixing weights, then each archetype in turn, from a
-  FurthestSum start (Mørup and Hansen 2012, Neurocomputing 80:54-63; citation not yet checked), so it has no random
-  seed. A route joins its dominant archetype (largest weight). k = 2, 3, 5, continued to 10 distinct axes (A2,
+  FurthestSum start (Mørup and Hansen 2012, Neurocomputing 80:54-63; record verified 2026-12-20; a deterministic
+  variant, since their released code starts from a random route and later drops it), so it has no random
+  seed. (Audit 2026-12-20, `results/h21/cite-audit-neurips-20261220-r29.md`: as written, the loop stops after its first
+  sweep, because its convergence test compares with an infinite previous error, so j48-j50 were scored on one-sweep
+  fits; converged, the whitened fits leave 0.930 / 0.868 / 0.736 of the variance at k 2 / 3 / 5 against 0.959 / 0.922
+  / 0.832, measured. The rows below stand as run.) A route joins its dominant archetype (largest weight). k = 2, 3, 5, continued to 10 distinct axes (A2,
   `cache_methods.axes_from_partitions`). Pooled window source first, then whole-route L8 (m23's order), so each try
   is m23 with its window grouping replaced. Tests: `tests/test_j48_archetypes.py` (on a toy triangle the fit finds
   the three corners and groups points by their nearest corner).
@@ -1812,8 +1835,10 @@ the UniAD read, and H27 is not read here.
   - **m30, j16-j17** read a trend, step sizes and net displacement, not a map from one frame to the next.
 - **Recipe.** `j56_dmd.py`: each failing route is the sequence of its valid frames in
   `results/savio/f2d-h21b/pool/frames.npz` (`driving_queries` L8, last 50 frames at most, 21 to 50), projected with
-  m15's PCA 32 exactly as `j51_swd.m15_frame_clouds` (as j53). Exact DMD (Tu et al. 2014, J. Comput. Dyn. 1:391-421;
-  citation not yet checked against the ledger) with an intercept: the frames before and after each step are centred on
+  m15's PCA 32 exactly as `j51_swd.m15_frame_clouds` (as j53). DMD (Tu et al. 2014, J. Comput. Dyn. 1(2):391-421;
+  record verified 2026-12-20, cite audit r28; first written "exact DMD", but the lifted operator below is the
+  projected-DMD one, which shares exact DMD's eigenvalues and differs from its operator Y X_r^+ by a median 20% here,
+  measured) with an intercept: the frames before and after each step are centred on
   their own means, so the operator A does not change when the whole route is moved and carries none of m15's
   location. The snapshot matrix is truncated to rank r = 8 and A is lifted back to the shared PCA 32 basis
   (A = U Atilde U^T, 32 x 32 of rank 8), so all routes' operators live in one basis. **Why r = 8, fixed before any
@@ -1877,9 +1902,9 @@ the UniAD read, and H27 is not read here.
   with Euclidean frame distances. No persistence library is installed (ripser, gudhi, giotto-tda, persim and dionysus
   checked on 2026-12-09; installing needs the network), so this is a small numpy version: H0 from Kruskal's union-find,
   H1 by Z/2 reduction of the triangle boundary matrix (the standard algorithm; Edelsbrunner, Letscher and Zomorodian
-  2002; citation not yet checked against the ledger), triangles only up to the enclosing radius, where the complex is a
+  2002, Discrete Comput. Geom. 28(4):511-533; record verified 2026-12-20, cite audit r28), triangles only up to the enclosing radius, where the complex is a
   cone and every loop has died (asserted). Each diagram becomes a persistence landscape (Bubenik 2015, JMLR 16:77-102;
-  not yet checked against the ledger): 5 layers sampled at 50 radii from 0 to the largest finite death over all failing
+  record verified 2026-12-20, cite audit r28): 5 layers sampled at 50 radii from 0 to the largest finite death over all failing
   routes, per dimension. The H0 and H1 blocks are each centred and scaled to unit total variance (j56's
   `equal_blocks`), so loops and branches carry equal weight. The distance is Euclidean, so Ward (m15's and m23's
   linkage) is exact. Ward at k = 2, 3, 5, continued to 10 distinct axes (A2), largest first within a k; pooled window
@@ -1926,8 +1951,8 @@ Laptop worker 20261209-142750-25572. One family, at most 5 tries. Exploratory, d
 the UniAD read, and H27 is not read here.
 - **Family choice.** No row in this log describes a route by the signature of its frame path (`grep -i` for
   signature, lead-lag and iisig found nothing on 2026-12-09), and j59's report names a version that uses the order
-  of frames as not run. The truncated path signature (Lyons 1998; Chevyrev and Kormilitzin 2016, arXiv:1603.03788;
-  neither yet checked against the citation ledger) lists the iterated integrals of the path through activation
+  of frames as not run. The truncated path signature (Lyons 1998, Rev. Mat. Iberoam. 14(2):215-310;
+  Chevyrev and Kormilitzin 2016, arXiv:1603.03788; both records verified 2026-12-20, cite audit r28) lists the iterated integrals of the path through activation
   space. Level 1 is the total increment. Level 2 holds the ordered products of increments, and its antisymmetric part
   is the signed area swept between each pair of coordinates, which changes when frames are reordered. Level 3 holds
   ordered triples. The nearest rows differ as follows:
@@ -2001,12 +2026,15 @@ the UniAD read, and H27 is not read here.
     be aligned with the components.
 - **Recipe.** `j65_bicluster.py`: each failing route is m15's point (window mean of `driving_queries` L8, standardised,
   PCA 32 on all routes, scores standardised; `j59_topo.failing_clouds`). Spectral co-clustering (Dhillon 2001,
-  sklearn `SpectralCoclustering`, `random_state` 0; not yet checked against the citation ledger) needs a non-negative
+  KDD pp. 269-274, sklearn `SpectralCoclustering`, `random_state` 0; record verified 2026-12-20, cite audit r28) needs a non-negative
   matrix, so each score is split into its positive and negative parts (64 columns, as j40): a column is one component
   in one direction. Co-clustering at k cuts routes and columns into k paired blocks. Each route is in exactly one
   block at each k; an axis is a block's routes. k = 2, 3, 5, continued to 10 distinct axes (A2), largest first within
   a k; pooled window source first, then whole-route L8 (m23's order, as j59 and j62). Co-clustering scales each route
-  by its total mass, so it reads a route's profile over the columns, not its size. Tests: `tests/test_j65_bicluster.py`
+  by its total mass, so it reads a route's profile over the columns, not its size. (Corrected 2026-12-20, cite audit
+  r28: the scaling does not make the grouping blind to size. Rescaling every failing route to unit mass changes the
+  k = 2 and k = 3 partitions almost completely, adjusted Rand index −0.04 and 0.03, and k = 5 to 0.32, while other
+  seeds and a global rescaling leave them unchanged, 0.97 to 1.00; measured.) Tests: `tests/test_j65_bicluster.py`
   (planted 15-route, 3-component block recovered with all its routes and components in 10 of 10 draws, at most 2 noise
   routes joining; sign split; co-membership distance; determinism under a seed).
 - **Label-free checks** printed by the script before scoring: the co-membership distance between two routes is the
@@ -2056,10 +2084,11 @@ the UniAD read, and H27 is not read here.
 - **Recipe.** `j67_community.py`: each failing route is m15's point (window mean of `driving_queries` L8, standardised,
   PCA 32 on all routes, scores standardised; `j59_topo.failing_clouds`). Two failing routes are linked when each is
   among the other's k = 10 nearest (Euclidean, unweighted). Louvain (Blondel et al. 2008, networkx 3.6.1
-  `louvain_communities`, seed 0; not yet checked against the citation ledger). Leiden (Traag et al. 2019) is not
-  installed (no leidenalg or igraph; networkx's `leiden_communities` only dispatches to backends that are absent), so
-  the defect Leiden fixes, a Louvain community that is internally disconnected, is handled by splitting each community
-  into its connected parts. One-route parts are not axes. Axes: communities at resolution gamma = 1, then 2, 4, 8, ...
+  `louvain_communities`, seed 0; record verified 2026-12-20, cite audit r27). Leiden (Traag et al. 2019, record
+  verified) is not installed (no leidenalg or igraph; networkx's `leiden_communities` only dispatches to backends that
+  are absent). Louvain communities can be badly connected and, in the worst case, disconnected (Traag's abstract);
+  splitting each community into its connected parts removes only the disconnected case (wording corrected 2026-12-20,
+  r27). One-route parts are not axes. Axes: communities at resolution gamma = 1, then 2, 4, 8, ...
   (finer as gamma grows), largest first within a gamma, distinct ones only, until 10 (A2's coarse-to-fine schedule
   with gamma in place of k). Pooled window source first, then whole-route L8 (m23's order, as j59, j62 and j65).
   k = 10, unweighted edges, the gamma schedule and the split rule were fixed before any H21b output was seen. Tests:
@@ -2113,8 +2142,8 @@ the UniAD read, and H27 is not read here.
   as directions; m47 (random-forest leaves) is the fallback family, already run once.
 - **Recipe.** `j69_ica.py`: each failing route is m15's point (window mean of `driving_queries` L8, standardised, PCA
   32 on all routes, scores standardised; `j59_topo.failing_clouds`). FastICA (Hyvarinen 1999, sklearn 1.9.0, logcosh
-  contrast, unit-variance whitening, `random_state` 0, at most 2,000 iterations; not yet checked against the citation
-  ledger) is fitted on the 174 failing routes with 32 components. Each source is turned so its longer tail is positive
+  contrast, unit-variance whitening, `random_state` 0, at most 2,000 iterations; record verified 2026-12-20, cite
+  audit r27; sklearn's own reference is Hyvarinen and Oja 2000) is fitted on the 174 failing routes with 32 components. Each source is turned so its longer tail is positive
   (the sign of its skewness), and each route gets a robust z score on it: (source − median) / (1.4826 × median
   absolute deviation). A component's axis is the routes with robust z above 2. Components are taken in order of
   excess kurtosis, highest first; an axis of fewer than 2 routes or equal to one already kept is skipped, until 10
@@ -2247,7 +2276,8 @@ the UniAD read, and H27 is not read here.
   at most 2 others, in 5 of 5 draws; axes distinct and deterministic).
 - **Label-free checks** printed by the script before scoring: fit (1 minus relative residual norm), iterations,
   term weights, the frame where each time profile peaks and the largest entry of each component profile, the
-  largest absolute Tucker congruence between two terms (near 1 means two terms nearly cancel, a degenerate fit), axis
+  largest absolute Tucker congruence between two terms (near −1 signed means two terms nearly cancel, a degenerate
+  fit; near +1 would mean two near-copies; corrected 2026-12-20, r27: the signed values are −0.917 and −0.944), axis
   sizes, routes in no axis and in two or more, stability (best-match Jaccard of the axes to those from 5 random ALS
   starts and from 5 random 80% subsamples of the failing routes), and j65's co-membership checks against m15's points
   beside Ward's yardstick. `match.py` gives best-match Jaccard to m15's and m23's axes.

@@ -22,20 +22,31 @@ one direction. Each source is pooled round-robin with whole-route L8, the source
 
 - **j65, spectral co-clustering** (Dhillon 2001, sklearn `SpectralCoclustering`). At k = 2, 3, 5, continued to 10
   distinct axes, it cuts routes and columns into k paired blocks. Each route is in exactly one block at each k; an
-  axis is a block's routes. Co-clustering scales each route by its total mass.
+  axis is a block's routes. Co-clustering scales each route by its total mass. (Added 2026-12-20, cite audit r28:
+  that scaling does not make the grouping blind to a route's size. Rescaling every failing route to unit mass changes
+  the k = 2 and k = 3 partitions almost completely, adjusted Rand index −0.04 and 0.03, and k = 5 to 0.32, while
+  other seeds and a global rescaling leave them unchanged, 0.97 to 1.00; measured.)
 - **j66, plaid layers** (Lazzeroni and Owen 2002, binary least squares as Turner et al. 2005), on the same matrix
   minus its grand mean. No route effect is removed, so a route's size is kept. A layer is a block of routes and
   columns with one constant excess mu > 0. A route or column joins if its mean over the other side exceeds mu / 2,
-  and stays only if the layer fits at least 70% of its block sum of squares (biclust's default release 0.7). The
+  and stays only if the layer fits at least 70% of its block sum of squares (biclust's default release 0.7; biclust
+  also divides each sum by its degrees of freedom, which j66 does not; for a constant layer that multiplies the 30%
+  by 1 − 1 / (cells in the block)). The
   search starts once from each route. A layer is kept while its importance (routes x columns x mu²) beats a layer
   fitted on each of 3 shuffles of the residual, up to 10 layers. An axis is one layer's routes, so a route can be in
   several axes or in none.
 
-Neither citation has been checked against the citation ledger yet.
+Citations: Dhillon 2001 (KDD pp. 269-274), Lazzeroni and Owen 2002 (Statistica Sinica 12(1):61-86) and Turner,
+Bailey and Krzanowski 2005 (Comput. Stat. Data Anal. 48(2):235-254): records verified on 2026-12-20 (cite audit r28,
+`results/h21/cite-audit-neurips-20261220-r28.md`). Turner et al.'s abstract and body were not read; the binary
+least-squares update, the release rule, the default 0.7 and the 3 shuffles were checked against biclust's code
+(`R/plaid.r`, an adaptation of Turner's code, as its help page says).
 
 Two design changes were made to j66 after running it on H21b but before any score. Both used activations only, not
-labels. First, release applied once at the end emptied every layer. Applied at each update, as biclust does, it still
-emptied the layer grown from the leading singular pair of the residual. That start grows a diffuse block of 37 routes
+labels. First, release applied once at the end emptied every layer. Applied at each update, it still
+emptied the layer grown from the leading singular pair of the residual. (Corrected 2026-12-20, cite audit r28: this
+sentence first said "as biclust does". biclust's `plaid.r` updates membership for `iter.layer` steps and only then
+prunes, alternating rows and columns, in a separate phase that adds no member; that is closer to the first version.) That start grows a diffuse block of 37 routes
 x 19 columns at mu 0.67 (measured with release off). This happened both on H21b and on its shuffles, so j66 had no
 layer at all. Second, one start per route fixed this. The first layer on H21b had importance 236, and the shuffles gave
 0 to 37 (measured).
@@ -76,7 +87,8 @@ Each row was committed before its score: j65 in `5079e51` and j66 in `09b295c`.
 - **j65** is the recipe as briefed.
 - **j66** changes one thing, the algorithm. Its reason is j65's label-free output: m23's 7-route and 4-route axes
   were missing from j65's pool. Co-clustering's scaling removes route size, and these groups are defined by their
-  size. Plaid keeps size and lets a route sit in no layer.
+  size. (The first half is wrong, cite audit r28: the scaling does not remove size; see the Method. The reason as
+  written is kept, because it is the reason j66 was chosen for.) Plaid keeps size and lets a route sit in no layer.
 
 ## Reading
 
