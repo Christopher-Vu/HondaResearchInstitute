@@ -69,13 +69,13 @@ activations, behaviour and frame captions with one blind model}
 Teams that test a driving model in simulation need its failures sorted into
 groups with a shared cause, without labels. We ask which signal groups them
 best: the model's activations, the car's logged behaviour, or a language
-model's descriptions of the camera frames. We score each method on how well it
+model's descriptions of the camera frames. We score how well each method
 recovers Fail2Drive's known failure types, with one model (UniAD) whose test-pool outcomes
 % review 2026-12-13 r22 fix (b), concern 143: "whose outcomes stayed unseen" -> "whose test-pool outcomes"; UniAD's seed-24 dev screen was driven before the tag and its coverage and two rule units were seen (Section 3 of this paper; docs/prereg-views.md:74-76; docs/JOURNAL.md, 2026-11-19 entry "The UniAD read is one command, tested on the dev screen only"); only the test pool, seeds 101-106, was blind
 stayed unseen until a pre-registered read. We also contribute the evaluation
 protocol: types admitted by a fixed rule, a rank-averaged best-match score
 compared with behaviour by a pair bootstrap, and floors from random groups,
-added after the read. Three findings follow.
+added after the read.
 % measured: caption UniAD primary +0.048 [0.010, 0.114]; pooled primary +0.065 [0.030, 0.095] (docs/research/comparison-table.md, Final UniAD read)
 % measured: UniAD 2 primary units, 16 + 11 = 27 failing routes (docs/research/comparison-table.md:7-8); review 2026-12-08 fix (b)
 % design: pooled caption rule recorded after the interim read, awaiting Chris's confirmation (docs/prereg-views.md:55-60; docs/STATUS.md:15); review 2026-12-08 r2 fix (d)
@@ -84,29 +84,33 @@ First, in the pre-registered comparison, grouping a language model's description
 of the camera frames before each failure is the only method that ranks above
 behaviour on all three models and pooled, though only UniAD was blind
 (UniAD, two units with 27 failing routes, $+0.048$ $[0.010, 0.114]$;
-pooled $+0.065$ $[0.030, 0.095]$, under a pooling rule for the caption row that
-is not yet confirmed). It
-describes what is in view and does not read the driving model.
+pooled $+0.065$ $[0.030, 0.095]$, under an unconfirmed pooling rule for the
+caption row). It reads what is in view, not the driving model.
+% review 2026-12-20 r41 fix (d), concern 250 (paid for here, no fact lost): "under a pooling rule for the caption row that is not yet confirmed" -> "under an unconfirmed pooling rule for the caption row", the introduction's wording; "It describes what is in view and does not read the driving model" -> "It reads what is in view, not the driving model"; with the cuts tagged under Second and Third below, they pay for the two clauses added under Second
 % measured (post hoc): retention = UniAD floor ratio / SimLingo floor ratio: img-mean 1.16, query-mean 1.01, caption 0.93, B3-infraction 0.61, B3-behaviour 0.45, m40 0.36, B7-pool 0.35, m23 0.27 (dashboard/src/data/transfer.json, made by docs/mock-paper/figures/make_figures.py)
 % measured (post hoc): B3-behaviour 0.95 on UniAD (docs/mock-paper/figures/make_figures.py; floors from results/h21/chance-floor/chance.json null2 best_size_mean; scores from report.md section C)
 % design: each window-mean view is "the mean over the approach window: 12.5 s before the failure step" (docs/prereg-views.md:103); retention defined in place as the share of the score-to-floor ratio kept (Section 4.2)
 % review 2026-12-11 r20 fix (b), concern 116, reapplied 2026-12-12 after d567ae8: "kept their score-to-floor ratio" gave the rows that held a word and the rows that fell numbers; the three are 0.93 (caption), 1.01 (query-mean), 1.16 (img-mean) (dashboard/src/data/transfer.json uniadRatio / simlingoRatio: 2.513 / 2.706, 2.545 / 2.514, 2.252 / 1.937; research/findings.md:13-15, "img-mean 116%, query-mean 101%, caption 93%"); written as a share, like d567ae8's "kept 0.27 to 0.45 of theirs"
+% review 2026-12-20 r41 (concern 250, layout): the two clauses below added two abstract lines and the Finding 2 bullet one line, which put the PDF at 25 pages; paid for with no fact lost: "Three findings follow." cut (First, Second and Third follow); "We score each method on how well it recovers" -> "We score how well each method recovers"; "which the activation search had used" -> "used by the activation search"; "a floor from random groups" -> "a random-group floor"; "two activation views that average the model's tokens over a window" -> "that average over a window" (Section 1 and Table 1 say what is averaged); "the two search finalists" -> "both search finalists"; "grouping by the simulator's infraction log" -> "the simulator's infraction log"
 Second, in a descriptive analysis added after the read, we divide each score by
-a floor from random groups. From SimLingo's test pool, which the activation
-search had used, to the blind model, captions and two activation views that
+a random-group floor. From SimLingo's test pool, used by the activation
+search, to the blind model, captions and two activation views that
 % review 2026-12-12 r21 fix (d), concern 134 (r20 open item): the abstract gave retention as decimals (0.93; 0.27 to 0.45; 0.61) beside a floor ratio (0.95 times), while the introduction and Sections 4.2 and 6 say "93% or more"; shares now read as percentages everywhere, ratios as decimals; same values (transfer.json; research/findings.md:13-15)
-average the model's tokens over a window before each failure kept 93\% or more
-of their score-to-floor ratio. Behaviour, a sparse-dictionary rival and the two search
-finalists kept 27\% to 45\% of theirs, grouping by the simulator's infraction
-log kept 61\%, and behaviour sits at the floor on the blind model (0.95 times).
+average over a window before each failure kept 93\% or more
+of their score-to-floor ratio. Behaviour, a sparse-dictionary rival and both search
+finalists kept 27\% to 45\% of theirs, the simulator's infraction
+log kept 61\%, and behaviour sits at the floor on the blind model (0.95 times),
+where no row is clearly past chance. A locked test of one finalist on two fresh
+SimLingo seeds read no conclusion.
+% review 2026-12-20 r41 fix (c), concern 250: the abstract gave Finding 1's blind lead over behaviour and Finding 2's retention without the two reads that bound them; both are in the body (Section 4.2) and neither was in the abstract or Section 1. (1) "No row is clearly past chance on UniAD" (Section 4.2 heading): under null 2 and the post hoc bar 0.05/16 = 0.003125, query-mean's share is 0.00304 and the caption row's 0.00325, and both sampling intervals contain the bar (results/h21/chance-floor/report.md:21-27); the caption row's floor ratio is 2.51 (Table 2), so without this clause a reader takes the blind lead as clear of chance. (2) H27, the only locked test of whether a finalist's level held off its search pool, read no_conclusion: m23 1.27 times the floor on fresh seeds 27 and 28, between the bars 1.2 and 1.7 (results/h27/report.md:7-12; Section 4.2, Fresh seeds); the abstract reported the post hoc fall of the finalists and not the locked read of it. "one finalist": only m23's ratio decides (Appendix E)
 % measured: A2 87.1%, A0 88.0%, +1.0 points [-4.1, 8.0], 34 routes (results/closed-loop/score-P.json)
 % measured: TF++ A2 79.8%, A0 87.4%, +7.7 points [0.0, 16.3], p 0.027, Holm level 0.025, not passed; 27 routes (results/closed-loop/score-T.json, holm.json)
+% review 2026-12-20 r41 (concern 250, layout): "did not pass on either of two planners" -> "passed on neither of two planners"; "PlanT 2.0 did not measurably improve (87.1% against 88.0% failing; +1.0 points [-4.1, 8.0])" -> "PlanT 2.0 failed 1.0 points less ([-4.1, 8.0]), no measurable change", the TF++ sentence's form, which also gives no failure rates (both lanes' rates are in Section 5); "which misses" -> "missing"; "improved by a similar amount" -> "improved about as much"
 Third, in a pre-registered closed-loop test, retraining on scenarios written
-from the caption groups did not pass on either of two planners. PlanT~2.0
-did not measurably improve (87.1\% against 88.0\% failing; $+1.0$ points
-$[-4.1, 8.0]$). TF++ failed 7.7 points less ($[0.0, 16.3]$, one-sided
-$p = 0.027$), which misses the corrected level of 0.025; its generic and
-hazard-targeted versions improved by a similar amount (descriptive).
+from the caption groups passed on neither of two planners. PlanT~2.0
+failed 1.0 points less ($[-4.1, 8.0]$), no measurable change. TF++ failed 7.7 points less ($[0.0, 16.3]$, one-sided
+$p = 0.027$), missing the corrected level of 0.025; its generic and
+hazard-targeted versions improved about as much (descriptive).
 \end{abstract}
 
 \section{Introduction}
@@ -168,15 +172,18 @@ make four contributions.
         activation views kept 93\% or more of their level from SimLingo to the blind model,
         while behaviour, a sparse-dictionary rival and the two search finalists
         kept under half of theirs and the infraction log about three fifths. On
-        UniAD, behaviour itself scores at the floor.
+        UniAD, behaviour scores at the floor and no row is clearly past chance.
+        A locked test of one finalist on two fresh SimLingo seeds read no conclusion.
+        % review 2026-12-20 r41 fix (c), concern 250: as in the abstract (results/h21/chance-floor/report.md:21-27; results/h27/report.md:7-12); "behaviour itself scores" -> "behaviour scores"
   \item \textbf{Finding~3} (pre-registered, closed loop; Section~\ref{sec:loop}).
         Retraining two planners on scenarios written from the caption groups
         passed on neither after correction for the two tests. On TF++ every
         fine-tuned version failed less by a similar amount (descriptive), so the
         gain is not shown to come from the caption groups.
 \end{enumerate}
-The study makes no claim about real vehicles or about other domains. It tests
-the recovery of known groups, not the discovery of unknown ones.
+% review 2026-12-20 r41 fix (d), concern 250 (paid for here, no fact lost): "The study makes no claim about real vehicles or about other domains. It tests the recovery of known groups, not the discovery of unknown ones." -> one sentence, "of unknown groups" ("failure" cut so it fits on one line, a line that pays for the Finding 2 bullet's new line); recovery of known groups as the proxy is stated in the second paragraph ("We therefore score the recovery of failure groups that a benchmark knows"); checklist item 10 quotes this sentence's first part, which is unchanged in content
+The study makes no claim about real vehicles, other domains or the discovery
+of unknown groups.
 
 \section{Related work}
 \label{sec:related}
@@ -597,7 +604,8 @@ B3-behaviour  & 0.029 & 0.95 & --- & 0.586 \\
 \end{tabular}
 \end{table}
 
-\subsection{Finding 2 (post hoc): what held on the blind model}
+% review 2026-12-20 r41 fix (b), concern 252: "what held" claimed that something held on UniAD, where no row is clearly past chance (results/h21/chance-floor/report.md:21-27; this section's last paragraph), retention has no interval (Section 6 and Appendix G, Post hoc analyses), and "held" is H27's locked bar word (1.7 or above; results/h27/report.md:12-13), which the locked reading did not reach (m23 1.27); the heading now names what the section measures
+\subsection{Finding 2 (post hoc): levels against chance on the blind model}
 \label{sec:f2}
 
 % review 2026-12-08 r3 fix (d): wrapfigure -> top float, plot and caption side by side; the wrap overran the page and the bottom table
@@ -621,7 +629,9 @@ same model.
 % design: SimLingo test pool was the dev pool for rounds 1-2 (docs/prereg-views.md, Data); no third round (docs/STATUS.md, 2026-11-18 ~19:30 entry "Round 2 closed (A4)"); review 2026-12-08 r3 fix (b)
 On SimLingo this is the test pool, which the activation search had used in both
 of its rounds. This analysis was not planned, was done after all scores had
-been seen, and is descriptive. We call a row's floor ratio on UniAD divided by
+% review 2026-12-20 r41 fix (c), concern 251: the count of post hoc checks was given only in Section 6, Appendix G and checklist item 7, while this section prints nine of them (selection-inflation, h27-selection-inflation, best-of-n-null, pool-size, h27-pool-size, h27-three-seed-robust, h27-three-seed-bca, h27-seed-pairs, h27-window-topk; tags below) with no word on how many there are; 38 and "all descriptive" as in Section 6 (folder list in its tag); none is corrected (Section 6, "Many intervals, none corrected"; checklist item 7); the chance floor itself (chance-floor) is not among the 38; H27's locked reading is not post hoc and is not counted; fits on the paragraph's last line, so no line is added
+been seen, and is descriptive. So are Section~\ref{sec:discussion}'s 38 dev-pool and H27
+checks, none corrected. We call a row's floor ratio on UniAD divided by
 its floor ratio on SimLingo its \emph{retention}.
 
 % measured (post hoc): retention = UniAD floor ratio / SimLingo floor ratio: img-mean 1.16, query-mean 1.01, caption 0.93, B3-infraction 0.61, B3-behaviour 0.45, m40 0.36, B7-pool 0.35, m23 0.27 (dashboard/src/data/transfer.json, made by docs/mock-paper/figures/make_figures.py)
@@ -679,7 +689,8 @@ views' intervals against behaviour include 0 (Table~\ref{tab:uniad}).
 % review 2026-12-11 r18 tag fix: in-sample-reference.json holds the single-seed and two-seed pools only; the three-seed 2.11 is results/h27/read.json in_sample_ratio_m23 2.1088 and results/h21/pool-size/draws.json n100-full m23 2.107, where B3-infraction is 2.376, inside 2.00-2.42
 % measured: single seeds s24, s25, s26 admit 1, 2 and 2 primary units with 52, 56 and 66 failing routes (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json); review 2026-12-08 r3 fix (d)
 % review 2026-12-13 r23 fix (b), concern 154 (follows r22's concern 148): "Pool size matters for these ratios" stated a cause; the evidence below is a change with the pool that comes with a change in unit count (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json: s24-s26 m23 1.087, 1.011, 1.042 on 52-66 failing routes; two-seed 1.638-1.995; three-seed 2.11), and on 20 draws the subsets no longer clearly show a size effect (results/h21/h27-pool-size/report.md:10-16); one character shorter
-These ratios change with the pool. On the dev pool (seeds 24--26), m23's
+% review 2026-12-20 r41 fix (c), concern 251: the dev pool's status ("Seeds 24-26 ... are a dev pool and never count as evidence", docs/prereg-views.md:76; Section 3) was stated only in Section 3, and this paragraph argues from dev-pool ratios; the paragraph's last line had room
+These ratios change with the pool. On the dev pool (seeds 24--26, never evidence), m23's
 ratio is about 1.0 on a single seed, 1.64 to 2.00 on two seeds and 2.11 on all
 three, while the infraction log stays near 2 at every size. A single seed
 admits only one or two primary units (52 to 66 failing routes; UniAD has two

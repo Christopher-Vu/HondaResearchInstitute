@@ -79,6 +79,31 @@ were never committed; review r40's 42-cell check was not redone.
 
 ---
 
+## 2026-12-20 — Review round 41: the mock paper's abstract states the reads that bound its claims
+
+Laptop worker 20261220-104747-1708 ran hostile review round 41 on the NeurIPS mock paper. An earlier attempt stopped
+at a usage limit after one edit, which left the PDF one page too long; this attempt kept the edit, made room for it
+and finished the round. Review: `results/h21/review-20261220-r41.md`.
+
+- **Abstract and introduction (concern 250).** Both now say that on UniAD, the blind model, no row is clearly better
+  than random groups, and that the locked fresh-seed test (H27) of one search finalist read no conclusion. Before,
+  they gave the caption row's lead over behaviour and the finalists' fall, but not these two limits. To keep the
+  page count, the abstract lost wording but no fact; PlanT's failure rates now appear only in Section 5, as TF++'s
+  already did.
+- **Section 4.2 (concerns 251 and 252).** It now says that the dev-pool and H27 checks it reports are part of 38 post
+  hoc checks with no correction across them, and that the dev pool (seeds 24-26) never counts as evidence. Its
+  heading no longer says "what held", because nothing on UniAD is clearly past chance and "held" is H27's word for a
+  bar that the locked reading did not reach.
+- **Recorded, not fixed (253-255).** The abstract does not say that the blind lead comes from one of the two UniAD
+  failure types, or that retention has no interval; the body says both. Section 4.1's heading is the plan's own
+  wording. The abstract has no spare line for either.
+- **Build (measured).** 24 pages, references start on page 9, no undefined references or overfull boxes, and every
+  page has the same line count as round 40.
+- **Still open.** Exact-PCA groups for the test pool, TF++ and UniAD; the two owner questions from round 38 (Jerry
+  and Chris). No score moved.
+
+---
+
 ## 2026-12-20 — Review round 40: the mock paper's Section 3 now matches the code
 
 Laptop worker 20261220-085231-4001 took code audit round 32's list of five places where the NeurIPS mock paper's
