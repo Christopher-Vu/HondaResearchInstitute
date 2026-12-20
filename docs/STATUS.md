@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-20 PT 10:55 (consistency r5: D37, reviews r39-r40 and labels added; the answer is unchanged)
+Last updated: 2026-12-20 PT 12:00 (consistency r5, `results/h21/consistency-20261220-r5/report.md`: D37 and reviews r39-r40 added, labels and three report roundings fixed; the answer is unchanged)
 
 ## Needs Chris (each ~8 h Savio window)
 
