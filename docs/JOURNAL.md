@@ -3,6 +3,32 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Review round 40: the mock paper's Section 3 now matches the code
+
+Laptop worker 20261220-085231-4001 took code audit round 32's list of five places where the NeurIPS mock paper's
+Section 3 said less than the code does, and fixed them in the paper. Review: `results/h21/review-20261220-r40.md`.
+
+- **What changed in print.** The PCA (principal component analysis, the step that compresses each route's summary)
+  is now called approximate, since sklearn's default solver picks a seeded randomized method for these data sizes.
+  Table 1 says how m23 and m40 merge their two lists (in turn, skipping near-copies with Jaccard 0.8 or more), that
+  the infraction log's "no infraction" group never forms on SimLingo, and that the window is 50 frames (12.5 s). The
+  Rows paragraph adds that 4-5% of dev-pool and H27 routes have fewer frames than that. The chance floor's best size
+  on SimLingo is named as the largest that fits (35 routes). Each claim names only the pools that were checked.
+- **D38 is in the paper.** Once the paper says the PCA is approximate, a reader needs to know whether the locked
+  fresh-seed reading depends on it. One post hoc sentence in Appendix E says it does not (m23 reads 1.25 under exact
+  PCA against the stored 1.27, the same class), that one m40 interval moves with the PCA seed, and that the test
+  pool's, TF++'s and UniAD's groups were not rebuilt. The count of post hoc checks goes from 37 to 38 in four places.
+- **Other items.** `results/h21/selection-inflation/report.md` has a dated note that m23 and m40 were frozen before
+  seeds 25 and 26 were cached. A script found that all 42 cells of Appendix A's table match
+  `docs/research/comparison-table.md`.
+- **Build (measured).** 24 pages, references start on page 9, no undefined references or overfull boxes, and every
+  page has the same line count as before; the words added were paid for by shorter wording elsewhere, with no fact
+  lost.
+- **Still open.** Exact-PCA groups for the test pool, TF++ and UniAD; the two owner questions from round 38 (for Jerry
+  and Chris).
+
+---
+
 ## 2026-12-20 — D38: the locked H27 reading does not depend on the PCA approximation
 
 Laptop worker 20261220-081041-3801d followed up code audit round 32, which found that m03 (the recipe behind m23, m40
