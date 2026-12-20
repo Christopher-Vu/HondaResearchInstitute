@@ -3,6 +3,32 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Citation audit round 28: methods j56-j66 and the mock paper's Sections 4 and 5 checked
+
+Laptop worker 20261220-025230-2801 checked the sources behind the next block of the dev-pool search's methods and
+behind every citation in Section 4 (Results) and Section 5 (retraining) of the mock paper. Nothing was rescored, and
+no algorithm, score or table row changed.
+
+- **Methods j56 to j66** use dynamic mode decomposition (DMD, a per-route linear rule from one frame to the next),
+  persistent homology (the loops and clumps in a route's frame cloud), path signatures (iterated integrals of the
+  frame path) and biclustering (blocks of routes together with the components they share). All eight cited works
+  now have checked records at Crossref, OpenAlex, arXiv or the journal's page; before today all were "not yet
+  checked".
+- **Three descriptions were wrong and are fixed** in docstrings, reports and `VARIANTS.md` recipe bullets. j56 called
+  its operator "exact DMD"; it is the projected one, which has the same eigenvalues but differs from the exact
+  operator by a median 20% here (measured). j65 said co-clustering's scaling makes it blind to a route's size; on this
+  data rescaling each route to unit mass changes the k = 2 and 3 groupings almost completely (adjusted Rand index
+  0.03 or less, measured), so the premise of j66's stated reason was wrong (its score stands). And j65's report said
+  j66 prunes "as biclust does"; biclust prunes in a separate phase after growing. Two smaller naming points are fixed
+  too (sklearn's scaling is not "bistochastic"; biclust's release uses degrees of freedom).
+- **Sections 4 and 5 of the mock paper hold.** Section 4 cites nothing; Section 5's three citations (PlanT 2.0, Holm's
+  procedure, Bench2Drive) match their records and say what the sources say. Nothing in the paper was edited.
+
+Commits `ba1341bb` (fixes) and the report commit. Details, evidence tables and what is still unread:
+`results/h21/cite-audit-neurips-20261220-r28.md`.
+
+---
+
 ## 2026-12-20 — Citation audit round 27: methods j67-j75 and the mock paper's method section checked
 
 Laptop worker 20261220-015228-2701 checked the sources behind the next block of the dev-pool search's methods and
