@@ -27,6 +27,30 @@ Commits `be1e0a93` (fixes) and the report commit. Details, the evidence tables a
 
 ---
 
+## 2026-12-20 — Mock review round 36: three-seed grid share printed with a fair count, chance shares reworded
+
+Laptop worker 20261220-015228-3601 ran round 36 of the hostile mock review of `docs/mock-paper/neurips/main.tex`.
+No score was computed and no score moved.
+
+- **Appendix G now says what D32 found on all three fresh seeds.** D32 (a post hoc check of metric, unit weighting
+  and unit admission on seeds 27 to 29) found that the infraction log's lead over behaviour, gone at the plan's
+  settings, clears in 113 of 144 other settings. But 72 of those 113 are one scoring repeated: three admission rules
+  keep only CustomObstacles on this pool, and weighting cannot change a one-unit score. Counted once, it is 49 of 80
+  (61%, recounted here from D32's `results.json`), lower than two seeds' 75%, while 78% would read higher. So the paper
+  prints both counts and says the lead never clears at the plan's units and weighting. The count of post hoc checks
+  goes from 35 to 36.
+- **One wording error in the chance-floor paragraph is fixed.** The paper called the "conservative" chance shares
+  (counted at the low end of each rounded score, which is what the 0.31% bar is applied to) the share of draws that
+  reach the score. At the score the shares are lower (for example 0.28% against the printed 0.30% for query-mean).
+  The pass rule and Table 2's caption now name the low end; no reading changes.
+- **Left as it is:** Section 4.2's seed-29 sentence, because no body line freed; Appendix E already carries D29's
+  qualifier. The build still meets the gate: 24 pages, every page the same length, body ending on page 9.
+
+Commits `36cf42c1` (paper and PDF) and the review commit. Details, the cell-by-cell table and the open items for round
+37: `results/h21/review-20261220-r36.md`.
+
+---
+
 ## 2026-12-19 — Citation audit round 26: methods j93-j112 and the related-work section checked
 
 Laptop worker 20261219-215252-2601 checked the sources behind one more block of the dev-pool search's methods and
