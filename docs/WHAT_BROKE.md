@@ -8,6 +8,32 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-20 — The j22 and j23 dictionaries trained 0.88 of one pass, not 20 epochs
+
+Expected: `j22_dict.py` trains `MiniBatchDictionaryLearning` for 20 epochs (`max_iter` 20), as the row and the report
+say. What happened (measured, label-free, sklearn 1.9.0): `max_iter` is only a cap. sklearn's
+default early stop (`tol` 1e-3 on the per-atom change of the dictionary between minibatches) ended every j22 and j23
+fit, at seeds 0 to 3, after 101 steps of 256 frames: 0.88 of one pass over the 29,279 frames (`n_iter_` 1). With
+both early stops off, 20 passes (2,300 steps) lower the objective per frame only from 6.68 to 6.62, but the source
+axes then match the scored ones at best-match Jaccard 0.34 to 1.0. Found by cite audit r31. What we did: no code or
+score changed; the docstring, the report and a note in `VARIANTS.md` say so
+(`results/h21/cite-audit-neurips-20261220-r31.md`). Lesson: read `n_iter_` or `n_steps_` after a fit before
+reporting an epoch count; a library's `max_iter` is a ceiling.
+
+## 2026-12-20 — j18's BIC choice was bought by singular mixture components
+
+Expected: `j18_gmm.py` picks the Gaussian mixture with the lowest BIC over K in {4, 6, 8, 12} and diagonal or full
+covariance, then ranks components by the mean log density of their routes, most atypical first. What happened
+(measured, label-free): the chosen full-12 fit has four components of 15, 19, 20 and 32 routes in 32 dimensions,
+fewer than the 33 points a full covariance needs. Their covariances are singular and held up only by sklearn's
+`reg_covar` (1e-6, which is exactly their smallest eigenvalue), so their densities are very high: those 86 routes add
++4,967 to a total log-likelihood of +763, and that buys the BIC win. With `reg_covar` 1e-4 BIC picks full-8
+(adjusted Rand 0.26 with the scored partition); with 1e-2, diagonal-12. The same collapse ranks the three smallest
+components last by density, so j19's reason (the 14-of-15 component "ranks last") describes a numerical artefact, not
+a typical group. All eight grid fits converged. Found by cite audit r31. What we did: no code or score changed; the
+docstring, the report and a note in `VARIANTS.md` say so. Lesson: a full-covariance mixture needs more points per
+component than dimensions, or a covariance floor chosen on purpose, before its likelihood or BIC means anything.
+
 ## 2026-12-20 — A rank correlation's point fell outside its own pair-bootstrap interval
 
 Expected: D35 (`results/h21/h27-three-seed-rank-transfer/`) resamples Fail2Drive pairs, the same draw in H21b and

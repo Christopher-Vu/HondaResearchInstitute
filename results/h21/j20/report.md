@@ -44,6 +44,8 @@ The four seeds span 0.269 to 0.291. In every seed CustomObstacles is 0.210 or mo
 - At temperature 0.5 the tree was less even: 137 and 37 at cut 2, with two axes under 10 routes. The score did not improve (0.280), and the pedestrian group did not come back.
 - The training loss at temperature 0.1 fell from 2.71 to 0.145. Telling two stretches of the same route apart from other routes is easy, so the encoder may not need features that separate failure kinds. This is unverified.
 
+**Audit note (2026-12-20, cite audit r31, `results/h21/cite-audit-neurips-20261220-r31.md`; measured label-free).** A retrain at the defaults reproduces the stored j20 embedding exactly. The 26 routes with fewer than 50 frames get the same embedding when run alone in a tensor of their own length (cosine 0.9993 or more), so the zero frames after a short window do not move it. The temperature reason is consistent with Wang and Liu (CVPR 2021, record checked, body not read) and with a measurement: the uniformity of Wang and Isola (2020), log mean exp(−2 |x − y|²), is −3.70 at temperature 0.1 (seeds 1 to 3: −3.70, −3.68, −3.71) and −3.53 at 0.5, where lower is more even. SimCLR keeps the layer before its projection head as the representation. j20 clusters the head's output, the space the loss sees.
+
 ## Compute
 
 Each training run took 136 to 172 s on one CPU thread (measured). The earlier draft's settings (128 channels, 200 epochs) ran at about 8 s per epoch, which projects past the 20-minute limit. It was stopped before it wrote any output, and the defaults became 64 channels and 100 epochs before the rows were written. The battery monitor reported drain while the laptop was on power. The top CPU users were other processes. The runs were kept sequential on one thread.

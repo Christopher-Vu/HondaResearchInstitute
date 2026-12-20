@@ -1178,6 +1178,13 @@ pedestrian group. Neither ranking of the all-route mixture recovers m23's Pedest
 m15's Ward window view. Both rows are below m23 and not separated from B3-infraction. The batch stops here (two
 laptop tries).
 
+Audit note (2026-12-20, cite audit r31, `results/h21/cite-audit-neurips-20261220-r31.md`; rows and scores unchanged, measured label-free): BIC's full-12 choice rests on four components of 15 to 32 routes, fewer than the 33
+a full 32-dim covariance needs; their covariances are singular, held only by `reg_covar` 1e-6, and those 86 routes add
++4,967 to a total log-likelihood of +763. With `reg_covar` 1e-4 BIC picks full-8 (adjusted Rand 0.26 with the scored
+partition). The same collapse ranks the smallest components last by density, so the 14-of-15 component's last place
+(j19's reason) is a numerical artefact, not typicality. The mixture seed also seeds the PCA (small effect). Logged in
+`docs/WHAT_BROKE.md`.
+
 ### Exploratory, H21b pool, laptop j16-j17 (2026-11-20), rows written before any score
 
 Work item 4, the temporal lane ("temporal models over the frame sequence, not window means"). j09 kept frame order
@@ -1380,6 +1387,10 @@ j22 scored 2026-11-20 on the laptop (measured; exploratory, dev, H21b only; `res
 
 j23 scored 2026-11-20 on the laptop (measured; exploratory, dev, H21b only; `results/h21/j22/report-j23.json`). Dropping the share columns lowered the score: PedestriansOnRoad fell from j22's 0.120 to 0.068, near failing-only chance, and one pooled axis now hits a decoy. CustomObstacles and Wall stay at the whole-route view's values. The j23 source splits the failing routes very unevenly (its first cut is 149 against 25), so the change columns alone give mostly large groups. Both rows are below m23 (0.395) and level with B3-infraction. Reading: a per-frame dictionary read by late-versus-early statistics adds nothing over the whole-route view here; m23's window view (PedestriansOnRoad 0.444) stays the best second source. The section stops here (two laptop tries, 224 + 2). Outputs and commands: `results/h21/j22/`.
 
+Audit note (2026-12-20, cite audit r31, `results/h21/cite-audit-neurips-20261220-r31.md`; rows and scores unchanged, measured label-free): the dictionary did not train 20 epochs. sklearn's default early stop (`tol` 1e-3)
+ended every j22 and j23 fit, seeds 0 to 3, after 101 minibatch steps, 0.88 of one pass; 20 full passes give source
+axes matching the scored ones at best-match Jaccard 0.34 to 1.0. Logged in `docs/WHAT_BROKE.md`.
+
 **Tried count after the j22-j25 batches (reconciled 2026-11-20 06:40).** The two laptop batches ran in parallel and
 each wrote its tries as "224 + n". In landing order: j24 = 225, j25 = 226, j22 = 227, j23 = 228. **228 methods tried
 in total** (exploratory, dev, H21b only). Robustness reruns (j24 ridge alpha, j22 dictionary seeds) add nothing.
@@ -1410,6 +1421,10 @@ can enter the UniAD read (`docs/prereg-views.md`, tag `views-prereg-v1`).
 | j21 | 2026-11-20 | H21b | j20 with one change: NT-Xent temperature 0.5 instead of 0.1 (`--temperature 0.5`); input, encoder, views, optimiser, 100 epochs, seed 0, clustering, ranking and pool (whole-route L8 first) as j20. Reason, from j20's own outputs (no key read): its Ward tree on the failing routes splits evenly (110 / 64 at cut 2; no top-10 axis under 12 routes), where m15 and whole-route L8 split off small tight groups (167 / 7, 166 / 8); its axes agree only loosely across training seeds (best-match Jaccard 0.10 to 0.73); and its embedding is only partly a linear function of the route's mean input (5-fold ridge R² 0.39 to 0.48 over seeds 0 to 3). A low temperature pushes routes to spread evenly over the sphere, which flattens compact groups; a higher one keeps more of the density structure. Trained 150 s, NT-Xent 4.71 → 3.62 | 0.280 (0.198 / 0.529 / 0.111); failing-only chance 0.120; recall at 0.5 0.33; decoy hits 0 | +0.127 [-0.006, +0.290], p 0.037 / -0.007 [-0.159, +0.180], p 0.51 | 224 + 2 laptop tries this batch |
 
 j20 scored 2026-11-20 on the laptop (measured; exploratory, dev, H21b only; `results/h21/j20/report-j20.json`). It sits below m23 (0.395) and is not separated from B3-infraction. Wall equals m23's 0.529, CustomObstacles is 0.243 against m23's 0.210, and PedestriansOnRoad falls from m23's 0.444 to 0.100. Training seeds 1 to 3 (robustness, not tries, 200 replicates): 0.287, 0.274, 0.269, so seeds 0 to 3 span 0.269 to 0.291. j21 scored 0.280 (measured), below j20: the higher temperature made the Ward tree less even (137 / 37 at cut 2, two axes under 10 routes) but did not bring back the pedestrian group. Neither contrastive embedding recovers m23's PedestriansOnRoad, which comes from m15's Ward window view. The batch stops here (two laptop tries). Details: `results/h21/j20/report.md`.
+
+Audit note (2026-12-20, cite audit r31, `results/h21/cite-audit-neurips-20261220-r31.md`; rows and scores unchanged, measured label-free): j21's reason (a lower temperature spreads routes more evenly) agrees with the measured
+uniformity, −3.70 at 0.1 against −3.53 at 0.5 (Wang and Isola's measure, lower is more even). A retrain reproduces j20's
+embedding exactly.
 
 **Tried count after j20-j21 (reconciled 2026-11-20 15:55).** j20 and j21 were written as "224 + n" in parallel with
 j22-j25 and landed after them: j20 = 229, j21 = 230. **230 methods tried in total** (exploratory, dev, H21b only).
@@ -1495,6 +1510,10 @@ on this pool; the pass/fail signal survives removal (AUROC 0.929) but is shared 
 stops here (two laptop tries, 230 + 2 = 232 methods tried, exploratory, dev, H21b only). Outputs and commands:
 `results/h21/j26/`.
 
+Audit note (2026-12-20, cite audit r31, `results/h21/cite-audit-neurips-20261220-r31.md`; rows and scores unchanged, measured label-free): the Idea bullet's "InfEmbed (Wang et al., NeurIPS 2023) and Domino cluster per-example
+explanations" fits InfEmbed (K-means on influence embeddings) but not Domino, which fits an error-aware mixture to
+cross-modal embeddings. The three position targets, 13 directions and AUROC 0.929 reproduce.
+
 ### Exploratory, H21b pool, laptop j28-j39 (2026-12-01), search reopened at Jerry's direction
 
 C42's stop is reopened in part (`CONFLICTS.md`). Two families, each recipe committed before its score. Full rows,
@@ -1529,6 +1548,10 @@ listing standalone does not hold (`docs/WHAT_BROKE.md`). j38's top-10 AUROC runs
 kept fits end in two-state cycles that the 30-round cap cuts at one phase; a 31-round cap moves the kept partitions
 (adjusted Rand 0.37 / 0.81 / 0.24). (3) j31's reason reverses one direction: j30's residuals predict behaviour
 (R² 0.57 against 0.38), not the other way. (4) j34 under seeds 1 and 2 keeps 5 and 2 axes.
+
+Audit note (2026-12-20, cite audit r31, `results/h21/cite-audit-neurips-20261220-r31.md`; rows and scores unchanged, measured label-free): j29's reason gives "within co-association 0.61, 0.66, 0.81, 0.98" with the diagonal
+included; off the diagonal, as j29's cohesion counts it, they are 0.55, 0.63, 0.77, 0.98. j28's and j29's axes
+reproduce.
 
 
 ### Exploratory, H21b pool, laptop j40+ (2026-12-08), rows written before any score

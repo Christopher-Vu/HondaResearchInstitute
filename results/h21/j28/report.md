@@ -55,6 +55,8 @@ plane (j13), with unit length (j11), and with neighbours matched on the early ro
   no key read.
 - **Count:** each scored row is one try, written "232 + n" in the order the rows are scored.
 
+Audit note on j29's reason (2026-12-20, cite audit r31, `results/h21/cite-audit-neurips-20261220-r31.md`; measured label-free): the "within co-association" values 0.61, 0.66, 0.81 and 0.98 are means over each group's square block, diagonal included. Off the diagonal, the measure j29's cohesion ranking uses, they are 0.55, 0.63, 0.77 and 0.98. The reason still holds: those groups stay far tighter than their about 0.12 to the rest.
+
 ## Recipes, written before each score
 
 | id | date | pool | settings | score (CustomObstacles / Wall / PedestriansOnRoad) | top-10 minus B3-behaviour / minus m23 [95%] | rank-averaged, minus B3-behaviour / minus m23 [95%] | methods tried |

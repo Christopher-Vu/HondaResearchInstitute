@@ -24,11 +24,11 @@ Measured, 2,000 replicates. `pair` is stripped of its `-sNN` suffix (`results/h2
 
 Failing-only chance is 0.122 for j24 and 0.123 for j25. Recall at Jaccard 0.5 is 0.33 for both, and both have 0 decoy hits.
 
-**Ridge alpha robustness for j24 (not tries, 200 replicates).** Alpha 0.3 and alpha 3.0 give the same axes as alpha 1.0, so the score is 0.269 at all three, with a spread of 0.000 (measured). The fit has about 27,000 frame pairs against 33 inputs, so a penalty of this size barely moves the coefficients.
+**Ridge alpha robustness for j24 (not tries, 200 replicates).** Alpha 0.3 and alpha 3.0 give the same axes as alpha 1.0, so the score is 0.269 at all three, with a spread of 0.000 (measured). The fit has 28,093 frame pairs against 33 inputs (32 lagged values and the intercept), so a penalty of this size barely moves the coefficients. (Corrected 2026-12-20 by cite audit r31 from "about 27,000"; measured. Alpha 1 is 0.001 of the smallest eigenvalue of the centred input cross-product.)
 
 ## Reading
 
-- The autoregression predicts the next projected frame well. One-step R² is 0.896 over all frames (measured, in-sample).
+- The autoregression predicts the next projected frame well. One-step R² is 0.896 over all frames (measured, in-sample). It is the variance-weighted R² over the 16 output dimensions; their unweighted mean is 0.809 (measured by cite audit r31).
 - The residual size rises over the last frames of failing routes and stays flat on passing routes. In the last 12 frames the mean size goes from 2.39 to 3.29 on failing routes and stays between 2.24 and 2.45 on passing ones (measured). Surprise does carry a failure signal, but this signal is about pass or fail, not about which gap.
 - Both rows sit below m23 by about 0.12, and neither is separated from B3-infraction. CustomObstacles and Wall equal m23's values. Five of each pooled top 10 come from the whole-route view, which probably supplies those two gaps. No per-axis attribution was run, so this is unverified.
 - PedestriansOnRoad stays near chance (0.068 and 0.077), where m23's window view reaches 0.444. This is the same pattern as j16 and j17.

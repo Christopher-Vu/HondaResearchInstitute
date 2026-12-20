@@ -17,6 +17,14 @@ activations, `n_frames`, and `meta.success` for the clustering step, as m03 read
   within a cut, continued under A2 to 10 distinct axes), as m15 clusters.
 
     PYTHONPATH=src python docs/research/experiments/f2d-dev-simlingo/j20_ssl.py FRAMES --output OUT.json
+
+Audit note (2026-12-20, cite audit r31, results/h21/cite-audit-neurips-20261220-r31.md; no code or score changed):
+nt_xent is SimCLR's loss (Chen et al. 2020, arXiv 2002.05709): 2N rows, self-similarity masked, the other view as the
+target. SimCLR keeps the layer before its projection head as the representation; here the embedding is the output the
+loss sees (one linear head). A retrain at the defaults reproduces the stored embedding exactly (sha256 equal). The 26
+routes under 50 frames give the same embedding alone in a tensor of their own length (cosine 0.9993 or more), so the
+zero frames after a short window do not move it. Measured uniformity (Wang and Isola 2020; log mean exp(-2 |x - y|^2),
+lower is more even): 0.1 gives -3.70 (seeds 1 to 3: -3.70, -3.68, -3.71), 0.5 gives -3.53.
 """
 from __future__ import annotations
 
