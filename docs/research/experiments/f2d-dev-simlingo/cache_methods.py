@@ -21,6 +21,14 @@ AUROC - 0.5; it uses the outcome only, as a fleet could.
 Batch 4: --also-summary concatenates more summaries (m22), --minus subtracts one (m26), --extra adds another site's
 layer (m27).
 Route order is the cache's salted order; route ids are only written to the output.
+
+Audit note (2026-12-20, code audit r32, results/h21/code-audit-20261220-r32.md; no code changed): m03's features are
+the PCA scores standardised a second time (`standardise(embed(...))` in main), so each kept component weighs the same.
+`PCA(n_components=dims, random_state=seed)` leaves sklearn's solver on "auto", which picks the randomized solver for
+these shapes (593 x 896) with 7 power iterations at 32 components and 4 at 64; it is an approximation, and --seed
+moves it. Measured label-free: every converged solver (full, arpack, covariance_eigh, randomized with 20 iterations at
+any seed) agrees with each other, and on H27's two-seed pool differs from the stored window source (m15-source) in 6
+of 10 axes and from the stored m23 in 3 of 10.
 """
 from __future__ import annotations
 

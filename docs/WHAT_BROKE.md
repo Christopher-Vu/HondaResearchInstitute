@@ -8,6 +8,35 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-20 — m23's and m40's "32 principal components" are an unconverged randomized approximation
+
+Expected: m03, the recipe behind m15, m23 and m40, keeps the leading 32 (m40's window: 64) principal components of the
+standardised route summaries, as `cache_methods.py`, `VARIANTS.md` and the mock paper's Section 3 say. What happened
+(measured, label-free, sklearn 1.9.0): `PCA(n_components, random_state=0)` leaves the solver on "auto", which for
+these shapes picks sklearn's randomized solver with 7 power iterations at 32 components and 4 at 64. The scores are
+then standardised per component and clustered with Ward, and the failing-route tree is sensitive enough that the
+approximation shows. Every converged solver (full SVD, arpack, covariance_eigh, randomized with 20 iterations at seed
+0 or 1, float32 or float64) gives the same axes. On H27's two-seed pool they differ from the stored m15-source in 6
+of 10 axes, although every randomized component has cosine 0.9995 or more with its exact counterpart, and from the
+stored m23 in 3 of 10 (the 98-, 28- and 19-route axes; best match 0.85, 0.39, 0.58). On H27's three-seed pool the
+stored m40 loses its 20-route axis (best match 0.65). H21b's m23 and m40 and H27-3's m23 equal the exact result.
+PCA seeds 1 to 4 change m40 on all three pools (5 to 10 of 10 stored axes kept) and m23 on H27 (7 or 10). The stored
+axes themselves reproduce exactly from the code at seed 0, on the freeze-tag code as well. Found by code audit r32.
+What we did: no code, axis or score changed; the `cache_methods.py` docstring, a note in `VARIANTS.md` and the report
+say so (`results/h21/code-audit-20261220-r32.md`). Not checked: the SimLingo test pool, TF++ and UniAD axes, which
+were built the same way. Lesson: a seeded approximation is still an approximation; when a method says "principal
+components", either ask for an exact solver or check that the result does not move with the seed.
+
+## 2026-12-20 — m03's row describes HDBSCAN and a size-times-cohesion rank that the code never had
+
+Expected: m03 clusters the failing routes "agglomerative and HDBSCAN" and ranks clusters "by size times cohesion", as
+its batch-1 row in `VARIANTS.md` says; j15's section repeats that "m03 used HDBSCAN on plain PCA ranked by size times
+cohesion". What happened: `cache_methods.py` has had Ward only, ranked largest first within each cut, since its first
+commit (d4a83017, 2026-11-14); no version of the file mentions HDBSCAN or cohesion. The batch-1 results paragraph
+("Ward cuts 2, 3 and 5") and the mock paper describe the code correctly. Found by code audit r32. What we did: a dated
+note under the batch-1 results in `VARIANTS.md`; the row and j15's text are left as written. Lesson: a row written
+before the code is a plan; read the code before repeating it.
+
 ## 2026-12-20 — The j22 and j23 dictionaries trained 0.88 of one pass, not 20 epochs
 
 Expected: `j22_dict.py` trains `MiniBatchDictionaryLearning` for 20 epochs (`max_iter` 20), as the row and the report

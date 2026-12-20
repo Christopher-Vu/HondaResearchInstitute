@@ -5,9 +5,9 @@
 
 Only what a fleet logs. From the cache (cache_pool.py): ego speed per captured frame and the infraction counts.
 Features per route:
-- approach window (the last 6 captured frames, about 3 s, before the failure step, or before the end): mean, min,
+- approach window (the last 6 captured frames, about 1.5 s, before the failure step, or before the end): mean, min,
   max and final speed, mean acceleration and largest deceleration;
-- whole route: mean speed, fraction of frames below 0.5 m/s, log of the step count;
+- whole route: mean speed, fraction of frames below 0.5 m/s, log1p of 10 x the frame count;
 - one count per infraction type seen anywhere in the pool.
 Excluded: distances to objects, any scenario or route field, expert action error (Chris, 2026-11-14: out). Steering
 and braking are not logged in these shards, so they are not used.
@@ -15,6 +15,11 @@ and braking are not logged in these shards, so they are not used.
 Grouping: features standardised over all routes; Ward clustering of the failing routes; axes are the clusters at
 cuts k = 2, 3 and 5, in that order, largest first within a cut. Under amendment A2 (2026-11-16) a repeated group is
 not listed again and the cuts continue until 10 distinct axes (cache_methods.axes_from).
+
+Audit note (2026-12-20, code audit r32, results/h21/code-audit-20261220-r32.md; no code changed): this docstring said
+"about 3 s" and "log of the step count". Frames are 5 steps (0.25 s) apart on every route of H21b and H27 (measured), so
+6 frames cover about 1.5 s (docs/WHAT_BROKE.md, 2026-11-16), and len(v) * 10 is about twice the step count (median
+ratio 1.995). After standardising, the column correlates 0.99999 with log1p(n_steps) and the axes are the same.
 """
 from __future__ import annotations
 
