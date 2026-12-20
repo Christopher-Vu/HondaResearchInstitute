@@ -554,13 +554,14 @@ RightConstruction it scores at the level of random groups
 \caption{The blind model, UniAD, on its two primary units. Score: rank-averaged
 best match. Floor ratio: score over the best-size random floor (0.031), post
 hoc. Minus behaviour: the pre-registered comparison, bold when the interval
-excludes 0. Share: the conservative share of random draws, at the size that
-favours chance most, that reach the row's score (post hoc).}
+excludes 0. Share: the share of random draws, at the size that favours chance
+most, that reach the low end of the row's rounded score (post hoc).}
 \label{tab:uniad}
 % measured: scores (results/h21/chance-floor/report.md, section C, row absolutes from comparison-table.md lines 12-19)
 % measured: minus behaviour (docs/research/comparison-table.md, Final UniAD read, UniAD primary)
 % measured (post hoc): floor ratios (docs/mock-paper/figures/make_figures.py; floors from results/h21/chance-floor/chance.json null2 best_size_mean; scores from report.md sections A and C)
 % measured: shares (results/h21/chance-floor/report.md, section C, Multiplicity table, null 2 conservative share, two-unit mean)
+% review 2026-12-20 r36 fix (a), concern 234: "the conservative share ... that reach the row's score" -> "the share ... that reach the low end of the row's rounded score"; the conservative share counts draws at or above the score less its rounding, score - 0.001 on the two-unit mean (each absolute adds a 3-decimal B3-behaviour score and a 3-decimal delta) and score - 0.005 per unit (2-decimal text) (results/h21/chance-floor/report.md:165-166, :229-230, :238-241; chance.json uniad.multiplicity rounding and null2_max_share_rounding_low); at the score itself the shares are lower, e.g. query-mean 0.00279 against 0.00304 (chance.json uniad.null2_joint_tail.max_share_at_score)
 \begin{tabular}{@{}lrrlr@{}}
 \toprule
 Row & Score & Floor ratio & Minus behaviour [95\%] & Share \\
@@ -733,15 +734,17 @@ one: 12\% to 14\% of random draws reach its score.
 % design: one family of 16 comparisons, bar 0.05/16 = 0.003125 (report.md, section C, Multiplicity); fixed after the read -- tag reused from ../main.tex
 The post hoc check makes one set of 16 comparisons with chance: eight rows on
 the two-unit mean and four rows on each unit. A comparison passes when at most
-$0.05/16 = 0.31\%$ of random draws reach its score.
+$0.05/16 = 0.31\%$ of random draws reach the low end of its rounded score.
 % measured: query-mean 0.00304 [0.00271, 0.00340]; caption 0.00325 [0.00291, 0.00362]; caption PedestriansOnRoad 0.00371 [0.00334, 0.00411] (report.md, section C, Multiplicity table) -- tag reused from ../main.tex
-On the two-unit mean, \code{query-mean} is reached by 0.30\% of draws
-$[0.27\%, 0.34\%]$ and the caption row by 0.33\% $[0.29\%, 0.36\%]$. Both
+% review 2026-12-20 r36 fix (a), concern 234: these are null 2's conservative shares, counted at the score less its rounding (0.077 for query-mean's 0.078, 0.076 for the caption row's 0.077; report.md:229-230, :238-241); "query-mean is reached by 0.30% of draws" read them as shares at the score, which are 0.00279 and 0.00304 (chance.json uniad.multiplicity null2_max_share, null2_max_share_rounding_low; read here); the pass rule now names the low end, as the 0.003125 bar is applied to it ("a cell clears the bar when its conservative (rounding-low) share is at most alpha / cells", chance.json uniad.multiplicity.rule); no reading changes: both intervals still contain 0.003125
+On the two-unit mean, that share is 0.30\% $[0.27\%, 0.34\%]$ for
+\code{query-mean} and 0.33\% $[0.29\%, 0.36\%]$ for the caption row. Both
 sampling intervals contain the bar, so neither is clearly on one side of it.
 % measured: caption per unit 0.11 (PedestriansOnRoad), 0.03 (RightConstruction), conservative share 0.620 on RightConstruction (report.md, section C) -- tag reused from ../main.tex
+% review 2026-12-20 r36 fix (a), concern 234: "which 62% of draws reach" gave the conservative share (at 0.025) as the share reaching 0.03; at the score the max share over s is 0.529, both at s = 16 (report.md:209, the s = 16 row "0.529 / 0.620"; chance.json uniad.null2_per_unit.F2D_RightConstruction max_share_at_score and max_share_at_rounding_low); "53% to 62%" follows behaviour's "54% to 59%" two paragraphs up (0.543 at the score, 0.586 conservative)
 Per unit, the caption row's lead over chance comes from PedestriansOnRoad (0.11,
 one grouping run's number, not the median over runs);
-on RightConstruction it scores 0.03, which 62\% of draws reach. The window-mean
+on RightConstruction it scores 0.03, which 53\% to 62\% of draws reach. The window-mean
 views reach their scores through RightConstruction instead.
 % review 2026-12-11 r18 fix (c), concern 112: the paragraph rests on null 2; under null 3 (mixed sizes, less generous) caption (0.00142) and query-mean (0.00124) on the two-unit mean, caption on PedestriansOnRoad (0.00097) and img-mean on RightConstruction (0.00204) clear 0.003125 (results/h21/chance-floor/report.md:34-36); Appendix C keeps null 2 as binding and claims none; paid for by "the window-mean views' lead over behaviour is unresolved, because both intervals include 0" -> "both window-mean views' intervals against behaviour include 0" in the window-mean paragraph above (same fact, Table 2)
 A less generous null with mixed axis sizes passes four comparisons, which we do
@@ -964,12 +967,13 @@ limit below in full.
         move a score a long way (Appendix~\ref{app:full}). A tie is not evidence of no difference: on
         UniAD the upper ends allow activation leads of up to 0.138 and 0.160.
   % measured: 42 intervals, B3-infraction lower end 0.002, m23 upper end -0.002 (comparison-table.md, Final UniAD read) -- tag reused from ../main.tex
-  % measured (review 2026-12-14 r30, concern 193): the further checks this paper reports, one result folder each, every one with a protocol.md and first committed 2026-12-07 to 2026-12-19 (r35: was 2026-12-18, before D29), after the final read (2026-11-25): results/h21/{selection-inflation, h27-selection-inflation, h27-m15-vs-m23, h27-m15-vs-m23-ci, h27-m15-vs-m23-refit, pool-size, pool-size-img, h27-pool-size, best-of-n-null, h27-seed-pairs, h27-window-topk, floor-ratio-ci, two-seed-floor, bca-floor, interval-calibration, interval-calibration-size, h27-interval-calibration, rank-transfer, rank-transfer-why, freeze-rule, seed-repeat-inflation, pair-influence, pair-influence-refit, small-axis-displacement, method-search-synthesis-20261214, metric-admission-sensitivity, per-seed-floor, top10-secondary, resample-key, failure-type-null, failure-type-null-pairs, pair-collapsed-rescore, h27-three-seed-robust, h27-three-seed-sens} and results/h27/fixed-units = 35 (git log --reverse per folder; ls; review 2026-12-18 r32, concern 208: h27-three-seed-robust, protocol 40294856 2026-12-18 21:52 PT, added when Section 4.2 printed its interval; review 2026-12-19 r35, concern 229: h27-three-seed-sens (D29), protocol 3e2f5b93 2026-12-19 03:41 PT, added when Appendix E printed its fold result); chance-floor, freeze-provenance.md (an audit) and rescore-final (the independent rescore) are not counted; no correction across them is computed anywhere
+  % measured (review 2026-12-14 r30, concern 193): the further checks this paper reports, one result folder each, every one with a protocol.md and first committed 2026-12-07 to 2026-12-19 (r35: was 2026-12-18, before D29), after the final read (2026-11-25): results/h21/{selection-inflation, h27-selection-inflation, h27-m15-vs-m23, h27-m15-vs-m23-ci, h27-m15-vs-m23-refit, pool-size, pool-size-img, h27-pool-size, best-of-n-null, h27-seed-pairs, h27-window-topk, floor-ratio-ci, two-seed-floor, bca-floor, interval-calibration, interval-calibration-size, h27-interval-calibration, rank-transfer, rank-transfer-why, freeze-rule, seed-repeat-inflation, pair-influence, pair-influence-refit, small-axis-displacement, method-search-synthesis-20261214, metric-admission-sensitivity, per-seed-floor, top10-secondary, resample-key, failure-type-null, failure-type-null-pairs, pair-collapsed-rescore, h27-three-seed-robust, h27-three-seed-sens, h27-three-seed-metric-admission} and results/h27/fixed-units = 36 (git log --reverse per folder; ls; review 2026-12-18 r32, concern 208: h27-three-seed-robust, protocol 40294856 2026-12-18 21:52 PT, added when Section 4.2 printed its interval; review 2026-12-19 r35, concern 229: h27-three-seed-sens (D29), protocol 3e2f5b93 2026-12-19 03:41 PT, added when Appendix E printed its fold result; review 2026-12-20 r36, concern 232: h27-three-seed-metric-admission (D32), protocol 8cc7ebe2 2026-12-19 19:43 PT, added when Appendix G printed its three-seed grid share); chance-floor, freeze-provenance.md (an audit) and rescore-final (the independent rescore) are not counted; no correction across them is computed anywhere
   % review 2026-12-14 r30 fix (c), concern 193: the paper reported many post hoc checks but gave their number nowhere; the count goes into this bullet, on the line "0.002." already took, and into Appendix G's matching bullet
   % review 2026-12-18 r32 fix (c), concern 208: 33 -> 34, D27 (results/h21/h27-three-seed-robust/) is now printed in Section 4.2; the same count is in Appendix G and checklist item 7
   % review 2026-12-19 r35 fix (c), concern 229: 34 -> 35, D29 (results/h21/h27-three-seed-sens/) is now printed in Appendix E's three-seed paragraph; the same count is in Appendix G and checklist item 7
+  % review 2026-12-20 r36 fix (c), concern 232: 35 -> 36, D32 (results/h21/h27-three-seed-metric-admission/) is now printed in Appendix G's secondary-metric item; the same count is in Appendix G and checklist item 7
   \item \textbf{Many intervals, none corrected.} The final table holds 42
-        intervals; two exclude 0 by only 0.002. The 35 post hoc checks of the
+        intervals; two exclude 0 by only 0.002. The 36 post hoc checks of the
         dev pool and H27 add more, all descriptive.
   % design: spec writer and hazard list claude-opus-5-5 (docs/prereg-closed-loop.md:66-71); caption row is H25's method, run once on 200 SimLingo seed-24 routes (docs/prereg-views.md:26, :109; docs/STATUS.md, 2026-11-13 entry "H24 and H25 are read")
   \item \textbf{One outside language model.} It describes the frames, wrote
@@ -1145,6 +1149,7 @@ Null~2 draws 10 disjoint axes of $s$ failing routes each, for $s$ in a fixed
 list from 1 to 128 plus one tenth of the failing pool; a size whose 10 axes
 exceed the pool is skipped. The floor is the largest mean over $s$.
 % measured: bar as a score 0.0764 two-unit mean, 0.1053 PedestriansOnRoad, 0.1286 RightConstruction, each at s = 5 (report.md, section C)
+% review 2026-12-20 r36 check, concern 234: chance.json uniad.null2_joint_tail.bonferroni_threshold 0.07643 and null2_per_unit bonferroni_threshold 0.10526 (PedestriansOnRoad) and 0.12857 (RightConstruction), each at s = 5, read here; against the low ends of the rounded scores (Section 4.2), query-mean's 0.077 reaches 0.0764, the caption row's 0.076 does not, and its PedestriansOnRoad 0.105 falls just short of 0.1053 (report.md:276-280), as the shares say; every other number in this appendix matches report.md sections C and Nulls and chance.json uniad.multiplicity (null 3 clears 4 of 16; 0.05/8 clears 3), and sections A and B (SimLingo test pool, H21b) hold no number printed here
 Read as a score, the bar of 16 comparisons is 0.0764 on UniAD's two-unit mean,
 0.1053 on PedestriansOnRoad and 0.1286 on RightConstruction.
 % measured: null 3 clears 0.003125 for caption (0.00142) and query-mean (0.00124) on the two-unit mean, caption on PedestriansOnRoad (0.00097), img-mean on RightConstruction (0.00204); null 3 mean 0.0302 below null 2's 0.0306 (results/h21/chance-floor/report.md:34-36, :227, :233-236); review 2026-12-08 r3 fix (b)
@@ -1796,7 +1801,8 @@ same kind of control.
         % review 2026-12-14 r30 fix (c), concern 193: the count of post hoc checks; the list of 34 result folders (33 at r30, h27-three-seed-robust added at r32; corrected in review 2026-12-19 r34, concern 225) is tagged in Section 6's matching bullet
         % review 2026-12-18 r32 fix (c), concern 208: 33 -> 34 (D27, printed in Section 4.2; folder list in Section 6's tag)
         % review 2026-12-19 r35 fix (c), concern 229: 34 -> 35 (D29, printed in Appendix E's three-seed paragraph; folder list in Section 6's tag)
-        The 35 post hoc checks add more.
+        % review 2026-12-20 r36 fix (c), concern 232: 35 -> 36 (D32, printed in the secondary-metric item below; folder list in Section 6's tag)
+        The 36 post hoc checks add more.
   % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
   \item \textbf{Rounding.} The UniAD scores used for the floors are recomputed
         from table values printed to three decimals. Behaviour's gap to the floor
@@ -1877,8 +1883,9 @@ same kind of control.
   % review 2026-12-19 r34 fix (c), concern 224 (r33's open item 220): the H27 leads below are two-seed (seeds 27-28; top10-secondary ran before seed 29); on seeds 27-29 B3-infraction minus B3-behaviour is +0.028 [-0.034, +0.077] rank-averaged and +0.014 [-0.032, +0.067] top-10, and "B3-infraction above m23 and above B3-behaviour ... Neither of those is separated on three seeds under either metric" (results/h21/h27-three-seed-robust/report.md, Part B table and reading 2; protocol 40294856 before run.py; D27 is already in the count of 34); "(the best Jaccard among a row's first 10 axes)" cut to pay for it, since Section 3 defines top-10 best match
   \item \textbf{Secondary metric on SimLingo pools only.} The plan names
         top-10 best match as a
-        secondary metric. A post hoc check, whose protocol was committed before
-        it ran, computed it on SimLingo's dev pool and on H27, not on UniAD or
+        % review 2026-12-20 r36 cut, paying for concern 232 on the same page: "whose protocol was committed before it ran" -> "protocol first", the phrase used elsewhere in the paper; the tag below keeps protocol 1fa0f5a before run.py
+        secondary metric. A post hoc check, protocol first, computed it on
+        SimLingo's dev pool and on H27, not on UniAD or
         pooled. On the dev pool, the pairs that the decision rule separates are
         nearly the same under both metrics; one marginal pair is lost. On H27's
         two seeds the top-10 metric separates no pair of rows, so the infraction
@@ -1893,13 +1900,20 @@ same kind of control.
         $[-0.120, -0.019]$, into $[-0.133, 0.010]$, which includes 0. Its two-seed
         lead over behaviour holds under both.
         % measured (post hoc, protocol cc8f97a committed before run.py): six rows (m23, m40, query-mean, img-mean-allseq, both B3 rows; no caption axes on these pools), 144 cells per pool = 6 unit admissions x 3 unit weightings x 8 metrics (Jaccard or Dice; rank average or best match over 5 or 10 axes), 120 defined on H27; reversals 0; locked verdict "metric/admission sensitive"; query-mean above B3-behaviour on H21b 10 of 144 (6.9%); B3-infraction above B3-behaviour 135 of 144 (93.8%) on H21b and 90 of 120 (75.0%) on H27; B3-infraction above m23 on H27 80 of 120 (66.7%) (results/h21/metric-admission-sensitivity/report.md:10-21, :35-45, :125-135, :155-156, :164-165; sensitivity.json full_grid, read here); review 2026-12-11 r20 fix (c), concern 124, reapplied 2026-12-12 after d567ae8, with the 66.7% added
-        A later check, whose protocol was also committed first, rescored six
+        % review 2026-12-20 r36 cut, paying for concern 232: "whose protocol was also committed first" -> "protocol first"; the tag above keeps protocol cc8f97a before run.py
+        A later check, protocol first, rescored six
         rows on both pools under 144 choices of metric (Jaccard or Dice, rank
         average or best match, over 5 or 10 axes), unit weighting and unit
         admission. No ordering reversed, but its rule reads the rankings as
         sensitive to these choices: on the dev pool \code{query-mean}'s lead
         over behaviour held in 7\% of them, while the infraction log's held in
         94\% there and in 75\% on H27, and its lead over m23 on H27 in 67\%.
+        % measured (post hoc, descriptive; D32, protocol 8cc7ebe2 committed 2026-12-19 19:43 PT before run.py a028f51e, results and report aac4d169 20:31 PT): the same 144 cells on the three-seed H27 pool (seeds 27-29, 589 routes, 188 failing), stored axes, 2,000 pair-bootstrap draws; B3-infraction's interval against B3-behaviour has a lower end above 0 in 113 of 144 cells (78.5%), label "majority"; slice label "base not kept": no row clears at the base A0 / W0 / J-RA10, and B3-infraction clears in none of the 8 A0 / W0 and 8 A1 / W0 cells (results/h21/h27-three-seed-metric-admission/report.md, Answer and Reading 2; results.json readings.2 and cells, read here)
+        % measured (recounted here from that results.json, by unit set, weighting and metric, with weighting ignored for one-unit sets): A2, A3 and A4 admit CustomObstacles alone on this pool and weighting does not change a one-unit score (report.md, "Two cautions"), so their 72 cells are 8 distinct scorings and the grid's 144 cells are 80; B3-infraction clears in 49 of the 80 (61%): 8 one-unit, 24 of A5's 24, 17 of the 32 weighted A0 / A1 cells, 0 of the 16 unweighted A0 / A1; the same recount of the printed shares (metric-admission-sensitivity/sensitivity.json cells) gives 95 of 104 on H21b (91%, printed 94%) and 42 of 56 on two-seed H27 (75%, printed 75%); 6 of the 113 clearing cells are edge cases, lower end within 0.002 of 0 (results.json readings.2.edge_cases); no multiplicity correction
+        % review 2026-12-20 r36 fix (c), concern 232 (r35's open item): "separates neither lead under either metric" holds at the plan's units and weighting, but read beside the grid's 75% a reader takes the three-seed lead over behaviour as gone under every choice; the sentence below gives D32's grid share scoped to other choices, counted both ways because 72 of the 113 clearing cells repeat one scoring; r35's proposed "113 of 144" alone would read firmer than two seeds' 75% while the distinct share is lower (61%)
+        On all three fresh seeds (post hoc) its lead over behaviour held in 113 of
+        the 144 (49 of 80 with repeats merged), never under the plan's units and
+        weighting.
         The caption row has no groups on these pools and was not in it.
   % measured: the independent rescore matched SimLingo's coverage (1,185 routes, 357 failing), its 7 primary units and B3-infraction 0.147 (0.1474); every other SimLingo row, all UniAD and pooled cells not checked (results/h21/rescore-final/report.md:52-61, :86-97); review 2026-12-09 r8 fix (b), concern 49
   \item \textbf{Pending independent rescore.} An independent scorer has
@@ -1939,14 +1953,16 @@ same kind of control.
         Fail2Drive's types are also close to single crash types: on the dev
         pool the log records all 12 failing Animals routes as pedestrian
         collisions and 25 of the 28 failing CustomObstacles routes as
+        % review 2026-12-20 r36 cut, paying for concern 232: "its protocol committed first" -> "protocol first"; the tag above keeps the protocol commit
         collisions with the static layout. A post hoc
-        check, its protocol committed first, kept each row's stored groups and
+        check, protocol first, kept each row's stored groups and
         drew chance groups only among failing routes of the same crash type.
         On that null the infraction log's lead over behaviour, $+0.081$
         % review 2026-12-14 r28 fix (b), concern 176: cut "as is most of behaviour's own excess over chance": D20's rule reads behaviour "no reading" (E_U <= 0 in 9.2% of draws; E_S +0.017 against E_U +0.041 is a point share, results/h21/failure-type-null/report.md:19-20, :67, :87-88), and under D22's pair null the point share kept rises to R 0.67, so about a third is type (results/h21/failure-type-null-pairs/report.md, side-by-side table, B3-behaviour row)
         % review 2026-12-14 r30 fix (b), concern 195: "that lead is crash type" read an interval that includes 0 as showing the whole lead is type; the conditioned interval's upper end, 0.012, is about a seventh of the raw +0.081, so "mostly" is what the interval supports; the source's descriptive reading is "The infraction log's lead over behaviour is crash type" (results/h21/failure-type-null/report.md, Leads table and Descriptive reading)
-        $[0.036, 0.121]$, falls to $-0.008$ $[-0.033, 0.012]$: on the dev
-        pool that lead is mostly crash type. For m23 it reads mixed: 0.79 of its excess survives at
+        % review 2026-12-20 r36 cut, paying for concern 232 on page 21: "on the dev pool that lead" -> "that lead"; the item's last sentence says both checks are on the dev pool only
+        $[0.036, 0.121]$, falls to $-0.008$ $[-0.033, 0.012]$: that lead is
+        mostly crash type. For m23 it reads mixed: 0.79 of its excess survives at
         the point, but the interval, $[-0.79, 0.90]$, settles neither side,
         and its lead over behaviour was not shown before conditioning
 % measured (post hoc, descriptive; D22, protocol 16602de committed before run.py b301bf9, outputs 17a2f52, report a8175bb): whole pairs (-sNN stripped) shuffled together within crash type and block size; m23 excess over chance +0.064 [-0.022, +0.128], at or below 0 in 8.3% of draws, so "no reading"; point R 0.79; m23 minus B3-behaviour after conditioning +0.027 [-0.034, +0.084]; B3-infraction "mixed" under union pair typing, "type-explained" under exact pair strata (results/h21/failure-type-null-pairs/report.md, results.json); orchestrator 2026-12-14
@@ -1955,8 +1971,9 @@ same kind of control.
         $+0.064$ $[-0.022, 0.128]$, no longer clears zero, while the
         % review 2026-12-14 r28 fix (c), concern 177: D22 leads table, "B3-infraction − B3-behaviour", pair-null conditioned +0.013 [-0.015, +0.042]; "The infraction log's raw lead over behaviour still disappears when crash type is kept" (results/h21/failure-type-null-pairs/report.md, Leads); B3-infraction's own reading turns "mixed" there only because union pair strata are coarser (same report, "B3-infraction under pair strata"); "The check is" -> "Both checks are": D22 is also dev-pool only with no caption groups
         infraction log's lead still vanishes ($+0.013$ $[-0.015, 0.042]$).
-        Both checks are descriptive, on the dev pool only and with no caption
-        groups, so they say nothing directly about Finding~1 or UniAD.
+        % review 2026-12-20 r36 cut, paying for concern 232: "Both checks are descriptive, on the dev pool only and with no caption groups" -> "Both are descriptive, dev-pool only and without caption groups", same facts
+        Both are descriptive, dev-pool only and without caption groups, so
+        they say nothing directly about Finding~1 or UniAD.
 \end{itemize}
 
 \section{Timeline}
@@ -2120,7 +2137,8 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   % review 2026-12-18 r31 fix (c), concern 202: Section 6 and Appendix G give the 33 post hoc checks since r30 (concern 193), but this item named only the 42 final intervals; no correction across the checks is computed anywhere (the Section 6 tag lists the 33 folders)
   % review 2026-12-18 r32 fix (c), concern 208: 33 -> 34 (D27, printed in Section 4.2; folder list in Section 6's tag)
   % review 2026-12-19 r35 fix (c), concern 229: 34 -> 35 (D29, printed in Appendix E's three-seed paragraph; folder list in Section 6's tag)
-  Neither the 42 final intervals nor those of the 35 post hoc checks are
+  % review 2026-12-20 r36 fix (c), concern 232: 35 -> 36 (D32, printed in Appendix G's secondary-metric item; folder list in Section 6's tag)
+  Neither the 42 final intervals nor those of the 36 post hoc checks are
   corrected for each other (Section~\ref{sec:discussion}).
 
 \item {\bf Experiments compute resources}
