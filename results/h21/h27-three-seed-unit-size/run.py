@@ -110,7 +110,7 @@ def row_supply(model, weights: np.ndarray, path: Path, units: list[str]) -> dict
         assert np.abs(credited[m].sum(axis=0) - scorer[m]).max() < IDENTITY, (path, m, "unit identity")
         assert np.abs(credited[m].sum(axis=0).mean(axis=0) - rows[m]["score"]).max() < IDENTITY, (path, m)
     return {"axes": axes, "raw_position": [restricted.index(a) for a in axes], "sizes": np.array(list(map(len, axes))),
-            "jaccard": jac, "supply": credited}
+            "jaccard": jac, "supply": credited, "scorer": {m: rows[m]["score"] for m in METRICS}}
 
 
 def m23_origins(axes_dir: Path, m23: dict) -> tuple[list[dict], bool]:
@@ -164,6 +164,7 @@ def gap(rows: dict, rival: str, metric: str, n_units: int, units: list[str]) -> 
     a, b = rows["m23"], rows[rival]
     per_unit = (a["supply"][metric].sum(axis=0) - b["supply"][metric].sum(axis=0)) / n_units
     total = per_unit.sum(axis=0)
+    assert np.abs(total - (a["scorer"][metric] - b["scorer"][metric])).max() < IDENTITY, (rival, metric, "unit split")
     out = {"delta": summary(total),
            "units": {u: {**summary(per_unit[i]), "share": float(per_unit[i, 0] / total[0])} for i, u in enumerate(units)},
            "size": {}}
@@ -171,7 +172,9 @@ def gap(rows: dict, rival: str, metric: str, n_units: int, units: list[str]) -> 
         small_units = (by_size(a["supply"][metric], a["sizes"], cut, n_units)
                        - by_size(b["supply"][metric], b["sizes"], cut, n_units))
         small = small_units.sum(axis=0)
-        assert np.abs(small + (total - small) - total).max() < IDENTITY
+        large = (a["supply"][metric][a["sizes"] > cut].sum(axis=(0, 1))
+                 - b["supply"][metric][b["sizes"] > cut].sum(axis=(0, 1))) / n_units
+        assert np.abs(small + large - total).max() < IDENTITY, (rival, metric, cut, "size split")
         out["size"][f"le{cut}"] = {"small": summary(small), "large": summary(total - small),
                                    "small_share": float(small[0] / total[0]),
                                    "small_by_unit": {u: summary(small_units[i]) for i, u in enumerate(units)}}
@@ -185,8 +188,8 @@ def leave_out(row: dict, drop: list[int], m23_scores: dict, rival_scores: dict) 
     out = {"dropped_ranks": [j + 1 for j in drop]}
     for m in METRICS:
         score = credited[m].sum(axis=0).mean(axis=0)
-        out[m] = {"score": summary(score), "change_in_m23": summary(score - m23_scores[m]),
-                  "change_in_delta": {x: summary(score - m23_scores[m]) for x in rival_scores}}
+        out[m] = {"score": summary(score), "change_in_m23_and_in_each_delta": summary(score - m23_scores[m]),
+                  "delta_without": {x: summary(score - rival_scores[x][m]) for x in rival_scores}}
     return out
 
 
@@ -222,10 +225,13 @@ def score_pool(name: str) -> dict:
         by_class = {c: ped_supply[cls == c].sum(axis=0) for c in
                     ("m15-source small", "m15-source larger", "route-L8 small", "route-L8 larger")}
         m15_row = m23["supply"][m][m15_small].sum(axis=(0, 1)) / n
+        row_by_class = {c: m23["supply"][m][cls == c].sum(axis=(0, 1)) / n for c in by_class}
         out["m23_carriers"][m] = {
             "pedestrians_by_class": {c: summary(v) for c, v in by_class.items()},
             "pedestrians_m15_small_share": float(by_class[M15_SMALL][0] / ped_supply.sum(axis=0)[0]),
-            "row_m15_small": {**summary(m15_row), "share_of_row": float(m15_row[0] / scores["m23"][m][0])}}
+            "row_m15_small": {**summary(m15_row), "share_of_row": float(m15_row[0] / scores["m23"][m][0])},
+            "row_by_class": {c: {**summary(v), "share_of_row": float(v[0] / scores["m23"][m][0])}
+                             for c, v in row_by_class.items()}}
     out["leave_out_m15_small"] = leave_out(m23, m15_small, scores["m23"], {x: scores[x] for x in RIVALS})
     out["_scores"] = scores
     return out
@@ -246,6 +252,9 @@ def check_pool(pool: dict, rows_rec: dict, units_rec: dict, pairs_rec: list, uni
             checks[f"{row}:{m}"] = close(scores[row][m][0], rows_rec[row][m]["score"])
             for unit in pool["units"]:
                 checks[f"{row}:{m}:{unit}"] = close(pool["rows"][row]["units"][unit][m], units_rec[row]["units"][unit][m])
+    found = {(p["a"], p["b"]) for p in pairs_rec if p["a"] in ROWS and p["b"] in ROWS}
+    checks["three_contrasts_recorded"] = found == {("m23", "B3_behaviour"), ("m23", "B3_infraction"),
+                                                   ("B3_behaviour", "B3_infraction")}
     for p in pairs_rec:
         if p["a"] in ROWS and p["b"] in ROWS:
             for m in METRICS:
@@ -302,8 +311,11 @@ def readings(pools: dict) -> dict:
                   "answer_q3": comparison["S(B3_behaviour)"]}
     items = ("U_score", "U_gap(B3_behaviour)", "A", "S(B3_behaviour)")
     out["findings_line_warranted"] = all(out[DECISION]["comparison"][k] in ("agrees", "differs") for k in items)
-    out["top10_differs_from_rank_averaged"] = {k: out["top10"]["comparison"][k] != out[DECISION]["comparison"][k]
-                                               for k in out[DECISION]["comparison"]}
+    out["top10_differs_from_rank_averaged"] = {
+        "comparison": [k for k in out[DECISION]["comparison"]
+                       if out["top10"]["comparison"][k] != out[DECISION]["comparison"][k]],
+        "labels": {p: [k for k in out[DECISION]["labels"][p] if k != "gap_sign"
+                       and out["top10"]["labels"][p][k] != out[DECISION]["labels"][p][k]] for p in POOLS}}
     return out
 
 
