@@ -254,6 +254,14 @@ says what they mean together; every number below is copied from them.
   2026-12-14 and m23 stays frozen; it reopens only with units that count a pair's seed copies once, a changed
   template and a pool nobody has read (`docs/STATUS.md`, Current position; `docs/JOURNAL.md`, 2026-12-14 entry "The
   H21b method search is stopped").
+- PCA solver (D38, post hoc, descriptive, protocol 4b95a595, measured,
+  `results/h21/pca-solver-sensitivity/report.md`): m03's PCA is a seeded randomized approximation (code audit r32).
+  Rebuilt under exact PCA and PCA seeds 1 to 4, m23, m40 and m15-source keep their prereg class on all three dev pools.
+  m23's locked two-seed H27 ratio is 1.271 (stored, seed 0) or 1.252 (exact PCA), so the locked `no_conclusion` is
+  solver-stable. One interval reading moves: m40's three-seed ratio interval clears 1 under four arms (exact PCA
+  included) and includes 1 under seeds 2 and 3, so "m40 above the floor on three seeds" depends on the PCA seed.
+  m15-source on two-seed H27 drops from 1.589 to 1.330 under exact PCA (paired difference −0.260 [−0.483, −0.004]);
+  its class holds. The test pool, TF++ and UniAD axes were built the same way and are not checked.
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
 - The best-size floor picks the size after seeing scores: it is generous, which makes "above floor" conservative and
   "below floor" lenient.

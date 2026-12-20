@@ -3,6 +3,28 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — D38: the locked H27 reading does not depend on the PCA approximation
+
+Laptop worker 20261220-081041-3801d followed up code audit round 32, which found that m03 (the recipe behind m23, m40
+and m23's window source m15-source) uses sklearn's randomized PCA, an approximation that moves with its seed, while the
+paper says "principal components". Under exact PCA or other seeds some stored groups change, and nobody had scored the
+changed groups. Protocol first (4b95a595), then `results/h21/pca-solver-sensitivity/run.py`, which rebuilds the rows
+with the frozen code and changes only the PCA call. Report: `results/h21/pca-solver-sensitivity/report.md`.
+
+- **Gates passed.** The seed-0 arm rebuilds every stored axis file of the three dev pools (H21b, and the fresh-seed
+  H27 pool on two and three seeds) and reproduces every recorded score and interval exactly.
+- **Answer (measured, post hoc, descriptive).** Every pool and row keeps its prereg class under exact PCA and seeds
+  1 to 4. m23's ratio to the random-group floor on the two-seed H27 pool, the locked read, is 1.271 (stored) or 1.252
+  (exact), so the locked `no_conclusion` holds. The frozen method and its locked result are not replaced.
+- **What moved.** m40's three-seed interval against the floor clears 1 under four of six arms and includes 1 under
+  seeds 2 and 3, so the earlier reading "m40 above the floor on three seeds" depends on the PCA seed. m15-source on
+  the two-seed pool drops from 1.589 to 1.330 under exact PCA. m23's two-seed top-10 score moves from 0.166 to 0.214,
+  with no label change.
+- **Still open.** The SimLingo test pool, TF++ and UniAD axes were built the same way and were not checked; no local
+  caches exist for the first two, and UniAD is out of bounds. A findings line (Lessons and constraints) records this.
+
+---
+
 ## 2026-12-20 — Code audit round 32: the paper's rows reproduce, but their PCA is an approximation
 
 Laptop worker 20261220-075234-3201 read the code behind the rows the NeurIPS mock paper reports (m23, m40, their
