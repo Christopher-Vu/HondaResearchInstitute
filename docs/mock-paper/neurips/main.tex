@@ -241,6 +241,7 @@ that never counts as evidence. In row names, B3 and B7 mark baselines, and j- an
 m-numbers are configurations from the activation search.
 
 \paragraph{Benchmark and units.}
+% cite audit r24: re-read in the local PDF (docs/source/papers/fail2drive_2604.08535.pdf), Sec. 3.3: "By pairing each generalization route with an in-distribution counterpart at the same location and with identical traffic configuration, we isolate the effect of a targeted structural change while keeping all other factors fixed"; abstract (arXiv 2604.08535v1, fetched 2026-12-19): "200 routes and 17 new scenario classes"; supported (results/h21/cite-audit-neurips-20261219-r24.md, Task 3)
 Fail2Drive pairs each \emph{generalisation} route (our slice) with a \emph{base} twin on the
 same road, so that only one targeted change differs between
 them~\citep{gerstenecker2026fail2drive}.
@@ -273,6 +274,7 @@ its rounds. The
 pool and never counts as evidence for the comparison. Every SimLingo number
 names its pool.
 % date: finalists frozen 2026-11-17; m23 ties on TransFuser++ (../main.tex, Timeline) -- tag reused from ../main.tex
+% cite audit r24: "a camera and LiDAR model": jaeger2023hidden (ar5iv 2306.07957, fetched 2026-12-19), Sec. 4: TransFuser "fuses perspective cameras with a BEV LiDAR", and TF++ adds "1x1 convolution layers in the LiDAR branch ... to the one in the image branch" (App. A.3); Fail2Drive PDF Sec. 4: "TransFuser++ [20] fuses LiDAR and camera data"; supported (results/h21/cite-audit-neurips-20261219-r24.md, Task 3)
 TransFuser++ (TF++)~\citep{jaeger2023hidden,zimmerlin2024hidden}, a camera and
 LiDAR model, was the finalists' first held-out model.
 % measured: m23 0.117 vs B3-behaviour 0.079, +0.038 [-0.116, +0.229], p 0.37 (docs/STATUS.md, 2026-11-17); round 2 closed, nothing new frozen (../main.tex, Timeline, 2026-11-18)
