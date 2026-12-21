@@ -3,6 +3,33 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Review round 45: the paired-gap coverage test at 30 and 70 pairs is now in the mock paper
+
+Laptop worker 20261220-205426-6784 ran review round 45 on the NeurIPS mock paper
+(`docs/mock-paper/neurips/main.tex`). The main input was D41 (`results/h21/paired-gap-coverage-size/report.md`).
+D41 repeated D39's coverage test on m23's gap between the two three-seed pools, using sub-pools of 30 and 70 pairs.
+(A coverage test asks how often an interval built on a smaller sub-pool misses the full-pool value.) Round 44 ran
+beside D41 and did not apply it. Report: `results/h21/review-20261220-r45.md`. No score was computed.
+
+- **What D41 adds to the paper (measured, post hoc, descriptive).** The bias-corrected (BCa) interval's deciding end
+  missed too often at 30 pairs (11 of 100) and at 70 pairs (14 of 100). At 70 pairs this holds only on ends rescaled
+  for the overlap with the full pool; unrescaled, it is 7 of 100, which is not called. Section 4.2 and Appendix E now
+  say this, and the source comments give D41's protocol hash, 6629ece9.
+- **A claim that was too broad.** The paper said that no interval method is calibrated on the gap. That is true on
+  rescaled ends only. Unrescaled, the percentile interval is calibrated at 30, 50 and 70 pairs (two-sided coverage
+  0.89, 0.93 and 0.95). D41 also found that the rescaling fits no row, so both readings are now printed. This settles
+  the "on rescaled ends" question that consistency pass r6 had left open.
+- **Count and tags.** The post hoc count moves from 39 to 40 in the five places that print it. The stale line
+  numbers in one source comment now point to `VARIANTS.md:953-954` and `:620`.
+- **Kept (measured).** 24 pages, references on page 9, Appendix A on page 12, the Timeline on page 21, 0 undefined
+  references and 0 overfull boxes. Every page keeps its line count. The new words were paid for by shorter wording in
+  the same paragraphs. One summary clause in Appendix E was cut; the four numbers it summarised are still printed.
+- **Left open.** No test reaches the full 100-pair gap. The quantified refit spread from D41's fixed-axes arm is not
+  printed. Appendix G has no limitation item for the gap's dependence on the interval method. `docs/STATUS.md` still
+  says the count is 39.
+
+---
+
 ## 2026-12-20 — Review round 44: three number slips, one missing label and four reference details fixed
 
 Laptop worker 20261220-161435-4401 ran review round 44 on the NeurIPS mock paper
