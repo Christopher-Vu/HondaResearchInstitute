@@ -87,7 +87,8 @@ No printed sentence must change.
 
 (Note 2026-12-20, consistency r6: review r42 (bf22bafb, concern 259) decided that D40 is a source tag on Table 1, not
 a printed post hoc check. The count is 39 because r42 printed D39, and since review r41 it is printed in five places,
-not four.)
+not four. Note 2026-12-21, consistency r8: review r45 (3a5f83e8) printed D41, so the count is now 40 in the same
+five places.)
 
 ## What this cannot show
 

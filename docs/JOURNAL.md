@@ -5,16 +5,18 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 
 ## 2026-12-21 — Consistency pass round 8: STATUS now says 40 post hoc checks; two scope slips and one label fixed
 
-Laptop worker 20261221-015711-1411 checked everything that landed after consistency round 7: D42 (the double
+Laptop worker 20261221-015711-1411 started this pass and stopped at a usage limit; worker 20261221-065750-4950
+re-read its key values and finished it. It checked everything that landed after consistency round 7: D42 (the double
 bootstrap of the gap intervals at 100 pairs), review r45, cite audit r36, code audit r35 and the fact check of the
 mock paper's body. For each value a report states, it re-read the committed results file, then checked every place
 that repeats the value. No score was computed. Report: `results/h21/consistency-20261221-r8/report.md`.
 
-- **Result (measured).** Of 42 rows, 27 match their source and 3 were copied, not rechecked. Every D42 cell was
+- **Result (measured).** Of 43 rows, 27 match their source and 3 were copied, not rechecked. Every D42 cell was
   recounted from its 200 stored intervals with 0 mismatches. The mock paper builds to the committed PDF (24 pages).
 - **Post hoc count.** Review r45 printed D41, so the count is 40 in all five printed places. `docs/STATUS.md` still
-  said 39; it now says 40, and its top paragraph describes the present: D42 gave case 3, the method search stays
-  stopped, and reviews r46 and r47 come next.
+  said 39; it now says 40, as does a dated note in the D40 report (the last present-tense "39" outside the paper).
+  STATUS's top paragraph now describes the present: D42 gave case 3, the method search stays stopped, and reviews
+  r46 and r47 come next.
 - **Fixed in place.** `research/findings.md` and STATUS said "no method is calibrated" on D39's gap. That holds only
   on rescaled ends, the same over-broad claim r45 fixed in the paper; on raw ends the percentile interval is
   calibrated (two-sided coverage 0.93). The D42 report called a +0.161 shift "D39's", but D39's own value is +0.183;
