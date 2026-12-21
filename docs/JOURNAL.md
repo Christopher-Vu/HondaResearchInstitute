@@ -55,6 +55,40 @@ owns it.
   paragraph says that the groups exist "so that a person can name each group". George and FACTS state other aims
   (robustness, bias mitigation).
 
+
+---
+
+## 2026-12-20 — Consistency pass round 7: no paper value wrong; one missed copy of 1.23 and two scope slips fixed
+
+Laptop worker 20261220-205447-22495 ran the seventh consistency pass (standing backlog items 3-4). It reads each new
+result's report, recomputes its numbers from the committed result files, and checks every place that repeats them.
+It computes nothing new. Scope: everything since round 6, which is D41 (the paired-gap coverage test at 30 and 70
+pairs), code audit r34, cite audit r35, the fact check of the mock paper's appendices, reviews r43 and r44, and the
+STATUS, findings, WHAT_BROKE and journal text around them. Report: `results/h21/consistency-20261220-r7/report.md`.
+
+- **46 values checked; 34 match their source** and 3 were copied, not rechecked (cite audit r35's external
+  records and two older builds). Four checks reran or rebuilt existing material: the D39, D41 and r34 tests pass; a
+  recount of D41's 72 miss-count cells from its stored records matches with 0 differences; and a scratch build of the
+  mock paper gives text identical to the committed PDF, with r44's 24 pages and page line counts (all measured).
+- **Fixed in reports (dated notes).** D41's bold "no method is calibrated on m23's gap at any size" holds only on
+  rescaled ends: on raw ends the percentile interval is calibrated at 30 and 70 pairs. Code audit r34's "every
+  deciding end moves by at most 0.0007" holds for single pools and for gaps that exclude 0. For m40's gap the end
+  nearest 0 moves 0.0033, and no label changes. Review r24's table still printed B3-behaviour's 1.23, which should
+  be 1.22. Review r44 had said no other copy existed, so its report now has a note too.
+- **One old journal line corrected.** The 2026-12-13 window and top-k entry said "Larger k raises every row". The
+  infraction log falls from 1.8861 to 1.8803 between 10 and 15 axes on the two-seed pool, so the line now names the
+  exception with a date.
+- **STATUS.** It did not mention D41, the two audits, the fact check or reviews r43-r44; one paragraph now does.
+  Round 6's "Last updated 16:10" was 11 minutes later than its own commit, so the stamp is replaced.
+- **Post hoc count stays 39.** D41 has a protocol but is not printed in the mock paper. All five printed places say
+  39, and the 38 listed folders plus `results/h27/fixed-units` each have a protocol.
+- **Mock paper (not edited; review r45 owns it).** No printed value is wrong. Three items go to round 46: a stale
+  source comment at main.tex:1407, D41 as an optional addition to the two D39 sentences (which would make the count
+  40), and r43's comment that calls D39's miss "a property of the methods". At 30 and 70 pairs, D41 reads that miss
+  as specific to m23.
+
+---
+
 ## 2026-12-20 — Review round 44: three number slips, one missing label and four reference details fixed
 
 Laptop worker 20261220-161435-4401 ran review round 44 on the NeurIPS mock paper
@@ -2017,7 +2051,8 @@ merged the last branch, reran every part against the saved output, fixed one des
   own bootstrap interval. So the locked setting sits between two readings; no other setting gives a firm answer.
   m23 never separates from B3-behaviour (the behaviour-log baseline) in any cell.
 - **A pattern, descriptive only.** On the fresh two-seed pool m23 scores higher at W 20 than at W 50 at every k, but
-  on the in-sample pool (H21b) and on the three-seed fresh pool it scores lower at W 20. Larger k raises every row.
+  on the in-sample pool (H21b) and on the three-seed fresh pool it scores lower at W 20. Larger k raises every row
+  (corrected 2026-12-20, consistency r7: except B3-infraction on the two-seed pool, 1.8861 at k 10 to 1.8803 at k 15).
 - **Checks.** The locked cell reproduces `results/h27/read.json` and `read3.json` to 1e-12. Every part of the run was
   recomputed and matched the saved `results.json` exactly.
 - **One label fixed after seeing numbers.** The answer function counted any reading other than `no_conclusion` as a
