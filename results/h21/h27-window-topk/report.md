@@ -30,9 +30,13 @@ at the same cell, the way the H27 protocol derived 1.7.
 
 ### How the two settings move m23 (descriptive)
 
-- **k raises every row's ratio on this pool**, m23's included: at W 50 m23 goes 1.14, 1.27, 1.54 for k 5, 10, 15,
+- **k raises every row's ratio on this pool but B3-infraction's from k 10 to 15**, m23's included: at W 50 m23 goes 1.14, 1.27, 1.54 for k 5, 10, 15,
   and B3-behaviour goes 1.03, 1.19, 1.38. The floor rises too (0.086, 0.098, 0.105). At k 15 only m23 and m40 can add
   axes (every other row emits at most 10), which favours them.
+  *Correction, 2026-12-20 (review r44, from the mock paper's appendix fact check):* this bullet first said "k raises
+  every row's ratio". B3-infraction's ratio falls from 1.8861 at k 10 to 1.8803 at k 15 in both windows
+  (`results.json` pools.two.cells.W{20,50}_k{10,15}.rows.B3_infraction.ratio); every other row rises at each step, and
+  on the three-seed pool every row rises. No reading changes.
 - **W 20 raises m23 on the fresh two-seed pool but lowers it in-sample.** On H27 two-seed, m23 is higher at W 20 than
   at W 50 at every k (+0.18, +0.23, +0.20). On H21b, the in-sample pool, it is lower at W 20 at every k (1.27 against
   1.83, 1.65 against 2.11, 2.00 against 2.28). That is why Rule B, whose bar follows the in-sample level, reads

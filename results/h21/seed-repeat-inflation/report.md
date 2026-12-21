@@ -29,9 +29,12 @@ earlier file, which the gate reproduced) or "post hoc" (worked out after the num
   so the rule gives no reading.
 - **Descriptive, post hoc: at matched pool size, m23 still falls and the unfitted rows do not.** Under distinct
   pairs, both pools have the same 100 pairs and almost the same floor (0.134 and 0.137). There m23 falls from 1.44 to
-  1.07. B3-infraction goes from 1.56 to 1.63 and B3-behaviour from 1.12 to 1.23. The intervals are wide (m23's drop
+  1.07. B3-infraction goes from 1.56 to 1.63 and B3-behaviour from 1.12 to 1.22. The intervals are wide (m23's drop
   0.376 [−0.162, +0.844]), and no interval was computed for the difference between drops. This does not change H27's
   locked `no_conclusion`.
+  *Correction, 2026-12-20 (review r44, from the mock paper's appendix fact check):* B3-behaviour's H27 pair ratio was
+  printed 1.23 here and in table (b); it is 1.2247 (`seed-repeat.json` pools.h27.scoring.pair.rows.B3_behaviour.ratio.point),
+  so 1.22. The 1.23 came from rounding 1.225 a second time. No reading changes.
 
 ## Reproduction gate: passed (measured)
 
@@ -97,7 +100,7 @@ joint across pools.
 | m40 | 0.168, 1.86 [0.98, 2.48] | 0.172, 1.29 [0.63, 1.57] | 0.159, 1.41 [0.63, 1.79] | 0.135, 1.38 [0.72, 1.67] | 0.146, 1.07 [0.63, 1.22] | 0.115, 1.01 [0.55, 1.21] |
 | query-mean | 0.209, 2.32 [1.18, 2.87] | 0.231, 1.73 [0.81, 1.77] | 0.214, 1.90 [0.85, 1.97] | 0.167, 1.70 [0.95, 1.87] | 0.175, 1.28 [0.70, 1.32] | 0.153, 1.35 [0.71, 1.44] |
 | img-mean-allseq | 0.163, 1.81 [1.09, 2.38] | 0.192, 1.44 [0.76, 1.63] | 0.151, 1.34 [0.70, 1.61] | 0.163, 1.66 [1.05, 1.85] | 0.200, 1.47 [0.85, 1.42] | 0.154, 1.36 [0.82, 1.39] |
-| B3-behaviour | 0.133, 1.48 [0.82, 1.70] | 0.149, 1.12 [0.59, 1.20] | 0.130, 1.15 [0.57, 1.31] | 0.117, 1.19 [0.79, 1.68] | 0.167, 1.23 [0.69, 1.35] | 0.124, 1.09 [0.60, 1.34] |
+| B3-behaviour | 0.133, 1.48 [0.82, 1.70] | 0.149, 1.12 [0.59, 1.20] | 0.130, 1.15 [0.57, 1.31] | 0.117, 1.19 [0.79, 1.68] | 0.167, 1.22 [0.69, 1.35] | 0.124, 1.09 [0.60, 1.34] |
 | B3-infraction | 0.214, 2.38 [1.60, 2.46] | 0.209, 1.56 [0.92, 1.46] | 0.191, 1.69 [1.00, 1.61] | 0.186, 1.89 [1.29, 2.05] | 0.223, 1.63 [1.00, 1.57] | 0.182, 1.61 [0.99, 1.61] |
 
 The route-level intervals are the recorded `floor-ratio-ci` ones for m23, m40 and the B3 rows, which the gate
