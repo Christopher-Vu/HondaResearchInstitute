@@ -1,0 +1,238 @@
+{
+ "pool": {
+  "routes": 589,
+  "failing": 188,
+  "routes_by_seed": {
+   "27": 199,
+   "28": 194,
+   "29": 196
+  },
+  "failing_by_seed": {
+   "27": 61,
+   "28": 65,
+   "29": 62
+  },
+  "raw_pair_values_with_seed_suffix": 0,
+  "base_id_values_with_seed_suffix": 600,
+  "pairs_by_seed_count": {
+   "1": 1,
+   "3": 99
+  }
+ },
+ "units": {
+  "mine_admitted": [
+   "F2D_BadParking",
+   "F2D_CustomObstacles",
+   "F2D_FullyBlocked",
+   "F2D_PedestriansOnRoad",
+   "F2D_RightConstruction",
+   "F2D_Wall"
+  ],
+  "stored_admitted": [
+   "F2D_BadParking",
+   "F2D_CustomObstacles",
+   "F2D_FullyBlocked",
+   "F2D_PedestriansOnRoad",
+   "F2D_RightConstruction",
+   "F2D_Wall"
+  ],
+  "mine_primary": [
+   "F2D_BadParking",
+   "F2D_CustomObstacles",
+   "F2D_FullyBlocked",
+   "F2D_PedestriansOnRoad",
+   "F2D_RightConstruction"
+  ],
+  "stored_primary": [
+   "F2D_BadParking",
+   "F2D_CustomObstacles",
+   "F2D_FullyBlocked",
+   "F2D_PedestriansOnRoad",
+   "F2D_RightConstruction"
+  ]
+ },
+ "floor": {
+  "mine": 0.08438310919892546,
+  "stored": 0.08438310919892546,
+  "draws": 2000,
+  "seed": 0
+ },
+ "ratios": {
+  "m23": {
+   "mine": 2.777918986737807,
+   "stored": 2.777918986737807,
+   "diff": 0.0
+  },
+  "m40": {
+   "mine": 1.9950838855055586,
+   "stored": 1.9950838855055586,
+   "diff": 0.0
+  },
+  "j09": {
+   "mine": 1.7260060708244118,
+   "stored": 1.7260060708244118,
+   "diff": 0.0
+  },
+  "B3_behaviour": {
+   "mine": 1.771143407543661,
+   "stored": 1.771143407543661,
+   "diff": 0.0
+  },
+  "B3_infraction": {
+   "mine": 2.1071668623637576,
+   "stored": 2.1071668623637576,
+   "diff": 0.0
+  },
+  "query-mean": {
+   "mine": 2.752053352088112,
+   "stored": 2.752053352088112,
+   "diff": 0.0
+  },
+  "img-mean-allseq": {
+   "mine": 1.237124920808894,
+   "stored": 1.237124920808894,
+   "diff": 0.0
+  }
+ },
+ "minus_B3_behaviour": {
+  "m23": {
+   "mine": {
+    "delta": 0.08495485363795108,
+    "interval": [
+     -0.04054529009582928,
+     0.15670924688197713
+    ]
+   },
+   "stored": {
+    "delta": 0.08495485363795108,
+    "interval": [
+     -0.04054529009582929,
+     0.15670924688197713
+    ]
+   }
+  },
+  "m40": {
+   "mine": {
+    "delta": 0.018896793805918383,
+    "interval": [
+     -0.09017539703280524,
+     0.1230671378830983
+    ]
+   },
+   "stored": {
+    "delta": 0.018896793805918383,
+    "interval": [
+     -0.09017539703280526,
+     0.1230671378830983
+    ]
+   }
+  },
+  "j09": {
+   "mine": {
+    "delta": -0.003808828813329057,
+    "interval": [
+     -0.12812845002943749,
+     0.04401769142391874
+    ]
+   },
+   "stored": {
+    "delta": -0.003808828813329057,
+    "interval": [
+     -0.12812845002943749,
+     0.04401769142391874
+    ]
+   }
+  },
+  "B3_infraction": {
+   "mine": {
+    "delta": 0.028354703881484422,
+    "interval": [
+     -0.03449916886459327,
+     0.07651399768039063
+    ]
+   },
+   "stored": {
+    "delta": 0.028354703881484422,
+    "interval": [
+     -0.034499168864593324,
+     0.07651399768039063
+    ]
+   }
+  },
+  "query-mean": {
+   "mine": {
+    "delta": 0.08277223096480635,
+    "interval": [
+     -0.02185697664104739,
+     0.14777663823905124
+    ]
+   },
+   "stored": {
+    "delta": 0.08277223096480635,
+    "interval": [
+     -0.021856976641047514,
+     0.14777663823905124
+    ]
+   }
+  },
+  "img-mean-allseq": {
+   "mine": {
+    "delta": -0.04506214028038477,
+    "interval": [
+     -0.15557574555488166,
+     0.010000553763465717
+    ]
+   },
+   "stored": {
+    "delta": -0.04506214028038477,
+    "interval": [
+     -0.15557574555488174,
+     0.010000553763465717
+    ]
+   }
+  }
+ },
+ "clusters": {
+  "pairs": 100,
+  "routes_of_a_pair_share_weights": true,
+  "draw_totals_are_100_pairs": true
+ },
+ "axes_sizes_equal_job_log": {
+  "m15-source": true,
+  "route-L8": true,
+  "m39-source": true,
+  "route-L20": true,
+  "m23": true,
+  "m40": true,
+  "query-mean": true,
+  "img-mean-allseq": true
+ },
+ "decision_on_three_seeds": {
+  "ratio_m23": 2.777918986737807,
+  "stored_result": "held",
+  "bars": "held >= 1.7, fell <= 1.2"
+ },
+ "h21b_in_sample": {
+  "units": [
+   "F2D_Animals",
+   "F2D_BadParking",
+   "F2D_CustomObstacles",
+   "F2D_FullyBlocked",
+   "F2D_PedestriansOnRoad",
+   "F2D_RightConstruction"
+  ],
+  "floor": 0.09014448270208222,
+  "ratio": {
+   "m23": 2.107300066700586,
+   "m40": 1.8639678698740973,
+   "B3_infraction": 2.376075284968451,
+   "B3_behaviour": 1.4750807476987675
+  },
+  "clusters": {
+   "pairs": 100,
+   "routes_of_a_pair_share_weights": true,
+   "draw_totals_are_100_pairs": true
+  }
+ },
+ "max_abs_diff": 1.249000902703301e-16
+}

@@ -1,0 +1,62 @@
+{
+ "units": {
+  "h21b": {
+   "mine": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "stored": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "equal": true
+  },
+  "three_seed": {
+   "mine": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "stored": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "equal": true
+  }
+ },
+ "full_pool_refit_equals_stored_m23": {
+  "h21b": true,
+  "three_seed": true
+ },
+ "full_pool_ratio": {
+  "h21b": {
+   "mine": 2.107300066700586,
+   "stored": 2.107300066700586,
+   "diff": 0.0
+  },
+  "three_seed": {
+   "mine": 2.777918986737807,
+   "stored": 2.777918986737807,
+   "diff": 0.0
+  }
+ },
+ "truth_m23": {
+  "mine": -0.6706189200372212,
+  "stored": -0.6706189200372212,
+  "diff": 0.0
+ },
+ "passed": true
+}
