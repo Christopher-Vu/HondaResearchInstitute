@@ -1,0 +1,6 @@
+gate 1 passed: 12 refit axis lists equal the stored ones
+gate 2 passed: 9 values equal D39's (m23 -0.6706, m40 -0.1311, B3_behaviour -0.2961)
+gate 4 passed: identity-pool gap minus truth {'refit': {'m23': 0.00729832127530905, 'm40': 0.006163810238766887, 'B3_behaviour': 0.0049992564794962835}, 'fixed': {'m23': 0.00729832127530905, 'm40': 0.006163810238766887, 'B3_behaviour': 0.0049992564794962835}}
+gate 3 passed: D39's sub-pool 0 reproduced, 108 point-free values within 1e-09 (89 s)
+gate 5 passed: 200 outer pools of 100 sorted slots; mean distinct pairs 63.2
+PYTHONPATH=src /opt/miniconda3/bin/python  gate  75.43s user 19.68s system 95% cpu 1:39.45 total

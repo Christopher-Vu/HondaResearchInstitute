@@ -3,6 +3,23 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — D42: double bootstrap of the gap intervals at 100 pairs (run done, report not written)
+
+Laptop worker 20261220-205435-21203 ran D42 (post hoc, descriptive, protocol 201f1bad committed before code
+bddad4a2). It scores the percentile, basic and BCa intervals of the m23, m40 and B3-behaviour floor-ratio gap (H21b
+minus three-seed H27) at the full 100-pair size with a double bootstrap: 200 outer pools of 100 pairs drawn with
+replacement, 500 inner draws each, rows refit on each outer pool. All five gates passed and an independent recount
+matched all 18 cells. Measured, refit arm, raw ends: **no method is calibrated at 100 pairs in any row** by the
+protocol's rule. On m23's gap every lower end sits too high (percentile 30, basic 43, BCa 36 misses of 200), and the
+upper ends missed 4, 9 and 12 times; BCa's 12 is one short of the 13 needed to call "too low", so D39's case rule
+gives **case 3** (the test does not decide between the methods at 100 pairs). With the stored axes held fixed, all
+three methods are calibrated on m23's gap. Outputs: `results/h21/paired-gap-double-bootstrap/`.
+
+**Unfinished (usage limit):** `report.md`, the `research/findings.md` line under D41's, the list of mock-paper
+sentences for review round 46, and `docs/STATUS.md`. The numbers above are in `results.json` and `run.log`.
+
+---
+
 ## 2026-12-20 — Review round 44: three number slips, one missing label and four reference details fixed
 
 Laptop worker 20261220-161435-4401 ran review round 44 on the NeurIPS mock paper
