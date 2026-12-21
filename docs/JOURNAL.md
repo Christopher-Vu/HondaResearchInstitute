@@ -3,6 +3,31 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Review round 44: three number slips, one missing label and four reference details fixed
+
+Laptop worker 20261220-161435-4401 ran review round 44 on the NeurIPS mock paper
+(`docs/mock-paper/neurips/main.tex`). It applied the findings of three checks that ran beside round 43: the fact
+check of the appendices, citation audit r35 and consistency pass r6. It re-read each source before each edit.
+Report: `results/h21/review-20261220-r44.md`. No score was computed.
+
+- **Number slips (measured).** Appendix E said that more axes raise every row's ratio. The infraction log's ratio
+  falls slightly from 10 to 15 axes (1.8861 to 1.8803), so the sentence now excepts it. Behaviour's pair-counted H27
+  ratio is 1.2247, printed as 1.23 because 1.225 was rounded twice; it now reads 1.22. j09's gap to its lower end is
+  0.0202, so "within 0.02" became "within about 0.02". The two source reports
+  (`results/h21/h27-window-topk/report.md`, `results/h21/seed-repeat-inflation/report.md`) carry dated corrections.
+- **Label.** The per-seed split in Appendix E is now marked post hoc, like every other post hoc result there.
+- **References.** Three titles keep their capitals ("Interpreting", "Spotlight", "End2End"), and Tas and Wagner's
+  ICLR paper now has its pages (87191-87214, re-read from the proceedings page).
+- **Source comments.** Three comments in the LaTeX source that later rounds had overtaken are marked as superseded.
+- **Round 43's open wording items.** Both fitted in spare space: the Finding 2 bullet now says "with no interval on
+  the ratios", and Section 6 adds that m23's paired interval includes 0.
+- **Kept.** 24 pages, references on page 9, Appendix A on page 12, 0 undefined references, 0 overfull boxes
+  (measured). Only page 11, inside the references, gains a line.
+- **Left open.** Consistency r6's optional "on rescaled ends" was not added (the tag already gives it). A stale
+  line reference in one source comment (VARIANTS.md:942-943, now :953-954) is carried.
+
+---
+
 ## 2026-12-20 — Review round 43: the abstract and Section 4.1 now claim only what the blind read shows
 
 Laptop worker 20261220-154518-12118 finished review round 43 on the NeurIPS mock paper
