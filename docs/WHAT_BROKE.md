@@ -8,6 +8,22 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-21 — D42's report printed two wrong descriptive figures; no call, case or stored number changes
+
+Expected: the D42 report's (`results/h21/paired-gap-double-bootstrap/report.md`) descriptive figures match the
+records they cite. What happened (code audit r36, `results/h21/code-audit-20261221-r36.md`, measured): (1) its limits
+said an inner draw holds "about 40" distinct pairs, copied from the protocol (201f1bad, line 169). The code's inner
+draws hold 47.0 on average (35 to 61; analytic 47.1): an inner draw resamples the outer pool's 100 slots, so a pair
+drawn m times survives with probability 1 − (1 − m/100)^100, not 63% of the 63 distinct pairs. (2) It called +0.161
+"D39's [real shift] at 50 pairs" and said m23's 100-pair shift (+0.162) "equals" it. +0.161 is D39's first 100
+sub-pools as D41's table gives it; D39's own figure over its 300 sub-pools is +0.183. Neither figure feeds a rule.
+What we did: corrected both lines in the D42 report (the protocol stays as committed). The audit also found that D42
+repeats the seed-tuple hazard logged the day before (next entry): its protocol was committed nine minutes before r35
+logged it. `(20261220, j)`, outer pool j's inner pair-count stream, is the same stream as `(20261220, j, 0)`, its
+outer point's floor stream, for every j, and the outer-slot stream `20261220` is outer pool 0's count stream. The
+code does what the protocol says. A rerun of outer pools 0 to 29 with the outer point's floor drawn from an
+independent stream moved no side of any interval end (see the audit), so no number changes.
+
 ## 2026-12-20 — numpy ignores trailing zeros in a seed tuple, so D41's "separate streams" share some; no number changes
 
 Expected: D41's protocol (`results/h21/paired-gap-coverage-size/protocol.md`, 6629ece9) says "the seed prefixes

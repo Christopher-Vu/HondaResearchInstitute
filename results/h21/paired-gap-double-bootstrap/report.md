@@ -128,10 +128,11 @@ has the two shifts equal and a spread ratio near 1.
   +0.04. The intervals are too narrow and too high, so the lower end misses. With the axes fixed the spread ratio is
   0.94 and m23 is calibrated. m40's ratio stays above 1 in both arms, which is why its basic and BCa cells fail even
   with fixed axes.
-- **m23's real shift at 100 pairs (+0.162) equals D39's at 50 pairs (+0.161, recorded),** where sub-pools had 50
-  distinct pairs; D41's 70-pair shift was +0.078 (recorded). An outer pool here has about 63 distinct pairs. This fits
-  the shift following the number of distinct pairs the refit sees, not the nominal pool size. It is a reading of four
-  numbers, not a test.
+- **m23's real shift at 100 pairs (+0.162) is near D39's at 50 pairs** (+0.183 over D39's 300 sub-pools, +0.161
+  over its first 100 as D41's table gives it; both recorded), where sub-pools had 50 distinct pairs; D41's 70-pair
+  shift was +0.078 (recorded). An outer pool here has about 63 distinct pairs. This fits the shift following the
+  number of distinct pairs the refit sees, not the nominal pool size. It is a reading of four numbers, not a test.
+  (Corrected by code audit r36: this line first called +0.161 "D39's at 50 pairs" and said the two were equal.)
 - **The level check** (u = the share of an outer pool's inner gap draws at or below the truth): for m23 refit, the
   percentile lower end would need level 0.000 (below every inner draw) to miss only 2.5% of the time, and the upper
   end could sit at 0.948 instead of 0.975. No fixed level moves the lower end far enough.
@@ -177,7 +178,8 @@ has the two shifts equal and a spread ratio near 1.
 - **Repeated routes in the refit.** A pair drawn twice enters the refit twice with identical rows, which a real pool
   would not hold. The refit arm's extra spread and shift may partly come from this. The fixed arm has no such
   artifact.
-- **Fewer distinct pairs:** about 63 per outer pool and about 40 per inner draw.
+- **Fewer distinct pairs:** about 63 per outer pool (measured 54 to 73) and about 47 per inner draw (measured mean
+  47.0, 35 to 61, code audit r36; the protocol's "about 40" and this line's first version were wrong).
 - **J = 200 and B = 500:** "too wide" cannot be called; the BCa upper-end call sits one miss from its threshold.
 - **The outer point uses the weighted floor** while the truth uses D34's point floor; gate 4 bounds the difference
   at under 0.01.
