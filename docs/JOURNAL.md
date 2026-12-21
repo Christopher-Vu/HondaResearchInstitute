@@ -3,6 +3,27 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — D42 finished: report and findings line for the 100-pair double bootstrap
+
+A resumed worker finished D42 after the first one hit a usage limit (entry below). It did not rerun anything: it
+checked that the gate log shows all five gates passed and that the merge completed (200 outer pools, numbered 0 to
+199, none stopped for time), recounted all 18 cells from the stored intervals with its own script (0 mismatches), and
+wrote `results/h21/paired-gap-double-bootstrap/report.md` and a line under D41's in `research/findings.md` item 5.
+
+What the report adds to the entry below, measured: the refit arm fails because refitting the rows on each outer pool
+adds spread and a shift that the inner draws do not see. m23's outer gaps vary 1.30 times as much as the inner draws
+say and sit 0.16 above the truth on average. With the axes fixed, the ratio is 0.94 and m23 is calibrated. BCa's
+upper-end count, 12 of 200, is one short of the 13 that would give case 1, so the case-3 outcome sits on the
+threshold; a rerun with other seeds could land on either side. The lower end sitting too high is the steady pattern
+across 30, 50, 70 and now 100 pairs. All of it holds in the bootstrap world only: it treats the 100 observed pairs as
+the population.
+
+For review round 46 the report lists three printed mock-paper sentences (about lines 744, 1542 and 1588). None is made
+false, because each names its sub-pool size. Nothing in `docs/mock-paper/` or `docs/paper/` was edited.
+`docs/STATUS.md` was not updated: the project's answer does not change.
+
+---
+
 ## 2026-12-20 — D42: double bootstrap of the gap intervals at 100 pairs (run done, report not written)
 
 Laptop worker 20261220-205435-21203 ran D42 (post hoc, descriptive, protocol 201f1bad committed before code

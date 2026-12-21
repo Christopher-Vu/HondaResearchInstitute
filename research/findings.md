@@ -112,6 +112,12 @@ says what they mean together; every number below is copied from them.
    30 pairs (11 of 100, 0.110) and 70 pairs (14 of 100, 0.140), so D39's reading of D34 stands, but at 70 pairs
    raw ends do not repeat it (7 of 100, case 3) and the spread ratio (1.06) favours the raw ends; the control does
    not repeat it at either size (`results/h21/paired-gap-coverage-size/report.md`).
+   At the full 100 pairs, a double bootstrap (D42, post hoc, descriptive, protocol 201f1bad, measured, 200 outer
+   pools drawn with replacement from the observed pairs, rows refit on each, 500 inner draws) finds no method
+   calibrated on m23's gap: every lower end sits too high (percentile 30, basic 43, BCa 36 misses of 200), while
+   BCa's upper end missed 12 of 200 (0.060), one short of the call, so it gives case 3 and does not repeat D39's
+   reading of D34 at 100 pairs, nor reverse it; this holds only in the bootstrap world, and with stored axes held
+   fixed all three methods are calibrated on m23's gap (`results/h21/paired-gap-double-bootstrap/report.md`).
    m23 and m40 were frozen on seed 24's scores alone: for seeds 25-26 the audit
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
 6. **Lane T (TF++) retraining: A2 below A0 but misses the Holm level; A1 and A3 dropped as much (descriptive) (pre-registered, scored once 2026-12-09).**
