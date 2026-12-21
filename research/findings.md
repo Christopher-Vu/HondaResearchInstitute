@@ -107,6 +107,11 @@ says what they mean together; every number below is copied from them.
    low, so its "below 0" is not supported, and the test supports the percentile and basic reading that the gap is not
    shown; m23 upper-end miss rates against 0.025 were percentile 0.007, basic 0.110 and BCa 0.123 (no method is
    calibrated on the gap; `results/h21/paired-gap-coverage/report.md`).
+   The same test at 30 and 70 pairs (D41, post hoc, descriptive, protocol 6629ece9, measured, 100 sub-pools per
+   size) gives outcome 1 of its fixed rule, not clear: BCa's m23 upper end still sits too low on rescaled ends at
+   30 pairs (11 of 100, 0.110) and 70 pairs (14 of 100, 0.140), so D39's reading of D34 stands, but at 70 pairs
+   raw ends do not repeat it (7 of 100, case 3) and the spread ratio (1.06) favours the raw ends; the control does
+   not repeat it at either size (`results/h21/paired-gap-coverage-size/report.md`).
    m23 and m40 were frozen on seed 24's scores alone: for seeds 25-26 the audit
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
 6. **Lane T (TF++) retraining: A2 below A0 but misses the Holm level; A1 and A3 dropped as much (descriptive) (pre-registered, scored once 2026-12-09).**

@@ -3,6 +3,33 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — D41: does the paired-gap coverage result hold at 30 and 70 pairs?
+
+Laptop worker 20261220-154535-19100 ran standing backlog item 4, the open item from review round 42. D39
+(`results/h21/paired-gap-coverage/`) had tested the three interval methods on the gap between the dev pool and the
+three fresh seeds using half-size sub-pools (50 of 100 pairs). D34's own intervals are on all 100 pairs, so the
+question was whether D39's finding changes as the sub-pool grows. Protocol first (6629ece9), then `run.py` and tests
+(52e65e20), which import D39's code and change only the size, the counts and the seeds. Report:
+`results/h21/paired-gap-coverage-size/report.md`. Post hoc and descriptive; a rescore, not a try.
+
+- **What ran.** 100 sub-pools of 30 pairs and 100 of 70 pairs, rows refit on each, 1,000 bootstrap draws each
+  (measured: 9,661 process-seconds, about 32 minutes on five cores, under the 4-hour cap). All four gates passed,
+  including an exact reproduction of D39's first sub-pool and of the earlier size test's H21b records.
+- **Found (measured).** The bias-corrected (BCa) interval's upper end on m23's gap still misses the truth too often at
+  both sizes on the primary, rescaled ends: 11 of 100 at 30 pairs and 14 of 100 at 70, against about 2.5 for a
+  calibrated end. "Rescaled" means each end is pulled toward the point to allow for the sub-pool sharing pairs with
+  the full pool. So by the rule fixed in advance, outcome 1: D39's reading of D34 (BCa's "below 0" is not supported)
+  stands at the size nearest 100 pairs.
+- **But it is not clear.** At 70 pairs the unrescaled ends miss only 7 of 100, not enough to call, and the measured
+  spread of real sub-pool gaps (1.06 times the bootstrap's) says the unrescaled ends fit better there. The control
+  row, an unsearched baseline, does not repeat the miss at either size. With the axes held at the stored fit instead
+  of refit, all three methods are calibrated on m23's gap at 70 pairs, so the 70-pair misses come from refitting.
+- **Left open.** `research/findings.md` item 5 has a new line under D39's. The mock paper was not edited; the report
+  lists the two sentences (about lines 736 and 1531) that a review round 44 may extend, which would make the post hoc
+  count 40. Nothing here tests D34's own 100-pair interval.
+
+---
+
 ## 2026-12-20 — Review round 42: the paired-gap coverage result goes into the mock paper
 
 Laptop worker 20261220-131342-4201 ran review round 42 on the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`).
