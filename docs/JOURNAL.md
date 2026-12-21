@@ -3,6 +3,27 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Fact check of the mock paper's appendices: 470 supported, 3 wrong, 1 unsupported
+
+Laptop worker 20261220-154539-7755 checked every number, count, interval, date and label in the NeurIPS mock
+paper's appendices (`docs/mock-paper/neurips/main.tex` from `\appendix` on, with the checklist). Earlier fact checks
+covered `docs/paper/` only. Report: `results/h21/factcheck-mock-appendices-20261220/report.md`; the recount script
+`recount.py` beside it reads only committed json, csv and npz files, git tags and dates. Nothing was scored and the
+mock paper was not edited, since review round 43 owns it this round.
+
+- **Found (measured).** 474 printed claims: 470 supported, 3 wrong, 1 unsupported. The wrong ones are small. (1) The
+  sentence "more axes raise every row's ratio" is false for the infraction log, whose two-seed ratio falls from
+  1.886 to 1.880 when going from 10 to 15 axes. (2) Behaviour's pair-counted H27 ratio is 1.22, not 1.23; the
+  1.23 comes from rounding 1.2247 twice, and the source report has the same slip. (3) j09's fresh ratio is 0.0202
+  above its dev-pool lower end, so "within 0.02" holds only at two decimals. The unsupported one is a missing label:
+  the single-seed result in Appendix E is never called post hoc.
+- **Sums hold.** The final table's 42 intervals, the post hoc count of 39 (38 folders plus `results/h27/fixed-units`,
+  each with a protocol, first committed 2026-12-07 to 2026-12-20), the 325 tries, the H27 route and loss counts and
+  the closed-loop drive counts all add up. Every path named in an appendix tag exists.
+- **Left open.** The four items are listed with line, printed value, correct value and source for review round 44.
+
+---
+
 ## 2026-12-20 — Review round 42: the paired-gap coverage result goes into the mock paper
 
 Laptop worker 20261220-131342-4201 ran review round 42 on the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`).
