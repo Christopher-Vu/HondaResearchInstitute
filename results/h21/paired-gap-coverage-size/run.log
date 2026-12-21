@@ -1,0 +1,35 @@
+gate 1 passed: full-pool refits equal the stored m23, m40 and B3-behaviour axes
+gate 2 passed: 9 values equal D39's (m23 -0.6706, m40 -0.1311, B3_behaviour -0.2961)
+gate 3 passed: D39's sub-pool 0 reproduced, 273 values within 1e-09 (67 s)
+gate 4 passed (pair lists): all 100 sub-pools per size equal the size test's
+PYTHONPATH=src /opt/miniconda3/bin/python  gate  60.18s user 8.54s system 98% cpu 1:09.53 total
+{
+ "subpools_read": 100,
+ "size_rule": {
+  "outcome": 1,
+  "deciding_pairs": 70,
+  "case_70": 1,
+  "case_70_raw": 3,
+  "clear": false,
+  "case_30": 1,
+  "case_30_raw": 1,
+  "text": "the finding does not depend on size: BCa's m23 upper end sits too low at 70 pairs, so D39's reading of D34 stands at the size nearest 100 pairs",
+  "span": "from 30 to 70 pairs",
+  "spread_ratio_m23_70": 1.0619606839325082,
+  "spread_ratio_favours": "raw"
+ },
+ "m23_upper_miss_rescaled": {
+  "0.3": {
+   "percentile": 0.0,
+   "basic": 0.1,
+   "bca": 0.11
+  },
+  "0.7": {
+   "percentile": 0.07,
+   "basic": 0.12,
+   "bca": 0.14
+  }
+ }
+}
+# shards: 5 processes, launched 15:57:03, last finished 16:29 (wall about 32 min); per-job seconds from shards/shard-*.out:
+# 30 pairs: 100 jobs, 2,270 s (14 to 36 s, mean 22.7); 70 pairs: 100 jobs, 7,391 s (55 to 91 s, mean 73.9); total 9,661 s
