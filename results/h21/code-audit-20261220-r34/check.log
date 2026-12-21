@@ -1,0 +1,64 @@
+gate passed: D34's seven gap cells reproduced to 1e-9
+independent intervals done
+floor noise done
+{
+ "percentile": [
+  -1.3848413691103427,
+  0.21235768876127697
+ ],
+ "basic": [
+  -1.5535955288357195,
+  0.04360352903590026
+ ],
+ "draws_strictly_below_point": 692,
+ "draws_equal_to_point": 0,
+ "defined_draws": 2000,
+ "bca_stored_convention_midrank_linear": {
+  "interval": [
+   -1.6815156924393198,
+   -0.10469272216592647
+  ],
+  "z0": -0.39614237389269835,
+  "acceleration": 0.03535190973549037,
+  "levels": [
+   0.005068933639013153,
+   0.8960196720902794
+  ]
+ },
+ "bca_efron_tibshirani_strict_linear": {
+  "interval": [
+   -1.6815156924393198,
+   -0.10469272216592647
+  ],
+  "z0": -0.39614237389269835,
+  "acceleration": 0.03535190973549037,
+  "levels": [
+   0.005068933639013153,
+   0.8960196720902794
+  ]
+ },
+ "bca_strict_order_statistic_b_plus_1": {
+  "interval": [
+   -1.691407412133105,
+   -0.10429054114202879
+  ],
+  "z0": -0.39614237389269835,
+  "acceleration": 0.03535190973549037,
+  "levels": [
+   0.005068933639013153,
+   0.8960196720902794
+  ]
+ },
+ "bca_at_or_below_over_b_plus_1_order_statistic": {
+  "interval": [
+   -1.6916622702403528,
+   -0.10447304200767107
+  ],
+  "z0": -0.3966112260758087,
+  "acceleration": 0.03535190973549037,
+  "levels": [
+   0.005056237346654024,
+   0.8958400569175874
+  ]
+ }
+}

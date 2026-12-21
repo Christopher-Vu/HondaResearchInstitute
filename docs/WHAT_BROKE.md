@@ -8,6 +8,18 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-20 — The BCa code has no guard for the pole of its adjusted-level formula; no stored cell is near it
+
+Expected: an interval routine refuses inputs where its formula breaks. What happened (code audit r34,
+`results/h21/code-audit-20261220-r34.md`): `bca-floor/run.py`'s `bca()` computes the adjusted levels
+Φ(z0 + (z0 + z) / (1 − a (z0 + z))) without checking that a (z0 + z) < 1; past that point the level wraps and the end
+is read from the wrong tail. It also showed that the BCa acceleration, computed from leave-one-pair-out floors with one
+fixed random key set, carries Monte Carlo noise: on D34's m23 gap a is 0.0354, 0.0290 and 0.0337 for three key seeds,
+moving the upper end between −0.1047 and −0.1128. Measured: the largest a (z0 + z) over all 9,471 stored BCa cells
+(bca-floor, D34, both interval-calibration tests, the size test, D39) is 0.60, and the key noise moves no D34 label,
+so no stored or printed number changes. What we did: logged it; the stored code is unchanged. A new BCa use should
+check the pole and report its key-seed spread.
+
 ## 2026-12-20 — Three latent gaps in the unit rule and the scorer; none changes a number
 
 Expected: the two implementations of the units rule (`f2d-unpooled/units_rule.py`, which `docs/prereg-views.md`
