@@ -127,6 +127,47 @@ changed, and nothing goes to review round 46.
 - **Three-seed H27 read.** An independent scorer reproduced all 7 ratios, the floor and the 6 intervals exactly, with
   100 pair clusters. One wording gap: its in-sample column compares 5 units with H21b's 6.
 
+
+---
+
+## 2026-12-20 — D42 finished: report and findings line for the 100-pair double bootstrap
+
+A resumed worker finished D42 after the first one hit a usage limit (entry below). It did not rerun anything: it
+checked that the gate log shows all five gates passed and that the merge completed (200 outer pools, numbered 0 to
+199, none stopped for time), recounted all 18 cells from the stored intervals with its own script (0 mismatches), and
+wrote `results/h21/paired-gap-double-bootstrap/report.md` and a line under D41's in `research/findings.md` item 5.
+
+What the report adds to the entry below, measured: the refit arm fails because refitting the rows on each outer pool
+adds spread and a shift that the inner draws do not see. m23's outer gaps vary 1.30 times as much as the inner draws
+say and sit 0.16 above the truth on average. With the axes fixed, the ratio is 0.94 and m23 is calibrated. BCa's
+upper-end count, 12 of 200, is one short of the 13 that would give case 1, so the case-3 outcome sits on the
+threshold; a rerun with other seeds could land on either side. The lower end sitting too high is the steady pattern
+across 30, 50, 70 and now 100 pairs. All of it holds in the bootstrap world only: it treats the 100 observed pairs as
+the population.
+
+For review round 46 the report lists three printed mock-paper sentences (about lines 744, 1542 and 1588). None is made
+false, because each names its sub-pool size. Nothing in `docs/mock-paper/` or `docs/paper/` was edited.
+`docs/STATUS.md` was not updated: the project's answer does not change.
+
+---
+
+## 2026-12-20 — D42: double bootstrap of the gap intervals at 100 pairs (run done, report not written)
+
+Laptop worker 20261220-205435-21203 ran D42 (post hoc, descriptive, protocol 201f1bad committed before code
+bddad4a2). It scores the percentile, basic and BCa intervals of the m23, m40 and B3-behaviour floor-ratio gap (H21b
+minus three-seed H27) at the full 100-pair size with a double bootstrap: 200 outer pools of 100 pairs drawn with
+replacement, 500 inner draws each, rows refit on each outer pool. All five gates passed and an independent recount
+matched all 18 cells. Measured, refit arm, raw ends: **no method is calibrated at 100 pairs in any row** by the
+protocol's rule. On m23's gap every lower end sits too high (percentile 30, basic 43, BCa 36 misses of 200), and the
+upper ends missed 4, 9 and 12 times; BCa's 12 is one short of the 13 needed to call "too low", so D39's case rule
+gives **case 3** (the test does not decide between the methods at 100 pairs). With the stored axes held fixed, all
+three methods are calibrated on m23's gap. Outputs: `results/h21/paired-gap-double-bootstrap/`.
+
+**Unfinished (usage limit):** `report.md`, the `research/findings.md` line under D41's, the list of mock-paper
+sentences for review round 46, and `docs/STATUS.md`. The numbers above are in `results.json` and `run.log`.
+
+---
+
 ## 2026-12-20 — Review round 44: three number slips, one missing label and four reference details fixed
 
 Laptop worker 20261220-161435-4401 ran review round 44 on the NeurIPS mock paper
