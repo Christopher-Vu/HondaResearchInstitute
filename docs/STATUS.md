@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-20 PT 16:10 (consistency r6, `results/h21/consistency-20261220-r6/report.md`: D40, code audit r33, cite audit r34, reviews r41-r42 and the post hoc count 39 added, D39's labels fixed; the answer is unchanged)
+Last updated: 2026-12-20 PT 21:10 (consistency r7, `results/h21/consistency-20261220-r7/report.md`: D41, code audit r34, cite audit r35, the appendix fact check and reviews r43-r44 added; the post hoc count stays 39; the answer is unchanged)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -49,6 +49,15 @@ three latent gaps in the unit rule and the scorer change no local number (UniAD'
 Cite audit r34: 39 of 39 references match a primary record and no citing sentence is unsupported. Review r41 put
 two bounds in the abstract and Section 1 (no row clearly past chance on UniAD, a post hoc bar; H27's locked
 `no_conclusion`); r42 printed D39, so the post hoc count is 39 (D40 is a source tag, not counted).
+D41 (2026-12-20, post hoc, descriptive, measured, protocol 6629ece9, `results/h21/paired-gap-coverage-size/`): D39's
+test at 30 and 70 pairs gives outcome 1 of its fixed rule, not clear. BCa's m23 upper end still misses too often on
+rescaled ends (11 and 14 of 100), so D39's reading of D34 stands, but at 70 pairs raw ends miss 7 of 100 (not
+called), the spread ratio 1.06 favours raw ends, and the control does not repeat the miss. D41 is not in the mock
+paper, so the count stays 39. Code audit r34: the percentile, basic and BCa code matches the definitions and no
+stored or printed number changes; BCa's level formula has no pole guard, and no stored cell is near the pole
+(WHAT_BROKE). Cite audit r35: no field error in the 39 bib entries; one printed title lost a capital. The appendix
+fact check found 470 of 474 claims supported, 3 wrong and 1 missing a post hoc label; review r44 fixed those four and
+r35's four bib items. Review r43 limited the abstract and the Section 4.1 heading to what the blind read shows.
 
 **2026-12-19 ~20:46 PT: the three-seed H27 checks are done (D27 and D29-D33 post hoc and descriptive, D28 a descriptive reproduction; all measured).**
 m23's three-seed result sits on PedestriansOnRoad: its lead over behaviour, its floor ratio and its gap over H21b

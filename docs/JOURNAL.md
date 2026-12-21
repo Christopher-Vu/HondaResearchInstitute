@@ -1965,7 +1965,8 @@ merged the last branch, reran every part against the saved output, fixed one des
   own bootstrap interval. So the locked setting sits between two readings; no other setting gives a firm answer.
   m23 never separates from B3-behaviour (the behaviour-log baseline) in any cell.
 - **A pattern, descriptive only.** On the fresh two-seed pool m23 scores higher at W 20 than at W 50 at every k, but
-  on the in-sample pool (H21b) and on the three-seed fresh pool it scores lower at W 20. Larger k raises every row.
+  on the in-sample pool (H21b) and on the three-seed fresh pool it scores lower at W 20. Larger k raises every row
+  (corrected 2026-12-20, consistency r7: except B3-infraction on the two-seed pool, 1.8861 at k 10 to 1.8803 at k 15).
 - **Checks.** The locked cell reproduces `results/h27/read.json` and `read3.json` to 1e-12. Every part of the run was
   recomputed and matched the saved `results.json` exactly.
 - **One label fixed after seeing numbers.** The answer function counted any reading other than `no_conclusion` as a

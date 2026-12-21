@@ -43,6 +43,9 @@ miss (L) has the truth below the interval, an upper-end miss (U) above it. A cal
 - **No method is calibrated on m23's gap at any size.** Two-sided, on rescaled ends, the only calibrated refit cell
   in 18 is the percentile interval on m40 at 30 pairs (0.950). At 70 pairs no refit cell is calibrated on rescaled
   ends. On raw ends at 70 pairs the percentile interval on m23 reads 0.950 [0.857, 0.990], calibrated.
+  *Note, 2026-12-20 (consistency r7):* the bold claim holds on rescaled ends only. On raw ends m23's percentile
+  interval is calibrated at 70 pairs (0.950, as this bullet says) and at 30 pairs (0.890), so "at any size" needs
+  "on rescaled ends". No reading changes.
 
 ## m23's gap: miss rates by size, method and end (refit arm)
 
