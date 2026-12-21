@@ -109,6 +109,24 @@ All 252 tag paths exist but one Savio-only list; several `VARIANTS.md` and `STAT
 Report, suggested fixes for review round 46 and commands: `results/h21/factcheck-mock-body-20261220/report.md`.
 Not checked: the figures' plotted points.
 
+---
+
+## 2026-12-20 — Code audit round 35: D41 and the three-seed H27 read match their protocols
+
+Laptop worker 20261220-205443-18960 read D41 (the paired-gap coverage test at 30 and 70 pairs) and the three-seed
+H27 read line by line against their protocols. Report: `results/h21/code-audit-20261220-r35.md`. No stored result
+changed, and nothing goes to review round 46.
+
+- **Independent recount (measured).** New code rebuilt m23's gap on D41's first 25 sub-pools per size from the pool
+  files. It matched every stored value to 6e-14, and the BCa upper-end miss counts matched (30 pairs: 3 of 25
+  rescaled, 2 raw; 70 pairs: 2 and 2). Recounting all 200 stored records gave 0 mismatches.
+- **Two wrong protocol sentences, no effect (measured).** numpy treats `(a, n)` and `(a, n, 0)` as one random
+  stream, so D41's "separate streams" claim is false for sub-pool 0 and a few streams shared with D39. No case can
+  change (logged in `docs/WHAT_BROKE.md`). The "exact for a mean" rescaling factor misses n/(n − 1), but with the
+  exact factor no call changes.
+- **Three-seed H27 read.** An independent scorer reproduced all 7 ratios, the floor and the 6 intervals exactly, with
+  100 pair clusters. One wording gap: its in-sample column compares 5 units with H21b's 6.
+
 ## 2026-12-20 — Review round 44: three number slips, one missing label and four reference details fixed
 
 Laptop worker 20261220-161435-4401 ran review round 44 on the NeurIPS mock paper

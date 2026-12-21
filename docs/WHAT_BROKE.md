@@ -8,6 +8,24 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-20 — numpy ignores trailing zeros in a seed tuple, so D41's "separate streams" share some; no number changes
+
+Expected: D41's protocol (`results/h21/paired-gap-coverage-size/protocol.md`, 6629ece9) says "the seed prefixes
+carry n, so the sizes and D39 use separate streams". What happened (code audit r35,
+`results/h21/code-audit-20261220-r35.md`): numpy's `SeedSequence` pads a short seed with zeros, so
+`default_rng((a, b))` and `default_rng((a, b, 0))` are the same stream (numpy 2.4.6, measured). So the stream that
+draws D41's 100 sub-pools of n pairs, `(20261209, n)`, is also sub-pool 0's pair-count stream `(20261209, n, 0)`;
+D39's own sub-pool list `(20261209)` is its sub-pool 0's count stream `(20261209, 0)`; and some streams are reused
+across the two tests (D39's count stream for its sub-pool 30 is D41's 30-pair list stream; D39's floor stream for
+sub-pool 30, draw b, is the tuple of D41's 30-pair count stream for sub-pool b; D41's 30-pair sub-pool 0 jackknife
+keys are D39's sub-pool 30 keys). The code does what the protocol says; the protocol's sentence is what is wrong.
+Measured: sub-pool 0 is not an m23 BCa upper-end miss at 30 or 70 pairs (raw or rescaled), so whatever its draws,
+each count can move by at most one, and no case, outcome or rule reading of D41 can change (m23 BCa upper misses
+rescaled 11 or 12 of 100 and 14 or 15; raw 9 or 10 and 7 or 8). Four secondary raw-end calls sit one count from
+their bar (m23 basic upper at 30, m23 basic lower at 70, m40 BCa two-sided at 70), so a different sub-pool-0
+outcome could flip them; they decide nothing. No stored or printed number changes. What we did: logged it; no code changed. A new
+stream should not end in a zero where a shorter tuple is also used (or should use `SeedSequence.spawn`).
+
 ## 2026-12-20 — The BCa code has no guard for the pole of its adjusted-level formula; no stored cell is near it
 
 Expected: an interval routine refuses inputs where its formula breaks. What happened (code audit r34,
