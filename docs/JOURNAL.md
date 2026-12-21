@@ -89,6 +89,26 @@ STATUS, findings, WHAT_BROKE and journal text around them. Report: `results/h21/
 
 ---
 
+---
+
+## 2026-12-20 — Fact check of the mock paper's main body: one rounding slip in four places, one missing label
+
+Laptop worker 20261220-205431-13635 checked every number, count, interval, date and label in the NeurIPS mock
+paper's main body (`docs/mock-paper/neurips/main.tex`, title to `\appendix`), which had never had a full
+number-by-number check. It copied the method of the appendix check: a script, `recount.py`, recomputes each printed
+value from the committed json, git metadata or the quoted source line and marks it S (supported), W (wrong) or U
+(unsupported). Nothing in `docs/mock-paper/` was edited; review round 45 owns it this round.
+
+Measured: 253 claims, 248 S, 4 W, 1 U. The four W are one slip printed four times: "captions and two window-mean
+views kept 93% or more" (abstract, Finding 2 bullet, Section 4.2, Section 6), while the caption row kept 92.9%. The
+U is the window-length and axis-count rescore in the H27 paragraph, which carries no "post hoc" label beside the
+locked read. Everything the task named holds: the abstract and introduction match the body and the final table, no
+activation row ranks above behaviour on UniAD, the caption row does, and the body prints no interim UniAD number.
+All 252 tag paths exist but one Savio-only list; several `VARIANTS.md` and `STATUS.md` line numbers have drifted.
+
+Report, suggested fixes for review round 46 and commands: `results/h21/factcheck-mock-body-20261220/report.md`.
+Not checked: the figures' plotted points.
+
 ## 2026-12-20 — Review round 44: three number slips, one missing label and four reference details fixed
 
 Laptop worker 20261220-161435-4401 ran review round 44 on the NeurIPS mock paper
