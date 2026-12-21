@@ -1,0 +1,51 @@
+{
+ "results/h21/bca-floor/ratios.json": {
+  "bca_cells": 50,
+  "cells_with_levels": 50,
+  "largest_level_difference": 2.220446049250313e-16,
+  "largest_a_times_z0_plus_z": 0.1867652043712932,
+  "largest_abs_a": 0.06542683538556793,
+  "non_finite": 0
+ },
+ "results/h21/h27-three-seed-bca/results.json": {
+  "bca_cells": 21,
+  "cells_with_levels": 21,
+  "largest_level_difference": 2.220446049250313e-16,
+  "largest_a_times_z0_plus_z": 0.1794887596605223,
+  "largest_abs_a": 0.08078782182821406,
+  "non_finite": 0
+ },
+ "results/h21/interval-calibration/results.json": {
+  "bca_cells": 1500,
+  "cells_with_levels": 0,
+  "largest_level_difference": null,
+  "largest_a_times_z0_plus_z": 0.5379818342077068,
+  "largest_abs_a": 0.1478075764155568,
+  "non_finite": 0
+ },
+ "results/h21/h27-interval-calibration/results.json": {
+  "bca_cells": 1500,
+  "cells_with_levels": 0,
+  "largest_level_difference": null,
+  "largest_a_times_z0_plus_z": 0.6026787904215728,
+  "largest_abs_a": 0.15888960305044827,
+  "non_finite": 0
+ },
+ "results/h21/interval-calibration-size/results.json": {
+  "bca_cells": 1000,
+  "cells_with_levels": 0,
+  "largest_level_difference": null,
+  "largest_a_times_z0_plus_z": 0.5996499968430632,
+  "largest_abs_a": 0.15552452758270757,
+  "non_finite": 0
+ },
+ "results/h21/paired-gap-coverage/results.json": {
+  "bca_cells": 5400,
+  "cells_with_levels": 0,
+  "largest_level_difference": null,
+  "largest_a_times_z0_plus_z": 0.6026787904215728,
+  "largest_abs_a": 0.15888960305044827,
+  "non_finite": 0
+ },
+ "floor-ratio-ci NaN or Infinity in ratios.json": 0
+}

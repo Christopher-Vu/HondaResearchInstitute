@@ -3,6 +3,31 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-20 — Code audit round 34: the interval code matches the textbook definitions
+
+Laptop worker 20261220-154526-24867 read the bootstrap interval code behind D34, D39, `bca-floor` and `floor-ratio-ci`
+line by line against the definitions of the percentile, basic and BCa intervals. Report:
+`results/h21/code-audit-20261220-r34.md`; scripts and outputs in `results/h21/code-audit-20261220-r34/`.
+
+- **Why.** D39 found that BCa's and basic's upper ends on m23's gap (the dev pool's floor ratio minus the three fresh
+  seeds') sit too low. That is only a finding about the methods if the code builds the intervals the books define.
+  BCa means bias-corrected and accelerated: it shifts the percentile ends by a bias term z0 and a skew term a.
+- **What was done.** A small BCa written from the definition (`bca_ref.py`, 8 tests on cases with known answers) was
+  fed D34's own draws, rerun through D34's code with a gate that reproduced every stored gap cell. It gives m23's gap
+  BCa [−1.6815, −0.1047], the stored interval exactly (measured). The books were not reached; the formulas were
+  checked against the books' own R packages (`bootstrap` and `boot`).
+- **Found (measured).** No defect changes a stored or printed number. The code's z0 counts ties as half (scipy's
+  convention), but no draw ties its point, so it equals the textbook z0. Reading the ends by the (B + 1)α order
+  statistic instead of numpy's linear rule moves far-tail ends (up to 0.28) but no deciding end by more than 0.0007.
+  D39's rescaling factor √0.5 is "exact for a mean" only up to an n/(n − 1) term; the exact 0.7143 moves m23's miss
+  counts by at most one and leaves case 1. The jackknife's random floor keys make a noisy (m23's gap a 0.029 to
+  0.035); the upper end stays below 0. One latent gap, logged in `docs/WHAT_BROKE.md`: no guard for the pole of the
+  BCa level formula, which no stored cell comes near.
+- **Left open.** The book equation numbers are unverified; D39's sub-pool intervals cannot be recomputed
+  independently because only intervals, not draws, are stored. Nothing is listed for review round 44.
+
+---
+
 ## 2026-12-20 — Review round 42: the paired-gap coverage result goes into the mock paper
 
 Laptop worker 20261220-131342-4201 ran review round 42 on the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`).

@@ -2,7 +2,9 @@
 from the study's interval code (bca-floor/run.py) and does not call numpy.percentile or scipy's bootstrap.
 
 Definitions checked against (Efron and Tibshirani 1993, ch. 13-14; Davison and Hinkley 1997, sec. 5.2-5.3). The books
-were not reached; the forms below are from memory, confirmed only by secondary sources (see the audit report):
+were not reached. The forms below were checked against the books' own R code instead: bcanon() in CRAN package
+bootstrap (Efron and Tibshirani's) and bca.ci() / norm.inter() in CRAN package boot (Davison and Hinkley's); the
+equation numbers are from memory and unverified:
 
     percentile      [t*(alpha), t*(1 - alpha)]                                  (E&T 13.3)
     basic           [2 t - t*(1 - alpha), 2 t - t*(alpha)]                       (D&H 5.6)
@@ -10,13 +12,15 @@ were not reached; the forms below are from memory, confirmed only by secondary s
                     alpha1 = Phi(z0 + (z0 + z_alpha) / (1 - a (z0 + z_alpha)))   (E&T 14.10; D&H 5.21)
                     alpha2 = the same with z_(1 - alpha)
     bias            z0 = Phi^-1(#{t*_b < t} / B)                                 (E&T 14.14, strictly below)
-                    D&H count t*_r <= t over R + 1; scipy and bca-floor take the mid-rank
+                    boot's bca.ci also counts strictly below over R; scipy and bca-floor take the
+                    mid-rank; "at_or_below" (t*_r <= t over R + 1) is a variant kept for comparison
     acceleration    a = sum (m - t_(i))^3 / (6 [sum (m - t_(i))^2]^(3/2)),       (E&T 14.15)
                     t_(i) the statistic with unit i left out, m their mean
 
 t*(p) is the p-quantile of the B bootstrap values. "linear" interpolates between order statistics at 1-based position
-1 + p (B - 1) (Hyndman-Fan type 7); "dh" takes position (B + 1) p (D&H's order-statistic rule), interpolated linearly
-between the two neighbours and clamped to [1, B].
+1 + p (B - 1) (Hyndman-Fan type 7, numpy's default); "dh" takes position (B + 1) p (boot's norm.inter rule), clamped
+to [1, B] and interpolated linearly between the two neighbours (norm.inter interpolates on the normal-quantile scale
+instead, not reproduced here). bcanon reads type 1, the order statistic at ceil(B p).
 """
 from __future__ import annotations
 
