@@ -30,6 +30,31 @@ beside D41 and did not apply it. Report: `results/h21/review-20261220-r45.md`. N
 
 ---
 
+---
+
+## 2026-12-20 — Citation audit round 36: every cited claim against the cited work's own words
+
+Laptop worker 20261220-205439-24061 ran citation audit round 36 on the NeurIPS mock paper
+(`docs/mock-paper/neurips/main.tex` at 012d44bc). Round 34 had checked the citing sentences against the evidence
+ledger, and round 35 had checked the bibliography entries. This round went one step deeper. For each of the 47
+citation uses, it quoted what the sentence says about the cited work and set it against the work's own words. The
+sources were the ledger, `docs/step0-trackA-findings.md`, and, where neither covered the claim, the paper itself
+(arXiv abstracts and HTML full texts, OpenAlex abstracts, a Crossref chapter record). Report:
+`results/h21/cite-audit-neurips-20261220-r36.md`. No file under `docs/mock-paper/` was edited, because review r45
+owns it.
+
+- **Result (measured).** 47 of 47 uses are supported by the source's words (S). No use claims more than the source
+  (P), lacks evidence (U) or contradicts it (W). Seven further claims about cited works, in sentences without a
+  citation, are also supported: Domino's 1,235 settings, Fail2Drive's 100 pairs and 17 types, Bench2Drive dropping
+  the minimum-speed penalty, PlanT 2.0's object input, the "single input" contrast, the absence claim, and Holm's
+  step levels.
+- **Weakest evidence.** Four uses name a statistics method (BCa twice, the "basic" interval twice). For those, the
+  method's name rests on a secondary record: the R `boot` package that accompanies Davison and Hinkley's book. Holm's
+  step levels rest on Wikipedia. The primary texts are still unread, as in earlier rounds.
+- **For review round 46.** No replacement is required. One optional note: the sentence that opens the slice-discovery
+  paragraph says that the groups exist "so that a person can name each group". George and FACTS state other aims
+  (robustness, bias mitigation).
+
 ## 2026-12-20 — Review round 44: three number slips, one missing label and four reference details fixed
 
 Laptop worker 20261220-161435-4401 ran review round 44 on the NeurIPS mock paper
