@@ -61,6 +61,25 @@ session checked its edits and finished. Report: `results/h21/consistency-2026122
 
 ---
 
+## 2026-12-20 — Citation audit round 35: the mock paper's bibliography, entry by entry
+
+Laptop worker 20261220-154522-21150 checked every entry of `docs/mock-paper/neurips/refs.bib` against a primary
+record. Round 34 had checked the sentences that cite them. Report: `results/h21/cite-audit-neurips-20261220-r35.md`.
+No file under `docs/mock-paper/` was edited, because review r43 owns it; the fixes are listed for review r44.
+
+- **What was checked.** All 39 cited entries (the cited keys and the bib's keys are the same 39), field by field:
+  authors in order, title, year, venue, volume and pages, DOI or arXiv id. The records were the arXiv API (28 ids),
+  Crossref (all 22 DOIs), publisher pages (PMLR, JAIR, NeurIPS, ICLR), OpenAlex and, for Holm 1979, Wikidata.
+- **Found (measured).** No error in any bibliographic field. No arXiv-only entry has a published version yet.
+  In the built PDF, one title prints wrongly: Panda et al.'s "What do they see? interpreting ..." loses its capital
+  after the question mark (fix: brace the I). Three optional fixes keep a method name's capital ("Spotlight",
+  "End2End") or add ICLR 2025 pages for Tas and Wagner. The build is 24 pages and the committed PDF is current.
+- **Still open.** Swann et al. have no CoRL 2026 pages (PMLR has no CoRL 2026 volume yet). Holm 1979's issue number
+  2 is still known only from secondary records, because JSTOR shows a bot check. SPHINX's record is arXiv only and it
+  has no line in the upstream evidence ledger.
+
+---
+
 ## 2026-12-20 — Review round 42: the paired-gap coverage result goes into the mock paper
 
 Laptop worker 20261220-131342-4201 ran review round 42 on the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`).
