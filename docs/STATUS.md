@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-20 PT 21:10 (consistency r7, `results/h21/consistency-20261220-r7/report.md`: D41, code audit r34, cite audit r35, the appendix fact check and reviews r43-r44 added; the post hoc count stays 39; the answer is unchanged)
+Last updated: 2026-12-21 PT 03:09 (consistency r8, `results/h21/consistency-20261221-r8/report.md`: D42, review r45, code audit r35, cite audit r36 and the body fact check added; the post hoc count is 40 since r45; the answer is unchanged)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -30,6 +30,22 @@ Last updated: 2026-12-20 PT 21:10 (consistency r7, `results/h21/consistency-2026
 
 ## Current position
 
+**2026-12-21 ~03:00 PT: D42 landed (case 3); the method search stays stopped; agent rounds now check the mock paper.**
+D42 (2026-12-20, post hoc, descriptive, measured, protocol 201f1bad, `results/h21/paired-gap-double-bootstrap/`)
+runs D39's gap test at the full 100 pairs as a double bootstrap (200 outer pools drawn with replacement from the
+observed pairs, rows refit on each, 500 inner draws). BCa's m23 upper end missed 12 of 200 (0.060), one short of the
+13 the call needs, so D39's case rule gives case 3: D39's reading of D34 is neither repeated nor reversed at 100
+pairs. Every lower end sits too high (percentile 30, basic 43, BCa 36 of 200), so no method is calibrated on m23's
+gap with refit rows; with the stored axes held fixed all three are. It holds in the bootstrap world only. Review r45
+printed D41 in the mock paper, so **the post hoc count is 40**; D42 is not printed (printing it would make 41).
+Code audit r35: D41 and the three-seed H27 read match their protocols (two protocol sentences wrong, no number
+changes; WHAT_BROKE). Cite audit r36: 47 of 47 citation uses supported by the cited work's own words. The body fact
+check: 248 of 253 claims supported; "93% or more" is wrong in four places (the caption row kept 92.9%) and one rescore
+lacks its post hoc label. The H21b method search stays stopped and m23 frozen (2026-12-14 paragraph below).
+**Next:** review r46 (running, owns the mock paper) and r47, which takes consistency r8's list
+(`results/h21/consistency-20261221-r8/report.md`). Jerry's open decision is unchanged: whether to drive H27 seeds
+30 and 31.
+
 **2026-12-20 ~08:25 PT: m23's PCA is a seeded randomized approximation, and the locked H27 read survives it.**
 Code audit r32 (`results/h21/code-audit-20261220-r32.md`) found that m15-source, m23 and m40 run sklearn PCA with the
 default solver, which for these shapes is randomized, not the exact PCA the docs and paper describe; the stored axes
@@ -48,12 +64,14 @@ TF++, and TF++'s none axis, stay unchecked (inputs not local). Code audit r33: t
 three latent gaps in the unit rule and the scorer change no local number (UniAD's blind read not checked; WHAT_BROKE).
 Cite audit r34: 39 of 39 references match a primary record and no citing sentence is unsupported. Review r41 put
 two bounds in the abstract and Section 1 (no row clearly past chance on UniAD, a post hoc bar; H27's locked
-`no_conclusion`); r42 printed D39, so the post hoc count is 39 (D40 is a source tag, not counted).
+`no_conclusion`); r42 printed D39, so the post hoc count was 39 (D40 is a source tag, not counted; r45 then
+printed D41: 40).
 D41 (2026-12-20, post hoc, descriptive, measured, protocol 6629ece9, `results/h21/paired-gap-coverage-size/`): D39's
 test at 30 and 70 pairs gives outcome 1 of its fixed rule, not clear. BCa's m23 upper end still misses too often on
 rescaled ends (11 and 14 of 100), so D39's reading of D34 stands, but at 70 pairs raw ends miss 7 of 100 (not
-called), the spread ratio 1.06 favours raw ends, and the control does not repeat the miss. D41 is not in the mock
-paper, so the count stays 39. Code audit r34: the percentile, basic and BCa code matches the definitions and no
+called), the spread ratio 1.06 favours raw ends, and the control does not repeat the miss. Review r45 printed D41
+in the mock paper, so the count is 40 (updated 2026-12-21, consistency r8; this read "not in the mock paper, so the
+count stays 39"). Code audit r34: the percentile, basic and BCa code matches the definitions and no
 stored or printed number changes; BCa's level formula has no pole guard, and no stored cell is near the pole
 (WHAT_BROKE). Cite audit r35: no field error in the 39 bib entries; one printed title lost a capital. The appendix
 fact check found 470 of 474 claims supported, 3 wrong and 1 missing a post hoc label; review r44 fixed those four and
@@ -66,7 +84,8 @@ behaviour" breaks in some of those cells). Its gap to H21b, +0.67 [-0.21, +1.38]
 scenario resampling (D31) and with seed copies counted once (D33), but not under a BCa interval (D34: [-1.68, -0.10]
 for H21b minus three seeds); a coverage test on that gap (D39, 2026-12-20, post hoc, descriptive, measured,
 protocol 8d5ca84d, 300 half pools) finds BCa's deciding end too low, so the percentile reading stands (gap not
-shown) and no interval method is calibrated on it. An independent rescore
+shown) and no interval method is calibrated on it on rescaled ends (on raw ends the percentile one is, two-sided
+0.93; review r45). An independent rescore
 reproduces D27 (D28: 199 of 207 numbers within tolerance, 8 noise, 0 mismatches). Under scenario-class resampling none of D27's 10 row
 separations survives. Reviews r34-r38 and cite audits r25-r30 found no wrong printed number; r29 and r30 found code defects in j36, j38, j39 and j48-j50, logged in WHAT_BROKE with scores unchanged. Savio is reachable; `ic_cdss170fall` runs to
 2027-01-30 with 165,023 of 200,000 SU used program-wide (measured 2026-12-19 20:18). **Next (Jerry):** whether to drive

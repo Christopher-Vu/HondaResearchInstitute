@@ -3,6 +3,34 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-21 — Consistency pass round 8: STATUS now says 40 post hoc checks; two scope slips and one label fixed
+
+Laptop worker 20261221-015711-1411 checked everything that landed after consistency round 7: D42 (the double
+bootstrap of the gap intervals at 100 pairs), review r45, cite audit r36, code audit r35 and the fact check of the
+mock paper's body. For each value a report states, it re-read the committed results file, then checked every place
+that repeats the value. No score was computed. Report: `results/h21/consistency-20261221-r8/report.md`.
+
+- **Result (measured).** Of 42 rows, 27 match their source and 3 were copied, not rechecked. Every D42 cell was
+  recounted from its 200 stored intervals with 0 mismatches. The mock paper builds to the committed PDF (24 pages).
+- **Post hoc count.** Review r45 printed D41, so the count is 40 in all five printed places. `docs/STATUS.md` still
+  said 39; it now says 40, and its top paragraph describes the present: D42 gave case 3, the method search stays
+  stopped, and reviews r46 and r47 come next.
+- **Fixed in place.** `research/findings.md` and STATUS said "no method is calibrated" on D39's gap. That holds only
+  on rescaled ends, the same over-broad claim r45 fixed in the paper; on raw ends the percentile interval is
+  calibrated (two-sided coverage 0.93). The D42 report called a +0.161 shift "D39's", but D39's own value is +0.183;
+  +0.161 comes from D39's first 100 sub-pools. Code audit r35 gave its compute times as 19 to 33 s and 57 to 78 s; the
+  logs say 18 and 49 at the low end. The D42 report's notes for review round 46 and the fact check's line numbers
+  were written before r45 landed and now carry dated notes.
+- **New finding (not measured).** D42 repeats the seed pattern code audit r35 found in D41: numpy treats `(a, j)` and
+  `(a, j, 0)` as one random stream. So each outer pool's pair counts and its point's floor draw from the same numbers.
+  The effect is unknown; it is logged in `docs/WHAT_BROKE.md` for the next code audit.
+- **For review round 47.** Five mock-paper items, none a newly wrong number. They are the fact check's "93% or more"
+  (the caption row kept 92.9%) and its missing post hoc label, if r46 does not apply them. They also include two
+  meanings of "calibrated" (D39 and D41 use two-sided coverage, D42 needs both ends), what printing D42 would add
+  (count 41), and drifted line numbers in source comments.
+
+---
+
 ## 2026-12-20 — Review round 45: the paired-gap coverage test at 30 and 70 pairs is now in the mock paper
 
 Laptop worker 20261220-205426-6784 ran review round 45 on the NeurIPS mock paper

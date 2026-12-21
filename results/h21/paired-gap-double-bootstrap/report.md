@@ -132,6 +132,11 @@ has the two shifts equal and a spread ratio near 1.
   distinct pairs; D41's 70-pair shift was +0.078 (recorded). An outer pool here has about 63 distinct pairs. This fits
   the shift following the number of distinct pairs the refit sees, not the nominal pool size. It is a reading of four
   numbers, not a test.
+  *Note 2026-12-21 (consistency r8):* +0.161 is D41's value on D39's **first 100** sub-pools
+  (`paired-gap-coverage-size/results.json` `sizes.0.5.first_100`). D39's own value over its 300 sub-pools is +0.183
+  (`paired-gap-coverage/results.json` `summary.refit.shift.m23.real_mean`; D39 report:91), the same N = 300 source
+  as this report's 50-pair row in the table above. So "equals" holds only against the first 100. Against D39's 300 the
+  shift still falls as distinct pairs rise (+0.364 at 30, +0.183 at 50, +0.162 at about 63, +0.078 at 70).
 - **The level check** (u = the share of an outer pool's inner gap draws at or below the truth): for m23 refit, the
   percentile lower end would need level 0.000 (below every inner draw) to miss only 2.5% of the time, and the upper
   end could sit at 0.948 instead of 0.975. No fixed level moves the lower end far enough.
@@ -171,6 +176,12 @@ has the two shifts equal and a spread ratio near 1.
 
 ## Limits
 
+*Note 2026-12-21 (consistency r8):* outer pool j's inner pair counts (`default_rng((20261220, j))`) and its
+outer-point floor (`default_rng((20261220, j, 0))`) are one numpy stream, and for j = 0 so are the outer slots
+(`default_rng(20261220)`). This is the trailing-zero rule code audit r35 found in D41 (`docs/WHAT_BROKE.md`,
+2026-12-20 and 2026-12-21). The protocol names these seeds, so the run follows it; the effect on the counts has not
+been measured.
+
 - **The bootstrap world, not the real sampling process.** The test treats the 100 observed pairs as the population.
   It cannot see variation those pairs do not contain: other scenarios, seeds and routes. It does not show coverage of
   the real, unknown population gap, and it does not say whether D34's own 100-pair BCa interval is too low.
@@ -185,6 +196,18 @@ has the two shifts equal and a spread ratio near 1.
 - **In-sample.** m23 was selected on H21b; D34's split and D39's and D41's results were known before the protocol.
 
 ## For review round 46 (not edited here)
+
+*Note 2026-12-21 (consistency r8):* this section was written on a base before review r45 (3a5f83e8, 21:06 PT)
+landed. r45 printed D41, so the post hoc count is already 40 and "D41 is not yet printed" below is out of date;
+printing D42 would make 41. r45 also rewrote both quoted sentences. They now read: main.tex:745 "post hoc and
+descriptively, on 30- to 70-pair sub-pools its lower end sits too high, at 70 only if rescaled for overlap"; and
+main.tex:1544 "whose lower end post hoc, descriptive coverage tests find too high on 30- and 50-pair sub-pools (37
+misses in 300 at 50, against about 8) and at 70 pairs only on ends rescaled for overlap (14 of 100; unrescaled, 7).
+Rescaled, no method is calibrated on the gap; unrescaled, only the percentile one is." The sentence about this
+report's "about line 1588" is now main.tex:1592. One more point: "calibrated" in that printed sentence is D39's and
+D41's two-sided rule (the coverage interval holds 0.95). This report's rule (protocol, "The fixed rule") also
+requires both ends to be "not shown off". On that rule the unrescaled percentile interval would not be calibrated at
+30 or 50 pairs, because its lower end (the paper's upper end) is called too high there (11 of 100, 21 of 300).
 
 The mock paper (`docs/mock-paper/neurips/main.tex`) prints D39, not D41 or D42. It uses the sign three seeds minus
 H21b, so its "lower end" is this report's upper end. No printed sentence is made false, because each names its

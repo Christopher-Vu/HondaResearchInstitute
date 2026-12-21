@@ -8,6 +8,20 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-21 — D42 repeats the trailing-zero seed pattern: one stream feeds two draws per outer pool; effect not measured
+
+Expected: D42's random draws (`results/h21/paired-gap-double-bootstrap/protocol.md`, 201f1bad, written before code
+audit r35's entry below landed) to use independent streams. What happened (consistency r8, from reading `run.py`, no
+rerun): outer pool j's pair counts come from `default_rng((20261220, j))` (`run.py`:112), and its outer-point floor
+from `default_rng((20261220, j, 0))` (`run.py`:114, b = 0). By the rule in the entry below these are one stream
+(checked: numpy gives identical draws for `(20261220, 7)` and `(20261220, 7, 0)`). For j = 0 the outer slots'
+`default_rng(20261220)` (`run.py`:65) is the same stream too. The protocol names these seeds and the code follows it,
+so no rule was broken. The pair counts and the floor read the same random numbers for different purposes, so their
+noise is correlated in an unknown way. Not measured: whether any count of 200 moves. What we did: logged it
+and listed it for the next code audit (`results/h21/consistency-20261221-r8/report.md`); no code changed.
+
+---
+
 ## 2026-12-20 — numpy ignores trailing zeros in a seed tuple, so D41's "separate streams" share some; no number changes
 
 Expected: D41's protocol (`results/h21/paired-gap-coverage-size/protocol.md`, 6629ece9) says "the seed prefixes

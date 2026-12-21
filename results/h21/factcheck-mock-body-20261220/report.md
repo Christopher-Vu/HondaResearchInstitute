@@ -19,6 +19,12 @@ files were not read (paths under them were tested for existence only).
 | 102 (abstract), 177 (Finding 2 bullet), 647 (Section 4.2), 985 (Section 6) | "captions and two activation views ... kept 93% or more" of their score-to-floor ratio | false by a hair: the caption row kept **0.929** (92.9%), below 93%; img-mean 1.162, query-mean 1.013. True only at the printed whole percent, and the inputs are 3-decimal scores, so the unrounded share lies between 0.920 and 0.938. Same kind of slip as the appendix check's j09 "within 0.02". Suggest "kept 93% to 116% of their score-to-floor ratio" (the form the other rows already use, "27% to 45%"), or "about 93% or more". Line 649's "0.93 for the caption row" is S and needs no change | `dashboard/src/data/transfer.json` uniadRatio / simlingoRatio = 2.513 / 2.706; recomputed from `results/h21/chance-floor/chance.json` (null2 best_size_mean 0.06246 and 0.03064) and the scores 0.169 (comparison-table.md:55) and 0.077 (chance.json uniad multiplicity) |
 | 758-761 | "Rescored with other window lengths and axis counts, the two-seed reading turns to 'fell' in one setting and 'held' in another" | U (label): this is a post hoc check (one of the 39) but the sentence carries no label, and it sits in the H27 paragraph whose first claim is the locked, pre-registered read, so it can be read as part of that test; its neighbours at 743 ("post hoc paired percentile interval") and 751 ("A post hoc, descriptive refit") are labelled. Suggest "Rescored post hoc with other window lengths ...". The numbers (fell at W50/k5, 0.065 under 1.2; held at W20/k15, 0.033 over 1.7) are S | `results/h21/h27-window-topk/report.md`:3 ("Post hoc, descriptive"); results.json pools.two.cells |
 
+*Note 2026-12-21 (consistency r8):* review r45 (3a5f83e8) ran beside this check and changed main.tex. At r45 the
+"93% or more" lines are 102, 177, 648 and 987. The label item is at 760 and now reads "With other window lengths and
+axis counts, the two-seed reading turns to ..." (r45 cut "Rescored"); it still carries no post hoc label. r45 printed
+D41, so the post hoc count is now 40 at main.tex:642, :1029, :1890, :2110 and :2237. The "Post hoc count. 39 holds"
+item below was true at this check's base (025cee27).
+
 ## Cross-checks the task named
 
 - **Abstract and introduction against the body and the final table.** Every abstract and Section 1 number equals the

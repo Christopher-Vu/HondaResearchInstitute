@@ -105,8 +105,10 @@ says what they mean together; every number below is copied from them.
    A coverage test on that paired gap (D39, post hoc, descriptive, protocol 8d5ca84d, measured, 300 real 50-pair
    sub-pools with the rows refit on each) gives the protocol's case 1, clear on raw ends too: BCa's upper end sits too
    low, so its "below 0" is not supported, and the test supports the percentile and basic reading that the gap is not
-   shown; m23 upper-end miss rates against 0.025 were percentile 0.007, basic 0.110 and BCa 0.123 (no method is
-   calibrated on the gap; `results/h21/paired-gap-coverage/report.md`).
+   shown; m23 upper-end miss rates against 0.025 were percentile 0.007, basic 0.110 and BCa 0.123 (on these rescaled
+   ends no method is calibrated on the gap; on raw ends the percentile interval is, two-sided 0.93;
+   `results/h21/paired-gap-coverage/report.md`; corrected 2026-12-21: this read "no method is calibrated on the gap",
+   which review r45 found true on rescaled ends only).
    The same test at 30 and 70 pairs (D41, post hoc, descriptive, protocol 6629ece9, measured, 100 sub-pools per
    size) gives outcome 1 of its fixed rule, not clear: BCa's m23 upper end still sits too low on rescaled ends at
    30 pairs (11 of 100, 0.110) and 70 pairs (14 of 100, 0.140), so D39's reading of D34 stands, but at 70 pairs
