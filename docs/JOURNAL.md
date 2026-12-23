@@ -3,6 +3,20 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-23 — Two more fresh SimLingo seeds started on Savio (H27b)
+
+Jerry approved driving traffic seeds 30 and 31, a question that had been open since 2026-12-19. H27 is the test of whether
+m23, the best method from our search, keeps its score on driving runs that nobody had seen. With seeds 27 to 29 the answer
+depended on seed 29: every pool that holds it scores high, and the one pool without it scores low (measured 1.27 times the
+random-group floor, against 2.66 to 2.79). Two new seeds give a second pool without seed 29.
+
+- **Locked first.** The protocol (`docs/research/experiments/h27b-seeds-30-31/protocol.md`, commit 1027a01a) was pushed
+  before any route drove. It fixes one deciding number, m23's ratio on seeds 30 + 31, with H27's own bars. H27's decision
+  stays `no_conclusion` whatever comes out.
+- **Same GPU mix as 27 + 28.** Seed 30 drives on A5000 GPUs and seed 31 on A40 GPUs.
+- **Running, no result yet.** Savio jobs 43759703 and 43759704 drive. Scoring and the reads are chained behind them. The
+  estimated cost is 800 SU; 165,027 of the shared 200,000 SU were used before the run (measured).
+
 ## 2026-12-21 — Consistency pass round 8: STATUS now says 40 post hoc checks; two scope slips and one label fixed
 
 Laptop worker 20261221-015711-1411 started this pass and stopped at a usage limit; worker 20261221-065750-4950

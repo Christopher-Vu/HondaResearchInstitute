@@ -88,8 +88,10 @@ shown) and no interval method is calibrated on it on rescaled ends (on raw ends 
 0.93; review r45). An independent rescore
 reproduces D27 (D28: 199 of 207 numbers within tolerance, 8 noise, 0 mismatches). Under scenario-class resampling none of D27's 10 row
 separations survives. Reviews r34-r38 and cite audits r25-r30 found no wrong printed number; r29 and r30 found code defects in j36, j38, j39 and j48-j50, logged in WHAT_BROKE with scores unchanged. Savio is reachable; `ic_cdss170fall` runs to
-2027-01-30 with 165,023 of 200,000 SU used program-wide (measured 2026-12-19 20:18). **Next (Jerry):** whether to drive
-H27 seeds 30 and 31 (about 800 SU, estimate from seed 29) to separate "seed 29 high" from "27+28 low" and GPU type; reading them needs both refit and fixed-group scores (D29).
+2027-01-30 with 165,023 of 200,000 SU used program-wide (measured 2026-12-19 20:18). **Running (2026-12-23 15:25 PT, approved by Jerry):** H27b,
+fresh SimLingo seeds 30 (A5000, Savio job 43759703) and 31 (A40, 43759704), to separate "seed 29 high" from "27+28 low". Protocol
+locked first (1027a01a, `docs/research/experiments/h27b-seeds-30-31/protocol.md`). Scoring, cache and reads are chained (43759712 to
+43759715 and 43759720); the primary read is `results/savio/f2d-h27/read-s30-31.json`. About 800 SU (estimate). H27 stays `no_conclusion`.
 
 **2026-12-14 ~21:00 PT: the H21b method search is stopped (Jerry's decision); m23 stays frozen.** The synthesis
 `results/h21/method-search-synthesis-20261214/report.md` tallied the 52 tries since j71 (of 325 in all): none is above m23's rank-averaged
