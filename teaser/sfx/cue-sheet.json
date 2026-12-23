@@ -1,5 +1,5 @@
 {
- "video": "/Users/yanzihao/Documents/HondaResearchInstitute/.claude/worktrees/teaser/teaser/out/teaser-v2-nosfx.mp4",
+ "video": "/Users/yanzihao/Documents/HondaResearchInstitute/.claude/worktrees/teaser/teaser/out/teaser-v3-nosfx.mp4",
  "keep_audio": "auto",
  "cues": [
   {
@@ -12,7 +12,7 @@
     "max_dur": 1.3,
     "prefer_tag": "whoosh"
    },
-   "gain_db": -11
+   "gain_db": -10.0
   },
   {
    "t": 4.933,
@@ -37,7 +37,7 @@
     "max_dur": 1.4,
     "prefer_tag": "whoosh"
    },
-   "gain_db": -10
+   "gain_db": -9.0
   },
   {
    "t": 8.033,
@@ -100,7 +100,7 @@
     "punchy": true,
     "max_dur": 1.3
    },
-   "gain_db": -6,
+   "gain_db": -2.5,
    "highpass": 180
   },
   {
@@ -113,11 +113,11 @@
     "punchy": true,
     "max_dur": 0.9
    },
-   "gain_db": -3.9,
-   "highpass": 140
+   "gain_db": -6.4,
+   "highpass": 180
   },
   {
-   "t": 23.0,
+   "t": 21.833,
    "label": "wipe",
    "_g": 1.0,
    "pick": {
@@ -130,7 +130,7 @@
    "pitch": -2
   },
   {
-   "t": 24.433,
+   "t": 23.167,
    "label": "whoosh",
    "_g": 1.0,
    "pick": {
@@ -139,11 +139,11 @@
     "max_dur": 1.3,
     "prefer_tag": "whoosh"
    },
-   "gain_db": -15,
+   "gain_db": -14.0,
    "pitch": -1
   },
   {
-   "t": 25.567,
+   "t": 24.3,
    "label": "whoosh",
    "_g": 1.0,
    "pick": {
@@ -155,7 +155,7 @@
    "gain_db": -2.0
   },
   {
-   "t": 26.4,
+   "t": 25.267,
    "label": "whoosh",
    "_g": 1.0,
    "pick": {
@@ -168,7 +168,7 @@
    "pitch": -2
   },
   {
-   "t": 27.833,
+   "t": 26.733,
    "label": "hit x0.90",
    "_g": 0.9,
    "pick": {
@@ -176,12 +176,12 @@
     "punchy": true,
     "max_dur": 1.3
    },
-   "gain_db": -3,
+   "gain_db": -3.4,
    "pitch": -2,
-   "highpass": 140
+   "highpass": 180
   },
   {
-   "t": 34.0,
+   "t": 32.6,
    "label": "glitch",
    "_g": 1.0,
    "pick": {
@@ -192,7 +192,7 @@
    "gain_db": -2.0
   },
   {
-   "t": 37.333,
+   "t": 35.9,
    "label": "whoosh",
    "_g": 1.0,
    "pick": {
@@ -205,7 +205,7 @@
    "pitch": 2
   },
   {
-   "t": 38.967,
+   "t": 37.533,
    "label": "riser x0.80",
    "_g": 0.8,
    "pick": {
@@ -218,7 +218,7 @@
    "max_dur": 1.1
   },
   {
-   "t": 39.967,
+   "t": 38.533,
    "label": "hit x0.80",
    "_g": 0.8,
    "pick": {
@@ -226,12 +226,12 @@
     "punchy": true,
     "max_dur": 1.3
    },
-   "gain_db": -7,
+   "gain_db": -4.4,
    "pitch": 2,
-   "highpass": 140
+   "highpass": 180
   },
   {
-   "t": 45.733,
+   "t": 44.3,
    "label": "whoosh",
    "_g": 1.0,
    "pick": {
@@ -244,7 +244,7 @@
    "pitch": -3
   },
   {
-   "t": 46.667,
+   "t": 45.233,
    "label": "tick x0.70",
    "_g": 0.7,
    "pick": {
@@ -256,7 +256,7 @@
    "gain_db": -5.1
   },
   {
-   "t": 47.067,
+   "t": 45.633,
    "label": "tick x0.60",
    "_g": 0.6,
    "pick": {
@@ -268,7 +268,7 @@
    "gain_db": -6.4
   },
   {
-   "t": 47.467,
+   "t": 46.033,
    "label": "tick x0.60",
    "_g": 0.6,
    "pick": {
@@ -280,7 +280,7 @@
    "gain_db": -6.4
   },
   {
-   "t": 49.6,
+   "t": 48.167,
    "label": "wipe",
    "_g": 1.0,
    "pick": {
@@ -293,7 +293,7 @@
    "pitch": 2
   },
   {
-   "t": 52.733,
+   "t": 52.2,
    "label": "riser",
    "_g": 1.0,
    "pick": {
@@ -306,7 +306,7 @@
    "max_dur": 1.2
   },
   {
-   "t": 53.867,
+   "t": 53.333,
    "label": "hit",
    "_g": 1.0,
    "pick": {
@@ -314,12 +314,12 @@
     "punchy": true,
     "max_dur": 1.3
    },
-   "gain_db": -2,
+   "gain_db": -2.5,
    "pitch": -3,
-   "highpass": 140
+   "highpass": 180
   },
   {
-   "t": 55.433,
+   "t": 54.4,
    "label": "hit x1.10",
    "_g": 1.1,
    "pick": {
@@ -327,12 +327,12 @@
     "punchy": true,
     "max_dur": 1.3
    },
-   "gain_db": 0.8,
+   "gain_db": -1.7,
    "pitch": 1,
-   "highpass": 140
+   "highpass": 180
   },
   {
-   "t": 62.867,
+   "t": 57.533,
    "label": "thump",
    "_g": 1.0,
    "pick": {
@@ -341,12 +341,12 @@
     "punchy": true,
     "max_dur": 0.9
    },
-   "gain_db": -4,
+   "gain_db": -4.5,
    "pitch": -2,
    "highpass": 180
   },
   {
-   "t": 64.167,
+   "t": 60.767,
    "label": "whoosh",
    "_g": 1.0,
    "pick": {
@@ -355,11 +355,11 @@
     "max_dur": 1.3,
     "prefer_tag": "whoosh"
    },
-   "gain_db": -2.0,
+   "gain_db": -16.0,
    "pitch": 1
   },
   {
-   "t": 66.1,
+   "t": 63.667,
    "label": "tick",
    "_g": 1.0,
    "pick": {
@@ -371,7 +371,7 @@
    "gain_db": -2.0
   },
   {
-   "t": 69.467,
+   "t": 66.933,
    "label": "tick",
    "_g": 1.0,
    "pick": {
@@ -383,7 +383,7 @@
    "gain_db": -2.0
   },
   {
-   "t": 69.9,
+   "t": 68.567,
    "label": "riser",
    "_g": 1.0,
    "pick": {
@@ -396,20 +396,20 @@
    "max_dur": 1.3
   },
   {
-   "t": 71.167,
-   "label": "hit x1.20",
-   "_g": 1.2,
+   "t": 69.833,
+   "label": "hit x1.10",
+   "_g": 1.1,
    "pick": {
     "role": "hit",
     "punchy": true,
     "max_dur": 1.3
    },
-   "gain_db": 1.6,
+   "gain_db": -1.7,
    "pitch": -1,
-   "highpass": 140
+   "highpass": 180
   },
   {
-   "t": 75.1,
+   "t": 72.333,
    "label": "wipe",
    "_g": 1.0,
    "pick": {
@@ -422,33 +422,7 @@
    "pitch": -3
   },
   {
-   "t": 77.0,
-   "label": "tick",
-   "_g": 1.0,
-   "pick": {
-    "role": "click",
-    "max_dur": 0.25,
-    "bright": true,
-    "onsets_max": 1
-   },
-   "gain_db": -2.0
-  },
-  {
-   "t": 79.033,
-   "label": "thump",
-   "_g": 1.0,
-   "pick": {
-    "role": "hit",
-    "dark": true,
-    "punchy": true,
-    "max_dur": 0.9
-   },
-   "gain_db": -7,
-   "pitch": 2,
-   "highpass": 140
-  },
-  {
-   "t": 83.367,
+   "t": 74.767,
    "label": "camera",
    "_g": 1.0,
    "pick": {
@@ -458,29 +432,45 @@
    "gain_db": 0.0
   },
   {
-   "t": 85.967,
-   "label": "camera x0.80",
+   "t": 77.367,
+   "label": "hit x0.80",
    "_g": 0.8,
-   "pick": {
-    "role": "camera",
-    "max_dur": 1.0
-   },
-   "gain_db": -1.9
-  },
-  {
-   "t": 88.1,
-   "label": "hit",
-   "_g": 1.0,
    "pick": {
     "role": "hit",
     "punchy": true,
     "max_dur": 1.3
    },
-   "gain_db": 0.0,
-   "highpass": 140
+   "gain_db": -4.4,
+   "highpass": 180
   },
   {
-   "t": 91.6,
+   "t": 79.233,
+   "label": "glitch",
+   "_g": 1.0,
+   "pick": {
+    "role": "glitch",
+    "max_dur": 1.0,
+    "tier": "main"
+   },
+   "gain_db": -2.0,
+   "pitch": -2
+  },
+  {
+   "t": 81.067,
+   "label": "thump",
+   "_g": 1.0,
+   "pick": {
+    "role": "hit",
+    "dark": true,
+    "punchy": true,
+    "max_dur": 0.9
+   },
+   "gain_db": -11.5,
+   "pitch": 2,
+   "highpass": 180
+  },
+  {
+   "t": 83.7,
    "label": "wipe",
    "_g": 1.0,
    "pick": {
@@ -493,7 +483,45 @@
    "pitch": 1
   },
   {
-   "t": 96.567,
+   "t": 85.833,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.9,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -1
+  },
+  {
+   "t": 87.133,
+   "label": "hit x0.80",
+   "_g": 0.8,
+   "pick": {
+    "role": "hit",
+    "punchy": true,
+    "max_dur": 1.3
+   },
+   "gain_db": -4.4,
+   "pitch": -2,
+   "highpass": 180
+  },
+  {
+   "t": 92.767,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.7,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0
+  },
+  {
+   "t": 95.967,
    "label": "riser x0.80",
    "_g": 0.8,
    "pick": {
@@ -506,7 +534,7 @@
    "max_dur": 1.1
   },
   {
-   "t": 97.433,
+   "t": 96.967,
    "label": "hit",
    "_g": 1.0,
    "pick": {
@@ -514,51 +542,12 @@
     "punchy": true,
     "max_dur": 1.3
    },
-   "gain_db": -6,
-   "pitch": -2,
-   "highpass": 200
-  },
-  {
-   "t": 103.5,
-   "label": "thump",
-   "_g": 1.0,
-   "pick": {
-    "role": "hit",
-    "dark": true,
-    "punchy": true,
-    "max_dur": 0.9
-   },
-   "gain_db": -4,
-   "pitch": -3,
+   "gain_db": -8.5,
+   "pitch": 2,
    "highpass": 180
   },
   {
-   "t": 107.9,
-   "label": "tick",
-   "_g": 1.0,
-   "pick": {
-    "role": "click",
-    "max_dur": 0.25,
-    "bright": true,
-    "onsets_max": 1
-   },
-   "gain_db": -2.0
-  },
-  {
-   "t": 110.533,
-   "label": "hit x0.80",
-   "_g": 0.8,
-   "pick": {
-    "role": "hit",
-    "punchy": true,
-    "max_dur": 1.3
-   },
-   "gain_db": -7,
-   "pitch": 2,
-   "highpass": 200
-  },
-  {
-   "t": 113.033,
+   "t": 100.267,
    "label": "wipe",
    "_g": 1.0,
    "pick": {
@@ -571,7 +560,46 @@
    "pitch": -1
   },
   {
-   "t": 114.233,
+   "t": 102.667,
+   "label": "whoosh",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.5,
+    "max_dur": 1.3,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -2.0,
+   "pitch": -2
+  },
+  {
+   "t": 107.167,
+   "label": "thump",
+   "_g": 1.0,
+   "pick": {
+    "role": "hit",
+    "dark": true,
+    "punchy": true,
+    "max_dur": 0.9
+   },
+   "gain_db": -4.5,
+   "pitch": -3,
+   "highpass": 180
+  },
+  {
+   "t": 109.967,
+   "label": "wipe",
+   "_g": 1.0,
+   "pick": {
+    "role": "whoosh",
+    "target_dur": 0.7,
+    "max_dur": 1.4,
+    "prefer_tag": "whoosh"
+   },
+   "gain_db": -4.0
+  },
+  {
+   "t": 111.167,
    "label": "thump x0.70",
    "_g": 0.7,
    "pick": {
@@ -580,12 +608,12 @@
     "punchy": true,
     "max_dur": 0.9
    },
-   "gain_db": -5.1,
+   "gain_db": -7.6,
    "pitch": 1,
-   "highpass": 140
+   "highpass": 180
   },
   {
-   "t": 118.667,
+   "t": 115.433,
    "label": "whoosh",
    "_g": 1.0,
    "pick": {
@@ -595,10 +623,10 @@
     "prefer_tag": "whoosh"
    },
    "gain_db": -2.0,
-   "pitch": -1
+   "pitch": 2
   },
   {
-   "t": 123.6,
+   "t": 120.267,
    "label": "hit x1.10",
    "_g": 1.1,
    "pick": {
@@ -606,59 +634,59 @@
     "punchy": true,
     "max_dur": 1.3
    },
-   "gain_db": -12,
+   "gain_db": -8.7,
    "pitch": -3,
-   "highpass": 140
+   "highpass": 180
   }
  ],
  "_draft": {
   "source": "/Users/yanzihao/Documents/HondaResearchInstitute/.claude/worktrees/teaser/teaser/out/events.json",
-  "events": 48,
+  "events": 50,
   "thinned": 0,
   "thinned_by_kind": {},
   "fused": 0,
   "routed": {
-   "whoosh": 12,
-   "wipe": 6,
+   "whoosh": 15,
+   "wipe": 7,
    "riser": 5,
    "hit": 10,
    "thump": 5,
-   "glitch": 1,
-   "tick": 7,
-   "camera": 2
+   "glitch": 2,
+   "tick": 5,
+   "camera": 1
   },
   "unmapped": {},
   "sync": {
-   "verdict": "mismatch",
+   "verdict": "ok",
    "total": 23,
-   "matched": 18,
+   "matched": 19,
    "median_offset_s": 0.033,
-   "within_tol": 0.39,
-   "within_after_shift": 0.43,
+   "within_tol": 0.61,
+   "within_after_shift": 0.48,
    "quarters": [
     {
      "from": 7.2,
-     "to": 23.0,
+     "to": 21.8,
+     "median_offset_s": 0.067,
+     "n": 4
+    },
+    {
+     "from": 26.7,
+     "to": 57.5,
+     "median_offset_s": 0.034,
+     "n": 4
+    },
+    {
+     "from": 72.3,
+     "to": 81.1,
      "median_offset_s": 0.033,
      "n": 4
     },
     {
-     "from": 27.8,
-     "to": 62.9,
-     "median_offset_s": 0.034,
-     "n": 4
-    },
-    {
-     "from": 75.1,
-     "to": 91.6,
-     "median_offset_s": 0.034,
-     "n": 4
-    },
-    {
-     "from": 97.4,
-     "to": 123.0,
-     "median_offset_s": -0.066,
-     "n": 6
+     "from": 83.7,
+     "to": 120.3,
+     "median_offset_s": 0.033,
+     "n": 7
     }
    ],
    "drift": false
@@ -667,16 +695,16 @@
   "voice": null,
   "retimed": null,
   "baked": {
-   "share": 0.06,
-   "chance": 0.15,
-   "at_db": 3.83,
-   "shifted_db": 9.77,
-   "quiet": 0.25
+   "share": 0.14,
+   "chance": 0.2,
+   "at_db": 4.18,
+   "shifted_db": 10.62,
+   "quiet": 0.27
   },
   "baked_strong": false,
   "keep_audio_decision": null,
-  "declared": 48,
-  "voiced": 48,
+  "declared": 50,
+  "voiced": 50,
   "clamped_quiet": 0,
   "layer_lufs": null,
   "base_kind": null,

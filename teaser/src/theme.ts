@@ -1,6 +1,6 @@
-import { loadFont } from "@remotion/google-fonts/Inter";
+import { loadFont } from "@remotion/google-fonts/SourceSerif4";
 
-// Inter is UC Berkeley's current brand sans serif. One family for every word on screen.
+// Source Serif is UC Berkeley's official brand serif (brand.berkeley.edu, Typography). One family for every word on screen.
 export const { fontFamily } = loadFont("normal", { weights: ["400", "600", "800"], subsets: ["latin"] });
 
 // 60-30-10: Berkeley Blue ground, faded pink for ink and diagrams, Berkeley Gold only for what the method finds.

@@ -1,7 +1,7 @@
 import { Audio } from "@remotion/media";
 import type { FC } from "react";
 import { AbsoluteFill, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
-import { Blind, Fix, Fresh, Jaccard, Words } from "./scenes/Charts";
+import { Blame, Both, Fix, Flip, Proof, Three } from "./scenes/Charts";
 import { Grid } from "./scenes/Grid";
 import { Latent } from "./scenes/Latent";
 import { Layer, Sae } from "./scenes/Network";
@@ -22,10 +22,11 @@ const SCENE: Record<SceneId, FC> = {
   layer: Layer,
   sae: Sae,
   latent: Latent,
-  jaccard: Jaccard,
-  fresh: Fresh,
-  blind: Blind,
-  words: Words,
+  proof: Proof,
+  blame: Blame,
+  three: Three,
+  flip: Flip,
+  both: Both,
   fix: Fix,
   close: Close,
 };

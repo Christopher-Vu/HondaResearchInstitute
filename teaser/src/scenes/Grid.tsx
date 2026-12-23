@@ -69,7 +69,7 @@ export const Grid = () => {
       </div>
       <div style={{ position: "absolute", right: 96, top: 60, fontFamily, display: "flex", alignItems: "baseline", gap: 18, opacity: crashes }}>
         <span style={{ fontWeight: 800, fontSize: type.hero, color: color.pink }}>278</span>
-        <span style={{ fontWeight: 600, fontSize: type.label, color: color.pink }}>crashed</span>
+        <span style={{ fontWeight: 600, fontSize: type.label, color: color.pink }}>failed</span>
       </div>
     </AbsoluteFill>
   );

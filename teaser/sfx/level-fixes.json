@@ -1,170 +1,149 @@
 [
  {
-  "at": 0.067,
-  "set": {
-   "gain_db": -11
-  }
- },
- {
-  "at": 7.167,
-  "set": {
-   "gain_db": -10
-  }
- },
- {
   "at": 13.867,
   "set": {
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -2.5
   }
  },
  {
   "at": 17.767,
   "set": {
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -6.4
   }
  },
  {
-  "at": 24.433,
+  "at": 26.733,
   "set": {
-   "gain_db": -15
+   "highpass": 180,
+   "gain_db": -3.4
   }
  },
  {
-  "at": 27.833,
+  "at": 38.533,
   "set": {
-   "gain_db": -3,
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -4.4
   }
  },
  {
-  "at": 39.967,
+  "at": 53.333,
   "set": {
-   "gain_db": -7,
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -2.5
   }
  },
  {
-  "at": 53.867,
+  "at": 54.4,
   "set": {
-   "gain_db": -2,
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -1.7
   }
  },
  {
-  "at": 55.433,
+  "at": 57.533,
   "set": {
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -4.5
   }
  },
  {
-  "at": 62.867,
+  "at": 69.833,
   "set": {
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -1.7
   }
  },
  {
-  "at": 71.167,
+  "at": 77.367,
   "set": {
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -4.4
   }
  },
  {
-  "at": 79.033,
+  "at": 81.067,
   "set": {
-   "gain_db": -7,
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -4.5
   }
  },
  {
-  "at": 88.1,
+  "at": 87.133,
   "set": {
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -4.4
   }
  },
  {
-  "at": 97.433,
+  "at": 96.967,
   "set": {
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -2.5
   }
  },
  {
-  "at": 103.5,
+  "at": 107.167,
   "set": {
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -4.5
   }
  },
  {
-  "at": 110.533,
+  "at": 111.167,
   "set": {
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -7.6
   }
  },
  {
-  "at": 114.233,
+  "at": 120.267,
   "set": {
-   "highpass": 140
+   "highpass": 180,
+   "gain_db": -1.7
   }
  },
  {
-  "at": 123.0,
+  "at": 0.067,
   "set": {
-   "gain_db": -7.2,
-   "highpass": 140
+   "gain_db": -10.0
   }
  },
  {
-  "at": 13.867,
+  "at": 7.167,
   "set": {
-   "gain_db": -6,
-   "highpass": 180
+   "gain_db": -9.0
   }
  },
  {
-  "at": 62.867,
+  "at": 23.167,
   "set": {
-   "gain_db": -4,
-   "highpass": 180
+   "gain_db": -14.0
   }
  },
  {
-  "at": 123.0,
+  "at": 60.767,
   "set": {
-   "gain_db": -11
+   "gain_db": -16.0
   }
  },
  {
-  "at": 97.433,
+  "at": 81.067,
   "set": {
-   "gain_db": -2,
-   "highpass": 180
+   "gain_db": -11.5
   }
  },
  {
-  "at": 103.5,
+  "at": 96.967,
   "set": {
-   "gain_db": -4,
-   "highpass": 180
+   "gain_db": -8.5
   }
  },
  {
-  "at": 123.0,
+  "at": 120.267,
   "set": {
-   "t": 123.6,
-   "gain_db": -12
-  }
- },
- {
-  "at": 97.433,
-  "set": {
-   "gain_db": -6,
-   "highpass": 200
-  }
- },
- {
-  "at": 110.533,
-  "set": {
-   "gain_db": -7,
-   "highpass": 200
+   "gain_db": -8.7
   }
  }
 ]

@@ -1,53 +1,17 @@
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { color, fontFamily, type } from "../theme";
 import { cue, mix, move, rise } from "../timeline";
-import { Label } from "./Story";
+import { Feed, Label } from "./Story";
 
 const Big = ({ children, tone = color.white, size = type.hero }: { children: string; tone?: string; size?: number }) => (
   <div style={{ fontFamily, fontWeight: 800, fontSize: size, color: tone, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{children}</div>
 );
 
-// Jaccard = drives in both lists / drives in either list. Found 31, truth 43, shared 27: 27 / 47 = 0.57.
-const Venn = ({ t, formula }: { t: number; formula: number }) => {
-  const r1 = 300;
-  const r2 = r1 * Math.sqrt(43 / 31);
-  const c1 = { x: 760, y: 450 };
-  const c2 = { x: 1190, y: 450 };
-  return (
-    <AbsoluteFill style={{ opacity: t }}>
-      <svg width={1920} height={1080}>
-        <defs>
-          <clipPath id="found">
-            <circle cx={c1.x} cy={c1.y} r={r1} />
-          </clipPath>
-        </defs>
-        <circle cx={c2.x} cy={c2.y} r={r2} fill={color.pinkFaint} stroke={color.pink} strokeWidth={4} />
-        <circle cx={c1.x} cy={c1.y} r={r1} fill="none" stroke={color.white} strokeWidth={4} />
-        <circle cx={c2.x} cy={c2.y} r={r2} clipPath="url(#found)" fill={color.gold} fillOpacity={0.9} />
-      </svg>
-      <div style={{ position: "absolute", left: c1.x - r1 + 40, top: c1.y - 40 }}>
-        <Label tone={color.white} size={type.body}>Found 31</Label>
-      </div>
-      <div style={{ position: "absolute", left: c2.x + 140, top: c2.y - 40 }}>
-        <Label size={type.body}>Truth 43</Label>
-      </div>
-      <div style={{ position: "absolute", left: 905, top: c1.y - 60, width: 140, textAlign: "center" }}>
-        <Big tone={color.blue} size={110}>27</Big>
-      </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 800, display: "flex", justifyContent: "center", opacity: formula }}>
-        <div style={{ fontFamily, fontWeight: 800, fontSize: 72, color: color.white }}>
-          27 shared ÷ 47 in either = <span style={{ color: color.gold }}>0.57</span>
-        </div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
 const SCALE = { x0: 160, x1: 1760, y: 560 };
 const at = (v: number) => SCALE.x0 + (SCALE.x1 - SCALE.x0) * v;
 
 // A full-width ruler from 0 to 1 (a perfect match), with each method dropped onto it as it is named.
-const Ruler = ({ t, marks }: { t: number; marks: { v: number; label: string; tone: string; show: number; above: boolean }[] }) => (
+const Ruler = ({ t, marks }: { t: number; marks: { v: number; label: string; tone: string; show: number; above: boolean; nudge?: number }[] }) => (
   <AbsoluteFill style={{ opacity: t }}>
     <svg width={1920} height={1080}>
       <line x1={SCALE.x0} x2={SCALE.x0 + (SCALE.x1 - SCALE.x0) * t} y1={SCALE.y} y2={SCALE.y} stroke={color.pink} strokeWidth={6} strokeLinecap="round" />
@@ -65,174 +29,222 @@ const Ruler = ({ t, marks }: { t: number; marks: { v: number; label: string; ton
       { v: 1, text: "Perfect" },
     ].map((e) => (
       <div key={e.text} style={{ position: "absolute", left: at(e.v) - 150, width: 300, top: SCALE.y + 40, textAlign: "center" }}>
-        <Label size={type.label}>{e.text}</Label>
+        <Label size={type.body}>{e.text}</Label>
       </div>
     ))}
     {marks.map((m) => (
-      <div key={m.label} style={{ position: "absolute", left: at(m.v) - 240, width: 480, top: m.above ? SCALE.y - 320 : SCALE.y + 140, textAlign: "center", opacity: m.show, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+      <div key={m.label} style={{ position: "absolute", left: at(m.v) - 240 + (m.nudge ?? 0), width: 480, top: m.above ? SCALE.y - 336 : SCALE.y + 140, textAlign: "center", opacity: m.show, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
         <Big tone={m.tone} size={110}>{m.v.toFixed(2)}</Big>
-        <Label tone={m.tone} size={type.label}>{m.label}</Label>
+        <Label tone={m.tone} size={type.body}>{m.label}</Label>
       </div>
     ))}
   </AbsoluteFill>
 );
 
-export const Jaccard = () => {
+// 435 new drives, 46 of them blacked-out failures. Jaccard: 1 is a perfect match with the hidden list.
+export const Proof = () => {
   const frame = useCurrentFrame();
-  const venn = rise(frame, 0, 20) * (1 - move(frame, cue("jaccard", "calling") - 14, 16));
-  const formula = rise(frame, cue("jaccard", "0.57") - 6, 18);
-  const ruler = rise(frame, cue("jaccard", "calling") - 6, 22) * (1 - move(frame, cue("jaccard", "reading") - 6, 14));
-  const times = rise(frame, cue("jaccard", "reading") - 2, 16);
+  const intro = rise(frame, 4, 18) * (1 - move(frame, cue("proof", "where") - 8, 14));
+  const ruler = rise(frame, cue("proof", "where"), 22);
   return (
     <AbsoluteFill>
-      <Venn t={venn} formula={formula} />
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", gap: 16, paddingBottom: 90, opacity: intro }}>
+        <Big size={360}>435</Big>
+        <Label size={type.headline}>new drives</Label>
+      </AbsoluteFill>
       <Ruler
         t={ruler}
         marks={[
-          { v: 0.57, label: "Reading neurons", tone: color.gold, show: ruler, above: true },
-          { v: 0.15, label: "Every crash", tone: color.pink, show: rise(frame, cue("jaccard", "0.15") - 4, 16), above: false },
-          { v: 0.22, label: "Ignoring neurons", tone: color.white, show: rise(frame, cue("jaccard", "0.22") - 4, 16), above: true },
+          { v: 0.26, label: "Every failure", tone: color.pink, show: rise(frame, cue("proof", "0.26") - 4, 16), above: false },
+          { v: 0.35, label: "Without neurons", tone: color.white, show: rise(frame, cue("proof", "0.35") - 4, 16), above: true, nudge: -90 },
+          { v: 0.56, label: "Neurons", tone: color.gold, show: rise(frame, cue("proof", "0.56") - 4, 16), above: true },
         ]}
       />
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", gap: 20, opacity: times, paddingBottom: 90 }}>
-        <div style={{ scale: String(mix(1.3, 1, times)) }}>
-          <Big tone={color.gold} size={320}>2.6×</Big>
-        </div>
-        <Label tone={color.white} size={type.body}>better than ignoring neurons</Label>
-      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
 
-const Bar = ({ label, value, tone, t }: { label: string; value: number; tone: string; t: number }) => (
-  <div style={{ display: "flex", alignItems: "center", gap: 32, opacity: Math.min(1, t * 3) }}>
-    <div style={{ width: 460, textAlign: "right" }}>
-      <Label tone={tone} size={type.body}>{label}</Label>
-    </div>
-    <div style={{ width: value * 1700 * t, height: 110, background: tone, borderRadius: 4 }} />
-    <Big tone={tone} size={96}>{value.toFixed(2)}</Big>
-  </div>
+// What the describing model wrote about the 43 blacked-out failures: 42 texts mention the hidden view, 3 failure names do.
+const Tally = ({ lit, named, t }: { lit: number; named: number; t: number }) => (
+  <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: t }}>
+    {Array.from({ length: 43 }, (_, i) => {
+      const on = i < 42 ? Math.max(0, Math.min(1, lit * 1.6 - (i / 42) * 0.6)) : 0;
+      const kept = i < 3 ? on : on * (1 - named);
+      return <circle key={i} cx={124 + (i % 22) * 80} cy={i < 22 ? 700 : 790} r={27} fill={kept > 0.5 ? color.gold : color.pink} fillOpacity={mix(0.28, 1, kept)} />;
+    })}
+  </svg>
 );
 
-export const Fresh = () => {
+export const Blame = () => {
   const frame = useCurrentFrame();
-  const bars = (k: number) => rise(frame, cue("fresh", "held") - 4 + k * 20, 26);
-  const intro = rise(frame, 0, 18);
-  const swap = move(frame, cue("fresh", "frozen") - 10, 22);
-  const same = rise(frame, cue("fresh", "repeated") - 4, 14);
-  const found = rise(frame, cue("fresh", "48") - 3, 16);
+  const saw = cue("blame", "mentioned");
+  const blamed = cue("blame", "but") - 8;
+  const random = cue("blame", "barely") - 4;
+  const quote = rise(frame, cue("blame", "describes") - 4, 18) * (1 - move(frame, saw + 14, 12));
+  const count = rise(frame, cue("blame", "42") - 4, 16) * (1 - move(frame, blamed - 10, 12));
+  const verdict = rise(frame, blamed, 16) * (1 - move(frame, random - 10, 12));
+  const score = rise(frame, random, 16);
+  const veil = rise(frame, cue("blame", "describes") - 8, 20) * 0.8 + rise(frame, saw, 20) * 0.16;
+  const center = { justifyContent: "center", alignItems: "center", textAlign: "center" as const };
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ justifyContent: "center", paddingLeft: 80, gap: 56, opacity: 1 - swap, paddingBottom: 110 }}>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 28, paddingLeft: 492, opacity: intro }}>
-          <Big size={type.headline}>435</Big>
-          <Label tone={color.white} size={type.body}>new routes, rules locked</Label>
-        </div>
-        <Bar label="Reading neurons" value={0.56} tone={color.gold} t={bars(0)} />
-        <Bar label="Ignoring them" value={0.35} tone={color.pink} t={bars(1)} />
+      <Feed drive="occluded" count={40} />
+      <AbsoluteFill style={{ background: color.deep, opacity: veil }} />
+      <AbsoluteFill style={{ ...center, opacity: quote, paddingBottom: 100 }}>
+        <div style={{ fontFamily, fontWeight: 600, fontSize: 124, lineHeight: 1.08, color: color.white, maxWidth: 1560 }}>“A black box covers the centre of every frame”</div>
       </AbsoluteFill>
-      <AbsoluteFill style={{ opacity: swap }}>
-        <div style={{ position: "absolute", left: 0, top: 120, width: 1920, display: "flex" }}>
-          {["002", "003"].map((f, k) => (
-            <div key={f} style={{ width: 960, position: "relative" }}>
-              <Img src={staticFile(`frames/frozen/${f}.jpg`)} style={{ width: "100%", display: "block" }} />
-              <div style={{ position: "absolute", inset: 0, boxShadow: `inset 0 0 0 ${mix(0, 8, same)}px ${color.gold}` }} />
-              <div style={{ position: "absolute", left: 28, top: 22 }}>
-                <Label tone={color.white} size={type.label}>{`Second ${k + 2}`}</Label>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div style={{ position: "absolute", left: 960 - 70, top: 120 + 240 - 70, width: 140, height: 140, borderRadius: 70, background: color.blue, display: "flex", justifyContent: "center", alignItems: "center", opacity: same, scale: String(mix(0.6, 1, same)) }}>
-          <Big tone={color.gold} size={120}>=</Big>
-        </div>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 650, display: "flex", justifyContent: "center", alignItems: "baseline", gap: 30, opacity: found }}>
-          <Big tone={color.gold} size={200}>48</Big>
-          <Label tone={color.white} size={type.headline}>found, 0 wrong</Label>
-        </div>
+      <AbsoluteFill style={{ ...center, opacity: count, paddingBottom: 420 }}>
+        <Big tone={color.gold} size={260}>42 of 43</Big>
+      </AbsoluteFill>
+      <AbsoluteFill style={{ ...center, opacity: verdict, paddingBottom: 460 }}>
+        <div style={{ fontFamily, fontWeight: 600, fontSize: 108, lineHeight: 1.08, color: color.pink, maxWidth: 1500 }}>“Sideswipe with adjacent car in left lane”</div>
+      </AbsoluteFill>
+      <Tally lit={rise(frame, cue("blame", "42") - 6, 34)} named={move(frame, blamed, 22)} t={rise(frame, saw, 14) * (1 - move(frame, random - 10, 12))} />
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "row", gap: 160, opacity: score, paddingBottom: 90 }}>
+        {[
+          { v: "0.15", label: "Descriptions", tone: color.white },
+          { v: "0.12", label: "Random groups", tone: color.pink },
+        ].map((x) => (
+          <div key={x.v} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+            <Big tone={x.tone} size={280}>{x.v}</Big>
+            <Label tone={x.tone} size={type.body}>{x.label}</Label>
+          </div>
+        ))}
       </AbsoluteFill>
     </AbsoluteFill>
   );
 };
 
-const order = (n: number) => {
+const PANEL = { w: 600, x: (k: number) => 30 + k * 630 };
+const spread = (n: number) => {
   const x = Math.sin(n * 91.7) * 10000;
   return x - Math.floor(x);
 };
-const ROUTES = Array.from({ length: 1198 }, (_, i) => i);
-const FAILED = new Set([...ROUTES].sort((a, b) => order(a) - order(b)).slice(0, 837));
+// Scored routes and failures per driving model. Dot positions carry no meaning, the counts do.
+const MODELS = [
+  { name: "SimLingo", routes: 1185, failed: 357 },
+  { name: "TransFuser++", routes: 1071, failed: 230 },
+  { name: "UniAD", routes: 1198, failed: 837 },
+].map((m) => {
+  const order = Array.from({ length: m.routes }, (_, i) => i).sort((a, b) => spread(a + m.routes) - spread(b + m.routes));
+  return { ...m, bad: new Set(order.slice(0, m.failed)) };
+});
 
-export const Blind = () => {
+export const Three = () => {
   const frame = useCurrentFrame();
-  const cols = 47;
-  const cellX = 39;
-  const cellY = 30;
-  const x0 = (1920 - (cols - 1) * cellX) / 2;
-  const show = (i: number) => rise(frame, 4 + (i % cols) * 0.5 + Math.floor(i / cols) * 0.8, 10);
-  const fail = rise(frame, cue("blind", "837") - 4, 24);
+  const start = cue("three", "three") - 8;
+  const total = rise(frame, cue("three", "3,454") - 4, 18);
+  const alone = rise(frame, 0, 18) * (1 - move(frame, start - 6, 14));
   return (
     <AbsoluteFill>
-      <svg width={1920} height={1080}>
-        {ROUTES.map((i) => (
-          <circle key={i} cx={x0 + (i % cols) * cellX} cy={180 + Math.floor(i / cols) * cellY} r={11} fill={FAILED.has(i) ? color.pink : color.white} fillOpacity={(FAILED.has(i) ? mix(0.22, 1, fail) : 0.22) * show(i)} />
-        ))}
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", opacity: alone, paddingBottom: 90 }}>
+        <Big size={260}>One model</Big>
+      </AbsoluteFill>
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+        {MODELS.map((m, k) =>
+          Array.from({ length: m.routes }, (_, i) => {
+            const t = rise(frame, start + k * 7 + Math.floor(i / 36) * 0.7, 12);
+            const bad = m.bad.has(i);
+            return <circle key={`${k}-${i}`} cx={PANEL.x(k) + 12 + (i % 36) * 16.5} cy={250 + Math.floor(i / 36) * 19} r={6.6} fill={bad ? color.pink : color.white} fillOpacity={t * (bad ? mix(0.25, 1, total) : 0.22)} />;
+          }),
+        )}
       </svg>
-      <div style={{ position: "absolute", left: x0 - 10, right: x0 - 10, top: 50, display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
-        <div style={{ opacity: rise(frame, cue("blind", "uniad") - 4, 18) }}>
-          <Label tone={color.white} size={type.body}>UniAD, never tuned on, scored once</Label>
+      {MODELS.map((m, k) => (
+        <div key={m.name} style={{ position: "absolute", left: PANEL.x(k), top: 166, width: PANEL.w, opacity: rise(frame, start + k * 7, 16) }}>
+          <Label tone={color.white} size={64}>{m.name}</Label>
         </div>
-        <div style={{ opacity: fail, display: "flex", alignItems: "baseline", gap: 16 }}>
-          <Big tone={color.pink} size={type.headline}>837</Big>
-          <Label size={type.body}>of 1,198 failed</Label>
-        </div>
+      ))}
+      <div style={{ position: "absolute", left: 30, top: 14, display: "flex", alignItems: "baseline", gap: 24, opacity: total }}>
+        <Big size={112}>3,454</Big>
+        <Label size={type.body}>drives</Label>
       </div>
     </AbsoluteFill>
   );
 };
 
-// Final UniAD read, primary units: gain over behaviour monitoring with its 95% interval.
-const ROWS = [
-  { label: "Words", est: 0.048, lo: 0.01, hi: 0.114, tone: color.gold },
-  { label: "Neurons", est: 0.049, lo: -0.006, hi: 0.138, tone: color.pink },
-  { label: "Tuned search", est: -0.009, lo: -0.025, hi: -0.002, tone: color.pink },
+// Gain over behaviour monitoring with its 95% interval, primary units, per model: [estimate, low, high].
+type Interval = [number, number, number];
+const GAINS: { kind: "words" | "neurons" | "log"; by: [Interval, Interval, Interval] }[] = [
+  { kind: "words", by: [[0.038, 0.006, 0.077], [0.103, 0.033, 0.143], [0.048, 0.01, 0.114]] },
+  { kind: "neurons", by: [[0.026, -0.023, 0.089], [-0.019, -0.052, -0.004], [0.049, -0.006, 0.138]] },
+  { kind: "neurons", by: [[-0.01, -0.033, 0.03], [-0.002, -0.046, 0.038], [0.04, -0.019, 0.16]] },
+  { kind: "neurons", by: [[0.019, -0.036, 0.089], [-0.003, -0.042, 0.032], [-0.009, -0.025, -0.002]] },
+  { kind: "neurons", by: [[0.023, -0.049, 0.097], [-0.02, -0.055, -0.005], [-0.002, -0.012, 0.003]] },
+  { kind: "neurons", by: [[-0.055, -0.106, 0.001], [-0.044, -0.086, -0.019], [-0.016, -0.045, 0.005]] },
+  { kind: "log", by: [[0.016, -0.011, 0.051], [0.04, 0.013, 0.076], [0.015, 0.002, 0.042]] },
 ];
 
-export const Words = () => {
+export const Flip = () => {
   const frame = useCurrentFrame();
-  const x = (v: number) => interpolate(v, [-0.05, 0.15], [620, 1780]);
-  const axis = rise(frame, 0, 20);
-  const row = (k: number) => rise(frame, k === 0 ? cue("words", "describing") : cue("words", "neurons") + (k - 1) * 12, 22);
-  const gain = rise(frame, cue("words", "0.05") - 4, 16);
-  const above = rise(frame, cue("words", "range") - 4, 18);
-  const rowY = (k: number) => 330 + k * 200;
+  const x = (k: number, v: number) => 330 + k * 530 + interpolate(v, [-0.11, 0.165], [0, 500]);
+  const y = (r: number) => (r === 0 ? 270 : 400 + (r - 1) * 84);
+  const axis = rise(frame, 4, 20);
+  const neurons = cue("flip", "neurons") - 14;
+  const words = cue("flip", "descriptions") - 4;
+  const lift = rise(frame, words, 20);
+  const shown = (r: number) => (GAINS[r].kind === "words" ? lift : rise(frame, neurons + r * 5, 18) * mix(1, 0.4, lift));
   return (
     <AbsoluteFill>
       <svg width={1920} height={1080}>
-        <rect x={x(0)} y={240} width={x(0.15) - x(0)} height={620} fill={color.gold} fillOpacity={0.08 * above} />
-        <line x1={x(0)} x2={x(0)} y1={240} y2={860} stroke={color.white} strokeWidth={4} opacity={axis} />
-        {ROWS.map((r, k) => {
-          const t = row(k);
-          return (
-            <g key={r.label} opacity={t}>
-              <line x1={x(r.est) + (x(r.lo) - x(r.est)) * t} x2={x(r.est) + (x(r.hi) - x(r.est)) * t} y1={rowY(k)} y2={rowY(k)} stroke={r.tone} strokeWidth={k === 0 ? mix(12, 18, above) : 12} strokeLinecap="round" />
-              <circle cx={x(r.est)} cy={rowY(k)} r={26} fill={r.tone} />
-            </g>
-          );
-        })}
+        {MODELS.map((m, k) => (
+          <g key={m.name}>
+            <rect x={x(k, 0)} y={190} width={x(k, 0.165) - x(k, 0)} height={690} fill={color.gold} fillOpacity={0.07 * lift} />
+            <line x1={x(k, 0)} x2={x(k, 0)} y1={190} y2={880} stroke={color.white} strokeWidth={4} opacity={axis} />
+            {GAINS.map((g, r) => {
+              const [est, lo, hi] = g.by[k];
+              const tone = g.kind === "words" ? color.gold : g.kind === "neurons" ? color.pink : color.white;
+              const t = shown(r);
+              return (
+                <g key={r} opacity={t}>
+                  <line x1={mix(x(k, est), x(k, lo), Math.min(1, t * 2.5))} x2={mix(x(k, est), x(k, hi), Math.min(1, t * 2.5))} y1={y(r)} y2={y(r)} stroke={tone} strokeWidth={r === 0 ? 18 : 9} strokeLinecap="round" />
+                  <circle cx={x(k, est)} cy={y(r)} r={r === 0 ? 27 : 15} fill={tone} />
+                </g>
+              );
+            })}
+          </g>
+        ))}
       </svg>
-      {ROWS.map((r, k) => (
-        <div key={r.label} style={{ position: "absolute", left: 100, top: rowY(k) - 34, width: 460, textAlign: "right", opacity: row(k) }}>
-          <Label tone={r.tone} size={type.headline * 0.75}>{r.label}</Label>
+      {MODELS.map((m, k) => (
+        <div key={m.name} style={{ position: "absolute", left: x(k, 0) - 250, width: 500, top: 108, textAlign: "center", opacity: axis }}>
+          <Label tone={color.white} size={type.body}>{m.name}</Label>
         </div>
       ))}
-      <div style={{ position: "absolute", left: x(0.048) - 120, top: rowY(0) - 130, width: 240, textAlign: "center", opacity: gain }}>
-        <Big tone={color.gold} size={84}>+0.05</Big>
+      {[
+        { text: "Words", top: y(0) - 32, tone: color.gold, t: lift, size: 60 },
+        { text: "Neurons", top: y(3) - 28, tone: color.pink, t: shown(3), size: type.body },
+        { text: "Infraction log", top: y(6) - 24, tone: color.white, t: shown(6), size: 44 },
+      ].map((l) => (
+        <div key={l.text} style={{ position: "absolute", left: 50, top: l.top, opacity: l.t }}>
+          <Label tone={l.tone} size={l.size}>{l.text}</Label>
+        </div>
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+// The conclusion: a road failure on the left, a camera failure on the right. Listen to one, lose the other.
+export const Both = () => {
+  const frame = useCurrentFrame();
+  const left = rise(frame, 0, 18);
+  const right = rise(frame, cue("both", "neurons") - 8, 18);
+  const lost = move(frame, cue("both", "only") - 6, 26);
+  const half = { position: "absolute" as const, top: 0, bottom: 0, width: 960, overflow: "hidden" as const };
+  return (
+    <AbsoluteFill>
+      <div style={{ ...half, left: 0, opacity: left }}>
+        <Feed drive="road" count={34} />
       </div>
-      <div style={{ position: "absolute", left: x(0) - 260, top: 150, width: 520, textAlign: "center", opacity: axis }}>
-        <Label tone={color.white} size={type.label}>Watching behaviour</Label>
+      <div style={{ ...half, left: 960, opacity: right }}>
+        <Feed drive="occluded" count={40} />
+        <AbsoluteFill style={{ background: color.deep, opacity: 0.94 * lost }} />
       </div>
-      <div style={{ position: "absolute", left: x(0) + 24, top: 870, opacity: above }}>
-        <Label tone={color.gold} size={type.label}>Clears zero</Label>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,26,82,0.88) 0%, rgba(0,26,82,0) 34%)" }} />
+      <div style={{ position: "absolute", left: 958, top: 0, bottom: 0, width: 4, background: color.white, opacity: right }} />
+      <div style={{ position: "absolute", left: 70, top: 56, opacity: left }}>
+        <Big tone={color.gold} size={130}>Words</Big>
+      </div>
+      <div style={{ position: "absolute", left: 1030, top: 56, opacity: right * mix(1, 0.25, lost) }}>
+        <Big tone={color.gold} size={130}>Neurons</Big>
       </div>
     </AbsoluteFill>
   );

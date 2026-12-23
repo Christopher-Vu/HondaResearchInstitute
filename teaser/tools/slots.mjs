@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 const v = JSON.parse(readFileSync("src/voice.json", "utf8"));
 const order = [...readFileSync("src/script.ts", "utf8").matchAll(/id: "(\w+)"/g)].map((m) => m[1]);
-const EX = { recall: 10, montage: 30, grid: 40, latent: 20, jaccard: 30, fresh: 24, words: 12, close: 80 };
+const EX = { recall: 10, montage: 30, grid: 40, latent: 20, proof: 24, blame: 24, three: 16, flip: 30, both: 24, close: 80 };
 let c = 0;
 for (const k of order) {
   const o = v[k];

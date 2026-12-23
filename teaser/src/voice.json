@@ -204,361 +204,6 @@
    }
   ]
  },
- "question": {
-  "seconds": 4.783,
-  "words": [
-   {
-    "text": "So",
-    "start": 0,
-    "end": 0.139
-   },
-   {
-    "text": "we",
-    "start": 0.186,
-    "end": 0.267
-   },
-   {
-    "text": "asked:",
-    "start": 0.313,
-    "end": 0.639
-   },
-   {
-    "text": "can",
-    "start": 0.685,
-    "end": 0.789
-   },
-   {
-    "text": "a",
-    "start": 0.824,
-    "end": 0.848
-   },
-   {
-    "text": "driving",
-    "start": 0.882,
-    "end": 1.161
-   },
-   {
-    "text": "model's",
-    "start": 1.196,
-    "end": 1.463
-   },
-   {
-    "text": "own",
-    "start": 1.509,
-    "end": 1.66
-   },
-   {
-    "text": "neurons",
-    "start": 1.718,
-    "end": 2.136
-   },
-   {
-    "text": "show",
-    "start": 2.206,
-    "end": 2.403
-   },
-   {
-    "text": "where",
-    "start": 2.438,
-    "end": 2.577
-   },
-   {
-    "text": "it",
-    "start": 2.612,
-    "end": 2.67
-   },
-   {
-    "text": "fails,",
-    "start": 2.717,
-    "end": 3.111
-   },
-   {
-    "text": "before",
-    "start": 3.216,
-    "end": 3.448
-   },
-   {
-    "text": "anyone",
-    "start": 3.483,
-    "end": 3.773
-   },
-   {
-    "text": "labels",
-    "start": 3.808,
-    "end": 4.063
-   },
-   {
-    "text": "a",
-    "start": 4.098,
-    "end": 4.122
-   },
-   {
-    "text": "crash?",
-    "start": 4.156,
-    "end": 4.783
-   }
-  ]
- },
- "grid": {
-  "seconds": 5.805,
-  "words": [
-   {
-    "text": "We",
-    "start": 0,
-    "end": 0.128
-   },
-   {
-    "text": "drove",
-    "start": 0.163,
-    "end": 0.36
-   },
-   {
-    "text": "an",
-    "start": 0.395,
-    "end": 0.453
-   },
-   {
-    "text": "open",
-    "start": 0.488,
-    "end": 0.673
-   },
-   {
-    "text": "model,",
-    "start": 0.72,
-    "end": 1.08
-   },
-   {
-    "text": "SimLingo,",
-    "start": 1.149,
-    "end": 1.718
-   },
-   {
-    "text": "in",
-    "start": 1.741,
-    "end": 1.811
-   },
-   {
-    "text": "the",
-    "start": 1.846,
-    "end": 1.916
-   },
-   {
-    "text": "CARLA",
-    "start": 1.95,
-    "end": 2.218
-   },
-   {
-    "text": "simulator.",
-    "start": 2.252,
-    "end": 2.833
-   },
-   {
-    "text": "738",
-    "start": 3.111,
-    "end": 3.808
-   },
-   {
-    "text": "drives,",
-    "start": 3.843,
-    "end": 4.238
-   },
-   {
-    "text": "278",
-    "start": 4.342,
-    "end": 5.085
-   },
-   {
-    "text": "crashes.",
-    "start": 5.12,
-    "end": 5.805
-   }
-  ]
- },
- "plant": {
-  "seconds": 5.759,
-  "words": [
-   {
-    "text": "But",
-    "start": 0,
-    "end": 0.151
-   },
-   {
-    "text": "we",
-    "start": 0.186,
-    "end": 0.255
-   },
-   {
-    "text": "had",
-    "start": 0.29,
-    "end": 0.383
-   },
-   {
-    "text": "hidden",
-    "start": 0.418,
-    "end": 0.615
-   },
-   {
-    "text": "an",
-    "start": 0.65,
-    "end": 0.72
-   },
-   {
-    "text": "answer:",
-    "start": 0.766,
-    "end": 1.3
-   },
-   {
-    "text": "on",
-    "start": 1.579,
-    "end": 1.707
-   },
-   {
-    "text": "some",
-    "start": 1.765,
-    "end": 1.939
-   },
-   {
-    "text": "drives,",
-    "start": 1.974,
-    "end": 2.368
-   },
-   {
-    "text": "the",
-    "start": 2.415,
-    "end": 2.519
-   },
-   {
-    "text": "camera's",
-    "start": 2.554,
-    "end": 2.868
-   },
-   {
-    "text": "middle",
-    "start": 2.902,
-    "end": 3.111
-   },
-   {
-    "text": "was",
-    "start": 3.146,
-    "end": 3.228
-   },
-   {
-    "text": "blacked",
-    "start": 3.274,
-    "end": 3.518
-   },
-   {
-    "text": "out.",
-    "start": 3.564,
-    "end": 3.924
-   },
-   {
-    "text": "The",
-    "start": 4.307,
-    "end": 4.4
-   },
-   {
-    "text": "tool",
-    "start": 4.458,
-    "end": 4.702
-   },
-   {
-    "text": "was",
-    "start": 4.748,
-    "end": 4.853
-   },
-   {
-    "text": "never",
-    "start": 4.899,
-    "end": 5.062
-   },
-   {
-    "text": "told.",
-    "start": 5.108,
-    "end": 5.759
-   }
-  ]
- },
- "layer": {
-  "seconds": 4.969,
-  "words": [
-   {
-    "text": "For",
-    "start": 0,
-    "end": 0.163
-   },
-   {
-    "text": "each",
-    "start": 0.209,
-    "end": 0.383
-   },
-   {
-    "text": "frame,",
-    "start": 0.43,
-    "end": 0.789
-   },
-   {
-    "text": "the",
-    "start": 0.894,
-    "end": 0.987
-   },
-   {
-    "text": "model's",
-    "start": 1.033,
-    "end": 1.3
-   },
-   {
-    "text": "tenth",
-    "start": 1.335,
-    "end": 1.556
-   },
-   {
-    "text": "layer",
-    "start": 1.614,
-    "end": 1.8
-   },
-   {
-    "text": "holds",
-    "start": 1.846,
-    "end": 2.055
-   },
-   {
-    "text": "896",
-    "start": 2.125,
-    "end": 2.995
-   },
-   {
-    "text": "numbers:",
-    "start": 3.077,
-    "end": 3.483
-   },
-   {
-    "text": "its",
-    "start": 3.692,
-    "end": 3.843
-   },
-   {
-    "text": "picture",
-    "start": 3.878,
-    "end": 4.145
-   },
-   {
-    "text": "of",
-    "start": 4.18,
-    "end": 4.226
-   },
-   {
-    "text": "the",
-    "start": 4.261,
-    "end": 4.331
-   },
-   {
-    "text": "road.",
-    "start": 4.377,
-    "end": 4.969
-   }
-  ]
- },
  "sae": {
   "seconds": 5.851,
   "words": [
@@ -649,178 +294,338 @@
    }
   ]
  },
- "fix": {
-  "seconds": 4.923,
+ "layer": {
+  "seconds": 4.969,
   "words": [
    {
-    "text": "And",
+    "text": "For",
     "start": 0,
-    "end": 0.151
+    "end": 0.163
    },
    {
-    "text": "retraining",
+    "text": "each",
     "start": 0.209,
-    "end": 0.627
+    "end": 0.383
    },
    {
-    "text": "on",
-    "start": 0.662,
-    "end": 0.731
-   },
-   {
-    "text": "what",
-    "start": 0.766,
-    "end": 0.882
-   },
-   {
-    "text": "we",
-    "start": 0.917,
-    "end": 0.987
-   },
-   {
-    "text": "found",
-    "start": 1.068,
-    "end": 1.324
-   },
-   {
-    "text": "did",
-    "start": 1.393,
-    "end": 1.521
-   },
-   {
-    "text": "no",
-    "start": 1.567,
-    "end": 1.649
-   },
-   {
-    "text": "better",
-    "start": 1.707,
-    "end": 1.927
-   },
-   {
-    "text": "than",
-    "start": 1.962,
-    "end": 2.078
-   },
-   {
-    "text": "generic",
-    "start": 2.125,
-    "end": 2.45
-   },
-   {
-    "text": "data.",
-    "start": 2.508,
-    "end": 2.984
-   },
-   {
-    "text": "Finding",
-    "start": 3.425,
-    "end": 3.762
-   },
-   {
-    "text": "is",
-    "start": 3.808,
-    "end": 3.878
-   },
-   {
-    "text": "not",
-    "start": 3.936,
-    "end": 4.04
-   },
-   {
-    "text": "yet",
-    "start": 4.075,
-    "end": 4.203
-   },
-   {
-    "text": "fixing.",
-    "start": 4.261,
-    "end": 4.923
-   }
-  ]
- },
- "close": {
-  "seconds": 3.622,
-  "words": [
-   {
-    "text": "The",
-    "start": 0,
-    "end": 0.128
-   },
-   {
-    "text": "school",
-    "start": 0.163,
-    "end": 0.372
-   },
-   {
-    "text": "bus",
-    "start": 0.418,
-    "end": 0.604
-   },
-   {
-    "text": "was",
-    "start": 0.65,
-    "end": 0.755
-   },
-   {
-    "text": "one",
-    "start": 0.824,
-    "end": 0.975
-   },
-   {
-    "text": "edge",
-    "start": 1.01,
-    "end": 1.161
-   },
-   {
-    "text": "case.",
-    "start": 1.196,
-    "end": 1.614
-   },
-   {
-    "text": "The",
-    "start": 1.892,
-    "end": 1.985
-   },
-   {
-    "text": "next",
-    "start": 2.02,
-    "end": 2.194
-   },
-   {
-    "text": "one",
-    "start": 2.241,
-    "end": 2.357
-   },
-   {
-    "text": "is",
-    "start": 2.392,
-    "end": 2.461
-   },
-   {
-    "text": "already",
-    "start": 2.496,
-    "end": 2.763
-   },
-   {
-    "text": "on",
-    "start": 2.81,
-    "end": 2.868
+    "text": "frame,",
+    "start": 0.43,
+    "end": 0.789
    },
    {
     "text": "the",
-    "start": 2.902,
-    "end": 2.972
+    "start": 0.894,
+    "end": 0.987
+   },
+   {
+    "text": "model's",
+    "start": 1.033,
+    "end": 1.3
+   },
+   {
+    "text": "tenth",
+    "start": 1.335,
+    "end": 1.556
+   },
+   {
+    "text": "layer",
+    "start": 1.614,
+    "end": 1.8
+   },
+   {
+    "text": "holds",
+    "start": 1.846,
+    "end": 2.055
+   },
+   {
+    "text": "896",
+    "start": 2.125,
+    "end": 2.995
+   },
+   {
+    "text": "numbers:",
+    "start": 3.077,
+    "end": 3.483
+   },
+   {
+    "text": "its",
+    "start": 3.692,
+    "end": 3.843
+   },
+   {
+    "text": "picture",
+    "start": 3.878,
+    "end": 4.145
+   },
+   {
+    "text": "of",
+    "start": 4.18,
+    "end": 4.226
+   },
+   {
+    "text": "the",
+    "start": 4.261,
+    "end": 4.331
    },
    {
     "text": "road.",
-    "start": 3.019,
+    "start": 4.377,
+    "end": 4.969
+   }
+  ]
+ },
+ "question": {
+  "seconds": 3.622,
+  "words": [
+   {
+    "text": "So",
+    "start": 0,
+    "end": 0.139
+   },
+   {
+    "text": "we",
+    "start": 0.186,
+    "end": 0.255
+   },
+   {
+    "text": "asked:",
+    "start": 0.313,
+    "end": 0.65
+   },
+   {
+    "text": "can",
+    "start": 0.755,
+    "end": 0.859
+   },
+   {
+    "text": "a",
+    "start": 0.894,
+    "end": 0.917
+   },
+   {
+    "text": "driving",
+    "start": 0.952,
+    "end": 1.231
+   },
+   {
+    "text": "model's",
+    "start": 1.277,
+    "end": 1.556
+   },
+   {
+    "text": "own",
+    "start": 1.602,
+    "end": 1.753
+   },
+   {
+    "text": "neurons",
+    "start": 1.8,
+    "end": 2.218
+   },
+   {
+    "text": "show",
+    "start": 2.322,
+    "end": 2.519
+   },
+   {
+    "text": "why",
+    "start": 2.577,
+    "end": 2.763
+   },
+   {
+    "text": "it",
+    "start": 2.81,
+    "end": 2.879
+   },
+   {
+    "text": "fails?",
+    "start": 2.926,
     "end": 3.622
    }
   ]
  },
+ "grid": {
+  "seconds": 5.805,
+  "words": [
+   {
+    "text": "We",
+    "start": 0,
+    "end": 0.139
+   },
+   {
+    "text": "drove",
+    "start": 0.174,
+    "end": 0.383
+   },
+   {
+    "text": "an",
+    "start": 0.418,
+    "end": 0.476
+   },
+   {
+    "text": "open",
+    "start": 0.511,
+    "end": 0.685
+   },
+   {
+    "text": "model,",
+    "start": 0.731,
+    "end": 0.998
+   },
+   {
+    "text": "SimLingo,",
+    "start": 1.033,
+    "end": 1.602
+   },
+   {
+    "text": "in",
+    "start": 1.625,
+    "end": 1.718
+   },
+   {
+    "text": "the",
+    "start": 1.753,
+    "end": 1.823
+   },
+   {
+    "text": "CARLA",
+    "start": 1.858,
+    "end": 2.136
+   },
+   {
+    "text": "simulator.",
+    "start": 2.171,
+    "end": 2.752
+   },
+   {
+    "text": "738",
+    "start": 3.135,
+    "end": 3.843
+   },
+   {
+    "text": "drives,",
+    "start": 3.866,
+    "end": 4.284
+   },
+   {
+    "text": "278",
+    "start": 4.412,
+    "end": 5.132
+   },
+   {
+    "text": "failures.",
+    "start": 5.166,
+    "end": 5.805
+   }
+  ]
+ },
+ "plant": {
+  "seconds": 5.48,
+  "words": [
+   {
+    "text": "But",
+    "start": 0,
+    "end": 0.139
+   },
+   {
+    "text": "we",
+    "start": 0.174,
+    "end": 0.244
+   },
+   {
+    "text": "had",
+    "start": 0.279,
+    "end": 0.372
+   },
+   {
+    "text": "hidden",
+    "start": 0.406,
+    "end": 0.615
+   },
+   {
+    "text": "a",
+    "start": 0.65,
+    "end": 0.685
+   },
+   {
+    "text": "cause:",
+    "start": 0.72,
+    "end": 1.196
+   },
+   {
+    "text": "on",
+    "start": 1.347,
+    "end": 1.463
+   },
+   {
+    "text": "some",
+    "start": 1.521,
+    "end": 1.695
+   },
+   {
+    "text": "drives,",
+    "start": 1.73,
+    "end": 2.113
+   },
+   {
+    "text": "the",
+    "start": 2.194,
+    "end": 2.276
+   },
+   {
+    "text": "camera's",
+    "start": 2.31,
+    "end": 2.635
+   },
+   {
+    "text": "middle",
+    "start": 2.67,
+    "end": 2.879
+   },
+   {
+    "text": "was",
+    "start": 2.914,
+    "end": 2.995
+   },
+   {
+    "text": "blacked",
+    "start": 3.042,
+    "end": 3.274
+   },
+   {
+    "text": "out.",
+    "start": 3.32,
+    "end": 3.669
+   },
+   {
+    "text": "The",
+    "start": 4.005,
+    "end": 4.11
+   },
+   {
+    "text": "tool",
+    "start": 4.156,
+    "end": 4.4
+   },
+   {
+    "text": "was",
+    "start": 4.447,
+    "end": 4.539
+   },
+   {
+    "text": "never",
+    "start": 4.598,
+    "end": 4.772
+   },
+   {
+    "text": "told.",
+    "start": 4.818,
+    "end": 5.48
+   }
+  ]
+ },
  "latent": {
-  "seconds": 8.731,
+  "seconds": 7.663,
   "words": [
    {
     "text": "Then",
@@ -830,362 +635,297 @@
    {
     "text": "we",
     "start": 0.209,
-    "end": 0.29
+    "end": 0.279
    },
    {
     "text": "asked",
-    "start": 0.337,
-    "end": 0.546
+    "start": 0.325,
+    "end": 0.511
    },
    {
     "text": "which",
-    "start": 0.58,
-    "end": 0.755
+    "start": 0.546,
+    "end": 0.697
    },
    {
     "text": "patterns",
-    "start": 0.801,
-    "end": 1.115
+    "start": 0.743,
+    "end": 1.057
    },
    {
     "text": "light",
-    "start": 1.173,
-    "end": 1.347
+    "start": 1.115,
+    "end": 1.3
    },
    {
     "text": "up",
-    "start": 1.393,
-    "end": 1.474
+    "start": 1.335,
+    "end": 1.405
    },
    {
-    "text": "only",
-    "start": 1.533,
-    "end": 1.718
+    "text": "more",
+    "start": 1.474,
+    "end": 1.695
    },
    {
     "text": "before",
-    "start": 1.753,
-    "end": 1.974
+    "start": 1.73,
+    "end": 1.985
    },
    {
-    "text": "crashes.",
-    "start": 2.009,
-    "end": 2.566
+    "text": "failures.",
+    "start": 2.02,
+    "end": 2.589
+   },
+   {
+    "text": "It",
+    "start": 2.926,
+    "end": 3.03
+   },
+   {
+    "text": "returned",
+    "start": 3.077,
+    "end": 3.402
+   },
+   {
+    "text": "ten",
+    "start": 3.448,
+    "end": 3.611
+   },
+   {
+    "text": "groups.",
+    "start": 3.68,
+    "end": 4.098
    },
    {
     "text": "One",
-    "start": 2.949,
-    "end": 3.123
+    "start": 4.307,
+    "end": 4.505
    },
    {
-    "text": "pattern",
-    "start": 3.158,
-    "end": 3.413
-   },
-   {
-    "text": "pulled",
-    "start": 3.448,
-    "end": 3.657
-   },
-   {
-    "text": "out",
-    "start": 3.692,
-    "end": 3.796
+    "text": "held",
+    "start": 4.54,
+    "end": 4.69
    },
    {
     "text": "31",
-    "start": 3.843,
-    "end": 4.203
+    "start": 4.737,
+    "end": 5.132
    },
    {
-    "text": "drives.",
-    "start": 4.272,
-    "end": 4.783
-   },
-   {
-    "text": "27",
-    "start": 5.387,
-    "end": 5.875
-   },
-   {
-    "text": "had",
-    "start": 5.921,
-    "end": 6.014
-   },
-   {
-    "text": "the",
-    "start": 6.049,
-    "end": 6.118
-   },
-   {
-    "text": "blacked-out",
-    "start": 6.153,
-    "end": 6.525
-   },
-   {
-    "text": "camera,",
-    "start": 6.571,
-    "end": 6.989
+    "text": "drives,",
+    "start": 5.201,
+    "end": 5.608
    },
    {
     "text": "and",
-    "start": 7.036,
-    "end": 7.163
+    "start": 5.631,
+    "end": 5.747
    },
    {
-    "text": "nobody",
-    "start": 7.21,
-    "end": 7.442
+    "text": "27",
+    "start": 5.805,
+    "end": 6.293
    },
    {
-    "text": "told",
-    "start": 7.488,
+    "text": "had",
+    "start": 6.351,
+    "end": 6.455
+   },
+   {
+    "text": "the",
+    "start": 6.49,
+    "end": 6.56
+   },
+   {
+    "text": "blacked-out",
+    "start": 6.594,
+    "end": 6.966
+   },
+   {
+    "text": "camera.",
+    "start": 7.012,
     "end": 7.663
-   },
-   {
-    "text": "it",
-    "start": 7.697,
-    "end": 7.755
-   },
-   {
-    "text": "what",
-    "start": 7.79,
-    "end": 7.918
-   },
-   {
-    "text": "to",
-    "start": 7.953,
-    "end": 7.999
-   },
-   {
-    "text": "look",
-    "start": 8.046,
-    "end": 8.185
-   },
-   {
-    "text": "for.",
-    "start": 8.22,
-    "end": 8.731
    }
   ]
  },
- "jaccard": {
-  "seconds": 13.7,
+ "proof": {
+  "seconds": 13.607,
   "words": [
    {
-    "text": "On",
+    "text": "So",
     "start": 0,
     "end": 0.128
    },
    {
-    "text": "a",
+    "text": "we",
     "start": 0.163,
-    "end": 0.186
+    "end": 0.232
    },
    {
-    "text": "score",
-    "start": 0.221,
-    "end": 0.464
-   },
-   {
-    "text": "called",
-    "start": 0.499,
-    "end": 0.697
-   },
-   {
-    "text": "Jaccard,",
-    "start": 0.731,
-    "end": 1.289
-   },
-   {
-    "text": "where",
-    "start": 1.393,
-    "end": 1.591
-   },
-   {
-    "text": "1",
-    "start": 1.625,
-    "end": 1.753
-   },
-   {
-    "text": "is",
-    "start": 1.811,
-    "end": 1.881
-   },
-   {
-    "text": "a",
-    "start": 1.916,
-    "end": 1.939
-   },
-   {
-    "text": "perfect",
-    "start": 1.974,
-    "end": 2.241
-   },
-   {
-    "text": "match,",
-    "start": 2.287,
-    "end": 2.543
-   },
-   {
-    "text": "that",
-    "start": 2.566,
-    "end": 2.705
-   },
-   {
-    "text": "is",
-    "start": 2.74,
-    "end": 2.81
-   },
-   {
-    "text": "0.57.",
-    "start": 2.856,
-    "end": 4.052
-   },
-   {
-    "text": "Calling",
-    "start": 4.435,
-    "end": 4.702
-   },
-   {
-    "text": "every",
-    "start": 4.76,
-    "end": 4.969
-   },
-   {
-    "text": "crash",
-    "start": 5.016,
-    "end": 5.259
-   },
-   {
-    "text": "a",
-    "start": 5.306,
-    "end": 5.341
-   },
-   {
-    "text": "match",
-    "start": 5.41,
-    "end": 5.608
-   },
-   {
-    "text": "scores",
-    "start": 5.654,
-    "end": 5.968
-   },
-   {
-    "text": "0.15.",
-    "start": 6.026,
-    "end": 7.07
-   },
-   {
-    "text": "The",
-    "start": 7.454,
-    "end": 7.546
-   },
-   {
-    "text": "best",
-    "start": 7.593,
-    "end": 7.779
-   },
-   {
-    "text": "method",
-    "start": 7.837,
-    "end": 8.069
-   },
-   {
-    "text": "that",
-    "start": 8.104,
-    "end": 8.22
-   },
-   {
-    "text": "ignored",
-    "start": 8.255,
-    "end": 8.545
+    "text": "locked",
+    "start": 0.29,
+    "end": 0.488
    },
    {
     "text": "the",
-    "start": 8.568,
-    "end": 8.638
+    "start": 0.511,
+    "end": 0.58
    },
    {
-    "text": "neurons",
-    "start": 8.673,
-    "end": 9.021
-   },
-   {
-    "text": "reached",
-    "start": 9.125,
-    "end": 9.369
-   },
-   {
-    "text": "0.22.",
-    "start": 9.416,
-    "end": 10.577
-   },
-   {
-    "text": "Reading",
-    "start": 11.018,
-    "end": 11.273
-   },
-   {
-    "text": "the",
-    "start": 11.308,
-    "end": 11.378
-   },
-   {
-    "text": "neurons",
-    "start": 11.413,
-    "end": 11.749
-   },
-   {
-    "text": "did",
-    "start": 11.796,
-    "end": 11.912
-   },
-   {
-    "text": "more",
-    "start": 11.958,
-    "end": 12.098
-   },
-   {
-    "text": "than",
-    "start": 12.132,
-    "end": 12.249
-   },
-   {
-    "text": "two",
-    "start": 12.283,
-    "end": 12.411
+    "text": "rules",
+    "start": 0.627,
+    "end": 0.917
    },
    {
     "text": "and",
-    "start": 12.446,
-    "end": 12.516
+    "start": 0.952,
+    "end": 1.045
+   },
+   {
+    "text": "drove",
+    "start": 1.08,
+    "end": 1.277
+   },
+   {
+    "text": "435",
+    "start": 1.312,
+    "end": 2.183
+   },
+   {
+    "text": "new",
+    "start": 2.264,
+    "end": 2.38
+   },
+   {
+    "text": "drives.",
+    "start": 2.426,
+    "end": 2.937
+   },
+   {
+    "text": "Where",
+    "start": 3.32,
+    "end": 3.529
+   },
+   {
+    "text": "1",
+    "start": 3.564,
+    "end": 3.715
+   },
+   {
+    "text": "is",
+    "start": 3.82,
+    "end": 3.913
    },
    {
     "text": "a",
-    "start": 12.55,
-    "end": 12.585
+    "start": 3.947,
+    "end": 3.971
    },
    {
-    "text": "half",
-    "start": 12.632,
-    "end": 12.759
+    "text": "perfect",
+    "start": 4.017,
+    "end": 4.296
    },
    {
-    "text": "times",
-    "start": 12.794,
-    "end": 13.061
+    "text": "match,",
+    "start": 4.342,
+    "end": 4.702
    },
    {
-    "text": "better.",
-    "start": 13.108,
-    "end": 13.7
+    "text": "guessing",
+    "start": 4.83,
+    "end": 5.12
+   },
+   {
+    "text": "every",
+    "start": 5.178,
+    "end": 5.387
+   },
+   {
+    "text": "failure",
+    "start": 5.445,
+    "end": 5.747
+   },
+   {
+    "text": "scores",
+    "start": 5.782,
+    "end": 6.06
+   },
+   {
+    "text": "0.26.",
+    "start": 6.107,
+    "end": 7.279
+   },
+   {
+    "text": "The",
+    "start": 7.663,
+    "end": 7.755
+   },
+   {
+    "text": "best",
+    "start": 7.802,
+    "end": 7.988
+   },
+   {
+    "text": "method",
+    "start": 8.046,
+    "end": 8.278
+   },
+   {
+    "text": "without",
+    "start": 8.313,
+    "end": 8.557
+   },
+   {
+    "text": "neurons,",
+    "start": 8.615,
+    "end": 9.16
+   },
+   {
+    "text": "0.35.",
+    "start": 9.369,
+    "end": 10.553
+   },
+   {
+    "text": "Our",
+    "start": 10.762,
+    "end": 10.89
+   },
+   {
+    "text": "best",
+    "start": 10.937,
+    "end": 11.111
+   },
+   {
+    "text": "reading",
+    "start": 11.157,
+    "end": 11.378
+   },
+   {
+    "text": "of",
+    "start": 11.413,
+    "end": 11.459
+   },
+   {
+    "text": "the",
+    "start": 11.494,
+    "end": 11.564
+   },
+   {
+    "text": "neurons,",
+    "start": 11.598,
+    "end": 12.098
+   },
+   {
+    "text": "0.56.",
+    "start": 12.202,
+    "end": 13.607
    }
   ]
  },
- "fresh": {
-  "seconds": 15,
+ "blame": {
+  "seconds": 9.845,
   "words": [
    {
     "text": "Then",
@@ -1194,478 +934,743 @@
    },
    {
     "text": "we",
-    "start": 0.232,
-    "end": 0.302
+    "start": 0.244,
+    "end": 0.313
    },
    {
-    "text": "locked",
-    "start": 0.348,
-    "end": 0.546
+    "text": "gave",
+    "start": 0.36,
+    "end": 0.511
    },
    {
-    "text": "every",
-    "start": 0.592,
-    "end": 0.801
+    "text": "the",
+    "start": 0.546,
+    "end": 0.615
    },
    {
-    "text": "rule",
-    "start": 0.848,
-    "end": 1.057
+    "text": "first",
+    "start": 0.662,
+    "end": 0.871
    },
    {
-    "text": "and",
-    "start": 1.091,
-    "end": 1.184
+    "text": "failures",
+    "start": 0.917,
+    "end": 1.231
    },
    {
-    "text": "drove",
-    "start": 1.219,
-    "end": 1.428
+    "text": "to",
+    "start": 1.265,
+    "end": 1.324
    },
    {
-    "text": "435",
-    "start": 1.463,
-    "end": 2.31
+    "text": "an",
+    "start": 1.393,
+    "end": 1.451
    },
    {
-    "text": "new",
-    "start": 2.392,
-    "end": 2.508
+    "text": "AI",
+    "start": 1.509,
+    "end": 1.858
    },
    {
-    "text": "routes.",
-    "start": 2.566,
+    "text": "that",
+    "start": 1.904,
+    "end": 2.02
+   },
+   {
+    "text": "describes",
+    "start": 2.055,
+    "end": 2.426
+   },
+   {
+    "text": "pictures.",
+    "start": 2.473,
     "end": 3.019
    },
    {
     "text": "It",
     "start": 3.402,
-    "end": 3.529
+    "end": 3.518
    },
    {
-    "text": "held,",
-    "start": 3.576,
-    "end": 3.971
-   },
-   {
-    "text": "0.56",
-    "start": 4.075,
-    "end": 5.085
-   },
-   {
-    "text": "against",
-    "start": 5.19,
-    "end": 5.445
-   },
-   {
-    "text": "0.35,",
-    "start": 5.48,
-    "end": 6.548
-   },
-   {
-    "text": "so",
-    "start": 6.699,
-    "end": 6.792
-   },
-   {
-    "text": "it",
-    "start": 6.838,
-    "end": 6.896
-   },
-   {
-    "text": "was",
-    "start": 6.931,
-    "end": 7.024
-   },
-   {
-    "text": "not",
-    "start": 7.082,
-    "end": 7.187
-   },
-   {
-    "text": "luck.",
-    "start": 7.221,
-    "end": 7.581
-   },
-   {
-    "text": "A",
-    "start": 7.964,
-    "end": 8.034
-   },
-   {
-    "text": "frozen",
-    "start": 8.104,
-    "end": 8.394
-   },
-   {
-    "text": "camera",
-    "start": 8.44,
-    "end": 8.742
-   },
-   {
-    "text": "gave",
-    "start": 8.777,
-    "end": 8.928
-   },
-   {
-    "text": "itself",
-    "start": 8.963,
-    "end": 9.183
-   },
-   {
-    "text": "away",
-    "start": 9.23,
-    "end": 9.392
-   },
-   {
-    "text": "too:",
-    "start": 9.439,
-    "end": 9.834
-   },
-   {
-    "text": "its",
-    "start": 10.019,
-    "end": 10.159
-   },
-   {
-    "text": "numbers",
-    "start": 10.205,
-    "end": 10.449
-   },
-   {
-    "text": "repeated",
-    "start": 10.495,
-    "end": 10.82
-   },
-   {
-    "text": "exactly,",
-    "start": 10.867,
-    "end": 11.413
-   },
-   {
-    "text": "and",
-    "start": 11.54,
-    "end": 11.656
-   },
-   {
-    "text": "that",
-    "start": 11.691,
-    "end": 11.819
-   },
-   {
-    "text": "one",
-    "start": 11.877,
-    "end": 12.04
-   },
-   {
-    "text": "clue",
-    "start": 12.074,
-    "end": 12.307
-   },
-   {
-    "text": "found",
-    "start": 12.353,
-    "end": 12.539
-   },
-   {
-    "text": "48",
-    "start": 12.597,
-    "end": 13.026
-   },
-   {
-    "text": "frozen",
-    "start": 13.073,
-    "end": 13.375
-   },
-   {
-    "text": "drives",
-    "start": 13.421,
-    "end": 13.758
-   },
-   {
-    "text": "with",
-    "start": 13.804,
-    "end": 13.944
-   },
-   {
-    "text": "zero",
-    "start": 13.99,
-    "end": 14.234
-   },
-   {
-    "text": "mistakes.",
-    "start": 14.269,
-    "end": 15
-   }
-  ]
- },
- "blind": {
-  "seconds": 8.452,
-  "words": [
-   {
-    "text": "Then",
-    "start": 0,
-    "end": 0.186
+    "text": "mentioned",
+    "start": 3.564,
+    "end": 3.866
    },
    {
     "text": "the",
-    "start": 0.221,
-    "end": 0.29
+    "start": 3.889,
+    "end": 3.959
    },
    {
-    "text": "hard",
-    "start": 0.337,
-    "end": 0.511
+    "text": "black",
+    "start": 3.994,
+    "end": 4.168
    },
    {
-    "text": "test:",
-    "start": 0.546,
-    "end": 1.022
+    "text": "box",
+    "start": 4.226,
+    "end": 4.481
    },
    {
-    "text": "a",
-    "start": 1.358,
-    "end": 1.393
-   },
-   {
-    "text": "model",
-    "start": 1.463,
-    "end": 1.672
-   },
-   {
-    "text": "we",
-    "start": 1.718,
-    "end": 1.788
-   },
-   {
-    "text": "had",
-    "start": 1.823,
-    "end": 1.916
-   },
-   {
-    "text": "never",
-    "start": 1.95,
-    "end": 2.125
-   },
-   {
-    "text": "tuned",
-    "start": 2.159,
-    "end": 2.426
-   },
-   {
-    "text": "on,",
-    "start": 2.473,
-    "end": 2.752
-   },
-   {
-    "text": "UniAD,",
-    "start": 2.937,
-    "end": 3.634
-   },
-   {
-    "text": "scored",
-    "start": 3.738,
-    "end": 4.063
-   },
-   {
-    "text": "once",
-    "start": 4.122,
-    "end": 4.354
-   },
-   {
-    "text": "and",
-    "start": 4.389,
-    "end": 4.493
-   },
-   {
-    "text": "blind.",
+    "text": "on",
     "start": 4.54,
-    "end": 5.039
+    "end": 4.609
    },
    {
-    "text": "837",
-    "start": 5.48,
-    "end": 6.153
+    "text": "42",
+    "start": 4.679,
+    "end": 5.108
    },
    {
     "text": "of",
-    "start": 6.2,
-    "end": 6.258
+    "start": 5.178,
+    "end": 5.224
+   },
+   {
+    "text": "43",
+    "start": 5.271,
+    "end": 5.7
+   },
+   {
+    "text": "drives.",
+    "start": 5.759,
+    "end": 6.269
+   },
+   {
+    "text": "But",
+    "start": 6.653,
+    "end": 6.769
+   },
+   {
+    "text": "it",
+    "start": 6.803,
+    "end": 6.873
+   },
+   {
+    "text": "blamed",
+    "start": 6.908,
+    "end": 7.163
+   },
+   {
+    "text": "the",
+    "start": 7.198,
+    "end": 7.268
+   },
+   {
+    "text": "traffic,",
+    "start": 7.303,
+    "end": 7.721
+   },
+   {
+    "text": "and",
+    "start": 7.79,
+    "end": 7.918
    },
    {
     "text": "its",
-    "start": 6.304,
-    "end": 6.409
+    "start": 7.964,
+    "end": 8.057
    },
    {
-    "text": "1,198",
-    "start": 6.455,
-    "end": 7.488
+    "text": "groups",
+    "start": 8.092,
+    "end": 8.324
    },
    {
-    "text": "routes",
-    "start": 7.535,
-    "end": 7.744
+    "text": "barely",
+    "start": 8.382,
+    "end": 8.649
    },
    {
-    "text": "failed.",
-    "start": 7.79,
-    "end": 8.452
+    "text": "beat",
+    "start": 8.696,
+    "end": 8.87
+   },
+   {
+    "text": "random",
+    "start": 8.94,
+    "end": 9.218
+   },
+   {
+    "text": "ones.",
+    "start": 9.3,
+    "end": 9.845
    }
   ]
  },
- "words": {
-  "seconds": 11.146,
+ "three": {
+  "seconds": 7.059,
+  "words": [
+   {
+    "text": "So",
+    "start": 0,
+    "end": 0.139
+   },
+   {
+    "text": "had",
+    "start": 0.186,
+    "end": 0.279
+   },
+   {
+    "text": "the",
+    "start": 0.313,
+    "end": 0.383
+   },
+   {
+    "text": "neurons",
+    "start": 0.43,
+    "end": 0.755
+   },
+   {
+    "text": "won?",
+    "start": 0.789,
+    "end": 1.161
+   },
+   {
+    "text": "We",
+    "start": 1.544,
+    "end": 1.649
+   },
+   {
+    "text": "tried",
+    "start": 1.683,
+    "end": 1.881
+   },
+   {
+    "text": "three",
+    "start": 1.916,
+    "end": 2.113
+   },
+   {
+    "text": "driving",
+    "start": 2.148,
+    "end": 2.438
+   },
+   {
+    "text": "models,",
+    "start": 2.485,
+    "end": 2.833
+   },
+   {
+    "text": "on",
+    "start": 2.879,
+    "end": 3.007
+   },
+   {
+    "text": "3,454",
+    "start": 3.077,
+    "end": 4.412
+   },
+   {
+    "text": "drives,",
+    "start": 4.447,
+    "end": 4.911
+   },
+   {
+    "text": "half",
+    "start": 5.062,
+    "end": 5.236
+   },
+   {
+    "text": "of",
+    "start": 5.271,
+    "end": 5.317
+   },
+   {
+    "text": "them",
+    "start": 5.352,
+    "end": 5.468
+   },
+   {
+    "text": "with",
+    "start": 5.503,
+    "end": 5.619
+   },
+   {
+    "text": "something",
+    "start": 5.654,
+    "end": 5.944
+   },
+   {
+    "text": "strange",
+    "start": 5.991,
+    "end": 6.304
+   },
+   {
+    "text": "on",
+    "start": 6.339,
+    "end": 6.397
+   },
+   {
+    "text": "the",
+    "start": 6.432,
+    "end": 6.502
+   },
+   {
+    "text": "road.",
+    "start": 6.548,
+    "end": 7.059
+   }
+  ]
+ },
+ "flip": {
+  "seconds": 6.548,
   "words": [
    {
     "text": "There,",
     "start": 0,
-    "end": 0.337
+    "end": 0.325
+   },
+   {
+    "text": "it",
+    "start": 0.36,
+    "end": 0.43
+   },
+   {
+    "text": "flipped.",
+    "start": 0.464,
+    "end": 0.836
+   },
+   {
+    "text": "No",
+    "start": 1.022,
+    "end": 1.161
+   },
+   {
+    "text": "reading",
+    "start": 1.231,
+    "end": 1.451
+   },
+   {
+    "text": "of",
+    "start": 1.486,
+    "end": 1.533
    },
    {
     "text": "the",
-    "start": 0.372,
-    "end": 0.464
+    "start": 1.567,
+    "end": 1.637
    },
    {
     "text": "neurons",
-    "start": 0.522,
-    "end": 0.848
+    "start": 1.683,
+    "end": 2.009
    },
    {
-    "text": "stopped",
-    "start": 0.882,
-    "end": 1.138
-   },
-   {
-    "text": "winning.",
-    "start": 1.173,
-    "end": 1.591
-   },
-   {
-    "text": "Only",
-    "start": 1.974,
-    "end": 2.194
-   },
-   {
-    "text": "describing",
-    "start": 2.241,
-    "end": 2.705
-   },
-   {
-    "text": "the",
-    "start": 2.752,
-    "end": 2.821
-   },
-   {
-    "text": "last",
-    "start": 2.868,
-    "end": 3.088
-   },
-   {
-    "text": "camera",
-    "start": 3.146,
-    "end": 3.413
-   },
-   {
-    "text": "frames",
-    "start": 3.46,
-    "end": 3.727
-   },
-   {
-    "text": "in",
-    "start": 3.762,
-    "end": 3.831
-   },
-   {
-    "text": "words",
-    "start": 3.901,
-    "end": 4.238
+    "text": "clearly",
+    "start": 2.055,
+    "end": 2.31
    },
    {
     "text": "beat",
-    "start": 4.354,
-    "end": 4.551
+    "start": 2.357,
+    "end": 2.531
    },
    {
     "text": "watching",
-    "start": 4.598,
-    "end": 4.865
+    "start": 2.577,
+    "end": 2.844
    },
    {
-    "text": "behaviour.",
-    "start": 4.911,
-    "end": 5.48
+    "text": "how",
+    "start": 2.879,
+    "end": 2.984
+   },
+   {
+    "text": "the",
+    "start": 3.019,
+    "end": 3.088
+   },
+   {
+    "text": "car",
+    "start": 3.123,
+    "end": 3.274
+   },
+   {
+    "text": "behaves.",
+    "start": 3.32,
+    "end": 3.866
    },
    {
     "text": "The",
-    "start": 5.817,
-    "end": 5.909
+    "start": 4.47,
+    "end": 4.563
    },
    {
-    "text": "gain",
-    "start": 5.956,
+    "text": "descriptions",
+    "start": 4.609,
+    "end": 5.074
+   },
+   {
+    "text": "did,",
+    "start": 5.132,
+    "end": 5.387
+   },
+   {
+    "text": "on",
+    "start": 5.41,
+    "end": 5.515
+   },
+   {
+    "text": "all",
+    "start": 5.55,
+    "end": 5.654
+   },
+   {
+    "text": "three",
+    "start": 5.689,
+    "end": 5.851
+   },
+   {
+    "text": "models.",
+    "start": 5.886,
+    "end": 6.548
+   }
+  ]
+ },
+ "both": {
+  "seconds": 8.173,
+  "words": [
+   {
+    "text": "Words",
+    "start": 0,
+    "end": 0.325
+   },
+   {
+    "text": "found",
+    "start": 0.372,
+    "end": 0.604
+   },
+   {
+    "text": "what",
+    "start": 0.639,
+    "end": 0.743
+   },
+   {
+    "text": "was",
+    "start": 0.778,
+    "end": 0.871
+   },
+   {
+    "text": "wrong",
+    "start": 0.906,
+    "end": 1.08
+   },
+   {
+    "text": "on",
+    "start": 1.115,
+    "end": 1.173
+   },
+   {
+    "text": "the",
+    "start": 1.207,
+    "end": 1.277
+   },
+   {
+    "text": "road.",
+    "start": 1.324,
+    "end": 1.73
+   },
+   {
+    "text": "Neurons",
+    "start": 2.171,
+    "end": 2.601
+   },
+   {
+    "text": "found",
+    "start": 2.647,
+    "end": 2.833
+   },
+   {
+    "text": "what",
+    "start": 2.868,
+    "end": 2.972
+   },
+   {
+    "text": "was",
+    "start": 3.007,
+    "end": 3.1
+   },
+   {
+    "text": "wrong",
+    "start": 3.135,
+    "end": 3.32
+   },
+   {
+    "text": "inside",
+    "start": 3.379,
+    "end": 3.704
+   },
+   {
+    "text": "the",
+    "start": 3.727,
+    "end": 3.796
+   },
+   {
+    "text": "car.",
+    "start": 3.831,
+    "end": 4.249
+   },
+   {
+    "text": "Neither",
+    "start": 4.528,
+    "end": 4.783
+   },
+   {
+    "text": "found",
+    "start": 4.83,
+    "end": 5.016
+   },
+   {
+    "text": "both,",
+    "start": 5.074,
+    "end": 5.468
+   },
+   {
+    "text": "so",
+    "start": 5.538,
+    "end": 5.642
+   },
+   {
+    "text": "a",
+    "start": 5.7,
+    "end": 5.724
+   },
+   {
+    "text": "tool",
+    "start": 5.77,
+    "end": 5.968
+   },
+   {
+    "text": "that",
+    "start": 6.002,
     "end": 6.118
    },
    {
-    "text": "is",
+    "text": "listens",
     "start": 6.165,
-    "end": 6.223
+    "end": 6.432
    },
    {
-    "text": "small,",
-    "start": 6.258,
-    "end": 6.641
+    "text": "to",
+    "start": 6.467,
+    "end": 6.525
    },
    {
-    "text": "0.05,",
-    "start": 6.769,
-    "end": 7.872
+    "text": "only",
+    "start": 6.606,
+    "end": 6.78
    },
    {
-    "text": "but",
-    "start": 7.976,
-    "end": 8.092
+    "text": "one",
+    "start": 6.85,
+    "end": 7.07
    },
    {
-    "text": "its",
-    "start": 8.127,
-    "end": 8.231
+    "text": "will",
+    "start": 7.105,
+    "end": 7.245
    },
    {
-    "text": "whole",
-    "start": 8.266,
-    "end": 8.475
+    "text": "miss",
+    "start": 7.279,
+    "end": 7.43
    },
    {
-    "text": "95",
-    "start": 8.533,
-    "end": 8.986
+    "text": "the",
+    "start": 7.465,
+    "end": 7.558
    },
    {
-    "text": "percent",
-    "start": 9.044,
-    "end": 9.323
+    "text": "other.",
+    "start": 7.605,
+    "end": 8.173
+   }
+  ]
+ },
+ "fix": {
+  "seconds": 4.737,
+  "words": [
+   {
+    "text": "And",
+    "start": 0,
+    "end": 0.139
    },
    {
-    "text": "range",
-    "start": 9.392,
-    "end": 9.764
+    "text": "finding",
+    "start": 0.209,
+    "end": 0.522
    },
    {
-    "text": "stays",
-    "start": 9.868,
-    "end": 10.136
+    "text": "is",
+    "start": 0.58,
+    "end": 0.662
    },
    {
-    "text": "above",
-    "start": 10.17,
-    "end": 10.391
+    "text": "not",
+    "start": 0.708,
+    "end": 0.824
    },
    {
-    "text": "zero.",
-    "start": 10.426,
-    "end": 11.146
+    "text": "yet",
+    "start": 0.871,
+    "end": 0.987
+   },
+   {
+    "text": "fixing.",
+    "start": 1.045,
+    "end": 1.521
+   },
+   {
+    "text": "Retraining",
+    "start": 1.765,
+    "end": 2.252
+   },
+   {
+    "text": "on",
+    "start": 2.299,
+    "end": 2.368
+   },
+   {
+    "text": "what",
+    "start": 2.403,
+    "end": 2.531
+   },
+   {
+    "text": "we",
+    "start": 2.566,
+    "end": 2.647
+   },
+   {
+    "text": "found",
+    "start": 2.728,
+    "end": 2.995
+   },
+   {
+    "text": "did",
+    "start": 3.053,
+    "end": 3.17
+   },
+   {
+    "text": "no",
+    "start": 3.204,
+    "end": 3.286
+   },
+   {
+    "text": "better",
+    "start": 3.344,
+    "end": 3.553
+   },
+   {
+    "text": "than",
+    "start": 3.587,
+    "end": 3.704
+   },
+   {
+    "text": "generic",
+    "start": 3.75,
+    "end": 4.075
+   },
+   {
+    "text": "data.",
+    "start": 4.122,
+    "end": 4.737
+   }
+  ]
+ },
+ "close": {
+  "seconds": 4.319,
+  "words": [
+   {
+    "text": "The",
+    "start": 0,
+    "end": 0.151
+   },
+   {
+    "text": "school",
+    "start": 0.186,
+    "end": 0.406
+   },
+   {
+    "text": "bus",
+    "start": 0.441,
+    "end": 0.639
+   },
+   {
+    "text": "was",
+    "start": 0.697,
+    "end": 0.813
+   },
+   {
+    "text": "one",
+    "start": 0.882,
+    "end": 1.033
+   },
+   {
+    "text": "edge",
+    "start": 1.068,
+    "end": 1.219
+   },
+   {
+    "text": "case.",
+    "start": 1.254,
+    "end": 1.672
+   },
+   {
+    "text": "We",
+    "start": 2.055,
+    "end": 2.159
+   },
+   {
+    "text": "want",
+    "start": 2.194,
+    "end": 2.334
+   },
+   {
+    "text": "to",
+    "start": 2.368,
+    "end": 2.415
+   },
+   {
+    "text": "find",
+    "start": 2.473,
+    "end": 2.635
+   },
+   {
+    "text": "the",
+    "start": 2.67,
+    "end": 2.74
+   },
+   {
+    "text": "next",
+    "start": 2.775,
+    "end": 2.937
+   },
+   {
+    "text": "one",
+    "start": 2.984,
+    "end": 3.1
+   },
+   {
+    "text": "before",
+    "start": 3.135,
+    "end": 3.39
+   },
+   {
+    "text": "the",
+    "start": 3.425,
+    "end": 3.495
+   },
+   {
+    "text": "road",
+    "start": 3.541,
+    "end": 3.704
+   },
+   {
+    "text": "does.",
+    "start": 3.738,
+    "end": 4.319
    }
   ]
  }

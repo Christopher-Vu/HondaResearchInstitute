@@ -34,7 +34,7 @@ const Points = ({ frame }: { frame: number }) => {
   const helper = useMemo(() => new THREE.Object3D(), []);
   const tint = useMemo(() => new THREE.Color(), []);
   const morph = move(frame, cue("latent", "patterns") - 10, 60);
-  const crashLit = rise(frame, cue("latent", "crashes") - 4, 20);
+  const crashLit = rise(frame, cue("latent", "failures") - 4, 20);
   const goldLit = rise(frame, cue("latent", "27") - 2, 18);
 
   useLayoutEffect(() => {
