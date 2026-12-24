@@ -41,8 +41,8 @@ wording, label and source fixes are applied. No result changes.
 
 **Consistency r9 (~19:30 PT, `results/h21/consistency-20261223-r9/report.md`):** the comparison table's prose, the
 research page's source (not deployed) and `research/research-state.yaml` had stale or too-broad lines; they are fixed. No
-score changes. H27b's reader applies the locked bars, limits and sentences, but it stops with an error, instead of
-writing `untested`, if one seed has no scored route.
+score changes. H27b's reader applies the locked bars, limits and sentences. Two gaps were closed before
+any seed 30 or 31 outcome was seen: a seed that did not drive now writes `untested`, and all seven rows are reported.
 
 **Next:** collect H27b when its reads finish (Savio needs a login with no open shell), then review r48.
 

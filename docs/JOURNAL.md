@@ -25,6 +25,11 @@ report is `results/h21/consistency-20261223-r9/report.md`.
 Left open: four proposed changes, two in `research/findings.md` and two in the paper's comments. `README.md` and the
 weekly block in `docs/steps/progress.yaml` are also out of date, and were outside this task.
 
+**After the pass (19:30 PT).** The reader that will score seeds 30 and 31 had two gaps against its locked plan, and both
+were closed before any outcome from those seeds was seen. If one seed did not drive, it now writes `untested`; before, it
+stopped with an error. It now also reports all seven rows with their intervals against behaviour; before, three were left
+out. The rule, bars and sentences did not change (`docs/research/experiments/h27b-seeds-30-31/run.py`, 13 tests pass).
+
 ---
 
 ## 2026-12-23 — Mock paper review round 47: the paper now says when a route fails

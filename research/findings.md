@@ -132,7 +132,8 @@ and the files tagged inline. This file only says what they mean together; every 
    13, so the case is 1, not 3. All 18 refit counts stay inside D42's intervals, and putting the shared stream back
    leaves case 1 (16 of 200), so the flip is not shown to come from the stream; the case number at 100 pairs is not
    stable under a new seed. No method is calibrated with refit rows, as in D42, but with fixed axes only the percentile
-   method is calibrated on m23's gap (`results/h21/d42-seed-streams/report.md`).
+   method is calibrated on m23's gap (`results/h21/d42-seed-streams/report.md`). The mock paper prints this gap the other
+   way round (three seeds minus H21b), so an upper end here is a lower end there.
    m23 and m40 were frozen on seed 24's scores alone: for seeds 25-26 the audit
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
 6. **Lane T (TF++) retraining: A2 below A0 but misses the Holm level; A1 and A3 dropped as much (descriptive) (pre-registered, scored once 2026-12-09).**
@@ -304,7 +305,7 @@ and the files tagged inline. This file only says what they mean together; every 
 - Only UniAD is blind; SimLingo and TF++ outcomes were read before scoring. Say so next to every dev-model number.
 - The best-size floor picks the size after seeing scores: it is generous, which makes "above floor" conservative and
   "below floor" lenient.
-- This side cannot read Chris's scratch. Per-rollout closed-loop data, H3/H4 and Lane T arrive only through him.
+- This side cannot read Chris's scratch. Per-rollout closed-loop data arrive only through him.
 
 ## Open questions
 - Why did targeted retraining not help: no effect on the targeted modes, or an effect hidden by layout collisions?

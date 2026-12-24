@@ -67,12 +67,19 @@ def decide(routes: int, units: int, ratio: float) -> str:
     return "low" if ratio <= LOW else "no_conclusion"
 
 
-def load(cell: Cell):
+def scored_routes(cell: Cell) -> list[dict]:
     model = seed_pairs.load_model(cell.name, cell.res / "manifest.json", cell.res / "routes.jsonl", None)
-    routes = [r for r in model.routes if seed_pairs.seed_of(r) in cell.seeds]
-    if {seed_pairs.seed_of(r) for r in routes} != set(cell.seeds):
-        raise ValueError(f"{cell.name}: a seed has no scored route")
-    return seed_pairs.Model(cell.name, routes)
+    return [r for r in model.routes if seed_pairs.seed_of(r) in cell.seeds]
+
+
+def undriven(cell: Cell) -> list[int]:
+    return sorted(set(cell.seeds) - {seed_pairs.seed_of(r) for r in scored_routes(cell)})
+
+
+def load(cell: Cell):
+    if missing := undriven(cell):
+        raise ValueError(f"{cell.name}: no scored route for seeds {missing}")
+    return seed_pairs.Model(cell.name, scored_routes(cell))
 
 
 def read_misses(cell: Cell, scored: dict) -> list[str]:
@@ -84,6 +91,14 @@ def read_misses(cell: Cell, scored: dict) -> list[str]:
     return misses + [f"{name}: {a} vs {b}" for name, a, b in pairs if abs(a - b) > seed_pairs.TOLERANCE]
 
 
+def job_read(cell: Cell) -> dict[str, dict]:
+    """Every row as `read.py` printed it, with its interval minus B3-behaviour; the bootstrap covers only four rows."""
+    read = json.loads(cell.read.read_text())
+    return {row: {"ratio": read["ratios"][row], "rank_averaged": scores["rank_averaged"],
+                  "minus_B3_behaviour": scores.get("minus_B3_behaviour")}
+            for row, scores in read["scores"]["rows"].items()}
+
+
 def score(cell: Cell) -> dict:
     model = load(cell)
     out = {"seeds": cell.seeds, "groups": "refit on this pool" if cell.read else "fixed, fit on all five seeds"}
@@ -91,6 +106,8 @@ def score(cell: Cell) -> dict:
         out[unit_set] = seed_pairs.summarise(model, units, *seed_pairs.bootstrap(model, cell.axes, units))
     if cell.read and (misses := read_misses(cell, out["primary"])):
         raise ValueError(f"gate failed, {cell.name}: {misses}")
+    if cell.read:
+        out["job_read"] = job_read(cell)
     return out
 
 
@@ -102,22 +119,30 @@ def per_seed(cell: Cell) -> dict[int, dict]:
                 "failure_rate": failing[s] / scored[s]} for s in cell.seeds}
 
 
+def write(path: Path, result: str, **fields) -> None:
+    out = {"protocol": "docs/research/experiments/h27b-seeds-30-31/protocol.md", "result": result,
+           "sentence": SENTENCES[result], **fields}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, indent=1) + "\n")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     planned = cells(args.data)
+    if missing := undriven(planned[0]):
+        write(args.output, "untested", undriven_seeds=missing)
+        print(f"untested: seeds {missing} have no scored route. {SENTENCES['untested']}")
+        return
     with ProcessPoolExecutor(WORKERS) as pool:
         scored = dict(zip([c.name for c in planned], pool.map(score, planned)))
     decision_pool = scored["s30-31"]["primary"]
     ratio = decision_pool["ratios"]["m23"]["point"]
     result = decide(decision_pool["routes"], len(decision_pool["primary_units"]), ratio)
-    out = {"protocol": "docs/research/experiments/h27b-seeds-30-31/protocol.md", "result": result, "m23_ratio": ratio,
-           "sentence": SENTENCES[result], "per_seed": per_seed(next(c for c in planned if c.name == "s27-31all")),
-           "pools": scored}
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(out, indent=1) + "\n")
+    write(args.output, result, m23_ratio=ratio, per_seed=per_seed(next(c for c in planned if c.name == "s27-31all")),
+          pools=scored)
     print(f"{result}: m23 {ratio:.2f}. {SENTENCES[result]}")
     for name, cell in scored.items():
         for unit_set in ("primary", "U4"):

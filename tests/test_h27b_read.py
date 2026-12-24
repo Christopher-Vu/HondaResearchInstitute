@@ -65,3 +65,21 @@ def test_per_seed_counts_match_the_report():
     counts = run.per_seed(THREE)
     assert {s: (c["scored"], c["lost"], c["failing"]) for s, c in counts.items()} == {
         27: (199, 1, 61), 28: (194, 6, 65), 29: (196, 4, 62)}
+
+
+@needs_data
+def test_every_row_of_the_read_job_is_reported():
+    rows = run.job_read(THREE)
+    assert set(rows) == {"m23", "m40", "j09", "query-mean", "img-mean-allseq", "B3_infraction", "B3_behaviour"}
+    assert all(len(rows[r]["minus_B3_behaviour"]["interval"]) == 2 for r in rows if r != "B3_behaviour")
+
+
+@needs_data
+def test_a_seed_that_did_not_drive_is_untested(monkeypatch, tmp_path):
+    pool = run.Cell("s30-31", (29, 31), THREE.res, THREE.axes, THREE.read)
+    monkeypatch.setattr(run, "cells", lambda data: [pool])
+    output = tmp_path / "results.json"
+    monkeypatch.setattr(sys, "argv", ["run.py", "--data", str(DATA), "--output", str(output)])
+    run.main()
+    written = json.loads(output.read_text())
+    assert written["result"] == "untested" and written["undriven_seeds"] == [31]
