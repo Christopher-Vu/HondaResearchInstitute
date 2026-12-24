@@ -21,6 +21,9 @@ stranded at the foot of page 27. This round fixed both and answered one question
 - **Checked, nothing wrong.** Every sentence that says the caption row leads or beats something matches its source.
 
 The paper is still 28 pages. Most open items need files that are only on Savio, and the report lists them. Report: `results/h21/review-20261224-r51.md`.
+
+---
+
 ## 2026-12-24 — Code audit r37: H28's caption read checks out line by line, with two rounding fixes and one hidden choice
 
 H28 tested the caption row on five fresh SimLingo seeds. The caption row groups a language model's descriptions of the
@@ -47,6 +50,7 @@ code written from the plan's text alone.
 Report: `results/h21/code-audit-20261224-r37.md`; scripts and outputs in `results/h21/code-audit-20261224-r37/`.
 
 ---
+
 ## 2026-12-24 — Cite audit r38: the mock paper's new text on H27b, H28 and captions mostly holds; three claims say more than their source
 
 A citation audit checks each sentence about someone else's work against that work. This round (r38) read only the mock
@@ -67,6 +71,9 @@ paper's text that reviews r47 to r50 added or changed since round 37. Report:
 - **Not checked again.** This round fetched only from Crossref, OpenAlex and arXiv. The GitHub and Hugging Face facts
   (Fail2Drive's results parser, Bench2Drive's merge script, the licences) and the date on Anthropic's model page rest on
   what r37 and r47 read. Proposal R2 should wait until someone reads those two code files again.
+
+---
+
 ## 2026-12-24 — Consistency round 11: the documents outside the mock paper now carry H28 with its limits
 
 H28 tested the caption row, the study's main positive finding, on five fresh SimLingo seeds, and the locked answer was "not shown". Review
@@ -85,6 +92,9 @@ No score was computed.
 
 `check.py` in the report folder catches each stale statement it found. Unfinished: the proposals need Jerry, review r51 or the fact-check worker.
 Report: `results/h21/consistency-20261224-r11/report.md`.
+
+---
+
 ## 2026-12-24 — D46: the caption lead on fresh seeds rests on one unit, not on one seed
 
 H28 (entry below) found that on five fresh SimLingo seeds the caption row's lead over behaviour groups is +0.021, with a range
