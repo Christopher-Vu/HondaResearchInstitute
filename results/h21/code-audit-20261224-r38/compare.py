@@ -18,7 +18,9 @@ REPORT = (REPO / "results/h21/d46-h28-seeds-units/report.md").read_text()
 M = json.loads((HERE / "score.json").read_text())
 NUM = r"([+-]?\d+\.\d+)"
 CELL = re.compile(rf"\*{{0,2}}{NUM} \[{NUM}, {NUM}\]\*{{0,2}}")
+RESULTS = json.loads((REPO / "results/h21/d46-h28-seeds-units/results.json").read_text())
 UNIT = {u[4:]: u for u in M["q3"]["P5"]["shares"]["by_unit"]}
+LADDER = {"P3": "27 to 29", "P2": "30 + 31"}
 rows: list[tuple] = []
 
 
@@ -181,6 +183,69 @@ def text_numbers() -> None:
     rows.append(("text: FullyBlocked failing routes on P3 (10)", "10", str(fully), 0, fully != 10, False))
 
 
+def values(cell: dict) -> list[float]:
+    return [cell.get("delta", cell.get("point")), *cell["interval"]]
+
+
+def against_results_json() -> list[tuple[float, str]]:
+    """Full precision: every lead, share, ratio and floor in D46's results.json against the recount ("restrict")."""
+    out = []
+
+    def pair(label, mine, theirs):
+        out.append((max(abs(a - b) for a, b in zip(values(mine), values(theirs))), label))
+
+    restrict, q3 = M["restrict"], RESULTS["q3_units"]
+    for pool in ("P5", "P3", "P2"):
+        mine = M["q3"][pool]
+        pair(f"{pool} lead", mine["lead"], RESULTS["pooled"][pool]["round1"])
+        pair(f"{pool} round 2", mine["round2_lead"], RESULTS["pooled"][pool]["round2"])
+        stem = POOL_STEM[pool]
+        pair(f"{pool} round 2 against round2/read", mine["round2_lead"],
+             json.loads((REPO / f"results/h28/round2/read-{stem}.json").read_text())["caption_minus"]["B3_behaviour"])
+        for unit, cell in mine["without_unit"].items():
+            pair(f"{pool} without {unit}", cell, q3[pool]["without_unit"][unit])
+        for unit, cell in mine["shares"]["by_unit"].items():
+            theirs = q3[pool]["shares"]["by_unit"][unit]
+            pair(f"{pool} share {unit}", cell, theirs)
+            out.append((abs(cell["caption_on_unit"] - theirs["caption_on_unit"]), f"{pool} caption on {unit}"))
+        for key, ratio in mine["ratios"].items():
+            theirs = q3[pool]["ratio_all"] if key == "all" else q3[pool]["ratio_without"][key]
+            out += [(abs(ratio[f] - theirs[f]), f"{pool} ratio {key} {f}") for f in ("floor", "caption", "B3_behaviour")]
+        for seed, cell in restrict["q1"][pool].items():
+            for rnd in ("round1", "round2"):
+                pair(f"{pool} without {seed} {rnd}", cell[rnd], RESULTS["q1_leave_one_seed_out"][pool]["without_seed"][seed][rnd])
+    for pool in ("P5", "P3"):
+        for seed, cell in restrict["q2"][pool].items():
+            for rnd in ("round1", "round2"):
+                pair(f"{pool} seed {seed} {rnd}", cell[rnd], RESULTS["q2_single_seeds"][f"{pool} groups"]["by_seed"][seed][rnd])
+    for pool, label in LADDER.items():
+        theirs = RESULTS["q4_which_seeds"]["ladder"][label]
+        pair(f"ladder {pool} b", restrict["ladder"][pool]["b"], theirs["b_five_seed_groups_own_units"])
+        pair(f"ladder {pool} c", restrict["ladder"][pool]["c"], theirs["c_five_seed_groups_five_seed_units"])
+    return out
+
+
+POOL_STEM = {"P5": "s27-31", "P3": "s27-29", "P2": "s30-31"}
+
+
+def keep_vs_restrict() -> list[str]:
+    """Each seed-subset cell under the two readings of a group that reaches outside the subset, where they differ."""
+    lines = []
+    cells = [(f"Q1 {p} without {s} {r}", M["keep"]["q1"][p][s][r], M["restrict"]["q1"][p][s][r])
+             for p in M["keep"]["q1"] for s in M["keep"]["q1"][p] for r in ("round1", "round2")]
+    cells += [(f"Q2 {p} groups seed {s} {r}", M["keep"]["q2"][p][s][r], M["restrict"]["q2"][p][s][r])
+              for p in M["keep"]["q2"] for s in M["keep"]["q2"][p] for r in ("round1", "round2")]
+    cells += [(f"Q4 ladder {LADDER[p]} ({k})", M["keep"]["ladder"][p][k], M["restrict"]["ladder"][p][k])
+              for p in LADDER for k in ("b", "c")]
+    for label, keep, restrict in cells:
+        if max(abs(a - b) for a, b in zip(values(keep), values(restrict))) > 1e-12:
+            flip = "  WORD CHANGES" if word(keep["interval"]) != word(restrict["interval"]) else ""
+            lines.append(f"{label}: restrict {restrict['delta']:+.4f} [{restrict['interval'][0]:+.4f}, "
+                         f"{restrict['interval'][1]:+.4f}], keep {keep['delta']:+.4f} [{keep['interval'][0]:+.4f}, "
+                         f"{keep['interval'][1]:+.4f}]{flip}")
+    return lines
+
+
 def main() -> None:
     section1()
     section2()
@@ -193,6 +258,17 @@ def main() -> None:
     print(f"cells compared: {len(rows)} ({len(numeric)} numeric); off by more than the tolerance: {len(flagged)}; "
           f"not the correct rounding (within tolerance): {len(rounding)}")
     print(f"largest numeric difference: {max(r[3] for r in numeric):.5f} ({max(numeric, key=lambda r: r[3])[0]})")
+    full = against_results_json()
+    print(f"results.json at full precision: {len(full)} cells, largest difference {max(full)[0]:.1e} ({max(full)[1]})")
+    near = sorted((r[0], r[1], r[2]) for r in rows if isinstance(r[2], float) and r[0].endswith((" low", " high"))
+                  and abs(float(r[1])) <= 0.008)
+    print(f"printed interval ends within 0.008 of 0: {len(near)}")
+    for label, printed, value in near:
+        print(f"  {label}: printed {printed}, recount {value:+.5f}")
+    moved = keep_vs_restrict()
+    print(f"seed-subset cells that differ between the 'restrict' and 'keep' readings: {len(moved)}")
+    for line in moved:
+        print("  " + line)
     for label, printed, value, diff, over, bad_round in rows:
         mark = "OFF" if over else "rounding" if bad_round else "ok"
         shown = f"{value:+.5f}" if isinstance(value, float) else value

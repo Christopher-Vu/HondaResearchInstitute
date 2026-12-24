@@ -21,6 +21,8 @@ Rules as the texts give them:
 Groups that reach outside a subset: "restrict" removes the outside routes before taking the first 10 distinct groups
 (what a scorer fed the subset does); "keep" takes the first 10 distinct groups as on the named pool and lets outside
 routes weigh 0. The two agree on a full pool. The protocol text does not choose; both are reported.
+
+Ladder "units_first" (not in the protocol): the other order of Question 4's two steps, own groups with the five-seed units.
 """
 from __future__ import annotations
 
@@ -157,7 +159,9 @@ class Scored:
         tie_effect = float(np.abs(self.median_run(reverse_ties=True) - median_run).max()) / len(self.units)
         return {"sum_error": error, "largest_share_change_if_ties_reversed": tie_effect,
                 "by_unit": {u: {**cell(per_unit[i]), "caption_on_unit": float(median_run[i, 0]),
-                                "B3_on_unit": float(self.b3[i, 0])} for i, u in enumerate(self.units)}}
+                                "B3_on_unit": float(self.b3[i, 0]),
+                                "draws_zero_positive": [float(np.mean(per_unit[i, 1:] == 0)), float(np.mean(per_unit[i, 1:] > 0))]}
+                           for i, u in enumerate(self.units)}}
 
 
 def floor_by_unit(routes: list[dict], units: list[str], seed: int = 0, draws: int = DRAWS) -> dict:
@@ -249,7 +253,8 @@ def main() -> None:
         for name in ("P3", "P2"):
             seeds = POOLS[name][3]
             ladder[name] = {"b": lead_cell(scored("P5", seeds, mode=mode, units_of=name)),
-                            "c": lead_cell(scored("P5", seeds, mode=mode))}
+                            "c": lead_cell(scored("P5", seeds, mode=mode)),
+                            "units_first": lead_cell(scored(name, units_of="P5"))}
         out[mode] = {"q1": q1, "q2": q2, "ladder": ladder}
     for name in ("P3", "P2"):
         restricted = [r for r in pools["P5"] if r["seed"] in POOLS[name][3]]
@@ -262,9 +267,9 @@ def main() -> None:
     for name in POOLS:
         for seeds in [tuple(s for s in POOLS[name][3] if s != d) for d in POOLS[name][3]] + [(s,) for s in POOLS[name][3]]:
             ids = {r["id"] for r in pools[name] if r["seed"] in seeds}
-            runs = groups[name]["round1"] + [groups[name]["b3"]]
-            moved = sum(first_ten(run, ids, "restrict") != first_ten(run, ids, "keep") for run in runs)
-            out["groups_moved"][f"{name} seeds {','.join(map(str, seeds))}"] = f"{moved} of {len(runs)} runs"
+            runs = {**{f"caption run {i + 1}": run for i, run in enumerate(groups[name]["round1"])}, "B3": groups[name]["b3"]}
+            moved = [k for k, run in runs.items() if first_ten(run, ids, "restrict") != first_ten(run, ids, "keep")]
+            out["groups_moved"][f"{name} seeds {','.join(map(str, seeds))}"] = moved
     for name in ("P5", "P3"):
         rows = {}
         for seed, draws in [(38, 5000)] + [(s, 5000) for s in range(1, 11)]:
