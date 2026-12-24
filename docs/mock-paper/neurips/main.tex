@@ -1552,6 +1552,7 @@ including two Construction units and no RightConstruction), 7 of 400 routes
 % review 2026-12-19 r33 fix (d), concern 217: cut "seed 28 drove on A5000 GPUs and seed 27 on A40s"; the appendix's first sentence already gives both GPU types (27 A40, 28 A5000) beside each seed's counts, so no fact is lost; pays for concern 216 on this page
 were lost to startup crashes, and the pool is small.
 \paragraph{Two more fresh seeds (H27b).}
+% measured, post hoc: D44, protocol 35ebec0d before the run; m23 keeps 10 of 10 stored axes in all six PCA arms, 2.180 [1.140, 2.302]; m40 2.173 frozen, 1.900 exact (results/h21/h27b-pca-solver/report.md, results.json)
 % design: protocol locked by commit 1027a01a, 2026-12-23 15:24 PT, before any seed 30 or 31 route drove; bars, limits, rows and reading code are H27's; same GPU mix; no method added, tuned or chosen (docs/research/experiments/h27b-seeds-30-31/protocol.md)
 % measured: per seed scored, failing, lost: 30 192, 63, 8; 31 182, 64, 18 (results/h27b/results.json per_seed); "Eight of seed 31's were CARLA dying at startup; three tasks hung before driving" (results/h27b/report.md, Lost routes); floor 0.1009, R 2.1802, median 1.7833, [1.1405, 2.3017] (results.json pools.s30-31.primary); units and per-unit scores read-s30-31.json scores.rows.{m23,B3_behaviour}.per_unit; the four-unit means 0.125 and 0.168 are averages of those stored values, taken here (review 2026-12-24 r48), no interval
 H27b was planned on 2026-12-23, when every outcome of seeds 27 to 29 was known, to give a second two-seed
@@ -1563,7 +1564,8 @@ route had passed and 1.63 under the worst pass or fail pattern (post hoc); the g
 the protocol's words: ``A second fresh two-seed pool without seed 29 keeps m23's level, so the high fresh
 reading does not need seed 29.'' The rule uses the point only. The interval, $[1.14, 2.30]$, covers both bars. It
 holds groups and units fixed and leans low (median 1.78), because a resampled pool repeats pairs and so raises
-its floor. No coverage, window, axis-count or exact-PCA check has used this pool.
+its floor. Exact PCA and four other PCA seeds give m23 the same ten groups here, so
+the same 2.18 (post hoc); m40's 2.17 falls to 1.90 under exact PCA. No coverage, window or axis-count check has used this pool.
 
 Against the dev pool's ranges (Table~\ref{tab:h27}), both finalists and behaviour now read above, j09
 below and the infraction log inside, so the finalists' fall in H27 does not repeat. Only the infraction log's
@@ -2048,7 +2050,7 @@ sample of PlanT's released training set, is a different kind of control.
         % review 2026-12-20 r40 fix (c), concern 248: 37 -> 38 (D38, results/h21/pca-solver-sensitivity/, the exact-PCA reading printed in Appendix E; folder list in Section 6's tag)
         % review 2026-12-20 r42 fix (c), concern 257: 38 -> 39 (D39, paired-gap-coverage, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
         % review 2026-12-20 r45 fix (c), concern 277: 39 -> 40 (D41, paired-gap-coverage-size, protocol 6629ece9, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
-        The 42 post hoc checks, H27b's descriptive readings and its post hoc recount add more.
+        The 42 post hoc checks, H27b's descriptive readings, its post hoc recount and its PCA check add more.
   % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
   % measured (cite audit r37, Findings 1; recounted r47 from infractions == {outside_route_lanes} in the committed or linked SimLingo routes.jsonl files): test pool 3 of 357, dev pool 3 of 174, two-seed H27 4 of 126; three-seed H27 6 of 188. Fail2Drive's tools/f2d_result_parser.py:15, IGNORED_INFRACTIONS_FOR_SUCCESS = {"min_speed_infractions", "outside_route_lanes"} (read r47). Decision r47: print it, because the rule defines every failing set and a reader who rescores with the benchmark's own script would get slightly different ones
   \item \textbf{The failure rule.} Leaving the lane counts as a failure here, as

@@ -1,0 +1,19 @@
+R1 solver-stable {'seed0': 'high', 'exact': 'high', 'seed1': 'high', 'seed2': 'high', 'seed3': 'high', 'seed4': 'high'}
+seed0  m23         2.180 [1.140, 2.302] kept 10 carrier 0.598 without 1.203
+seed0  m40         2.173 [0.836, 2.517] kept 10 carrier 0.602 without 1.186
+seed0  m15-source  2.040 [1.000, 2.111] kept 10 carrier 0.598 without 1.033
+exact  m23         2.180 [1.140, 2.302] kept 10 carrier 0.598 without 1.203
+exact  m40         1.900 [0.814, 2.118] kept  8 carrier 0.482 without 1.143
+exact  m15-source  2.040 [1.000, 2.111] kept 10 carrier 0.598 without 1.033
+seed1  m23         2.180 [1.140, 2.302] kept 10 carrier 0.598 without 1.203
+seed1  m40         2.074 [0.776, 2.406] kept  8 carrier 0.602 without 1.066
+seed1  m15-source  2.040 [1.000, 2.111] kept 10 carrier 0.598 without 1.033
+seed2  m23         2.180 [1.140, 2.302] kept 10 carrier 0.598 without 1.203
+seed2  m40         2.071 [0.790, 2.383] kept  8 carrier 0.602 without 1.063
+seed2  m15-source  2.040 [1.000, 2.111] kept 10 carrier 0.598 without 1.033
+seed3  m23         2.180 [1.140, 2.302] kept 10 carrier 0.598 without 1.203
+seed3  m40         1.900 [0.814, 2.118] kept  7 carrier 0.482 without 1.143
+seed3  m15-source  2.040 [1.000, 2.111] kept 10 carrier 0.598 without 1.033
+seed4  m23         2.180 [1.140, 2.302] kept 10 carrier 0.598 without 1.203
+seed4  m40         2.131 [0.815, 2.442] kept  8 carrier 0.602 without 1.136
+seed4  m15-source  2.040 [1.000, 2.111] kept 10 carrier 0.598 without 1.033

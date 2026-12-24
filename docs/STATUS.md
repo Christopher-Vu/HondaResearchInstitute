@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-24 PT 00:37 (H27b recounted: `high` stands, one unit carries it; mock paper r48)
+Last updated: 2026-12-24 PT 00:40 (H27b recounted: `high` stands, one unit carries it; mock paper r48)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -40,8 +40,9 @@ m23 scores 2.11 on seeds 27 + 28 (1.27 refit) and 2.40 on 30 + 31, so m23's low 
 **One unit carries the 2.18:** without PedestriansOnRoad (6 failing routes) R is 1.21 (post hoc, `results/h21/h27b-check-20261224/report.md`).
 The recount used separate code and confirms the decision. The mock paper prints H27b, with that limit (review r48, 27 pages; the body ends on page 9).
 
-**Next:** refit m23 on seeds 30 + 31 with a converged PCA, since the result rests on one group and the stored PCA is
-approximate; then review r49. Older paragraphs below that call H27b unread or running are out of date.
+A converged PCA gives m23 the same ten groups and the same 2.18 (post hoc, `results/h21/h27b-pca-solver/report.md`).
+
+**Next:** review r49 of the mock paper. Older paragraphs below that call H27b unread or running are out of date.
 
 **2026-12-23 ~18:13 PT: the mock paper now says what a failure is; every number in `research/findings.md` was checked.**
 Cite audit r37 (`results/h21/cite-audit-neurips-20261221-r37.md`) found no false claim but three gaps, and review r47

@@ -160,7 +160,8 @@ and the files tagged inline. This file only says what they mean together; every 
    five seeds, m23 scores 2.11 on seeds 27 + 28 and 2.40 on 30 + 31, against 1.27 and 2.18 refit, so H27's low reading
    goes with the groups refit on that pool (descriptive; the five-seed fit includes the scored routes; the paired gap between
    the pairs is +0.92 [0.04, 1.25], post hoc). **One unit, PedestriansOnRoad, carries the 2.18: without it R is 1.21** (post
-   hoc, `results/h21/h27b-check-20261224/report.md`). Its lead over
+   hoc, `results/h21/h27b-check-20261224/report.md`). Exact PCA gives m23 the same groups and the
+   same 2.18 (post hoc, `results/h21/h27b-pca-solver/report.md`). Its lead over
    B3-behaviour there includes 0 (+0.048 [-0.022, 0.110]), two-seed pools range from 1.27 to 2.79, and H27's own decision
    stays `no_conclusion` (`results/h27b/report.md`).
 

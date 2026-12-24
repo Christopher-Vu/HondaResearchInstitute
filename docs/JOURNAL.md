@@ -3,6 +3,18 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — The corrections are in, and an exact calculation does not change the seed 30 and 31 result
+
+The twelve corrections from the independent recount are applied to the H27b report, the findings, the status page and the mock
+paper. The paper now says in its abstract that m23's 2.18 falls to 1.21 without one failure type, pedestrians on the road.
+
+m23 compresses the car model's activity with an approximate method (principal component analysis, PCA). Since the 2.18 rests on
+one group of routes, a small change there could have moved it. So the groups were rebuilt with the exact method and with four
+other random starts. All give the same ten groups and the same 2.18 (measured, plan committed first). The second finalist, m40,
+does move, from 2.17 to 1.90. So the approximation is not why m23 leans on one failure type.
+
+The paper is 27 pages; its main text still ends on page 9. Next is review round 49. Report: `results/h21/h27b-pca-solver/report.md`.
+
 ## 2026-12-24 — Mock paper review round 48: the paper now prints the second fresh-seed test (H27b)
 
 A review agent added H27b to the mock NeurIPS paper. H27b is the locked test of our search winner, m23, on fresh SimLingo
