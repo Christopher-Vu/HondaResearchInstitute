@@ -1,0 +1,25 @@
+{
+ "gate": {
+  "P5": {
+   "largest_difference": 0.0,
+   "values_checked": 27
+  },
+  "P3": {
+   "largest_difference": 0.0,
+   "values_checked": 21
+  },
+  "P2": {
+   "largest_difference": 0.0,
+   "values_checked": 21
+  },
+  "P5_round2": {
+   "largest_difference": 0.0
+  }
+ },
+ "statements": {
+  "S1_seed_29_pulls_down_three_seed_lead": false,
+  "S2_seeds_30_31_carry_five_seed_lead": false,
+  "S3_seed_29_pulls_down_five_seed_lead": false
+ },
+ "seconds": 13.8
+}
