@@ -1,0 +1,51 @@
+{
+ "truth": {
+  "m23": {
+   "mine": -0.6706189200372212,
+   "stored": -0.6706189200372212,
+   "diff": 0.0
+  },
+  "m40": {
+   "mine": -0.13111601563146125,
+   "stored": -0.13111601563146125,
+   "diff": 0.0
+  },
+  "B3_behaviour": {
+   "mine": -0.29606265984489344,
+   "stored": -0.29606265984489344,
+   "diff": 0.0
+  }
+ },
+ "full_refit_equals_stored": {
+  "h21b uncut m23": true,
+  "h21b uncut m40": true,
+  "h21b uncut B3_behaviour": true,
+  "h21b repeated rows, every pair once m23": true,
+  "h21b repeated rows, every pair once m40": true,
+  "h21b repeated rows, every pair once B3_behaviour": true,
+  "three_seed uncut m23": true,
+  "three_seed uncut m40": true,
+  "three_seed uncut B3_behaviour": true,
+  "three_seed repeated rows, every pair once m23": true,
+  "three_seed repeated rows, every pair once m40": true,
+  "three_seed repeated rows, every pair once B3_behaviour": true
+ },
+ "units": {
+  "h21b": [
+   "F2D_Animals",
+   "F2D_BadParking",
+   "F2D_CustomObstacles",
+   "F2D_FullyBlocked",
+   "F2D_PedestriansOnRoad",
+   "F2D_RightConstruction"
+  ],
+  "three_seed": [
+   "F2D_BadParking",
+   "F2D_CustomObstacles",
+   "F2D_FullyBlocked",
+   "F2D_PedestriansOnRoad",
+   "F2D_RightConstruction"
+  ]
+ },
+ "passed": true
+}

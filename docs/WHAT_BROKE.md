@@ -8,6 +8,21 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-23 — D42's case 3 hangs on one random floor draw: redrawn, 18 of 20 streams give case 1
+
+Expected: D42's (`results/h21/paired-gap-double-bootstrap/`) case for D34's gap to survive a change in Monte Carlo
+noise that has nothing to do with the pairs drawn. What happened (code audit r36,
+`results/h21/code-audit-20261221-r36.md`, measured): BCa's m23 upper end missed 12 of 200 and the call needs 13. Outer
+pool 182's end sits 0.0009 above the truth, and the outer point behind it uses one floor of 2,000 random draws, whose
+noise gives m23's gap a standard deviation of 0.010. With only the outer points' floors redrawn from 20 independent
+streams, the count is at least 13 (case 1) in 18 of them, and at least 13 with the floors averaged. The code follows
+the protocol, so 12 and case 3 stay as the recorded outcome. The report had said that a rerun "with new seeds could land on
+either side"; it had not measured that the floor alone does it. What we did: notes in the D42 report and
+`research/findings.md`; no code changed. A rule that turns on one count should fix how much Monte Carlo noise is
+allowed near the bar, or use a floor with enough draws that its noise cannot decide the call.
+
+---
+
 ## 2026-12-21 — D42 repeats the trailing-zero seed pattern: one stream feeds two draws per outer pool; effect not measured
 
 Expected: D42's random draws (`results/h21/paired-gap-double-bootstrap/protocol.md`, 201f1bad, written before code
@@ -19,8 +34,21 @@ from `default_rng((20261220, j, 0))` (`run.py`:114, b = 0). By the rule in the e
 so no rule was broken. The pair counts and the floor read the same random numbers for different purposes, so their
 noise is correlated in an unknown way. Not measured: whether any count of 200 moves. What we did: logged it
 and listed it for the next code audit (`results/h21/consistency-20261221-r8/report.md`); no code changed.
+*Update 2026-12-23 (code audit r36):* confirmed for all 200 j. On 46 outer pools, independent floors move m23's outer
+point by −0.0012 on average (standard error 0.0015): no bias detected. Counts do move, from floor noise (entry above).
 
 ---
+
+## 2026-12-21 — D42's report printed two wrong descriptive figures; no call, case or stored number changes
+
+Expected: the D42 report's (`results/h21/paired-gap-double-bootstrap/report.md`) descriptive figures match the
+records they cite. What happened (code audit r36, `results/h21/code-audit-20261221-r36.md`, measured): (1) its limits
+said an inner draw holds "about 40" distinct pairs, copied from the protocol (201f1bad, line 169). The code's inner
+draws hold 47.0 on average (35 to 61; analytic 47.1): an inner draw resamples the outer pool's 100 slots, so a pair
+drawn m times survives with probability 1 − (1 − m/100)^100, not 63% of the 63 distinct pairs. (2) It called +0.161
+"D39's [real shift] at 50 pairs" and said m23's 100-pair shift (+0.162) "equals" it. +0.161 is D39's first 100
+sub-pools; D39's own figure over its 300 sub-pools is +0.183 (consistency r8 found this too and noted it in the
+report). Neither figure feeds a rule. What we did: corrected (1) in the D42 report; the protocol stays as committed.
 
 ## 2026-12-20 — numpy ignores trailing zeros in a seed tuple, so D41's "separate streams" share some; no number changes
 

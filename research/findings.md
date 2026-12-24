@@ -120,6 +120,10 @@ says what they mean together; every number below is copied from them.
    BCa's upper end missed 12 of 200 (0.060), one short of the call, so it gives case 3 and does not repeat D39's
    reading of D34 at 100 pairs, nor reverse it; this holds only in the bootstrap world, and with stored axes held
    fixed all three methods are calibrated on m23's gap (`results/h21/paired-gap-double-bootstrap/report.md`).
+   That case 3 rests on one random floor draw (code audit r36, post hoc, measured, added 2026-12-23): with only the
+   outer points' floors redrawn, BCa's upper end misses at least 13 of 200, which is case 1, in 18 of 20 independent
+   streams, so D42 is no evidence against D39's reading; the lower-end calls do not depend on it
+   (`results/h21/code-audit-20261221-r36.md`).
    m23 and m40 were frozen on seed 24's scores alone: for seeds 25-26 the audit
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
 6. **Lane T (TF++) retraining: A2 below A0 but misses the Holm level; A1 and A3 dropped as much (descriptive) (pre-registered, scored once 2026-12-09).**
