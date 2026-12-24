@@ -1,0 +1,119 @@
+{
+ "gate": {
+  "G1_d46_share": 1.1102230246251565e-16,
+  "G4_r37_reverse_ties": 4.2915228935444527e-07,
+  "G3_weight_0_against_rebuilt_pools": {
+   "holds_as_written": false,
+   "pairs_held": 56,
+   "largest_difference_held": 0.0,
+   "missed": [
+    {
+     "pool": "P5",
+     "round": "round1",
+     "pair": "f2d-28",
+     "point_difference": 0.00018051404662283374,
+     "groups_change_when_rebuilt": [
+      {
+       "row": "B3_behaviour",
+       "run": 0,
+       "groups_kept": 10,
+       "groups_when_rebuilt": 9,
+       "dropped": [
+        "behaviour cut 6 group 8"
+       ],
+       "entered": []
+      }
+     ]
+    },
+    {
+     "pool": "P5",
+     "round": "round2",
+     "pair": "f2d-28",
+     "point_difference": 0.00018051404662283027,
+     "groups_change_when_rebuilt": [
+      {
+       "row": "B3_behaviour",
+       "run": 0,
+       "groups_kept": 10,
+       "groups_when_rebuilt": 9,
+       "dropped": [
+        "behaviour cut 6 group 8"
+       ],
+       "entered": []
+      }
+     ]
+    },
+    {
+     "pool": "P2",
+     "round": "round1",
+     "pair": "f2d-28",
+     "point_difference": 0.002524419376029541,
+     "groups_change_when_rebuilt": [
+      {
+       "row": "B3_behaviour",
+       "run": 0,
+       "groups_kept": 10,
+       "groups_when_rebuilt": 9,
+       "dropped": [
+        "behaviour cut 5 group 5"
+       ],
+       "entered": []
+      }
+     ]
+    },
+    {
+     "pool": "P2",
+     "round": "round2",
+     "pair": "f2d-28",
+     "point_difference": 0.002524419376029541,
+     "groups_change_when_rebuilt": [
+      {
+       "row": "B3_behaviour",
+       "run": 0,
+       "groups_kept": 10,
+       "groups_when_rebuilt": 9,
+       "dropped": [
+        "behaviour cut 5 group 5"
+       ],
+       "entered": []
+      }
+     ]
+    }
+   ]
+  },
+  "G2_G5": "asserted inline (credits against the scorer, subsets, read-*.json leads and leads without each unit)"
+ },
+ "seconds": 38.4,
+ "statements": {
+  "P5": {
+   "R1_customobstacles_carries_round2": true,
+   "R2_same_groups_do_the_work": {
+    "median_jaccard": 0.6201298701298701,
+    "pairs": 36,
+    "min": 0.4375,
+    "max": 0.9259259259259259,
+    "holds": true
+   }
+  },
+  "P3": {
+   "R1_customobstacles_carries_round2": true,
+   "R2_same_groups_do_the_work": {
+    "median_jaccard": 0.71875,
+    "pairs": 36,
+    "min": 0.4423076923076923,
+    "max": 0.9393939393939394,
+    "holds": true
+   }
+  },
+  "P2": {
+   "R1_customobstacles_carries_round2": true,
+   "R2_same_groups_do_the_work": {
+    "median_jaccard": 0.7419354838709677,
+    "pairs": 36,
+    "min": 0.4230769230769231,
+    "max": 0.9583333333333334,
+    "holds": true
+   }
+  }
+ }
+}

@@ -21,6 +21,22 @@ protocol that scores fixed groups on a subset should say which reading it uses.
 
 ---
 
+## 2026-12-24 — D47's gate G3 assumed that removing a pair never changes a row's groups; one pair does
+
+Expected (D47 protocol, gate G3): removing a pair of routes by giving it weight 0 gives the same points as rebuilding the
+pool without it, within 1e-12. What happened (`results/h21/d47-customobstacles-share/`, measured): it holds for 56 of 60
+single-pair removals, exactly. It fails for pair f2d-28 on seeds 27 to 31 (by 0.0002) and on 30 + 31 (by 0.0025), in both
+rounds. B3-behaviour's groups are nested cuts of one tree, so two of them can differ by a single route. Without f2d-28,
+group 8 on seeds 27 to 31 (group 5 on 30 + 31) becomes a copy of an earlier group, and the scorer's first-distinct rule drops
+it from the rebuilt pool, so B3-behaviour has 9 groups instead of 10. At weight 0 the groups stay fixed, as the protocol
+defines a removal. The first D47 attempt relaxed the check in code and printed "asserted inline", which hid the failure.
+What we did: `run.py` now records G3 as written, with the missed pairs and the dropped group; the report names the
+deviation and gives both numbers for f2d-28. On 30 + 31 in round 2 the two disagree on the lead's word (above 0 at weight
+0, includes 0 rebuilt), and both lower ends are within 0.003 of 0. Any later study that removes routes from a pool scored
+with nested groups should expect this and say which of the two it means.
+
+---
+
 ## 2026-12-24 — Caption groups of equal size are ranked by name, and the order moves H28's lead by up to 0.011
 
 Expected: the caption row's score to depend only on the groups and their sizes. What happened (code audit r37,
