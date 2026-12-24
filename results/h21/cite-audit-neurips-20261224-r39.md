@@ -35,3 +35,10 @@ is applied; they now have been, and R2 can be applied as written.
 says "the assets' own pages", which fits. Fail2Drive's `is_success` does not test the route's status at all, while
 Bench2Drive's script and ours (`adapters/simlingo/sweep_local.py:145`, with the 11 kinds at `:29-31`) require "Completed" or "Perfect"; the paper's
 sentence is about the lane only, and its "nothing was rescored under the parser's rule" already covers the rest.
+
+## Task 2: item 305, candidate works (notes; the write-up follows)
+
+Searched with the OpenAlex `works?search=` API, the arXiv API (`search_query`, `id_list`) and Crossref. Eight
+candidates, each with its abstract read (arXiv API) and its method section read in the arXiv PDF (export.arxiv.org):
+2002.00863v4 (HUDD), 2201.05077v4 (SAFE, Attaoui 2023), 2301.13506v3 (Attaoui 2024), 2204.00480v4 (SEDE),
+2206.14754v2 (Jain et al.), 2306.15724v4 (REFLECT), 2410.00371v1 (AHA), 2408.00051v1 (Ward).
