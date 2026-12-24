@@ -75,7 +75,7 @@ caption groups do not overlap, so the types need different groups, and these can
 - **Grouping:** 59, 60 and 56 groups; 1 invented id. In one round 2 run 15 of 315 routes were left out of every group.
 - **Group names:** 34 of 59, 36 of 60 and 34 of 56 match the frozen list of type synonyms.
 - **Reader:** with B3-behaviour's groups in place of the captions it gives exactly 0, and it repeats H27b's five-seed numbers.
-- **Recount:** separate code with other random draws (600, seed 7) gives the same scores and +0.021 [-0.024, 0.060], +0.051 [-0.059, 0.115]
+- **Recount:** separate code (`recount.py`) with other random draws (600, seed 7) gives the same scores and +0.021 [-0.024, 0.060], +0.051 [-0.059, 0.115]
   and +0.056 [0.016, 0.110].
 
 ## Files

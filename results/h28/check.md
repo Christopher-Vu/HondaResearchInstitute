@@ -36,6 +36,6 @@ Wording in `report.md`, `research/findings.md` item 1, `docs/STATUS.md` and the 
 ## What stays open
 
 - Whether the command line lowers or raises the caption score against the Batch API. That needs the test pool described again.
-- The original recount (600 draws, seed 7) and the frame copy's checksum have no script or log in the repository.
+- The frame copy's checksum has no log in the repository. The original recount's script is now `recount.py`.
 - The test-pool lead (+0.038) was compared with `docs/research/comparison-table.md` only; its groups are not on this machine.
 - Why the lead is smaller than on the test pool. The interval allows no real change.

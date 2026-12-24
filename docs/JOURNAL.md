@@ -18,8 +18,7 @@ how the car behaved. It held on the test drives of three driving models. It had 
 - **Corrected by a check the same day.** This entry first gave ranking by size as the likely reason for the small lead. That is not supported:
   the same groups in a random order score 0.182 against 0.167, a gap that chance can explain. See `results/h28/check.md`.
 
-Decided: finding 1 in `research/findings.md` now says both things. Unfinished: a ranking rule for caption groups that is fixed first and then
-tested on drives not used here; and Finding 1's wording in the mock paper, poster and research page. The first result commit held the descriptions'
+Decided: finding 1 in `research/findings.md` now says both things. Unfinished: Finding 1's wording in the mock paper, poster and research page. The first result commit held the descriptions'
 text; they are now kept on the laptop. Report: `results/h28/report.md`.
 
 ---
