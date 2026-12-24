@@ -56,6 +56,14 @@
 \newcommand{\dci}[3]{\begin{tabular}[t]{@{}c@{}}$#1$\\[-1pt]{\scriptsize$[#2, #3]$}\end{tabular}}
 % \dcib: the same, bold, for an interval that excludes 0
 \newcommand{\dcib}[3]{\begin{tabular}[t]{@{}c@{}}$\boldsymbol{#1}$\\[-1pt]{\scriptsize$\boldsymbol{[#2, #3]}$}\end{tabular}}
+% \checkitem{heading}: a checklist item heading that cannot end a page (review 2026-12-24 r51: item 11's
+% heading stood alone at the foot of page 27). After the heading, \nobreak and \@nobreaktrue remove the
+% break before the question, as LaTeX does after a section heading; the question's \item resets the flag and
+% keeps its first line with the heading. \needspace was tried and dropped: its penalty of -100 is a preferred
+% break under the appendix's \raggedbottom and ended every checklist page early
+\makeatletter
+\newcommand{\checkitem}[1]{\item {\bf #1}\par\nobreak\@nobreaktrue}
+\makeatother
 
 \title{What groups a driving model's failures? A pre-registered comparison of
 activations, behaviour and frame captions with one blind model}
@@ -595,7 +603,8 @@ log; on UniAD alone no interval between them is recorded (Appendix~\ref{app:full
 % measured: 963 routes, 315 failing, 7 primary units; +0.0208 [-0.0270, 0.0618], not_shown (results/h28/read-s27-31.json); read.py and order_free.py rerun in review r50 give identical files on seeds 27-31 and 30-31, both rounds
 % measured (post hoc): second set of descriptions +0.0229 [-0.0143, 0.0674] (results/h28/round2/read-s27-31.json; plan be847861, after the first result was read)
 % review 2026-12-24 r50, concern 328: Finding 1 stood with no word of its one later test
-H28 scores the caption row, prompts and model unchanged, on the five fresh SimLingo seeds
+% review 2026-12-24 r51, concern 335: "prompts and model unchanged" left out the one change the protocol names: calls went through `claude -p`, not the Batch API, which adds one neutral system line and the account's and machine's details (docs/research/experiments/h28-fresh-captions/protocol.md, What runs, "This is the one change from the caption row"; results/h28/report.md, What this cannot show: "The effect of this on the score was not measured"); Appendix E gives the detail
+H28 scores the caption row, prompts and model unchanged but through a command-line client, on the five fresh SimLingo seeds
 that Section~\ref{sec:f2}'s tests drove (27 to 31; 315 failing routes, 7 units). Its rule was locked before any of their frames was captioned, but after their
 outcomes and the other rows' scores were read. The row minus behaviour is \ci{+0.021}{-0.027}{0.062}, so
 the locked reading is ``not shown''; a second set of descriptions reads the same
@@ -685,14 +694,15 @@ on the three-seed dev pool.}
 Figure~\ref{fig:transfer} divides each row's score by the random floor on the
 same model.
 % design: SimLingo test pool was the dev pool for rounds 1-2 (docs/prereg-views.md, Data); no third round (docs/STATUS.md, 2026-11-18 ~19:30 entry "Round 2 closed (A4)"); review 2026-12-08 r3 fix (b)
+% review 2026-12-24 r51, body space: "This analysis was not planned, was done after all scores had been seen, and is descriptive" -> "This post hoc analysis was added after all scores had been seen and is descriptive"; "We call a row's floor ratio on UniAD divided by its floor ratio on SimLingo its retention" -> "A row's retention is its floor ratio on UniAD over its floor ratio on SimLingo"; same facts, one line saved
 On SimLingo this is the test pool, which the search used in both
-of its rounds. This analysis was not planned, was done after all scores had
+of its rounds. This post hoc analysis was added after all scores had
 % [superseded in part by a later r42 line; marked in review 2026-12-20 r44, consistency r6 item 1: the count is 39, not 38] review 2026-12-20 r41 fix (c), concern 251: the count of post hoc checks was given only in Section 6, Appendix G and checklist item 7, while this section prints nine of them (selection-inflation, h27-selection-inflation, best-of-n-null, pool-size, h27-pool-size, h27-three-seed-robust, h27-three-seed-bca, h27-seed-pairs, h27-window-topk; tags below) with no word on how many there are; 38 and "all descriptive" as in Section 6 (folder list in its tag); none is corrected (Section 6, "Many intervals, none corrected"; checklist item 7); the chance floor itself (chance-floor) is not among the 38; H27's locked reading is not post hoc and is not counted; fits on the paragraph's last line, so no line is added
 % review 2026-12-20 r42 fix (c), concern 257: 38 -> 39 (results/h21/paired-gap-coverage/ (D39; post hoc, descriptive; protocol 8d5ca84d 2026-12-20 10:54 PT before run.py and tests 67c8b884, results 7be1c164), now printed in this section's H27 paragraph and in Appendix E); this section now prints ten of the 39 (r41's nine plus paired-gap-coverage)
 % review 2026-12-20 r45 fix (c), concern 277: 39 -> 40 (results/h21/paired-gap-coverage-size/ (D41; post hoc, descriptive; protocol 6629ece9 2026-12-20 15:50 PT before run.py and tests 52e65e20 15:57 PT, results and report 65901274 16:33 PT), now printed in this section's H27 paragraph and in Appendix E, r37's rule); this section now prints eleven of the 40 (r42's ten plus paired-gap-coverage-size)
-been seen, and is descriptive. So are Section~\ref{sec:discussion}'s 45 dev-pool and fresh-seed
-checks, none corrected. We call a row's floor ratio on UniAD divided by
-its floor ratio on SimLingo its \emph{retention}.
+been seen and is descriptive. So are Section~\ref{sec:discussion}'s 45 dev-pool and fresh-seed
+checks, none corrected. A row's \emph{retention} is its floor ratio on UniAD over
+its floor ratio on SimLingo.
 
 % measured (post hoc): retention = UniAD floor ratio / SimLingo floor ratio: img-mean 1.16, query-mean 1.01, caption 0.93, B3-infraction 0.61, B3-behaviour 0.45, m40 0.36, B7-pool 0.35, m23 0.27 (dashboard/src/data/transfer.json, made by docs/mock-paper/figures/make_figures.py)
 % review 2026-12-11 r20 fix (b), concern 116, reapplied after d567ae8: "kept their level" -> "kept 93% or more of their level", as in the abstract
@@ -945,8 +955,8 @@ fell into a chosen group, under 15 fresh traffic seeds shared by all versions:
 34 routes for PlanT and 27 for TF++. TF++'s routes come from the 118 failing
 drives in its own top three caption groups, which also give A2's targets. Its
 % measured (code): Lane T replay is "the garage routes after A1's", read from results/closed-loop/lists/garage-town12.txt, the same list the generic data come from (docs/research/experiments/closed-loop-s4/assemble.py:10-14, :73-80); "Town12 garage routes" (docs/STATUS.md, 2026-12-01 entry, :196; docs/JOURNAL.md, 2026-12-02/03 entry, "80% generic Town12 garage data"). The plan's "ordinary Bench2Drive training routes outside Town13" (docs/prereg-closed-loop.md:53) is not what the code reads; whether the list derives from Bench2Drive's route file is unsettled, the list is on Savio (results/h21/cite-audit-neurips-20261209-r7.md, open item 1); review 2026-12-09 r12 fix (a)
-replay is more expert driving from the Town12 route list that its generic
-data come from. Its
+% review 2026-12-24 r51, body space: "from the Town12 route list that its generic data come from" -> "from its generic data's Town12 route list", same fact (tag above)
+replay is more expert driving from its generic data's Town12 route list. Its
 learning rate is $3 \times 10^{-5}$.
 % review 2026-12-24 r50, pays for H28's lines: the dry run's two frame counts (30,535 of 34,000; 1,931 of 2,266) moved to Appendix F
 % review 2026-12-09 r11 fix (a): the 30,535 and 1,931 counts are the 2026-12-04 dry run, "The final counts are in the arm manifests" (docs/prereg-closed-loop.md:49-52; docs/STATUS.md, 2026-12-04 13:45 PT entry); the target-3 shortfall was in the tag but not the text
@@ -1063,19 +1073,21 @@ fine-tuning.
 
 The pre-registered result is narrow. On the blind model, grouping descriptions of
 the camera frames ranks above grouping by behaviour, and no activation method is
-shown to. On fresh SimLingo seeds the caption row's lead is not shown again. The post hoc analysis is descriptive. Against chance, captions and the
+shown to. In the caption row's only later test, on fresh SimLingo seeds (H28), its lead is not shown again. The post hoc analysis is descriptive. Against chance, captions and the
+% review 2026-12-24 r51, body space: the H28 sentence of the first bullet below ("The caption lead's only later test, H28, did not show it, and covers SimLingo only.") said this paragraph's sentence again; "only later test" moves here, and "covers SimLingo only" stays in Section 4.1 ("H28 covers SimLingo only, so the pre-registered reading on UniAD stands") and Appendix G ("TF++ and UniAD have had no such test"); H28 +0.021 [-0.027, 0.062], not_shown (results/h28/read-s27-31.json)
 % review 2026-12-11 r20 fix (b), concern 116, reapplied after d567ae8: as in the abstract (retention 0.93, 1.01, 1.16; transfer.json; research/findings.md:13-15)
 % review 2026-12-23 r46 fix, concern 284: as in the abstract (dashboard/src/data/transfer.json: 0.9287, 1.0123, 1.1626)
 window-mean views kept 93\% to 116\% of their level on the blind model and the search finalists
 did not.
 % measured (post hoc): retention B3-behaviour 0.45, B3-infraction 0.61 (Section 4.2 tag); H27 m23 1.27 (two fresh seeds), 2.78 (three), dev pool 2.11; B3-infraction 1.89, 2.11, 2.38 (results/h27/read.json, read3.json; results/h21/bca-floor/report.md:52, :56); review 2026-12-11 r20 (reviewer edits 8 and 10)
+% review 2026-12-24 r51, body space (the sentences below repeat Section 4.2, which keeps every caveat in full: "Neither test settles whether the search inflated m23, as both reuse the model and pairs it was searched on"): "m23 read no conclusion in one locked test and high in the next (2.18), so no fall is shown, but those seeds reuse the searched model and pairs and cannot rule out selection" -> "m23 shows no fall (no conclusion, then high at 2.18), but those seeds reuse the searched model and pairs, so they cannot rule out selection"; same values (results/h27/report.md; results/h27b/report.md)
 That pattern fits selection on SimLingo's pools, but three things stop us
 calling it selection. The infraction log, which no search touched, also fell. TF++ has no floor, and its
 comparison with behaviour does not support the pattern. On fresh SimLingo
 % review 2026-12-20 r44 fix (b), concern 266: the comparison is at the point; m23's own move, three-seed H27 minus the three-seed dev pool, has a post hoc paired percentile interval that includes 0, +0.67 [-0.21, 1.38] (Section 4.2 and its tag; results/h21/h27-three-seed-robust/results.json A.rows.m23.three_minus_h21b), so the clause says so; it fits on the paragraph's last line, so page 9 keeps its line count
 % review 2026-12-24 r48 (H27b): "the locked test read no conclusion, and m23's ratio moved with the pool more than the infraction log's did, though its paired interval includes 0" ended the fresh-seed question at H27. measured: 1.27 no conclusion, 2.18 [1.14, 2.30] high (results/h27/report.md; results/h27b/report.md). The spread over pools, m23 1.27 to 2.79 against the infraction log's 1.61 to 2.08, moves to Appendix E; the paired gap stays in Section 4.2
-seeds m23 read no conclusion in one locked test and high in the next (2.18), so no
-fall is shown, but those seeds reuse the searched model and pairs and cannot rule out selection.
+seeds m23 shows no fall (no conclusion, then high at 2.18), but those seeds reuse
+the searched model and pairs, so they cannot rule out selection.
 % measured (post hoc, descriptive; synthesis protocol 94f78db committed before tally and report 8eed9c5, 90e3231): over the 52 scored tries since j71 (tries 274-325, 26 families), rank-averaged minus m23 on the dev reports' three units, point above 0 in 0 of 52; PedestriansOnRoad top-10 below m23's 0.444 in 46 of 52; f2d-86 holds 62% to 65% of m23's PedestriansOnRoad unit score (results/h21/method-search-synthesis-20261214/tally.txt, tally.json counts; report.md, Answers 1-4; results/h21/pair-influence/report.md:6-7); the tally covers 52 tries, not all 325, and on top-10 j138 is above m23 at the point (Appendix E, Seed copies); the stop is a decision, not a result (docs/STATUS.md, 2026-12-14 ~21:00 PT; commit 4a09287, 21:18 PT); review 2026-12-14 r29 fix (c), concern 184
 % review 2026-12-19 r34 fix (a), concern 222: "none of its last 52 tries beat m23" held on the dev reports' three units (CustomObstacles, PedestriansOnRoad, Wall; tally.py UNITS, unit_sets.named) only; on the plan's six primary units j139 is +0.009 [-0.026, +0.031] and j74 +0.019 [-0.064, +0.114] above m23 at the point (results/h21/j138/rankavg-j139-vs-m23.json and results/h21/j74/rankavg-j74-vs-m23.json, unit_sets.primary.rows.<id>.minus_m23, read and counted over all 52 rows here; the pair-collapsed rescore reproduces j139's, results/h21/pair-collapsed-rescore/report.md, Answer); "on which" -> "where" and "We list what limits these readings; Appendix G gives each in full." -> "Appendix G gives each limit below in full." to keep page 9
 % review 2026-12-20 r39, concern 244 (tag only): the 52 tries since j71 hold none of the nine tries that cite audits r29-r31 found did not run as described (j18, j22, j23, j36, j38, j39, j48-j50; docs/WHAT_BROKE.md, 2026-12-20 entries; results/h21/cite-audit-neurips-20261220-r29.md, -r30.md, -r31.md), so this sentence is unaffected
@@ -1093,8 +1105,7 @@ beating behaviour can be a weak bar. Appendix~\ref{app:limits} gives each limit 
   \item \textbf{One blind model with small units.} The blind test rests on two
         UniAD units whose 27 failing routes, among 837 failures, come from at
         most 10 route pairs, and one unit can
-        move a score a long way (Appendix~\ref{app:full}). The caption lead's only later test, H28, did not
-        show it, and covers SimLingo only. A tie is not evidence of no difference: on
+        move a score a long way (Appendix~\ref{app:full}). A tie is not evidence of no difference: on
         UniAD the upper ends allow activation leads of up to 0.138 and 0.160.
   % measured: 42 intervals, B3-infraction lower end 0.002, m23 upper end -0.002 (comparison-table.md, Final UniAD read) -- tag reused from ../main.tex
   % measured (review 2026-12-14 r30, concern 193): the further checks this paper reports, one result folder each, every one with a protocol.md and first committed 2026-12-07 to 2026-12-23 (D43; r35: was 2026-12-18, before D29; r39: was 2026-12-19, before D34), after the final read (2026-11-25): results/h21/{selection-inflation, h27-selection-inflation, h27-m15-vs-m23, h27-m15-vs-m23-ci, h27-m15-vs-m23-refit, pool-size, pool-size-img, h27-pool-size, best-of-n-null, h27-seed-pairs, h27-window-topk, floor-ratio-ci, two-seed-floor, bca-floor, interval-calibration, interval-calibration-size, h27-interval-calibration, rank-transfer, rank-transfer-why, freeze-rule, seed-repeat-inflation, pair-influence, pair-influence-refit, small-axis-displacement, method-search-synthesis-20261214, metric-admission-sensitivity, per-seed-floor, top10-secondary, resample-key, failure-type-null, failure-type-null-pairs, pair-collapsed-rescore, h27-three-seed-robust, h27-three-seed-sens, h27-three-seed-metric-admission, h27-three-seed-bca, pca-solver-sensitivity, paired-gap-coverage, paired-gap-coverage-size, paired-gap-double-bootstrap, d42-seed-streams} and results/h27/fixed-units = 42 (review 2026-12-23, after r46: d42-seed-streams (D43), protocol 911af721 2026-12-23 16:15 PT, added when Section 4.2 and Appendix E printed its reading; review 2026-12-23 r46, concern 279: paired-gap-double-bootstrap (D42), protocol 201f1bad 2026-12-20 21:02 PT, added when Section 4.2 and Appendix E printed its reading; git log --reverse per folder; ls; review 2026-12-18 r32, concern 208: h27-three-seed-robust, protocol 40294856 2026-12-18 21:52 PT, added when Section 4.2 printed its interval; review 2026-12-19 r35, concern 229: h27-three-seed-sens (D29), protocol 3e2f5b93 2026-12-19 03:41 PT, added when Appendix E printed its fold result; review 2026-12-20 r36, concern 232: h27-three-seed-metric-admission (D32), protocol 8cc7ebe2 2026-12-19 19:43 PT, added when Appendix G printed its three-seed grid share; review 2026-12-20 r39, concern 245: h27-three-seed-bca (D34), protocol 46f6842f 2026-12-20 00:43 PT, added when Section 4.2 and Appendix E printed its BCa interval for the paired gap; review 2026-12-20 r40, concern 248: pca-solver-sensitivity (D38), protocol 4b95a595 2026-12-20 08:13 PT, added when Appendix E printed its exact-PCA reading); chance-floor, freeze-provenance.md (an audit) and rescore-final (the independent rescore) are not counted; no correction across them is computed anywhere
@@ -1135,6 +1146,8 @@ beating behaviour can be a weak bar. Appendix~\ref{app:limits} gives each limit 
         driving is simulated.
 \end{itemize}
 
+% review 2026-12-24 r51, layout: the body is nine pages and the references start on page 10 whatever room page 9 has left, so spare body lines stay spare
+\clearpage
 \bibliographystyle{plainnat}
 \bibliography{refs}
 
@@ -1591,7 +1604,9 @@ the same 2.18 (post hoc); m40's 2.17 falls to 1.90 under exact PCA. No coverage,
 
 Against the dev pool's ranges (Table~\ref{tab:h27}), both finalists and behaviour now read above, j09
 below and the infraction log inside, so the finalists' fall in H27 does not repeat. Only the infraction log's
-lead over behaviour has an interval above 0. By unit (stored scores, no interval), m23 scores 0.60 on
+lead over behaviour has an interval above 0, and not under top-10 (Appendix~\ref{app:limits}).
+% review 2026-12-24 r51, concern 316: B3-infraction top-10 minus behaviour on seeds 30-31 +0.014 [-0.025, 0.060] (results/h28/order-free-s30-31.json top10; Appendix G tag)
+By unit (stored scores, no interval), m23 scores 0.60 on
 PedestriansOnRoad, 0.15 on CustomObstacles, 0.14 on FullyBlocked, 0.11 on BadParking and 0.10 on Animals, and
 behaviour 0.19, 0.16, 0.08, 0.11 and 0.33. Over the last four behaviour averages more (0.168
 against 0.125), so m23's lead at the point comes from PedestriansOnRoad.
@@ -1659,8 +1674,11 @@ does it say why two-seed pools differ this much.
 % design: docs/research/experiments/h28-fresh-captions/protocol.md (7c8b2b77): frames, prompts, model and effort of the caption row; `claude -p` with no tools instead of the Batch API; H27's units rule, scorer, 2,000 pair draws and floor; the two seed groups are "Secondary, no bearing on the result"
 % measured: every number of this paragraph and Table \ref{tab:h28} is from results/h28/read-*.json, results/h28/order-free-*.json (key top10), the same files under results/h28/round2/ and read-both-s27-31.json, order-free-both-s27-31.json; synonym flags 34 of 59 (results/h28/flags-f.json); review 2026-12-24 r50, concern 328
 H28 drove nothing new. It exported the last frames of the 315 failing routes of seeds 27 to 31 and ran the caption row's
-prompts and model on them, through a command-line client where the test pools used a batch interface. All 315 have
-frames. Its plan, committed on 2026-12-24 before any of these frames was exported, fixed one primary number, caption minus behaviour on
+prompts and model on them, through a command-line client where the test pools used a batch interface. The client adds one
+neutral system line and the account's and machine's details, and the effect of this on the score was not measured. All 315 have
+frames.
+% review 2026-12-24 r51, concern 335: protocol.md, What runs ("The system prompt is one neutral line. The command line itself adds the account's email and the machine details of an empty folder. This is the one change from the caption row"); results/h28/report.md, What this cannot show
+Its plan, committed on 2026-12-24 before any of these frames was exported, fixed one primary number, caption minus behaviour on
 all five seeds, and three words for it: ``replicates'' if the interval lies above 0, ``reversed'' if below, and otherwise ``not shown''.
 The outcomes and the other rows' scores were already known.
 
@@ -1690,7 +1708,9 @@ On the primary pool the interval includes 0, so H28 reads ``not shown'' (Table~\
 ``replicates'', but they are part of the primary pool, so they are not separate evidence, and there too the interval includes 0 without
 CustomObstacles ($+0.012$ $[-0.031, 0.076]$) or without FullyBlocked ($+0.054$ $[-0.002, 0.119]$). No row that the plan compares
 with captions is told apart from them on the primary pool: caption minus the infraction log is $0.000$ $[-0.038, 0.036]$, minus m23
-$-0.048$ $[-0.108, 0.021]$ and minus \code{query-mean} $-0.027$ $[-0.083, 0.027]$. The caption row's ratio to the floor is 2.44. With each unit
+$-0.048$ $[-0.108, 0.021]$ and minus \code{query-mean} $-0.027$ $[-0.083, 0.027]$. The caption row's ratio to the floor is 2.44, below m23's 3.14 and \code{query-mean}'s 2.84.
+% review 2026-12-24 r51, concern 336: measured, floor ratios on seeds 27-31, caption 2.4371, m23 3.1397, query-mean 2.8352, B3-infraction 2.4396 (results/h28/read-s27-31.json ratios)
+With each unit
 left out in turn the interval still includes 0; the lead is gone without CustomObstacles ($-0.010$ $[-0.068, 0.043]$)
 and also without FullyBlocked ($+0.002$ $[-0.034, 0.053]$), and it does not rest on PedestriansOnRoad ($+0.022$ $[-0.033, 0.070]$ without
 it). The test pool's lead was $+0.038$ $[0.006, 0.077]$ on seven units, six of them shared. H28 does not show that the two leads differ.
@@ -1701,7 +1721,8 @@ $+0.048$ $[-0.009, 0.100]$, the infraction log $+0.021$ $[-0.010, 0.050]$).
 Two looks came after the result. The first, planned before it ran, made a second set of descriptions of the same frames in the same way. Every pool keeps its
 word, and the median over all 12 grouping runs gives $+0.022$ $[-0.021, 0.064]$ on the primary pool. So the reading does not come from one
 unlucky set of descriptions. The second look had no plan. Under top-10 best match, the
-comparison plan's secondary metric, which ignores the order of the groups, captions lead behaviour on the primary pool by $+0.106$ $[0.033, 0.174]$,
+comparison plan's secondary metric, which takes the best match among a row's first ten groups in any order, captions lead behaviour on the primary pool by $+0.106$ $[0.033, 0.174]$,
+% review 2026-12-24 r51, concern 337: "ignores the order of the groups" holds for captions (at most 10 modes) but not for rows with more than ten axes, whose first ten depend on order (Section 3's definition; order_free.py docstring, "the best match among all ten")
 but the interval includes 0 without the Animals unit ($+0.069$ $[-0.009, 0.131]$). The second descriptions read the same
 ($+0.093$ $[0.033, 0.162]$, and $+0.053$ $[-0.005, 0.110]$ without Animals). On this metric captions are not told apart from m23
 ($+0.027$ $[-0.078, 0.126]$). This does not show that the order of caption groups, largest first, explains the small locked lead: the same groups in
@@ -2289,7 +2310,10 @@ sample of PlanT's released training set, is a different kind of control.
         (61\%), never under the plan's units and weighting.
         The caption row was not in it.
         % measured: results/h27b/read-s30-31.json scores.rows.*.top10 has points and no interval; review 2026-12-24 r48
-        H27b's read stores top-10 scores without intervals, and this paper does not read them.
+        % review 2026-12-24 r51, concern 316 closed: results/h28/order-free-s30-31.json (order_free.py, post hoc, no plan) scores H27b's pool with H27b's stored groups (results/savio/f2d-h27/res-s30-31, axes-s30-31), 2,000 pair draws, seed 0; its rank_averaged block repeats H27b's m23 2.18 and +0.048 [-0.022, 0.110] exactly, and its top10 scores equal results/h27b/read-s30-31.json scores.rows.*.top10 for all 7 rows (checked here). measured (post hoc): top-10 minus behaviour, B3-infraction +0.0141 [-0.0248, 0.0601], m23 +0.0586 [-0.0444, 0.1533]; rank-averaged B3-infraction +0.0348 [0.0036, 0.0721]
+        On H27b's pool H28's files give top-10 intervals (post hoc). The infraction log's lead over
+        behaviour, $+0.035$ $[0.004, 0.072]$ on the rank-averaged score, is $+0.014$ $[-0.025, 0.060]$ on
+        top-10, and m23's is $+0.059$ $[-0.044, 0.153]$, so that lead depends on the metric on H27b too.
         % measured (post hoc, no plan): +0.021 [-0.027, 0.062] rank-averaged against +0.106 [0.033, 0.174] top-10 (results/h28/order-free-s27-31.json); caption top-10 on the test pools: not in docs/research/comparison-table.md; review 2026-12-24 r50, concern 333
         For captions the choice of metric may matter: on H28's pool their lead over behaviour is not shown on the
         rank-averaged score and is above 0 on top-10, though not without one unit, Animals (Appendix~\ref{app:h27}, post hoc). No committed file gives a top-10 score for
@@ -2428,7 +2452,7 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
 \label{app:checklist}
 
 \begin{enumerate}
-\item {\bf Claims}
+\checkitem{Claims}
   \item[] Question: Do the main claims made in the abstract and introduction
   accurately reflect the paper's contributions and scope?
   \item[] Answer: \answerYes{}
@@ -2445,7 +2469,7 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   \code{docs/mock-paper/figures/make\_figures.py}. The pooled caption rule is marked as
   awaiting confirmation (\code{docs/prereg-views.md}, record after the tag).
 
-\item {\bf Limitations}
+\checkitem{Limitations}
   \item[] Question: Does the paper discuss the limitations of the work performed
   by the authors?
   \item[] Answer: \answerYes{}
@@ -2455,14 +2479,14 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   % review 2026-12-11 r20 fix (d), concern 127, reapplied 2026-12-12 after d567ae8: "review-2026120*.md" matched 13 files and missed the 2026-12-10 and 2026-12-11 rounds (ls results/h21/review-202612*.md: 19 on main before r20 lands)
   \code{results/h21/review-202612*.md}.
 
-\item {\bf Theory assumptions and proofs}
+\checkitem{Theory assumptions and proofs}
   \item[] Question: For each theoretical result, does the paper provide the full
   set of assumptions and a complete (and correct) proof?
   \item[] Answer: \answerNA{}
   \item[] Justification: The paper has no theorem. It is an empirical
   comparison.
 
-\item {\bf Experimental result reproducibility}
+\checkitem{Experimental result reproducibility}
   \item[] Question: Does the paper fully disclose all the information needed to
   reproduce the main experimental results of the paper to the extent that it
   affects the main claims and/or conclusions of the paper (regardless of whether
@@ -2479,7 +2503,7 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   and pooled files have not reached it
   (\code{results/h21/rescore-final/report.md}, ``Not checked, and why'').
 
-\item {\bf Open access to data and code}
+\checkitem{Open access to data and code}
   \item[] Question: Does the paper provide open access to the data and code,
   with sufficient instructions to faithfully reproduce the main experimental
   results, as described in supplemental material?
@@ -2494,7 +2518,7 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   this draft's copy, and per-rollout closed-loop records stay with one author
   (\code{research/findings.md}, Lessons and constraints).
 
-\item {\bf Experimental setting/details}
+\checkitem{Experimental setting/details}
   \item[] Question: Does the paper specify all the training and test details
   (e.g., data splits, hyperparameters, how they were chosen, type of optimizer,
   etc.) necessary to understand the results?
@@ -2510,7 +2534,7 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   That type is set by the two planners' own training code, which
   \code{closed-loop-s4/train\_arm.sbatch} calls and this repository does not hold.
 
-\item {\bf Experiment statistical significance}
+\checkitem{Experiment statistical significance}
   \item[] Question: Does the paper report error bars suitably and correctly
   defined or other appropriate information about the statistical significance
   of the experiments?
@@ -2536,7 +2560,7 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   The 42 final intervals, those of the 45 post hoc checks, H27b's and H28's are not
   corrected for each other (Section~\ref{sec:discussion}).
 
-\item {\bf Experiments compute resources}
+\checkitem{Experiments compute resources}
   \item[] Question: For each experiment, does the paper provide sufficient
   information on the computer resources (type of compute workers, memory, time of
   execution) needed to reproduce the experiments?
@@ -2563,7 +2587,7 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   committed record gives a total across accounts, the closed-loop lanes' total cost,
   memory or run times per experiment.
 
-\item {\bf Code of ethics}
+\checkitem{Code of ethics}
   \item[] Question: Does the research conducted in the paper conform, in every
   respect, with the NeurIPS Code of Ethics
   (\url{https://neurips.cc/public/EthicsGuidelines})?
@@ -2576,7 +2600,7 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   not shown.
   % measured: sponsorship fit "Ryan to confirm", open question O4, no closing record (upstream-99p/docs/MASTER_HANDOFF.md:201, :266); review 2026-12-09 r8 fix (b), concern 53
 
-\item {\bf Broader impacts}
+\checkitem{Broader impacts}
   \item[] Question: Does the paper discuss both potential positive societal
   impacts and negative societal impacts of the work performed?
   \item[] Answer: \answerNo{}
@@ -2584,18 +2608,19 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   statement is the scope sentence at the end of Section~\ref{sec:intro}: no claim
   about real vehicles or other domains.
 
-\item {\bf Safeguards}
+\checkitem{Safeguards}
   \item[] Question: Does the paper describe safeguards that have been put in
   place for responsible release of data or models that have a high risk for
   misuse (e.g., pretrained language models, image generators, or scraped
   datasets)?
   \item[] Answer: \answerNA{}
   % review 2026-12-13 r22 fix (a), concern 145: "releases no model or data" contradicted item 5, which says the repository is public and holds some per-route outcome files (git ls-files results: 1,709 tracked files, e.g. results/h27/routes.jsonl; .gitignore:17)
-  \item[] Justification: No model is released, and nothing is packaged as a
-  release (item 5). The public repository holds code, reports and some
-  simulated driving outcomes, none of the high-risk kinds this item names.
+  % review 2026-12-24 r51, layout: "No model is released, and nothing is packaged as a release" -> "No model is released, and nothing is packaged (item 5)"; "none of the high-risk kinds this item names" -> "none of a high-risk kind"; same facts, one line saved so that item 11's heading can move to page 28
+  \item[] Justification: No model is released, and nothing is packaged
+  (item 5). The public repository holds code, reports and some
+  simulated driving outcomes, none of a high-risk kind.
 
-\item {\bf Licenses for existing assets}
+\checkitem{Licenses for existing assets}
   \item[] Question: Are the creators or original owners of assets (e.g., code,
   data, models), used in the paper, properly credited and are the license and
   terms of use explicitly mentioned and properly respected?
@@ -2603,22 +2628,23 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   % measured: Fail2Drive MIT (docs/step0-trackA-findings.md:116; adapters/simlingo/patches/fail2drive-scenarios.patch:7); SimLingo code Apache-2.0, dataset Wayve non-commercial; Bench2Drive CC-BY-NC-ND (upstream-99p/docs/MASTER_HANDOFF.md:216-219; docs/paper/refs.bib:31); sponsor compatibility left to confirm (upstream-99p/docs/MASTER_HANDOFF.md:201)
   % measured: Bench2Drive's CC-BY-NC-ND is listed under its training data (upstream-99p/docs/DRIVING_VLA_LITERATURE_REVIEW.md:132-140); TF++ only "permissive licences", jointly with LEAD/TFv6, no licence named (upstream-99p/docs/MASTER_HANDOFF.md:645); no entry for Claude Opus 5.5 in refs.bib; review 2026-12-09 r8 fix (b), concern 52
   % cite audit r19 (2026-12-14), live sources agree with the records above: api.github.com license field MIT for autonomousvision/fail2drive, Apache-2.0 for RenzKa/simlingo, MIT for autonomousvision/plant2, NOASSERTION for Thinklab-SJTU/Bench2Drive, whose README says "All assets and code are under the [CC-BY-NC-ND](./LICENSE) unless specified otherwise" (wider than training data alone); huggingface.co/datasets/RenzKa/simlingo LICENSE: "SimLingo Dataset Licence Agreement for Non-Commercial Use (January 2025)", made available by Wayve Technologies Ltd; printed text unchanged because it reports the project's records (results/h21/cite-audit-neurips-20261213-r19.md, Task 3)
-  \item[] Justification: Every benchmark, simulator and driving model is cited;
-  the language model is cited by its announcement page, and the paper states no licence
+  % review 2026-12-24 r51, layout (page 28): the first sentence, the UniAD sentence (folded into the list of what the assets' own pages give) and the last clause are shorter; every licence, source and date is kept
+  \item[] Justification: Every benchmark, simulator and driving model is cited,
+  and the language model by its announcement page; the paper states no licence
   outside this item.
   The project records Fail2Drive as MIT
   (\code{docs/step0-trackA-findings.md}), SimLingo's code as Apache-2.0 and its
   dataset under a Wayve non-commercial licence
   (\code{upstream-99p/docs/MASTER\_HANDOFF.md}). The assets' own pages (read 2026-12-23) give
   CC~BY-NC-ND for Bench2Drive's code and assets, MIT for CARLA's code and CC~BY for its assets,
-  CC~BY for TF++'s released weights, and MIT for PlanT~2.0's code and Apache-2.0 for its weights.
-  The UniAD weights that we drive are marked Apache-2.0 on their download page, while their
-  code repository is CC~BY-NC-ND. The language model's terms of use are not recorded, and whether the
-  non-commercial terms fit the study's sponsorship is marked for confirmation
-  in \code{MASTER\_HANDOFF.md}.
+  CC~BY for TF++'s released weights, MIT for PlanT~2.0's code and Apache-2.0 for its weights,
+  and Apache-2.0 for the UniAD weights that we drive, whose code repository is CC~BY-NC-ND.
+  The language model's terms of use are not recorded, and whether the
+  non-commercial terms fit the study's sponsorship awaits confirmation
+  (\code{MASTER\_HANDOFF.md}).
   % cite audit r37 P13, applied r47; each read again 2026-12-23: README "All assets and code are under the CC-BY-NC-ND unless specified otherwise" (Thinklab-SJTU/Bench2Drive); README "CARLA specific code is distributed under MIT License", "CARLA specific assets are distributed under CC-BY License"; carla_garage README "The models are licensed under CC BY 4.0"; LICENSE files MIT (plant2) and CC BY-NC-ND 4.0 (Bench2DriveZoo, branch uniad/vad); huggingface.co/api/models license fields: SimonGer/PlanT2 apache-2.0, SimonGer/TFv5 cc-by-4.0, rethinklab/Bench2DriveZoo apache-2.0
 
-\item {\bf New assets}
+\checkitem{New assets}
   \item[] Question: Are new assets introduced in the paper well documented and is
   the documentation provided alongside the assets?
   \item[] Answer: \answerNA{}
@@ -2627,7 +2653,7 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   is offered for reuse; the public repository's code and outcome files are
   working records. The protocol is described in the paper and its plans.
 
-\item {\bf Crowdsourcing and research with human subjects}
+\checkitem{Crowdsourcing and research with human subjects}
   \item[] Question: For crowdsourcing experiments and research with human
   subjects, does the paper include the full text of instructions given to
   participants and screenshots, if applicable, as well as details about
@@ -2636,7 +2662,7 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   \item[] Justification: There are no human participants. Frame descriptions
   come from a language model (\code{docs/prereg-views.md}, The caption row).
 
-\item {\bf Institutional review board (IRB) approvals or equivalent for research
+\checkitem{Institutional review board (IRB) approvals or equivalent for research
   with human subjects}
   \item[] Question: Does the paper describe potential risks incurred by study
   participants, whether such risks were disclosed to the subjects, and whether
@@ -2645,7 +2671,7 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   \item[] Answer: \answerNA{}
   \item[] Justification: There are no study participants.
 
-\item {\bf Declaration of LLM usage}
+\checkitem{Declaration of LLM usage}
   \item[] Question: Does the paper describe the usage of LLMs if it is an
   important, original, or non-standard component of the core methods in this
   research?
