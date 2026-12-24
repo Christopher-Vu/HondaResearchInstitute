@@ -3,6 +3,25 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-23 — Mock paper review round 46: one-sided wording fixed, the 100-pair interval test printed
+
+A review agent read the mock NeurIPS paper as a hostile reviewer, mostly the Introduction and Section 4 (Results). It
+computed no new score. The report is `results/h21/review-20261223-r46.md`.
+
+- **A wrong number.** The paper said that three methods kept "93% or more" of their level on the blind model. The caption
+  method kept 92.87% (measured), so the text now says "93% to 116%" in four places.
+- **Three one-sided sentences.** On TF++ (a second driving model) the paper named one losing averaged-activation method and
+  one tying search finalist, but each kind had one of both. It said two methods got their score from one failure type;
+  only one did. It did not say that the caption method ties the plain infraction log on TF++. All three are fixed.
+- **D42 is now printed.** D42 asks whether the error bars on m23's gap between seed pools can be trusted at the full 100
+  route pairs. It does not decide: 12 misses of 200, where 13 would settle it. The paper adds that D42's random number
+  streams overlap and that the effect is not measured. The count of post hoc checks (checks planned after the results
+  were known) is now 41.
+- **Left open.** The caption method against the infraction log on the blind model alone is in no committed file. The H27
+  paragraph waits for H27b, which the paper does not mention. `docs/STATUS.md` still says 40 checks.
+
+The PDF is rebuilt: 24 pages, no undefined references, no overfull boxes.
+
 ## 2026-12-23 — Two more fresh SimLingo seeds started on Savio (H27b)
 
 Jerry approved driving traffic seeds 30 and 31, a question that had been open since 2026-12-19. H27 is the test of whether
