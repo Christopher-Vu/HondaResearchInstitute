@@ -1,0 +1,460 @@
+{
+ "outer_read": 200,
+ "rule": {
+  "cells": {
+   "percentile": {
+    "m23": false,
+    "m40": false,
+    "B3_behaviour": false
+   },
+   "basic": {
+    "m23": false,
+    "m40": false,
+    "B3_behaviour": false
+   },
+   "bca": {
+    "m23": false,
+    "m40": false,
+    "B3_behaviour": false
+   }
+  },
+  "methods": [],
+  "m23": []
+ },
+ "case": 1,
+ "m23_upper_miss": {
+  "percentile": 0.03,
+  "basic": 0.065,
+  "bca": 0.075
+ },
+ "control": "specific to m23"
+}
+{
+ "d42_counts": {
+  "refit": {
+   "m23": {
+    "percentile": {
+     "lower": 30,
+     "upper": 4
+    },
+    "basic": {
+     "lower": 43,
+     "upper": 9
+    },
+    "bca": {
+     "lower": 36,
+     "upper": 12
+    }
+   },
+   "m40": {
+    "percentile": {
+     "lower": 4,
+     "upper": 18
+    },
+    "basic": {
+     "lower": 16,
+     "upper": 28
+    },
+    "bca": {
+     "lower": 18,
+     "upper": 29
+    }
+   },
+   "B3_behaviour": {
+    "percentile": {
+     "lower": 37,
+     "upper": 0
+    },
+    "basic": {
+     "lower": 70,
+     "upper": 6
+    },
+    "bca": {
+     "lower": 59,
+     "upper": 6
+    }
+   }
+  },
+  "fixed": {
+   "m23": {
+    "percentile": {
+     "lower": 8,
+     "upper": 2
+    },
+    "basic": {
+     "lower": 11,
+     "upper": 7
+    },
+    "bca": {
+     "lower": 9,
+     "upper": 10
+    }
+   },
+   "m40": {
+    "percentile": {
+     "lower": 7,
+     "upper": 10
+    },
+    "basic": {
+     "lower": 23,
+     "upper": 15
+    },
+    "bca": {
+     "lower": 25,
+     "upper": 22
+    }
+   },
+   "B3_behaviour": {
+    "percentile": {
+     "lower": 6,
+     "upper": 0
+    },
+    "basic": {
+     "lower": 12,
+     "upper": 4
+    },
+    "bca": {
+     "lower": 11,
+     "upper": 4
+    }
+   }
+  }
+ },
+ "d43_counts": {
+  "refit": {
+   "m23": {
+    "percentile": {
+     "lower": 35,
+     "upper": 6
+    },
+    "basic": {
+     "lower": 57,
+     "upper": 13
+    },
+    "bca": {
+     "lower": 49,
+     "upper": 15
+    }
+   },
+   "m40": {
+    "percentile": {
+     "lower": 7,
+     "upper": 13
+    },
+    "basic": {
+     "lower": 27,
+     "upper": 25
+    },
+    "bca": {
+     "lower": 23,
+     "upper": 26
+    }
+   },
+   "B3_behaviour": {
+    "percentile": {
+     "lower": 44,
+     "upper": 1
+    },
+    "basic": {
+     "lower": 79,
+     "upper": 3
+    },
+    "bca": {
+     "lower": 66,
+     "upper": 4
+    }
+   }
+  },
+  "fixed": {
+   "m23": {
+    "percentile": {
+     "lower": 12,
+     "upper": 0
+    },
+    "basic": {
+     "lower": 17,
+     "upper": 12
+    },
+    "bca": {
+     "lower": 13,
+     "upper": 8
+    }
+   },
+   "m40": {
+    "percentile": {
+     "lower": 5,
+     "upper": 9
+    },
+    "basic": {
+     "lower": 23,
+     "upper": 9
+    },
+    "bca": {
+     "lower": 20,
+     "upper": 14
+    }
+   },
+   "B3_behaviour": {
+    "percentile": {
+     "lower": 4,
+     "upper": 5
+    },
+    "basic": {
+     "lower": 15,
+     "upper": 5
+    },
+    "bca": {
+     "lower": 13,
+     "upper": 8
+    }
+   }
+  },
+  "refit_shared": {
+   "m23": {
+    "percentile": {
+     "lower": 35,
+     "upper": 6
+    },
+    "basic": {
+     "lower": 56,
+     "upper": 13
+    },
+    "bca": {
+     "lower": 50,
+     "upper": 16
+    }
+   },
+   "m40": {
+    "percentile": {
+     "lower": 7,
+     "upper": 13
+    },
+    "basic": {
+     "lower": 27,
+     "upper": 24
+    },
+    "bca": {
+     "lower": 23,
+     "upper": 28
+    }
+   },
+   "B3_behaviour": {
+    "percentile": {
+     "lower": 44,
+     "upper": 1
+    },
+    "basic": {
+     "lower": 77,
+     "upper": 3
+    },
+    "bca": {
+     "lower": 66,
+     "upper": 4
+    }
+   }
+  },
+  "fixed_shared": {
+   "m23": {
+    "percentile": {
+     "lower": 12,
+     "upper": 0
+    },
+    "basic": {
+     "lower": 16,
+     "upper": 12
+    },
+    "bca": {
+     "lower": 14,
+     "upper": 10
+    }
+   },
+   "m40": {
+    "percentile": {
+     "lower": 5,
+     "upper": 9
+    },
+    "basic": {
+     "lower": 23,
+     "upper": 12
+    },
+    "bca": {
+     "lower": 19,
+     "upper": 15
+    }
+   },
+   "B3_behaviour": {
+    "percentile": {
+     "lower": 4,
+     "upper": 5
+    },
+    "basic": {
+     "lower": 17,
+     "upper": 5
+    },
+    "bca": {
+     "lower": 14,
+     "upper": 8
+    }
+   }
+  }
+ },
+ "d42_case": 3,
+ "d43_cases": {
+  "refit": 1,
+  "fixed": 3,
+  "refit_shared": 1,
+  "fixed_shared": 3
+ },
+ "rule": {
+  "a_case_unchanged": false,
+  "b_counts_inside": true,
+  "cells_outside": [],
+  "d42_call_holds": false
+ },
+ "fixed_arm_cells_outside": [
+  "m23 percentile upper"
+ ],
+ "twin_changed_pools": {
+  "refit": {
+   "m23": {
+    "percentile": {
+     "lower": [],
+     "upper": []
+    },
+    "basic": {
+     "lower": [
+      2,
+      3,
+      114
+     ],
+     "upper": []
+    },
+    "bca": {
+     "lower": [
+      2
+     ],
+     "upper": [
+      148
+     ]
+    }
+   },
+   "m40": {
+    "percentile": {
+     "lower": [],
+     "upper": []
+    },
+    "basic": {
+     "lower": [],
+     "upper": [
+      105,
+      148,
+      182
+     ]
+    },
+    "bca": {
+     "lower": [
+      114,
+      178
+     ],
+     "upper": [
+      57,
+      130,
+      148,
+      154
+     ]
+    }
+   },
+   "B3_behaviour": {
+    "percentile": {
+     "lower": [],
+     "upper": []
+    },
+    "basic": {
+     "lower": [
+      142,
+      150,
+      158,
+      161
+     ],
+     "upper": [
+      90,
+      113
+     ]
+    },
+    "bca": {
+     "lower": [],
+     "upper": []
+    }
+   }
+  },
+  "fixed": {
+   "m23": {
+    "percentile": {
+     "lower": [],
+     "upper": []
+    },
+    "basic": {
+     "lower": [
+      9
+     ],
+     "upper": []
+    },
+    "bca": {
+     "lower": [
+      33
+     ],
+     "upper": [
+      85,
+      96
+     ]
+    }
+   },
+   "m40": {
+    "percentile": {
+     "lower": [],
+     "upper": []
+    },
+    "basic": {
+     "lower": [],
+     "upper": [
+      85,
+      126,
+      156
+     ]
+    },
+    "bca": {
+     "lower": [
+      14
+     ],
+     "upper": [
+      191
+     ]
+    }
+   },
+   "B3_behaviour": {
+    "percentile": {
+     "lower": [],
+     "upper": []
+    },
+    "basic": {
+     "lower": [
+      44,
+      84,
+      95,
+      150
+     ],
+     "upper": []
+    },
+    "bca": {
+     "lower": [
+      199
+     ],
+     "upper": [
+      58,
+      76
+     ]
+    }
+   }
+  }
+ }
+}
