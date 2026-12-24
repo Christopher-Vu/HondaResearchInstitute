@@ -1,6 +1,6 @@
 # D43: does D42's shared random stream move its miss counts or its case-3 call? (protocol)
 
-**Post hoc, descriptive.** Written 2026-12-23 16:20 PT, after D42's result was known and before any D43 code or number
+**Post hoc, descriptive.** Written 2026-12-23 16:15 PT, after D42's result was known and before any D43 code or number
 exists. Standing backlog item 4. This is a robustness check of D42 (`results/h21/paired-gap-double-bootstrap/`,
 protocol 201f1bad). It is a rescore of logged routes, not a try: no method is chosen, tuned or ranked and the
 `VARIANTS.md` count does not change. **It cannot change any tagged row, the UniAD read, a frozen method or H27's locked
