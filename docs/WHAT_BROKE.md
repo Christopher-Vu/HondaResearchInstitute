@@ -19,6 +19,10 @@ from `default_rng((20261220, j, 0))` (`run.py`:114, b = 0). By the rule in the e
 so no rule was broken. The pair counts and the floor read the same random numbers for different purposes, so their
 noise is correlated in an unknown way. Not measured: whether any count of 200 moves. What we did: logged it
 and listed it for the next code audit (`results/h21/consistency-20261221-r8/report.md`); no code changed.
+*Added 2026-12-23 (D43, post hoc, descriptive):* now measured with a new base seed and independent streams
+(`results/h21/d42-seed-streams/report.md`). In D43's draws, sharing the stream again moves no refit count by more than 2
+of 200 and does not change the case. The new seed itself does change it, from 3 to 1 (BCa's m23 upper end 15 of 200
+against D42's 12, bar 13). What D42's own 12 would be with separate streams on its own draws is still not measured.
 
 ---
 

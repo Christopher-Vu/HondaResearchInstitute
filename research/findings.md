@@ -120,6 +120,12 @@ says what they mean together; every number below is copied from them.
    BCa's upper end missed 12 of 200 (0.060), one short of the call, so it gives case 3 and does not repeat D39's
    reading of D34 at 100 pairs, nor reverse it; this holds only in the bootstrap world, and with stored axes held
    fixed all three methods are calibrated on m23's gap (`results/h21/paired-gap-double-bootstrap/report.md`).
+   D42 rerun with a new base seed and one independent random stream per purpose (D43, post hoc, descriptive, protocol
+   911af721, measured, 200 outer pools) does not keep D42's call: BCa's m23 upper end missed 15 of 200, over the bar of
+   13, so the case is 1, not 3. All 18 refit counts stay inside D42's intervals, and putting the shared stream back
+   leaves case 1 (16 of 200), so the flip is not shown to come from the stream; the case number at 100 pairs is not
+   stable under a new seed. No method is calibrated with refit rows, as in D42, but with fixed axes only the percentile
+   method is calibrated on m23's gap (`results/h21/d42-seed-streams/report.md`).
    m23 and m40 were frozen on seed 24's scores alone: for seeds 25-26 the audit
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
 6. **Lane T (TF++) retraining: A2 below A0 but misses the Holm level; A1 and A3 dropped as much (descriptive) (pre-registered, scored once 2026-12-09).**

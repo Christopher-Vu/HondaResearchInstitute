@@ -3,6 +3,29 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-23 — D43: D42's "case 3" does not survive a new random seed; its shared random stream is not shown to be why
+
+D42 (2026-12-20) asked whether three ways of building a 95% interval work on the gap between two driving pools at the full
+100 scenario pairs. It drew 200 resampled pools and counted how often each interval missed the true gap. Its code used
+one stream of random numbers for two jobs, and nobody had measured whether that mattered. This session reran it with a
+separate stream for each job and a new base seed. The rule for "D42's call holds" was committed first (911af721). All of
+it is post hoc and descriptive, and changes no frozen method or tagged row.
+
+- **Result (measured): the call does not hold.** BCa, one of the three interval methods, missed at the upper end on m23's
+  gap 15 times in 200. D42 had 12 and the bar is 13, so the reading moves from case 3 (the test does not decide) to case
+  1 (BCa's upper end sits too low). All 18 main counts stay inside the ranges that D42 allowed.
+- **The shared stream is not shown to be the cause.** The same run also scored every pool with the stream shared again.
+  The case stayed 1, and no main count moved by more than 2 of 200. D42 was one miss from the bar, so a new seed was
+  enough.
+- **Also changed:** with the stored axes held fixed, D42 found all three methods calibrated on m23's gap. Here only the
+  percentile method is.
+- **What it means.** The 100-pair test does not settle the question. The steady result is that no method is calibrated
+  when the rows are refit. If a review round prints D42, it should print D43 beside it.
+- **Unfinished.** One new seed does not show how often the case flips. D42's own draws were not rescored with separate
+  streams. `docs/mock-paper/` was not edited.
+
+Report: `results/h21/d42-seed-streams/report.md`.
+
 ## 2026-12-23 — Two more fresh SimLingo seeds started on Savio (H27b)
 
 Jerry approved driving traffic seeds 30 and 31, a question that had been open since 2026-12-19. H27 is the test of whether
