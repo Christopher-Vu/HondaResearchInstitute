@@ -1,6 +1,8 @@
 % Mock paper: an agent draft for discussion, written 2026-12-01 at Jerry's request.
 % It is not the paper. Chris and Jerry write that, in docs/paper/, which this file
-% only reads (one figure and the bibliography).
+% only reads (one figure). Since the 2026-12-24 fact check the bibliography is the
+% checked docs/mock-paper/neurips/refs.bib, also only read: docs/paper/refs.bib still
+% prints Zimmerlin et al. as CVPRW, which cite audits found wrong, and has no PlanT 2.0.
 %
 % Number tags. Every number in the text carries a LaTeX comment on the same or the
 % next line:
@@ -11,6 +13,8 @@
 % (chance.json, report.md), docs/STATUS.md, docs/JOURNAL.md, docs/prereg-views.md and
 % docs/paper/*.tex, and for the closed loop docs/prereg-closed-loop.md and
 % results/closed-loop/score-P.json. No UniAD data file was read for this draft.
+% Fact check 2026-12-24 (results/h21/factcheck-side-20261224/report.md) fixed the lines
+% it found wrong; each fix names its source in a "fact check" comment.
 %
 % Build: tectonic -X compile main.tex --outdir build
 \documentclass[11pt]{article}
@@ -51,8 +55,8 @@
 \title{Do a driving model's activations group its failures better than its
 behaviour does? A blind test on Fail2Drive}
 \author{Draft for internal review}
-\date{Mock paper. Agent draft for discussion, 2026-12-01, updated 2026-12-07.
-Not the paper: Chris and Jerry write that.}
+\date{Mock paper. Agent draft for discussion, 2026-12-01, updated 2026-12-07,
+fact-checked 2026-12-24. Not the paper: Chris and Jerry write that.}
 
 \begin{document}
 \maketitle
@@ -62,14 +66,18 @@ A team whose driving model fails wants to know which failures belong together.
 We ask whether grouping failures by the model's internal activations, with no
 scenario labels, recovers the failure types a benchmark already knows better
 than grouping them by the car's logged behaviour. We use Fail2Drive's paired
-routes and three driving models. Two were used to develop methods and one,
-UniAD, stayed blind until a pre-registered read.
+% fact check 2026-12-24: said UniAD "stayed blind"; only its test pool did, since a seed-24 dev screen was driven and partly seen before the tag (docs/prereg-views.md:74-76; docs/JOURNAL.md, 2026-11-19 "The UniAD read is one command, tested on the dev screen only"); the NeurIPS mock made this fix in r22, concern 143
+routes and three driving models. Two were used to develop methods, and the test
+pool of the third, UniAD, stayed blind until a pre-registered read.
 % measured: 1,198 routes, 837 failing, caption +0.048 [0.010, 0.114] on UniAD primary (docs/research/comparison-table.md, Final UniAD read)
-On UniAD (1{,}198 routes, 837 failing) the only row that ranks above behaviour
-is a pre-registered caption row, at $+0.048$ $[0.010, 0.114]$. It groups
+% fact check 2026-12-24: B3-infraction +0.015 [0.002, 0.042] also ranks above behaviour on UniAD primary (comparison-table.md, Final UniAD read, row B3-infraction); "the only row" was wrong
+On UniAD (1{,}198 routes, 837 failing) a pre-registered caption row ranks above
+behaviour, at $+0.048$ $[0.010, 0.114]$, and of the other rows only the
+infraction log does, by a small margin. The caption row groups
 descriptions of camera frames, not activations. No activation method is shown
 to rank above behaviour, though the ties allow sizeable leads. A check added
-after the read finds that, on UniAD, no row clearly beats random groups, because
+after the read finds that, on UniAD, no row clearly beats random groups, and
+% fact check 2026-12-24: "because" cut; results/h21/chance-floor/report.md states no cause
 the scores sit at the bottom of the metric's range. The results await an
 independent rescore. In a separate pre-registered test, PlanT~2.0 was retrained
 on scenarios written from the caption row's failure groups.
@@ -108,8 +116,10 @@ beside them because on development data the finalists gained mostly through it.
 SimLingo~\cite{Renz2025cvpr} and TransFuser++~\cite{jaeger2023hidden,zimmerlin2024hidden}
 were used in development. Their outcomes had been read before the comparison
 below was scored, so their numbers are not blind. UniAD~\cite{hu2023uniad} is
-the blind model. No method or person read its outcomes before the comparison
-plan was fixed.
+the blind model. No method or person read its test-pool outcomes before the
+% fact check 2026-12-24: said no one read "its outcomes"; the seed-24 dev screen's coverage and two rule units were seen before the tag (docs/prereg-views.md:74-76; docs/JOURNAL.md, 2026-11-19 entry)
+comparison plan was fixed. A one-seed dev screen (seed 24, never counted as
+evidence) was driven and partly seen before then.
 
 \paragraph{The score.}
 Each method returns a ranked list of \emph{axes}. An axis is a set of failing
@@ -132,8 +142,9 @@ it ties or ranks below.
 
 \paragraph{The plan was fixed before the blind read.}
 % date: views-prereg-v1 tagged 2026-11-19 at 69668f5 (docs/paper/prereg.tex; docs/STATUS.md)
+% fact check 2026-12-24: "any UniAD outcome" -> "any UniAD test-pool outcome" (docs/prereg-views.md:74-76)
 The comparison plan was tagged \code{views-prereg-v1} on 2026-11-19, before any
-UniAD outcome was read.
+UniAD test-pool outcome was read.
 % measured: try count 216 -> 219 (docs/prereg-views.md, Rows)
 It added three new rows, which brought the project's count of scored
 configurations from 216 to 219. It named an interim UniAD read and a final read,
@@ -251,10 +262,15 @@ had been read.}
 \label{tab:final}
 \end{table}
 
-\paragraph{The caption row ranks above behaviour everywhere.}
+% fact check 2026-12-24: heading said "everywhere"; it holds in Table 2's six columns, not on SimLingo's named units (+0.069 [-0.000, 0.146], comparison-table.md, Other unit sets) nor on fresh seeds (H28, below)
+\paragraph{The caption row ranks above behaviour in every column.}
 % measured: caption UniAD primary +0.048 [0.010, 0.114]; pooled primary +0.065 [0.030, 0.095] (comparison-table.md, Final UniAD read)
 Its interval lies above 0 in all six columns. On UniAD's primary units it leads
 by $+0.048$ $[0.010, 0.114]$, and pooled by $+0.065$ $[0.030, 0.095]$.
+% fact check 2026-12-24, measured: H28 caption minus B3-behaviour, seeds 27-31, 963 routes, +0.0208 [-0.0270, 0.0618], not_shown; plan 7c8b2b77 committed before any frame was written (results/h28/read-s27-31.json caption_minus.B3_behaviour, result; results/h28/report.md; results/h28/check.md, Order of events)
+A later test on five fresh SimLingo seeds (H28), under a plan locked before any
+frame was described, puts the lead at $+0.021$ $[-0.027, 0.062]$, so it is not
+shown again there.
 % measured: query-mean minus caption +0.001 [-0.082, 0.082] on UniAD; -0.055 [-0.096, -0.003] pooled primary (comparison-table.md, Final UniAD read, Reading)
 On UniAD alone it ties the two activation views: \code{query-mean} minus caption
 is $+0.001$ $[-0.082, 0.082]$. Pooled, it ranks above every other row. The
@@ -378,12 +394,18 @@ asks whether the groups are useful: if a model is retrained on new scenarios
 written from them, does it fail less? This test has its own plan, tagged
 % date: plan approved and tagged 2026-12-04 (docs/prereg-closed-loop.md, Status)
 \code{closed-loop-prereg-v1} on 2026-12-04, before any retrained model drove a
-Fail2Drive route. This section reports its first lane. The second lane
-(TransFuser++) has not been read.
+Fail2Drive route. This section reports its first lane, Lane P.
+% fact check 2026-12-24: said Lane T "has not been read"; measured: Lane T scored 2026-12-09, A2 323/405 = 79.8%, A0 354/405 = 87.4%, A0 - A2 +7.65 [0.00, 16.30] points, one-sided p 0.027 against its Holm level 0.025; A1 +6.2, A3 +8.6, descriptive (results/closed-loop/score-T.json, holm.json; docs/JOURNAL.md 2026-12-09)
+The second lane, on TransFuser++, was read once on 2026-12-09. Its
+caption-targeted version failed 79.8\% of drives against the released model's
+87.4\%, a difference of $+7.7$ points $[0.0, 16.3]$ with one-sided $p = 0.027$.
+That misses 0.025, the level the plan's correction over the two lanes sets, and
+its generic and hazard-targeted versions gained about as much (descriptive).
 
 \paragraph{Design.}
-The lane uses PlanT~2.0, a planner that drives from a list of the objects
-around the car. (No citation for it has been checked yet.)
+% fact check 2026-12-24: said "No citation for it has been checked yet"; cite audit r3 checked arXiv 2511.07292 (results/h21/cite-audit-neurips-20261209-r3.md; docs/mock-paper/neurips/refs.bib, gerstenecker2025plant2)
+The lane uses PlanT~2.0~\cite{gerstenecker2025plant2}, a planner that drives
+from a list of the objects around the car.
 % design: K = 3 modes, F = 34,000 frames per arm, 20% targeted (docs/prereg-closed-loop.md, sections 2-3)
 % design: discovery pool = 200 Fail2Drive routes, seeds 101-103 (docs/prereg-closed-loop.md, section 3)
 The caption view grouped PlanT's failures on a discovery pool, the 200
@@ -457,9 +479,12 @@ from chance.
 \section{What this does and does not show}
 \label{sec:shows}
 
-The pre-registered caption row is the only method that ranks above behaviour on
-the blind model. It reads camera frames through an outside model and not the
-driving model's activations. No activation method is shown to rank above
+% fact check 2026-12-24: said the caption row "is the only method that ranks above behaviour on the blind model"; B3-infraction +0.015 [0.002, 0.042] does too (comparison-table.md, Final UniAD read); H28 as in Section 3 (results/h28/read-s27-31.json)
+The pre-registered caption row ranks above behaviour on the blind model, and of
+the other rows only the infraction log does, by small margins. The caption row
+reads camera frames through an outside model and not the driving model's
+activations, and on five fresh SimLingo seeds its lead is not shown again
+(H28). No activation method is shown to rank above
 behaviour on that model. The two new activation views tie it with wide
 intervals, one frozen finalist ties it and the other sits slightly below it.
 On the blind model no row clearly beats random groups. The test sits at the
@@ -494,17 +519,24 @@ bootstrap run. That variation was not measured.
         of 837 failures. One unit can move the score a long way, as the interim
         read showed.
   % measured: 219 tries at the views tag (docs/prereg-views.md, Rows)
+  % fact check 2026-12-24: said the leads "are inflated"; measured: leave-one-seed-out inflation +0.042, -0.058, +0.008 over 53 candidates, mixed signs, no conclusion (results/h21/selection-inflation/report.md, table; research/findings.md item 2)
   \item The three new rows are 3 of 219 scored configurations. The finalists
-        were chosen from those, so their development leads are inflated.
+        were chosen from those, so their development leads may be inflated. A
+        leave-one-seed-out check on SimLingo found mixed signs ($+0.042$,
+        $-0.058$, $+0.008$) and no conclusion.
   \item Known Fail2Drive types stand in for unknown failure groups, and all
         driving is in simulation.
   \item The chance check is post hoc, and its bar was chosen after the scores
         were seen.
   \item The independent rescore of Table~\ref{tab:final} waits for the rows'
         groups from Chris. Until it runs, every cell is one scorer's output.
-  \item The closed-loop result is one lane, one training seed and one set of
-        hyperparameters fixed without tuning. The TransFuser++ lane, the
-        Bench2Drive check (H4) and the second training seed are not yet read.
+  % fact check 2026-12-24: said one lane and "TransFuser++ lane, H4 not yet read"; measured: H4 (A2 - A0 driving score) Lane P -1.39 [-3.81, 1.01], one-sided lower bound -3.42, not non-inferior; Lane T +1.88 [-1.83, 5.30], lower bound -1.18, non-inferior; both post hoc rescores after faulty first reads (results/closed-loop/checks-P-fixed.json, checks-T-fixed.json; research/findings.md items 6-7); no seed-2 score in results/closed-loop/
+  \item The closed-loop result is two lanes, each on one training seed and one
+        set of hyperparameters fixed without tuning. The second training seed
+        is not yet read. The Bench2Drive check (H4), rescored post hoc after
+        faults in its first read, shows non-inferiority for Lane T ($+1.9$
+        $[-1.8, 5.3]$) but not for Lane P ($-1.4$ $[-3.8, 1.0]$, lower bound
+        $-3.4$ against a margin of $-2$).
         Lane P's rule audit of its training data ran after its fine-tunes; it
         passed.
 \end{itemize}
@@ -542,15 +574,18 @@ Date & Event \\
 2026-12-04 & Closed-loop plan \code{closed-loop-prereg-v1}; Lane P frozen \\
 % date: 2026-12-06, commit caee3cc (results/closed-loop/score-P.json; docs/JOURNAL.md, 2026-12-06)
 2026-12-06 & Lane P scored once: H1 not supported, H2 not tested \\
+% fact check 2026-12-24: replaces "Open: Lane T closed-loop read; H4 on Bench2Drive"; date 2026-12-09 (docs/JOURNAL.md, "Lane T scored"; results/closed-loop/score-T.json, holm.json)
+2026-12-09 & Lane T scored once: H1 misses the corrected level \\
+% date: 2026-12-24, plan 7c8b2b77, result 6bbb8252 (results/h28/report.md)
+2026-12-24 & H28: caption lead on fresh SimLingo seeds not shown \\
 Open & Independent rescore, B1, per-row label shuffles: wait for the rows' groups \\
-Open & Lane T (TransFuser++) closed-loop read; H4 on Bench2Drive \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \begingroup\small
 \bibliographystyle{plain}
-\bibliography{../paper/refs}
+\bibliography{neurips/refs}
 \endgroup
 
 \end{document}
