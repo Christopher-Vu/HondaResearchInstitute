@@ -1,16 +1,15 @@
 goal: "Findings presentable at a NeurIPS-level venue (Jerry, 2026-12-07)"
 deliverables:
-  neurips_mock_paper: docs/mock-paper/neurips/  # four critic passes, last found nothing material (2026-12-07)
+  neurips_mock_paper: docs/mock-paper/neurips/  # latest review: r47 (2026-12-23), results/h21/review-20261223-r47.md
   figures: docs/mock-paper/figures/make_figures.py  # forest, transfer, closed-loop; self-checked against sources
 hypotheses:
   F1_caption_beats_behaviour: {status: supported, kind: pre-registered, source: docs/research/comparison-table.md}
   F2b_selection_inside_simlingo: {status: "no conclusion (mixed signs)", kind: post-hoc protocol-first, source: results/h21/selection-inflation/report.md}
   F2_what_held_on_blind: {status: descriptive, kind: post-hoc, note: "finalists fell below floor; unsearched baselines fell too; not on TF++", source: dashboard/src/data/transfer.json}
   F3_closed_loop_P: {status: not supported (tie), kind: pre-registered, source: results/closed-loop/score-P.json}
-  F3_closed_loop_T: {status: waiting, note: "Lane T eval on V100, A2 done, A3/A1 queued (2026-12-07)"}
+  F3_closed_loop_T: {status: "not supported (missed the corrected level)", kind: pre-registered, note: "scored 2026-12-09: A2 79.8% against A0 87.4%, +7.7 points [0.0, 16.3], p 0.027 where 0.025 was needed", source: results/closed-loop/score-T.json}
   F4_fourth_model_replication: {status: dropped, note: "needs Chris; Jerry said to stop waiting (2026-12-07)"}
-  H27_fresh_seeds: {status: "no_conclusion (m23 ratio 1.27); read3 pending", result: results/h27/report.md, protocol: docs/research/experiments/h27-fresh-seeds/protocol.md, jobs: "s27 A40 drive 42743448 score 42743449; s28/s29 A5000 drives 42759535/42759536 scores 42759537/42759538; cache 42759539 read 42759540; cache29 42759541 read3 42759542", cost_estimate_su: 1100, deadline: "savio3 reservation 2026-12-10 09:00 PT"}
+  H27_fresh_seeds: {status: "no_conclusion (m23 ratio 1.27); descriptive three-seed read done 2026-12-11 (m23 2.78, results/h27/read3.json)", result: results/h27/report.md, protocol: docs/research/experiments/h27-fresh-seeds/protocol.md, jobs: "s27 A40 drive 42743448 score 42743449; s28/s29 A5000 drives 42759535/42759536 scores 42759537/42759538; cache 42759539 read 42759540; cache29 42759541 read3 42759542", cost_estimate_su: 1100}
+  H27b_fresh_seeds_30_31: {status: "driving since 2026-12-23, no result yet", kind: "own rule, locked before any route", protocol: docs/research/experiments/h27b-seeds-30-31/protocol.md, jobs: "s30 A5000 drive 43759703; s31 A40 drive 43759704", cost_estimate_su: 800}
 waiting_on_chris:
   - "per-rollout Lane P records (issue 9 comment 7503305962)"
-  - "Lane P H3/H4 status"
-  - "fourth-model proposal"

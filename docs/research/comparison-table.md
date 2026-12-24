@@ -35,7 +35,7 @@ Reading:
 - **The interim's UniAD lead did not hold.** `query-mean` on PedestriansOnRoad fell from 0.42 (interim, 14 failing
   routes in one cluster) to 0.07 with all 16 failing routes among 837 failures; per-unit final scores: `query-mean`
   0.07 / 0.09 / 0.05 (Ped / RightConstr / Wall), `img-mean` 0.03 / 0.11 / 0.05, B3-behaviour 0.04 / 0.02 / 0.07.
-- The only row above behaviour everywhere on UniAD is B3-infraction (the infraction log), by small margins.
+- Besides caption, the only row above behaviour everywhere on UniAD is B3-infraction (the infraction log), by small margins.
 - m23/m40 again lead only when Wall is in (pooled all-rule), as on dev and TF++.
 
 The interim tables below are kept as recorded; they are superseded for UniAD and pooled by this section.
@@ -113,8 +113,8 @@ m23/m40 gain on "all rule" units mostly through Wall, which is why Wall is out o
   this table. The views are 3 of the 219. Selection is corrected by re-selecting the best new view in every bootstrap
   draw.
 - SimLingo and TF++ outcomes were read before these rows were scored; only UniAD is blind.
-- Units are small (4–46 failing routes per gap; UniAD primary has 3 units), so intervals are wide and per-unit swings
-  are large.
+- Units are small, so intervals are wide and per-unit swings are large. SimLingo's seven primary units hold 6 to 46
+  failing routes. UniAD's two in the final read hold 16 and 11; its interim read had 3 units.
 - The caption row uses an external language model (Claude Opus 5.5) on camera frames: it is a strong
   "describe what's in view" baseline, not a readout of the driving model's internals.
 
