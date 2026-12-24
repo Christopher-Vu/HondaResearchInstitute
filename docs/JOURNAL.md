@@ -3,6 +3,33 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Code audit r37: H28's caption read checks out line by line, with two rounding fixes and one hidden choice
+
+H28 tested the caption row on five fresh SimLingo seeds. The caption row groups a language model's descriptions of the
+last camera frames before each failure. Its locked answer was "not shown": the lead over behaviour is +0.021, and its
+95% range runs from -0.027 to 0.062. This audit read the whole pipeline against its plan: the commit order, the reader,
+the captioner, how the descriptions became groups, and the labels on the post hoc numbers. Then it rescored H28 with new
+code written from the plan's text alone.
+
+- **The answer holds (measured).** The new scorer gives every stored number to within 0.00001 on all three pools and in
+  both rounds of descriptions. Over 20 other bootstrap seeds (a bootstrap redraws the pairs of routes at random to give
+  the range), the answer stays "not shown". The plan was committed before the laptop's copy of any real frame was
+  written. The second-round plan was committed before its first answer.
+- **No step that makes the groups sees a label.** The describer gets only four frames under a scrambled id, and the
+  grouper gets only the descriptions. All 36 grouping inputs were rebuilt from the descriptions and match their recorded
+  checksums.
+- **Corrected.** The H28 report printed two numbers from rounded inputs: 0.150 for 0.149, and 0.090 for 0.089. Its count of
+  routes left out of the groups was incomplete. No interval or answer changed (`docs/WHAT_BROKE.md`).
+- **Found.** Groups of equal size are put in order by their names, so by spelling. With the opposite order the lead is
+  +0.016 instead of +0.021, and the answer is the same. The same rule orders every caption result in the study. Nobody
+  has measured it on the test pools, because their groups are on Savio.
+- **Left open.** The frame export's own time and the frame spacing need Savio. `research/findings.md` belongs to another
+  worker this round, so the audit proposes a line for it.
+
+Report: `results/h21/code-audit-20261224-r37.md`; scripts and outputs in `results/h21/code-audit-20261224-r37/`.
+
+---
+
 ## 2026-12-24 — Review round 50: the mock paper now says that the caption lead was not shown again on fresh drives
 
 The mock paper (an agent draft for internal review, not the real paper) said that groups made from descriptions of camera frames beat groups made from the car's

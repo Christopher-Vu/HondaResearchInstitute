@@ -13,7 +13,7 @@ show that the two leads differ. The plan's guess was `replicates`, at 75%.
 | Pool | Caption | B3-behaviour | Difference | Times random | Rule's word |
 |---|---:|---:|---|---:|---|
 | **Seeds 27 to 31 (primary)** | 0.167 | 0.147 | **+0.021 [-0.027, 0.062]** | 2.44 | `not_shown` |
-| Seeds 27 to 29 (secondary) | 0.200 | 0.150 | +0.051 [-0.061, 0.121] | 2.38 | `not_shown` |
+| Seeds 27 to 29 (secondary) | 0.200 | 0.149 | +0.051 [-0.061, 0.121] | 2.38 | `not_shown` |
 | Seeds 30 and 31 (secondary) | 0.228 | 0.172 | +0.056 [0.013, 0.111] | 2.27 | `replicates` |
 
 The two secondary pools add up to the primary one, so they are not extra evidence. The protocol gives them no bearing on the result.
@@ -63,7 +63,7 @@ includes 0 without the Animals unit: +0.069 [-0.009, 0.131], and +0.053 [-0.005,
 
 The random order is the mean over all orders, and the best order is chosen with the answer in hand. Size order is not shown to score below a random order on any
 pool, and scores above it on seeds 27 to 29. Of the 0.129 between the locked and order-free scores on the primary pool, 0.040 is out of reach for any order:
-caption groups do not overlap, so the types need different groups, and these cannot all come first. A better ranking rule could gain at most 0.090. All of this was looked at after the locked result, so it is a lead to test and not a finding.
+caption groups do not overlap, so the types need different groups, and these cannot all come first. A better ranking rule could gain at most 0.089. All of this was looked at after the locked result, so it is a lead to test and not a finding.
 
 ## Checks
 
@@ -72,11 +72,16 @@ caption groups do not overlap, so the types need different groups, and these can
 - **Blank run:** on grey frames the describer said it could see nothing (`records/blank.json`).
 - **Model:** every call reports `claude-opus-5-5`, no tools and no servers. Two answers in round 1 and three in round 2 came without
   the asked-for JSON and were sent again.
-- **Grouping:** 59, 60 and 56 groups; 1 invented id. In one round 2 run 15 of 315 routes were left out of every group.
-- **Group names:** 34 of 59, 36 of 60 and 34 of 56 match the frozen list of type synonyms.
+- **Grouping:** 59, 60 and 56 groups in round 1, and 60 per pool in round 2. One id was invented, a miscopy of a real one. In round 1
+  one route was left out of every group in each of two runs. In round 2, 15 of 315 routes were left out in one run and 2 in another.
+- **Group names:** 34 of 59, 36 of 60 and 34 of 56 match the frozen list of type synonyms. In round 2, 33, 34 and 43 of 60 match.
 - **Reader:** with B3-behaviour's groups in place of the captions it gives exactly 0, and it repeats H27b's five-seed numbers.
 - **Recount:** separate code (`recount.py`) with other random draws (600, seed 7) gives the same scores and +0.021 [-0.024, 0.060], +0.051 [-0.059, 0.115]
   and +0.056 [0.016, 0.110].
+- **Code audit r37** (`results/h21/code-audit-20261224-r37.md`): a third scorer, written from the plan's text, gives every stored cell
+  to within 0.00001. It corrected two printed numbers: B3-behaviour scores 0.149 on seeds 27 to 29, not 0.150, and the
+  best order can add 0.089, not 0.090. It also completed the grouping counts above. Groups of equal size are ranked by
+  name. With the reverse name order, the primary lead is +0.016 [-0.029, 0.059], and no pool's word changes.
 
 ## Files
 

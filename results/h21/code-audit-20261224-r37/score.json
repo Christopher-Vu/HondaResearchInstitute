@@ -1,0 +1,811 @@
+{
+ "h27": {
+  "s27-31": {
+   "routes": 963,
+   "failing": 315,
+   "pairs": 100,
+   "units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestrianCrowd",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "axis_routes_outside_pool": {
+    "r1": 0,
+    "r2": 0,
+    "both": 0,
+    "B3_behaviour": 0,
+    "B3_infraction": 0,
+    "m23": 0,
+    "query-mean": 0
+   },
+   "scores": {
+    "r1": 0.167498,
+    "r2": 0.169583,
+    "both": 0.168716,
+    "B3_behaviour": 0.146698,
+    "B3_infraction": 0.167667,
+    "m23": 0.215785,
+    "query-mean": 0.194857
+   },
+   "caption_minus_B3_behaviour": {
+    "r1": {
+     "delta": 0.0208,
+     "interval": [
+      -0.027037,
+      0.061781
+     ],
+     "word": "not_shown"
+    },
+    "r2": {
+     "delta": 0.022885,
+     "interval": [
+      -0.014338,
+      0.06739
+     ],
+     "word": "not_shown"
+    },
+    "both": {
+     "delta": 0.022018,
+     "interval": [
+      -0.021162,
+      0.063504
+     ],
+     "word": "not_shown"
+    }
+   },
+   "r1_minus": {
+    "B3_infraction": {
+     "delta": -0.000169,
+     "interval": [
+      -0.038432,
+      0.036076
+     ]
+    },
+    "m23": {
+     "delta": -0.048287,
+     "interval": [
+      -0.108415,
+      0.021495
+     ]
+    },
+    "query-mean": {
+     "delta": -0.027359,
+     "interval": [
+      -0.083358,
+      0.026599
+     ]
+    }
+   },
+   "without_unit": {
+    "r1:F2D_Animals": {
+     "delta": 0.026625,
+     "interval": [
+      -0.028893,
+      0.075651
+     ]
+    },
+    "r1:F2D_BadParking": {
+     "delta": 0.02631,
+     "interval": [
+      -0.03248,
+      0.074953
+     ]
+    },
+    "r1:F2D_CustomObstacles": {
+     "delta": -0.009521,
+     "interval": [
+      -0.068394,
+      0.043254
+     ]
+    },
+    "r1:F2D_FullyBlocked": {
+     "delta": 0.002269,
+     "interval": [
+      -0.034344,
+      0.053182
+     ]
+    },
+    "r1:F2D_PedestrianCrowd": {
+     "delta": 0.037994,
+     "interval": [
+      -0.018995,
+      0.085419
+     ]
+    },
+    "r1:F2D_PedestriansOnRoad": {
+     "delta": 0.021628,
+     "interval": [
+      -0.032772,
+      0.070045
+     ]
+    },
+    "r1:F2D_RightConstruction": {
+     "delta": 0.035109,
+     "interval": [
+      -0.023349,
+      0.072543
+     ]
+    },
+    "r2:F2D_Animals": {
+     "delta": 0.020383,
+     "interval": [
+      -0.023171,
+      0.072848
+     ]
+    },
+    "r2:F2D_BadParking": {
+     "delta": 0.030504,
+     "interval": [
+      -0.01632,
+      0.078015
+     ]
+    },
+    "r2:F2D_CustomObstacles": {
+     "delta": -0.001293,
+     "interval": [
+      -0.045365,
+      0.046708
+     ]
+    },
+    "r2:F2D_FullyBlocked": {
+     "delta": 0.018038,
+     "interval": [
+      -0.015011,
+      0.06978
+     ]
+    },
+    "r2:F2D_PedestrianCrowd": {
+     "delta": 0.039643,
+     "interval": [
+      -0.007154,
+      0.09121
+     ]
+    },
+    "r2:F2D_PedestriansOnRoad": {
+     "delta": 0.017032,
+     "interval": [
+      -0.027654,
+      0.072138
+     ]
+    },
+    "r2:F2D_RightConstruction": {
+     "delta": 0.037179,
+     "interval": [
+      -0.010453,
+      0.077418
+     ]
+    }
+   },
+   "order_free": {
+    "r1": {
+     "score": 0.296703,
+     "minus_B3_behaviour": {
+      "delta": 0.106068,
+      "interval": [
+       0.033497,
+       0.173573
+      ]
+     },
+     "minus_m23": {
+      "delta": 0.027353,
+      "interval": [
+       -0.077789,
+       0.126493
+      ]
+     }
+    },
+    "r2": {
+     "score": 0.283412,
+     "minus_B3_behaviour": {
+      "delta": 0.092776,
+      "interval": [
+       0.032715,
+       0.161814
+      ]
+     },
+     "minus_m23": {
+      "delta": 0.014061,
+      "interval": [
+       -0.082208,
+       0.114043
+      ]
+     }
+    },
+    "both": {
+     "score": 0.286899,
+     "minus_B3_behaviour": {
+      "delta": 0.096263,
+      "interval": [
+       0.032875,
+       0.164392
+      ]
+     },
+     "minus_m23": {
+      "delta": 0.017548,
+      "interval": [
+       -0.081251,
+       0.114558
+      ]
+     }
+    },
+    "r1:without_Animals": {
+     "delta": 0.068967,
+     "interval": [
+      -0.008943,
+      0.130825
+     ]
+    },
+    "r2:without_Animals": {
+     "delta": 0.05346,
+     "interval": [
+      -0.005359,
+      0.10996
+     ]
+    }
+   },
+   "r1_ties_reversed": {
+    "delta": 0.015586,
+    "interval": [
+     -0.028614,
+     0.05868
+    ]
+   },
+   "orders_point": {
+    "r1": {
+     "random_order": 0.181953,
+     "best_order": 0.256592,
+     "order_free": 0.296703
+    },
+    "r2": {
+     "random_order": 0.171915,
+     "best_order": 0.245837,
+     "order_free": 0.283412
+    }
+   }
+  },
+  "s27-29": {
+   "routes": 589,
+   "failing": 188,
+   "pairs": 100,
+   "units": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "axis_routes_outside_pool": {
+    "r1": 0,
+    "r2": 0,
+    "B3_behaviour": 0,
+    "B3_infraction": 0,
+    "m23": 0,
+    "query-mean": 0
+   },
+   "scores": {
+    "r1": 0.200418,
+    "r2": 0.194232,
+    "B3_behaviour": 0.149455,
+    "B3_infraction": 0.177809,
+    "m23": 0.234409,
+    "query-mean": 0.232227
+   },
+   "caption_minus_B3_behaviour": {
+    "r1": {
+     "delta": 0.050964,
+     "interval": [
+      -0.061105,
+      0.121307
+     ],
+     "word": "not_shown"
+    },
+    "r2": {
+     "delta": 0.044777,
+     "interval": [
+      -0.067244,
+      0.112445
+     ],
+     "word": "not_shown"
+    }
+   },
+   "r1_minus": {
+    "B3_infraction": {
+     "delta": 0.022609,
+     "interval": [
+      -0.048533,
+      0.083256
+     ]
+    },
+    "m23": {
+     "delta": -0.033991,
+     "interval": [
+      -0.110796,
+      0.052602
+     ]
+    },
+    "query-mean": {
+     "delta": -0.031808,
+     "interval": [
+      -0.112379,
+      0.050411
+     ]
+    }
+   },
+   "without_unit": {
+    "r1:F2D_BadParking": {
+     "delta": 0.071608,
+     "interval": [
+      -0.079311,
+      0.14952
+     ]
+    },
+    "r1:F2D_CustomObstacles": {
+     "delta": 0.021052,
+     "interval": [
+      -0.126562,
+      0.11343
+     ]
+    },
+    "r1:F2D_FullyBlocked": {
+     "delta": 0.035896,
+     "interval": [
+      -0.029295,
+      0.120265
+     ]
+    },
+    "r1:F2D_PedestriansOnRoad": {
+     "delta": 0.044532,
+     "interval": [
+      -0.100267,
+      0.127638
+     ]
+    },
+    "r1:F2D_RightConstruction": {
+     "delta": 0.080092,
+     "interval": [
+      -0.06526,
+      0.148498
+     ]
+    },
+    "r2:F2D_BadParking": {
+     "delta": 0.069739,
+     "interval": [
+      -0.074568,
+      0.142493
+     ]
+    },
+    "r2:F2D_CustomObstacles": {
+     "delta": 0.009238,
+     "interval": [
+      -0.135914,
+      0.094878
+     ]
+    },
+    "r2:F2D_FullyBlocked": {
+     "delta": 0.033978,
+     "interval": [
+      -0.019601,
+      0.116462
+     ]
+    },
+    "r2:F2D_PedestriansOnRoad": {
+     "delta": 0.033249,
+     "interval": [
+      -0.106625,
+      0.115437
+     ]
+    },
+    "r2:F2D_RightConstruction": {
+     "delta": 0.073932,
+     "interval": [
+      -0.06899,
+      0.140888
+     ]
+    }
+   },
+   "order_free": {
+    "r1": {
+     "score": 0.255444,
+     "minus_B3_behaviour": {
+      "delta": 0.053041,
+      "interval": [
+       -0.102299,
+       0.140612
+      ]
+     },
+     "minus_m23": {
+      "delta": -0.055643,
+      "interval": [
+       -0.178095,
+       0.063339
+      ]
+     }
+    },
+    "r2": {
+     "score": 0.25186,
+     "minus_B3_behaviour": {
+      "delta": 0.049457,
+      "interval": [
+       -0.072982,
+       0.143468
+      ]
+     },
+     "minus_m23": {
+      "delta": -0.059227,
+      "interval": [
+       -0.167875,
+       0.065491
+      ]
+     }
+    }
+   },
+   "r1_ties_reversed": {
+    "delta": 0.047364,
+    "interval": [
+     -0.065403,
+     0.11658
+    ]
+   },
+   "orders_point": {
+    "r1": {
+     "random_order": 0.159956,
+     "best_order": 0.233627,
+     "order_free": 0.255444
+    },
+    "r2": {
+     "random_order": 0.159096,
+     "best_order": 0.232405,
+     "order_free": 0.25186
+    }
+   }
+  },
+  "s30-31": {
+   "routes": 374,
+   "failing": 127,
+   "pairs": 100,
+   "units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad"
+   ],
+   "axis_routes_outside_pool": {
+    "r1": 0,
+    "r2": 0,
+    "B3_behaviour": 0,
+    "B3_infraction": 0,
+    "m23": 0,
+    "query-mean": 0
+   },
+   "scores": {
+    "r1": 0.228454,
+    "r2": 0.21785,
+    "B3_behaviour": 0.172147,
+    "B3_infraction": 0.206943,
+    "m23": 0.219891,
+    "query-mean": 0.177182
+   },
+   "caption_minus_B3_behaviour": {
+    "r1": {
+     "delta": 0.056307,
+     "interval": [
+      0.013433,
+      0.111297
+     ],
+     "word": "replicates"
+    },
+    "r2": {
+     "delta": 0.045703,
+     "interval": [
+      0.002172,
+      0.100972
+     ],
+     "word": "replicates"
+    }
+   },
+   "r1_minus": {
+    "B3_infraction": {
+     "delta": 0.021511,
+     "interval": [
+      -0.022262,
+      0.070312
+     ]
+    },
+    "m23": {
+     "delta": 0.008563,
+     "interval": [
+      -0.060746,
+      0.092773
+     ]
+    },
+    "query-mean": {
+     "delta": 0.051272,
+     "interval": [
+      -0.024089,
+      0.111164
+     ]
+    }
+   },
+   "without_unit": {
+    "r1:F2D_Animals": {
+     "delta": 0.08194,
+     "interval": [
+      0.027903,
+      0.146881
+     ]
+    },
+    "r1:F2D_BadParking": {
+     "delta": 0.064177,
+     "interval": [
+      0.019264,
+      0.120082
+     ]
+    },
+    "r1:F2D_CustomObstacles": {
+     "delta": 0.011953,
+     "interval": [
+      -0.031192,
+      0.076009
+     ]
+    },
+    "r1:F2D_FullyBlocked": {
+     "delta": 0.054093,
+     "interval": [
+      -0.001762,
+      0.119114
+     ]
+    },
+    "r1:F2D_PedestriansOnRoad": {
+     "delta": 0.06965,
+     "interval": [
+      0.012211,
+      0.143462
+     ]
+    },
+    "r2:F2D_Animals": {
+     "delta": 0.075926,
+     "interval": [
+      0.018348,
+      0.142266
+     ]
+    },
+    "r2:F2D_BadParking": {
+     "delta": 0.04932,
+     "interval": [
+      0.003124,
+      0.108033
+     ]
+    },
+    "r2:F2D_CustomObstacles": {
+     "delta": 0.000191,
+     "interval": [
+      -0.041073,
+      0.061211
+     ]
+    },
+    "r2:F2D_FullyBlocked": {
+     "delta": 0.041109,
+     "interval": [
+      -0.011889,
+      0.10645
+     ]
+    },
+    "r2:F2D_PedestriansOnRoad": {
+     "delta": 0.062786,
+     "interval": [
+      0.004658,
+      0.136697
+     ]
+    }
+   },
+   "order_free": {
+    "r1": {
+     "score": 0.343007,
+     "minus_B3_behaviour": {
+      "delta": 0.118232,
+      "interval": [
+       0.046936,
+       0.218372
+      ]
+     },
+     "minus_m23": {
+      "delta": 0.059601,
+      "interval": [
+       -0.057171,
+       0.199086
+      ]
+     }
+    },
+    "r2": {
+     "score": 0.328045,
+     "minus_B3_behaviour": {
+      "delta": 0.10327,
+      "interval": [
+       0.030574,
+       0.201558
+      ]
+     },
+     "minus_m23": {
+      "delta": 0.04464,
+      "interval": [
+       -0.070324,
+       0.184947
+      ]
+     }
+    },
+    "r1:without_Animals": {
+     "delta": 0.095842,
+     "interval": [
+      0.031623,
+      0.192829
+     ]
+    },
+    "r2:without_Animals": {
+     "delta": 0.077139,
+     "interval": [
+      0.015335,
+      0.168984
+     ]
+    }
+   },
+   "r1_ties_reversed": {
+    "delta": 0.044919,
+    "interval": [
+     0.005451,
+     0.096511
+    ]
+   },
+   "orders_point": {
+    "r1": {
+     "random_order": 0.217695,
+     "best_order": 0.308447,
+     "order_free": 0.343007
+    },
+    "r2": {
+     "random_order": 0.202306,
+     "best_order": 0.295481,
+     "order_free": 0.328045
+    }
+   }
+  }
+ },
+ "own": {
+  "s27-31": {
+   "routes": 963,
+   "failing": 315,
+   "pairs": 100,
+   "units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestrianCrowd",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "axis_routes_outside_pool": {
+    "r1": 0,
+    "r2": 0,
+    "both": 0,
+    "B3_behaviour": 0
+   },
+   "scores": {
+    "r1": 0.167498,
+    "r2": 0.169583,
+    "both": 0.168716,
+    "B3_behaviour": 0.146698
+   },
+   "caption_minus_B3_behaviour": {
+    "r1": {
+     "delta": 0.0208,
+     "interval": [
+      -0.0239,
+      0.063547
+     ],
+     "word": "not_shown"
+    },
+    "r2": {
+     "delta": 0.022885,
+     "interval": [
+      -0.017353,
+      0.068951
+     ],
+     "word": "not_shown"
+    },
+    "both": {
+     "delta": 0.022018,
+     "interval": [
+      -0.019878,
+      0.064725
+     ],
+     "word": "not_shown"
+    }
+   }
+  },
+  "s27-29": {
+   "routes": 589,
+   "failing": 188,
+   "pairs": 100,
+   "units": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "axis_routes_outside_pool": {
+    "r1": 0,
+    "r2": 0,
+    "B3_behaviour": 0
+   },
+   "scores": {
+    "r1": 0.200418,
+    "r2": 0.194232,
+    "B3_behaviour": 0.149455
+   },
+   "caption_minus_B3_behaviour": {
+    "r1": {
+     "delta": 0.050964,
+     "interval": [
+      -0.065336,
+      0.123416
+     ],
+     "word": "not_shown"
+    },
+    "r2": {
+     "delta": 0.044777,
+     "interval": [
+      -0.066751,
+      0.115573
+     ],
+     "word": "not_shown"
+    }
+   }
+  },
+  "s30-31": {
+   "routes": 374,
+   "failing": 127,
+   "pairs": 100,
+   "units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad"
+   ],
+   "axis_routes_outside_pool": {
+    "r1": 0,
+    "r2": 0,
+    "B3_behaviour": 0
+   },
+   "scores": {
+    "r1": 0.228454,
+    "r2": 0.21785,
+    "B3_behaviour": 0.172147
+   },
+   "caption_minus_B3_behaviour": {
+    "r1": {
+     "delta": 0.056307,
+     "interval": [
+      0.015579,
+      0.11258
+     ],
+     "word": "replicates"
+    },
+    "r2": {
+     "delta": 0.045703,
+     "interval": [
+      0.004588,
+      0.100202
+     ],
+     "word": "replicates"
+    }
+   }
+  }
+ }
+}

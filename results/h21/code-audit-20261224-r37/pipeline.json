@@ -1,0 +1,705 @@
+{
+ "mapping": {
+  "ids": 315,
+  "ids_12_hex": true,
+  "routes_unique": true,
+  "four_frames": true,
+  "routes_equal_failing": true,
+  "missing_frames": [],
+  "frame_folders_equal_ids": true,
+  "file_names_in_folders": [
+   "f0.png",
+   "f1.png",
+   "f2.png",
+   "f3.png"
+  ],
+  "raw_mapping_equal": true,
+  "mapping_outside_frames": true
+ },
+ "frames": {
+  "frame_sets": 315,
+  "frames": 1260,
+  "widths": [
+   640
+  ],
+  "results/h28/records/describe.json": {
+   "requests": 315,
+   "hashes_equal": true,
+   "sent_in_id_order": true
+  },
+  "results/h28/round2/records/describe.json": {
+   "requests": 315,
+   "hashes_equal": true,
+   "sent_in_id_order": true
+  }
+ },
+ "records": {
+  "results/h28/records/describe.json": {
+   "prompt_is_api": true,
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "system": "You are a helpful assistant.",
+   "ok": 315,
+   "requests": 315,
+   "attempts": 317,
+   "resent": 2,
+   "failed_attempts": [
+    "no json",
+    "no json"
+   ],
+   "max_attempts": 2,
+   "tools_all_empty": true,
+   "mcp_all_empty": true,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "results/h28/records/group-f.json": {
+   "prompt_is_api": true,
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "system": "You are a helpful assistant.",
+   "ok": 6,
+   "requests": 6,
+   "attempts": 6,
+   "resent": 0,
+   "failed_attempts": [],
+   "max_attempts": 1,
+   "tools_all_empty": true,
+   "mcp_all_empty": true,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "results/h28/records/group-g.json": {
+   "prompt_is_api": true,
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "system": "You are a helpful assistant.",
+   "ok": 6,
+   "requests": 6,
+   "attempts": 6,
+   "resent": 0,
+   "failed_attempts": [],
+   "max_attempts": 1,
+   "tools_all_empty": true,
+   "mcp_all_empty": true,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "results/h28/records/group-h.json": {
+   "prompt_is_api": true,
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "system": "You are a helpful assistant.",
+   "ok": 6,
+   "requests": 6,
+   "attempts": 6,
+   "resent": 0,
+   "failed_attempts": [],
+   "max_attempts": 1,
+   "tools_all_empty": true,
+   "mcp_all_empty": true,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "results/h28/round2/records/describe.json": {
+   "prompt_is_api": true,
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "system": "You are a helpful assistant.",
+   "ok": 315,
+   "requests": 315,
+   "attempts": 318,
+   "resent": 3,
+   "failed_attempts": [
+    "json without the asked-for keys",
+    "no json",
+    "json without the asked-for keys"
+   ],
+   "max_attempts": 2,
+   "tools_all_empty": true,
+   "mcp_all_empty": true,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "results/h28/round2/records/group-f.json": {
+   "prompt_is_api": true,
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "system": "You are a helpful assistant.",
+   "ok": 6,
+   "requests": 6,
+   "attempts": 6,
+   "resent": 0,
+   "failed_attempts": [],
+   "max_attempts": 1,
+   "tools_all_empty": true,
+   "mcp_all_empty": true,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "results/h28/round2/records/group-g.json": {
+   "prompt_is_api": true,
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "system": "You are a helpful assistant.",
+   "ok": 6,
+   "requests": 6,
+   "attempts": 6,
+   "resent": 0,
+   "failed_attempts": [],
+   "max_attempts": 1,
+   "tools_all_empty": true,
+   "mcp_all_empty": true,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "results/h28/round2/records/group-h.json": {
+   "prompt_is_api": true,
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "system": "You are a helpful assistant.",
+   "ok": 6,
+   "requests": 6,
+   "attempts": 6,
+   "resent": 0,
+   "failed_attempts": [],
+   "max_attempts": 1,
+   "tools_all_empty": true,
+   "mcp_all_empty": true,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ },
+ "captions": {
+  "round1": {
+   "f_equals_raw_answers": true,
+   "keys": [
+    "id",
+    "mode",
+    "model",
+    "reason",
+    "scene"
+   ],
+   "f": {
+    "captions": 315,
+    "ids_are_pool_seeds": true,
+    "text_equals_pool_f": true
+   },
+   "g": {
+    "captions": 188,
+    "ids_are_pool_seeds": true,
+    "text_equals_pool_f": true
+   },
+   "h": {
+    "captions": 127,
+    "ids_are_pool_seeds": true,
+    "text_equals_pool_f": true
+   }
+  },
+  "round2": {
+   "f_equals_raw_answers": true,
+   "keys": [
+    "id",
+    "mode",
+    "model",
+    "reason",
+    "scene"
+   ],
+   "f": {
+    "captions": 315,
+    "ids_are_pool_seeds": true,
+    "text_equals_pool_f": true
+   },
+   "g": {
+    "captions": 188,
+    "ids_are_pool_seeds": true,
+    "text_equals_pool_f": true
+   },
+   "h": {
+    "captions": 127,
+    "ids_are_pool_seeds": true,
+    "text_equals_pool_f": true
+   }
+  }
+ },
+ "inputs": {
+  "round1:f": {
+   "0": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "1": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "2": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "3": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "4": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "5": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   }
+  },
+  "round1:g": {
+   "0": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "1": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "2": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "3": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "4": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "5": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   }
+  },
+  "round1:h": {
+   "0": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "1": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "2": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "3": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "4": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "5": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   }
+  },
+  "round2:f": {
+   "0": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "1": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "2": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "3": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "4": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "5": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   }
+  },
+  "round2:g": {
+   "0": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "1": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "2": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "3": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "4": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "5": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   }
+  },
+  "round2:h": {
+   "0": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "1": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "2": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "3": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "4": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   },
+   "5": {
+    "rebuilt_equals_file": true,
+    "sha_equals_record": true,
+    "route_ids_in_text": 0,
+    "type_names_in_text": 0
+   }
+  }
+ },
+ "axes": {
+  "round1:f": {
+   "axes_equal": true,
+   "names_equal": true,
+   "modes": 59,
+   "listed_over_10": 0,
+   "invented": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "unassigned": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "size_ties": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "round1:g": {
+   "axes_equal": true,
+   "names_equal": true,
+   "modes": 60,
+   "listed_over_10": 0,
+   "invented": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "unassigned": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "size_ties": [
+    0,
+    2,
+    1,
+    3,
+    0,
+    2
+   ]
+  },
+  "round1:h": {
+   "axes_equal": true,
+   "names_equal": true,
+   "modes": 56,
+   "listed_over_10": 0,
+   "invented": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "unassigned": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "size_ties": [
+    1,
+    3,
+    2,
+    1,
+    1,
+    1
+   ]
+  },
+  "round2:f": {
+   "axes_equal": true,
+   "names_equal": true,
+   "modes": 60,
+   "listed_over_10": 0,
+   "invented": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "unassigned": [
+    0,
+    0,
+    15,
+    0,
+    2,
+    0
+   ],
+   "size_ties": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  "round2:g": {
+   "axes_equal": true,
+   "names_equal": true,
+   "modes": 60,
+   "listed_over_10": 0,
+   "invented": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "unassigned": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "size_ties": [
+    1,
+    1,
+    0,
+    2,
+    1,
+    0
+   ]
+  },
+  "round2:h": {
+   "axes_equal": true,
+   "names_equal": true,
+   "modes": 60,
+   "listed_over_10": 0,
+   "invented": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "unassigned": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "size_ties": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    0
+   ]
+  },
+  "both_is_round1_then_round2": true
+ },
+ "flags": {
+  "f": {
+   "modes": 59,
+   "flagged": 34,
+   "names_equal_groups": true,
+   "regenerated_equal": true,
+   "raw_file_equal": true,
+   "types_in_list": 17,
+   "synonym_rows_now": 17,
+   "round2_modes": 60,
+   "round2_flagged": 33
+  },
+  "g": {
+   "modes": 60,
+   "flagged": 36,
+   "names_equal_groups": true,
+   "regenerated_equal": true,
+   "raw_file_equal": true,
+   "types_in_list": 17,
+   "synonym_rows_now": 17,
+   "round2_modes": 60,
+   "round2_flagged": 34
+  },
+  "h": {
+   "modes": 56,
+   "flagged": 34,
+   "names_equal_groups": true,
+   "regenerated_equal": true,
+   "raw_file_equal": true,
+   "types_in_list": 17,
+   "synonym_rows_now": 17,
+   "round2_modes": 60,
+   "round2_flagged": 43
+  }
+ },
+ "static_reads": {
+  "caption.py": {
+   "routes.jsonl": false,
+   "manifest": false,
+   "mapping": false,
+   "practice_gaps": false,
+   "scenario": false,
+   "route": false
+  },
+  "agents.py": {
+   "routes.jsonl": false,
+   "manifest": false,
+   "mapping": false,
+   "practice_gaps": false,
+   "scenario": false,
+   "route": true
+  }
+ },
+ "blank": {
+  "scene": "All four frames are uniform flat gray with no visible road, lanes, vehicles, or other objects, so nothing in front of the car can be identified.",
+  "reason": "The frames show no scene content (likely a blank or failed camera/render feed), so the cause of the failure cannot be determined from these images; if the AI was driving on this input it had no usable visual information.",
+  "mode": "undeterminable, blank camera frames",
+  "model": "claude-opus-5-5"
+ }
+}
