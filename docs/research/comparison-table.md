@@ -115,6 +115,7 @@ m23/m40 gain on "all rule" units mostly through Wall, which is why Wall is out o
 - SimLingo and TF++ outcomes were read before these rows were scored; only UniAD is blind.
 - Units are small, so intervals are wide and per-unit swings are large. SimLingo's seven primary units hold 6 to 46
   failing routes. UniAD's two in the final read hold 16 and 11; its interim read had 3 units.
+- Fresh SimLingo seeds are not in this table: `results/h27/report.md` (seeds 27 to 29), `results/h27b/report.md` (30 and 31).
 - The caption row uses an external language model (Claude Opus 5.5) on camera frames: it is a strong
   "describe what's in view" baseline, not a readout of the driving model's internals.
 

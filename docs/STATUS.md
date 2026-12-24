@@ -32,7 +32,8 @@ Last updated: 2026-12-24 PT 00:40 (H27b recounted: `high` stands, one unit carri
 
 **2026-12-23 PT 23:00: H27b is read; the locked result is `high`** (`results/h27b/report.md`, measured). On fresh seeds 30 + 31 m23
 scores 2.18 times the random floor (bar 1.7; 374 routes, 5 units), so the high fresh reading does not need seed 29. m23 is
-still not shown to beat behaviour there (+0.048 [-0.022, 0.110]), and H27's own decision stays `no_conclusion`.
+still not shown to beat behaviour there (+0.048 [-0.022, 0.110]), and H27's own decision stays `no_conclusion`. H27b covers
+SimLingo only: it says nothing about other models or about whether the search inflated m23.
 
 R's 95% interval is [1.14, 2.30], which covers both bars; the rule uses the point. With groups fit once on all five seeds,
 m23 scores 2.11 on seeds 27 + 28 (1.27 refit) and 2.40 on 30 + 31, so m23's low H27 reading goes with the refit groups (descriptive).
@@ -42,7 +43,7 @@ The recount used separate code and confirms the decision. The mock paper prints 
 
 A converged PCA gives m23 the same ten groups and the same 2.18 (post hoc, `results/h21/h27b-pca-solver/report.md`).
 
-**Next:** review r49 of the mock paper. Older paragraphs below that call H27b unread or running are out of date.
+**Next:** review r49 of the mock paper.
 
 **2026-12-23 ~18:13 PT: the mock paper now says what a failure is; every number in `research/findings.md` was checked.**
 Cite audit r37 (`results/h21/cite-audit-neurips-20261221-r37.md`) found no false claim but three gaps, and review r47
@@ -58,14 +59,10 @@ research page's source (not deployed) and `research/research-state.yaml` had sta
 score changes. H27b's reader applies the locked bars, limits and sentences. Two gaps were closed before
 any seed 30 or 31 outcome was seen: a seed that did not drive now writes `untested`, and all seven rows are reported.
 
-**H27b drives (checked 2026-12-23 19:33 PT, no outcome read):** seed 31's tasks are done except one; 10 routes crashed (8
-of them when CARLA died at startup) and 3 tasks hung before driving, which loses up to 9 more. Seed 30 has 49 of 100
-tasks done and 5 routes lost, and drives 4 tasks at a time. No route is rerun, as the protocol says. Scoring, caches and
-reads are chained. The 8 Linux-only tests the Mac skips (`tests/test_savio_runtime.py`) pass on Savio.
+**H27b drives (finished 2026-12-23):** 374 of 400 routes scored; seed 30 lost 8 and seed 31 lost 18, and none was rerun, as
+the protocol says (causes in `results/h27b/report.md`). The 8 Linux-only tests the Mac skips (`tests/test_savio_runtime.py`) pass on Savio.
 
-**Next:** collect H27b when its reads finish, then review r48.
-
-**2026-12-23 ~16:56 PT: the 100-pair interval test is not settled; H27b is driving; the Mac test suite passes.**
+**2026-12-23 ~16:56 PT: the 100-pair interval test is not settled; the Mac test suite passes.**
 D43 (post hoc, descriptive, measured, protocol 911af721, `results/h21/d42-seed-streams/`) reran D42 with a new seed and
 independent random streams. BCa's m23 upper end missed 15 of 200 against D42's 12, where 13 is the call, so the case moves
 from 3 to 1. Code audit r36 (`results/h21/code-audit-20261221-r36.md`) found D42's code right but its 12 fragile: redrawing
@@ -135,10 +132,10 @@ shown) and no interval method is calibrated on it on rescaled ends (on raw ends 
 0.93; review r45). An independent rescore
 reproduces D27 (D28: 199 of 207 numbers within tolerance, 8 noise, 0 mismatches). Under scenario-class resampling none of D27's 10 row
 separations survives. Reviews r34-r38 and cite audits r25-r30 found no wrong printed number; r29 and r30 found code defects in j36, j38, j39 and j48-j50, logged in WHAT_BROKE with scores unchanged. Savio is reachable; `ic_cdss170fall` runs to
-2027-01-30 with 165,023 of 200,000 SU used program-wide (measured 2026-12-19 20:18). **Running (2026-12-23 15:25 PT, approved by Jerry):** H27b,
+2027-01-30 with 165,023 of 200,000 SU used program-wide (measured 2026-12-19 20:18). **H27b (approved by Jerry, submitted 2026-12-23 15:25 PT, now read; top of this section):**
 fresh SimLingo seeds 30 (A5000, Savio job 43759703) and 31 (A40, 43759704), to separate "seed 29 high" from "27+28 low". Protocol
-locked first (1027a01a, `docs/research/experiments/h27b-seeds-30-31/protocol.md`). Scoring, cache and reads are chained (43759712 to
-43759715 and 43759720); the primary read is `results/savio/f2d-h27/read-s30-31.json`. About 800 SU (estimate). H27 stays `no_conclusion`.
+locked first (1027a01a, `docs/research/experiments/h27b-seeds-30-31/protocol.md`). Scoring, cache and reads were jobs 43759712 to
+43759715 and 43759720; the primary read is `results/h27b/read-s30-31.json`. About 800 SU (estimate).
 
 **2026-12-14 ~21:00 PT: the H21b method search is stopped (Jerry's decision); m23 stays frozen.** The synthesis
 `results/h21/method-search-synthesis-20261214/report.md` tallied the 52 tries since j71 (of 325 in all): none is above m23's rank-averaged

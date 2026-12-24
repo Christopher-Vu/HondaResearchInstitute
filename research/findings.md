@@ -42,7 +42,7 @@ and the files tagged inline. This file only says what they mean together; every 
    collisions dominate (581 of 821 infractions for the released model), and targeted arms had more of them
    (A2 627, A3 664).
 
-5. **Fresh seeds (H27, protocol-first, locked read `no_conclusion`).** On unseen SimLingo seeds 27 and 28, m23's
+5. **Fresh seeds (H27, protocol-first, locked read `no_conclusion`; item 8 reads two more seeds).** On unseen SimLingo seeds 27 and 28, m23's
    ratio is 1.27, below every two-seed dev pool (1.64-2.00) and the lowest same-size dev draw (1.33);
    m40 1.38. The unsearched infraction log is at 1.89, just below its dev-pool range (2.00-2.18). The direction would fit selection inflation, but the infraction
    log also fell and the locked rule reads no conclusion; the unit set changed, and seed 28 drove on A5000s (`results/h27/report.md`).
@@ -58,6 +58,7 @@ and the files tagged inline. This file only says what they mean together; every 
    against 27 + 28 have intervals above 0 (+1.52 [+0.31, +2.24], +1.39 [+0.38, +1.78]), the same holds on the four
    shared units, three seeds add no clear rise over either seed-29 pair, and the infraction log shows no seed-29 rise;
    with three seeds "seed 29 is high" and "27 + 28 is low" cannot be told apart (`results/h21/h27-seed-pairs/report.md`).
+   Item 8 adds a pool without seed 29 that also reads high, so a high reading does not need seed 29 (added 2026-12-24).
    Three earlier two-seed checks rerun on the three-seed pool (D27, post hoc, protocol 40294856, measured, axes fixed
    in every draw): two do not carry over. m23's difference from H21b at matched size is +0.67 [−0.21, +1.38], so the
    two-seed "outside H21b's noise" reading (−0.70 [−1.70, −0.16]) does not hold on three seeds, and B3-infraction no
@@ -75,8 +76,10 @@ and the files tagged inline. This file only says what they mean together; every 
    interval ends, 3 per-unit floor ratios) and none mismatches; m23's gap is +0.668 [−0.242, +1.429], "includes" on all
    five runs. Two of 33 counts and labels differ, both edge-band labels whose interval ends match.
    Seeds 28 and 29 drove on A5000 GPUs and seed 27 on A40s (Savio job records, read 2026-12-14; two reports said A40
-   for seed 29 until then). So 28 + 29, the only pair with no A40 seed, is high, and A5000 seeds alone do not make a
-   pool low; seed 28 and GPU type still cannot be told apart (`results/h21/h27-seed-pairs/report.md`).
+   for seed 29 until then). So 28 + 29, the only pair of these three seeds with no A40 seed, is high, and A5000 seeds alone do not make a
+   pool low; seed 28 and GPU type still cannot be told apart (`results/h21/h27-seed-pairs/report.md`). With seeds 30
+   (A5000) and 31 (A40), m23 is 2.51 on the A5000 pair 28 + 30 and 1.51 on the A40 pair 27 + 31, each GPU type has two
+   of these seeds, and the gap cannot be pinned on the GPU (descriptive, `results/h27b/report.md`; added 2026-12-24).
    Rereading the locked two-seed ratio at window W 20 or 50 and top-k 5, 10 or 15 (post hoc, protocol first,
    descriptive, measured) shows the read depends on both settings: m23 reads `fell` at W 50 / k 5 (1.14) and `held`
    at W 20 / k 15 (1.73), each within 0.07 of a bar and inside its own ratio interval, so the locked setting sits
@@ -163,7 +166,9 @@ and the files tagged inline. This file only says what they mean together; every 
    hoc, `results/h21/h27b-check-20261224/report.md`). Exact PCA gives m23 the same groups and the
    same 2.18 (post hoc, `results/h21/h27b-pca-solver/report.md`). Its lead over
    B3-behaviour there includes 0 (+0.048 [-0.022, 0.110]), two-seed pools range from 1.27 to 2.79, and H27's own decision
-   stays `no_conclusion` (`results/h27b/report.md`).
+   stays `no_conclusion` (`results/h27b/report.md`). 26 of the 400 routes were lost and none was rerun. H27b covers SimLingo
+   only, on the search's own model and 100 route pairs, so it says nothing about other models (item 2 stands) or about
+   whether the search inflated m23.
 
 ## Lessons and constraints
 - Refit rows score higher against random groups on bigger pools (post hoc, measured, protocol 3f15a64,
@@ -172,7 +177,7 @@ and the files tagged inline. This file only says what they mean together; every 
   `results/h21/h27-pool-size/report.md`): from 34 to 100 pairs m23 rises +0.02 on fresh-seed H27 and +0.72, +0.19,
   +0.48 on the three two-seed H21b pools, so the locked rule reads "not seen at two seeds per pair". On 20 draws
   instead of 10, the three-seed rise in m23 falls to 0.35, under the 0.5 bar; query-mean still rises (+0.62, H27
-  +0.59). H27's m23 is below every two-seed pool at all four sizes (gap −0.015, −0.20, −0.31, −0.37), but the
+  +0.59). H27's m23 is below every two-seed H21b pool at all four sizes (gap −0.015, −0.20, −0.31, −0.37), but the
   unsearched infraction log is also lower at 34 and 100 pairs, so the gap is m23-specific only at 50 and 67.
 - The j40-j77 pools do not trail m23 because their own source pushes small route-L8 axes out of the top 10 (post
   hoc, protocol-first, measured; NOT SUPPORTED on top-10 and rank-averaged). Over the 35 source-first rows the
