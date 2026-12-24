@@ -2,7 +2,7 @@
 
 Audit of `research/findings.md` (310 lines) at main `a7aa9855`, 2026-12-23. No quantity was recomputed from route data.
 Each number was read from the stored file it comes from and compared at its printed precision. The row, pool, unit set and
-label were chosen by reading each source, not by searching for digits. `research/findings.md` was not edited.
+label were chosen by reading each source, not by searching for digits. `research/findings.md` was not edited. Line numbers are those of `a7aa9855`; this audit's own journal entry moves later `docs/JOURNAL.md` lines down by 20.
 
 ## Counts
 
