@@ -104,7 +104,8 @@ m23/m40 gain on "all rule" units mostly through Wall, which is why Wall is out o
 
 - UniAD `query-mean`'s lead is mostly one axis that is exactly PedestriansOnRoad's 14 failing routes (track queries
   fill with pedestrians). Plausible, but one unit carries it; check before quoting it as general.
-- Caption's lead is spread across types on TF++ and SimLingo. Its mode names match Fail2Drive's type words often (the
+- Caption's lead is spread across types on the TF++ and SimLingo test pools; on H28's fresh SimLingo seeds one unit
+  carries it (Caveats, below). Its mode names match Fail2Drive's type words often (the
   inserted object is in view), so axes are flagged as expected by the prereg; per-type scores sit beside B2's ceiling.
 
 ## Caveats to state with the table
@@ -118,7 +119,12 @@ m23/m40 gain on "all rule" units mostly through Wall, which is why Wall is out o
 - Fresh SimLingo seeds are not in this table: `results/h27/report.md` (seeds 27 to 29), `results/h27b/report.md` (30 and 31)
   and `results/h28/report.md` (the caption row on seeds 27 to 31). H28's locked read is `not_shown`: caption minus
   B3-behaviour is +0.021 [-0.027, 0.062] on five fresh seeds, against +0.038 [0.006, 0.077] on SimLingo's test pool above.
-  So the SimLingo column holds for the test pool only.
+  So the SimLingo column holds for the test pool only. On those fresh seeds one unit, CustomObstacles, carries the lead:
+  without it the lead is -0.010 [-0.068, 0.043], one of H28's locked secondaries (D46, post hoc, finds the same unit on all
+  three fresh pools and no seed that carries it alone; `results/h21/d46-h28-seeds-units/report.md`).
+- Caption groups of equal size are ranked by name (`to_axes.py`), as the plan's code fixes. Code audit r37 measured
+  the other order on H28 only: +0.016 [-0.029, 0.059] instead of +0.021, and no word changes
+  (`results/h21/code-audit-20261224-r37.md`). Its effect on the caption cells above is not measured; their groups are on Savio.
 - The caption row uses an external language model (Claude Opus 5.5) on camera frames: it is a
   "describe what's in view" baseline, not a readout of the driving model's internals.
 
