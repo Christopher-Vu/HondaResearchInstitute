@@ -20,6 +20,25 @@ the locked test of m23, the method that won our search, on fresh SimLingo traffi
 
 Unfinished: the three proposals need a yes. Report: `results/h21/consistency-20261224-r10/report.md`.
 
+---
+
+## 2026-12-24 — Mock paper review round 49: one failure type carries most of m23's high scores, not only the last one
+
+A review agent checked the hand edits that added the seed 30 and 31 recount to the mock NeurIPS paper. The numbers were right. The
+warning was not even: the paper said only of that test (H27b) that m23, our search winner, leans on one failure type, pedestrians on the road.
+
+So a small check left that type out on every SimLingo pool we could score, with its plan committed first (post hoc, measured). Scores are
+multiples of what random groups get.
+
+- On fresh seeds m23 falls from 2.18 to 1.20 (seeds 30 and 31) and from 2.78 to 1.50 (seeds 27 to 29).
+- On the development pool it falls less, from 2.11 to 1.78. On the test pool it would fall from 2.40 to between 1.26 and 1.58. That is
+  a bound, because the groups themselves are on the cluster.
+- The first fresh test, H27, is the exception: 1.27 with the type and 1.35 without, because m23 missed that type there.
+
+The paper now says this once for all pools, in Section 4.2, and adds that m23 was partly chosen on this type. No locked reading
+changes. The paper stays at 27 pages, and its main text ends on page 9. Unfinished: the same check for the caption method needs files
+from the cluster. Reports: `results/h21/unit-reliance/report.md` and `results/h21/review-20261224-r49.md`.
+
 ## 2026-12-24 — The corrections are in, and an exact calculation does not change the seed 30 and 31 result
 
 The twelve corrections from the independent recount are applied to the H27b report, the findings, the status page and the mock
