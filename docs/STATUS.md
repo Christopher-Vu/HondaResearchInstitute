@@ -44,7 +44,12 @@ research page's source (not deployed) and `research/research-state.yaml` had sta
 score changes. H27b's reader applies the locked bars, limits and sentences. Two gaps were closed before
 any seed 30 or 31 outcome was seen: a seed that did not drive now writes `untested`, and all seven rows are reported.
 
-**Next:** collect H27b when its reads finish (Savio needs a login with no open shell), then review r48.
+**H27b drives (checked 2026-12-23 19:33 PT, no outcome read):** seed 31's tasks are done except one; 10 routes crashed (8
+of them when CARLA died at startup) and 3 tasks hung before driving, which loses up to 9 more. Seed 30 has 49 of 100
+tasks done and 5 routes lost, and drives 4 tasks at a time. No route is rerun, as the protocol says. Scoring, caches and
+reads are chained. The 8 Linux-only tests the Mac skips (`tests/test_savio_runtime.py`) pass on Savio.
+
+**Next:** collect H27b when its reads finish, then review r48.
 
 **2026-12-23 ~16:56 PT: the 100-pair interval test is not settled; H27b is driving; the Mac test suite passes.**
 D43 (post hoc, descriptive, measured, protocol 911af721, `results/h21/d42-seed-streams/`) reran D42 with a new seed and
