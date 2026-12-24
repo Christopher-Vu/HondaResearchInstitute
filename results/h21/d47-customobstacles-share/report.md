@@ -38,21 +38,22 @@ reviewer.
 1. **One tight caption group per run carries the share, from a better match, not an earlier one.** In all 36 caption runs the
    best-match group is also the lead group. It names hitting a static obstacle ("Hit static obstacle in lane" and close
    variants), sits at rank 1 in 27 runs, rank 2 in 8 and rank 3 in 1, and has Jaccard 0.30 to 0.48 with the unit's failing
-   routes. B3-behaviour's lead axis is its group 5 (Jaccard 0.174, 0.176, 0.155), and its best match comes only at rank 10, 10
-   and 9 (0.183, 0.197, 0.200). That axis holds nearly every failing route of the unit (42 of 44 on P5) but is 2.6 to 5.7 times the
-   size of a caption run's lead group. The match part is +0.0269 of P5's +0.0270 share, and *from a better match* applies on every pool and
-   round. T1 holds everywhere: in each middle run one group earns at least half the run's score on the unit.
+   routes. B3-behaviour's lead axis sits at rank 5 (Jaccard 0.174, 0.176, 0.155), and its best match comes only at rank 10, 10
+   and 9 (0.183, 0.197, 0.200). The rank-5 axis holds nearly every failing route of the unit (42 of 44 on P5) but is 2.6 to 5.7
+   times the size of a caption run's lead group. The match part is +0.0269 of P5's +0.0270 share, and *from a better match*
+   applies on every pool and round. T1 holds everywhere: in each middle run one group earns at least half the run's score on the unit.
 2. **The share is spread over the unit's pairs.** Removing one pair moves the share by at most 0.0097 and the lead by at most
    0.0111, and every single-pair removal keeps the share's interval above 0. For the share the largest drop and lift are f2d-21
-   and f2d-25 on P5 and P2, and f2d-23 and f2d-22 on P3. Bringing the share's point to 0 takes all 10 pairs on P5, 7 on P3 and 7 on P2 in round 1
-   (*spread over the unit's pairs*). The lead's word changes only on P2 in round 2, inside the Monte Carlo band.
-3. **The reverse tie order barely moves the share.** On P3 and P2 the share's point does not change; on P5 it falls by 0.0026,
-   which is half of the lead's fall (0.0052), because the lead groups of runs 2 and 3 move from rank 2 to 3. Every share stays *above 0* and
-   no lead word changes in round 1.
+   and f2d-25 on P5 and P2, and f2d-23 and f2d-22 on P3. Bringing the share's point to 0 takes all 10 pairs on P5, 7 on P3
+   and 7 on P2 in round 1 (*spread over the unit's pairs*). The lead's word changes only on P2 in round 2, inside the Monte Carlo band.
+3. **The reverse tie order barely moves the share.** In round 1 the share's point does not change on P3 and P2; on P5 it falls
+   by 0.0026, half of the lead's fall (0.0052), because the lead groups of runs 2 and 3 move from rank 2 to 3. Every share
+   stays *above 0*, and no lead word changes in round 1.
 4. **Round 2's descriptions put the work in the same groups.** R1 holds on every pool: without CustomObstacles round 2's lead is
    -0.001, +0.009 and +0.000. R2 holds on every pool: the median Jaccard between the round 1 and round 2 lead groups is 0.62, 0.72
    and 0.74. Round 2's lead groups also name static obstacles, at rank 1 in 16 of 18 runs. Question 1's readings repeat
-   (*from a better match*, T1 holds), the share's largest drop and lift are the same pairs, and k\* is 10, 8 and 7. The one new word change: under the reverse tie order P2's round 2 lead moves from *above 0* to *includes 0*, within
+   (*from a better match*, T1 holds), the share's largest drop and lift are the same pairs, and k\* is 10, 8 and 7. Under
+   the reverse tie order the shares move by up to 0.004, and P2's round 2 lead moves from *above 0* to *includes 0*, within
    the Monte Carlo band.
 
 ## 1. Groups inside CustomObstacles
