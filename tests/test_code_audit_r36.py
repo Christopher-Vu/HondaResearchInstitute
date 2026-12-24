@@ -33,3 +33,27 @@ def test_repeated_rows_weigh_in_the_fit_but_collapse_in_the_axis_lists():
 
     assert groups([0.0, 2.1, 4.0], ["a", "b", "c"]) == [["b", "c"], ["a"]]
     assert groups([0.0, 2.1, 4.0, 4.0], ["a", "b", "c", "c"]) == [["a", "b"], ["c"]]
+
+
+def test_jackknife_runs_over_the_100_slots_so_a_repeated_pair_counts_twice():
+    """For a mean, leaving out one of n slots gives the textbook acceleration of the drawn sample, copies included:
+    sum (x - mean)^3 / (6 (sum (x - mean)^2)^1.5). A jackknife over distinct pairs would give another value."""
+    spec = importlib.util.spec_from_file_location("d42_run_r36", REPO / "results/h21/paired-gap-double-bootstrap/run.py")
+    d42 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(d42)
+    x = np.random.default_rng(3).exponential(size=100)
+    slots = np.sort(np.random.default_rng(4).integers(0, 100, size=100))
+    data = {"pairs": list(range(100)), "route_pair": np.arange(100)}
+
+    def leave_out(weights: np.ndarray) -> float:
+        jack = weights @ x / weights.sum(axis=1)
+        return d42.ic.bca_floor.bca(0.0, np.array([-1.0, 1.0]), jack)["acceleration"]
+
+    drawn = x[slots] - x[slots].mean()
+    textbook = np.sum(drawn ** 3) / (6 * np.sum(drawn ** 2) ** 1.5)
+    per_slot = d42.jackknife_weights(slots, data)
+    assert per_slot.shape == (100, 100) and (per_slot.sum(axis=1) == 99).all()
+    assert abs(leave_out(per_slot) - textbook) < 1e-12
+    counts = np.bincount(slots, minlength=100).astype(float)
+    per_pair = np.array([np.where(np.arange(100) == p, 0, counts) for p in np.unique(slots)])
+    assert abs(leave_out(per_pair) - textbook) > 1e-3
