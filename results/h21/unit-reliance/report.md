@@ -57,5 +57,5 @@ the groups. Rounding of the scores (0.150, 0.154) can move each end by about 0.0
 ## Limits
 
 - Leaving a unit out is not a valid score, and no interval was computed. The pools overlap, so 12 of 15 is not 12 independent results.
-- The unit has 5 to 17 failing routes from at most 5 pairs, the same pairs on every pool.
+- The unit has 5 to 17 failing routes all drawn from the same five pairs.
 - Not covered: single seeds, `query-mean` and the other rows, TF++ and UniAD.
