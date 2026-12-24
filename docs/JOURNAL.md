@@ -3,6 +3,21 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Review round 50: the mock paper now says that the caption lead was not shown again on fresh drives
+
+The mock paper (an agent draft for internal review, not the real paper) said that groups made from descriptions of camera frames beat groups made from the car's
+behaviour on all three driving models. H28 (entry below) then tested this on five fresh SimLingo seeds, and the locked answer was "not shown". The paper did not say so.
+
+- **Changed.** The abstract, introduction, Figure 1's caption, Section 4.1, the discussion and two appendices now give the result: a lead of +0.021 with a 95% range of
+  -0.027 to 0.062. They also say what it does not mean. It does not show that descriptions are no better, and it says nothing about the other two models. The planned result on UniAD, the model kept unseen, stands.
+- **Checked (measured).** Running H28's scoring code again gave files identical to the committed ones for every pool.
+- **Also fixed.** The paper said that nobody had repeated the descriptions; H28 did. On the fresh pool no method is shown to beat behaviour, so captions are not alone, and the paper now says this.
+- **Still open.** On the fresh pool the answer depends on whether the score counts the order of the groups. Nobody has made that check on the three test pools, because the files are on Savio.
+
+The paper is 28 pages, and the main text still ends on page 9. Report: `results/h21/review-20261224-r50.md`.
+
+---
+
 ## 2026-12-24 — Captions were tried on fresh drives: the lead over behaviour is there but smaller, and not proven
 
 The study's main positive finding is the "caption row": a language model describes the last four camera frames before each
