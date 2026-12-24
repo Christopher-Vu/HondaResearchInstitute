@@ -3,6 +3,27 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Cite audit r38: the mock paper's new text on H27b, H28 and captions mostly holds; three claims say more than their source
+
+A citation audit checks each sentence about someone else's work against that work. This round (r38) read only the mock
+paper's text that reviews r47 to r50 added or changed since round 37. Report:
+[`results/h21/cite-audit-neurips-20261224-r38.md`](../results/h21/cite-audit-neurips-20261224-r38.md).
+
+- **Result.** I judged 29 items: 25 are supported, 3 say more than the source (P), and 1 needs a citation (N). None is
+  false. All 11 citations added since r37 are in the paper's bibliography, and their Crossref or arXiv records match.
+- **The three P items.** (1) Gupta et al. compare their clusters with expert-defined modes for manipulation and also
+  for dashcam crashes, not "for robots". (2) Bench2Drive's paper says that a route succeeds "without any rule
+  infractions". Only its code exempts low speed, but the paper says "as in Bench2Drive". (3) H28 sent its captions
+  through a command-line client. The client adds a system line ("You are a helpful assistant.") and some account
+  details, which the test-pool captions did not have. The prompts and the model were the same (I compared them byte
+  for byte, measured).
+- **Proposed for review round 52.** There are four exact replacements and no new bib entry. With all four applied in a
+  scratch copy, the paper is still 28 pages and the body still ends on page 9 (measured). Nothing under
+  `docs/mock-paper/` was edited, because review r51 owns it this round.
+- **Not checked again.** This round fetched only from Crossref, OpenAlex and arXiv. The GitHub and Hugging Face facts
+  (Fail2Drive's results parser, Bench2Drive's merge script, the licences) and the date on Anthropic's model page rest on
+  what r37 and r47 read. Proposal R2 should wait until someone reads those two code files again.
+
 ## 2026-12-24 — Review round 50: the mock paper now says that the caption lead was not shown again on fresh drives
 
 The mock paper (an agent draft for internal review, not the real paper) said that groups made from descriptions of camera frames beat groups made from the car's
