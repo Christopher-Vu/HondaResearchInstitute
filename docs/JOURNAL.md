@@ -3,6 +3,28 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-23 — Code audit round 36: D42's code is right, but its "case 3" depends on one random draw
+
+A laptop worker finished an audit that a usage limit had stopped on 2026-12-21. It read D42 line by line against the
+protocol committed before it ran. D42 is the test of whether our interval methods work at the full 100 pairs. It
+resamples the 100 pairs into 200 "outer pools" and counts how often each interval misses the known gap. Full table:
+`results/h21/code-audit-20261221-r36.md`.
+
+- **The code matches the protocol (measured).** All 18 miss counts recount exactly from the stored records. 46 outer
+  pools rebuilt with separate code match all 3,312 stored values to 2.3e-14. No stored axis file changed.
+- **The result is fragile (measured).** The bias-corrected (BCa) interval's upper end on m23's gap missed 12 of 200, and 13
+  would have changed the reading from "does not decide" (case 3) to "too low" (case 1). One outer pool sits 0.0009
+  from the line. Redrawing only the random-group floor behind the outer points gives at least 13 in 18 of 20 tries. So
+  D42 is no evidence against D39's earlier finding that this end sits too low. The recorded outcome stays case 3,
+  because the protocol fixed the seeds.
+- **The shared random stream is real, with no bias detected.** The pair counts and the outer point's floor use the
+  same random numbers in every outer pool. Independent numbers move m23's gap by −0.0012 on average (standard error
+  0.0015).
+- **Wording fixed.** An inner draw holds about 47 distinct pairs, not 40, and one gate is a check, not a bound. Notes
+  are in the D42 report, `research/findings.md` and `docs/WHAT_BROKE.md`.
+- **Left open.** 154 outer pools were not rebuilt, and the inner draws were not varied. Worker D43 reruns D42 with
+  separate random streams. `docs/STATUS.md` still describes D42 without the fragility.
+
 ## 2026-12-23 — Two more fresh SimLingo seeds started on Savio (H27b)
 
 Jerry approved driving traffic seeds 30 and 31, a question that had been open since 2026-12-19. H27 is the test of whether

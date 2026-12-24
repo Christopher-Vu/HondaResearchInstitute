@@ -35,6 +35,9 @@ each side, 5 of 200. Ends are raw (no rescaling), as the protocol fixed.
   of D34 rests on real sub-pools of 30 to 70 pairs and is not repeated at 100 pairs in the bootstrap world; it is not
   reversed either, since case 3 supports no method's reading.** BCa's 12 is one miss short of the call, so the
   outcome sits on the threshold (see "Monte Carlo error").
+  *Note 2026-12-23 (code audit r36):* the count depends on the random draw of the outer points' floors. With those
+  floors redrawn from 20 independent streams it is at least 13 (called, case 1) in 18 of them. The stored 12 and case 3
+  are what the protocol's seeds give; do not read them as evidence against D39's reading.
 - **The control matches m23.** B3-behaviour's upper-end calls equal m23's for every method (none shown off: 0, 6, 6
   of 200), and its lower ends also sit too high (37, 70, 59). By D39's rule the m23 result is read as **a property of
   the interval methods on this pair of pools**, not something specific to m23.
@@ -150,6 +153,9 @@ has the two shifts equal and a spread ratio near 1.
   and give case 1. Its 95% interval, [0.031, 0.102], is wide enough that a rerun with new seeds could land on either
   side. The protocol's power figures say a true rate of 0.05 is called with probability 0.20 and 0.075 with 0.74 at
   J = 200. So "not called" here is weak evidence that the end is calibrated; it is not evidence that it is.
+  *Note 2026-12-23 (code audit r36, `results/h21/code-audit-20261221-r36.md`, measured):* new outer pools are not
+  needed for that. Outer pool 182's BCa upper end is 0.0009 above the truth. Redrawing only the outer points' floors
+  gives at least 13 misses in 18 of 20 independent streams, and at least 13 with the floors averaged over the 20.
 - **The lower-end calls are not near the threshold:** 30, 43 and 36 misses against 13 needed.
 - **Inner draws:** B = 500 puts each 2.5% end on about the 12.5th draw, about 0.007 SD of tail level against 0.0035
   at D34's 2,000 (protocol). This adds noise to every end; its direction is not fixed.
@@ -181,6 +187,9 @@ outer-point floor (`default_rng((20261220, j, 0))`) are one numpy stream, and fo
 (`default_rng(20261220)`). This is the trailing-zero rule code audit r35 found in D41 (`docs/WHAT_BROKE.md`,
 2026-12-20 and 2026-12-21). The protocol names these seeds, so the run follows it; the effect on the counts has not
 been measured.
+*Update 2026-12-23 (code audit r36):* confirmed for all 200 outer pools. On 46 of them, floors from independent
+streams move m23's outer point by −0.0012 on average (standard error 0.0015), so no bias from the overlap is detected.
+The noise of a single floor draw does decide BCa's m23 call (see "Monte Carlo error").
 
 - **The bootstrap world, not the real sampling process.** The test treats the 100 observed pairs as the population.
   It cannot see variation those pairs do not contain: other scenarios, seeds and routes. It does not show coverage of
@@ -193,6 +202,8 @@ been measured.
 - **J = 200 and B = 500:** "too wide" cannot be called; the BCa upper-end call sits one miss from its threshold.
 - **The outer point uses the weighted floor** while the truth uses D34's point floor; gate 4 bounds the difference
   at under 0.01.
+  *Note 2026-12-23 (code audit r36):* gate 4 is one floor draw on one pool, so it is a check and not a bound. Over 46
+  outer pools one redraw of the floors moves m23's outer gap by 0.0115 on average and by up to 0.046.
 - **Units fixed** at each full pool's primary units, as D34, D39 and D41.
 - **In-sample.** m23 was selected on H21b; D34's split and D39's and D41's results were known before the protocol.
 
