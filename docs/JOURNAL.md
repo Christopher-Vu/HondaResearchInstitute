@@ -3,6 +3,33 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Fact check F4: the side mock paper, the poster and the research page
+
+Review round 50 checked the NeurIPS-format mock paper only. This session checked the three documents it left out: the older
+side mock paper (`docs/mock-paper/main.tex`), the symposium poster (`poster/poster-v3.html`) and the research page's source
+(`dashboard/src/app/research/` and the components and data files it renders). Every number and every claim about a result was
+compared with the file that decides it. The report is `results/h21/factcheck-side-20261224/report.md`, and its script is
+`recount.py` in the same folder.
+
+- **Found (measured).** There are 242 claims: 222 supported, 17 wrong and 3 unsupported. No printed number is wrong. The wrong
+  ones are worded claims of four kinds:
+  - "The only row above behaviour" on UniAD. The infraction log is also above.
+  - Captions ahead "everywhere" or "on every model". H28 does not show the lead on fresh SimLingo seeds.
+  - UniAD "blind" as a whole. Only its test pool was: a one-seed dev screen was seen before the plan was tagged. The NeurIPS
+    mock fixed this in round 22.
+  - Stale lines. The side mock was last written on 2026-12-07, before Lane T, the Bench2Drive check and the PlanT 2.0
+    citation check.
+- **Watch items.** The poster and the research page carry H28 correctly, and the withdrawn H28 ranking explanation appears
+  nowhere. H27b's "high" reading is given with its one-type caveat on both pages.
+- **Changed.** The side mock now has every wrong line fixed, each with a source comment. It also reads the checked NeurIPS
+  bibliography in place of `docs/paper/refs.bib`, which still prints one paper at a wrong venue. It builds with 0 undefined
+  references and 0 overfull boxes, at 9 pages.
+- **Not changed.** The poster and the research page are public, so the report gives Jerry the exact replacement text for
+  their seven wrong or unsupported lines (P1, R1 to R6). It also gives two optional additions: an H28 timeline row and an open
+  item for a caption retest on another model.
+- **Left open.** Three Linux-only tests in `tests/test_savio_runtime.py` fail on this laptop because the sandbox blocks local
+  ports and `/tmp`. They pass on Savio. Nothing they test was touched.
+
 ## 2026-12-24 — Review round 50: the mock paper now says that the caption lead was not shown again on fresh drives
 
 The mock paper (an agent draft for internal review, not the real paper) said that groups made from descriptions of camera frames beat groups made from the car's
