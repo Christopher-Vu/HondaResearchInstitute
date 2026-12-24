@@ -154,11 +154,13 @@ and the files tagged inline. This file only says what they mean together; every 
    (`checks-P-fixed.json`, 59 of 60 routes, 118 pairs, only `b2d_23918` lost): H4 -1.39 [-3.81, 1.01], lower bound -3.42,
    non-inferiority still not shown.
 
-8. **m23's level repeats on two more fresh SimLingo seeds (H27b, own rule locked first, protocol 1027a01a, measured).** On
+8. **m23's level is high again on seeds 30 + 31, but not on every pool without seed 29 (H27b, own rule locked first, protocol 1027a01a, measured).** On
    seeds 30 + 31 its floor ratio is 2.18 (bar for `high` 1.7; 95% interval
    [1.14, 2.30], which the rule does not use), so the high fresh reading does not need seed 29. With groups fit once on all
    five seeds, m23 scores 2.11 on seeds 27 + 28 and 2.40 on 30 + 31, against 1.27 and 2.18 refit, so H27's low reading
-   goes with the groups refit on that pool (descriptive; the intervals overlap, and the five-seed fit includes the scored routes). Its lead over
+   goes with the groups refit on that pool (descriptive; the five-seed fit includes the scored routes; the paired gap between
+   the pairs is +0.92 [0.04, 1.25], post hoc). **One unit, PedestriansOnRoad, carries the 2.18: without it R is 1.21** (post
+   hoc, `results/h21/h27b-check-20261224/report.md`). Its lead over
    B3-behaviour there includes 0 (+0.048 [-0.022, 0.110]), two-seed pools range from 1.27 to 2.79, and H27's own decision
    stays `no_conclusion` (`results/h27b/report.md`).
 
