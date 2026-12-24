@@ -3,6 +3,22 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Mock paper review round 48: the paper now prints the second fresh-seed test (H27b)
+
+A review agent added H27b to the mock NeurIPS paper. H27b is the locked test of our search winner, m23, on fresh SimLingo
+traffic seeds 30 and 31. The paper gives its score, 2.18 times random groups, with the 95% range of 1.14 to 2.30 (measured). It
+keeps the first test, H27, at "no conclusion". The report is `results/h21/review-20261224-r48.md`. No score was computed.
+
+- **What the paper now warns about.** Most of the 2.18 comes from one failure type, pedestrians on the road, with only 6 failing
+  routes. On the other four types m23 scores lower on average than plain behaviour logs. The first H27b report did not say this.
+- **What it does not claim.** The new seeds use the same model and the same 100 route pairs as the search. So they cannot show
+  whether the search flattered m23, and they change nothing about its low score on UniAD, the model kept unseen.
+- **Older sentences.** The abstract, the findings and the discussion no longer stop at "no conclusion". Two open
+  concerns about a hard-to-read paragraph are closed.
+
+The paper is 26 pages, one more than before, because the appendix has a new table. Unfinished: the independent check
+of H27b had not reported when this was written, so its corrections, if any, still have to go in.
+
 ## 2026-12-23 — Fresh seeds 30 and 31 are read: the search finalist keeps its level (H27b)
 
 The method that won our search, m23, had scored 1.27 times random groups on fresh traffic seeds 27 and 28, but 2.78 once
