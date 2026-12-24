@@ -13,11 +13,11 @@
 % the two plans and docs/STATUS.md, later review rounds added results/h27/, results/h27b/,
 % docs/research/experiments/, results/h21/*/report.md and docs/JOURNAL.md entries
 % (review 2026-12-09 r10 fix (d), concern 64). No UniAD data file was read for this draft. Citations: ./refs.bib started as the
-% docs/paper/refs.bib entries cited for the same claim. It no longer is one: reviews r38 and r47 added entries that
-% docs/paper does not have. Counted in review r52 (2026-12-24) by a field-by-field comparison of the two files: of its 45
-% entries, all cited here, 31 are also in docs/paper/refs.bib, 15 of them identical and 16 corrected or completed
-% against primary records (4 of the 16 by review r44's case braces and pages, which the refs.bib header now
-% lists), and 14 are cited only here. Each entry's comment gives its record.
+% docs/paper/refs.bib entries cited for the same claim. Cite audit r13 found it no longer is one: by cite audit r14,
+% 7 entries were cited only here, review r38 added one more and review r47 six (refs.bib header). Counted in review r52
+% (2026-12-24) by a field-by-field comparison of the two files: of its 45 entries, all cited here, 31 are also in
+% docs/paper/refs.bib, 15 of them identical and 16 differing (12 corrected or completed against primary records, 4 given
+% case braces or pages in review r44), and 14 are cited only here. Each entry's comment gives its record.
 %
 % Build: mkdir -p "$TMPDIR/np" && tectonic -X compile main.tex --outdir "$TMPDIR/np"
 \documentclass{article}
@@ -1742,7 +1742,7 @@ but the interval includes 0 without the Animals unit ($+0.069$ $[-0.009, 0.131]$
 ($+0.027$ $[-0.078, 0.126]$). This does not show that the order of caption groups, largest first, explains the small locked lead: the same groups in
 a random order score 0.182 against 0.167, a difference of $-0.014$ $[-0.041, 0.011]$, and on seeds 27 to 29 the size order scores above a random one
 ($+0.040$ $[0.013, 0.071]$). Groups of equal size are ranked by name; in reverse name order the locked primary lead is $+0.016$ $[-0.029, 0.059]$ (post hoc), and no pool's word changes.
-% review 2026-12-24 r52, task (3): measured, post hoc (code audit r37, item d and summary): to_axes.py:37 breaks ties in group size by name; 26 of the 36 grouping runs have a tie; reversed ties give +0.0156 [-0.0286, 0.0587] on seeds 27-31, +0.047 [-0.065, 0.117] on 27-29 and +0.045 [0.005, 0.097] on 30-31, same words as the locked +0.021, +0.051, +0.056 (results/h21/code-audit-20261224-r37/pipeline.json h27.*.r1_ties_reversed and axes.*.size_ties; results/h21/code-audit-20261224-r37.md); an audit without a protocol, so not one of the counted post hoc checks; Appendix G names it among H28's group-order readings
+% review 2026-12-24 r52, task (3): measured, post hoc (code audit r37, item d and summary): to_axes.py:37 breaks ties in group size by name; 26 of the 36 grouping runs have a tie; reversed ties give +0.0156 [-0.0286, 0.0587] on seeds 27-31, +0.047 [-0.065, 0.117] on 27-29 and +0.045 [0.005, 0.097] on 30-31, same words as the locked +0.021, +0.051, +0.056 (results/h21/code-audit-20261224-r37/score.json h27.*.r1_ties_reversed and pipeline.json axes.*.size_ties, read r52: round 1 has 2 + 4 + 6 runs with a tie and round 2 5 + 4 + 5; results/h21/code-audit-20261224-r37.md); an audit without a protocol, so not one of the counted post hoc checks; Appendix G names it among H28's group-order readings
 The top-10 result is something to test on new drives, not a finding, because the measure was chosen after the locked score was read.
 % measured (post hoc, no plan): random order = mean over all orders; every number from results/h28/check.md and check.json (check.py, 92ed9667); review 2026-12-24 r50, concern 334: the first draft of this paragraph repeated the H28 report's explanation, since withdrawn, that captions rank their groups badly
 
