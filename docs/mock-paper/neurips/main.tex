@@ -1241,8 +1241,11 @@ the finalists have no resolved lead over behaviour (m23
 Per type, the caption row's lead over behaviour is an average. On SimLingo's test pool it
 scores below B3-behaviour on three of the seven primary units (BadParking 0.11
 against 0.18, PedestrianCrowd 0.09 against 0.13, RightConstruction 0.09 against
-0.17; point estimates, with no per-unit interval), and above it on every TF++ and UniAD
-unit. The plan also asked for each type's caption score beside the oracle B2,
+0.17) and most above it on PedestriansOnRoad (0.36 against 0.16) and CustomObstacles
+(0.32 against 0.17), the unit with the largest share of the lead on fresh seeds (Appendix~\ref{app:h27}; all
+point estimates, with no per-unit interval). It is above behaviour on every TF++ and UniAD unit.
+% review 2026-12-24 r52, concern 339: the paper named the units where captions trail on the test pool but not those that carry the lead; measured, SimLingo caption / B3-behaviour per unit PedestriansOnRoad 0.36 / 0.16, CustomObstacles 0.32 / 0.17 (docs/research/comparison-table.md:102-103, the per-unit table, as in the tag above); D46's shares on the fresh pools (Appendix E). Per-unit medians do not add up to the lead (D46 report, section 3), so no leave-one-unit-out lead on the test pool is derived from them; the test pool's caption groups are on Savio
+The plan also asked for each type's caption score beside the oracle B2,
 which uses the labels and serves only as a ceiling. B2 was scored on SimLingo
 alone (0.312 on the primary units, against the caption row's 0.169), so that
 part of the plan's contamination report is missing for TF++ and UniAD.
