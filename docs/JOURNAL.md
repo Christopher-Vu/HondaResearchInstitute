@@ -3,6 +3,28 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-23 — Mock paper review round 47: the paper now says when a route fails
+
+A review agent worked on the mock NeurIPS paper. It applied all 14 proposals of citation audit round 37, after checking
+each one again. It also read two new passages that nobody had reviewed, and it read the related work and method sections
+as a hostile reviewer would. The report is `results/h21/review-20261223-r47.md`. No printed result changes.
+
+- **When a route fails.** The paper now gives the rule that our code applies: a route passes when it finishes with no
+  infraction except driving slowly. The agent checked the rule against every stored SimLingo route and found no mismatch
+  (measured). An appendix adds that Fail2Drive's own script also forgives leaving the lane, which is the only fault in 3 of
+  357 test-pool failures.
+- **A misleading passage about error bars.** Two earlier tests asked whether the lower end of one of our intervals sits too
+  high. They gave 12 and 15 misses in 200, around a limit of 13. The paper did not say that both tests rebuilt the groups
+  each time, while our interval keeps them fixed. With fixed groups the misses are 10 and 8, under the limit. The paper
+  now gives both.
+- **New warnings.** The language model that describes the frames may have seen Fail2Drive's paper in training. 13 of the 15
+  units behind the pooled score come from models whose results had already been read. No test has checked the intervals behind
+  Finding 1.
+
+The paper grew from 24 to 25 pages, because of six new references and the new caveats; the main text still ends on page 9.
+Still open: some caption comparisons whose intervals are only on the Savio cluster, the fresh-seed paragraph (it waits for
+seeds 30 and 31), and the two questions for Jerry and Chris from the last audit.
+
 ## 2026-12-23 — Citation audit round 37: the claims in the mock paper that cite nothing
 
 A review agent checked the mock NeurIPS paper for a gap that earlier audits left: sentences that name someone else's
