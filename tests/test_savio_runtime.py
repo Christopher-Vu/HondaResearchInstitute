@@ -1,5 +1,6 @@
 """Savio runtime behaviour that a cluster job cannot cheaply rediscover."""
 import hashlib
+import shutil
 import socket
 import subprocess
 
@@ -238,11 +239,23 @@ def test_job_facts_name_the_server_a_run_used():
     assert job_facts(Path("/tmp/carla-local-7"))["carla_server_root"] == "/tmp/carla-local-7"
 
 
+def missing_start_lock_tools() -> list[str]:
+    """What route_sample.sbatch's start lock needs and this machine lacks; macOS ships bash 3.2 and no flock."""
+    opens_named_descriptor = shutil.which("bash") and subprocess.run(
+        ["bash", "-c", "exec {LOCK}>/dev/null"], capture_output=True).returncode == 0
+    return ([] if opens_named_descriptor else ["bash 4.1 or newer (`exec {LOCK}>file`)"]) + (
+        [] if shutil.which("flock") else ["flock"])
+
+
+MISSING_START_LOCK_TOOLS = missing_start_lock_tools()
+needs_start_lock = pytest.mark.skipif(bool(MISSING_START_LOCK_TOOLS),
+                                      reason=f"not on PATH: {', '.join(MISSING_START_LOCK_TOOLS)}")
+
+
 @pytest.fixture
 def route_sample(tmp_path):
     """route_sample.sbatch in a submit directory whose fake policy python reports the server it was handed."""
     import os
-    import shutil
     import tarfile
     from pathlib import Path
     from types import SimpleNamespace
@@ -288,6 +301,7 @@ def route_sample(tmp_path):
         shutil.rmtree(stage, ignore_errors=True)
 
 
+@needs_start_lock
 def test_route_sample_runs_the_stock_server_unless_given_a_tar(route_sample):
     finished = route_sample.run()
     assert finished.returncode == 0, finished.stderr
@@ -295,6 +309,7 @@ def test_route_sample_runs_the_stock_server_unless_given_a_tar(route_sample):
     assert not route_sample.stages()
 
 
+@needs_start_lock
 def test_route_sample_stages_the_tar_for_the_route_and_removes_it_afterwards(route_sample):
     finished = route_sample.run(stage=route_sample.carla_tar("CarlaUE4.sh", "Engine"))
     assert finished.returncode == 0, finished.stderr
@@ -303,6 +318,7 @@ def test_route_sample_stages_the_tar_for_the_route_and_removes_it_afterwards(rou
     assert not route_sample.stages()
 
 
+@needs_start_lock
 def test_route_sample_runs_the_route_with_the_staged_python_when_given_its_tar(route_sample):
     finished = route_sample.run(stage=route_sample.venv_tar())
     assert finished.returncode == 0, finished.stderr
@@ -310,12 +326,14 @@ def test_route_sample_runs_the_route_with_the_staged_python_when_given_its_tar(r
     assert not route_sample.stages()
 
 
+@needs_start_lock
 def test_route_sample_ignores_an_inherited_server_path(route_sample):
     finished = route_sample.run(stage={"CARLA_SERVER_ROOT": "/some/stale/path"})
     assert finished.returncode == 0, finished.stderr
     assert "server=none" in (route_sample.output / "run.log").read_text()
 
 
+@needs_start_lock
 def test_route_sample_removes_a_stage_it_cannot_write_to(route_sample):
     from pathlib import Path
     finished = route_sample.run("chmod -R a-w \"$CARLA_SERVER_ROOT\"", stage=route_sample.carla_tar("CarlaUE4.sh"))
@@ -323,6 +341,7 @@ def test_route_sample_removes_a_stage_it_cannot_write_to(route_sample):
     assert not route_sample.stages() and Path("/tmp").is_dir()
 
 
+@needs_start_lock
 def test_route_sample_removes_the_stage_when_a_route_fails(route_sample):
     finished = route_sample.run("exit 1", stage=route_sample.carla_tar("CarlaUE4.sh"))
     assert finished.returncode == 1 and not route_sample.stages()
@@ -334,6 +353,7 @@ def test_route_sample_refuses_a_tar_without_the_server_at_its_top_level(route_sa
     assert not route_sample.output.exists() and not route_sample.stages()
 
 
+@needs_start_lock
 def test_route_sample_removes_the_stage_when_the_job_is_cancelled(route_sample):
     import contextlib
     import os
@@ -356,6 +376,7 @@ def test_route_sample_removes_the_stage_when_the_job_is_cancelled(route_sample):
             os.killpg(job.pid, signal.SIGKILL)
 
 
+@needs_start_lock
 def test_route_sample_rounds_queue_each_slots_routes_and_overlap_the_slots(route_sample):
     """ROUNDS=2 with 2 per GPU: one task drives 4 routes, routes k and k+2 in slot k, and the start lock is released
     once a server is ready, so slot 1 starts while slot 0's first route is still running."""
