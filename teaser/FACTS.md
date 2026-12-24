@@ -44,3 +44,7 @@ not one of the 3,454.
 Font: Source Serif, UC Berkeley's brand serif (brand.berkeley.edu, Typography), Open Font License.
 Sound: 50 real recordings from Mixkit (Sound Effects Free License), placed by the real-sfx skill from `src/sfx.ts`; the
 cue sheet, level fixes and critique are in `sfx/`.
+
+Music: "Masking the Masters" (opening, to "Edge cases") and "Daniel & Me" (the rest), both by Eugenio Mininni, Mixkit Stock
+Music Free License: free for web and social use, not for TV, radio, discs or games. Sources in `~/sfx-library/music/SOURCES.json`;
+`tools/music.py` cuts them to the film and ducks them under the voice.
