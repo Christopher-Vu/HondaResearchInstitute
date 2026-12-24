@@ -13,7 +13,8 @@ and the files tagged inline. This file only says what they mean together; every 
    and Fail2Drive's types are inserted visible objects, so this favours captions by construction.
    On five fresh SimLingo seeds (27 to 31, H28, locked first) the lead is +0.021 [-0.027, 0.062], `not_shown`, and a second set of
    descriptions gives +0.023 [-0.014, 0.067]. Post hoc, scored without regard to group order, captions lead by +0.106
-   [0.033, 0.174]: they find small, clean groups but rank them last, by size (`results/h28/report.md`).
+   [0.033, 0.174], but not without the Animals unit (+0.069 [-0.009, 0.131]). Ranking groups by size is not shown to cause the small lead:
+   a random order scores about the same (0.182 against 0.167; `results/h28/report.md`).
 2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
    a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
    query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%
