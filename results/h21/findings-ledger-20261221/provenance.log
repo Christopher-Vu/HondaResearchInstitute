@@ -1,0 +1,71 @@
+1. hashes printed: 31; not in the list: []; listed but not printed: []
+   line 19 39b0b30: exists True, touches results/h21/selection-inflation True, 2026-12-07 20:24, adds protocol.md True, first result f62cb5ee, protocol first True
+   line 19 f62cb5e: exists True, touches results/h21/selection-inflation True, 2026-12-07 20:25
+   line 23 09f98d9: exists True, touches results/h21/h27-selection-inflation True, 2026-12-14 02:18, adds protocol.md True, first result db0e4e39, protocol first True
+   line 27 911673e: exists True, touches results/h21/h27-m15-vs-m23 True, 2026-12-14 17:55, adds protocol.md True, first result dc44f16d, protocol first True
+   line 33 aade95c: exists True, touches results/h21/h27-m15-vs-m23-ci True, 2026-12-14 20:53, adds protocol.md True, first result 7051ac0e, protocol first True
+   line 58 40294856: exists True, touches results/h21/h27-three-seed-robust True, 2026-12-18 21:52, adds protocol.md True, first result 0d35cd8d, protocol first True
+   line 65 be8b607b: exists True, touches results/h21/h27-three-seed-unit-decomp True, 2026-12-20 05:56, adds protocol.md True, first result 0dccaf10, protocol first True
+   line 70 31abe4ef: exists True, touches results/h21/d27-repro True, 2026-12-19 03:40, adds protocol.md True, first result ef707954, protocol first True
+   line 87 3e2f5b93: exists True, touches results/h21/h27-three-seed-sens True, 2026-12-19 03:41, adds protocol.md True, first result 782823d1, protocol first True
+   line 99 46f6842f: exists True, touches results/h21/h27-three-seed-bca True, 2026-12-20 00:43, adds protocol.md True, first result 0b93fd6e, protocol first True
+   line 105 8d5ca84d: exists True, touches results/h21/paired-gap-coverage True, 2026-12-20 10:54, adds protocol.md True, first result 7be1c164, protocol first True
+   line 112 6629ece9: exists True, touches results/h21/paired-gap-coverage-size True, 2026-12-20 15:50, adds protocol.md True, first result 65901274, protocol first True
+   line 117 201f1bad: exists True, touches results/h21/paired-gap-double-bootstrap True, 2026-12-20 21:02, adds protocol.md True, first result b9631eda, protocol first True
+   line 128 911af721: exists True, touches results/h21/d42-seed-streams True, 2026-12-23 16:15, adds protocol.md True, first result c26e9278, protocol first True
+   line 146 2c33d3f: exists True, touches adapters/simlingo/sweep_local.py True, 2026-12-10 18:11
+   line 154 f231a1e: exists True, touches results/h21/pool-size True, 2026-12-07 23:55
+   line 156 efb2b82: exists True, touches results/h21/h27-pool-size True, 2026-12-11 23:39, adds protocol.md True, first result 17d24135, protocol first True
+   line 169 edc3999: exists True, touches results/h21/seed-repeat-inflation True, 2026-12-11 03:04, adds protocol.md True, first result ebfae391, protocol first True
+   line 176 5cb35616: exists True, touches results/h21/h27-three-seed-seed-repeat True, 2026-12-19 19:44, adds protocol.md True, first result ab38056d, protocol first True
+   line 187 cc8f97a: exists True, touches results/h21/metric-admission-sensitivity True, 2026-12-11 09:07, adds protocol.md True, first result 28a5fff4, protocol first True
+   line 196 8cc7ebe2: exists True, touches results/h21/h27-three-seed-metric-admission True, 2026-12-19 19:43, adds protocol.md True, first result aac4d169, protocol first True
+   line 211 bee7d45: exists True, touches results/h21/pair-influence True, 2026-12-11 18:25, adds protocol.md True, first result f8fa7ce9, protocol first True
+   line 219 0cc98d8: exists True, touches results/h21/pair-influence-refit True, 2026-12-12 00:13, adds protocol.md True, first result 0b383f0f, protocol first True
+   line 226 039ea994: exists True, touches results/h21/h27-pair-influence True, 2026-12-19 03:57, adds protocol.md True, first result 4a62fcab, protocol first True
+   line 236 05ab021b: exists True, touches results/h21/h27-three-seed-unit-size True, 2026-12-20 00:44, adds protocol.md True, first result 344eef57, protocol first True
+   line 245 e678768: exists True, touches results/h21/resample-key True, 2026-12-11 18:23, adds protocol.md True, first result 611c3abc, protocol first True
+   line 253 9b69fe7b: exists True, touches results/h21/h27-three-seed-resample-key True, 2026-12-19 19:41, adds protocol.md True, first result f783ccee, protocol first True
+   line 262 27c8cc5: exists True, touches results/h21/best-of-n-null True, 2026-12-12 19:42, adds protocol.md True, first result 14dadb28, protocol first True
+   line 267 94f78db: exists True, touches results/h21/method-search-synthesis-20261214 True, 2026-12-14 21:05, adds protocol.md True, first result 8eed9c5a, protocol first True
+   line 287 4b95a595: exists True, touches results/h21/pca-solver-sensitivity True, 2026-12-20 08:13, adds protocol.md True, first result 9ed6d1c2, protocol first True
+   line 295 f9993b4b: exists True, touches results/h21/test-pool-local-checks True, 2026-12-20 10:52, adds protocol.md True, first result d4748a59, protocol first True
+2. protocol-first items without a printed hash
+   results/h27/fixed-units: protocol 87800f5d, first result 236b088f, protocol first True
+   results/h21/h27-seed-pairs: protocol bddef9c5, first result f059d2c5, protocol first True
+   results/h21/h27-window-topk: protocol 31da20f1, first result 9726fa92, protocol first True
+   results/h21/bca-floor: protocol 9d2b0ce4, first result 21d1d14b, protocol first True
+   results/h21/interval-calibration: protocol b9b6d1db, first result cf5be8a1, protocol first True
+   results/h21/h27-interval-calibration: protocol be81cc0e, first result f8da216a, protocol first True
+   results/h21/pool-size: protocol 3f15a64c, first result f231a1e8, protocol first True
+   results/h21/pool-size-img: protocol 91663b41, first result 37ccabf3, protocol first True
+   results/h21/small-axis-displacement: protocol 34035699, first result 0c50bde5, protocol first True
+3. dates
+   line 3 2026-12-07: research/findings.md first carries it 2026-12-07 0cd7ee2d -> same
+   line 18 2026-12-07: research/findings.md first carries it 2026-12-07 d07fd7c5 -> same
+   line 31 2026-12-14: research/findings.md first carries it 2026-12-14 f0bb2c59 -> same
+   line 63 2026-12-19: research/findings.md first carries it 2026-12-19 2f5b5348 -> same
+   line 74 2026-12-14: research/findings.md first carries it 2026-12-14 f0bb2c59 -> same
+   line 103 2026-12-20: research/findings.md first carries it 2026-12-20 1a0898c0 -> same
+   line 110 2026-12-21: research/findings.md first carries it 2026-12-21 ad32eb9e -> same
+   line 123 2026-12-23: research/findings.md first carries it 2026-12-23 4cdcddad -> same
+   line 179 2026-12-20: research/findings.md first carries it 2026-12-20 08705d11 -> same
+   line 182 2026-12-20: research/findings.md first carries it 2026-12-20 09c02d24 -> same
+   line 193 2026-12-20: research/findings.md first carries it 2026-12-20 f33c7ab6 -> same
+   line 200 2026-12-20: research/findings.md first carries it 2026-12-20 09c02d24 -> same
+   line 208 2026-12-20: research/findings.md first carries it 2026-12-20 08705d11 -> same
+   line 231 2026-12-20: research/findings.md first carries it 2026-12-20 09c02d24 -> same
+   line 239 2026-12-20: research/findings.md first carries it 2026-12-20 08705d11 -> same
+   line 257 2026-12-20: research/findings.md first carries it 2026-12-20 08705d11 -> same
+   line 272 2026-12-14: research/findings.md first carries it 2026-12-14 b7bbcf57 -> same
+   line 280 2026-12-19: research/findings.md first carries it 2026-12-19 2f5b5348 -> same
+   line 284 2026-12-14: docs/JOURNAL.md first carries it 2026-12-14 4a092878 -> same
+   line 306 2026-12-07: docs/JOURNAL.md first carries it 2026-12-07 8a9fd306 -> same
+   line 135 2026-12-09: results/closed-loop/score-T.json added 2026-12-09 c7a310c4 -> same
+   line 147 2026-12-08: results/closed-loop/checks-P.json added 2026-12-08 92a34d34 -> same
+   line 147 2026-12-10: results/closed-loop/checks-P-fixed.json added 2026-12-10 4b3d72ee -> same
+4. paths printed: 50; missing: []
+5. method count: 219 + 106 = 325; last row (3083, 'j194', '323 + 2 (325)'); rows not counted ['j09', 'j09', 'j09', 'j09', 'j09', 'j09', 'j09', 'j72', 'j84', 'j168', 'j178']
+   post hoc count: tag lists 42 (42 distinct), tag says 42; without a protocol.md in ('2026-12-07', '2026-12-23'): []
+   findings.md prints a post hoc count: False
+   other folders with a protocol.md in the span: 10; of them cited in findings.md: ['results/h21/d27-repro', 'results/h21/h27-pair-influence', 'results/h21/h27-three-seed-resample-key', 'results/h21/h27-three-seed-seed-repeat', 'results/h21/h27-three-seed-unit-decomp', 'results/h21/h27-three-seed-unit-size', 'results/h21/test-pool-local-checks']
