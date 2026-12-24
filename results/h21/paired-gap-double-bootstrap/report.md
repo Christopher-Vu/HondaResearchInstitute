@@ -188,7 +188,8 @@ been measured.
 - **Repeated routes in the refit.** A pair drawn twice enters the refit twice with identical rows, which a real pool
   would not hold. The refit arm's extra spread and shift may partly come from this. The fixed arm has no such
   artifact.
-- **Fewer distinct pairs:** about 63 per outer pool and about 40 per inner draw.
+- **Fewer distinct pairs:** about 63 per outer pool (measured 54 to 73) and about 47 per inner draw (measured mean
+  47.0, 35 to 61, code audit r36; the protocol's "about 40" and this line's first version were wrong).
 - **J = 200 and B = 500:** "too wide" cannot be called; the BCa upper-end call sits one miss from its threshold.
 - **The outer point uses the weighted floor** while the truth uses D34's point floor; gate 4 bounds the difference
   at under 0.01.
