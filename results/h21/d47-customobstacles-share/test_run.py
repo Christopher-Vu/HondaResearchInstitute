@@ -52,7 +52,30 @@ def test_restriction_changes_groups_only_when_a_group_becomes_a_copy(tmp_path):
                                          {"name": "g2", "rollouts": ["a", "b"]}, {"name": "g3", "rollouts": ["a"]}]}))
     model = views.Model("h28", [{"id": r} for r in "abcd"])
     rows = {"B3_behaviour": {"h28": path}}
-    assert run.restriction_changes_groups(rows, model, {"b"})        # g2 becomes a copy of g3, which moves up
-    assert run.restriction_changes_groups(rows, model, {"c"})        # g1 becomes a copy of g2; g3 moves up
-    assert not run.restriction_changes_groups(rows, model, {"a"})    # all shrink, g3 to empty, but none is a copy
+    (without_b,) = run.restriction_changes_groups(rows, model, {"b"})   # g3 becomes a copy of g2
+    assert (without_b["dropped"], without_b["entered"], without_b["groups_when_rebuilt"]) == (["g3"], [], 2)
+    (without_c,) = run.restriction_changes_groups(rows, model, {"c"})   # g2 becomes a copy of g1
+    assert without_c["dropped"] == ["g2"]
+    assert not run.restriction_changes_groups(rows, model, {"a"})       # all shrink, g3 to empty, but none is a copy
     assert not run.restriction_changes_groups(rows, model, {"d"})
+
+
+def test_restriction_lets_the_eleventh_group_enter(tmp_path):
+    path = tmp_path / "b3.json"
+    axes = [{"name": "g1", "rollouts": ["a", "b"]}, {"name": "g2", "rollouts": ["a"]}]
+    axes += [{"name": f"g{i}", "rollouts": [f"x{i}"]} for i in range(3, 12)]
+    path.write_text(json.dumps({"axes": axes}))
+    model = views.Model("h28", [{"id": r} for r in ["a", "b"] + [f"x{i}" for i in range(3, 12)]])
+    (change,) = run.restriction_changes_groups({"B3_behaviour": {"h28": path}}, model, {"b"})
+    assert (change["dropped"], change["entered"], change["groups_kept"]) == (["g2"], ["g11"], 10)
+
+
+def test_gate_g3_lists_the_pairs_that_miss_it():
+    def cell(difference, changes):
+        return {"rebuilt_pool": {"point_difference_from_weight_0": difference, "groups_change_when_rebuilt": changes}}
+
+    rounds = {"round1": {"q2": {"without_pair": {"p1": cell(0.0, []), "p2": cell(2e-3, [{"row": "B3_behaviour"}])}}},
+              "round2": {"q2": {"without_pair": {"p1": cell(1e-15, [])}}}}
+    gate = run.gate_g3({"P5": rounds})
+    assert not gate["holds_as_written"] and (gate["pairs_held"], gate["largest_difference_held"]) == (2, 1e-15)
+    assert [(m["round"], m["pair"]) for m in gate["missed"]] == [("round1", "p2")]

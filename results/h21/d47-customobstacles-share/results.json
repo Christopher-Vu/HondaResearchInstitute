@@ -8,7 +8,86 @@
  "gate": {
   "G1_d46_share": 1.1102230246251565e-16,
   "G4_r37_reverse_ties": 4.2915228935444527e-07,
-  "G2_G3_G5": "asserted inline (credits, subsets, weight 0 against rebuilt pools, read-*.json)"
+  "G3_weight_0_against_rebuilt_pools": {
+   "holds_as_written": false,
+   "pairs_held": 56,
+   "largest_difference_held": 0.0,
+   "missed": [
+    {
+     "pool": "P5",
+     "round": "round1",
+     "pair": "f2d-28",
+     "point_difference": 0.00018051404662283374,
+     "groups_change_when_rebuilt": [
+      {
+       "row": "B3_behaviour",
+       "run": 0,
+       "groups_kept": 10,
+       "groups_when_rebuilt": 9,
+       "dropped": [
+        "behaviour cut 6 group 8"
+       ],
+       "entered": []
+      }
+     ]
+    },
+    {
+     "pool": "P5",
+     "round": "round2",
+     "pair": "f2d-28",
+     "point_difference": 0.00018051404662283027,
+     "groups_change_when_rebuilt": [
+      {
+       "row": "B3_behaviour",
+       "run": 0,
+       "groups_kept": 10,
+       "groups_when_rebuilt": 9,
+       "dropped": [
+        "behaviour cut 6 group 8"
+       ],
+       "entered": []
+      }
+     ]
+    },
+    {
+     "pool": "P2",
+     "round": "round1",
+     "pair": "f2d-28",
+     "point_difference": 0.002524419376029541,
+     "groups_change_when_rebuilt": [
+      {
+       "row": "B3_behaviour",
+       "run": 0,
+       "groups_kept": 10,
+       "groups_when_rebuilt": 9,
+       "dropped": [
+        "behaviour cut 5 group 5"
+       ],
+       "entered": []
+      }
+     ]
+    },
+    {
+     "pool": "P2",
+     "round": "round2",
+     "pair": "f2d-28",
+     "point_difference": 0.002524419376029541,
+     "groups_change_when_rebuilt": [
+      {
+       "row": "B3_behaviour",
+       "run": 0,
+       "groups_kept": 10,
+       "groups_when_rebuilt": 9,
+       "dropped": [
+        "behaviour cut 5 group 5"
+       ],
+       "entered": []
+      }
+     ]
+    }
+   ]
+  },
+  "G2_G5": "asserted inline (credits against the scorer, subsets, read-*.json leads and leads without each unit)"
  },
  "pools": {
   "P5": {
@@ -1168,7 +1247,7 @@
          "caption_on_unit": 0.3553889045736872,
          "B3_behaviour_on_unit": 0.15796282709708975
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -1228,7 +1307,7 @@
          "caption_on_unit": 0.3095285149632976,
          "B3_behaviour_on_unit": 0.1473943984567045
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -1288,7 +1367,7 @@
          "caption_on_unit": 0.36865842490842493,
          "B3_behaviour_on_unit": 0.14993914296222394
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -1348,7 +1427,7 @@
          "caption_on_unit": 0.3095285149632976,
          "B3_behaviour_on_unit": 0.14671872278102885
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -1408,7 +1487,7 @@
          "caption_on_unit": 0.3369877344877345,
          "B3_behaviour_on_unit": 0.14804040299903098
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -1467,7 +1546,7 @@
          "caption_on_unit": 0.37206920268428767,
          "B3_behaviour_on_unit": 0.15077752739582678
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -1526,7 +1605,7 @@
          "caption_on_unit": 0.34503793009163,
          "B3_behaviour_on_unit": 0.15035613194907946
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -1586,7 +1665,7 @@
          "caption_on_unit": 0.3095285149632976,
          "B3_behaviour_on_unit": 0.1456007106373529
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -1643,7 +1722,18 @@
          "caption_on_unit": 0.33581701973316597,
          "B3_behaviour_on_unit": 0.15888966263861662
         },
-        "groups_change_when_rebuilt": true,
+        "groups_change_when_rebuilt": [
+         {
+          "row": "B3_behaviour",
+          "run": 0,
+          "groups_kept": 10,
+          "groups_when_rebuilt": 9,
+          "dropped": [
+           "behaviour cut 6 group 8"
+          ],
+          "entered": []
+         }
+        ],
         "point_difference_from_weight_0": 0.00018051404662283374
        }
       },
@@ -1702,7 +1792,7 @@
          "caption_on_unit": 0.3320628501300369,
          "B3_behaviour_on_unit": 0.15042845034949254
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       }
@@ -3096,7 +3186,7 @@
          "caption_on_unit": 0.3125,
          "B3_behaviour_on_unit": 0.15796282709708975
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -3156,7 +3246,7 @@
          "caption_on_unit": 0.3004679144385026,
          "B3_behaviour_on_unit": 0.1473943984567045
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -3216,7 +3306,7 @@
          "caption_on_unit": 0.3275862068965517,
          "B3_behaviour_on_unit": 0.14993914296222394
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -3276,7 +3366,7 @@
          "caption_on_unit": 0.30681818181818177,
          "B3_behaviour_on_unit": 0.14671872278102885
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -3336,7 +3426,7 @@
          "caption_on_unit": 0.32386363636363635,
          "B3_behaviour_on_unit": 0.14804040299903098
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -3395,7 +3485,7 @@
          "caption_on_unit": 0.35393258426966295,
          "B3_behaviour_on_unit": 0.15077752739582678
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -3454,7 +3544,7 @@
          "caption_on_unit": 0.3314606741573034,
          "B3_behaviour_on_unit": 0.15035613194907946
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -3514,7 +3604,7 @@
          "caption_on_unit": 0.30113636363636365,
          "B3_behaviour_on_unit": 0.1456007106373529
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -3571,7 +3661,18 @@
          "caption_on_unit": 0.32417582417582413,
          "B3_behaviour_on_unit": 0.15888966263861662
         },
-        "groups_change_when_rebuilt": true,
+        "groups_change_when_rebuilt": [
+         {
+          "row": "B3_behaviour",
+          "run": 0,
+          "groups_kept": 10,
+          "groups_when_rebuilt": 9,
+          "dropped": [
+           "behaviour cut 6 group 8"
+          ],
+          "entered": []
+         }
+        ],
         "point_difference_from_weight_0": 0.00018051404662283027
        }
       },
@@ -3630,7 +3731,7 @@
          "caption_on_unit": 0.3202247191011236,
          "B3_behaviour_on_unit": 0.15042845034949254
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       }
@@ -4715,7 +4816,7 @@
          "caption_on_unit": 0.35714285714285715,
          "B3_behaviour_on_unit": 0.16659169930332055
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -4773,7 +4874,7 @@
          "caption_on_unit": 0.28571428571428564,
          "B3_behaviour_on_unit": 0.14937516107504792
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -4831,7 +4932,7 @@
          "caption_on_unit": 0.35714285714285715,
          "B3_behaviour_on_unit": 0.14937516107504792
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -4889,7 +4990,7 @@
          "caption_on_unit": 0.28571428571428564,
          "B3_behaviour_on_unit": 0.15130626391676752
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -4947,7 +5048,7 @@
          "caption_on_unit": 0.3095238095238095,
          "B3_behaviour_on_unit": 0.15148244699339591
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -5005,7 +5106,7 @@
          "caption_on_unit": 0.35714285714285715,
          "B3_behaviour_on_unit": 0.15148244699339591
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -5062,7 +5163,7 @@
          "caption_on_unit": 0.3255813953488373,
          "B3_behaviour_on_unit": 0.15624468594050067
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -5120,7 +5221,7 @@
          "caption_on_unit": 0.28571428571428564,
          "B3_behaviour_on_unit": 0.14937516107504792
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -5176,7 +5277,7 @@
          "caption_on_unit": 0.31818181818181823,
          "B3_behaviour_on_unit": 0.16198757763975158
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -5234,7 +5335,7 @@
          "caption_on_unit": 0.3095238095238095,
          "B3_behaviour_on_unit": 0.15025235405750406
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       }
@@ -6302,7 +6403,7 @@
          "caption_on_unit": 0.35585106382978726,
          "B3_behaviour_on_unit": 0.16659169930332055
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -6360,7 +6461,7 @@
          "caption_on_unit": 0.2875,
          "B3_behaviour_on_unit": 0.14937516107504792
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -6418,7 +6519,7 @@
          "caption_on_unit": 0.3683510638297873,
          "B3_behaviour_on_unit": 0.14937516107504792
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -6476,7 +6577,7 @@
          "caption_on_unit": 0.2875,
          "B3_behaviour_on_unit": 0.15130626391676752
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -6534,7 +6635,7 @@
          "caption_on_unit": 0.3125,
          "B3_behaviour_on_unit": 0.15148244699339591
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -6592,7 +6693,7 @@
          "caption_on_unit": 0.36250000000000004,
          "B3_behaviour_on_unit": 0.15148244699339591
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -6649,7 +6750,7 @@
          "caption_on_unit": 0.3414634146341463,
          "B3_behaviour_on_unit": 0.15624468594050067
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -6707,7 +6808,7 @@
          "caption_on_unit": 0.2875,
          "B3_behaviour_on_unit": 0.14937516107504792
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -6763,7 +6864,7 @@
          "caption_on_unit": 0.3214285714285714,
          "B3_behaviour_on_unit": 0.16198757763975158
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -6821,7 +6922,7 @@
          "caption_on_unit": 0.3125,
          "B3_behaviour_on_unit": 0.15025235405750406
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       }
@@ -7841,7 +7942,7 @@
          "caption_on_unit": 0.3826713667457769,
          "B3_behaviour_on_unit": 0.15397129513693997
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -7898,7 +7999,7 @@
          "caption_on_unit": 0.34812229512773984,
          "B3_behaviour_on_unit": 0.1432304365892652
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -7955,7 +8056,7 @@
          "caption_on_unit": 0.39706015037593984,
          "B3_behaviour_on_unit": 0.15511898976666877
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -8012,7 +8113,7 @@
          "caption_on_unit": 0.34812229512773984,
          "B3_behaviour_on_unit": 0.1383911352417138
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -8069,7 +8170,7 @@
          "caption_on_unit": 0.38139113914975986,
          "B3_behaviour_on_unit": 0.14187652016728972
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -8125,7 +8226,7 @@
          "caption_on_unit": 0.40263157894736845,
          "B3_behaviour_on_unit": 0.1501977102312796
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -8182,7 +8283,7 @@
          "caption_on_unit": 0.38139113914975986,
          "B3_behaviour_on_unit": 0.14010997214804607
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -8239,7 +8340,7 @@
          "caption_on_unit": 0.34812229512773984,
          "B3_behaviour_on_unit": 0.1383911352417138
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -8295,7 +8396,18 @@
          "caption_on_unit": 0.36923076923076925,
          "B3_behaviour_on_unit": 0.15837560386473432
         },
-        "groups_change_when_rebuilt": true,
+        "groups_change_when_rebuilt": [
+         {
+          "row": "B3_behaviour",
+          "run": 0,
+          "groups_kept": 10,
+          "groups_when_rebuilt": 9,
+          "dropped": [
+           "behaviour cut 5 group 5"
+          ],
+          "entered": []
+         }
+        ],
         "point_difference_from_weight_0": 0.002524419376029541
        }
       },
@@ -8351,7 +8463,7 @@
          "caption_on_unit": 0.36923076923076925,
          "B3_behaviour_on_unit": 0.14837428078629641
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       }
@@ -9360,7 +9472,7 @@
          "caption_on_unit": 0.40140786749482393,
          "B3_behaviour_on_unit": 0.15397129513693997
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -9417,7 +9529,7 @@
          "caption_on_unit": 0.3651759834368531,
          "B3_behaviour_on_unit": 0.1432304365892652
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -9474,7 +9586,7 @@
          "caption_on_unit": 0.41751231527093596,
          "B3_behaviour_on_unit": 0.15511898976666877
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -9531,7 +9643,7 @@
          "caption_on_unit": 0.3651759834368531,
          "B3_behaviour_on_unit": 0.1383911352417138
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -9588,7 +9700,7 @@
          "caption_on_unit": 0.40002131287297527,
          "B3_behaviour_on_unit": 0.14187652016728972
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -9644,7 +9756,7 @@
          "caption_on_unit": 0.421326164874552,
          "B3_behaviour_on_unit": 0.1501977102312796
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -9701,7 +9813,7 @@
          "caption_on_unit": 0.40002131287297527,
          "B3_behaviour_on_unit": 0.14010997214804607
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -9758,7 +9870,7 @@
          "caption_on_unit": 0.3651759834368531,
          "B3_behaviour_on_unit": 0.1383911352417138
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       },
@@ -9814,7 +9926,18 @@
          "caption_on_unit": 0.38644713261648744,
          "B3_behaviour_on_unit": 0.15837560386473432
         },
-        "groups_change_when_rebuilt": true,
+        "groups_change_when_rebuilt": [
+         {
+          "row": "B3_behaviour",
+          "run": 0,
+          "groups_kept": 10,
+          "groups_when_rebuilt": 9,
+          "dropped": [
+           "behaviour cut 5 group 5"
+          ],
+          "entered": []
+         }
+        ],
         "point_difference_from_weight_0": 0.002524419376029541
        }
       },
@@ -9870,7 +9993,7 @@
          "caption_on_unit": 0.38644713261648744,
          "B3_behaviour_on_unit": 0.14837428078629641
         },
-        "groups_change_when_rebuilt": false,
+        "groups_change_when_rebuilt": [],
         "point_difference_from_weight_0": 0.0
        }
       }
@@ -10095,5 +10218,5 @@
    }
   }
  },
- "seconds": 14.0
+ "seconds": 38.4
 }

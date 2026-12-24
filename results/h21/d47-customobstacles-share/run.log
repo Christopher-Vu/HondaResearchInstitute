@@ -2,9 +2,88 @@
  "gate": {
   "G1_d46_share": 1.1102230246251565e-16,
   "G4_r37_reverse_ties": 4.2915228935444527e-07,
-  "G2_G3_G5": "asserted inline (credits, subsets, weight 0 against rebuilt pools, read-*.json)"
+  "G3_weight_0_against_rebuilt_pools": {
+   "holds_as_written": false,
+   "pairs_held": 56,
+   "largest_difference_held": 0.0,
+   "missed": [
+    {
+     "pool": "P5",
+     "round": "round1",
+     "pair": "f2d-28",
+     "point_difference": 0.00018051404662283374,
+     "groups_change_when_rebuilt": [
+      {
+       "row": "B3_behaviour",
+       "run": 0,
+       "groups_kept": 10,
+       "groups_when_rebuilt": 9,
+       "dropped": [
+        "behaviour cut 6 group 8"
+       ],
+       "entered": []
+      }
+     ]
+    },
+    {
+     "pool": "P5",
+     "round": "round2",
+     "pair": "f2d-28",
+     "point_difference": 0.00018051404662283027,
+     "groups_change_when_rebuilt": [
+      {
+       "row": "B3_behaviour",
+       "run": 0,
+       "groups_kept": 10,
+       "groups_when_rebuilt": 9,
+       "dropped": [
+        "behaviour cut 6 group 8"
+       ],
+       "entered": []
+      }
+     ]
+    },
+    {
+     "pool": "P2",
+     "round": "round1",
+     "pair": "f2d-28",
+     "point_difference": 0.002524419376029541,
+     "groups_change_when_rebuilt": [
+      {
+       "row": "B3_behaviour",
+       "run": 0,
+       "groups_kept": 10,
+       "groups_when_rebuilt": 9,
+       "dropped": [
+        "behaviour cut 5 group 5"
+       ],
+       "entered": []
+      }
+     ]
+    },
+    {
+     "pool": "P2",
+     "round": "round2",
+     "pair": "f2d-28",
+     "point_difference": 0.002524419376029541,
+     "groups_change_when_rebuilt": [
+      {
+       "row": "B3_behaviour",
+       "run": 0,
+       "groups_kept": 10,
+       "groups_when_rebuilt": 9,
+       "dropped": [
+        "behaviour cut 5 group 5"
+       ],
+       "entered": []
+      }
+     ]
+    }
+   ]
+  },
+  "G2_G5": "asserted inline (credits against the scorer, subsets, read-*.json leads and leads without each unit)"
  },
- "seconds": 14.0,
+ "seconds": 38.4,
  "statements": {
   "P5": {
    "R1_customobstacles_carries_round2": true,

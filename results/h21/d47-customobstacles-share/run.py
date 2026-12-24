@@ -146,16 +146,23 @@ def drop_pairs(model, pairs) -> object:
     return type(model)(model.name, [r for r in model.routes if views.pair_key(r) not in set(pairs)])
 
 
-def restriction_changes_groups(rows: dict, model, removed: set[str]) -> bool:
-    """True when taking routes out of the pool changes a row's first distinct groups other than by losing those routes
-    (a group emptied or made a copy of another). Only then can a rebuilt pool differ from the same routes at weight 0."""
+def restriction_changes_groups(rows: dict, model, removed: set[str]) -> list[dict]:
+    """The runs whose first distinct groups change, when the routes leave the pool, other than by losing those routes:
+    a group made a copy of an earlier one is dropped and, past ten, a later one enters. Only then can a rebuilt pool
+    differ from the same routes at weight 0. Empty when nothing changes."""
     index = set(model.ids)
-    for paths in rows.values():
-        for run in views.read_axes(paths["h28"]):
+    changes = []
+    for row, paths in rows.items():
+        for i, (run, names) in enumerate(runs_with_names(paths["h28"])):
             kept = [frozenset(r for r in axis if r in index) for axis in run]
-            if [a - removed for a in views.first_distinct(kept)] != views.first_distinct([a - removed for a in kept]):
-                return True
-    return False
+            shrunk = [a - removed for a in kept]
+            fixed = [kept.index(a) for a in views.first_distinct(kept)]
+            rebuilt = [shrunk.index(a) for a in views.first_distinct(shrunk)]
+            if [shrunk[j] for j in fixed] != [shrunk[j] for j in rebuilt]:
+                changes.append({"row": row, "run": i, "groups_kept": len(fixed), "groups_when_rebuilt": len(rebuilt),
+                                "dropped": [names[j] for j in fixed if j not in rebuilt],
+                                "entered": [names[j] for j in rebuilt if j not in fixed]})
+    return changes
 
 
 def zero_weight_draws(model, pair: str):
@@ -272,9 +279,11 @@ def one_round(model, pool: dict, round_name: str, units: list[str], folder: Path
     for unit, cell in stored["without_unit"].items():
         diffs += [abs(a - b) for a, b in zip([without[unit]["delta"], *without[unit]["interval"]], [cell["delta"], *cell["interval"]])]
     assert max(diffs) < READ_TOL, f"{pool['stem']} {round_name} does not reproduce read-*.json: {max(diffs)}"
+    q2 = q2_pairs(model, rows, units, stored_lead["delta"])
+    assert abs(q2["share_point"] - share["point"]) < EXACT, "the share with nothing removed is not the scorer's"
     return {"lead": lead, "without_unit": without,
             "carrier": d46.carrier(lead["delta"], {u: w["delta"] for u, w in without.items()}),
-            "share": share, "q1": q1, "q2": q2_pairs(model, rows, units, stored_lead["delta"]),
+            "share": share, "q1": q1, "q2": q2,
             "q3": q3_ties(model, rows, units, folder, q1), "read_largest_difference": max(diffs)}
 
 
@@ -297,6 +306,24 @@ def gate_d46(results: dict) -> float:
         diffs.append(abs(mine["q1"]["B3_behaviour"]["score"] - theirs["B3_behaviour_on_unit"]))
     assert max(diffs) < EXACT, f"D46's CustomObstacles share is not reproduced: {max(diffs)}"
     return max(diffs)
+
+
+def gate_g3(results: dict) -> dict:
+    """G3 as written: each single-pair removal gives the same points at weight 0 as on the rebuilt pool within 1e-12.
+    Pairs that miss it are listed with the groups the scorer's first-distinct rule drops on the rebuilt pool."""
+    held, missed = [], []
+    for name, pool in results.items():
+        for round_name in ROUND_DIRS:
+            for pair, cell in pool[round_name]["q2"]["without_pair"].items():
+                rebuilt = cell["rebuilt_pool"]
+                difference = rebuilt["point_difference_from_weight_0"]
+                if difference < EXACT:
+                    held.append(difference)
+                else:
+                    missed.append({"pool": name, "round": round_name, "pair": pair, "point_difference": difference,
+                                   "groups_change_when_rebuilt": rebuilt["groups_change_when_rebuilt"]})
+    return {"holds_as_written": not missed, "pairs_held": len(held), "largest_difference_held": max(held, default=0.0),
+            "missed": missed}
 
 
 def gate_r37(results: dict) -> float:
@@ -325,7 +352,8 @@ def main() -> None:
             results[name]["statements"] = {"R1_customobstacles_carries_round2": r2["carrier"] == UNIT,
                                            "R2_same_groups_do_the_work": same_groups(r1, r2)}
     gate = {"G1_d46_share": gate_d46(results), "G4_r37_reverse_ties": gate_r37(results),
-            "G2_G3_G5": "asserted inline (credits, subsets, weight 0 against rebuilt pools, read-*.json)"}
+            "G3_weight_0_against_rebuilt_pools": gate_g3(results),
+            "G2_G5": "asserted inline (credits against the scorer, subsets, read-*.json leads and leads without each unit)"}
     out = {"protocol": "docs/research/experiments/d47-customobstacles-share/protocol.md", "protocol_commit": "0e5bb005",
            "label": "post hoc, descriptive; cannot change H28's locked not_shown", "unit": UNIT, "draws": h27.DRAWS,
            "seed": 0, "gate": gate, "pools": results, "seconds": round(time.time() - start, 1)}
