@@ -4,7 +4,8 @@
 B3-behaviour is **+0.021 [-0.027, 0.062]**. Protocol 7c8b2b77, raw result 6bbb8252, both 2026-12-24. All numbers here are measured.
 
 The caption row is the study's main positive finding. Its interval was above zero on the test pools of all three models. On fresh
-drives of SimLingo its lead points the same way but is smaller, and it is not told apart from zero.
+drives of SimLingo its lead points the same way but is smaller, and it is not told apart from zero. On SimLingo's own test pool the lead
+was +0.038 [0.006, 0.077], so the fall is 0.017 and the two ranges overlap widely. H28 does not show that the two leads differ.
 
 ## Main read
 
