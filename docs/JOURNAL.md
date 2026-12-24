@@ -3,6 +3,18 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-23 — The mock paper now prints both 100-pair interval runs
+
+Review round 46 had just printed D42, a post hoc test of whether our error bars can be trusted at 100 route pairs, as
+"undecided". The same afternoon two checks showed that this wording was too kind. The code audit (round 36) found that
+D42's count of 12 misses rests on one random draw, and D43, a rerun with new random streams, counted 15, where 13 means
+"too high". So the paper now prints both runs side by side and says that they disagree. It no longer says that every
+method passes when the groups are held fixed, because only the percentile method passes in both runs.
+
+I recounted all 24 m23 miss counts from the stored intervals (measured, 0 mismatches). The count of post hoc checks is
+now 42: 41 folders under `results/h21/` plus `results/h27/fixed-units`, each with a protocol. No main result changes.
+Left open: the two edited sentences had no separate reviewer, so review round 47 should read them.
+
 ## 2026-12-23 — Mock paper review round 46: one-sided wording fixed, the 100-pair interval test printed
 
 A review agent read the mock NeurIPS paper as a hostile reviewer, mostly the Introduction and Section 4 (Results). It

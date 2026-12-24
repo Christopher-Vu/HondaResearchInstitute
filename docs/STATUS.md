@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-21 PT 07:05 (consistency r8, `results/h21/consistency-20261221-r8/report.md`: D42, review r45, code audit r35, cite audit r36 and the body fact check added; the post hoc count is 40 since r45; the answer is unchanged)
+Last updated: 2026-12-23 PT 16:56 (D43, code audit r36, review r46 and the test-suite fixes landed; H27b seeds 30 and 31 are driving; the post hoc count is 42; the answer is unchanged)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -30,6 +30,19 @@ Last updated: 2026-12-21 PT 07:05 (consistency r8, `results/h21/consistency-2026
 
 ## Current position
 
+**2026-12-23 ~16:56 PT: the 100-pair interval test is not settled; H27b is driving; the Mac test suite passes.**
+D43 (post hoc, descriptive, measured, protocol 911af721, `results/h21/d42-seed-streams/`) reran D42 with a new seed and
+independent random streams. BCa's m23 upper end missed 15 of 200 against D42's 12, where 13 is the call, so the case moves
+from 3 to 1. Code audit r36 (`results/h21/code-audit-20261221-r36.md`) found D42's code right but its 12 fragile: redrawing
+the outer pools' chance floors gives 13 or more in 18 of 20 streams. So D42 is no evidence that BCa works at 100 pairs. What repeats in both
+runs: no method is calibrated with refit rows, and every m23 lower end sits too high. With axes fixed, only the
+percentile method is calibrated on m23's gap in both. The mock paper prints both runs (Section 4.2, Appendix E), so
+**the post hoc count is 42**. Review r46 (`results/h21/review-20261221-r46.md`) also corrected "93% or more" to
+"93% to 116%". The test suite has 0 failures on the Mac, from 20 (`results/h21/test-health-20261221/report.md`); eight
+Savio-runtime tests skip there and still need one run on Savio.
+**Next:** collect H27b when its reads finish (paragraph below), then review r47, which takes r46's open items.
+Consistency r8's list, cite audit r37 and the findings ledger are still open.
+
 **2026-12-21 ~03:00 PT: D42 landed (case 3); the method search stays stopped; agent rounds now check the mock paper.**
 D42 (2026-12-20, post hoc, descriptive, measured, protocol 201f1bad, `results/h21/paired-gap-double-bootstrap/`)
 runs D39's gap test at the full 100 pairs as a double bootstrap (200 outer pools drawn with replacement from the
@@ -37,17 +50,13 @@ observed pairs, rows refit on each, 500 inner draws). BCa's m23 upper end missed
 13 the call needs, so D39's case rule gives case 3: D39's reading of D34 is neither repeated nor reversed at 100
 pairs. Every lower end sits too high (percentile 30, basic 43, BCa 36 of 200), so no method is calibrated on m23's
 gap with refit rows; with the stored axes held fixed all three are. It holds in the bootstrap world only. Review r45
-printed D41 in the mock paper, so **the post hoc count is 40**; D42 is not printed (printing it would make 41).
-*Added 2026-12-23:* D43 (post hoc, descriptive, measured, `results/h21/d42-seed-streams/`) reran D42 with a new seed and
-independent streams. The case moves from 3 to 1 (BCa's m23 upper end 15 of 200), and with axes fixed only the percentile
-method is calibrated on m23's gap, so neither D42 statement above is stable. The project's answer is unchanged.
+printed D41 in the mock paper, so the post hoc count was 40 then. *2026-12-23:* D43 and code audit r36 supersede the
+case-3 reading and the fixed-axes statement (paragraph above).
 Code audit r35: D41 and the three-seed H27 read match their protocols (two protocol sentences wrong, no number
 changes; WHAT_BROKE). Cite audit r36: 47 of 47 citation uses supported by the cited work's own words. The body fact
 check: 248 of 253 claims supported; "93% or more" is wrong in four places (the caption row kept 92.9%) and one rescore
 lacks its post hoc label. The H21b method search stays stopped and m23 frozen (2026-12-14 paragraph below).
-**Next:** review r46 (running, owns the mock paper) and r47, which takes consistency r8's list
-(`results/h21/consistency-20261221-r8/report.md`). Jerry's open decision is unchanged: whether to drive H27 seeds
-30 and 31.
+Review r46 has since landed, and Jerry approved H27 seeds 30 and 31 (H27b).
 
 **2026-12-20 ~08:25 PT: m23's PCA is a seeded randomized approximation, and the locked H27 read survives it.**
 Code audit r32 (`results/h21/code-audit-20261220-r32.md`) found that m15-source, m23 and m40 run sklearn PCA with the
