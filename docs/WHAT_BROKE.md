@@ -75,6 +75,13 @@ point by −0.0012 on average (standard error 0.0015): no bias detected. Counts 
 
 ---
 
+*Added 2026-12-23 (D43, post hoc, descriptive):* now measured with a new base seed and independent streams
+(`results/h21/d42-seed-streams/report.md`). In D43's draws, sharing the stream again moves no refit count by more than 2
+of 200 and does not change the case. The new seed itself does change it, from 3 to 1 (BCa's m23 upper end 15 of 200
+against D42's 12, bar 13). What D42's own 12 would be with separate streams on its own draws is still not measured.
+
+---
+
 ## 2026-12-21 — D42's report printed two wrong descriptive figures; no call, case or stored number changes
 
 Expected: the D42 report's (`results/h21/paired-gap-double-bootstrap/report.md`) descriptive figures match the

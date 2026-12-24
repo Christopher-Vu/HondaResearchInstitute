@@ -38,6 +38,9 @@ observed pairs, rows refit on each, 500 inner draws). BCa's m23 upper end missed
 pairs. Every lower end sits too high (percentile 30, basic 43, BCa 36 of 200), so no method is calibrated on m23's
 gap with refit rows; with the stored axes held fixed all three are. It holds in the bootstrap world only. Review r45
 printed D41 in the mock paper, so **the post hoc count is 40**; D42 is not printed (printing it would make 41).
+*Added 2026-12-23:* D43 (post hoc, descriptive, measured, `results/h21/d42-seed-streams/`) reran D42 with a new seed and
+independent streams. The case moves from 3 to 1 (BCa's m23 upper end 15 of 200), and with axes fixed only the percentile
+method is calibrated on m23's gap, so neither D42 statement above is stable. The project's answer is unchanged.
 Code audit r35: D41 and the three-seed H27 read match their protocols (two protocol sentences wrong, no number
 changes; WHAT_BROKE). Cite audit r36: 47 of 47 citation uses supported by the cited work's own words. The body fact
 check: 248 of 253 claims supported; "93% or more" is wrong in four places (the caption row kept 92.9%) and one rescore
