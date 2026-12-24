@@ -1,0 +1,154 @@
+diff --git a/dashboard/src/app/research/page.tsx b/dashboard/src/app/research/page.tsx
+index fce6000..af085b2 100644
+--- a/dashboard/src/app/research/page.tsx
++++ b/dashboard/src/app/research/page.tsx
+@@ -34,6 +34,7 @@ const TIMELINE = [
+   { date: "2026-12-09", event: "TransFuser++ retraining test read once: the caption-targeted version missed the corrected level." },
+   { date: "2026-12-14", event: "Method search on the development pool stopped after 325 tries; the finalist stays frozen." },
+   { date: "2026-12-23", event: "Two more fresh SimLingo seeds read once under a new locked rule: m23 reads high, resting on one failure type." },
++  { date: "2026-12-24", event: "Captions read once on five fresh SimLingo seeds under a locked plan: their lead over behaviour monitoring is not shown again." },
+ ];
+ 
+ const OPEN = [
+diff --git a/dashboard/src/components/research/ThreeModelsClip.tsx b/dashboard/src/components/research/ThreeModelsClip.tsx
+index 1c2d47c..0a53bc2 100644
+--- a/dashboard/src/components/research/ThreeModelsClip.tsx
++++ b/dashboard/src/components/research/ThreeModelsClip.tsx
+@@ -130,7 +130,7 @@ export function ThreeModelsClip() {
+   return (
+     <Clip
+       id="clip-models"
+-      title="Only the caption method stays ahead on every model"
++      title="Only the caption method stays ahead on every test pool"
+       duration={MODELS.length * STEP_MS}
+       legend={
+         <div className="space-y-2">
+@@ -141,7 +141,8 @@ export function ThreeModelsClip() {
+       caption={
+         <>
+           Lead over behaviour monitoring on primary units, with 95% intervals. SimLingo and TransFuser++ outcomes were read
+-          during development; UniAD is the blind read and Pooled combines all three.
++          during development; UniAD is the blind read and Pooled combines all three. On five fresh SimLingo seeds, not
++          plotted, the caption method&apos;s lead is not shown again.
+         </>
+       }
+     >
+diff --git a/docs/mock-paper/main.tex b/docs/mock-paper/main.tex
+index 42b3e04..3ede321 100644
+--- a/docs/mock-paper/main.tex
++++ b/docs/mock-paper/main.tex
+@@ -52,7 +52,8 @@
+ behaviour does? A blind test on Fail2Drive}
+ \author{Draft for internal review}
+ \date{Mock paper. Agent draft for discussion, 2026-12-01, updated 2026-12-07.
+-Not the paper: Chris and Jerry write that.}
++Not the paper: Chris and Jerry write that.
++Later results, H27, H27b and H28 among them, are only in the NeurIPS-format mock, docs/mock-paper/neurips/.}
+ 
+ \begin{document}
+ \maketitle
+@@ -251,14 +252,14 @@ had been read.}
+ \label{tab:final}
+ \end{table}
+ 
+-\paragraph{The caption row ranks above behaviour everywhere.}
++\paragraph{The caption row ranks above behaviour in every column.}
+ % measured: caption UniAD primary +0.048 [0.010, 0.114]; pooled primary +0.065 [0.030, 0.095] (comparison-table.md, Final UniAD read)
+ Its interval lies above 0 in all six columns. On UniAD's primary units it leads
+ by $+0.048$ $[0.010, 0.114]$, and pooled by $+0.065$ $[0.030, 0.095]$.
+ % measured: query-mean minus caption +0.001 [-0.082, 0.082] on UniAD; -0.055 [-0.096, -0.003] pooled primary (comparison-table.md, Final UniAD read, Reading)
+ On UniAD alone it ties the two activation views: \code{query-mean} minus caption
+ is $+0.001$ $[-0.082, 0.082]$. Pooled, it ranks above every other row. The
+-caption row reads camera frames through an outside model. It is a strong
++caption row reads camera frames through an outside model. It is a
+ baseline that describes what is in view, and it says nothing about the driving
+ model's internals.
+ 
+@@ -478,6 +479,9 @@ models show finalist leads, but those models shaped the finalists. The study
+ also does not show that captioning finds unknown failures. Pedestrians on the
+ road are visible in the frames that row describes, and Fail2Drive's types are
+ defined by what is placed in view.
++% measured: +0.021 [-0.027, 0.062], seeds 27 to 31, locked read not_shown (results/h28/read-s27-31.json; results/h28/report.md)
++Nor does it show the caption lead again on fresh drives: a later locked test
++on five fresh SimLingo seeds (H28) reads $+0.021$ $[-0.027, 0.062]$.
+ 
+ % measured: 42 intervals, none corrected; B3-infraction lower end 0.002, m23 upper end -0.002 (comparison-table.md, Final UniAD read)
+ Table~\ref{tab:final} holds 42 intervals, and none is corrected for the
+@@ -542,8 +546,9 @@ Date & Event \\
+ 2026-12-04 & Closed-loop plan \code{closed-loop-prereg-v1}; Lane P frozen \\
+ % date: 2026-12-06, commit caee3cc (results/closed-loop/score-P.json; docs/JOURNAL.md, 2026-12-06)
+ 2026-12-06 & Lane P scored once: H1 not supported, H2 not tested \\
++% date: 2026-12-09 (results/closed-loop/score-T.json, holm.json; research/findings.md, item 6)
++2026-12-09 & Lane T (TransFuser++) scored once: H1 misses the Holm level \\
+ Open & Independent rescore, B1, per-row label shuffles: wait for the rows' groups \\
+-Open & Lane T (TransFuser++) closed-loop read; H4 on Bench2Drive \\
+ \bottomrule
+ \end{tabular}
+ \end{center}
+diff --git a/docs/research/experiments/plant-fourth-model/plan.md b/docs/research/experiments/plant-fourth-model/plan.md
+index 00c0a4b..3f41e2d 100644
+--- a/docs/research/experiments/plant-fourth-model/plan.md
++++ b/docs/research/experiments/plant-fourth-model/plan.md
+@@ -5,8 +5,9 @@ protocol only when it is committed as one before any PlanT outcome is scored aga
+ 
+ ## Question
+ 
+-Finding 1 says grouping frame captions ranks above grouping by behaviour on all three models, but only UniAD was
+-blind, on two units with 27 failing routes. Does the caption-over-behaviour ranking hold on a fourth model?
++Finding 1 says grouping frame captions ranks above grouping by behaviour on the test pools of all three models, but only
++UniAD was blind, on two units with 27 failing routes. On five fresh SimLingo seeds the lead was not shown again (H28,
++`results/h28/report.md`, read 2026-12-24). Does the caption-over-behaviour ranking hold on a fourth model?
+ 
+ ## Why PlanT 2.0 cannot be blind on Fail2Drive
+ 
+diff --git a/docs/steps/progress.yaml b/docs/steps/progress.yaml
+index 94b918a..3568a5f 100644
+--- a/docs/steps/progress.yaml
++++ b/docs/steps/progress.yaml
+@@ -15,9 +15,10 @@ week:
+     - {text: "Fresh SimLingo seeds 30 and 31: m23 reads high, 2.18 times random groups, but one failure type carries it", who: Imhaohao}
+     - {text: "Pedestrian failures carry m23 on every fresh pool that reads high; without them seeds 30 and 31 give 1.20", who: Imhaohao}
+     - {text: "All 526 numbers in the findings file checked: none wrong", who: Imhaohao}
+-    - {text: "Mock paper reviews 46 to 49: when a route fails, and the limits of the fresh-seed tests", who: Imhaohao}
++    - {text: "Captions on five fresh SimLingo seeds: lead over behaviour not shown again, +0.021 [-0.027, 0.062]", who: Imhaohao}
++    - {text: "Mock paper reviews 46 to 50: when a route fails, and the limits of the fresh-seed tests", who: Imhaohao}
+   next:
+-    - {text: "Mock paper review 50", who: Imhaohao}
++    - {text: "Mock paper review 51", who: Imhaohao}
+     - {text: "Decide what to present from the final comparison", who: Christopher-Vu}
+     - {text: "Decide whether closed loop round 2, paused since December 15, goes on", who: Christopher-Vu}
+ 
+diff --git a/poster/poster-v3.html b/poster/poster-v3.html
+index 938e469..61eb7ee 100644
+--- a/poster/poster-v3.html
++++ b/poster/poster-v3.html
+@@ -1306,7 +1306,7 @@ L 246.656328 98.46
+ <div class="card" style="flex:1;min-height:0">
+ <div class="hd"><div><div class="ttl">What it means</div></div></div>
+ <ul class="bl" style="gap:26px;font-size:30px">
+-<li><b>Frame captions</b> led behaviour on every test pool, but not clearly on fresh seeds</li>
++<li><b>Frame captions</b> led behaviour on every test pool, not clearly on fresh SimLingo seeds</li>
+ <li>Post hoc: <b>search finalists</b> fell below chance</li>
+ <li><b>Retraining</b>: no gain shown from the caption groups</li>
+ <li>Judge a chosen method on a <b>blind model</b></li>
+diff --git a/research/research-state.yaml b/research/research-state.yaml
+index 39a84c1..7ac2f09 100644
+--- a/research/research-state.yaml
++++ b/research/research-state.yaml
+@@ -3,7 +3,7 @@ deliverables:
+   neurips_mock_paper: docs/mock-paper/neurips/  # latest review: r50 (2026-12-24), results/h21/review-20261224-r50.md
+   figures: docs/mock-paper/figures/make_figures.py  # forest, transfer, closed-loop; self-checked against sources
+ hypotheses:
+-  F1_caption_beats_behaviour: {status: supported, kind: pre-registered, source: docs/research/comparison-table.md}
++  F1_caption_beats_behaviour: {status: supported, note: "on the three test pools; not shown again on fresh SimLingo seeds (H28)", kind: pre-registered, source: docs/research/comparison-table.md}
+   F2b_selection_inside_simlingo: {status: "no conclusion (mixed signs)", kind: post-hoc protocol-first, source: results/h21/selection-inflation/report.md}
+   F2_what_held_on_blind: {status: descriptive, kind: post-hoc, note: "finalists fell below floor; unsearched baselines fell too; not on TF++", source: dashboard/src/data/transfer.json}
+   F3_closed_loop_P: {status: not supported (tie), kind: pre-registered, source: results/closed-loop/score-P.json}
+@@ -11,6 +11,6 @@ hypotheses:
+   F4_fourth_model_replication: {status: dropped, note: "needs Chris; Jerry said to stop waiting (2026-12-07)"}
+   H27_fresh_seeds: {status: "no_conclusion (m23 ratio 1.27); descriptive three-seed read done 2026-12-11 (m23 2.78, results/h27/read3.json)", result: results/h27/report.md, protocol: docs/research/experiments/h27-fresh-seeds/protocol.md, jobs: "s27 A40 drive 42743448 score 42743449; s28/s29 A5000 drives 42759535/42759536 scores 42759537/42759538; cache 42759539 read 42759540; cache29 42759541 read3 42759542", cost_estimate_su: 1100}
+   H27b_fresh_seeds_30_31: {status: "high (m23 ratio 2.18 [1.14, 2.30] on seeds 30 + 31, read 2026-12-23)", note: "1.21 without PedestriansOnRoad (post hoc); not shown to beat B3-behaviour, +0.048 [-0.022, 0.110]; SimLingo only; H27 stays no_conclusion", result: results/h27b/report.md, checks: [results/h21/h27b-check-20261224/report.md, results/h21/h27b-pca-solver/report.md], kind: "own rule, locked before any route", protocol: docs/research/experiments/h27b-seeds-30-31/protocol.md, jobs: "s30 A5000 drive 43759703; s31 A40 drive 43759704", cost_estimate_su: 800}
+-  H28_captions_fresh_seeds: {status: "not_shown (caption minus B3-behaviour +0.021 [-0.027, 0.062], seeds 27 to 31, read 2026-12-24)", note: "second description round +0.023 [-0.014, 0.067]; order-free +0.106 [0.033, 0.174] is post hoc", result: results/h28/report.md, protocol: docs/research/experiments/h28-fresh-captions/protocol.md, kind: "own rule, locked before any frame was exported"}
++  H28_captions_fresh_seeds: {status: "not_shown (caption minus B3-behaviour +0.021 [-0.027, 0.062], seeds 27 to 31, read 2026-12-24)", note: "second description round +0.023 [-0.014, 0.067], post hoc; order-free +0.106 [0.033, 0.174], also post hoc, and +0.069 [-0.009, 0.131] without Animals", result: results/h28/report.md, protocol: docs/research/experiments/h28-fresh-captions/protocol.md, kind: "own rule, locked before any frame was exported"}
+ waiting_on_chris:
+   - "per-rollout Lane P records (issue 9 comment 7503305962)"

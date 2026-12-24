@@ -7,14 +7,17 @@ and the files tagged inline. This file only says what they mean together; every 
 ## Current understanding
 
 1. **Captions beat behaviour on all three test pools (pre-registered, blind on UniAD), but this is not shown again on fresh SimLingo seeds.** Grouping a language model's
-   descriptions of the frames before each failure is the only row whose interval clears B3-behaviour on SimLingo,
-   TF++, UniAD and pooled (UniAD +0.048 [0.010, 0.114]; pooled +0.065 [0.030, 0.095], two of its three
+   descriptions of the frames before each failure is the only row whose interval clears B3-behaviour on the SimLingo,
+   TF++ and UniAD test pools and pooled (UniAD +0.048 [0.010, 0.114]; pooled +0.065 [0.030, 0.095], two of its three
    models read before scoring). It reads what is in view,
    and Fail2Drive's types are inserted visible objects, so this favours captions by construction.
    On five fresh SimLingo seeds (27 to 31, H28, locked first) the lead is +0.021 [-0.027, 0.062], `not_shown`, and a second set of
-   descriptions gives +0.023 [-0.014, 0.067]. Post hoc, scored without regard to group order, captions lead by +0.106
-   [0.033, 0.174], but not without the Animals unit (+0.069 [-0.009, 0.131]). Ranking groups by size is not shown to cause the small lead:
-   a random order scores about the same (0.182 against 0.167; `results/h28/report.md`).
+   descriptions (post hoc, plan locked first) gives +0.023 [-0.014, 0.067]. H28 does not show that this lead differs from the
+   test pool's +0.038 [0.006, 0.077], and it covers SimLingo only. Without PedestriansOnRoad, the unit that carries m23's fresh
+   levels (item 8), the lead barely moves (+0.022 [-0.033, 0.070]); on the test pools this is unchecked. Post hoc, scored without
+   regard to group order, captions lead by +0.106 [0.033, 0.174], but not without the Animals unit (+0.069 [-0.009, 0.131]).
+   Ranking groups by size is not shown to cause the small lead: a random order scores about the same (0.182 against 0.167;
+   post hoc, `results/h28/check.md`).
 2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
    a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
    query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%
@@ -337,3 +340,6 @@ and the files tagged inline. This file only says what they mean together; every 
   route's outcome), but a type-blind caption-vs-behaviour read is possible at no GPU cost. It needs Chris to share
   Lane P's per-rollout outcomes, frames and caption groups (`docs/research/experiments/plant-fourth-model/plan.md`).
 - Does targeting add anything over generic data on TF++? Needs an A2-vs-A1 interval, which the plan does not compute.
+- Is Finding 1's lead smaller on fresh SimLingo drives, or only noisier? H28's interval allows no real change. A top-10 caption score on
+  the three test pools would show whether the caption reading depends on the metric (review r50, concern 333), and a second
+  caption test on fresh TF++ or UniAD drives would reach past SimLingo. The first needs the caption groups from Savio.

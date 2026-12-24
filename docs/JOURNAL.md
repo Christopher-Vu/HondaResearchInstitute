@@ -3,6 +3,27 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Consistency round 11: the documents outside the mock paper now carry H28 with its limits
+
+H28 tested the caption row, the study's main positive finding, on five fresh SimLingo seeds, and the locked answer was "not shown". Review
+r50 put this in the NeurIPS-format mock paper. This round searched the other documents for statements that H28 or r50 had made out of date.
+No score was computed.
+
+- **Fixed.** The findings file and `docs/STATUS.md` gave the second set of descriptions without saying it was a post hoc check (one added
+  after the locked result, under its own plan). `STATUS.md` still listed review r50 as next work and gave 42 as the current count of post hoc
+  checks; r50 made it 45. The comparison table pointed to the fresh-seed reports for m23 but not to H28, and still called captions a "strong" baseline.
+- **Added.** The findings file now says that H28 does not show a change from the test pool's lead, that it covers SimLingo only, and that its
+  lead barely moves without the pedestrian type that carries m23. A new open question asks whether the caption lead is smaller on fresh drives or only noisier.
+- **Proposed, not applied.** The research page's clip still says captions stay ahead "on every model", and its timeline has no H28 row. The
+  status page's week block still lists review 50 as next. The poster's last bullet does not name SimLingo. The old December mock paper still says
+  captions rank above behaviour "everywhere". `proposals.patch` holds every edit, and a scratch copy with it applied passes all checks.
+- **Correction to the H28 entry below.** Its title says the lead "is there". The locked reading is that it is not shown.
+
+`check.py` in the report folder catches each stale statement it found. Unfinished: the proposals need Jerry, review r51 or the fact-check worker.
+Report: `results/h21/consistency-20261224-r11/report.md`.
+
+---
+
 ## 2026-12-24 — Review round 50: the mock paper now says that the caption lead was not shown again on fresh drives
 
 The mock paper (an agent draft for internal review, not the real paper) said that groups made from descriptions of camera frames beat groups made from the car's
