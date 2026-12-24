@@ -12,7 +12,8 @@ scored routes (300 needed) and 5 primary units (2 needed). Result: **`high`**. T
 
 **One unit carries R.** PedestriansOnRoad (6 failing routes) scores 0.598 and the other four 0.100 to 0.149. Without it R is
 1.21 (post hoc, `results/h21/h27b-check-20261224/report.md`). An independent recount from the stored routes and
-groups gives the same counts and scores, and R 2.19. It did not refit the groups.
+groups gives the same counts and scores, and R 2.19. It did not refit the groups. The same unit carries every other fresh
+pool that reads high (`results/h21/unit-reliance/report.md`; it gives 1.20 here, on the stored floor stream).
 
 R's pair-bootstrap interval is [1.14, 2.30]. It covers both bars, so the sampling noise alone does not rule out a `low`
 or `no_conclusion` pool. The rule uses the point only. H27's own locked decision on seeds 27 + 28 stays `no_conclusion` (1.27).

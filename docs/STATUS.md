@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-24 PT 01:01 (H27b recounted: `high` stands, one unit carries it; mock paper r48; consistency r10)
+Last updated: 2026-12-24 PT 01:06 (m23 rests on one unit on every fresh pool that reads high; mock paper r49)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -38,12 +38,15 @@ SimLingo only: it says nothing about other models or about whether the search in
 R's 95% interval is [1.14, 2.30], which covers both bars; the rule uses the point. With groups fit once on all five seeds,
 m23 scores 2.11 on seeds 27 + 28 (1.27 refit) and 2.40 on 30 + 31, so m23's low H27 reading goes with the refit groups (descriptive).
 
-**One unit carries the 2.18:** without PedestriansOnRoad (6 failing routes) R is 1.21 (post hoc, `results/h21/h27b-check-20261224/report.md`).
-The recount used separate code and confirms the decision. The mock paper prints H27b, with that limit (review r48, 27 pages; the body ends on page 9).
+**One unit, PedestriansOnRoad, carries m23's level on every fresh pool that reads high** (post hoc, D45, `results/h21/unit-reliance/report.md`).
+Without it m23 falls from 2.18 to 1.20 on seeds 30 + 31, from 2.78 to 1.50 on 27 to 29 and from 2.11 to 1.78 on the dev pool; H27
+is the exception (1.27 to 1.35). A recount with separate code confirms H27b's decision. The mock paper says this once, for all
+pools (review r49, 27 pages; the body ends on page 9).
 
 A converged PCA gives m23 the same ten groups and the same 2.18 (post hoc, `results/h21/h27b-pca-solver/report.md`).
 
-**Next:** review r49 of the mock paper.
+**Next:** check if the caption row's SimLingo level rests on the same unit (concern 320; needs its groups from Savio), then
+review r50 of the mock paper.
 
 **2026-12-23 ~18:13 PT: the mock paper now says what a failure is; every number in `research/findings.md` was checked.**
 Cite audit r37 (`results/h21/cite-audit-neurips-20261221-r37.md`) found no false claim but three gaps, and review r47

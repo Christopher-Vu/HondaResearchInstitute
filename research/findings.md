@@ -162,8 +162,11 @@ and the files tagged inline. This file only says what they mean together; every 
    [1.14, 2.30], which the rule does not use), so the high fresh reading does not need seed 29. With groups fit once on all
    five seeds, m23 scores 2.11 on seeds 27 + 28 and 2.40 on 30 + 31, against 1.27 and 2.18 refit, so H27's low reading
    goes with the groups refit on that pool (descriptive; the five-seed fit includes the scored routes; the paired gap between
-   the pairs is +0.92 [0.04, 1.25], post hoc). **One unit, PedestriansOnRoad, carries the 2.18: without it R is 1.21** (post
-   hoc, `results/h21/h27b-check-20261224/report.md`). Exact PCA gives m23 the same groups and the
+   the pairs is +0.92 [0.04, 1.25], post hoc). **One unit, PedestriansOnRoad, carries m23's level on
+   every fresh pool that reads high, not only here** (post hoc, D45, `results/h21/unit-reliance/report.md`): without it m23 falls from
+   2.18 to 1.20 on 30 + 31 (1.21 in the recount), from 2.78 to 1.50 on seeds 27 to 29, from 2.11 to 1.78 on the dev pool, and
+   from 2.40 to between 1.26 and 1.58 on the test pool (bounds). The infraction log falls by at most 0.27. H27 is the
+   exception (1.27 to 1.35). The finalists were chosen partly on this unit. Exact PCA gives m23 the same groups and the
    same 2.18 (post hoc, `results/h21/h27b-pca-solver/report.md`). Its lead over
    B3-behaviour there includes 0 (+0.048 [-0.022, 0.110]), two-seed pools range from 1.27 to 2.79, and H27's own decision
    stays `no_conclusion` (`results/h27b/report.md`). 26 of the 400 routes were lost and none was rerun. H27b covers SimLingo
