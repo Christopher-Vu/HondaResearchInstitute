@@ -3,6 +3,26 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — D46: the caption lead on fresh seeds rests on one unit, not on one seed
+
+H28 (entry below) found that on five fresh SimLingo seeds the caption row's lead over behaviour groups is +0.021, with a range
+that includes zero. Of its two smaller pools, seeds 30 + 31 showed a lead and seeds 27 to 29 did not. This check asked which seeds
+and which units (failure types) that lead rests on. It is post hoc (planned after the result was known) and descriptive, so it
+cannot change H28's `not_shown`. The plan was committed first (5d733478), and the run reproduced every locked H28 number exactly.
+
+- **Seeds (measured).** Leaving out any one seed moves the five-seed lead by at most 0.016, and every range still includes zero. With
+  the five-seed groups, seeds 28 and 29 lead most and seeds 30 and 31 hardly at all. So neither seed 29 nor seeds 30 + 31 does the
+  work. The lead on 30 + 31 needs that pool's own groups and units; with the five-seed ones the same routes give +0.003.
+- **Units (measured).** One unit, CustomObstacles, carries the lead on all three pools: without it the five-seed lead is -0.010.
+  PedestriansOnRoad, the unit that carries m23's level (D45), adds almost nothing here, and the caption row's ratio to random groups
+  stays at 1.93 or more with any one unit left out. This answers concern 320 for the fresh pools only; the test pools' groups are on Savio.
+- **Not done.** `research/findings.md` and the mock paper are not edited (other workers own them this round); the report proposes one
+  line for findings item 1, which would raise the post hoc count from 45 to 46. `docs/STATUS.md` still lists concern 320 as open.
+
+Report: `results/h21/d46-h28-seeds-units/report.md`.
+
+---
+
 ## 2026-12-24 — Review round 50: the mock paper now says that the caption lead was not shown again on fresh drives
 
 The mock paper (an agent draft for internal review, not the real paper) said that groups made from descriptions of camera frames beat groups made from the car's
