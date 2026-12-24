@@ -1,0 +1,3 @@
+s27-31: lower end -0.0296 to -0.0221, upper end +0.0600 to +0.0663, words ['not_shown'] over 20 seeds
+s27-29: lower end -0.0757 to -0.0469, upper end +0.1151 to +0.1237, words ['not_shown'] over 20 seeds
+s30-31: lower end +0.0125 to +0.0176, upper end +0.1066 to +0.1130, words ['replicates'] over 20 seeds

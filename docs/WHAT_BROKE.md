@@ -8,6 +8,29 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-24 — Caption groups of equal size are ranked by name, and the order moves H28's lead by up to 0.011
+
+Expected: the caption row's score to depend only on the groups and their sizes. What happened (code audit r37,
+`results/h21/code-audit-20261224-r37.md`, measured): `to_axes.py` ranks a run's groups largest first and breaks ties in
+size by the group's name, so by spelling. 26 of H28's 36 grouping runs have a tie. With the reverse name order on ties,
+caption minus B3-behaviour moves from +0.021 to +0.016 [-0.029, 0.059] on seeds 27 to 31, from +0.051 to +0.047 on 27 to
+29, and from +0.056 to +0.045 [0.005, 0.097] on 30 and 31. No word changes. The prereg names `to_axes.py`, so the locked
+rule is the name order and no result changes. What we did: the H28 report says so. The same rule ranks every caption
+row in the study, and its effect on the three test pools is not measured, because their groups are on Savio. A future
+rule should break ties in a way that does not depend on the group's wording, or average over the tied orders.
+
+---
+
+## 2026-12-24 — H28's report printed two numbers from rounded inputs
+
+Expected: the printed numbers in `results/h28/report.md` to match the stored files at three decimals. What happened
+(code audit r37, measured): B3-behaviour on seeds 27 to 29 was printed as 0.150; the stored value is 0.149455. "A better
+ranking rule could gain at most 0.090" was 0.257 minus 0.167, both already rounded; unrounded it is 0.2566 minus 0.1675,
+which is 0.089. Also, the grouping-count line named one of the four runs that left routes out. What we did: corrected
+all three in the report. No stored file, no interval and no word changed. Subtract unrounded values, then round.
+
+---
+
 ## 2026-12-23 — D42's case 3 hangs on one random floor draw: redrawn, 18 of 20 streams give case 1
 
 Expected: D42's (`results/h21/paired-gap-double-bootstrap/`) case for D34's gap to survive a change in Monte Carlo
