@@ -117,6 +117,9 @@ node --test dashboard/tests/<each>.test.mjs                  # 51 passed, 0 fail
 tectonic -X compile docs/mock-paper/main.tex --keep-logs     # 9 pages, 0 undefined, 0 overfull (with the proposals)
 git apply --check results/h21/consistency-20261224-r12/proposals.patch    # on this branch: applies
 python scripts/check_sealed_imports.py                       # ok: 45 files clean
-python scripts/check_configs.py
-PYTHONPATH=src python -m pytest -q
+python scripts/check_configs.py                              # 89 configs, 0 unresolved
+PYTHONPATH=src python -m pytest -q                           # every file passes except 3 tests in test_savio_runtime.py (sandbox)
 ```
+
+The three failures write under `/tmp` or bind a local port, which the agent sandbox blocks (`mkdtemp failed ... Operation not
+permitted`); round 11 saw the same three pass outside the sandbox. This round changed no Python file that a test covers.
