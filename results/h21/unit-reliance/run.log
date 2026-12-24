@@ -1,0 +1,48 @@
+dev 24-26                  units 6 ped 9/4 pairs m23 2.11->1.78* (ped 0.33; lowest PedestriansOnRoad) | m40 1.86->1.90 (ped 0.14; lowest RightConstruction) | B3_infraction 2.38->2.33 (ped 0.22; lowest Animals) | B3_behaviour 1.48->1.60 (ped 0.07; lowest RightConstruction)
+dev 25+26                  units 6 ped 6/4 pairs m23 2.00->1.76 (ped 0.30; lowest RightConstruction) | m40 1.95->1.93 (ped 0.19; lowest RightConstruction) | B3_infraction 2.18->2.20 (ped 0.19; lowest Animals) | B3_behaviour 1.44->1.57 (ped 0.07; lowest RightConstruction)
+dev 24+26                  units 7 ped 5/3 pairs m23 1.64->1.39* (ped 0.29; lowest PedestriansOnRoad) | m40 1.65->1.40* (ped 0.29; lowest PedestriansOnRoad) | B3_infraction 2.00->1.99 (ped 0.18; lowest Animals) | B3_behaviour 1.17->1.26 (ped 0.05; lowest BadParking)
+dev 24+25                  units 6 ped 7/4 pairs m23 1.86->1.78 (ped 0.24; lowest RightConstruction) | m40 1.90->2.01 (ped 0.13; lowest RightConstruction) | B3_infraction 2.08->1.97 (ped 0.27; lowest CustomObstacles) | B3_behaviour 1.51->1.60 (ped 0.11; lowest RightConstruction)
+27+28                      units 7 ped 6/5 pairs m23 1.27->1.35 (ped 0.06; lowest ConstructionPedestrian) | m40 1.38->1.18* (ped 0.24; lowest PedestriansOnRoad) | B3_infraction 1.89->1.76 (ped 0.24; lowest CustomObstacles) | B3_behaviour 1.19->1.21 (ped 0.09; lowest BadParking)
+27+29                      units 5 ped 8/5 pairs m23 2.79->1.89* (ped 0.64; lowest PedestriansOnRoad) | m40 1.59->1.63 (ped 0.14; lowest BadParking) | B3_infraction 2.08->1.81* (ped 0.31; lowest PedestriansOnRoad) | B3_behaviour 1.19->1.20 (ped 0.12; lowest BadParking)
+28+29                      units 4 ped 8/5 pairs m23 2.66->1.21* (ped 0.71; lowest PedestriansOnRoad) | m40 1.33->1.45 (ped 0.09; lowest BadParking) | B3_infraction 1.82->1.69 (ped 0.22; lowest CustomObstacles) | B3_behaviour 1.50->1.25* (ped 0.22; lowest PedestriansOnRoad)
+27+28+29                   units 5 ped 11/5 pairs m23 2.78->1.50* (ped 0.66; lowest PedestriansOnRoad) | m40 2.00->1.87 (ped 0.21; lowest BadParking) | B3_infraction 2.11->1.88 (ped 0.25; lowest CustomObstacles) | B3_behaviour 1.77->1.58* (ped 0.21; lowest PedestriansOnRoad)
+30+31                      units 5 ped 6/5 pairs m23 2.18->1.20* (ped 0.60; lowest PedestriansOnRoad) | m40 2.17->1.19* (ped 0.60; lowest PedestriansOnRoad) | B3_infraction 2.05->1.96 (ped 0.22; lowest CustomObstacles) | B3_behaviour 1.71->1.61 (ped 0.19; lowest Animals)
+27+31                      units 6 ped 6/5 pairs m23 1.51->1.03* (ped 0.37; lowest PedestriansOnRoad) | m40 1.38->0.89* (ped 0.36; lowest PedestriansOnRoad) | B3_infraction 1.61->1.41 (ped 0.24; lowest Animals) | B3_behaviour 0.97->0.98 (ped 0.08; lowest BadParking)
+28+30                      units 5 ped 6/4 pairs m23 2.51->1.08* (ped 0.81; lowest PedestriansOnRoad) | m40 1.63->1.34* (ped 0.26; lowest PedestriansOnRoad) | B3_infraction 1.91->1.85 (ped 0.19; lowest CustomObstacles) | B3_behaviour 1.77->1.59 (ped 0.23; lowest Animals)
+27+28+30+31                units 7 ped 12/5 pairs m23 2.84->1.58* (ped 0.75; lowest PedestriansOnRoad) | m40 1.75->1.67 (ped 0.15; lowest BadParking) | B3_infraction 2.37->2.23 (ped 0.23; lowest CustomObstacles) | B3_behaviour 2.11->2.06 (ped 0.17; lowest PedestrianCrowd)
+27+28+29+30+31             units 7 ped 17/5 pairs m23 3.14->1.87* (ped 0.74; lowest PedestriansOnRoad) | m40 2.02->1.92 (ped 0.18; lowest PedestrianCrowd) | B3_infraction 2.44->2.28 (ped 0.24; lowest CustomObstacles) | B3_behaviour 2.13->2.05 (ped 0.19; lowest PedestrianCrowd)
+27+28, five-seed groups    units 7 ped 6/5 pairs m23 2.11->1.16* (ped 0.75; lowest PedestriansOnRoad) | m40 0.98->0.92 (ped 0.13; lowest CustomObstacles) | B3_infraction 1.88->1.75 (ped 0.24; lowest CustomObstacles) | B3_behaviour 1.37->1.23* (ped 0.20; lowest PedestriansOnRoad)
+30+31, five-seed groups    units 5 ped 6/5 pairs m23 2.40->1.10* (ped 0.75; lowest PedestriansOnRoad) | m40 1.33->0.98* (ped 0.26; lowest PedestriansOnRoad) | B3_infraction 2.05->1.96 (ped 0.22; lowest CustomObstacles) | B3_behaviour 1.62->1.55 (ped 0.17; lowest Animals)
+{
+ "units": [
+  "F2D_BadParking",
+  "F2D_CustomObstacles",
+  "F2D_FullyBlocked",
+  "F2D_PedestrianCrowd",
+  "F2D_PedestrianOtherBlocker",
+  "F2D_PedestriansOnRoad",
+  "F2D_RightConstruction"
+ ],
+ "floor": 0.06245656938233968,
+ "floor_without_pedestrians": 0.06096524964279389,
+ "pedestrian_score_bounds": [
+  0.4727272727272728,
+  0.5909090909090909
+ ],
+ "rows": {
+  "m23": {
+   "ratio": 2.4016688954166963,
+   "without_pedestrians_bounds": [
+    1.255061727188312,
+    1.578146924286293
+   ]
+  },
+  "m40": {
+   "ratio": 2.465713399294475,
+   "without_pedestrians_bounds": [
+    1.3316080661930645,
+    1.6546932632910458
+   ]
+  }
+ }
+}
