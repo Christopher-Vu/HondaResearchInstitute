@@ -3,6 +3,28 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-23 — Citation audit round 37: the claims in the mock paper that cite nothing
+
+A review agent checked the mock NeurIPS paper for a gap that earlier audits left: sentences that name someone else's
+method, benchmark or model without a citation. It read the original papers, their code and their web pages. The report
+is `results/h21/cite-audit-neurips-20261221-r37.md`. Of 30 items, 16 are supported, 5 say a bit more or something
+different from the source, and 9 lack a citation or a name. None is contradicted by its source, and no result changes.
+
+- **The paper never says when a route counts as failed.** Our rule is that of Bench2Drive (a driving benchmark): the
+  route must finish with no infraction except driving slowly. But the script that Fail2Drive (the benchmark we use)
+  ships also forgives leaving the lane. On SimLingo (our first driving model) that would change few routes: 3 of 357
+  failures in the test pool (measured). The other models were not counted, and no score was recomputed.
+- **The UniAD we drive is not the one we cite.** It is a version that the Bench2Drive team rebuilt and trained on its own
+  data. The paper should say so.
+- **PlanT 2.0 (the planner in one closed-loop lane) sees more than a list of objects.** It also gets a coarse road map. Its
+  authors say that the list holds static objects from construction scenes only, which fits our guess about why it hits
+  static things. That guess is still not tested on our drives.
+
+The agent did not edit the paper. The report holds 14 exact replacements and 6 new references for review round 47, and a
+test build shows that they fit in nine pages, with no line to spare. Two questions stay with Jerry and Chris: how to
+word our closed-loop finding next to Gupta et al., and whether Fail2Drive's rule against training use touches our
+caption arm. The report only lists the evidence for each.
+
 ## 2026-12-23 — The mock paper now prints both 100-pair interval runs
 
 Review round 46 had just printed D42, a post hoc test of whether our error bars can be trusted at 100 route pairs, as
