@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-23 PT 19:30 (cite audit r37, the findings ledger, review r47 and consistency r9 landed; H27b seeds 30 and 31 are driving and unread; the post hoc count is 42; the answer is unchanged)
+Last updated: 2026-12-23 PT 23:00 (H27b read: m23 2.18 on seeds 30 + 31, locked result `high`; the mock paper does not print it yet)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -29,6 +29,14 @@ Last updated: 2026-12-23 PT 19:30 (cite audit r37, the findings ledger, review r
 ---
 
 ## Current position
+
+**2026-12-23 PT 23:00: H27b is read; the locked result is `high`** (`results/h27b/report.md`, measured). On fresh seeds 30 + 31 m23
+scores 2.18 times the random floor (bar 1.7; 374 routes, 5 units), so the high fresh reading does not need seed 29. m23 is
+still not shown to beat behaviour there (+0.048 [-0.022, 0.110]), and H27's own decision stays `no_conclusion`.
+
+**Unfinished:** (1) `run.py`'s bootstrap, fixed-group and U4 readings go to `results/h27b/results.json`; check
+`results/h27b/run.log`, then complete the report. (2) Nobody independent has checked the read. (3) Print H27b in the mock
+paper with a Timeline row, then review r48. Older paragraphs below that call H27b unread are out of date.
 
 **2026-12-23 ~18:13 PT: the mock paper now says what a failure is; every number in `research/findings.md` was checked.**
 Cite audit r37 (`results/h21/cite-audit-neurips-20261221-r37.md`) found no false claim but three gaps, and review r47

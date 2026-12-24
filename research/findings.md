@@ -154,6 +154,11 @@ and the files tagged inline. This file only says what they mean together; every 
    (`checks-P-fixed.json`, 59 of 60 routes, 118 pairs, only `b2d_23918` lost): H4 -1.39 [-3.81, 1.01], lower bound -3.42,
    non-inferiority still not shown.
 
+8. **m23's level repeats on two more fresh SimLingo seeds (H27b, own rule locked first, protocol 1027a01a, measured).** On
+   seeds 30 + 31 its floor ratio is 2.18 (bar for `high` 1.7), so the high fresh reading does not need seed 29. Its lead over
+   B3-behaviour there includes 0 (+0.048 [-0.022, 0.110]), two-seed pools range from 1.27 to 2.79, and H27's own decision
+   stays `no_conclusion` (`results/h27b/report.md`).
+
 ## Lessons and constraints
 - Refit rows score higher against random groups on bigger pools (post hoc, measured, protocol 3f15a64,
   `results/h21/pool-size/report.md`: m23 median 1.51 on 10 draws at 34 pairs to 2.11 at 100; B3-infraction stays near 2). Compare ratios only at matched pool size.

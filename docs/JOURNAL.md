@@ -3,6 +3,18 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-23 — Fresh seeds 30 and 31 are read: the search finalist keeps its level (H27b)
+
+The method that won our search, m23, had scored 1.27 times random groups on fresh traffic seeds 27 and 28, but 2.78 once
+seed 29 was added. So the high number might have come from seed 29 alone. Two new seeds were driven to test that, with the
+rule committed first. On seeds 30 and 31 m23 scores **2.18** (measured; the bar for "high" was 1.7), so seed 29 is not
+needed. m23 is still not shown to beat plain behaviour logs there: its lead's interval includes 0. H27's first decision
+stays "no conclusion".
+
+26 of the 400 routes were lost to crashes and hung tasks, and none was rerun, as planned. Unfinished: the bootstrap
+intervals and the fixed-group readings were still running, no one independent has checked the read, and the mock paper does
+not print it yet. Report: `results/h27b/report.md`.
+
 ## 2026-12-23 — Consistency round 9: the table, research page and state file now match the paper
 
 A review agent checked that the mock paper, the findings file, `docs/STATUS.md`, the comparison table, the poster and
