@@ -3,6 +3,31 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Consistency round 12: code audit r37 and D46 reach the documents outside the mock papers
+
+Three results landed after round 11. Code audit r37 rescored H28 with separate code and corrected two printed numbers. D46, a
+post hoc check, asked whether one seed or one unit (a Fail2Drive failure type) carries H28's caption lead. Cite audit r38 checked
+the NeurIPS mock's citations. This round carried the first two into the files it owns: `research/findings.md`, `docs/STATUS.md`,
+the comparison table and `docs/WHAT_BROKE.md`. It wrote exact edits for the files others own. No score changed, and H28 stays
+`not_shown`. Report: `results/h21/consistency-20261224-r12/report.md`.
+
+- **A restart.** The first attempt stopped at a usage limit at 10:22 PT with nothing committed. Its saved edits were applied again on
+  current main, and every number in them was checked again against r37's `score.json` and D46's `results.json` (measured). All held.
+  The STATUS header clashed with H29's and was merged by hand.
+- **What the owned files now say.** B3-behaviour on seeds 27 to 29 is 0.149, and the best group order could add 0.089. Caption groups
+  of equal size are ranked by name; the reverse order gives +0.016 [-0.029, 0.059] on H28's primary pool, and no word changes. Post hoc
+  (D46): no single seed carries the lead, but one unit, CustomObstacles, does on all three fresh pools (-0.010 without it). D46 would
+  raise the NeurIPS mock's count of post hoc checks from 45 to 46.
+- **A rounding trap, logged.** `results/h28/check.json` stores the order scores already rounded, so any difference taken from that
+  file repeats r37's 0.090 slip. Round 11's check did so and passed only because it compared at two decimals (`docs/WHAT_BROKE.md`).
+- **Proposals for Jerry.** Ten exact edits in `proposals.patch`, which replaces round 11's: the research page's clip title and
+  timeline, the status page's week block, the poster's last bullet, `research/research-state.yaml`, the PlanT plan and one word in the
+  side mock. Fact check f4 had already fixed four of round 11's side-mock proposals, so they are dropped. For the clip title and the
+  timeline row, f4 and round 11 had proposed different words; the patch now uses f4's, so there is one version.
+- **The check.** `check.py` runs 287 checks. On the base commit 25 owned checks fail; now 0 fail and 14 are open, all in proposed
+  files. With the patch applied in a scratch copy, 0 are open, the dashboard tests pass (51 of 51) and the side mock builds (9 pages).
+- **Not done.** Whether the name tie-break moves the caption row on the three test pools is unmeasured; their groups are on Savio.
+
 ## 2026-12-24 — H29 is planned, built and locked: do captions beat behaviour again on fresh TransFuser++ drives?
 
 H28 asked whether the caption row's lead comes back on fresh drives, but only for SimLingo. Jerry asked for the same test on TransFuser++ (TF++), where
