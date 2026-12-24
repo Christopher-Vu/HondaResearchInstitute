@@ -1,0 +1,54 @@
+diff --git a/docs/steps/progress.yaml b/docs/steps/progress.yaml
+index bef20729..4aa8555e 100644
+--- a/docs/steps/progress.yaml
++++ b/docs/steps/progress.yaml
+@@ -2,25 +2,24 @@
+ # dashboard (dashboard/). Update it whenever docs/STATUS.md changes the answer.
+ # Measured numbers are not copied here: `source` points at the config that holds them.
+ 
+-updated: 2026-11-30
++updated: 2026-12-24
+ # The step the team is working toward now. Earlier steps can still have open checks.
+ current: 5
+ 
+ # The dashboard's weekly TL;DR. Rewrite it each Friday; one line per item, 20 words at most.
+ # `who` is a GitHub login, used for the avatar; next week's items are grouped by it.
+ week:
+-  start: 2026-11-23
+-  end: 2026-11-29
++  start: 2026-12-21
++  end: 2026-12-27
+   done:
+-    - {text: "Final blind UniAD read: the caption row ranks above behaviour by 0.048; no activation view does", who: Christopher-Vu}
+-    - {text: "Two independent checks: all 42 bold cells in the final table match their intervals", who: Imhaohao}
+-    - {text: "Paper results section drafted; abstract and limitations now state the measured result", who: Imhaohao}
+-    - {text: "Post hoc chance floor: behaviour scores at chance on UniAD, 0.029 against 0.031", who: Imhaohao}
+-    - {text: "Chance check redone with 16 comparisons: no row is clearly above chance on UniAD", who: Imhaohao}
++    - {text: "Fresh SimLingo seeds 30 and 31: m23 reads high, 2.18 times random groups, but one failure type carries it", who: Imhaohao}
++    - {text: "Separate code repeats that result; without pedestrians on the road m23 scores 1.21", who: Imhaohao}
++    - {text: "All 526 numbers in the findings file checked: none wrong", who: Imhaohao}
++    - {text: "Mock paper reviews 46 to 48: when a route fails, and the second fresh-seed test", who: Imhaohao}
+   next:
+-    - {text: "Copy the final-read files to share-imhaohao for the independent rescore (issue 9)", who: Christopher-Vu}
+-    - {text: "Confirm the pooled-caption reading and decide what to present", who: Christopher-Vu}
+-    - {text: "Rescore every final-table cell with the independent scorer once the files land", who: Imhaohao}
++    - {text: "Mock paper review 49", who: Imhaohao}
++    - {text: "Decide what to present from the final comparison", who: Christopher-Vu}
++    - {text: "Decide whether closed loop round 2, paused since December 15, goes on", who: Christopher-Vu}
+ 
+ steps:
+   - id: 0
+@@ -119,10 +118,10 @@ benchmark:
+ 
+ compute:
+   allowance_su: 200000
+-  window: [2026-09-18, 2026-12-18]
++  window: [2026-09-18, 2027-01-30]
+   # check_usage.sh -a ic_cdss170fall; the whole program, not just this project.
+-  program_used_su: 49668.3
+-  program_used_as_of: 2026-11-06
++  program_used_su: 165027
++  program_used_as_of: 2026-12-23
+   # Measured project spend not held in a step config: sacct CPU time x 3.67 / 3600 for the study's jobs.
+   spent:
+     - {item: "Gap pilots, Fail2Drive, methods and checks since Oct 31", su: 6036}
