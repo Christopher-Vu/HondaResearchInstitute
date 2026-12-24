@@ -3,6 +3,27 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-23 — The test suite now passes on the Mac: 20 failures traced, none left
+
+Review rounds had carried "some tests fail on the Mac" as an open item for weeks. A laptop worker traced every failure
+to its cause, starting from a partial fix (a959a0e6) that a stopped worker had left. Report:
+`results/h21/test-health-20261221/report.md`.
+
+- **Counts (measured).** Before: 1378 passed, 20 failed, 43 skipped in 270 s. After: 1392 passed, 0 failed, 51 skipped
+  in 250 s.
+- **One real bug.** On the Mac, the code that stops a route's processes raised a permission error right after it had
+  stopped them, so stopping a local run by hand ended in an error. Fixed for macOS only (797b5a63).
+- **One stale fixture.** Eleven export tests broke on 2026-12-10, when the scorer began to read one more field from
+  `result.json`. Their fake file now has it.
+- **Seven tests need Linux tools.** The Savio launch script needs a newer `bash` and `flock`. Its tests now skip and
+  name what is missing, and still run where both exist. An eighth passed on the Mac for the wrong reason and skips too.
+- **Fewer shell surprises.** The submission tests and the j10 test no longer depend on which `python3` comes first or on
+  a fixed `/tmp` folder. Three tests still fail inside a sandboxed shell, which blocks ports and `/tmp`.
+
+No scoring rule, frozen method, stored result or protocol changed. **Not done:** nothing was run on Linux, so
+`tests/test_savio_runtime.py` and `tests/test_slow_watchdog.py` should be run once on Savio. The three defect entries
+are in `docs/WHAT_BROKE.md`.
+
 ## 2026-12-23 — Two more fresh SimLingo seeds started on Savio (H27b)
 
 Jerry approved driving traffic seeds 30 and 31, a question that had been open since 2026-12-19. H27 is the test of whether

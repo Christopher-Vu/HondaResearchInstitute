@@ -8,6 +8,42 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-23: stopping a Mac run raised a permission error, because macOS refuses to signal a group of ended processes
+
+Expected: `stop_process_group` stops a route's processes on the Mac as it does on Savio. What happened (measured):
+when every process in the group has ended but its exit code is not yet collected, macOS answers `EPERM` where Linux
+accepts the signal. The code handled only "no such process", so it raised just after a successful stop. Two watchdog
+tests failed, and a user who stopped a local run got an error instead of a clean stop. The 2026-11-15 entry below
+saw this error and put it down to macOS bash. What we did: on macOS the code collects the ended process and treats
+the group as gone (797b5a63), with two new tests. Linux behaviour is unchanged by reading; not rerun on Savio.
+
+---
+
+## 2026-12-23: eleven export tests were broken for two weeks and read as "environment" failures
+
+Expected: a change to the route scorer runs the tests of every caller. What happened (measured): 2c33d3fb (2026-12-10)
+made `route_outcome` read `score_composed`, and the export tests' fake `result.json` had no such field. The file went
+from 13 passing to 2. Reviews r23 and r24 listed the failures as sandbox ones. Real `result.json` files have the
+field, so no export was affected as far as we know. What we did: the fixture now has the full scores block (a959a0e6).
+**Lesson:** a standing list of "known failures" hides new ones, so the Mac suite is now at zero failures.
+
+---
+
+## 2026-12-23: four test files depended on the machine, and two launch tests were weaker than they looked
+
+Expected: a test result depends on the code. What happened (measured, `results/h21/test-health-20261221/report.md`):
+- `test_submit.py` used whichever `python3` came first on `PATH`, and failed if it had no PyYAML.
+- `test_j10_hmmfisher.py` wrote to a fixed `/tmp` folder, which a sandboxed shell may not write.
+- The `route_sample` tests in `test_savio_runtime.py` need bash 4.1 and `flock`, which macOS lacks. One of them passed
+  anyway, because the missing feature gives the same exit code as the failed route it tests for.
+- The test that two slots overlap used a 1 s fake route, but the script polls every 5 s. It passed 3 of 5 runs in a
+  scratch copy of the script.
+
+What we did: the first two bring their own interpreter and temp folder; the launch tests skip by naming the missing
+tool; the weak one checks the script's own failure line; the fake route lasts 8 s (5 of 5). Not yet run on Linux.
+
+---
+
 ## 2026-12-21 — D42 repeats the trailing-zero seed pattern: one stream feeds two draws per outer pool; effect not measured
 
 Expected: D42's random draws (`results/h21/paired-gap-double-bootstrap/protocol.md`, 201f1bad, written before code
