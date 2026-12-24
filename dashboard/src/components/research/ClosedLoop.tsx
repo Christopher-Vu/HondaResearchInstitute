@@ -92,11 +92,11 @@ const MEANING = [
   },
   {
     term: `On ${TFPP.model}, every fine-tuned version did better (descriptive)`,
-    text: `Its generic and hazard-targeted versions failed ${armRate(TFPP, "A1").toFixed(1)}% and ${armRate(TFPP, "A3").toFixed(1)}% of drives, about as much below the released model as the caption-targeted one, at the same frame budget, so the caption groups are not shown to add anything over generic fine-tuning. Those two comparisons are descriptive and uncorrected.`,
+    text: `Its generic and hazard-targeted versions failed ${armRate(TFPP, "A1").toFixed(1)}% and ${armRate(TFPP, "A3").toFixed(1)}% of drives, about as much below the released model as the caption-targeted one, at the same planned frame budget, so the caption groups are not shown to add anything over generic fine-tuning. Those two comparisons are descriptive and uncorrected.`,
   },
   {
     term: `${PLANT.model} mostly crashes into the layout`,
-    text: `${PLANT.layoutCollisions} of its released model's ${PLANT.infractions} infractions are collisions with the layout. One possible reason, not checked: PlanT plans from a list of objects, and new data may be unable to teach it about an obstacle the list leaves out.`,
+    text: `${PLANT.layoutCollisions} of its released model's ${PLANT.infractions} infractions are collisions with the layout. PlanT sees no camera image: it drives from a list of objects, a coarse road map and the route. One possible reason, not checked on these drives: its list holds static objects from construction scenarios only, and new data may be unable to teach it about an obstacle the list leaves out.`,
   },
   {
     term: "Read once, as planned",
@@ -109,7 +109,7 @@ export function ClosedLoop() {
     <div>
       <p className="t-body mb-8 max-w-[46rem]">
         A second test asks whether the failure groups are useful. Two planners, {PLANT.model} and {TFPP.model}, were each
-        fine-tuned three ways with the same frame budget. One version mixes in scenarios written from the groups the
+        fine-tuned three ways with the same planned frame budget. One version mixes in scenarios written from the groups the
         caption method found in that model&apos;s failures. Each version drove the Fail2Drive routes where those failures
         fell, under fresh traffic seeds. The routes were held out of training but not out of discovery. The plan was fixed
         before any retrained version drove.

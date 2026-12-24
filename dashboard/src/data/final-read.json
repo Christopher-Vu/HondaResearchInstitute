@@ -47,7 +47,7 @@
       {
         "id": "B3-behaviour",
         "name": "Behaviour monitoring",
-        "reads": "Only what a fleet logs: speed and acceleration in the last 1.5 s, route-wide speed and stopping, and infraction counts.",
+        "reads": "Speed and acceleration in the last 1.5 s, route-wide speed and stopping, and the simulator's infraction counts.",
         "groups": "Standardise and build a Ward tree on the failing routes, cut as in the tree recipe. Every other row is compared with it."
       }
     ]

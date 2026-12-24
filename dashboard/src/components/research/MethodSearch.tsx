@@ -73,7 +73,7 @@ const MEANING = [
   },
   {
     term: "Pedestrians stay out of reach",
-    text: "None of these ten scores above 0.167 on the pedestrian failures. The finalist scores 0.444 there, but this is the pool it was picked on, and on the blind model it scored no better than random groups. Of the 52 later tries tallied, six reach 0.444 or more there, and all six hold the finalist's own 4-route group.",
+    text: "None of these ten scores above 0.167 on the pedestrian failures. The finalist scores 0.444 there, but this is the pool it was picked on, and on the blind model it scored no better than random groups. Of the 52 later tries tallied, six reach 0.444 or more there, and all six rely on the finalist's own 4-route group: five hold it exactly and one holds it inside a 5-route group.",
   },
   {
     term: "One lead worth checking",
