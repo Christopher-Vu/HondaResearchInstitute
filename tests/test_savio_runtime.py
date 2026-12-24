@@ -345,6 +345,7 @@ def test_route_sample_removes_a_stage_it_cannot_write_to(route_sample):
 def test_route_sample_removes_the_stage_when_a_route_fails(route_sample):
     finished = route_sample.run("exit 1", stage=route_sample.carla_tar("CarlaUE4.sh"))
     assert finished.returncode == 1 and not route_sample.stages()
+    assert "route 7: failed" in finished.stdout
 
 
 def test_route_sample_refuses_a_tar_without_the_server_at_its_top_level(route_sample):
@@ -379,9 +380,10 @@ def test_route_sample_removes_the_stage_when_the_job_is_cancelled(route_sample):
 @needs_start_lock
 def test_route_sample_rounds_queue_each_slots_routes_and_overlap_the_slots(route_sample):
     """ROUNDS=2 with 2 per GPU: one task drives 4 routes, routes k and k+2 in slot k, and the start lock is released
-    once a server is ready, so slot 1 starts while slot 0's first route is still running."""
+    once a server is ready, so slot 1 starts while slot 0's first route is still running. The script looks for a ready
+    server every 5 s, so a fake route must last longer than that."""
     environment = {**route_sample.environment, "ROUTE_IDS": "1 2 3 4", "ROUNDS": "2"}
-    route_sample.fake_python('out=${8}; touch "$out/server-ready"; echo "$@"; date +%s.%N; sleep 1; date +%s.%N\n')
+    route_sample.fake_python('out=${8}; touch "$out/server-ready"; echo "$@"; date +%s.%N; sleep 8; date +%s.%N\n')
     finished = subprocess.run(route_sample.command + ["2"], env=environment, capture_output=True, text=True, timeout=60)
     assert finished.returncode == 0, finished.stderr
     logs = {route: (route_sample.output.parent / f"route-{route}/run.log").read_text().split("\n") for route in "1234"}
