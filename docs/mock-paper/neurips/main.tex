@@ -16,8 +16,8 @@
 % docs/paper/refs.bib entries cited for the same claim. It no longer is one: reviews r38 and r47 added entries that
 % docs/paper does not have. Counted in review r52 (2026-12-24) by a field-by-field comparison of the two files: of its 45
 % entries, all cited here, 31 are also in docs/paper/refs.bib, 15 of them identical and 16 corrected or completed
-% against primary records (4 of the 16 by review r44's case braces and pages, which the refs.bib header does not
-% list), and 14 are cited only here. Each entry's comment gives its record.
+% against primary records (4 of the 16 by review r44's case braces and pages, which the refs.bib header now
+% lists), and 14 are cited only here. Each entry's comment gives its record.
 %
 % Build: mkdir -p "$TMPDIR/np" && tectonic -X compile main.tex --outdir "$TMPDIR/np"
 \documentclass{article}
@@ -1686,7 +1686,8 @@ prompts and model on them, through a command-line client where the test pools us
 neutral system line and the account's and machine's details, and the effect of this on the score was not measured. All 315 have
 frames.
 % review 2026-12-24 r51, concern 335: protocol.md, What runs ("The system prompt is one neutral line. The command line itself adds the account's email and the machine details of an empty folder. This is the one change from the caption row"); results/h28/report.md, What this cannot show
-Its plan, committed on 2026-12-24 before any of these frames was exported, fixed one primary number, caption minus behaviour on
+% review 2026-12-24 r52, concern 340: "before any of these frames was exported" stated as fact what code audit r37 lists as unverified (the export job ran on Savio and its log is not in the repository; the local frame copies are dated 01:35:20 to 01:39:20 PT, after the lock at 01:34:46, stat here); the captions are verified: round 1 descriptions 01:40:32 to 01:45:48 (results/h21/code-audit-20261224-r37.md, File times), so "exported" -> "captioned", as in Section 4.1 and checklist item 1
+Its plan, committed on 2026-12-24 before any of these frames was captioned, fixed one primary number, caption minus behaviour on
 all five seeds, and three words for it: ``replicates'' if the interval lies above 0, ``reversed'' if below, and otherwise ``not shown''.
 The outcomes and the other rows' scores were already known.
 
