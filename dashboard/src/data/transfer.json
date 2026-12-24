@@ -84,5 +84,18 @@
       "query-mean": 1.697,
       "img-mean-allseq": 1.659
     }
+  },
+  "secondFreshSeeds": {
+    "source": "results/h27b/results.json",
+    "result": "high",
+    "routes": 374,
+    "m23": { "ratio": 2.18, "interval": [1.14, 2.3], "minusBehaviour": [0.048, -0.022, 0.110] },
+    "withoutCarrier": {
+      "source": "results/h21/h27b-check-20261224/report.md",
+      "label": "post hoc",
+      "unit": "PedestriansOnRoad",
+      "failingRoutes": 6,
+      "ratio": 1.21
+    }
   }
 }

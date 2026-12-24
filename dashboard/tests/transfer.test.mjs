@@ -4,6 +4,7 @@ import { test } from "node:test";
 
 const data = JSON.parse(readFileSync(new URL("../src/data/transfer.json", import.meta.url), "utf8"));
 const report = readFileSync(new URL("../../results/h21/chance-floor/report.md", import.meta.url), "utf8");
+const readJson = (path) => JSON.parse(readFileSync(new URL(`../../${path}`, import.meta.url), "utf8"));
 const lines = report.split("\n");
 const cells = (line) => line.split("|").slice(1, -1).map((cell) => cell.trim().replaceAll("`", ""));
 
@@ -45,4 +46,23 @@ test("SimLingo scores match section A of the chance-floor report", () => {
 test("UniAD scores match the section C table", () => {
   const table = new Map(sectionLines("## C.", "### Per-unit").filter((cell) => cell.length > 4).map((cell) => [cell[1], cell[3]]));
   for (const row of data.rows) assert.equal(table.get(row.id), row.uniad.toFixed(3), row.id);
+});
+
+test("the second fresh-seed read matches the H27b result files", () => {
+  const second = data.secondFreshSeeds;
+  const stored = readJson(second.source);
+  const pool = stored.pools["s30-31"].primary;
+  const lead = stored.pools["s30-31"].job_read.m23.minus_B3_behaviour;
+  assert.equal(second.result, stored.result);
+  assert.equal(second.routes, pool.routes);
+  assert.equal(second.m23.ratio.toFixed(2), stored.m23_ratio.toFixed(2));
+  assert.deepEqual(second.m23.interval.map((end) => end.toFixed(2)), pool.ratios.m23.interval.map((end) => end.toFixed(2)));
+  assert.deepEqual(second.m23.minusBehaviour.map((value) => value.toFixed(3)), [lead.delta, ...lead.interval].map((value) => value.toFixed(3)));
+});
+
+test("m23 without its carrying unit matches the independent recount", () => {
+  const { unit, failingRoutes, ratio } = data.secondFreshSeeds.withoutCarrier;
+  const { counts, rows } = readJson("results/h21/h27b-check-20261224/results.json").points["30+31"];
+  assert.equal(counts[`F2D_${unit}`][0], failingRoutes);
+  assert.equal(rows.m23.ratio_without_unit[`F2D_${unit}`].toFixed(2), ratio.toFixed(2));
 });

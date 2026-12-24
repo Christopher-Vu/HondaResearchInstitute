@@ -16,6 +16,7 @@ const ratioRange = (values: number[]) => {
   const high = Math.max(...values);
   return ratio(low) === ratio(high) ? ratio(low) : `${low.toFixed(1)}–${ratio(high)}`;
 };
+const signed = (value: number) => `${value < 0 ? "−" : "+"}${Math.abs(value).toFixed(3)}`;
 const yOf = (value: number) => TOP + PLOT_HEIGHT * (1 - value / MAX_RATIO);
 
 export function spreadLabels(targets: number[], minGap: number) {
@@ -82,6 +83,10 @@ const kept = (rows: Row[]) => {
   return low === high ? `${low}%` : `${low}–${high}%`;
 };
 
+const second = transfer.secondFreshSeeds;
+const [secondLow, secondHigh] = second.m23.interval;
+const [secondLead, secondLeadLow, secondLeadHigh] = second.m23.minusBehaviour;
+
 const MEANING = [
   {
     term: "Captions and window means held",
@@ -97,7 +102,11 @@ const MEANING = [
   },
   {
     term: "Fresh seeds, same model",
-    text: `On ${transfer.freshSeeds.routes} SimLingo drives no one had seen, m23 scored ${ratio(transfer.freshSeeds.ratios.m23)} the random floor and the infraction log ${ratio(transfer.freshSeeds.ratios.B3_infraction)}. The test fixed in advance reads no conclusion. A third fresh seed, read descriptively, puts m23 at 2.8×; the rise comes with that seed, and the two-seed reading moves between fell and held with the scoring window and the number of groups scored.`,
+    text: `On ${transfer.freshSeeds.routes} SimLingo drives no one had seen, m23 scored ${ratio(transfer.freshSeeds.ratios.m23)} the random floor and the infraction log ${ratio(transfer.freshSeeds.ratios.B3_infraction)}. The test fixed in advance reads no conclusion, and that reading moves between fell and held with the scoring window and the number of groups scored. Adding a third fresh seed, read descriptively, puts m23 at 2.8×.`,
+  },
+  {
+    term: "Two more fresh seeds read high on one failure type",
+    text: `On ${second.routes} further SimLingo drives, under a rule locked before they ran, m23 scored ${ratio(second.m23.ratio)} the random floor (95% interval ${ratio(secondLow)} to ${ratio(secondHigh)}), which the rule reads as high. That rests on ${second.withoutCarrier.failingRoutes} failures with pedestrians on the road: without that type m23 scores ${ratio(second.withoutCarrier.ratio)}, a check added afterwards. Its lead over behaviour there is not shown (${signed(secondLead)} [${signed(secondLeadLow)}, ${signed(secondLeadHigh)}]). This says nothing about other models, or about whether the search inflated m23.`,
   },
   {
     term: "Not on every model",

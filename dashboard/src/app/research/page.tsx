@@ -33,6 +33,7 @@ const TIMELINE = [
   { date: "2026-12-08", event: "Fresh SimLingo seeds read once: the test fixed in advance reads no conclusion." },
   { date: "2026-12-09", event: "TransFuser++ retraining test read once: the caption-targeted version missed the corrected level." },
   { date: "2026-12-14", event: "Method search on the development pool stopped after 325 tries; the finalist stays frozen." },
+  { date: "2026-12-23", event: "Two more fresh SimLingo seeds read once under a new locked rule: m23 reads high, resting on one failure type." },
 ];
 
 const OPEN = [
