@@ -33,8 +33,8 @@ Last updated: 2026-12-24 PT 11:55 (H29 locked: captions on fresh TF++ drives; wa
 
 **2026-12-24 PT 11:55: H29 is locked, not started** (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`, 783bd31e). It asks whether the
 caption row beats B3-behaviour again on fresh TF++ drives. It reuses round 2's 73 pairs on seeds 107 to 112 and needs the other 27 pairs
-driven: 324 routes, about 590 SU (estimate). **Blocked on three gates:** Chris agrees to share his round 2 drives (request drafted,
-not posted), Jerry approves the cost, and the power check passes on TF++'s real test-pool groups. Nobody on Jerry's side reads
+driven: 324 routes, about 590 SU (estimate). **Blocked on three gates:** Chris agrees to share his round 2 drives (asked on
+issue 9, 2026-12-24 PT 11:56, https://github.com/Christopher-Vu/HondaResearchInstitute/issues/9#issuecomment-8044684355; no answer yet), Jerry approves the cost, and the power check passes on TF++'s real test-pool groups. Nobody on Jerry's side reads
 outcomes on these seeds until the last drive ends.
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the

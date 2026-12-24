@@ -14,4 +14,5 @@ hypotheses:
   H28_captions_fresh_seeds: {status: "not_shown (caption minus B3-behaviour +0.021 [-0.027, 0.062], seeds 27 to 31, read 2026-12-24)", note: "second description round +0.023 [-0.014, 0.067]; order-free +0.106 [0.033, 0.174] is post hoc", result: results/h28/report.md, protocol: docs/research/experiments/h28-fresh-captions/protocol.md, kind: "own rule, locked before any frame was exported"}
   H29_captions_fresh_tfpp: {status: "protocol locked 2026-12-24 (783bd31e), not started", note: "waits for Chris's drives on seeds 107 to 112, Jerry's SU approval and the power check", protocol: docs/research/experiments/h29-fresh-tfpp-captions/protocol.md}
 waiting_on_chris:
+  - "H29: use of round 2 drives, private read by type, whose account drives (issue 9 comment 8044684355, 2026-12-24)"
   - "per-rollout Lane P records (issue 9 comment 7503305962)"
