@@ -8,6 +8,18 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-24 — The mock paper's "about four free lines" on page 9 hold only one added line
+
+Expected: review r51 left about four free lines at the foot of page 9, so cite audit r39's two related-work additions (three
+lines) would fit. What happened (measured in scratch copies of 79ba55a2, `results/h21/cite-audit-neurips-20261224-r39.md`,
+Line budget): page 9's last body line is at y = 674 pt, and a full page ends at 722 pt. One added line on page 3 fits. Two
+added lines on page 2 move Section 6's last bullet to page 10, because the page breaks before it move as well. What we
+did: P1 was cut to one added line. That line is a five-character widow ("only."), and r38's pending R1 removes it. With
+R1 the build is 28 pages again, and the body ends on page 9. Measure the build. White space at the foot of page 9 is not
+a line budget.
+
+---
+
 ## 2026-12-24 — Caption groups of equal size are ranked by name, and the order moves H28's lead by up to 0.011
 
 Expected: the caption row's score to depend only on the groups and their sizes. What happened (code audit r37,
