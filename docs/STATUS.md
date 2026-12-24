@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-23 PT 16:56 (D43, code audit r36, review r46 and the test-suite fixes landed; H27b seeds 30 and 31 are driving; the post hoc count is 42; the answer is unchanged)
+Last updated: 2026-12-23 PT 18:13 (cite audit r37, the findings ledger and review r47 landed; H27b seeds 30 and 31 are driving and unread; the post hoc count is 42; the answer is unchanged)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -30,6 +30,17 @@ Last updated: 2026-12-23 PT 16:56 (D43, code audit r36, review r46 and the test-
 
 ## Current position
 
+**2026-12-23 ~18:13 PT: the mock paper now says what a failure is; every number in `research/findings.md` was checked.**
+Cite audit r37 (`results/h21/cite-audit-neurips-20261221-r37.md`) found no false claim but three gaps, and review r47
+(`results/h21/review-20261223-r47.md`) closed them: the pass or fail rule (Bench2Drive's: finish with no infraction other
+than low speed), which UniAD is driven (Bench2Drive's version, trained on its data), and what PlanT 2.0 sees (an object
+list, a coarse road map and the route). r47 also corrected the text on D42 and D43: the 12 and 15 misses come from runs that
+refit the groups; with groups fixed, as the printed interval holds them, the counts are 10 and 8, under the bar of 13. The
+PDF is now 25 pages. The findings ledger (`results/h21/findings-ledger-20261221/`) found 0 wrong numbers in 526; its 13
+wording, label and source fixes are applied. No result changes.
+
+**Next:** collect H27b when its reads finish (Savio needs a login with no open shell), then consistency r9 and review r48.
+
 **2026-12-23 ~16:56 PT: the 100-pair interval test is not settled; H27b is driving; the Mac test suite passes.**
 D43 (post hoc, descriptive, measured, protocol 911af721, `results/h21/d42-seed-streams/`) reran D42 with a new seed and
 independent random streams. BCa's m23 upper end missed 15 of 200 against D42's 12, where 13 is the call, so the case moves
@@ -40,7 +51,6 @@ percentile method is calibrated on m23's gap in both. The mock paper prints both
 **the post hoc count is 42**. Review r46 (`results/h21/review-20261221-r46.md`) also corrected "93% or more" to
 "93% to 116%". The test suite has 0 failures on the Mac, from 20 (`results/h21/test-health-20261221/report.md`); eight
 Savio-runtime tests skip there and still need one run on Savio.
-**Next:** collect H27b when its reads finish (paragraph below), then review r47, which takes r46's open items.
 Consistency r8's list, cite audit r37 and the findings ledger are still open.
 
 **2026-12-21 ~03:00 PT: D42 landed (case 3); the method search stays stopped; agent rounds now check the mock paper.**
