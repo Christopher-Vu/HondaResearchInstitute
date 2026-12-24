@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-24 PT 02:00 (captions not shown to beat behaviour on fresh SimLingo seeds, H28)
+Last updated: 2026-12-24 PT 05:30 (consistency r11: H28 carried into the documents outside the mock paper)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -15,7 +15,8 @@ Last updated: 2026-12-24 PT 02:00 (captions not shown to beat behaviour on fresh
 - [ ] **Review the interim UniAD read** (below), and confirm the pooled-caption reading recorded in the prereg on
   2026-11-22: each model's median over its own runs.
 - [x] ~~Look at `query-mean`'s PedestriansOnRoad axis~~: moot, it did not survive the final read (0.42 → 0.07).
-- [ ] **Read the final comparison** (`docs/research/comparison-table.md`) and decide what to present.
+- [ ] **Read the final comparison** (`docs/research/comparison-table.md`) and decide what to present. H28 did not show
+  the caption lead again on fresh SimLingo seeds (`results/h28/report.md`).
 - [ ] **Review the paper's results draft** (`docs/paper/results.tex`, from the final read; not built to PDF here).
 - [ ] Two UniAD routes (10301059, 10501067) have no valid attempt; the final read used 1,198 of 1,200. Rerun only if
   you want full coverage (it would make a second "final").
@@ -31,11 +32,21 @@ Last updated: 2026-12-24 PT 02:00 (captions not shown to beat behaviour on fresh
 ## Current position
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the
-caption row leads B3-behaviour by +0.021 [-0.027, 0.062], and by +0.023 [-0.014, 0.067] with a second set of descriptions. Finding 1 holds on the
-three test pools but is not shown again on fresh drives. Post hoc: without regard to group order the lead is +0.106 [0.033, 0.174],
-but +0.069 [-0.009, 0.131] without the Animals unit, and size order is not shown to score below a random order (`results/h28/check.md`).
-**Next:** the mock paper (r50), poster and research page carry this. A new ranking rule for caption groups is not planned: no order of the same
+caption row leads B3-behaviour by +0.021 [-0.027, 0.062], and by +0.023 [-0.014, 0.067] with a second set of descriptions (post hoc,
+plan locked first). Finding 1 holds on the three test pools but is not shown again on fresh SimLingo drives. Without PedestriansOnRoad the
+lead is +0.022 [-0.033, 0.070], so concern 320 is answered on this pool; the test pool is unchecked. Post hoc: without regard to
+group order the lead is +0.106 [0.033, 0.174], but +0.069 [-0.009, 0.131] without the Animals unit, and size order is not shown to
+score below a random order (`results/h28/check.md`). A new ranking rule for caption groups is not planned: no order of the same
 groups could add more than 0.09, and the evidence does not point to order as the cause.
+**Next:** review r50 put this in the mock paper (28 pages; the body ends on page 9), and the poster's and research page's sources
+carry it (62acaeec). The research page's clip title and timeline and the status page's week block do not yet; consistency r11
+proposes the edits for Jerry. Whether the live research page carries any of it was not checked.
+
+**Consistency r11 (~05:30 PT, `results/h21/consistency-20261224-r11/report.md`):** `research/findings.md`, this file and the
+comparison table now label H28's second description round post hoc, name H28 beside the caption row's SimLingo column, and
+drop "next" lines that r50 closed. The post hoc count is 45 (review r50). Proposals, not applied: the research page, the
+status page's week block, the poster's last bullet, `research/research-state.yaml` and the old `docs/mock-paper/main.tex`.
+No score changes.
 
 **2026-12-23 PT 23:00: H27b is read; the locked result is `high`** (`results/h27b/report.md`, measured). On fresh seeds 30 + 31 m23
 scores 2.18 times the random floor (bar 1.7; 374 routes, 5 units), so the high fresh reading does not need seed 29. m23 is
@@ -48,12 +59,12 @@ m23 scores 2.11 on seeds 27 + 28 (1.27 refit) and 2.40 on 30 + 31, so m23's low 
 **One unit, PedestriansOnRoad, carries m23's level on every fresh pool that reads high** (post hoc, D45, `results/h21/unit-reliance/report.md`).
 Without it m23 falls from 2.18 to 1.20 on seeds 30 + 31, from 2.78 to 1.50 on 27 to 29 and from 2.11 to 1.78 on the dev pool; H27
 is the exception (1.27 to 1.35). A recount with separate code confirms H27b's decision. The mock paper says this once, for all
-pools (review r49, 27 pages; the body ends on page 9).
+pools (review r49).
 
 A converged PCA gives m23 the same ten groups and the same 2.18 (post hoc, `results/h21/h27b-pca-solver/report.md`).
 
-**Next:** check if the caption row's SimLingo level rests on the same unit (concern 320; needs its groups from Savio), then
-review r50 of the mock paper.
+Concern 320, whether the caption row's SimLingo level rests on the same unit, is answered on H28's pool only (top of this
+section); the test pool still needs its caption groups from Savio. Review r50 has landed.
 
 **2026-12-23 ~18:13 PT: the mock paper now says what a failure is; every number in `research/findings.md` was checked.**
 Cite audit r37 (`results/h21/cite-audit-neurips-20261221-r37.md`) found no false claim but three gaps, and review r47
@@ -80,7 +91,7 @@ the outer pools' chance floors gives 13 or more in 18 of 20 streams. So D42 is n
 runs with refit rows: no method is calibrated, and every m23 lower end sits too high (H21b minus three-seed H27; the
 paper prints the gap the other way round, so there it is the upper end that is too low). With axes fixed, only the
 percentile method is calibrated on m23's gap in both. The mock paper prints both runs (Section 4.2, Appendix E), so
-**the post hoc count is 42**. Review r46 (`results/h21/review-20261221-r46.md`) also corrected "93% or more" to
+the post hoc count was 42 then (44 after review r49, 45 after r50). Review r46 (`results/h21/review-20261221-r46.md`) also corrected "93% or more" to
 "93% to 116%". The test suite has 0 failures on the Mac, from 20 (`results/h21/test-health-20261221/report.md`); eight
 Savio-runtime tests skip there and still need one run on Savio.
 Consistency r8's list, cite audit r37 and the findings ledger are still open.
