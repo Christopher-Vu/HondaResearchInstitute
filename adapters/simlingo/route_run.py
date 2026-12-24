@@ -311,6 +311,12 @@ def stop_process_group(process: subprocess.Popen[Any], grace_seconds: float = 10
             return True
         except ProcessLookupError:
             return False
+        except PermissionError:
+            # macOS answers EPERM, not success, for a group whose only members are zombies; reap the leader.
+            if sys.platform != "darwin":
+                raise
+            process.wait(timeout=1)
+            return False
     if not signal_group(signal.SIGTERM):
         process.poll()
         return

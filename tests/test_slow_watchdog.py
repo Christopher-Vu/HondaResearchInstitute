@@ -105,6 +105,23 @@ def test_slow_stop_records_a_reason_and_the_route_goes_to_rerun(tmp_path, monkey
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="process groups are POSIX")
+def test_stopping_an_exited_but_unreaped_leader_reaps_it():
+    """macOS refuses to signal a group of zombies with EPERM, where Linux succeeds (WHAT_BROKE 2026-12-23)."""
+    process = subprocess.Popen([sys.executable, "-c", "print('done')"], stdout=subprocess.PIPE, start_new_session=True)
+    process.stdout.read()
+    time.sleep(0.5)
+    route_run.stop_process_group(process, grace_seconds=2)
+    assert process.returncode == 0
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="process groups are POSIX")
+def test_a_user_stop_ends_the_run_without_an_error(tmp_path):
+    (tmp_path / "user-stop.json").write_text("{}")
+    command = [sys.executable, "-c", "print('tick', flush=True); import time; time.sleep(60)"]
+    assert run_evaluator(tmp_path, command, {}) is False
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="process groups are POSIX")
 def test_stopping_a_group_kills_children_its_exited_leader_left_behind(tmp_path):
     """A leader that exits leaving a child must not leave the child running: on Savio such children kept their GPU
     memory and later routes in the same task ran out of it (2026-11-09)."""
