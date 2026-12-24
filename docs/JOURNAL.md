@@ -3,6 +3,26 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — D48: does H28's `not_shown` depend on the metric, the interval or the tie order?
+
+H28's locked read rests on one metric (rank-averaged best match), one interval (the percentile pair bootstrap) and one order for
+equal-size caption groups. D48 asked, post hoc and descriptively, how much the side of zero of caption minus B3-behaviour moves
+when each is changed. It cannot change H28's `not_shown`. The protocol was committed before any code (ff9cc553), and the run came
+three minutes later (358e022a). A first session stopped at the usage limit before the report. This session reran the run and its
+tests, which gave identical numbers, and added an independent recount (`check.py`).
+
+- **The five-seed read holds on the locked metric** under all four interval methods: percentile, BCa (bias-corrected and
+  accelerated), pair-and-seed clusters and two-stage clusters. It also holds under both tie orders and six bootstrap seeds. It
+  also includes 0 at top-1 and top-5. Only top-10 puts it above 0 (+0.106 [0.033, 0.174]), which H28 already reported. Measured.
+- **Where top-10's lead comes from.** In four of P5's six caption runs, the best match for Animals and PedestriansOnRoad is in
+  groups 6 to 10, which the locked metric weights least.
+- **The secondary words move more.** P2's `replicates` includes 0 at top-1 and top-5, and under BCa and two-stage clusters with
+  the reverse tie order. P3's `not_shown` turns only under pair-and-seed clusters, which treat a pair's seeds as independent.
+- **No variant is a read.** 32 of 96 variant cells give another word than the stored one. None of them counts.
+
+Report and proposed findings line: `results/h21/d48-h28-metric-interval/report.md`. Not edited here: `research/findings.md`,
+`docs/STATUS.md` and the mock paper, which other workers own this round.
+
 ## 2026-12-24 — H29 is planned, built and locked: do captions beat behaviour again on fresh TransFuser++ drives?
 
 H28 asked whether the caption row's lead comes back on fresh drives, but only for SimLingo. Jerry asked for the same test on TransFuser++ (TF++), where
