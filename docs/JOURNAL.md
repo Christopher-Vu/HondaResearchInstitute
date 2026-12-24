@@ -111,6 +111,34 @@ protocol, reran its code from scratch, got the same numbers, and wrote the repor
 
 Left open: the protocol says a failed gate stops the report, so whether to keep this report is for the reviewer. A proposed
 `research/findings.md` line is at the end of the report; findings and the mock paper were not edited.
+## 2026-12-24 — Cite audit r39: the web facts hold, and three works for the related-work gap
+
+A cite audit checks that every sentence of the mock paper that describes other work says what the source says. Two items
+had been carried for many rounds. The first was the web facts that r38 could not fetch: Fail2Drive's results parser,
+Bench2Drive's merge script, the licences and the date of the language model's announcement. The second was open item 305:
+the related-work section cites only one paper that groups the failures of a driving or robot system. The first attempt at
+this round hit the usage limit and left nothing, so this session did all of it again.
+Report: `results/h21/cite-audit-neurips-20261224-r39.md`.
+
+- **The web facts are true (read today).** Each file was fetched with plain `curl` at a pinned commit, and each
+  Hugging Face record at a pinned revision. Fail2Drive's parser does ignore leaving the lane (`f2d_result_parser.py:15`).
+  Bench2Drive's merge script exempts only low speed (`merge_route_json.py:20-24`). Every licence and the 2026-09-22
+  release date match the paper. So r38's R2 can be applied as written.
+- **Item 305: eight works read, three proposed.** For each work, I read the abstract and the method sections, using
+  only the OpenAlex, arXiv and Crossref services. The closest prior design is Attaoui et al. (2024). They injected nine
+  known causes of failure into automotive camera images, clustered the failing images, and scored 99 clustering
+  variants on how well the clusters recover those causes. This is the same idea as this study's score, but on single
+  images, not driven routes. One of their two methods, HUDD (Fahmy et al., 2021), groups failures by reading the
+  network's internal layers, as our activation views do. REFLECT (Liu et al., 2023) explains robot failures one at a
+  time with a language model, without grouping them. The report says why the other five were not proposed.
+- **The proposals barely fit.** Review r51 left about four lines of white space on page 9. But two added lines early
+  in the paper pushed the last bullet to page 10 (measured; logged in `docs/WHAT_BROKE.md`). So the main proposal was cut
+  to one line, and it needs r38's still-pending R1 to fit. With all of them applied, the paper builds to 28 pages, and
+  no citation is undefined.
+
+Nothing in `docs/mock-paper/` was edited. Review r52 owns it this round, so the four proposals (P1 to P4) are for review
+round 53. They must be measured again if r52 changes the main text. Not checked: the conference volume and pages for
+REFLECT, and whether the search missed a closer work. Thirteen OpenAlex queries and eight arXiv searches are a sample.
 
 ## 2026-12-24 — H29 is planned, built and locked: do captions beat behaviour again on fresh TransFuser++ drives?
 
