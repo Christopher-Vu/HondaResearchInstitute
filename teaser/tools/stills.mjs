@@ -8,6 +8,6 @@ const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), webpac
 const browserExecutable = process.env.REMOTION_BROWSER ?? null;
 const composition = await selectComposition({ serveUrl, id: "Teaser", browserExecutable });
 for (const f of frames) {
-  await renderStill({ composition, serveUrl, frame: Number(f), output: `${out}/f${f.padStart(4, "0")}.jpg`, imageFormat: "jpeg", scale: 0.4, browserExecutable, chromiumOptions: { gl: "angle" } });
+  await renderStill({ composition, serveUrl, frame: Number(f), output: `${out}/f${f.padStart(4, "0")}.jpg`, imageFormat: "jpeg", scale: Number(process.env.SCALE ?? 0.4), browserExecutable, chromiumOptions: { gl: "angle" } });
 }
 console.log("done", frames.length);

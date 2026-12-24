@@ -25,6 +25,16 @@ const hash = (n: number) => {
 
 const GRID_C = 32;
 
+// The same turning two-colour sweep the spheres carry in the latent space.
+const Sweep = ({ frame }: { frame: number }) => (
+  <defs>
+    <linearGradient id="sweep" gradientTransform={`rotate(${(frame * 180) / (Math.PI * 45)} 0.5 0.5)`}>
+      <stop offset="0.1" stopColor="#D9606F" />
+      <stop offset="0.75" stopColor={color.white} />
+    </linearGradient>
+  </defs>
+);
+
 // The 896 numbers as a 32 x 28 field of neurons, brightness = how strongly each one fires.
 export const NeuronField = ({ x, y, cell, appear, frame }: { x: number; y: number; cell: number; appear: number; frame: number }) => (
   <g>
@@ -33,7 +43,7 @@ export const NeuronField = ({ x, y, cell, appear, frame }: { x: number; y: numbe
       const cy = y + Math.floor(i / GRID_C) * cell;
       const shown = interpolate(appear * 1.4 - (i % GRID_C) / GRID_C * 0.4, [0, 1], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
       const flicker = 0.9 + 0.1 * Math.sin(frame / 9 + i);
-      return <circle key={i} cx={cx} cy={cy} r={cell * 0.36} fill={color.white} fillOpacity={RANK[i] * shown * flicker} stroke={color.pink} strokeOpacity={0.35 * shown} strokeWidth={1.2} />;
+      return <circle key={i} cx={cx} cy={cy} r={cell * 0.38} fill="url(#sweep)" fillOpacity={RANK[i] * shown * flicker} stroke={color.pink} strokeOpacity={0.6 * shown} strokeWidth={1.2} />;
     })}
   </g>
 );
@@ -50,6 +60,7 @@ export const Layer = () => {
         <Img src={staticFile("frames/occluded/012.jpg")} style={{ width: "100%", display: "block" }} />
       </div>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+        <Sweep frame={frame} />
         <g opacity={enter * (1 - zoom)}>
           {Array.from({ length: COLS - 1 }, (_, c) =>
             Array.from({ length: PER * PER }, (_, k) => {
@@ -61,7 +72,7 @@ export const Layer = () => {
           )}
           {Array.from({ length: COLS }, (_, c) =>
             Array.from({ length: PER }, (_, r) => (
-              <circle key={`${c}-${r}`} cx={colX(c)} cy={rowY(r)} r={21} fill={color.white} fillOpacity={hash(c * 31 + r) * 0.5 + wave(c) * 0.5} stroke={c === HIGHLIGHT ? color.white : color.pink} strokeWidth={c === HIGHLIGHT ? 3 : 1.5} />
+              <circle key={`${c}-${r}`} cx={colX(c)} cy={rowY(r)} r={23} fill="url(#sweep)" fillOpacity={hash(c * 31 + r) * 0.5 + wave(c) * 0.5} stroke={c === HIGHLIGHT ? color.white : color.pink} strokeWidth={c === HIGHLIGHT ? 4 : 2} />
             )),
           )}
         </g>
@@ -95,6 +106,7 @@ export const Sae = () => {
   return (
     <AbsoluteFill>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+        <Sweep frame={frame} />
         <g opacity={enter}>
           <NeuronField x={field.x} y={field.y} cell={field.cell} appear={1} frame={frame} />
         </g>

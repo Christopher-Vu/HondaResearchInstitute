@@ -8,7 +8,7 @@
 | Floods, closed streets, honking at 4 a.m. | news footage | CBS News Atlanta `r0NdoRW7XMs`, 9News `2Ml644p_Hcs`, USA Today `qslcdlWiWIY` |
 | First pool: drives, failures, blacked-out-camera failures | 738, 278, 43 | `docs/research/data/h1b_layer10.json` corpus |
 | Layer, numbers per frame, SAE patterns on | layer 10, 896, 32 | same file; SAE `L10_k32_s4` |
-| Group found | 1 of 10 groups, 31 drives, 27 blacked-out failures | same file, axis `contrastive-a9` |
+| Group found | 1 of 10 groups, 31 drives, 27 of the 43 blacked-out failures (all 43 are drawn gold; which 27 was not saved) | same file, axis `contrastive-a9` |
 | Fresh drives: every failure, best method without neurons, best reading of the neurons | 0.26 (46 of 180), 0.35, 0.56 | `docs/research/data/h3_layer10_plain.json` |
 | Describing AI mentioned the hidden view | 42 of 43 texts; 3 of 43 failure names | recounted 2026-12-23 from `docs/research/data/h25_groups.json`, pool `b` |
 | The two quotes | route 2640632, scene and mode | same file, id `17aa46595bce` |

@@ -15,23 +15,62 @@ const TSNE = latent.tsne as number[][];
 const GROUP = latent.group as string[];
 const N = GROUP.length;
 
+// Each kind of drive has its own two-colour sweep, so the colour still says which kind it is.
 const tones = {
-  safe: new THREE.Color(color.pink).lerp(new THREE.Color(color.blue), 0.62),
-  crash: new THREE.Color(color.pink),
-  gold: new THREE.Color(color.gold),
+  safe: { from: new THREE.Color("#2F66E6"), to: new THREE.Color("#D9AFD0") },
+  crash: { from: new THREE.Color("#D9606F"), to: new THREE.Color("#FFE9E4") },
+  gold: { from: new THREE.Color("#F07F12"), to: new THREE.Color("#FFEFA8") },
 };
+
+// A sphere lit as a gradient that slowly turns, with a thin dark circumference so overlapping spheres stay separate.
+const sweep = new THREE.ShaderMaterial({
+  uniforms: { turn: { value: 0 }, ink: { value: new THREE.Color(color.deep) } },
+  vertexShader: `
+    attribute vec3 from;
+    attribute vec3 to;
+    varying vec3 vFrom;
+    varying vec3 vTo;
+    varying vec3 vNormal;
+    varying vec3 vView;
+    void main() {
+      vFrom = from;
+      vTo = to;
+      vec4 seen = modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+      vNormal = normalize(normalMatrix * mat3(instanceMatrix) * normal);
+      vView = normalize(-seen.xyz);
+      gl_Position = projectionMatrix * seen;
+    }`,
+  fragmentShader: `
+    uniform float turn;
+    uniform vec3 ink;
+    varying vec3 vFrom;
+    varying vec3 vTo;
+    varying vec3 vNormal;
+    varying vec3 vView;
+    void main() {
+      vec3 n = normalize(vNormal);
+      float across = sqrt(max(0.0, 1.0 - pow(dot(n, normalize(vView)), 2.0)));
+      float along = dot(n.xy, vec2(cos(turn), sin(turn))) * 0.5 + 0.5;
+      vec3 tone = mix(vFrom, vTo, smoothstep(0.08, 0.86, along));
+      tone = mix(tone, ink, smoothstep(0.84, 0.92, across));
+      gl_FragColor = vec4(tone, 1.0);
+      #include <colorspace_fragment>
+    }`,
+});
 
 const Orbit = ({ frame }: { frame: number }) => {
   const camera = useThree((s) => s.camera);
   const a = frame / 260;
   camera.position.set(Math.sin(a) * 3.4, 0.6, Math.cos(a) * 3.4);
-  camera.lookAt(0, 0, 0);
+  camera.lookAt(0, 0.07, 0);
   return null;
 };
 
 const Points = ({ frame }: { frame: number }) => {
   const mesh = useRef<THREE.InstancedMesh>(null);
   const helper = useMemo(() => new THREE.Object3D(), []);
+  const from = useMemo(() => new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3), []);
+  const to = useMemo(() => new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3), []);
   const tint = useMemo(() => new THREE.Color(), []);
   const morph = move(frame, cue("latent", "patterns") - 10, 60);
   const crashLit = rise(frame, cue("latent", "failures") - 4, 20);
@@ -42,26 +81,32 @@ const Points = ({ frame }: { frame: number }) => {
     if (!m) return;
     for (let i = 0; i < N; i++) {
       const g = GROUP[i];
-      const p = PCA[i].map((v, k) => mix(v, TSNE[i][k], morph) * 1.05);
+      const p = PCA[i].map((v, k) => mix(v, TSNE[i][k], morph) * 0.97);
       helper.position.set(p[0], p[1], p[2]);
       const isCrash = g !== "safe";
       const isGold = g === "occluded";
-      helper.scale.setScalar(0.026 * (isGold ? mix(1, 1.6, goldLit) : isCrash ? mix(1, 1.15, crashLit) : mix(1, 0.8, crashLit)));
+      helper.scale.setScalar(0.03 * (isGold ? mix(1, 1.6, goldLit) : isCrash ? mix(1, 1.15, crashLit) : mix(1, 0.8, crashLit)));
       helper.updateMatrix();
       m.setMatrixAt(i, helper.matrix);
-      tint.copy(tones.safe);
-      if (isCrash) tint.lerp(tones.crash, crashLit);
-      if (isGold) tint.lerp(tones.gold, goldLit);
-      m.setColorAt(i, tint);
+      for (const [end, attribute] of [["from", from], ["to", to]] as const) {
+        tint.copy(tones.safe[end]);
+        if (isCrash) tint.lerp(tones.crash[end], crashLit);
+        if (isGold) tint.lerp(tones.gold[end], goldLit);
+        attribute.setXYZ(i, tint.r, tint.g, tint.b);
+      }
     }
     m.instanceMatrix.needsUpdate = true;
-    if (m.instanceColor) m.instanceColor.needsUpdate = true;
+    from.needsUpdate = true;
+    to.needsUpdate = true;
+    sweep.uniforms.turn.value = Math.PI / 3 + frame / 45;
   });
 
   return (
-    <instancedMesh ref={mesh} args={[undefined, undefined, N]}>
-      <sphereGeometry args={[1, 16, 12]} />
-      <meshBasicMaterial />
+    <instancedMesh ref={mesh} args={[undefined, sweep, N]}>
+      <sphereGeometry args={[1, 32, 20]}>
+        <primitive object={from} attach="attributes-from" />
+        <primitive object={to} attach="attributes-to" />
+      </sphereGeometry>
     </instancedMesh>
   );
 };
@@ -90,7 +135,7 @@ export const Latent = () => {
         </div>
         <div style={{ opacity: gold, display: "flex", alignItems: "baseline", gap: 16 }}>
           <Label tone={color.gold} size={150}>27</Label>
-          <Label tone={color.gold} size={52}>blacked-out camera</Label>
+          <Label tone={color.gold} size={52}>of 43 blacked out</Label>
         </div>
       </div>
     </AbsoluteFill>
