@@ -106,7 +106,9 @@ finalists kept 27\% to 45\% of theirs, the simulator's infraction
 log kept 61\%, and behaviour sits at the floor on the blind model (0.95 times),
 where no row is clearly past chance. On fresh SimLingo seeds, one finalist read
 no conclusion in a first locked test (1.27 times the floor) and high in a second, planned
-after it (2.18, $[1.14, 2.30]$; 1.21 without one failure type); neither test covers another model.
+after it (2.18, $[1.14, 2.30]$). Its level on fresh seeds rests largely on one small failure type, and
+neither test covers another model.
+% review 2026-12-24 r49: "1.21 without one failure type" tied the caveat to H27b alone. measured, post hoc (D45, protocol 2f6f0760 before run.py): without PedestriansOnRoad m23 falls most on 8 of the 10 refit SimLingo pools that read 1.7 or more, and to 1.26-1.58 (bounds) from 2.40 on the test pool (results/h21/unit-reliance/report.md, Readings; results.json); numbers in Section 4.2. "small": 5 to 22 failing routes, at most 5 pairs
 % review 2026-12-24 r48 (H27b): "A locked test of one finalist on two fresh SimLingo seeds read no conclusion" left the question at H27. measured: H27 m23 1.27, no_conclusion (results/h27/read.json; results/h27/report.md); H27b, seeds 30 + 31, m23 R = 2.18, pair-bootstrap interval [1.14, 2.30], result high, bar 1.7 on the point (results/h27b/results.json m23_ratio 2.1802, pools.s30-31.primary.ratios.m23.interval; results/h27b/report.md, Decision); locked before any of its routes ran, after every seed 27-29 read (docs/research/experiments/h27b-seeds-30-31/protocol.md:3, "Already known"; commit 1027a01a 2026-12-23 15:24 PT); "says nothing about other models" (same, What this cannot show). "the ratios below have no interval" -> "the UniAD and cross-model ratios have no interval", because 2.18 has one
 % review 2026-12-20 r41 fix (c), concern 250: the abstract gave Finding 1's blind lead over behaviour and Finding 2's retention without the two reads that bound them; both are in the body (Section 4.2) and neither was in the abstract or Section 1. (1) "No row is clearly past chance on UniAD" (Section 4.2 heading): under null 2 and the post hoc bar 0.05/16 = 0.003125, query-mean's share is 0.00304 and the caption row's 0.00325, and both sampling intervals contain the bar (results/h21/chance-floor/report.md:21-27); the caption row's floor ratio is 2.51 (Table 2), so without this clause a reader takes the blind lead as clear of chance. (2) H27, the only locked test of whether a finalist's level held off its search pool, read no_conclusion: m23 1.27 times the floor on fresh seeds 27 and 28, between the bars 1.2 and 1.7 (results/h27/report.md:7-12; Section 4.2, Fresh seeds); the abstract reported the post hoc fall of the finalists and not the locked read of it. "one finalist": only m23's ratio decides (Appendix E)
 % measured: A2 87.1%, A0 88.0%, +1.0 points [-4.1, 8.0], 34 routes (results/closed-loop/score-P.json)
@@ -187,7 +189,7 @@ make four contributions.
         kept under half of theirs and the infraction log about three fifths. On
         UniAD, behaviour scores at the floor and no row is clearly past chance.
         On fresh SimLingo seeds one finalist read no conclusion in a first locked test and high
-        in a second (2.18 times the floor, $[1.14, 2.30]$; 1.21 without one unit), which does not change its low level on UniAD.
+        in a second (2.18 times the floor, $[1.14, 2.30]$), which does not change its low level on UniAD.
         % review 2026-12-24 r48 (H27b): as in the abstract (results/h27b/results.json; results/h27b/report.md, Decision and "This says nothing about other models"); m23 on UniAD 0.65 times the floor (Table 2)
         % review 2026-12-20 r41 fix (c), concern 250: as in the abstract (results/h21/chance-floor/report.md:21-27; results/h27/report.md:7-12); "behaviour itself scores" -> "behaviour scores"
   \item \textbf{Finding~3} (pre-registered, closed loop; Section~\ref{sec:loop}).
@@ -671,7 +673,7 @@ of its rounds. This analysis was not planned, was done after all scores had
 % [superseded in part by a later r42 line; marked in review 2026-12-20 r44, consistency r6 item 1: the count is 39, not 38] review 2026-12-20 r41 fix (c), concern 251: the count of post hoc checks was given only in Section 6, Appendix G and checklist item 7, while this section prints nine of them (selection-inflation, h27-selection-inflation, best-of-n-null, pool-size, h27-pool-size, h27-three-seed-robust, h27-three-seed-bca, h27-seed-pairs, h27-window-topk; tags below) with no word on how many there are; 38 and "all descriptive" as in Section 6 (folder list in its tag); none is corrected (Section 6, "Many intervals, none corrected"; checklist item 7); the chance floor itself (chance-floor) is not among the 38; H27's locked reading is not post hoc and is not counted; fits on the paragraph's last line, so no line is added
 % review 2026-12-20 r42 fix (c), concern 257: 38 -> 39 (results/h21/paired-gap-coverage/ (D39; post hoc, descriptive; protocol 8d5ca84d 2026-12-20 10:54 PT before run.py and tests 67c8b884, results 7be1c164), now printed in this section's H27 paragraph and in Appendix E); this section now prints ten of the 39 (r41's nine plus paired-gap-coverage)
 % review 2026-12-20 r45 fix (c), concern 277: 39 -> 40 (results/h21/paired-gap-coverage-size/ (D41; post hoc, descriptive; protocol 6629ece9 2026-12-20 15:50 PT before run.py and tests 52e65e20 15:57 PT, results and report 65901274 16:33 PT), now printed in this section's H27 paragraph and in Appendix E, r37's rule); this section now prints eleven of the 40 (r42's ten plus paired-gap-coverage-size)
-been seen, and is descriptive. So are Section~\ref{sec:discussion}'s 42 dev-pool and H27
+been seen, and is descriptive. So are Section~\ref{sec:discussion}'s 44 dev-pool and fresh-seed
 checks, none corrected. We call a row's floor ratio on UniAD divided by
 its floor ratio on SimLingo its \emph{retention}.
 
@@ -700,16 +702,15 @@ out one of the dev pool's three traffic seeds at a time, picked the best
 of 53 activation grouping files (46 distinct groupings) on the other two, and compared its drop on the
 % review 2026-12-20 r39, concern 244 (tag only): six of the 53 files are tries whose code did not run as described, j18, j22, j23, j36, j38 and j39 (results/h21/selection-inflation/inflation.json candidates, grep here; docs/WHAT_BROKE.md, 2026-12-20 entries; results/h21/cite-audit-neurips-20261220-r29.md, -r30.md, -r31.md); the check uses their stored axes as scored and asks only what selecting among files does, so no number changes
 held-out seed with the median candidate's drop. The excess was $+0.042$,
-$-0.058$ and $+0.008$, mixed in sign, so the check gives no conclusion
-(Appendix~\ref{app:inflation}).
+$-0.058$ and $+0.008$, mixed in sign: no conclusion, and from a weak check, since candidates built after
+2026-11-19 had all three seeds in view.
 % measured: source says every candidate "m23 included, was built while all three seeds were visible" (results/h21/selection-inflation/report.md:40); for m23 and m40, frozen 2026-11-16 23:03 PT, no score on seeds 25-26 entered the selection, and whether their outcomes were read before the freeze cannot be told (git tag f2d-freeze-1; results/h21/freeze-provenance.md:10-14, :54-58); review 2026-12-09 r6 fix (a); r9 fix (b), concern 42: "exceptions, frozen before seeds 25 and 26 were cached" implied they were unseen; review 2026-12-11 r20 (reviewer edit 7): the seeds-25/26 provenance is now stated once, in Section 3, and pointed to here
-Candidates built after 2026-11-19 had all three seeds in view, so this check is
-weak; Section~\ref{sec:setup} gives what the record shows for m23 and m40.
+% review 2026-12-24 r49, density: the pointer to Section 3 for m23 and m40 is in Appendix D's paragraph on this check
 % measured (post hoc, descriptive; D19, protocol 09f98d9 before run.py c0f214f, outputs db0e4e3): H27 seeds 27-29, 589 routes, 9 stored content-distinct groupings (results/h27/axes3/ minus the two B3 files), primary units BadParking, CustomObstacles, FullyBlocked, PedestriansOnRoad, RightConstruction; inflation +0.012, -0.025, +0.006 (held-out 27, 28, 29), mean -0.002; protocol rule "no conclusion (mixed signs)", agreement call "agrees" (results/h21/h27-selection-inflation/report.md:10-14, :28-31, :45-46; results.json; check.py rerun in review 2026-12-14 r26, matched); review 2026-12-14 r26 fix (c), concern 167: D19 landed after r25 and was not in the paper; it is a rescore of stored groupings and selects nothing, and H27's locked reading stays no conclusion
 % measured (post hoc; protocol 27c8cc5 before run.py 0345644): m23 0.2884 "ordinary for a best-of-300" under null B (best-of-300 median 0.346); m23 sits at null B's best-of-N median at N about 15; independent draws bias the reading towards "ordinary" (results/h21/best-of-n-null/report.md:9-32, Limits); review 2026-12-14 r26 fix (c), concern 153 (open since r23): the body named only the check that found nothing; no lead over B3-behaviour is stated (D13 guard)
 % review 2026-12-14 r26 fix (d), concern 170: H27 is defined only in the next paragraph but one; "(below)" and the same pointer at the pool-size sentence
 % review 2026-12-24 r48, pays for H27b's lines: the 9 groupings and the three values ($+0.012$, $-0.025$, $+0.006$) stay in Appendix D
-On H27's three fresh seeds (below) the same check, read only descriptively, again gave mixed signs.
+% review 2026-12-24 r49, density: "On H27's three fresh seeds the same check again gave mixed signs" is in Appendix D with its three values
 A chance check finds m23's dev score ordinary for the best of 300
 random cuts of its own activation space, if real tries act like more than
 about 15 independent draws (Appendix~\ref{app:inflation}).
@@ -739,8 +740,8 @@ These ratios change with the pool. On the dev pool (seeds 24--26, never evidence
 ratio is about 1.0 on a single seed, 1.64 to 2.00 on two seeds and 2.11 on all
 % review 2026-12-23 r46 fix, concern 290: "near 2" hid 2.42 and 2.38: single seeds 2.11, 2.42, 2.01 (results/h21/per-seed-floor/report.md:38-40), two seeds 2.18, 2.00, 2.08 (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json), three 2.38 (results/h27/report.md, Three-seed read); read here
 three, while the infraction log stays at 2.0 to 2.4 at every size. A single seed
-admits only one or two primary units (52 to 66 failing routes),
-so few units and a small pool come together there.
+admits only one or two primary units.
+% review 2026-12-24 r49, density: "(52 to 66 failing routes)" moves to Appendix E, Single seeds; "few units and a small pool come together there" is what the next sentences say of the subsets
 % review 2026-12-23 r47, pays for lines: the parenthesis "(m23's 2.40 in Figure 2 is on the test pool, with 7 units instead of 6.)" is now in Figure 2's caption, which has free height
 % review 2026-12-10 r14 cut, paired with the rank-transfer sentence added below: the subset medians (m23 1.51 to 2.11, B3-infraction 2.09 to 2.38; results/h21/pool-size/report.md:13-16) are given only in Appendix D now, with their tags (r13 named this paragraph as a cut candidate)
 % review 2026-12-10 r14 fix (d), concern 91: "Its" and "confirm this" pointed back past a parenthetical; the 2.40 is m23's SimLingo test-pool ratio, 0.150 / 0.0625 (line 546 tag; results/h21/chance-floor/report.md, section A), and what the subsets show is m23's rise with pool size (Appendix D; results/h21/pool-size/report.md:13-16)
@@ -751,11 +752,11 @@ Random subsets of 34 to 67 pairs showed this rise in some checks only
 % review 2026-12-13 r22 fix (b), concern 148 (r21 open item): after D14 the subsets no longer clearly show the rise (results/h21/h27-pool-size/report.md:10-16), so the advice rests on the seed-count trend in this paragraph's first sentence, which comes with a change in unit count; "compares cleanly only between pools of similar size" stated an effect as settled; same 63 characters
 so ratios from pools of different size may not compare cleanly.
 % measured (post hoc): subsets grow from a median 59 failing routes and 2.5 units at 34 pairs to 174 and 6 at 100 (results/h21/pool-size/report.md:13-16); UniAD 837 failing, 2 units (docs/research/comparison-table.md:6-8); review 2026-12-08 fix (b)
-UniAD's pool has more failing routes than SimLingo's (837 against 357) but only
+UniAD has more failing routes than SimLingo (837 against 357) but only
 % review 2026-12-12 r21 fix (d), concern 135: once the sentence before names two-seed subsets, whose 34-pair median is 1 unit (results/h21/h27-pool-size/report.md:55-61), "the smallest subsets'" could mean them, and UniAD's 2 units are not fewer than 1; the 2.5 is the three-seed subsets' 34-pair median, over 10 draws and over 20 (results/h21/pool-size/report.md:13; h27-pool-size summary.json cells.h21b3.34.units 2.5)
 two units,
 % review 2026-12-11 r18 fix (b), concern 113: "the finalists' ratio" applied the size caveat to the rows that fell only; the same subsets show query-mean, a window-mean view, rising more than m23 (1.46 to 2.32, +0.86, against +0.60; results/h21/pool-size/report.md:13-16; results/h21/pool-size-img/report.md:19), and the tagged img-mean is untested for size (pool-size-img/report.md:39-42), so the caveat covers the views that kept their level too
-and the subsets change both together, so they do not say how pool size would move UniAD's ratios.
+and these checks change both together, so they do not say how UniAD's ratios would move.
 
 \paragraph{Fresh seeds (H27 and H27b).}
 % design: H27 locked before any route drove; held at R >= 1.7, fell at R <= 1.2, otherwise no_conclusion (docs/research/experiments/h27-fresh-seeds/protocol.md, with amendments)
@@ -810,17 +811,24 @@ and other window lengths and axis counts turn H27's reading to
 % measured, post hoc, 2026-12-24: without PedestriansOnRoad R is 1.21 (1.2060); recount R 2.187 against 2.180; paired gap between the pairs +0.92 [0.04, 1.25], groups and units fixed; lost routes with groups fixed 2.19 all passed, 1.63 worst pattern (results/h21/h27b-check-20261224/report.md, results.json points.30+31.rows.m23.ratio_without_unit)
 H27b, planned after those reads to test a pool without seed 29, locked its own rule
 before any of its routes ran. On seeds 30 and 31 m23 scores
-\ci{2.18}{1.14}{2.30} times the floor, so H27b reads high: the high fresh level does not need seed 29.
-H27's own reading stays no conclusion.
-The rule uses the point alone; the interval covers both bars, and
-26 of 400 routes were lost and not rerun. m23 is not shown to beat behaviour there
-(\ci{+0.048}{-0.022}{0.110}), and one unit carries its level: without PedestriansOnRoad (6 failing routes) the ratio is 1.21
-(post hoc), and on seeds 27 and 28 m23 scores 0.06 on that unit, against 0.60 here.
-With groups fit once on all five seeds, m23 scores 2.11 on H27's pool and 2.40 on H27b's, so
-m23's low H27 reading goes with the groups refit there (descriptive; not held out, as that fit
-includes the scored routes; Table~\ref{tab:h27b}, Appendix~\ref{app:h27}).
+\ci{2.18}{1.14}{2.30} times the floor, so H27b reads high: the high fresh reading does not need seed 29.
+% review 2026-12-24 r49: "level" -> "reading", the locked sentence's word (results/h27b/report.md, Decision); the level itself rests on one unit (next paragraph)
+The rule uses the point alone; the interval covers both bars,
+26 of 400 routes were lost and not rerun, and m23 is not shown to beat behaviour there
+(\ci{+0.048}{-0.022}{0.110}).
 Neither test settles whether the search inflated m23, as
 both reuse the model and pairs it was searched on, or changes its 0.65 on UniAD.
+
+% measured, post hoc, descriptive (review 2026-12-24 r49; D45, protocol 2f6f0760 committed alone before run.py; results/h21/unit-reliance/results.json pools.<pool>.rows.m23.{ratio,without}, test_pool): m23 with all units, then without PedestriansOnRoad: 30+31 2.180, 1.2025; 27+28+29 2.778, 1.502; dev 24-26 2.107, 1.777; 27+28 1.271, 1.354; 27+28 with five-seed groups 2.106, 1.165; test pool 2.40, bounds [1.255, 1.578]. m23's score on the unit: 0.061 on 27+28 refit, 0.751 with five-seed groups. B3-infraction falls by at most 0.271 (27+29). The unit: 5 to 17 failing routes on these pools, 22 on the test pool, from at most 5 pairs. H27b's 1.20 uses the read's own floor stream; the recount's 1.21 (h27b-check-20261224) uses another, so the paper prints 1.20 beside 2.18 only
+% judgment, r49: before this round only H27b carried the caveat; it is stated here once for every pool, and Section 6, Finding 2's bullet and Appendix E's H27b paragraph no longer repeat it
+\paragraph{One unit carries much of m23's level on fresh seeds (post hoc).}
+Without PedestriansOnRoad (at most 5 pairs), m23 falls from 2.18 to 1.20 on H27b, from 2.78 to 1.50 on
+H27's three seeds, from 2.11 to 1.78 on the dev pool, and from 2.40 to between 1.26 and 1.58 on the test pool
+(bounds). The infraction log loses at most 0.27 on the pools we could check. H27 is the exception (1.27 to
+1.35): the groups refit there miss that unit. Groups fit once on all five fresh seeds, the scored routes included,
+find it and read 2.11 (Appendix~\ref{app:h27}).
+The freeze chose the finalists partly on this type (Section~\ref{sec:setup}).
+% review 2026-12-24 r49: PedestriansOnRoad is one of the three types of the freeze's top-10 score (Section 3, tag at "three types fixed before the search")
 
 \paragraph{Behaviour is a weak bar on the blind model.}
 % measured (post hoc): B3-behaviour 2.10 -> 0.95 (same source as Figure 2)
@@ -1054,7 +1062,7 @@ calling it selection. The infraction log, which no search touched, also fell. TF
 comparison with behaviour does not support the pattern. On fresh SimLingo
 % review 2026-12-20 r44 fix (b), concern 266: the comparison is at the point; m23's own move, three-seed H27 minus the three-seed dev pool, has a post hoc paired percentile interval that includes 0, +0.67 [-0.21, 1.38] (Section 4.2 and its tag; results/h21/h27-three-seed-robust/results.json A.rows.m23.three_minus_h21b), so the clause says so; it fits on the paragraph's last line, so page 9 keeps its line count
 % review 2026-12-24 r48 (H27b): "the locked test read no conclusion, and m23's ratio moved with the pool more than the infraction log's did, though its paired interval includes 0" ended the fresh-seed question at H27. measured: 1.27 no conclusion, 2.18 [1.14, 2.30] high (results/h27/report.md; results/h27b/report.md). The spread over pools, m23 1.27 to 2.79 against the infraction log's 1.61 to 2.08, moves to Appendix E; the paired gap stays in Section 4.2
-seeds m23 read no conclusion in one locked test and high in the next (2.18, $[1.14, 2.30]$, carried by one unit), so no
+seeds m23 read no conclusion in one locked test and high in the next (2.18), so no
 fall is shown, but those seeds reuse the searched model and pairs and cannot rule out selection.
 % measured (post hoc, descriptive; synthesis protocol 94f78db committed before tally and report 8eed9c5, 90e3231): over the 52 scored tries since j71 (tries 274-325, 26 families), rank-averaged minus m23 on the dev reports' three units, point above 0 in 0 of 52; PedestriansOnRoad top-10 below m23's 0.444 in 46 of 52; f2d-86 holds 62% to 65% of m23's PedestriansOnRoad unit score (results/h21/method-search-synthesis-20261214/tally.txt, tally.json counts; report.md, Answers 1-4; results/h21/pair-influence/report.md:6-7); the tally covers 52 tries, not all 325, and on top-10 j138 is above m23 at the point (Appendix E, Seed copies); the stop is a decision, not a result (docs/STATUS.md, 2026-12-14 ~21:00 PT; commit 4a09287, 21:18 PT); review 2026-12-14 r29 fix (c), concern 184
 % review 2026-12-19 r34 fix (a), concern 222: "none of its last 52 tries beat m23" held on the dev reports' three units (CustomObstacles, PedestriansOnRoad, Wall; tally.py UNITS, unit_sets.named) only; on the plan's six primary units j139 is +0.009 [-0.026, +0.031] and j74 +0.019 [-0.064, +0.114] above m23 at the point (results/h21/j138/rankavg-j139-vs-m23.json and results/h21/j74/rankavg-j74-vs-m23.json, unit_sets.primary.rows.<id>.minus_m23, read and counted over all 52 rows here; the pair-collapsed rescore reproduces j139's, results/h21/pair-collapsed-rescore/report.md, Answer); "on which" -> "where" and "We list what limits these readings; Appendix G gives each in full." -> "Appendix G gives each limit below in full." to keep page 9
@@ -1089,8 +1097,9 @@ beating behaviour can be a weak bar. Appendix~\ref{app:limits} gives each limit 
   % review 2026-12-20 r42 fix (c), concern 257: 38 -> 39 (results/h21/paired-gap-coverage/ (D39; post hoc, descriptive; protocol 8d5ca84d 2026-12-20 10:54 PT before run.py and tests 67c8b884, results 7be1c164), printed in Section 4.2 and Appendix E; folder list in Section 6's tag; D40, test-pool-local-checks, is a source tag on Table 1 only and is not counted)
   % review 2026-12-20 r45 fix (c), concern 277: 39 -> 40 (results/h21/paired-gap-coverage-size/ (D41; post hoc, descriptive; protocol 6629ece9 2026-12-20 15:50 PT before run.py and tests 52e65e20 15:57 PT, results and report 65901274 16:33 PT), printed in Section 4.2 and Appendix E; folder list above; test -f protocol.md holds for all 39 folders and results/h27/fixed-units; D40, test-pool-local-checks, stays a source tag only)
   \item \textbf{Many intervals, none corrected.} The final table holds 42
-        intervals; two exclude 0 by only 0.002. The 42 post hoc checks of the
-        dev pool and H27 add more, all descriptive.
+        intervals; two exclude 0 by only 0.002. The 44 post hoc checks of the
+        dev pool and fresh seeds add more, all descriptive.
+  % review 2026-12-24 r49: 42 -> 44: h27b-pca-solver (D44, protocol 35ebec0d 2026-12-24 00:38 PT) and unit-reliance (D45, protocol 2f6f0760 2026-12-24 00:54 PT), both printed in Appendix E; h27b-check-20261224 is an audit without a protocol, named apart in Appendix G; D37 (h27-three-seed-unit-decomp) gave the dev and three-seed pairs first and D45 repeats them, so it stays uncounted; same count in Section 4.2, Appendix G, checklist item 7 and the Timeline
   % design: spec writer and hazard list claude-opus-5-5 (docs/prereg-closed-loop.md:66-71); caption row is H25's method, run once on 200 SimLingo seed-24 routes (docs/prereg-views.md:26, :109; docs/STATUS.md, 2026-11-13 entry "H24 and H25 are read")
   \item \textbf{One outside language model.} It describes the frames, may have seen
         Fail2Drive's paper in training, wrote
@@ -1433,7 +1442,7 @@ gives, which does not show that this space carries no signal.
 \label{app:h27}
 
 % design: locked before any route drove; bars and fixed sentences (docs/research/experiments/h27-fresh-seeds/protocol.md); measured: seed 27 A40 199 scored, 61 failing, 1 lost; seed 28 A5000 194, 65, 6; floor 0.0985 (results/h27/report.md, Pool)
-Outside the paragraph on H27b, ``fresh'' in this appendix means H27's seeds.
+Outside the paragraphs on H27b and on leaving one unit out, ``fresh'' in this appendix means H27's seeds.
 H27 drove all 100 Fail2Drive pairs under fresh traffic seeds 27 (A40 GPUs; 199
 routes scored, 61 failing, 1 lost) and 28 (A5000 GPUs; 194 scored, 65 failing,
 6 lost). Every row was refit on the fresh pool with commands fixed in the protocol, and only
@@ -1559,11 +1568,13 @@ H27b was planned on 2026-12-23, when every outcome of seeds 27 to 29 was known, 
 pool without seed 29. Its protocol, committed before any of its routes ran, keeps H27's bars,
 rows, reading code and GPU mix and changes no method. Seed 30 (A5000) has 192 scored routes, 63 failing and
 8 lost; seed 31 (A40) has 182, 64 and 18. Eight of seed 31's losses were CARLA dying at startup, and three
-tasks hung before driving. No route was rerun, as the protocol fixed. With the groups held fixed, the ratio is 2.19 if every lost
-route had passed and 1.63 under the worst pass or fail pattern (post hoc); the groups cannot be refit with them, so this is not a full bound. m23's ratio is 2.18 (floor 0.1009) against the bar of 1.7, so the locked reading is ``high'', in
+tasks hung before driving. No route was rerun, as the protocol fixed. With the groups held fixed, the ratio is unchanged if every lost
+route had passed and 1.63, no conclusion, under the worst pass or fail pattern (post hoc); the groups cannot be refit with them, so this is not a full bound.
+% review 2026-12-24 r49: "2.19" beside 2.18 read as a rise; it is the recount's own base value, 2.1851 as scored and 2.1851 with every lost route passed (results/h21/h27b-check-20261224/results.json lost_30_31.as_scored, .all_passed); worst 1.6270, below the bar of 1.7
+ m23's ratio is 2.18 (floor 0.1009) against the bar of 1.7, so the locked reading is ``high'', in
 the protocol's words: ``A second fresh two-seed pool without seed 29 keeps m23's level, so the high fresh
 reading does not need seed 29.'' The rule uses the point only. The interval, $[1.14, 2.30]$, covers both bars. It
-holds groups and units fixed and leans low (median 1.78), because a resampled pool repeats pairs and so raises
+holds groups and units fixed and leans low (median 1.78), because a resampled pool holds fewer distinct failing routes, which raises
 its floor. Exact PCA and four other PCA seeds give m23 the same ten groups here, so
 the same 2.18 (post hoc); m40's 2.17 falls to 1.90 under exact PCA. No coverage, window or axis-count check has used this pool.
 
@@ -1572,35 +1583,35 @@ below and the infraction log inside, so the finalists' fall in H27 does not repe
 lead over behaviour has an interval above 0. By unit (stored scores, no interval), m23 scores 0.60 on
 PedestriansOnRoad, 0.15 on CustomObstacles, 0.14 on FullyBlocked, 0.11 on BadParking and 0.10 on Animals, and
 behaviour 0.19, 0.16, 0.08, 0.11 and 0.33. Over the last four behaviour averages more (0.168
-against 0.125), so m23's lead at the point comes from PedestriansOnRoad. Without that unit its ratio is 1.21 (post hoc), and that of m40 1.19.
-A recount with separate code, from the stored routes and groups, gives the same counts and scores and a ratio of 2.19.
+against 0.125), so m23's lead at the point comes from PedestriansOnRoad.
+A recount with separate code, from the stored routes and groups, gives the same counts and scores; its own random floor makes the ratio 2.19.
 
 % measured: every cell, results/h27b/results.json pools.<pool>.primary (routes, failing, primary_units, ratios) and results/h27b/report.md, "Intervals, fixed units and fixed groups"; review 2026-12-24 r48
 \begin{table}[h]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrlll@{}}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrlrll@{}}
 \toprule
-Seeds & Failing / scored & Units & m23 & B3-infraction & B3-behaviour \\
+Seeds & Fail / all & Units & m23 & Without & B3-infraction & B3-behaviour \\
 \midrule
-30, 31 (H27b, decides) & 127 / 374 & 5 & $2.18$ $[1.14, 2.30]$ & $2.05$ $[1.32, 2.08]$ & $1.71$ $[1.10, 1.73]$ \\
-27, 28 (H27) & 126 / 393 & 7 & $1.27$ $[0.80, 1.41]$ & $1.89$ $[1.28, 2.05]$ & $1.19$ $[0.79, 1.68]$ \\
-27, 31 (A40) & 125 / 381 & 6 & $1.51$ $[0.75, 2.01]$ & $1.61$ $[1.10, 1.65]$ & $0.97$ $[0.59, 1.12]$ \\
-28, 30 (A5000) & 128 / 386 & 5 & $2.51$ $[1.76, 2.49]$ & $1.91$ $[1.23, 2.01]$ & $1.77$ $[1.09, 1.99]$ \\
-27, 28, 30, 31 & 253 / 767 & 7 & $2.84$ $[1.69, 3.03]$ & $2.37$ $[1.70, 2.54]$ & $2.11$ $[1.43, 2.40]$ \\
-27 to 31 & 315 / 963 & 7 & $3.14$ $[1.89, 3.47]$ & $2.44$ $[1.77, 2.65]$ & $2.13$ $[1.43, 2.50]$ \\
+30, 31 (H27b) & 127 / 374 & 5 & $2.18$ $[1.14, 2.30]$ & 1.20 & $2.05$ $[1.32, 2.08]$ & $1.71$ $[1.10, 1.73]$ \\
+27, 28 (H27) & 126 / 393 & 7 & $1.27$ $[0.80, 1.41]$ & 1.35 & $1.89$ $[1.28, 2.05]$ & $1.19$ $[0.79, 1.68]$ \\
+27, 31 (A40) & 125 / 381 & 6 & $1.51$ $[0.75, 2.01]$ & 1.03 & $1.61$ $[1.10, 1.65]$ & $0.97$ $[0.59, 1.12]$ \\
+28, 30 (A5000) & 128 / 386 & 5 & $2.51$ $[1.76, 2.49]$ & 1.08 & $1.91$ $[1.23, 2.01]$ & $1.77$ $[1.09, 1.99]$ \\
+27, 28, 30, 31 & 253 / 767 & 7 & $2.84$ $[1.69, 3.03]$ & 1.58 & $2.37$ $[1.70, 2.54]$ & $2.11$ $[1.43, 2.40]$ \\
+27 to 31 & 315 / 963 & 7 & $3.14$ $[1.89, 3.47]$ & 1.87 & $2.44$ $[1.77, 2.65]$ & $2.13$ $[1.43, 2.50]$ \\
 \midrule
-27, 28, groups fixed & 126 / 393 & 7 & $2.11$ $[1.15, 2.17]$ & $1.88$ $[1.28, 2.03]$ & $1.37$ $[0.87, 1.80]$ \\
-30, 31, groups fixed & 127 / 374 & 5 & $2.40$ $[1.18, 2.55]$ & $2.05$ $[1.32, 2.08]$ & $1.62$ $[1.03, 1.67]$ \\
+27, 28, groups fixed & 126 / 393 & 7 & $2.11$ $[1.15, 2.17]$ & 1.16 & $1.88$ $[1.28, 2.03]$ & $1.37$ $[0.87, 1.80]$ \\
+30, 31, groups fixed & 127 / 374 & 5 & $2.40$ $[1.18, 2.55]$ & 1.10 & $2.05$ $[1.32, 2.08]$ & $1.62$ $[1.03, 1.67]$ \\
 \bottomrule
 \end{tabular}
 \vspace{4pt}
 \caption{Ratio to the floor, primary units, on H27b's pools and its fixed-groups reading, with 95\%
-pair-bootstrap intervals. Only the first row's m23 decides; the rest is descriptive, and the protocol
-named each reading before the routes ran. Groups are refit on each pool, except in the last two rows, whose groups were
-fit once on all five seeds. Most points sit in the upper half of their intervals, one just above it, because
-repeated pairs raise the floor.}
+pair-bootstrap intervals. Fail / all: failing and scored routes. ``Without'': m23 without PedestriansOnRoad (post hoc). Only the first row's m23 decides; the rest is descriptive, and the protocol
+named every other reading before the routes ran. Groups are refit on each pool, except in the last two rows, whose groups were
+fit once on all five seeds. Most points sit in the upper half of their intervals, one just above it, because a resampled pool's floor is higher.}
+% review 2026-12-24 r49: cause corrected, about 60% of the floor's rise comes from fewer distinct failing routes and the rest from repeats' weights (results/h21/h27b-check-20261224/report.md, section 4); "Without" column: results/h21/unit-reliance/results.json pools.<pool>.rows.m23.without.F2D_PedestriansOnRoad 1.2025, 1.3536, 1.0306, 1.0818, 1.5810, 1.8708, 1.1647, 1.1010
 \label{tab:h27b}
 \end{table}
 
@@ -1610,8 +1621,23 @@ gap cannot be pinned on the GPU. Over the six two-seed pools read so far, m23 sp
 log 1.61 to 2.08. With groups fit once on all five seeds, m23's 1.27 on seeds 27 and 28 becomes 2.11, so m23's low
 reading in H27 goes with the groups refit on that pool (m40 moves the other way, 1.38 to 0.98); that fit includes the
 scored routes, so 2.11 is not a held-out score. The paired gap between 1.27 and 2.18
-just clears 0 ($+0.92$ $[0.04, 1.25]$, post hoc), with groups held fixed, so it leaves out the noise of refitting them. On four fixed units that both pools admit,
+just clears 0 ($+0.92$ $[0.04, 1.25]$, post hoc). We do not call it established: it holds groups fixed, so it leaves out the noise of refitting them.
+% review 2026-12-24 r49: the source says "I would not call the gap established" (results/h21/h27b-check-20261224/report.md, section 4); its lower end is 0.035 to 0.068 over five draw seeds; the paper gave only "just clears 0"
+ On four fixed units that both pools admit,
 m23 reads 2.52 ($[1.25, 2.76]$) on seeds 30 and 31 and 1.35 ($[0.81, 1.63]$) on 27 and 28.
+
+% measured, post hoc, descriptive (review 2026-12-24 r49, D45; protocol 2f6f0760; results/h21/unit-reliance/report.md, results.json): every number of this paragraph. Carrier on 8 of the 10 refit pools at 1.7 or more (dev 24-26, 27+29, 28+29, 27-29, 30+31, 28+30, four seeds, five seeds; not dev 25+26, 24+25, where RightConstruction gives 1.594 and 1.550). Test pool: 0.59 = 13 of 22 routes, slot 2 or 3 (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:118-119, :620, :753), so the rank-averaged unit score is between 0.473 and 0.591; floor without the unit 0.0610
+\paragraph{Leaving one unit out (post hoc).}
+A check with its protocol committed first left out each unit in turn, with the floor recomputed, on all 13 SimLingo pools of
+two or more seeds whose groups we could score. PedestriansOnRoad has 5 to 17 failing routes there, from at most 5 pairs. m23 reads 1.7 or more
+on ten of these pools, and on eight of the ten no other unit matters more; on two dev pools RightConstruction does. The two-seed dev
+pools go from 1.64, 1.86 and 2.00 to 1.39, 1.78 and 1.76, seeds 27 and 29 from 2.79 to 1.89, and seeds 28 and 29 from 2.66 to 1.21;
+Section~\ref{sec:f2} and Table~\ref{tab:h27b} give the rest. Without this unit H27b reads below H27 (1.20 against 1.35; m23's scores on the unit are 0.60 and 0.06), so at the
+point the gap between them rests on this unit. m40 falls as far on H27b (2.17 to 1.19) but not on the dev pool (1.86 to 1.90).
+On the test pool we have only a recorded match, 0.59 with the unit's 22 failing routes, first reached at m23's second or third
+group; it puts m23's 2.40 between 1.26 and 1.58 without the unit. m40 has like bounds (from 2.47 to between 1.33 and 1.65); the other rows, captions among them, could not be
+checked there. Leaving a unit out is not a valid score, and this check has no intervals.
+% review 2026-12-24 r49: m40 has the same kind of bounds, 2.47 to 1.33-1.65 (results/h21/unit-reliance/results.json test_pool); the other rows' test-pool groups are only on Savio
 
 H27b says nothing about other models, so m23's 0.65 on UniAD stands. It cannot say
 whether the search inflated m23, because a fit to the searched model and its 100 pairs could last on new seeds. Nor
@@ -1862,7 +1888,7 @@ $[-0.041, 0.136]$ in score. H27's locked reading is unchanged.
 % review 2026-12-09 r10 fix (a), concern 61: "unfitted" -> "unsearched"; B3-behaviour is refit on every pool (results/h21/per-seed-floor/report.md, Table, "Refit: m23, m40, j09, B3-behaviour"; Appendix D of this paper), and the source says "the unsearched behaviour rows lean low" (results/h21/bca-floor/report.md:18)
 % review 2026-12-13 r24 fix (d), concern 157: "the fresh ones included" now reads as if it covered seed 29, which this paper reports and which has no single-seed ratio (per-seed-floor scores seeds 24-28 only; grep of results/h21/*/report.md and results/h27/ finds no seed-29 single-seed read)
 % review 2026-12-20 r44 fix (c), fact check (appendices) U1: the per-seed split is one of the 39 post hoc checks (results/h21/per-seed-floor/report.md:3, "Post hoc, descriptive") but had no label; "(post hoc)" also covers the next sentence's corrected intervals (bca-floor, also counted); the paragraph keeps its line count
-Split by seed (post hoc), m23 is near 1 on every single seed, fresh seeds 27 and 28
+Split by seed (post hoc; 52 to 66 failing routes on the dev seeds), m23 is near 1 on every single seed, fresh seeds 27 and 28
 included (0.93 and 1.32), while the infraction log and behaviour are lower on
 both of them than on every dev seed. With one or two units per seed, that check finds
 no fresh seed unusual for any row. Under the percentile and both corrected
@@ -1912,6 +1938,7 @@ H4 (Bench2Drive): A2 $-$ A0 & \multicolumn{2}{r}{$-0.19$ $[-2.80, +2.40]$} & bou
 H4 rescored, post hoc & \multicolumn{2}{r}{$-1.39$ $[-3.81, +1.01]$} & bound $-3.42$ $<$ $-2$ \\
 \bottomrule
 \end{tabular}
+\vspace{4pt}
 % design: 34 targeted routes, seeds 301-315 (docs/prereg-closed-loop.md, section 6)
 \caption{Lane P (PlanT~2.0) on its 34 targeted routes, 15 seeds each. Failure
 rate is the share of drives that fail. Differences are in points of failure
@@ -1951,6 +1978,7 @@ H3 (dev): A0 $-$ A2 & \multicolumn{2}{r}{$+2.8$ $[-4.2, +9.7]$} & 0.23, descript
 H4 corrected, post hoc & \multicolumn{2}{r}{$+1.88$ $[-1.83, +5.30]$} & bound $-1.18$ $\ge$ $-2$ \\
 \bottomrule
 \end{tabular}
+\vspace{4pt}
 % design: 27 targeted routes, seeds 301-315 (docs/prereg-closed-loop.md, section 6)
 % verified against code (review 2026-12-11 r18, concern 108): adapters/simlingo/sweep_local.py:113-125 (commit 2c33d3f), min_speed_overcredit returns the product of the leaderboard factor 1 - 0.3 x (1 - p/100) over min-speed messages whose p ("Average speed is p% of the surrounding traffic's one") is >= 100, each factor >= 1, and its docstring says Bench2Drive's scenario runner logs that event at every checkpoint; :146 sets score_composed_lb2 = score_composed / that product, so the factors are divided back out and nothing else changes; docs/research/experiments/closed-loop-s6/score.py:86-87 (same commit) makes H4's driving score score_composed_lb2. Arithmetic of tests/test_local_sweep.py (b2d_11755, TF++ A0 s301) recomputed: factors 7.4706 and 7.0882, product 52.953; logged penalty 0.6 x 0.9150 x 52.953 = 29.07 (docs/WHAT_BROKE.md, 2026-12-10); score 2906.98 / 52.953 = 54.90 = 100 x 0.6 x 0.9150. Not checkable here: "all 236 corrected scores lie in 0-100" and "Lane P's H4 is identical either way" (WHAT_BROKE), since per-route records are not in this clone; checks-P-fixed.json (4b3d72e, 01:24 PT) predates 2c33d3f (18:11 PT)
 \caption{Lane T (TF++) on its 27 targeted routes, 15 seeds each, as
@@ -2050,13 +2078,14 @@ sample of PlanT's released training set, is a different kind of control.
         % review 2026-12-20 r40 fix (c), concern 248: 37 -> 38 (D38, results/h21/pca-solver-sensitivity/, the exact-PCA reading printed in Appendix E; folder list in Section 6's tag)
         % review 2026-12-20 r42 fix (c), concern 257: 38 -> 39 (D39, paired-gap-coverage, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
         % review 2026-12-20 r45 fix (c), concern 277: 39 -> 40 (D41, paired-gap-coverage-size, protocol 6629ece9, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
-        The 42 post hoc checks, H27b's descriptive readings, its post hoc recount and its PCA check add more.
+        The 44 post hoc checks, H27b's descriptive readings and its recount add more.
   % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
   % measured (cite audit r37, Findings 1; recounted r47 from infractions == {outside_route_lanes} in the committed or linked SimLingo routes.jsonl files): test pool 3 of 357, dev pool 3 of 174, two-seed H27 4 of 126; three-seed H27 6 of 188. Fail2Drive's tools/f2d_result_parser.py:15, IGNORED_INFRACTIONS_FOR_SUCCESS = {"min_speed_infractions", "outside_route_lanes"} (read r47). Decision r47: print it, because the rule defines every failing set and a reader who rescores with the benchmark's own script would get slightly different ones
+  % review 2026-12-24 r49: H27b 0 of 127, counted the same way from results/savio/f2d-h27/res-s30-31/routes.jsonl (infractions == {outside_route_lanes} among routes with success false); the same count gives 4 of 126, 3 of 357 and 3 of 174 on the other pools
   \item \textbf{The failure rule.} Leaving the lane counts as a failure here, as
         in Bench2Drive's rule, but Fail2Drive's own results parser ignores it. On
         SimLingo, 3 of the test pool's 357 failures, 3 of the dev pool's 174 and
-        4 of H27's 126 are of that kind alone. H27b and the other models were not counted,
+        4 of H27's 126 are of that kind alone, and none of H27b's 127. The other models were not counted,
         and nothing was rescored under the parser's rule.
   \item \textbf{Rounding.} The UniAD scores used for the floors are recomputed
         from table values printed to three decimals. Behaviour's gap to the floor
@@ -2286,9 +2315,10 @@ Date & Event \\
 % review 2026-12-20 r42, concern 257: D39 (paired-gap-coverage, protocol 8d5ca84d 2026-12-20 10:54 PT; git log --reverse -- results/h21/paired-gap-coverage) is now printed, so it joins the post hoc row under r37's rule: 39 checks, the last first committed 2026-12-20, so the row's date stays 2026-12-20
 % review 2026-12-20 r45, concern 277: D41 (paired-gap-coverage-size, protocol 6629ece9 2026-12-20 15:50 PT; git log --reverse -- results/h21/paired-gap-coverage-size) is now printed, so it joins the post hoc row under r37's rule: 40 checks, the last first committed 2026-12-20, so the row's date stays 2026-12-20
 % review 2026-12-23 (after r46): D42 (r46) and D43 (d42-seed-streams, protocol 911af721 2026-12-23) are now printed: 42 checks, the last first committed 2026-12-23, so the row's date moves from 2026-12-20 to 2026-12-23
-2026-12-23 & 42 post hoc checks of the dev pool and H27 since 2026-12-07, all descriptive \\
 % date: protocol 1027a01a 2026-12-23 15:24 PT, before any route; read bbda6206 2026-12-23 23:00 PT; intervals and fixed groups added 3f7d9596 2026-12-24 00:22 PT (git log -- docs/research/experiments/h27b-seeds-30-31, results/h27b); review 2026-12-24 r48. A read, so it has its own row under r37's rule, and it is not one of the 42
-2026-12-23 & H27b planned, driven and read on fresh SimLingo seeds 30 and 31: high; recounted 2026-12-24 \\
+2026-12-23 & H27b planned, driven and read on fresh SimLingo seeds 30 and 31: high \\
+% review 2026-12-24 r49: the last post hoc checks are D44 and D45 (2026-12-24 PT), so this row moves below H27b's; the recount (results/h21/h27b-check-20261224/) is the same date
+2026-12-24 & 44 post hoc checks of the dev pool and fresh seeds since 2026-12-07, and H27b's recount \\
 % review 2026-12-09 r11 fix (d): the open row moved below the last dated row
 Open & Independent rescore and the chance rival: wait for the rows' groups \\
 \bottomrule
@@ -2416,7 +2446,7 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   % review 2026-12-20 r40 fix (c), concern 248: 37 -> 38 (D38, results/h21/pca-solver-sensitivity/, the exact-PCA reading printed in Appendix E; folder list in Section 6's tag)
   % review 2026-12-20 r42 fix (c), concern 257: 38 -> 39 (D39, paired-gap-coverage, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
   % review 2026-12-20 r45 fix (c), concern 277: 39 -> 40 (D41, paired-gap-coverage-size, protocol 6629ece9, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
-  The 42 final intervals, those of the 42 post hoc checks and H27b's are not
+  The 42 final intervals, those of the 44 post hoc checks and H27b's are not
   corrected for each other (Section~\ref{sec:discussion}).
 
 \item {\bf Experiments compute resources}
