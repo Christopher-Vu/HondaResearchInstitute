@@ -1,5 +1,7 @@
 """Audit r38: D46's numbers, recounted from the protocol texts (D46 protocol.md, H28 protocol.md, H27 protocol.md and
-the chance-floor docstring), not from D46's run.py, H28's read.py or score_views.py.
+the chance-floor docstring), not from D46's run.py, H28's read.py or score_views.py. The texts fix the draw count and
+seed but not how the random numbers are laid out; that layout (sorted pairs, one integers() call of shape (draws,
+pairs)) follows score_views.build_pool, so that the two streams are the same and every cell compares at full precision.
 
     PYTHONPATH=src python results/h21/code-audit-20261224-r38/score_r38.py \
         --output results/h21/code-audit-20261224-r38/score.json
