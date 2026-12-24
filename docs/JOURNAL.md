@@ -11,9 +11,10 @@ rule committed first. On seeds 30 and 31 m23 scores **2.18** (measured; the bar 
 needed. m23 is still not shown to beat plain behaviour logs there: its lead's interval includes 0. H27's first decision
 stays "no conclusion".
 
-26 of the 400 routes were lost to crashes and hung tasks, and none was rerun, as planned. Unfinished: the bootstrap
-intervals and the fixed-group readings were still running, no one independent has checked the read, and the mock paper does
-not print it yet. Report: `results/h27b/report.md`.
+26 of the 400 routes were lost to crashes and hung tasks, and none was rerun, as planned. Completed after midnight on 2026-12-24: the 95% range
+on the 2.18 is 1.14 to 2.30, so the true level could be lower. When the groups are fit once on all five seeds,
+m23 scores 2.11 on seeds 27 and 28 instead of 1.27, so the low first reading goes with the groups found on that small pool.
+Unfinished: an independent check, and printing it in the mock paper. Report: `results/h27b/report.md`.
 
 ## 2026-12-23 — Consistency round 9: the table, research page and state file now match the paper
 

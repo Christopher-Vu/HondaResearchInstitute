@@ -1,8 +1,7 @@
 # H27b: two more fresh SimLingo seeds (30 and 31)
 
 Protocol: `docs/research/experiments/h27b-seeds-30-31/protocol.md` (1027a01a), committed before any route ran. Measured.
-Written 2026-12-23 PT 23:00. **Incomplete:** the bootstrap interval of R, the fixed-group and the fixed-unit readings
-(`results.json`, from `run.py`) were still running when this was written.
+First written 2026-12-23 23:00 PT; completed 2026-12-24 PT 00:22 with `results.json` (`run.py`, 2,000 pair-bootstrap draws, seed 0).
 
 ## Decision
 
@@ -11,7 +10,8 @@ scored routes (300 needed) and 5 primary units (2 needed). Result: **`high`**. T
 
 > A second fresh two-seed pool without seed 29 keeps m23's level, so the high fresh reading does not need seed 29.
 
-The rule uses the point only. H27's own locked decision on seeds 27 + 28 stays `no_conclusion` (1.27).
+R's pair-bootstrap interval is [1.14, 2.30]. It covers both bars, so the sampling noise alone does not rule out a `low`
+or `no_conclusion` pool. The rule uses the point only. H27's own locked decision on seeds 27 + 28 stays `no_conclusion` (1.27).
 
 ## All refit pools (descriptive; score over the best-size random floor, `read-*.json`)
 
@@ -32,3 +32,26 @@ Ratios grow with pool size, so compare two-seed pools with each other only.
 - **Lost routes:** seed 30 lost 8 (192 scored, 63 failing), seed 31 lost 18 (182 scored, 64 failing). No route was rerun.
   Eight of seed 31's were CARLA dying at startup; three tasks hung before driving.
 - This says nothing about other models.
+
+## Intervals, fixed units and fixed groups (descriptive)
+
+Point and 95% pair-bootstrap interval, groups held fixed in each resample. U4 is BadParking, CustomObstacles, FullyBlocked
+and PedestriansOnRoad. "Groups fixed" scores the axes fit once on all five seeds. The bootstrap repeats route pairs, which
+raises the random floor, so points sit near the top of their intervals (one is just above its interval).
+
+| Pool | m23, primary units | m23, U4 | B3-infraction, primary | B3-behaviour, primary |
+|---|---|---|---|---|
+| 30 + 31 (decides) | 2.18 [1.14, 2.30] | 2.52 [1.25, 2.76] | 2.05 [1.32, 2.08] | 1.71 [1.10, 1.73] |
+| 27 + 28 (H27) | 1.27 [0.80, 1.41] | 1.35 [0.81, 1.63] | 1.89 [1.28, 2.05] | 1.19 [0.79, 1.68] |
+| 27, 28, 30, 31 | 2.84 [1.69, 3.03] | 3.41 [1.79, 3.92] | 2.37 [1.70, 2.54] | 2.11 [1.43, 2.40] |
+| 27 to 31 | 3.14 [1.89, 3.47] | 3.70 [1.96, 4.40] | 2.44 [1.77, 2.65] | 2.13 [1.43, 2.50] |
+| 27 + 31 (A40) | 1.51 [0.75, 2.01] | 2.00 [0.93, 2.78] | 1.61 [1.10, 1.65] | 0.97 [0.59, 1.12] |
+| 28 + 30 (A5000) | 2.51 [1.76, 2.49] | 2.92 [2.01, 3.01] | 1.91 [1.23, 2.01] | 1.77 [1.09, 1.99] |
+| 27 + 28, groups fixed | 2.11 [1.15, 2.17] | 2.99 [1.43, 3.27] | 1.88 [1.28, 2.03] | 1.37 [0.87, 1.80] |
+| 30 + 31, groups fixed | 2.40 [1.18, 2.55] | 2.81 [1.30, 3.08] | 2.05 [1.32, 2.08] | 1.62 [1.03, 1.67] |
+
+- **The low reading on 27 + 28 goes with the groups refit on that pool.** With groups fit on all five seeds, m23 scores 2.11 on
+  seeds 27 + 28 and 2.40 on 30 + 31; refit on each pair alone, 1.27 and 2.18. The five-seed groups were fit on a
+  pool that includes the scored routes, so this is not a held-out score. The intervals overlap.
+- **The gap between the two pairs is not shown to be real:** refit, [0.80, 1.41] against [1.14, 2.30] overlap.
+
