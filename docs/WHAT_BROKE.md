@@ -28,6 +28,10 @@ Expected: the printed numbers in `results/h28/report.md` to match the stored fil
 ranking rule could gain at most 0.090" was 0.257 minus 0.167, both already rounded; unrounded it is 0.2566 minus 0.1675,
 which is 0.089. Also, the grouping-count line named one of the four runs that left routes out. What we did: corrected
 all three in the report. No stored file, no interval and no word changed. Subtract unrounded values, then round.
+Later the same day, consistency r12 found where the rounded inputs come from: `results/h28/check.json` stores the order
+points rounded to three decimals (best order 0.257, size order 0.167), so any difference taken from that file repeats the
+slip. Consistency r11's check did this and passed `docs/STATUS.md`'s "0.09" only because it compared at two decimals.
+Round 12's check takes the unrounded points from code audit r37's `score.json`.
 
 ---
 
