@@ -3,6 +3,23 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Consistency round 10: the other documents now carry the seed 30 and 31 result with its limits
+
+A review agent searched every document outside the mock paper for statements that H27b had made false or incomplete. H27b is
+the locked test of m23, the method that won our search, on fresh SimLingo traffic seeds 30 and 31. No score was computed.
+
+- **Fixed.** The findings file still called seeds 28 + 29 the only pair without an A40 graphics card, and did not say what
+  H27b leaves open: other driving models, and whether the search made m23 look better than it is. `docs/STATUS.md` still
+  described the drives as running. The research page's source said that m23's rise comes only with seed 29; it now gives
+  H27b beside its limit, that one failure type carries the number. The live site was not deployed.
+- **The poster lost two numbers.** Its caption gave 1.27 and 2.78 and had no room for the limits. It now says in words that one
+  locked test read no conclusion, and that a second read high but one failure type carries it. The PDF and preview are new.
+- **Proposed, not applied.** New text for the out-of-date part of `README.md`, which Chris shares; a new week block for
+  `docs/steps/progress.yaml`; and a one-page `docs/STATUS.md`, which has grown to over 1,300 lines. The live status site
+  reads `progress.yaml` from `main` within minutes, so landing that change alters the public page without a deploy.
+
+Unfinished: the three proposals need a yes. Report: `results/h21/consistency-20261224-r10/report.md`.
+
 ## 2026-12-24 — The corrections are in, and an exact calculation does not change the seed 30 and 31 result
 
 The twelve corrections from the independent recount are applied to the H27b report, the findings, the status page and the mock
