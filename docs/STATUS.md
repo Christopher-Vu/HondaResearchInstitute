@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-24 PT 05:30 (consistency r11: H28 carried into the documents outside the mock paper)
+Last updated: 2026-12-24 PT 12:30 (H29 locked: captions on fresh TF++ drives; waits for Chris and Jerry)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -30,6 +30,12 @@ Last updated: 2026-12-24 PT 05:30 (consistency r11: H28 carried into the documen
 ---
 
 ## Current position
+
+**2026-12-24 PT 12:30: H29 is locked, not started** (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`, 783bd31e). It asks whether the
+caption row beats B3-behaviour again on fresh TF++ drives. It reuses round 2's 73 pairs on seeds 107 to 112 and needs the other 27 pairs
+driven: 324 routes, about 590 SU (estimate). **Blocked on three gates:** Chris agrees to share his round 2 drives (request drafted,
+not posted), Jerry approves the cost, and the power check passes on TF++'s real test-pool groups. Nobody on Jerry's side reads
+outcomes on these seeds until the last drive ends.
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the
 caption row leads B3-behaviour by +0.021 [-0.027, 0.062], and by +0.023 [-0.014, 0.067] with a second set of descriptions (post hoc,

@@ -3,6 +3,27 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — H29 is planned, built and locked: do captions beat behaviour again on fresh TransFuser++ drives?
+
+H28 asked whether the caption row's lead comes back on fresh drives, but only for SimLingo. Jerry asked for the same test on TransFuser++ (TF++), where
+captions had their largest lead on one model (+0.103). This session wrote and locked the plan and the code. **Nothing was driven, exported or
+captioned, nothing was sent to Savio, and Chris has not been asked yet.**
+
+- **Most of the drives exist.** Chris's side drove 73 of the 100 route pairs on seeds 107 to 112 for closed-loop round 2. H29 needs only the other 27 pairs,
+  324 drives (about 590 units of Savio's compute credit, SU, estimate) instead of 1,200.
+- **Why the 73 pairs alone are not enough.** The 27 were taken out because TF++ failed on them inside the captions' own top groups. A test on the rest would use
+  a selected pool with few failures.
+- **The chance of a clear yes** is about 0.82 to 0.93 if the whole lead is real, and 0.14 to 0.42 if half of it is. These are estimates on made-up pools. So
+  `not_shown` is a realistic result, and the plan says so first.
+- **A mistake caught on the way.** The first power check gave 0.79. Its made-up caption groups were in random order, but real ones are ranked by size. Ranked that
+  way, its built-in lead mostly vanished, so it was rebuilt. `power.py` now runs on the real test-pool groups before any drive.
+- **Review.** Three rounds, by three reviewers each, found 25, 11 and 10 problems. All are fixed. The two worst: a verdict could be read from an
+  unfinished set of drives, and the rules could have been changed after the data were seen.
+- **Checked here.** 45 tests pass, and `read.py` gives H28's published number on H28's data. Nothing has run on Savio or on real TF++ files, because none are here.
+
+Three gates come before any drive: Chris agrees to share his drives, Jerry approves the cost, and the power check passes. Plan:
+`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md` (783bd31e).
+
 ## 2026-12-24 — Review round 51: room in the mock paper's main text, a checklist heading fixed, and one open question answered
 
 The mock paper (an agent draft for internal review, not the real paper) had no free line in its nine-page main text. Its checklist also had a heading
