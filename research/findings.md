@@ -6,11 +6,14 @@ and the files tagged inline. This file only says what they mean together; every 
 
 ## Current understanding
 
-1. **Captions beat behaviour everywhere (pre-registered, blind on UniAD).** Grouping a language model's
+1. **Captions beat behaviour on all three test pools (pre-registered, blind on UniAD), but this is not shown again on fresh SimLingo seeds.** Grouping a language model's
    descriptions of the frames before each failure is the only row whose interval clears B3-behaviour on SimLingo,
    TF++, UniAD and pooled (UniAD +0.048 [0.010, 0.114]; pooled +0.065 [0.030, 0.095], two of its three
    models read before scoring). It reads what is in view,
    and Fail2Drive's types are inserted visible objects, so this favours captions by construction.
+   On five fresh SimLingo seeds (27 to 31, H28, locked first) the lead is +0.021 [-0.027, 0.062], `not_shown`, and a second set of
+   descriptions gives +0.023 [-0.014, 0.067]. Post hoc, scored without regard to group order, captions lead by +0.106
+   [0.033, 0.174]: they find small, clean groups but rank them last, by size (`results/h28/report.md`).
 2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
    a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
    query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%

@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-24 PT 01:06 (m23 rests on one unit on every fresh pool that reads high; mock paper r49)
+Last updated: 2026-12-24 PT 02:00 (captions not shown to beat behaviour on fresh SimLingo seeds, H28)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -29,6 +29,11 @@ Last updated: 2026-12-24 PT 01:06 (m23 rests on one unit on every fresh pool tha
 ---
 
 ## Current position
+
+**2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the
+caption row leads B3-behaviour by +0.021 [-0.027, 0.062], and by +0.023 [-0.014, 0.067] with a second set of descriptions. Finding 1 holds on the
+three test pools but is not shown again on fresh drives. Post hoc: without regard to group order the lead is +0.106 [0.033, 0.174].
+**Next:** carry this into the mock paper, poster and research page; then fix a ranking rule for caption groups and test it on other drives.
 
 **2026-12-23 PT 23:00: H27b is read; the locked result is `high`** (`results/h27b/report.md`, measured). On fresh seeds 30 + 31 m23
 scores 2.18 times the random floor (bar 1.7; 374 routes, 5 units), so the high fresh reading does not need seed 29. m23 is

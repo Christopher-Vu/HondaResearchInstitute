@@ -1,0 +1,104 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "system": "You are a helpful assistant.",
+ "prompt": "Below are descriptions of {k} failed episodes of a driving AI in a simulator, one per line, each starting\nwith its id. First decide on a taxonomy of at most 10 failure modes that explains these failures, grouping by the cause\nof the failure. Then assign every id to exactly one mode. Use every id exactly once and copy ids exactly. Name each mode\nin a few plain words.\n\nAnswer with only a JSON object {{\"modes\": [{{\"name\": ..., \"members\": [ids]}}]}}.\n\n{lines}",
+ "requests": [
+  {
+   "id": "group-0",
+   "ok": true,
+   "attempts": [
+    {
+     "tools": [],
+     "mcp": [],
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "output_tokens": 3928,
+     "error": false
+    }
+   ],
+   "sha256": "ee39bf48596d29d6e02c239f4e2c4eb7fef10a5696b368816829c16d12f4c7b3"
+  },
+  {
+   "id": "group-1",
+   "ok": true,
+   "attempts": [
+    {
+     "tools": [],
+     "mcp": [],
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "output_tokens": 3865,
+     "error": false
+    }
+   ],
+   "sha256": "82870efa38ab7ac6b92397ff3e6eb8397de0e8f8824e0f13aa1cbd7fefa20777"
+  },
+  {
+   "id": "group-2",
+   "ok": true,
+   "attempts": [
+    {
+     "tools": [],
+     "mcp": [],
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "output_tokens": 3773,
+     "error": false
+    }
+   ],
+   "sha256": "9c8c21ddbd5ad1592620438adff0a2b8c1c3dfac0c050256e50395fbfe63f120"
+  },
+  {
+   "id": "group-3",
+   "ok": true,
+   "attempts": [
+    {
+     "tools": [],
+     "mcp": [],
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "output_tokens": 3589,
+     "error": false
+    }
+   ],
+   "sha256": "ad312a4b91255b9795557e777604db238c1be3245949880201ae530dab759628"
+  },
+  {
+   "id": "group-4",
+   "ok": true,
+   "attempts": [
+    {
+     "tools": [],
+     "mcp": [],
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "output_tokens": 3580,
+     "error": false
+    }
+   ],
+   "sha256": "9c470bda92b439e521e9a0eb172b3a3755296e98366f7d599a943ba6bef66eb3"
+  },
+  {
+   "id": "group-5",
+   "ok": true,
+   "attempts": [
+    {
+     "tools": [],
+     "mcp": [],
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "output_tokens": 3485,
+     "error": false
+    }
+   ],
+   "sha256": "babbb61ba2810427d0ac64629553ee370fb9eb0d337fe07737d0ea636b0376a7"
+  }
+ ]
+}

@@ -3,6 +3,25 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Captions were tried on fresh drives: the lead over behaviour is there but smaller, and not proven
+
+The study's main positive finding is the "caption row": a language model describes the last four camera frames before each
+failure, the descriptions are sorted into groups, and those groups match the known failure types better than groups made from
+how the car behaved. It held on the test drives of three driving models. It had never been tried on the five fresh SimLingo seeds
+(a seed is one full set of drives with different traffic) that we drove for another test. Their frames were still on Savio, so it cost no driving.
+
+- **Result (H28, plan locked first, measured).** On all five seeds (315 failures) the lead over behaviour is +0.021, with a 95% range of
+  -0.027 to 0.062. The range includes zero, so the locked answer is `not_shown`. It does not say that captions are no better.
+- **Not bad luck with the wording.** A second full set of descriptions gave +0.023, and the same answer.
+- **A likely reason (found afterwards, so only a lead).** The captions do find small, clean groups, such as "hit an animal". But groups
+  are ranked by size, and the score rewards the first ones. If order is ignored, captions lead by +0.106, range 0.033 to 0.174.
+
+Decided: finding 1 in `research/findings.md` now says both things. Unfinished: a ranking rule for caption groups that is fixed first and then
+tested on drives not used here; and Finding 1's wording in the mock paper, poster and research page. The first result commit held the descriptions'
+text; they are now kept on the laptop. Report: `results/h28/report.md`.
+
+---
+
 ## 2026-12-24 — Consistency round 10: the other documents now carry the seed 30 and 31 result with its limits
 
 A review agent searched every document outside the mock paper for statements that H27b had made false or incomplete. H27b is
