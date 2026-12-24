@@ -3,6 +3,29 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Review round 52: citation fixes, the H28 one-unit finding and two number checks in the mock paper
+
+The first attempt at this round stopped at the usage limit after three commits (10:02 to 10:22 PT). This session merged them, checked each
+saved edit and number again against its source, and finished the round (`results/h21/review-20261224-r52.md`). The mock paper is an agent draft
+for internal review, not the real paper.
+
+- **Citations.** Cite audit r38 proposed four changes. Three were applied after their sources were read today: Gupta et al. compare their failure
+  groups with expert-defined ones for robot manipulation and for car crashes, not "for robots" only; Bench2Drive is now cited for dropping the
+  low-speed penalty from its score; and the failure-rule item names Fail2Drive's results parser and Bench2Drive's merge script. Both scripts were
+  fetched from GitHub today and say what the text says. The fourth change was already made in round 51.
+- **Two corrected numbers are not in the paper.** Code audit r37 corrected two H28 numbers in its report (0.149, 0.089). Neither is printed in the
+  mock paper, so nothing changed there.
+- **H28's lead, described after the fact (post hoc).** No single seed carries it. One unit, CustomObstacles, adds more than the whole lead
+  (+0.027 of +0.021, measured), and the other six units together subtract 0.006. Ranking equal-size caption groups in reverse name order gives
+  +0.016 and changes no reading. These go in an appendix, and the locked reading stays "not shown".
+- **What the hostile read found.** Three sentences from the first attempt needed fixing: a "share" larger than the lead with no definition, a
+  seeds 30 and 31 number whose drop comes mostly from two units with only 2 failing routes there, and a tie-order claim that could be read to
+  cover the test pools, which nobody rescored. The first attempt's header note also gave the wrong history of the bibliography; it is corrected.
+- **Build.** 28 pages, the main text ends on page 9, no undefined reference and no overfull line (measured). The H27, H27b and H28 tests pass.
+
+Still open: whether the tie order or one unit carries the caption lead on the test pools needs the caption groups on Savio. H29 would be the next
+test of the caption row and waits on Chris and Jerry.
+
 ## 2026-12-24 — H29 is planned, built and locked: do captions beat behaviour again on fresh TransFuser++ drives?
 
 H28 asked whether the caption row's lead comes back on fresh drives, but only for SimLingo. Jerry asked for the same test on TransFuser++ (TF++), where
