@@ -3,6 +3,23 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — The seed 30 and 31 result was checked with separate code: it stands, but one failure type carries it
+
+A second agent recomputed the H27b result from the stored routes and groups, with code that shares nothing with the first
+script. H27b asks if m23, the method that won our search, stays well above random groups on fresh traffic seeds 30 and 31. The counts and the scores are
+identical, and the deciding number is 2.19 against the stored 2.18 (measured), so the locked result `high` stands. The last edit to
+the reading script came after the drives began, but it cannot change the result: the older version gives the same numbers.
+
+- **One failure type carries the number (post hoc).** m23 puts five of the six failures with pedestrians on the road into one group. Without
+  that type the number is 1.21, close to random groups. The report did not say this.
+- **Lost routes.** 26 routes gave no outcome. With the groups held fixed, the worst pass or fail pattern gives 1.63 and the
+  usual ones stay above 1.7. The groups cannot be rebuilt with those routes, so this is not a full bound.
+- **Wording.** Eleven corrections are listed and none is applied. The main one: the first report compared seeds 27 + 28 with
+  30 + 31 by looking at whether two ranges overlap, which is not a test. Compared draw by draw, the gap is +0.92 [0.04, 1.25].
+
+Unfinished: apply the corrections, and refit m23 on seeds 30 and 31 with an exact version of its compression step, which needs data
+on Savio. Report: `results/h21/h27b-check-20261224/report.md`.
+
 ## 2026-12-23 — Fresh seeds 30 and 31 are read: the search finalist keeps its level (H27b)
 
 The method that won our search, m23, had scored 1.27 times random groups on fresh traffic seeds 27 and 28, but 2.78 once
