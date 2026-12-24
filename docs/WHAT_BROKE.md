@@ -8,6 +8,19 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-24 — On a seed subset, the scorer skips emptied B3-behaviour groups, and D46's seed numbers depend on it
+
+Expected: "groups stay as on the named pool" (D46 protocol) to fix how a pool's groups score on a subset of its seeds.
+What happened (code audit r38, `results/h21/code-audit-20261224-r38.md`, measured): `score_views` drops the routes outside
+the subset and then takes the first 10 distinct groups. B3-behaviour has four groups of 1 or 2 routes, so on a subset some
+become empty or equal to an earlier group and are skipped, and later groups move up in rank. Keeping the pool's first 10
+groups instead raises the lead in 30 of D46's seed-subset cells, by up to 0.019. It turns two intervals above 0 (seed 29
+alone with the three-seed groups; ladder step (b) on seeds 30 + 31). No D46 statement, carrier or full-pool number
+changes, and the caption runs are not affected. What we did: proposed a disclosure line for D46's report. Any later
+protocol that scores fixed groups on a subset should say which reading it uses.
+
+---
+
 ## 2026-12-24 — Caption groups of equal size are ranked by name, and the order moves H28's lead by up to 0.011
 
 Expected: the caption row's score to depend only on the groups and their sizes. What happened (code audit r37,
