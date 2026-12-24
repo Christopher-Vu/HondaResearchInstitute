@@ -34,7 +34,7 @@ Last updated: 2026-12-24 PT 02:00 (captions not shown to beat behaviour on fresh
 caption row leads B3-behaviour by +0.021 [-0.027, 0.062], and by +0.023 [-0.014, 0.067] with a second set of descriptions. Finding 1 holds on the
 three test pools but is not shown again on fresh drives. Post hoc: without regard to group order the lead is +0.106 [0.033, 0.174],
 but +0.069 [-0.009, 0.131] without the Animals unit, and size order is not shown to score below a random order (`results/h28/check.md`).
-**Next:** carry this into the mock paper, poster and research page. A new ranking rule for caption groups is not planned: no order of the same
+**Next:** the mock paper (r50), poster and research page carry this. A new ranking rule for caption groups is not planned: no order of the same
 groups could add more than 0.09, and the evidence does not point to order as the cause.
 
 **2026-12-23 PT 23:00: H27b is read; the locked result is `high`** (`results/h27b/report.md`, measured). On fresh seeds 30 + 31 m23
