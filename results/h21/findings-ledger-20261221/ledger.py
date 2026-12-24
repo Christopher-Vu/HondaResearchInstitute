@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 FINDINGS = "research/findings.md"
+AUDITED = "a7aa9855"  # entries are keyed by the line numbers of this version
 H = "results/h21/"
 CL = "results/closed-loop/"
 TABLE = "docs/research/comparison-table.md"
@@ -126,7 +127,7 @@ def norm(token):
 
 
 def run():
-    lines = (ROOT / FINDINGS).read_text().splitlines()
+    lines = subprocess.check_output(["git", "show", f"{AUDITED}:{FINDINGS}"], cwd=ROOT, text=True).splitlines()
     left = {i: Counter(norm(t) for t in numbers_on(l)) for i, l in enumerate(lines, 1)}
     total = sum(sum(c.values()) for c in left.values())
     problems, rows, tally = [], [], defaultdict(int)

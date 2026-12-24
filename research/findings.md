@@ -1,19 +1,21 @@
 # Findings (paper backbone)
 
 Goal set 2026-12-07 by Jerry: findings presentable at a NeurIPS-level venue. Sources of record are
-`docs/research/comparison-table.md`, `results/h21/chance-floor/`, `results/closed-loop/score-P.json`, `score-T.json`, `holm.json`. This file only
-says what they mean together; every number below is copied from them.
+`docs/research/comparison-table.md`, `results/h21/chance-floor/`, `results/closed-loop/score-P.json`, `score-T.json`, `holm.json`
+and the files tagged inline. This file only says what they mean together; every number below is copied from one of them.
 
 ## Current understanding
 
 1. **Captions beat behaviour everywhere (pre-registered, blind on UniAD).** Grouping a language model's
    descriptions of the frames before each failure is the only row whose interval clears B3-behaviour on SimLingo,
-   TF++, UniAD and pooled (UniAD +0.048 [0.010, 0.114]; pooled +0.065 [0.030, 0.095]). It reads what is in view,
+   TF++, UniAD and pooled (UniAD +0.048 [0.010, 0.114]; pooled +0.065 [0.030, 0.095], two of its three
+   models read before scoring). It reads what is in view,
    and Fail2Drive's types are inserted visible objects, so this favours captions by construction.
 2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
    a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
-   query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%. The finalists
-   fell furthest and ended below the floor, but unsearched baselines also fell, so selection cannot be separated
+   query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%
+   (`results/h21/chance-floor/chance.json`, `docs/research/comparison-table.md`). m23 fell furthest; m40 fell about as much
+   as the unsearched B7-pool. Both finalists ended below the floor, but so did B7-pool and B3-behaviour, so selection cannot be separated
    from the model change. On TF++ (the finalists' first held-out model) query-mean ranked below behaviour, so the
    pattern is not general. Critic review 2026-12-07 removed the earlier "the search overfit" claim.
    Leave-one-seed-out check inside SimLingo (protocol 39b0b30, result f62cb5e): selection inflation +0.042, -0.058,
@@ -34,7 +36,8 @@ says what they mean together; every number below is copied from them.
    reads "not shown": +0.027 [-0.012, +0.056] includes 0, while the delay term alone is shown at +0.034
    [+0.014, +0.059] (`results/h21/h27-m15-vs-m23-ci/report.md`). The interval covers route resampling only, not
    refitting the groupings.
-3. **Behaviour monitoring is at chance on the blind model** (0.95x), so "beats behaviour" is a weak bar there.
+3. **Behaviour monitoring is at chance on the blind model** (0.95x, post hoc, `results/h21/chance-floor/report.md`),
+   so "beats behaviour" is a weak bar there.
 4. **Targeted retraining did not measurably help PlanT 2.0** (+1.0 points [-4.1, 8.0], p 0.43). Layout
    collisions dominate (581 of 821 infractions for the released model), and targeted arms had more of them
    (A2 627, A3 664).
@@ -136,13 +139,13 @@ says what they mean together; every number below is copied from them.
    Caption-targeted A2 failed 79.8% vs released A0 87.4%: +7.7 points [0.0, 16.3], one-sided p 0.027. Holm across
    the two lanes tests Lane T's smaller p-value first at 0.025 (alpha/2; Lane P's p is 0.43), so H1 misses and no pre-registered hypothesis
    passes; H2 untested (A2 vs A3 -1.0 [-10.9, 6.9]). Generic A1 81.2% (+6.2 [1.0, 12.1]) and hazard-targeted A3
-   78.8% (+8.6 [0.5, 19.0]) gained as much (descriptive, uncorrected): every fine-tuned version, at equal frame
-   budget, failed less, so the caption groups are not shown to add anything over generic fine-tuning. 27 routes x 15 seeds, 405 drives per arm, none lost
+   78.8% (+8.6 [0.5, 19.0]) gained as much (descriptive, uncorrected): every fine-tuned version, at the same planned
+   frame budget, failed less, so the caption groups are not shown to add anything over generic fine-tuning. 27 routes x 15 seeds, 405 drives per arm, none lost
    (`results/closed-loop/score-T.json`, `holm.json`).
    Secondary checks (`results/closed-loop/checks-T-fixed.json`): H3 (descriptive, 288 paired drives on 144 authored
    dev routes) +2.78 [-4.17, 9.72] points, one-sided p 0.234 (A0 60.4% vs A2 57.6% failing). H4 first read invalid
    (`checks-T.json`, -195.1; the Bench2Drive scenario runner used for TF++ logged a minimum-speed event above 100%, whose leaderboard factor pushed single route
-   scores up to 33,296 on a 0-100 scale); post hoc corrected H4 +1.88 [-1.83, 5.30], one-sided lower bound -1.18 >= -2,
+   scores up to 33,296 on a 0-100 scale, `docs/WHAT_BROKE.md`, 2026-12-10); post hoc corrected H4 +1.88 [-1.83, 5.30], one-sided lower bound -1.18 >= -2,
    non-inferior on 59 of 60 Bench2Drive routes (118 pairs, none lost; correction in `adapters/simlingo/sweep_local.py`, commit `2c33d3f`).
 7. **Lane P secondary checks (Chris, 2026-12-08 and 2026-12-10 rescore).** H3: retraining did not change failures on authored dev routes
    either (-0.35 points [-3.1, 2.4]). H4 first read (`checks-P.json`, 47 of 60 routes): -0.19 [-2.80, 2.40], lower bound -2.35 against margin -2,
@@ -151,8 +154,8 @@ says what they mean together; every number below is copied from them.
    non-inferiority still not shown.
 
 ## Lessons and constraints
-- Refit rows score higher against random groups on bigger pools (pool-size test f231a1e: m23 median 1.51 at 34
-  pairs to 2.11 at 100; B3-infraction flat near 2). Compare ratios only at matched pool size.
+- Refit rows score higher against random groups on bigger pools (post hoc, measured, protocol 3f15a64,
+  `results/h21/pool-size/report.md`: m23 median 1.51 on 10 draws at 34 pairs to 2.11 at 100; B3-infraction stays near 2). Compare ratios only at matched pool size.
 - At two seeds per pair the rise is not general (post hoc, protocol efb2b82, measured,
   `results/h21/h27-pool-size/report.md`): from 34 to 100 pairs m23 rises +0.02 on fresh-seed H27 and +0.72, +0.19,
   +0.48 on the three two-seed H21b pools, so the locked rule reads "not seen at two seeds per pair". On 20 draws
@@ -186,13 +189,13 @@ says what they mean together; every number below is copied from them.
   0.63; "clear"). The protocol admits only clear readings here.
 - Metric, unit-weighting and unit-admission choices (post hoc, protocol cc8f97a, measured,
   `results/h21/metric-admission-sensitivity/report.md`):
-  - On H21b and two-seed H27, 144 rescorings per pool reverse no ordering, but the locked rule reads "metric/admission
+  - 144 rescorings on H21b and the 120 defined on two-seed H27 reverse no ordering, but the locked rule reads "metric/admission
     sensitive". Edge separations come and go: query-mean above B3-behaviour on H21b survives in 7% of cells, and
     B3-infraction above B3-behaviour in 94% (H21b) and 75% (two-seed H27). With repeated scorings of one unit set
     merged, the shares are 10% (10 of 104), 91% (95 of 104) and 75% (42 of 56)
     (`results/h21/grid-shares-merged/counts.json`, review r37; added 2026-12-20 by review r38).
   - m23's H21b-to-two-seed-H27 drop keeps its sign in every one-factor cell ("drop robust"). It ranges from 0.19 to
-    1.02 in floor ratio and never clears its interval.
+    1.02 in floor ratio, and the matching score drop's interval includes 0 in all 120 cells.
   - Three-seed H27 (D32, post hoc, protocol 8cc7ebe2, measured, descriptive,
     `results/h21/h27-three-seed-metric-admission/report.md`): m23's point lead over B3-behaviour, its floor ratio at
     the held level and its positive gap over H21b hold in every cell that admits PedestriansOnRoad and all go when
@@ -249,7 +252,8 @@ says what they mean together; every number below is copied from them.
   - Resampling single routes makes m23 clear B3-behaviour on H21b (+0.057 [+0.007, +0.103]) and makes its
     H21b-to-two-seed-H27 drop clear 0 (0.837 [0.107, 1.229]). Seed copies fail together, so these intervals are too
     narrow.
-  - The ties and most floor-ratio verdicts hold under all three units. The prereg pair key stands.
+  - Two ties (m23 against B3-infraction on H21b, m23 against B3-behaviour on two-seed H27) and most floor-ratio verdicts
+    hold under all three units. The prereg pair key stands.
   - On the three-seed H27 pool (D31, post hoc, descriptive, protocol 9b69fe7b, measured,
     `results/h21/h27-three-seed-resample-key/report.md`) the rule again reads "key-sensitive": none of D27's 10
     pair-key row separations (5 rank-averaged, 5 top-10) survives resampling the 25 scenario classes, while every
@@ -257,7 +261,8 @@ says what they mean together; every number below is copied from them.
     H21b +0.67, scenario key [−0.67, +1.44]; corrected 2026-12-20: this read −0.68, the report's second rounding of a
     stored −0.6748; m40's "above" uses the stored seed-0 axes, and under the pair key it holds in four of six PCA
     arms, D38 below).
-    Row orderings on three seeds hold under the pair key only; the scenario key adds one marginal
+    Row orderings on three seeds do not survive the scenario key. The route key keeps all 10 and adds 15, but its
+    intervals are too narrow, so those are not evidence. The scenario key adds one marginal
     separation, query-mean above B3-behaviour (+0.059 [+0.002, +0.148], bootstrap median).
 - Best-of-N null (post hoc, protocol 27c8cc5, measured, `results/h21/best-of-n-null/report.md`): the locked rule
   reads m23 "ordinary for a best-of-300", because although no size-matched random relabelling of m15's groups reaches
@@ -273,8 +278,8 @@ says what they mean together; every number below is copied from them.
   sentence read "None has a point estimate above m23" without the metric). 46 are below m23's top-10 on
   PedestriansOnRoad, which holds a median 82% of each row's rank-averaged deficit.
   m23's score there rests on m15's 7- and 4-route groups, and the 4-route group is three seed copies of `f2d-86` plus
-  one `f2d-88` route. The six rows that match m23 on that unit all hold that group and were all built on m15's own
-  points or m23's own axes. With m23's ten axes fixed, the three orders tried score 0.217, 0.266 and 0.288 (m23's). No
+  one `f2d-88` route. Of the six rows that reach m23's 0.444 on that unit, five hold that group and j138
+  holds its routes inside a 5-route group (0.556); all six were built on m15's own points or m23's own axes. With m23's ten axes fixed, the three orders tried score 0.217, 0.266 and 0.288 (m23's). No
   untried direction with a label-free reason to expect a different result was found; the one label-free change named,
   counting a pair's seed copies once, changes what is measured, and the report expects it to move the H21b score down,
   not up, since merging copies raised the chance floor from 0.090 to 0.134 (corrected 2026-12-19: this read "is

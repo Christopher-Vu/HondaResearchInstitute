@@ -44,7 +44,9 @@ not edited. The report is `results/h21/findings-ledger-20261221/report.md`, with
 - **Nine smaller fixes** concern labels and source tags, for example a chance-level ratio printed without "post hoc".
 
 No main result, locked reading or pre-registered test changes. The 13 corrections are written out with file, line, right
-value and source, but not applied: that is left for consistency round 9. Values that come only from Savio job records, and
+value and source, and were applied to `research/findings.md` the same day, after
+the four wording corrections were checked again against their reports. The same wrong sentence in an older entry of this
+journal (three-seed row orderings) is corrected there. Values that come only from Savio job records, and
 one GitHub comment, were checked against the committed notes only.
 
 ## 2026-12-23 — The mock paper now prints both 100-pair interval runs
@@ -1494,7 +1496,8 @@ the protocol committed first (9b69fe7b). Nothing was refit or chosen; H27 stays 
   random floor under all three units. m23's three-seed minus H21b gap includes 0 under all three: +0.67, scenario key
   [−0.68, +1.44].
 - **What it means:** "m23 is above the floor" and "m23 is not outside the dev pool's noise" hold for any unit.
-  Every row ordering on three seeds holds under the pair key only. One line was added to `research/findings.md`.
+  No row ordering on three seeds survives the scenario key. (Corrected 2026-12-23: this read "holds under the pair key
+  only"; the route key keeps all 10, but its intervals are too narrow to count as evidence.) One line was added to `research/findings.md`.
 - **One deviation.** One scenario-key draw contains no unit at all, so its floor ratio is 0/0. The first run carried
   the NaN through and misread the floor family. The fix drops that draw from the ratio summaries and checks that
   placing it at either extreme changes no class (2a8b0e9c). Details in the report.
