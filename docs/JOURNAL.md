@@ -13,8 +13,10 @@ how the car behaved. It held on the test drives of three driving models. It had 
 - **Result (H28, plan locked first, measured).** On all five seeds (315 failures) the lead over behaviour is +0.021, with a 95% range of
   -0.027 to 0.062. The range includes zero, so the locked answer is `not_shown`. It does not say that captions are no better.
 - **Not bad luck with the wording.** A second full set of descriptions gave +0.023, and the same answer.
-- **A likely reason (found afterwards, so only a lead).** The captions do find small, clean groups, such as "hit an animal". But groups
-  are ranked by size, and the score rewards the first ones. If order is ignored, captions lead by +0.106, range 0.033 to 0.174.
+- **The order of the groups (looked at afterwards, so only a lead).** The score rewards the first groups, and caption groups are ranked by size.
+  If order is ignored, captions lead by +0.106, range 0.033 to 0.174, though not without the animal type (+0.069, range -0.009 to 0.131).
+- **Corrected by a check the same day.** This entry first gave ranking by size as the likely reason for the small lead. That is not supported:
+  the same groups in a random order score 0.182 against 0.167, a gap that chance can explain. See `results/h28/check.md`.
 
 Decided: finding 1 in `research/findings.md` now says both things. Unfinished: a ranking rule for caption groups that is fixed first and then
 tested on drives not used here; and Finding 1's wording in the mock paper, poster and research page. The first result commit held the descriptions'
