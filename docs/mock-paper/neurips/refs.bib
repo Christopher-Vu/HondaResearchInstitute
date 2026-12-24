@@ -10,6 +10,8 @@
 % Review r38 (2026-12-20) added do2026sphinx (cited only here, now 8) and cut printed notes that were instructions or
 % internal remarks from jia2024bench2drive and roboart2025, and moved the printed notes of gerstenecker2026fail2drive
 % and gupta2025caption into comments, so now 19 match and 12 differ, of 39 entries.
+% Review r47 (2026-12-23) added six entries that cite audit r37 proposed (halko2011finding, clopper1934use,
+% dunn1961multiple, rabiner1989tutorial, hall1988bootstrap, anthropic2026opus55), all cited only here (now 14 of 45).
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): fail2drive [confirmed]
 % verified 2026-12-10 (cite audit r10): crossref https://api.crossref.org/works/10.1109/iros61738.2026.11777025
@@ -681,4 +683,77 @@
   pages   = {37--50},
   year    = {1912},
   doi     = {10.1111/j.1469-8137.1912.tb05611.x}
+}
+
+% cite audit r37, checked again in review r47 (2026-12-23) against Crossref 10.1137/090771806 (title, three authors, SIAM
+% Review 53(2):217-288, 2011); scikit-learn's PCA page names it for svd_solver "randomized"
+@article{halko2011finding,
+  title   = {Finding Structure with Randomness: Probabilistic Algorithms for Constructing Approximate Matrix Decompositions},
+  author  = {Halko, N. and Martinsson, P. G. and Tropp, J. A.},
+  journal = {SIAM Review},
+  volume  = {53},
+  number  = {2},
+  pages   = {217--288},
+  year    = {2011},
+  doi     = {10.1137/090771806}
+}
+
+% cite audit r37, checked again in review r47 against Crossref 10.1093/biomet/26.4.404 (Biometrika 26(4):404-413, 1934);
+% the text was not read
+@article{clopper1934use,
+  title   = {The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial},
+  author  = {Clopper, C. J. and Pearson, E. S.},
+  journal = {Biometrika},
+  volume  = {26},
+  number  = {4},
+  pages   = {404--413},
+  year    = {1934},
+  doi     = {10.1093/biomet/26.4.404}
+}
+
+% cite audit r37, checked again in review r47 against Crossref 10.1080/01621459.1961.10482090 (JASA 56(293):52-64, 1961);
+% abstract only
+@article{dunn1961multiple,
+  title   = {Multiple Comparisons among Means},
+  author  = {Dunn, Olive Jean},
+  journal = {Journal of the American Statistical Association},
+  volume  = {56},
+  number  = {293},
+  pages   = {52--64},
+  year    = {1961},
+  doi     = {10.1080/01621459.1961.10482090}
+}
+
+% cite audit r37, checked again in review r47 against Crossref 10.1109/5.18626 (Proceedings of the IEEE 77(2):257-286,
+% 1989); Crossref gives the author as "L.R. Rabiner"; abstract only
+@article{rabiner1989tutorial,
+  title   = {A Tutorial on Hidden {Markov} Models and Selected Applications in Speech Recognition},
+  author  = {Rabiner, L. R.},
+  journal = {Proceedings of the IEEE},
+  volume  = {77},
+  number  = {2},
+  pages   = {257--286},
+  year    = {1989},
+  doi     = {10.1109/5.18626}
+}
+
+% cite audit r37, checked again in review r47 against Crossref 10.1093/biomet/75.4.661 (Biometrika 75(4):661-671, 1988);
+% abstract only
+@article{hall1988bootstrap,
+  title   = {On Bootstrap Resampling and Iteration},
+  author  = {Hall, Peter and Martin, Michael A.},
+  journal = {Biometrika},
+  volume  = {75},
+  number  = {4},
+  pages   = {661--671},
+  year    = {1988},
+  doi     = {10.1093/biomet/75.4.661}
+}
+
+% cite audit r37, page read again in review r47: title "Introducing Claude Opus 5.5", published 2026-09-22
+@misc{anthropic2026opus55,
+  title  = {Introducing {Claude Opus 5.5}},
+  author = {{Anthropic}},
+  year   = {2026},
+  url    = {https://www.anthropic.com/news/claude-opus-5-5}
 }
