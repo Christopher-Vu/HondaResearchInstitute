@@ -1242,7 +1242,7 @@ Per type, the caption row's lead over behaviour is an average. On SimLingo's tes
 scores below B3-behaviour on three of the seven primary units (BadParking 0.11
 against 0.18, PedestrianCrowd 0.09 against 0.13, RightConstruction 0.09 against
 0.17) and most above it on PedestriansOnRoad (0.36 against 0.16) and CustomObstacles
-(0.32 against 0.17), the unit with the largest share of the lead on fresh seeds (Appendix~\ref{app:h27}; all
+(0.32 against 0.17), the unit that adds the most to the lead on fresh seeds (Appendix~\ref{app:h27}; all
 point estimates, with no per-unit interval). It is above behaviour on every TF++ and UniAD unit.
 % review 2026-12-24 r52, concern 339: the paper named the units where captions trail on the test pool but not those that carry the lead; measured, SimLingo caption / B3-behaviour per unit PedestriansOnRoad 0.36 / 0.16, CustomObstacles 0.32 / 0.17 (docs/research/comparison-table.md:102-103, the per-unit table, as in the tag above); D46's shares on the fresh pools (Appendix E). Per-unit medians do not add up to the lead (D46 report, section 3), so no leave-one-unit-out lead on the test pool is derived from them; the test pool's caption groups are on Savio
 The plan also asked for each type's caption score beside the oracle B2,
@@ -1715,7 +1715,9 @@ columns are post hoc; the last uses the first descriptions, and its primary inte
 
 On the primary pool the interval includes 0, so H28 reads ``not shown'' (Table~\ref{tab:h28}). Seeds 30 and 31 alone would read
 ``replicates'', but they are part of the primary pool, so they are not separate evidence, and there too the interval includes 0 without
-CustomObstacles ($+0.012$ $[-0.031, 0.076]$) or without FullyBlocked ($+0.054$ $[-0.002, 0.119]$), and, post hoc, with the five-seed groups and units ($+0.003$ $[-0.033, 0.047]$).
+CustomObstacles ($+0.012$ $[-0.031, 0.076]$) or without FullyBlocked ($+0.054$ $[-0.002, 0.119]$), and, post hoc, with the five-seed groups and units ($+0.003$ $[-0.033, 0.047]$),
+most of the fall coming with two added units that have 2 failing routes each on these seeds.
+% review 2026-12-24 r52, concern 342: the +0.003 mixed two steps; measured (D46 results.json q4_which_seeds.ladder["30 + 31"]): own groups and units +0.0563, five-seed groups +0.0429 (groups step -0.0134), five-seed units too +0.0029 (units step -0.0400); the units step adds PedestrianCrowd and RightConstruction, 1 + 1 failing routes each on seeds 30 and 31 (report.md, section 2 per-seed table and section 4), which the unit rule (at least 5 failing routes) would not admit on this pool
 % review 2026-12-24 r52, concern 338: measured, post hoc, descriptive (D46, protocol 5d733478 committed alone before run.py, result 23845874): seeds 30 and 31 scored with the five-seed pool's groups and units, +0.0029 [-0.033, 0.047]; with the five-seed groups and their own units +0.043 [-0.003, 0.091] (results/h21/d46-h28-seeds-units/results.json q4_which_seeds.ladder["30 + 31"]; report.md, section 4)
 No row that the plan compares
 with captions is told apart from them on the primary pool: caption minus the infraction log is $0.000$ $[-0.038, 0.036]$, minus m23
@@ -1724,8 +1726,10 @@ $-0.048$ $[-0.108, 0.021]$ and minus \code{query-mean} $-0.027$ $[-0.083, 0.027]
 With each unit
 left out in turn the interval still includes 0; the lead is gone without CustomObstacles ($-0.010$ $[-0.068, 0.043]$)
 and also without FullyBlocked ($+0.002$ $[-0.034, 0.053]$), and it does not rest on PedestriansOnRoad ($+0.022$ $[-0.033, 0.070]$ without
-it). Post hoc (D46), CustomObstacles holds the largest share of the lead on all three pools ($+0.027$ of the primary $+0.021$), and
-leaving out one seed at a time moves the primary lead by $-0.016$ to $+0.006$, every interval still including 0.
+it). Post hoc (D46), CustomObstacles adds the most to the lead on all three pools: its term in the mean over units is $+0.027$ on the
+primary pool, where the lead is $+0.021$ and the other six units' terms sum to $-0.006$. Leaving out one seed at a time moves the
+primary lead by $-0.016$ to $+0.006$, every interval still including 0.
+% review 2026-12-24 r52, concern 341: "+0.027 of +0.021" read as an error without saying what a share is; measured (D46 results.json q3_units.P5.shares.by_unit points, summed here): Animals +0.0006, BadParking -0.0018, CustomObstacles +0.0270, FullyBlocked +0.0138, PedestrianCrowd -0.0118, PedestriansOnRoad +0.0023, RightConstruction -0.0093, sum +0.0208 = the lead; each term is the unit's caption score in the median run (mean of the two middle runs) minus B3-behaviour's, over the number of units (report.md, section 3)
 % review 2026-12-24 r52, task (3): measured, post hoc, descriptive (D46, as above): per-unit shares add up to the lead in every draw; CustomObstacles' share 0.0270 of 0.0208 on seeds 27-31 (interval [0.008, 0.053], lower end within the report's Monte Carlo band, so not printed), 0.0334 of 0.0510 on 27-29 and 0.0462 of 0.0563 on 30-31, the largest share and the largest drop when left out on each pool; leave one seed out on 27-31: 27 +0.0264, 28 +0.0043, 29 +0.0185, 30 +0.0201, 31 +0.0234, changes -0.016 (seed 28) to +0.006 (seed 27), every interval includes 0 (results/h21/d46-h28-seeds-units/results.json q3_units.*.shares, q1_leave_one_seed_out.P5; report.md, Answers 1 and 3)
 The test pool's lead was $+0.038$ $[0.006, 0.077]$ on seven units, six of them shared. H28 does not show that the two leads differ.
 % measured: minus behaviour on seeds 27-31, m23 +0.0691 [-0.0007, 0.1247], query-mean +0.0482 [-0.0087, 0.0996], B3-infraction +0.0210 [-0.0096, 0.0503], m40 -0.0079, j09 -0.0192, img-mean-allseq -0.0089, every interval includes 0 (results/h28/read-s27-31.json rows); review 2026-12-24 r50, concern 332
@@ -1741,7 +1745,9 @@ but the interval includes 0 without the Animals unit ($+0.069$ $[-0.009, 0.131]$
 ($+0.093$ $[0.033, 0.162]$, and $+0.053$ $[-0.005, 0.110]$ without Animals). On this metric captions are not told apart from m23
 ($+0.027$ $[-0.078, 0.126]$). This does not show that the order of caption groups, largest first, explains the small locked lead: the same groups in
 a random order score 0.182 against 0.167, a difference of $-0.014$ $[-0.041, 0.011]$, and on seeds 27 to 29 the size order scores above a random one
-($+0.040$ $[0.013, 0.071]$). Groups of equal size are ranked by name; in reverse name order the locked primary lead is $+0.016$ $[-0.029, 0.059]$ (post hoc), and no pool's word changes.
+($+0.040$ $[0.013, 0.071]$). Groups of equal size are ranked by name; in reverse name order the locked primary lead is $+0.016$ $[-0.029, 0.059]$ (post hoc), and none of H28's three pools changes its word.
+The test pools' groups were ranked by the same rule and were not rescored.
+% review 2026-12-24 r52, concern 343: "no pool's word changes" could be read to include the test pools; code audit r37 (Unverified): "Whether the name tie-break moves the caption row on the three test pools; their groups are on Savio"; docs/research/experiments/h25-caption-cluster/to_axes.py has one commit (3efa946e, 2026-11-12; sort key (-size, name) at line 37), before the caption row's test-pool runs (api.py at 8665a92a, 2026-11-22, per code audit r37), and H28 reuses it unchanged (h28-fresh-captions/protocol.md)
 % review 2026-12-24 r52, task (3): measured, post hoc (code audit r37, item d and summary): to_axes.py:37 breaks ties in group size by name; 26 of the 36 grouping runs have a tie; reversed ties give +0.0156 [-0.0286, 0.0587] on seeds 27-31, +0.047 [-0.065, 0.117] on 27-29 and +0.045 [0.005, 0.097] on 30-31, same words as the locked +0.021, +0.051, +0.056 (results/h21/code-audit-20261224-r37/score.json h27.*.r1_ties_reversed and pipeline.json axes.*.size_ties, read r52: round 1 has 2 + 4 + 6 runs with a tie and round 2 5 + 4 + 5; results/h21/code-audit-20261224-r37.md); an audit without a protocol, so not one of the counted post hoc checks; Appendix G names it among H28's group-order readings
 The top-10 result is something to test on new drives, not a finding, because the measure was chosen after the locked score was read.
 % measured (post hoc, no plan): random order = mean over all orders; every number from results/h28/check.md and check.json (check.py, 92ed9667); review 2026-12-24 r50, concern 334: the first draft of this paragraph repeated the H28 report's explanation, since withdrawn, that captions rank their groups badly
