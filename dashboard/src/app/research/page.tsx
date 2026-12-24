@@ -107,7 +107,8 @@ export default function ResearchPage() {
           UniAD is the one driving model no method was tuned on. Of the eight methods tested, the caption method (camera frames,
           described in words, then grouped) is ahead of behaviour monitoring there; apart from it, only the infraction log is
           ahead, by a small margin. The activation methods tie with behaviour monitoring or trail it. Against random groups,
-          no method on UniAD is clearly better than luck. In a separate test, retraining PlanT 2.0 on the failures the
+          no method on UniAD is clearly better than luck. On five fresh sets of SimLingo drives the caption method&apos;s lead over
+          behaviour monitoring is not shown again. In a separate test, retraining PlanT 2.0 on the failures the
           caption method found did not make it fail measurably less. On TransFuser++ the caption-targeted version failed
           less, but it missed the corrected level, and generic fine-tuning gained about as much.
         </p>

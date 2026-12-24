@@ -87,6 +87,9 @@ const second = transfer.secondFreshSeeds;
 const [secondLow, secondHigh] = second.m23.interval;
 const [secondLead, secondLeadLow, secondLeadHigh] = second.m23.minusBehaviour;
 
+const captionFresh = transfer.captionFreshSeeds;
+const leadText = ([lead, low, high]: number[]) => `${signed(lead)} [${signed(low)}, ${signed(high)}]`;
+
 const MEANING = [
   {
     term: "Captions and window means held",
@@ -107,6 +110,10 @@ const MEANING = [
   {
     term: "Two more fresh seeds read high on one failure type",
     text: `On ${second.routes} further SimLingo drives, under a rule locked before they ran, m23 scored ${ratio(second.m23.ratio)} the random floor (95% interval ${ratio(secondLow)} to ${ratio(secondHigh)}), which the rule reads as high. That rests on ${second.withoutCarrier.failingRoutes} failures with pedestrians on the road: without that type m23 scores ${ratio(second.withoutCarrier.ratio)}, a check added afterwards. Its lead over behaviour there is not shown (${signed(secondLead)} [${signed(secondLeadLow)}, ${signed(secondLeadHigh)}]). This says nothing about other models, or about whether the search inflated m23.`,
+  },
+  {
+    term: "Captions on fresh seeds: the lead is not shown again",
+    text: `On ${captionFresh.routes} SimLingo drives from five fresh seeds, under a plan locked before any frame was described, captions lead behaviour by ${leadText(captionFresh.minusBehaviour)}. A second set of descriptions, added afterwards, gives ${leadText(captionFresh.secondRound)}. Both ranges include zero, which does not show that captions are no better.`,
   },
   {
     term: "Not on every model",

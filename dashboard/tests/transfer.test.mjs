@@ -66,3 +66,13 @@ test("m23 without its carrying unit matches the independent recount", () => {
   assert.equal(counts[`F2D_${unit}`][0], failingRoutes);
   assert.equal(rows.m23.ratio_without_unit[`F2D_${unit}`].toFixed(2), ratio.toFixed(2));
 });
+
+test("the caption read on fresh seeds matches the H28 result files", () => {
+  const fresh = data.captionFreshSeeds;
+  const stored = readJson(fresh.source);
+  const three = ({ delta, interval }) => [delta, ...interval].map((value) => value.toFixed(3));
+  assert.equal(fresh.result, stored.result);
+  assert.equal(fresh.routes, stored.routes);
+  assert.deepEqual(fresh.minusBehaviour.map((value) => value.toFixed(3)), three(stored.rows.caption.minus_B3_behaviour));
+  assert.deepEqual(fresh.secondRound.map((value) => value.toFixed(3)), three(readJson(fresh.secondRoundSource).rows.caption.minus_B3_behaviour));
+});

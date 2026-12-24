@@ -80,7 +80,7 @@ svg.fig{flex:none;overflow:visible}svg.fig text{font-family:Alegreya,serif !impo
 <!-- COL B: Finding 1 (focal), then Finding 2 -->
 <div style="width:1066px;display:flex;flex-direction:column;gap:20px;flex:none;min-height:0">
 <div class="card" style="box-shadow:0 8px 32px rgba(0,38,118,.22)">
-<div class="hd"><div><div class="ttl">Only frame captions beat behaviour on every model</div></div></div>
+<div class="hd"><div><div class="ttl">Only frame captions beat behaviour on every test pool</div></div></div>
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" class="fig" width="1014" height="372" role="img" aria-label="fig-forest" viewBox="0 0 431.310469 158.046" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
@@ -744,7 +744,7 @@ L 429.870469 133.386
 </svg>
 
 <div class="cap">Blind UniAD <b>+0.048 [0.010, 0.114]</b>; pooled <b>+0.065 [0.030, 0.095]</b>. Filled dot: interval excludes 0.</div>
-<div class="cap">Captions describe what is in view, and Fail2Drive’s failure types are visible inserted objects.</div>
+<div class="cap">Fail2Drive’s failure types are visible inserted objects, which favours captions. Five fresh SimLingo seeds do not show the lead again: <b>+0.021 [−0.027, 0.062]</b>.</div>
 </div>
 <div class="card" style="flex:1;min-height:0;flex-direction:row;gap:28px;align-items:center">
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" class="fig" width="542" height="423" role="img" aria-label="fig-transfer" viewBox="0 0 229.680234 179.3815" xmlns="http://www.w3.org/2000/svg" version="1.1">
@@ -1306,7 +1306,7 @@ L 246.656328 98.46
 <div class="card" style="flex:1;min-height:0">
 <div class="hd"><div><div class="ttl">What it means</div></div></div>
 <ul class="bl" style="gap:26px;font-size:30px">
-<li><b>Frame captions</b> were the only row above behaviour everywhere</li>
+<li><b>Frame captions</b> led behaviour on every test pool, but not clearly on fresh seeds</li>
 <li>Post hoc: <b>search finalists</b> fell below chance</li>
 <li><b>Retraining</b>: no gain shown from the caption groups</li>
 <li>Judge a chosen method on a <b>blind model</b></li>

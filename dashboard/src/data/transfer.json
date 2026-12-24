@@ -97,5 +97,13 @@
       "failingRoutes": 6,
       "ratio": 1.21
     }
+  },
+  "captionFreshSeeds": {
+    "source": "results/h28/read-s27-31.json",
+    "secondRoundSource": "results/h28/round2/read-s27-31.json",
+    "result": "not_shown",
+    "routes": 963,
+    "minusBehaviour": [0.021, -0.027, 0.062],
+    "secondRound": [0.023, -0.014, 0.067]
   }
 }
