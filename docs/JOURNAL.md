@@ -68,6 +68,27 @@ tests, which gave identical numbers, and added an independent recount (`check.py
 
 Report and proposed findings line: `results/h21/d48-h28-metric-interval/report.md`. Not edited here: `research/findings.md`,
 `docs/STATUS.md` and the mock paper, which other workers own this round.
+## 2026-12-24 — Code audit r38: D46's numbers are right, but its seed results rest on an unstated scoring rule
+
+D46 asked whether H28's caption lead on fresh SimLingo seeds rests on some seeds or on one unit (a Fail2Drive route type that
+the score counts). It found that one unit, CustomObstacles, carries it. This audit checked D46 with separate code. A usage limit
+stopped the first attempt at 10:22 PT. Its unsaved scripts were copied in, rerun with byte-for-byte equal output, and checked
+before use.
+
+- **Every printed number recounts (measured).** 451 cells in D46's report are within rounding. 160 stored cells match to 4e-16.
+  One interval end is rounded the wrong way (0.01647 printed as 0.017).
+- **`run.py` follows its protocol, with one rule left open.** On a subset of seeds, the scorer skips B3-behaviour groups that
+  become empty or repeated, and later groups move up in rank. The other reading, keeping the pool's ten groups, raises 30
+  seed-subset leads by up to 0.019 and turns two intervals above 0. No D46 statement or carrier changes. Logged in `docs/WHAT_BROKE.md`.
+- **CustomObstacles' share stays above 0 under other random draws (measured).** With bootstrap seed 38 and 5,000 draws its lower
+  end is 0.0077 on seeds 27 to 31 and 0.0054 on 27 to 29. Ten more streams give 0.0072 to 0.0082 and 0.0047 to 0.0059. H28 stays
+  `not_shown`.
+- **Wording.** "Carries" and "does not" hold in the protocol's sense. Five exact corrections to D46's report are proposed, not applied:
+  disclose the open rule, narrow "every single-seed interval includes 0", "1.93 or more" (it is 1.9286), the 0.017 end, and one
+  Monte Carlo item that is exactly 0 in every stream.
+
+Report: `results/h21/code-audit-20261224-r38.md`. Not done: the B3-behaviour groups were not rebuilt, and which reading of the open
+rule is right is a protocol question left for Jerry.
 
 ## 2026-12-24 — H29 is planned, built and locked: do captions beat behaviour again on fresh TransFuser++ drives?
 

@@ -1,0 +1,504 @@
+cells compared: 451 (407 numeric); off by more than the tolerance: 0; not the correct rounding (within tolerance): 1
+largest numeric difference: 0.00490 (Q3 P3 caption ratio)
+results.json at full precision: 160 cells, largest difference 4.4e-16 (P5 ratio all B3_behaviour)
+printed interval ends within 0.008 of 0: 18
+  Q1 P5 without 27 r2 low: printed -0.008, recount -0.00783
+  Q2 seed 29 P3 r1 low: printed -0.000, recount -0.00014
+  Q3 P2 FullyBlocked lead without low: printed -0.002, recount -0.00176
+  Q3 P2 FullyBlocked share low: printed 0.001, recount +0.00115
+  Q3 P3 CustomObstacles share low: printed 0.006, recount +0.00613
+  Q3 P3 PedestriansOnRoad share low: printed -0.002, recount -0.00232
+  Q3 P5 CustomObstacles share low: printed 0.008, recount +0.00828
+  Q3 P5 PedestrianCrowd share high: printed 0.000, recount +0.00000
+  Q4 30 + 31 (b) low: printed -0.003, recount -0.00282
+  text: MC P2 round 2 low: printed 0.002, recount +0.00217
+  text: MC P2 without FullyBlocked low: printed -0.002, recount -0.00176
+  text: MC P5 without 27 round 2 low: printed -0.008, recount -0.00783
+  text: MC PedestrianCrowd P5 high: printed 0.000, recount +0.00000
+  text: MC PedestriansOnRoad P3 low: printed -0.002, recount -0.00232
+  text: MC ladder (b) 30 + 31 low: printed -0.003, recount -0.00282
+  text: Q3 P2 FullyBlocked share low: printed 0.001, recount +0.00115
+  text: answer 3 P3 share low: printed 0.006, recount +0.00613
+  text: answer 3 P5 share low: printed 0.008, recount +0.00828
+seed-subset cells that differ between the 'restrict' and 'keep' readings: 30
+  Q1 P5 without 28 round1: restrict +0.0043 [-0.0298, +0.0486], keep +0.0121 [-0.0205, +0.0561]
+  Q1 P5 without 28 round2: restrict +0.0064 [-0.0197, +0.0503], keep +0.0142 [-0.0113, +0.0580]
+  Q1 P5 without 29 round1: restrict +0.0185 [-0.0302, +0.0628], keep +0.0189 [-0.0298, +0.0631]
+  Q1 P5 without 29 round2: restrict +0.0181 [-0.0219, +0.0677], keep +0.0184 [-0.0211, +0.0679]
+  Q1 P5 without 31 round1: restrict +0.0234 [-0.0249, +0.0718], keep +0.0236 [-0.0242, +0.0721]
+  Q1 P5 without 31 round2: restrict +0.0276 [-0.0105, +0.0810], keep +0.0279 [-0.0094, +0.0814]
+  Q1 P3 without 28 round1: restrict +0.0362 [-0.0279, +0.1137], keep +0.0466 [-0.0175, +0.1238]
+  Q1 P3 without 28 round2: restrict +0.0269 [-0.0165, +0.1057], keep +0.0373 [-0.0054, +0.1142]
+  Q1 P2 without 30 round1: restrict +0.0697 [+0.0295, +0.1376], keep +0.0710 [+0.0310, +0.1404]
+  Q1 P2 without 30 round2: restrict +0.0622 [+0.0206, +0.1394], keep +0.0635 [+0.0227, +0.1411]
+  Q1 P2 without 31 round1: restrict +0.0362 [-0.0368, +0.1131], keep +0.0408 [-0.0286, +0.1164]
+  Q1 P2 without 31 round2: restrict +0.0178 [-0.0568, +0.1027], keep +0.0225 [-0.0515, +0.1075]
+  Q2 P5 groups seed 27 round1: restrict -0.0088 [-0.0688, +0.0755], keep +0.0009 [-0.0558, +0.0878]
+  Q2 P5 groups seed 27 round2: restrict -0.0151 [-0.0608, +0.0724], keep -0.0055 [-0.0483, +0.0845]
+  Q2 P5 groups seed 28 round1: restrict +0.0406 [-0.0228, +0.1088], keep +0.0426 [-0.0199, +0.1121]
+  Q2 P5 groups seed 28 round2: restrict +0.0472 [-0.0140, +0.1285], keep +0.0492 [-0.0114, +0.1314]
+  Q2 P5 groups seed 29 round1: restrict +0.0384 [-0.0146, +0.1030], keep +0.0449 [-0.0055, +0.1107]
+  Q2 P5 groups seed 29 round2: restrict +0.0456 [+0.0094, +0.1131], keep +0.0521 [+0.0167, +0.1215]
+  Q2 P5 groups seed 30 round1: restrict +0.0040 [-0.0439, +0.0629], keep +0.0168 [-0.0311, +0.0755]
+  Q2 P5 groups seed 30 round2: restrict +0.0032 [-0.0462, +0.0707], keep +0.0160 [-0.0328, +0.0834]
+  Q2 P5 groups seed 31 round1: restrict +0.0066 [-0.0477, +0.0739], keep +0.0165 [-0.0363, +0.0845]
+  Q2 P5 groups seed 31 round2: restrict +0.0146 [-0.0424, +0.0876], keep +0.0245 [-0.0315, +0.0977]
+  Q2 P3 groups seed 27 round1: restrict +0.0102 [-0.0757, +0.1230], keep +0.0287 [-0.0537, +0.1394]
+  Q2 P3 groups seed 27 round2: restrict -0.0054 [-0.0778, +0.1014], keep +0.0132 [-0.0552, +0.1173]
+  Q2 P3 groups seed 29 round1: restrict +0.0657 [-0.0001, +0.1572], keep +0.0741 [+0.0109, +0.1662]  WORD CHANGES
+  Q2 P3 groups seed 29 round2: restrict +0.0674 [+0.0227, +0.1512], keep +0.0758 [+0.0314, +0.1579]
+  Q4 ladder 27 to 29 (b): restrict +0.0432 [-0.0732, +0.1130], keep +0.0432 [-0.0727, +0.1134]
+  Q4 ladder 27 to 29 (c): restrict +0.0234 [-0.0556, +0.0801], keep +0.0234 [-0.0554, +0.0806]
+  Q4 ladder 30 + 31 (b): restrict +0.0429 [-0.0028, +0.0906], keep +0.0554 [+0.0105, +0.1046]  WORD CHANGES
+  Q4 ladder 30 + 31 (c): restrict +0.0029 [-0.0325, +0.0468], keep +0.0118 [-0.0218, +0.0569]
+ok       Q1 P5 pooled lead: printed +0.021, recount +0.02080, diff 0.00020
+ok       Q1 P5 pooled lead low: printed -0.027, recount -0.02704, diff 0.00004
+ok       Q1 P5 pooled lead high: printed 0.062, recount +0.06178, diff 0.00022
+ok       Q1 P5 without 27 routes/failing: printed 764 / 254, recount 764 / 254
+ok       Q1 P5 without 27 r1: printed +0.026, recount +0.02636, diff 0.00036
+ok       Q1 P5 without 27 r1 low: printed -0.020, recount -0.01950, diff 0.00050
+ok       Q1 P5 without 27 r1 high: printed 0.064, recount +0.06420, diff 0.00020
+ok       Q1 P5 without 27 r1 change: printed +0.006, recount +0.00556, diff 0.00044
+ok       Q1 P5 without 27 r2: printed +0.030, recount +0.03008, diff 0.00008
+ok       Q1 P5 without 27 r2 low: printed -0.008, recount -0.00783, diff 0.00017
+ok       Q1 P5 without 27 r2 high: printed 0.072, recount +0.07156, diff 0.00044
+ok       Q1 P5 without 27 r2 change: printed +0.007, recount +0.00720, diff 0.00020
+ok       Q1 P5 without 28 routes/failing: printed 769 / 250, recount 769 / 250
+ok       Q1 P5 without 28 r1: printed +0.004, recount +0.00432, diff 0.00032
+ok       Q1 P5 without 28 r1 low: printed -0.030, recount -0.02977, diff 0.00023
+ok       Q1 P5 without 28 r1 high: printed 0.049, recount +0.04864, diff 0.00036
+ok       Q1 P5 without 28 r1 change: printed -0.016, recount -0.01648, diff 0.00048
+ok       Q1 P5 without 28 r2: printed +0.006, recount +0.00644, diff 0.00044
+ok       Q1 P5 without 28 r2 low: printed -0.020, recount -0.01970, diff 0.00030
+ok       Q1 P5 without 28 r2 high: printed 0.050, recount +0.05026, diff 0.00026
+ok       Q1 P5 without 28 r2 change: printed -0.016, recount -0.01645, diff 0.00045
+ok       Q1 P5 without 29 routes/failing: printed 767 / 253, recount 767 / 253
+ok       Q1 P5 without 29 r1: printed +0.019, recount +0.01852, diff 0.00048
+ok       Q1 P5 without 29 r1 low: printed -0.030, recount -0.03019, diff 0.00019
+ok       Q1 P5 without 29 r1 high: printed 0.063, recount +0.06282, diff 0.00018
+ok       Q1 P5 without 29 r1 change: printed -0.002, recount -0.00228, diff 0.00028
+ok       Q1 P5 without 29 r2: printed +0.018, recount +0.01806, diff 0.00006
+ok       Q1 P5 without 29 r2 low: printed -0.022, recount -0.02192, diff 0.00008
+ok       Q1 P5 without 29 r2 high: printed 0.068, recount +0.06766, diff 0.00034
+ok       Q1 P5 without 29 r2 change: printed -0.005, recount -0.00483, diff 0.00017
+ok       Q1 P5 without 30 routes/failing: printed 771 / 252, recount 771 / 252
+ok       Q1 P5 without 30 r1: printed +0.020, recount +0.02005, diff 0.00005
+ok       Q1 P5 without 30 r1 low: printed -0.067, recount -0.06724, diff 0.00024
+ok       Q1 P5 without 30 r1 high: printed 0.066, recount +0.06609, diff 0.00009
+ok       Q1 P5 without 30 r1 change: printed -0.001, recount -0.00075, diff 0.00025
+ok       Q1 P5 without 30 r2: printed +0.024, recount +0.02439, diff 0.00039
+ok       Q1 P5 without 30 r2 low: printed -0.049, recount -0.04932, diff 0.00032
+ok       Q1 P5 without 30 r2 high: printed 0.071, recount +0.07107, diff 0.00007
+ok       Q1 P5 without 30 r2 change: printed +0.002, recount +0.00151, diff 0.00049
+ok       Q1 P5 without 31 routes/failing: printed 781 / 251, recount 781 / 251
+ok       Q1 P5 without 31 r1: printed +0.023, recount +0.02337, diff 0.00037
+ok       Q1 P5 without 31 r1 low: printed -0.025, recount -0.02493, diff 0.00007
+ok       Q1 P5 without 31 r1 high: printed 0.072, recount +0.07181, diff 0.00019
+ok       Q1 P5 without 31 r1 change: printed +0.003, recount +0.00257, diff 0.00043
+ok       Q1 P5 without 31 r2: printed +0.028, recount +0.02762, diff 0.00038
+ok       Q1 P5 without 31 r2 low: printed -0.011, recount -0.01054, diff 0.00046
+ok       Q1 P5 without 31 r2 high: printed 0.081, recount +0.08095, diff 0.00005
+ok       Q1 P5 without 31 r2 change: printed +0.005, recount +0.00473, diff 0.00027
+ok       Q1 P3 pooled lead: printed +0.051, recount +0.05096, diff 0.00004
+ok       Q1 P3 pooled lead low: printed -0.061, recount -0.06110, diff 0.00010
+ok       Q1 P3 pooled lead high: printed 0.121, recount +0.12131, diff 0.00031
+ok       Q1 P3 without 27 routes/failing: printed 390 / 127, recount 390 / 127
+ok       Q1 P3 without 27 r1: printed +0.058, recount +0.05823, diff 0.00023
+ok       Q1 P3 without 27 r1 low: printed -0.035, recount -0.03550, diff 0.00050
+ok       Q1 P3 without 27 r1 high: printed 0.129, recount +0.12926, diff 0.00026
+ok       Q1 P3 without 27 r1 change: printed +0.007, recount +0.00726, diff 0.00026
+ok       Q1 P3 without 27 r2: printed +0.052, recount +0.05240, diff 0.00040
+ok       Q1 P3 without 27 r2 low: printed -0.040, recount -0.04049, diff 0.00049
+ok       Q1 P3 without 27 r2 high: printed 0.124, recount +0.12364, diff 0.00036
+ok       Q1 P3 without 27 r2 change: printed +0.008, recount +0.00762, diff 0.00038
+ok       Q1 P3 without 28 routes/failing: printed 395 / 123, recount 395 / 123
+ok       Q1 P3 without 28 r1: printed +0.036, recount +0.03618, diff 0.00018
+ok       Q1 P3 without 28 r1 low: printed -0.028, recount -0.02795, diff 0.00005
+ok       Q1 P3 without 28 r1 high: printed 0.114, recount +0.11372, diff 0.00028
+ok       Q1 P3 without 28 r1 change: printed -0.015, recount -0.01478, diff 0.00022
+ok       Q1 P3 without 28 r2: printed +0.027, recount +0.02687, diff 0.00013
+ok       Q1 P3 without 28 r2 low: printed -0.017, recount -0.01654, diff 0.00046
+ok       Q1 P3 without 28 r2 high: printed 0.106, recount +0.10570, diff 0.00030
+ok       Q1 P3 without 28 r2 change: printed -0.018, recount -0.01790, diff 0.00010
+ok       Q1 P3 without 29 routes/failing: printed 393 / 126, recount 393 / 126
+ok       Q1 P3 without 29 r1: printed +0.047, recount +0.04721, diff 0.00021
+ok       Q1 P3 without 29 r1 low: printed -0.066, recount -0.06569, diff 0.00031
+ok       Q1 P3 without 29 r1 high: printed 0.128, recount +0.12779, diff 0.00021
+ok       Q1 P3 without 29 r1 change: printed -0.004, recount -0.00375, diff 0.00025
+ok       Q1 P3 without 29 r2: printed +0.033, recount +0.03269, diff 0.00031
+ok       Q1 P3 without 29 r2 low: printed -0.068, recount -0.06830, diff 0.00030
+ok       Q1 P3 without 29 r2 high: printed 0.114, recount +0.11406, diff 0.00006
+ok       Q1 P3 without 29 r2 change: printed -0.012, recount -0.01209, diff 0.00009
+ok       Q1 P2 pooled lead: printed +0.056, recount +0.05631, diff 0.00031
+ok       Q1 P2 pooled lead low: printed 0.013, recount +0.01343, diff 0.00043
+ok       Q1 P2 pooled lead high: printed 0.111, recount +0.11130, diff 0.00030
+ok       Q1 P2 without 30 routes/failing: printed 182 / 64, recount 182 / 64
+ok       Q1 P2 without 30 r1: printed +0.070, recount +0.06967, diff 0.00033
+ok       Q1 P2 without 30 r1 low: printed 0.030, recount +0.02952, diff 0.00048
+ok       Q1 P2 without 30 r1 high: printed 0.138, recount +0.13762, diff 0.00038
+ok       Q1 P2 without 30 r1 change: printed +0.013, recount +0.01337, diff 0.00037
+ok       Q1 P2 without 30 r2: printed +0.062, recount +0.06217, diff 0.00017
+ok       Q1 P2 without 30 r2 low: printed 0.021, recount +0.02062, diff 0.00038
+ok       Q1 P2 without 30 r2 high: printed 0.139, recount +0.13937, diff 0.00037
+ok       Q1 P2 without 30 r2 change: printed +0.016, recount +0.01647, diff 0.00047
+ok       Q1 P2 without 31 routes/failing: printed 192 / 63, recount 192 / 63
+ok       Q1 P2 without 31 r1: printed +0.036, recount +0.03617, diff 0.00017
+ok       Q1 P2 without 31 r1 low: printed -0.037, recount -0.03677, diff 0.00023
+ok       Q1 P2 without 31 r1 high: printed 0.113, recount +0.11306, diff 0.00006
+ok       Q1 P2 without 31 r1 change: printed -0.020, recount -0.02013, diff 0.00013
+ok       Q1 P2 without 31 r2: printed +0.018, recount +0.01783, diff 0.00017
+ok       Q1 P2 without 31 r2 low: printed -0.057, recount -0.05676, diff 0.00024
+ok       Q1 P2 without 31 r2 high: printed 0.103, recount +0.10274, diff 0.00026
+ok       Q1 P2 without 31 r2 change: printed -0.028, recount -0.02788, diff 0.00012
+ok       Q2 seed 27 P5 caption: printed 0.175, recount +0.17472, diff 0.00028
+ok       Q2 seed 27 P5 B3: printed 0.183, recount +0.18348, diff 0.00048
+ok       Q2 seed 27 P5 r1: printed -0.009, recount -0.00876, diff 0.00024
+ok       Q2 seed 27 P5 r1 low: printed -0.069, recount -0.06880, diff 0.00020
+ok       Q2 seed 27 P5 r1 high: printed 0.076, recount +0.07552, diff 0.00048
+ok       Q2 seed 27 P5 r2: printed -0.015, recount -0.01515, diff 0.00015
+ok       Q2 seed 27 P5 r2 low: printed -0.061, recount -0.06083, diff 0.00017
+ok       Q2 seed 27 P5 r2 high: printed 0.072, recount +0.07243, diff 0.00043
+ok       Q2 seed 27 routes/failing: printed 199 / 61, recount 199 / 61
+ok       Q2 seed 28 P5 caption: printed 0.197, recount +0.19741, diff 0.00041
+ok       Q2 seed 28 P5 B3: printed 0.157, recount +0.15680, diff 0.00020
+ok       Q2 seed 28 P5 r1: printed +0.041, recount +0.04061, diff 0.00039
+ok       Q2 seed 28 P5 r1 low: printed -0.023, recount -0.02278, diff 0.00022
+ok       Q2 seed 28 P5 r1 high: printed 0.109, recount +0.10883, diff 0.00017
+ok       Q2 seed 28 P5 r2: printed +0.047, recount +0.04716, diff 0.00016
+ok       Q2 seed 28 P5 r2 low: printed -0.014, recount -0.01399, diff 0.00001
+ok       Q2 seed 28 P5 r2 high: printed 0.129, recount +0.12853, diff 0.00047
+ok       Q2 seed 28 routes/failing: printed 194 / 65, recount 194 / 65
+ok       Q2 seed 29 P5 caption: printed 0.180, recount +0.17959, diff 0.00041
+ok       Q2 seed 29 P5 B3: printed 0.141, recount +0.14118, diff 0.00018
+ok       Q2 seed 29 P5 r1: printed +0.038, recount +0.03841, diff 0.00041
+ok       Q2 seed 29 P5 r1 low: printed -0.015, recount -0.01464, diff 0.00036
+ok       Q2 seed 29 P5 r1 high: printed 0.103, recount +0.10298, diff 0.00002
+ok       Q2 seed 29 P5 r2: printed +0.046, recount +0.04561, diff 0.00039
+ok       Q2 seed 29 P5 r2 low: printed 0.009, recount +0.00940, diff 0.00040
+ok       Q2 seed 29 P5 r2 high: printed 0.113, recount +0.11307, diff 0.00007
+ok       Q2 seed 29 routes/failing: printed 196 / 62, recount 196 / 62
+ok       Q2 seed 30 P5 caption: printed 0.168, recount +0.16759, diff 0.00041
+ok       Q2 seed 30 P5 B3: printed 0.164, recount +0.16359, diff 0.00041
+ok       Q2 seed 30 P5 r1: printed +0.004, recount +0.00400, diff 0.00000
+ok       Q2 seed 30 P5 r1 low: printed -0.044, recount -0.04392, diff 0.00008
+ok       Q2 seed 30 P5 r1 high: printed 0.063, recount +0.06287, diff 0.00013
+ok       Q2 seed 30 P5 r2: printed +0.003, recount +0.00317, diff 0.00017
+ok       Q2 seed 30 P5 r2 low: printed -0.046, recount -0.04622, diff 0.00022
+ok       Q2 seed 30 P5 r2 high: printed 0.071, recount +0.07071, diff 0.00029
+ok       Q2 seed 30 routes/failing: printed 192 / 63, recount 192 / 63
+ok       Q2 seed 31 P5 caption: printed 0.184, recount +0.18387, diff 0.00013
+ok       Q2 seed 31 P5 B3: printed 0.177, recount +0.17725, diff 0.00025
+ok       Q2 seed 31 P5 r1: printed +0.007, recount +0.00662, diff 0.00038
+ok       Q2 seed 31 P5 r1 low: printed -0.048, recount -0.04769, diff 0.00031
+ok       Q2 seed 31 P5 r1 high: printed 0.074, recount +0.07392, diff 0.00008
+ok       Q2 seed 31 P5 r2: printed +0.015, recount +0.01460, diff 0.00040
+ok       Q2 seed 31 P5 r2 low: printed -0.042, recount -0.04241, diff 0.00041
+ok       Q2 seed 31 P5 r2 high: printed 0.088, recount +0.08760, diff 0.00040
+ok       Q2 seed 31 routes/failing: printed 182 / 64, recount 182 / 64
+ok       Q2 seed 27 P3 caption: printed 0.217, recount +0.21698, diff 0.00002
+ok       Q2 seed 27 P3 B3: printed 0.207, recount +0.20683, diff 0.00017
+ok       Q2 seed 27 P3 r1: printed +0.010, recount +0.01015, diff 0.00015
+ok       Q2 seed 27 P3 r1 low: printed -0.076, recount -0.07567, diff 0.00033
+ok       Q2 seed 27 P3 r1 high: printed 0.123, recount +0.12296, diff 0.00004
+ok       Q2 seed 27 P3 r2: printed -0.005, recount -0.00536, diff 0.00036
+ok       Q2 seed 27 P3 r2 low: printed -0.078, recount -0.07776, diff 0.00024
+ok       Q2 seed 27 P3 r2 high: printed 0.101, recount +0.10136, diff 0.00036
+ok       Q2 seed 27 routes/failing: printed 199 / 61, recount 199 / 61
+ok       Q2 seed 28 P3 caption: printed 0.212, recount +0.21155, diff 0.00045
+ok       Q2 seed 28 P3 B3: printed 0.149, recount +0.14947, diff 0.00047
+ok       Q2 seed 28 P3 r1: printed +0.062, recount +0.06208, diff 0.00008
+ok       Q2 seed 28 P3 r1 low: printed -0.029, recount -0.02853, diff 0.00047
+ok       Q2 seed 28 P3 r1 high: printed 0.157, recount +0.15720, diff 0.00020
+ok       Q2 seed 28 P3 r2: printed +0.045, recount +0.04506, diff 0.00006
+ok       Q2 seed 28 P3 r2 low: printed -0.035, recount -0.03516, diff 0.00016
+ok       Q2 seed 28 P3 r2 high: printed 0.137, recount +0.13704, diff 0.00004
+ok       Q2 seed 28 routes/failing: printed 194 / 65, recount 194 / 65
+ok       Q2 seed 29 P3 caption: printed 0.218, recount +0.21798, diff 0.00002
+ok       Q2 seed 29 P3 B3: printed 0.152, recount +0.15223, diff 0.00023
+ok       Q2 seed 29 P3 r1: printed +0.066, recount +0.06574, diff 0.00026
+ok       Q2 seed 29 P3 r1 low: printed -0.000, recount -0.00014, diff 0.00014
+ok       Q2 seed 29 P3 r1 high: printed 0.157, recount +0.15719, diff 0.00019
+ok       Q2 seed 29 P3 r2: printed +0.067, recount +0.06745, diff 0.00045
+ok       Q2 seed 29 P3 r2 low: printed 0.023, recount +0.02272, diff 0.00028
+ok       Q2 seed 29 P3 r2 high: printed 0.151, recount +0.15123, diff 0.00023
+ok       Q2 seed 29 routes/failing: printed 196 / 62, recount 196 / 62
+ok       Q2 failing slice Animals: printed [3, 5, 3, 4, 7, 8], recount [3, 5, 3, 4, 7, 8]
+ok       Q2 failing slice BadParking: printed [4, 5, 3, 3, 6, 8], recount [4, 5, 3, 3, 6, 8]
+ok       Q2 failing slice CustomObstacles: printed [9, 9, 9, 10, 7, 10], recount [9, 9, 9, 10, 7, 10]
+ok       Q2 failing slice FullyBlocked: printed [3, 4, 3, 4, 3, 4], recount [3, 4, 3, 4, 3, 4]
+ok       Q2 failing slice PedestrianCrowd: printed [2, 1, 1, 1, 1, 2], recount [2, 1, 1, 1, 1, 2]
+ok       Q2 failing slice PedestriansOnRoad: printed [3, 3, 5, 3, 3, 5], recount [3, 3, 5, 3, 3, 5]
+ok       Q2 failing slice RightConstruction: printed [2, 2, 2, 1, 1, 3], recount [2, 2, 2, 1, 1, 3]
+ok       Q3 P5 lead: printed +0.021, recount +0.02080, diff 0.00020
+ok       Q3 P5 caption ratio: printed 2.44, recount +2.43710, diff 0.00290
+ok       Q3 P5 B3 ratio: printed 2.13, recount +2.13446, diff 0.00446
+ok       Q3 P5 floor: printed 0.0687, recount +0.06873, diff 0.00003
+ok       Q3 P5 Animals caption on unit: printed 0.196, recount +0.19596, diff 0.00004
+ok       Q3 P5 Animals B3 on unit: printed 0.192, recount +0.19204, diff 0.00004
+ok       Q3 P5 Animals share: printed +0.001, recount +0.00056, diff 0.00044
+ok       Q3 P5 Animals share low: printed -0.016, recount -0.01627, diff 0.00027
+ok       Q3 P5 Animals share high: printed 0.010, recount +0.01033, diff 0.00033
+ok       Q3 P5 Animals word: printed neither, recount neither
+ok       Q3 P5 Animals lead without: printed +0.027, recount +0.02662, diff 0.00038
+ok       Q3 P5 Animals lead without low: printed -0.029, recount -0.02889, diff 0.00011
+ok       Q3 P5 Animals lead without high: printed 0.076, recount +0.07565, diff 0.00035
+ok       Q3 P5 Animals caption ratio without: printed 2.47, recount +2.46640, diff 0.00360
+ok       Q3 P5 Animals B3 ratio without: printed 2.07, recount +2.07025, diff 0.00025
+ok       Q3 P5 BadParking caption on unit: printed 0.124, recount +0.12420, diff 0.00020
+ok       Q3 P5 BadParking B3 on unit: printed 0.136, recount +0.13646, diff 0.00046
+ok       Q3 P5 BadParking share: printed -0.002, recount -0.00175, diff 0.00025
+ok       Q3 P5 BadParking share low: printed -0.021, recount -0.02085, diff 0.00015
+ok       Q3 P5 BadParking share high: printed 0.013, recount +0.01254, diff 0.00046
+ok       Q3 P5 BadParking word: printed neither, recount neither
+ok       Q3 P5 BadParking lead without: printed +0.026, recount +0.02631, diff 0.00031
+ok       Q3 P5 BadParking lead without low: printed -0.032, recount -0.03248, diff 0.00048
+ok       Q3 P5 BadParking lead without high: printed 0.075, recount +0.07495, diff 0.00005
+ok       Q3 P5 BadParking caption ratio without: printed 2.59, recount +2.58584, diff 0.00416
+ok       Q3 P5 BadParking B3 ratio without: printed 2.20, recount +2.19644, diff 0.00356
+ok       Q3 P5 CustomObstacles caption on unit: printed 0.352, recount +0.35212, diff 0.00012
+ok       Q3 P5 CustomObstacles B3 on unit: printed 0.163, recount +0.16301, diff 0.00001
+ok       Q3 P5 CustomObstacles share: printed +0.027, recount +0.02702, diff 0.00002
+ok       Q3 P5 CustomObstacles share low: printed 0.008, recount +0.00828, diff 0.00028
+ok       Q3 P5 CustomObstacles share high: printed 0.053, recount +0.05293, diff 0.00007
+ok       Q3 P5 CustomObstacles word: printed for, recount for
+ok       Q3 P5 CustomObstacles lead without: printed -0.010, recount -0.00952, diff 0.00048
+ok       Q3 P5 CustomObstacles lead without low: printed -0.068, recount -0.06839, diff 0.00039
+ok       Q3 P5 CustomObstacles lead without high: printed 0.043, recount +0.04325, diff 0.00025
+ok       Q3 P5 CustomObstacles caption ratio without: printed 2.09, recount +2.08885, diff 0.00115
+ok       Q3 P5 CustomObstacles B3 ratio without: printed 2.24, recount +2.23676, diff 0.00324
+ok       Q3 P5 FullyBlocked caption on unit: printed 0.159, recount +0.15873, diff 0.00027
+ok       Q3 P5 FullyBlocked B3 on unit: printed 0.062, recount +0.06233, diff 0.00033
+ok       Q3 P5 FullyBlocked share: printed +0.014, recount +0.01377, diff 0.00023
+ok       Q3 P5 FullyBlocked share low: printed -0.044, recount -0.04353, diff 0.00047
+ok       Q3 P5 FullyBlocked share high: printed 0.042, recount +0.04207, diff 0.00007
+ok       Q3 P5 FullyBlocked word: printed neither, recount neither
+ok       Q3 P5 FullyBlocked lead without: printed +0.002, recount +0.00227, diff 0.00027
+ok       Q3 P5 FullyBlocked lead without low: printed -0.034, recount -0.03434, diff 0.00034
+ok       Q3 P5 FullyBlocked lead without high: printed 0.053, recount +0.05318, diff 0.00018
+ok       Q3 P5 FullyBlocked caption ratio without: printed 2.38, recount +2.37935, diff 0.00065
+ok       Q3 P5 FullyBlocked B3 ratio without: printed 2.35, recount +2.34623, diff 0.00377
+ok       Q3 P5 PedestrianCrowd caption on unit: printed 0.084, recount +0.08398, diff 0.00002
+ok       Q3 P5 PedestrianCrowd B3 on unit: printed 0.166, recount +0.16635, diff 0.00035
+ok       Q3 P5 PedestrianCrowd share: printed -0.012, recount -0.01177, diff 0.00023
+ok       Q3 P5 PedestrianCrowd share low: printed -0.037, recount -0.03656, diff 0.00044
+ok       Q3 P5 PedestrianCrowd share high: printed 0.000, recount +0.00000, diff 0.00000
+ok       Q3 P5 PedestrianCrowd word: printed neither, recount neither
+ok       Q3 P5 PedestrianCrowd lead without: printed +0.038, recount +0.03799, diff 0.00001
+ok       Q3 P5 PedestrianCrowd lead without low: printed -0.019, recount -0.01899, diff 0.00001
+ok       Q3 P5 PedestrianCrowd lead without high: printed 0.085, recount +0.08542, diff 0.00042
+ok       Q3 P5 PedestrianCrowd caption ratio without: printed 2.48, recount +2.48439, diff 0.00439
+ok       Q3 P5 PedestrianCrowd B3 ratio without: printed 1.96, recount +1.96409, diff 0.00409
+ok       Q3 P5 PedestriansOnRoad caption on unit: printed 0.202, recount +0.20160, diff 0.00040
+ok       Q3 P5 PedestriansOnRoad B3 on unit: printed 0.186, recount +0.18576, diff 0.00024
+ok       Q3 P5 PedestriansOnRoad share: printed +0.002, recount +0.00226, diff 0.00026
+ok       Q3 P5 PedestriansOnRoad share low: printed -0.012, recount -0.01183, diff 0.00017
+ok       Q3 P5 PedestriansOnRoad share high: printed 0.014, recount +0.01432, diff 0.00032
+ok       Q3 P5 PedestriansOnRoad word: printed neither, recount neither
+ok       Q3 P5 PedestriansOnRoad lead without: printed +0.022, recount +0.02163, diff 0.00037
+ok       Q3 P5 PedestriansOnRoad lead without low: printed -0.033, recount -0.03277, diff 0.00023
+ok       Q3 P5 PedestriansOnRoad lead without high: printed 0.070, recount +0.07005, diff 0.00005
+ok       Q3 P5 PedestriansOnRoad caption ratio without: printed 2.36, recount +2.36395, diff 0.00395
+ok       Q3 P5 PedestriansOnRoad B3 ratio without: printed 2.05, recount +2.04800, diff 0.00200
+ok       Q3 P5 RightConstruction caption on unit: printed 0.056, recount +0.05588, diff 0.00012
+ok       Q3 P5 RightConstruction B3 on unit: printed 0.121, recount +0.12094, diff 0.00006
+ok       Q3 P5 RightConstruction share: printed -0.009, recount -0.00929, diff 0.00029
+ok       Q3 P5 RightConstruction share low: printed -0.037, recount -0.03682, diff 0.00018
+rounding Q3 P5 RightConstruction share high: printed 0.017, recount +0.01647, diff 0.00053
+ok       Q3 P5 RightConstruction word: printed neither, recount neither
+ok       Q3 P5 RightConstruction lead without: printed +0.035, recount +0.03511, diff 0.00011
+ok       Q3 P5 RightConstruction lead without low: printed -0.023, recount -0.02335, diff 0.00035
+ok       Q3 P5 RightConstruction lead without high: printed 0.073, recount +0.07254, diff 0.00046
+ok       Q3 P5 RightConstruction caption ratio without: printed 2.59, recount +2.58614, diff 0.00386
+ok       Q3 P5 RightConstruction B3 ratio without: printed 2.10, recount +2.09824, diff 0.00176
+ok       Q3 P3 lead: printed +0.051, recount +0.05096, diff 0.00004
+ok       Q3 P3 caption ratio: printed 2.38, recount +2.37510, diff 0.00490
+ok       Q3 P3 B3 ratio: printed 1.77, recount +1.77114, diff 0.00114
+ok       Q3 P3 floor: printed 0.0844, recount +0.08438, diff 0.00002
+ok       Q3 P3 BadParking caption on unit: printed 0.116, recount +0.11594, diff 0.00006
+ok       Q3 P3 BadParking B3 on unit: printed 0.148, recount +0.14756, diff 0.00044
+ok       Q3 P3 BadParking share: printed -0.006, recount -0.00632, diff 0.00032
+ok       Q3 P3 BadParking share low: printed -0.038, recount -0.03756, diff 0.00044
+ok       Q3 P3 BadParking share high: printed 0.022, recount +0.02157, diff 0.00043
+ok       Q3 P3 BadParking word: printed neither, recount neither
+ok       Q3 P3 BadParking lead without: printed +0.072, recount +0.07161, diff 0.00039
+ok       Q3 P3 BadParking lead without low: printed -0.079, recount -0.07931, diff 0.00031
+ok       Q3 P3 BadParking lead without high: printed 0.150, recount +0.14952, diff 0.00048
+ok       Q3 P3 BadParking caption ratio without: printed 2.65, recount +2.64529, diff 0.00471
+ok       Q3 P3 BadParking B3 ratio without: printed 1.79, recount +1.79024, diff 0.00024
+ok       Q3 P3 CustomObstacles caption on unit: printed 0.333, recount +0.33333, diff 0.00033
+ok       Q3 P3 CustomObstacles B3 on unit: printed 0.167, recount +0.16651, diff 0.00049
+ok       Q3 P3 CustomObstacles share: printed +0.033, recount +0.03336, diff 0.00036
+ok       Q3 P3 CustomObstacles share low: printed 0.006, recount +0.00613, diff 0.00013
+ok       Q3 P3 CustomObstacles share high: printed 0.071, recount +0.07051, diff 0.00049
+ok       Q3 P3 CustomObstacles word: printed for, recount for
+ok       Q3 P3 CustomObstacles lead without: printed +0.021, recount +0.02105, diff 0.00005
+ok       Q3 P3 CustomObstacles lead without low: printed -0.127, recount -0.12656, diff 0.00044
+ok       Q3 P3 CustomObstacles lead without high: printed 0.113, recount +0.11343, diff 0.00043
+ok       Q3 P3 CustomObstacles caption ratio without: printed 2.10, recount +2.10122, diff 0.00122
+ok       Q3 P3 CustomObstacles B3 ratio without: printed 1.84, recount +1.83513, diff 0.00487
+ok       Q3 P3 FullyBlocked caption on unit: printed 0.194, recount +0.19444, diff 0.00044
+ok       Q3 P3 FullyBlocked B3 on unit: printed 0.086, recount +0.08598, diff 0.00002
+ok       Q3 P3 FullyBlocked share: printed +0.022, recount +0.02169, diff 0.00031
+ok       Q3 P3 FullyBlocked share low: printed -0.127, recount -0.12743, diff 0.00043
+ok       Q3 P3 FullyBlocked share high: printed 0.064, recount +0.06375, diff 0.00025
+ok       Q3 P3 FullyBlocked word: printed neither, recount neither
+ok       Q3 P3 FullyBlocked lead without: printed +0.036, recount +0.03590, diff 0.00010
+ok       Q3 P3 FullyBlocked lead without low: printed -0.029, recount -0.02930, diff 0.00030
+ok       Q3 P3 FullyBlocked lead without high: printed 0.120, recount +0.12026, diff 0.00026
+ok       Q3 P3 FullyBlocked caption ratio without: printed 2.36, recount +2.35953, diff 0.00047
+ok       Q3 P3 FullyBlocked B3 ratio without: printed 1.94, recount +1.93860, diff 0.00140
+ok       Q3 P3 PedestriansOnRoad caption on unit: printed 0.288, recount +0.28800, diff 0.00000
+ok       Q3 P3 PedestriansOnRoad B3 on unit: printed 0.211, recount +0.21131, diff 0.00031
+ok       Q3 P3 PedestriansOnRoad share: printed +0.015, recount +0.01534, diff 0.00034
+ok       Q3 P3 PedestriansOnRoad share low: printed -0.002, recount -0.00232, diff 0.00032
+ok       Q3 P3 PedestriansOnRoad share high: printed 0.037, recount +0.03719, diff 0.00019
+ok       Q3 P3 PedestriansOnRoad word: printed neither, recount neither
+ok       Q3 P3 PedestriansOnRoad lead without: printed +0.045, recount +0.04453, diff 0.00047
+ok       Q3 P3 PedestriansOnRoad lead without low: printed -0.100, recount -0.10027, diff 0.00027
+ok       Q3 P3 PedestriansOnRoad lead without high: printed 0.128, recount +0.12764, diff 0.00036
+ok       Q3 P3 PedestriansOnRoad caption ratio without: printed 2.11, recount +2.10538, diff 0.00462
+ok       Q3 P3 PedestriansOnRoad B3 ratio without: printed 1.58, recount +1.58020, diff 0.00020
+ok       Q3 P3 RightConstruction caption on unit: printed 0.070, recount +0.07037, diff 0.00037
+ok       Q3 P3 RightConstruction B3 on unit: printed 0.136, recount +0.13592, diff 0.00008
+ok       Q3 P3 RightConstruction share: printed -0.013, recount -0.01311, diff 0.00011
+ok       Q3 P3 RightConstruction share low: printed -0.058, recount -0.05800, diff 0.00000
+ok       Q3 P3 RightConstruction share high: printed 0.025, recount +0.02496, diff 0.00004
+ok       Q3 P3 RightConstruction word: printed neither, recount neither
+ok       Q3 P3 RightConstruction lead without: printed +0.080, recount +0.08009, diff 0.00009
+ok       Q3 P3 RightConstruction lead without low: printed -0.065, recount -0.06526, diff 0.00026
+ok       Q3 P3 RightConstruction lead without high: printed 0.148, recount +0.14850, diff 0.00050
+ok       Q3 P3 RightConstruction caption ratio without: printed 2.62, recount +2.61789, diff 0.00211
+ok       Q3 P3 RightConstruction B3 ratio without: printed 1.72, recount +1.71774, diff 0.00226
+ok       Q3 P2 lead: printed +0.056, recount +0.05631, diff 0.00031
+ok       Q3 P2 caption ratio: printed 2.27, recount +2.26511, diff 0.00489
+ok       Q3 P2 B3 ratio: printed 1.71, recount +1.70683, diff 0.00317
+ok       Q3 P2 floor: printed 0.1009, recount +0.10086, diff 0.00004
+ok       Q3 P2 Animals caption on unit: printed 0.287, recount +0.28734, diff 0.00034
+ok       Q3 P2 Animals B3 on unit: printed 0.329, recount +0.32870, diff 0.00030
+ok       Q3 P2 Animals share: printed -0.008, recount -0.00827, diff 0.00027
+ok       Q3 P2 Animals share low: printed -0.040, recount -0.03954, diff 0.00046
+ok       Q3 P2 Animals share high: printed 0.029, recount +0.02935, diff 0.00035
+ok       Q3 P2 Animals word: printed neither, recount neither
+ok       Q3 P2 Animals lead without: printed +0.082, recount +0.08194, diff 0.00006
+ok       Q3 P2 Animals lead without low: printed 0.028, recount +0.02790, diff 0.00010
+ok       Q3 P2 Animals lead without high: printed 0.147, recount +0.14688, diff 0.00012
+ok       Q3 P2 Animals caption ratio without: printed 2.17, recount +2.16600, diff 0.00400
+ok       Q3 P2 Animals B3 ratio without: printed 1.34, recount +1.34031, diff 0.00031
+ok       Q3 P2 BadParking caption on unit: printed 0.131, recount +0.13090, diff 0.00010
+ok       Q3 P2 BadParking B3 on unit: printed 0.107, recount +0.10691, diff 0.00009
+ok       Q3 P2 BadParking share: printed +0.005, recount +0.00480, diff 0.00020
+ok       Q3 P2 BadParking share low: printed -0.019, recount -0.01858, diff 0.00042
+ok       Q3 P2 BadParking share high: printed 0.031, recount +0.03063, diff 0.00037
+ok       Q3 P2 BadParking word: printed neither, recount neither
+ok       Q3 P2 BadParking lead without: printed +0.064, recount +0.06418, diff 0.00018
+ok       Q3 P2 BadParking lead without low: printed 0.019, recount +0.01926, diff 0.00026
+ok       Q3 P2 BadParking lead without high: printed 0.120, recount +0.12008, diff 0.00008
+ok       Q3 P2 BadParking caption ratio without: printed 2.51, recount +2.50702, diff 0.00298
+ok       Q3 P2 BadParking B3 ratio without: printed 1.87, recount +1.87016, diff 0.00016
+ok       Q3 P2 CustomObstacles caption on unit: printed 0.389, recount +0.38891, diff 0.00009
+ok       Q3 P2 CustomObstacles B3 on unit: printed 0.158, recount +0.15811, diff 0.00011
+ok       Q3 P2 CustomObstacles share: printed +0.046, recount +0.04616, diff 0.00016
+ok       Q3 P2 CustomObstacles share low: printed 0.015, recount +0.01470, diff 0.00030
+ok       Q3 P2 CustomObstacles share high: printed 0.077, recount +0.07719, diff 0.00019
+ok       Q3 P2 CustomObstacles word: printed for, recount for
+ok       Q3 P2 CustomObstacles lead without: printed +0.012, recount +0.01195, diff 0.00005
+ok       Q3 P2 CustomObstacles lead without low: printed -0.031, recount -0.03119, diff 0.00019
+ok       Q3 P2 CustomObstacles lead without high: printed 0.076, recount +0.07601, diff 0.00001
+ok       Q3 P2 CustomObstacles caption ratio without: printed 1.93, recount +1.92855, diff 0.00145
+ok       Q3 P2 CustomObstacles B3 ratio without: printed 1.81, recount +1.80567, diff 0.00433
+ok       Q3 P2 FullyBlocked caption on unit: printed 0.142, recount +0.14153, diff 0.00047
+ok       Q3 P2 FullyBlocked B3 on unit: printed 0.076, recount +0.07637, diff 0.00037
+ok       Q3 P2 FullyBlocked share: printed +0.013, recount +0.01303, diff 0.00003
+ok       Q3 P2 FullyBlocked share low: printed 0.001, recount +0.00115, diff 0.00015
+ok       Q3 P2 FullyBlocked share high: printed 0.047, recount +0.04650, diff 0.00050
+ok       Q3 P2 FullyBlocked word: printed for, recount for
+ok       Q3 P2 FullyBlocked lead without: printed +0.054, recount +0.05409, diff 0.00009
+ok       Q3 P2 FullyBlocked lead without low: printed -0.002, recount -0.00176, diff 0.00024
+ok       Q3 P2 FullyBlocked lead without high: printed 0.119, recount +0.11911, diff 0.00011
+ok       Q3 P2 FullyBlocked caption ratio without: printed 2.43, recount +2.43318, diff 0.00318
+ok       Q3 P2 FullyBlocked B3 ratio without: printed 1.91, recount +1.90710, diff 0.00290
+ok       Q3 P2 PedestriansOnRoad caption on unit: printed 0.194, recount +0.19359, diff 0.00041
+ok       Q3 P2 PedestriansOnRoad B3 on unit: printed 0.191, recount +0.19065, diff 0.00035
+ok       Q3 P2 PedestriansOnRoad share: printed +0.001, recount +0.00059, diff 0.00041
+ok       Q3 P2 PedestriansOnRoad share low: printed -0.026, recount -0.02551, diff 0.00049
+ok       Q3 P2 PedestriansOnRoad share high: printed 0.028, recount +0.02792, diff 0.00008
+ok       Q3 P2 PedestriansOnRoad word: printed neither, recount neither
+ok       Q3 P2 PedestriansOnRoad lead without: printed +0.070, recount +0.06965, diff 0.00035
+ok       Q3 P2 PedestriansOnRoad lead without low: printed 0.012, recount +0.01221, diff 0.00021
+ok       Q3 P2 PedestriansOnRoad lead without high: printed 0.143, recount +0.14346, diff 0.00046
+ok       Q3 P2 PedestriansOnRoad caption ratio without: printed 2.28, recount +2.27656, diff 0.00344
+ok       Q3 P2 PedestriansOnRoad B3 ratio without: printed 1.61, recount +1.60800, diff 0.00200
+ok       Q4 27 to 29 (a): printed +0.051, recount +0.05096, diff 0.00004
+ok       Q4 27 to 29 (a) low: printed -0.061, recount -0.06110, diff 0.00010
+ok       Q4 27 to 29 (a) high: printed 0.121, recount +0.12131, diff 0.00031
+ok       Q4 27 to 29 (b): printed +0.043, recount +0.04315, diff 0.00015
+ok       Q4 27 to 29 (b) low: printed -0.073, recount -0.07315, diff 0.00015
+ok       Q4 27 to 29 (b) high: printed 0.113, recount +0.11302, diff 0.00002
+ok       Q4 27 to 29 (c): printed +0.023, recount +0.02337, diff 0.00037
+ok       Q4 27 to 29 (c) low: printed -0.056, recount -0.05565, diff 0.00035
+ok       Q4 27 to 29 (c) high: printed 0.080, recount +0.08010, diff 0.00010
+ok       Q4 27 to 29 groups step: printed -0.008, recount -0.00781, diff 0.00019
+ok       Q4 27 to 29 units step: printed -0.020, recount -0.01978, diff 0.00022
+ok       Q4 30 + 31 (a): printed +0.056, recount +0.05631, diff 0.00031
+ok       Q4 30 + 31 (a) low: printed 0.013, recount +0.01343, diff 0.00043
+ok       Q4 30 + 31 (a) high: printed 0.111, recount +0.11130, diff 0.00030
+ok       Q4 30 + 31 (b): printed +0.043, recount +0.04286, diff 0.00014
+ok       Q4 30 + 31 (b) low: printed -0.003, recount -0.00282, diff 0.00018
+ok       Q4 30 + 31 (b) high: printed 0.091, recount +0.09064, diff 0.00036
+ok       Q4 30 + 31 (c): printed +0.003, recount +0.00290, diff 0.00010
+ok       Q4 30 + 31 (c) low: printed -0.033, recount -0.03252, diff 0.00048
+ok       Q4 30 + 31 (c) high: printed 0.047, recount +0.04679, diff 0.00021
+ok       Q4 30 + 31 groups step: printed -0.013, recount -0.01344, diff 0.00044
+ok       Q4 30 + 31 units step: printed -0.040, recount -0.03997, diff 0.00003
+ok       text: header H28 lead: printed +0.021, recount +0.02080, diff 0.00020
+ok       text: header H28 low: printed -0.027, recount -0.02704, diff 0.00004
+ok       text: header H28 high: printed 0.062, recount +0.06178, diff 0.00022
+ok       text: answer 1 smallest change: printed -0.016, recount -0.01648, diff 0.00048
+ok       text: answer 1 largest change: printed +0.006, recount +0.00556, diff 0.00044
+ok       text: answer 2 seed 28: printed +0.041, recount +0.04061, diff 0.00039
+ok       text: answer 2 seed 29: printed +0.038, recount +0.03841, diff 0.00041
+ok       text: answer 2 seed 30: printed +0.004, recount +0.00400, diff 0.00000
+ok       text: answer 2 seed 31: printed +0.007, recount +0.00662, diff 0.00038
+ok       text: answer 2 seed 27: printed -0.009, recount -0.00876, diff 0.00024
+ok       text: answer 3 share: printed +0.027, recount +0.02702, diff 0.00002
+ok       text: answer 3 lead: printed +0.021, recount +0.02080, diff 0.00020
+ok       text: answer 3 without: printed -0.010, recount -0.00952, diff 0.00048
+ok       text: answer 3 P5 share low: printed 0.008, recount +0.00828, diff 0.00028
+ok       text: answer 3 P3 share low: printed 0.006, recount +0.00613, diff 0.00013
+ok       text: answer 3 min caption ratio without a unit: printed 1.93, recount +1.92855, diff 0.00145
+ok       text: answer 4 P2 with P5 groups and units: printed +0.003, recount +0.00290, diff 0.00010
+ok       text: answer 4 low: printed -0.033, recount -0.03252, diff 0.00048
+ok       text: answer 4 high: printed 0.047, recount +0.04679, diff 0.00021
+ok       text: Q2 seed 29 P3 low (-0.0001): printed -0.0001, recount -0.00014, diff 0.00004
+ok       text: Q3 note Animals read.py median: printed 0.175, recount +0.17517, diff 0.00017
+ok       text: Q3 note Animals median run: printed 0.196, recount +0.19596, diff 0.00004
+ok       text: Q3 carrier P5 caption ratio without: printed 2.09, recount +2.08885, diff 0.00115
+ok       text: Q3 carrier P3 caption ratio without: printed 2.10, recount +2.10122, diff 0.00122
+ok       text: Q3 carrier P2 caption ratio without: printed 1.93, recount +1.92855, diff 0.00145
+ok       text: Q3 P3 PedestriansOnRoad ratio without: printed 2.11, recount +2.10538, diff 0.00462
+ok       text: Q3 concern 320 P5: printed 2.36, recount +2.36395, diff 0.00395
+ok       text: Q3 concern 320 P2: printed 2.28, recount +2.27656, diff 0.00344
+ok       text: Q3 PedestriansOnRoad share P5: printed +0.002, recount +0.00226, diff 0.00026
+ok       text: Q3 PedestriansOnRoad share P3: printed +0.015, recount +0.01534, diff 0.00034
+ok       text: Q3 PedestriansOnRoad share P2: printed +0.001, recount +0.00059, diff 0.00041
+ok       text: Q3 P3 FullyBlocked share low: printed -0.127, recount -0.12743, diff 0.00043
+ok       text: Q3 P3 FullyBlocked share high: printed 0.064, recount +0.06375, diff 0.00025
+ok       text: Q3 P2 FullyBlocked share low: printed 0.001, recount +0.00115, diff 0.00015
+ok       text: Q3 P2 FullyBlocked share high: printed 0.047, recount +0.04650, diff 0.00050
+ok       text: S1 dropping 29 on P3: printed -0.004, recount -0.00375, diff 0.00025
+ok       text: S1 seed 29 under P3 groups: printed +0.066, recount +0.06574, diff 0.00026
+ok       text: S2 dropping 30: printed -0.001, recount -0.00075, diff 0.00025
+ok       text: S2 dropping 31: printed +0.003, recount +0.00257, diff 0.00043
+ok       text: S2 largest drop seed 28: printed -0.016, recount -0.01648, diff 0.00048
+ok       text: S3 dropping 29 on P5: printed -0.002, recount -0.00228, diff 0.00028
+ok       text: S3 largest lift seed 27: printed +0.006, recount +0.00556, diff 0.00044
+ok       text: closing P3 lead: printed +0.051, recount +0.05096, diff 0.00004
+ok       text: closing P2 lead: printed +0.056, recount +0.05631, diff 0.00031
+ok       text: MC P2 round 2 low: printed 0.002, recount +0.00217, diff 0.00017
+ok       text: MC PedestrianCrowd P5 high: printed 0.000, recount +0.00000, diff 0.00000
+ok       text: MC PedestriansOnRoad P3 low: printed -0.002, recount -0.00232, diff 0.00032
+ok       text: MC P2 without FullyBlocked low: printed -0.002, recount -0.00176, diff 0.00024
+ok       text: MC ladder (b) 30 + 31 low: printed -0.003, recount -0.00282, diff 0.00018
+ok       text: MC P5 without 27 round 2 low: printed -0.008, recount -0.00783, diff 0.00017
+ok       text: CustomObstacles failing routes (44): printed 44, recount 44
+ok       text: FullyBlocked failing routes on P3 (10): printed 10, recount 10
