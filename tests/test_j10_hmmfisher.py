@@ -141,7 +141,7 @@ def _fisher_plant(seed: int, d_ratio: float = D_RATIO):
 
 
 _PLANT_CACHE: dict[int, dict] = {}
-_MEASURED = Path("/tmp/ar-j10/measured.jsonl")
+_MEASURED = Path(tempfile.gettempdir()) / "ar-j10/measured.jsonl"
 
 
 def _jsonable(value):

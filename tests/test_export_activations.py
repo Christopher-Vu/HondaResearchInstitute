@@ -37,7 +37,8 @@ def write_route(root, route_id, records, *, status="Completed", infractions=None
                 **capture_extra}, route / "capture/steps.pt")
     result = {"_checkpoint": {"records": [{
         "route_id": f"RouteScenario_{route_id}_rep0", "status": status, "town_name": "Town05",
-        "infractions": infractions or {}, "scores": {"score_route": 100}, "meta": {"duration_game": 12.0}}]}}
+        "infractions": infractions or {}, "scores": {"score_route": 100, "score_penalty": 1.0, "score_composed": 100.0},
+        "meta": {"duration_game": 12.0}}]}}
     (route / "result.json").write_text(json.dumps(result))
     return route
 

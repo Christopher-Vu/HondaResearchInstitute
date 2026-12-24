@@ -1,6 +1,7 @@
 """submit.sh must hand sbatch options to sbatch, not to the job script."""
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,6 +11,10 @@ def submit(tmp_path, *args):
     fake = tmp_path / "sbatch"
     fake.write_text('#!/usr/bin/env bash\nprintf "%s\\n" "$@"\n', newline="\n")
     fake.chmod(0o755)
+    # submit.sh reads its config with the first python3 on PATH; give it the one these tests run under, which has PyYAML.
+    python = tmp_path / "python3"
+    python.write_text(f'#!/usr/bin/env bash\nexec "{sys.executable}" "$@"\n', newline="\n")
+    python.chmod(0o755)
     environment = os.environ | {"PATH": f"{tmp_path}:{os.environ['PATH']}"}
     return subprocess.run(["bash", "scripts/submit.sh", *args], cwd=ROOT, env=environment,
                           capture_output=True, text=True, check=True).stdout.splitlines()
