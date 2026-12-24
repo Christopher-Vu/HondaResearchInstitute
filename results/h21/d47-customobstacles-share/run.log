@@ -1,0 +1,40 @@
+{
+ "gate": {
+  "G1_d46_share": 1.1102230246251565e-16,
+  "G4_r37_reverse_ties": 4.2915228935444527e-07,
+  "G2_G3_G5": "asserted inline (credits, subsets, weight 0 against rebuilt pools, read-*.json)"
+ },
+ "seconds": 14.0,
+ "statements": {
+  "P5": {
+   "R1_customobstacles_carries_round2": true,
+   "R2_same_groups_do_the_work": {
+    "median_jaccard": 0.6201298701298701,
+    "pairs": 36,
+    "min": 0.4375,
+    "max": 0.9259259259259259,
+    "holds": true
+   }
+  },
+  "P3": {
+   "R1_customobstacles_carries_round2": true,
+   "R2_same_groups_do_the_work": {
+    "median_jaccard": 0.71875,
+    "pairs": 36,
+    "min": 0.4423076923076923,
+    "max": 0.9393939393939394,
+    "holds": true
+   }
+  },
+  "P2": {
+   "R1_customobstacles_carries_round2": true,
+   "R2_same_groups_do_the_work": {
+    "median_jaccard": 0.7419354838709677,
+    "pairs": 36,
+    "min": 0.4230769230769231,
+    "max": 0.9583333333333334,
+    "holds": true
+   }
+  }
+ }
+}
