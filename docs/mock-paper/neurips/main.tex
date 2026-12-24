@@ -13,11 +13,11 @@
 % the two plans and docs/STATUS.md, later review rounds added results/h27/, results/h27b/,
 % docs/research/experiments/, results/h21/*/report.md and docs/JOURNAL.md entries
 % (review 2026-12-09 r10 fix (d), concern 64). No UniAD data file was read for this draft. Citations: ./refs.bib started as the
-% docs/paper/refs.bib entries cited for the same claim; per its header (cite audit r18), 20 of its 38 entries match
-% docs/paper/refs.bib, 11 were corrected or completed against primary records, and 7 are cited only here (review r19;
-% counts updated by cite audit r15 after r14 completed jia2024bench2drive, by cite audit r17 after it added
-% Renz2025cvpr's DOI, and by cite audit r18 after it moved gupta2025caption to its IROS 2026 record, each rechecked with
-% a field-by-field diff).
+% docs/paper/refs.bib entries cited for the same claim. It no longer is one: reviews r38 and r47 added entries that
+% docs/paper does not have. Counted in review r52 (2026-12-24) by a field-by-field comparison of the two files: of its 45
+% entries, all cited here, 31 are also in docs/paper/refs.bib, 15 of them identical and 16 corrected or completed
+% against primary records (4 of the 16 by review r44's case braces and pages, which the refs.bib header does not
+% list), and 14 are cited only here. Each entry's comment gives its record.
 %
 % Build: mkdir -p "$TMPDIR/np" && tectonic -X compile main.tex --outdir "$TMPDIR/np"
 \documentclass{article}
@@ -141,6 +141,7 @@ into groups that share a cause: collisions with pedestrians walking in the lane,
 crashes into an object that blocks the whole road, and so on.
 % cite audit r37 P1, applied r47: "stalls in front of a fully blocked road" named the right behaviour as the failure: in Fail2Drive's FullyBlocked "An object blocks the entire road, forcing the ego vehicle to stop and wait 60 seconds" (arXiv 2604.08535v1 HTML, App. A, read r47); on the dev pool all 11 failing FullyBlocked routes are collisions, 8 with a vehicle and 3 with the layout (results/h21/failure-type-null/report.md:51, read r47)
 % review 2026-12-10 r14 fix (b), concern 85: "The usual way" claimed a field-wide practice with no source; no citation is added because this draft cites only what docs/paper cites for the same claim (header, lines 15-16)
+% review 2026-12-24 r52 (cite audit r38, Method notes): the reason above is out of date; the draft now also cites 14 sources that docs/paper does not (header). "One way to get such groups" claims no field-wide practice, so it still needs no citation
 One way to get such
 groups is to write a list of candidate factors and measure how much the policy
 degrades along each. That finds only the failures someone already thought to
@@ -239,8 +240,9 @@ types of a driving benchmark. The closest unit is that of
 % review 2026-12-20 r38 fix (c), concern 238 (r26/r27 owner item): Gupta et al. also score their modes against known ones: "Recovery scored against RoboFail's expert-defined failure modes (similarity heatmaps against BERTopic baselines)" (docs/step0-trackA-findings.md:229, read from the arXiv HTML of 2506.06570v4; PRD.md:363 "Evaluated on RoboFail against expert-defined failure modes"); the v4 abstract (arXiv API, 2026-12-20) says only that the taxonomies are "consistent, interpretable, and useful in practice"; not re-read in full here; paid for in the paragraph, no fact lost: Domino's second \citep (cited by name two sentences earlier) is cut, "Our unit differs from all of these: it is" became "Unlike all of these, our unit is", "from the logs of failed trajectories" became "from failure logs" (abstract: "raw failure logs"), and "Their approach is the basis of our caption row" became "Our caption row follows their approach"; the reference list pays for do2026sphinx by moving four printed notes into refs.bib comments (see its header)
 % cite audit r34 (2026-12-20): both Gupta et al. claims re-read today in the arXiv HTML of 2506.06570v4 (fetched 2026-12-20): Sec. V-A, Fig. 4 "Heatmaps showing semantic similarity between the RoboFail expert-defined failure modes (columns) and the discovered clusters (rows)", scored by cluster precision against "RoboFail's taxonomy" (manipulation only, which the sentence does not deny), so "compare these with expert-defined ones" holds; for the search paragraph's "targeted data beat as much uniform data in indoor navigation": "For the indoor navigation system ... The policy is then fine-tuned on the dataset containing 40K additional samples. Consequently, failure rates in sampled trajectories reduce from 46% to 18% ... fine-tuning with an equal number of uniformly collected samples reduces the failure rate only to 34%"; both supported (results/h21/cite-audit-neurips-20261220-r34.md)
 \citet{gupta2025caption}, who infer failure explanations from robot failure logs
-and dashcam crash videos with vision-language reasoning, cluster them into failure modes and, for robots, compare
+and dashcam crash videos with vision-language reasoning, cluster them into failure modes and compare
 these with expert-defined ones. Our caption row adapts their approach, with frames up to the failure only.
+% review 2026-12-24 r52, cite audit r38 R1 (P, item 3): ", for robots," cut, being too broad (indoor navigation, a robot domain, has no expert comparison) and too narrow (crash clusters are compared). Re-read here in export.arxiv.org/pdf/2506.06570v4 (fetched 2026-12-24), Sec. V: "In the manipulation domain, where expert-defined taxonomies are available, we quantitatively evaluate ... taxonomy alignment ... In the driving and navigation domains, where large-scale expert annotations are unavailable, we assess qualitative coherence"; Sec. V-B: "the taxonomy closely aligns with the U.S. DoT Volpe Center's pre-crash typology [40]". So r47's tag below ("RoboFail only") is corrected: the manipulation comparison is scored, the crash one qualitative
 % cite audit r37 P14, applied r47 with "adapts": Gupta et al. pick frames before and after the failure by change points ("Each sequence contains frames preceding and following the failure time index"; "bidirectional, embedding-space change-point selection centered at the failure"); ours takes the last 4 frames at or before the failure step (docs/prereg-views.md, The caption row)
 % review 2026-12-23 r47, concern 299: "failure logs" hid that they also work on driving: Sec. V, "(ii) real-world dashcam videos of car crashes" (Nexar, 1,500 videos), V-B; the expert-defined comparison is RoboFail only (V-A) (arXiv 2506.06570v4 HTML, read r47)
 
@@ -378,6 +380,7 @@ activations, two read what the plan counts as fleet logs, and one reads camera
 frames through an outside model. Several rows share one recipe, which we call
 m03.
 % cite audit r11 (r10 item 4): principal components stay uncited on purpose: a standard step that makes no claim about any paper, and docs/paper cites no PCA source for it (header, lines 15-16)
+% review 2026-12-24 r52: "header, lines 15-16" is out of date (the draft now cites 14 sources docs/paper does not); the first reason, a standard step that claims nothing about a paper (randomized PCA is cited where Appendix E names it), still holds
 % design: PCA 32, cuts 2, 3, 5, up to 10 axes (docs/paper/methods.tex, The core recipe, m03) -- tag reused from ../main.tex
 % review 2026-12-10 r15 fix (a), concern 92: the code standardises the 32 components again before Ward, lists the clusters in cut order, largest first within a cut, and under amendment A2 continues the cuts (6, 7, ...) until 10 distinct clusters; "the distinct clusters, largest first ... up to 10" described none of the three (docs/research/experiments/f2d-dev-simlingo/cache_methods.py:15-16, :50-54, :76-77, :180; f2d-unpooled/unpooled_methods.py:78-79; docs/prereg-fail2drive.md:174-177; docs/prereg-views.md:104, "A2 distinct axes"; uniad_read.sh:128-134 builds every UniAD activation row with cache_methods.py)
 % review 2026-12-20 r40 fix (a), concern 247 (code audit r32 item 1): cache_methods.py calls PCA(n_components, random_state=seed) with the solver left on "auto"; sklearn 1.9.0's rule picks "randomized" when max(shape) > 500, n_components < 0.8 min(shape) and not (features <= 1000 and samples >= 10 x features), which holds for 593 x 896 and 393 x 896 (measured by r32: 7 power iterations at 32 components, 4 at 64); exact PCA keeps the stored m23 axes on H21b and H27-3 but not 3 of 10 on two-seed H27 (results/h21/code-audit-20261220-r32.md, item (a); docs/WHAT_BROKE.md 2026-12-20); test-pool, TF++ and UniAD shapes not run (inference from the rule only), so the text names the solver without a pool
@@ -700,7 +703,8 @@ of its rounds. This post hoc analysis was added after all scores had
 % [superseded in part by a later r42 line; marked in review 2026-12-20 r44, consistency r6 item 1: the count is 39, not 38] review 2026-12-20 r41 fix (c), concern 251: the count of post hoc checks was given only in Section 6, Appendix G and checklist item 7, while this section prints nine of them (selection-inflation, h27-selection-inflation, best-of-n-null, pool-size, h27-pool-size, h27-three-seed-robust, h27-three-seed-bca, h27-seed-pairs, h27-window-topk; tags below) with no word on how many there are; 38 and "all descriptive" as in Section 6 (folder list in its tag); none is corrected (Section 6, "Many intervals, none corrected"; checklist item 7); the chance floor itself (chance-floor) is not among the 38; H27's locked reading is not post hoc and is not counted; fits on the paragraph's last line, so no line is added
 % review 2026-12-20 r42 fix (c), concern 257: 38 -> 39 (results/h21/paired-gap-coverage/ (D39; post hoc, descriptive; protocol 8d5ca84d 2026-12-20 10:54 PT before run.py and tests 67c8b884, results 7be1c164), now printed in this section's H27 paragraph and in Appendix E); this section now prints ten of the 39 (r41's nine plus paired-gap-coverage)
 % review 2026-12-20 r45 fix (c), concern 277: 39 -> 40 (results/h21/paired-gap-coverage-size/ (D41; post hoc, descriptive; protocol 6629ece9 2026-12-20 15:50 PT before run.py and tests 52e65e20 15:57 PT, results and report 65901274 16:33 PT), now printed in this section's H27 paragraph and in Appendix E, r37's rule); this section now prints eleven of the 40 (r42's ten plus paired-gap-coverage-size)
-been seen and is descriptive. So are Section~\ref{sec:discussion}'s 45 dev-pool and fresh-seed
+% review 2026-12-24 r52, task (3): 45 -> 46: d46-h28-seeds-units (D46, protocol 5d733478 2026-12-24 05:28 PT committed alone before run.py, result 23845874 05:37 PT), printed in Appendix E's H28 paragraph; code audit r37's tie-order reading has no protocol and is named apart in Appendix G, as H27b's recount is; same count in Section 4.2, Appendix G, checklist item 7 and the Timeline
+been seen and is descriptive. So are Section~\ref{sec:discussion}'s 46 dev-pool and fresh-seed
 checks, none corrected. A row's \emph{retention} is its floor ratio on UniAD over
 its floor ratio on SimLingo.
 
@@ -1118,7 +1122,8 @@ beating behaviour can be a weak bar. Appendix~\ref{app:limits} gives each limit 
   % review 2026-12-20 r42 fix (c), concern 257: 38 -> 39 (results/h21/paired-gap-coverage/ (D39; post hoc, descriptive; protocol 8d5ca84d 2026-12-20 10:54 PT before run.py and tests 67c8b884, results 7be1c164), printed in Section 4.2 and Appendix E; folder list in Section 6's tag; D40, test-pool-local-checks, is a source tag on Table 1 only and is not counted)
   % review 2026-12-20 r45 fix (c), concern 277: 39 -> 40 (results/h21/paired-gap-coverage-size/ (D41; post hoc, descriptive; protocol 6629ece9 2026-12-20 15:50 PT before run.py and tests 52e65e20 15:57 PT, results and report 65901274 16:33 PT), printed in Section 4.2 and Appendix E; folder list above; test -f protocol.md holds for all 39 folders and results/h27/fixed-units; D40, test-pool-local-checks, stays a source tag only)
   \item \textbf{Many intervals, none corrected.} The final table holds 42
-        intervals; two exclude 0 by only 0.002. The 45 post hoc checks of the
+        % review 2026-12-24 r52, task (3): 45 -> 46: d46-h28-seeds-units (D46, protocol 5d733478 2026-12-24 05:28 PT committed alone before run.py, result 23845874 05:37 PT), printed in Appendix E's H28 paragraph; code audit r37's tie-order reading has no protocol and is named apart in Appendix G, as H27b's recount is; same count in Section 4.2, Appendix G, checklist item 7 and the Timeline
+        intervals; two exclude 0 by only 0.002. The 46 post hoc checks of the
         dev pool and fresh seeds add more, all descriptive.
   % review 2026-12-24 r50, concern 330: 44 -> 45: H28's second round of descriptions (docs/research/experiments/h28-fresh-captions/second-round.md, committed be847861 2026-12-24 01:48 PT before its outputs, 1f275c3a), printed in Section 4.1 and Appendix E. H28's locked reading and the two secondary pools its protocol names are not post hoc and are not counted, as for H27b; its order-free look had no plan and is named apart in Appendix G, as H27b's recount is; same count in Section 4.2, Appendix G, checklist item 7 and the Timeline
   % review 2026-12-24 r49: 42 -> 44: h27b-pca-solver (D44, protocol 35ebec0d 2026-12-24 00:38 PT) and unit-reliance (D45, protocol 2f6f0760 2026-12-24 00:54 PT), both printed in Appendix E; h27b-check-20261224 is an audit without a protocol, named apart in Appendix G; D37 (h27-three-seed-unit-decomp) gave the dev and three-seed pairs first and D45 repeats them, so it stays uncounted; same count in Section 4.2, Appendix G, checklist item 7 and the Timeline
@@ -1706,14 +1711,19 @@ columns are post hoc; the last uses the first descriptions, and its primary inte
 
 On the primary pool the interval includes 0, so H28 reads ``not shown'' (Table~\ref{tab:h28}). Seeds 30 and 31 alone would read
 ``replicates'', but they are part of the primary pool, so they are not separate evidence, and there too the interval includes 0 without
-CustomObstacles ($+0.012$ $[-0.031, 0.076]$) or without FullyBlocked ($+0.054$ $[-0.002, 0.119]$). No row that the plan compares
+CustomObstacles ($+0.012$ $[-0.031, 0.076]$) or without FullyBlocked ($+0.054$ $[-0.002, 0.119]$), and, post hoc, with the five-seed groups and units ($+0.003$ $[-0.033, 0.047]$).
+% review 2026-12-24 r52, concern 338: measured, post hoc, descriptive (D46, protocol 5d733478 committed alone before run.py, result 23845874): seeds 30 and 31 scored with the five-seed pool's groups and units, +0.0029 [-0.033, 0.047]; with the five-seed groups and their own units +0.043 [-0.003, 0.091] (results/h21/d46-h28-seeds-units/results.json q4_which_seeds.ladder["30 + 31"]; report.md, section 4)
+No row that the plan compares
 with captions is told apart from them on the primary pool: caption minus the infraction log is $0.000$ $[-0.038, 0.036]$, minus m23
 $-0.048$ $[-0.108, 0.021]$ and minus \code{query-mean} $-0.027$ $[-0.083, 0.027]$. The caption row's ratio to the floor is 2.44, below m23's 3.14 and \code{query-mean}'s 2.84.
 % review 2026-12-24 r51, concern 336: measured, floor ratios on seeds 27-31, caption 2.4371, m23 3.1397, query-mean 2.8352, B3-infraction 2.4396 (results/h28/read-s27-31.json ratios)
 With each unit
 left out in turn the interval still includes 0; the lead is gone without CustomObstacles ($-0.010$ $[-0.068, 0.043]$)
 and also without FullyBlocked ($+0.002$ $[-0.034, 0.053]$), and it does not rest on PedestriansOnRoad ($+0.022$ $[-0.033, 0.070]$ without
-it). The test pool's lead was $+0.038$ $[0.006, 0.077]$ on seven units, six of them shared. H28 does not show that the two leads differ.
+it). Post hoc (D46), CustomObstacles holds the largest share of the lead on all three pools ($+0.027$ of the primary $+0.021$), and
+leaving out one seed at a time moves the primary lead by $-0.016$ to $+0.006$, every interval still including 0.
+% review 2026-12-24 r52, task (3): measured, post hoc, descriptive (D46, as above): per-unit shares add up to the lead in every draw; CustomObstacles' share 0.0270 of 0.0208 on seeds 27-31 (interval [0.008, 0.053], lower end within the report's Monte Carlo band, so not printed), 0.0334 of 0.0510 on 27-29 and 0.0462 of 0.0563 on 30-31, the largest share and the largest drop when left out on each pool; leave one seed out on 27-31: 27 +0.0264, 28 +0.0043, 29 +0.0185, 30 +0.0201, 31 +0.0234, changes -0.016 (seed 28) to +0.006 (seed 27), every interval includes 0 (results/h21/d46-h28-seeds-units/results.json q3_units.*.shares, q1_leave_one_seed_out.P5; report.md, Answers 1 and 3)
+The test pool's lead was $+0.038$ $[0.006, 0.077]$ on seven units, six of them shared. H28 does not show that the two leads differ.
 % measured: minus behaviour on seeds 27-31, m23 +0.0691 [-0.0007, 0.1247], query-mean +0.0482 [-0.0087, 0.0996], B3-infraction +0.0210 [-0.0096, 0.0503], m40 -0.0079, j09 -0.0192, img-mean-allseq -0.0089, every interval includes 0 (results/h28/read-s27-31.json rows); review 2026-12-24 r50, concern 332
 Captions are not alone in this: no row has an interval above 0 against behaviour on this pool (m23 $+0.069$ $[-0.001, 0.125]$, \code{query-mean}
 $+0.048$ $[-0.009, 0.100]$, the infraction log $+0.021$ $[-0.010, 0.050]$).
@@ -1727,7 +1737,9 @@ but the interval includes 0 without the Animals unit ($+0.069$ $[-0.009, 0.131]$
 ($+0.093$ $[0.033, 0.162]$, and $+0.053$ $[-0.005, 0.110]$ without Animals). On this metric captions are not told apart from m23
 ($+0.027$ $[-0.078, 0.126]$). This does not show that the order of caption groups, largest first, explains the small locked lead: the same groups in
 a random order score 0.182 against 0.167, a difference of $-0.014$ $[-0.041, 0.011]$, and on seeds 27 to 29 the size order scores above a random one
-($+0.040$ $[0.013, 0.071]$). The top-10 result is something to test on new drives, not a finding, because the measure was chosen after the locked score was read.
+($+0.040$ $[0.013, 0.071]$). Groups of equal size are ranked by name; in reverse name order the locked primary lead is $+0.016$ $[-0.029, 0.059]$ (post hoc), and no pool's word changes.
+% review 2026-12-24 r52, task (3): measured, post hoc (code audit r37, item d and summary): to_axes.py:37 breaks ties in group size by name; 26 of the 36 grouping runs have a tie; reversed ties give +0.0156 [-0.0286, 0.0587] on seeds 27-31, +0.047 [-0.065, 0.117] on 27-29 and +0.045 [0.005, 0.097] on 30-31, same words as the locked +0.021, +0.051, +0.056 (results/h21/code-audit-20261224-r37/pipeline.json h27.*.r1_ties_reversed and axes.*.size_ties; results/h21/code-audit-20261224-r37.md); an audit without a protocol, so not one of the counted post hoc checks; Appendix G names it among H28's group-order readings
+The top-10 result is something to test on new drives, not a finding, because the measure was chosen after the locked score was read.
 % measured (post hoc, no plan): random order = mean over all orders; every number from results/h28/check.md and check.json (check.py, 92ed9667); review 2026-12-24 r50, concern 334: the first draft of this paragraph repeated the H28 report's explanation, since withdrawn, that captions rank their groups badly
 
 H28 has the limits of every caption result here: the frames show the object that defines each type, and 34 of 59 group names on the primary pool match a
@@ -1872,6 +1884,7 @@ on the dev pool, whose seeds those intervals were built on.
 
 \paragraph{Rank transfer from the dev pool (post hoc, exploratory).}
 % cite audit r11 (r10 item 4): Spearman stays uncited on purpose: a named standard statistic used as a step, no claim about Spearman (1904), and docs/paper cites no source for it (header, lines 15-16)
+% review 2026-12-24 r52: "header, lines 15-16" is out of date (the draft now cites 14 sources docs/paper does not); the first reason, a standard step that claims nothing about a paper, still holds
 % measured (post hoc, exploratory): 24 rows, the 20 best H21b rows in VARIANTS.md plus B3-behaviour, B3-infraction, query-mean and img-mean-allseq; Spearman H21b against H27 0.21 [-0.25, 0.59] on the VARIANTS.md score (top-10 best match on CustomObstacles, PedestriansOnRoad and Wall) and 0.78 [0.47, 0.92] on the floor ratio; H21b top 5 minus the other 19 in mean drop 0.091 [0.018, 0.158] and 0.30 [0.17, 0.45]; floor-ratio top 5 j68, B3-infraction, query-mean, m23, j66; row bootstrap treats rows as independent while 17 of the 20 searched rows pool the whole-route L8 view, so intervals are too narrow; choosing the 20 on H21b pulls rho toward 0; 17 new H27 fits; rescores, not tries; H27's locked reading unchanged (results/h21/rank-transfer/report.md, Answer, Candidate set, Statistics, Limits; rank-transfer.json, recomputed in this review; protocol 426a433 before run.py 58a00d1, result ec09af8); review 2026-12-10 r14 fix (c), concern 87
 A later check, protocol first, rescored 24 rows on
 the dev pool and H27: the 20 best rows of the dev-pool search and four rows
@@ -2113,7 +2126,8 @@ Lane T's $p = 0.027$ misses the first step's
 P's $p = 0.43$ fails any level.
 % design: the plan fixes the negative H4 sentence "Driving score on Bench2Drive dropped by more than the 2-point margin (lower bound L)" (docs/prereg-closed-loop.md:192, section 8); measured: Lane P H4 -0.19 [-2.80, 2.40], bound -2.35 (checks-P.json) and -1.39 [-3.81, 1.01], bound -3.42 (checks-P-fixed.json): both point estimates are drops smaller than 2 and both intervals include 0; review 2026-12-11 r18 fix (c), concern 111
 % moved here from Section 5, review 2026-12-24 r48; source tags stay with Section 5's H4 passage (cite audit r15)
-In both lanes' H4 our runners keep CARLA Leaderboard~2.0's minimum-speed penalty, which Bench2Drive's own score drops.
+% review 2026-12-24 r52, cite audit r38 R4 (N, item 20): citation added. Re-read here in export.arxiv.org/pdf/2406.03877v3 (fetched 2026-12-24), Sec. 3.3: the speed check "is excluded from the driving score calculation"; App. F, Table 7, the penalties "designed by Leaderboard v2": "Too Slow 0.70"
+In both lanes' H4 our runners keep CARLA Leaderboard~2.0's minimum-speed penalty, which Bench2Drive's own score drops~\citep{jia2024bench2drive}.
 For Lane P's H4 we write that non-inferiority is not shown, in place of the
 plan's fixed sentence that the score ``dropped by more than the 2-point
 margin''. A lower bound below $-2$ does not rule out such a drop, but it does
@@ -2177,12 +2191,17 @@ sample of PlanT's released training set, is a different kind of control.
         % review 2026-12-20 r40 fix (c), concern 248: 37 -> 38 (D38, results/h21/pca-solver-sensitivity/, the exact-PCA reading printed in Appendix E; folder list in Section 6's tag)
         % review 2026-12-20 r42 fix (c), concern 257: 38 -> 39 (D39, paired-gap-coverage, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
         % review 2026-12-20 r45 fix (c), concern 277: 39 -> 40 (D41, paired-gap-coverage-size, protocol 6629ece9, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
-        The 45 post hoc checks, H27b's descriptive readings and its recount, and H28's secondary, order-free and group-order readings add more.
+        % review 2026-12-24 r52, task (3): 45 -> 46: d46-h28-seeds-units (D46, protocol 5d733478 2026-12-24 05:28 PT committed alone before run.py, result 23845874 05:37 PT), printed in Appendix E's H28 paragraph; code audit r37's tie-order reading has no protocol and is named apart in Appendix G, as H27b's recount is; same count in Section 4.2, Appendix G, checklist item 7 and the Timeline
+        The 46 post hoc checks, H27b's descriptive readings and its recount, and H28's secondary, order-free and group-order readings add more.
   % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
   % measured (cite audit r37, Findings 1; recounted r47 from infractions == {outside_route_lanes} in the committed or linked SimLingo routes.jsonl files): test pool 3 of 357, dev pool 3 of 174, two-seed H27 4 of 126; three-seed H27 6 of 188. Fail2Drive's tools/f2d_result_parser.py:15, IGNORED_INFRACTIONS_FOR_SUCCESS = {"min_speed_infractions", "outside_route_lanes"} (read r47). Decision r47: print it, because the rule defines every failing set and a reader who rescores with the benchmark's own script would get slightly different ones
   % review 2026-12-24 r49: H27b 0 of 127, counted the same way from results/savio/f2d-h27/res-s30-31/routes.jsonl (infractions == {outside_route_lanes} among routes with success false); the same count gives 4 of 126, 3 of 357 and 3 of 174 on the other pools
+  % review 2026-12-24 r52, cite audit r38 R2 (P, items 6 and 8): both files fetched here on 2026-12-24 by plain curl from raw.githubusercontent.com, branch main: autonomousvision/fail2drive tools/f2d_result_parser.py (sha256 a73d1b18...), line 15 IGNORED_INFRACTIONS_FOR_SUCCESS = {"min_speed_infractions", "outside_route_lanes"}, applied in is_success (lines 139-146); Thinklab-SJTU/Bench2Drive tools/merge_route_json.py (sha256 8ffc1a8d...), lines 20-25: a "Completed" or "Perfect" route succeeds unless an infraction list other than 'min_speed_infractions' is non-empty, so leaving the lane fails it. Paper: arXiv 2406.03877v3 Sec. 3.3 (export.arxiv.org PDF, fetched 2026-12-24) "A route is deemed successful if the ego vehicle reaches its destination without any rule infractions"; the speed check "is excluded from the driving score calculation". Commit ids of the two files were not read (no GitHub API call)
   \item \textbf{The failure rule.} Leaving the lane counts as a failure here, as
-        in Bench2Drive's rule, but Fail2Drive's own results parser ignores it. On
+        in Bench2Drive's rule, but Fail2Drive's own results parser (\code{tools/f2d\_result\_parser.py}) ignores it.
+        Bench2Drive's paper asks for no ``rule infractions'' and drops the speed check from its
+        score~\citep{jia2024bench2drive}; the exemption for low speed itself is in its merge script
+        (\code{tools/merge\_route\_json.py}). On
         SimLingo, 3 of the test pool's 357 failures, 3 of the dev pool's 174 and
         4 of H27's 126 are of that kind alone, and none of H27b's 127. The other models were not counted,
         and nothing was rescored under the parser's rule.
@@ -2429,7 +2448,8 @@ Date & Event \\
 % review 2026-12-24 r49: the last post hoc checks are D44 and D45 (2026-12-24 PT), so this row moves below H27b's; the recount (results/h21/h27b-check-20261224/) is the same date
 % date: protocol 7c8b2b77 2026-12-24 01:34 PT, result 6bbb8252 01:48 PT; second round planned be847861, read 1f275c3a 01:57 PT (git log -- results/h28 docs/research/experiments/h28-fresh-captions); a read, so it has its own row under r37's rule; review 2026-12-24 r50
 2026-12-24 & H28 planned and read on fresh SimLingo seeds 27 to 31: caption lead not shown \\
-2026-12-24 & 45 post hoc checks of the dev pool and fresh seeds since 2026-12-07, and H27b's recount \\
+% review 2026-12-24 r52, task (3): 45 -> 46: d46-h28-seeds-units (D46, protocol 5d733478 2026-12-24 05:28 PT committed alone before run.py, result 23845874 05:37 PT), printed in Appendix E's H28 paragraph; code audit r37's tie-order reading has no protocol and is named apart in Appendix G, as H27b's recount is; same count in Section 4.2, Appendix G, checklist item 7 and the Timeline
+2026-12-24 & 46 post hoc checks of the dev pool and fresh seeds since 2026-12-07, and H27b's recount \\
 % review 2026-12-09 r11 fix (d): the open row moved below the last dated row
 Open & Independent rescore and the chance rival: wait for the rows' groups \\
 \bottomrule
@@ -2557,7 +2577,8 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   % review 2026-12-20 r40 fix (c), concern 248: 37 -> 38 (D38, results/h21/pca-solver-sensitivity/, the exact-PCA reading printed in Appendix E; folder list in Section 6's tag)
   % review 2026-12-20 r42 fix (c), concern 257: 38 -> 39 (D39, paired-gap-coverage, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
   % review 2026-12-20 r45 fix (c), concern 277: 39 -> 40 (D41, paired-gap-coverage-size, protocol 6629ece9, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
-  The 42 final intervals, those of the 45 post hoc checks, H27b's and H28's are not
+  % review 2026-12-24 r52, task (3): 45 -> 46: d46-h28-seeds-units (D46, protocol 5d733478 2026-12-24 05:28 PT committed alone before run.py, result 23845874 05:37 PT), printed in Appendix E's H28 paragraph; code audit r37's tie-order reading has no protocol and is named apart in Appendix G, as H27b's recount is; same count in Section 4.2, Appendix G, checklist item 7 and the Timeline
+  The 42 final intervals, those of the 46 post hoc checks, H27b's and H28's are not
   corrected for each other (Section~\ref{sec:discussion}).
 
 \checkitem{Experiments compute resources}
