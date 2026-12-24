@@ -3,6 +3,29 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — D47: what inside CustomObstacles carries H28's caption share
+
+D46 found that one unit (a scored failure category), CustomObstacles, carries the caption row's small lead over B3-behaviour on
+fresh SimLingo seeds 27 to 31. D47 is a post hoc, descriptive look inside that unit. It cannot change H28's `not_shown`. The
+protocol was committed first (0e5bb005). A first attempt ran this morning and stopped at a usage limit; this session merged its
+protocol, reran its code from scratch, got the same numbers, and wrote the report
+(`results/h21/d47-customobstacles-share/report.md`).
+
+- **What carries the share (measured).** In each grouping run one tight caption group does the work. It names hitting a static
+  obstacle, sits at rank 1 to 3, and matches the unit's failing routes with Jaccard 0.30 to 0.48 (Jaccard: shared routes over
+  all routes in either set). B3-behaviour's best group matches at 0.18 to 0.20 and only at rank 9 or 10. So the share comes from
+  a better match, not an earlier one.
+- **It is not one pair of routes.** Removing any one of the unit's 10 route pairs moves the share by at most 0.0097. Bringing it
+  to 0 takes 7 to 10 pairs. The reverse tie order from code audit r37 barely moves it, and the second round of captions puts the
+  work in the same groups.
+- **A gate check failed, and the first attempt had hidden it.** Removing a pair by weight 0 and rebuilding the pool without it
+  should give the same numbers. For one pair (f2d-28) they differ, because B3-behaviour's nested groups then contain an exact
+  copy, which the scorer drops. The first attempt had relaxed the check in code and printed "asserted inline". The code now
+  records the check as written, and the report states the failure and gives both numbers. Logged in `docs/WHAT_BROKE.md`.
+
+Left open: the protocol says a failed gate stops the report, so whether to keep this report is for the reviewer. A proposed
+`research/findings.md` line is at the end of the report; findings and the mock paper were not edited.
+
 ## 2026-12-24 — H29 is planned, built and locked: do captions beat behaviour again on fresh TransFuser++ drives?
 
 H28 asked whether the caption row's lead comes back on fresh drives, but only for SimLingo. Jerry asked for the same test on TransFuser++ (TF++), where
