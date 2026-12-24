@@ -1,0 +1,6 @@
+{
+ "scene": "All four frames are uniform flat gray with no visible road, lanes, vehicles, or other objects, so nothing in front of the car can be identified.",
+ "reason": "The frames show no scene content (likely a blank or failed camera/render feed), so the cause of the failure cannot be determined from these images; if the AI was driving on this input it had no usable visual information.",
+ "mode": "undeterminable, blank camera frames",
+ "model": "claude-opus-5-5"
+}

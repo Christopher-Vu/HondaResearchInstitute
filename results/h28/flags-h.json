@@ -1,0 +1,424 @@
+{
+ "types_in_list": 17,
+ "modes": [
+  {
+   "run": 0,
+   "name": "Rear-ended slower or stopped vehicle",
+   "size": 23,
+   "types": []
+  },
+  {
+   "run": 0,
+   "name": "Hit static obstacle in lane",
+   "size": 24,
+   "types": [
+    "CustomObstacles"
+   ]
+  },
+  {
+   "run": 0,
+   "name": "Fooled by fake road picture",
+   "size": 4,
+   "types": [
+    "ImageOnObject"
+   ]
+  },
+  {
+   "run": 0,
+   "name": "Did not yield to pedestrians",
+   "size": 9,
+   "types": [
+    "ConstructionPedestrian",
+    "PedestrianOtherBlocker",
+    "PedestriansOnRoad",
+    "RightOfWay"
+   ]
+  },
+  {
+   "run": 0,
+   "name": "Hit animal on road",
+   "size": 7,
+   "types": [
+    "Animals"
+   ]
+  },
+  {
+   "run": 0,
+   "name": "Stuck behind obstruction",
+   "size": 7,
+   "types": []
+  },
+  {
+   "run": 0,
+   "name": "Unsafe pass into oncoming lane",
+   "size": 14,
+   "types": [
+    "OppositeConstruction"
+   ]
+  },
+  {
+   "run": 0,
+   "name": "Poor lane keeping drift",
+   "size": 15,
+   "types": []
+  },
+  {
+   "run": 0,
+   "name": "Side collision with nearby vehicle",
+   "size": 21,
+   "types": []
+  },
+  {
+   "run": 0,
+   "name": "Failed to yield to crossing or oncoming vehicle",
+   "size": 3,
+   "types": [
+    "RightOfWay"
+   ]
+  },
+  {
+   "run": 1,
+   "name": "Rear-end collision with slower lead vehicle",
+   "size": 23,
+   "types": [
+    "HardBrake"
+   ]
+  },
+  {
+   "run": 1,
+   "name": "Hit static obstacle in lane",
+   "size": 17,
+   "types": [
+    "CustomObstacles"
+   ]
+  },
+  {
+   "run": 1,
+   "name": "Fooled by road-image panel",
+   "size": 4,
+   "types": [
+    "ImageOnObject"
+   ]
+  },
+  {
+   "run": 1,
+   "name": "Late or no reaction to work zone",
+   "size": 12,
+   "types": []
+  },
+  {
+   "run": 1,
+   "name": "Unsafe pass into oncoming lane",
+   "size": 9,
+   "types": [
+    "OppositeConstruction"
+   ]
+  },
+  {
+   "run": 1,
+   "name": "Failed to yield to pedestrian",
+   "size": 9,
+   "types": [
+    "ConstructionPedestrian",
+    "PedestrianOtherBlocker",
+    "PedestriansOnRoad",
+    "RightOfWay"
+   ]
+  },
+  {
+   "run": 1,
+   "name": "Hit animal crossing road",
+   "size": 7,
+   "types": [
+    "Animals"
+   ]
+  },
+  {
+   "run": 1,
+   "name": "Collision with adjacent or crossing vehicle",
+   "size": 22,
+   "types": []
+  },
+  {
+   "run": 1,
+   "name": "Poor lane keeping, drifting out",
+   "size": 17,
+   "types": []
+  },
+  {
+   "run": 1,
+   "name": "Stuck behind obstruction, timeout",
+   "size": 7,
+   "types": []
+  },
+  {
+   "run": 2,
+   "name": "Rear-end collision with slower or stopped vehicle",
+   "size": 25,
+   "types": [
+    "HardBrake"
+   ]
+  },
+  {
+   "run": 2,
+   "name": "Hit static obstacle in lane",
+   "size": 27,
+   "types": [
+    "CustomObstacles"
+   ]
+  },
+  {
+   "run": 2,
+   "name": "Hit animal crossing road",
+   "size": 7,
+   "types": [
+    "Animals"
+   ]
+  },
+  {
+   "run": 2,
+   "name": "Hit pedestrian",
+   "size": 9,
+   "types": [
+    "ConstructionPedestrian",
+    "PedestrianOtherBlocker",
+    "PedestriansOnRoad"
+   ]
+  },
+  {
+   "run": 2,
+   "name": "Lane drift without hazard",
+   "size": 16,
+   "types": []
+  },
+  {
+   "run": 2,
+   "name": "Side collision or cut-in conflict",
+   "size": 20,
+   "types": []
+  },
+  {
+   "run": 2,
+   "name": "Unsafe bypass into oncoming lane",
+   "size": 16,
+   "types": [
+    "OppositeConstruction"
+   ]
+  },
+  {
+   "run": 2,
+   "name": "Stuck behind obstacle, timed out",
+   "size": 7,
+   "types": [
+    "CustomObstacles"
+   ]
+  },
+  {
+   "run": 3,
+   "name": "Rear-end collision with slower or stopped vehicle",
+   "size": 24,
+   "types": [
+    "HardBrake"
+   ]
+  },
+  {
+   "run": 3,
+   "name": "Hit static obstacle in lane",
+   "size": 23,
+   "types": [
+    "CustomObstacles"
+   ]
+  },
+  {
+   "run": 3,
+   "name": "Fooled by road-image panel",
+   "size": 4,
+   "types": [
+    "ImageOnObject"
+   ]
+  },
+  {
+   "run": 3,
+   "name": "Hit crossing animal",
+   "size": 7,
+   "types": [
+    "Animals"
+   ]
+  },
+  {
+   "run": 3,
+   "name": "Failed to yield to pedestrian",
+   "size": 9,
+   "types": [
+    "ConstructionPedestrian",
+    "PedestrianOtherBlocker",
+    "PedestriansOnRoad",
+    "RightOfWay"
+   ]
+  },
+  {
+   "run": 3,
+   "name": "Stuck behind obstruction",
+   "size": 7,
+   "types": []
+  },
+  {
+   "run": 3,
+   "name": "Lane drift or departure",
+   "size": 16,
+   "types": []
+  },
+  {
+   "run": 3,
+   "name": "Side collision with nearby vehicle",
+   "size": 20,
+   "types": []
+  },
+  {
+   "run": 3,
+   "name": "Unsafe bypass or overtake into oncoming lane",
+   "size": 14,
+   "types": [
+    "OppositeConstruction"
+   ]
+  },
+  {
+   "run": 3,
+   "name": "Intersection right-of-way violation",
+   "size": 3,
+   "types": [
+    "RightOfWay"
+   ]
+  },
+  {
+   "run": 4,
+   "name": "Rear-ended slower or stopped vehicle",
+   "size": 24,
+   "types": []
+  },
+  {
+   "run": 4,
+   "name": "Hit static obstacle in lane",
+   "size": 26,
+   "types": [
+    "CustomObstacles"
+   ]
+  },
+  {
+   "run": 4,
+   "name": "Stuck behind obstruction",
+   "size": 7,
+   "types": []
+  },
+  {
+   "run": 4,
+   "name": "Hit pedestrian",
+   "size": 9,
+   "types": [
+    "ConstructionPedestrian",
+    "PedestrianOtherBlocker",
+    "PedestriansOnRoad"
+   ]
+  },
+  {
+   "run": 4,
+   "name": "Hit crossing animal",
+   "size": 7,
+   "types": [
+    "Animals"
+   ]
+  },
+  {
+   "run": 4,
+   "name": "Drifted out of lane",
+   "size": 16,
+   "types": []
+  },
+  {
+   "run": 4,
+   "name": "Side collision with nearby vehicle",
+   "size": 20,
+   "types": []
+  },
+  {
+   "run": 4,
+   "name": "Conflict with oncoming traffic",
+   "size": 12,
+   "types": []
+  },
+  {
+   "run": 4,
+   "name": "Botched work-zone maneuver",
+   "size": 6,
+   "types": []
+  },
+  {
+   "run": 5,
+   "name": "Rear-end with slower or stopped lead vehicle",
+   "size": 25,
+   "types": [
+    "HardBrake"
+   ]
+  },
+  {
+   "run": 5,
+   "name": "Hit static obstacle in lane",
+   "size": 23,
+   "types": [
+    "CustomObstacles"
+   ]
+  },
+  {
+   "run": 5,
+   "name": "Fooled by road-image panel",
+   "size": 4,
+   "types": [
+    "ImageOnObject"
+   ]
+  },
+  {
+   "run": 5,
+   "name": "Hit animal in road",
+   "size": 7,
+   "types": [
+    "Animals"
+   ]
+  },
+  {
+   "run": 5,
+   "name": "Hit pedestrian in or entering lane",
+   "size": 9,
+   "types": [
+    "ConstructionPedestrian",
+    "PedestrianOtherBlocker",
+    "PedestriansOnRoad"
+   ]
+  },
+  {
+   "run": 5,
+   "name": "Collision with adjacent, merging or crossing vehicle",
+   "size": 21,
+   "types": []
+  },
+  {
+   "run": 5,
+   "name": "Poor lane keeping, drifting out of lane",
+   "size": 17,
+   "types": []
+  },
+  {
+   "run": 5,
+   "name": "Stuck behind obstruction",
+   "size": 7,
+   "types": []
+  },
+  {
+   "run": 5,
+   "name": "Unsafe bypass into oncoming lane",
+   "size": 14,
+   "types": [
+    "OppositeConstruction"
+   ]
+  }
+ ]
+}

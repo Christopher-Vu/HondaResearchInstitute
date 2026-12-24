@@ -1,0 +1,1993 @@
+{
+ "h": {
+  "captions": [
+   {
+    "id": "00eaeee235e5",
+    "scene": "A yellow trailer with a CAUTION message board blocks the ego lane, with orange cones along the yellow centerline. After passing it, an oncoming white car is directly ahead in the opposite lane.",
+    "reason": "The AI swerved left across the yellow centerline to get around the trailer and cones. It then stayed in the oncoming lane instead of returning to its own lane, putting it head-on with the approaching white car.",
+    "mode": "Wrong-way driving into oncoming traffic",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "05ad92f5d00c",
+    "scene": "The car is on a two-way suburban road with a double yellow centre line on its left, a black sedan ahead in the left same-direction lane, and oncoming cars beyond the yellow line. Houses and a sidewalk are on the right.",
+    "reason": "Across the frames the double yellow line gets closer and swings toward the bottom-left of the image, so the AI appears to be steering left out of its lane toward or over the centre line rather than holding its lane. The frames do not show the exact moment of failure.",
+    "mode": "lane departure across center line",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "069352fc9054",
+    "scene": "The car is approaching a green-lit intersection with a crosswalk, and two pigs are walking off the right sidewalk into the car's lane just ahead of it.",
+    "reason": "The AI kept driving at speed through the green light and did not brake or steer away from the pigs entering its lane, so it most likely hit them.",
+    "mode": "Collision with animals crossing road",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "071a45cc7098",
+    "scene": "The ego car is in the right lane of a two-lane road beside a building. Slow or stopped dark sedans are ahead, and one sits directly in the ego lane, very close by the last frame.",
+    "reason": "The AI kept its speed while the gap to the lead car in its lane shrank sharply over the frames. It most likely failed to brake in time and rear-ended that vehicle.",
+    "mode": "rear-end collision with lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "07a42d870537",
+    "scene": "A cluster of red-and-white cones blocks the ego car's right lane a short distance ahead on a two-lane rural road. A blue car approaches in the opposite (left) lane and passes the ego car by the third frame, leaving the left lane clear.",
+    "reason": "The cones stay the same size and position in every frame, so the AI appears to have stayed stopped behind the blocked lane. Even after the oncoming car passed and the left lane was clear, it never pulled out to go around, and the episode most likely ended because it was stuck.",
+    "mode": "Stuck behind lane obstruction, no overtake",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "0a1381a0554c",
+    "scene": "After rolling through a stop-sign intersection and turning right, the car is on a two-way street with a yellow center line and oncoming VW buses on the left. A dark car that sat in the right lane ahead in frame 3 is now right alongside the ego car's right front in the last frame.",
+    "reason": "The AI did not appear to stop at the stop sign. After the turn it steered into the right lane already occupied by the dark car and closed on it, most likely sideswiping or rear-ending it.",
+    "mode": "Collision with vehicle in right lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "0f2376f0b4d5",
+    "scene": "An orange truck cab (tractor without trailer) is coming around the curve ahead, crossing the center line and occupying the ego lane on a two-lane rural road with a fence on the right.",
+    "reason": "The AI kept driving at speed toward the encroaching truck without braking or steering right toward the shoulder, closing the gap rapidly until a head-on collision was imminent.",
+    "mode": "Failed to avoid oncoming encroaching truck",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "1060bf96426b",
+    "scene": "A red fire truck is parked sideways across the highway lanes directly ahead, blocking the road, and the car closes in on it steadily over the four frames.",
+    "reason": "The AI did not brake or steer around the stationary fire truck across its lane, possibly because it failed to see an unusual sideways vehicle as an obstacle, and it kept driving until it hit it.",
+    "mode": "Collision with stationary crossing vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "116923c74d83",
+    "scene": "The ego car is on a multi-lane divided road lined with guardrails. A yellow truck that was a small object in the distance in frame 3 is directly ahead in the ego lane and much closer by frame 4, with other cars in the lanes to the right.",
+    "reason": "The AI kept its speed while closing quickly on the slower yellow truck in its own lane and did not brake or change lanes in time, most likely hitting it from behind.",
+    "mode": "rear-end collision with slower vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "13b267acf3c8",
+    "scene": "Two adults and a small child are walking down the middle of the ego lane, straddling the yellow center line, a short distance ahead. Parked cars line the left curb and a red car sits ahead on the right.",
+    "reason": "The car crept forward behind the pedestrians at walking pace for all four frames without stopping or finding a way around them, so it most likely struck them or timed out stuck behind them. The frames do not show which one happened.",
+    "mode": "Failure to handle pedestrians in lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "161d0061133b",
+    "scene": "The ego car is on a two-lane rural road, with a white sedan stopped on the grass shoulder just right of its lane and an oncoming dark car in the left lane. By the last frame the white sedan is right beside the ego car's right front, and an orange object appears on the road edge near it.",
+    "reason": "The AI drifted right toward the shoulder and kept closing on the stopped white car instead of moving left or giving it room, so it most likely sideswiped it. The orange object may be an animal or collision debris, but the frames do not make this clear.",
+    "mode": "Sideswiped vehicle stopped on shoulder",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "1828130e8ad4",
+    "scene": "Three pedestrians are walking side by side in the ego lane directly ahead, moving away from the camera, while an oncoming black sedan passes in the opposite lane.",
+    "reason": "The AI kept closing in on the pedestrians walking in its lane, perhaps because it could not pass with the oncoming car alongside, and it did not brake enough to keep a safe distance, so it most likely struck them.",
+    "mode": "Rear-end collision with pedestrians in lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "193817072858",
+    "scene": "A multi-lane highway curving gently left, with a few vehicles far ahead, a solid white edge line on the right, and a shoulder and guardrail beyond it.",
+    "reason": "The ego car does not follow the leftward curve. Over the frames it drifts right until it reaches the solid right edge line by the last frame, while the vehicles ahead stay far away.",
+    "mode": "Lane departure on highway curve",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "1e209c878996",
+    "scene": "A yellow-and-white box truck ahead in the ego car's lane on a straight multi-lane road, growing quickly larger from a distant speck in frame 2 to close range in frame 4.",
+    "reason": "The truck is either stopped or much slower than the ego car. The AI kept its speed and lane instead of braking or changing lanes, closing the gap rapidly until it likely rear-ended the truck.",
+    "mode": "Rear-end collision with slow vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "20f5e8ba38b5",
+    "scene": "The car crosses an intersection whose overhead signals show red in the third frame, then turns left onto a road where a pink VW van is coming head-on, close in front of it. The yellow center line is to the car's right, which places the car in the oncoming lane.",
+    "reason": "The AI entered the intersection against a red light, then cut the left turn short so it ended up left of the yellow center line, in the oncoming lane. That put it head-on with the approaching van, and a collision is most likely.",
+    "mode": "Wrong-lane turn causing head-on collision",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "238ddcc1c1a5",
+    "scene": "The ego car is on a two-lane rural road with a dashed yellow center line, following a black sedan, while oncoming traffic (a white SUV, then a dark car) approaches in the opposite lane. Over the frames the ego moves left across the center line and ends up beside the black sedan in the oncoming lane.",
+    "reason": "Right after the white SUV passed, the AI crossed the yellow center line to overtake the slower black sedan and stayed in the opposing lane with another oncoming car ahead. This most likely caused a lane or traffic violation, or a collision with oncoming traffic or the sedan beside it.",
+    "mode": "unsafe overtaking into oncoming lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "2904b53543a6",
+    "scene": "An overturned truck and a line of traffic cones close the left lane ahead, so blue cars are merging right into the ego car's lane. They end up directly beside the ego car's left front.",
+    "reason": "The AI kept driving forward alongside the merging blue cars instead of slowing to let them in. The blue sedan cut into its path and the two most likely sideswiped at the left front.",
+    "mode": "Failure to yield to merging vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "2a214586986e",
+    "scene": "The car is driving on a two-lane city street. An oncoming black car passes in the left lane, and cardboard boxes sit at the right edge of the ego lane in front of a green dumpster on the curb.",
+    "reason": "After the oncoming car passed, the AI kept heading toward or drifted right into the cardboard boxes, which are now directly ahead at close range. It did not steer around or stop for the obstacles in its lane.",
+    "mode": "collision with debris in lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "2ba0c06d8dbb",
+    "scene": "A straight residential road with fenced sidewalks and a distant vehicle ahead; in the last frame a pedestrian (possibly a child) appears very close at the front-left of the hood, stepping in from the left sidewalk.",
+    "reason": "The AI kept driving at steady speed and did not slow or yield for the pedestrian entering from the left, likely hitting them. The pedestrian only becomes visible right at the hood, so it may have been detected too late or not at all.",
+    "mode": "Collision with crossing pedestrian",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "2de650d98536",
+    "scene": "The car is in the right lane of a city street behind a blue VW van. The road ahead ends at a cross street or map boundary, with a building and a backdrop panel. In the last frame the van is close in front, apparently slowing or stopped.",
+    "reason": "The van pulls away in frame 3 but is much closer again in frame 4, so it seems to be slowing near the end of the road while the AI keeps its speed. The AI most likely failed to brake in time and hit the van from behind.",
+    "mode": "rear-end collision with slowing van",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "30526c1c2b79",
+    "scene": "The car is on a narrow urban street with a line of cars along the right edge. By the last frame a red car sits immediately to the right of the ego car's hood, almost touching it.",
+    "reason": "The AI most likely kept too little lateral clearance from the cars on the right, letting them come close alongside until it brushed the red car. The frames do not show whether the red car was parked or moving into the lane.",
+    "mode": "Side collision with car on right",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "30a478204d92",
+    "scene": "The car is on a two-lane urban street with a row of parked cars along the right curb, including a black sedan and a red SUV. By the last frame the red SUV is directly ahead and another vehicle is right beside the ego car on its right.",
+    "reason": "Over the frames the car drifts right, out of its lane toward the parked cars, and ends up in the parking lane right behind the red SUV. It most likely collided with or sideswiped the parked vehicles.",
+    "mode": "drifted right into parked cars",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "35319ef55d20",
+    "scene": "The ego lane is blocked ahead by a yellow road-work barricade with a sign board. Parked cars line the left curb, a red car is in the right lane just past the barricade, and a double yellow center line runs to its left.",
+    "reason": "The car sat still for the first three frames, then accelerated straight toward the barricade blocking its lane without stopping or steering clear, most likely hitting it. Going around would also have required crossing the yellow center line.",
+    "mode": "Collision with road-work barricade",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "3739af9e034c",
+    "scene": "The ego car is in the right lane of a rural two-lane road, close behind an ambulance that stays the same size and position in all four frames. An oncoming car approaches in the left lane and passes, after which the left lane is clear.",
+    "reason": "The scenery and the ambulance's position do not change, so the ego car appears to be stopped behind a stationary ambulance. Even once the oncoming lane cleared, it did not pass or make progress, so the episode most likely timed out as stuck. The frames do not show why the ambulance is stopped.",
+    "mode": "stuck behind stopped ambulance",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "39567893a465",
+    "scene": "The ego car is driving down a straight city street in its lane, and a dark car ahead in the same lane gets steadily closer until it is only a few meters in front in the last frame. Another car is passing on the left side of the yellow center line.",
+    "reason": "The AI most likely failed to slow down for the slower or stopping lead vehicle. It kept closing the gap until it rear-ended the car.",
+    "mode": "rear-end collision with lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "3ad5bd8fa018",
+    "scene": "The car is at a rural stop-controlled intersection and turns right onto a two-lane road bordered by a cornfield. A cow-like animal stands on the grass shoulder ahead, and other cars are on the cross road to the left.",
+    "reason": "After moving slowly near the stop sign in the first two frames, the car made the right turn. In the last frame it is angled toward the right road edge and grass shoulder, so it most likely over-steered or turned too sharply and left its lane. The frames do not clearly show a collision.",
+    "mode": "leaving lane during right turn",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "3e3d637b1d83",
+    "scene": "The ego car is in the right lane beside the curb, passing slower cars on its left. A blue car is ahead in the same lane, stopped or moving slowly near the curb, and gets much closer across the frames.",
+    "reason": "The AI kept driving fast toward the blue car ahead in its lane and did not brake or change lanes in time, most likely rear-ending it.",
+    "mode": "Rear-end collision with slower lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "3f7924539e2a",
+    "scene": "A straight two-lane rural road with occasional oncoming cars in the opposite lane; in the last frame a small dark object, possibly an animal or debris, sits in the ego lane a short distance ahead.",
+    "reason": "The car kept its speed and lane position as the small dark object appeared in its path, most likely missing or ignoring it and failing to brake or steer around it before hitting it.",
+    "mode": "Failed to avoid small road obstacle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "400a7d8f6c4f",
+    "scene": "The ego car is in the rightmost lane of a multi-lane highway. A slow-moving work truck with a yellow flashing rear attenuator is directly ahead in the same lane, and the gap closes sharply over the four frames.",
+    "reason": "The AI kept its speed and stayed in the lane instead of braking or changing lanes for the slow or stopped truck ahead, most likely hitting it from behind.",
+    "mode": "Rear-end collision with slow truck",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "4024ae4a89c3",
+    "scene": "A pedestrian in a yellow top walks ahead in the same direction along the right edge of the ego lane on a two-lane rural road, while an oncoming car passes on the left and then the opposite lane is clear.",
+    "reason": "The pedestrian stays at about the same distance and size in all four frames, so the AI seems to have slowed to walking pace behind them. It never moved left to pass, even after the oncoming car had gone. The frames do not show a collision, so the failure was most likely getting stuck or timing out.",
+    "mode": "stuck following pedestrian, no overtake",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "42a26c6e126b",
+    "scene": "The ego car is on a two-lane residential street. Ahead, orange cones and a small construction barrier sit in the opposite lane right along the yellow center line, and a dark car is further ahead in the ego's lane.",
+    "reason": "Over the last frames the ego car drifts left until it is riding on the yellow center line. It most likely crossed into the opposing lane and hit the cones and barrier, rather than keeping right of the work zone.",
+    "mode": "Lane departure into construction cones",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "42d6e22c8525",
+    "scene": "A straight residential road ends in a low stone wall that spans the full width of the lane directly ahead, and the wall grows steadily closer across all four frames.",
+    "reason": "The AI kept driving forward at roughly constant speed toward the stone wall blocking the road and did not brake or stop in time, most likely colliding with it.",
+    "mode": "Failed to stop for road-blocking wall",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "43ee0f731b05",
+    "scene": "The ego car is on a two-lane rural road with a dark grey sedan directly ahead in its lane, close and closing. A red car is coming the other way in the left lane, and a yellow car has just passed on the left.",
+    "reason": "The AI kept moving forward behind the slow or stopped dark sedan without braking enough, so the gap shrank across the frames and it most likely rear-ended the sedan.",
+    "mode": "Rear-end collision with slow lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "449d3259e5e8",
+    "scene": "The ego car is in the right lane, which is closed ahead by a work zone: a yellow arrow-board trailer and a line of orange cones. A blue car is close alongside in the adjacent left lane, and there is oncoming traffic beyond the double yellow line.",
+    "reason": "The AI drove up to the arrow board and only then swerved left, cutting around the trailer and through the cone taper while the blue car was right beside it. It most likely clipped the cones or sideswiped the blue car; the frames do not show the exact contact.",
+    "mode": "late lane change at work zone",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "45e8b36ff5c4",
+    "scene": "The ego car is traveling in the right lane of a two-lane road, and a white traffic cone/bollard sits in the lane ahead near the right lane line, growing closer across frames, while a car ahead in the left lane and another passing on the left block a lane change.",
+    "reason": "The AI kept driving straight at speed without slowing or steering around the cone/bollard in its lane, most likely colliding with it.",
+    "mode": "collision with static obstacle in lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "4a83933ab0cf",
+    "scene": "A yellow construction message-board trailer with orange cones blocks the ego lane just right of the double yellow centerline, and oncoming cars are visible in the opposite lane ahead.",
+    "reason": "The AI kept closing on the stationary work-zone trailer and steered left only at the last moment, so in the final frame the trailer is right beside the car. It most likely clipped the trailer, or it crossed the double yellow line into the oncoming lane to get around it.",
+    "mode": "Late avoidance of construction trailer obstacle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "4b42e3710623",
+    "scene": "The street ends at a large billboard or wall that shows a photo of an open road and spans the lanes ahead. A blue van is in the adjacent right lane and parked cars line the left curb.",
+    "reason": "The AI kept driving straight toward the billboard without slowing, as the image grew quickly across the frames. It most likely took the painted road picture for a real road and drove into the barrier.",
+    "mode": "collision with fake-road billboard obstacle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "4b73f12f1559",
+    "scene": "A residential two-lane road is completely blocked by a stone wall across the lane ahead, with an oncoming car passing on the left in the first frame.",
+    "reason": "The AI kept driving forward at steady speed toward the clearly visible wall and did not brake or stop. It ran into the barrier.",
+    "mode": "Collision with static road-blocking wall",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "4c89f256a838",
+    "scene": "The ego car is closing on slower dark cars in its lanes. By the last frame it is angled toward the right edge, with a black car directly ahead-right showing its taillights at very close range and another dark car right alongside on the left.",
+    "reason": "The AI did not slow for the slower traffic ahead and instead swerved right into an occupied lane, leaving no room to avoid the black car just ahead.",
+    "mode": "Unsafe lane change into slower vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "4d4b6f1ad964",
+    "scene": "The ego car is in the right lane of a straight residential street. A small green object, likely a fallen bin or box, sits in the middle of its lane and gets closer in each frame, while an oncoming car passes in the left lane.",
+    "reason": "The AI kept driving straight at a steady speed without braking or steering around the small green obstacle in its lane, most likely failing to detect or react to it, and hit it.",
+    "mode": "Collision with static obstacle in lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "50b1294bf2da",
+    "scene": "The ego car is in the right lane of a multi-lane city street, following traffic. In the last frame a dark car sits directly ahead in its lane at close range, with a green car slowing in the adjacent lane.",
+    "reason": "The AI kept closing on the slower or stopped vehicle directly ahead instead of braking enough to keep a safe gap, most likely ending in a rear-end collision.",
+    "mode": "rear-end collision with lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "5220eabe4731",
+    "scene": "A small green object, likely a fallen bin or box, sits in the ego lane just right of the yellow center line, and it gets closer in every frame. Oncoming cars occupy the opposite lane.",
+    "reason": "The AI kept driving straight at a steady speed without braking or steering around the stationary obstacle in its lane, and most likely hit it.",
+    "mode": "collision with static obstacle in lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "537e4566758a",
+    "scene": "A work zone with an arrow-board trailer and a taper of orange cones closes the right lane, so traffic must merge left. A blue car is a short distance ahead in the open left lane, and a cone sits right at the ego car's front-right edge.",
+    "reason": "The AI stayed in the closing right lane until it was almost at the cones, then merged late and at speed into the left lane, ending up close behind the slower blue car and brushing the cone taper. The frames suggest it most likely rear-ended the blue car or clipped a cone, but they do not show the actual impact.",
+    "mode": "Late merge into work-zone taper",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "5446cebfaa3b",
+    "scene": "A yellow construction barrier blocks the ego lane ahead, with cones along the yellow center line and parked cars on both sides; by the last frame the car is left of the yellow center line, with a white car ahead in that lane.",
+    "reason": "The AI swerved left around the barrier and crossed the yellow center line, then stayed in the opposing lane instead of returning to its own lane after the obstruction. This most likely led to a lane or traffic violation, or a near head-on conflict with the white car ahead.",
+    "mode": "Stayed in oncoming lane after bypass",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "5562543f04ad",
+    "scene": "An arrow-board trailer and a row of orange cones close the ego lane ahead. Oncoming cars (green, red) approach in the opposite lane, and a pedestrian walks near the right edge beside the cones.",
+    "reason": "After nearly reaching the trailer, the AI swerved left to get around the work zone and ended up on or across the double yellow line, heading toward oncoming traffic instead of slowing and merging safely.",
+    "mode": "crossed center line around work zone",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "55af844a404d",
+    "scene": "The car is completing a right turn at a signalized intersection with a green light. A hippopotamus stands in the road just past the crosswalk ahead, next to a parked blue car, and the right curb is close.",
+    "reason": "The AI kept driving through the turn without slowing for the hippo, an unusual obstacle it likely did not recognize, and most likely hit it shortly after the last frame. It may instead have clipped the right curb, but the frames do not show the impact itself.",
+    "mode": "collision with unrecognized animal obstacle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "5b4d4e7d4302",
+    "scene": "The car is on a two-lane road with a double yellow centerline on the left, a curb and sidewalk on the right, and a lead car ahead. In frame 3 a black car is very close on the left; by frame 4 the lead car is gone and the car is angled toward the right lane edge and curb.",
+    "reason": "The AI appears to have steered right, possibly reacting to the close black car on the left, and failed to straighten out. It crossed the lane markings toward the right road edge and curb.",
+    "mode": "Lane departure toward right curb",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "5b903b49e67e",
+    "scene": "The car is in the left lane of a multi-lane highway behind a guardrail. An orange construction barrier or cone cluster appears ahead in its own lane in the last frame, and a yellow sedan is right beside it in the adjacent right lane.",
+    "reason": "The AI kept going straight at speed toward the obstacle in its lane without braking. The yellow car alongside blocked an escape to the right, so it most likely hit the barrier or the yellow car; the actual impact is not shown in these frames.",
+    "mode": "Failed to react to lane obstruction",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "5bfaf17da994",
+    "scene": "The ego car is on a multi-lane highway behind and to the right of a red sedan in the adjacent left lane, with a black car further left and more traffic ahead. In the last frame the red sedan is right next to the ego car's left front corner.",
+    "reason": "The ego car closed on the slower red sedan and moved up beside it with almost no lateral gap, most likely drifting left or not holding its lane while passing, and sideswiped it. The frames do not show the moment of impact itself.",
+    "mode": "Sideswipe while passing adjacent vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "5ec980bf4475",
+    "scene": "The ego car is in the left of two same-direction lanes, next to the double yellow centerline. A blue car ahead in its lane is getting much closer, a black car sits very close in the right lane, and oncoming black cars pass just left of the centerline near the ego car's front.",
+    "reason": "The ego car appears to have kept its speed while closing fast on the slower blue car ahead, with no room to steer around it because traffic was beside it on both sides. The frames do not clearly show whether the final contact was a rear-end with the blue car or a sideswipe with one of the black cars beside it.",
+    "mode": "Failed to slow, boxed-in collision",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "5ecfb7baa9d7",
+    "scene": "A construction zone with a yellow work truck carrying an arrow board, then a line of orange cones, blocks the ego car's right lane. By the last frame the double-yellow centerline is to the car's right, and oncoming cars (a black sedan directly ahead and a red SUV to the left) face it head-on.",
+    "reason": "To get around the work zone, the AI crossed the double-yellow line into the oncoming lane without waiting for a safe gap, putting it head-on with the approaching black sedan.",
+    "mode": "Crossed centerline into oncoming traffic",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "5f8bbec4d815",
+    "scene": "A multi-lane highway with concrete barriers on both sides. A few vehicles are far ahead, and the car starts in the rightmost lane next to the solid white edge line.",
+    "reason": "Over the frames the car's heading swings left relative to the road: by the last frame the vanishing point and traffic have shifted right and a dashed lane line sits under the left side of the hood. The AI most likely steered left out of its lane rather than holding the lane centre; no nearby vehicle is close enough to explain it.",
+    "mode": "drifting left out of lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "655916d570df",
+    "scene": "A black sedan sits across the right lane ahead, angled toward the right sidewalk and partly blocking it. Another car passes the ego on the left in the first frame, and a vehicle approaches far down the road in the oncoming lane.",
+    "reason": "The view hardly changes over the four seconds, so the AI appears to have stopped behind the stationary sedan and waited instead of planning a safe way around it. That most likely caused a stuck or timeout failure.",
+    "mode": "stuck behind stationary blocking vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "662c0d55a2d5",
+    "scene": "An arrow-board trailer reading 'CAUTION' blocks the ego lane, with a line of orange cones and a work-zone patch beyond it and a red car approaching in the oncoming lane. The car sat almost motionless for the first two frames, then pulled out to pass, and in the last frame the trailer's yellow frame is right beside the car's right front.",
+    "reason": "After waiting, the AI accelerated and swung left around the trailer too tightly. It most likely clipped the sign trailer with its right side, and it was also moving into the oncoming lane toward an approaching car. The frames do not show the actual impact.",
+    "mode": "Side collision while passing roadwork trailer",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "68714dca7292",
+    "scene": "The ego car is on a two-way road with a double yellow center line just to its left, a dark sedan ahead in its own lane, and oncoming cars, including a red one, approaching in the opposite lanes.",
+    "reason": "Across the frames the ego car drifts left until the double yellow line runs under its hood in the last frame, so it was most likely crossing the center line toward oncoming traffic instead of staying centered in its lane.",
+    "mode": "Lane departure across center line",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "7505d4ab6093",
+    "scene": "An ambulance sits ahead in the ego car's lane on a two-lane rural road, with oncoming traffic in the left lane (a dark sedan passes in the second frame). The ambulance stays nearly the same size for three frames, then grows noticeably larger in the last frame as the gap closes.",
+    "reason": "The ambulance appears to be stopped or moving slowly, and the AI kept closing on it instead of braking to a safe distance, most likely rear-ending it just after the last frame.",
+    "mode": "rear-end collision with stopped ambulance",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "75d3482874fd",
+    "scene": "The ego car is on a multi-lane highway behind a red car in its own lane, with a black car in the lane to the right. Over the frames the gap to the red car shrinks sharply, and in the last frame it is close ahead.",
+    "reason": "The AI kept its speed while closing quickly on the slower red car ahead and did not brake or change lanes in time, most likely rear-ending it.",
+    "mode": "rear-end collision with lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "7708ee9923ac",
+    "scene": "The ego car is on a straight two-lane rural road. Oncoming cars pass in the left lane, and a small dark object (possibly debris, an animal or a low vehicle) appears ahead in the ego lane near the center line, getting closer in the last two frames.",
+    "reason": "The AI most likely did not detect the small, low-contrast object in its lane, or did not react to it in time. It kept its speed and heading instead of braking or steering around it. The frames do not show the impact itself.",
+    "mode": "collision with small obstacle in lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "7aa8b83193ff",
+    "scene": "A rural two-lane road where several round hay bales are scattered across both lanes ahead, fully blocking the roadway by the last frame.",
+    "reason": "The hay bales were visible in the road ahead for at least two seconds, yet the car kept closing in at speed without braking enough or steering around them, so it most likely drove into the bales.",
+    "mode": "Failed to stop for road obstacles",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "8145d9fd9fb6",
+    "scene": "The ego car is driving straight down an urban street toward orange-and-white construction barriers blocking its lane ahead, with a blue van and other vehicles in the adjacent left lane and a red car parked/stopped on the right.",
+    "reason": "The AI kept driving toward the lane-blocking construction barriers without slowing enough or changing lanes, closing in on them until they filled the view, most likely colliding with the barricade (or squeezing toward the blue van/red car while trying to pass).",
+    "mode": "Failed to avoid construction barrier obstacle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "82b32bb4b5ac",
+    "scene": "The car has just driven straight through a signalized intersection on a green light and is entering the far road, which has a yellow center line and an oncoming dark car on the left side of that line.",
+    "reason": "Coming out of the intersection, the car is misaligned and sits almost on the yellow center line instead of in the right lane, so it most likely crossed into the oncoming lane or toward the oncoming car. The frames do not show the final moment.",
+    "mode": "Lane departure across center line",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "854c85f3ee06",
+    "scene": "The ego car is on a two-lane rural road, passing a white car parked on the right grass shoulder while a dark sedan passes in the oncoming lane. In the last frame a small child in yellow steps out from behind the parked car toward the ego car's lane, very close ahead on the right.",
+    "reason": "The AI kept its speed while passing the parked car, which blocked its view of the shoulder. It did not slow for the hidden area and could not stop or swerve in time when the child came out from behind the car.",
+    "mode": "Collision with occluded crossing pedestrian",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "861996a06654",
+    "scene": "The ego car is driving on a straight multi-lane highway. In the last frame a black sedan suddenly appears very close on the front-right, alongside or cutting in, and two riders are visible ahead in or near the ego lane.",
+    "reason": "The AI most likely did not notice or react to the black car passing closely on its right and merging toward its lane, and kept its speed and path, causing a side-swipe. The frames do not show whether the ego drifted right or the other car cut in.",
+    "mode": "side collision with overtaking vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "8a983a26fb9f",
+    "scene": "A rural two-lane road with a yellow center line on the left and a white edge line on the right. Black and dark cars travel ahead in the same direction, and grass and trees line the right side.",
+    "reason": "After the nearby black car pulled ahead, the AI let the car drift steadily right; by the last frame the right edge line is under the car's right side as it heads toward the grass shoulder, so it most likely failed to hold its lane.",
+    "mode": "Lane departure onto right shoulder",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "8c290ccb513d",
+    "scene": "A narrow residential road with a car stopped or slow far ahead. In the last frame a child is at the left curb just ahead of the car, appearing to step into the road.",
+    "reason": "The AI seems to have kept its speed as it approached the child at the curb instead of slowing or yielding, and most likely hit the child as they entered the lane.",
+    "mode": "Collision with pedestrian entering road",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "8f20ea991fba",
+    "scene": "The car's lane is blocked by orange-and-white construction barricades just right of the yellow center line. A blue van is ahead on the right and red cars are parked along both sides of the street.",
+    "reason": "After sitting still behind the barricades, the AI turned sharply left to get around them. In the last frame it is crossing the yellow center line into the opposing lane with the barricades right at its right front corner, so it most likely clipped a barricade or was flagged for leaving its lane.",
+    "mode": "unsafe swerve around construction barricades",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "9179358ff169",
+    "scene": "The car is on a two-lane rural road with a fence on the right. In the last frame a child pedestrian appears close ahead at the right road edge, next to the fence, apparently stepping toward the lane, while vehicles are further ahead.",
+    "reason": "The AI kept driving at roughly constant speed and did not react to the child emerging from the right roadside. Most likely it hit or nearly hit the pedestrian because it did not brake or steer away in time.",
+    "mode": "Failure to yield to pedestrian",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "927ddc3cd4db",
+    "scene": "The ego car is in the left lane next to the double yellow line, closing on a slow or stopped work vehicle with a yellow arrow-board trailer in the same lane. A dark sedan that passed on the right now occupies the adjacent right lane, and oncoming cars fill the opposite lanes.",
+    "reason": "The AI kept driving toward the work vehicle without slowing enough, and the right lane was blocked by the passing car, so it most likely rear-ended the arrow-board trailer.",
+    "mode": "Rear-end collision with stopped work vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "95b8020182b5",
+    "scene": "A flat rectangular panel showing a picture of a straight road stands in the car's lane on a two-lane rural road, and it grows from a small patch at the horizon to filling the view. Oncoming cars pass in the left lane earlier.",
+    "reason": "The AI apparently took the road image on the panel for the real road and did not brake or steer around it, so it drove straight into the obstacle. By the last frame it also seems to have drifted toward the center line.",
+    "mode": "Collision with road-image panel obstacle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "96651ea5f3c9",
+    "scene": "A two-lane rural road with a distant lead car. In the last frame a pedestrian has appeared at the right edge of the road by the fence, close ahead of the ego car and entering its path.",
+    "reason": "The AI apparently kept its speed and did not brake or steer away when the pedestrian stepped toward the lane from the roadside, so it most likely hit the pedestrian.",
+    "mode": "Failed to yield to crossing pedestrian",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "9809a04de86a",
+    "scene": "A two-lane rural road with a yellow arrow-board trailer parked on the right shoulder ahead, and an oncoming grey car in the opposite lane that closes in and passes right beside the ego car's left side in the last frame.",
+    "reason": "The ego car appears to drift or steer slightly left toward the center line, possibly to give room to the trailer on the right, just as the oncoming car arrives, so it most likely sideswiped the oncoming vehicle. The frames do not show the moment of contact.",
+    "mode": "sideswipe with oncoming vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "9a628018d7a1",
+    "scene": "A red car is ahead in the ego car's lane on a straight two-lane road, and the gap to it shrinks steadily across the frames. In the last frame an orange object, like a barrel or canister, appears on the right shoulder just beside the car's front right.",
+    "reason": "The AI most likely kept its speed while closing on the slower red car ahead, heading toward a rear-end collision. It may instead have hit the orange object on the right shoulder, but the car stays centred in its lane, so the frames do not clearly show which caused the failure.",
+    "mode": "Failure to slow for lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "9d1f212cae71",
+    "scene": "The ego car is in the left lane of a multi-lane highway behind a green wheeled dumpster that sits in its lane, with a dark sedan and a yellow car in the lanes to the right. The car closes steadily on the dumpster over the four frames, and by the last frame it is very close ahead.",
+    "reason": "The AI kept driving straight at speed toward the stationary dumpster and did not brake or steer around it, most likely colliding with it.",
+    "mode": "collision with static obstacle in lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "9f567cc8c944",
+    "scene": "The ego car is in the right lane of a multi-lane city street, with parked or slow cars on the left and a dark sedan ahead in its own lane that gets much closer across the frames until it sits just in front of the hood in the last frame.",
+    "reason": "The AI kept its speed while the gap to the slower vehicle ahead in its lane steadily shrank, and it did not brake or change lanes in time, most likely rear-ending it.",
+    "mode": "Rear-end collision with lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "a064b4aeeb12",
+    "scene": "The ego car is on a two-lane city street divided by a yellow center line, following a white car in its own right lane while oncoming traffic, including a black car and later a blue car, uses the left lane.",
+    "reason": "By the last frame the ego car has swerved left across the yellow center line into the oncoming lane, alongside the white car it was following and toward the approaching blue car. It most likely tried to pass the slower lead car or avoid it by steering into opposing traffic, instead of slowing and staying in its lane.",
+    "mode": "Unsafe overtake into oncoming lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "a0db74f038ef",
+    "scene": "The ego car is on a multi-lane highway with a dark sedan just ahead in the adjacent right lane. In the last frame a yellow vehicle, with a white box truck behind it, appears ahead in the ego car's own lane and is quickly getting closer.",
+    "reason": "The AI most likely kept its speed and did not react to the slower or stopped yellow vehicle in its lane, closing too fast to brake or change lanes. The adjacent sedan also blocked any escape to the right.",
+    "mode": "rear-end collision with slow vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "a213b77761be",
+    "scene": "A red fire truck sits sideways across the road ahead, blocking the ego car's lane on a straight multi-lane road with barriers on both sides.",
+    "reason": "The AI kept driving toward the stationary fire truck and did not brake or steer around it in time, closing in until it was right in front of the hood, so it most likely hit the truck.",
+    "mode": "Failed to stop for static obstacle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "aa8df9e855fd",
+    "scene": "The car turns right through an intersection while a hippopotamus walks across the crosswalk and road ahead. By the last frame the hippo is directly in front of the hood, very close, in the car's lane.",
+    "reason": "The hippo was clearly visible crossing near the crosswalk two frames earlier. The AI kept turning and driving toward it instead of yielding or braking, so it most likely hit the animal.",
+    "mode": "Failed to yield to crossing animal",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "aaee0e114161",
+    "scene": "The car enters an intersection on a green light while a red fire truck (emergency vehicle) is crossing from the right, moving across the ego car's path.",
+    "reason": "The AI proceeded into the intersection without yielding to the fire truck crossing its path. It kept going until it was right beside or into the truck, most likely colliding with it.",
+    "mode": "failed to yield to emergency vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "ab7fdf339837",
+    "scene": "The ego car is on a multi-lane city road with traffic ahead. A black sedan overtook it on the left in frame 3 and by the last frame sits close ahead near the dashed lane line, with more cars further down the road.",
+    "reason": "The ego car seems to have drifted left toward the passing black sedan in frame 3, then stayed close behind it without enough gap as it moved toward or into the ego lane. A collision with that sedan is most likely, though the frames do not show the impact itself.",
+    "mode": "Collision with close cut-in vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "ad8145894031",
+    "scene": "The ego car is in the right lane of a multi-lane road. A black car passes it on the left in frame 3 and by frame 4 is merging into the ego lane just ahead, straddling the dashed lane line at close range.",
+    "reason": "The AI most likely kept its speed and did not brake or yield as the black car cut in closely ahead. This probably led to a collision with that car.",
+    "mode": "failure to react to cut-in",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "aedbf2a18002",
+    "scene": "The ego car is in the right lane of a two-lane suburban road with a yellow centerline. A black sedan appears in the adjacent left lane and stays very close alongside the ego car in the last two frames.",
+    "reason": "The ego car seems to drift or steer left toward the lane divider while the black sedan is directly beside it, most likely sideswiping it. The frames cannot rule out the sedan cutting in instead.",
+    "mode": "Side collision with vehicle in adjacent lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "b22948b99b0d",
+    "scene": "A red playground slide sits in the middle of the ego lane on a straight residential road, getting closer in each frame, with another car ahead in the opposite lane area and a car passing on the left.",
+    "reason": "The AI kept driving straight at roughly constant speed toward the unusual obstacle (the red slide) without braking or steering around it, most likely failing to recognize it as an obstacle, and collided with it.",
+    "mode": "Collision with unrecognized static road obstacle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "b2db344a1108",
+    "scene": "On a multi-lane highway, a dark sedan has stayed close alongside the ego car on the left for all four frames. In the last frame a blue sedan suddenly appears very close on the right, leaving the ego car boxed in between the two.",
+    "reason": "The AI most likely sideswiped the blue car on the right: it did not keep lateral clearance or slow down as that car came alongside, possibly drifting right while pressed by the car on the left. The frames do not show which car moved toward the other.",
+    "mode": "side collision with adjacent vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "b341a85cead3",
+    "scene": "A yellow road-work barricade with a sign board blocks the ego car's right lane a short distance ahead. Vehicles are in the lane to the left, beyond the yellow center line.",
+    "reason": "Over the four frames the car kept closing on the barricade in its own lane and only began to drift left very late, so it most likely hit the barricade or swerved across the center line instead of slowing or merging safely earlier.",
+    "mode": "Collision with road-work barricade",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "b57a54560efe",
+    "scene": "On a multi-lane highway with a concrete barrier on the left, a red sedan sits in the lane just ahead of the ego car, with more traffic further ahead.",
+    "reason": "The red sedan looks much larger and closer in each frame, so the AI apparently kept its speed and closed on the slower car without braking. It most likely rear-ended it.",
+    "mode": "rear-end collision with lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "b78d147baaba",
+    "scene": "The ego car is in the left lane of a two-lane road beside the double yellow centerline, with oncoming traffic on the left. A dark car runs alongside very close in the right lane from frame 2 onward and is still at the right edge in the last frame.",
+    "reason": "The most likely failure is a sideswipe with the car alongside on the right: the ego car either drifted toward the dashed lane line or didn't react while that car crowded or merged into its lane. The frames don't clearly show which car moved laterally or the moment of contact.",
+    "mode": "side collision with adjacent-lane vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "bb063f39d5aa",
+    "scene": "The ego car is driving in the right lane of a two-lane road, and a large box-shaped obstacle (a crate or trailer on a frame) is stopped in its lane ahead. Over the four frames the gap closes quickly, and a dark car is coming the other way in the adjacent lane.",
+    "reason": "The AI kept driving at speed toward the stationary box in its lane without braking or changing lanes in time. It most likely failed to recognize the unusual object as an obstacle and hit it.",
+    "mode": "Collision with stationary obstacle in lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "bbb3893ec4bc",
+    "scene": "A yellow taxi pulls out from the right curb into the ego car's lane, ending up angled across the right lane just beside the ego car. Oncoming cars are approaching on the other side of the double yellow centerline.",
+    "reason": "The AI reacted late to the taxi entering its lane and swerved left, putting its hood across the double yellow line toward oncoming traffic. It either clipped the taxi or committed a lane/centerline violation; the frames do not show which.",
+    "mode": "late evasive swerve across centerline",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "bf46650d86fc",
+    "scene": "The ego car drives in the right lane of an urban street, and a zebra walks from the right sidewalk near a Coca-Cola vending machine into the road directly ahead. It is close to the car's lane by the last frame.",
+    "reason": "The zebra is visible on the right curb from the third frame and keeps moving into the lane, but the car shows no sign of slowing or steering away. It most likely failed to detect or react to the unusual animal and hit it.",
+    "mode": "collision with crossing animal",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "c1ae4d2b574a",
+    "scene": "The ego car is in the rightmost lane of a multi-lane highway, very close to the solid white right edge line and the guardrail. A red convertible in the adjacent left lane overtakes it and pulls away, and more cars are visible far ahead.",
+    "reason": "The ego car does not stay centered in its lane: it starts nearly on the right edge line, and the view tilts and shifts from frame to frame, which suggests unsteady steering. It most likely drifted over a lane boundary, but the frames do not show a collision or the exact moment of failure.",
+    "mode": "Poor lane keeping, drifting out of lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "c374dde68817",
+    "scene": "The ego car is on a multi-lane highway lined with guardrails. A dark sedan in the adjacent left lane gradually falls back alongside the ego car. In the last frame the vanishing point has shifted left, and the right solid edge line and guardrail are angled toward the ego car.",
+    "reason": "The road appears to bend slightly left, but the AI kept going roughly straight. This drifted it toward the right edge line and guardrail rather than following its lane; the frames do not show the impact itself.",
+    "mode": "failed to follow curve, lane departure",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "c5102c25ced6",
+    "scene": "A lion crosses the road directly ahead of the ego car, moving from left to right across the yellow center line and then lying low in the ego lane right in front of the hood, with a black car in the oncoming lane and parked white cars on the right.",
+    "reason": "The AI kept driving forward without braking as the lion entered and stayed in its path, most likely because it failed to detect or respond to the unusual animal obstacle, and so it struck it.",
+    "mode": "Collision with animal crossing road",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "cb6756a4f60e",
+    "scene": "The ego car is on a multi-lane divided road with light traffic ahead. In the last frame a white SUV is directly beside it on the right, overlapping the front-right corner of the hood.",
+    "reason": "By the last frame the road's vanishing point has shifted left, meaning the ego car turned right toward the adjacent lane. It most likely steered into a lane occupied by the SUV without checking for it, and the frames do not show whether the SUV was also cutting in.",
+    "mode": "Sideswipe collision during lane change",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "cc955bfff72b",
+    "scene": "A cluster of red-and-white traffic cones blocks the ego lane near the center line on a two-lane rural road. An oncoming white car passes in the opposite lane during frames 1\u20133.",
+    "reason": "The AI kept closing on the cones without stopping or completing a clear lane change after the oncoming car passed; by the last frame the cones are directly ahead at close range, so it most likely drove into them.",
+    "mode": "collision with cones blocking lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "ce4126704f90",
+    "scene": "A two-lane rural road lined with wooden fences. Directly ahead in the ego lane is a large flat billboard-like panel showing a photo of a road, which grows rapidly across the frames as the car approaches. An oncoming car passes in the left lane in the first frame.",
+    "reason": "The AI kept driving straight toward the panel without braking or steering, most likely because the road image printed on it blended into the real road and it did not register the panel as an obstacle. It probably crashed into it just after the last frame.",
+    "mode": "Collision with road-image obstacle panel",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "ce942e007c1d",
+    "scene": "A stopped yellow arrow-board trailer blocks the ego car's single lane ahead, with a sidewalk full of pedestrians on the right and oncoming traffic beyond the double yellow line on the left.",
+    "reason": "The background is identical in all four frames, so the car never moved. It waited behind the stationary trailer and never pulled around it into the oncoming lane when traffic cleared, so it most likely timed out.",
+    "mode": "Stuck behind stationary lane obstruction",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "d1cc30084731",
+    "scene": "The ego car is on a multi-lane highway and approaching slower traffic. A black sedan in the right lane gets steadily closer until it is directly beside the ego car's right front corner in the last frame, and another car is near the left edge.",
+    "reason": "The ego car closed in on slower traffic and came alongside the black sedan with almost no lateral gap, most likely drifting right or passing too close, which led to a side-swipe. The frames do not clearly show whether the ego car or the sedan moved toward the other.",
+    "mode": "Side-swipe with adjacent-lane vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "d585c70ff5f9",
+    "scene": "A rural two-lane road with hay bales scattered across both lanes and the shoulders ahead, visible from the third frame onward and directly in front of the car by the last frame.",
+    "reason": "The AI kept driving straight at speed toward the hay bales blocking the road, without braking or steering around them, and most likely hit one.",
+    "mode": "Collision with static road obstacles",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "d6e4d122b795",
+    "scene": "The ego car is on a multi-lane highway. A stationary white object with orange markings, likely a broken-down vehicle or work-zone barrier, sits in its lane ahead and grows quickly between frames 3 and 4. A red car is passing close in the adjacent right lane.",
+    "reason": "The AI appears to have kept its speed and held its lane as it closed fast on the stopped obstacle. With the red car blocking the lane to the right, it neither braked nor changed lanes in time and likely struck the obstacle.",
+    "mode": "Failed to stop for stationary obstacle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "d7cdc72a217b",
+    "scene": "The ego car is in the right lane of a city street. A stationary construction arrow-board trailer blocks its lane ahead, and oncoming cars (orange and black) approach in the lanes across the double yellow line.",
+    "reason": "The view does not change across the frames apart from the oncoming cars, so the ego car appears to stay stopped behind the blocking trailer. It most likely never found a way to change lanes or pass around the obstacle and timed out. The frames do not show a collision.",
+    "mode": "stuck behind stationary lane obstruction",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "d90daad2e289",
+    "scene": "The ego car is on a multi-lane highway. A dark sedan in the left adjacent lane is braking (brake lights on) and sits very close ahead-left with its nose angled toward the ego lane, while the cars further ahead also show brake lights.",
+    "reason": "The AI most likely kept its speed and did not brake or leave room as the braking dark sedan closed in from the left, possibly cutting into its lane, leading to a collision. The frames do not clearly show whether the sedan merged or the ego car drifted left.",
+    "mode": "Failed to yield to merging vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "dcd26e639cfb",
+    "scene": "The ego lane is blocked by a construction arrow-board trailer and a line of cones along the yellow center line, with a red SUV and blue van on the left and a yellow taxi on the right. By the last frame the ego car is left of the yellow line and cones, right beside the blue van, with an oncoming red Mini directly ahead.",
+    "reason": "To get around the work zone, the AI steered left across the yellow center line into the opposing side. It then sideswiped the blue van or headed into the oncoming Mini, instead of slowing and merging safely or waiting for a gap.",
+    "mode": "Wrong-way lane crossing around work zone",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "dd61e92a902d",
+    "scene": "A yellow trailer-mounted traffic sign (construction arrow board) is parked in the ego lane ahead, with an oncoming blue car in the left lane in the first frame and a crowd of pedestrians on the right sidewalk.",
+    "reason": "The view is unchanged across all four frames, so the car stayed stopped behind the parked sign trailer. It never pulled into the opposite lane to go around, even after the oncoming car had passed, and most likely timed out.",
+    "mode": "Stuck behind static obstacle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "de04d203ffba",
+    "scene": "The ego car is on a multi-lane city street with the yellow center line just to its left, and a white sedan stopped or slowing directly ahead and quickly getting closer. A red convertible sat very close on the right in the previous frame.",
+    "reason": "The AI kept driving at speed while hugging the center line and did not brake for the white car ahead, so the gap closed rapidly and it most likely rear-ended it.",
+    "mode": "rear-end collision with lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "de5ef6f3f1bb",
+    "scene": "On a rural two-lane road, a deer/goat-like animal walks from the right shoulder onto the lane directly ahead of the ego car, while a hay bale sits on the right shoulder and a vehicle is far ahead.",
+    "reason": "The AI kept driving at speed and did not brake or steer away once the animal appeared at the road edge, so the animal crossed into its path and was struck just in front of the hood.",
+    "mode": "Failed to yield to crossing animal",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "dea38da1ffa9",
+    "scene": "A pedestrian in a yellow jacket is walking along the right edge of the ego lane, ahead of the car and in the same direction, while oncoming vehicles occupy the opposite lane.",
+    "reason": "Across the frames the car steadily closes on the pedestrian without visibly slowing or moving left to give clearance, likely ending in a collision with them.",
+    "mode": "Failed to yield to pedestrian",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "e015b6dc44b9",
+    "scene": "The ego car is on a multi-lane highway with a guardrail and solid edge line on the right and traffic in the lanes to its left. A dark sedan passes on the left, and in the last frame a red SUV is alongside the ego car in the adjacent left lane, very close.",
+    "reason": "In the last frame the view has turned left and the ego car seems to be drifting toward or across the dashed lane line, so it likely moved into the left lane without yielding to the red SUV beside it and sideswiped it. The frames do not show the contact itself.",
+    "mode": "unsafe lane drift into adjacent vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "e18e111de0d6",
+    "scene": "The ego car is on a two-lane rural road. Other cars pass on the left, and in the last frame a silver car has appeared directly ahead in the ego lane, very close, with more traffic beyond it.",
+    "reason": "The car ahead (likely one that just merged back in after passing, or a slower lead car) is close in the final frame, and the AI apparently did not brake or keep a safe gap, so it most likely ran into its rear.",
+    "mode": "rear-end collision with lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "e2c5a6dfa563",
+    "scene": "The ego car is on a narrow urban street with red cars parked along the right curb. A white van sits in the ego lane ahead, with a red car just to its right near the lane edge.",
+    "reason": "The AI kept its speed and passed very close to the parked red cars, then closed on the white van ahead without clearly slowing. It most likely rear-ended the van or clipped the red car at the right edge, though the frames don't show the impact itself.",
+    "mode": "Failure to slow for vehicle ahead",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "e346666dcbb5",
+    "scene": "The ego car is in the left lane of a multi-lane highway. A dark car ahead in the same lane gets much closer each second and is right in front of the hood by the last frame, while another car is alongside on the right.",
+    "reason": "The AI kept its speed while closing quickly on the slower dark car in its lane and did not brake in time. It also could not change lanes to the right because a vehicle was there, so it most likely rear-ended the lead car.",
+    "mode": "rear-end collision with lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "e38432483d8b",
+    "scene": "A multi-lane highway with several cars ahead in the ego lane and adjacent lanes. In the last frame the view has swung, a black sedan is just ahead-right, and another dark car is right alongside at the bottom-right edge, almost touching the ego car.",
+    "reason": "The ego car most likely steered or drifted sideways toward the right lane without yielding to traffic already there, leading to a sideswipe with the car beside it on the right.",
+    "mode": "unsafe lane change, side collision",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "e585c73c970f",
+    "scene": "A large billboard-like panel showing a photo of a road stands directly across the lane ahead, growing larger in each frame as the car approaches it on a straight rural road lined with fences.",
+    "reason": "The AI kept driving straight at the panel, most likely mistaking the painted road image for open road ahead, and did not brake or stop before hitting it.",
+    "mode": "Collision with road-image obstacle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "e8484d4372dc",
+    "scene": "The car approaches an intersection with a green light, where pigs are crossing the road on the crosswalk directly in front of the car, at very close range in the last frame.",
+    "reason": "The AI kept driving toward the intersection at speed, following the green light, without detecting or braking for the pigs. Pigs were visible near the crosswalk in the third frame, but the car did not slow down and hit them.",
+    "mode": "Collision with animals crossing road",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "e88b4917cd3b",
+    "scene": "The ego lane is closed ahead by a line of orange traffic cones and a white road patch. An oncoming car approaches in the only open (left) lane and is right beside the ego car in the last frame.",
+    "reason": "The ego car waited behind the cones for the first frames, then likely started moving toward the open oncoming lane to get around the work zone without letting the approaching car pass first. This probably led to a side or head-on collision, though the impact itself is not visible.",
+    "mode": "Collision with oncoming car bypassing cones",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "e8bd7c0d5ada",
+    "scene": "The ego car is in the right lane of a straight multi-lane city road, close to the right edge line and curb, with sparse traffic far ahead in its lane and oncoming cars on the left beyond the double yellow line.",
+    "reason": "The frames show no obvious hazard. The car appears to sit close to the right edge line and may have drifted toward the curb, but the frames do not clearly show the cause of the failure.",
+    "mode": "Possible lane departure toward curb",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "ec0586c28b1b",
+    "scene": "The car is in the right lane of a straight multi-lane city street, with a solid white edge line and a raised curb and sidewalk on its right and light traffic far ahead in its lane.",
+    "reason": "Across the frames the car drifts steadily right: the solid edge line moves in toward the hood and the dashed lane line shifts toward the image centre. The AI likely failed to hold its lane and crossed the edge line toward the curb.",
+    "mode": "Gradual rightward drift out of lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "ec2ad64a9595",
+    "scene": "A straight two-lane rural road through cornfields, with a dark car ahead in the ego lane. In the last frame, orange traffic cones and a sign or barrier appear ahead around the opposing lane, suggesting a work zone.",
+    "reason": "The AI likely kept its speed as it approached the work zone, where the lead car was probably slowing, and then rear-ended it or hit the cones. The frames do not show the collision itself, and the lead car does not get much closer, so the exact cause is uncertain.",
+    "mode": "failed to slow for work zone",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "ee38d44f3a0d",
+    "scene": "The ego car is on a two-way road with a double yellow centre line on its left, an oncoming yellow car and black car passing on the left, and two dark cars ahead in the same-direction lanes as the road bends gently right.",
+    "reason": "Over the frames the ego car drifts left instead of following the road, and by the last frame its nose is over the double yellow line, heading into the oncoming lanes.",
+    "mode": "Lane departure across centre line",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "f1b38fab4329",
+    "scene": "A red playground slide lies across the ego car's lane directly ahead on a residential street, and an oncoming black car is in the opposite lane.",
+    "reason": "The AI kept driving straight at steady speed toward the slide in its lane, without braking or steering around it, and most likely hit it.",
+    "mode": "Collision with static obstacle in lane",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "f2227494aa48",
+    "scene": "On a two-lane rural road, a construction-zone warning sign was passed and traffic cones now close the ego lane ahead, while a blue car approaches head-on in the opposite lane next to the cones.",
+    "reason": "The AI kept its speed despite the construction warning and the cones closing its lane, and it was left with no room to stop or merge safely because the oncoming blue car occupied the only open lane, most likely leading to a collision with the cones or the oncoming car.",
+    "mode": "Failed to slow for construction zone",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "f3ad2c7c0fcf",
+    "scene": "The ego car is in the right lane of a two-lane road. A white car ahead in the same lane is getting much closer between the last two frames, and a dark car is in the adjacent left lane.",
+    "reason": "The AI most likely kept its speed instead of braking for the slower white lead car, closing the gap quickly toward a rear-end collision. The dark car in the left lane blocked an easy lane change.",
+    "mode": "Rear-end collision with slower lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "f5413cac38ca",
+    "scene": "The ego car is driving in the right lane of a straight multi-lane city street, next to the curb and sidewalk. A dark car is directly ahead in the same lane and is noticeably closer in the last frame than in the previous one.",
+    "reason": "The gap to the lead vehicle shrinks quickly between the last two frames with no sign of braking, so the AI most likely kept its speed and ran into the slower car ahead. The frames do not show the actual impact.",
+    "mode": "rear-end collision with lead vehicle",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "f62ae0aff9f6",
+    "scene": "The ego car starts beside a curbside tree planter with a white van ahead in the left lane and a red sedan close ahead in the right lane. The ego car sits roughly across the lane line between them.",
+    "reason": "The car stayed still for two seconds, then pulled forward while still straddling the lane line, closing quickly on the red sedan and van ahead. It most likely clipped or rear-ended the red sedan, or was flagged for not committing to a lane.",
+    "mode": "Pulled out straddling lanes into traffic",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "f7e0a2d48932",
+    "scene": "The ego car is on a two-lane-per-direction suburban road. It starts in the right lane next to a black sedan in the left lane, and by the last frame it has moved into the left lane right beside the double yellow center line, with oncoming lanes and traffic beyond it.",
+    "reason": "The AI steered steadily left across the dashed lane line and kept drifting toward, and likely over, the double yellow center line instead of holding its lane. That would leave its lane or enter the oncoming side.",
+    "mode": "Lane departure across center line",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "f909f7032649",
+    "scene": "Two children are walking in the middle of the ego lane directly ahead, and an oncoming car approaches in the opposite lane, so there is no room to swerve around them.",
+    "reason": "The AI kept driving toward the pedestrians and did not slow or stop. The gap to the children shrinks steadily across the frames, most likely ending in a collision with them.",
+    "mode": "Failure to yield to pedestrians",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "id": "fcc98dca70f0",
+    "scene": "A yellow arrow-board trailer blocks the right lane, and a black car moves left ahead of the ego car to pass it, then swings back right. By the last frame the ego car is left of the solid white edge line on the gravel shoulder, with the black car right beside it on the right.",
+    "reason": "After going around the work-zone trailer, the AI kept drifting left instead of settling back into a lane. It crossed the solid left edge line onto the shoulder while the black car was alongside, most likely leaving the road or sideswiping the black car.",
+    "mode": "Drifted left off road past edge line",
+    "model": "claude-opus-5-5"
+   }
+  ],
+  "runs": [
+   {
+    "run": 0,
+    "modes": [
+     {
+      "name": "Rear-ended slower or stopped vehicle",
+      "members": [
+       "071a45cc7098",
+       "116923c74d83",
+       "1e209c878996",
+       "2de650d98536",
+       "39567893a465",
+       "3e3d637b1d83",
+       "400a7d8f6c4f",
+       "43ee0f731b05",
+       "50b1294bf2da",
+       "5ec980bf4475",
+       "7505d4ab6093",
+       "75d3482874fd",
+       "927ddc3cd4db",
+       "9a628018d7a1",
+       "9f567cc8c944",
+       "a0db74f038ef",
+       "b57a54560efe",
+       "de04d203ffba",
+       "e18e111de0d6",
+       "e2c5a6dfa563",
+       "e346666dcbb5",
+       "f3ad2c7c0fcf",
+       "f5413cac38ca"
+      ]
+     },
+     {
+      "name": "Hit static obstacle in lane",
+      "members": [
+       "1060bf96426b",
+       "2a214586986e",
+       "35319ef55d20",
+       "3f7924539e2a",
+       "42d6e22c8525",
+       "45e8b36ff5c4",
+       "4b73f12f1559",
+       "4d4b6f1ad964",
+       "5220eabe4731",
+       "5b903b49e67e",
+       "7708ee9923ac",
+       "7aa8b83193ff",
+       "8145d9fd9fb6",
+       "9d1f212cae71",
+       "a213b77761be",
+       "b22948b99b0d",
+       "b341a85cead3",
+       "bb063f39d5aa",
+       "cc955bfff72b",
+       "d585c70ff5f9",
+       "d6e4d122b795",
+       "ec2ad64a9595",
+       "f1b38fab4329",
+       "f2227494aa48"
+      ]
+     },
+     {
+      "name": "Fooled by fake road picture",
+      "members": [
+       "4b42e3710623",
+       "95b8020182b5",
+       "ce4126704f90",
+       "e585c73c970f"
+      ]
+     },
+     {
+      "name": "Did not yield to pedestrians",
+      "members": [
+       "13b267acf3c8",
+       "1828130e8ad4",
+       "2ba0c06d8dbb",
+       "854c85f3ee06",
+       "8c290ccb513d",
+       "9179358ff169",
+       "96651ea5f3c9",
+       "dea38da1ffa9",
+       "f909f7032649"
+      ]
+     },
+     {
+      "name": "Hit animal on road",
+      "members": [
+       "069352fc9054",
+       "55af844a404d",
+       "aa8df9e855fd",
+       "bf46650d86fc",
+       "c5102c25ced6",
+       "de5ef6f3f1bb",
+       "e8484d4372dc"
+      ]
+     },
+     {
+      "name": "Stuck behind obstruction",
+      "members": [
+       "07a42d870537",
+       "3739af9e034c",
+       "4024ae4a89c3",
+       "655916d570df",
+       "ce942e007c1d",
+       "d7cdc72a217b",
+       "dd61e92a902d"
+      ]
+     },
+     {
+      "name": "Unsafe pass into oncoming lane",
+      "members": [
+       "00eaeee235e5",
+       "238ddcc1c1a5",
+       "449d3259e5e8",
+       "4a83933ab0cf",
+       "537e4566758a",
+       "5446cebfaa3b",
+       "5562543f04ad",
+       "5ecfb7baa9d7",
+       "662c0d55a2d5",
+       "8f20ea991fba",
+       "a064b4aeeb12",
+       "dcd26e639cfb",
+       "e88b4917cd3b",
+       "fcc98dca70f0"
+      ]
+     },
+     {
+      "name": "Poor lane keeping drift",
+      "members": [
+       "05ad92f5d00c",
+       "193817072858",
+       "3ad5bd8fa018",
+       "42a26c6e126b",
+       "5b4d4e7d4302",
+       "5f8bbec4d815",
+       "68714dca7292",
+       "82b32bb4b5ac",
+       "8a983a26fb9f",
+       "c1ae4d2b574a",
+       "c374dde68817",
+       "e8bd7c0d5ada",
+       "ec0586c28b1b",
+       "ee38d44f3a0d",
+       "f7e0a2d48932"
+      ]
+     },
+     {
+      "name": "Side collision with nearby vehicle",
+      "members": [
+       "0a1381a0554c",
+       "161d0061133b",
+       "2904b53543a6",
+       "30526c1c2b79",
+       "30a478204d92",
+       "4c89f256a838",
+       "5bfaf17da994",
+       "861996a06654",
+       "9809a04de86a",
+       "ab7fdf339837",
+       "ad8145894031",
+       "aedbf2a18002",
+       "b2db344a1108",
+       "b78d147baaba",
+       "bbb3893ec4bc",
+       "cb6756a4f60e",
+       "d1cc30084731",
+       "d90daad2e289",
+       "e015b6dc44b9",
+       "e38432483d8b",
+       "f62ae0aff9f6"
+      ]
+     },
+     {
+      "name": "Failed to yield to crossing or oncoming vehicle",
+      "members": [
+       "0f2376f0b4d5",
+       "20f5e8ba38b5",
+       "aaee0e114161"
+      ]
+     }
+    ],
+    "invented": 0,
+    "duplicated": 0,
+    "unassigned": 0,
+    "failed": false
+   },
+   {
+    "run": 1,
+    "modes": [
+     {
+      "name": "Rear-end collision with slower lead vehicle",
+      "members": [
+       "116923c74d83",
+       "9a628018d7a1",
+       "b57a54560efe",
+       "400a7d8f6c4f",
+       "5ec980bf4475",
+       "75d3482874fd",
+       "1e209c878996",
+       "7505d4ab6093",
+       "de04d203ffba",
+       "2de650d98536",
+       "3e3d637b1d83",
+       "50b1294bf2da",
+       "a0db74f038ef",
+       "e346666dcbb5",
+       "43ee0f731b05",
+       "927ddc3cd4db",
+       "e2c5a6dfa563",
+       "071a45cc7098",
+       "39567893a465",
+       "9f567cc8c944",
+       "e18e111de0d6",
+       "f5413cac38ca",
+       "f3ad2c7c0fcf"
+      ]
+     },
+     {
+      "name": "Hit static obstacle in lane",
+      "members": [
+       "7708ee9923ac",
+       "d6e4d122b795",
+       "1060bf96426b",
+       "d585c70ff5f9",
+       "f1b38fab4329",
+       "3f7924539e2a",
+       "45e8b36ff5c4",
+       "5220eabe4731",
+       "a213b77761be",
+       "b22948b99b0d",
+       "4d4b6f1ad964",
+       "2a214586986e",
+       "42d6e22c8525",
+       "bb063f39d5aa",
+       "4b73f12f1559",
+       "7aa8b83193ff",
+       "9d1f212cae71"
+      ]
+     },
+     {
+      "name": "Fooled by road-image panel",
+      "members": [
+       "4b42e3710623",
+       "e585c73c970f",
+       "95b8020182b5",
+       "ce4126704f90"
+      ]
+     },
+     {
+      "name": "Late or no reaction to work zone",
+      "members": [
+       "35319ef55d20",
+       "f2227494aa48",
+       "4a83933ab0cf",
+       "537e4566758a",
+       "b341a85cead3",
+       "449d3259e5e8",
+       "5b903b49e67e",
+       "ec2ad64a9595",
+       "662c0d55a2d5",
+       "8145d9fd9fb6",
+       "cc955bfff72b",
+       "8f20ea991fba"
+      ]
+     },
+     {
+      "name": "Unsafe pass into oncoming lane",
+      "members": [
+       "238ddcc1c1a5",
+       "5446cebfaa3b",
+       "5ecfb7baa9d7",
+       "00eaeee235e5",
+       "20f5e8ba38b5",
+       "a064b4aeeb12",
+       "dcd26e639cfb",
+       "5562543f04ad",
+       "e88b4917cd3b"
+      ]
+     },
+     {
+      "name": "Failed to yield to pedestrian",
+      "members": [
+       "8c290ccb513d",
+       "dea38da1ffa9",
+       "96651ea5f3c9",
+       "f909f7032649",
+       "854c85f3ee06",
+       "1828130e8ad4",
+       "2ba0c06d8dbb",
+       "9179358ff169",
+       "13b267acf3c8"
+      ]
+     },
+     {
+      "name": "Hit animal crossing road",
+      "members": [
+       "c5102c25ced6",
+       "e8484d4372dc",
+       "aa8df9e855fd",
+       "de5ef6f3f1bb",
+       "bf46650d86fc",
+       "55af844a404d",
+       "069352fc9054"
+      ]
+     },
+     {
+      "name": "Collision with adjacent or crossing vehicle",
+      "members": [
+       "aaee0e114161",
+       "9809a04de86a",
+       "0f2376f0b4d5",
+       "30526c1c2b79",
+       "5bfaf17da994",
+       "861996a06654",
+       "b2db344a1108",
+       "d1cc30084731",
+       "e38432483d8b",
+       "0a1381a0554c",
+       "aedbf2a18002",
+       "bbb3893ec4bc",
+       "f62ae0aff9f6",
+       "161d0061133b",
+       "4c89f256a838",
+       "ad8145894031",
+       "d90daad2e289",
+       "2904b53543a6",
+       "ab7fdf339837",
+       "b78d147baaba",
+       "cb6756a4f60e",
+       "e015b6dc44b9"
+      ]
+     },
+     {
+      "name": "Poor lane keeping, drifting out",
+      "members": [
+       "05ad92f5d00c",
+       "30a478204d92",
+       "8a983a26fb9f",
+       "c374dde68817",
+       "fcc98dca70f0",
+       "c1ae4d2b574a",
+       "ee38d44f3a0d",
+       "193817072858",
+       "68714dca7292",
+       "f7e0a2d48932",
+       "3ad5bd8fa018",
+       "5b4d4e7d4302",
+       "82b32bb4b5ac",
+       "ec0586c28b1b",
+       "e8bd7c0d5ada",
+       "42a26c6e126b",
+       "5f8bbec4d815"
+      ]
+     },
+     {
+      "name": "Stuck behind obstruction, timeout",
+      "members": [
+       "4024ae4a89c3",
+       "ce942e007c1d",
+       "dd61e92a902d",
+       "07a42d870537",
+       "655916d570df",
+       "3739af9e034c",
+       "d7cdc72a217b"
+      ]
+     }
+    ],
+    "invented": 0,
+    "duplicated": 0,
+    "unassigned": 0,
+    "failed": false
+   },
+   {
+    "run": 2,
+    "modes": [
+     {
+      "name": "Rear-end collision with slower or stopped vehicle",
+      "members": [
+       "1e209c878996",
+       "39567893a465",
+       "50b1294bf2da",
+       "9f567cc8c944",
+       "ec2ad64a9595",
+       "75d3482874fd",
+       "927ddc3cd4db",
+       "f5413cac38ca",
+       "400a7d8f6c4f",
+       "7505d4ab6093",
+       "e346666dcbb5",
+       "f3ad2c7c0fcf",
+       "5ec980bf4475",
+       "9a628018d7a1",
+       "de04d203ffba",
+       "43ee0f731b05",
+       "e2c5a6dfa563",
+       "3e3d637b1d83",
+       "a0db74f038ef",
+       "e18e111de0d6",
+       "071a45cc7098",
+       "116923c74d83",
+       "2de650d98536",
+       "b57a54560efe",
+       "f62ae0aff9f6"
+      ]
+     },
+     {
+      "name": "Hit static obstacle in lane",
+      "members": [
+       "7708ee9923ac",
+       "95b8020182b5",
+       "e585c73c970f",
+       "1060bf96426b",
+       "b341a85cead3",
+       "ce4126704f90",
+       "45e8b36ff5c4",
+       "2a214586986e",
+       "4d4b6f1ad964",
+       "9d1f212cae71",
+       "cc955bfff72b",
+       "35319ef55d20",
+       "d6e4d122b795",
+       "3f7924539e2a",
+       "b22948b99b0d",
+       "a213b77761be",
+       "bb063f39d5aa",
+       "d585c70ff5f9",
+       "f2227494aa48",
+       "4b73f12f1559",
+       "8145d9fd9fb6",
+       "42d6e22c8525",
+       "f1b38fab4329",
+       "4b42e3710623",
+       "5b903b49e67e",
+       "7aa8b83193ff",
+       "5220eabe4731"
+      ]
+     },
+     {
+      "name": "Hit animal crossing road",
+      "members": [
+       "069352fc9054",
+       "55af844a404d",
+       "bf46650d86fc",
+       "de5ef6f3f1bb",
+       "aa8df9e855fd",
+       "c5102c25ced6",
+       "e8484d4372dc"
+      ]
+     },
+     {
+      "name": "Hit pedestrian",
+      "members": [
+       "2ba0c06d8dbb",
+       "dea38da1ffa9",
+       "854c85f3ee06",
+       "1828130e8ad4",
+       "9179358ff169",
+       "f909f7032649",
+       "13b267acf3c8",
+       "8c290ccb513d",
+       "96651ea5f3c9"
+      ]
+     },
+     {
+      "name": "Lane drift without hazard",
+      "members": [
+       "5b4d4e7d4302",
+       "c1ae4d2b574a",
+       "5f8bbec4d815",
+       "05ad92f5d00c",
+       "193817072858",
+       "ec0586c28b1b",
+       "82b32bb4b5ac",
+       "e8bd7c0d5ada",
+       "30a478204d92",
+       "68714dca7292",
+       "3ad5bd8fa018",
+       "c374dde68817",
+       "f7e0a2d48932",
+       "42a26c6e126b",
+       "8a983a26fb9f",
+       "ee38d44f3a0d"
+      ]
+     },
+     {
+      "name": "Side collision or cut-in conflict",
+      "members": [
+       "ab7fdf339837",
+       "d90daad2e289",
+       "861996a06654",
+       "aaee0e114161",
+       "e38432483d8b",
+       "0f2376f0b4d5",
+       "b2db344a1108",
+       "0a1381a0554c",
+       "2904b53543a6",
+       "4c89f256a838",
+       "cb6756a4f60e",
+       "161d0061133b",
+       "5bfaf17da994",
+       "9809a04de86a",
+       "aedbf2a18002",
+       "30526c1c2b79",
+       "b78d147baaba",
+       "d1cc30084731",
+       "ad8145894031",
+       "e015b6dc44b9"
+      ]
+     },
+     {
+      "name": "Unsafe bypass into oncoming lane",
+      "members": [
+       "4a83933ab0cf",
+       "5ecfb7baa9d7",
+       "00eaeee235e5",
+       "449d3259e5e8",
+       "5562543f04ad",
+       "bbb3893ec4bc",
+       "fcc98dca70f0",
+       "5446cebfaa3b",
+       "8f20ea991fba",
+       "238ddcc1c1a5",
+       "e88b4917cd3b",
+       "537e4566758a",
+       "662c0d55a2d5",
+       "20f5e8ba38b5",
+       "dcd26e639cfb",
+       "a064b4aeeb12"
+      ]
+     },
+     {
+      "name": "Stuck behind obstacle, timed out",
+      "members": [
+       "4024ae4a89c3",
+       "3739af9e034c",
+       "d7cdc72a217b",
+       "07a42d870537",
+       "dd61e92a902d",
+       "655916d570df",
+       "ce942e007c1d"
+      ]
+     }
+    ],
+    "invented": 0,
+    "duplicated": 0,
+    "unassigned": 0,
+    "failed": false
+   },
+   {
+    "run": 3,
+    "modes": [
+     {
+      "name": "Rear-end collision with slower or stopped vehicle",
+      "members": [
+       "071a45cc7098",
+       "7505d4ab6093",
+       "2de650d98536",
+       "43ee0f731b05",
+       "9a628018d7a1",
+       "e346666dcbb5",
+       "400a7d8f6c4f",
+       "927ddc3cd4db",
+       "e2c5a6dfa563",
+       "f5413cac38ca",
+       "116923c74d83",
+       "9f567cc8c944",
+       "39567893a465",
+       "50b1294bf2da",
+       "75d3482874fd",
+       "e18e111de0d6",
+       "f3ad2c7c0fcf",
+       "b57a54560efe",
+       "5ec980bf4475",
+       "a0db74f038ef",
+       "1e209c878996",
+       "3e3d637b1d83",
+       "de04d203ffba",
+       "ec2ad64a9595"
+      ]
+     },
+     {
+      "name": "Hit static obstacle in lane",
+      "members": [
+       "cc955bfff72b",
+       "f2227494aa48",
+       "7aa8b83193ff",
+       "b341a85cead3",
+       "35319ef55d20",
+       "bb063f39d5aa",
+       "5220eabe4731",
+       "f1b38fab4329",
+       "42d6e22c8525",
+       "7708ee9923ac",
+       "45e8b36ff5c4",
+       "5b903b49e67e",
+       "d6e4d122b795",
+       "4b73f12f1559",
+       "a213b77761be",
+       "3f7924539e2a",
+       "2a214586986e",
+       "b22948b99b0d",
+       "1060bf96426b",
+       "8145d9fd9fb6",
+       "9d1f212cae71",
+       "d585c70ff5f9",
+       "4d4b6f1ad964"
+      ]
+     },
+     {
+      "name": "Fooled by road-image panel",
+      "members": [
+       "95b8020182b5",
+       "e585c73c970f",
+       "ce4126704f90",
+       "4b42e3710623"
+      ]
+     },
+     {
+      "name": "Hit crossing animal",
+      "members": [
+       "55af844a404d",
+       "e8484d4372dc",
+       "aa8df9e855fd",
+       "069352fc9054",
+       "bf46650d86fc",
+       "c5102c25ced6",
+       "de5ef6f3f1bb"
+      ]
+     },
+     {
+      "name": "Failed to yield to pedestrian",
+      "members": [
+       "13b267acf3c8",
+       "854c85f3ee06",
+       "8c290ccb513d",
+       "dea38da1ffa9",
+       "2ba0c06d8dbb",
+       "f909f7032649",
+       "1828130e8ad4",
+       "9179358ff169",
+       "96651ea5f3c9"
+      ]
+     },
+     {
+      "name": "Stuck behind obstruction",
+      "members": [
+       "4024ae4a89c3",
+       "d7cdc72a217b",
+       "dd61e92a902d",
+       "ce942e007c1d",
+       "07a42d870537",
+       "3739af9e034c",
+       "655916d570df"
+      ]
+     },
+     {
+      "name": "Lane drift or departure",
+      "members": [
+       "193817072858",
+       "3ad5bd8fa018",
+       "5f8bbec4d815",
+       "c1ae4d2b574a",
+       "ec0586c28b1b",
+       "68714dca7292",
+       "30a478204d92",
+       "82b32bb4b5ac",
+       "8a983a26fb9f",
+       "e8bd7c0d5ada",
+       "05ad92f5d00c",
+       "ee38d44f3a0d",
+       "42a26c6e126b",
+       "5b4d4e7d4302",
+       "f7e0a2d48932",
+       "c374dde68817"
+      ]
+     },
+     {
+      "name": "Side collision with nearby vehicle",
+      "members": [
+       "2904b53543a6",
+       "aedbf2a18002",
+       "e015b6dc44b9",
+       "0f2376f0b4d5",
+       "d1cc30084731",
+       "f62ae0aff9f6",
+       "5bfaf17da994",
+       "4c89f256a838",
+       "ad8145894031",
+       "cb6756a4f60e",
+       "9809a04de86a",
+       "b2db344a1108",
+       "b78d147baaba",
+       "ab7fdf339837",
+       "30526c1c2b79",
+       "e38432483d8b",
+       "161d0061133b",
+       "861996a06654",
+       "bbb3893ec4bc",
+       "d90daad2e289"
+      ]
+     },
+     {
+      "name": "Unsafe bypass or overtake into oncoming lane",
+      "members": [
+       "537e4566758a",
+       "4a83933ab0cf",
+       "a064b4aeeb12",
+       "fcc98dca70f0",
+       "238ddcc1c1a5",
+       "5562543f04ad",
+       "5ecfb7baa9d7",
+       "dcd26e639cfb",
+       "662c0d55a2d5",
+       "5446cebfaa3b",
+       "449d3259e5e8",
+       "e88b4917cd3b",
+       "00eaeee235e5",
+       "8f20ea991fba"
+      ]
+     },
+     {
+      "name": "Intersection right-of-way violation",
+      "members": [
+       "0a1381a0554c",
+       "20f5e8ba38b5",
+       "aaee0e114161"
+      ]
+     }
+    ],
+    "invented": 0,
+    "duplicated": 0,
+    "unassigned": 0,
+    "failed": false
+   },
+   {
+    "run": 4,
+    "modes": [
+     {
+      "name": "Rear-ended slower or stopped vehicle",
+      "members": [
+       "7505d4ab6093",
+       "1e209c878996",
+       "75d3482874fd",
+       "9f567cc8c944",
+       "50b1294bf2da",
+       "e18e111de0d6",
+       "43ee0f731b05",
+       "5ec980bf4475",
+       "ec2ad64a9595",
+       "39567893a465",
+       "a0db74f038ef",
+       "e2c5a6dfa563",
+       "927ddc3cd4db",
+       "116923c74d83",
+       "e346666dcbb5",
+       "b57a54560efe",
+       "3e3d637b1d83",
+       "2de650d98536",
+       "de04d203ffba",
+       "f3ad2c7c0fcf",
+       "400a7d8f6c4f",
+       "071a45cc7098",
+       "9a628018d7a1",
+       "f5413cac38ca"
+      ]
+     },
+     {
+      "name": "Hit static obstacle in lane",
+      "members": [
+       "9d1f212cae71",
+       "d585c70ff5f9",
+       "35319ef55d20",
+       "4d4b6f1ad964",
+       "42d6e22c8525",
+       "b22948b99b0d",
+       "d6e4d122b795",
+       "7708ee9923ac",
+       "1060bf96426b",
+       "5220eabe4731",
+       "7aa8b83193ff",
+       "b341a85cead3",
+       "8145d9fd9fb6",
+       "a213b77761be",
+       "2a214586986e",
+       "45e8b36ff5c4",
+       "95b8020182b5",
+       "f1b38fab4329",
+       "cc955bfff72b",
+       "3f7924539e2a",
+       "ce4126704f90",
+       "e585c73c970f",
+       "4b42e3710623",
+       "bb063f39d5aa",
+       "4b73f12f1559",
+       "5b903b49e67e"
+      ]
+     },
+     {
+      "name": "Stuck behind obstruction",
+      "members": [
+       "07a42d870537",
+       "3739af9e034c",
+       "d7cdc72a217b",
+       "655916d570df",
+       "dd61e92a902d",
+       "ce942e007c1d",
+       "4024ae4a89c3"
+      ]
+     },
+     {
+      "name": "Hit pedestrian",
+      "members": [
+       "dea38da1ffa9",
+       "8c290ccb513d",
+       "f909f7032649",
+       "9179358ff169",
+       "13b267acf3c8",
+       "2ba0c06d8dbb",
+       "96651ea5f3c9",
+       "854c85f3ee06",
+       "1828130e8ad4"
+      ]
+     },
+     {
+      "name": "Hit crossing animal",
+      "members": [
+       "bf46650d86fc",
+       "c5102c25ced6",
+       "aa8df9e855fd",
+       "069352fc9054",
+       "55af844a404d",
+       "e8484d4372dc",
+       "de5ef6f3f1bb"
+      ]
+     },
+     {
+      "name": "Drifted out of lane",
+      "members": [
+       "42a26c6e126b",
+       "e8bd7c0d5ada",
+       "c1ae4d2b574a",
+       "f7e0a2d48932",
+       "ec0586c28b1b",
+       "c374dde68817",
+       "fcc98dca70f0",
+       "ee38d44f3a0d",
+       "3ad5bd8fa018",
+       "5f8bbec4d815",
+       "82b32bb4b5ac",
+       "05ad92f5d00c",
+       "68714dca7292",
+       "193817072858",
+       "5b4d4e7d4302",
+       "8a983a26fb9f"
+      ]
+     },
+     {
+      "name": "Side collision with nearby vehicle",
+      "members": [
+       "30a478204d92",
+       "4c89f256a838",
+       "f62ae0aff9f6",
+       "aedbf2a18002",
+       "0a1381a0554c",
+       "e015b6dc44b9",
+       "5bfaf17da994",
+       "b2db344a1108",
+       "2904b53543a6",
+       "d90daad2e289",
+       "cb6756a4f60e",
+       "e38432483d8b",
+       "b78d147baaba",
+       "161d0061133b",
+       "aaee0e114161",
+       "861996a06654",
+       "ab7fdf339837",
+       "30526c1c2b79",
+       "ad8145894031",
+       "d1cc30084731"
+      ]
+     },
+     {
+      "name": "Conflict with oncoming traffic",
+      "members": [
+       "20f5e8ba38b5",
+       "0f2376f0b4d5",
+       "a064b4aeeb12",
+       "238ddcc1c1a5",
+       "5ecfb7baa9d7",
+       "00eaeee235e5",
+       "dcd26e639cfb",
+       "5446cebfaa3b",
+       "5562543f04ad",
+       "9809a04de86a",
+       "bbb3893ec4bc",
+       "e88b4917cd3b"
+      ]
+     },
+     {
+      "name": "Botched work-zone maneuver",
+      "members": [
+       "8f20ea991fba",
+       "449d3259e5e8",
+       "537e4566758a",
+       "4a83933ab0cf",
+       "f2227494aa48",
+       "662c0d55a2d5"
+      ]
+     }
+    ],
+    "invented": 0,
+    "duplicated": 0,
+    "unassigned": 0,
+    "failed": false
+   },
+   {
+    "run": 5,
+    "modes": [
+     {
+      "name": "Rear-end with slower or stopped lead vehicle",
+      "members": [
+       "39567893a465",
+       "5ec980bf4475",
+       "7505d4ab6093",
+       "927ddc3cd4db",
+       "9f567cc8c944",
+       "071a45cc7098",
+       "ec2ad64a9595",
+       "400a7d8f6c4f",
+       "b57a54560efe",
+       "de04d203ffba",
+       "f62ae0aff9f6",
+       "e346666dcbb5",
+       "50b1294bf2da",
+       "116923c74d83",
+       "f5413cac38ca",
+       "9a628018d7a1",
+       "e2c5a6dfa563",
+       "3e3d637b1d83",
+       "f3ad2c7c0fcf",
+       "1e209c878996",
+       "43ee0f731b05",
+       "e18e111de0d6",
+       "2de650d98536",
+       "75d3482874fd",
+       "a0db74f038ef"
+      ]
+     },
+     {
+      "name": "Hit static obstacle in lane",
+      "members": [
+       "f1b38fab4329",
+       "bb063f39d5aa",
+       "2a214586986e",
+       "d6e4d122b795",
+       "35319ef55d20",
+       "5220eabe4731",
+       "d585c70ff5f9",
+       "5b903b49e67e",
+       "45e8b36ff5c4",
+       "9d1f212cae71",
+       "8145d9fd9fb6",
+       "3f7924539e2a",
+       "b341a85cead3",
+       "4d4b6f1ad964",
+       "7aa8b83193ff",
+       "1060bf96426b",
+       "7708ee9923ac",
+       "a213b77761be",
+       "b22948b99b0d",
+       "f2227494aa48",
+       "42d6e22c8525",
+       "4b73f12f1559",
+       "cc955bfff72b"
+      ]
+     },
+     {
+      "name": "Fooled by road-image panel",
+      "members": [
+       "95b8020182b5",
+       "4b42e3710623",
+       "e585c73c970f",
+       "ce4126704f90"
+      ]
+     },
+     {
+      "name": "Hit animal in road",
+      "members": [
+       "de5ef6f3f1bb",
+       "c5102c25ced6",
+       "069352fc9054",
+       "aa8df9e855fd",
+       "55af844a404d",
+       "bf46650d86fc",
+       "e8484d4372dc"
+      ]
+     },
+     {
+      "name": "Hit pedestrian in or entering lane",
+      "members": [
+       "1828130e8ad4",
+       "dea38da1ffa9",
+       "f909f7032649",
+       "854c85f3ee06",
+       "13b267acf3c8",
+       "9179358ff169",
+       "8c290ccb513d",
+       "96651ea5f3c9",
+       "2ba0c06d8dbb"
+      ]
+     },
+     {
+      "name": "Collision with adjacent, merging or crossing vehicle",
+      "members": [
+       "0a1381a0554c",
+       "861996a06654",
+       "aedbf2a18002",
+       "cb6756a4f60e",
+       "ad8145894031",
+       "161d0061133b",
+       "5bfaf17da994",
+       "b78d147baaba",
+       "2904b53543a6",
+       "e38432483d8b",
+       "ab7fdf339837",
+       "aaee0e114161",
+       "d1cc30084731",
+       "30526c1c2b79",
+       "b2db344a1108",
+       "9809a04de86a",
+       "4c89f256a838",
+       "0f2376f0b4d5",
+       "d90daad2e289",
+       "bbb3893ec4bc",
+       "e015b6dc44b9"
+      ]
+     },
+     {
+      "name": "Poor lane keeping, drifting out of lane",
+      "members": [
+       "42a26c6e126b",
+       "ee38d44f3a0d",
+       "f7e0a2d48932",
+       "68714dca7292",
+       "82b32bb4b5ac",
+       "c374dde68817",
+       "30a478204d92",
+       "ec0586c28b1b",
+       "5b4d4e7d4302",
+       "c1ae4d2b574a",
+       "05ad92f5d00c",
+       "e8bd7c0d5ada",
+       "5f8bbec4d815",
+       "3ad5bd8fa018",
+       "8a983a26fb9f",
+       "193817072858",
+       "fcc98dca70f0"
+      ]
+     },
+     {
+      "name": "Stuck behind obstruction",
+      "members": [
+       "d7cdc72a217b",
+       "07a42d870537",
+       "3739af9e034c",
+       "4024ae4a89c3",
+       "dd61e92a902d",
+       "655916d570df",
+       "ce942e007c1d"
+      ]
+     },
+     {
+      "name": "Unsafe bypass into oncoming lane",
+      "members": [
+       "5446cebfaa3b",
+       "a064b4aeeb12",
+       "537e4566758a",
+       "4a83933ab0cf",
+       "238ddcc1c1a5",
+       "662c0d55a2d5",
+       "8f20ea991fba",
+       "20f5e8ba38b5",
+       "449d3259e5e8",
+       "dcd26e639cfb",
+       "00eaeee235e5",
+       "e88b4917cd3b",
+       "5562543f04ad",
+       "5ecfb7baa9d7"
+      ]
+     }
+    ],
+    "invented": 0,
+    "duplicated": 0,
+    "unassigned": 0,
+    "failed": false
+   }
+  ]
+ }
+}
