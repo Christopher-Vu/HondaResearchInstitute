@@ -12,7 +12,8 @@ behaviour on all three driving models. H28 (entry below) then tested this on fiv
   -0.027 to 0.062. They also say what it does not mean. It does not show that descriptions are no better, and it says nothing about the other two models. The planned result on UniAD, the model kept unseen, stands.
 - **Checked (measured).** Running H28's scoring code again gave files identical to the committed ones for every pool.
 - **Also fixed.** The paper said that nobody had repeated the descriptions; H28 did. On the fresh pool no method is shown to beat behaviour, so captions are not alone, and the paper now says this.
-- **Still open.** On the fresh pool the answer depends on whether the score counts the order of the groups. Nobody has made that check on the three test pools, because the files are on Savio.
+- **Corrected in the same round.** The first version repeated H28's explanation that captions rank their groups badly. That was withdrawn, so the paper now says that group order is not shown to be the reason.
+- **Still open.** On the fresh pool captions lead if the score ignores the order of the groups, but not without the animal type. Nobody has made that check on the three test pools, because the files are on Savio.
 
 The paper is 28 pages, and the main text still ends on page 9. Report: `results/h21/review-20261224-r50.md`.
 

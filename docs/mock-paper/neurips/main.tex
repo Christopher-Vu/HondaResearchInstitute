@@ -1674,24 +1674,25 @@ The outcomes and the other rows' scores were already known.
 \cmidrule(l){5-7}
 Seeds & Fail / all & Units & Caption & Locked score & Second descriptions & Top-10, post hoc \\
 \midrule
-27 to 31 (primary) & 315 / 963 & 7 & 0.168 & \dci{+0.021}{-0.027}{0.062} & \dci{+0.023}{-0.014}{0.067} & \dcib{+0.106}{0.033}{0.174} \\[3pt]
+27 to 31 (primary) & 315 / 963 & 7 & 0.167 & \dci{+0.021}{-0.027}{0.062} & \dci{+0.023}{-0.014}{0.067} & \dcib{+0.106}{0.033}{0.174} \\[3pt]
 27 to 29 & 188 / 589 & 5 & 0.200 & \dci{+0.051}{-0.061}{0.121} & \dci{+0.045}{-0.067}{0.112} & \dci{+0.053}{-0.102}{0.141} \\[3pt]
-30 and 31 & 127 / 374 & 5 & 0.229 & \dcib{+0.056}{0.013}{0.111} & \dcib{+0.046}{0.002}{0.101} & \dcib{+0.118}{0.047}{0.218} \\
+30 and 31 & 127 / 374 & 5 & 0.228 & \dcib{+0.056}{0.013}{0.111} & \dcib{+0.046}{0.002}{0.101} & \dcib{+0.118}{0.047}{0.218} \\
 \bottomrule
 \end{tabular}
 \vspace{4pt}
 \caption{H28: the caption row against B3-behaviour on fresh SimLingo seeds. Only the first row's locked score decides. The other two
 rows are the two parts of that pool, each grouped on its own, and the plan gives them no bearing on the result. The last two
-columns are post hoc; the last uses the first descriptions. Bold intervals exclude 0.}
+columns are post hoc; the last uses the first descriptions, and its primary interval includes 0 without the Animals unit. Bold intervals exclude 0.}
 \label{tab:h28}
 \end{table}
 
 On the primary pool the interval includes 0, so H28 reads ``not shown'' (Table~\ref{tab:h28}). Seeds 30 and 31 alone would read
-``replicates'', but they are part of the primary pool, so they are not separate evidence. No row that the plan compares
-with captions is told apart from them there: caption minus the infraction log is $0.000$ $[-0.038, 0.036]$, minus m23
+``replicates'', but they are part of the primary pool, so they are not separate evidence, and there too the interval includes 0 without
+CustomObstacles ($+0.012$ $[-0.031, 0.076]$) or without FullyBlocked ($+0.054$ $[-0.002, 0.119]$). No row that the plan compares
+with captions is told apart from them on the primary pool: caption minus the infraction log is $0.000$ $[-0.038, 0.036]$, minus m23
 $-0.048$ $[-0.108, 0.021]$ and minus \code{query-mean} $-0.027$ $[-0.083, 0.027]$. The caption row's ratio to the floor is 2.44. With each unit
 left out in turn the interval still includes 0; the lead is gone without CustomObstacles ($-0.010$ $[-0.068, 0.043]$)
-and close to 0 without FullyBlocked ($+0.002$ $[-0.034, 0.053]$), and it does not rest on PedestriansOnRoad ($+0.022$ $[-0.033, 0.070]$ without
+and also without FullyBlocked ($+0.002$ $[-0.034, 0.053]$), and it does not rest on PedestriansOnRoad ($+0.022$ $[-0.033, 0.070]$ without
 it). The test pool's lead was $+0.038$ $[0.006, 0.077]$ on seven units, six of them shared. H28 does not show that the two leads differ.
 % measured: minus behaviour on seeds 27-31, m23 +0.0691 [-0.0007, 0.1247], query-mean +0.0482 [-0.0087, 0.0996], B3-infraction +0.0210 [-0.0096, 0.0503], m40 -0.0079, j09 -0.0192, img-mean-allseq -0.0089, every interval includes 0 (results/h28/read-s27-31.json rows); review 2026-12-24 r50, concern 332
 Captions are not alone in this: no row has an interval above 0 against behaviour on this pool (m23 $+0.069$ $[-0.001, 0.125]$, \code{query-mean}
@@ -1699,11 +1700,14 @@ $+0.048$ $[-0.009, 0.100]$, the infraction log $+0.021$ $[-0.010, 0.050]$).
 
 Two looks came after the result. The first, planned before it ran, made a second set of descriptions of the same frames in the same way. Every pool keeps its
 word, and the median over all 12 grouping runs gives $+0.022$ $[-0.021, 0.064]$ on the primary pool. So the reading does not come from one
-unlucky set of descriptions. The second look had no plan. The locked score averages over a row's first 1 to 10 groups, and caption groups are
-ranked by size, so a small group that is right earns little: in the first grouping run ``Hit animal in road'' holds 14 failures, all from Animals,
-and is ninth. Under top-10 best match, the comparison plan's secondary metric, which ignores order, captions lead behaviour on the primary pool
-in both sets ($+0.093$ $[0.033, 0.162]$ in the second) and tie m23 ($+0.027$ $[-0.078, 0.126]$ in the first). That suggests that captions find the types and rank them
-badly. It is a lead to test on new drives, not a finding, because the measure was chosen after the locked score was read.
+unlucky set of descriptions. The second look had no plan. Under top-10 best match, the
+comparison plan's secondary metric, which ignores the order of the groups, captions lead behaviour on the primary pool by $+0.106$ $[0.033, 0.174]$,
+but the interval includes 0 without the Animals unit ($+0.069$ $[-0.009, 0.131]$). The second descriptions read the same
+($+0.093$ $[0.033, 0.162]$, and $+0.053$ $[-0.005, 0.110]$ without Animals). On this metric captions are not told apart from m23
+($+0.027$ $[-0.078, 0.126]$). This does not show that the order of caption groups, largest first, explains the small locked lead: the same groups in
+a random order score 0.182 against 0.167, a difference of $-0.014$ $[-0.041, 0.011]$, and on seeds 27 to 29 the size order scores above a random one
+($+0.040$ $[0.013, 0.071]$). The top-10 result is something to test on new drives, not a finding, because the measure was chosen after the locked score was read.
+% measured (post hoc, no plan): random order = mean over all orders; every number from results/h28/check.md and check.json (check.py, 92ed9667); review 2026-12-24 r50, concern 334: the first draft of this paragraph repeated the H28 report's explanation, since withdrawn, that captions rank their groups badly
 
 H28 has the limits of every caption result here: the frames show the object that defines each type, and 34 of 59 group names on the primary pool match a
 type's words. It says nothing about TF++ or UniAD.
@@ -2152,7 +2156,7 @@ sample of PlanT's released training set, is a different kind of control.
         % review 2026-12-20 r40 fix (c), concern 248: 37 -> 38 (D38, results/h21/pca-solver-sensitivity/, the exact-PCA reading printed in Appendix E; folder list in Section 6's tag)
         % review 2026-12-20 r42 fix (c), concern 257: 38 -> 39 (D39, paired-gap-coverage, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
         % review 2026-12-20 r45 fix (c), concern 277: 39 -> 40 (D41, paired-gap-coverage-size, protocol 6629ece9, printed in Section 4.2 and Appendix E; folder list in Section 6's tag)
-        The 45 post hoc checks, H27b's descriptive readings and its recount, and H28's secondary and order-free readings add more.
+        The 45 post hoc checks, H27b's descriptive readings and its recount, and H28's secondary, order-free and group-order readings add more.
   % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
   % measured (cite audit r37, Findings 1; recounted r47 from infractions == {outside_route_lanes} in the committed or linked SimLingo routes.jsonl files): test pool 3 of 357, dev pool 3 of 174, two-seed H27 4 of 126; three-seed H27 6 of 188. Fail2Drive's tools/f2d_result_parser.py:15, IGNORED_INFRACTIONS_FOR_SUCCESS = {"min_speed_infractions", "outside_route_lanes"} (read r47). Decision r47: print it, because the rule defines every failing set and a reader who rescores with the benchmark's own script would get slightly different ones
   % review 2026-12-24 r49: H27b 0 of 127, counted the same way from results/savio/f2d-h27/res-s30-31/routes.jsonl (infractions == {outside_route_lanes} among routes with success false); the same count gives 4 of 126, 3 of 357 and 3 of 174 on the other pools
@@ -2287,8 +2291,8 @@ sample of PlanT's released training set, is a different kind of control.
         % measured: results/h27b/read-s30-31.json scores.rows.*.top10 has points and no interval; review 2026-12-24 r48
         H27b's read stores top-10 scores without intervals, and this paper does not read them.
         % measured (post hoc, no plan): +0.021 [-0.027, 0.062] rank-averaged against +0.106 [0.033, 0.174] top-10 (results/h28/order-free-s27-31.json); caption top-10 on the test pools: not in docs/research/comparison-table.md; review 2026-12-24 r50, concern 333
-        For captions the choice of metric matters: on H28's pool their lead over behaviour is not shown on the
-        rank-averaged score and is above 0 on top-10 (Table~\ref{tab:h28}, post hoc). No committed file gives a top-10 score for
+        For captions the choice of metric may matter: on H28's pool their lead over behaviour is not shown on the
+        rank-averaged score and is above 0 on top-10, though not without one unit, Animals (Appendix~\ref{app:h27}, post hoc). No committed file gives a top-10 score for
         captions on the three test pools, so we cannot say how far Finding~1 depends on the metric.
   % measured: the independent rescore matched SimLingo's coverage (1,185 routes, 357 failing), its 7 primary units and B3-infraction 0.147 (0.1474); every other SimLingo row, all UniAD and pooled cells not checked (results/h21/rescore-final/report.md:52-61, :86-97); review 2026-12-09 r8 fix (b), concern 49
   \item \textbf{Pending independent rescore.} An independent scorer has
