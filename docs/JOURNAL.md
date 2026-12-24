@@ -3,6 +3,27 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Review round 51: room in the mock paper's main text, a checklist heading fixed, and one open question answered
+
+The mock paper (an agent draft for internal review, not the real paper) had no free line in its nine-page main text. Its checklist also had a heading
+stranded at the foot of page 27. This round fixed both and answered one question that earlier rounds had left open.
+
+- **Answered from a file we already had (measured, post hoc).** Round 48 asked whether the second score in the plan, "top-10", changes the picture on
+  H27b's two fresh seeds. H28's committed files already held the answer, with the same groups and random draws. The rerun here was byte for byte the same. On that score the
+  infraction log's lead over behaviour is not shown (+0.014, range -0.025 to 0.060), though it was on the main score (+0.035). So that lead depends
+  on the score used, as it did on H27. The paper now says so.
+- **One change the main text did not name.** H28 sent the frames to the model through a command-line tool, not the batch service the test pools used. The protocol
+  calls this the one change. Section 4.1 now names it, and Appendix E says that its effect was not measured.
+- **Room in the main text.** Four sentences that repeated themselves were shortened. One example is the H28 result, which the discussion gave twice. Every caveat stays. Page 9 now
+  has about four free lines, and the references always start on page 10.
+- **The checklist heading.** A macro now forbids a page break between any checklist heading and its question. The first try, `\needspace`, made
+  every page end early and gave 29 pages, so it was dropped (details in the report).
+- **Checked, nothing wrong.** Every sentence that says the caption row leads or beats something matches its source.
+
+The paper is still 28 pages. Most open items need files that are only on Savio, and the report lists them. Report: `results/h21/review-20261224-r51.md`.
+
+---
+
 ## 2026-12-24 — Review round 50: the mock paper now says that the caption lead was not shown again on fresh drives
 
 The mock paper (an agent draft for internal review, not the real paper) said that groups made from descriptions of camera frames beat groups made from the car's
