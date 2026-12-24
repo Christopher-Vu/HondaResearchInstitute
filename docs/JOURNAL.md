@@ -25,6 +25,28 @@ test build shows that they fit in nine pages, with no line to spare. Two questio
 word our closed-loop finding next to Gupta et al., and whether Fail2Drive's rule against training use touches our
 caption arm. The report only lists the evidence for each.
 
+---
+
+## 2026-12-23 — Every number in the findings file checked against its source
+
+`research/findings.md` is the file every work order reads first, and earlier consistency rounds only checked what had
+changed. This audit read all of it: 526 printed numbers and 31 statements whose count is written in words. Each was compared
+with the stored result it comes from, at the precision it is printed. No new score was computed and the findings file was
+not edited. The report is `results/h21/findings-ledger-20261221/report.md`, with the checking scripts beside it.
+
+- **No printed number is wrong, and none is a rounding slip** (measured). All 31 commit hashes exist, every protocol was
+  committed before its first result, and the 23 checked dates agree with git. The counts of 325 method tries and 42 post hoc
+  checks (checks planned after the main results were seen) both recount correctly.
+- **Four sentences say more than the stored values do.** One says that the two search finalists fell furthest on the blind
+  model, but the sparse-dictionary baseline (B7-pool) fell about as far as the finalist m40. One says that three-seed row
+  orderings hold only when route pairs are resampled; they also hold when single routes are. One says that every tie survives
+  each way of resampling, but one tie does not. One says that six rows hold a certain 4-route group, but five do.
+- **Nine smaller fixes** concern labels and source tags, for example a chance-level ratio printed without "post hoc".
+
+No main result, locked reading or pre-registered test changes. The 13 corrections are written out with file, line, right
+value and source, but not applied: that is left for consistency round 9. Values that come only from Savio job records, and
+one GitHub comment, were checked against the committed notes only.
+
 ## 2026-12-23 — The mock paper now prints both 100-pair interval runs
 
 Review round 46 had just printed D42, a post hoc test of whether our error bars can be trusted at 100 route pairs, as

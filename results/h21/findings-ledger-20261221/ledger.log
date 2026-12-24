@@ -1,0 +1,9 @@
+number tokens in research/findings.md (identifiers, dates, hashes and paths left out): 551
+tokens with an entry: 526; by mark: {'S': 505, 'L': 10, 'T': 11}
+statements with the count in words: 31; by mark: {'S': 25, 'W': 4, 'T': 1, 'L': 1}
+tokens that name a seed, a list item or a setting: 29
+problems: 0
+
+number tokens without an entry: 0
+
+negative control: 456 tokens moved by one last-place unit, 0 still accepted
