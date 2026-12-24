@@ -19,6 +19,7 @@ check = load("results/h21/h27b-check-20261224/results.json")
 pca = load("results/h21/h27b-pca-solver/results.json")
 a = load("results/h27/read.json")
 three = load("results/h27/read3.json")
+reliance = load("results/h21/unit-reliance/results.json")["pools"]["30+31"]  # D45, added after round 10
 page = load("dashboard/src/data/transfer.json")["secondFreshSeeds"]
 
 pool = b["pools"]["s30-31"]
@@ -31,6 +32,9 @@ gap = check["paired_differences"]["refit | 30+31 minus 27+28 | m23 | primary"]
 a40 = load("results/h27b/read-s27-31a40.json")["ratios"]["m23"]
 a5000 = load("results/h27b/read-s28-30a5k.json")["ratios"]["m23"]
 lost = {seed: row["lost"] for seed, row in b["per_seed"].items()}
+
+
+without_d45 = reliance["rows"]["m23"]["without"]["F2D_PedestriansOnRoad"]
 
 
 def span(low, high, digits):
@@ -46,11 +50,11 @@ ROWS = [
     ("docs/STATUS.md", f"scores {R} times the random floor (bar 1.7; {primary['routes']} routes, {len(primary['primary_units'])} units)"),
     ("docs/STATUS.md", f"still not shown to beat behaviour there ({LEAD})"),
     ("docs/STATUS.md", f"R's 95% interval is {R_SPAN}"),
-    ("docs/STATUS.md", f"without PedestriansOnRoad ({recount['counts']['F2D_PedestriansOnRoad'][0]} failing routes) R is {without:.2f}"),
+    ("docs/STATUS.md", f"m23 falls from {R} to {without_d45:.2f} on seeds 30 + 31"),
     ("docs/STATUS.md", f"{primary['routes']} of 400 routes scored; seed 30 lost {lost['30']} and seed 31 lost {lost['31']}"),
     ("research/findings.md", f"its floor ratio is {R} (bar"),
     ("research/findings.md", f"{R_SPAN}, which the rule does not use"),
-    ("research/findings.md", f"without it R is {without:.2f}"),
+    ("research/findings.md", f"{R} to {without_d45:.2f} on 30 + 31 ({without:.2f} in the recount)"),
     ("research/findings.md", f"the pairs is {gap['point']:+.2f} [0.04, 1.25]"),
     ("research/findings.md", f"B3-behaviour there includes 0 ({LEAD})"),
     ("research/findings.md", f"m23 is {a5000:.2f} on the A5000 pair 28 + 30 and {a40:.2f} on the A40 pair 27 + 31"),

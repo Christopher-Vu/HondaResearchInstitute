@@ -1,6 +1,6 @@
 goal: "Findings presentable at a NeurIPS-level venue (Jerry, 2026-12-07)"
 deliverables:
-  neurips_mock_paper: docs/mock-paper/neurips/  # latest review: r48 (2026-12-24), results/h21/review-20261224-r48.md
+  neurips_mock_paper: docs/mock-paper/neurips/  # latest review: r49 (2026-12-24), results/h21/review-20261224-r49.md
   figures: docs/mock-paper/figures/make_figures.py  # forest, transfer, closed-loop; self-checked against sources
 hypotheses:
   F1_caption_beats_behaviour: {status: supported, kind: pre-registered, source: docs/research/comparison-table.md}
