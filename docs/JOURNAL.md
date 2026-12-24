@@ -6,7 +6,7 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 ## 2026-12-23 — Mock paper review round 46: one-sided wording fixed, the 100-pair interval test printed
 
 A review agent read the mock NeurIPS paper as a hostile reviewer, mostly the Introduction and Section 4 (Results). It
-computed no new score. The report is `results/h21/review-20261223-r46.md`.
+computed no new score. The report is `results/h21/review-20261221-r46.md`.
 
 - **A wrong number.** The paper said that three methods kept "93% or more" of their level on the blind model. The caption
   method kept 92.87% (measured), so the text now says "93% to 116%" in four places.
