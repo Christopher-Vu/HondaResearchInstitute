@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-23 PT 18:13 (cite audit r37, the findings ledger and review r47 landed; H27b seeds 30 and 31 are driving and unread; the post hoc count is 42; the answer is unchanged)
+Last updated: 2026-12-23 PT 19:30 (cite audit r37, the findings ledger, review r47 and consistency r9 landed; H27b seeds 30 and 31 are driving and unread; the post hoc count is 42; the answer is unchanged)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -39,14 +39,20 @@ refit the groups; with groups fixed, as the printed interval holds them, the cou
 PDF is now 25 pages. The findings ledger (`results/h21/findings-ledger-20261221/`) found 0 wrong numbers in 526; its 13
 wording, label and source fixes are applied. No result changes.
 
-**Next:** collect H27b when its reads finish (Savio needs a login with no open shell), then consistency r9 and review r48.
+**Consistency r9 (~19:30 PT, `results/h21/consistency-20261223-r9/report.md`):** the comparison table's prose, the
+research page's source (not deployed) and `research/research-state.yaml` had stale or too-broad lines; they are fixed. No
+score changes. H27b's reader applies the locked bars, limits and sentences, but it stops with an error, instead of
+writing `untested`, if one seed has no scored route.
+
+**Next:** collect H27b when its reads finish (Savio needs a login with no open shell), then review r48.
 
 **2026-12-23 ~16:56 PT: the 100-pair interval test is not settled; H27b is driving; the Mac test suite passes.**
 D43 (post hoc, descriptive, measured, protocol 911af721, `results/h21/d42-seed-streams/`) reran D42 with a new seed and
 independent random streams. BCa's m23 upper end missed 15 of 200 against D42's 12, where 13 is the call, so the case moves
 from 3 to 1. Code audit r36 (`results/h21/code-audit-20261221-r36.md`) found D42's code right but its 12 fragile: redrawing
 the outer pools' chance floors gives 13 or more in 18 of 20 streams. So D42 is no evidence that BCa works at 100 pairs. What repeats in both
-runs: no method is calibrated with refit rows, and every m23 lower end sits too high. With axes fixed, only the
+runs with refit rows: no method is calibrated, and every m23 lower end sits too high (H21b minus three-seed H27; the
+paper prints the gap the other way round, so there it is the upper end that is too low). With axes fixed, only the
 percentile method is calibrated on m23's gap in both. The mock paper prints both runs (Section 4.2, Appendix E), so
 **the post hoc count is 42**. Review r46 (`results/h21/review-20261221-r46.md`) also corrected "93% or more" to
 "93% to 116%". The test suite has 0 failures on the Mac, from 20 (`results/h21/test-health-20261221/report.md`); eight

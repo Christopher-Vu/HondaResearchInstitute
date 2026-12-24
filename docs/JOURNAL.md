@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-23 — Consistency round 9: the table, research page and state file now match the paper
+
+A review agent checked that the mock paper, the findings file, `docs/STATUS.md`, the comparison table, the poster and
+the research page say the same thing where they state the same fact. Reviews 46 and 47 had changed several facts in the
+paper, and older pages could still hold the old wording. No score was computed, and no printed score is wrong. The
+report is `results/h21/consistency-20261223-r9/report.md`.
+
+- **Fixed: 15 lines.** The research page said that the retrained driving models had "the same frame budget". It was the
+  same *planned* budget, because one part of the training data came out short. The page also said that all six later tries
+  that do well on pedestrian failures hold the finalist's own 4-route group; five do, and one holds it inside a larger
+  group. The comparison table forgot that the caption row also beats behaviour everywhere on UniAD. The state file still
+  listed two finished experiments as waiting. The page's source is fixed, but the live site was not deployed.
+- **Round 8's open list.** Six items are closed and four are carried. The carried ones are old source checks and line
+  numbers in the paper's comments.
+- **The reader for seeds 30 and 31 (H27b).** Its limits and fixed sentences match the plan that was locked first. Two
+  gaps remain. If one seed has no finished route, the plan says "untested", but the script stops with an error. The script
+  also leaves out three descriptive rows, which must be taken from another output file. Neither file was edited, and no
+  result was looked for.
+
+Left open: four proposed changes, two in `research/findings.md` and two in the paper's comments. `README.md` and the
+weekly block in `docs/steps/progress.yaml` are also out of date, and were outside this task.
+
+---
+
 ## 2026-12-23 — Mock paper review round 47: the paper now says when a route fails
 
 A review agent worked on the mock NeurIPS paper. It applied all 14 proposals of citation audit round 37, after checking
@@ -1661,7 +1685,8 @@ change to layout, styling or images. Each line, before and after, with its sourc
   secondary checks now carry their scores from `results/closed-loop/checks-T-fixed.json`. The method-search section
   now says the pool was read by 325 tries when the search stopped on 2026-12-14. "No new method above 0.167 on
   pedestrians" is scoped to the ten methods of 2026-12-01; of the 52 later tries tallied, six reach m23's 0.444 there,
-  all with m23's own 4-route group (a count of `tally.txt`). The fresh-seed text adds the descriptive three-seed read
+  all with m23's own 4-route group (a count of `tally.txt`; corrected 2026-12-23: five hold it exactly, and j138 holds
+  its routes inside a 5-route group). The fresh-seed text adds the descriptive three-seed read
   (m23 2.78) and that the two-seed reading depends on window and top-k. The intro mentions TF++, and the timeline
   gains the H27 read, the TF++ read and the search stop. The "independent rescore" items stay: they are still open.
 - **Posters.** Poster v3 no longer says m23 "fell to 1.27×"; it gives 1.27 (two seeds), 2.78 (three) and the locked
