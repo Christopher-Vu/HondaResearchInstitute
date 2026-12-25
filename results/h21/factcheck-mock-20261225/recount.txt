@@ -1,0 +1,18 @@
+Supported 423 / wrong 4 / unsupported 0 (427 claims; lines at dacf1307)
+  part M: 158 claims, S 157, W 1, U 0 (judged at 7f65f8a6)
+  part A: 151 claims, S 150, W 1, U 0 (judged at 7f65f8a6)
+  part B: 79 claims, S 77, W 2, U 0 (judged at 7f65f8a6)
+  part R: 31 claims, S 31, W 0, U 0 (judged at 7f65f8a6)
+  part N: 8 claims, S 8, W 0, U 0 (judged at dacf1307)
+r55: BASE lines replaced [1795, 1796, 2252]; 4 BASE rows on them, 0 without an N row; rows whose window reaches them [1793, 1794], unexplained []
+coverage: 346 changed sentences since the 2026-12-20 checks; 305 hold a row, 37 are layout, 4 need none ([2231, 2239, 2262, 2395]), 0 have no row
+r54 non-comment lines changed in BASE 1-1485 against 19351e90: [718, 1139, 1140]
+  W main.tex:871 (7f65f8a6:870) infraction log loses at most 0.27 without the unit | 0.2711 (27+29)
+  W main.tex:1659 (7f65f8a6:1658) only the first row's m23 decides; the rest is descriptive, and the protocol named every other reading before the routes ran | protocol names the pools, m23 on each, U4, and only R's interval (reading 6); it names no interval for the other pools' m23 or for the logs' ratios, and fixed g
+  W main.tex:2554 (7f65f8a6:2549) post hoc checks and audits come from their own reports under results/h21/ (one, fixed-units, under results/h27/) | also outside results/h21/: ['H28 second round (one of the 49, r53 recount tag main.tex:2249)', 'H28 order-free check (post hoc, no plan)']; round 2 has no repor
+  W main.tex:2721 (7f65f8a6:2716) the paper states no licence outside this item | non-comment lines outside item 12 naming a licence: [2593]
+  fix at BASE 870: wrong at BASE True, at NEW True, fixed in tree True, wrong gone True, source comment True
+  fix at BASE 1658: wrong at BASE True, at NEW True, fixed in tree True, wrong gone True, source comment True
+  fix at BASE 2549: wrong at BASE True, at NEW True, fixed in tree True, wrong gone True, source comment True
+  fix at BASE 2716: wrong at BASE True, at NEW True, fixed in tree True, wrong gone True, source comment True
+check passed
