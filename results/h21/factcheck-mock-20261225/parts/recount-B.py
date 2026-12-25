@@ -401,10 +401,15 @@ add(2543, C, "fresh-seed tests locked: H27's and H27b's rules before their route
     f"H27 protocol a101bb5c {git_date('a101bb5c')} 'before any route drives', seed 27 started 2026-12-09; H27b 1027a01a 'before any route'; H28 7c8b2b77 01:34, captions from 01:40 (code audit r37)",
     "h27-fresh-seeds/protocol.md:3; h28-fresh-captions/protocol.md:3; results/h21/code-audit-20261224-r37.md, File times", "S" if ok else "W",
     "recomputed", needles=["called locked"])
+outside = {"H28 second round (one of the 49, r53 recount tag main.tex:2249)": (ROOT / "results/h28/round2/read-s27-31.json").exists()
+           and not (ROOT / "results/h28/round2/report.md").exists(),
+           "H28 order-free check (post hoc, no plan)": "Every new number here is post hoc" in " ".join(text("results/h28/check.md").split())}
 add(2549, C, "post hoc checks and audits come from their own reports under results/h21/ (one, fixed-units, under results/h27/)",
     "(one, fixed-units, under results/h27/)",
-    "H28's second round, one of the 49 (r53 recount tag, main.tex:2249), is under results/h28/ (round2/read-*.json, report.md), plan docs/research/experiments/h28-fresh-captions/second-round.md",
-    "results/h28/round2/; main.tex:2249", "W", "recomputed", "the exception list names one folder outside results/h21/ and misses a second",
+    f"also outside results/h21/: {[k for k, v in outside.items() if v]}; round 2 has no report of its own (results/h28/round2/read-*.json, "
+    "numbers in results/h28/report.md, plan h28-fresh-captions/second-round.md); the order-free check is results/h28/check.md, check.json, order-free-*.json",
+    "results/h28/round2/; results/h28/check.md:3-4; main.tex:2249", "W" if any(outside.values()) else "S", "recomputed",
+    "the exception list names one folder outside results/h21/ and misses two H28 looks under results/h28/",
     needles=["their own reports under", "fixed-units}, under"])
 pd = h28["ratios"]
 ok = not any(isinstance(v, dict) for v in pd.values())
@@ -430,7 +435,7 @@ add(2715, C, "every benchmark, simulator and driving model is cited, the languag
 lic = [i + 1 for i, t in enumerate(TEX) if not t.lstrip().startswith("%") and "licence" in t.lower() and not 2706 <= i + 1 <= 2728]
 add(2716, C, "the paper states no licence outside this item", "states no licence", f"non-comment lines outside item 12 naming a licence: {lic}",
     "main.tex:2593 'The study repository is public under an MIT licence'", "W" if lic else "S", "recomputed",
-    "item 5 states the repository's own licence; the claim holds for the assets' licences only")
+    "item 5 states the repository's own licence; the claim holds for existing assets' licences only (item 13: the repository is not offered as an asset)")
 add(2720, C, "project records SimLingo's dataset under a Wayve non-commercial licence", "Wayve non-commercial",
     "'SimLingo dataset: Wayve non-commercial licence.'", "upstream-99p/docs/MASTER_HANDOFF.md:218", "S", "quoted")
 add(2721, C, "assets' pages (read 2026-12-23): Bench2Drive CC BY-NC-ND; CARLA MIT/CC BY; TF++ weights CC BY; PlanT MIT/Apache-2.0; UniAD weights Apache-2.0, code CC BY-NC-ND",

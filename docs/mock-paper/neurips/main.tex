@@ -1657,8 +1657,9 @@ Seeds & Fail / all & Units & m23 & Without & B3-infraction & B3-behaviour \\
 \end{tabular}
 \vspace{4pt}
 \caption{Ratio to the floor, primary units, on H27b's pools and its fixed-groups reading, with 95\%
-pair-bootstrap intervals. Fail / all: failing and scored routes. ``Without'': m23 without PedestriansOnRoad (post hoc). Only the first row's m23 decides; the rest is descriptive, and the protocol
-named every other reading before the routes ran. Groups are refit on each pool, except in the last two rows, whose groups were
+pair-bootstrap intervals. Fail / all: failing and scored routes. ``Without'': m23 without PedestriansOnRoad (post hoc). Only the first row's m23 decides; the rest is descriptive. The protocol
+named every pool before the routes ran, but of the intervals only the first row's m23. Groups are refit on each pool, except in the last two rows, whose groups were
+% fact check 2026-12-25 (F5): "the protocol named every other reading before the routes ran" was wrong. Its readings 1 to 6 (docs/research/experiments/h27b-seeds-30-31/protocol.md, Descriptive readings) name all eight pools, and of the intervals only R's (reading 6, the first row's m23); reading 1's intervals are row minus B3-behaviour, not these ratio intervals, and reading 4 fixes m23's groups only. The other 21 intervals and the logs' fixed-groups cells came with results.json in 3f7d9596 (2026-12-24 00:22 PT), after the result bbda6206 (2026-12-23 23:00 PT) (results/h21/h27b-check-20261224/report.md, section 2)
 fit once on all five seeds. Most points sit in the upper half of their intervals, one just above it, because a resampled pool's floor is higher.}
 % review 2026-12-24 r49: cause corrected, about 60% of the floor's rise comes from fewer distinct failing routes and the rest from repeats' weights (results/h21/h27b-check-20261224/report.md, section 4); "Without" column: results/h21/unit-reliance/results.json pools.<pool>.rows.m23.without.F2D_PedestriansOnRoad 1.2025, 1.3536, 1.0306, 1.0818, 1.5810, 1.8708, 1.1647, 1.1010
 \label{tab:h27b}
@@ -2552,7 +2553,8 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   \code{results/closed-loop/score-P.json}, \code{score-T.json} and
   \code{holm.json}, or, for the floor ratios and
   retention, computed from the chance-floor files by
-  \code{docs/mock-paper/figures/make\_figures.py}; the post hoc checks and audits come from their own reports under \code{results/h21/} (one, \code{fixed-units}, under \code{results/h27/}). The pooled caption rule is marked as
+  \code{docs/mock-paper/figures/make\_figures.py}; the post hoc checks and audits come from files under \code{results/h21/}, \code{results/h27/fixed-units} and \code{results/h28/}. The pooled caption rule is marked as
+  % fact check 2026-12-25 (F5): "from their own reports under results/h21/ (one, fixed-units, under results/h27/)" named one check outside results/h21/ and missed two H28 looks under results/h28/: its second round, one of the 49 since r50 (main.tex:2249 tag), which has no report of its own (plan docs/research/experiments/h28-fresh-captions/second-round.md; numbers results/h28/round2/read-*.json and results/h28/report.md), and its order-free check, post hoc with no plan (results/h28/check.md: "Every new number here is post hoc"; check.json, order-free-*.json)
   awaiting confirmation (\code{docs/prereg-views.md}, record after the tag).
 
 \checkitem{Limitations}
@@ -2719,8 +2721,9 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   % cite audit r19 (2026-12-14), live sources agree with the records above: api.github.com license field MIT for autonomousvision/fail2drive, Apache-2.0 for RenzKa/simlingo, MIT for autonomousvision/plant2, NOASSERTION for Thinklab-SJTU/Bench2Drive, whose README says "All assets and code are under the [CC-BY-NC-ND](./LICENSE) unless specified otherwise" (wider than training data alone); huggingface.co/datasets/RenzKa/simlingo LICENSE: "SimLingo Dataset Licence Agreement for Non-Commercial Use (January 2025)", made available by Wayve Technologies Ltd; printed text unchanged because it reports the project's records (results/h21/cite-audit-neurips-20261213-r19.md, Task 3)
   % review 2026-12-24 r51, layout (page 28): the first sentence, the UniAD sentence (folded into the list of what the assets' own pages give) and the last clause are shorter; every licence, source and date is kept
   \item[] Justification: Every benchmark, simulator and driving model is cited,
-  and the language model by its announcement page; the paper states no licence
+  and the language model by its announcement page; the paper states no existing asset's licence
   outside this item.
+  % fact check 2026-12-25 (F5): "states no licence outside this item" was wrong: item 5 states the study repository's own MIT licence (main.tex, Open access item; LICENSE); no existing asset's licence is stated outside this item (grep of the non-comment lines)
   The project records Fail2Drive as MIT
   (\code{docs/step0-trackA-findings.md}), SimLingo's code as Apache-2.0 and its
   dataset under a Wayve non-commercial licence

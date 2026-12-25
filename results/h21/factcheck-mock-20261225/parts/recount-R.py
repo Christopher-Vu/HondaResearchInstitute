@@ -7,7 +7,8 @@ reported plus "at least eight" not, in five places. r40 (f0f0a9ed) added REFLECT
 tags (comments) to main.tex. Reads main.tex and refs.bib as committed at BASE (git show), so line numbers stay fixed while
 the working tree is edited. Every claim asserts that its printed needles are on the named line (or the next two
 non-comment lines). The post hoc count is recounted from the repo: the folder list in Section 6's tag, the protocol files,
-the reports and the lines of main.tex that name each check. Writes claims-R.tsv beside this file. It opens nothing under
+the reports and the lines of main.tex that name each check. A last section judges the changed sentences that parts M, A and B left
+without a row (recount.py's coverage check finds them). Writes claims-R.tsv beside this file. It opens nothing under
 gaps/sealed/, no UniAD data file and nothing under docs/paper/.
 """
 import json
@@ -293,6 +294,45 @@ judge(2510, "App. H (Timeline)", "2026-12-24: 49 reported post hoc checks since 
 judge(2642, "Checklist", "the 42 final intervals, those of the 49 reported and at least eight unreported checks, are not corrected",
       ["those of the 49 reported post hoc checks and at least eight unreported ones"], COUNT_VALUE, COUNT_SRC, COUNT_OK,
       note="'not corrected' unchanged since the 2026-12-20 check")
+
+# ================================================================ changed sentences that parts M, A and B left without a row
+# recount.py's coverage check lists every sentence changed since the 2026-12-20 checks; these are the ones with a claim
+# that no other part judged.
+S = "4.1 Finding 1"
+quote(613, S, "heading: Finding 1 not shown again on fresh SimLingo seeds (H28)", ["Not shown again on fresh SimLingo seeds (H28)"],
+      "results/h28/report.md", ["not_shown"], note=f"read-s27-31.json result {H28['result']}")
+quote(630, S, "the caption row reads frames through an outside model, so it says nothing about the driving model's internals",
+      ["says nothing about the driving model's internals"], "docs/research/comparison-table.md",
+      ['"describe what\'s in view" baseline, not a readout of the driving model\'s internals'])
+quote(632, S, "every admitted type is defined by an object placed in the scene, likely in the frames (not checked frame by frame)",
+      ["Every admitted type is defined by an", "not checked frame by frame"], "docs/prereg-views.md",
+      ["The frames show what defines each Fail2Drive type, because the inserted object is in view",
+       "Every mode name is matched mechanically"], note="only mode names are matched to type words; no frame-by-frame check exists")
+S = "4.2 Finding 2"
+quote(762, S, "window-mean views fixed after the unpooled experiment was read; reuse m03; count as tries",
+      ["after the unpooled experiment", "m03 recipe", "count as tries"], "docs/prereg-views.md",
+      ["Drafted 2026-11-19 after the unpooled experiment was read", "discovery step is m03", "New views. Each counts as a try"])
+quote(855, S, "H27b planned after the H27 reads, to test a pool without seed 29, locked before any of its routes ran",
+      ["planned after those reads to test a pool without seed 29", "before any of its routes ran"],
+      "docs/research/experiments/h27b-seeds-30-31/protocol.md",
+      ["Written 2026-12-23", "Every outcome of seeds 27 to 29", "Two more seeds give a second pool without seed 29",
+       "before any seed 30 or 31 route drives"])
+UR = load("results/h21/unit-reliance/results.json")["pools"]
+judge(867, S, "heading: one unit carries much of m23's level on fresh seeds (post hoc)", ["One unit carries much of m23's level"],
+      f"m23 without PedestriansOnRoad: 30+31 {UR['30+31']['rows']['m23']['ratio']:.2f} -> {UR['30+31']['rows']['m23']['without']['F2D_PedestriansOnRoad']:.2f}; "
+      f"27+28+29 {UR['27+28+29']['rows']['m23']['ratio']:.2f} -> {UR['27+28+29']['rows']['m23']['without']['F2D_PedestriansOnRoad']:.2f}",
+      "results/h21/unit-reliance/results.json; report.md:3 'Post hoc'",
+      UR["30+31"]["rows"]["m23"]["without"]["F2D_PedestriansOnRoad"] < 0.6 * UR["30+31"]["rows"]["m23"]["ratio"]
+      and "Post hoc" in text("results/h21/unit-reliance/report.md")[:400])
+S = "5 Closed loop"
+quote(1006, S, "in the plan's wording for a tie, fine-tuning did not measurably change failures on the targeted routes",
+      ["In the plan's wording for a tie, fine-tuning on the discovered modes did not measurably change"], "docs/prereg-closed-loop.md",
+      ["Fine-tuning on the discovered modes did not measurably change failures on held-out Fail2Drive routes",
+       "The caption-targeted arm (A2) fails less than the base model (A0) on the lane's targeted Fail2Drive route set"],
+      note="the plan's H1 is tested on the targeted route set (:26), so 'targeted routes' names the same held-out routes")
+quote(2278, "App. G", "caption intervals resample pairs over one set of descriptions and six fixed grouping runs",
+      ["one set of descriptions and six fixed", "leave out how much a fresh run of that model"], "docs/prereg-views.md",
+      ["one describing agent per failing route, then 6 independent", "The row's score is the median of its 6 runs' scores, taken within every bootstrap draw"])
 
 # ================================================================ output
 assert not LINE_ERRORS, "\n".join(LINE_ERRORS)
