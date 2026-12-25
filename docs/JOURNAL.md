@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — Review round 54: D47 and D49 in the mock paper, and the post hoc count says what it counts
+
+This round of the hostile mock review (`results/h21/review-20261224-r54.md`) took in three things that landed after r53: code
+audit r41 of D47, D49, and test health T2. The mock paper is an agent draft for internal review, not the real paper. H28 stays
+"not shown" everywhere, and no D48 sentence or citation was touched, because code audit r40's follow-up and cite audit r40 own
+them.
+
+- **D47 is printed, with its broken stop rule named.** D47 looked inside CustomObstacles, the unit that carries the caption lead
+  on fresh seeds. Its plan said to stop if any gate check failed, and one did. Code audit r41 recounted every number with separate
+  code and found that no answer depends on that check. So the paper prints only statements that hold under both readings, and it
+  says that the run broke its own rule. The main statement: in all 36 caption runs, one group that names hitting a static obstacle
+  is the best match (measured).
+- **D49 is printed.** It shows that on CustomObstacles the infraction log, which no one fitted, nearly matches captions (0.346
+  against 0.352, measured). That unit alone gives the infraction log more over behaviour than its whole lead. So on fresh seeds a
+  crash log does what captions do. m23 leads captions only through PedestriansOnRoad.
+- **The count of post hoc checks is 49, and it now says it counts reported checks.** A search of the result folders found at
+  least eight more checks of the same pools that have protocols and were never printed. The old wording, "the 47 post hoc checks",
+  read as all of them. All five places now say "reported", and three of them add "at least eight not".
+- **D46 to D49 are now defined** in the appendix (concern 353).
+
+The build is clean: 29 pages, the body still ends on page 9 at the same line, with 0 undefined references and 0 overfull boxes. The
+consistency check now finds count 49 in the mock, so `docs/STATUS.md` and `research/findings.md` (still at 47) are for the next
+consistency round. Items that need Savio stay carried.
+
 ## 2026-12-24 — Code audit r40: D48's numbers all reproduce; four sentences and one fragile variant word do not hold
 
 D48 is a post hoc check of H28's caption read (caption row minus B3-behaviour on fresh SimLingo seeds). It asked whether the
