@@ -3,6 +3,27 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — D49: why H28's caption row ties B3-infraction and trails m23
+
+H28's report gave two contrasts beside its locked one: on seeds 27 to 31 the caption row ties B3-infraction (0.000) and trails m23
+(-0.048), both with intervals that include 0. D46 had split the lead over B3-behaviour by seed and by unit (a Fail2Drive failure
+type). D49 splits the other two the same way. It is post hoc and descriptive: it cannot change H28's `not_shown`, and it chooses
+or tunes nothing. Report: `results/h21/d49-h28-other-rivals/report.md`.
+
+- **A restart.** A usage limit stopped the first attempt (15:24 to 15:32 PT) before it committed anything. Its protocol draft was
+  copied in, every figure in it was checked again against the stored files, four wording fixes were made, and it was committed
+  alone (fb468311) before any code ran. The run took 2.4 seconds.
+- **The gate passed.** The code reproduces H28's stored contrasts and row scores, D46's B3-behaviour shares and seed cells, and
+  code audit r38's "keep" seed cells, all exactly (measured). A *share* is a unit's part of a contrast; the shares add up to it.
+- **What was found (measured).** The tie with B3-infraction sits on CustomObstacles, the same unit that carries the lead over
+  B3-behaviour. B3-infraction scores about as well as captions there (0.346 against 0.352), and B3-behaviour does not (0.163).
+  m23's lead comes from PedestriansOnRoad: its share is -0.077 of -0.048, and without it the caption row leads m23 at the point on
+  all three fresh pools (above 0 on seeds 30 + 31 only). No single seed moves either contrast's interval word. The two readings of
+  groups on a seed subset (`docs/WHAT_BROKE.md`, 2026-12-24) give identical numbers for both new contrasts.
+- **Unfinished.** No second random stream and no independent recount were run; ends within 0.008 of 0 are named in the report.
+  The proposed `research/findings.md` line is in the report and was not applied. The test pools are not covered, because their
+  caption groups are on Savio.
+
 ## 2026-12-24 — Review round 52: citation fixes, the H28 one-unit finding and two number checks in the mock paper
 
 The first attempt at this round stopped at the usage limit after three commits (10:02 to 10:22 PT). This session merged them, checked each
