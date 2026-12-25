@@ -115,7 +115,7 @@ def main() -> None:
             allowed = 2 * np.array(locked["monte_carlo"]["range"])
             verdicts.append((name, m, ends.round(4).tolist(), np.round(locked["percentile"]["interval"], 4).tolist(),
                              bool((moved <= allowed).all())))
-    print(f"largest point difference {worst_point:.2e} over 3 pools x 6 rows x 4 metrics")
+    print(f"largest point difference {worst_point:.2e} over 3 pools x 5 rows x 4 metrics")
     for v in verdicts:
         print(*v)
     assert worst_point < 1e-12 and all(v[-1] for v in verdicts)
