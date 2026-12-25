@@ -8,12 +8,12 @@ gate: D47 G1 1.11e-16 vs recount 1.11e-16; G4 4.29e-07 vs 4.29e-07; G3 held 56 v
 
 ## Part 2: report.md tables, each number against the recount rounded as printed
 cells checked: 1136; not matching as printed: 0
-  1 groups: largest printed-minus-recount 0.00049
-  1 split: largest printed-minus-recount 0.00049
-  2 pairs: largest printed-minus-recount 0.00050
-  2 summary: largest printed-minus-recount 0.00049
-  3 ties: largest printed-minus-recount 0.00049
-  4 R1 R2: largest printed-minus-recount 0.00050
+  1 groups: 408 cells, largest printed-minus-recount 0.00049
+  1 split: 89 cells, largest printed-minus-recount 0.00049
+  2 pairs: 426 cells, largest printed-minus-recount 0.00050
+  2 summary: 66 cells, largest printed-minus-recount 0.00049
+  3 ties: 114 cells, largest printed-minus-recount 0.00049
+  4 R1 R2: 33 cells, largest printed-minus-recount 0.00050
 
 
 ## Part 3: prose claims

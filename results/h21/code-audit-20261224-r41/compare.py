@@ -33,10 +33,11 @@ def printed_ok(text: str, value: float) -> bool:
 
 class Ledger:
     def __init__(self):
-        self.rows, self.bad, self.worst = 0, [], {}
+        self.rows, self.bad, self.worst, self.count = 0, [], {}, {}
 
     def check(self, section: str, where: str, text: str, value: float):
         self.rows += 1
+        self.count[section] = self.count.get(section, 0) + 1
         gap = abs(float(text) - value)
         self.worst[section] = max(self.worst.get(section, 0.0), gap)
         if not printed_ok(text, value):
@@ -44,6 +45,7 @@ class Ledger:
 
     def same(self, section: str, where: str, printed, recount):
         self.rows += 1
+        self.count[section] = self.count.get(section, 0) + 1
         if printed != recount:
             self.bad.append(f"{section} | {where}: printed {printed!r}, recount {recount!r}")
 
@@ -498,7 +500,7 @@ def main() -> None:
     ledger = part2(mine)
     print(f"cells checked: {ledger.rows}; not matching as printed: {len(ledger.bad)}")
     for section, gap in ledger.worst.items():
-        print(f"  {section}: largest printed-minus-recount {gap:.5f}")
+        print(f"  {section}: {ledger.count[section]} cells, largest printed-minus-recount {gap:.5f}")
     print("\n".join(f"  {b}" for b in ledger.bad))
     print("\n## Part 3: prose claims")
     print("\n".join(part3(mine)))
