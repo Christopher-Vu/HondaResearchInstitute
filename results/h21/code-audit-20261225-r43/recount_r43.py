@@ -351,6 +351,46 @@ def literal(pool: Pool, lopo: dict, readings: dict) -> dict:
     return out
 
 
+def exhaustive(pool: Pool, failing: dict, reading: str, largest: int = 3) -> dict:
+    """Every set of 1 to `largest` pairs with a failing route (a pair without one is in no group or unit, so it never
+    moves a score). Per size: the sets that take Q_b to zero or below (all of them up to size 3, a summary at size 4),
+    and the lowest Q_b, overall and among sets that leave at least two of FullyBlocked's pairs in the pool."""
+    from itertools import combinations
+    pairs = list(failing)
+    fb = {p for p, c in failing.items() if "F2D_FullyBlocked" in c["failing_slice_units"]}
+    out = {}
+    for size in range(1, largest + 1):
+        hits, tried, low, low_fb2 = [], 0, (float("inf"), None), (float("inf"), None)
+        for combo in combinations(pairs, size):
+            tried += 1
+            q = values(pool, combo, reading)["Q_b"]
+            low = min(low, (q, list(combo)))
+            if len(fb & set(combo)) <= 2:
+                low_fb2 = min(low_fb2, (q, list(combo)))
+            if q <= 0:
+                hits.append(list(combo))
+        out[str(size)] = {"sets_tried": tried, "at_or_below_zero": len(hits),
+                          "with_three_fullyblocked": sum(len(fb & set(h)) >= 3 for h in hits),
+                          "with_f2d31_and_f2d32": sum({"f2d-31", "f2d-32"} <= set(h) for h in hits),
+                          "without_f2d31_or_f2d32": [h for h in hits if not {"f2d-31", "f2d-32"} <= set(h)][:20],
+                          "lowest": {"set": low[1], "Q_b": low[0]},
+                          "lowest_with_at_most_two_fullyblocked_removed": {"set": low_fb2[1], "Q_b": low_fb2[0]}}
+        if size <= 3:
+            out[str(size)]["sets"] = hits
+    return out
+
+
+def caption_runs(pool: Pool, removed) -> dict:
+    """Each caption run's mean and its CustomObstacles and FullyBlocked scores, and which two runs are the middle."""
+    left = pool.left(removed)
+    per_run = [run_units(pool, run, left, "keep") for run in pool.runs["caption"]]
+    means = [sum(r) / len(pool.units) for r in per_run]
+    order = sorted(range(len(means)), key=lambda i: means[i])
+    co, fb = pool.units.index(CARRIER), pool.units.index("F2D_FullyBlocked")
+    return {"means": means, "middle": sorted(order[2:4]), "CustomObstacles": [r[co] for r in per_run],
+            "FullyBlocked": [r[fb] for r in per_run]}
+
+
 def run() -> dict:
     routes = load_routes()
     stored = json.loads((H28 / "read-s27-31.json").read_text())
@@ -382,6 +422,12 @@ def run() -> dict:
                      "raw_pairs": len({e["pair"] for e in manifest})},
             "half_widths": h, "gate": gate(pool, lopo, stored), "failing_pairs": failing, "readings": readings,
             "agreement": agree, "facts": facts(pool, lopo, readings), "restrict_literal": literal(pool, lopo, readings),
+            "exhaustive": {"keep": exhaustive(pool, failing, "keep", largest=4),
+                           "restrict": exhaustive(pool, failing, "restrict")},
+            "caption_runs": {"full": caption_runs(pool, ()),
+                             "without_greedy_set": caption_runs(pool, readings["keep"]["quantities"]["Q_b"]["greedy"]["set"])},
+            "after_customobstacles_removal": unit_split(pool, [p for p, c in failing.items()
+                                                               if CARRIER in c["failing_slice_units"]], "keep")["split"],
             "lopo": [[reading, k, p, lopo[reading]["full"][k], lopo[reading]["without"][p][k],
                       lopo[reading]["full"][k] - lopo[reading]["without"][p][k]]
                      for reading in READINGS for k in lopo[reading]["full"] for p in pool.pairs]}

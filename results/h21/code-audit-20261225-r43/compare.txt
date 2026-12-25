@@ -6,3 +6,186 @@ leaves not recounted by design: 7 (['gate/keep_rows_equal_d48_jackknife', 'gate/
 
 == part 2: lopo.csv
 rows 1000 (recount 1000, same keys True), cells 3000, largest difference 8.327e-17, over 0.0001: 0
+
+== part 3: claims in report.md (line, claim, printed, recount, verdict)
+   4 ok   Q_b without one pair, lowest: printed +0.013; recount 0.01313
+   4 ok   Q_b without one pair, highest: printed +0.031; recount 0.031289
+   5 ok   full Q_b: printed +0.0208; recount 0.0208
+   5 ok   no single removal to <= 0, keep and restrict: printed []; recount []
+   5 ok   top two pairs by shift: printed ['f2d-32', 'f2d-31']; recount ['f2d-32', 'f2d-31']
+   5 ok   both are FullyBlocked pairs: printed True; recount True
+   6 ok   they hold three quarters (share of the top two, 0.70 to 0.80): printed True; recount True
+   6 ok   Q_b without both: printed +0.0054; recount 0.005401
+   7 ok   greedy set: printed ['f2d-32', 'f2d-31', 'f2d-33']; recount ['f2d-32', 'f2d-31', 'f2d-33']
+   7 ok   Q_b without the greedy set: printed -0.034; recount -0.034206
+   8 ok   FullyBlocked's pairs: printed ['f2d-30', 'f2d-31', 'f2d-32', 'f2d-33']; recount ['f2d-30', 'f2d-31', 'f2d-32', 'f2d-33']
+   8 ok   failing FullyBlocked slice routes in the greedy set, of all: printed [15, 17]; recount [15, 17]
+   8 ok   readings: same top pair, greedy set and description: printed True; recount True
+  11 ok   most of step 3 comes from B3-behaviour (its share of the step's fall): printed True; recount True
+  11 ok   B3-behaviour group 4: one failing FullyBlocked slice route of f2d-30 on seed 28: printed [['f2d-30', 28, True, ['F2D_FullyBlocked']]]; recount [['f2d-30', 28, True, ['F2D_FullyBlocked']]]
+  12 ok   FullyBlocked after the greedy set: only f2d-30's 2 routes: printed ['f2d-30', 'f2d-30']; recount ['f2d-30', 'f2d-30']
+  13 ok   group 4 matches half of them (Jaccard): printed 0.5; recount 0.5
+  14 ok   B3-behaviour FullyBlocked, full: printed 0.062; recount 0.062325
+  14 ok   B3-behaviour FullyBlocked, without the set: printed 0.358; recount 0.357513
+  14 ok   caption FullyBlocked, full (median-run split): printed 0.159; recount 0.158731
+  14 ok   caption FullyBlocked, without the set (median-run split): printed 0.034; recount 0.033744
+  15 ok   FullyBlocked decides the sign (Q_b without the set, FullyBlocked's change left out, stays > 0): printed True; recount True
+  17 ok   CustomObstacles pairs: printed 10; recount 10
+  18 ok   of them hold Q_b up / down: printed [6, 4]; recount [6, 4]
+  18 ok   their ranks, lowest and highest: printed [7, 96]; recount [7, 96]
+  19 ok   Q_b without all ten: printed +0.0005; recount 0.000509
+  19 ok   full Q_i: printed -0.0002; recount -0.000169
+  20 ok   mirror set, a CustomObstacles pair: printed [['f2d-25'], True]; recount [['f2d-25'], True]
+  20 ok   Q_i without f2d-25: printed +0.0061; recount 0.006102
+  32 ok   routes, failing, pairs: printed [963, 315, 100]; recount [963, 315, 100]
+  54 ok   h for Q_b: printed 0.0444; recount 0.044409
+  54 ok   h for Q_i: printed 0.0373; recount 0.037254
+  58 ok   gate: Q_b: printed +0.020800; recount 0.0208
+  58 ok   gate: Q_i: printed -0.000169; recount -0.000169
+  59 ok   gate: caption: printed 0.16750; recount 0.167498
+  59 ok   gate: B3-behaviour: printed 0.14670; recount 0.146698
+  59 ok   gate: B3-infraction: printed 0.16767; recount 0.167667
+  59 ok   gate: recount's own largest difference from H28's read is below 1e-4: printed True; recount True
+  61 ok   the readings' full pools differ by 0 (to 1e-15): printed True; recount True
+  64 ok   layout: printed {'pairs': 100, 'routes': 963, 'failing': 315}; recount {'pairs': 100, 'routes': 963, 'failing': 315}
+  66 ok   D48 acceleration, Q_b: printed -0.0150089; recount -0.015009
+  66 ok   D48 acceleration, Q_i: printed +0.0025060; recount 0.002506
+  73 ok   pairs with a failing route; pairs that move Q_b, keep and restrict: printed [65, 65, 65]; recount [65, 65, 65]
+  73 ok   exactly those 65 move Q_b: printed True; recount True
+  74 ok   keep: hold Q_b up / down: printed [40, 25]; recount [40, 25]
+  75 ok   restrict: hold Q_b up / down: printed [41, 24]; recount [41, 24]
+  75 ok   lowest without one pair, and its pair: printed ['+0.0131', 'f2d-32']; recount [0.01313, 'f2d-32']
+  76 ok   highest without one pair, and its pair: printed ['+0.0313', 'f2d-94']; recount [0.031289, 'f2d-94']
+  76 ok   median without one pair: printed +0.0208; recount 0.0208
+  84 ok   top five pairs (keep), in order: printed ['f2d-32', 'f2d-31', 'f2d-12', 'f2d-90', 'f2d-11']; recount ['f2d-32', 'f2d-31', 'f2d-12', 'f2d-90', 'f2d-11']
+  84 ok   f2d-32 shift: printed +0.0077; recount 0.00767
+  84 ok   f2d-32 Q_b without: printed +0.0131; recount 0.01313
+  84 ok   f2d-32 caption falls by: printed +0.0055; recount 0.00553
+  84 ok   f2d-32 B3-behaviour falls by: printed -0.0021; recount -0.00214
+  84 ok   f2d-32 failing, failing slice units: printed [8, {'F2D_FullyBlocked': 5}]; recount [8, {'F2D_FullyBlocked': 5}]
+  84 ok   f2d-31 shift: printed +0.0075; recount 0.007518
+  84 ok   f2d-31 Q_b without: printed +0.0133; recount 0.013282
+  84 ok   f2d-31 caption falls by: printed +0.0056; recount 0.005618
+  84 ok   f2d-31 B3-behaviour falls by: printed -0.0019; recount -0.0019
+  84 ok   f2d-31 failing, failing slice units: printed [6, {'F2D_FullyBlocked': 5}]; recount [6, {'F2D_FullyBlocked': 5}]
+  84 ok   f2d-12 shift: printed +0.0036; recount 0.003562
+  84 ok   f2d-12 Q_b without: printed +0.0172; recount 0.017238
+  84 ok   f2d-12 caption falls by: printed -0.0029; recount -0.002907
+  84 ok   f2d-12 B3-behaviour falls by: printed -0.0065; recount -0.006469
+  84 ok   f2d-12 failing, failing slice units: printed [4, {}]; recount [4, {}]
+  84 ok   f2d-90 shift: printed +0.0032; recount 0.003166
+  84 ok   f2d-90 Q_b without: printed +0.0176; recount 0.017634
+  84 ok   f2d-90 caption falls by: printed +0.0010; recount 0.000973
+  84 ok   f2d-90 B3-behaviour falls by: printed -0.0022; recount -0.002193
+  84 ok   f2d-90 failing, failing slice units: printed [3, {'F2D_RightConstruction': 3}]; recount [3, {'F2D_RightConstruction': 3}]
+  84 ok   f2d-11 shift: printed +0.0029; recount 0.002851
+  84 ok   f2d-11 Q_b without: printed +0.0179; recount 0.017949
+  84 ok   f2d-11 caption falls by: printed -0.0005; recount -0.000513
+  84 ok   f2d-11 B3-behaviour falls by: printed -0.0034; recount -0.003364
+  84 ok   f2d-11 failing, failing slice units: printed [10, {}]; recount [10, {}]
+  90 ok   restrict top five: printed ['f2d-32', 'f2d-31', 'f2d-30', 'f2d-12', 'f2d-90']; recount ['f2d-32', 'f2d-31', 'f2d-30', 'f2d-12', 'f2d-90']
+  90 ok   f2d-30 restrict shift, failing routes: printed ['+0.0073', 2]; recount [0.007323, 2]
+  91 ok   each FullyBlocked top pair lifts the caption and lowers B3-behaviour: printed True; recount True
+  92 ok   f2d-12 and f2d-11 lower B3-behaviour more than the caption row: printed True; recount True
+  95 ok   bottom five, keep and restrict: printed [['f2d-94', 'f2d-69', 'f2d-95', 'f2d-87', 'f2d-25'], ['f2d-94', 'f2d-69', 'f2d-95', 'f2d-87', 'f2d-25']]; recount [['f2d-94', 'f2d-69', 'f2d-95', 'f2d-87', 'f2d-25'], ['f2d-94', 'f2d-69', 'f2d-95', 'f2d-87', 'f2d-25']]
+  95 ok   lead without f2d-94: printed +0.0313; recount 0.031289
+  96 ok   f2d-94 shift: printed -0.0105; recount -0.010489
+  96 ok   f2d-94 units: printed {'F2D_RightConstruction': 4}; recount {'F2D_RightConstruction': 4}
+  96 ok   f2d-69 shift: printed -0.0065; recount -0.006524
+  96 ok   f2d-69 units: printed {'F2D_PedestrianCrowd': 4}; recount {'F2D_PedestrianCrowd': 4}
+  96 ok   f2d-95 shift: printed -0.0050; recount -0.005005
+  96 ok   f2d-95 units: printed {}; recount {}
+  96 ok   f2d-87 shift: printed -0.0044; recount -0.004444
+  96 ok   f2d-87 units: printed {'F2D_PedestriansOnRoad': 4}; recount {'F2D_PedestriansOnRoad': 4}
+  96 ok   f2d-25 shift: printed -0.0038; recount -0.003767
+  96 ok   f2d-25 units: printed {'F2D_CustomObstacles': 4}; recount {'F2D_CustomObstacles': 4}
+ 103 ok   greedy step 0: printed ['+0.0208', '0.1675', '0.1467']; recount [0.0208, 0.167498, 0.146698]
+ 104 ok   greedy step 1: printed ['+0.0131', '0.1620', '0.1488']; recount [0.01313, 0.161967, 0.148838]
+ 105 ok   greedy step 2: printed ['+0.0054', '0.1605', '0.1551']; recount [0.005401, 0.160546, 0.155145]
+ 106 ok   greedy step 3: printed ['-0.0342', '0.1572', '0.1914']; recount [-0.034206, 0.157231, 0.191437]
+ 108 ok   greedy size, pairs with a failing route: printed [3, 65]; recount [3, 65]
+ 108 ok   description: printed rests on a few pairs; recount rests on a few pairs
+ 109 ok   FullyBlocked failing slice routes by pair: printed {'f2d-30': 2, 'f2d-31': 5, 'f2d-32': 5, 'f2d-33': 5}; recount {'f2d-30': 2, 'f2d-31': 5, 'f2d-32': 5, 'f2d-33': 5}
+ 111 ok   other six units: largest move of any row is at most 0.092: printed True; recount True
+ 112 ok   caption CustomObstacles, full (median-run split): printed 0.352; recount 0.352124
+ 112 ok   caption CustomObstacles, without the set (median-run split): printed 0.444; recount 0.443787
+ 120 ok   keep: top 1, 2, 3: printed ['f2d-32', 'f2d-31', 'f2d-12']; recount ['f2d-32', 'f2d-31', 'f2d-12']
+ 120 ok   keep: Q_b without them: printed ['+0.0131', '+0.0054', '+0.0010']; recount [0.01313, 0.005401, 0.000963]
+ 120 ok   keep: joint drops: printed ['0.0077', '0.0154', '0.0198']; recount [0.00767, 0.015399, 0.019837]
+ 120 ok   keep: h: printed 0.0444; recount 0.044409
+ 120 ok   keep: labels: printed ['spread', 'few-pair']; recount ['spread', 'few-pair']
+ 120 ok   keep: shares: printed ['0.37', '0.74', '0.95']; recount [0.368767, 0.740345, 0.953713]
+ 121 ok   restrict: top 1, 2, 3: printed ['f2d-32', 'f2d-31', 'f2d-30']; recount ['f2d-32', 'f2d-31', 'f2d-30']
+ 121 ok   restrict: Q_b without them: printed ['+0.0131', '+0.0054', '+0.0104']; recount [0.01313, 0.005401, 0.010394]
+ 121 ok   restrict: joint drops: printed ['0.0077', '0.0154', '0.0104']; recount [0.00767, 0.015399, 0.010405]
+ 121 ok   restrict: h: printed 0.0444; recount 0.044409
+ 121 ok   restrict: labels: printed ['spread', 'few-pair']; recount ['spread', 'few-pair']
+ 121 ok   restrict: shares: printed ['0.37', '0.74', '0.50']; recount [0.368767, 0.740345, 0.500268]
+ 123 ok   the lead is less than half of h: printed True; recount True
+ 124 ok   a drop above h needs Q_b below: printed -0.0236; recount -0.023609
+ 125 ok   no ranked top-k set gets there (keep and restrict): printed True; recount True
+ 125 ok   greedy drop: printed 0.055; recount 0.055006
+ 126 ok   f2d-33 alone: shift and rank: printed ['-0.0013', 91]; recount [-0.001308, 91]
+ 127 ok   top two hold (per cent): printed 74; recount 74.034505
+ 128 ok   restrict: adding f2d-30 raises the lead from +0.0054 to +0.0104: printed True; recount True
+ 129 ok   drop_2 > h >= drop_3 does not happen (both quantities, both readings): printed False; recount False
+ 134 ok   Q_i: greedy size, labels: printed [0, 'no lead', 'no lead']; recount [0, 'no lead', 'no lead']
+ 135 ok   Q_i single removals at or below zero / above: printed [78, 22]; recount [78, 22]
+ 136 ok   Q_i mirror size and pair: printed [1, ['f2d-25']]; recount [1, ['f2d-25']]
+ 137 ok   Q_i: pairs that hold it up most: printed ['f2d-31', 'f2d-11', 'f2d-32', 'f2d-13', 'f2d-12']; recount ['f2d-31', 'f2d-11', 'f2d-32', 'f2d-13', 'f2d-12']
+ 137 ok   Q_i: f2d-31's shift: printed +0.0088; recount 0.008754
+ 138 ok   Q_i: pairs that hold it down most: printed ['f2d-25', 'f2d-94', 'f2d-87', 'f2d-33', 'f2d-26']; recount ['f2d-25', 'f2d-94', 'f2d-87', 'f2d-33', 'f2d-26']
+ 138 ok   Q_i: f2d-25's shift: printed -0.0063; recount -0.006272
+ 139 ok   the readings agree on every Q_i value to 1e-12: printed True; recount True
+ 144 ok   CustomObstacles failing slice routes, pairs: printed [44, 10]; recount [44, 10]
+ 148 ok   CustomObstacles pairs: printed ['f2d-20', 'f2d-21', 'f2d-22', 'f2d-23', 'f2d-24', 'f2d-25', 'f2d-26', 'f2d-27', 'f2d-28', 'f2d-29']; recount ['f2d-20', 'f2d-21', 'f2d-22', 'f2d-23', 'f2d-24', 'f2d-25', 'f2d-26', 'f2d-27', 'f2d-28', 'f2d-29']
+ 148 ok   f2d-20: failing, CustomObstacles slice, ranks: printed [8, 5, 10, 93]; recount [8, 5, 10, 93]
+ 148 ok   f2d-20: Q_b shift: printed +0.0020; recount 0.001964
+ 148 ok   f2d-20: Q_i shift: printed -0.0031; recount -0.003075
+ 148 ok   f2d-21: failing, CustomObstacles slice, ranks: printed [6, 5, 7, 34]; recount [6, 5, 7, 34]
+ 148 ok   f2d-21: Q_b shift: printed +0.0022; recount 0.002185
+ 148 ok   f2d-21: Q_i shift: printed +0.0002; recount 0.000164
+ 148 ok   f2d-22: failing, CustomObstacles slice, ranks: printed [9, 5, 87, 91]; recount [9, 5, 87, 91]
+ 148 ok   f2d-22: Q_b shift: printed -0.0010; recount -0.000954
+ 148 ok   f2d-22: Q_i shift: printed -0.0020; recount -0.00205
+ 148 ok   f2d-23: failing, CustomObstacles slice, ranks: printed [6, 5, 9, 36]; recount [6, 5, 9, 36]
+ 148 ok   f2d-23: Q_b shift: printed +0.0021; recount 0.002088
+ 148 ok   f2d-23: Q_i shift: printed +0.0001; recount 0.000133
+ 148 ok   f2d-24: failing, CustomObstacles slice, ranks: printed [9, 5, 92, 92]; recount [9, 5, 92, 92]
+ 148 ok   f2d-24: Q_b shift: printed -0.0017; recount -0.001705
+ 148 ok   f2d-24: Q_i shift: printed -0.0024; recount -0.002388
+ 148 ok   f2d-25: failing, CustomObstacles slice, ranks: printed [8, 4, 96, 100]; recount [8, 4, 96, 100]
+ 148 ok   f2d-25: Q_b shift: printed -0.0038; recount -0.003767
+ 148 ok   f2d-25: Q_i shift: printed -0.0063; recount -0.006272
+ 148 ok   f2d-26: failing, CustomObstacles slice, ranks: printed [6, 4, 93, 96]; recount [6, 4, 93, 96]
+ 148 ok   f2d-26: Q_b shift: printed -0.0023; recount -0.002266
+ 148 ok   f2d-26: Q_i shift: printed -0.0038; recount -0.003809
+ 148 ok   f2d-27: failing, CustomObstacles slice, ranks: printed [5, 5, 11, 38]; recount [5, 5, 11, 38]
+ 148 ok   f2d-27: Q_b shift: printed +0.0019; recount 0.001857
+ 148 ok   f2d-27: Q_i shift: printed +0.0000; recount 2.7e-05
+ 148 ok   f2d-28: failing, CustomObstacles slice, ranks: printed [4, 2, 16, 12]; recount [4, 2, 16, 12]
+ 148 ok   f2d-28: Q_b shift: printed +0.0010; recount 0.001025
+ 148 ok   f2d-28: Q_i shift: printed +0.0015; recount 0.001493
+ 148 ok   f2d-29: failing, CustomObstacles slice, ranks: printed [4, 4, 39, 81]; recount [4, 4, 39, 81]
+ 148 ok   f2d-29: Q_b shift: printed +0.0001; recount 0.000137
+ 148 ok   f2d-29: Q_i shift: printed -0.0002; recount -0.000214
+ 158 ok   all ten removed: Q_b, Q_i: printed ['+0.0005', '+0.0117']; recount [0.000509, 0.011655]
+ 160 ok   restrict ranks of f2d-20, 21, 23, 27, 28, 29: printed [11, 8, 10, 12, 17, 41]; recount [11, 8, 10, 12, 17, 41]
+ 161 ok   f2d-28's restrict shift: printed +0.0012; recount 0.001206
+ 162 ok   all ten removed: caption, B3-behaviour, B3-infraction (full then without): printed ['0.1675', '0.1407', '0.1467', '0.1402', '0.1677', '0.1290']; recount [0.167498, 0.140705, 0.146698, 0.140196, 0.167667, 0.12905]
+ 164 ok   all ten removed: CustomObstacles scores 0 for every row: printed True; recount True
+ 170 ok   single removals where the readings differ: printed ['f2d-28', 'f2d-30', 'f2d-57']; recount ['f2d-28', 'f2d-30', 'f2d-57']
+ 171 ok   B3-behaviour group sizes: printed [288, 27, 26, 1, 240, 46, 2, 1, 1, 137]; recount [288, 27, 26, 1, 240, 46, 2, 1, 1, 137]
+ 172 ok   groups 4, 8, 9: single routes of f2d-30, f2d-57, f2d-28: printed [['f2d-30'], ['f2d-57'], ['f2d-28']]; recount [['f2d-30'], ['f2d-57'], ['f2d-28']]
+ 173 ok   f2d-30: keep shift and rank: printed ['-0.0003', 82]; recount [-0.000284, 82]
+ 174 ok   f2d-30: restrict shift and rank: printed ['+0.0073', 3]; recount [0.007323, 3]
+ 174 ok   f2d-30: B3-behaviour restrict minus keep: printed 0.0076; recount 0.007607
+ 174 ok   group 2 is group 3 plus f2d-30's route: printed [['f2d-30'], []]; recount [['f2d-30'], []]
+ 175 ok   f2d-28 and f2d-57 differ by: printed ['0.0002', '0.0002']; recount [0.000181, 0.000156]
+ 183 ok   lead turns negative only with three FullyBlocked pairs gone: sets of up to 3 pairs: printed True; recount True
+ 183 FAIL ... and sets of 4 pairs (4-sets at or below 0 without a third FullyBlocked pair): printed 0; recount 80
+ 184 FAIL 'matches the two routes that remain': it matches both (Jaccard 1): printed True; recount False
+ 220 ok   hand check: greedy Q_b and Q_i: printed ['-0.034206', '-0.019805']; recount [-0.034206, -0.019805]
+ 221 ok   hand check: mirror, joint Q_b, joint Q_i: printed ['+0.006102', '+0.000509', '+0.011655']; recount [0.006102, 0.000509, 0.011655]
+ 237 ok   a 2-pair set that turns the lead negative (exhaustive: count; lowest): printed [0, '+0.0054']; recount [0, 0.005401]
+claims checked 180, failing 2

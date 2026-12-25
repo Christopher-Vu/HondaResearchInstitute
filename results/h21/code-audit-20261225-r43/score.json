@@ -3068,6 +3068,272 @@
    "greedy_values": []
   }
  },
+ "exhaustive": {
+  "keep": {
+   "1": {
+    "sets_tried": 65,
+    "at_or_below_zero": 0,
+    "with_three_fullyblocked": 0,
+    "with_f2d31_and_f2d32": 0,
+    "without_f2d31_or_f2d32": [],
+    "lowest": {
+     "set": [
+      "f2d-32"
+     ],
+     "Q_b": 0.013129522675458527
+    },
+    "lowest_with_at_most_two_fullyblocked_removed": {
+     "set": [
+      "f2d-32"
+     ],
+     "Q_b": 0.013129522675458527
+    },
+    "sets": []
+   },
+   "2": {
+    "sets_tried": 2080,
+    "at_or_below_zero": 0,
+    "with_three_fullyblocked": 0,
+    "with_f2d31_and_f2d32": 0,
+    "without_f2d31_or_f2d32": [],
+    "lowest": {
+     "set": [
+      "f2d-31",
+      "f2d-32"
+     ],
+     "Q_b": 0.005400772460093267
+    },
+    "lowest_with_at_most_two_fullyblocked_removed": {
+     "set": [
+      "f2d-31",
+      "f2d-32"
+     ],
+     "Q_b": 0.005400772460093267
+    },
+    "sets": []
+   },
+   "3": {
+    "sets_tried": 43680,
+    "at_or_below_zero": 1,
+    "with_three_fullyblocked": 1,
+    "with_f2d31_and_f2d32": 1,
+    "without_f2d31_or_f2d32": [],
+    "lowest": {
+     "set": [
+      "f2d-31",
+      "f2d-32",
+      "f2d-33"
+     ],
+     "Q_b": -0.03420633954944602
+    },
+    "lowest_with_at_most_two_fullyblocked_removed": {
+     "set": [
+      "f2d-21",
+      "f2d-31",
+      "f2d-32"
+     ],
+     "Q_b": 0.0003653889814622113
+    },
+    "sets": [
+     [
+      "f2d-31",
+      "f2d-32",
+      "f2d-33"
+     ]
+    ]
+   },
+   "4": {
+    "sets_tried": 677040,
+    "at_or_below_zero": 141,
+    "with_three_fullyblocked": 61,
+    "with_f2d31_and_f2d32": 141,
+    "without_f2d31_or_f2d32": [],
+    "lowest": {
+     "set": [
+      "f2d-21",
+      "f2d-31",
+      "f2d-32",
+      "f2d-33"
+     ],
+     "Q_b": -0.03886251356994849
+    },
+    "lowest_with_at_most_two_fullyblocked_removed": {
+     "set": [
+      "f2d-21",
+      "f2d-23",
+      "f2d-31",
+      "f2d-32"
+     ],
+     "Q_b": -0.006186105175205264
+    }
+   }
+  },
+  "restrict": {
+   "1": {
+    "sets_tried": 65,
+    "at_or_below_zero": 0,
+    "with_three_fullyblocked": 0,
+    "with_f2d31_and_f2d32": 0,
+    "without_f2d31_or_f2d32": [],
+    "lowest": {
+     "set": [
+      "f2d-32"
+     ],
+     "Q_b": 0.013129522675458527
+    },
+    "lowest_with_at_most_two_fullyblocked_removed": {
+     "set": [
+      "f2d-32"
+     ],
+     "Q_b": 0.013129522675458527
+    },
+    "sets": []
+   },
+   "2": {
+    "sets_tried": 2080,
+    "at_or_below_zero": 0,
+    "with_three_fullyblocked": 0,
+    "with_f2d31_and_f2d32": 0,
+    "without_f2d31_or_f2d32": [],
+    "lowest": {
+     "set": [
+      "f2d-31",
+      "f2d-32"
+     ],
+     "Q_b": 0.005400772460093267
+    },
+    "lowest_with_at_most_two_fullyblocked_removed": {
+     "set": [
+      "f2d-31",
+      "f2d-32"
+     ],
+     "Q_b": 0.005400772460093267
+    },
+    "sets": []
+   },
+   "3": {
+    "sets_tried": 43680,
+    "at_or_below_zero": 1,
+    "with_three_fullyblocked": 1,
+    "with_f2d31_and_f2d32": 1,
+    "without_f2d31_or_f2d32": [],
+    "lowest": {
+     "set": [
+      "f2d-31",
+      "f2d-32",
+      "f2d-33"
+     ],
+     "Q_b": -0.03420633954944602
+    },
+    "lowest_with_at_most_two_fullyblocked_removed": {
+     "set": [
+      "f2d-21",
+      "f2d-31",
+      "f2d-32"
+     ],
+     "Q_b": 0.0003653889814622113
+    },
+    "sets": [
+     [
+      "f2d-31",
+      "f2d-32",
+      "f2d-33"
+     ]
+    ]
+   }
+  }
+ },
+ "caption_runs": {
+  "full": {
+   "means": [
+    0.15947243111919257,
+    0.15828631443239824,
+    0.16703791158168385,
+    0.16957202811236718,
+    0.17557271780896144,
+    0.16795760764544138
+   ],
+   "middle": [
+    2,
+    5
+   ],
+   "CustomObstacles": [
+    0.3378378378378378,
+    0.34722222222222227,
+    0.37091431468649666,
+    0.3718524590163935,
+    0.3764705882352941,
+    0.33333333333333337
+   ],
+   "FullyBlocked": [
+    0.18032786885245902,
+    0.16666666666666669,
+    0.1895558223289316,
+    0.21035958904109592,
+    0.13924050632911394,
+    0.12790697674418605
+   ]
+  },
+  "without_greedy_set": {
+   "means": [
+    0.1470080074934513,
+    0.14799546511066866,
+    0.1580986123081482,
+    0.15636365421935236,
+    0.1674129127587886,
+    0.15999140725447644
+   ],
+   "middle": [
+    2,
+    3
+   ],
+   "CustomObstacles": [
+    0.390625,
+    0.4032258064516129,
+    0.44330413016270337,
+    0.44426925409338996,
+    0.42666666666666664,
+    0.3734939759036145
+   ],
+   "FullyBlocked": [
+    0.02402173913043478,
+    0.023529411764705882,
+    0.03846153846153846,
+    0.029027113237639558,
+    0.0195625,
+    0.01940845070422535
+   ]
+  }
+ },
+ "after_customobstacles_removal": {
+  "caption": {
+   "F2D_Animals": 0.2220592284086952,
+   "F2D_BadParking": 0.13893527366237107,
+   "F2D_CustomObstacles": 0.0,
+   "F2D_FullyBlocked": 0.22407407407407404,
+   "F2D_PedestrianCrowd": 0.11247855917667238,
+   "F2D_PedestriansOnRoad": 0.22000000000000003,
+   "F2D_RightConstruction": 0.06738678909334869
+  },
+  "B3_behaviour": {
+   "F2D_Animals": 0.20209176788124159,
+   "F2D_BadParking": 0.15595980595980596,
+   "F2D_CustomObstacles": 0.0,
+   "F2D_FullyBlocked": 0.08069485100052787,
+   "F2D_PedestrianCrowd": 0.20398649680232067,
+   "F2D_PedestriansOnRoad": 0.19353070175438597,
+   "F2D_RightConstruction": 0.14510875331564985
+  },
+  "B3_infraction": {
+   "F2D_Animals": 0.2423258958755916,
+   "F2D_BadParking": 0.12586206896551724,
+   "F2D_CustomObstacles": 0.0,
+   "F2D_FullyBlocked": 0.08450704225352113,
+   "F2D_PedestrianCrowd": 0.11820151679306609,
+   "F2D_PedestriansOnRoad": 0.23834422657952067,
+   "F2D_RightConstruction": 0.09410613842015163
+  }
+ },
  "lopo": [
   [
    "keep",
