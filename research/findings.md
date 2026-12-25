@@ -27,7 +27,7 @@ and the files tagged inline. This file only says what they mean together; every 
    (caption ratio 2.44, 2.36 without it), and with any one unit left out the caption ratio stays above 1.9 on every fresh pool.
    The `replicates` on seeds 30 + 31, a secondary pool, goes with that pool's own groups and units
    (+0.003 [-0.033, 0.047] with the five-seed ones).
-   Post hoc and descriptive    Post hoc and descriptive (D47, protocol 0e5bb005, measured, `results/h21/d47-customobstacles-share/report.md`; reported
+   Post hoc and descriptive (D47, protocol 0e5bb005, measured, `results/h21/d47-customobstacles-share/report.md`; reported
    although gate G3 failed, which the protocol says stops the run; recounted by code audit r41,
    `results/h21/code-audit-20261224-r41.md`; not yet in the NeurIPS mock paper, where it would add one to the 47 post hoc
    checks): inside CustomObstacles the caption share comes from one group per run that names hitting a static obstacle
@@ -51,7 +51,7 @@ and the files tagged inline. This file only says what they mean together; every 
    of the tie is above or below 0, and it includes 0 with any one seed or unit left out. It trails m23 because of
    PedestriansOnRoad (share -0.077 [-0.116, -0.025] of -0.048; m23 scores 0.742 there); without that unit the caption row
    leads m23 at the point on all three fresh pools (+0.034 [-0.016, 0.080]; on seeds 30 + 31, +0.112 [0.040, 0.186]).
-model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
+2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
    a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
    query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%
    (`results/h21/chance-floor/chance.json`, `docs/research/comparison-table.md`). m23 fell furthest; m40 fell about as much

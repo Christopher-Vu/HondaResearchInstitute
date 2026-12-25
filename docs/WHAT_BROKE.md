@@ -8,6 +8,18 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-25 — Consistency round 14 cut 28 characters out of `research/findings.md`, and its 479 checks passed
+
+Expected: a scripted edit that replaces one block of item 1 changes that block only. What happened (measured, commit
+972a8c18): the script found the block's start and end before an earlier replacement in the same file had shortened the text by
+28 characters, so the splice landed 28 characters late. It kept "Post hoc and descriptive" twice and cut "2. **What held on
+the blind " from the start of item 2. All 479 checks of round 14 passed on it, because every row looks for a phrase that is
+present, and none looks for a phrase that went missing. What we did: repaired the two lines from main's text, and the check now
+asks that the Current understanding items run 1 to N without a gap (on 972a8c18 they run 1, 3, 4, ...). Find each anchor
+just before its own edit, and read the diff against the base before committing.
+
+---
+
 ## 2026-12-24 — D48 checked variant words on one draw stream, and one flips on others
 
 Expected: the post hoc D48's Monte Carlo check (bootstrap seeds 0 to 5) shows its words do not depend on the random draws. What happened (code

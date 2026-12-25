@@ -428,6 +428,10 @@ def landed(said, pattern):
     return any(re.search(pattern, s) and "landed" in s for s in said)
 
 
+understanding = Path("research/findings.md").read_text().split("## Current understanding")[1].split("\n## ")[0]
+ITEMS = [int(n) for n in re.findall(r"^(\d+)\. \*\*", understanding, re.M)]
+
+
 def exact_rows():
     """Stale statements that only an exact text can catch: (file, name, passed)."""
     status = prose("docs/STATUS.md")
@@ -511,6 +515,8 @@ def exact_rows():
         (D48_FILES[0], "W7: the flags' ruler is named", "The ruler is the percentile method's MC range, as the protocol fixed." in d48_report),
         (D48_FILES[2], "W1: check.log is the rerun of the corrected check.py", Path(D48_FILES[2]).read_text().splitlines()[-1] == "check passed"),
         ("research/research-state.yaml", "H28's note names D47 and D49", "D47" in h28_note and "D49" in h28_note),
+        ("research/findings.md", "the Current understanding items are numbered 1 to N, none lost in an edit",
+         ITEMS == list(range(1, len(ITEMS) + 1))),
     ]
     for path, text in (("docs/STATUS.md", status), ("research/findings.md", findings)):
         said = sentences(text)

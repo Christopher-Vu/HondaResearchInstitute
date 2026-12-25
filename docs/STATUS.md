@@ -86,8 +86,8 @@ locked or percentile word changes on any stream. **Consistency r14** (~01:30 PT 
 `results/h21/consistency-20261224-r14/report.md`) applied r40's W1 to W7 to the post hoc D48's report and `check.py` (printed
 text only) and its findings line.
 
-**Code audit r41 of the post hoc D47 (landed 20:25 PT, f9d3ba57):** every number in the post hoc D47 recounts, and r41 keeps it
-with a narrowed claim. The post hoc D47 was reported although its gate check G3 failed, which its protocol says stops the run,
+**Code audit r41 of the post hoc D47 (landed 20:25 PT, f9d3ba57):** every number in the post hoc D47
+(`results/h21/d47-customobstacles-share/report.md`, 3526178a) recounts, and r41 keeps it with a narrowed claim. The post hoc D47 was reported although its gate check G3 failed, which its protocol says stops the run,
 and the failure reaches past the f2d-28 rows into the subset search; no answer changes. Consistency r14 put r41's narrowed
 line in `research/findings.md`.
 
