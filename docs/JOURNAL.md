@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — Consistency round 15: review r55, D50 and code audit r42 carried outside the mock papers
+
+A consistency round checks that the documents outside the mock papers (`research/findings.md`, `docs/STATUS.md`,
+`docs/WHAT_BROKE.md`, the comparison table) agree with the checks that have landed. Since round 14, three had landed: review
+r55 of the mock paper, the post hoc D50 (does H28's caption lead rest on single Fail2Drive pairs?) and code audit r42 of the
+post hoc D49. Report: `results/h21/consistency-20261225-r15/report.md`. No score was computed.
+
+- **Round 14's check on main found 1 failure**: STATUS.md still named r54 as the latest review. This round's check found 30
+  on main, because it adds rows for D50, r42 and r55 (measured).
+- **D50 is in findings.md and STATUS.md**, labelled post hoc and "not yet in the NeurIPS mock paper, where it would raise the
+  post hoc count from 49 to 50". Each number in D50's proposed line was rechecked in its `results.json` first, and its claim
+  about a one-route B3-behaviour group was rechecked in the stored groups.
+- **Code audit r42's sentence changes are applied to D49's report** (items 1 to 5), each number rechecked. One word was added,
+  because r42's inserted sentence would have changed what the next "Its" refers to. findings.md now says r42 recounted D49.
+- **Two WHAT_BROKE entries**: D50's sign was decided by a nearly empty unit, and D49 stated two words that rest on one random
+  stream.
+- **The check got stricter in one place.** A made-up edit showed that removing "Post hoc" from D50's line still passed,
+  because the same sentence says "the post hoc count". The label rule now ignores that phrase. Ten made-up edits each fail
+  only their own rows.
+
+Result: the check gives 0 failures in the owned files on this branch, and 19 open rows in files that others own. The
+proposals patch for those files (Jerry approves them; not applied) gives 0 open. Not done: D50 is not in the mock (review r56
+is running), and code audit r43 of D50 had not landed.
+
 ## 2026-12-25 — D50: H28's caption lead rests on a few FullyBlocked pairs, not on one
 
 H28's locked read is `not_shown`: on five fresh SimLingo seeds the caption row leads B3-behaviour by +0.0208, and the
