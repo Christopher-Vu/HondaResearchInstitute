@@ -403,7 +403,7 @@ add(2543, C, "fresh-seed tests locked: H27's and H27b's rules before their route
     "recomputed", needles=["called locked"])
 add(2549, C, "post hoc checks and audits come from their own reports under results/h21/ (one, fixed-units, under results/h27/)",
     "(one, fixed-units, under results/h27/)",
-    "H28's second round, one of the 49 (r50 tag, main.tex:2249), is under results/h28/ (round2/read-*.json, report.md), plan docs/research/experiments/h28-fresh-captions/second-round.md",
+    "H28's second round, one of the 49 (r53 recount tag, main.tex:2249), is under results/h28/ (round2/read-*.json, report.md), plan docs/research/experiments/h28-fresh-captions/second-round.md",
     "results/h28/round2/; main.tex:2249", "W", "recomputed", "the exception list names one folder outside results/h21/ and misses a second",
     needles=["their own reports under", "fixed-units}, under"])
 pd = h28["ratios"]
