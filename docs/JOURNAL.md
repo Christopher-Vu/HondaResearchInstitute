@@ -3,6 +3,31 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Consistency round 13: the mock's post hoc count and D48 reach the documents outside the mock papers
+
+Round 12 landed at 15:23 PT, and its own check failed four times on main right away. Review r52 had landed ten minutes earlier
+and had put D46, a post hoc check (one planned after the data were seen), into the NeurIPS mock paper. So the mock's count of
+post hoc checks went from 45 to 46, while round 12's texts still said "D46 would make it 46". This round fixed that and carried D48
+(post hoc, descriptive) into `research/findings.md`, `docs/STATUS.md`, the comparison table and `docs/WHAT_BROKE.md`. No score
+changed, and H28 stays `not_shown`. Report: `results/h21/consistency-20261224-r13/report.md`.
+
+- **A restart.** The first attempt (15:24 to 15:32 PT) stopped at a usage limit with nothing committed. Its saved patch applied
+  cleanly, and every D48 number in it equals D48's `results.json` (measured). Two statements were wrong and were changed. It gave
+  one commit for review r52 and D48, but they landed in two (f84cae26, bfbcc4ed). It also said D48 would raise the count "from 46
+  to 47". D47, another post hoc check that is not in the mock yet, landed after that draft, so the texts now say each would add one.
+- **What the owned files now say.** The mock counts 46 post hoc checks. D48 finds that on H28's five fresh SimLingo seeds the
+  caption lead includes 0 under every interval method and tie order on the locked metric, and also at top-1 and top-5. Only at
+  top-10 is it above 0 (+0.106 [0.033, 0.174], already known from H28). D48 and D47 are not yet in the mock.
+- **The check.** `check.py` reads the count from the mock's text each time it runs, instead of having it typed in. When the mock
+  names a tracked check (D46, D47, D48), the check stops accepting "would raise the count" sentences for that check. On the base
+  commit 20 owned checks fail; now 0 fail, and 15 are open in files others own. With `proposals.patch` applied, 0 are open.
+- **Proposals for Jerry.** `proposals.patch` replaces round 12's: the research page's clip and timeline, the status page's week
+  block (reviews up to 52, next 53), the poster's last bullet, `research/research-state.yaml` (r52, D48), the PlanT plan and
+  one word in the side mock. Review r53 owns the side mock this round. The patched side mock builds (9 pages, measured). The
+  dashboard tests were not run, because this clone has no installed packages.
+- **Not done.** D47's findings line waits for a reviewer: its gate check G3 failed as written. If review r53 adds D48 to the mock,
+  the "not yet in the mock" lines become stale. Rerun this round's check after both land.
+
 ## 2026-12-24 — Review round 52: citation fixes, the H28 one-unit finding and two number checks in the mock paper
 
 The first attempt at this round stopped at the usage limit after three commits (10:02 to 10:22 PT). This session merged them, checked each
