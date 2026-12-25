@@ -70,3 +70,18 @@ gives 20 collection errors (duplicate module names). With `--import-mode=importl
 `results/h21/code-audit-20261224-r38/test_score_r38.py:4` and `results/h21/d46-h28-seeds-units/test_run.py:4` use a plain
 `import score_r38` and `import run`, which works only when pytest puts the test's own folder on `sys.path`. The other 20 load
 their script by path.
+
+## 2. Guards (measured)
+
+Both exit 0 and give the same counts as the last check.
+
+```
+$ python scripts/check_sealed_imports.py
+ok: 45 file(s) clean in src/discovery, src/baselines, src/gate
+$ python scripts/check_configs.py
+89 config(s), 0 unresolved placeholder(s).
+```
+
+The sealed guard reads only those three source folders. `git grep "gaps/sealed"` over the tracked `.py`, `.sh` and `.sbatch`
+files finds no other code that opens the folder. The two `results/h21` scripts that name it
+(`factcheck-mock-body-20261220/recount.py:577`, `factcheck-side-20261224/recount.py:13`) name it only to exclude it.
