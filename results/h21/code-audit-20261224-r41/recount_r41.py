@@ -382,8 +382,12 @@ def one_round(pool: Pool, cap_runs, b3_runs) -> dict:
             "q1": q1, "q2": question2(pool, cap_runs, b3_runs, base),
             "q3": {"share": cell(flip["share"]), "share_change": float(flip["share"][0] - base["share"][0]),
                    "lead": cell(flip["lead"]), "middle_runs": q1_flip["middle_runs"], "lead_group_by_run": moved,
-                   "caption_on_unit": q1_flip["caption_on_unit"]},
-            "share_alternative_tie_break": alternative_tie_break(base, pool)}
+                   "caption_on_unit": q1_flip["caption_on_unit"],
+                   "run_scores_on_unit": [c["score"] for c in q1_flip["caption_runs"]],
+                   "locked_run_scores_on_unit": [c["score"] for c in q1["caption_runs"]]},
+            "share_alternative_tie_break": alternative_tie_break(base, pool),
+            "share_alternative_tie_break_interval": cell((caption_by_unit(base["cap"][::-1])[pool.units.index(UNIT)]
+                                                          - base["b3"][0, pool.units.index(UNIT)]) / len(pool.units))}
 
 
 def alternative_tie_break(s: dict, pool: Pool) -> float:
@@ -399,6 +403,18 @@ def same_groups(r1: dict, r2: dict) -> dict:
     values = [jaccard(x, y) for x in a for y in b]
     return {"median": float(np.median(values)), "min": min(values), "max": max(values), "n": len(values),
             "holds": bool(np.median(values) >= 0.5)}
+
+
+def near_copies(run, routes: list[dict]) -> list[dict]:
+    """Pairs of nested groups that differ by at most 3 routes, with the route pairs whose removal makes them copies."""
+    keep = {r["id"] for r in routes}
+    sets = [(name, frozenset(g) & keep) for name, g in run]
+    out = []
+    for i, (n1, a) in enumerate(sets):
+        for n2, b in sets[i + 1:]:
+            if (a < b or b < a) and len(a ^ b) <= 3:
+                out.append({"groups": [n1, n2], "pairs": sorted({pair_of(r) for r in routes if r["id"] in a ^ b})})
+    return out
 
 
 def nested(run) -> bool:
@@ -462,7 +478,7 @@ def main() -> None:
         results[name] = {"routes": len(routes), "failing": int(sum(r["failed"] for r in routes)),
                          "locked_routes": locked["routes"], "units": units, "own_units_rule": admitted_units(routes),
                          "unit_failing": len(pool.gaps[units.index(UNIT)]), "pairs_in_pool": len(pool.pairs),
-                         "B3_nested": nested(b3_runs[0]),
+                         "B3_nested": nested(b3_runs[0]), "B3_near_copies": near_copies(b3_runs[0], routes),
                          "B3_sizes_in_pool": [len(g["routes"]) for g in distinct_groups(b3_runs[0], set(pool.ids))]}
         for round_name, folder in ROUNDS.items():
             cap_runs = named_runs(folder / f"axes-{stem}.json")

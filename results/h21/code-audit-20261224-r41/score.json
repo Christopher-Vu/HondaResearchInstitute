@@ -64,6 +64,35 @@
    "unit_failing": 44,
    "pairs_in_pool": 100,
    "B3_nested": true,
+   "B3_near_copies": [
+    {
+     "groups": [
+      "behaviour cut 2 group 2",
+      "behaviour cut 3 group 3"
+     ],
+     "pairs": [
+      "f2d-30"
+     ]
+    },
+    {
+     "groups": [
+      "behaviour cut 5 group 7",
+      "behaviour cut 6 group 8"
+     ],
+     "pairs": [
+      "f2d-28"
+     ]
+    },
+    {
+     "groups": [
+      "behaviour cut 5 group 7",
+      "behaviour cut 6 group 9"
+     ],
+     "pairs": [
+      "f2d-57"
+     ]
+    }
+   ],
    "B3_sizes_in_pool": [
     288,
     27,
@@ -6600,9 +6629,33 @@
        "rank_changed": false
       }
      ],
-     "caption_on_unit": 0.3340142381253932
+     "caption_on_unit": 0.3340142381253932,
+     "run_scores_on_unit": [
+      0.3378378378378378,
+      0.34722222222222215,
+      0.33354516596044476,
+      0.3344833102903417,
+      0.37647058823529417,
+      0.3333333333333333
+     ],
+     "locked_run_scores_on_unit": [
+      0.3378378378378378,
+      0.34722222222222215,
+      0.3709143146864965,
+      0.3718524590163934,
+      0.37647058823529417,
+      0.3333333333333333
+     ]
     },
-    "share_alternative_tie_break": 0.0
+    "share_alternative_tie_break": 0.0,
+    "share_alternative_tie_break_interval": {
+     "point": 0.02701646806117899,
+     "interval": [
+      0.0082825083143912,
+      0.05293464835589802
+     ],
+     "word": "above 0"
+    }
    },
    "round2_stored_order_locked": true,
    "round2_caption_routes_outside_pool": 0,
@@ -13172,9 +13225,33 @@
        "rank_changed": false
       }
      ],
-     "caption_on_unit": 0.3653846153846153
+     "caption_on_unit": 0.3653846153846153,
+     "run_scores_on_unit": [
+      0.39024390243902435,
+      0.3440860215053764,
+      0.30000000000000004,
+      0.3194444444444444,
+      0.3333333333333333,
+      0.39743589743589736
+     ],
+     "locked_run_scores_on_unit": [
+      0.39024390243902435,
+      0.3440860215053764,
+      0.30000000000000004,
+      0.3194444444444444,
+      0.3333333333333333,
+      0.39743589743589736
+     ]
     },
-    "share_alternative_tie_break": 0.0
+    "share_alternative_tie_break": 0.0,
+    "share_alternative_tie_break_interval": {
+     "point": 0.02510016140538468,
+     "interval": [
+      0.007819180969932433,
+      0.04462557362147091
+     ],
+     "word": "above 0"
+    }
    },
    "R1": true,
    "R2": {
@@ -13206,6 +13283,17 @@
    "unit_failing": 27,
    "pairs_in_pool": 100,
    "B3_nested": true,
+   "B3_near_copies": [
+    {
+     "groups": [
+      "behaviour cut 2 group 2",
+      "behaviour cut 3 group 3"
+     ],
+     "pairs": [
+      "f2d-30"
+     ]
+    }
+   ],
    "B3_sizes_in_pool": [
     168,
     20,
@@ -19085,9 +19173,33 @@
        "rank_changed": false
       }
      ],
-     "caption_on_unit": 0.3333333333333333
+     "caption_on_unit": 0.3333333333333333,
+     "run_scores_on_unit": [
+      0.3333333333333333,
+      0.3687864334923159,
+      0.3333333333333333,
+      0.3698648648648649,
+      0.32786885245901626,
+      0.3333333333333333
+     ],
+     "locked_run_scores_on_unit": [
+      0.3333333333333333,
+      0.3687864334923159,
+      0.3333333333333333,
+      0.3698648648648649,
+      0.32786885245901626,
+      0.3333333333333333
+     ]
     },
-    "share_alternative_tie_break": 0.0
+    "share_alternative_tie_break": 0.0,
+    "share_alternative_tie_break_interval": {
+     "point": 0.0333647030498729,
+     "interval": [
+      0.006132633417988829,
+      0.07050732508757225
+     ],
+     "word": "above 0"
+    }
    },
    "round2_stored_order_locked": true,
    "round2_caption_routes_outside_pool": 0,
@@ -24948,9 +25060,33 @@
        "rank_changed": false
       }
      ],
-     "caption_on_unit": 0.33720930232558144
+     "caption_on_unit": 0.33720930232558144,
+     "run_scores_on_unit": [
+      0.3255813953488373,
+      0.39999999999999997,
+      0.3185714285714285,
+      0.37999999999999995,
+      0.2966596194503172,
+      0.3488372093023256
+     ],
+     "locked_run_scores_on_unit": [
+      0.3255813953488373,
+      0.39999999999999997,
+      0.3185714285714285,
+      0.37999999999999995,
+      0.3255813953488373,
+      0.3488372093023256
+     ]
     },
-    "share_alternative_tie_break": 0.0012499999999999994
+    "share_alternative_tie_break": 0.0012499999999999994,
+    "share_alternative_tie_break_interval": {
+     "point": 0.03413989684832251,
+     "interval": [
+      0.005475714493447551,
+      0.07159388500304686
+     ],
+     "word": "above 0"
+    }
    },
    "R1": true,
    "R2": {
@@ -24982,6 +25118,27 @@
    "unit_failing": 17,
    "pairs_in_pool": 100,
    "B3_nested": true,
+   "B3_near_copies": [
+    {
+     "groups": [
+      "behaviour cut 2 group 2",
+      "behaviour cut 5 group 6"
+     ],
+     "pairs": [
+      "f2d-20",
+      "f2d-25"
+     ]
+    },
+    {
+     "groups": [
+      "behaviour cut 3 group 3",
+      "behaviour cut 5 group 5"
+     ],
+     "pairs": [
+      "f2d-28"
+     ]
+    }
+   ],
    "B3_sizes_in_pool": [
     115,
     12,
@@ -31453,9 +31610,33 @@
        "rank_changed": false
       }
      ],
-     "caption_on_unit": 0.38890552995391703
+     "caption_on_unit": 0.38890552995391703,
+     "run_scores_on_unit": [
+      0.4137931034482758,
+      0.30745614035087726,
+      0.37499999999999994,
+      0.3908424908424909,
+      0.3870967741935483,
+      0.3907142857142858
+     ],
+     "locked_run_scores_on_unit": [
+      0.4137931034482758,
+      0.3438596491228071,
+      0.37499999999999994,
+      0.3908424908424909,
+      0.3870967741935483,
+      0.3907142857142858
+     ]
     },
-    "share_alternative_tie_break": 0.0
+    "share_alternative_tie_break": 0.0,
+    "share_alternative_tie_break_interval": {
+     "point": 0.046159317862367884,
+     "interval": [
+      0.014700144746400998,
+      0.07719014609612905
+     ],
+     "word": "above 0"
+    }
    },
    "round2_stored_order_locked": true,
    "round2_caption_routes_outside_pool": 0,
@@ -37920,9 +38101,33 @@
        "rank_changed": false
       }
      ],
-     "caption_on_unit": 0.3870967741935483
+     "caption_on_unit": 0.3870967741935483,
+     "run_scores_on_unit": [
+      0.43740540540540535,
+      0.37499999999999994,
+      0.3870967741935483,
+      0.37499999999999994,
+      0.4137931034482758,
+      0.3870967741935483
+     ],
+     "locked_run_scores_on_unit": [
+      0.43740540540540535,
+      0.37499999999999994,
+      0.3870967741935483,
+      0.37499999999999994,
+      0.4137931034482758,
+      0.3870967741935483
+     ]
     },
-    "share_alternative_tie_break": 0.0
+    "share_alternative_tie_break": 0.0,
+    "share_alternative_tie_break_interval": {
+     "point": 0.04961875241212502,
+     "interval": [
+      0.014568431642327316,
+      0.07735802181122162
+     ],
+     "word": "above 0"
+    }
    },
    "R1": true,
    "R2": {
@@ -37934,5 +38139,5 @@
    }
   }
  },
- "seconds": 5.4
+ "seconds": 5.8
 }
