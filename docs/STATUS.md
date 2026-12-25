@@ -75,8 +75,8 @@ ff9cc553) asks whether H28's read depends on the metric, the interval method or 
 gives `not_shown` under all four interval methods, both tie orders and six bootstrap seeds; top-1 (+0.014 [-0.015, 0.034]) and
 top-5 (+0.009 [-0.055, 0.070]) also include 0, and only top-10 is above 0 (+0.106 [0.033, 0.174], H28's post hoc order-free
 number). H28 stays `not_shown`, and no variant is a read. **Consistency r13** (~20:30 PT,
-`results/h21/consistency-20261224-r13/report.md`) carried review r52's count and the post hoc D48 into `research/findings.md` and
-this file. No score changes.
+`results/h21/consistency-20261224-r13/report.md`) carried review r52's count and the post hoc D48 into `research/findings.md`,
+this file and the comparison table. No score changes.
 
 **2026-12-23 PT 23:00: H27b is read; the locked result is `high`** (`results/h27b/report.md`, measured). On fresh seeds 30 + 31 m23
 scores 2.18 times the random floor (bar 1.7; 374 routes, 5 units), so the high fresh reading does not need seed 29. m23 is
