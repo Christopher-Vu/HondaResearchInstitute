@@ -1,0 +1,98 @@
+
+PART 1: results.json at full precision
+numeric leaves compared: 1147, largest difference 2.78e-17
+non-numeric leaves compared (names, words, lists, flags, counts): 695
+over 1e-12 or unequal: 0
+D49 leaves with no recount counterpart: 0
+near_zero_ends: D49 29, recount 29, same set: True
+gate G1_h28_cells: D49 39 values, largest 0; recount 39 values (), largest 2.78e-17
+gate G2_d46_b3_behaviour: D49 166 values, largest 0; recount 166 values (), largest 2.78e-17
+gate G3a_keep_equals_scorer_on_full_pool: D49 12 values, largest 0; recount 12 values (), largest 0
+gate G3b_keep_b3_behaviour_equals_r38: D49 30 values, largest 0; recount 30 values (), largest 0
+gate G4_additivity_P5: D49 4 values, largest 1.01e-16; recount 12 values (all pools), largest 1.39e-16
+gate G4_additivity_P3: D49 4 values, largest 1.25e-16; recount 12 values (all pools), largest 1.39e-16
+gate G4_additivity_P2: D49 4 values, largest 1.39e-16; recount 12 values (all pools), largest 1.39e-16
+run time: D49 2.4 s
+
+PART 2: report.md tables
+gate: 10 checked, largest gap 0.00000
+shares: 376 checked, largest gap 0.00050
+units out: 264 checked, largest gap 0.00050
+seeds out: 239 checked, largest gap 0.00050
+side by side: 153 checked, largest gap 0.00048
+statements: 29 checked, largest gap 0.00042
+over half a unit in the last printed place, or unequal: 0
+
+PART 3: report.md prose and proposed findings line
+header: 4 checked, largest gap 0.00022
+answer 1: 66 checked, largest gap 0.00049
+answer 2: 11 checked, largest gap 0.00041
+answer 3: 39 checked, largest gap 0.00049
+answer 4: 16 checked, largest gap 0.00050
+Monte Carlo: 33 checked, largest gap 0.00005
+findings line: 20 checked, largest gap 0.00046
+over half a unit in the last printed place, or unequal: 3
+  answer 1 | :36-37 P2 catch-up 0.0364 more than the whole 0.0348: report says False, recount True
+  answer 3 | word changes on unit removal (named: P5 m23 CustomObstacles, P2 m23 PedestriansOnRoad): report says [('P2', 'm23', 'PedestriansOnRoad'), ('P5', 'm23', 'CustomObstacles')], recount [('P2', 'B3_behaviour', 'CustomObstacles'), ('P2', 'B3_behaviour', 'FullyBlocked'), ('P2', 'm23', 'PedestriansOnRoad'), ('P5', 'm23', 'CustomObstacles')]
+  answer 4 | :67 CustomObstacles, m23, share and carrier on every pool: report says [['share for captions', 'carrier for captions'], ['share for captions', 'carrier for captions'], ['share for captions', 'carrier for captions']], recount [['carrier for captions'], ['share for captions', 'carrier for captions'], ['share for captions', 'carrier for captions']]
+
+PART 4: other bootstrap streams
+intervals per stream: 188 (Questions 1 to 3, both readings in Question 2)
+largest moves of any end (seed 0 -> other stream):
+  0.0621 seed 3 P3/q1/B3_behaviour/F2D_FullyBlocked lower: -0.12743 -> -0.06534
+  0.0355 seed 42 P3/q3/B3_behaviour/without_unit/F2D_PedestriansOnRoad lower: -0.10027 -> -0.06480
+  0.0348 seed 3 P3/q3/B3_behaviour/without_unit/F2D_PedestriansOnRoad lower: -0.10027 -> -0.06547
+  0.0340 seed 3 P3/q1/catch_up/F2D_FullyBlocked lower: -0.07469 -> -0.04071
+  0.0247 seed 3 P3/q3/B3_behaviour/without_unit/F2D_BadParking lower: -0.07931 -> -0.05458
+  0.0246 seed 3 P3/q3/B3_behaviour/without_unit/F2D_CustomObstacles lower: -0.12656 -> -0.10195
+  0.0240 seed 3 P5/q1/B3_behaviour/F2D_FullyBlocked lower: -0.04353 -> -0.01949
+  0.0232 seed 5 P3/q3/B3_behaviour/without_unit/F2D_CustomObstacles lower: -0.12656 -> -0.14981
+largest move of an end within 0.008 of 0 at seed 0: 0.0073
+interval words that differ from seed 0, second stream (seed 42, 2,000 draws):
+  P2/q3/B3_behaviour/without_unit/F2D_FullyBlocked: seed 0 [-0.00176, +0.11911] includes 0; seed 42 [+0.00073, +0.11792] above 0; end named in D49's band list: True
+  P3/q1/m23/F2D_PedestriansOnRoad: seed 0 [-0.13780, -0.00319] below 0; seed 42 [-0.13923, +0.00000] includes 0; end named in D49's band list: True
+  P5/q3/m23/without_unit/F2D_CustomObstacles: seed 0 [-0.15757, -0.00399] below 0; seed 42 [-0.15544, +0.00276] includes 0; end named in D49's band list: True
+interval words that differ from seed 0, ten more streams (seeds 1 to 10, 2,000 draws each):
+  P2/q1/B3_behaviour/F2D_FullyBlocked: seed 0 [+0.00115, +0.04650] above 0; seed 7 [+0.00000, +0.04634] includes 0; end named in D49's band list: True
+  P2/q3/B3_behaviour/without_unit/F2D_FullyBlocked: seed 0 [-0.00176, +0.11911] includes 0; seed 1 [+0.00089, +0.11513] above 0; seed 2 [+0.00013, +0.11656] above 0; seed 3 [+0.00218, +0.11708] above 0; seed 6 [+0.00165, +0.11709] above 0; seed 8 [+0.00092, +0.11365] above 0; end named in D49's band list: True
+  P3/q1/m23/F2D_PedestriansOnRoad: seed 0 [-0.13780, -0.00319] below 0; seed 1 [-0.13715, +0.00000] includes 0; seed 5 [-0.13930, +0.00162] includes 0; end named in D49's band list: True
+  P5/q3/m23/without_unit/F2D_CustomObstacles: seed 0 [-0.15757, -0.00399] below 0; seed 1 [-0.15597, +0.00334] includes 0; seed 2 [-0.15788, +0.00151] includes 0; seed 8 [-0.15563, +0.00030] includes 0; seed 9 [-0.15727, +0.00312] includes 0; end named in D49's band list: True
+ends whose sign (-, 0, +) differs from seed 0, second stream (seed 42):
+  P5/q3/m23/without_unit/F2D_CustomObstacles upper: -0.00399 -> +0.00276; word below 0 -> includes 0; named in D49's band list: True
+  P3/q1/m23/F2D_PedestriansOnRoad upper: -0.00319 -> +0.00000; word below 0 -> includes 0; named in D49's band list: True
+  P3/q1/catch_up/F2D_PedestriansOnRoad lower: -0.00031 -> +0.00000; word includes 0 -> includes 0; named in D49's band list: True
+  P2/q3/B3_behaviour/without_unit/F2D_FullyBlocked lower: -0.00176 -> +0.00073; word includes 0 -> above 0; named in D49's band list: True
+every end within 0.008 of 0 at seed 0: value at seed 42, range over seeds 1 to 10, words that differ:
+  P5/q1/B3_behaviour/F2D_PedestrianCrowd upper: seed 0 +0.00000; seed 42 +0.00000; seeds 1-10 +0.00000 to +0.00000; word differs in none
+  P5/q1/B3_infraction/F2D_Animals upper: seed 0 +0.00725; seed 42 +0.00741; seeds 1-10 +0.00609 to +0.00765; word differs in none
+  P5/q1/B3_infraction/F2D_BadParking lower: seed 0 -0.00548; seed 42 -0.00606; seeds 1-10 -0.00633 to -0.00513; word differs in none
+  P5/q1/B3_infraction/F2D_PedestrianCrowd upper: seed 0 +0.00258; seed 42 +0.00338; seeds 1-10 +0.00280 to +0.00335; word differs in none
+  P5/q1/m23/F2D_Animals lower: seed 0 +0.00549; seed 42 +0.00561; seeds 1-10 +0.00483 to +0.00595; word differs in none
+  P5/q1/m23/F2D_CustomObstacles lower: seed 0 -0.00485; seed 42 -0.00276; seeds 1-10 -0.00414 to -0.00263; word differs in none
+  P5/q1/m23/F2D_PedestrianCrowd upper: seed 0 +0.00410; seed 42 +0.00413; seeds 1-10 +0.00353 to +0.00441; word differs in none
+  P5/q1/m23/F2D_RightConstruction upper: seed 0 +0.00441; seed 42 +0.00376; seeds 1-10 +0.00370 to +0.00452; word differs in none
+  P5/q1/catch_up/F2D_Animals lower: seed 0 +0.00026; seed 42 +0.00072; seeds 1-10 +0.00024 to +0.00070; word differs in none
+  P5/q1/catch_up/F2D_BadParking upper: seed 0 +0.00562; seed 42 +0.00594; seeds 1-10 +0.00567 to +0.00596; word differs in none
+  P5/q1/catch_up/F2D_PedestrianCrowd upper: seed 0 +0.00000; seed 42 +0.00000; seeds 1-10 +0.00000 to +0.00000; word differs in none
+  P5/q1/catch_up/F2D_PedestriansOnRoad lower: seed 0 +0.00079; seed 42 +0.00071; seeds 1-10 +0.00062 to +0.00132; word differs in none
+  P5/q1/catch_up/F2D_RightConstruction upper: seed 0 +0.00374; seed 42 +0.00359; seeds 1-10 +0.00337 to +0.00379; word differs in none
+  P5/q3/m23/without_unit/F2D_Animals upper: seed 0 +0.00670; seed 42 +0.00932; seeds 1-10 +0.00440 to +0.01328; word differs in none
+  P5/q3/m23/without_unit/F2D_CustomObstacles upper: seed 0 -0.00399; seed 42 +0.00276; seeds 1-10 -0.00537 to +0.00334; word differs in ['42', '1', '2', '8', '9']
+  P3/q1/B3_behaviour/F2D_CustomObstacles lower: seed 0 +0.00613; seed 42 +0.00474; seeds 1-10 +0.00417 to +0.00639; word differs in none
+  P3/q1/B3_behaviour/F2D_PedestriansOnRoad lower: seed 0 -0.00232; seed 42 -0.00222; seeds 1-10 -0.00242 to -0.00187; word differs in none
+  P3/q1/m23/F2D_CustomObstacles lower: seed 0 +0.00674; seed 42 +0.00484; seeds 1-10 +0.00416 to +0.00646; word differs in none
+  P3/q1/m23/F2D_PedestriansOnRoad upper: seed 0 -0.00319; seed 42 +0.00000; seeds 1-10 -0.00959 to +0.00162; word differs in ['42', '1', '5']
+  P3/q1/catch_up/F2D_PedestriansOnRoad lower: seed 0 -0.00031; seed 42 +0.00000; seeds 1-10 -0.00064 to +0.00000; word differs in none
+  P2/q1/B3_behaviour/F2D_FullyBlocked lower: seed 0 +0.00115; seed 42 +0.00134; seeds 1-10 +0.00000 to +0.00162; word differs in ['7']
+  P2/q1/B3_infraction/F2D_BadParking lower: seed 0 -0.00529; seed 42 -0.00612; seeds 1-10 -0.00562 to -0.00430; word differs in none
+  P2/q1/B3_infraction/F2D_FullyBlocked lower: seed 0 -0.00186; seed 42 -0.00107; seeds 1-10 -0.00210 to -0.00059; word differs in none
+  P2/q1/catch_up/F2D_Animals upper: seed 0 +0.00296; seed 42 +0.00345; seeds 1-10 +0.00250 to +0.00381; word differs in none
+  P2/q1/catch_up/F2D_FullyBlocked lower: seed 0 -0.00405; seed 42 -0.00431; seeds 1-10 -0.00431 to -0.00391; word differs in none
+  P2/q1/catch_up/F2D_PedestriansOnRoad lower: seed 0 -0.00655; seed 42 -0.00750; seeds 1-10 -0.00800 to -0.00638; word differs in none
+  P2/q2/scorer/contrasts/B3_infraction/without_seed/30 lower: seed 0 -0.00432; seed 42 -0.00147; seeds 1-10 -0.00610 to -0.00072; word differs in none
+  P2/q2/keep/contrasts/B3_infraction/without_seed/30 lower: seed 0 -0.00432; seed 42 -0.00147; seeds 1-10 -0.00610 to -0.00072; word differs in none
+  P2/q3/B3_behaviour/without_unit/F2D_FullyBlocked lower: seed 0 -0.00176; seed 42 +0.00073; seeds 1-10 -0.00279 to +0.00218; word differs in ['42', '1', '2', '3', '6', '8']
+
+PART 5: the D49 sentences in docs/mock-paper/neurips/main.tex
+paper: 32 checked, largest gap 0.00046
+over half a unit in the last printed place, or unequal: 0
