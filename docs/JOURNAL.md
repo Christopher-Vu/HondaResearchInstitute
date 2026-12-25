@@ -3,6 +3,25 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — Cite audit r40: review r53's citations hold, and REFLECT gets its proceedings pages
+
+Review r53 added three related-work citations (Attaoui et al., HUDD and REFLECT) and a sentence on D48 to the NeurIPS
+mock paper. It also left three items unverified. This audit checked again every citation in a sentence that r53 changed. It
+also checked r53's three unverified items (`results/h21/cite-audit-neurips-20261224-r40.md`).
+
+- **Five citation uses, no wrong one.** Six claim rows are supported by the published abstract, the proceedings or the
+  bib's recorded secondary source (measured against Crossref, OpenAlex, arXiv and PMLR records fetched today). One row is
+  unverified. All five bib entries match their records, except that REFLECT had no volume or pages.
+- **REFLECT is PMLR volume 229, pages 3468 to 3484** (PMLR is the publisher of the Conference on Robot Learning
+  proceedings). The bib entry now says so. This is the only change to printed text: one reference entry grows by a line.
+- **One sentence says more than the published abstract.** The Attaoui et al. sentence says "nine failure causes injected
+  into automotive images". The journal's abstract does not say this, but the arXiv text posted two days after acceptance
+  does. The publisher's full text is behind a bot check, so this row stays unverified, and the sentence is unchanged.
+- **SEDE (a follow-up work by the same group) is proposed, not added.** Its one sentence would cost a body line, and the
+  body would then run onto page 10 (measured in a scratch copy).
+
+The paper still builds to 29 pages, with 0 undefined references and 0 overfull boxes. The body ends on page 9.
+
 ## 2026-12-24 — Code audit r40: D48's numbers all reproduce; four sentences and one fragile variant word do not hold
 
 D48 is a post hoc check of H28's caption read (caption row minus B3-behaviour on fresh SimLingo seeds). It asked whether the
