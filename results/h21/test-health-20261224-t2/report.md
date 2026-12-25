@@ -123,3 +123,96 @@ sentence names.
 
 `diff_numbers.py` was checked on a planted change: a copy of D45's JSON with one ratio raised by 0.001 and the floor by 0.0004
 gives exactly one difference, the ratio.
+
+## 4. Protocol commits come before their reports (measured)
+
+`protocol_order.py` reads every `results/h21/*/report.md` (136) and takes each hash written within 100 characters after the
+word "protocol", in the same sentence. A hash counts as a protocol commit when its subject names a protocol or
+preregistration or it changes such a file. Each protocol commit must be on `main`, must be an ancestor of the commit that
+first added the report, and must have an earlier `%ci` date. Separately, it checks every folder that has its own
+`protocol.md` from git alone: that file's first commit must come before the report's first commit.
+
+| Check | Count | Pass | Fail |
+|---|---|---|---|
+| Protocol commits named in reports | 70, in 66 reports | 69 | 1 |
+| Folders with their own `protocol.md` | 53 | 53 | 0 |
+
+**The one failure is a dangling hash, not a late protocol.** `results/h21/small-axis-displacement/report.md` names its
+protocol as "d8603e2, cherry-picked here as 3403569". d8603e27 (2026-12-10 22:20 PT) is still in this clone's object store but
+on no branch, so a fresh clone of `main` cannot show it. Its cherry-pick 34035699 (2026-12-11 02:59 PT) is on `main` and comes
+before the report (7c17be17, 03:09 PT). So the order holds, but the first hash a reader tries does not resolve.
+
+The other 27 hashes near the word "protocol" are not protocol commits. 19 are commits named in passing (a run script, a
+reader, results or a review round, mostly in the consistency reports), and all 19 are on `main` before their report. 8 are
+not commits at all: the two ends of D48's protocol checksum (`b311deb8...cb9099c`, which the rerun recomputed unchanged), a
+date written as 20261220 in `h27-three-seed-bca`, and five decimals in a table of `findings-ledger-20261221`. One folder report, `top10-secondary`, has a
+`protocol.md` committed first (1fa0f5a6, 18:09 PT, before b23e6500, 23:14 PT) but names no hash for it.
+
+The four newest checks pass: D45 2f6f0760 (00:54 PT) before its report (00:59 PT), D46 5d733478 (05:28) before 05:37, D47
+0e5bb005 (10:07) before 15:15, D48 ff9cc553 (10:10) before 15:11, all on 2026-12-24.
+
+## What should be fixed
+
+None of these changes a result. Nothing owned by Chris was found broken: the tests of his H28 and H29 code
+(`tests/test_h28_fresh_captions.py`, `tests/test_h29_fresh_tfpp_captions.py`) pass.
+
+1. **Jerry: run the `results/h21` tests at landing, one file per process.** Measured ways to run all 22 files: in one default
+   pytest run, 20 collection errors; with `--import-mode=importlib`, 2 collection errors, and with those two files left out,
+   13 failures (10 in `metric-admission-sensitivity`, 3 in `unit-reliance`), because the files load different scripts under
+   the same module name `run`. With `--import-mode=importlib`, `tests/` itself stops at collection on
+   `tests/test_h15_dry_run.py:17`, which imports `test_residualize` as a neighbour (the run stopped there, so no other file
+   was tried). One file per process passes all 156 in about 14 s:
+   `for f in $(git ls-files 'results/**/test_*.py'); do python -m pytest -q "$f" || echo "FAIL $f"; done`.
+   For new checks, put the tests in `tests/`, as D48 did (`tests/test_d48_h28_metric_interval.py`), so the full suite runs them.
+2. **Loop workers: name the command in each report.** D45, D46 and D47 do not say how their `run.py` was run; D48 does
+   (`report.md:254-256`). Without it a rerun has to guess the environment.
+3. **Loop workers: name the reachable hash first in `small-axis-displacement/report.md`** (34035699, with d8603e27 as the
+   original), so the protocol can be shown from a clean clone.
+4. **Optional, Jerry: the three sandbox failures.** They are the same three the last check named, and they pass outside the
+   sandbox. A skip when `bind` or `/tmp` is refused would make a sandboxed run read 0 failures, but it could also hide a real
+   port bug on a machine with a broken network setup, so the last check left them as they are. This check does the same.
+5. **Still open from the last check:** the 8 start-lock tests have still not run on Linux with a real `flock`
+   (`python -m pytest -q tests/test_savio_runtime.py tests/test_slow_watchdog.py` on Savio).
+
+## Proposed lines (not edited here)
+
+For `docs/STATUS.md`:
+
+> Health check T2 (2026-12-24, `results/h21/test-health-20261224-t2/report.md`, measured): at 16ef150a the suite has no real
+> failure (1463 passed, 3 sandbox-only failures that pass outside it); D45 to D48 rerun with no number moved; 69 of 70 named
+> protocol commits pass the order check, and the 70th is a dangling hash with a reachable cherry-pick. Open: the 156 tests
+> in `results/h21/*/` are outside `testpaths`, so nothing runs them after landing.
+
+For `docs/JOURNAL.md`:
+
+> ## 2026-12-24 — Health check T2: does main still pass and reproduce?
+>
+> The orchestrator now runs only the tests each worker names, and about 40 branches had landed since the last full check, so
+> this session ran everything again at 16ef150a. The full suite passes apart from three tests that need ports and `/tmp`,
+> which the laptop sandbox refuses; they pass outside it. The four newest post hoc checks, D45 to D48, were rerun into a
+> scratch folder, and none of their 8,540 stored numbers moved. Every named protocol commit comes before its report. The one
+> real gap is that 22 test files under `results/h21/` (156 tests) are outside the folder pytest collects, so nothing runs them
+> once they land; they all pass when run one file at a time. No code or result was changed. Details:
+> `results/h21/test-health-20261224-t2/report.md`.
+
+## Not verified
+
+Nothing here ran on Linux. The report check in step 3 finds report numbers with no source, not numbers tied to the wrong one.
+The protocol check reads hashes by a text rule, so a report that names its protocol commit more than 100 characters after the
+word "protocol", or in another sentence, is not checked by text; the folder check covers the 53 folders with their own
+`protocol.md`, but not protocols kept under `docs/research/experiments/`.
+
+## Commands
+
+```
+PYTHONPATH=src nice -n 10 /opt/miniconda3/bin/python -m pytest -q -rfEsx --durations=15 -p no:cacheprovider
+PYTHONPATH=src /opt/miniconda3/bin/python -m pytest -q <the 3 failures>          # outside the sandbox
+for f in $(git ls-files 'results/**/test_*.py'); do PYTHONPATH=src /opt/miniconda3/bin/python -m pytest -q "$f"; done
+PYTHONPATH=src /opt/miniconda3/bin/python -m pytest -q --import-mode=importlib <the 22 files, then 20 of them, then tests/>
+PYTHONPATH=src /opt/miniconda3/bin/python scripts/check_sealed_imports.py
+PYTHONPATH=src /opt/miniconda3/bin/python scripts/check_configs.py
+OMP_NUM_THREADS=2 PYTHONPATH=src /opt/miniconda3/bin/python results/h21/test-health-20261224-t2/rerun.py results/h21/<d>/run.py <scratch>/<d> > <scratch>/<d>/run.log
+PYTHONPATH=src /opt/miniconda3/bin/python results/h21/test-health-20261224-t2/rerun.py results/h21/d48-h28-metric-interval/check.py <scratch>/d48-h28-metric-interval > <scratch>/d48-h28-metric-interval/check.log
+/opt/miniconda3/bin/python results/h21/test-health-20261224-t2/diff_numbers.py results/h21/<d> <scratch>/<d>
+/opt/miniconda3/bin/python results/h21/test-health-20261224-t2/protocol_order.py > protocol_order.json
+```
