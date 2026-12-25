@@ -28,6 +28,29 @@ everything, and kept the saved outputs only because they matched to the last dig
 H28's `not_shown` is unchanged. The report proposes, and does not apply, one line for `research/findings.md` and one for
 the mock paper's Appendix E, which would raise its post hoc count from 49 to 50. Neither is applied; that is for a later
 review round.
+## 2026-12-25 — Code audit r42: D49 recounts, and three of its report's sentences need fixing
+
+D49 split two of H28's side contrasts (caption minus the infraction log B3-infraction, and caption minus m23) by unit and by
+seed. Its report said that no one had recounted its numbers and that no second random stream had been run. This audit did
+both (`results/h21/code-audit-20261224-r42.md`). A usage limit stopped the first session after part 1 (commit 9f9c37a9). The
+restart merged that work, copied in the unfinished scripts and reran every number before keeping it.
+
+- **Every number recounts.** A separate scorer (`recount_r42.py`) shares no code with D49 and only 15 boilerplate lines with
+  its code chain. It matches all 1,147 numbers in D49's `results.json` to within 3e-17, and it passes D49's own gate (measured).
+  D49's `run.py` follows its protocol: there is no mismatch, and there are four nits that change no number.
+- **A second bootstrap seed (42) moves four interval ends across 0 or onto 0, and D49 had named all four** as ends within 0.008
+  of 0. A bootstrap draws the route pairs again at random; a different seed gives a different set of draws. Three interval words
+  change. One of them is P3's "PedestriansOnRoad's share of caption minus m23 is below 0", which the report states without
+  that caution. Ten more seeds found no other end that crosses 0.
+- **The report's tables are right, but two prose sentences contradict them and one change is not named.** CustomObstacles'
+  catch-up is more than the infraction log's whole lead on P2, not "nearly all" of it. On P5 CustomObstacles moves caption
+  minus m23 only as the carrier, not also as a share. Answer 3 leaves out the two word changes of D46's lead on P2.
+- **The proposed findings line and the three D49 sentences that review r54 printed in the mock paper all check**, and their
+  intervals keep their words in all 12 streams.
+
+The call is **keep**, with exact replacement text for four report sentences and one optional nit for the paper. None of it
+was applied: D49's files, `research/findings.md` and the paper are for their owners. Unverified: the stored groups and
+route outcomes were not rebuilt, and the draw layout is taken from H27's code because no text fixes it.
 
 ## 2026-12-25 — Review round 54: D47 and D49 in the mock paper, and the post hoc count says what it counts
 
