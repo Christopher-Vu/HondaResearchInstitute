@@ -99,7 +99,7 @@ Line numbers are those of this branch.
 | 5 | `research/findings.md`:46-52 | No D49 line | D49 report and `results.json` | D49's line, post hoc and descriptive, "review r54 put it in the NeurIPS mock paper, which now counts 49 reported post hoc checks and at least eight more that it does not report" |
 | 6 | `docs/STATUS.md`:47-60 | Next: r53, count 47, D47 and D49 waiting; no cite audit r40 | r54; cite audit r40 Counts; landing commits | r54 (7f65f8a6) and cite audit r40 (36c46ad5) landed; "counts 49 reported post hoc checks and at least eight more"; the SEDE sentence is proposed, not applied |
 | 7 | `docs/STATUS.md`:86-109 | No paragraphs for r40, r41, D49 or T2 | their reports | One paragraph each; r54's printing added to the D47 and D49 ones |
-| 8 | `docs/STATUS.md`:9 | Last updated 2026-12-24 | this round | 2026-12-25 PT 07:30 |
+| 8 | `docs/STATUS.md`:9 | Last updated 2026-12-24 | this round | 2026-12-25 PT 06:35 |
 | 9 | `results/h21/d48-h28-metric-interval/report.md` | r40's W1 to W7 | r40 table, :149-160 | Applied as proposed |
 | 10 | `results/h21/d48-h28-metric-interval/check.py`:118, `check.log`:1 | "3 pools x 6 rows" | r40 W1 | "5 rows"; the log was rerun |
 | 11 | `docs/WHAT_BROKE.md`:38 | r40's entry named D48 without the post hoc label | round 13's rule, PRD §6 | "the post hoc D48's" (one word added to a log entry; nothing else changed) |

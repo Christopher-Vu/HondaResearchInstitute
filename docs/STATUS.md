@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-25 PT 07:30 (consistency r14: review r54's post hoc count of 49 reported checks, cite audit r40, code audits r40 and r41, the post hoc D49 and health check T2 carried into the documents outside the mock papers; H29 unchanged)
+Last updated: 2026-12-25 PT 06:35 (consistency r14: review r54's post hoc count of 49 reported checks, cite audit r40, code audits r40 and r41, the post hoc D49 and health check T2 carried into the documents outside the mock papers; H29 unchanged)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -87,7 +87,7 @@ this file and the comparison table. No score changes.
 number in the post hoc D48's `results.json` (2,716 numbers, within 4e-16) and its decision table (32 of 96 variant cells give
 another word than the stored one). Four sentences in its report were broader than their numbers. One variant word, seeds 27 to
 29 with reversed ties under pair-and-seed clusters, is `replicates` on its draw stream and `not_shown` on three of six; no
-locked or percentile word changes on any stream. **Consistency r14** (~07:30 PT 2026-12-25,
+locked or percentile word changes on any stream. **Consistency r14** (~06:35 PT 2026-12-25,
 `results/h21/consistency-20261224-r14/report.md`) applied r40's W1 to W7 to the post hoc D48's report and `check.py` (printed
 text only) and its findings line.
 
