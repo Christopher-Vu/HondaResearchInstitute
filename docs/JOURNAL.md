@@ -3,6 +3,32 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — D50: H28's caption lead rests on a few FullyBlocked pairs, not on one
+
+H28's locked read is `not_shown`: on five fresh SimLingo seeds the caption row leads B3-behaviour by +0.0208, and the
+interval [-0.027, 0.062] includes 0. D46 removed seeds and D47 looked inside CustomObstacles; nobody had removed pairs. A
+**pair** is one Fail2Drive scenario with all its routes on all five seeds. D50 removed each of the 100 pairs in turn and
+rescored the stored groups, post hoc and descriptive, with the protocol (e1da2892) committed before the code. The first
+attempt stopped at a usage limit after committing the code and the test; this session merged that branch, reran
+everything, and kept the saved outputs only because they matched to the last digit. Report:
+`results/h21/d50-h28-pair-influence/report.md`.
+
+- **The gate passed** (measured): the full-pool lead equals H28's stored value to 3e-17, and the 100 single removals
+  reproduce D48's stored acceleration exactly.
+- **No single pair carries the lead** (measured). Without any one pair it stays between +0.013 and +0.031. But two
+  FullyBlocked pairs, `f2d-32` and `f2d-31`, hold up three quarters of it. A step-by-step (greedy) search turns it
+  negative with three pairs, all FullyBlocked: -0.034. So the protocol's fixed word is "rests on a few pairs".
+- **The last step is mostly B3-behaviour's doing.** With three of FullyBlocked's four pairs gone, one of B3-behaviour's
+  one-route groups matches half of the two routes left, and its unit score jumps from 0.062 to 0.358. A nearly empty unit
+  decides the sign, so this is arithmetic on fixed groups, not evidence about either method.
+- **CustomObstacles' share is spread** over its ten pairs, which pull both ways; all ten removed leave +0.0005.
+- **Both readings of "groups stay as on the pool"** (code audit r38) give the same answer. They differ on only 3 of the
+  100 removals, all through B3-behaviour's single-route groups.
+
+H28's `not_shown` is unchanged. The report proposes, and does not apply, one line for `research/findings.md` and one for
+the mock paper's Appendix E, which would raise its post hoc count from 49 to 50. Neither is applied; that is for a later
+review round.
+
 ## 2026-12-25 — Review round 54: D47 and D49 in the mock paper, and the post hoc count says what it counts
 
 This round of the hostile mock review (`results/h21/review-20261224-r54.md`) took in three things that landed after r53: code
