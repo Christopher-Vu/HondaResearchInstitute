@@ -23,6 +23,31 @@ rescored with one pair's routes removed; a **greedy search** removes, step by st
 
 Call: **keep**, with the exact replacement text in the audit's part 4; D50's files, `research/findings.md` and the mock
 paper were not edited. Nothing is left unfinished.
+## 2026-12-25 — D51: counting each pair once keeps H28's lead, but moves where it comes from
+
+H28's locked read is `not_shown`: on five fresh SimLingo seeds the caption row leads B3-behaviour by +0.0208, and the
+interval [-0.027, 0.062] includes 0. The scorer counts every failing route, so a Fail2Drive pair that fails on all five
+seeds counts five times. D51 asks whether the caption row's position against B3-behaviour, B3-infraction and m23 changes
+when each pair counts once. It reused the pair-collapsed rescore's rules and code (D26, `results/h21/pair-collapsed-rescore/`)
+unchanged. An **item** there is one pair and role (slice or twin), and under the primary **any-copy rule** a group or unit
+holds an item if it holds any of its seed copies. The work is post hoc and descriptive, and the protocol (63a1934e) was
+committed before the code (77ead20f). Report: `results/h21/d51-h28-pair-collapsed/report.md`.
+
+- **The gate passed** (measured). The route-level lead through the collapse code equals H28's stored +0.0208 to 3e-17, and
+  every row and contrast in `read-s27-31.json` matches to 6e-17.
+- **The locked contrast does not move** (measured): +0.0208 to +0.0215 [-0.049, 0.072] at pair level. The ties with
+  m23 (-0.048 to -0.042) and B3-infraction stay ties. The protocol's fixed headline is still "sign flips", because the
+  B3-infraction contrast sat 0.0002 below zero and moved to +0.0038. Kendall's tau between the two orders of the eight
+  rows is 0.857.
+- **Where the lead comes from does move.** B3-behaviour's one-route `f2d-30` group, the group D50 found deciding the sign
+  after three removals, becomes a whole FullyBlocked item, a quarter of that unit. So FullyBlocked turns against the
+  caption row (term +0.014 to -0.009), and CustomObstacles carries all of the lead (+0.043).
+- **The other counting rules disagree with each other.** Under the majority rule the lead is +0.005. Under the
+  role-merged rule (a pair's slice and twin routes merged) the top-10 lead, above 0 at route level, includes 0.
+
+H28's `not_shown` is unchanged. The report proposes, and does not apply, one line for `research/findings.md` and one for
+the mock paper's Appendix E, which would raise its post hoc count by one. `docs/STATUS.md` was not edited: no blocker or
+next step changed.
 
 ## 2026-12-25 — D50: H28's caption lead rests on a few FullyBlocked pairs, not on one
 

@@ -1,0 +1,45 @@
+gate 1: route-level lead +0.020800, committed +0.020800, difference 2.78e-17
+scored at 0 s
+post hoc, descriptive; cannot change H28's locked not_shown
+gate: {"lead": 0.020799805557481538, "committed_lead": 0.02079980555748151, "lead_difference": 2.7755575615628914e-17, "lead_tolerance": 0.0001, "rows_and_contrasts_largest_difference": 5.551115123125783e-17, "rows_tolerance": 1e-09, "identity_key_equals_h28_scorer": true, "layout": {"pairs": 100, "routes": 963, "failing": 315}}
+items: {"route": 963, "any": 200, "majority": 200, "merged": 100} 
+failing items per unit: {"route": {"F2D_Animals": 22, "F2D_BadParking": 21, "F2D_CustomObstacles": 44, "F2D_FullyBlocked": 17, "F2D_PedestrianCrowd": 6, "F2D_PedestriansOnRoad": 17, "F2D_RightConstruction": 8}, "any": {"F2D_Animals": 8, "F2D_BadParking": 8, "F2D_CustomObstacles": 10, "F2D_FullyBlocked": 4, "F2D_PedestrianCrowd": 2, "F2D_PedestriansOnRoad": 5, "F2D_RightConstruction": 3}, "majority": {"F2D_Animals": 4, "F2D_BadParking": 4, "F2D_CustomObstacles": 9, "F2D_FullyBlocked": 3, "F2D_PedestrianCrowd": 1, "F2D_PedestriansOnRoad": 5, "F2D_RightConstruction": 2}, "merged": {"F2D_Animals": 8, "F2D_BadParking": 8, "F2D_CustomObstacles": 10, "F2D_FullyBlocked": 4, "F2D_PedestrianCrowd": 2, "F2D_PedestriansOnRoad": 5, "F2D_RightConstruction": 3}}
+answer: {"cell": "any/rank_averaged", "headline": "sign flips", "contrasts": {"B3_behaviour": "position kept", "B3_infraction": "sign flips", "m23": "position kept"}, "other_cells_differing": {"any/top10": "position kept", "majority/top10": "position kept", "merged/rank_averaged": "position kept", "merged/top10": "side changes"}}
+
+== any/rank_averaged: sign flips; tau +0.857 order kept (question rows +0.667); caption rank [4, 3]
+   caption - B3_behaviour  route +0.0208 [-0.0270, +0.0618] includes 0 | pair +0.0215 [-0.0490, +0.0717] includes 0 | change +0.0007 [-0.0415, +0.0436] = +0.01 h -> position kept
+   caption - B3_infraction route -0.0002 [-0.0384, +0.0361] includes 0 | pair +0.0038 [-0.0299, +0.0418] includes 0 | change +0.0039 [-0.0246, +0.0372] = +0.11 h -> sign flips
+   caption - m23           route -0.0483 [-0.1084, +0.0215] includes 0 | pair -0.0424 [-0.1133, +0.0449] includes 0 | change +0.0059 [-0.0283, +0.0451] = +0.09 h -> position kept
+
+== any/top10: position kept; tau +0.786 order partly changed (question rows +1.000); caption rank [1, 1]
+   caption - B3_behaviour  route +0.1061 [+0.0335, +0.1736] above 0 | pair +0.1286 [+0.0235, +0.2010] above 0 | change +0.0225 [-0.0597, +0.0984] = +0.32 h -> position kept
+   caption - B3_infraction route +0.0921 [+0.0164, +0.1619] above 0 | pair +0.1171 [+0.0088, +0.1947] above 0 | change +0.0250 [-0.0605, +0.1029] = +0.34 h -> position kept
+   caption - m23           route +0.0274 [-0.0778, +0.1265] includes 0 | pair +0.0636 [-0.0573, +0.1694] includes 0 | change +0.0363 [-0.0503, +0.1201] = +0.36 h -> position kept
+
+== majority/rank_averaged: sign flips; tau +0.714 order partly changed (question rows +0.333); caption rank [4, 3]
+   caption - B3_behaviour  route +0.0208 [-0.0270, +0.0618] includes 0 | pair +0.0048 [-0.0658, +0.1082] includes 0 | change -0.0160 [-0.0732, +0.0662] = -0.36 h -> position kept
+   caption - B3_infraction route -0.0002 [-0.0384, +0.0361] includes 0 | pair +0.0084 [-0.0542, +0.0980] includes 0 | change +0.0086 [-0.0387, +0.0822] = +0.23 h -> sign flips
+   caption - m23           route -0.0483 [-0.1084, +0.0215] includes 0 | pair -0.0460 [-0.1231, +0.0662] includes 0 | change +0.0023 [-0.0516, +0.0815] = +0.04 h -> position kept
+
+== majority/top10: position kept; tau +0.714 order partly changed (question rows +1.000); caption rank [1, 1]
+   caption - B3_behaviour  route +0.1061 [+0.0335, +0.1736] above 0 | pair +0.0976 [+0.0030, +0.2703] above 0 | change -0.0085 [-0.0710, +0.1327] = -0.12 h -> position kept
+   caption - B3_infraction route +0.0921 [+0.0164, +0.1619] above 0 | pair +0.0876 [+0.0011, +0.2608] above 0 | change -0.0045 [-0.0676, +0.1387] = -0.06 h -> position kept
+   caption - m23           route +0.0274 [-0.0778, +0.1265] includes 0 | pair +0.0090 [-0.1289, +0.2047] includes 0 | change -0.0184 [-0.1153, +0.1394] = -0.18 h -> position kept
+
+== merged/rank_averaged: position kept; tau +0.857 order kept (question rows +1.000); caption rank [4, 4]
+   caption - B3_behaviour  route +0.0208 [-0.0270, +0.0618] includes 0 | pair +0.0105 [-0.0590, +0.0586] includes 0 | change -0.0103 [-0.0549, +0.0307] = -0.23 h -> position kept
+   caption - B3_infraction route -0.0002 [-0.0384, +0.0361] includes 0 | pair -0.0154 [-0.0479, +0.0275] includes 0 | change -0.0152 [-0.0422, +0.0240] = -0.41 h -> position kept
+   caption - m23           route -0.0483 [-0.1084, +0.0215] includes 0 | pair -0.0466 [-0.1136, +0.0341] includes 0 | change +0.0017 [-0.0327, +0.0392] = +0.03 h -> position kept
+
+== merged/top10: side changes; tau +0.714 order partly changed (question rows +1.000); caption rank [1, 1]
+   caption - B3_behaviour  route +0.1061 [+0.0335, +0.1736] above 0 | pair +0.0867 [-0.0227, +0.1722] includes 0 | change -0.0194 [-0.1089, +0.0723] = -0.28 h -> side changes
+   caption - B3_infraction route +0.0921 [+0.0164, +0.1619] above 0 | pair +0.0804 [-0.0222, +0.1703] includes 0 | change -0.0117 [-0.0923, +0.0834] = -0.16 h -> side changes
+   caption - m23           route +0.0274 [-0.0778, +0.1265] includes 0 | pair +0.0438 [-0.0886, +0.1493] includes 0 | change +0.0165 [-0.0874, +0.1002] = +0.16 h -> position kept
+
+route rank-averaged: {'caption': (0.1675, 4), 'm23': (0.2158, 1), 'm40': (0.1388, 6), 'j09': (0.1275, 8), 'B3_behaviour': (0.1467, 5), 'B3_infraction': (0.1677, 3), 'query-mean': (0.1949, 2), 'img-mean-allseq': (0.1378, 7)}
+
+any rank-averaged: {'caption': (0.1723, 3), 'm23': (0.2148, 1), 'm40': (0.1076, 6), 'j09': (0.107, 7), 'B3_behaviour': (0.1509, 5), 'B3_infraction': (0.1686, 4), 'query-mean': (0.1786, 2), 'img-mean-allseq': (0.1053, 8)}
+
+majority rank-averaged: {'caption': (0.1912, 3), 'm23': (0.2372, 1), 'm40': (0.1542, 8), 'j09': (0.1609, 7), 'B3_behaviour': (0.1865, 4), 'B3_infraction': (0.1829, 5), 'query-mean': (0.2161, 2), 'img-mean-allseq': (0.162, 6)}
+
+merged rank-averaged: {'caption': (0.1945, 4), 'm23': (0.2411, 1), 'm40': (0.1467, 7), 'j09': (0.148, 6), 'B3_behaviour': (0.1839, 5), 'B3_infraction': (0.2099, 3), 'query-mean': (0.2188, 2), 'img-mean-allseq': (0.1413, 8)}
