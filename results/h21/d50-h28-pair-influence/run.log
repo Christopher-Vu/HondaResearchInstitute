@@ -1,0 +1,68 @@
+gate: largest difference 2.776e-17 (tolerance 0.0001); readings differ by 0.000e+00; keep rows equal D48's jackknife rows: True
+keep: done at 0 s
+restrict: done at 1 s
+post hoc, descriptive; cannot change H28's locked not_shown
+gate: {"layout": {"pairs": 100, "routes": 963, "failing": 315}, "largest_difference": 2.7755575615628914e-17, "d48_acceleration": {"Q_b": {"recomputed": -0.015008906459206658, "d48": -0.015008906459206658, "difference": 0.0}, "Q_i": {"recomputed": 0.002506018253189836, "d48": 0.002506018253189836, "difference": 0.0}}}
+
+== keep Q_b: full +0.0208; without one pair {"min": 0.013129522675458527, "median": 0.020799805557481538, "max": 0.031288627747102365, "min_pair": "f2d-32", "max_pair": "f2d-94"}; moves 65; single removals at or below 0: 0
+   top-k drops +0.0077 +0.0154 +0.0198 h 0.0444 -> spread; band few-pair
+   greedy to zero or below: size 3 [('f2d-32', 0.0131), ('f2d-31', 0.0054), ('f2d-33', -0.0342)] -> rests on a few pairs
+   top     f2d-32 +0.0077 (without +0.0131; caption +0.0055 B3_behaviour -0.0021) failing 8: FullyBlocked 5
+   top     f2d-31 +0.0075 (without +0.0133; caption +0.0056 B3_behaviour -0.0019) failing 6: FullyBlocked 5
+   top     f2d-12 +0.0036 (without +0.0172; caption -0.0029 B3_behaviour -0.0065) failing 4: none primary
+   top     f2d-90 +0.0032 (without +0.0176; caption +0.0010 B3_behaviour -0.0022) failing 3: RightConstruction 3
+   top     f2d-11 +0.0029 (without +0.0179; caption -0.0005 B3_behaviour -0.0034) failing 10: none primary
+   bottom  f2d-94 -0.0105 (without +0.0313; caption -0.0016 B3_behaviour +0.0089) failing 4: RightConstruction 4
+   bottom  f2d-69 -0.0065 (without +0.0273; caption +0.0070 B3_behaviour +0.0135) failing 4: PedestrianCrowd 4
+   bottom  f2d-95 -0.0050 (without +0.0258; caption -0.0058 B3_behaviour -0.0008) failing 5: none primary
+   bottom  f2d-87 -0.0044 (without +0.0252; caption -0.0011 B3_behaviour +0.0033) failing 4: PedestriansOnRoad 4
+   bottom  f2d-25 -0.0038 (without +0.0246; caption -0.0045 B3_behaviour -0.0007) failing 8: CustomObstacles 4
+
+== keep Q_i: full -0.0002; without one pair {"min": -0.008923010151479782, "median": -0.0001692959121203652, "max": 0.0061023968543310325, "min_pair": "f2d-31", "max_pair": "f2d-25"}; moves 65; single removals at or below 0: 78
+   top-k drops +0.0088 +0.0140 +0.0138 h 0.0373 -> no lead; band no lead
+   greedy to zero or below: size 0 [] -> no lead
+   mirror greedy above zero: size 1 [('f2d-25', 0.0061)]
+   top     f2d-31 +0.0088 (without -0.0089; caption +0.0056 B3_infraction -0.0031) failing 6: FullyBlocked 5
+   top     f2d-11 +0.0047 (without -0.0049; caption -0.0005 B3_infraction -0.0052) failing 10: none primary
+   top     f2d-32 +0.0043 (without -0.0045; caption +0.0055 B3_infraction +0.0012) failing 8: FullyBlocked 5
+   top     f2d-13 +0.0041 (without -0.0042; caption -0.0011 B3_infraction -0.0052) failing 9: none primary
+   top     f2d-12 +0.0039 (without -0.0041; caption -0.0029 B3_infraction -0.0068) failing 4: none primary
+   bottom  f2d-25 -0.0063 (without +0.0061; caption -0.0045 B3_infraction +0.0018) failing 8: CustomObstacles 4
+   bottom  f2d-94 -0.0061 (without +0.0060; caption -0.0016 B3_infraction +0.0046) failing 4: RightConstruction 4
+   bottom  f2d-87 -0.0051 (without +0.0049; caption -0.0011 B3_infraction +0.0039) failing 4: PedestriansOnRoad 4
+   bottom  f2d-33 -0.0044 (without +0.0042; caption -0.0030 B3_infraction +0.0014) failing 5: FullyBlocked 5
+   bottom  f2d-26 -0.0038 (without +0.0036; caption -0.0009 B3_infraction +0.0029) failing 6: CustomObstacles 4
+   CustomObstacles pairs: {"pairs": {"f2d-20": {"failing": 8, "failing_slice_units": {"F2D_CustomObstacles": 5}, "Q_b": {"delta": 0.0019640343181563102, "rank": 10}, "Q_i": {"delta": -0.0030753338950287312, "rank": 93}}, "f2d-21": {"failing": 6, "failing_slice_units": {"F2D_CustomObstacles": 5}, "Q_b": {"delta": 0.002184818779973452, "rank": 7}, "Q_i": {"delta": 0.000163604498455594, "rank": 34}}, "f2d-22": {"failing": 9, "failing_slice_units": {"F2D_CustomObstacles": 5}, "Q_b": {"delta": -0.0009544273088746835, "rank": 87}, "Q_i": {"delta": -0.002049618531026004, "rank": 91}}, "f2d-23": {"failing": 6, "failing_slice_units": {"F2D_CustomObstacles": 5}, "Q_b": {"delta": 0.0020882936834483723, "rank": 9}, "Q_i": {"delta": 0.0001327928994737937, "rank": 36}}, "f2d-24": {"failing": 9, "failing_slice_units": {"F2D_CustomObstacles": 5}, "Q_b": {"delta": -0.0017048452028682326, "rank": 92}, "Q_i": {"delta": -0.002388015661005327, "rank": 92}}, "f2d-25": {"failing": 8, "failing_slice_units": {"F2D_CustomObstacles": 4}, "Q_b": {"delta": -0.003766712542949635, "rank": 96}, "Q_i": {"delta": -0.006271692766451398, "rank": 100}}, "f2d-26": {"failing": 6, "failing_slice_units": {"F2D_CustomObstacles": 4}, "Q_b": {"delta": -0.0022657962952264132, "rank": 93}, "Q_i": {"delta": -0.003809037772019769, "rank": 96}}, "f2d-27": {"failing": 5, "failing_slice_units": {"F2D_CustomObstacles": 5}, "Q_b": {"delta": 0.0018569680238011421, "rank": 11}, "Q_i": {"delta": 2.6934187911914487e-05, "rank": 38}}, "f2d-28": {"failing": 4, "failing_slice_units": {"F2D_CustomObstacles": 2}, "Q_b": {"delta": 0.001025440498917174, "rank": 16}, "Q_i": {"delta": 0.0014931370244714581, "rank": 12}}, "f2d-29": {"failing": 4, "failing_slice_units": {"F2D_CustomObstacles": 4}, "Q_b": {"delta": 0.00013672132946063176, "rank": 39}, "Q_i": {"delta": -0.00021411022483602826, "rank": 81}}}, "joint_removal": {"Q_b": {"full": 0.020799805557481538, "without": 0.000508792528747054}, "Q_i": {"full": -0.0001692959121203652, "without": 0.011655290789684719}, "score:caption": {"full": 0.1674977596135626, "without": 0.14070484634502306}, "score:B3_behaviour": {"full": 0.14669795405608108, "without": 0.140196053816276}, "score:B3_infraction": {"full": 0.16766705552568298, "without": 0.12904955555533834}}}
+
+== restrict Q_b: full +0.0208; without one pair {"min": 0.013129522675458527, "median": 0.020799805557481538, "max": 0.031288627747102365, "min_pair": "f2d-32", "max_pair": "f2d-94"}; moves 65; single removals at or below 0: 0
+   top-k drops +0.0077 +0.0154 +0.0104 h 0.0444 -> spread; band few-pair
+   greedy to zero or below: size 3 [('f2d-32', 0.0131), ('f2d-31', 0.0054), ('f2d-33', -0.0342)] -> rests on a few pairs
+   top     f2d-32 +0.0077 (without +0.0131; caption +0.0055 B3_behaviour -0.0021) failing 8: FullyBlocked 5
+   top     f2d-31 +0.0075 (without +0.0133; caption +0.0056 B3_behaviour -0.0019) failing 6: FullyBlocked 5
+   top     f2d-30 +0.0073 (without +0.0135; caption -0.0001 B3_behaviour -0.0074) failing 2: FullyBlocked 2
+   top     f2d-12 +0.0036 (without +0.0172; caption -0.0029 B3_behaviour -0.0065) failing 4: none primary
+   top     f2d-90 +0.0032 (without +0.0176; caption +0.0010 B3_behaviour -0.0022) failing 3: RightConstruction 3
+   bottom  f2d-94 -0.0105 (without +0.0313; caption -0.0016 B3_behaviour +0.0089) failing 4: RightConstruction 4
+   bottom  f2d-69 -0.0065 (without +0.0273; caption +0.0070 B3_behaviour +0.0135) failing 4: PedestrianCrowd 4
+   bottom  f2d-95 -0.0050 (without +0.0258; caption -0.0058 B3_behaviour -0.0008) failing 5: none primary
+   bottom  f2d-87 -0.0044 (without +0.0252; caption -0.0011 B3_behaviour +0.0033) failing 4: PedestriansOnRoad 4
+   bottom  f2d-25 -0.0038 (without +0.0246; caption -0.0045 B3_behaviour -0.0007) failing 8: CustomObstacles 4
+
+== restrict Q_i: full -0.0002; without one pair {"min": -0.008923010151479782, "median": -0.0001692959121203652, "max": 0.006102396854330977, "min_pair": "f2d-31", "max_pair": "f2d-25"}; moves 65; single removals at or below 0: 78
+   top-k drops +0.0088 +0.0140 +0.0138 h 0.0373 -> no lead; band no lead
+   greedy to zero or below: size 0 [] -> no lead
+   mirror greedy above zero: size 1 [('f2d-25', 0.0061)]
+   top     f2d-31 +0.0088 (without -0.0089; caption +0.0056 B3_infraction -0.0031) failing 6: FullyBlocked 5
+   top     f2d-11 +0.0047 (without -0.0049; caption -0.0005 B3_infraction -0.0052) failing 10: none primary
+   top     f2d-32 +0.0043 (without -0.0045; caption +0.0055 B3_infraction +0.0012) failing 8: FullyBlocked 5
+   top     f2d-13 +0.0041 (without -0.0042; caption -0.0011 B3_infraction -0.0052) failing 9: none primary
+   top     f2d-12 +0.0039 (without -0.0041; caption -0.0029 B3_infraction -0.0068) failing 4: none primary
+   bottom  f2d-25 -0.0063 (without +0.0061; caption -0.0045 B3_infraction +0.0018) failing 8: CustomObstacles 4
+   bottom  f2d-94 -0.0061 (without +0.0060; caption -0.0016 B3_infraction +0.0046) failing 4: RightConstruction 4
+   bottom  f2d-87 -0.0051 (without +0.0049; caption -0.0011 B3_infraction +0.0039) failing 4: PedestriansOnRoad 4
+   bottom  f2d-33 -0.0044 (without +0.0042; caption -0.0030 B3_infraction +0.0014) failing 5: FullyBlocked 5
+   bottom  f2d-26 -0.0038 (without +0.0036; caption -0.0009 B3_infraction +0.0029) failing 6: CustomObstacles 4
+   CustomObstacles pairs: {"pairs": {"f2d-20": {"failing": 8, "failing_slice_units": {"F2D_CustomObstacles": 5}, "Q_b": {"delta": 0.0019640343181563102, "rank": 11}, "Q_i": {"delta": -0.0030753338950287312, "rank": 93}}, "f2d-21": {"failing": 6, "failing_slice_units": {"F2D_CustomObstacles": 5}, "Q_b": {"delta": 0.002184818779973452, "rank": 8}, "Q_i": {"delta": 0.000163604498455594, "rank": 34}}, "f2d-22": {"failing": 9, "failing_slice_units": {"F2D_CustomObstacles": 5}, "Q_b": {"delta": -0.0009544273088746835, "rank": 87}, "Q_i": {"delta": -0.002049618531026004, "rank": 91}}, "f2d-23": {"failing": 6, "failing_slice_units": {"F2D_CustomObstacles": 5}, "Q_b": {"delta": 0.0020882936834483723, "rank": 10}, "Q_i": {"delta": 0.0001327928994737937, "rank": 36}}, "f2d-24": {"failing": 9, "failing_slice_units": {"F2D_CustomObstacles": 5}, "Q_b": {"delta": -0.0017048452028682326, "rank": 92}, "Q_i": {"delta": -0.002388015661005327, "rank": 92}}, "f2d-25": {"failing": 8, "failing_slice_units": {"F2D_CustomObstacles": 4}, "Q_b": {"delta": -0.003766712542949635, "rank": 96}, "Q_i": {"delta": -0.006271692766451342, "rank": 100}}, "f2d-26": {"failing": 6, "failing_slice_units": {"F2D_CustomObstacles": 4}, "Q_b": {"delta": -0.0022657962952264132, "rank": 93}, "Q_i": {"delta": -0.003809037772019769, "rank": 96}}, "f2d-27": {"failing": 5, "failing_slice_units": {"F2D_CustomObstacles": 5}, "Q_b": {"delta": 0.0018569680238011421, "rank": 12}, "Q_i": {"delta": 2.6934187911914487e-05, "rank": 38}}, "f2d-28": {"failing": 4, "failing_slice_units": {"F2D_CustomObstacles": 2}, "Q_b": {"delta": 0.0012059545455400389, "rank": 17}, "Q_i": {"delta": 0.0014931370244714859, "rank": 12}}, "f2d-29": {"failing": 4, "failing_slice_units": {"F2D_CustomObstacles": 4}, "Q_b": {"delta": 0.00013672132946063176, "rank": 41}, "Q_i": {"delta": -0.00021411022483602826, "rank": 81}}}, "joint_removal": {"Q_b": {"full": 0.020799805557481538, "without": 0.000508792528747054}, "Q_i": {"full": -0.0001692959121203652, "without": 0.011655290789684719}, "score:caption": {"full": 0.1674977596135626, "without": 0.14070484634502306}, "score:B3_behaviour": {"full": 0.14669795405608108, "without": 0.140196053816276}, "score:B3_infraction": {"full": 0.16766705552568298, "without": 0.12904955555533834}}}
+
+agreement: {"Q_b": {"outcome": true, "top_pair": true, "greedy_size": true, "agree": true}, "Q_i": {"outcome": true, "top_pair": true, "greedy_size": true, "agree": true}} 
+seconds 1.3
