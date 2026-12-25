@@ -1,0 +1,58 @@
+== 1. every leaf of results.json pools (gate block excluded; see 2), numbers within 1e-9
+numbers compared 2716, other leaves 1532, mismatches 0
+  largest |difference| B3_behaviour     0.00e+00
+  largest |difference| B3_infraction    0.00e+00
+  largest |difference| F2D_Animals      0.00e+00
+  largest |difference| F2D_BadParking   0.00e+00
+  largest |difference| F2D_CustomObstacles 0.00e+00
+  largest |difference| F2D_FullyBlocked 0.00e+00
+  largest |difference| F2D_PedestrianCrowd 0.00e+00
+  largest |difference| F2D_PedestriansOnRoad 0.00e+00
+  largest |difference| F2D_RightConstruction 0.00e+00
+  largest |difference| acceleration     0.00e+00
+  largest |difference| caption          0.00e+00
+  largest |difference| caption_reversed 0.00e+00
+  largest |difference| delta            0.00e+00
+  largest |difference| failing          0.00e+00
+  largest |difference| interval         1.53e-16
+  largest |difference| intervals        3.75e-16
+  largest |difference| levels           0.00e+00
+  largest |difference| m23              0.00e+00
+  largest |difference| pair_and_seed_clusters 0.00e+00
+  largest |difference| pairs            0.00e+00
+  largest |difference| range            1.11e-16
+  largest |difference| routes           0.00e+00
+  largest |difference| sd_seeds_1_5     5.55e-17
+  largest |difference| z0               0.00e+00
+
+== 2. my own gate against H28's stored read-*.json, order-free-*.json and r37 (D48 gate block beside it)
+P5 mine {'values': 52, 'largest': 6.938893903907228e-17, 'word': 'not_shown', 'stored_word': 'not_shown', 'units_match_stored': True, 'r37_reversed': 4.2915228935444527e-07, 'top10_cells_identical_under_reversed_ties': True, 'split_sum_error': 5.551115123125783e-17, 'median_run_ties': []}
+P5 D48  {'largest_difference': 5.551115123125783e-17, 'values_checked': 52, 'largest_sum_error': 1.1102230246251565e-16, 'word': 'not_shown', 'stored_word': 'not_shown', 'r37_reversed_difference': 4.2915228935444527e-07, 'top10_tie_change': 0.0}
+P3 mine {'values': 44, 'largest': 5.551115123125783e-17, 'word': 'not_shown', 'stored_word': 'not_shown', 'units_match_stored': True, 'r37_reversed': 3.409765623740846e-07, 'top10_cells_identical_under_reversed_ties': True, 'split_sum_error': 2.7755575615628914e-17, 'median_run_ties': ['top1/caption', 'top1/caption_reversed', 'top10/caption', 'top10/caption_reversed', 'top5/caption', 'top5/caption_reversed']}
+P3 D48  {'largest_difference': 2.7755575615628914e-17, 'values_checked': 44, 'largest_sum_error': 1.1102230246251565e-16, 'word': 'not_shown', 'stored_word': 'not_shown', 'r37_reversed_difference': 3.409765623740846e-07, 'top10_tie_change': 0.0}
+P2 mine {'values': 44, 'largest': 5.551115123125783e-17, 'word': 'replicates', 'stored_word': 'replicates', 'units_match_stored': True, 'r37_reversed': 3.857559071314756e-07, 'top10_cells_identical_under_reversed_ties': True, 'split_sum_error': 5.551115123125783e-17, 'median_run_ties': ['top10/caption', 'top10/caption_reversed']}
+P2 D48  {'largest_difference': 2.7755575615628914e-17, 'values_checked': 44, 'largest_sum_error': 1.1102230246251565e-16, 'word': 'replicates', 'stored_word': 'replicates', 'r37_reversed_difference': 3.8575590714014923e-07, 'top10_tie_change': 0.0}
+
+== 3. decision table and statements, rebuilt from my cells
+decision rows 96 (D48 96); leaf mismatches 0
+cells whose word differs from the stored word: 32 of 96
+  P5 8: locked/top10/bca->replicates; locked/top10/pair_and_seed->replicates; locked/top10/percentile->replicates; locked/top10/two_stage->replicates; reversed/top10/bca->replicates; reversed/top10/pair_and_seed->replicates; reversed/top10/percentile->replicates; reversed/top10/two_stage->replicates
+  P3 6: locked/rank_averaged/pair_and_seed->replicates; locked/top1/pair_and_seed->replicates; locked/top5/pair_and_seed->replicates; reversed/rank_averaged/pair_and_seed->replicates; reversed/top1/pair_and_seed->replicates; reversed/top5/pair_and_seed->replicates
+  P2 18: locked/top1/bca->not_shown; locked/top1/pair_and_seed->not_shown; locked/top1/percentile->not_shown; locked/top1/two_stage->not_shown; locked/top5/bca->not_shown; locked/top5/pair_and_seed->not_shown; locked/top5/percentile->not_shown; locked/top5/two_stage->not_shown; reversed/rank_averaged/bca->not_shown; reversed/rank_averaged/two_stage->not_shown; reversed/top1/bca->not_shown; reversed/top1/pair_and_seed->not_shown; reversed/top1/percentile->not_shown; reversed/top1/two_stage->not_shown; reversed/top5/bca->not_shown; reversed/top5/pair_and_seed->not_shown; reversed/top5/percentile->not_shown; reversed/top5/two_stage->not_shown
+statements: leaf mismatches 0
+
+== 4. own draws and the other 3a key order: Monte Carlo agreement (72 cells x 2 ends per method)
+percentile: {'ends': 144, 'within_1x_mc_range': 128, 'within_2x': 141, 'largest_ratio': 2.21, 'word_changes': []}
+bca: {'ends': 144, 'within_1x_mc_range': 119, 'within_2x': 142, 'largest_ratio': 3.61, 'word_changes': []}
+pair_and_seed: {'ends': 144, 'within_1x_mc_range': 133, 'within_2x': 142, 'largest_ratio': 2.14, 'word_changes': ['P3/reversed/B3_behaviour/rank_averaged: replicates -> not_shown [-0.0002, 0.0969]']}
+two_stage: {'ends': 144, 'within_1x_mc_range': 117, 'within_2x': 143, 'largest_ratio': 3.0, 'word_changes': ['P5/locked/B3_infraction/top1: not_shown -> replicates [0.0016, 0.0612]', 'P5/reversed/B3_infraction/top1: not_shown -> replicates [0.0016, 0.0612]']}
+3a tuple key order: {'ends': 144, 'within_1x_mc_range': 137, 'within_2x': 143, 'largest_ratio': 2.94, 'word_changes': ['P3/reversed/B3_behaviour/rank_averaged: replicates -> not_shown [-0.0, 0.0974]']}
+bca: strict share (book) vs mid-rank share, largest end difference: 0.0
+
+== 5. report.md table rows against rows rendered from my numbers
+table rows read 81; not reproduced 0
+reversed-tie lead rows that differ from the locked ones (section 3 lists only these):
+  | P5 | rank-averaged | +0.016 [-0.029, +0.059] | [-0.043, +0.053] (lo/hi) | [-0.008, +0.042] (lo/hi) | [-0.033, +0.065] (lo/hi) | 0.0048 / 0.0032 |
+  | P3 | rank-averaged | +0.047 [-0.065, +0.117] | [-0.088, +0.112] | [+0.001, +0.097] (lo/hi) | [-0.056, +0.121] (hi) | 0.0295 / 0.0046 |
+  | P3 | top-5 | +0.084 [-0.069, +0.183] | [-0.076, +0.180] | [+0.016, +0.154] (lo/hi) | [-0.052, +0.189] | 0.0409 / 0.0071 |
+  | P2 | rank-averaged | +0.045 [+0.005, +0.097] | [-0.006, +0.086] (lo/hi) | [+0.006, +0.093] (hi) | [-0.005, +0.108] (lo/hi) | 0.0043 / 0.0032 |
