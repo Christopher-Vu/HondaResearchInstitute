@@ -1,0 +1,198 @@
+# r41 compare: D47 against the independent recount
+
+## Part 1: results.json at full precision
+numeric leaves compared: 2822, largest difference 4.86e-17
+non-numeric leaves compared (names, words, ranks, route lists, flags): 3500
+over 1e-12 or unequal: 0
+gate: D47 G1 1.11e-16 vs recount 1.11e-16; G4 4.29e-07 vs 4.29e-07; G3 held 56 vs 56 of 60; missed [('P5', 'round1', 'f2d-28', 0.000181), ('P5', 'round2', 'f2d-28', 0.000181), ('P2', 'round1', 'f2d-28', 0.002524), ('P2', 'round2', 'f2d-28', 0.002524)] vs [('P5', 'round1', 'f2d-28', 0.000181), ('P5', 'round2', 'f2d-28', 0.000181), ('P2', 'round1', 'f2d-28', 0.002524), ('P2', 'round2', 'f2d-28', 0.002524)]
+
+## Part 2: report.md tables, each number against the recount rounded as printed
+cells checked: 1136; not matching as printed: 0
+  1 groups: 408 cells, largest printed-minus-recount 0.00049
+  1 split: 89 cells, largest printed-minus-recount 0.00049
+  2 pairs: 426 cells, largest printed-minus-recount 0.00050
+  2 summary: 66 cells, largest printed-minus-recount 0.00049
+  3 ties: 114 cells, largest printed-minus-recount 0.00049
+  4 R1 R2: 33 cells, largest printed-minus-recount 0.00050
+
+
+## Part 3: prose claims
+- A1: in all 36 caption runs the best-match group is the lead group
+    recount: 36 of 36
+    holds
+- A1: rank 1 in 27 runs, rank 2 in 8, rank 3 in 1
+    recount: {1: 27, 2: 8, 3: 1}
+    holds
+- A1: lead groups have Jaccard 0.30 to 0.48
+    recount: 0.3000 to 0.4800
+    holds
+- A1 and findings line: the lead group names hitting a static obstacle
+    recount: ['Drove into static obstacle in lane', 'Drove into static obstacle or lane closure', 'Hit other static obstacle', 'Hit static non-construction obstacle', 'Hit static object in road', 'Hit static object or wall', 'Hit static obstacle in lane', 'Hit static obstacle in road', 'Hit static obstacle or road blockage', 'Hit static obstacle or roadwork in lane', 'Hit static obstacle or work zone', 'Hit static obstacle or work zone in lane', 'Hit static or unusual obstacle', 'Hit static road obstacle', 'Hit unusual static obstacle', 'Hitting static obstacle in lane']
+    holds as text: every name has 'static'
+- A1: B3-behaviour's lead axis at rank 5, Jaccard 0.174, 0.176, 0.155
+    recount: [(5, 0.1736), (5, 0.1761), (5, 0.1546)]
+    see values
+- A1: B3-behaviour's best match at rank 10, 10, 9 (0.183, 0.197, 0.200)
+    recount: [(10, 0.183), (10, 0.1966), (9, 0.2)]
+    see values
+- A1: the rank-5 axis is 2.6 to 5.7 times the size of a caption run's lead group
+    recount: 2.593 to 5.714
+    holds
+- A1: the rank-5 axis holds 42 of the unit's 44 failing routes on P5
+    recount: 42 of 44
+    see values
+- A1: match part +0.0269 of P5's +0.0270 share
+    recount: (0.02694, 0.02702)
+    see values
+- A1: 'from a better match' on every pool and round; T1 everywhere
+    recount: ({'from a better match'}, {True})
+    holds
+- A2 (weight_0): one pair moves the share by at most 0.0097 and the lead by at most 0.0111
+    recount: 0.00966, 0.01114
+    holds
+- A2 (weight_0): every single-pair removal keeps the share's interval above 0
+    recount: lowest lower end 0.0016
+    holds
+- A2 (rebuilt): one pair moves the share by at most 0.0097 and the lead by at most 0.0111
+    recount: 0.00966, 0.01114
+    holds
+- A2 (rebuilt): every single-pair removal keeps the share's interval above 0
+    recount: lowest lower end 0.0016
+    holds
+- A2/A4 (weight_0): k* is 10, 7, 7 in round 1 and 10, 8, 7 in round 2
+    recount: {('P5', 'round1'): 10, ('P5', 'round2'): 10, ('P3', 'round1'): 7, ('P3', 'round2'): 8, ('P2', 'round1'): 7, ('P2', 'round2'): 7}
+    holds
+- summary table (weight_0): subsets at k* reaching 0, and the lead over them
+    recount: {('P5', 'round1'): (1, 1, [0.0005, 0.0005]), ('P5', 'round2'): (1, 1, [-0.002, -0.002]), ('P3', 'round1'): (2, 120, [0.0367, 0.0369]), ('P3', 'round2'): (2, 45, [0.0206, 0.0239]), ('P2', 'round1'): (5, 120, [0.0249, 0.0279]), ('P2', 'round2'): (5, 120, [0.0084, 0.0135])}
+    compare with weight 0 row
+- A2 and summary table (weight_0): share drop, share lift, lead drop, lead lift
+    recount: {('P5', 'round1'): ['f2d-21', 'f2d-25', 'f2d-21', 'f2d-25'], ('P5', 'round2'): ['f2d-21', 'f2d-25', 'f2d-20', 'f2d-25'], ('P3', 'round1'): ['f2d-23', 'f2d-22', 'f2d-23', 'f2d-25'], ('P3', 'round2'): ['f2d-23', 'f2d-22', 'f2d-23', 'f2d-25'], ('P2', 'round1'): ['f2d-21', 'f2d-25', 'f2d-21', 'f2d-26'], ('P2', 'round2'): ['f2d-21', 'f2d-25', 'f2d-21', 'f2d-26']}
+    compare readings
+- greedy steps (weight_0)
+    recount: {('P5', 'round1'): 10, ('P5', 'round2'): 10, ('P3', 'round1'): 10, ('P3', 'round2'): 10, ('P2', 'round1'): 7, ('P2', 'round2'): 7}
+    compare readings
+- A2/A4 (rebuilt): k* is 10, 7, 7 in round 1 and 10, 8, 7 in round 2
+    recount: {('P5', 'round1'): 10, ('P5', 'round2'): 10, ('P3', 'round1'): 7, ('P3', 'round2'): 8, ('P2', 'round1'): 7, ('P2', 'round2'): 7}
+    holds
+- summary table (rebuilt): subsets at k* reaching 0, and the lead over them
+    recount: {('P5', 'round1'): (1, 1, [0.0005, 0.0005]), ('P5', 'round2'): (1, 1, [-0.002, -0.002]), ('P3', 'round1'): (2, 120, [0.0367, 0.0369]), ('P3', 'round2'): (2, 45, [0.0206, 0.0239]), ('P2', 'round1'): (5, 120, [0.0229, 0.0279]), ('P2', 'round2'): (7, 120, [0.0064, 0.0135])}
+    compare with weight 0 row
+- A2 and summary table (rebuilt): share drop, share lift, lead drop, lead lift
+    recount: {('P5', 'round1'): ['f2d-21', 'f2d-25', 'f2d-21', 'f2d-25'], ('P5', 'round2'): ['f2d-21', 'f2d-25', 'f2d-20', 'f2d-25'], ('P3', 'round1'): ['f2d-23', 'f2d-22', 'f2d-23', 'f2d-25'], ('P3', 'round2'): ['f2d-23', 'f2d-22', 'f2d-23', 'f2d-25'], ('P2', 'round1'): ['f2d-21', 'f2d-25', 'f2d-28', 'f2d-26'], ('P2', 'round2'): ['f2d-21', 'f2d-25', 'f2d-28', 'f2d-26']}
+    compare readings
+- greedy steps (rebuilt)
+    recount: {('P5', 'round1'): 10, ('P5', 'round2'): 10, ('P3', 'round1'): 10, ('P3', 'round2'): 10, ('P2', 'round1'): 7, ('P2', 'round2'): 7}
+    compare readings
+- A2 and 'Interval words': lead word changes only on P2 round 2 (f2d-21, 23, 27; f2d-28 only at weight 0 vs rebuilt)
+    recount: [('P2', 'round2', 'f2d-21', 'weight_0', ('includes 0', 'above 0'), -0.0017), ('P2', 'round2', 'f2d-21', 'rebuilt', ('includes 0', 'above 0'), -0.0017), ('P2', 'round2', 'f2d-23', 'weight_0', ('includes 0', 'above 0'), -0.0004), ('P2', 'round2', 'f2d-23', 'rebuilt', ('includes 0', 'above 0'), -0.0004), ('P2', 'round2', 'f2d-27', 'weight_0', ('includes 0', 'above 0'), -0.0009), ('P2', 'round2', 'f2d-27', 'rebuilt', ('includes 0', 'above 0'), -0.0009), ('P2', 'round2', 'f2d-28', 'rebuilt', ('includes 0', 'above 0'), -0.0024)]
+    see list
+- A3/A4: reverse ties share change and words (share word, lead word locked, lead word reversed)
+    recount: {('P5', 'round1'): (-0.00259, 'above 0', 'includes 0', 'includes 0'), ('P5', 'round2'): (0.00381, 'above 0', 'includes 0', 'includes 0'), ('P3', 'round1'): (0.0, 'above 0', 'includes 0', 'includes 0'), ('P3', 'round2'): (0.0, 'above 0', 'includes 0', 'includes 0'), ('P2', 'round1'): (0.0, 'above 0', 'above 0', 'above 0'), ('P2', 'round2'): (-0.00382, 'above 0', 'above 0', 'includes 0')}
+    see values
+- A3: on P5 the lead falls 0.0052 under reverse ties
+    recount: 0.00521
+    see value
+- A4: without CustomObstacles round 2's lead is -0.001, +0.009, +0.000
+    recount: {'P5': -0.0013, 'P3': 0.0092, 'P2': 0.0002}
+    see values
+- A4: R2 medians 0.62, 0.72, 0.74; lowest above 0.42
+    recount: {'P5': (0.6201, 0.4375), 'P3': (0.7188, 0.4423), 'P2': (0.7419, 0.4231)}
+    see values
+- A4: round 2's lead groups at rank 1 in 16 of 18 runs
+    recount: 16
+    see value
+- S1: 44 failing slice routes on P5 from 10 pairs, 27 on P3, 17 on P2
+    recount: {'P5': (44, 10), 'P3': (27, 10), 'P2': (17, 10)}
+    see values
+- S1: nine caption runs give credit to an earlier group, a collision with another vehicle, Jaccard 0.021 to 0.054, credit 0.002 to 0.011
+    recount: [('P5', 'round1', 2, 'Side or crossing collision with other vehicle', 0.0206, 0.0021), ('P5', 'round1', 3, 'Side collision with other vehicle', 0.03, 0.003), ('P3', 'round1', 1, 'Side collision with nearby vehicle', 0.0392, 0.0039), ('P3', 'round1', 3, 'Side or crossing collision with vehicle', 0.05, 0.005), ('P3', 'round2', 2, 'Side collision with other vehicle', 0.0357, 0.0036), ('P2', 'round1', 1, 'Rear-end collision with slower lead vehicle', 0.0526, 0.0105), ('P2', 'round1', 3, 'Rear-end collision with slower or stopped vehicle', 0.0513, 0.0051), ('P2', 'round1', 5, 'Rear-end with slower or stopped lead vehicle', 0.05, 0.005), ('P2', 'round2', 0, 'Rear-end collision with lead vehicle', 0.0541, 0.0054)]
+    9 runs
+- S1: B3-behaviour holds 0.128 to 0.147 from rank 1
+    recount: [0.1448, 0.1471, 0.1282]
+    see values
+- S2: removing every pair on P5 gives a lead of +0.001 (round 1) and -0.002 (round 2)
+    recount: {('P5', 'round1'): 0.0005, ('P5', 'round2'): -0.002}
+    see values
+- S2: P5 round 1 greedy share goes from 0.0017 up to 0.0021 at step 9
+    recount: [0.02316, 0.01853, 0.01286, 0.01005, 0.00882, 0.00521, 0.0036, 0.0017, 0.0021, 0.0]
+    see values
+- S2: the failing routes of f2d-21, f2d-25 (P5, P2) and f2d-22, f2d-23 (P3)
+    recount: {'P5': {'f2d-21': ['2701021', '2801021', '2901021', '3001021', '3101021'], 'f2d-25': ['2701025', '2801025', '2901025', '3001025'], 'f2d-22': ['2701022', '2801022', '2901022', '3001022', '3101022'], 'f2d-23': ['2701023', '2801023', '2901023', '3001023', '3101023']}, 'P3': {'f2d-21': ['2701021', '2801021', '2901021'], 'f2d-25': ['2701025', '2801025', '2901025'], 'f2d-22': ['2701022', '2801022', '2901022'], 'f2d-23': ['2701023', '2801023', '2901023']}, 'P2': {'f2d-21': ['3001021', '3101021'], 'f2d-25': ['3001025'], 'f2d-22': ['3001022', '3101022'], 'f2d-23': ['3001023', '3101023']}}
+    see values
+- Q3 text: on P3 and P2 in round 1 neither middle run's lead group moves
+    recount: {'P3': [], 'P2': [{'run': 1, 'before': ['Hit static obstacle in lane', 3], 'after': ['Hit static obstacle in lane', 4], 'same_routes': True, 'rank_changed': True}]}
+    see values
+- Monte Carlo: every interval end within 0.008 of 0
+    P5 round1 reverse-tie share lower +0.0065
+    P5 round1 without f2d-20 share (not printed) lower +0.0075
+    P5 round1 without f2d-21 share (not printed) lower +0.0058
+    P5 round1 without f2d-23 share (not printed) lower +0.0054
+    P5 round1 without f2d-24 share (not printed) lower +0.0067
+    P5 round1 without f2d-26 share (not printed) lower +0.0067
+    P5 round1 without f2d-27 share (not printed) lower +0.0051
+    P5 round1 without f2d-28 share (not printed) lower +0.0056
+    P5 round1 without f2d-29 share (not printed) lower +0.0059
+    P5 round2 share lower +0.0078
+    P5 round2 without f2d-20 share (not printed) lower +0.0058
+    P5 round2 without f2d-21 share (not printed) lower +0.0058
+    P5 round2 without f2d-22 share (not printed) lower +0.0076
+    P5 round2 without f2d-23 share (not printed) lower +0.0063
+    P5 round2 without f2d-24 share (not printed) lower +0.0077
+    P5 round2 without f2d-26 share (not printed) lower +0.0076
+    P5 round2 without f2d-27 share (not printed) lower +0.0052
+    P5 round2 without f2d-28 share (not printed) lower +0.0062
+    P5 round2 without f2d-29 share (not printed) lower +0.0067
+    P3 round1 share lower +0.0061
+    P3 round1 reverse-tie share lower +0.0068
+    P3 round1 without f2d-20 share (not printed) lower +0.0059
+    P3 round1 without f2d-21 share (not printed) lower +0.0016
+    P3 round1 without f2d-22 share (not printed) lower +0.0046
+    P3 round1 without f2d-23 share (not printed) lower +0.0019
+    P3 round1 without f2d-24 share (not printed) lower +0.0035
+    P3 round1 without f2d-26 share (not printed) lower +0.0045
+    P3 round1 without f2d-27 share (not printed) lower +0.0016
+    P3 round1 without f2d-28 share (not printed) lower +0.0028
+    P3 round1 without f2d-29 share (not printed) lower +0.0029
+    P3 round2 share lower +0.0055
+    P3 round2 reverse-tie share lower +0.0051
+    P3 round2 without f2d-20 share (not printed) lower +0.0049
+    P3 round2 without f2d-21 share (not printed) lower +0.0016
+    P3 round2 without f2d-22 share (not printed) lower +0.0072
+    P3 round2 without f2d-23 share (not printed) lower +0.0020
+    P3 round2 without f2d-24 share (not printed) lower +0.0032
+    P3 round2 without f2d-26 share (not printed) lower +0.0050
+    P3 round2 without f2d-27 share (not printed) lower +0.0021
+    P3 round2 without f2d-28 share (not printed) lower +0.0030
+    P3 round2 without f2d-29 share (not printed) lower +0.0036
+    P2 round1 reverse-tie lead lower +0.0055
+    P2 round2 lead lower +0.0022
+    P2 round2 reverse-tie lead lower -0.0025
+    P2 round2 without f2d-20 lead lower +0.0055
+    P2 round2 without f2d-21 lead lower -0.0017
+    P2 round2 without f2d-22 lead lower +0.0019
+    P2 round2 without f2d-23 lead lower -0.0004
+    P2 round2 without f2d-24 lead lower +0.0054
+    P2 round2 without f2d-25 lead lower +0.0065
+    P2 round2 without f2d-26 lead lower +0.0054
+    P2 round2 without f2d-27 lead lower -0.0009
+    P2 round2 without f2d-27 share (not printed) lower +0.0076
+    P2 round2 without f2d-28 lead lower +0.0008
+    P2 round2 without f2d-28 rebuilt lead lower -0.0024
+    P2 round2 without f2d-29 lead lower +0.0011
+
+## Part 4: weight 0 against the rebuilt pool
+P5 round1: subsets whose points differ between readings: 368 of 1024 (368 contain f2d-28)
+  f2d-28: share +0.0255 [0.005554010976710903, 0.04941402456095332] vs rebuilt +0.0253 [0.0053356179711244005, 0.04906493599189226]; lead +0.0198 [-0.02968689023173788, 0.06022430362364348] includes 0 vs rebuilt +0.0196 [-0.03005399949676079, 0.05963030370461557] includes 0; B3 groups {'kept': 10, 'rebuilt': 9, 'dropped': ['behaviour cut 6 group 8']}; caption runs changed 0; scratch vs re-derived 0
+P5 round2: subsets whose points differ between readings: 368 of 1024 (368 contain f2d-28)
+  f2d-28: share +0.0238 [0.0062488226522681226, 0.04398039268636434] vs rebuilt +0.0236 [0.005839343999240418, 0.04392680663525472]; lead +0.0217 [-0.01762405382286154, 0.06471147705724101] includes 0 vs rebuilt +0.0215 [-0.017825715405411693, 0.06428477942434933] includes 0; B3 groups {'kept': 10, 'rebuilt': 9, 'dropped': ['behaviour cut 6 group 8']}; caption runs changed 0; scratch vs re-derived 0
+P3 round1: subsets whose points differ between readings: 0 of 1024 (0 contain f2d-28)
+P3 round2: subsets whose points differ between readings: 0 of 1024 (0 contain f2d-28)
+P2 round1: subsets whose points differ between readings: 640 of 1024 (512 contain f2d-28)
+  f2d-28: share +0.0433 [0.009500291995627737, 0.07532533207913022] vs rebuilt +0.0422 [0.008684227718549794, 0.07406352179991446]; lead +0.0541 [0.01213205687796857, 0.10693727497839639] above 0 vs rebuilt +0.0516 [0.009142579811303763, 0.10474956592296403] above 0; B3 groups {'kept': 10, 'rebuilt': 9, 'dropped': ['behaviour cut 5 group 5']}; caption runs changed 0; scratch vs re-derived 0
+P2 round2: subsets whose points differ between readings: 640 of 1024 (512 contain f2d-28)
+  f2d-28: share +0.0468 [0.009054780929035533, 0.0744515433030238] vs rebuilt +0.0456 [0.007844811147774826, 0.07355542976673965]; lead +0.0429 [0.0007589938969709568, 0.0979156321541353] above 0 vs rebuilt +0.0404 [-0.002420945400960421, 0.09504676396327455] includes 0; B3 groups {'kept': 10, 'rebuilt': 9, 'dropped': ['behaviour cut 5 group 5']}; caption runs changed 0; scratch vs re-derived 0
+
+## Pool facts
+P5: routes 963 (locked 963), failing 315, pairs 100, own units rule equals locked: True, B3 nested: True, B3 sizes in pool [288, 27, 26, 1, 240, 46, 2, 1, 1, 137], stored caption order locked: True, True; caption routes outside pool: 0, 0; largest share change if run-mean ties broke the other way: 0; smallest gap between middle run means: 0.0002
+P3: routes 589 (locked 589), failing 188, pairs 100, own units rule equals locked: True, B3 nested: True, B3 sizes in pool [168, 20, 19, 1, 140, 27, 1, 14, 5, 113], stored caption order locked: True, True; caption routes outside pool: 0, 0; largest share change if run-mean ties broke the other way: 0.0012; smallest gap between middle run means: 0.0004
+P2: routes 374 (locked 374), failing 127, pairs 100, own units rule equals locked: True, B3 nested: True, B3 sizes in pool [115, 12, 96, 19, 95, 10, 2, 1, 49, 46], stored caption order locked: True, True; caption routes outside pool: 0, 0; largest share change if run-mean ties broke the other way: 0; smallest gap between middle run means: 0.0003

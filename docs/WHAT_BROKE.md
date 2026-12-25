@@ -21,6 +21,18 @@ each file in its own process (all 156 pass) and proposed that landing do the sam
 
 ---
 
+## 2026-12-24 — D47's gate G3 checked single pairs only; the subset search depends on the removal reading too
+
+Expected (D47 report): the failed gate G3 "touches only the f2d-28 rows", since only that pair's single removal makes a
+B3-behaviour group a copy. What happened (code audit r41, `results/h21/code-audit-20261224-r41.md`, measured): in the subset
+search the two readings (weight 0 with groups kept, or the pool rebuilt) differ for 368 of 1,024 subsets on seeds 27 to 31 and
+640 on 30 + 31. On 30 + 31, 128 of these keep f2d-28: removing f2d-20 and f2d-25 together makes another nested B3-behaviour
+group a copy. Rebuilt, the lead's largest drop on 30 + 31 is f2d-28, not f2d-21, and in round 2 7 of 120 subsets of size k*
+reach 0 instead of 5. k*, its word and every answer are unchanged. What we did: proposed narrowing D47's report and findings
+line. A gate that checks an equivalence should check it on every case the study uses, not on single pairs only.
+
+---
+
 ## 2026-12-24 — The mock paper's "about four free lines" on page 9 hold only one added line
 
 Expected: review r51 left about four free lines at the foot of page 9, so cite audit r39's two related-work additions (three

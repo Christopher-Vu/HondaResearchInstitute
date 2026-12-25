@@ -25,6 +25,28 @@ current main (`results/h21/review-20261224-r53.md`). The mock paper is an agent 
 Still open: the test-pool checks need the caption groups on Savio. Whether a check whose gate failed (D47) may be printed is a call for the
 owners. H29 waits on Chris and Jerry.
 
+## 2026-12-24 — Code audit r41: D47 recounts, and its failed gate reaches further than its report says
+
+D47 asked which caption groups, pairs of routes and tie orders carry the CustomObstacles share of H28's caption lead. Its
+protocol said the run stops if any of five gate checks fails. One check, G3, failed: removing pair f2d-28 gives different
+numbers depending on whether its routes get weight 0 or the pool is rebuilt without it. D47 was reported anyway, with the
+failure stated. This audit checked it independently (`results/h21/code-audit-20261224-r41.md`). The first attempt stopped at
+the usage limit at its start and left nothing, so this session started fresh.
+
+- **Order and code.** The protocol was committed alone (0e5bb005, 10:07 PT), five hours before any D47 code or number. `run.py`
+  follows it, except that it reports after a failed gate, which the report discloses.
+- **Every number recounts (measured).** A new script that imports none of D47's or the scorer's code matches all 2,822 numbers
+  in D47's `results.json` and all 1,136 numbers in its report tables. It also finds the same G3 result: 56 of 60 single-pair
+  removals agree exactly, and f2d-28 misses on two pools.
+- **What the report missed (measured).** G3 tested single pairs only. In the search over all 1,024 subsets of the unit's 10
+  pairs, the two readings differ for 368 subsets on one pool and 640 on another. On seeds 30 + 31 this changes which pair
+  lowers the lead most (f2d-28, not f2d-21) and one count of subsets. The minimum number of pairs, every answer and every fixed
+  statement are the same under both readings. Logged in `docs/WHAT_BROKE.md`.
+- **Decision proposed.** Keep D47, with a narrowed claim: the report should say the failure reaches the subset search, and its
+  findings line should say the protocol's stop rule was overridden and drop the unmeasured words "tight" and "barely". Exact
+  text is in the audit; nothing in D47's files, `research/findings.md` or the mock paper was edited.
+
+Still open: which removal reading a later protocol should use is a protocol question. The test pools are not covered.
 ## 2026-12-24 — Review round 52: citation fixes, the H28 one-unit finding and two number checks in the mock paper
 
 The first attempt at this round stopped at the usage limit after three commits (10:02 to 10:22 PT). This session merged them, checked each
