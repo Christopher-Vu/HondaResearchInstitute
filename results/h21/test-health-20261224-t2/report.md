@@ -82,6 +82,8 @@ $ python scripts/check_configs.py
 89 config(s), 0 unresolved placeholder(s).
 ```
 
-The sealed guard reads only those three source folders. `git grep "gaps/sealed"` over the tracked `.py`, `.sh` and `.sbatch`
-files finds no other code that opens the folder. The two `results/h21` scripts that name it
-(`factcheck-mock-body-20261220/recount.py:577`, `factcheck-side-20261224/recount.py:13`) name it only to exclude it.
+The sealed guard reads only those three source folders. Outside them, `git grep "gaps/sealed"` over the tracked `.py`, `.sh`
+and `.sbatch` files finds the guard itself, the sealing code (`src/harness/seal.py`), two tests of the guard
+(`tests/test_sealed_guard.py`, `tests/test_h15_dry_run.py`) and two `results/h21` scripts
+(`factcheck-mock-body-20261220/recount.py:577`, `factcheck-side-20261224/recount.py:13`), which name the folder only to
+exclude it. This was a name search, not a read of what each file opens.
