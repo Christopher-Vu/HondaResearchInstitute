@@ -8,6 +8,19 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-25 — The mock paper's post hoc count read as every look at the fresh pools, but it counted only the checks it reports
+
+Expected: "the 47 post hoc checks" in the NeurIPS mock is the number of post hoc looks at the dev pool and fresh seeds, so a
+reader can weigh that many uncorrected intervals. What happened (measured by review r54, `results/h21/review-20261224-r54.md`,
+concern 354): the count's rule, in Section 6's tag since review r30, is "the further checks this paper reports". Review r54
+listed every folder under `results/h21/` with a protocol and found at least eight more post hoc checks of the same pools, each
+with its protocol committed first, that the count leaves out (D30, D31, D33, D35, D36, D37, `h27-unit-decomp` and
+`median-reversal`). So at least 57 had run (49 with D47 and D49, which r54 printed, plus those eight), not 47. What we did: r54 made the printed
+count say "reported" and added "at least eight" not reported; consistency round 14's check asks the same of every count
+outside the mock. "At least", because protocols kept elsewhere and checks without a protocol were not searched.
+
+---
+
 ## 2026-12-25 — Consistency round 14 cut 28 characters out of `research/findings.md`, and its 479 checks passed
 
 Expected: a scripted edit that replaces one block of item 1 changes that block only. What happened (measured, commit

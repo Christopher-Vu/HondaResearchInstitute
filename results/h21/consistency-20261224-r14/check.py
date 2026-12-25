@@ -1,4 +1,5 @@
-"""Consistency round 14: do the documents outside the mock papers agree with review r53, code audits r40 and r41, D49 and T2?
+"""Consistency round 14: do the documents outside the mock papers agree with reviews r53 and r54, code audits r40 and r41,
+cite audit r40, D49 and T2?
 
 Run from the repository root: python results/h21/consistency-20261224-r14/check.py
 Round 13's check, carried forward, with:
@@ -12,6 +13,11 @@ Round 13's check, carried forward, with:
 5. Code audit r41's narrowed D47 line: its numbers equal D47's results.json, and the rebuilt-pool k* in r41's compare.txt.
 6. Code audit r40's W1 to W7 in D48's report and check.py, each against D48's results.json or r40's compare.log.
 7. Health check T2's line in STATUS.md against T2's report, and its open item against pytest.ini.
+8. Review r54's count scope: the mock's count is read from every place that prints it (five since r54), with the floor of
+   unreported checks ("at least eight"), and every present-tense count outside the mock must say "reported" and give that floor.
+9. Cite audit r40's line in STATUS.md against its report, and its one reference fix against the mock's refs.bib. The latest
+   cite audit, like the latest review, is read from results/h21/ and must be named as landed in STATUS.md's Next paragraph.
+10. The Current understanding items in findings.md run 1 to N (an edit in this round's first attempt lost item 2's start).
 OWNED rows are in the files this round fixes; they set the exit code. PROPOSED rows are in files that other workers or Jerry
 own; they print OPEN until the proposed edit lands.
 """
@@ -197,10 +203,23 @@ T2_SUITE = re.search(r"\| This check, in the sandbox \| (\w+) \| (\d+) \| (\d+) 
 T2_UNRUN = re.search(r"All (\d+) pass\.", t2).group(1)
 T2_ORDER = re.search(r"\| Protocol commits named in reports \| (\d+), in \d+ reports \| (\d+) \| (\d+) \|", t2).groups()
 
+# Cite audit r40, from its report's Counts, and the reference it completed in the mock's refs.bib
+CITE_R40 = "results/h21/cite-audit-neurips-20261224-r40.md"
+cite_r40 = prose_text(Path(CITE_R40).read_text())
+CITE_ROWS = re.search(r"They split into (\d+) claim rows: (\d+) supported, (\d+) unverified, (\d+) wrong, (\d+) unsupported", cite_r40).groups()
+reflect_entry = Path("docs/mock-paper/neurips/refs.bib").read_text().split("{liu2023reflect,")[1].split("\n}")[0]
+REVIEW_R54 = "results/h21/review-20261224-r54.md"
+
 # The post hoc count, read from the NeurIPS mock's visible text (comments dropped) each run, never typed in here.
 paper = prose("docs/mock-paper/neurips/main.tex")
-POST_HOC = {int(n) for n in re.findall(r"\b(\d+) post hoc checks\b", paper)}
+NUMBER_WORDS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+COUNT_PLACES = [int(next(n for n in match if n)) for match in re.findall(
+    r"\b(\d+) (?:reported )?post hoc checks\b|\b(\d+) reported here\b|\b(\d+) dev-pool and fresh-seed checks\b", paper)]
+POST_HOC = set(COUNT_PLACES)
 COUNT = next(iter(POST_HOC)) if len(POST_HOC) == 1 else 0
+FLOORS = {NUMBER_WORDS.index(w) if w in NUMBER_WORDS else int(w)
+          for w in re.findall(r"\bat least (\w+) (?:more of the dev pool|not\b|unreported)", paper)}
+UNREPORTED = next(iter(FLOORS)) if len(FLOORS) == 1 else None
 
 
 def h28_post_hoc_checks():
@@ -218,7 +237,7 @@ def h28_post_hoc_checks():
 TRACKED = h28_post_hoc_checks()
 PENDING = {name: not re.search(rf"\b{name}\b", paper) for name in TRACKED}
 LOGGED_FROM = 48  # WHAT_BROKE entries before round 13 named D46 and D47 without the label; the log is not rewritten
-PRESENT_COUNT = r"post hoc count is (\d+)|\bcounts (\d+) post hoc checks|count of post hoc checks is (\d+)"
+PRESENT_COUNT = r"post hoc count is (\d+)|\bcounts (\d+) (?:reported )?post hoc checks|count of post hoc checks is (\d+)"
 RAISED = r"post hoc checks from (\d+) to (\d+)|would make it (\d+)"
 ADD_TO = r"\badds? (?:one|\d+) to (?:the|its) (\d+) post hoc checks"
 NOT_YET = r"not yet in the (NeurIPS )?mock"
@@ -305,6 +324,7 @@ NUMBERS = [
     ("docs/STATUS.md", f"at {T2_SUITE[0]} the suite has no real failure ({T2_SUITE[1]} passed, {T2_SUITE[2]} sandbox-only failures"),
     ("docs/STATUS.md", f"{T2_ORDER[1]} of {T2_ORDER[0]} named protocol commits pass the order check"),
     ("docs/STATUS.md", f"the {T2_UNRUN} tests in `results/h21/*/` are outside `testpaths`"),
+    ("docs/STATUS.md", f"of the {CITE_ROWS[0]} claims it checked, {CITE_ROWS[1]} are supported and {CITE_ROWS[2]} is unverified"),
     ("docs/research/comparison-table.md", f"B3-behaviour is {LEAD} on five fresh seeds, against {TEST_POOL} on SimLingo's test pool"),
     ("docs/research/comparison-table.md", f"0.169<br>{TEST_POOL}"),
     ("docs/research/comparison-table.md", f"without it the lead is {NO_CUSTOM_CI}"),
@@ -338,6 +358,11 @@ FACTS = {
     "the research page's H28 numbers equal the read files": (page["result"], page["routes"], lead_list(page["minusBehaviour"]), lead_list(page["secondRound"]))
     == (h28["result"], h28["routes"], LEAD, R2),
     "the NeurIPS mock gives one post hoc count": len(POST_HOC) == 1,
+    "r54: the count is read from every place that prints it, five or more": len(COUNT_PLACES) >= 5,
+    "r54: the NeurIPS mock gives one floor of unreported post hoc checks": UNREPORTED is not None,
+    "cite audit r40: no claim row is wrong or unsupported": CITE_ROWS[3:] == ("0", "0"),
+    "cite audit r40: the mock's REFLECT entry has PMLR 229's pages 3468 to 3484":
+    re.search(r"volume\s*=\s*\{229\}", reflect_entry) is not None and "3468--3484" in reflect_entry,
     "the tracked post hoc checks on H28 are read from their folders, D46 to D49 at least": {"D46", "D47", "D48", "D49"} <= set(TRACKED),
     "r37: B3-behaviour on 27 to 29 rounds to 0.149, and the gain to 0.089": (f"{B3_27_29:.3f}", f"{GAIN:.3f}") == ("0.149", "0.089"),
     "r37: reversing the tie order changes no pool's word": all(word(audit[f"s{pool}"]["r1_ties_reversed"]["interval"]) == reads[pool]["result"] for pool in reads),
@@ -417,11 +442,19 @@ def rule_rows(path):
         ("a `replicates` on seeds 30 + 31 says it is a secondary pool or its own groups",
          not [s for s in said if "replicates" in s and re.search(r"\b30\b", s) and not re.search(r"secondary|own groups|no bearing", s)]),
     ]
+    floor = rf"\bat least ({NUMBER_WORDS[UNREPORTED] if UNREPORTED is not None else '-'}|{UNREPORTED}) more\b"
+    counting = [s for s in said if present_counts(s)]
+    rows.append((f"every present-tense post hoc count says reported, and at least {UNREPORTED} more not (r54)",
+                 all("reported" in s and re.search(floor, s) for s in counting)))
     return rows + post_hoc_rows(said, TRACKED)
 
 
 def latest_review():
     return max(int(m.group(1)) for path in Path("results/h21").glob("review-*-r*.md") if (m := re.search(r"-r(\d+)\.md$", path.name)))
+
+
+def latest_cite_audit():
+    return max(int(m.group(1)) for path in Path("results/h21").glob("cite-audit-*-r*.md") if (m := re.search(r"-r(\d+)\.md$", path.name)))
 
 
 def landed(said, pattern):
@@ -517,6 +550,14 @@ def exact_rows():
         ("research/research-state.yaml", "H28's note names D47 and D49", "D47" in h28_note and "D49" in h28_note),
         ("research/findings.md", "the Current understanding items are numbered 1 to N, none lost in an edit",
          ITEMS == list(range(1, len(ITEMS) + 1))),
+        (WHAT_BROKE, "the entry on round 14's splice is there", "cut 28 characters out of `research/findings.md`" in broke),
+        # review r54 and cite audit r40
+        ("docs/STATUS.md", f"the Next paragraph names the latest cite audit, r{latest_cite_audit()}, as landed",
+         landed(next_said, rf"[Cc]ite audit r{latest_cite_audit()}\b")),
+        ("docs/STATUS.md", "names the reports of review r54 and cite audit r40", REVIEW_R54 in status and CITE_R40 in status),
+        ("docs/STATUS.md", "the Next paragraph says cite audit r40's SEDE sentence is proposed, not applied",
+         any("SEDE" in s and "not applied" in s for s in next_said)),
+        (WHAT_BROKE, "review r54's entry on the count that read as complete is there", "counted only the checks it reports" in broke),
     ]
     for path, text in (("docs/STATUS.md", status), ("research/findings.md", findings)):
         said = sentences(text)
@@ -548,7 +589,7 @@ results += [("FACT", name, ok) for name, ok in FACTS.items()]
 results += [(kind(path), f"{path}: {name}", ok) for path in OWNED + PROPOSED for name, ok in rule_rows(path)]
 results += [(kind(path), f"{path}: {name}", ok) for path, name, ok in exact_rows()]
 
-print(f"NeurIPS mock: post hoc count {COUNT}; " + ", ".join(f"{name} {'not yet named' if PENDING[name] else 'named'}" for name in TRACKED))
+print(f"NeurIPS mock: post hoc count {COUNT} in {len(COUNT_PLACES)} places, at least {UNREPORTED} not reported; " + ", ".join(f"{name} {'not yet named' if PENDING[name] else 'named'}" for name in TRACKED))
 for group, name, ok in results:
     mark = "ok  " if ok else ("OPEN" if group == "PROPOSED" else "FAIL")
     print(mark, f"[{group.lower()}]", name)
