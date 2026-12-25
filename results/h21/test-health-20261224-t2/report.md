@@ -87,3 +87,39 @@ and `.sbatch` files finds the guard itself, the sealing code (`src/harness/seal.
 (`tests/test_sealed_guard.py`, `tests/test_h15_dry_run.py`) and two `results/h21` scripts
 (`factcheck-mock-body-20261220/recount.py:577`, `factcheck-side-20261224/recount.py:13`), which name the folder only to
 exclude it. This was a name search, not a read of what each file opens.
+
+## 3. D45 to D48 rerun (measured)
+
+Each `run.py` (and D48's `check.py`) was rerun at 16ef150a into a scratch folder with `rerun.py`, which imports the script and
+points its output folder at the scratch folder. The scripts write nothing else and read nothing else from their own folder, so
+the committed files were not touched (`git status` was clean after the runs). D45, D46 and D47 do not print their command; all
+four used D48's (`OMP_NUM_THREADS=2 PYTHONPATH=src`). Then `diff_numbers.py` compared every number in the two `results.json`
+files, and checked each decimal printed in `report.md` against the rerun's numbers.
+
+| Check | Run time, committed → rerun | `run.log` | `results.json` numbers compared | Moved by more than 0.0005 | Report decimals | Not found in the rerun's JSON |
+|---|---|---|---|---|---|---|
+| D45 `unit-reliance` | 78 s (report) → 57 s | identical | 995 | 0 | 170 | 4 |
+| D46 `d46-h28-seeds-units` | 13.8 s → 11.9 s | run time only | 699 | 0 | 435 | 4 |
+| D47 `d47-customobstacles-share` | 38.4 s → 10.7 s | run time only | 3,819 | 0 | 835 | 0 |
+| D48 `d48-h28-metric-interval` | 4.2 s → 1.3 s | run time only | 3,027 | 0 | 606 | 3 |
+| D48 `check.py` | | `check.log` identical | | | | |
+
+**No number moved.** D45's `results.json` is byte for byte the same. The other three differ only in `seconds`. So D47's
+failed gate check G3 also reproduces: its record in `results.json` is unchanged.
+
+The 11 report decimals with no equal in the rerun's JSON were each traced:
+
+| Report line | Printed | Source | Reproduced |
+|---|---|---|---|
+| D45 `report.md:36` | 0.48, 1.46 | The smallest and largest drop of m23 without PedestriansOnRoad on the fresh pools: ratio minus `without.F2D_PedestriansOnRoad`, 0.477 (27 + 31) and 1.457 (28 + 29). The dev range 0.09 to 0.33 is 0.086 to 0.330. | yes |
+| D45 `report.md:49` | 0.01 | A rounding estimate ("about 0.01"), not a stored value | not a number to reproduce |
+| D45 `report.md:54` | 2.1848 | The value from a run the gate stopped, before the `base_id` fix; recorded as a slip | not in any output; cannot be rerun at main |
+| D46 `report.md:121-122` | 3.14, 2.78, 1.50, 2.18 | D45's m23 ratios (27 to 31, 27 to 29, 30 + 31), cited by D46. Equal to D45's rerun. | yes |
+| D48 `report.md:126-127` | 0.298, 0.414, 0.302 | Per-run best matches on P5, which `results.json` does not store. Recomputed with `run.py`'s own `unit_scores` at draw 0: Animals top-5 0.068, 0.066, 0.067, 0.067, 0.298, 0.298 and top-10 0.636 (four runs), 0.298, 0.298; PedestriansOnRoad top-5 0.016, 0.021, 0.014, 0.018, 0.302, 0.302 and top-10 0.448, 0.448, 0.448, 0.414, 0.302, 0.302. | yes |
+
+The report check is weak on its own: a decimal counts as found when any number in the JSON rounds to it, so a number tied to
+the wrong source could still pass. It finds numbers with no source. It does not prove that each number is the one its
+sentence names.
+
+`diff_numbers.py` was checked on a planted change: a copy of D45's JSON with one ratio raised by 0.001 and the floor by 0.0004
+gives exactly one difference, the ratio.
