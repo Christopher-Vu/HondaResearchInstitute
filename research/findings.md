@@ -21,21 +21,37 @@ and the files tagged inline. This file only says what they mean together; every 
    (`results/h21/code-audit-20261224-r37.md`). It found that caption groups of equal size are ranked by name: with the reverse
    order on ties the lead is +0.016 [-0.029, 0.059], and no pool's word changes; on the test pools this is unmeasured.
    Post hoc (D46, protocol 5d733478, measured, `results/h21/d46-h28-seeds-units/report.md`; review r52 put it in the NeurIPS
-   mock paper, whose post hoc count is 46): no single seed carries the five-seed lead (leaving one out moves
+   mock paper): no single seed carries the five-seed lead (leaving one out moves
    it by -0.016 to +0.006, and every interval includes 0). One unit, CustomObstacles, carries it on all three fresh pools
    (share +0.027 of +0.021; without it the lead is -0.010, a locked secondary of H28). PedestriansOnRoad does not
    (caption ratio 2.44, 2.36 without it), and with any one unit left out the caption ratio stays above 1.9 on every fresh pool.
    The `replicates` on seeds 30 + 31, a secondary pool, goes with that pool's own groups and units
    (+0.003 [-0.033, 0.047] with the five-seed ones).
-   Post hoc and descriptive (D48, protocol ff9cc553, measured, `results/h21/d48-h28-metric-interval/report.md`; not yet in the
-   NeurIPS mock paper, where it would add one to the 46 post hoc checks): H28's five-seed `not_shown` holds under
-   all four interval methods (percentile, BCa, pair-and-seed and two-stage clusters), both tie orders and six bootstrap seeds on
-   the locked rank-averaged metric, and at top-1 (+0.014 [-0.015, 0.034]) and top-5 (+0.009 [-0.055, 0.070]); only top-10 puts
-   it above 0 (+0.106 [0.033, 0.174], known from H28), where the caption's best matches for Animals and PedestriansOnRoad sit in
-   groups 6 to 10 in four of six runs. On seeds 30 + 31, a secondary pool, the lead behind the `replicates` is +0.002 at top-1
-   and -0.041 at top-5, and on the locked metric its interval includes 0 under BCa and two-stage clusters with reversed ties;
-   on seeds 27 to 29 the word moves from `not_shown` only under pair-and-seed clusters, which prereg A1 rules out. No variant is a read.
-2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
+   Post hoc and descriptive    Post hoc and descriptive (D47, protocol 0e5bb005, measured, `results/h21/d47-customobstacles-share/report.md`; reported
+   although gate G3 failed, which the protocol says stops the run; recounted by code audit r41,
+   `results/h21/code-audit-20261224-r41.md`; not yet in the NeurIPS mock paper, where it would add one to the 47 post hoc
+   checks): inside CustomObstacles the caption share comes from one group per run that names hitting a static obstacle
+   (Jaccard 0.30 to 0.48 at rank 1 to 3, against B3-behaviour's best 0.18 to 0.20 at rank 9 or 10), so from a better match, not
+   an earlier one. It is spread over the unit's pairs (7 to 10 of 10 must go to bring it to 0, whether removed routes get
+   weight 0 or the pool is rebuilt). It moves by at most 0.004 under the reverse tie order, and the second description round
+   puts it in the same groups.
+   Post hoc and descriptive (D48, protocol ff9cc553, measured, `results/h21/d48-h28-metric-interval/report.md`; recounted by
+   code audit r40, `results/h21/code-audit-20261224-r40.md`; review r53 put it in the NeurIPS mock paper, whose post hoc count
+   is 47): H28's five-seed lead stays `not_shown` under all four interval methods (percentile, BCa, pair-and-seed and
+   two-stage clusters), both tie orders and six percentile bootstrap seeds on the locked rank-averaged metric, and at top-1
+   (+0.014 [-0.015, 0.034]) and top-5 (+0.009 [-0.055, 0.070]). Only top-10 puts it above 0 (+0.106 [0.033, 0.174], known from
+   H28's post hoc order-free score), where the caption's best matches for Animals and PedestriansOnRoad sit in groups 6 to 10
+   in four of six runs. On the secondary pools, the `replicates` lead on seeds 30 + 31 is +0.002 at top-1 and -0.041 at top-5,
+   and its rank-averaged lead includes 0 under BCa and two-stage clusters with reversed ties. The `not_shown` on seeds 27 to 29
+   becomes `replicates` only under pair-and-seed clusters, which prereg A1 rules out. No variant is a read.
+   Post hoc and descriptive (D49, protocol fb468311, measured, `results/h21/d49-h28-other-rivals/report.md`; not yet in the
+   NeurIPS mock paper, where it would add one to the 47 post hoc checks): the caption row ties B3-infraction on seeds 27 to 31
+   because B3-infraction matches it on CustomObstacles (0.346 against 0.352), the unit that carries its lead over
+   B3-behaviour (catch-up +0.026 [0.012, 0.045], more than B3-infraction's whole +0.021 over B3-behaviour); no unit's share
+   of the tie is above or below 0, and it includes 0 with any one seed or unit left out. It trails m23 because of
+   PedestriansOnRoad (share -0.077 [-0.116, -0.025] of -0.048; m23 scores 0.742 there); without that unit the caption row
+   leads m23 at the point on all three fresh pools (+0.034 [-0.016, 0.080]; on seeds 30 + 31, +0.112 [0.040, 0.186]).
+model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
    a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
    query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%
    (`results/h21/chance-floor/chance.json`, `docs/research/comparison-table.md`). m23 fell furthest; m40 fell about as much

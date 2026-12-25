@@ -10,7 +10,7 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ## 2026-12-24 — D48 checked variant words on one draw stream, and one flips on others
 
-Expected: D48's Monte Carlo check (bootstrap seeds 0 to 5) shows its words do not depend on the random draws. What happened (code
+Expected: the post hoc D48's Monte Carlo check (bootstrap seeds 0 to 5) shows its words do not depend on the random draws. What happened (code
 audit r40, `results/h21/code-audit-20261224-r40.md`, measured): that check reran only the percentile method. Rerun on five more
 streams, the pair-and-seed (3a) interval for P3's rank-averaged lead with reversed ties has its lower end at +0.0012 on D48's
 stream and at -0.0009 to +0.0001 on the others, so three of six streams give `not_shown`, not `replicates`. Writing the 3a key as
