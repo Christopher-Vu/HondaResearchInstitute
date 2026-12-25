@@ -3,6 +3,27 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — Code audit r43: D50 recounts, and its "a few pairs" answer is exact
+
+D50 asked how much of H28's caption lead over B3-behaviour (+0.0208 on five fresh SimLingo seeds) rests on single
+Fail2Drive pairs. This audit checked its code against its protocol, recounted every number with a separate scorer, and
+checked each claim in its report (`results/h21/code-audit-20261225-r43.md`). A **leave-one-pair-out** value is the lead
+rescored with one pair's routes removed; a **greedy search** removes, step by step, the pair that lowers the lead most.
+
+- **Every number recounts** (measured). `recount_r43.py` uses only the standard library and shares no scoring code with
+  D50 or the scorers it imports. It matches all 1,570 numbers in `results.json` to 9e-16 and all 3,000 cells of
+  `lopo.csv`, including the greedy set `f2d-32`, `f2d-31`, `f2d-33`. `run.py` follows its protocol with no mismatch.
+- **The answer is exact, not a bound** (measured). D50's greedy search could have missed a smaller set. A search of every
+  set of up to three pairs finds only greedy's set turning the lead to zero or below. Every four-pair set that does it
+  (141 of 677,040) includes `f2d-31` and `f2d-32`, the two FullyBlocked pairs that hold three quarters of the lead.
+- **Two passages need fixing.** The plain reading says the lead turns negative "only when three of FullyBlocked's four
+  scenarios are gone"; with four pairs, 80 sets do it with two. A deviation note says the protocol's two descriptions of
+  one reading do not matter for `f2d-30`; under the protocol's literal words they do, and `f2d-30` becomes that reading's
+  top pair (shift +0.0149 against +0.0073). Neither changes a number, the fixed description or H28's `not_shown`.
+
+Call: **keep**, with the exact replacement text in the audit's part 4; D50's files, `research/findings.md` and the mock
+paper were not edited. Nothing is left unfinished.
+
 ## 2026-12-25 — D50: H28's caption lead rests on a few FullyBlocked pairs, not on one
 
 H28's locked read is `not_shown`: on five fresh SimLingo seeds the caption row leads B3-behaviour by +0.0208, and the
