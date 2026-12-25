@@ -184,8 +184,9 @@ rows 1000 (recount 1000, same keys True), cells 3000, largest difference 8.327e-
  175 ok   f2d-28 and f2d-57 differ by: printed ['0.0002', '0.0002']; recount [0.000181, 0.000156]
  183 ok   lead turns negative only with three FullyBlocked pairs gone: sets of up to 3 pairs: printed True; recount True
  183 FAIL ... and sets of 4 pairs (4-sets at or below 0 without a third FullyBlocked pair): printed 0; recount 80
+ 183 ok   the top four by shift, removed together (none a third FullyBlocked pair): printed [['f2d-32', 'f2d-31', 'f2d-12', 'f2d-90'], '-0.0026']; recount [['f2d-32', 'f2d-31', 'f2d-12', 'f2d-90'], -0.002554]
  184 FAIL 'matches the two routes that remain': it matches both (Jaccard 1): printed True; recount False
  220 ok   hand check: greedy Q_b and Q_i: printed ['-0.034206', '-0.019805']; recount [-0.034206, -0.019805]
  221 ok   hand check: mirror, joint Q_b, joint Q_i: printed ['+0.006102', '+0.000509', '+0.011655']; recount [0.006102, 0.000509, 0.011655]
  237 ok   a 2-pair set that turns the lead negative (exhaustive: count; lowest): printed [0, '+0.0054']; recount [0, 0.005401]
-claims checked 180, failing 2
+claims checked 181, failing 2

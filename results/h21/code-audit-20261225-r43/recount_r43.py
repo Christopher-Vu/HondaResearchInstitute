@@ -332,6 +332,8 @@ def facts(pool: Pool, lopo: dict, readings: dict) -> dict:
         out[f"{reading}_greedy_caption_median_per_unit"] = {
             "full": unit_split(pool, (), reading)["median_per_unit"]["caption"],
             "without_set": unit_split(pool, gset, reading)["median_per_unit"]["caption"]}
+    four = ranked(keep_b["delta"], True)[:4]
+    out["keep_top_four_by_shift"] = {"set": four, "Q_b": values(pool, four, "keep")["Q_b"]}
     out["q_i_readings_largest_difference"] = max(
         abs(lopo["keep"]["without"][p]["Q_i"] - lopo["restrict"]["without"][p]["Q_i"]) for p in pool.pairs)
     return out

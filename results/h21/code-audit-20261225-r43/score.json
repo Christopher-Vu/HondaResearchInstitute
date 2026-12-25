@@ -3029,6 +3029,15 @@
     "F2D_RightConstruction": 0.06213620565968088
    }
   },
+  "keep_top_four_by_shift": {
+   "set": [
+    "f2d-32",
+    "f2d-31",
+    "f2d-12",
+    "f2d-90"
+   ],
+   "Q_b": -0.0025540495138448582
+  },
   "q_i_readings_largest_difference": 0.0
  },
  "restrict_literal": {

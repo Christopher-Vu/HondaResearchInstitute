@@ -268,6 +268,8 @@ def claims(s: dict) -> list[tuple]:
          all(len(set(h) & set(fb_pairs)) >= 3 for k in "123" for h in s["exhaustive"]["keep"][k]["sets"])),
         (183, "... and sets of 4 pairs (4-sets at or below 0 without a third FullyBlocked pair)", 0,
          ex4["at_or_below_zero"] - ex4["with_three_fullyblocked"]),
+        (183, "the top four by shift, removed together (none a third FullyBlocked pair)", [["f2d-32", "f2d-31", "f2d-12", "f2d-90"], "-0.0026"],
+         [f["keep_top_four_by_shift"]["set"], f["keep_top_four_by_shift"]["Q_b"]]),
         (184, "'matches the two routes that remain': it matches both (Jaccard 1)", True,
          f["b3_fullyblocked_jaccard_by_group_after_greedy"][3] == 1.0),
         (220, "hand check: greedy Q_b and Q_i", ["-0.034206", "-0.019805"],
