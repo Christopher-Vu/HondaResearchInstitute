@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — Fact check F5: every claim the NeurIPS mock added since 2026-12-20, four wrong and fixed
+
+A fact check judges each printed claim against the file that decides it: supported, wrong, or unsupported. The last full checks
+of the NeurIPS mock paper were on 2026-12-20, and reviews r44 to r55 have changed it since. F5 checked every sentence that is
+not word for word in the versions those checks read. Four sessions did it. Two stopped at the usage limit and one at a proxy
+error, so this one applied their saved work, reran all of it from scratch and finished it. The report, the claim table and the
+scripts are in `results/h21/factcheck-mock-20261225/`.
+
+- **Measured: 427 claims, 423 supported, 4 wrong, 0 unsupported.** A coverage check found 346 changed sentences. Every one holds a
+  claim row, is layout, or is a heading whose claims are judged in the next row.
+- **The four wrong claims are fixed, each with a source comment.** (1) "The infraction log loses at most 0.27": the largest fall is
+  0.2711, so it now says "about". (2) The H27b table's caption said the protocol named every other reading before the drives. It
+  named every pool but only one of the table's intervals. (3) Checklist item 2 said the post hoc checks all come from
+  `results/h21/` apart from one folder. Two H28 looks are under `results/h28/`. (4) Checklist item 12 said the paper states no
+  licence elsewhere. Item 5 states the repository's own MIT licence, so it now says "no asset's licence".
+- **Two saved fixes were changed before they were kept.** The item 2 fix missed H28's order-free check, and its folder list put
+  a comma at the start of a line in the PDF. The longer item 12 wording pushed the checklist onto a 30th page.
+- **Review r55 landed on main during the check.** Its three changed sentences about D48 and the code audits were judged too, and
+  all are supported. For one of them, the audit's own scorer was rerun, and it gives the same numbers (measured).
+
+The paper builds with 29 pages. The body still ends on page 9, with 0 undefined references and 0 overfull boxes. Nothing
+was left unfinished. If main changes the mock again before this lands, rerun `recount.py` with its `NEW` commit moved forward,
+and its coverage check will list the new sentences.
+
 ## 2026-12-25 — D50: H28's caption lead rests on a few FullyBlocked pairs, not on one
 
 H28's locked read is `not_shown`: on five fresh SimLingo seeds the caption row leads B3-behaviour by +0.0208, and the
