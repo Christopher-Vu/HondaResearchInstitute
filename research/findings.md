@@ -43,13 +43,20 @@ and the files tagged inline. This file only says what they mean together; every 
    in four of six runs. On the secondary pools, the `replicates` lead on seeds 30 + 31 is +0.002 at top-1 and -0.041 at top-5,
    and its rank-averaged lead includes 0 under BCa and two-stage clusters with reversed ties. The `not_shown` on seeds 27 to 29
    becomes `replicates` only under pair-and-seed clusters, which prereg A1 rules out. No variant is a read.
-   Post hoc and descriptive (D49, protocol fb468311, measured, `results/h21/d49-h28-other-rivals/report.md`; review r54 put
-   it in the NeurIPS mock paper, which now counts 49 reported post hoc checks and at least eight more that it does not report):
+   Post hoc and descriptive (D49, protocol fb468311, measured, `results/h21/d49-h28-other-rivals/report.md`; recounted by
+   code audit r42, `results/h21/code-audit-20261224-r42.md`; review r54 put it in the NeurIPS mock paper, which now counts 49
+   reported post hoc checks and at least eight more that it does not report):
    the caption row ties B3-infraction on seeds 27 to 31 because B3-infraction matches it on CustomObstacles (0.346 against
    0.352), the unit that carries its lead over B3-behaviour (catch-up +0.026 [0.012, 0.045], more than B3-infraction's whole +0.021 over B3-behaviour); no unit's share
    of the tie is above or below 0, and it includes 0 with any one seed or unit left out. It trails m23 because of
    PedestriansOnRoad (share -0.077 [-0.116, -0.025] of -0.048; m23 scores 0.742 there); without that unit the caption row
    leads m23 at the point on all three fresh pools (+0.034 [-0.016, 0.080]; on seeds 30 + 31, +0.112 [0.040, 0.186]).
+   Post hoc and descriptive (D50, protocol e1da2892, measured, `results/h21/d50-h28-pair-influence/report.md`; not yet in
+   the NeurIPS mock paper, where it would raise the post hoc count from 49 to 50): no single Fail2Drive pair carries H28's
+   five-seed lead (leaving one of 100 out leaves +0.013 to +0.031), but two FullyBlocked pairs hold up three quarters of it
+   (+0.015 of +0.021), and with three of that type's four pairs removed it is -0.034, mostly through a one-route B3-behaviour
+   group (greedy, groups fixed; both of code audit r38's readings agree); CustomObstacles' share is spread over its ten
+   pairs, which pull both ways.
 2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
    a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
    query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%

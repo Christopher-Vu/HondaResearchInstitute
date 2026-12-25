@@ -8,6 +8,35 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-25 — D50's greedy set turned H28's lead negative mostly through a one-route B3-behaviour group
+
+Expected: the post hoc D50's greedy search, which removes Fail2Drive pairs one at a time until the caption lead over
+B3-behaviour reaches 0, shows which pairs the lead rests on. What happened (D50, `results/h21/d50-h28-pair-influence/report.md`,
+measured): the third removal, `f2d-33`, took the lead from +0.0054 to -0.034, but the caption row fell only from 0.161 to 0.157
+while B3-behaviour rose from 0.155 to 0.191. B3-behaviour's fourth stored group is one failing FullyBlocked route of `f2d-30`
+(seed 28). With three of FullyBlocked's four pairs gone, the unit keeps only `f2d-30`'s 2 failing routes, that group matches half
+of them, and B3-behaviour's FullyBlocked score jumps from 0.062 to 0.358. So a unit that has almost emptied out decides the sign.
+What we did: D50 reports the set size (3, "rests on a few pairs") and names this cause; consistency r15's findings line says
+"mostly through a one-route B3-behaviour group". A removal study on fixed groups should print each unit's score at each step and
+say when a unit has only a few routes left.
+
+---
+
+## 2026-12-25 — The post hoc D49 stated two of its words on one draw stream, and two report sentences contradicted its tables
+
+Expected: the post hoc D49's interval words, read with bootstrap seed 0, hold on other streams, and its prose says what its
+tables say. What happened (code audit r42, `results/h21/code-audit-20261224-r42.md`, measured): with seed 42 three interval
+words change, two of them D49's own. PedestriansOnRoad's share of caption minus m23 on seeds 27 to 29 is *below 0* in 9 of 12
+streams, and caption minus m23 without CustomObstacles on seeds 27 to 31 in 7 of 12. All four ends that moved were in D49's list
+of ends within 0.008 of 0, so the band rule caught them, but the report stated the first without that caution. Separately, two
+prose sentences contradicted D49's own tables (CustomObstacles' catch-up on seeds 30 + 31 is more than the whole lead, not
+"nearly all of it"; on seeds 27 to 31 it is the carrier for caption minus m23, not also a share), and Answer 3 left out two
+word changes that the protocol says to name. What we did: consistency r15 applied r42's replacement text to D49's report. A
+word that rests on an end inside the band should say so where it is stated, and the prose should be compared with the tables
+before the report is committed.
+
+---
+
 ## 2026-12-25 — The mock paper's post hoc count read as every look at the fresh pools, but it counted only the checks it reports
 
 Expected: "the 47 post hoc checks" in the NeurIPS mock is the number of post hoc looks at the dev pool and fresh seeds, so a
