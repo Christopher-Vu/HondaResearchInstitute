@@ -3,8 +3,10 @@
 Written from docs/research/experiments/d48-h28-metric-interval/protocol.md and H28's protocol text. It imports nothing from
 D48, H28, H27, score_views, bca-floor, D46 or r37; it only loads the same input files. One thing is taken from code, not text:
 the RNG call that defines "H27's 2,000 pair draws" (`rng.integers(0, n, (draws, n))` over the sorted cluster keys,
-score_views.build_pool), so that the locked draws can be rebuilt and compared at 1e-9. The own-seed draws use a different
-construction (multinomial counts) and only show Monte Carlo agreement.
+score_views.build_pool), so that the locked draws can be rebuilt and compared at 1e-9. The 3a cluster key's spelling,
+"pair|seed" (D48 run.py:78), is also taken from code, since the sorted order of the keys fixes which cluster each pick hits;
+the tuple order is scored beside it. The own-seed draws use a different construction (multinomial counts) and only show
+Monte Carlo agreement. `streams` (BCa, 3a and 3b at seeds 1 to 5) is an own Monte Carlo check, not in D48's protocol.
 
     OMP_NUM_THREADS=2 PYTHONPATH=src /opt/miniconda3/bin/python results/h21/code-audit-20261224-r40/score_r40.py
 """
@@ -146,13 +148,15 @@ def row_score(stacked: np.ndarray) -> np.ndarray:
 
 def median_run_split(stacked: np.ndarray) -> tuple[np.ndarray, bool]:
     """Point per-unit scores whose mean is the row score: the median run's, or the mean of the two middle runs.
-    Also says whether the middle runs' means are tied with a neighbour (then the choice of run is not unique)."""
-    means = stacked[:, :, 0].mean(axis=1)
+    Also says whether the split is not unique: an unchosen run ties a middle run's mean but has other per-unit scores."""
+    point = stacked[:, :, 0]
+    means = point.mean(axis=1)
     order = np.argsort(means, kind="stable")
     n = len(means)
     middle = [order[(n - 1) // 2], order[n // 2]]
-    tied = n > 1 and len(np.unique(np.round(means, 15))) < n
-    return stacked[middle, :, 0].mean(axis=0), bool(tied)
+    tied = any(abs(means[r] - means[k]) < 1e-12 and not np.allclose(point[r], point[k])
+               for r in range(n) if r not in middle for k in middle)
+    return point[middle].mean(axis=0), bool(tied)
 
 
 # ---------- draws ----------
@@ -204,6 +208,9 @@ def schemes(routes: list[dict], pool_index: int) -> dict[str, np.ndarray]:
     out["own"] = cluster_weights(pairs, counts_multinomial(n_pairs, OWN_SEED + pool_index))
     out["own_pair_and_seed"] = cluster_weights(tuple_keys, counts_multinomial(len(set(tuple_keys)), OWN_SEED + 10 + pool_index))
     out["own_two_stage"] = two_stage(routes, out["own"], np.random.default_rng([OWN_SEED, pool_index]))
+    for seed in MC_SEEDS[1:]:  # own Monte Carlo check of the variant methods; not in D48's protocol
+        out[f"pair_and_seed_seed{seed}"] = cluster_weights(string_keys, counts_integers(len(set(string_keys)), seed))
+        out[f"two_stage_seed{seed}"] = two_stage(routes, out[f"seed{seed}"], np.random.default_rng([STAGE2, pool_index, seed]))
     out["jackknife"] = jackknife(routes)
     return out
 
@@ -247,7 +254,7 @@ def contrast(scored: dict, caption: str, rival: str, metric: str, n_routes: int,
     diff = {k: row_score(s[caption][metric]) - row_score(s[rival][metric]) for k, s in scored.items()}
     cell = {"delta": float(diff["seed0"][0])}
     for k in ("seed0", "pair_and_seed", "pair_and_seed_tuple_order", "two_stage", "own", "own_pair_and_seed",
-              "own_two_stage", *[f"seed{s}" for s in MC_SEEDS[1:]]):
+              "own_two_stage", *[f"{m}seed{s}" for s in MC_SEEDS[1:] for m in ("", "pair_and_seed_", "two_stage_")]):
         cell[k] = percentile(diff[k])
         assert abs(diff[k][0] - cell["delta"]) < 1e-15, k
     cell["bca"] = bca(cell["delta"], diff["seed0"][1:], diff["jackknife"])
@@ -262,6 +269,14 @@ def contrast(scored: dict, caption: str, rival: str, metric: str, n_routes: int,
     cell["sides"] = {m: side(v) for m, v in methods.items()}
     cell["words"] = {m: decide(n_routes, n_units, 0.0, v) for m, v in methods.items()}
     cell["beyond_mc"] = {m: [abs(v[i] - cell["seed0"][i]) > cell["mc_range"][i] for i in (0, 1)] for m, v in methods.items()}
+    later = MC_SEEDS[1:]
+    streams = {"percentile": [cell[f"seed{s}"] for s in MC_SEEDS],
+               "bca": [cell["bca"]["interval"]] + [bca(cell["delta"], diff[f"seed{s}"][1:], diff["jackknife"])["interval"]
+                                                    for s in later],
+               "pair_and_seed": [cell["pair_and_seed"]] + [cell[f"pair_and_seed_seed{s}"] for s in later],
+               "two_stage": [cell["two_stage"]] + [cell[f"two_stage_seed{s}"] for s in later]}
+    cell["streams"] = {m: {"intervals": v, "range": np.ptp(np.array(v), axis=0).tolist(),
+                           "words": sorted({decide(n_routes, n_units, 0.0, e) for e in v})} for m, v in streams.items()}
     return cell
 
 

@@ -28,9 +28,9 @@ numbers compared 2716, other leaves 1532, mismatches 0
 == 2. my own gate against H28's stored read-*.json, order-free-*.json and r37 (D48 gate block beside it)
 P5 mine {'values': 52, 'largest': 6.938893903907228e-17, 'word': 'not_shown', 'stored_word': 'not_shown', 'units_match_stored': True, 'r37_reversed': 4.2915228935444527e-07, 'top10_cells_identical_under_reversed_ties': True, 'split_sum_error': 5.551115123125783e-17, 'median_run_ties': []}
 P5 D48  {'largest_difference': 5.551115123125783e-17, 'values_checked': 52, 'largest_sum_error': 1.1102230246251565e-16, 'word': 'not_shown', 'stored_word': 'not_shown', 'r37_reversed_difference': 4.2915228935444527e-07, 'top10_tie_change': 0.0}
-P3 mine {'values': 44, 'largest': 5.551115123125783e-17, 'word': 'not_shown', 'stored_word': 'not_shown', 'units_match_stored': True, 'r37_reversed': 3.409765623740846e-07, 'top10_cells_identical_under_reversed_ties': True, 'split_sum_error': 2.7755575615628914e-17, 'median_run_ties': ['top1/caption', 'top1/caption_reversed', 'top10/caption', 'top10/caption_reversed', 'top5/caption', 'top5/caption_reversed']}
+P3 mine {'values': 44, 'largest': 5.551115123125783e-17, 'word': 'not_shown', 'stored_word': 'not_shown', 'units_match_stored': True, 'r37_reversed': 3.409765623740846e-07, 'top10_cells_identical_under_reversed_ties': True, 'split_sum_error': 2.7755575615628914e-17, 'median_run_ties': []}
 P3 D48  {'largest_difference': 2.7755575615628914e-17, 'values_checked': 44, 'largest_sum_error': 1.1102230246251565e-16, 'word': 'not_shown', 'stored_word': 'not_shown', 'r37_reversed_difference': 3.409765623740846e-07, 'top10_tie_change': 0.0}
-P2 mine {'values': 44, 'largest': 5.551115123125783e-17, 'word': 'replicates', 'stored_word': 'replicates', 'units_match_stored': True, 'r37_reversed': 3.857559071314756e-07, 'top10_cells_identical_under_reversed_ties': True, 'split_sum_error': 5.551115123125783e-17, 'median_run_ties': ['top10/caption', 'top10/caption_reversed']}
+P2 mine {'values': 44, 'largest': 5.551115123125783e-17, 'word': 'replicates', 'stored_word': 'replicates', 'units_match_stored': True, 'r37_reversed': 3.857559071314756e-07, 'top10_cells_identical_under_reversed_ties': True, 'split_sum_error': 5.551115123125783e-17, 'median_run_ties': []}
 P2 D48  {'largest_difference': 2.7755575615628914e-17, 'values_checked': 44, 'largest_sum_error': 1.1102230246251565e-16, 'word': 'replicates', 'stored_word': 'replicates', 'r37_reversed_difference': 3.8575590714014923e-07, 'top10_tie_change': 0.0}
 
 == 3. decision table and statements, rebuilt from my cells
@@ -56,3 +56,86 @@ reversed-tie lead rows that differ from the locked ones (section 3 lists only th
   | P3 | rank-averaged | +0.047 [-0.065, +0.117] | [-0.088, +0.112] | [+0.001, +0.097] (lo/hi) | [-0.056, +0.121] (hi) | 0.0295 / 0.0046 |
   | P3 | top-5 | +0.084 [-0.069, +0.183] | [-0.076, +0.180] | [+0.016, +0.154] (lo/hi) | [-0.052, +0.189] | 0.0409 / 0.0071 |
   | P2 | rank-averaged | +0.045 [+0.005, +0.097] | [-0.006, +0.086] (lo/hi) | [+0.006, +0.093] (hi) | [-0.005, +0.108] (lo/hi) | 0.0043 / 0.0032 |
+
+== 6. own Monte Carlo of BCa, 3a and 3b: seed 0 (D48's draws) and seeds 1-5 (own streams)
+cells whose word changes over the six streams:
+  percentile []
+  bca (2)
+    P2/locked/B3_infraction/top10: ['not_shown', 'replicates'], ends by stream [[0.012, 0.1892], [-0.0047, 0.1852], [0.0092, 0.1785], [-0.0003, 0.1833], [0.0082, 0.1855], [0.0095, 0.1858]]
+    P2/reversed/B3_infraction/top10: ['not_shown', 'replicates'], ends by stream [[0.012, 0.1892], [-0.0047, 0.1852], [0.0092, 0.1785], [-0.0003, 0.1833], [0.0082, 0.1855], [0.0095, 0.1858]]
+  pair_and_seed (1)
+    P3/reversed/B3_behaviour/rank_averaged: ['not_shown', 'replicates'], ends by stream [[0.0012, 0.0973], [-0.0001, 0.0986], [-0.0009, 0.0958], [0.0001, 0.0955], [0.0001, 0.0978], [-0.0006, 0.0961]]
+  two_stage (6)
+    P5/locked/B3_infraction/top1: ['not_shown', 'replicates'], ends by stream [[-0.0002, 0.0608], [0.0017, 0.0609], [0.0016, 0.0613], [0.0004, 0.0613], [0.0002, 0.0618], [0.0007, 0.0635]]
+    P5/locked/m23/top5: ['not_shown', 'reversed'], ends by stream [[-0.1799, -0.003], [-0.1807, -0.0048], [-0.1789, -0.0031], [-0.1799, -0.0071], [-0.1831, -0.003], [-0.1832, 0.0016]]
+    P5/reversed/B3_infraction/top1: ['not_shown', 'replicates'], ends by stream [[-0.0002, 0.0608], [0.0017, 0.0609], [0.0016, 0.0613], [0.0004, 0.0613], [0.0002, 0.0618], [0.0007, 0.0635]]
+    P5/reversed/m23/top5: ['not_shown', 'reversed'], ends by stream [[-0.1799, -0.003], [-0.1807, -0.0048], [-0.1789, -0.0031], [-0.1799, -0.0071], [-0.1831, -0.003], [-0.1832, 0.0016]]
+    P2/locked/B3_infraction/top5: ['not_shown', 'reversed'], ends by stream [[-0.1533, -0.0062], [-0.1554, 0.0016], [-0.1534, -0.0041], [-0.1523, -0.0002], [-0.1524, -0.0011], [-0.1544, -0.0034]]
+    P2/reversed/B3_infraction/top5: ['not_shown', 'reversed'], ends by stream [[-0.1533, -0.0062], [-0.1554, 0.0016], [-0.1534, -0.0041], [-0.1523, -0.0002], [-0.1524, -0.0011], [-0.1544, -0.0034]]
+lead cells differing from the stored word, by stream:
+   [32, 31, 31, 32, 32, 31]
+lead 'beyond Monte Carlo' flags [D48 ruler: percentile range; ruler plus the variant's own six-stream range]:
+  bca [28, 10]
+  pair_and_seed [40, 34]
+  two_stage [30, 12]
+
+== 7. the report's worded claims, checked against my numbers
+ok  report.md:11: gate: 140 values, largest difference 6e-17
+      found 140, 5.6e-17
+NO  report.md:18, check.py:118: check.py matches all 72 point scores (3 pools, 6 rows, 4 metrics)
+      found results.json holds 60 point scores: 3 pools x 5 rows x 4 metrics
+ok  report.md:42: tie order moves the caption's rank-averaged score by -0.005, -0.004, -0.011
+      found {'P5': -0.0052, 'P3': -0.0036, 'P2': -0.0114}
+ok  report.md:43: top-1, top-5 and top-10 points do not change on any pool
+      found largest change 0.0
+ok  report.md:43: only the P3 top-5 percentile ends move (0.002 and 0.004)
+      found {('P3', 'top5'): [0.0017, 0.0035]}
+NO  report.md:162: on P3 top-5 the ends move by at most 0.004 (section 3 covers all four methods)
+      found {'percentile': [0.0017, 0.0035], 'bca': [0.0117, 0.0027], 'pair_and_seed': [0.001, 0.0007], 'two_stage': [0.0011, 0.0042]}
+ok  report.md:173: P2 caption Animals 0.287 -> 0.230 with reversed ties
+      found [0.287, 0.23]
+ok  report.md:37, 149: no BCa end is unstable; every level lies between 0.006 and 0.994
+      found levels 0.0063 to 0.9938, unstable 0
+ok  report.md:150: z0 runs from -0.18 to +0.25
+      found -0.183 to +0.247
+ok  report.md:150: P2 rank-averaged and top-10 (z0 -0.17 to -0.18): BCa pulls both ends down
+      found {'locked/rank_averaged': (-0.171, [-0.0105, -0.0108]), 'locked/top10': (-0.169, [-0.021, -0.0253]), 'reversed/rank_averaged': (-0.183, [-0.0113, -0.011]), 'reversed/top10': (-0.169, [-0.021, -0.0253])}
+ok  report.md:38-39: on P3, 3a's ends move beyond Monte Carlo error in every cell
+      found 8 of 8
+ok  report.md:40-41: the locked P5 ends move by at most 0.006 (lower) and 0.004 (upper) over seeds 0 to 5
+      found {'rank_averaged': [0.0058, 0.0035], 'top1': [0.0017, 0.001], 'top5': [0.0093, 0.0042], 'top10': [0.0064, 0.0055]}
+NO  report.md:40-41: same sentence read over all four P5 metrics
+      found {'rank_averaged': [0.0058, 0.0035], 'top1': [0.0017, 0.001], 'top5': [0.0093, 0.0042], 'top10': [0.0064, 0.0055]}
+ok  report.md:151: 3a is narrower than the locked interval in every lead cell
+      found 24 of 24
+ok  report.md:151: both 3a ends beyond Monte Carlo error in 16 of 24 lead cells
+      found 16 of 24
+ok  report.md:153: 3b wider in 18 of 24 lead cells, not P3 rank-averaged, top-5, top-10
+      found 18 of 24; not wider: [('P3', 'locked', 'rank_averaged'), ('P3', 'locked', 'top5'), ('P3', 'locked', 'top10'), ('P3', 'reversed', 'rank_averaged'), ('P3', 'reversed', 'top5'), ('P3', 'reversed', 'top10')]
+ok  report.md:154: 3b's upper end beyond Monte Carlo error in 19 of 24
+      found 19 of 24
+ok  report.md:155: largest MC range of any locked end is 0.041 (P3 lead, top-5 lower, reversed ties)
+      found (0.04088424418625976, 'P3', 'reversed', 'B3_behaviour', 'top5', 'lower')
+ok  report.md:156: P3's lead lower ends on rank-averaged, top-5, top-10 are the noisiest (0.022 to 0.041)
+      found [0.0409, 0.0386, 0.0295, 0.0281, 0.022, 0.022]; six largest lead ends [(0.0409, 'P3', 'top5', 0), (0.0386, 'P3', 'top5', 0), (0.0295, 'P3', 'rank_averaged', 0), (0.0281, 'P3', 'rank_averaged', 0), (0.022, 'P3', 'top10', 0), (0.022, 'P3', 'top10', 0)]
+ok  report.md:124: the caption leads at top-1 on CustomObstacles and FullyBlocked on every pool
+      found True
+NO  report.md:125: on P5 its first group matches nothing in Animals, BadParking, PedestriansOnRoad (0.000)
+      found median-run split 0.000: True; runs (of 6) whose first group scores 0: {'Animals': 4, 'BadParking': 4, 'PedestriansOnRoad': 4}
+ok  report.md:125: where B3-behaviour's first group does (0.051 to 0.076)
+      found [0.076, 0.051, 0.059]
+ok  report.md:33-34: best Animals and PedestriansOnRoad match in groups 6-10 in four of six P5 runs, all six on P2
+      found {'P5': {'Animals': 4, 'PedestriansOnRoad': 4}, 'P2': {'Animals': 6, 'PedestriansOnRoad': 6}}
+ok  report.md:215-217: rank-averaged secondary sides differ from H28's only for P5 minus m23 under 3a
+      found ['P5/locked/m23/pair_and_seed [-0.082, -0.013]', 'P5/reversed/m23/pair_and_seed [-0.085, -0.017]']
+ok  report.md:217: top-5 below B3-infraction on P5 and P2 and below m23 on P5, under every method
+      found below in some cell: [('P2', 'B3_infraction'), ('P5', 'B3_infraction'), ('P5', 'm23')]; below in every method and tie: True
+ok  report.md:217-218: top-1 above B3-infraction on all pools except 3b on P5 (lower end -0.0002)
+      found ['P5/locked/two_stage [-0.0002, 0.0608]', 'P5/reversed/two_stage [-0.0002, 0.0608]']
+ok  report.md:209-212: P5: the dependent (not stable) statements
+      found {'metric': ['locked/bca', 'locked/pair_and_seed', 'locked/percentile', 'locked/two_stage', 'reversed/bca', 'reversed/pair_and_seed', 'reversed/percentile', 'reversed/two_stage'], 'method': [], 'tie': [], 'seed': []}
+ok  report.md:209-212: P3: the dependent (not stable) statements
+      found {'metric': ['locked/pair_and_seed', 'reversed/pair_and_seed'], 'method': ['locked/rank_averaged', 'locked/top1', 'locked/top5', 'reversed/rank_averaged', 'reversed/top1', 'reversed/top5'], 'tie': [], 'seed': []}
+ok  report.md:209-212: P2: the dependent (not stable) statements
+      found {'metric': ['locked/bca', 'locked/pair_and_seed', 'locked/percentile', 'locked/two_stage', 'reversed/bca', 'reversed/pair_and_seed', 'reversed/percentile', 'reversed/two_stage'], 'method': ['reversed/rank_averaged'], 'tie': ['rank_averaged/bca', 'rank_averaged/two_stage'], 'seed': []}
+claims checked 29, not borne out 4
