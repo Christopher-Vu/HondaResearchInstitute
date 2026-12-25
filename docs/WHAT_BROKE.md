@@ -14,8 +14,8 @@ Expected: `python -m pytest -q` runs every test in the repo, so a full run after
 branch broke. What happened (health check T2, `results/h21/test-health-20261224-t2/report.md`, measured): `pytest.ini` has
 `testpaths = tests`, and 22 tracked test files (156 tests) sit in `results/h21/*/`, 21 of them named `test_run.py`. The suite
 skips them without a word, and since the orchestrator runs only the tests a worker names, nothing runs them after they land.
-They cannot simply join one pytest run: the shared names give 20 collection errors, and `--import-mode=importlib` still
-gives 2 errors and 13 failures, because several files load their script under the same module name `run`. What we did: ran
+They cannot simply join one pytest run: the shared names give 20 collection errors. `--import-mode=importlib` gives 2, and 13
+failures once those two files are left out, because several files load their script under the same module name `run`. What we did: ran
 each file in its own process (all 156 pass) and proposed that landing do the same, and that new checks keep their tests in
 `tests/`. No test was moved.
 
