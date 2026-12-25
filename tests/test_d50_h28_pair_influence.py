@@ -54,17 +54,20 @@ def test_gate_passes(loaded):
 
 
 def test_top_keep_pair_by_hand_under_both_readings(loaded):
+    """The protocol's pair (the top one under keep), and f2d-30, whose removal makes two B3-behaviour groups equal,
+    so the readings differ."""
     model, runs, units, _ = loaded
     keep = run.leave_one_out(run.Scorer(model, runs, units, "keep"))
     delta = {p: keep["Q_b"]["full"] - w for p, w in keep["Q_b"]["without"].items()}
     top = run.pi.order(delta, largest=True)[0]
-    restrict = run.Scorer(model, runs, units, "restrict").values([{top}])
-    computed = {"keep": {q: keep[q]["without"][top] for q in run.RIVAL},
-                "restrict": {q: float(restrict[q][0]) for q in run.RIVAL}}
-    for reading in run.READINGS:
-        for q, rival in run.RIVAL.items():
-            by_hand = lead_by_hand(model, runs, units, top, reading, rival)
-            assert abs(computed[reading][q] - by_hand) < 1e-12, (reading, q, top)
+    for pair in (top, "f2d-30"):
+        restrict = run.Scorer(model, runs, units, "restrict").values([{pair}])
+        computed = {"keep": {q: keep[q]["without"][pair] for q in run.RIVAL},
+                    "restrict": {q: float(restrict[q][0]) for q in run.RIVAL}}
+        for reading in run.READINGS:
+            for q, rival in run.RIVAL.items():
+                by_hand = lead_by_hand(model, runs, units, pair, reading, rival)
+                assert abs(computed[reading][q] - by_hand) < 1e-12, (reading, q, pair)
 
 
 class AdditiveToy:

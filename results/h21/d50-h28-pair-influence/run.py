@@ -65,23 +65,29 @@ class Scorer:
     def weights(self, removals: list[frozenset]) -> np.ndarray:
         return np.array([[float(p not in removed) for p in self.pair_of] for removed in removals])
 
-    def rows(self, removals: list[frozenset]) -> dict[str, np.ndarray]:
+    def stacked(self, removals: list[frozenset]) -> dict[str, np.ndarray]:
+        """Each row's (runs, units, removals) rank-averaged scores."""
         if self.reading == "keep":
             weights = self.weights(removals)
-            return {row: d48.row_score(d48.unit_scores(self.model, weights, runs, self.units)["rank_averaged"])
+            return {row: d48.unit_scores(self.model, weights, runs, self.units)["rank_averaged"]
                     for row, runs in self.runs.items()}
-        out = {row: np.zeros(len(removals)) for row in self.runs}
-        for i, removed in enumerate(removals):
+        out = {row: [] for row in self.runs}
+        for removed in removals:
             reduced = type(self.model)(self.model.name, [r for r, p in zip(self.model.routes, self.pair_of)
                                                          if p not in removed])
             ones = np.ones((1, len(reduced.routes)))
             for row, runs in self.runs.items():
-                out[row][i] = d48.row_score(d48.unit_scores(reduced, ones, runs, self.units)["rank_averaged"])[0]
-        return out
+                out[row].append(d48.unit_scores(reduced, ones, runs, self.units)["rank_averaged"])
+        return {row: np.concatenate(v, axis=2) for row, v in out.items()}
+
+    def unit_split(self, removed) -> dict[str, dict[str, float]]:
+        """Each row's per-unit point scores without the removed pairs; the caption's are D46's median-run split."""
+        return {row: dict(zip(self.units, d46.median_run_unit_scores(s)[:, 0].tolist()))
+                for row, s in self.stacked([frozenset(removed)]).items()}
 
     def values(self, removals: list) -> dict[str, np.ndarray]:
         """Q_b, Q_i and each row's own score, one value per removal set."""
-        rows = self.rows([frozenset(r) for r in removals])
+        rows = {row: d48.row_score(s) for row, s in self.stacked([frozenset(r) for r in removals]).items()}
         return {**{q: rows["caption"] - rows[rival] for q, rival in RIVAL.items()},
                 **{f"score:{row}": v for row, v in rows.items()}}
 
@@ -204,6 +210,8 @@ def summary(scorer: Scorer, cells: dict, q: str, h: float, failing: dict) -> dic
            "top_k": top_k(scorer, q, full, ranked, h), "greedy": greedy(scorer, q, full, lower=True)}
     if full <= 0:
         out["greedy_mirror"] = greedy(scorer, q, full, lower=False)
+    for found in (out[k] for k in ("greedy", "greedy_mirror") if k in out and out[k]["set"]):
+        found["unit_scores"] = {"full": scorer.unit_split(()), "without_set": scorer.unit_split(found["set"])}
     out["outcome"] = outcome(full, out["greedy"]["size"])
     return out
 
