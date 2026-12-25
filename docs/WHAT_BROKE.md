@@ -8,6 +8,19 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-24 — The full test suite does not run the 156 tests kept in `results/h21/*/`
+
+Expected: `python -m pytest -q` runs every test in the repo, so a full run after landing catches any check that a later
+branch broke. What happened (health check T2, `results/h21/test-health-20261224-t2/report.md`, measured): `pytest.ini` has
+`testpaths = tests`, and 22 tracked test files (156 tests) sit in `results/h21/*/`, 21 of them named `test_run.py`. The suite
+skips them without a word, and since the orchestrator runs only the tests a worker names, nothing runs them after they land.
+They cannot simply join one pytest run: the shared names give 20 collection errors. `--import-mode=importlib` gives 2, and 13
+failures once those two files are left out, because several files load their script under the same module name `run`. What we did: ran
+each file in its own process (all 156 pass) and proposed that landing do the same, and that new checks keep their tests in
+`tests/`. No test was moved.
+
+---
+
 ## 2026-12-24 — The mock paper's "about four free lines" on page 9 hold only one added line
 
 Expected: review r51 left about four free lines at the foot of page 9, so cite audit r39's two related-work additions (three
