@@ -187,8 +187,8 @@ For `docs/JOURNAL.md`:
 
 > ## 2026-12-24 — Health check T2: does main still pass and reproduce?
 >
-> The orchestrator now runs only the tests each worker names, and about 40 branches had landed since the last full check, so
-> this session ran everything again at 16ef150a. The full suite passes apart from three tests that need ports and `/tmp`,
+> The orchestrator now runs only the tests each worker names, and 130 commits (24 of them merges) had landed since the last
+> full check, so this session ran everything again at 16ef150a. The full suite passes apart from three tests that need ports and `/tmp`,
 > which the laptop sandbox refuses; they pass outside it. The four newest post hoc checks, D45 to D48, were rerun into a
 > scratch folder, and none of their 8,540 stored numbers moved. Every named protocol commit comes before its report. The one
 > real gap is that 22 test files under `results/h21/` (156 tests) are outside the folder pytest collects, so nothing runs them
