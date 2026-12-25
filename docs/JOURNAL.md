@@ -51,6 +51,28 @@ restart merged that work, copied in the unfinished scripts and reran every numbe
 The call is **keep**, with exact replacement text for four report sentences and one optional nit for the paper. None of it
 was applied: D49's files, `research/findings.md` and the paper are for their owners. Unverified: the stored groups and
 route outcomes were not rebuilt, and the draw layout is taken from H27's code because no text fixes it.
+## 2026-12-25 — Review round 55: two D48 clauses made exact, SEDE does not fit, Attaoui et al. kept for Jerry to check
+
+This round of the hostile mock review (`results/h21/review-20261225-r55.md`) finished the two audits that r54 left to their
+owners: code audit r40 of D48 and cite audit r40. The mock paper is an agent draft for internal review, not the real paper. H28
+stays "not shown" everywhere, and the post hoc count stays 49.
+
+- **Two D48 sentences in Appendix E now say exactly what the numbers show** (concerns 357 and 358). D48 is a post hoc check of
+  whether H28's caption result depends on the metric, the interval method or the order of equal-size groups. One clause about
+  seeds 30 and 31 read as if it covered the top-1 and top-5 scores, but it is true only of the locked score, so it now says so.
+  Another clause rested on one random draw stream. Code audit r40 found that one of its cells clears 0 on only three of six
+  bootstrap seeds (measured), and the paper now says that too.
+- **SEDE is not added.** SEDE is a related work by the same group as HUDD. It was fetched again from Crossref, OpenAlex and arXiv.
+  Its one sentence makes the paper 30 pages and pushes the body onto page 10 (measured in a scratch copy), so it stays out.
+- **The Attaoui et al. sentence is kept, and it is a judgment call for Jerry.** "Nine failure causes injected into automotive
+  images" is in the authors' arXiv version, posted two days after the journal accepted the paper, but not in the journal's
+  abstract. The journal's PDF is open access but blocks automated downloads. A person with a browser can check it in a minute. The
+  comment in `main.tex` gives a shorter sentence to use if the check fails.
+- **D49's numbers were checked again, and all match**, so no D49 sentence changed. D50 has not landed and is not printed.
+
+The build is clean: 29 pages, the body still ends on page 9 at the same line, 0 undefined references and 0 overfull boxes. Items
+that need Savio stay carried. Code audit r40's corrections to D48's own report, and the stale counts in `docs/STATUS.md` and
+`research/findings.md`, are for D48's owner and the next consistency round.
 
 ## 2026-12-25 — Review round 54: D47 and D49 in the mock paper, and the post hoc count says what it counts
 
