@@ -1,0 +1,8 @@
+== part 1: results.json, leaf by leaf
+numbers compared 1570, largest difference 8.882e-16, over 0.0001: 0
+names, words, lists and flags compared 119, unequal: 0
+leaves with no recount: 0 []
+leaves not recounted by design: 7 (['gate/keep_rows_equal_d48_jackknife', 'gate/tolerance', 'label', 'protocol', 'protocol_commit', 'reading', 'seconds'])
+
+== part 2: lopo.csv
+rows 1000 (recount 1000, same keys True), cells 3000, largest difference 8.327e-17, over 0.0001: 0
