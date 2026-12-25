@@ -33,6 +33,18 @@ line. A gate that checks an equivalence should check it on every case the study 
 
 ---
 
+## 2026-12-24 — Consistency round 12's check passed on its own branch and failed on main once review r52 had landed
+
+Expected: round 12's `check.py` to give 0 failures in its owned files on main, as it did on its branch. What happened
+(measured: the check run on snapshots of 0584d7f5^2 and 0584d7f5): 0 failed on the branch tip, 4 failed right after the merge
+(0584d7f5, 15:23 PT). Review r52 (8900edac, 15:13 PT) had put the post hoc D46 into the NeurIPS mock and raised its count of
+post hoc checks from 45 to 46 while round 12 was being written, so round 12's texts ("D46 would make it 46") were stale on
+arrival. The check read the count from the mock and caught it. What we did: round 13 states the count as the mock has it
+(46), says which post hoc checks the mock does not yet name (D47, D48), and its check switches rules when one of them
+appears. Review r53 may add the post hoc D48 in parallel with round 13, so rerun round 13's check after both have merged.
+
+---
+
 ## 2026-12-24 — The mock paper's "about four free lines" on page 9 hold only one added line
 
 Expected: review r51 left about four free lines at the foot of page 9, so cite audit r39's two related-work additions (three

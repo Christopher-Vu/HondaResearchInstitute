@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-24 PT 15:30 (consistency r12: code audit r37 and the post hoc D46 carried into the documents outside the mock papers; H29 unchanged)
+Last updated: 2026-12-24 PT 20:30 (consistency r13: review r52's post hoc count and the post hoc D48 carried into the documents outside the mock papers; H29 unchanged)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -44,14 +44,19 @@ lead is +0.022 [-0.033, 0.070], so concern 320 is answered on this pool; the tes
 group order the lead is +0.106 [0.033, 0.174], but +0.069 [-0.009, 0.131] without the Animals unit, and size order is not shown to
 score below a random order (`results/h28/check.md`). A new ranking rule for caption groups is not planned: no order of the same
 groups could add more than 0.089, and the evidence does not point to order as the cause.
-**Next:** reviews r50 and r51 put this in the mock paper (28 pages; the body ends on page 9), and the poster's and research page's
-sources carry it (62acaeec), and fact check f4 put it in the side mock (d382fb52). The research page's clip title and timeline and the status page's week block do not yet; consistency
-r12 proposes the edits for Jerry (its patch replaces r11's). The mock paper does not yet have code audit r37's tie note or the post hoc
-D46 (below); review r52 can add them. Whether the live research page carries any of it was not checked.
+**Next:** reviews r50 to r52 put this in the mock paper (28 pages; the body ends on page 9), the poster's and research page's
+sources carry it (62acaeec), and fact check f4 put it in the side mock (d382fb52). Review r52
+(`results/h21/review-20261224-r52.md`, f84cae26) and the post hoc D48 (below, bfbcc4ed) have landed on main. Review r52 added code
+audit r37's tie note and the post hoc D46 to the mock paper, so its post hoc count is 46. The post hoc D48 is not yet in the mock
+paper; review r53 can add it. The post hoc D47 (`results/h21/d47-customobstacles-share/report.md`, 3526178a) is not yet in the
+mock paper either; its gate check G3 failed as written, and its report leaves keeping it to the reviewer. Each of the two would
+add one post hoc check. The research page's clip title and timeline and the status page's week block do not yet carry H28;
+consistency r13 proposes the edits for Jerry (its patch replaces r12's). Whether the live research page carries any of it was not
+checked.
 
 **Consistency r11 (~05:30 PT, `results/h21/consistency-20261224-r11/report.md`):** `research/findings.md`, this file and the
 comparison table now label H28's second description round post hoc, name H28 beside the caption row's SimLingo column, and
-drop "next" lines that r50 closed. The post hoc count is 45 (review r50). Proposals, not applied: the research page, the
+drop "next" lines that r50 closed. The post hoc count was 45 then (review r50). Proposals, not applied: the research page, the
 status page's week block, the poster's last bullet, `research/research-state.yaml` and the old `docs/mock-paper/main.tex`.
 No score changes.
 
@@ -61,9 +66,17 @@ the best order could add 0.089, not 0.090. Caption groups of equal size are rank
 +0.016 [-0.029, 0.059] on the primary pool, and no word changes. D46 (post hoc, descriptive,
 `results/h21/d46-h28-seeds-units/report.md`) finds that no single seed carries H28's lead and that one unit, CustomObstacles,
 does on all three fresh pools (-0.010 without it). The `replicates` on seeds 30 + 31, a secondary pool, goes with that pool's own
-groups and units. H28 stays `not_shown`. The NeurIPS mock still counts 45 post hoc checks after review r51, and D46 would make it 46.
-**Consistency r12** (~15:30 PT, `results/h21/consistency-20261224-r12/report.md`) carried both into `research/findings.md`, this
-file and the comparison table. No score changes.
+groups and units. H28 stays `not_shown`. The NeurIPS mock counted 45 post hoc checks after review r51; review r52 added D46, the
+46th post hoc check. **Consistency r12** (~15:30 PT, `results/h21/consistency-20261224-r12/report.md`) carried both into
+`research/findings.md`, this file and the comparison table. No score changes.
+
+**D48, post hoc and descriptive (landed 15:23 PT, bfbcc4ed):** D48 (`results/h21/d48-h28-metric-interval/report.md`, protocol
+ff9cc553) asks whether H28's read depends on the metric, the interval method or the tie order. On seeds 27 to 31 the locked metric
+gives `not_shown` under all four interval methods, both tie orders and six bootstrap seeds; top-1 (+0.014 [-0.015, 0.034]) and
+top-5 (+0.009 [-0.055, 0.070]) also include 0, and only top-10 is above 0 (+0.106 [0.033, 0.174], H28's post hoc order-free
+number). H28 stays `not_shown`, and no variant is a read. **Consistency r13** (~20:30 PT,
+`results/h21/consistency-20261224-r13/report.md`) carried review r52's count and the post hoc D48 into `research/findings.md`,
+this file and the comparison table. No score changes.
 
 **2026-12-23 PT 23:00: H27b is read; the locked result is `high`** (`results/h27b/report.md`, measured). On fresh seeds 30 + 31 m23
 scores 2.18 times the random floor (bar 1.7; 374 routes, 5 units), so the high fresh reading does not need seed 29. m23 is
