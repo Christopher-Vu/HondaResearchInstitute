@@ -125,6 +125,10 @@ m23/m40 gain on "all rule" units mostly through Wall, which is why Wall is out o
 - Caption groups of equal size are ranked by name (`to_axes.py`), as the plan's code fixes. Code audit r37 measured
   the other order on H28 only: +0.016 [-0.029, 0.059] instead of +0.021, and no word changes
   (`results/h21/code-audit-20261224-r37.md`). Its effect on the caption cells above is not measured; their groups are on Savio.
+- Every cell uses the locked rank-averaged metric. On H28's five fresh SimLingo seeds, post hoc and descriptive, the
+  caption lead is above 0 only at top-10, not rank-averaged, top-1 or top-5, under every interval method tried (D48,
+  `results/h21/d48-h28-metric-interval/report.md`). The test pools' cells were not scored at other metrics; their groups
+  are on Savio.
 - The caption row uses an external language model (Claude Opus 5.5) on camera frames: it is a
   "describe what's in view" baseline, not a readout of the driving model's internals.
 

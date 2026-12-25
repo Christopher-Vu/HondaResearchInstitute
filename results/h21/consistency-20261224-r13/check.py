@@ -304,6 +304,8 @@ def exact_rows():
         ("docs/STATUS.md", f"the Next paragraph gives the mock's post hoc count, {COUNT}", COUNT in present_counts(next_line)),
         ("docs/STATUS.md", "names D48's report", "d48-h28-metric-interval/report.md" in status),
         ("research/findings.md", "item 1 cites D48's report", "results/h21/d48-h28-metric-interval/report.md" in findings),
+        ("docs/research/comparison-table.md", "the caveats give D48's metric reading, scoped to H28's pool",
+         "d48-h28-metric-interval/report.md" in table and "above 0 only at top-10" in table),
         ("research/findings.md", "D48's line is labelled post hoc and descriptive", any("post hoc" in s.lower() and "descriptive" in s for s in sentences(findings) if "D48" in s)),
         (WHAT_BROKE, "the entry on round 12's count going stale on landing is there", "passed on its own branch and failed on main" in broke),
         ("research/research-state.yaml", "H28's note names D48", "D48" in next(line for line in state.splitlines() if "H28_" in line)),
