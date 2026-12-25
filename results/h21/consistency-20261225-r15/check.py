@@ -724,6 +724,7 @@ def exact_rows():
         (D49_REPORT, "r42 item 4: the PedestriansOnRoad bullet says its P3 word rests on the band end",
          "as share and as carrier (on P3 the share's word rests on that band end)" in d49_report),
         (D49_REPORT, "r42 item 5: 'seconds of CPU' is gone", "seconds of CPU" not in d49_report),
+        ("research/research-state.yaml", "H28's note names D50 and code audit r42", "D50" in h28_note and "code audit r42" in h28_note),
         (D49_REPORT, "Answer 3's carrier sentence names its contrast after r42's insertion",
          "Caption minus B3-infraction's carrier for captions is FullyBlocked" in d49_report),
     ]
