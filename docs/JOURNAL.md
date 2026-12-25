@@ -3,6 +3,27 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — Review r56: D50 goes into the mock paper, and two appendix sentences are made exact
+
+This round of the mock NeurIPS review read the paper as a hostile reviewer would, after D50 (the pair-removal check of H28) and
+code audit r42 (the recount of D49) had landed. Report: `results/h21/review-20261225-r56.md`.
+
+- **D50 is now printed in Appendix E.** H28's caption lead on five fresh SimLingo seeds is +0.021 and its interval includes 0
+  (`not_shown`). D50 found, post hoc and with groups held fixed, that the lead "rests on a few pairs": no single Fail2Drive
+  pair carries it, but two FullyBlocked pairs hold up three quarters of it. The paper prints that in four lines and says that
+  these are points without intervals. Every other protocol-first check of H28 was already printed, so leaving this one out
+  would have been selective. The count of reported post hoc checks goes from 49 to 50 in all five places that print it.
+  `not_shown` is unchanged.
+- **Two sentences that code audit r42 touches are corrected.** On seeds 30 and 31 the paper said that the lead's interval
+  includes 0 without FullyBlocked. r42 reran that interval with eleven more random seeds, and half of the twelve put it above 0,
+  so the sentence now says so. A sentence about leaving out one seed now names the pool it is true for. r42's other
+  corrections are about sentences that only D49's report has.
+- **The carried judgment items do not change.** D50 gives one more reason to keep "one unit carries the lead" out of the main
+  text, because a unit split and a pair split now name different units. The published Attaoui et al. paper was fetched again
+  and is still blocked (403), so that item still waits for a person with a browser.
+- **Build (measured):** 29 pages, the main text still ends on page 9, 0 undefined references and 0 overfull boxes.
+  `research/findings.md` and `docs/STATUS.md` still say 49, which the next consistency round should fix.
+
 ## 2026-12-25 — D50: H28's caption lead rests on a few FullyBlocked pairs, not on one
 
 H28's locked read is `not_shown`: on five fresh SimLingo seeds the caption row leads B3-behaviour by +0.0208, and the
