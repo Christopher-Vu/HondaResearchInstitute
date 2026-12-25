@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — Cite audit r41: no new citation since r40, and the four stalest uses still hold
+
+Cite audit r41 checked the NeurIPS mock paper's citations again
+(`results/h21/cite-audit-neurips-20261225-r41.md`). It had two jobs. The first was every citation in text changed since
+cite audit r40. The second was the four uses that no audit since round 30 had read in their source. A first attempt died
+at once of an API proxy error and left nothing, so this session started fresh. Main did not move while it ran (dacf1307).
+
+- **Reviews r54 and r55 added no citation.** Their 23 new printed lines (D46-D49 in Appendix E, the post hoc counts and
+  r55's D48 clause) have no `\cite`. The one dependent use is r55's clause, which names BCa again. BCa (Efron's
+  bias-corrected and accelerated interval) is cited one sentence earlier, and that use still holds on its recorded
+  secondary source.
+- **The four stalest uses hold.** Round 36 had judged them only on earlier reads: Swann et al. twice, Jaccard and
+  SliceLine. Swann et al.'s statistics were read today in the arXiv HTML. B7's code follows the paper's Appendix C.1
+  rules one by one, and the paper never uses the statistics as a failure signal. SliceLine now has its published
+  abstract behind it, not only its title. Jaccard could not be read again: its only open copy (Wiley) answered a
+  Cloudflare check, so it rests on round 7's read.
+- **All six bib entries match their records** (Crossref, OpenAlex, arXiv or PMLR, fetched today). This includes r40's
+  REFLECT pages. Swann et al. still has no CoRL 2026 pages, because PMLR lists CoRL only up to 2025.
+- **Nothing in the paper was edited**, because nothing was wrong. The build is still 29 pages, with 0 undefined
+  references and 0 overfull boxes, and the body ends on page 9 (measured).
+
+Still open: item 359. The published Attaoui et al. text is unread. The University of Luxembourg's copy failed TLS
+certificate checks under two certificate bundles, and ACM's copy is behind Cloudflare.
+
 ## 2026-12-25 — D50: H28's caption lead rests on a few FullyBlocked pairs, not on one
 
 H28's locked read is `not_shown`: on five fresh SimLingo seeds the caption row leads B3-behaviour by +0.0208, and the
