@@ -20,13 +20,21 @@ and the files tagged inline. This file only says what they mean together; every 
    post hoc, `results/h28/check.md`). Code audit r37 rescored H28 with separate code and matched every stored cell
    (`results/h21/code-audit-20261224-r37.md`). It found that caption groups of equal size are ranked by name: with the reverse
    order on ties the lead is +0.016 [-0.029, 0.059], and no pool's word changes; on the test pools this is unmeasured.
-   Post hoc (D46, which would raise the mock paper's count of post hoc checks from 45 to 46; protocol 5d733478, measured,
-   `results/h21/d46-h28-seeds-units/report.md`): no single seed carries the five-seed lead (leaving one out moves
+   Post hoc (D46, protocol 5d733478, measured, `results/h21/d46-h28-seeds-units/report.md`; review r52 put it in the NeurIPS
+   mock paper, whose post hoc count is 46): no single seed carries the five-seed lead (leaving one out moves
    it by -0.016 to +0.006, and every interval includes 0). One unit, CustomObstacles, carries it on all three fresh pools
    (share +0.027 of +0.021; without it the lead is -0.010, a locked secondary of H28). PedestriansOnRoad does not
    (caption ratio 2.44, 2.36 without it), and with any one unit left out the caption ratio stays above 1.9 on every fresh pool.
    The `replicates` on seeds 30 + 31, a secondary pool, goes with that pool's own groups and units
    (+0.003 [-0.033, 0.047] with the five-seed ones).
+   Post hoc and descriptive (D48, protocol ff9cc553, measured, `results/h21/d48-h28-metric-interval/report.md`; not yet in the
+   NeurIPS mock paper, where it would add one to the 46 post hoc checks): H28's five-seed `not_shown` holds under
+   all four interval methods (percentile, BCa, pair-and-seed and two-stage clusters), both tie orders and six bootstrap seeds on
+   the locked rank-averaged metric, and at top-1 (+0.014 [-0.015, 0.034]) and top-5 (+0.009 [-0.055, 0.070]); only top-10 puts
+   it above 0 (+0.106 [0.033, 0.174], known from H28), where the caption's best matches for Animals and PedestriansOnRoad sit in
+   groups 6 to 10 in four of six runs. On seeds 30 + 31, a secondary pool, the lead behind the `replicates` is +0.002 at top-1
+   and -0.041 at top-5, and on the locked metric its interval includes 0 under BCa and two-stage clusters with reversed ties;
+   on seeds 27 to 29 the word moves from `not_shown` only under pair-and-seed clusters, which prereg A1 rules out. No variant is a read.
 2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
    a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
    query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%
@@ -350,8 +358,9 @@ and the files tagged inline. This file only says what they mean together; every 
   Lane P's per-rollout outcomes, frames and caption groups (`docs/research/experiments/plant-fourth-model/plan.md`).
 - Does targeting add anything over generic data on TF++? Needs an A2-vs-A1 interval, which the plan does not compute.
 - Is Finding 1's lead smaller on fresh SimLingo drives, or only noisier? H28's interval allows no real change. A top-10 caption score on
-  the three test pools would show whether the caption reading depends on the metric (review r50, concern 333), and a second
-  caption test on fresh TF++ or UniAD drives would reach past SimLingo. The first needs the caption groups from Savio. H29
+  the three test pools would show whether the caption reading depends on the metric (review r50, concern 333); on H28's pool
+  it does (D48, post hoc: only top-10 puts the lead above 0). A second caption test on fresh TF++ or UniAD drives would reach
+  past SimLingo. The first needs the caption groups from Savio. H29
   (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`, locked 2026-12-24, not started) is the TF++ test.
 - Does breaking ties in caption group size by name move the caption row on the three test pools? On H28 the reverse order
   takes the lead from +0.021 to +0.016 and changes no word (code audit r37). This also needs the test pools' groups from Savio.
