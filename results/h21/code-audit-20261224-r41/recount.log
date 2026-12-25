@@ -1,0 +1,39 @@
+{
+ "gate": {
+  "G1": 1.1102230246251565e-16,
+  "G4": 4.2915228935444527e-07,
+  "G5": 2.7755575615628914e-17,
+  "G2": 1.6653345369377348e-16,
+  "G3_base_lead_vs_read": 2.7755575615628914e-17,
+  "G3_removals": 60,
+  "G3_held": 56,
+  "G3_largest_held": 0.0,
+  "G3_missed": [
+   {
+    "pool": "P5",
+    "round": "round1",
+    "pair": "f2d-28",
+    "difference": 0.00018051404662283374
+   },
+   {
+    "pool": "P5",
+    "round": "round2",
+    "pair": "f2d-28",
+    "difference": 0.00018051404662283027
+   },
+   {
+    "pool": "P2",
+    "round": "round1",
+    "pair": "f2d-28",
+    "difference": 0.002524419376029541
+   },
+   {
+    "pool": "P2",
+    "round": "round2",
+    "pair": "f2d-28",
+    "difference": 0.002524419376029541
+   }
+  ]
+ },
+ "seconds": 5.4
+}
