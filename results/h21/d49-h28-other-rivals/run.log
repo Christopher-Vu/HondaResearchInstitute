@@ -1,0 +1,230 @@
+nice: setpriority: Operation not permitted
+{
+ "gate": {
+  "G1_h28_cells": {
+   "largest_difference": 0.0,
+   "values_checked": 39,
+   "tolerance": 1e-09,
+   "passed": true
+  },
+  "G2_d46_b3_behaviour": {
+   "largest_difference": 0.0,
+   "values_checked": 166,
+   "tolerance": 1e-09,
+   "passed": true
+  },
+  "G3a_keep_equals_scorer_on_full_pool": {
+   "largest_difference": 0.0,
+   "values_checked": 12,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  "G3b_keep_b3_behaviour_equals_r38": {
+   "largest_difference": 0.0,
+   "values_checked": 30,
+   "tolerance": 1e-09,
+   "passed": true
+  },
+  "G4_additivity_P5": {
+   "largest_difference": 1.0061396160665481e-16,
+   "values_checked": 4,
+   "tolerance": 1e-10,
+   "passed": true
+  },
+  "G4_additivity_P3": {
+   "largest_difference": 1.249000902703301e-16,
+   "values_checked": 4,
+   "tolerance": 1e-10,
+   "passed": true
+  },
+  "G4_additivity_P2": {
+   "largest_difference": 1.3877787807814457e-16,
+   "values_checked": 4,
+   "tolerance": 1e-10,
+   "passed": true
+  }
+ },
+ "statements": {
+  "P5": {
+   "T1_infraction_catches_up_where_behaviour_trails": {
+    "b3_behaviour_carrier": "F2D_CustomObstacles",
+    "largest_catch_up": "F2D_CustomObstacles",
+    "holds": true,
+    "carrier_share_of_minus_B3_infraction": {
+     "point": 0.0008238115932531685,
+     "interval": [
+      -0.024225102450089138,
+      0.02608618844180464
+     ],
+     "word": "includes 0",
+     "draws_at_exactly_0": 0.0005,
+     "caption_on_unit": 0.35212382400991504,
+     "rival_on_unit": 0.34635714285714286
+    }
+   },
+   "T2_pedestrians_on_road_puts_m23_ahead": {
+    "a_carrier_for_m23": "F2D_PedestriansOnRoad",
+    "a_holds": true,
+    "b_lowest_share": "F2D_PedestriansOnRoad",
+    "b_holds": true
+   },
+   "T3_same_seeds_move_all_three": {
+    "scorer": {
+     "B3_behaviour": {
+      "lift": "27",
+      "drop": "28",
+      "holds": true
+     },
+     "B3_infraction": {
+      "lift": "27",
+      "drop": "28",
+      "holds": true
+     },
+     "m23": {
+      "lift": "30",
+      "drop": "31",
+      "holds": false
+     }
+    },
+    "keep": {
+     "B3_behaviour": {
+      "lift": "27",
+      "drop": "28",
+      "holds": true
+     },
+     "B3_infraction": {
+      "lift": "27",
+      "drop": "28",
+      "holds": true
+     },
+     "m23": {
+      "lift": "30",
+      "drop": "31",
+      "holds": false
+     }
+    }
+   }
+  },
+  "P3": {
+   "T1_infraction_catches_up_where_behaviour_trails": {
+    "b3_behaviour_carrier": "F2D_CustomObstacles",
+    "largest_catch_up": "F2D_CustomObstacles",
+    "holds": true,
+    "carrier_share_of_minus_B3_infraction": {
+     "point": -0.0034188034188034067,
+     "interval": [
+      -0.03787309750165798,
+      0.03706309617540294
+     ],
+     "word": "includes 0",
+     "draws_at_exactly_0": 0.0005,
+     "caption_on_unit": 0.33333333333333337,
+     "rival_on_unit": 0.3504273504273504
+    }
+   },
+   "T2_pedestrians_on_road_puts_m23_ahead": {
+    "a_carrier_for_m23": "F2D_PedestriansOnRoad",
+    "a_holds": true,
+    "b_lowest_share": "F2D_PedestriansOnRoad",
+    "b_holds": true
+   },
+   "T3_same_seeds_move_all_three": {
+    "scorer": {
+     "B3_behaviour": {
+      "lift": "27",
+      "drop": "28",
+      "holds": true
+     },
+     "B3_infraction": {
+      "lift": "27",
+      "drop": "28",
+      "holds": true
+     },
+     "m23": {
+      "lift": "28",
+      "drop": "27",
+      "holds": false
+     }
+    },
+    "keep": {
+     "B3_behaviour": {
+      "lift": "27",
+      "drop": "28",
+      "holds": true
+     },
+     "B3_infraction": {
+      "lift": "27",
+      "drop": "28",
+      "holds": true
+     },
+     "m23": {
+      "lift": "28",
+      "drop": "27",
+      "holds": false
+     }
+    }
+   }
+  },
+  "P2": {
+   "T1_infraction_catches_up_where_behaviour_trails": {
+    "b3_behaviour_carrier": "F2D_CustomObstacles",
+    "largest_catch_up": "F2D_CustomObstacles",
+    "holds": true,
+    "carrier_share_of_minus_B3_infraction": {
+     "point": 0.009799178279940025,
+     "interval": [
+      -0.0187589659591445,
+      0.04098038389948498
+     ],
+     "word": "includes 0",
+     "draws_at_exactly_0": 0.0005,
+     "caption_on_unit": 0.38890552995391703,
+     "rival_on_unit": 0.3399096385542169
+    }
+   },
+   "T2_pedestrians_on_road_puts_m23_ahead": {
+    "a_carrier_for_m23": "F2D_PedestriansOnRoad",
+    "a_holds": true,
+    "b_lowest_share": "F2D_PedestriansOnRoad",
+    "b_holds": true
+   },
+   "T3_same_seeds_move_all_three": {
+    "scorer": {
+     "B3_behaviour": {
+      "lift": "30",
+      "drop": "31",
+      "holds": true
+     },
+     "B3_infraction": {
+      "lift": "30",
+      "drop": "31",
+      "holds": true
+     },
+     "m23": {
+      "lift": "30",
+      "drop": "31",
+      "holds": true
+     }
+    },
+    "keep": {
+     "B3_behaviour": {
+      "lift": "30",
+      "drop": "31",
+      "holds": true
+     },
+     "B3_infraction": {
+      "lift": "30",
+      "drop": "31",
+      "holds": true
+     },
+     "m23": {
+      "lift": "30",
+      "drop": "31",
+      "holds": true
+     }
+    }
+   }
+  }
+ },
+ "seconds": 2.4
+}
