@@ -3,6 +3,28 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Review round 53: D48, three related-work citations and a second reading of D46 in the mock paper
+
+The first attempt at this round stopped at the usage limit at 15:24 PT and left nothing, so this session did the whole round again on
+current main (`results/h21/review-20261224-r53.md`). The mock paper is an agent draft for internal review, not the real paper. H28 stays
+"not shown" everywhere.
+
+- **D48 goes in the appendix, and the count of post hoc checks becomes 47.** D48 asked whether H28's caption result depends on how its
+  interval is computed, on random-draw noise or on the score's cut-off. On the main pool the lead includes 0 under all four interval
+  methods, both tie orders and six random seeds, and also when only the first group or the first five groups count (measured). Only the
+  top-10 score puts it above 0, and two units give most of that. A script checked that each of the 46 earlier checks is named next to
+  printed text, so D48 makes 47. D47 is not printed because its own gate check failed (see the report, concern 350).
+- **Three related-work citations.** Cite audit r39 proposed Attaoui et al. (they scored clustering methods on failure causes injected
+  into car-camera images), HUDD and REFLECT. The sources were fetched again today and every quote matched, so all three are now cited.
+- **What the hostile read found.** Code audit r38 had shown that D46's seed numbers depend on a rule its plan did not fix. Under the
+  other reading, the range "-0.016 to +0.006" becomes -0.009 to +0.006, and the paper now prints both. Three smaller sentences were
+  also narrowed: a tie-order claim, a count of "two looks" and the checklist's list of source files.
+- **Build.** 29 pages (one more than r52, in the appendix only). The main text still ends on page 9, with no undefined reference and no
+  overfull line (measured). The H27, H27b, H28 and D48 tests pass (135).
+
+Still open: the test-pool checks need the caption groups on Savio. Whether a check whose gate failed (D47) may be printed is a call for the
+owners. H29 waits on Chris and Jerry.
+
 ## 2026-12-24 — Review round 52: citation fixes, the H28 one-unit finding and two number checks in the mock paper
 
 The first attempt at this round stopped at the usage limit after three commits (10:02 to 10:22 PT). This session merged them, checked each
