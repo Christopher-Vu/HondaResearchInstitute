@@ -15,9 +15,9 @@ the reverse tie order, rank-averaged caption minus B3-behaviour equals code audi
 
 **Rechecked after a restart.** The first session stopped at the usage limit after the protocol and run commits. This session merged
 them, reran `run.py` (identical `results.json` except the run time), reran the tests (6 passed), and added `check.py`: a recount
-with plain set arithmetic that shares no code with `run.py` or the scorer. It matches all 72 point scores (3 pools, 6 rows, 4
-metrics; largest difference 6e-17). Its own pair bootstrap (seed 4848) puts every caption-minus-B3-behaviour end within twice the
-locked end's Monte Carlo range (`check.log`).
+with plain set arithmetic that shares no code with `run.py` or the scorer. It matches all 60 point scores (3 pools, 5 rows, 4
+metrics; largest difference 6e-17; corrected from 72 and 6 rows by code audit r40). Its own pair bootstrap (seed 4848) puts
+every caption-minus-B3-behaviour end within twice the locked end's Monte Carlo range (`check.log`).
 
 Terms. *Lead* = caption row minus B3-behaviour. *Rank-averaged* (locked) = the mean over k = 1..10 of the best Jaccard among a
 row's first k distinct groups; *top-k* = that best Jaccard at k alone. *Percentile* (locked) = 95% pair bootstrap, 2,000 draws,
@@ -37,8 +37,10 @@ seeds 0 to 5 (Monte Carlo error). P5 = seeds 27 to 31 (primary), P3 = 27 to 29, 
    unstable on any pool, row or metric. The method changes a side in two places. On P3, 3a puts rank-averaged, top-1 and top-5
    above 0. 3a treats a pair's seeds as independent, which prereg A1 rules out for a locked read, and its ends move beyond Monte
    Carlo error in every P3 cell. On P2 with the reverse tie order, BCa [-0.006, 0.086] and 3b [-0.005, 0.108] include 0 where the
-   percentile interval [0.005, 0.097] is above 0. **Monte Carlo error is small next to these moves:** the locked P5 ends move by at
-   most 0.006 (lower) and 0.004 (upper) over seeds 0 to 5, and no cell on any pool changes its word with the seed.
+   percentile interval [0.005, 0.097] is above 0. **Monte Carlo error is small next to these moves:** the locked P5
+   rank-averaged ends move by at most 0.006 (lower) and 0.004 (upper) over seeds 0 to 5, and no percentile cell on any pool changes its word with the
+   seed. Code audit r40 reran BCa, 3a and 3b on five more streams: with reversed ties, P3's rank-averaged 3a lower end is +0.0012
+   here and -0.0009 to +0.0001 on the other five, so that cell is `not_shown` on three of six streams.
 3. **Tie order: it moves only the rank-averaged score**, by -0.005 (P5), -0.004 (P3) and -0.011 (P2) on the caption row. Top-1,
    top-5 and top-10 points do not change on any pool. Only the P3 top-5 ends move (0.002 and 0.004), by less than their Monte
    Carlo range. Every
@@ -121,15 +123,17 @@ P2
 | PedestriansOnRoad | 0.194 / 0.191 | 0.000 / 0.052 | 0.038 / 0.250 | 0.364 / 0.250 |
 
 A caption row's per-unit values need not grow with k, because the median run can differ between metrics (P3 CustomObstacles
-0.333 at top-5, 0.331 at top-10). The caption leads at top-1 on CustomObstacles and FullyBlocked on every pool. On P5 its first
-group matches nothing in Animals, BadParking and PedestriansOnRoad (0.000), where B3-behaviour's first group does (0.051 to 0.076).
+0.333 at top-5, 0.331 at top-10). The caption leads at top-1 on CustomObstacles and FullyBlocked on every pool. On P5 the first
+group of four of the six runs, both middle ones among them, matches nothing in Animals, BadParking and PedestriansOnRoad
+(0.000; code audit r40), where B3-behaviour's first group does (0.051 to 0.076).
 Per run on P5 (full pool), the best Animals match is 0.066 to 0.068 at top-5 and 0.636 at top-10 in four runs, and 0.298 at both
 in the other two; PedestriansOnRoad is 0.014 to 0.021 and 0.414 to 0.448 in the same four, and 0.302 at both in the other two.
 
 ## 2. Interval method (lead only; the other contrasts are in `results.json`)
 
 Locked tie order. "(lo)", "(hi)" mark an end that moves from the locked end by more than that end's MC range (beyond Monte Carlo
-error); a smaller move is not read as a difference.
+error); a smaller move is not read as a difference. The ruler is the percentile method's MC range, as the protocol fixed. With
+each variant's own range over six streams added (code audit r40), 10 of 28 BCa, 34 of 40 3a and 12 of 30 3b flags remain.
 
 | Pool | Metric | Percentile (locked) | BCa | 3a pair-and-seed | 3b two-stage | MC range lower / upper | MC SD lower / upper | BCa z0 / a |
 |---|---|---|---|---|---|---|---|---|
@@ -159,8 +163,8 @@ error); a smaller move is not read as a difference.
 ## 3. Tie order
 
 Reversed equal-size caption groups (r37's `flip_ties`). Only the cells that differ from section 2 are listed. Top-1 and top-10
-cells are identical on every pool. Top-5 is identical on P5 and P2, and on P3 its point is unchanged while its ends move by at most
-0.004.
+cells are identical on every pool. Top-5 is identical on P5 and P2, and on P3 its point is unchanged while its percentile, 3a and 3b
+ends move by at most 0.004 and its BCa lower end by 0.012 (code audit r40).
 
 | Pool | Metric | Percentile (locked) | BCa | 3a pair-and-seed | 3b two-stage | MC range lower / upper |
 |---|---|---|---|---|---|---|
@@ -215,7 +219,7 @@ tie-dependent on rank-averaged under BCa and 3b. It is seed-stable.
 order. On the locked metric no side differs from H28's percentile cells except caption minus m23 on P5 under 3a, which is below 0
 ([-0.082, -0.013]; reversed ties [-0.085, -0.017]). Under other metrics: top-5 puts the caption below B3-infraction on P5 and P2
 and below m23 on P5, under every method. Top-1 puts it above B3-infraction on all three pools, except 3b on P5 (lower end
--0.0002).
+-0.0002; within Monte Carlo error, code audit r40).
 
 ## Deviations and slips
 

@@ -8,9 +8,34 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-25 — The mock paper's post hoc count read as every look at the fresh pools, but it counted only the checks it reports
+
+Expected: "the 47 post hoc checks" in the NeurIPS mock is the number of post hoc looks at the dev pool and fresh seeds, so a
+reader can weigh that many uncorrected intervals. What happened (measured by review r54, `results/h21/review-20261224-r54.md`,
+concern 354): the count's rule, in Section 6's tag since review r30, is "the further checks this paper reports". Review r54
+listed every folder under `results/h21/` with a protocol and found at least eight more post hoc checks of the same pools, each
+with its protocol committed first, that the count leaves out (D30, D31, D33, D35, D36, D37, `h27-unit-decomp` and
+`median-reversal`). So at least 57 had run (49 with D47 and D49, which r54 printed, plus those eight), not 47. What we did: r54 made the printed
+count say "reported" and added "at least eight" not reported; consistency round 14's check asks the same of every count
+outside the mock. "At least", because protocols kept elsewhere and checks without a protocol were not searched.
+
+---
+
+## 2026-12-25 — Consistency round 14 cut 28 characters out of `research/findings.md`, and its 479 checks passed
+
+Expected: a scripted edit that replaces one block of item 1 changes that block only. What happened (measured, commit
+972a8c18): the script found the block's start and end before an earlier replacement in the same file had shortened the text by
+28 characters, so the splice landed 28 characters late. It kept "Post hoc and descriptive" twice and cut "2. **What held on
+the blind " from the start of item 2. All 479 checks of round 14 passed on it, because every row looks for a phrase that is
+present, and none looks for a phrase that went missing. What we did: repaired the two lines from main's text, and the check now
+asks that the Current understanding items run 1 to N without a gap (on 972a8c18 they run 1, 3, 4, ...). Find each anchor
+just before its own edit, and read the diff against the base before committing.
+
+---
+
 ## 2026-12-24 — D48 checked variant words on one draw stream, and one flips on others
 
-Expected: D48's Monte Carlo check (bootstrap seeds 0 to 5) shows its words do not depend on the random draws. What happened (code
+Expected: the post hoc D48's Monte Carlo check (bootstrap seeds 0 to 5) shows its words do not depend on the random draws. What happened (code
 audit r40, `results/h21/code-audit-20261224-r40.md`, measured): that check reran only the percentile method. Rerun on five more
 streams, the pair-and-seed (3a) interval for P3's rank-averaged lead with reversed ties has its lower end at +0.0012 on D48's
 stream and at -0.0009 to +0.0001 on the others, so three of six streams give `not_shown`, not `replicates`. Writing the 3a key as
