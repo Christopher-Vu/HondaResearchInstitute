@@ -345,6 +345,8 @@ NUMBERS = [
     ("research/research-state.yaml", f"second description round {R2}"),
     ("research/research-state.yaml", f"order-free {OF}"),
     ("research/research-state.yaml", f"CustomObstacles does ({NO_CUSTOM} without it"),
+    ("research/research-state.yaml", f"reversed {TIES} with no word change (code audit r37)"),
+    ("docs/steps/progress.yaml", f"lead over behaviour not shown again, {LEAD}"),
     ("poster/poster-v3.html", f"do not show the lead again: {LEAD.replace('-', '−')}."),
 ]
 
