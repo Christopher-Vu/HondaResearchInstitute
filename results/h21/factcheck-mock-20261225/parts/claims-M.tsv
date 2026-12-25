@@ -1,0 +1,159 @@
+line	section	claim	printed	source_value	source	verdict	method	note
+96	abstract	caption is the only method above behaviour on the test pools of all three models and pooled	test pools of all three models and pooled	caption the only row above 0 in SimLingo, TF++, UniAD and pooled columns	docs/research/comparison-table.md	S	quoted	
+100	abstract	H28 caption minus behaviour, five fresh seeds	+0.021 -0.027 0.062	0.0208 -0.02704 0.06178	results/h28/read-s27-31.json caption_minus.B3_behaviour	S	recomputed	
+100	abstract	H28's locked reading does not show the lead	does not show this lead again	not_shown	results/h28/read-s27-31.json result	S	recomputed	
+112	abstract	UniAD and cross-model ratios have no interval	have no interval	no interval file for UniAD ratios or retention (Appendix G; chance-floor/report.md)	results/h21/chance-floor/report.md	S	quoted	
+116	abstract	captions and window means kept 93% to 116%	93 116	92.87 116.3	dashboard/src/data/transfer.json uniadRatio/simlingoRatio	S	recomputed	
+121	abstract	H27 m23 ratio (locked no conclusion)	1.27	1.271	results/h27/read.json ratios.m23	S	recomputed	
+121	abstract	H27 read no conclusion	no conclusion	no_conclusion	results/h27/read.json	S	recomputed	
+122	abstract	H27b m23 ratio and interval	2.18 1.14 2.30	2.18 1.14 2.302	results/h27b/results.json pools.s30-31.primary.ratios.m23	S	recomputed	
+121	abstract	H27b reads high, planned after H27	high in a second, planned	high	results/h27b/results.json; protocol.md header (1027a01a, 2026-12-23)	S	recomputed	
+122	abstract	fresh-seed level rests largely on one small failure type	rests largely on one small failure type	PedestriansOnRoad carrier on all 7 fresh pools at 1.7 or more: True	results/h21/unit-reliance/results.json	S	recomputed	
+123	abstract	neither fresh test covers another model	neither test covers another model	H27, H27b SimLingo only (h27b-seeds-30-31/protocol.md, What this cannot show)	docs/research/experiments/h27b-seeds-30-31/protocol.md	S	quoted	
+143	1 intro	FullyBlocked failures are crashes into the blocking object	crashes into an object that blocks the whole road	results/h21/failure-type-null/report.md:50-51: ['FullyBlocked | 0 | 8 | 3 | 0']	results/h21/failure-type-null/report.md	S	quoted	11 failing FullyBlocked routes: 8 vehicle, 3 layout collisions
+156	1 intro	known groups that no method is given	no method is given	methods never see the scenario name (docs/prereg-views.md, Label hiding and Data)	docs/prereg-views.md	S	quoted	
+187	1 Finding 1	only method above behaviour on the three test pools	test pools of all three	as line 96	docs/research/comparison-table.md	S	quoted	
+190	1 Finding 1	blind lead mostly from one small unit	comes mostly from	docs/research/comparison-table.md:30-30: ['0.11 / 0.03']	docs/research/comparison-table.md	S	quoted	caption 0.11 / 0.03 vs B3-behaviour 0.04 / 0.02 (:37)
+191	1 Finding 1	H28 interval in the bullet	+0.021 -0.027 0.062	0.0208 -0.02704 0.06178	results/h28/read-s27-31.json	S	recomputed	
+203	1 Finding 2	93% to 116%	93 116	92.87 116.3	dashboard/src/data/transfer.json	S	recomputed	
+208	1 Finding 2	H27b 2.18 [1.14, 2.30]	2.18 1.14 2.30	2.18 1.14 2.302	results/h27b/results.json	S	recomputed	
+208	1 Finding 2	m23's low level on UniAD (0.65, Table 2)	0.65	0.653	dashboard/src/data/transfer.json	S	recomputed	
+212	1 Finding 3	retraining passed on neither planner after correction	passed on neither after correction	holm P.H1_passes False, T.H1_passes False (p 0.027 > 0.025)	results/closed-loop/holm.json	S	recomputed	
+214	1 Finding 3	every TF++ version gained about as much (A1, A2, A3 points)	6.2 7.7 8.6	6.173 7.654 8.642	results/closed-loop/score-T.json	S	recomputed	
+226	2 related	slice discovery finds groups on which a model performs poorly	performs poorly	results/h21/cite-audit-neurips-20261213-r18.md:1-400: ['performs poorly']	results/h21/cite-audit-neurips-20261213-r18.md	S	quoted	
+241	2 related	Attaoui et al.: 99 variants of two clustering methods incl. HUDD, purity and coverage, nine causes	99 variants of two clustering methods	C1: 99 configurations for SAFE and HUDD; nine root causes; purity, coverage	results/h21/cite-audit-neurips-20261224-r39.md:81, :100-111	S	quoted	
+248	2 related	Gupta et al.: robot failure logs and dashcam crash videos, clusters compared with expert-defined ones	robot failure logs	R1 applied as proposed; manipulation scored against RoboFail, crashes against Volpe typology	results/h21/cite-audit-neurips-20261224-r38.md:47, :81-88	S	quoted	
+250	2 related	our caption row adapts their approach, frames up to the failure only	adapts their approach	theirs: frames before and after the failure; ours: last 4 at or before it (prereg-views, The caption row)	results/h21/cite-audit-neurips-20261221-r37.md (P14)	S	quoted	
+282	2 related	REFLECT explains one robot failure at a time in language	one robot	C3: LLM failure reasoning per episode; no clustering step	results/h21/cite-audit-neurips-20261224-r39.md:83	S	quoted	
+305	3 setup	all driving runs in CARLA; a fixed rule decides units	A fixed rule decides which types are units	docs/prereg-views.md:190	docs/prereg-views.md	S	quoted	
+308	3 setup	unit rule: 1.5 times as often, at least 5 failing	1.5 times	docs/prereg-views.md:186-196: ['1.5', '5']	docs/prereg-views.md	S	quoted	
+329	3 setup	every SimLingo number names its pool	Every SimLingo number	convention of the text; spot check of Sections 4.2 and 6: each SimLingo ratio names test, dev or fresh pool	main.tex	S	quoted	editorial, spot-checked
+344	3 setup	UniAD driven is Bench2Drive's version trained on its data	Bench2Drive's version	adapters/simlingo/route_run.py:54-54: ['uniad_base_b2d.pth']	adapters/simlingo/route_run.py	S	quoted	
+356	3 setup	a route passes when it finishes with no infraction other than low speed	other than low speed	adapters/simlingo/sweep_local.py:29-31: ['collisions_layout', 'route_timeout']	adapters/simlingo/sweep_local.py	S	quoted	PENALIZED holds 11 kinds, no min_speed; success = Completed/Perfect and none of them (:145)
+381	3 setup	final UniAD read 1,198 of 1,200 routes, six traffic seeds, 837 failing	1,198 of 1,200 routes (six traffic seeds)	comparison-table.md:5-6; prereg-views.md:74 (101-106)	docs/research/comparison-table.md	S	quoted	
+388	3 setup	two rows read what the plan counts as fleet logs	what the plan counts as fleet logs	docs/prd-discovery-sprint.md 3.1; b3_behaviour.py:6	docs/prereg-fail2drive.md:131-135	S	quoted	
+405	3 setup	window and caption frames end at the first timed infraction, else at the route's end	end at the first infraction	docs/research/experiments/f2d-dev-simlingo/cache_pool.py:36-38: ['if failed_at is not None else frames']	docs/research/experiments/f2d-dev-simlingo/cache_pool.py	S	quoted	tfpp_frames.py:64 uses the last step when None
+466	3 setup	finalists frozen before TF++ and UniAD were read; B3-behaviour's infraction counts are the simulator's	held-out model (TF++, then UniAD) was read	f2d-freeze-1 2026-11-17; b3_behaviour.py:57-59 infractions	docs/research/experiments/f2d-dev-simlingo/b3_behaviour.py	S	quoted	
+481	3 setup	caption: Claude Opus 5.5, 6 runs, at most 10 modes, largest first	Opus 5.5	docs/prereg-views.md:126-129: ['largest first, top 10', '6 runs']	docs/prereg-views.md	S	quoted	
+524	3 setup	13 of the 15 pooled primary units are not blind	13 of the 15	SimLingo 7 + TF++ 6 + UniAD 2	docs/research/comparison-table.md	S	recomputed	
+531	3 setup	2,000 draws, 95% percentile interval	95% percentile interval	docs/research/experiments/f2d-unpooled/view_score.py:53-55: ['np.percentile(delta, 2.5)']	docs/research/experiments/f2d-unpooled/view_score.py	S	quoted	
+536	3 setup	axes and units held fixed in the interval	units are held fixed	docs/research/experiments/f2d-unpooled/view_score.py:77-88: ['gaps[unit]']	docs/research/experiments/f2d-unpooled/view_score.py	S	quoted	units built once from --gaps before the draws
+570	4.1 Finding 1	Figure 1: caption above 0 in all four panels; not on fresh seeds	it does not	H28 interval [-0.027, 0.062] includes 0	results/h28/read-s27-31.json	S	recomputed	
+594	4.1 Finding 1	re-selected between activation views: +0.049 [-0.003, 0.163]	+0.049 [-0.003, 0.163]	docs/research/comparison-table.md:34-34: ['+0.049 [−0.003, 0.163]']	docs/research/comparison-table.md	S	quoted	
+598	4.1 Finding 1	caption above behaviour with Wall and on named units, UniAD and pooled	when Wall is added	caption bold in all six final columns	docs/research/comparison-table.md:12	S	quoted	
+609	4.1 Finding 1	pooled query-mean minus caption -0.055 [-0.096, -0.003]; TF++ ties the infraction log	-0.055 [-0.096, -0.003]	docs/research/comparison-table.md:28-30: ['−0.055 [−0.096, −0.003]']	docs/research/comparison-table.md	S	quoted	TF++ tie: comparison-table.md:75
+610	4.1 Finding 1	on UniAD no caption-minus-infraction interval is recorded	no interval between them is recorded	comparison-table.md names caption's UniAD ties only against the window means	docs/research/comparison-table.md	S	quoted	
+620	4.1 Finding 1	H28: 315 failing routes, 7 units	315 7	315 7	results/h28/read-s27-31.json	S	recomputed	
+619	4.1 Finding 1	H28 through a command-line client, prompts and model unchanged	command-line client	docs/research/experiments/h28-fresh-captions/protocol.md:25-25: ['claude -p', 'one change']	docs/research/experiments/h28-fresh-captions/protocol.md	S	quoted	
+620	4.1 Finding 1	H28 rule locked before any frame was captioned, after outcomes and other rows were read	locked before any of their frames was captioned	lock 7c8b2b77 01:34:46 PT; round-1 descriptions 01:40-01:45 (code-audit-20261224-r37.md, File times)	docs/research/experiments/h28-fresh-captions/protocol.md:3, :11	S	quoted	
+621	4.1 Finding 1	H28 caption minus behaviour	+0.021 -0.027 0.062	0.0208 -0.02704 0.06178	results/h28/read-s27-31.json	S	recomputed	
+623	4.1 Finding 1	H28 second set of descriptions (post hoc)	+0.023 -0.014 0.067	0.02288 -0.01434 0.06739	results/h28/round2/read-s27-31.json	S	recomputed	
+625	4.1 Finding 1	test pool caption lead +0.038	+0.038	docs/research/comparison-table.md:55-55: ['+0.038 [0.006, 0.077]']	docs/research/comparison-table.md	S	quoted	
+638	4.1 Finding 1	28 of 59 UniAD mode names flagged	28 of 59	docs/research/comparison-table.md:22-22: ['28 of 59 mode names flagged']	docs/research/comparison-table.md	S	quoted	
+641	4.1 Finding 1	captions recover visible types better than behaviour on average over types	on average over types	pre-registered mean over units	docs/prereg-views.md	S	quoted	
+647	4.1 Finding 1	UniAD lead mostly from PedestriansOnRoad (16 failing); RightConstruction at random level	PedestriansOnRoad (16 failing routes)	caption 0.11/0.03 vs behaviour 0.04/0.02; RightConstruction 0.03 reached by 0.53-0.62 of draws	comparison-table.md:7, :30, :37; chance.json	S	recomputed	
+699	4.2 Finding 2	Figure 2: m23's 2.40 rests on 7 units against 6 on the three-seed dev pool	7 units, against 6	test pool 7 units (comparison-table.md:7); dev 24-26 6 units (unit-reliance/report.md table)	results/h21/unit-reliance/report.md	S	quoted	
+710	4.2 Finding 2	SimLingo floor ratios are on the test pool, used by the search in both rounds	both	prereg-views.md Data; STATUS 2026-11-18 Round 2 closed	docs/prereg-views.md	S	quoted	
+725	4.2 Finding 2	93% to 116%	93 116	92.87 116.3	dashboard/src/data/transfer.json	S	recomputed	
+726	4.2 Finding 2	retention img-mean, query-mean, caption	1.16 1.01 0.93	1.163 1.012 0.9287	dashboard/src/data/transfer.json	S	recomputed	
+730	4.2 Finding 2	retention B3-behaviour, m40, B7-pool, m23; infraction log 61%	0.45 0.36 0.35 0.27 61	0.4511 0.3573 0.3484 0.2719 61	dashboard/src/data/transfer.json	S	recomputed	
+732	4.2 Finding 2	finalists 2.40, 2.47 on SimLingo to 0.65, 0.88 on UniAD	2.40 2.47 0.65 0.88	2.402 2.466 0.653 0.881	dashboard/src/data/transfer.json	S	recomputed	
+743	4.2 Finding 2	check held out one dev seed at a time; best of 53 against the median file	best	results/h21/selection-inflation/report.md:10-11: ['median candidate', '53 candidates']	results/h21/selection-inflation/report.md	S	quoted	
+747	4.2 Finding 2	inflation +0.042, -0.058, +0.008	+0.042	results/h21/selection-inflation/report.md:15-17: ['+0.042', '−0.058', '+0.008']	results/h21/selection-inflation/report.md	S	quoted	
+757	4.2 Finding 2	m23 ordinary for the best of 300 if tries act like more than about 15 draws	best of 300	results/h21/best-of-n-null/report.md:133-135: ['about 15 independent draws']	results/h21/best-of-n-null/report.md	S	quoted	
+772	4.2 Finding 2	TF++: query-mean and m40 below behaviour, img-mean and m23 tie	query-mean and m40 ranked below	docs/research/comparison-table.md:56-59: ['−0.019 [−0.052, −0.004]', '−0.020 [−0.055, −0.005]', '−0.002 [−0.046, 0.038]', '−0.003 [−0.042, 0.032]']	docs/research/comparison-table.md	S	quoted	
+785	4.2 Finding 2	infraction log 2.0 to 2.4 at every dev size	2.0 2.4	2.002 2.415	docs/research/experiments/h27-fresh-seeds/in-sample-reference.json (three-seed 2.38, h27/report.md)	S	recomputed	
+786	4.2 Finding 2	a single seed admits one or two primary units	one or two primary units	s24 1, s25 2, s26 2 (results/h21/per-seed-floor/report.md:38-40)	results/h21/per-seed-floor/report.md	S	quoted	
+793	4.2 Finding 2	random 34-67 pair subsets showed the rise in some checks only	in some checks only	10 draws yes; 20 draws no_conclusion; two seeds per pair 1 of 3 dev pools, not H27	results/h21/h27-pool-size/report.md:10-16, :26-34	S	quoted	
+798	4.2 Finding 2	UniAD more failing routes than SimLingo but two units	more failing routes than SimLingo	UniAD 837 failing, 2 units; SimLingo 357, 7	docs/research/comparison-table.md	S	quoted	
+816	4.2 Finding 2	two locked tests on the 100 pairs under unseen seeds; bars 1.7 and 1.2	100 pairs again	h27-fresh-seeds/protocol.md; h27b-seeds-30-31/protocol.md, What runs and Primary reading	docs/research/experiments/h27b-seeds-30-31/protocol.md	S	quoted	
+819	4.2 Finding 2	H27: m23 1.27; both finalists and the infraction log below their dev-pool range	m23 scores 1.27	m23 1.271<1.638; m40 1.375<1.646; B3-inf 1.886<2.002	results/h27/read.json; in-sample-reference.json	S	recomputed	
+821	4.2 Finding 2	third seed added before any outcome, read descriptively	added before any outcome	docs/research/experiments/h27-fresh-seeds/protocol.md:103-103: ['before any H27 route has an outcome']	docs/research/experiments/h27-fresh-seeds/protocol.md	S	quoted	
+822	4.2 Finding 2	m23 2.78 against 2.11; gap +0.67 [-0.21, 1.38]; not under BCa	2.78	h27/report.md three-seed read; h27-three-seed-robust A.rows.m23 (+0.6706 [-0.2124, 1.3848] sign flipped); BCa [+0.10, +1.68]	results/h21/h27-three-seed-robust/results.json	S	carried	numbers unchanged since the 2026-12-20 check; sentence re-joined in r48
+837	4.2 Finding 2	both two-seed pools with seed 29 read high (post hoc)	both two-seed pools with seed 29 read high	27+29 2.79, 28+29 2.66 >= 1.7	results/h21/h27-seed-pairs/report.md	S	recomputed	
+844	4.2 Finding 2	other windows and axis counts turn H27 to fell once and held once	turn H27's reading	W50/k5 1.14 fell, W20/k15 1.73 held	results/h21/h27-window-topk/report.md:15-27	S	quoted	
+857	4.2 Finding 2	H27b m23 2.18 [1.14, 2.30]	2.18 1.14 2.30	2.18 1.14 2.302	results/h27b/results.json	S	recomputed	
+859	4.2 Finding 2	H27b: interval covers both bars	covers both bars	[1.140, 2.302] holds 1.2 and 1.7	results/h27b/results.json	S	recomputed	
+860	4.2 Finding 2	H27b routes lost	26 400	26 400	results/h27b/results.json per_seed 30, 31	S	recomputed	
+861	4.2 Finding 2	H27b m23 minus behaviour	+0.048 -0.022 0.110	0.04774 -0.0225 0.1105	results/h27b/read-s30-31.json scores.rows.m23.minus_B3_behaviour	S	recomputed	
+863	4.2 Finding 2	m23 on UniAD 0.65	0.65	0.653	dashboard/src/data/transfer.json	S	recomputed	
+868	4.2 Finding 2	m23 without PedestriansOnRoad, 30+31	2.18 1.20	2.18 1.203	results/h21/unit-reliance/results.json	S	recomputed	
+868	4.2 Finding 2	m23 without PedestriansOnRoad, 27+28+29	2.78 1.50	2.778 1.502	results/h21/unit-reliance/results.json	S	recomputed	
+869	4.2 Finding 2	m23 without PedestriansOnRoad, dev 24-26	2.11 1.78	2.107 1.777	results/h21/unit-reliance/results.json	S	recomputed	
+870	4.2 Finding 2	m23 without PedestriansOnRoad, 27+28	1.27 1.35	1.271 1.354	results/h21/unit-reliance/results.json	S	recomputed	
+869	4.2 Finding 2	test pool m23 2.40, bounds without the unit	2.40 1.26 1.58	2.402 1.255 1.578	results/h21/unit-reliance/results.json test_pool	S	recomputed	
+868	4.2 Finding 2	the unit: at most 5 pairs	at most 5 pairs	1 to 5 pairs on every pool (report table)	results/h21/unit-reliance/report.md	S	quoted	
+870	4.2 Finding 2	infraction log loses at most 0.27 without the unit	at most 0.27	0.2711 (27+29)	results/h21/unit-reliance/results.json pools.27+29.rows.B3_infraction	W	recomputed	inequality on the unrounded value, as the 2026-12-20 checks judged 93% and 0.02
+871	4.2 Finding 2	H27's refit groups miss the unit	miss that unit	m23 on the unit 0.061 refit vs 0.751 five-seed	results/h21/unit-reliance/results.json	S	recomputed	
+873	4.2 Finding 2	the freeze's score used PedestriansOnRoad	used this type	freeze gaps PedestriansOnRoad, FullyBlocked, BadParking (prereg-fail2drive.md:212-217)	docs/prereg-fail2drive.md	S	quoted	
+897	4.2 Finding 2	both share intervals contain the bar	contain the bar	0.27-0.34% and 0.29-0.36% hold 0.3125%	results/h21/chance-floor/report.md:238-241	S	quoted	
+902	4.2 Finding 2	RightConstruction 0.03 reached by 53% to 62% of draws	53% to 62%	results/h21/chance-floor/report.md:209-209: ['0.529 / **0.620**']	results/h21/chance-floor/report.md	S	quoted	
+904	4.2 Finding 2	img-mean through RightConstruction (0.11 vs 0.03), query-mean through both (0.09, 0.07)	0.11 against 0.03	docs/research/comparison-table.md:36-37: ['0.07 / 0.09', '0.03 / 0.11']	docs/research/comparison-table.md	S	quoted	
+906	4.2 Finding 2	mixed-size null passes four comparisons	passes four comparisons	results/h21/chance-floor/report.md:34-36: ['four comparisons clear']	results/h21/chance-floor/report.md	S	quoted	
+913	5 closed loop	a second test asks whether the groups are useful	A second test	design	docs/prereg-closed-loop.md	S	quoted	
+925	5 closed loop	Lane T frozen 2026-12-06, scored on Fail2Drive 2026-12-09	2026-12-06	STATUS.md:356; JOURNAL.md:4214, :4537	docs/STATUS.md; docs/JOURNAL.md	S	quoted	
+932	5 closed loop	PlanT 2.0 sees no camera: object list, coarse road map, route	coarse road map	r37 item 4: BEV rendering of 64 m road network, route token	results/h21/cite-audit-neurips-20261221-r37.md:42	S	quoted	
+974	5 closed loop	Lane T replay from its generic data's Town12 route list	Town12 route list	assemble.py:10-14, :73-80 (tag)	docs/research/experiments/closed-loop-s4/assemble.py	S	quoted	
+978	5 closed loop	targeted routes held out of training, not discovery; only seeds new	only the seeds	docs/prereg-closed-loop.md:108-146: ['never used for authoring or training', 'fresh traffic seeds']	docs/prereg-closed-loop.md	S	quoted	
+998	5 closed loop	no drive lost in either lane	No drive was lost	dropped P 0, T 0; lost lists empty	results/closed-loop/score-P.json, score-T.json	S	recomputed	
+1018	5 closed loop	neither H2 is tested	neither H2 is tested	H2 tested only if H1 passes; holm H1 false in both	results/closed-loop/holm.json	S	quoted	
+1020	5 closed loop	TF++ A1 81.2%, A3 78.8%	81.2 78.8	81.23 78.77	results/closed-loop/score-T.json	S	recomputed	
+1058	5 closed loop	H4 non-inferiority needs the lower bound at -2 or above	-2 or above	margin -2	docs/prereg-closed-loop.md; research/findings.md item 7	S	quoted	
+1060	5 closed loop	PlanT H4 47 of 60 routes, bound -2.35; 59 after rerun, bound -3.42	47 -2.35 59 -3.42	47 -2.35 59 -3.415	results/closed-loop/checks-P.json, checks-P-fixed.json	S	recomputed	
+1067	5 closed loop	TF++ H4 corrected +1.88, bound -1.18	+1.88 -1.18	1.882 -1.177	results/closed-loop/checks-T-fixed.json	S	recomputed	
+1075	5 closed loop	8.0 points is about 9% of A0's failures	9	9.131	results/closed-loop/score-P.json (A0 88.0%; upper end 8.04 from the 2026-12-20 check)	S	recomputed	
+1077	5 closed loop	neither lane shows groups useless or helpful beyond generic fine-tuning	Neither lane shows	P tie; T A1 +6.2 vs A2 +7.7	results/closed-loop/score-*.json	S	quoted	
+1091	6 discussion	caption row's only later test (H28) does not show its lead	only later test	H28 not_shown; H29 locked, not started (research/findings.md open questions)	results/h28/read-s27-31.json	S	quoted	
+1095	6 discussion	93% to 116%	93 116	92.87 116.3	dashboard/src/data/transfer.json	S	recomputed	
+1104	6 discussion	m23 no fall: no conclusion, then high at 2.18	2.18	2.18	results/h27b/results.json	S	recomputed	
+1114	6 discussion	beating behaviour can be a weak bar	weak bar	B3-behaviour 0.95 on UniAD	transfer.json	S	quoted	
+1123	6 discussion	one unit can move a score a long way	move a score a long way	caption UniAD lead mostly PedestriansOnRoad	docs/research/comparison-table.md	S	quoted	
+1144	6 discussion	the outside model may have seen Fail2Drive's paper	may have seen	docs/research/experiments/h25-caption-cluster/protocol.md:37-37: ["may have seen Fail2Drive's paper"]	docs/research/experiments/h25-caption-cluster/protocol.md	S	quoted	
+1151	6 discussion	pre-registered chance rival has not run; retention has no interval	chance rival has not run	Appendix G (main.tex:2311-2312) and chance-floor/report.md Caveats	results/h21/chance-floor/report.md	S	quoted	
+1156	6 discussion	secondary metric only on SimLingo's dev and fresh pools, not UniAD	dev and fresh pools	top10-secondary: H21b and H27; D48: H28; no test-pool top-10 (findings open question)	results/h21/top10-secondary/report.md:1; results/h21/d48-h28-metric-interval/report.md	S	quoted	
+1161	6 discussion	two planners, one training seed; both Bench2Drive checks rest on later fixes	one training seed	checks-P-fixed.json, checks-T-fixed.json post hoc	results/closed-loop/	S	quoted	
+1163	6 discussion	known types stand in for unknown ones; all driving simulated	all	design	PRD.md	S	quoted	
+1257	App A	SimLingo per unit: below behaviour on 3 of 7; most above on PedestriansOnRoad and CustomObstacles	0.36 against 0.16	docs/research/comparison-table.md:102-103: ['PedOnRoad 0.36', 'CustomObstacles 0.32', '0.18 · 0.17 · 0.07 · 0.13 · 0.05 · 0.16 · 0.17']	docs/research/comparison-table.md	S	quoted	
+1258	App A	CustomObstacles adds the most to the lead on fresh seeds	adds the most to the lead	largest share on P5 (+0.027), P3 (+0.033), P2 (+0.046)	results/h21/d46-h28-seeds-units/report.md:83-115	S	quoted	
+1259	App A	caption above behaviour on every TF++ and UniAD unit	every TF++ and UniAD unit	docs/research/comparison-table.md:100-101: ['Animals 0.20', '0.12 · 0.05 · 0.07 · 0.04 · 0.08 · 0.03']	docs/research/comparison-table.md	S	quoted	UniAD final 0.11/0.04, 0.03/0.02 (:30, :37)
+1266	App A	word match flagged 33/59 SimLingo, 45/60 TF++, 28/59 UniAD	33 of 59	docs/research/experiments/f2d-views-caption/protocol.md:104-155: ['33 of 59', '45 of 60']	docs/research/experiments/f2d-views-caption/protocol.md	S	quoted	
+1271	App A	SimLingo record ranks caption above behaviour, img-mean and B7-pool only	img-mean and B7-pool only	docs/research/comparison-table.md:76-77: ['B7 and `img-mean`', 'ties `query-mean`']	docs/research/comparison-table.md	S	quoted	
+1273	App A	pooled: above every row; only intervals vs behaviour and query-mean recorded	only its intervals	comparison-table.md:26-29	docs/research/comparison-table.md	S	quoted	
+1275	App A	UniAD caption 0.077, infraction log 0.044; no interval between them	0.077 and 0.044	transfer.json uniad caption 0.077, B3-infraction 0.044	dashboard/src/data/transfer.json	S	recomputed	
+1335	App C	Bonferroni 0.05/16; Clopper-Pearson share intervals	Bonferroni	results/h21/chance-floor/report.md:239-241: ['Bonferroni', 'Clopper–Pearson']	results/h21/chance-floor/report.md	S	quoted	
+1441	App D	34-pair subsets admit a median of 2.5 units	2.5 units	results/h21/pool-size/report.md:13-13: ['| 34 | 59 | 2.5 |']	results/h21/pool-size/report.md	S	quoted	
+1485	App D	Appendix E heading names H27, H27b and H28	H27, H27b and H28	section content	main.tex	S	quoted	
+97	abstract	UniAD two units, 27 failing, +0.048 [0.010, 0.114], mostly one unit	27 failing routes	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	docs/research/comparison-table.md	S	carried	
+99	abstract	pooled +0.065 [0.030, 0.095] under an unconfirmed rule	+0.065	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	docs/research/comparison-table.md	S	carried	
+118	abstract	27% to 45%; 61%; 0.95 times	27% to 45%	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	transfer.json	S	carried	
+206	1 Finding 2	behaviour at the floor; no row clearly past chance	no row is clearly past chance	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	chance-floor/report.md	S	carried	
+218	1 intro	no claim about real vehicles, other domains or discovery	real vehicles	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	design	S	carried	
+240	2 related	Domino 1,235 settings	1,235	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	results/h21/cite-check.md:123-129	S	carried	
+275	2 related	all but the survey train on what they find; CAT, SPHINX, Gupta	All but the survey	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	cite-audit r34	S	carried	
+396	3 setup	32 approximate PCs, sklearn seeded randomized solver	32 approximate	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	code-audit r32	S	carried	
+415	3 setup	219 configurations at the tag	219	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	docs/prereg-views.md:87	S	carried	
+438	3 setup	at least 325 by 2026-12-14	325	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	VARIANTS.md	S	carried	
+452	3 setup	three freeze types among seven SimLingo primary units	seven SimLingo primary	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	docs/research/comparison-table.md	S	carried	
+458	3 setup	seeds 25-26 queued before the tag, cached two days after	two	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	freeze-provenance.md	S	carried	
+488	3 setup	50-frame (12.5 s) window	12.5	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	docs/prereg-views.md:103	S	carried	
+495	3 setup	m23 alternates, skips near-copies Jaccard >= 0.8	0.8	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	code-audit r32	S	carried	
+504	3 setup	B3-infraction none axis empty on SimLingo	empty on SimLingo	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	test-pool-local-checks	S	carried	
+546	3 setup	SimLingo floor at size 35	35 routes	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	chance.json	S	carried	
+576	4.1 Finding 1	heading: captions rank above behaviour on the blind model	blind model	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	docs/research/comparison-table.md	S	carried	
+660	4.1 Finding 1	Table 2 share definition	low end	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	chance-floor/report.md	S	carried	
+686	4.2 Finding 2	heading: levels against chance on the blind model	levels against chance	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	design	S	carried	
+782	4.2 Finding 2	dev pool ratios ~1.0, 1.64-2.00, 2.11	1.64 to 2.00	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	in-sample-reference.json	S	carried	
+892	4.2 Finding 2	bar 0.05/16 = 0.31%	0.31%	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	chance.json	S	carried	
+895	4.2 Finding 2	shares 0.30% [0.27%, 0.34%], 0.33% [0.29%, 0.36%]	0.30%	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	chance-floor/report.md	S	carried	
+1027	5 closed loop	targets overlap in kind	overlap in kind	S in results/h21/factcheck-mock-body-20261220 at 012d44bc; text unchanged	docs/prereg-closed-loop.md:73-95	S	carried	
+refs.bib	references	bib entry attaoui2024clustering: authors, venue, volume, pages, year	attaoui2024clustering	fields equal the audit's record	cite-audit r39 C1	S	quoted	
+refs.bib	references	bib entry fahmy2021hudd: authors, venue, volume, pages, year	fahmy2021hudd	fields equal the audit's record	cite-audit r39 C2	S	quoted	
+refs.bib	references	bib entry liu2023reflect: authors, venue, volume, pages, year	liu2023reflect	fields equal the audit's record	cite-audit r39 C3	S	quoted	
+refs.bib	references	bib entry do2026sphinx: authors, venue, volume, pages, year	do2026sphinx	fields equal the audit's record	cite-audit r34:51-56	S	quoted	
+refs.bib	references	bib entry halko2011finding: authors, venue, volume, pages, year	halko2011finding	fields equal the audit's record	cite-audit r37:246-255	S	quoted	
+refs.bib	references	bib entry clopper1934use: authors, venue, volume, pages, year	clopper1934use	fields equal the audit's record	cite-audit r37	S	quoted	
+refs.bib	references	bib entry dunn1961multiple: authors, venue, volume, pages, year	dunn1961multiple	fields equal the audit's record	cite-audit r37	S	quoted	
+refs.bib	references	bib entry rabiner1989tutorial: authors, venue, volume, pages, year	rabiner1989tutorial	fields equal the audit's record	cite-audit r37 (Crossref gives L.R.)	S	quoted	
+refs.bib	references	bib entry hall1988bootstrap: authors, venue, volume, pages, year	hall1988bootstrap	fields equal the audit's record	cite-audit r37	S	quoted	
+refs.bib	references	bib entry anthropic2026opus55: authors, venue, volume, pages, year	anthropic2026opus55	fields equal the audit's record	cite-audit r37 (page read)	S	quoted	
+refs.bib	references	bib entry tas2025words pages 87191-87214: authors, venue, volume, pages, year	tas2025words pages 87191-87214	fields equal the audit's record	cite-audit r35 O3	S	quoted	
