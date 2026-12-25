@@ -3,6 +3,29 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-24 — Code audit r40: D48's numbers all reproduce; four sentences and one fragile variant word do not hold
+
+D48 is a post hoc check of H28's caption read (caption row minus B3-behaviour on fresh SimLingo seeds). It asked whether the
+read's side of zero changes with the metric, the interval method or the order of equal-size caption groups. This audit rescored
+it with separate code written from the two protocols (`results/h21/code-audit-20261224-r40.md`). A first attempt stopped at the
+usage limit at 15:32 PT with an uncommitted scorer. This session read that scorer line by line before keeping it, and recomputed
+every number.
+
+- **Every number matches.** All 2,716 numbers in D48's `results.json` reproduce within 4e-16, and the 1,532 words and flags are
+  equal (measured). This covers four metrics, four interval methods, two tie orders and six bootstrap seeds on three pools. The
+  decision table recounts to the same 32 of 96 cells with a word other than the stored one. H28's locked word stays `not_shown`.
+- **Provenance holds.** The protocol (ff9cc553) is the parent commit of the run (358e022a), and neither has changed since. The
+  code's deviations from the protocol change no number.
+- **Four sentences in D48's report are broader than their numbers** (proposed fixes W1 to W4 in the audit). For example, the
+  independent recount matched 60 point scores, not 72. Its other sentences and every table row (81 of them) match.
+- **New: one variant word depends on the random draws.** D48 measured seed noise for the locked interval method only. Rerun on
+  five more draw streams, the pair-and-seed interval for P3 with reversed ties has a lower end of +0.0012 on D48's stream, and
+  three of six streams give `not_shown`. So the 32 of 96 is 31 or 32, depending on the stream. No locked word and no percentile
+  word changes. Logged in `docs/WHAT_BROKE.md`.
+
+Left for others: D48's report and `research/findings.md` were not edited. The audit proposes the corrections and a reworded
+findings line for their owners.
+
 ## 2026-12-24 — Review round 52: citation fixes, the H28 one-unit finding and two number checks in the mock paper
 
 The first attempt at this round stopped at the usage limit after three commits (10:02 to 10:22 PT). This session merged them, checked each
