@@ -34,14 +34,15 @@ B3-behaviour (D46), gives +0.001, -0.003 and +0.010 here. B3-infraction scores 0
 row's 0.352, 0.333 and 0.389, where B3-behaviour scores 0.163, 0.167 and 0.158. So CustomObstacles is also where B3-infraction
 catches up: its catch-up is +0.026 [0.012, 0.045] on P5, +0.037 [0.013, 0.064] on P3 and +0.036 [0.011, 0.064] on P2. It is above 0
 and the largest of all units on every pool (T1 holds on all three). It is more than B3-infraction's whole lead over B3-behaviour
-on P5 and P3 (+0.021, +0.028) and nearly all of it on P2 (+0.035).
+on all three pools (+0.021, +0.028 and +0.035).
 
 PedestriansOnRoad is what puts m23 ahead. Its share of caption minus m23 is -0.077 [-0.116, -0.025] on P5, -0.075 [-0.138,
--0.003] on P3 and -0.081 [-0.123, -0.023] on P2. It is below 0 and the lowest of all units on every pool, and on P5 and P3 it
-is larger in size than the whole contrast (-0.048, -0.034). m23 scores 0.742, 0.663 and 0.598 on the unit; the caption row scores
-0.202, 0.288 and 0.194. The other units together lean to captions (+0.029, +0.041 and +0.090 against m23). The main ones are
-CustomObstacles (+0.025, +0.034, +0.048; above 0 on P3 and P2) and, on P5 and P2, Animals (+0.017, +0.038, both above 0; m23
-scores 0.079 and 0.100 there). T2 holds on all three pools, both halves.
+-0.003] on P3 and -0.081 [-0.123, -0.023] on P2. It is the lowest of all units on every pool and below 0 on each, though on P3
+by an upper end within the Monte Carlo band (-0.0032), which is 0 or above in 3 of 11 other streams (code audit r42), and on P5
+and P3 it is larger in size than the whole contrast (-0.048, -0.034). m23 scores 0.742, 0.663 and 0.598 on the unit; the caption
+row scores 0.202, 0.288 and 0.194. The other units together lean to captions (+0.029, +0.041 and +0.090 against m23). The main
+ones are CustomObstacles (+0.025, +0.034, +0.048; above 0 on P3 and P2) and, on P5 and P2, Animals (+0.017, +0.038, both above
+0; m23 scores 0.079 and 0.100 there). T2 holds on all three pools, both halves.
 
 **2. Seeds.** No single seed carries either contrast. Leaving one seed out moves caption minus B3-infraction by -0.013 to +0.013
 and caption minus m23 by -0.025 to +0.029. No removal changes either contrast's interval word on any pool, under either reading.
@@ -54,21 +55,24 @@ The two readings of a group on a seed subset give the same numbers for both new 
 B3-infraction groups never differ between the readings. m23's groups differ in one run in one cell (P2 without seed 30), and its
 score there is the same to the last digit. Only B3-behaviour's cells move, as code audit r38 found (6 cells, shown in italics).
 
-**3. Units left out.** Caption minus B3-infraction moves little whichever unit goes: by at most 0.024, and no word changes. Its
-carrier for captions is FullyBlocked on all three pools (removal lowers it by 0.021, 0.024 and 0.012). Its carrier for the rival
-is Animals on P5 (+0.011), RightConstruction on P3 (+0.012) and PedestriansOnRoad on P2 (+0.0115, ahead of Animals' +0.0111 by
-0.0005). Caption minus m23 moves most without PedestriansOnRoad, by +0.082, +0.085 and +0.103. It becomes +0.034 [-0.016,
-0.080] on P5, +0.051 [-0.008, 0.119] on P3 and +0.112 [0.040, 0.186] on P2, which is above 0. CustomObstacles is its carrier for
-captions on all three pools (-0.040, -0.052, -0.059). Without it, caption minus m23 on P5 is -0.088 [-0.158, -0.004], below 0
-by an upper end within the Monte Carlo band.
+**3. Units left out.** Caption minus B3-infraction moves little whichever unit goes: by at most 0.024, and no word changes.
+Caption minus B3-behaviour, D46's lead, changes word on P2 only: above 0 in full, it includes 0 without CustomObstacles (+0.012
+[-0.031, 0.076]) or without FullyBlocked (+0.054 [-0.002, 0.119], a lower end within the Monte Carlo band). Caption minus
+B3-infraction's carrier for captions is FullyBlocked on all three pools (removal lowers it by 0.021, 0.024 and 0.012). Its
+carrier for the rival is Animals on P5 (+0.011), RightConstruction on P3 (+0.012) and PedestriansOnRoad on P2 (+0.0115, ahead of
+Animals' +0.0111 by 0.0005). Caption minus m23 moves most without PedestriansOnRoad, by +0.082, +0.085 and +0.103. It becomes
++0.034 [-0.016, 0.080] on P5, +0.051 [-0.008, 0.119] on P3 and +0.112 [0.040, 0.186] on P2, which is above 0. CustomObstacles is
+its carrier for captions on all three pools (-0.040, -0.052, -0.059). Without it, caption minus m23 on P5 is -0.088 [-0.158,
+-0.004], below 0 by an upper end within the Monte Carlo band.
 
 **4. Which units move which contrast.** Across the three pools, three units do almost all the moving:
 
-- **CustomObstacles** moves the B3-behaviour and m23 contrasts toward captions on every pool, as share and as carrier. It moves
-  caption minus B3-infraction on no pool, because B3-infraction matches captions there.
-- **PedestriansOnRoad** moves the m23 contrast toward m23 on every pool, as share and as carrier. It moves caption minus
-  B3-infraction only on P2, as the carrier for the rival by a 0.0005 margin, with a share that includes 0. It moves caption
-  minus B3-behaviour on no pool.
+- **CustomObstacles** moves the B3-behaviour and m23 contrasts toward captions on every pool, as share and as carrier, except
+  caption minus m23 on P5, where it is the carrier only (share +0.025 [-0.005, 0.054], includes 0). It moves caption minus
+  B3-infraction on no pool, because B3-infraction matches captions there.
+- **PedestriansOnRoad** moves the m23 contrast toward m23 on every pool, as share and as carrier (on P3 the share's word rests
+  on that band end). It moves caption minus B3-infraction only on P2, as the carrier for the rival by a 0.0005 margin, with a
+  share that includes 0. It moves caption minus B3-behaviour on no pool.
 - **FullyBlocked** is the carrier for captions in caption minus B3-infraction on every pool, with a share that includes 0
   everywhere. It moves caption minus B3-behaviour on P2 only (share +0.013 [0.001, 0.047]) and caption minus m23 on no pool.
 
@@ -262,7 +266,7 @@ post hoc, descriptive and measured.
 ## Deviations and slips
 
 - `nice` could not lower the run's priority inside the laptop's sandbox (`nice: setpriority: Operation not permitted`, first
-  line of `run.log`). The run went at normal priority. It used 2.4 seconds of CPU; the protocol estimated under 5 minutes.
+  line of `run.log`). The run went at normal priority. It took 2.4 seconds of wall-clock time; the protocol estimated under 5 minutes.
 - The protocol's header says it was committed at 20:10 PT; the commit is 20:08:51 PT. The file was not edited after the commit.
 - G3a cannot fail for this code: on a full pool `keep_groups` is the scorer's own first-distinct rule by construction, and a
   test asserts that. The check that can fail is G3b, against code audit r38's separately written scorer. It matched exactly.

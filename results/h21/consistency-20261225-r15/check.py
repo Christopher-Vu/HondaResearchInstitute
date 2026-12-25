@@ -1,0 +1,768 @@
+"""Consistency round 15: do the documents outside the mock papers agree with review r55, the post hoc D50 and code audit
+r42 of the post hoc D49?
+
+Run from the repository root: python results/h21/consistency-20261225-r15/check.py
+Round 14's check, carried forward, with round 15's additions (11 to 15):
+11. D50's printed numbers in findings.md and STATUS.md equal its results.json, and its claims are rechecked there and in the
+    stored B3-behaviour groups.
+12. A count that a pending check "would raise the post hoc count from N to M" is read too (D50's wording, which round 14's
+    patterns did not read), and "the post hoc count stays N" counts as a present-tense count.
+13. Code audit r42's corrections in D49's report (owned this round): each replacement is there and the old text is gone, with
+    its numbers from D49's results.json and r42's score.json streams.
+14. The latest code audit, like the latest review and cite audit, is read from results/h21/ and must be named as landed in
+    STATUS.md's Next paragraph.
+15. Review r55's two D48 clauses are in the mock (FACT), and STATUS.md gives r55's measured reason for leaving SEDE out.
+Round 14's notes:
+1. The post hoc count is still read from the NeurIPS mock's visible text at run time, and now every count a pending check
+   would add to is checked too ("would add one to the N post hoc checks", which round 13's patterns did not read).
+2. The tracked post hoc checks are read from the result folders, not typed in: every folder whose report is titled
+   "# D<n>:" and whose results.json label says post hoc and names H28 (today D46 to D49). Each gets round 13's rules, and
+   STATUS.md and findings.md must say that each pending one they name is not yet in the mock.
+3. In docs/WHAT_BROKE.md, a log, the post hoc label is checked per entry (one label per entry), from D48 on.
+4. D49's printed numbers equal its results.json, and its claims are rechecked there.
+5. Code audit r41's narrowed D47 line: its numbers equal D47's results.json, and the rebuilt-pool k* in r41's compare.txt.
+6. Code audit r40's W1 to W7 in D48's report and check.py, each against D48's results.json or r40's compare.log.
+7. Health check T2's line in STATUS.md against T2's report, and its open item against pytest.ini.
+8. Review r54's count scope: the mock's count is read from every place that prints it (five since r54), with the floor of
+   unreported checks ("at least eight"), and every present-tense count outside the mock must say "reported" and give that floor.
+9. Cite audit r40's line in STATUS.md against its report, and its one reference fix against the mock's refs.bib. The latest
+   cite audit, like the latest review, is read from results/h21/ and must be named as landed in STATUS.md's Next paragraph.
+10. The Current understanding items in findings.md run 1 to N (an edit in this round's first attempt lost item 2's start).
+OWNED rows are in the files this round fixes; they set the exit code. PROPOSED rows are in files that other workers or Jerry
+own; they print OPEN until the proposed edit lands.
+"""
+import ast
+import json
+import re
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).parent
+OWNED = ["research/findings.md", "docs/STATUS.md", "docs/research/comparison-table.md"]
+D48_DIR = Path("results/h21/d48-h28-metric-interval")
+D48_FILES = [str(D48_DIR / name) for name in ("report.md", "check.py", "check.log")]  # code audit r40's W1 to W7, applied here
+D49_REPORT = "results/h21/d49-h28-other-rivals/report.md"  # code audit r42's sentence changes, applied here
+PROPOSED = [
+    "dashboard/src/app/research/page.tsx",
+    *sorted(str(path) for path in Path("dashboard/src/components/research").glob("*.tsx")),
+    "docs/steps/progress.yaml",
+    "poster/poster-v3.html",
+    "docs/mock-paper/main.tex",
+    "research/research-state.yaml",
+    "docs/research/experiments/plant-fourth-model/plan.md",
+]
+WHAT_BROKE = "docs/WHAT_BROKE.md"  # a log of past slips: exact rows and per-entry labels only
+
+
+def load(path):
+    return json.loads(Path(path).read_text())
+
+
+def span(low, high, digits=3):
+    return f"[{low:.{digits}f}, {high:.{digits}f}]"
+
+
+def lead(cell):
+    return f"{cell['delta']:+.3f} {span(*cell['interval'])}"
+
+
+def share(cell):
+    return f"{cell['point']:+.3f} {span(*cell['interval'])}"
+
+
+def lead_list(values):
+    return f"{values[0]:+.3f} {span(*values[1:])}"
+
+
+def word(interval):
+    """H28's locked rule (protocol.md:40-43), for pools of 300 routes or more."""
+    return "replicates" if interval[0] > 0 else "reversed" if interval[1] < 0 else "not_shown"
+
+
+def prose(path):
+    """Text a reader sees, as one line: no LaTeX comments, no markup, no embedded images."""
+    raw = Path(path).read_text()
+    if path.endswith(".tex"):
+        raw = re.sub(r"(?<!\\)%.*", "", raw)
+    if path.endswith(".html"):
+        raw = re.sub(r"data:[^\"]+", "", raw)
+        raw = re.sub(r"<svg.*?</svg>", " ", raw, flags=re.S)
+        raw = re.sub(r"</?(li|div|p|h\d|ul)\b[^>]*>", " | ", raw)
+        raw = re.sub(r"<[^>]+>", "", raw)
+    raw = re.sub(r"\n\s*\n|\n\s*(?=[-#]|\d+\.\s)", " | ", raw)  # a heading, list item or paragraph ends a sentence
+    return " ".join(raw.replace("**", "").replace("&apos;", "'").split())
+
+
+def prose_text(raw):
+    return " ".join(raw.replace("**", "").split())
+
+
+def sentences(text):
+    return [part for part in re.split(r"(?<=[.!?])\s+|\s\|\s", text) if part.strip()]
+
+
+r10 = subprocess.run([sys.executable, str(HERE.parent / "consistency-20261224-r10" / "check.py")], capture_output=True, text=True)
+print(r10.stdout.strip().splitlines()[-1], "(round 10, rerun)")
+if r10.returncode:
+    print(r10.stdout)
+
+h28 = load("results/h28/read-s27-31.json")
+round2 = load("results/h28/round2/read-s27-31.json")
+order_free = load("results/h28/order-free-s27-31.json")["top10"]["rows"]["caption"]["minus_B3_behaviour"]
+check = load("results/h28/check.json")["pools"]["s27-31"]
+orders = check["orders"]["caption"]
+page = load("dashboard/src/data/transfer.json")["captionFreshSeeds"]
+audit = load("results/h21/code-audit-20261224-r37/score.json")["h27"]
+d46 = load("results/h21/d46-h28-seeds-units/results.json")
+d47 = load("results/h21/d47-customobstacles-share/results.json")
+d48 = load(D48_DIR / "results.json")
+d49 = load("results/h21/d49-h28-other-rivals/results.json")
+d50 = load("results/h21/d50-h28-pair-influence/results.json")
+r42 = load("results/h21/code-audit-20261224-r42/score.json")
+
+LEAD = lead(h28["rows"]["caption"]["minus_B3_behaviour"])
+R2 = lead(round2["rows"]["caption"]["minus_B3_behaviour"])
+NO_PED = lead(h28["without_unit"]["F2D_PedestriansOnRoad"])
+OF = lead(order_free)
+OF_ANIMALS = lead_list(check["order_free_minus_behaviour_without_unit"]["caption"]["F2D_Animals"])
+TEST_POOL = "+0.038 [0.006, 0.077]"  # SimLingo test pool, comparison table; its groups are not on this machine
+
+# check.json stores the order points rounded to three decimals, so the gain is taken from r37's unrounded points.
+GAIN = audit["s27-31"]["orders_point"]["r1"]["best_order"] - h28["rows"]["caption"]["rank_averaged"]
+TIES = lead(audit["s27-31"]["r1_ties_reversed"])
+B3_27_29 = audit["s27-29"]["scores"]["B3_behaviour"]
+
+seeds_out = d46["q1_leave_one_seed_out"]["P5"]["without_seed"]
+changes = [cell["change"]["round1"] for cell in seeds_out.values()]
+units = d46["q3_units"]
+shares = units["P5"]["shares"]["by_unit"]
+SEED_RANGE = f"{min(changes):+.3f} to {max(changes):+.3f}"
+SHARE = f"{shares['F2D_CustomObstacles']['point']:+.3f} of {units['P5']['lead']['delta']:+.3f}"
+NO_CUSTOM = f"{units['P5']['without_unit']['F2D_CustomObstacles']['delta']:+.3f}"
+NO_CUSTOM_CI = lead(units["P5"]["without_unit"]["F2D_CustomObstacles"])
+RATIO_PED = f"{units['P5']['ratio_all']['caption']:.2f}, {units['P5']['ratio_without']['F2D_PedestriansOnRoad']['caption']:.2f} without it"
+LOWEST_RATIO = min(cell["caption"] for pool in units.values() for cell in pool["ratio_without"].values())
+LADDER = lead(d46["q4_which_seeds"]["ladder"]["30 + 31"]["c_five_seed_groups_five_seed_units"])
+
+# D47 through code audit r41's narrowed line: lead groups, B3-behaviour's best match, k*, the reverse tie order
+d47_rounds = [(pool, name, rnd) for pool, block in d47["pools"].items() for name, rnd in block.items() if name.startswith("round")]
+lead_groups = [run["lead_group"] for _, _, rnd in d47_rounds for run in rnd["q1"]["caption_runs"]]
+b3_best = {pool: block["round1"]["q1"]["B3_behaviour"] for pool, block in d47["pools"].items()}
+k_star = {(pool, name): rnd["q2"]["minimum_count"] for pool, name, rnd in d47_rounds}
+pairs_in_unit = {len(rnd["q2"]["pairs"]) for _, _, rnd in d47_rounds}
+TIE_MOVE = max(abs(rnd["q3"]["share_change"]) for _, _, rnd in d47_rounds)
+D47_GROUPS = (f"(Jaccard {min(g['jaccard'] for g in lead_groups):.2f} to {max(g['jaccard'] for g in lead_groups):.2f} at rank "
+              f"{min(g['rank'] for g in lead_groups)} to {max(g['rank'] for g in lead_groups)}, against B3-behaviour's best "
+              f"{min(b['best_jaccard'] for b in b3_best.values()):.2f} to {max(b['best_jaccard'] for b in b3_best.values()):.2f} at rank "
+              + " or ".join(str(r) for r in sorted({b['best_match']['rank'] for b in b3_best.values()})) + ")")
+D47_SPREAD = f"({min(k_star.values())} to {max(k_star.values())} of {next(iter(pairs_in_unit))} must go to bring it to 0"
+r41_text = Path("results/h21/code-audit-20261224-r41/compare.txt").read_text()
+
+
+def r41_k_star(reading):
+    """k* per (pool, round) that code audit r41 recounted under one removal reading (compare.txt, part 3)."""
+    block = r41_text.split(f"- A2/A4 ({reading}): k* is")[1]
+    return {key: value for key, value in ast.literal_eval(block.split("recount: ")[1].splitlines()[0]).items()}
+
+
+# D48: caption minus B3-behaviour on the primary pool, locked percentile interval, by metric
+d48_lead = {pool: d48["pools"][pool]["contrasts"] for pool in ("P5", "P3", "P2")}
+TOP1 = lead(d48_lead["P5"]["locked"]["B3_behaviour"]["top1"]["percentile"])
+TOP5 = lead(d48_lead["P5"]["locked"]["B3_behaviour"]["top5"]["percentile"])
+TOP10 = lead(d48_lead["P5"]["locked"]["B3_behaviour"]["top10"]["percentile"])
+P2_TOP1 = f"{d48_lead['P2']['locked']['B3_behaviour']['top1']['percentile']['delta']:+.3f}"
+P2_TOP5 = f"{d48_lead['P2']['locked']['B3_behaviour']['top5']['percentile']['delta']:+.3f}"
+cells = d48["decision_table"]
+DIFFERING = sum(c["differs"] for c in cells)
+
+# Code audit r40's W1 to W7, from D48's results.json and r40's compare.log
+POINT_ROWS = {row for pool in d48["pools"].values() for metric in pool["points"].values() for row in metric}
+POINTS = sum(len(metric) for pool in d48["pools"].values() for metric in pool["points"].values())
+METHODS = ("percentile", "bca", "pair_and_seed", "two_stage")
+p3_top5 = d48_lead["P3"]
+P3_TOP5_MOVE = {m: [abs(a - b) for a, b in zip(p3_top5["locked"]["B3_behaviour"]["top5"][m]["interval"],
+                                               p3_top5["reversed"]["B3_behaviour"]["top5"][m]["interval"])] for m in METHODS}
+P5_RANGES = {metric: cell["monte_carlo"]["range"] for metric, cell in d48_lead["P5"]["locked"]["B3_behaviour"].items()}
+PERCENTILE_WORDS = [len(cell["monte_carlo"]["words"]) for pool in d48_lead.values() for tie in pool.values()
+                    for row in tie.values() for cell in row.values()]
+FLAGS = {m: sum(end for pool in d48_lead.values() for tie in pool.values() for cell in tie["B3_behaviour"].values()
+                for end in cell["beyond_monte_carlo"][m]) for m in METHODS[1:]}
+r40_log = Path("results/h21/code-audit-20261224-r40/compare.log").read_text()
+R40_FLAGS = {m: [int(n) for n in re.search(rf"^  {m} \[(\d+), (\d+)\]$", r40_log, re.M).groups()] for m in METHODS[1:]}
+R40_COMPARED = int(re.search(r"numbers compared (\d+)", r40_log).group(1))
+R40_STREAMS = re.search(r"P3/reversed/B3_behaviour/rank_averaged: \['not_shown', 'replicates'\], ends by stream (\[.*\])", r40_log)
+P3_3A_LOWER = [ends[0] for ends in ast.literal_eval(R40_STREAMS.group(1))]
+COUNT_WORDS = dict(enumerate(("no", "one", "two", "three", "four", "five", "six")))
+W7 = f"{R40_FLAGS['bca'][1]} of {FLAGS['bca']} BCa, {R40_FLAGS['pair_and_seed'][1]} of {FLAGS['pair_and_seed']} 3a and " \
+     f"{R40_FLAGS['two_stage'][1]} of {FLAGS['two_stage']} 3b flags remain"
+
+# D49: caption against B3-infraction and m23 on H28's pools
+q1 = d49["q1_shares"]
+q3 = d49["q3_leave_one_unit_out"]
+custom_inf = q1["P5"]["B3_infraction"]["F2D_CustomObstacles"]
+CATCH = share(q1["P5"]["catch_up"]["F2D_CustomObstacles"])
+PED_M23 = share(q1["P5"]["m23"]["F2D_PedestriansOnRoad"])
+WHOLE = q3["P5"]["B3_behaviour"]["full"]["delta"] - q3["P5"]["B3_infraction"]["full"]["delta"]
+NO_PED_M23 = {pool: q3[pool]["m23"]["without_unit"]["F2D_PedestriansOnRoad"] for pool in q3}
+d49_tie_left_out = [cell["word"] for reading in ("scorer", "keep")
+                    for cell in d49["q2_leave_one_seed_out"]["P5"][reading]["contrasts"]["B3_infraction"]["without_seed"].values()]
+d49_tie_left_out += [cell["word"] for cell in q3["P5"]["B3_infraction"]["without_unit"].values()]
+
+# Health check T2, from its report's tables
+t2 = Path("results/h21/test-health-20261224-t2/report.md").read_text()
+T2_SUITE = re.search(r"\| This check, in the sandbox \| (\w+) \| (\d+) \| (\d+) \|", t2).groups()
+T2_UNRUN = re.search(r"All (\d+) pass\.", t2).group(1)
+T2_ORDER = re.search(r"\| Protocol commits named in reports \| (\d+), in \d+ reports \| (\d+) \| (\d+) \|", t2).groups()
+
+# Cite audit r40, from its report's Counts, and the reference it completed in the mock's refs.bib
+CITE_R40 = "results/h21/cite-audit-neurips-20261224-r40.md"
+cite_r40 = prose_text(Path(CITE_R40).read_text())
+CITE_ROWS = re.search(r"They split into (\d+) claim rows: (\d+) supported, (\d+) unverified, (\d+) wrong, (\d+) unsupported", cite_r40).groups()
+reflect_entry = Path("docs/mock-paper/neurips/refs.bib").read_text().split("{liu2023reflect,")[1].split("\n}")[0]
+REVIEW_R54 = "results/h21/review-20261224-r54.md"
+REVIEW_R55 = "results/h21/review-20261225-r55.md"
+CODE_AUDIT_R42 = "results/h21/code-audit-20261224-r42.md"
+D50_REPORT = "results/h21/d50-h28-pair-influence/report.md"
+
+# The post hoc count, read from the NeurIPS mock's visible text (comments dropped) each run, never typed in here.
+paper = prose("docs/mock-paper/neurips/main.tex")
+NUMBER_WORDS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+COUNT_PLACES = [int(next(n for n in match if n)) for match in re.findall(
+    r"\b(\d+) (?:reported )?post hoc checks\b|\b(\d+) reported here\b|\b(\d+) dev-pool and fresh-seed checks\b", paper)]
+POST_HOC = set(COUNT_PLACES)
+COUNT = next(iter(POST_HOC)) if len(POST_HOC) == 1 else 0
+FLOORS = {NUMBER_WORDS.index(w) if w in NUMBER_WORDS else int(w)
+          for w in re.findall(r"\bat least (\w+) (?:more of the dev pool|not\b|unreported)", paper)}
+UNREPORTED = next(iter(FLOORS)) if len(FLOORS) == 1 else None
+
+# D50: caption minus B3-behaviour (Q_b) on P5 with Fail2Drive pairs removed, groups held fixed
+d50_b = {reading: d50["readings"][reading]["quantities"]["Q_b"] for reading in ("keep", "restrict")}
+D50_FULL = d50_b["keep"]["full"]
+D50_SPREAD = d50_b["keep"]["without_spread"]
+D50_TOP2 = d50_b["keep"]["top_k"]["sets"]["2"]
+D50_GREEDY = d50_b["keep"]["greedy"]
+D50_LAST = D50_GREEDY["steps"][-1]["value"]
+FULLY_BLOCKED = sorted(pair for pair, cell in d50["failing_pairs"].items() if "F2D_FullyBlocked" in cell["failing_slice_units"])
+D50_CUSTOM = {pair: cell["Q_b"]["delta"] for pair, cell in d50["readings"]["keep"]["customobstacles"]["pairs"].items()}
+before, after = D50_GREEDY["steps"][-2]["rows"], D50_GREEDY["steps"][-1]["rows"]
+D50_LAST_STEP = {"caption_fall": before["score:caption"] - after["score:caption"],
+                 "b3_rise": after["score:B3_behaviour"] - before["score:B3_behaviour"], "drop": D50_GREEDY["steps"][-2]["value"] - D50_LAST}
+unit_b3 = D50_GREEDY["unit_scores"]
+D50_FB_B3 = (unit_b3["full"]["B3_behaviour"]["F2D_FullyBlocked"], unit_b3["without_set"]["B3_behaviour"]["F2D_FullyBlocked"])
+D50_RANGE = f"{D50_SPREAD['min']:+.3f} to {D50_SPREAD['max']:+.3f}"
+
+
+def first_distinct_groups(path, manifest, count=10):
+    """A row's first `count` distinct stored groups, each as the set of Fail2Drive pairs and its route count."""
+    pair_of = {route["id"]: re.sub(r"-s\d+$", "", route["pair"]) for route in load(manifest)}
+    seen, groups = [], []
+    for axis in load(path)["axes"]:
+        routes = frozenset(axis["rollouts"])
+        if routes not in seen and len(seen) < count:
+            seen.append(routes)
+            groups.append(({pair_of[r] for r in routes}, len(routes)))
+    return groups
+
+
+B3_GROUPS = first_distinct_groups(d50["pool"]["res"].replace("/res-", "/axes-") + "/b3_behaviour.json", d50["pool"]["res"] + "/manifest.json")
+LEFT_IN_FB = [pair for pair in FULLY_BLOCKED if pair not in D50_GREEDY["set"]]
+
+
+def word_of(interval):
+    return "above 0" if interval[0] > 0 else "below 0" if interval[1] < 0 else "includes 0"
+
+
+# Code audit r42 of D49: its recount (compare.txt) and its other bootstrap streams (score.json)
+r42_compare = Path("results/h21/code-audit-20261224-r42/compare.txt").read_text()
+R42_NUMBERS, R42_DIFF = re.search(r"numeric leaves compared: (\d+), largest difference (\S+)", r42_compare).groups()
+R42_OFF = int(re.search(r"over 1e-12 or unequal: (\d+)", r42_compare).group(1))
+seed0 = r42["seed0_intervals"]
+SEED42_CHANGED = [key for pool, cells in r42["streams"]["42"].items() for key, ends in cells.items()
+                  if word_of(ends) != word_of(seed0[pool][key])]
+QUESTIONS = {"q1": "q1_shares", "q2": "q2_leave_one_seed_out", "q3": "q3_leave_one_unit_out"}
+BAND = {item["where"] for item in d49["near_zero_ends"]}
+
+
+def in_band(key):
+    """A score.json stream key ('P3/q1/m23/unit') names an end in D49's list of ends within 0.008 of 0."""
+    pool, question, rest = key.split("/", 2)
+    return f"{QUESTIONS[question]}/{pool}/{rest}" in BAND
+
+
+P3_PED = "P3/q1/m23/F2D_PedestriansOnRoad"
+P3_PED_UPPER = d49["q1_shares"]["P3"]["m23"]["F2D_PedestriansOnRoad"]["interval"][1]
+P3_PED_AT_OR_ABOVE = sum(cells["P3"][P3_PED][1] >= 0 for seed, cells in r42["streams"].items())
+WHOLE_BY_POOL = {pool: d49["q3_leave_one_unit_out"][pool]["B3_behaviour"]["full"]["delta"]
+                 - d49["q3_leave_one_unit_out"][pool]["B3_infraction"]["full"]["delta"] for pool in ("P5", "P3", "P2")}
+b3_out = {pool: block["B3_behaviour"]["without_unit"] for pool, block in d49["q3_leave_one_unit_out"].items()}
+B3_WORD_CHANGES = {(pool, unit) for pool, cells in b3_out.items() for unit, cell in cells.items() if cell["word_changes"]}
+
+
+def h28_post_hoc_checks():
+    """The post hoc checks on H28, read from the result folders: report titled '# D<n>:', label says post hoc and names H28."""
+    found = []
+    for path in Path("results/h21").glob("*/results.json"):
+        report = path.parent / "report.md"
+        title = re.match(r"# (D\d+):", report.read_text()) if report.exists() else None
+        label = load(path).get("label", "")
+        if title and "post hoc" in label and "H28" in label:
+            found.append(title.group(1))
+    return tuple(sorted(found, key=lambda name: int(name[1:])))
+
+
+TRACKED = h28_post_hoc_checks()
+PENDING = {name: not re.search(rf"\b{name}\b", paper) for name in TRACKED}
+LOGGED_FROM = 48  # WHAT_BROKE entries before round 13 named D46 and D47 without the label; the log is not rewritten
+PRESENT_COUNT = r"post hoc count (?:is|stays|remains) (\d+)|\bcounts (\d+) (?:reported )?post hoc checks|count of post hoc checks is (\d+)"
+RAISED = r"post hoc (?:checks|count) from (\d+) to (\d+)|would make it (\d+)"  # r15: "raise the post hoc count from 49 to 50"
+ADD_TO = r"\badds? (?:one|\d+) to (?:the|its) (\d+) post hoc checks"
+NOT_YET = r"not yet in the (NeurIPS )?mock"
+
+
+def present_counts(text):
+    return [int(next(n for n in match if n)) for match in re.findall(PRESENT_COUNT, text, re.I)]
+
+
+def names(name, sentence):
+    return bool(re.search(rf"\b{name}\b", sentence))
+
+
+def labelled(text):
+    """Says post hoc as a label, not only inside a count ("the post hoc count", "49 post hoc checks"), as D50's line does."""
+    return bool(re.search(r"post hoc(?! (?:count|checks)\b)", text, re.I))
+
+
+def waits(sentence):
+    """The sentence still treats a check as pending in the mock."""
+    pending_count = re.search(RAISED, sentence) or re.search(ADD_TO, sentence)
+    return bool((pending_count and "would" in sentence) or re.search(NOT_YET, sentence))
+
+
+def post_hoc_rows(said, tracked):
+    """For each tracked check: named post hoc, and pending or counted as the mock has it."""
+    rows = []
+    for name in tracked:
+        naming = [s for s in said if names(name, s)]
+        rows.append((f"every sentence naming {name} says post hoc", all(map(labelled, naming))))
+        if PENDING[name]:
+            def fits(s):
+                step = sum(PENDING[other] and names(other, s) for other in TRACKED)
+                raised = all(tuple(int(n) for n in match if n) in {(COUNT, COUNT + step), (COUNT + step,)} for match in re.findall(RAISED, s))
+                return raised and all(int(n) == COUNT for n in re.findall(ADD_TO, s))
+            rows.append((f"a count that {name} adds to is the mock's {COUNT} (the mock does not name it)", all(map(fits, naming))))
+        else:
+            rows.append((f"no sentence still waits for {name} (the mock names it)", not [s for s in naming if waits(s)]))
+    return rows
+
+
+def entry_rows(path):
+    """A log is labelled per entry: every entry that names a tracked check (from D48 on) says post hoc once."""
+    entries = Path(path).read_text().split("\n## ")[1:]
+    return [(f"every entry naming {name} says post hoc", all(labelled(e) for e in entries if names(name, e)))
+            for name in TRACKED if int(name[1:]) >= LOGGED_FROM]
+
+
+NUMBERS = [
+    ("research/findings.md", f"the lead is {LEAD}, `not_shown`"),
+    ("research/findings.md", f"descriptions (post hoc, plan locked first) gives {R2}"),
+    ("research/findings.md", f"test pool's {TEST_POOL}"),
+    ("research/findings.md", f"the lead barely moves ({NO_PED})"),
+    ("research/findings.md", f"captions lead by {OF}, but not without the Animals unit ({OF_ANIMALS})"),
+    ("research/findings.md", f"({orders['random_order'][0]:.3f} against {orders['as_ranked'][0]:.3f}; post hoc"),
+    ("research/findings.md", f"with the reverse order on ties the lead is {TIES}"),
+    ("research/findings.md", f"leaving one out moves it by {SEED_RANGE}"),
+    ("research/findings.md", f"(share {SHARE}; without it the lead is {NO_CUSTOM}, a locked secondary of H28)"),
+    ("research/findings.md", f"(caption ratio {RATIO_PED})"),
+    ("research/findings.md", f"stays above {int(LOWEST_RATIO * 10) / 10:.1f} on every fresh pool"),
+    ("research/findings.md", f"({LADDER} with the five-seed ones)"),
+    # D47, code audit r41's narrowed line
+    ("research/findings.md", D47_GROUPS),
+    ("research/findings.md", D47_SPREAD),
+    ("research/findings.md", f"It moves by at most {TIE_MOVE:.3f} under the reverse tie order"),
+    # D48, code audit r40's findings line
+    ("research/findings.md", f"at top-1 ({TOP1}) and top-5 ({TOP5})"),
+    ("research/findings.md", f"Only top-10 puts it above 0 ({TOP10}, known from H28's post hoc order-free score)"),
+    ("research/findings.md", f"the `replicates` lead on seeds 30 + 31 is {P2_TOP1} at top-1 and {P2_TOP5} at top-5"),
+    # D49
+    ("research/findings.md", f"matches it on CustomObstacles ({custom_inf['rival_on_unit']:.3f} against {custom_inf['caption_on_unit']:.3f})"),
+    ("research/findings.md", f"(catch-up {CATCH}, more than B3-infraction's whole {WHOLE:+.3f} over B3-behaviour)"),
+    ("research/findings.md", f"(share {PED_M23} of {q3['P5']['m23']['full']['delta']:+.3f}; m23 scores "
+                             f"{q1['P5']['m23']['F2D_PedestriansOnRoad']['rival_on_unit']:.3f} there)"),
+    ("research/findings.md", f"leads m23 at the point on all three fresh pools ({lead(NO_PED_M23['P5'])}; on seeds 30 + 31, {lead(NO_PED_M23['P2'])})"),
+    ("docs/STATUS.md", f"leads B3-behaviour by {LEAD}, and by {R2} with a second set of descriptions (post hoc,"),
+    ("docs/STATUS.md", f"Without PedestriansOnRoad the lead is {NO_PED}"),
+    ("docs/STATUS.md", f"the lead is {OF}, but {OF_ANIMALS} without the Animals unit"),
+    ("docs/STATUS.md", f"could add more than {GAIN:.3f}"),  # replaces round 11's two-decimal row
+    ("docs/STATUS.md", f"B3-behaviour on seeds 27 to 29 is {B3_27_29:.3f}, not 0.150"),
+    ("docs/STATUS.md", f"the best order could add {GAIN:.3f}, not 0.090"),
+    ("docs/STATUS.md", f"the reverse order gives {TIES} on the primary pool"),
+    ("docs/STATUS.md", f"one unit, CustomObstacles, does on all three fresh pools ({NO_CUSTOM} without it)"),
+    ("docs/STATUS.md", f"top-1 ({TOP1}) and top-5 ({TOP5}) also include 0"),
+    ("docs/STATUS.md", f"only top-10 is above 0 ({TOP10}, H28's post hoc order-free number)"),
+    ("docs/STATUS.md", f"({R40_COMPARED:,} numbers, within 4e-16) and its decision table ({DIFFERING} of {len(cells)} variant cells"),
+    ("docs/STATUS.md", f"B3-infraction matches the caption row on CustomObstacles (catch-up {CATCH})"),
+    ("docs/STATUS.md", f"PedestriansOnRoad (share {PED_M23})"),
+    ("docs/STATUS.md", f"at {T2_SUITE[0]} the suite has no real failure ({T2_SUITE[1]} passed, {T2_SUITE[2]} sandbox-only failures"),
+    ("docs/STATUS.md", f"{T2_ORDER[1]} of {T2_ORDER[0]} named protocol commits pass the order check"),
+    ("docs/STATUS.md", f"the {T2_UNRUN} tests in `results/h21/*/` are outside `testpaths`"),
+    ("docs/STATUS.md", f"of the {CITE_ROWS[0]} claims it checked, {CITE_ROWS[1]} are supported and {CITE_ROWS[2]} is unverified"),
+    ("docs/research/comparison-table.md", f"B3-behaviour is {LEAD} on five fresh seeds, against {TEST_POOL} on SimLingo's test pool"),
+    ("docs/research/comparison-table.md", f"0.169<br>{TEST_POOL}"),
+    ("docs/research/comparison-table.md", f"without it the lead is {NO_CUSTOM_CI}"),
+    ("docs/research/comparison-table.md", f"the other order on H28 only: {TIES} instead of {h28['rows']['caption']['minus_B3_behaviour']['delta']:+.3f}"),
+    # code audit r40's W1 to W7 in D48's report and check.py
+    (D48_FILES[0], f"It matches all {POINTS} point scores (3 pools, {len(POINT_ROWS)} rows, 4 metrics"),
+    (D48_FILES[0], f"its percentile, 3a and 3b ends move by at most {max(max(P3_TOP5_MOVE[m]) for m in ('percentile', 'pair_and_seed', 'two_stage')):.3f} "
+                   f"and its BCa lower end by {P3_TOP5_MOVE['bca'][0]:.3f}"),
+    (D48_FILES[0], f"the locked P5 rank-averaged ends move by at most {P5_RANGES['rank_averaged'][0]:.3f} (lower) and "
+                   f"{P5_RANGES['rank_averaged'][1]:.3f} (upper)"),
+    (D48_FILES[0], f"P3's rank-averaged 3a lower end is {P3_3A_LOWER[0]:+.4f} here and {min(P3_3A_LOWER[1:]):+.4f} to "
+                   f"{max(P3_3A_LOWER[1:]):+.4f} on the other five, so that cell is `not_shown` on "
+                   f"{COUNT_WORDS[sum(end <= 0 for end in P3_3A_LOWER)]} of six streams"),
+    (D48_FILES[0], W7),
+    (D48_FILES[1], f"3 pools x {len(POINT_ROWS)} rows x 4 metrics"),
+    (D48_FILES[2], f"3 pools x {len(POINT_ROWS)} rows x 4 metrics"),
+    # round 15: D50 in findings.md and STATUS.md, from its results.json
+    ("research/findings.md", f"carries H28's five-seed lead (leaving one of {d50['pool']['pairs']} out leaves {D50_RANGE})"),
+    ("research/findings.md", f"hold up three quarters of it ({D50_TOP2['drop']:+.3f} of {D50_FULL:+.3f})"),
+    ("research/findings.md", f"with three of that type's four pairs removed it is {D50_LAST:+.3f}"),
+    ("research/findings.md", f"CustomObstacles' share is spread over its {NUMBER_WORDS[len(D50_CUSTOM)]} pairs"),
+    ("docs/STATUS.md", f"removes each of the {d50['pool']['pairs']} Fail2Drive pairs from H28's five-seed pool"),
+    ("docs/STATUS.md", f"No single pair carries the lead ({D50_RANGE} with one left out)"),
+    ("docs/STATUS.md", f"with three of that type's four pairs gone it is {D50_LAST:+.3f}"),
+    # code audit r42 in STATUS.md, from its compare.txt
+    ("docs/STATUS.md", f"recounts all {int(R42_NUMBERS):,} numbers of the post hoc D49 with separate code (within {float(R42_DIFF):.1e})"),
+    ("docs/STATUS.md", f"A second bootstrap seed changes {NUMBER_WORDS[len(SEED42_CHANGED)]} interval words"),
+    # code audit r42's replacement text in D49's report, from D49's results.json and r42's score.json
+    (D49_REPORT, "It is more than B3-infraction's whole lead over B3-behaviour on all three pools ("
+                 + ", ".join(f"{WHOLE_BY_POOL[pool]:+.3f}" for pool in ("P5", "P3")) + f" and {WHOLE_BY_POOL['P2']:+.3f})"),
+    (D49_REPORT, f"except caption minus m23 on P5, where it is the carrier only (share {share(q1['P5']['m23']['F2D_CustomObstacles'])}, "
+                 f"{q1['P5']['m23']['F2D_CustomObstacles']['word']})"),
+    (D49_REPORT, f"Caption minus B3-behaviour, D46's lead, changes word on P2 only: above 0 in full, it includes 0 without CustomObstacles "
+                 f"({lead(b3_out['P2']['F2D_CustomObstacles'])}) or without FullyBlocked ({lead(b3_out['P2']['F2D_FullyBlocked'])}, "
+                 "a lower end within the Monte Carlo band)"),
+    (D49_REPORT, f"though on P3 by an upper end within the Monte Carlo band ({P3_PED_UPPER:+.4f}), which is 0 or above in "
+                 f"{P3_PED_AT_OR_ABOVE} of {len(r42['streams'])} other streams (code audit r42)"),
+    (D49_REPORT, f"It took {d49['seconds']} seconds of wall-clock time"),
+    ("research/research-state.yaml", f"caption minus B3-behaviour {LEAD}"),
+    ("research/research-state.yaml", f"second description round {R2}"),
+    ("research/research-state.yaml", f"order-free {OF}"),
+    ("research/research-state.yaml", f"CustomObstacles does ({NO_CUSTOM} without it"),
+    ("research/research-state.yaml", f"reversed {TIES} with no word change (code audit r37)"),
+    ("docs/steps/progress.yaml", f"lead over behaviour not shown again, {LEAD}"),
+    ("poster/poster-v3.html", f"do not show the lead again: {LEAD.replace('-', '−')}."),
+]
+
+reads = {pool: load(f"results/h28/read-s{pool}.json") for pool in ("27-31", "27-29", "30-31")}
+d49_statements = d49["statements"]
+FACTS = {
+    "H28 primary is not_shown and its interval includes 0": h28["result"] == "not_shown" and h28["rows"]["caption"]["minus_B3_behaviour"]["interval"][0] < 0,
+    "round 2 is also not_shown": round2["result"] == "not_shown",
+    "order-free lead clears 0, but not without Animals": order_free["interval"][0] > 0 and check["order_free_minus_behaviour_without_unit"]["caption"]["F2D_Animals"][1] < 0,
+    "size minus random order includes 0 on the primary pool": orders["ranked_minus_random"][1] < 0 < orders["ranked_minus_random"][2],
+    "the research page's H28 numbers equal the read files": (page["result"], page["routes"], lead_list(page["minusBehaviour"]), lead_list(page["secondRound"]))
+    == (h28["result"], h28["routes"], LEAD, R2),
+    "the NeurIPS mock gives one post hoc count": len(POST_HOC) == 1,
+    "r54: the count is read from every place that prints it, five or more": len(COUNT_PLACES) >= 5,
+    "r54: the NeurIPS mock gives one floor of unreported post hoc checks": UNREPORTED is not None,
+    "cite audit r40: no claim row is wrong or unsupported": CITE_ROWS[3:] == ("0", "0"),
+    "cite audit r40: the mock's REFLECT entry has PMLR 229's pages 3468 to 3484":
+    re.search(r"volume\s*=\s*\{229\}", reflect_entry) is not None and "3468--3484" in reflect_entry,
+    "the tracked post hoc checks on H28 are read from their folders, D46 to D49 at least": {"D46", "D47", "D48", "D49"} <= set(TRACKED),
+    "r37: B3-behaviour on 27 to 29 rounds to 0.149, and the gain to 0.089": (f"{B3_27_29:.3f}", f"{GAIN:.3f}") == ("0.149", "0.089"),
+    "r37: reversing the tie order changes no pool's word": all(word(audit[f"s{pool}"]["r1_ties_reversed"]["interval"]) == reads[pool]["result"] for pool in reads),
+    "D46 is labelled post hoc and its gate passed": "post hoc" in d46["label"] and all(gate["largest_difference"] == 0 for gate in d46["gate"].values()),
+    "D46: every five-seed interval with one seed left out includes 0": all(cell["round1"]["word"] == "includes 0" for cell in seeds_out.values()),
+    "D46: CustomObstacles carries the lead on all three fresh pools": all(pool["carrier"] == "F2D_CustomObstacles" for pool in units.values()),
+    "D46: the leave-one-unit-out lead is read.py's locked secondary": units["P5"]["without_unit"]["F2D_CustomObstacles"]["delta"] == h28["without_unit"]["F2D_CustomObstacles"]["delta"],
+    # D47 and code audit r41
+    "D47 is labelled post hoc and descriptive, and its gate G3 did not hold as written": "post hoc" in d47["label"] and "descriptive" in d47["label"]
+    and d47["gate"]["G3_weight_0_against_rebuilt_pools"]["holds_as_written"] is False,
+    "D47: every lead group names a static obstacle, and the share comes from a better match in every pool and round":
+    all("static" in g["name"].lower() for g in lead_groups) and all(rnd["q1"]["share_word"] == "from a better match" for _, _, rnd in d47_rounds),
+    "D47: the second description round puts the share in the same groups on every pool (R2)":
+    all(block["statements"]["R2_same_groups_do_the_work"]["holds"] for block in d47["pools"].values()),
+    "r41: k* is the same with removed routes at weight 0 and with the pool rebuilt, and equals D47's":
+    r41_k_star("weight_0") == r41_k_star("rebuilt") == k_star,
+    "D47: every caption run's lead group comes before B3-behaviour's best match":
+    max(g["rank"] for g in lead_groups) < min(b["best_match"]["rank"] for b in b3_best.values()),
+    # D48 and code audit r40
+    "D48 is labelled post hoc and descriptive, and its gate passed on every pool": "post hoc" in d48["label"] and "descriptive" in d48["label"]
+    and all(pool["gate"]["largest_difference"] < 1e-12 and pool["gate"]["word"] == pool["stored_word"] for pool in d48["pools"].values()),
+    "D48: the locked metric gives not_shown on P5 under every method and both tie orders":
+    all(c["word"] == "not_shown" for c in cells if c["pool"] == "P5" and c["metric"] == "rank_averaged"),
+    "D48: the locked metric's word on P5 is the same at every bootstrap seed":
+    all(d48["statements"]["P5"]["seed"][f"{tie}/rank_averaged"]["stable"] for tie in ("locked", "reversed")),
+    "D48: on P5 top-1 and top-5 also give not_shown, and top-10 alone puts the lead above 0":
+    all((c["side"] == "above 0") == (c["metric"] == "top10") for c in cells if c["pool"] == "P5"),
+    "D48: P5's top-10 lead is H28's order-free cell": TOP10 == OF,
+    "D48: on P2 with reversed ties only BCa and two-stage clusters include 0 on the locked metric":
+    {c["method"] for c in cells if c["pool"] == "P2" and c["tie"] == "reversed" and c["metric"] == "rank_averaged" and c["side"] == "includes 0"} == {"bca", "two_stage"},
+    "D48: P3's word differs only under pair-and-seed clusters": {c["method"] for c in cells if c["pool"] == "P3" and c["differs"]} == {"pair_and_seed"},
+    "r40 W1: D48 stores 60 point scores in 5 rows (3 pools, 4 metrics)": (POINTS, len(POINT_ROWS)) == (60, 5),
+    "r40 W3: the P5 bounds 0.006 and 0.004 hold for rank-averaged (and top-1), not for top-5 or top-10":
+    [metric for metric, r in P5_RANGES.items() if r[0] <= 0.006 and r[1] <= 0.004] == ["rank_averaged", "top1"],
+    "r40 W5: no percentile cell changes its word over bootstrap seeds 0 to 5": max(PERCENTILE_WORDS) == 1,
+    "r40 W5: stream 0 in r40's log is D48's stored P3 reversed-tie 3a lower end":
+    P3_3A_LOWER[0] == round(d48_lead["P3"]["reversed"]["B3_behaviour"]["rank_averaged"]["pair_and_seed"]["interval"][0], 4),
+    "r40 W6: the 3b exception's lower end is D48's stored -0.0002": round(d48_lead["P5"]["locked"]["B3_infraction"]["top1"]["two_stage"]["interval"][0], 4) == -0.0002,
+    "r40 W7: D48's own flag counts are r40's (28, 40, 30)": [R40_FLAGS[m][0] for m in METHODS[1:]] == [FLAGS[m] for m in METHODS[1:]],
+    # D49
+    "D49 is labelled post hoc and descriptive, and every gate check passed": "post hoc" in d49["label"] and "descriptive" in d49["label"]
+    and all(gate["passed"] for gate in d49["gate"].values()),
+    "D49: no unit's share of caption minus B3-infraction is above or below 0 on any pool":
+    all(cell["word"] == "includes 0" for pool in q1.values() for cell in pool["B3_infraction"].values()),
+    "D49: CustomObstacles has the largest catch-up on every pool (T1)":
+    all(s["T1_infraction_catches_up_where_behaviour_trails"]["holds"] for s in d49_statements.values()),
+    "D49: PedestriansOnRoad carries m23 and has the lowest share on every pool (T2)":
+    all(s["T2_pedestrians_on_road_puts_m23_ahead"]["a_holds"] and s["T2_pedestrians_on_road_puts_m23_ahead"]["b_holds"] for s in d49_statements.values()),
+    "D49: on 27 to 31 CustomObstacles' catch-up is more than B3-infraction's whole lead over B3-behaviour":
+    q1["P5"]["catch_up"]["F2D_CustomObstacles"]["point"] > WHOLE,
+    "D49: caption minus B3-infraction includes 0 on 27 to 31 with any one seed (both readings) or unit left out":
+    set(d49_tie_left_out) == {"includes 0"} and q3["P5"]["B3_infraction"]["full"]["word"] == "includes 0",
+    "D49: without PedestriansOnRoad the caption row leads m23 at the point on every pool, above 0 on 30 + 31 only":
+    all(cell["delta"] > 0 for cell in NO_PED_M23.values()) and [p for p, c in NO_PED_M23.items() if c["interval"][0] > 0] == ["P2"],
+    # round 15: D50
+    "D50 is labelled post hoc and descriptive, and its gate passed (stored lead, both readings, D48's jackknife rows)":
+    "post hoc" in d50["label"] and "descriptive" in d50["label"] and d50["gate"]["largest_difference"] < d50["gate"]["tolerance"]
+    and d50["gate"]["readings_largest_difference"] == 0 and d50["gate"]["keep_rows_equal_d48_jackknife"],
+    "D50: its full-pool lead is H28's primary lead": f"{D50_FULL:+.3f}" == f"{h28['rows']['caption']['minus_B3_behaviour']['delta']:+.3f}",
+    "D50: no single pair takes the lead to 0 or below, under either reading": all(not q["single_at_or_below_zero"] for q in d50_b.values()),
+    "D50: both readings give the same description, top pair and greedy set":
+    all(d50["agreement"]["Q_b"].values()) and d50_b["keep"]["greedy"]["set"] == d50_b["restrict"]["greedy"]["set"]
+    and {q["outcome"] for q in d50_b.values()} == {"rests on a few pairs"},
+    "D50: the top two pairs are FullyBlocked and hold three quarters of the lead (within 0.025)":
+    set(D50_TOP2["pairs"]) <= set(FULLY_BLOCKED) and abs(D50_TOP2["drop"] / D50_FULL - 0.75) < 0.025,
+    "D50: the greedy set is three of FullyBlocked's four pairs": len(FULLY_BLOCKED) == 4 and len(D50_GREEDY["set"]) == 3
+    and set(D50_GREEDY["set"]) <= set(FULLY_BLOCKED) and D50_LAST <= 0,
+    "D50: the last greedy step is mostly B3-behaviour's rise, not the caption row's fall":
+    D50_LAST_STEP["b3_rise"] > D50_LAST_STEP["caption_fall"] and D50_LAST_STEP["b3_rise"] > D50_LAST_STEP["drop"] / 2,
+    "D50: one of B3-behaviour's first ten groups is a single route of the FullyBlocked pair left in, whose unit score jumps":
+    ({LEFT_IN_FB[0]}, 1) in B3_GROUPS and len(LEFT_IN_FB) == 1 and D50_FB_B3[1] > 5 * D50_FB_B3[0],
+    "D50: CustomObstacles' ten pairs pull both ways": len(D50_CUSTOM) == 10 and min(D50_CUSTOM.values()) < 0 < max(D50_CUSTOM.values()),
+    # round 15: code audit r42 of D49
+    "r42: every numeric leaf of D49's results.json recounts, none off by more than 1e-12": int(R42_NUMBERS) > 0 and R42_OFF == 0
+    and float(R42_DIFF) < 1e-12,
+    "r42: every interval word that seed 42 changes rests on an end in D49's band list": SEED42_CHANGED and all(map(in_band, SEED42_CHANGED)),
+    "r42: CustomObstacles' catch-up is more than B3-infraction's whole lead on all three pools":
+    all(d49["q1_shares"][pool]["catch_up"]["F2D_CustomObstacles"]["point"] > whole for pool, whole in WHOLE_BY_POOL.items()),
+    "r42: on P5 CustomObstacles is the carrier of caption minus m23, and its share includes 0":
+    d49["q3_leave_one_unit_out"]["P5"]["m23"]["carrier_for_captions"] == "F2D_CustomObstacles"
+    and q1["P5"]["m23"]["F2D_CustomObstacles"]["word"] == "includes 0",
+    "r42: caption minus B3-behaviour changes word on removal only on P2, without CustomObstacles or FullyBlocked":
+    B3_WORD_CHANGES == {("P2", "F2D_CustomObstacles"), ("P2", "F2D_FullyBlocked")} and in_band("P2/q3/B3_behaviour/without_unit/F2D_FullyBlocked"),
+    "r42: P3 PedestriansOnRoad's share of caption minus m23 is below 0 at seed 0 by a band end": word_of(seed0["P3"][P3_PED]) == "below 0"
+    and in_band(P3_PED),
+    # round 15: review r55's fixes in the mock
+    "r55 358: the mock scopes D48's reversed-tie clause on seeds 30 + 31 to the locked score":
+    "on the locked score with reversed ties it includes 0" in paper,
+    "r55 357: the mock prints code audit r40's three-of-six seed check": "on the locked score with reversed ties it does so on three of six bootstrap seeds" in paper,
+}
+
+
+def rule_rows(path):
+    """(name, passed) for each stale-statement rule on one file."""
+    text = prose(path)
+    said = sentences(text)
+    about_captions = [s for s in said if "caption" in s.lower() or "finding 1" in s.lower()]
+    rows = [
+        ("no caption lead claimed on every model or everywhere",
+         not [s for s in about_captions if re.search(r"(beats?|ranks above|stays ahead|ahead)\b[^.]*\b(on every model(?!'s test pool)|on all three models|everywhere)\b(?! on UniAD)", s)]),
+        ("captions not called a strong baseline", not [s for s in said if re.search(r"\bstrong\b[^.]*\bbaseline", s)]),
+        ("a caption sentence about fresh seeds names SimLingo",
+         not [s for s in about_captions if re.search(r"\bfresh (seeds|drives)\b", s) and "SimLingo" not in s]),
+        ("the withdrawn ranking explanation is absent", not re.search(r"rank(s)? (them|their groups|the groups) badly|find the (types|groups) and rank", text)),
+        ("the order-free lead is labelled post hoc", all("post hoc" in s.lower() for s in said if OF in s)),
+        ("the second description round is labelled", all(re.search(r"post hoc|afterwards", s, re.I) for s in said if R2 in s)),
+        (f"every present-tense post hoc count is the mock's, {COUNT}", all(n == COUNT for n in present_counts(text))),
+        ("B3-behaviour on seeds 27 to 29 is not printed as 0.150",
+         not [s for s in said if re.search(r"27 (to|-|–) ?29|27-29", s) and re.search(r"(?<!not )\b0\.150\b", s)]),
+        ("the best-order gain is not printed as 0.090 or 0.09",
+         not [s for s in said if re.search(r"\b(order|ranking rule)\b[^.]*\b(gain|add)", s) and re.search(r"(?<!not )\b0\.090?\b", s)]),
+        ("a `replicates` on seeds 30 + 31 says it is a secondary pool or its own groups",
+         not [s for s in said if "replicates" in s and re.search(r"\b30\b", s) and not re.search(r"secondary|own groups|no bearing", s)]),
+    ]
+    floor = rf"\bat least ({NUMBER_WORDS[UNREPORTED] if UNREPORTED is not None else '-'}|{UNREPORTED}) more\b"
+    counting = [s for s in said if present_counts(s)]
+    rows.append((f"every present-tense post hoc count says reported, and at least {UNREPORTED} more not (r54)",
+                 all("reported" in s and re.search(floor, s) for s in counting)))
+    return rows + post_hoc_rows(said, TRACKED)
+
+
+def latest_review():
+    return max(int(m.group(1)) for path in Path("results/h21").glob("review-*-r*.md") if (m := re.search(r"-r(\d+)\.md$", path.name)))
+
+
+def latest_cite_audit():
+    return max(int(m.group(1)) for path in Path("results/h21").glob("cite-audit-*-r*.md") if (m := re.search(r"-r(\d+)\.md$", path.name)))
+
+
+def latest_code_audit():
+    return max(int(m.group(1)) for path in Path("results/h21").glob("code-audit-*-r*.md") if (m := re.search(r"-r(\d+)\.md$", path.name)))
+
+
+def landed(said, pattern):
+    return any(re.search(pattern, s) and "landed" in s for s in said)
+
+
+understanding = Path("research/findings.md").read_text().split("## Current understanding")[1].split("\n## ")[0]
+ITEMS = [int(n) for n in re.findall(r"^(\d+)\. \*\*", understanding, re.M)]
+
+
+def exact_rows():
+    """Stale statements that only an exact text can catch: (file, name, passed)."""
+    status = prose("docs/STATUS.md")
+    current = Path("docs/STATUS.md").read_text().split("## Current position")[1]
+    next_line = prose_text(re.search(r"\*\*Next:\*\*(.*?)\n\s*\n", current, re.S).group(1))
+    next_said = sentences(next_line)
+    table = prose("docs/research/comparison-table.md")
+    findings = prose("research/findings.md")
+    research = prose("dashboard/src/app/research/page.tsx")
+    state = Path("research/research-state.yaml").read_text()
+    h28_note = next(line for line in state.splitlines() if "H28_" in line)
+    main = prose("docs/mock-paper/main.tex")
+    broke = prose(WHAT_BROKE)
+    d48_report = prose(D48_FILES[0])
+    d49_report = prose(D49_REPORT)
+    rows = [
+        ("docs/STATUS.md", "no 'mock paper (r50), poster and research page carry this'", "the mock paper (r50), poster and research page carry this" not in status),
+        ("docs/STATUS.md", "no 'then review r50 of the mock paper'", "then review r50 of the mock paper" not in status),
+        ("docs/STATUS.md", "no 'review r49, 27 pages'", "review r49, 27 pages" not in status),
+        ("docs/STATUS.md", f"states the mock's post hoc count, {COUNT}, in the present tense", COUNT in present_counts(status)),
+        ("research/findings.md", f"states the mock's post hoc count, {COUNT}, in the present tense", COUNT in present_counts(findings)),
+        ("docs/STATUS.md", "the final-comparison task names H28", "decide what to present. H28 did not show" in status),
+        ("research/findings.md", "no 'clears B3-behaviour on SimLingo, TF++, UniAD and pooled'", "clears B3-behaviour on SimLingo, TF++, UniAD and pooled" not in findings),
+        ("docs/research/comparison-table.md", "names H28 beside the fresh-seed reports", "results/h28/report.md" in table),
+        ("dashboard/src/app/research/page.tsx", "the timeline has H28's read", 'date: "2026-12-24"' in research),
+        ("research/research-state.yaml", "F1's line gives its scope", "test pools" in next(line for line in state.splitlines() if "F1_caption" in line)),
+        ("docs/mock-paper/main.tex", "names H28's fresh-seed result", "fresh SimLingo seeds" in main),
+        ("docs/mock-paper/main.tex", "the timeline no longer lists Lane T as open", "Open & Lane T" not in main),
+        ("dashboard/src/components/research/ThreeModelsClip.tsx", "the clip says the fresh seeds are not plotted",
+         "fresh SimLingo seeds" in prose("dashboard/src/components/research/ThreeModelsClip.tsx")),
+        ("research/research-state.yaml", "H28's order-free note gives the Animals caveat", OF_ANIMALS in h28_note),
+        # round 12
+        ("research/findings.md", "item 1 cites code audit r37", "results/h21/code-audit-20261224-r37.md" in findings),
+        ("research/findings.md", "item 1 cites D46's report", "results/h21/d46-h28-seeds-units/report.md" in findings),
+        ("research/findings.md", "an open question asks about the tie order on the test pools", bool(re.search(r"tie[^|]*test pools", findings))),
+        ("research/findings.md", "the fresh TF++ caption question names H29's protocol", "h29-fresh-tfpp-captions/protocol.md" in findings),
+        ("docs/STATUS.md", "the Next line says fact check f4 put H28 in the side mock", "fact check f4 put it in the side mock" in status),
+        ("docs/STATUS.md", "names code audit r37 and D46", "code-audit-20261224-r37.md" in status and "d46-h28-seeds-units" in status),
+        ("docs/research/comparison-table.md", "the caveats name the tie order", "ranked by name" in table),
+        ("docs/research/comparison-table.md", "the spread-across-types line is scoped to the test pools", "spread across types on the TF++ and SimLingo test pools" in table),
+        (WHAT_BROKE, "the rounding entry names check.json's rounded points", "check.json` stores the order points rounded" in broke),
+        (WHAT_BROKE, "the tie-order entry is there", "ranked by name" in broke),
+        ("research/research-state.yaml", f"the latest review named is r{latest_review()}", f"latest review: r{latest_review()}" in state),
+        ("research/research-state.yaml", "H28's note names D46", "D46" in h28_note),
+        # round 13
+        ("docs/STATUS.md", f"the Next paragraph names the latest review, r{latest_review()}, as landed", landed(next_said, rf"[Rr]eview r{latest_review()}\b")),
+        ("docs/STATUS.md", "the Next paragraph names D48 as landed", landed(next_said, r"\bD48\b")),
+        ("docs/STATUS.md", f"the Next paragraph gives the mock's post hoc count, {COUNT}", COUNT in present_counts(next_line)),
+        ("docs/STATUS.md", "names D48's report", "d48-h28-metric-interval/report.md" in status),
+        ("research/findings.md", "item 1 cites D48's report", "results/h21/d48-h28-metric-interval/report.md" in findings),
+        ("docs/research/comparison-table.md", "the caveats give D48's metric reading, scoped to H28's pool",
+         "d48-h28-metric-interval/report.md" in table and "above 0 only at top-10" in table),
+        (WHAT_BROKE, "the entry on round 12's count going stale on landing is there", "passed on its own branch and failed on main" in broke),
+        ("research/research-state.yaml", "H28's note names D48", "D48" in h28_note),
+        # round 14: review r53, code audits r40 and r41, D49, T2
+        ("docs/STATUS.md", "the Next paragraph names code audit r40 as landed", landed(next_said, r"code\s+audit r40\b")),
+        ("docs/STATUS.md", "the Next paragraph names code audit r41 as landed", landed(next_said, r"[Cc]ode audit r41\b")),
+        ("docs/STATUS.md", "the Next paragraph names D49 as landed", landed(next_said, r"\bD49\b")),
+        ("docs/STATUS.md", "the Next paragraph names health check T2 as landed", landed(next_said, r"health check T2\b")),
+        ("docs/STATUS.md", "names the reports of r40, r41, D49 and T2",
+         all(path in status for path in ("code-audit-20261224-r40.md", "code-audit-20261224-r41.md", "d49-h28-other-rivals/report.md",
+                                         "test-health-20261224-t2/report.md"))),
+        ("docs/STATUS.md", "T2's open item matches pytest.ini (still collects only tests/)",
+         ("outside `testpaths`" in status) == bool(re.search(r"^testpaths = tests$", Path("pytest.ini").read_text(), re.M))),
+        ("research/findings.md", "item 1 cites the reports of D47, r41, r40 and D49",
+         all(path in findings for path in ("d47-customobstacles-share/report.md", "code-audit-20261224-r41.md", "code-audit-20261224-r40.md",
+                                           "d49-h28-other-rivals/report.md"))),
+        ("research/findings.md", "D47's line says gate G3 failed, which the protocol says stops the run (r41)",
+         any("gate G3 failed" in s and "stops the run" in s for s in sentences(findings) if names("D47", s))),
+        ("research/findings.md", "D48's line says code audit r40 recounted it", any("recounted by code audit r40" in s for s in sentences(findings) if names("D48", s))),
+        (WHAT_BROKE, "code audit r40's entry on the variant words and the miscounted rows is there", "D48 checked variant words on one draw stream" in broke),
+        (WHAT_BROKE, "code audit r41's entry on G3 reaching the subset search is there", "the subset search depends on the removal reading too" in broke),
+        (WHAT_BROKE, "health check T2's entry on the uncollected tests is there", "does not run the 156 tests kept in `results/h21/*/`" in broke),
+        # code audit r40's W1 to W7, in D48's report and check.py (the numbers are in NUMBERS)
+        (D48_FILES[0], "W1: the 72 point scores and 6 rows are gone", "all 72 point scores" not in d48_report and "(3 pools, 6 rows" not in d48_report),
+        (D48_FILES[0], "W3: the P5 Monte Carlo sentence is scoped to rank-averaged", "the locked P5 rank-averaged ends move" in d48_report),
+        (D48_FILES[0], "W4: the first-group sentence says four of the six runs",
+         "On P5 the first group of four of the six runs, both middle ones among them, matches nothing" in d48_report),
+        (D48_FILES[0], "W5: the seed sentence is scoped to the percentile method",
+         "no percentile cell on any pool changes its word with the seed" in d48_report),
+        (D48_FILES[0], "W6: the 3b exception is within Monte Carlo error", "-0.0002; within Monte Carlo error, code audit r40" in d48_report),
+        (D48_FILES[0], "W7: the flags' ruler is named", "The ruler is the percentile method's MC range, as the protocol fixed." in d48_report),
+        (D48_FILES[2], "W1: check.log is the rerun of the corrected check.py", Path(D48_FILES[2]).read_text().splitlines()[-1] == "check passed"),
+        ("research/research-state.yaml", "H28's note names D47 and D49", "D47" in h28_note and "D49" in h28_note),
+        ("research/findings.md", "the Current understanding items are numbered 1 to N, none lost in an edit",
+         ITEMS == list(range(1, len(ITEMS) + 1))),
+        (WHAT_BROKE, "the entry on round 14's splice is there", "cut 28 characters out of `research/findings.md`" in broke),
+        # review r54 and cite audit r40
+        ("docs/STATUS.md", f"the Next paragraph names the latest cite audit, r{latest_cite_audit()}, as landed",
+         landed(next_said, rf"[Cc]ite audit r{latest_cite_audit()}\b")),
+        ("docs/STATUS.md", "names the reports of review r54 and cite audit r40", REVIEW_R54 in status and CITE_R40 in status),
+        ("docs/STATUS.md", "the Next paragraph says cite audit r40's SEDE sentence is proposed, not applied",
+         any("SEDE" in s and "not applied" in s for s in next_said)),
+        (WHAT_BROKE, "review r54's entry on the count that read as complete is there", "counted only the checks it reports" in broke),
+        # round 15: review r55, the post hoc D50 and code audit r42 of the post hoc D49
+        ("docs/STATUS.md", f"the Next paragraph names the latest code audit, r{latest_code_audit()}, as landed",
+         landed(next_said, rf"[Cc]ode audit r{latest_code_audit()}\b")),
+        ("docs/STATUS.md", "the Next paragraph names D50 as landed", landed(next_said, r"\bD50\b")),
+        ("docs/STATUS.md", "names the reports of review r55, code audit r42 and D50", all(path in status for path in (REVIEW_R55, CODE_AUDIT_R42, D50_REPORT))),
+        ("docs/STATUS.md", "the Next paragraph gives review r55's measured reason for leaving SEDE out",
+         any("SEDE" in s and "Section 6's last bullet onto page 10" in s and "r55" in s for s in next_said)),
+        ("research/findings.md", "item 1 cites the reports of D50 and code audit r42", D50_REPORT in findings and CODE_AUDIT_R42 in findings),
+        ("research/findings.md", "D49's line says code audit r42 recounted it", any("recounted by code audit r42" in s for s in sentences(findings) if names("D49", s))),
+        ("research/findings.md", "D50's line says the last step goes mostly through a one-route B3-behaviour group",
+         any("mostly through a one-route B3-behaviour group" in s for s in sentences(findings) if names("D50", s))),
+        (WHAT_BROKE, "D50's entry on the one-route group that decides the sign is there", "mostly through a one-route B3-behaviour group" in broke),
+        (WHAT_BROKE, "code audit r42's entry on D49's words on one draw stream is there", "stated two of its words on one draw stream" in broke),
+        (D49_REPORT, "r42 item 1: 'nearly all of it on P2' is gone", "nearly all of it on P2" not in d49_report),
+        (D49_REPORT, "r42 item 2: the CustomObstacles bullet says carrier only for m23 on P5", "where it is the carrier only" in d49_report),
+        (D49_REPORT, "r42 item 4: 'It is below 0 and the lowest of all units' is gone", "It is below 0 and the lowest of all units" not in d49_report),
+        (D49_REPORT, "r42 item 4: the PedestriansOnRoad bullet says its P3 word rests on the band end",
+         "as share and as carrier (on P3 the share's word rests on that band end)" in d49_report),
+        (D49_REPORT, "r42 item 5: 'seconds of CPU' is gone", "seconds of CPU" not in d49_report),
+        ("research/research-state.yaml", "H28's note names D50 and code audit r42", "D50" in h28_note and "code audit r42" in h28_note),
+        (D49_REPORT, "Answer 3's carrier sentence names its contrast after r42's insertion",
+         "Caption minus B3-infraction's carrier for captions is FullyBlocked" in d49_report),
+    ]
+    for path, text in (("docs/STATUS.md", status), ("research/findings.md", findings)):
+        said = sentences(text)
+        rows += [(path, f"says {name} is not yet in the mock", any(re.search(NOT_YET, s) for s in said if names(name, s)))
+                 for name in TRACKED if PENDING[name] and any(names(name, s) for s in said)]
+    rows += [(WHAT_BROKE, name, ok) for name, ok in entry_rows(WHAT_BROKE)]
+    week = Path("docs/steps/progress.yaml").read_text().split("steps:")[0]
+    start, end = (date.fromisoformat(re.search(rf"{key}: (\S+)", week).group(1)) for key in ("start", "end"))
+    reviews = [int(m.group(2)) for path in Path("results/h21").glob("review-*-r*.md")
+               if (m := re.match(r"review-(\d{8})-r(\d+)\.md", path.name)) and start <= date(int(m.group(1)[:4]), int(m.group(1)[4:6]), int(m.group(1)[6:])) <= end]
+    done, upcoming = week.split("next:")
+    said_done = [int(n) for pair in re.findall(r"reviews? (\d+)(?: to (\d+))?", done) for n in pair if n]
+    said_next = [int(n) for n in re.findall(r"review (\d+)", upcoming)]
+    rows += [
+        ("docs/steps/progress.yaml", "week.next lists no review that already has a report",
+         not [n for n in said_next if list(Path("results/h21").glob(f"review-*-r{n}.md"))]),
+        ("docs/steps/progress.yaml", "week.done reaches the week's latest review", max(said_done, default=0) >= max(reviews, default=0)),
+        ("docs/steps/progress.yaml", "week.done has H28", bool(re.search(r"[Cc]aptions? on (five )?fresh", done))),
+    ]
+    return rows
+
+
+def kind(path):
+    return "OWNED" if path in OWNED or path in D48_FILES or path in (WHAT_BROKE, D49_REPORT) else "PROPOSED"
+
+
+results = [(kind(path), f"{path}: {text}", " ".join(text.split()) in prose(path).replace("&apos;", "'")) for path, text in NUMBERS]
+results += [("FACT", name, ok) for name, ok in FACTS.items()]
+results += [(kind(path), f"{path}: {name}", ok) for path in OWNED + PROPOSED for name, ok in rule_rows(path)]
+results += [(kind(path), f"{path}: {name}", ok) for path, name, ok in exact_rows()]
+
+print(f"NeurIPS mock: post hoc count {COUNT} in {len(COUNT_PLACES)} places, at least {UNREPORTED} not reported; " + ", ".join(f"{name} {'not yet named' if PENDING[name] else 'named'}" for name in TRACKED))
+for group, name, ok in results:
+    mark = "ok  " if ok else ("OPEN" if group == "PROPOSED" else "FAIL")
+    print(mark, f"[{group.lower()}]", name)
+failed = sum(not ok for group, _, ok in results if group != "PROPOSED") + bool(r10.returncode)
+still_open = sum(not ok for group, _, ok in results if group == "PROPOSED")
+print(f"{len(results)} checks: {failed} failed in owned files and facts, {still_open} open in proposed files")
+sys.exit(bool(failed))
