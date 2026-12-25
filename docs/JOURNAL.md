@@ -3,6 +3,31 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — Consistency round 14: the documents outside the mock paper catch up to review r54's count of 49
+
+A consistency round checks that the files outside the mock papers (`research/findings.md`, `docs/STATUS.md`,
+`docs/WHAT_BROKE.md`, the comparison table) say what the result folders and the mock paper say. This one carried in seven
+results that landed after round 13: reviews r53 and r54, code audits r40 and r41, cite audit r40, the post hoc D49 and health
+check T2. The report is `results/h21/consistency-20261224-r14/report.md`. No score was recomputed, and H28 stays "not shown".
+
+- **This was a restart.** The first attempt ran out of usage at 01:25 PT. Its three commits were merged, and its unsaved edits
+  were checked against their sources before they were kept. One of its commits had broken `research/findings.md`: an edit landed
+  28 characters off, doubled one phrase and cut the start of item 2. Its own check passed all 479 rows anyway (measured), because
+  each row looks for a phrase that is there, and none looks for one that is gone. The text is repaired. The check now asks that
+  the numbered items run 1 to N, and the slip is in `docs/WHAT_BROKE.md`.
+- **The count is now 49 reported checks, read from the mock.** Review r54 printed D47 and D49 and made the count say
+  "reported", with "at least eight" more not reported. The check reads both numbers from all five places in the mock that print
+  them. It fails if the places disagree. It also fails if any present-tense count elsewhere leaves out "reported" or the floor.
+  Ten made-up edits each failed the row they should (measured).
+- **Code audit r40's seven wording fixes** are in D48's report, and its check log is a real rerun (byte-identical, measured).
+- **Base main fails 55 rows of the new check, and the branch fails 0.** 18 rows are open in files that others own. The rebuilt
+  `proposals.patch` closes all 18, and it is not applied: Jerry approves those files. Every proposal still open from rounds 11 to
+  13 is in it.
+
+Left for others: cite audit r40's SEDE sentence (a review round's choice), and one count place in the mock (`main.tex`:718)
+that does not say "reported" but points to Section 6, which does (for review r55). Review r55, fact check F5, D50 and code audit
+r42 were running and were not touched. If one of them changes the count, the check will flag these files again.
+
 ## 2026-12-25 — Review round 54: D47 and D49 in the mock paper, and the post hoc count says what it counts
 
 This round of the hostile mock review (`results/h21/review-20261224-r54.md`) took in three things that landed after r53: code
