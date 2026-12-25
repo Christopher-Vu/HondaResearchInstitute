@@ -329,6 +329,11 @@ def names(name, sentence):
     return bool(re.search(rf"\b{name}\b", sentence))
 
 
+def labelled(text):
+    """Says post hoc as a label, not only inside a count ("the post hoc count", "49 post hoc checks"), as D50's line does."""
+    return bool(re.search(r"post hoc(?! (?:count|checks)\b)", text, re.I))
+
+
 def waits(sentence):
     """The sentence still treats a check as pending in the mock."""
     pending_count = re.search(RAISED, sentence) or re.search(ADD_TO, sentence)
@@ -340,7 +345,7 @@ def post_hoc_rows(said, tracked):
     rows = []
     for name in tracked:
         naming = [s for s in said if names(name, s)]
-        rows.append((f"every sentence naming {name} says post hoc", all("post hoc" in s.lower() for s in naming)))
+        rows.append((f"every sentence naming {name} says post hoc", all(map(labelled, naming))))
         if PENDING[name]:
             def fits(s):
                 step = sum(PENDING[other] and names(other, s) for other in TRACKED)
@@ -355,7 +360,7 @@ def post_hoc_rows(said, tracked):
 def entry_rows(path):
     """A log is labelled per entry: every entry that names a tracked check (from D48 on) says post hoc once."""
     entries = Path(path).read_text().split("\n## ")[1:]
-    return [(f"every entry naming {name} says post hoc", all("post hoc" in e.lower() for e in entries if names(name, e)))
+    return [(f"every entry naming {name} says post hoc", all(labelled(e) for e in entries if names(name, e)))
             for name in TRACKED if int(name[1:]) >= LOGGED_FROM]
 
 
