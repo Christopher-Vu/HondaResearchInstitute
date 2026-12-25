@@ -152,9 +152,9 @@ FIXES = [  # (BASE line of the wrong row, wrong phrase, fixed phrase, words of i
      "The protocol\nnamed every pool before the routes ran, but of the intervals only the first row's m23.",
      "of the intervals only R's (reading 6, the first row's m23)"),
     (2549, "come from their own reports under \\code{results/h21/} (one, \\code{fixed-units}, under \\code{results/h27/})",
-     "come from files under \\code{results/h21/}, \\code{results/h27/fixed-units} and \\code{results/h28/}.",
+     "come from files under \\code{results/h21}, \\code{results/h27/fixed-units} and \\code{results/h28}.",
      "missed two H28 looks under results/h28/"),
-    (2716, "the paper states no licence\n  outside this item.", "the paper states no existing asset's licence\n  outside this item.",
+    (2716, "the paper states no licence\n  outside this item.", "the paper states no asset's licence\n  outside this item.",
      "item 5 states the study repository's own MIT licence")]
 old_text, new_text = "\n".join(OLD_TEX), "\n".join(TEX)
 fix_state = [(line, wrong in old_text, wrong in new_text, fixed in WT_TEXT, wrong not in WT_TEXT, words in WT)
