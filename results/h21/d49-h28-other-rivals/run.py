@@ -247,6 +247,7 @@ def leave_one_seed_out(p: Pool) -> dict:
             rows[r] = {"without_seed": per_seed, **biggest({s: c["change"] for s, c in per_seed.items()})}
         out[reading] = {"contrasts": rows,
                         "rows": {str(s): c["rows"] for s, c in by_seed.items()},
+                        "routes": {str(s): c["routes"] for s, c in by_seed.items()},
                         "runs_whose_groups_differ_between_readings": {str(s): c["runs_whose_groups_differ_between_readings"]
                                                                        for s, c in by_seed.items()}}
     out["keep_differs"] = {r: [s for s, k in out["keep"]["contrasts"][r]["without_seed"].items()
@@ -344,5 +345,71 @@ def main() -> None:
     print(json.dumps({"gate": checks, "statements": st, "seconds": out["seconds"]}, indent=1))
 
 
+SHORT = {"B3_behaviour": "B3-behaviour", "B3_infraction": "B3-infraction", "m23": "m23"}
+
+
+def unit_name(unit: str | None) -> str:
+    return unit.removeprefix("F2D_") if unit else "none"
+
+
+def fmt(c: dict) -> str:
+    point = c.get("point", c.get("delta"))
+    return f"{point:+.3f} [{c['interval'][0]:.3f}, {c['interval'][1]:.3f}]"
+
+
+def tables(res: dict) -> str:
+    """Markdown tables for report.md, from results.json only."""
+    lines = []
+    for name, units in res["units"].items():
+        q1, q2, q3 = res["q1_shares"][name], res["q2_leave_one_seed_out"][name], res["q3_leave_one_unit_out"][name]
+        lines += [f"\n### {name}: shares (Question 1; post hoc, descriptive, measured)\n",
+                  "| Unit | Caption on unit | B3-beh. / B3-inf. / m23 on unit | Share, minus B3-behaviour | Share, minus B3-infraction "
+                  "| Share, minus m23 | Catch-up |", "|---|---|---|---|---|---|---|"]
+        for u in units:
+            on = " / ".join(f"{q1[r][u]['rival_on_unit']:.3f}" for r in RIVALS)
+            lines.append(f"| {unit_name(u)} | {q1['m23'][u]['caption_on_unit']:.3f} | {on} | "
+                         + " | ".join(f"{fmt(q1[r][u])} {q1[r][u]['word']}" for r in RIVALS)
+                         + f" | {fmt(q1['catch_up'][u])} {q1['catch_up'][u]['word']} |")
+        full = {r: q3[r]["full"] for r in RIVALS}
+        lines.append("| **All units (the contrast)** | | | " + " | ".join(f"{fmt(full[r])} {full[r]['word']}" for r in RIVALS) + " | |")
+        lines += [f"\n### {name}: leave one unit out (Question 3; post hoc, descriptive, measured)\n",
+                  "| Unit left out | Minus B3-behaviour (change) | Minus B3-infraction (change) | Minus m23 (change) |",
+                  "|---|---|---|---|"]
+        for u in units:
+            lines.append(f"| {unit_name(u)} | " + " | ".join(
+                f"{fmt(q3[r]['without_unit'][u])} {q3[r]['without_unit'][u]['word']} ({q3[r]['without_unit'][u]['change']:+.3f})"
+                for r in RIVALS) + " |")
+        lines.append("| Carrier for captions / for the rival | " + " | ".join(
+            f"{unit_name(q3[r]['carrier_for_captions'])} / {unit_name(q3[r]['carrier_for_rival'])}" for r in RIVALS) + " |")
+        lines += [f"\n### {name}: leave one seed out (Question 2; post hoc, descriptive, measured). Scorer reading; keep reading in italics where it differs\n",
+                  "| Seed left out | Routes | Minus B3-behaviour (change) | Minus B3-infraction (change) | Minus m23 (change) "
+                  "| Runs whose groups differ (caption, B3-b., B3-i., m23) |", "|---|---|---|---|---|---|"]
+        for s in q2["scorer"]["contrasts"]["B3_behaviour"]["without_seed"]:
+            cells = []
+            for r in RIVALS:
+                sc, kp = q2["scorer"]["contrasts"][r]["without_seed"][s], q2["keep"]["contrasts"][r]["without_seed"][s]
+                text = f"{fmt(sc)} {sc['word']} ({sc['change']:+.3f})"
+                if s in q2["keep_differs"][r]:
+                    text += f"; *keep {fmt(kp)} {kp['word']} ({kp['change']:+.3f})*"
+                cells.append(text)
+            moved = q2["scorer"]["runs_whose_groups_differ_between_readings"][s]
+            lines.append(f"| {s} | {q2['scorer']['routes'][s]} | " + " | ".join(cells) + " | " + ", ".join(str(moved[r]) for r in ROWS) + " |")
+        lines.append("| Largest lift / drop, scorer (keep) | | " + " | ".join(
+            f"{q2['scorer']['contrasts'][r]['largest_lift']} / {q2['scorer']['contrasts'][r]['largest_drop']} "
+            f"({q2['keep']['contrasts'][r]['largest_lift']} / {q2['keep']['contrasts'][r]['largest_drop']})" for r in RIVALS) + " | |")
+        q4 = res["q4_side_by_side"][name]
+        lines += [f"\n### {name}: side by side (Question 4; post hoc, descriptive, measured)\n",
+                  "| Unit | " + " | ".join(f"Caption minus {SHORT[r]}: share word; role" for r in RIVALS) + " |",
+                  "|---|---|---|---|"]
+        for u in units:
+            lines.append(f"| {unit_name(u)} | " + " | ".join(
+                f"{q4['by_unit'][u][r]['share']:+.3f} {q4['by_unit'][u][r]['word']}; "
+                + (", ".join(q4["by_unit"][u][r]["moves"]) or "moves nothing") for r in RIVALS) + " |")
+    return "\n".join(lines) + "\n"
+
+
 if __name__ == "__main__":
-    main()
+    if "--tables" in sys.argv:
+        print(tables(json.loads((HERE / "results.json").read_text())))
+    else:
+        main()

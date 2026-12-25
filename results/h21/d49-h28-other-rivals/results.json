@@ -1038,6 +1038,13 @@
       "m23": 0.22927097828304782
      }
     },
+    "routes": {
+     "27": 764,
+     "28": 769,
+     "29": 767,
+     "30": 771,
+     "31": 781
+    },
     "runs_whose_groups_differ_between_readings": {
      "27": {
       "caption": 0,
@@ -1274,6 +1281,13 @@
       "m23": 0.22927097828304782
      }
     },
+    "routes": {
+     "27": 764,
+     "28": 769,
+     "29": 767,
+     "30": 771,
+     "31": 781
+    },
     "runs_whose_groups_differ_between_readings": {
      "27": {
       "caption": 0,
@@ -1449,6 +1463,11 @@
       "m23": 0.2395040985950077
      }
     },
+    "routes": {
+     "27": 390,
+     "28": 395,
+     "29": 393
+    },
     "runs_whose_groups_differ_between_readings": {
      "27": {
       "caption": 0,
@@ -1601,6 +1620,11 @@
       "m23": 0.2395040985950077
      }
     },
+    "routes": {
+     "27": 390,
+     "28": 395,
+     "29": 393
+    },
     "runs_whose_groups_differ_between_readings": {
      "27": {
       "caption": 0,
@@ -1726,6 +1750,10 @@
       "m23": 0.24424489795918367
      }
     },
+    "routes": {
+     "30": 182,
+     "31": 192
+    },
     "runs_whose_groups_differ_between_readings": {
      "30": {
       "caption": 0,
@@ -1835,6 +1863,10 @@
       "B3_infraction": 0.21879365079365082,
       "m23": 0.24424489795918367
      }
+    },
+    "routes": {
+     "30": 182,
+     "31": 192
     },
     "runs_whose_groups_differ_between_readings": {
      "30": {
