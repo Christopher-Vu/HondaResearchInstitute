@@ -8,6 +8,34 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-26 — Consistency r16 copied code audit r44's run numbers, which count from 1, into files that count from 0
+
+Expected: each of the caption row's six grouping runs has one name in every file. What happened (W1,
+`results/h21/w1-report-fixes-20261226.md`; checked again here against D53's `results.json`, measured): code audit r44 numbers
+the runs 1 to 6 by their place in its lists, while the post hoc D47 and D53 number them 0 to 5 by the `run` field of
+`results/h28/axes-s27-31.json`. r44's per-run scores on CustomObstacles and FullyBlocked equal D53's runs 0 to 5 in that order, so
+r44's route-level middle runs "3 and 6" are D53's runs 2 and 5, whose caption points (0.1670 and 0.1680) are D53's middle two.
+Consistency r16 had copied "runs 3 and 6" into the post hoc D51's report, STATUS.md and r44's entry below, so the same two runs had two names.
+No number changes. What we did: the merge with main kept W1's numbering in D51's report, consistency r16 renumbered STATUS.md and
+r44's entry, and its check now takes the run numbers from the caption file and compares r44's per-run scores with D53's. A
+number that names a run, a seed or an item needs to say what it counts from.
+
+---
+
+## 2026-12-26 — Code audit r47: audit M1's ledger missed one look at H28's pool and two above-0 intervals
+
+Expected: audit M1's ledger lists every look at H28's pool made after the locked read, under its own rule that a new random
+stream counts. What happened (code audit r47, `results/h21/code-audit-20261226-r47.md` and `ledger.tsv`, read from committed
+files and git): H28's own recount with other random draws (600, seed 7), printed nine minutes after the locked read in 1f275c3a,
+is a look by that rule, so there are at least 19, not 18. Two rows said "above 0: none", but the order check's own recount gives
+[0.017, 0.109] on seeds 30 + 31, and code audit r37's reverse tie order gives +0.045 [0.005, 0.097] there. So 16 of 19 looks put
+some interval above 0, and all 14 on the locked contrast include 0. r37's tie-order number was also printed four times without
+"post hoc". Review r60 had already printed M1's "at least 18" in the mock. H28 stays `not_shown`. What we did: consistency r16
+named r47 in STATUS.md, added the "post hoc" labels in `research/findings.md` and STATUS.md, and proposes the comparison table's
+in its patch; the count in the mock is left for the next review. A count of looks is a floor until a second search, with its own patterns, agrees.
+
+---
+
 ## 2026-12-26 — Audit M1: the mock paper said H28's own files hold two looks made after the result; they hold three
 
 Expected: the mock paper's Appendix E counts the analyses in `results/h28/` that came after H28's locked read. What happened
@@ -26,8 +54,8 @@ Expected: the post hoc D53's report describes its own per-unit table. What happe
 `results/h21/code-audit-20261226-r46.md`, measured): it said runs 4 and 5 "score higher on Animals and PedestriansOnRoad", but on
 PedestriansOnRoad run 1 scores 0.231, above runs 4 and 5 (0.215), because its people group sits at place 6. The report also gave
 the run time as 0.3 seconds, where `results.json` and `run.log` say 0.6. Of 1,814 checks on the report, 1,812 hold, and all 3,103
-numbers recount within 8.9e-16. No number of the answer changes. What we did: consistency r16 applied r46's replacement text to
-D53's report. A sentence that sums up a table must be read against every row of it.
+numbers recount within 8.9e-16. No number of the answer changes. What we did: W1 applied r46's replacement text to D53's
+report. A sentence that sums up a table must be read against every row of it.
 
 ---
 
@@ -73,8 +101,8 @@ are resampled at every size", but the report itself calls that reason an inferen
 subsets drawn only from seeds 28 to 30 hold 99 pairs (`f2d-59` is missing). Its mean per size, +0.014 to +0.021, holds only under
 the scorer's empty-group rule; with emptied groups dropped it is +0.009 to +0.021. In the report one mean was printed +0.010 for a
 stored +0.00946, and "six later groups" move up on only 4 of the 15 subsets that lose B3-behaviour's fourth group. No number,
-interval or word of the answer changes. What we did: consistency r16 applied r45's replacement text to D52's report and its
-findings line. A reason that a protocol guessed belongs in a sentence that says it is untested.
+interval or word of the answer changes. What we did: W1 applied r45's replacement text to D52's report, and consistency r16
+applied it to the findings line. A reason that a protocol guessed belongs in a sentence that says it is untested.
 
 ---
 
@@ -97,11 +125,12 @@ review. A brief's summary of another check's rule should be read against that ch
 
 Expected: the post hoc D51's per-unit story, read from D46's median-run split, compares the same caption runs at route and pair
 level. What happened (code audit r44, `results/h21/code-audit-20261225-r44.md`, measured): the split takes each level's own two
-middle runs, runs 3 and 6 at route level and runs 2 and 3 at pair level. With runs 3 and 6 kept, CustomObstacles' term is +0.035,
+middle runs, runs 2 and 5 at route level and runs 1 and 2 at pair level (numbered 0 to 5, as in D47 and D53; r44 counts from 1
+and calls them 3 and 6, and 2 and 3). With runs 2 and 5 kept, CustomObstacles' term is +0.035,
 not +0.043, and FullyBlocked's is -0.011, not -0.009. Both directions hold, and D51's report did not say this. r44 also found that
 the report gave CustomObstacles all of the offset to FullyBlocked's change, when it gives 72% of it and Animals (-0.013) moves the
-lead almost as much the other way. No number, interval or headline changes. What we did: consistency r16 applied r44's replacement
-text to D51's report and the findings line. Code audit r43 had asked the same of the post hoc D50's per-unit scores. A
+lead almost as much the other way. No number, interval or headline changes. What we did: W1 applied r44's replacement
+text to D51's report, and consistency r16 applied it to the findings line. Code audit r43 had asked the same of the post hoc D50's per-unit scores. A
 median-of-runs split should name its runs whenever two levels are compared.
 
 ---

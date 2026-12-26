@@ -19,7 +19,7 @@ and the files tagged inline. This file only says what they mean together; every 
    Ranking groups by size is not shown to cause the small lead: a random order scores about the same (0.182 against 0.167;
    post hoc, `results/h28/check.md`). Code audit r37 rescored H28 with separate code and matched every stored cell
    (`results/h21/code-audit-20261224-r37.md`). It found that caption groups of equal size are ranked by name: with the reverse
-   order on ties the lead is +0.016 [-0.029, 0.059], and no pool's word changes; on the test pools this is unmeasured.
+   order on ties (post hoc) the lead is +0.016 [-0.029, 0.059], and no pool's word changes; on the test pools this is unmeasured.
    Post hoc (D46, protocol 5d733478, measured, `results/h21/d46-h28-seeds-units/report.md`; review r52 put it in the NeurIPS
    mock paper): no single seed carries the five-seed lead (leaving one out moves
    it by -0.016 to +0.006, and every interval includes 0). One unit, CustomObstacles, carries it on all three fresh pools
@@ -82,6 +82,11 @@ and the files tagged inline. This file only says what they mean together; every 
    moves the locked +0.021 by at most 0.0005. The run-to-run range (0.017) is a fifth of the interval width (0.089), and all
    63 run subsets include 0. On top-10 the runs split: the four that keep people and animals apart lead by +0.104 to +0.119,
    above 0, and the two that merge them lead by +0.031 and +0.039, including 0.
+   Post hoc and descriptive (D54, protocol 2e25a8c4, measured, `results/h21/d54-h28-size-null/report.md`; not a significance
+   test; not yet in the NeurIPS mock paper, where it would raise the post hoc count from 53 to 54): the five-seed lead does not
+   come from the caption groups' sizes. With each run's group sizes kept on every seed and random members (10,000 draws), the
+   caption row scores 0.073 [0.068, 0.077], near B1 random (0.069), and no draw reaches B3-behaviour (0.147) or the real row
+   (0.167); the members add +0.095 over that null, and the sizes alone fall 0.074 short of behaviour.
 2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
    a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
    query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%
@@ -410,4 +415,4 @@ and the files tagged inline. This file only says what they mean together; every 
   past SimLingo. The first needs the caption groups from Savio. H29
   (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`, locked 2026-12-24, amended 2026-12-25 before any drive, not started) is the TF++ test.
 - Does breaking ties in caption group size by name move the caption row on the three test pools? On H28 the reverse order
-  takes the lead from +0.021 to +0.016 and changes no word (code audit r37). This also needs the test pools' groups from Savio.
+  takes the lead from +0.021 to +0.016 and changes no word (code audit r37, post hoc). This also needs the test pools' groups from Savio.
