@@ -45,6 +45,28 @@ r43 and D51 had all landed on the same day. Report: `results/h21/review-20261225
 - **Build (measured):** 29 pages, the main text still ends on page 9, 0 undefined references and 0 overfull boxes. Appendix G
   moved from page 23 to 24. `research/findings.md` and `docs/STATUS.md` still give the old count, which the next consistency
   round should fix. D51 has no independent recount yet.
+## 2026-12-25 — Code audit r44: D51 recounts exactly, but its pair-level lead is +0.021, not +0.022
+
+D51 asked whether H28's caption row moves against B3-behaviour, B3-infraction and m23 when the seed copies of each
+Fail2Drive route count once. Under its primary **any-copy rule**, a group holds a pair's route if it holds any seed copy
+of it. This audit checked D51's code against its protocol, recounted every number with a separate scorer, and checked
+each claim in its report (`results/h21/code-audit-20261225-r44.md`).
+
+- **Every number recounts** (measured). `recount_r44.py` imports no D51, D26, D46, D48 or `score_views.py` code. It
+  matches all 1,620 numbers in D51's `results.json` to 2e-16 and all 136 words. `run.py` follows its protocol with no
+  mismatch. A rerun is byte-identical, and D51's own test passes.
+- **One rounding slip, printed four times.** The pair-level lead is +0.021463. The report prints "+0.022" in its plain
+  reading, its proposed findings line and its proposed Appendix E text, which suggests a rise from the route level's
+  +0.021. At three decimals both are +0.021.
+- **Where the lead comes from is told too simply.** CustomObstacles' gain offsets 72% of FullyBlocked's loss, not all of
+  it. Animals moves the lead by -0.013, almost as much as CustomObstacles and the other way, and the report does not name
+  it. The caption row's per-unit split also uses different middle runs at the two levels. With the route level's runs
+  kept, CustomObstacles' term is +0.035 instead of +0.043, so the direction holds and the size does not.
+
+Call: **keep, narrowed in wording**. The answer ("sign flips", only against B3-infraction), the lead +0.0215
+[-0.049, 0.072] and every interval stand, and H28's `not_shown` is unchanged. The exact replacement text is in part 4 of
+the audit. D51's files, `research/findings.md`, `docs/STATUS.md` and the mock paper were not edited. Nothing is left
+unfinished.
 
 ## 2026-12-25 — Code audit r43: D50 recounts, and its "a few pairs" answer is exact
 
