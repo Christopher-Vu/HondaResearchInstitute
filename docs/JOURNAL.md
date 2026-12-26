@@ -21,7 +21,7 @@ post hoc D51 to D54. Report: `results/h21/consistency-20261225-r16/report.md`. N
 - **D54 and code audit r47 are in.** D54 (post hoc, not a significance test) finds that random members in the caption groups'
   own sizes score 0.073, near random groups (0.069), so the lead does not come from the sizes. r47 counts at least 19 looks at
   H28's pool, not M1's 18; all 14 intervals on the locked contrast include 0. Only r47's "post hoc" labels on code audit r37's
-  tie order were applied here; its other lines change framing and wait for Jerry, like M1's.
+  tie order were applied here; its other lines change framing, so this round left them for Jerry, as M1's are.
 - **One slip of this round, found by W1.** Code audit r44 numbers the six caption grouping runs from 1, while D47 and D53
   number them from 0. Round 16 had copied r44's "runs 3 and 6", so the same two runs had two names. They are now runs 2 and 5
   everywhere, and the check takes run numbers from the caption file and compares r44's per-run scores with D53's
