@@ -11,6 +11,8 @@ Round 15's check, carried forward, with round 16's additions (16 to 26). 22 to 2
     reaches the latest review.
 25. Cite audit r42's counts back STATUS.md's line.
 26. WHAT_BROKE.md has an entry for D52's empty-group rule and one for r44's middle runs.
+27. "Names X as landed" now needs X before "landed" in its sentence (or right after "so has"). Before, any sentence that named X
+    and said "landed" passed, so "Review r57 has landed: it put D51 in Appendix E" counted as D51 landing (a mutation found it).
 16. D51's printed numbers in findings.md and STATUS.md equal its results.json (pair level, any-copy rule), and its claims are
     rechecked there and in the stored B3-behaviour groups. D51 is tracked from its folder like D46 to D50.
 17. Code audit r43 of D50: its recount and exhaustive search (compare.txt, score.json) back STATUS.md's line, and its
@@ -874,7 +876,12 @@ def latest_code_audit():
 
 
 def landed(said, pattern):
-    return any(re.search(pattern, s) and "landed" in s for s in said)
+    """A sentence names it before "landed" (or right after "so has"), so naming it after another report's landing is not enough."""
+    for s in said:
+        marks = [m.start() for m in re.finditer(r"\blanded\b", s)]
+        if any(any(mark > m.start() for mark in marks) or re.search(r"\bso (?:has|have)\s+$", s[:m.start()]) for m in re.finditer(pattern, s)):
+            return True
+    return False
 
 
 understanding = Path("research/findings.md").read_text().split("## Current understanding")[1].split("\n## ")[0]
