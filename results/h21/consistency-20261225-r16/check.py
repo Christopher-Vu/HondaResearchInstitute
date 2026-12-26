@@ -350,6 +350,7 @@ R43_NUMBERS, R43_DIFF = re.search(r"numbers compared (\d+), largest difference (
 R43_UNEQUAL = int(re.search(r"names, words, lists and flags compared \d+, unequal: (\d+)", r43_compare).group(1))
 R43_LOPO_DIFF = float(re.search(r"cells \d+, largest difference (\S+), over", r43_compare).group(1))
 R43_CLAIMS, R43_FAILING = (int(n) for n in re.search(r"claims checked (\d+), failing (\d+)\s*$", r43_compare).groups())
+R43_HOLD_COUNTS = [(int(a), int(b)) for a, b in re.findall(r"(\d+) of (\d+) checked claims", prose(CODE_AUDIT_R43))]
 R43_SEARCH = r43["exhaustive"]
 R43_FOUR = R43_SEARCH["keep"]["4"]
 R43_FOUR_TWO_FB = R43_FOUR["at_or_below_zero"] - R43_FOUR["with_three_fullyblocked"]
@@ -705,8 +706,8 @@ FACTS = {
     "r43: under the protocol's literal restrict wording f2d-30 is the top pair, so the agreement test would read 'differ', and the size stays 3":
     R43_LITERAL["top_pair"] == "f2d-30" != d50_b["restrict"]["top_k"]["sets"]["1"]["pairs"][0]
     and len(R43_LITERAL["greedy_set"]) == 3 and R43_LITERAL["greedy_values"][-1] <= 0 < R43_LITERAL["greedy_values"][-2],
-    "r43: its report's count of D50 claims that hold is its compare.txt's":
-    f"{R43_CLAIMS - R43_FAILING} of {R43_CLAIMS} checked claims in `report.md` hold" in prose(CODE_AUDIT_R43),
+    "r43: every count in its report of D50 claims that hold is its compare.txt's":
+    bool(R43_HOLD_COUNTS) and set(R43_HOLD_COUNTS) == {(R43_CLAIMS - R43_FAILING, R43_CLAIMS)},
     # round 16: fact check F5
     "F5: claims.tsv's verdicts give its report's Total row, and its recount ends 'check passed'":
     (len(F5_ROWS), F5_VERDICTS["S"], F5_VERDICTS["W"], F5_VERDICTS["U"]) == F5_TOTAL and F5_PASSED,
