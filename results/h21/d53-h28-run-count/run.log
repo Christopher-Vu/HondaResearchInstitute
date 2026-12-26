@@ -1,0 +1,25 @@
+{
+ "gate": {
+  "largest_difference": 5.551115123125783e-17,
+  "values_checked": 12,
+  "row_score_against_scorer": 0.0,
+  "lead": 0.020799805557481538
+ },
+ "single_runs": {
+  "0": 0.0128,
+  "1": 0.0116,
+  "2": 0.0203,
+  "3": 0.0229,
+  "4": 0.0289,
+  "5": 0.0213
+ },
+ "spread": {
+  "range": 0.01728640337656323,
+  "sd": 0.005927546702849883,
+  "six_run_width": 0.0888173399459348,
+  "q": 0.19462869961075022,
+  "word": "small against the interval"
+ },
+ "carried": "not carried by one run",
+ "seconds": 0.6
+}

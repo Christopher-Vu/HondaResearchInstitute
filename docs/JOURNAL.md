@@ -3,6 +3,117 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — Fact check F6: the side documents since F4 hold, apart from one stale count
+
+Fact check F4 (merged 03c395d9, 2026-12-24) checked the side mock paper, the poster and the research page. Since then none of
+those three changed. `research/findings.md` and `docs/STATUS.md` did (the D46 to D50 lines, the code audits, the H29 amendment),
+and so did two more files the task's search matches, the comparison table and `research/research-state.yaml`. This round checked
+every claim on a changed line against the file it rests on (`results/h21/factcheck-f6/report.md`; every row is in `claims.tsv`).
+A claim is **S** (supported) when the source value rounds to the printed number, **W** when it is wrong, and **U** when it is
+unsupported or cannot be checked here.
+
+- **A resumed round.** The first attempt checked commit 3de363be and hit the usage limit. Main then moved by 14 commits. So every
+  saved row was rerun against its source at 7daa19a7, and the H29 lines, which the amendment rewrote, were checked again from the
+  amended protocol, the route file and the seed configs. The saved report's claim ids did not match its table, and now they do.
+- **193 claims: 186 S, 5 W, 2 U** (measured by `recount.py`). Every changed line with a number, a path or a locked word is
+  covered. No number is wrong: the 39 rows that compare printed numbers with stored values all recount, and 19 of them were also
+  read straight from the JSON files by hand.
+- **All five W are one stale fact.** Reviews r56 and r57 printed D50 and D51 in the NeurIPS mock paper and raised its count of
+  reported post hoc checks from 49 to 51. Two lines in findings and three in STATUS still say D50 is "not yet in" the paper or that
+  it "now counts 49". They are public files, so the fix is a proposal (`proposals.patch`), not applied.
+- **The two U** are on GitHub: whether the notice to Chris is drafted, and the item number in the issue 9 comment. GitHub could
+  not be reached from the sandbox.
+- **None of F4's nine proposals for the poster and the research page was applied, and all are still needed.** Seven are in this
+  round's patch, and two are already in consistency r15's patch. Both patches apply together, except that r15's
+  `research-state.yaml` hunk no longer applies at HEAD, because the H29 amendment changed that file.
+- **The side mock rebuilds** with tectonic: 9 pages, no undefined references, the same text as the committed PDF (measured).
+  Nothing in it changed, so nothing was fixed.
+
+Left open: Jerry applies or rejects `proposals.patch`; r15's patch needs a rebase; someone with GitHub access checks C083 and C193.
+
+## 2026-12-25 — Code audit r45: D52 recounts, keep with narrower wording
+
+D52 scored H28's caption lead on all 31 subsets of its five fresh SimLingo seeds, to see how the point and the interval
+width move as seeds are added. This audit checked it with separate code, written from D52's protocol and importing none
+of D52's, D46's or the scorer's code. Report: `results/h21/code-audit-20261225-r45.md`; scripts and outputs in
+`results/h21/code-audit-20261225-r45/`.
+
+- **Every stored number recounts** (measured). All 3,060 numbers in D52's `results.json` match to 1.3e-15, and all 511
+  words and lists match exactly. A rerun of D52's committed code gives the same file byte for byte, apart from the run
+  time. The protocol was committed alone, 90 seconds before the code.
+- **The empty-group rule.** A seed cut can leave one of the stored groups with no routes. D52's brief said D46 drops such
+  groups. It does not: the scorer keeps the first one in its place, where it matches nothing. D52's protocol made the
+  scorer's rule primary and the brief's rule secondary, and the code follows that. The recount confirms why: under the
+  brief's rule, 8 of the gate's 10 checks against D46 would fail.
+- **Four slips in the report** (measured). One mean is misrounded (+0.010 should be +0.009). "Moves six later groups up"
+  is 3 to 6, by subset. "The same 100 pairs" is 99 on seven subsets. The findings line also needs to name the empty-group
+  rule its means depend on (+0.014 to +0.021 under the scorer's rule, +0.009 to +0.021 if empty groups are dropped). It
+  should mark the reason for the slow narrowing (the same pairs at every size) as a guess, because nothing tested it.
+- **Call: keep, narrowed in wording.** The answer stands: all 31 intervals of the lead include 0, and the width falls from
+  0.124 on one seed to 0.089 on five (log-log slope -0.19, slower than 1/sqrt(seeds)). The exact replacement text,
+  including the Appendix E placement after D51 and the count 51 to 52, is in the report. Nothing in D52, the findings or
+  the paper was edited.
+## 2026-12-25 — Review r58: D52 goes into the mock paper, and one wrong sentence about the scorer is fixed
+
+This was the 58th mock NeurIPS review of `docs/mock-paper/neurips/main.tex`, done by a laptop worker. It started from review
+r57's open items and three files that landed after it: code audit r44 (a second, separate scorer that recounted D51), the post
+hoc check D52, and cite audit r42. The review is `results/h21/review-20261225-r58.md`.
+
+- **A wrong sentence, fixed.** Appendix E said that, when the routes of some seeds are cut away, the scorer skips every one of
+  behaviour's groups that becomes empty. D52's report found that this is not what the code does. The scorer keeps the first empty
+  group in its place, where it matches nothing, and skips only groups equal to one it already kept. This review read the code and
+  printed the groups for three cases, which agree with D52. No printed number changes.
+- **D52 is printed.** D52 scored H28's caption lead on all 31 subsets of the five fresh seeds, with the groups fixed (measured,
+  post hoc). No subset puts the lead above 0, and the interval narrows slowly as seeds are added: its mean width is 0.124 on one
+  seed and 0.089 on five, much less than the square-root rule would give. The paper prints this in D52's own fixed words. Every
+  other protocol-first check of H28 is printed, so leaving D52 out would have been a selective report. **The paper's count of
+  reported post hoc checks goes from 51 to 52** at all five places that state it.
+- **One caveat from code audit r44, printed.** Two of D51's printed numbers for single failure types compare different caption
+  grouping runs. With the same runs, they are -0.011 and +0.035 instead of -0.009 and +0.043. The conclusions in words do not
+  change. r44's other corrections are about D51's report, not about any sentence the paper prints.
+- **Build.** 29 pages, the body still ends on page 9, 0 undefined references and 0 overfull boxes (measured).
+- **Left open.** D51's report still says +0.022 where the number is +0.021. D52's proposed lines say "the same 100 pairs", but 7
+  subsets have 99. Both are for those reports' owners or the next consistency round. D52 has no independent recount yet.
+  `research/findings.md` and `docs/STATUS.md` still give older post hoc counts.
+## 2026-12-25 — Cite audit r43: review r57 added no citation, and George, FACTS, InfEmbed and PlaneSpot hold in full text
+
+This round checked the citations in the NeurIPS mock paper that changed since cite audit r42, plus the four uses whose
+sources had gone longest without a fresh read (`results/h21/cite-audit-20261225-r43.md`). A **use** is one citation key
+in one sentence.
+
+- **Review r57 added no citation.** Its changes (the post hoc count 50 to 51 and the new D51 paragraph) have no `\cite`
+  command and make no claim about a cited work. The paper still has 56 citation commands.
+- **The four oldest uses are supported.** George, FACTS, InfEmbed and PlaneSpot are four methods that look for groups of
+  inputs on which a model does badly. They were last read on 2026-12-20, from their abstracts only. Today their arXiv
+  full texts were read, and each one says what the paper says it does. PlaneSpot calls its groups "blindspots", not
+  "slices". Its definition is the one the paper gives for a slice, so no edit was made.
+- **The four bib entries match** arXiv, OpenAlex and, where a DOI exists, Crossref.
+- **Nothing in the paper was edited.** A fresh tectonic build has the same text as the committed PDF: 29 pages, 0
+  undefined references, body ends on page 9 (measured).
+
+Left open: no published version of the four was read, only arXiv and the OpenAlex abstracts. Davison and Hinkley's book is
+still unread and was not taken again, because no allowed source holds it. Round 44's four are B2T, Swann et al., EventSAE
+and Motzkus et al.
+## 2026-12-25 — D53: H28's caption lead, one grouping run at a time
+
+H28's caption row is a median over six "grouping runs". In each run a language model sorts the same 315 failure descriptions into
+about ten groups, and the row's score is the middle of the six runs' scores. D53 asks whether the locked lead over B3-behaviour
+(+0.0208 [-0.027, 0.062], `not_shown`) rests on one of those runs. The work is post hoc and descriptive. The protocol (4e1aa9bb) was
+committed alone, before the code (001d3851) and the results. Report: `results/h21/d53-h28-run-count/report.md`.
+
+- **The gate passed** (measured). With all six runs, D53 gives H28's committed contrasts to 6e-17.
+- **No run carries the lead** (measured). Each run leads B3-behaviour on its own by +0.012 to +0.029, and every interval includes 0.
+  Leaving out one run moves the lead by 0.0005 at most. All 63 subsets of runs include 0.
+- **The runs differ little against the interval** (measured). Their leads span 0.017, about a fifth of the interval width (0.089),
+  and about a third of the spread between single seeds that D52 found. More runs steady the point but barely narrow the interval
+  (0.093 to 0.089), because the interval resamples route pairs, not runs.
+- **On top-10 the runs split in two** (measured). Top-10 scores only the best match among the ten groups, whatever their order. The
+  four runs that keep people and animals in separate groups lead by about +0.11, above 0. The two runs that merge them lead by
+  +0.03 to +0.04, including 0. The six-run top-10 lead (+0.106) still does not rest on one run.
+
+Nothing was applied to `research/findings.md` or the mock paper. The report proposes one line for each. Left open: round 2's
+runs were not rescored, and no interval is put on the run spread.
+
 ## 2026-12-25 — H29 no longer waits for Chris's drives: all of its TransFuser++ drives will be new
 
 H29 asks whether picture descriptions ("captions") group TransFuser++'s (TF++'s) failures better than behaviour does, on drives that nobody has used. The
