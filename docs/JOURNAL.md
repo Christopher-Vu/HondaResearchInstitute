@@ -3,6 +3,31 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — W1: the code audits' wording fixes are applied to the D51, D52 and D53 reports
+
+Code audits r44, r45 and r46 each recounted one post hoc check of H28 and called it "keep, narrowed in wording". Each gave
+exact replacement text, and review r59 carried the report half of that text as still open. This session applied it to the
+three `report.md` files only. It read every proposed number again from the stored file the audit cites before each edit,
+and it changed no stored result and ran no new analysis. The full table, with the file and key for each number, is in
+`results/h21/w1-report-fixes-20261226.md`. Each report now ends with a "Corrections (W1, 2026-12-26)" list.
+
+- **No stored file disagreed with an audit.** D51's pair-level lead is 0.021463 in `results.json`, so +0.021, not +0.022.
+  D52's two-seed dropped-rule mean is 0.009457, so +0.009. The pair `f2d-59` has no scored route on seeds 28 to 30 in the
+  route data, so seven D52 subsets hold 99 pairs. D53's run 1 scores 0.231 on PedestriansOnRoad, above runs 4 and 5
+  (0.215), and its run took 0.6 seconds (all measured, read from committed files).
+- **One audit text was renumbered before it was applied.** r44 counts the caption row's six grouping runs from 1, but D47
+  and D53 number them 0 to 5 by the axes file's `run` field. So D51's report now says that the middle runs are "runs 2
+  and 5" (route level) and "runs 1 and 2" (pair level), and it says how r44 numbers them.
+- **Not applied:** the paper placements and counts (the mock paper already prints D51 to D53), r44's optional Appendix E
+  rewording, and r46's optional note on a number in D53's committed protocol.
+- **Overlap with another branch.** Consistency r16 (`lw/20261226-024326-31962`, not on `main`) had already applied r44's
+  and r45's text to the D51 and D52 reports. This branch uses r16's line wrapping where the text is the same. It differs
+  from r16 in D51's middle-runs sentence, where r16 kept r44's numbering from 1, and in two notes that r16 added about its
+  own edits to `research/findings.md`. If both branches land, those lines will conflict, and the orchestrator chooses.
+
+`research/findings.md`, `docs/STATUS.md` and the paper were not edited. D51's, D52's and D53's tests pass (7 passed), and
+the sealed-import guard passes.
+
 ## 2026-12-26 — Code audit r46: D53's run-by-run reading of H28's caption lead recounts
 
 D53 asked whether H28's caption lead over B3-behaviour rests on one of the six grouping runs whose median makes the
