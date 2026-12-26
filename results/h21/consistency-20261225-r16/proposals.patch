@@ -63,7 +63,7 @@ index 00c0a4b9..3f41e2df 100644
  ## Why PlanT 2.0 cannot be blind on Fail2Drive
  
 diff --git a/docs/steps/progress.yaml b/docs/steps/progress.yaml
-index 94b918a2..d63f1681 100644
+index 94b918a2..5e8faef1 100644
 --- a/docs/steps/progress.yaml
 +++ b/docs/steps/progress.yaml
 @@ -2,7 +2,7 @@
@@ -71,7 +71,7 @@ index 94b918a2..d63f1681 100644
  # Measured numbers are not copied here: `source` points at the config that holds them.
  
 -updated: 2026-12-24
-+updated: 2026-12-25
++updated: 2026-12-26
  # The step the team is working toward now. Earlier steps can still have open checks.
  current: 5
  
@@ -81,10 +81,10 @@ index 94b918a2..d63f1681 100644
      - {text: "All 526 numbers in the findings file checked: none wrong", who: Imhaohao}
 -    - {text: "Mock paper reviews 46 to 49: when a route fails, and the limits of the fresh-seed tests", who: Imhaohao}
 +    - {text: "Captions on five fresh SimLingo seeds: lead over behaviour not shown again, +0.021 [-0.027, 0.062]", who: Imhaohao}
-+    - {text: "Mock paper reviews 46 to 57: when a route fails, and the limits of the fresh-seed tests", who: Imhaohao}
++    - {text: "Mock paper reviews 46 to 59: when a route fails, and the limits of the fresh-seed tests", who: Imhaohao}
    next:
 -    - {text: "Mock paper review 50", who: Imhaohao}
-+    - {text: "Mock paper review 58", who: Imhaohao}
++    - {text: "Mock paper review 60", who: Imhaohao}
      - {text: "Decide what to present from the final comparison", who: Christopher-Vu}
      - {text: "Decide whether closed loop round 2, paused since December 15, goes on", who: Christopher-Vu}
  
@@ -102,14 +102,14 @@ index 938e4695..61eb7ee0 100644
  <li><b>Retraining</b>: no gain shown from the caption groups</li>
  <li>Judge a chosen method on a <b>blind model</b></li>
 diff --git a/research/research-state.yaml b/research/research-state.yaml
-index 07dca627..8ed90853 100644
+index 07dca627..7791f649 100644
 --- a/research/research-state.yaml
 +++ b/research/research-state.yaml
 @@ -1,9 +1,9 @@
  goal: "Findings presentable at a NeurIPS-level venue (Jerry, 2026-12-07)"
  deliverables:
 -  neurips_mock_paper: docs/mock-paper/neurips/  # latest review: r50 (2026-12-24), results/h21/review-20261224-r50.md
-+  neurips_mock_paper: docs/mock-paper/neurips/  # latest review: r57 (2026-12-25), results/h21/review-20261225-r57.md
++  neurips_mock_paper: docs/mock-paper/neurips/  # latest review: r59 (2026-12-26), results/h21/review-20261226-r59.md
    figures: docs/mock-paper/figures/make_figures.py  # forest, transfer, closed-loop; self-checked against sources
  hypotheses:
 -  F1_caption_beats_behaviour: {status: supported, kind: pre-registered, source: docs/research/comparison-table.md}
@@ -122,7 +122,7 @@ index 07dca627..8ed90853 100644
    H27_fresh_seeds: {status: "no_conclusion (m23 ratio 1.27); descriptive three-seed read done 2026-12-11 (m23 2.78, results/h27/read3.json)", result: results/h27/report.md, protocol: docs/research/experiments/h27-fresh-seeds/protocol.md, jobs: "s27 A40 drive 42743448 score 42743449; s28/s29 A5000 drives 42759535/42759536 scores 42759537/42759538; cache 42759539 read 42759540; cache29 42759541 read3 42759542", cost_estimate_su: 1100}
    H27b_fresh_seeds_30_31: {status: "high (m23 ratio 2.18 [1.14, 2.30] on seeds 30 + 31, read 2026-12-23)", note: "1.21 without PedestriansOnRoad (post hoc); not shown to beat B3-behaviour, +0.048 [-0.022, 0.110]; SimLingo only; H27 stays no_conclusion", result: results/h27b/report.md, checks: [results/h21/h27b-check-20261224/report.md, results/h21/h27b-pca-solver/report.md], kind: "own rule, locked before any route", protocol: docs/research/experiments/h27b-seeds-30-31/protocol.md, jobs: "s30 A5000 drive 43759703; s31 A40 drive 43759704", cost_estimate_su: 800}
 -  H28_captions_fresh_seeds: {status: "not_shown (caption minus B3-behaviour +0.021 [-0.027, 0.062], seeds 27 to 31, read 2026-12-24)", note: "second description round +0.023 [-0.014, 0.067]; order-free +0.106 [0.033, 0.174] is post hoc", result: results/h28/report.md, protocol: docs/research/experiments/h28-fresh-captions/protocol.md, kind: "own rule, locked before any frame was exported"}
-+  H28_captions_fresh_seeds: {status: "not_shown (caption minus B3-behaviour +0.021 [-0.027, 0.062], seeds 27 to 31, read 2026-12-24)", note: "second description round +0.023 [-0.014, 0.067], post hoc; order-free +0.106 [0.033, 0.174], also post hoc, and +0.069 [-0.009, 0.131] without Animals; D46, post hoc: no one seed carries the lead, CustomObstacles does (-0.010 without it, a locked secondary); D47, post hoc (gate G3 failed; kept with a narrowed claim by code audit r41): one caption group per run carries that share by a better match; D48, post hoc: not_shown under every interval method and tie order on the locked metric, above 0 only at top-10; D49, post hoc (recounted by code audit r42): B3-infraction ties captions because it matches them on CustomObstacles, and m23 leads because of PedestriansOnRoad; D50, post hoc (recounted by code audit r43): no single pair carries the lead, and three of FullyBlocked's four pairs turn it negative, mostly through a one-route B3-behaviour group, the only such set of up to three pairs; D51, post hoc (recounted by code audit r44): with the seed copies of each route counted once the lead is +0.021 [-0.049, 0.072], FullyBlocked turns against captions and CustomObstacles' term is more than all of it; D52, post hoc (recounted by code audit r45): on all 31 subsets of the five seeds the lead includes 0, and its interval narrows more slowly than 1/sqrt(seeds); ties in group size broken by name, reversed +0.016 [-0.029, 0.059] with no word change (code audit r37)", result: results/h28/report.md, protocol: docs/research/experiments/h28-fresh-captions/protocol.md, kind: "own rule, locked before any frame was exported"}
++  H28_captions_fresh_seeds: {status: "not_shown (caption minus B3-behaviour +0.021 [-0.027, 0.062], seeds 27 to 31, read 2026-12-24)", note: "second description round +0.023 [-0.014, 0.067], post hoc; order-free +0.106 [0.033, 0.174], also post hoc, and +0.069 [-0.009, 0.131] without Animals; D46, post hoc: no one seed carries the lead, CustomObstacles does (-0.010 without it, a locked secondary); D47, post hoc (gate G3 failed; kept with a narrowed claim by code audit r41): one caption group per run carries that share by a better match; D48, post hoc: not_shown under every interval method and tie order on the locked metric, above 0 only at top-10; D49, post hoc (recounted by code audit r42): B3-infraction ties captions because it matches them on CustomObstacles, and m23 leads because of PedestriansOnRoad; D50, post hoc (recounted by code audit r43): no single pair carries the lead, and three of FullyBlocked's four pairs turn it negative, mostly through a one-route B3-behaviour group, the only such set of up to three pairs; D51, post hoc (recounted by code audit r44): with the seed copies of each route counted once the lead is +0.021 [-0.049, 0.072], FullyBlocked turns against captions and CustomObstacles' term is more than all of it; D52, post hoc (recounted by code audit r45): on all 31 subsets of the five seeds the lead includes 0, and its interval narrows more slowly than 1/sqrt(seeds); D53, post hoc (recounted by code audit r46): no one of the six grouping runs carries the lead, and on top-10 the two runs that put people and animals in one group include 0; ties in group size broken by name, reversed +0.016 [-0.029, 0.059] with no word change (code audit r37)", result: results/h28/report.md, protocol: docs/research/experiments/h28-fresh-captions/protocol.md, kind: "own rule, locked before any frame was exported"}
    H29_captions_fresh_tfpp: {status: "amended 2026-12-25 before any drive, not started", note: "all 100 pairs on seeds 113 to 118 in Jerry's account, about 1,600 to 2,000 SU (estimate); waits for Jerry's yes to the cost and a Savio login", protocol: docs/research/experiments/h29-fresh-tfpp-captions/protocol.md}
  waiting_on_chris:
    - "H29: private read by failure type, before the export (issue 9 comment 8044684355, item 2)"
