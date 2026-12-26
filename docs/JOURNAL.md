@@ -3,6 +3,32 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Cite audit r44: review r58 added no citation, and B2T, Swann et al., EventSAE and Motzkus et al. hold in full text
+
+This round checked the citations in the NeurIPS mock paper that changed since cite audit r43, plus the four uses whose
+sources had gone longest without a fresh read (`results/h21/cite-audit-20261226-r44.md`). A **use** is one citation key
+in one sentence.
+
+- **Review r58 added no citation.** Its changes (the post hoc count 51 to 52, the D52 paragraph, the rewritten sentence
+  about how the scorer handles emptied groups, and the caption middle-runs sentence) have no `\cite` command and make no
+  claim about a cited work. The paper still has 56 citation commands, in the same order.
+- **The four oldest uses are supported.** B2T takes keywords from captions of the images a model gets wrong. Swann et al.
+  and EventSAE train sparse autoencoders (a **sparse autoencoder** rewrites a network's hidden activity as a few active
+  "features" out of many) on robot policies, and the paper says those features "can be inspected and, in some cases,
+  steered". Motzkus and Bernhard apply the same kind of tool to end-to-end driving models. These were last read on
+  2026-12-20, from their abstracts only. Today their arXiv full texts were read, and each one says what the paper says.
+  "In some cases" is the sources' own hedge: both papers report that steering works for some features and not others.
+- **One nuance, no edit.** EventSAE inspects features by an automatic score against robot events, not by hand, and says
+  so in contrast to Swann et al. "Inspected" covers both.
+- **The four bib entries match** arXiv, OpenAlex and, for B2T's DOI, Crossref. EventSAE's camera-ready PDF names
+  NeurIPS 2026, which supports the mock paper's entry; `docs/paper/refs.bib` still lists it as a preprint, which is not
+  this round's file to edit.
+- **Nothing in the paper was edited.** A fresh tectonic build has the same text as the committed PDF: 29 pages, 0
+  undefined references, body ends on page 9 (measured).
+
+Left open: no published version of the four was read, only arXiv, and the CoRL and NeurIPS venues were not rechecked.
+Davison and Hinkley's book is still unread. Round 45's four are Babu et al., Panda et al., Tas et al. and RoboART.
+
 ## 2026-12-25 — Fact check F6: the side documents since F4 hold, apart from one stale count
 
 Fact check F4 (merged 03c395d9, 2026-12-24) checked the side mock paper, the poster and the research page. Since then none of
