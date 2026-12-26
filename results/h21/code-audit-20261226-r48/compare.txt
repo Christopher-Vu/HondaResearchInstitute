@@ -1,0 +1,116 @@
+seed 54: 114 fields; largest difference 1.72e-07 (top10 sd); answer 'the lead does not come from the sizes' equal
+seed 48: 114 fields; largest difference 100 (top10 B1_random at or above); answer 'the lead does not come from the sizes' equal
+  rank_averaged mean                               D54 0.072757  r48 0.072712  diff -0.000045
+  rank_averaged sd                                 D54 0.002308  r48 0.002307  diff -0.000002
+  rank_averaged min                                D54 0.065137  r48 0.064184  diff -0.000952
+  rank_averaged max                                D54 0.082028  r48 0.082370  diff +0.000342
+  rank_averaged q0.5                               D54 0.067104  r48 0.067191  diff +0.000087  se(diff) 0.000160  z +0.54
+  rank_averaged q2.5                               D54 0.068353  r48 0.068384  diff +0.000031  se(diff) 0.000087  z +0.36
+  rank_averaged q5                                 D54 0.069059  r48 0.069009  diff -0.000051  se(diff) 0.000061  z -0.83
+  rank_averaged q25                                D54 0.071188  r48 0.071131  diff -0.000057  se(diff) 0.000045  z -1.27
+  rank_averaged q50                                D54 0.072692  r48 0.072659  diff -0.000033  se(diff) 0.000044  z -0.75
+  rank_averaged q75                                D54 0.074277  r48 0.074237  diff -0.000040  se(diff) 0.000049  z -0.83
+  rank_averaged q95                                D54 0.076674  r48 0.076551  diff -0.000123  se(diff) 0.000071  z -1.72
+  rank_averaged q97.5                              D54 0.077421  r48 0.077319  diff -0.000102  se(diff) 0.000097  z -1.05
+  rank_averaged q99.5                              D54 0.079068  r48 0.079127  diff +0.000059  se(diff) 0.000211  z +0.28
+  rank_averaged caption at or above                D54 0.000000  r48 0.000000  diff +0.000000
+  rank_averaged B3_behaviour at or above           D54 0.000000  r48 0.000000  diff +0.000000
+  rank_averaged B1_random at or above              D54 9632.000000  r48 9644.000000  diff +12.000000
+  rank_averaged beat B3 count                      D54 0.000000  r48 0.000000  diff +0.000000
+  rank_averaged members part                       D54 0.094805  r48 0.094838  diff +0.000033
+  rank_averaged sizes part                         D54 -0.074006  r48 -0.074038  diff -0.000033
+  rank_averaged null median / B1                   D54 1.057677  r48 1.057200  diff -0.000478
+  rank_averaged run0 real                          D54 0.159472  r48 0.159472  diff +0.000000
+  rank_averaged run0 at or above                   D54 0.000000  r48 0.000000  diff +0.000000
+  rank_averaged run0 q2.5                          D54 0.063612  r48 0.063457  diff -0.000155
+  rank_averaged run0 q50                           D54 0.072179  r48 0.072154  diff -0.000025
+  rank_averaged run0 q97.5                         D54 0.083004  r48 0.082942  diff -0.000062
+  rank_averaged run1 real                          D54 0.158286  r48 0.158286  diff +0.000000
+  rank_averaged run1 at or above                   D54 0.000000  r48 0.000000  diff +0.000000
+  rank_averaged run1 q2.5                          D54 0.063638  r48 0.063378  diff -0.000261
+  rank_averaged run1 q50                           D54 0.072364  r48 0.072248  diff -0.000116
+  rank_averaged run1 q97.5                         D54 0.083580  r48 0.083440  diff -0.000140
+  rank_averaged run2 real                          D54 0.167038  r48 0.167038  diff +0.000000
+  rank_averaged run2 at or above                   D54 0.000000  r48 0.000000  diff +0.000000
+  rank_averaged run2 q2.5                          D54 0.063423  r48 0.063360  diff -0.000063
+  rank_averaged run2 q50                           D54 0.072107  r48 0.072078  diff -0.000030
+  rank_averaged run2 q97.5                         D54 0.083420  r48 0.083326  diff -0.000094
+  rank_averaged run3 real                          D54 0.169572  r48 0.169572  diff +0.000000
+  rank_averaged run3 at or above                   D54 0.000000  r48 0.000000  diff +0.000000
+  rank_averaged run3 q2.5                          D54 0.063366  r48 0.063752  diff +0.000385
+  rank_averaged run3 q50                           D54 0.072217  r48 0.072182  diff -0.000035
+  rank_averaged run3 q97.5                         D54 0.083655  r48 0.083456  diff -0.000199
+  rank_averaged run4 real                          D54 0.175573  r48 0.175573  diff +0.000000
+  rank_averaged run4 at or above                   D54 0.000000  r48 0.000000  diff +0.000000
+  rank_averaged run4 q2.5                          D54 0.064981  r48 0.064992  diff +0.000011
+  rank_averaged run4 q50                           D54 0.073487  r48 0.073431  diff -0.000056
+  rank_averaged run4 q97.5                         D54 0.083990  r48 0.084501  diff +0.000511
+  rank_averaged run5 real                          D54 0.167958  r48 0.167958  diff +0.000000
+  rank_averaged run5 at or above                   D54 0.000000  r48 0.000000  diff +0.000000
+  rank_averaged run5 q2.5                          D54 0.065287  r48 0.065370  diff +0.000083
+  rank_averaged run5 q50                           D54 0.073599  r48 0.073510  diff -0.000088
+  rank_averaged run5 q97.5                         D54 0.084371  r48 0.084169  diff -0.000202
+  top10         mean                               D54 0.085411  r48 0.085419  diff +0.000008
+  top10         sd                                 D54 0.003430  r48 0.003411  diff -0.000020
+  top10         min                                D54 0.074088  r48 0.074161  diff +0.000073
+  top10         max                                D54 0.098711  r48 0.101002  diff +0.002290
+  top10         q0.5                               D54 0.077234  r48 0.077334  diff +0.000099  se(diff) 0.000255  z +0.39
+  top10         q2.5                               D54 0.078977  r48 0.079118  diff +0.000141  se(diff) 0.000114  z +1.23
+  top10         q5                                 D54 0.079993  r48 0.080088  diff +0.000095  se(diff) 0.000097  z +0.99
+  top10         q25                                D54 0.083060  r48 0.083070  diff +0.000010  se(diff) 0.000065  z +0.15
+  top10         q50                                D54 0.085222  r48 0.085301  diff +0.000080  se(diff) 0.000060  z +1.32
+  top10         q75                                D54 0.087608  r48 0.087576  diff -0.000033  se(diff) 0.000067  z -0.49
+  top10         q95                                D54 0.091353  r48 0.091260  diff -0.000093  se(diff) 0.000095  z -0.98
+  top10         q97.5                              D54 0.092555  r48 0.092519  diff -0.000035  se(diff) 0.000145  z -0.24
+  top10         q99.5                              D54 0.094893  r48 0.094982  diff +0.000088  se(diff) 0.000261  z +0.34
+  top10         caption at or above                D54 0.000000  r48 0.000000  diff +0.000000
+  top10         B3_behaviour at or above           D54 0.000000  r48 0.000000  diff +0.000000
+  top10         B1_random at or above              D54 5564.000000  r48 5664.000000  diff +100.000000
+  top10         beat B3 count                      D54 0.000000  r48 0.000000  diff +0.000000
+  top10         members part                       D54 0.211481  r48 0.211402  diff -0.000080
+  top10         sizes part                         D54 -0.105414  r48 -0.105334  diff +0.000080
+  top10         null median / B1                   D54 1.005533  r48 1.006472  diff +0.000939
+  top10         run0 real                          D54 0.295078  r48 0.295078  diff +0.000000
+  top10         run0 at or above                   D54 0.000000  r48 0.000000  diff +0.000000
+  top10         run0 q2.5                          D54 0.073182  r48 0.072918  diff -0.000264
+  top10         run0 q50                           D54 0.085407  r48 0.085346  diff -0.000060
+  top10         run0 q97.5                         D54 0.102429  r48 0.101930  diff -0.000499
+  top10         run1 real                          D54 0.298329  r48 0.298329  diff +0.000000
+  top10         run1 at or above                   D54 0.000000  r48 0.000000  diff +0.000000
+  top10         run1 q2.5                          D54 0.072961  r48 0.072835  diff -0.000126
+  top10         run1 q50                           D54 0.085504  r48 0.085494  diff -0.000010
+  top10         run1 q97.5                         D54 0.102263  r48 0.102035  diff -0.000229
+  top10         run2 real                          D54 0.308559  r48 0.308559  diff +0.000000
+  top10         run2 at or above                   D54 0.000000  r48 0.000000  diff +0.000000
+  top10         run2 q2.5                          D54 0.073239  r48 0.073233  diff -0.000006
+  top10         run2 q50                           D54 0.085399  r48 0.085529  diff +0.000130
+  top10         run2 q97.5                         D54 0.102513  r48 0.101975  diff -0.000538
+  top10         run3 real                          D54 0.309261  r48 0.309261  diff +0.000000
+  top10         run3 at or above                   D54 0.000000  r48 0.000000  diff +0.000000
+  top10         run3 q2.5                          D54 0.072998  r48 0.073171  diff +0.000172
+  top10         run3 q50                           D54 0.085251  r48 0.085217  diff -0.000034
+  top10         run3 q97.5                         D54 0.102680  r48 0.102607  diff -0.000074
+  top10         run4 real                          D54 0.229383  r48 0.229383  diff +0.000000
+  top10         run4 at or above                   D54 0.000000  r48 0.000000  diff +0.000000
+  top10         run4 q2.5                          D54 0.073190  r48 0.073392  diff +0.000202
+  top10         run4 q50                           D54 0.085652  r48 0.085751  diff +0.000099
+  top10         run4 q97.5                         D54 0.103384  r48 0.104027  diff +0.000643
+  top10         run5 real                          D54 0.221792  r48 0.221792  diff +0.000000
+  top10         run5 at or above                   D54 0.000000  r48 0.000000  diff +0.000000
+  top10         run5 q2.5                          D54 0.071936  r48 0.072237  diff +0.000301
+  top10         run5 q50                           D54 0.084235  r48 0.084147  diff -0.000088
+  top10         run5 q97.5                         D54 0.101748  r48 0.101163  diff -0.000585
+  unit          F2D_Animals real                   D54 0.195964  r48 0.195964  diff +0.000000
+  unit          F2D_Animals null mean              D54 0.082162  r48 0.082039  diff -0.000123
+  unit          F2D_BadParking real                D54 0.124201  r48 0.124201  diff +0.000000
+  unit          F2D_BadParking null mean           D54 0.080260  r48 0.080128  diff -0.000132
+  unit          F2D_CustomObstacles real           D54 0.352124  r48 0.352124  diff +0.000000
+  unit          F2D_CustomObstacles null mean      D54 0.110382  r48 0.110312  diff -0.000070
+  unit          F2D_FullyBlocked real              D54 0.158731  r48 0.158731  diff +0.000000
+  unit          F2D_FullyBlocked null mean         D54 0.072320  r48 0.072347  diff +0.000027
+  unit          F2D_PedestrianCrowd real           D54 0.083984  r48 0.083984  diff +0.000000
+  unit          F2D_PedestrianCrowd null mean      D54 0.042678  r48 0.042548  diff -0.000130
+  unit          F2D_PedestriansOnRoad real         D54 0.201597  r48 0.201597  diff +0.000000
+  unit          F2D_PedestriansOnRoad null mean    D54 0.072068  r48 0.072139  diff +0.000070
+  unit          F2D_RightConstruction real         D54 0.055883  r48 0.055883  diff +0.000000
+  unit          F2D_RightConstruction null mean    D54 0.049430  r48 0.049471  diff +0.000041

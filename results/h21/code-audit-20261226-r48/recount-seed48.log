@@ -1,0 +1,5 @@
+nice: setpriority: Operation not permitted
+gate passed: largest difference 5.55e-17
+rank_averaged: null median 0.0727 [0.0684, 0.0773] sd 0.0023 max 0.0824; caption 0.1675 0/10000 above every null draw; B3_behaviour 0.1467 0/10000 above every null draw; B1_random 0.0687 9644/10000 inside the null; beat B3 0
+top10: null median 0.0853 [0.0791, 0.0925] sd 0.0034 max 0.1010; caption 0.2967 0/10000 above every null draw; B3_behaviour 0.1906 0/10000 above every null draw; B1_random 0.0848 5664/10000 inside the null; beat B3 0
+tally check 5.6e-17; sizes kept True; answer: the lead does not come from the sizes; seconds 17.9

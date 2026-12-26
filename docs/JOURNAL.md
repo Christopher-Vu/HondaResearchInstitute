@@ -22,6 +22,30 @@ locked `not_shown`. The protocol (83e6b9a6) was committed before the code (9411f
 The gate matched 22 committed values from H28, D49 and D54 to 5.6e-17. Lines for `research/findings.md` and the mock paper's
 Appendix E are proposed in `results/h21/d55-h28-rival-size-null/report.md` and not applied. Under code audit r47's count this is
 look 20 at H28's pool, or look 21 if D54 is entered too.
+## 2026-12-26 — Code audit r48: D54's size-matched null holds; two of its sentences need a scope
+
+D54 asked whether H28's caption row scores well only because of its group sizes. To test this, it kept each grouping
+run's groups, their order and each group's route count on every seed, and gave the groups random members. This audit
+(`results/h21/code-audit-20261226-r48.md`) keeps D54, with corrections in wording.
+
+- **The order and the code hold.** The protocol (2e25a8c4) was committed alone, 91 seconds before the code and 3 minutes
+  before the results. `run.py` does what the protocol says on pool, runs, relabelling, generator, draw count, rows,
+  metric, gate and description scale. Its two small extras, a 1e-12 tolerance on the shares and an SD that divides by
+  N, change nothing.
+- **An independent recount agrees** (`results/h21/code-audit-20261226-r48/recount.py`). It was written from the protocol
+  text and uses only H28's committed scorer. On D54's own seed it matches all 114 compared fields, to 1.7e-7 (measured).
+  On a new seed, 48, with 10,000 draws, the null median is 0.0727 [0.0684, 0.0773]. Every quantile is within 1.72
+  Monte Carlo standard errors of D54's, where the median's error is about 0.00004 (measured). No draw out of 20,000
+  reaches B3-behaviour (0.147) or the caption row (0.167).
+- **Two sentences go further than the measurement.** "The lead does not come from the sizes" is the protocol's fixed word,
+  and the rule gives it. But the null measures the row's level, and the lead is still `not_shown`, so the sentence needs
+  that scope. "The null sits at B1 random" is loose. On the primary metric the random floor is near the null's 4th
+  percentile, not at its centre. The audit also lists three small report fixes (a run time, a metric label, "whole"
+  for "central") and one wrong subject in D54's proposed findings line. It gives exact replacement lines for
+  `report.md`, `research/findings.md` and Appendix E of the mock paper, and none are applied.
+
+D54 and this audit's new random stream each count as a look at H28's pool under the rule code audit r47 used. The
+floor is now at least 21 looks. Neither adds an interval on the locked contrast.
 
 ## 2026-12-26 — Cite audit r45: no new citation since r44, and Babu, Panda, Tas and RoboART hold in full text
 
