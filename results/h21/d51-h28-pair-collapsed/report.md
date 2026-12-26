@@ -22,7 +22,10 @@ are removed. Under the any-copy rule the same effect appears on the full pool, w
 the item `f2d-30`, which is one of FullyBlocked's 4 failing items. Its Jaccard with the unit rises from 0.059 to 0.250.
 So B3-behaviour's FullyBlocked score rises from 0.062 to 0.192, and the caption row's falls from 0.159 to 0.129.
 FullyBlocked's term in the lead goes from +0.0138 to -0.0089. CustomObstacles' term grows from +0.0270 to +0.0434 and
-makes up the difference: the caption row rises from 0.352 to 0.418 there, and B3-behaviour falls from 0.163 to 0.114.
+offsets about 70% of that change (+0.0164 against -0.0227). The caption row rises from 0.352 to 0.418 there, and
+B3-behaviour falls from 0.163 to 0.114. The rest nets out over the other units. Animals moves the lead by -0.0132,
+because B3-behaviour rises from 0.192 to 0.263 there, and PedestriansOnRoad (+0.0083), RightConstruction (+0.0072) and
+BadParking (+0.0046) move it the other way (code audit r44).
 
 This analysis is post hoc and descriptive (standing backlog item 4). The protocol (63a1934e) was committed alone, before
 `run.py` (77ead20f) and before any pair-collapsed score existed. It rescored the stored groups only. Nothing was refit,
@@ -123,7 +126,10 @@ Point scores, with each row's rank among the eight in brackets (1 is the highest
 ## Per unit, primary cell (any-copy, rank-averaged)
 
 "Routes" and "items" count failing slice routes and failing slice items. A unit's term is the per-unit difference
-divided by 7, so the seven terms add up to the contrast. The caption row's per-unit score is D46's median-run split.
+divided by 7, so the seven terms add up to the contrast. The caption row's per-unit score is D46's median-run split. The
+two middle runs are runs 3 and 6 at route level and runs 2 and 3 at pair level. With runs 3 and 6 kept at pair level,
+CustomObstacles' term is +0.0354 and FullyBlocked's -0.0107, so both directions hold. On CustomObstacles four caption
+runs rise, by 0.051 to 0.065, and two fall, by 0.086 and 0.033 (code audit r44).
 
 **Caption minus B3-behaviour, +0.0208 to +0.0215**
 
@@ -169,16 +175,16 @@ Each entry gives a kept group's size and its point Jaccard with FullyBlocked's f
 ## Plain reading
 
 Counting each Fail2Drive pair once leaves H28's locked contrast where it was. The caption row leads B3-behaviour by
-+0.021 at route level and by +0.022 at pair level. The interval includes 0 at both levels and is about a third wider
-at pair level. The caption row's ties with B3-infraction and m23 also stay ties. The protocol's headline reads "sign
-flips" only because B3-infraction sat 0.0002 below zero, and it moved 0.004. Collapsing pairs does change where the
-lead comes from:
++0.0208 at route level and by +0.0215 at pair level. The interval includes 0 at both levels and is about a third wider
+at pair level. The caption row still ties B3-infraction and trails m23 at the point, and both intervals include 0. The
+protocol's headline reads "sign flips" only because B3-infraction sat 0.0002 below zero, and it moved 0.004. Collapsing
+pairs does change where the lead comes from:
 
 - At route level, FullyBlocked supplied two thirds of the lead (+0.014 of +0.021).
 - At pair level, FullyBlocked pulls against the caption row. B3-behaviour's one-route group gets a whole FullyBlocked
   pair, and that pair is a quarter of the unit. D50 found this same mechanism, but only after three FullyBlocked pairs
   were removed. Here it needs no removal.
-- CustomObstacles, the unit D46 named as the carrier, then carries more than the whole lead (+0.043 of +0.022).
+- CustomObstacles, the unit D46 named as the carrier, then carries more than the whole lead (+0.043 of +0.021).
 
 Under the stricter majority rule, a group must hold most of a pair's copies. There the one-route groups vanish,
 FullyBlocked supports the caption row again, and the lead shrinks to +0.005. Which units support the lead therefore
@@ -190,22 +196,26 @@ changes H28's locked `not_shown`.
 
 For `research/findings.md`, item 1, after the D50 line if it has landed, else after the D49 paragraph:
 
-> Post hoc and descriptive (D51, protocol 63a1934e, measured, `results/h21/d51-h28-pair-collapsed/report.md`): when each
-> Fail2Drive pair's five seed copies count once (D26's any-copy rule), the five-seed lead over B3-behaviour is +0.022
-> [-0.049, 0.072] (route level +0.021), and the ties with B3-infraction (+0.004) and m23 (-0.042) stay ties. But
-> FullyBlocked turns against the caption row (term +0.014 to -0.009), because B3-behaviour's one-route `f2d-30` group
-> then holds a quarter of that unit. CustomObstacles carries all of the lead (+0.043). Under the majority rule the lead
-> is +0.005, and the top-10 lead includes 0 only when twin routes merge with their pair (+0.087 [-0.023, 0.172]).
+> Post hoc and descriptive (D51, protocol 63a1934e, measured, `results/h21/d51-h28-pair-collapsed/report.md`;
+> recounted by code audit r44): when the seed copies of each Fail2Drive route count once (D26's any-copy rule), the
+> five-seed lead over B3-behaviour is +0.021 [-0.049, 0.072], as at route level (+0.021 [-0.027, 0.062]). The caption
+> row still ties B3-infraction (+0.004) and trails m23 at the point (-0.042), both intervals including 0. But
+> FullyBlocked turns against the caption row (term +0.014 to -0.009), mostly because B3-behaviour's one-route `f2d-30`
+> group then holds a quarter of that unit, and CustomObstacles' term (+0.043) is more than the whole lead. Under the
+> majority rule the lead is +0.005, and the top-10 lead includes 0 only when twin routes merge with their pair (+0.087
+> [-0.023, 0.172]).
 
 For Appendix E of `docs/mock-paper/neurips/main.tex`, in the H28 paragraph, after D50's sentence if it has landed (else
 after D49's last sentence):
 
-> Post hoc (D51), counting each pair's five seed copies once leaves the primary lead at $+0.022$ $[-0.049, 0.072]$, but
+> Post hoc (D51), counting each pair's five seed copies once leaves the primary lead at $+0.021$ $[-0.049, 0.072]$, but
 > FullyBlocked then counts against the caption row, because one of behaviour's one-route groups holds a quarter of that
 > unit, and CustomObstacles carries all of the lead.
 
-The paragraph's opening would then name one more check ("D46 to D51 name six checks" once D50 is in), and the post hoc
-count would go up by one wherever it is printed (from 50 to 51 once D50 is in).
+Review r57 printed the Appendix E line in its own words, with $+0.021$. Consistency r16 put the findings line, with code
+audit r44's changes, in `research/findings.md`. The paragraph's opening would then name one more check ("D46 to D51 name
+six checks" once D50 is in), and the post hoc count would go up by one wherever it is printed (from 50 to 51 once D50 is
+in).
 
 ## Deviations and notes
 
@@ -226,8 +236,8 @@ count would go up by one wherever it is printed (from 50 to 51 once D50 is in).
 - **Rule effects.** The any-copy rule gives a group a whole pair when it holds one copy. That is the mechanism here, and
   the majority rule is the check on it. The majority rule can also empty a group, as it does for B3-behaviour's three
   one-route groups.
-- **Few rows.** Kendall's tau over eight rows moves in steps of 1/28. Over the four question rows it moves in steps of
-  1/6.
+- **Few rows.** Without ties, Kendall's tau over eight rows changes in steps of 1/14, because each swapped pair of rows
+  moves it by 2/28. Over the four question rows it changes in steps of 1/3.
 - **Coverage.** One model, one pool and one description round. Nothing is corrected for multiplicity. The test pools,
   TF++ and UniAD are not covered.
 
