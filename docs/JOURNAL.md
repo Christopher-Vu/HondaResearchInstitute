@@ -25,6 +25,26 @@ the results (4930e044). Report: `results/h21/d52-h28-seed-count/report.md`.
   Appendix E describes the scorer's rule loosely in the same way. This is flagged in the report and was not edited.
 
 Lines for `research/findings.md` and Appendix E are proposed in the report and were not applied. Nothing is left unfinished.
+## 2026-12-25 — Review r57: D51 goes into the mock paper, and the parallel F5 and r56 edits are found intact
+
+This round of the mock NeurIPS review read the paper as a hostile reviewer would, after fact check F5, review r56, code audit
+r43 and D51 had all landed on the same day. Report: `results/h21/review-20261225-r57.md`.
+
+- **F5 and r56 did not undo each other.** Both edited `main.tex` in parallel. After the merge, F5's four fixes and all of
+  r56's changes are present, no line was edited by both, and the committed PDF matched a fresh build.
+- **D51 is now printed in Appendix E.** D51 rescored H28's five-seed pool with each Fail2Drive scenario counted once instead of
+  once per seed copy. The caption lead keeps its size (+0.021), with a wider interval that still includes 0. But FullyBlocked,
+  which D50 found holding up three quarters of the lead, then counts against captions. The reason is that one of behaviour's
+  one-route groups stands for a whole scenario. The paper gives both of D51's fixed words: "position kept" for the locked
+  contrast, and the headline "sign flips", which comes only from a tie with the infraction log moving from 0.000 to +0.004.
+  The count of reported post hoc checks goes from 50 to 51 in all five places. H28's `not_shown` is unchanged.
+- **D51's report rounds one number twice.** It gives the pair-level lead as +0.022, but the stored +0.021463 is +0.021. The
+  paper prints +0.021. The report and its proposed findings line still need the fix.
+- **Code audit r43 changes no printed sentence.** Its corrections are to D50's report. One comment in the paper said that
+  D50's two readings agree. That holds only for one wording of the second reading, and the comment now says so.
+- **Build (measured):** 29 pages, the main text still ends on page 9, 0 undefined references and 0 overfull boxes. Appendix G
+  moved from page 23 to 24. `research/findings.md` and `docs/STATUS.md` still give the old count, which the next consistency
+  round should fix. D51 has no independent recount yet.
 
 ## 2026-12-25 — Code audit r43: D50 recounts, and its "a few pairs" answer is exact
 
