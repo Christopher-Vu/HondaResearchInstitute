@@ -138,6 +138,10 @@ identical. So the committed PDF was not replaced. No side-mock sentence changed,
   both merged at 05:52. The H29 amendment's "18:30" is a hand-written time for commits made at 18:31:19.
 - **H29**: only its protocol, route file, manifest and seed configs were read, to check the STATUS and state lines. No H29
   output or TF++ seed 107-118 file was opened. "Not started" rests on there being no `results/h29/` folder.
+- **Tests** (measured, at b545d1ad): `scripts/check_sealed_imports.py` passes (45 files clean). `pytest -q` gives 1482 passed,
+  3 failed, 51 skipped, 1 xfailed. The 3 failures are the `tests/test_savio_runtime.py` cases that health check T2 lists as
+  sandbox-only (no port binding, no `/tmp` writes; `results/h21/test-health-20261224-t2/report.md:30-32`). This round changed no
+  code or test.
 - Nothing under `gaps/sealed/`, no UniAD data file and not `VARIANTS.md` was read. Nothing under `docs/paper/` or
   `docs/mock-paper/neurips/` was edited; `neurips/main.tex` and its PDF were only read.
 
