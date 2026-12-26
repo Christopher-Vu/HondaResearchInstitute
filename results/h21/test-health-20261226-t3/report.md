@@ -158,8 +158,8 @@ in the report (`7e7d21ee...`), which also equals the file. D52 and D53 store non
 ## 4. Protocol commits come before their results (measured)
 
 Six `docs/research/experiments/*/protocol.md` files were added since T2, and each has a `results/h21/` folder of the same name
-with a `report.md`: D49 to D54. No other report added since T2 has its own protocol; the other eight are reviews,
-consistency rounds, fact checks, the m1 ledger and T2 itself. `protocol_pairs.py` checks each pair from git alone. The protocol
+with a `report.md`: D49 to D54. No other report added since T2 has its own protocol. The other eight are three
+consistency rounds, three fact checks, the m1 ledger and T2 itself. `protocol_pairs.py` checks each pair from git alone. The protocol
 commit must be named in the report, must be the commit that added the protocol file, must be on `main`, and must come
 before the first commit that added a result file to the folder, both by committer time and by ancestry. A result file is
 anything in the folder except `run.py` and `test_*.py`. The output is `protocol_pairs.json`.
@@ -177,12 +177,13 @@ anything in the folder except `run.py` and `test_*.py`. The output is `protocol_
 comes before its `run.py`, and no protocol file was changed after its first commit. `protocol_pairs.py` was checked on a
 planted fault: with every protocol commit's time moved one day later, all six pairs fail.
 
-T2's text check (`results/h21/test-health-20261224-t2/protocol_order.py`) was also rerun over all 151 reports. It finds 89
-protocol commits named in 75 reports, and 87 pass. The two that fail are the same dangling hash, d8603e27: once in
+T2's text check (`results/h21/test-health-20261224-t2/protocol_order.py`) was also rerun over the 150 reports other than this
+one. It finds 89 protocol commits named in 75 reports, and 87 pass. The two that fail are the same dangling hash, d8603e27: once in
 `results/h21/small-axis-displacement/report.md`, which T2 already found, and once in T2's own report, which quotes it. The
 other 34 commits named near the word "protocol" are all on `main` before their report. Every folder that keeps its own
-`protocol.md` passes (53 of 53). The new reports' 16 hash-like strings that are not commits are number fragments and SHA-256
-prefixes, for example `0150089` in D50's BCa acceleration -0.0150089.
+`protocol.md` passes (53 of 53). Of the 13 hash-like strings that are not commits, 2 are in
+new check reports: `0150089`, a piece of D50's BCa acceleration -0.0150089, and `0507912f`, D54's protocol SHA-256 prefix. The
+other 11 are T2's 8 and the 3 of them that T2's report quotes.
 
 ## What should be fixed
 
