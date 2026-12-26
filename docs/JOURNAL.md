@@ -3,6 +3,95 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Cite audit r45: no new citation since r44, and Babu, Panda, Tas and RoboART hold in full text
+
+This round checked the citations in the NeurIPS mock paper that changed since cite audit r44, plus the four uses whose
+sources had gone longest without a fresh read (`results/h21/cite-audit-20261226-r45.md`). A **use** is one citation key
+in one sentence.
+
+- **Review r59, m1 and f7 added no citation.** Their changes (D53's paragraph, the post hoc count 52 to 53, "three looks"
+  and D52's same-pairs phrase) have no `\cite` command and make no claim about a cited work. The paper still has 56
+  citation commands, in the same order.
+- **The four oldest uses are supported.** Babu et al. probe the planning token of a driving vision-language-action model
+  (a model that reads camera images and language and outputs driving actions) and remove 8 of its 32 decoder layers.
+  Panda et al. remove objects from road images and measure how such a model's planned path changes. Tas and Wagner fit
+  control vectors (directions in a network's hidden activity that change its output when added) for motion-forecasting
+  transformers. RoboART predicts which chosen conditions will break a robot policy, then fine-tunes it on new data from
+  those conditions. These were last read on 2026-12-20, from abstracts only (Panda et al. from the title only). Today their
+  arXiv full texts were read, and each one says what the paper says.
+- **One caveat, not a fault.** RoboART's "new failures" come from a list of conditions the red team picks in advance. The
+  paper's sentence does not claim the search is open-ended, so it was left as it is.
+
+Nothing under `docs/mock-paper/` changed, so the PDF was not rebuilt; a fresh build has 29 pages, 0 undefined
+references, and the body ends on page 9 (measured). The report proposes four changes to `docs/paper/refs.bib`, which this
+round may not edit, to bring it in line with the mock's entries. Round 46's four are the other works in RoboART's
+citation: KING, AdvSim, ChatScene and the Corso et al. survey.
+## 2026-12-26 — D54: H28's caption lead does not come from its group sizes
+
+H28's caption row leads B3-behaviour by +0.021 on the five fresh SimLingo seeds (27 to 31), `not_shown`. The caption groups are
+ranked by size, and the locked metric rewards large early groups, so one open question was whether the sizes alone give the
+score. D54 (post hoc, descriptive, not a significance test) built a null for it: keep every caption grouping run's groups, their
+order and each group's number of routes on every seed, and give the groups random members from the same seed, 10,000 times. A
+grouping run is one pass in which a language model sorts the failure descriptions into about ten groups; the caption row is the
+median over six such runs.
+
+The protocol (2e25a8c4) was committed alone, then the code and test (caf31513), then the results (da0e3923); the gate reproduced
+H28's caption score 0.1675 and its +0.0208 [-0.0270, 0.0618] lead exactly. Measured: the null row scores 0.073 [0.068, 0.077],
+about B1 random's 0.069 (the best-size random floor H28 divides by). No draw of 10,000 reaches B3-behaviour (0.147) or the real
+caption row (0.167), so in the protocol's fixed words *the lead does not come from the sizes*. At the null median the lead splits
+into +0.095 that the groups' members add and -0.074 by which the sizes alone fall short of behaviour. The members add most on
+CustomObstacles (+0.24) and almost nothing on RightConstruction. Top-10 reads the same way.
+
+Read with D52 (seeds) and D53 (runs), this says H28's small lead is a difference between two rows that both score far above
+caption-sized random groups; why its interval includes 0 is a question of route sampling, which this null holds fixed. H28 stays
+`not_shown`. The report (`results/h21/d54-h28-size-null/report.md`) proposes one line for `research/findings.md` and one for the
+mock paper's Appendix E (post hoc count 53 to 54); neither is applied. Three `tests/test_savio_runtime.py` tests fail in this
+laptop's sandbox because it refuses local port binding; they are unrelated to D54.
+## 2026-12-26 — Review r60: the mock paper now says how many times H28's pool was looked at
+
+H28 is the one locked retest of the caption method on fresh SimLingo drives, and its answer is "not shown" (+0.021
+[-0.027, 0.062]). Since then many post hoc analyses have scored the same pool, and some put an interval above 0 on another
+metric or a slice of the pool. Audit M1 counted them in a ledger: 18 looks, all 12 intervals on the locked lead include 0,
+and 13 looks put some other interval above 0. The paper printed the parts but never the total, so a reader could not weigh
+each above-0 number against how many tries it came from. This round (`results/h21/review-20261226-r60.md`) fixed that and
+applied code audit r46's wording fix for D53.
+
+- **Appendix E now gives the count** (from M1's ledger, as "at least 18", since the ledger is a floor). It says that all
+  12 locked-lead intervals include 0, that H28 stays "not shown", and that every top-10 number in the paragraph re-cuts one
+  post hoc look rather than adding a new result. Appendix G's top-10 sentence now says that the lead depends on the grouping
+  run (D53) and points to that count.
+- **D53's top-10 clause no longer reads as a cause.** It still gives the points of the two runs that merge people and
+  animals and of the other four, and it now says that four runs against two do not show that the merge causes the gap.
+- **One attribution fix.** The reverse-name tie order is code audit r37's, not part of H28's third look, and now says so.
+- **r46 closes D53's open recount** (3,103 numbers to 8.9e-16). Every printed D53 number holds. F7's one fix also holds.
+
+Measured build: 30 pages (was 29). The body still ends on page 9 at 707.1 pt with the same text, and there are 0 undefined
+references and 0 overfull boxes. The new lines push Appendix H to page 27 and leave page 26 one third empty, a choice this
+round accepted rather than cut other sentences. Left open: D54 (another worker) needs a ledger row before it is printed, and
+`research/findings.md` and `docs/STATUS.md` still give the old count of 49 (for the consistency round).
+## 2026-12-26 — Code audit r47: an independent count of the post hoc looks at H28's pool
+
+M1 had listed 18 analyses made after H28's locked caption read on SimLingo seeds 27 to 31, and it said the count was a
+floor. This audit built its own list from git history and from every folder in the repo, before it read M1's search patterns
+(`results/h21/code-audit-20261226-r47.md`, ledger `results/h21/code-audit-20261226-r47/ledger.tsv`). A **look** here uses
+M1's own rule: a committed analysis that computed a new number on this pool, a new random stream included.
+
+- **19 looks, not 18** (measured from git). The extra one is H28's own recount, which used separate code and 600 new
+  bootstrap draws (`results/h28/report.md:79-80`) and was printed nine minutes after the locked read. All 14 looks that give
+  an interval on the locked contrast include 0. 16 of 19 put some other interval above 0, not 13 of 18, because M1's rows for
+  the order check and for code audit r37 each hold an above-0 interval on seeds 30 and 31 that M1 marked "none".
+- **Framing.** Every sentence that prints an above-0 number says "post hoc", and none gives the number of looks. M1 missed
+  the research page's Transfer section, which prints the second description round, and the comparison table's D48
+  sentence. Four places print r37's tie-order number without "post hoc", and the mock paper's Appendix G prints the second
+  round without it. The study-wide counts in `research/findings.md` and `docs/STATUS.md` still say 49, and the paper now
+  says 53.
+- **The rule.** M1's proposed standing rule asks for "post hoc", a look count and the locked word. Review r30's rule asks
+  for the field, what was in view when the choice was made, and the intervals under both readings. So M1's rule is missing
+  the middle item, and the report gives a wording that adds it.
+
+Exact replacement lines for `research/findings.md`, `docs/STATUS.md`, the comparison table, the mock paper and the research
+page are in the report. None is applied, and no score was computed.
+
 ## 2026-12-26 — Code audit r46: D53's run-by-run reading of H28's caption lead recounts
 
 D53 asked whether H28's caption lead over B3-behaviour rests on one of the six grouping runs whose median makes the
