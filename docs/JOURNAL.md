@@ -3,6 +3,26 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — D53: H28's caption lead, one grouping run at a time
+
+H28's caption row is a median over six "grouping runs". In each run a language model sorts the same 315 failure descriptions into
+about ten groups, and the row's score is the middle of the six runs' scores. D53 asks whether the locked lead over B3-behaviour
+(+0.0208 [-0.027, 0.062], `not_shown`) rests on one of those runs. The work is post hoc and descriptive. The protocol (4e1aa9bb) was
+committed alone, before the code (001d3851) and the results. Report: `results/h21/d53-h28-run-count/report.md`.
+
+- **The gate passed** (measured). With all six runs, D53 gives H28's committed contrasts to 6e-17.
+- **No run carries the lead** (measured). Each run leads B3-behaviour on its own by +0.012 to +0.029, and every interval includes 0.
+  Leaving out one run moves the lead by 0.0005 at most. All 63 subsets of runs include 0.
+- **The runs differ little against the interval** (measured). Their leads span 0.017, about a fifth of the interval width (0.089),
+  and about a third of the spread between single seeds that D52 found. More runs steady the point but barely narrow the interval
+  (0.093 to 0.089), because the interval resamples route pairs, not runs.
+- **On top-10 the runs split in two** (measured). Top-10 scores only the best match among the ten groups, whatever their order. The
+  four runs that keep people and animals in separate groups lead by about +0.11, above 0. The two runs that merge them lead by
+  +0.03 to +0.04, including 0. The six-run top-10 lead (+0.106) still does not rest on one run.
+
+Nothing was applied to `research/findings.md` or the mock paper. The report proposes one line for each. Left open: round 2's
+runs were not rescored, and no interval is put on the run spread.
+
 ## 2026-12-25 — H29 no longer waits for Chris's drives: all of its TransFuser++ drives will be new
 
 H29 asks whether picture descriptions ("captions") group TransFuser++'s (TF++'s) failures better than behaviour does, on drives that nobody has used. The
