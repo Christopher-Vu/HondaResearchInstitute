@@ -1,8 +1,16 @@
-"""Consistency round 16: do the documents outside the mock papers agree with review r56, cite audit r41, code audit r43 of
-the post hoc D50, fact check F5 and the post hoc D51?
+"""Consistency round 16: do the documents outside the mock papers agree with reviews r56 and r57, cite audits r41 and r42,
+code audits r43 and r44 of the post hoc D50 and D51, fact check F5 and the post hoc D51 and D52?
 
 Run from the repository root: python results/h21/consistency-20261225-r16/check.py
-Round 15's check, carried forward, with round 16's additions (16 to 21):
+Round 15's check, carried forward, with round 16's additions (16 to 26). 22 to 26 came with the merge of main at 7daa19a7:
+22. D52's printed numbers in findings.md and STATUS.md equal its results.json, and its claims are rechecked there (FACT).
+    D52 is tracked from its folder, so the pending-count rows ask for "from 51 to 52".
+23. Code audit r44 of D51: its compare.txt and score.json back STATUS.md's line, its replacement text in D51's report (owned
+    this round) is there with the old text gone, and D51's findings line takes its wording ("trails m23", "mostly because").
+24. Review r57: the mock prints D51 with both fixed words and +0.021 (FACT), and the Next paragraph's "reviews r50 to rN"
+    reaches the latest review.
+25. Cite audit r42's counts back STATUS.md's line.
+26. WHAT_BROKE.md has an entry for D52's empty-group rule and one for r44's middle runs.
 16. D51's printed numbers in findings.md and STATUS.md equal its results.json (pair level, any-copy rule), and its claims are
     rechecked there and in the stored B3-behaviour groups. D51 is tracked from its folder like D46 to D50.
 17. Code audit r43 of D50: its recount and exhaustive search (compare.txt, score.json) back STATUS.md's line, and its
@@ -242,8 +250,12 @@ CODE_AUDIT_R42 = "results/h21/code-audit-20261224-r42.md"
 REVIEW_R56 = "results/h21/review-20261225-r56.md"
 CITE_R41 = "results/h21/cite-audit-neurips-20261225-r41.md"
 CODE_AUDIT_R43 = "results/h21/code-audit-20261225-r43.md"
-D51_REPORT = "results/h21/d51-h28-pair-collapsed/report.md"
+D51_REPORT = "results/h21/d51-h28-pair-collapsed/report.md"  # r16: code audit r44's sentence changes, applied here
 F5_DIR = Path("results/h21/factcheck-mock-20261225")
+REVIEW_R57 = "results/h21/review-20261225-r57.md"
+CITE_R42 = "results/h21/cite-audit-neurips-20261225-r42.md"
+CODE_AUDIT_R44 = "results/h21/code-audit-20261225-r44.md"
+D52_REPORT = "results/h21/d52-h28-seed-count/report.md"
 
 # The post hoc count, read from the NeurIPS mock's visible text (comments dropped) each run, never typed in here.
 paper = prose("docs/mock-paper/neurips/main.tex")
@@ -386,6 +398,36 @@ R56_ABOVE = sum(ends[0] > 0 for ends in R56_ENDS)
 # Cite audit r41, from its report's Counts
 cite_r41 = prose_text(Path(CITE_R41).read_text())
 CITE_R41_ROWS = re.search(r"They give (\d+) claim rows: (\d+) supported, (\d+) unsupported, (\d+) wrong", cite_r41).groups()
+
+# Cite audit r42, from its report's Counts
+CITE_R42_ROWS = re.search(r"they give (\d+) rows: (\d+) supported, (\d+) unsupported, (\d+) wrong", prose_text(Path(CITE_R42).read_text())).groups()
+
+# Code audit r44 of D51: its compare.txt counts and its score.json extras; the unit changes are D51's own terms
+r44 = load("results/h21/code-audit-20261225-r44/score.json")["extras"]
+r44_compare = Path("results/h21/code-audit-20261225-r44/compare.txt").read_text()
+R44_NUMBERS, R44_DIFF = re.search(r"numbers compared: (\d+); largest difference (\S+) at", r44_compare).groups()
+R44_UNRECOUNTED = int(re.search(r"leaves with no recount: (\d+)", r44_compare).group(1))
+R44_MISMATCHES = int(re.search(r"mismatches \(numbers beyond 1e-06, or unequal words\): (\d+)", r44_compare).group(1))
+R44_CHECKED, R44_HOLD = (int(n) for n in re.search(r"checked (\d+); hold (\d+); fail \d+", r44_compare).groups())
+R44_CHANGE = {unit[4:]: D51_TERMS["any"][unit] - D51_TERMS["route"][unit] for unit in D51_TERMS["any"]}
+R44_OFFSET = -R44_CHANGE["CustomObstacles"] / R44_CHANGE["FullyBlocked"]
+R44_KEPT = {unit[4:]: cell["term"] for unit, cell in r44["route_middle_runs_kept"]["units"].items()}
+R44_CO_RUNS = r44["route_middle_runs_kept"]["units"]["F2D_CustomObstacles"]["per_run"]
+R44_MIDDLE_ROUTE, R44_MIDDLE_PAIR = (" and ".join(map(str, r44["caption_middle_runs"][level])) for level in ("route", "any"))
+R44_CO_MOVES = [pair - route for route, pair in zip(R44_CO_RUNS["route"], R44_CO_RUNS["any"])]
+D51_B3_ANIMALS = [d51["cells"][level]["rank_averaged"]["rows"]["B3_behaviour"]["per_unit"]["F2D_Animals"] for level in ("route", "any")]
+D51_TAUS = [reading["tau_b"] for reading in D51_READ.values()]
+D51_TAUS_FOUR = [reading["tau_b_question_rows"] for reading in D51_READ.values()]
+
+# D52: H28's lead on every subset of the five seeds, the scorer's empty-group rule, rank-averaged (primary)
+d52 = load("results/h21/d52-h28-seed-count/results.json")
+D52_READ = {rival: d52["readings"][f"scorer:rank_averaged:{rival}"] for rival in ("B3_behaviour", "B3_infraction", "m23")}
+D52_SIZES = D52_READ["B3_behaviour"]["per_size"]
+D52_MEANS = [D52_SIZES[size]["mean_point"] for size in sorted(D52_SIZES)]
+D52_WIDTHS = (D52_SIZES["1"]["mean_width"], D52_SIZES["5"]["mean_width"])
+D52_FIT = D52_READ["B3_behaviour"]["width_fit"]
+D52_SUBSET_WORDS = [d52["subsets"][key]["scorer"]["rank_averaged"]["minus"]["B3_behaviour"]["word"] for key in d52["subsets"]]
+D52_RIVAL_MEANS = {rival: [cell["mean_point"] for cell in D52_READ[rival]["per_size"].values()] for rival in ("B3_infraction", "m23")}
 
 
 def h28_post_hoc_checks():
@@ -535,10 +577,11 @@ NUMBERS = [
                  f"{P3_PED_AT_OR_ABOVE} of {len(r42['streams'])} other streams (code audit r42)"),
     (D49_REPORT, f"It took {d49['seconds']} seconds of wall-clock time"),
     # round 16: D51 in findings.md and STATUS.md, from its results.json (pair level, any-copy rule, rank-averaged)
-    ("research/findings.md", f"the five-seed lead over B3-behaviour is {D51_LEAD} ({D51_ROUTE_LEAD} by route), and caption minus m23 is {D51_M23}"),
+    ("research/findings.md", f"the five-seed lead over B3-behaviour is {D51_LEAD}, as at route level ({D51_ROUTE_LEAD})"),
+    ("research/findings.md", f"the caption row still trails m23 at the point ({D51_M23})"),
     ("research/findings.md", f"caption minus B3-infraction, which moves from {D51_INF['route'][0]:+.4f} to {pair_lead(D51_INF)}"),
     ("research/findings.md", f"caption row (term {D51_FB[0]:+.3f} to {D51_FB[1]:+.3f})"),
-    ("research/findings.md", f"CustomObstacles carries more than the whole lead ({D51_CO:+.3f})"),
+    ("research/findings.md", f"CustomObstacles' term ({D51_CO:+.3f}) is more than the whole lead"),
     ("research/findings.md", f"Under the majority rule the lead is {D51_MAJORITY:+.3f}, and the top-10 lead includes 0 only when twin routes merge "
                              f"with their pair ({D51_MERGED_TOP10})"),
     ("docs/STATUS.md", f"Under the any-copy rule the lead over B3-behaviour is {D51_LEAD} ({D51_ROUTE_LEAD} by route)"),
@@ -559,9 +602,38 @@ NUMBERS = [
     # round 16: fact check F5 and cite audit r41 in STATUS.md, and F5's first fix where the same words were
     ("docs/STATUS.md", f"of the {len(F5_ROWS)} claims in the mock paper's text changed since 2026-12-20, {F5_VERDICTS['S']} are supported and "
                        f"{F5_VERDICTS['W']} were wrong, and it fixed all {F5_VERDICTS['W']} in the mock"),
-    ("docs/STATUS.md", f"of the {CITE_R41_ROWS[0]} claims it checked, {CITE_R41_ROWS[1]} are supported, and it changed no file"),
+    ("docs/STATUS.md", f"of the {CITE_R41_ROWS[0]} claims it checked, {CITE_R41_ROWS[1]} are supported, and it changed no file; Jaccard 1912"),  # r42's line has the same start
     ("research/findings.md", f"The infraction log falls by at most about {INFRACTION_FALL:.2f}."),
     (D45_REPORT, f"infraction log falls by at most about {INFRACTION_FALL:.2f} ({INFRACTION_FALL:.3f} on {FALL_POOL.replace('+', ' + ')}; fact check F5)"),
+    # round 16, after the merge: code audit r44 in STATUS.md and its replacement text in D51's report
+    ("docs/STATUS.md", f"recounts all {int(R44_NUMBERS):,} numbers of the post hoc D51 with separate code (within {float(R44_DIFF):.1e})"),
+    ("docs/STATUS.md", f"Of {R44_CHECKED} checks on its report, {R44_HOLD} hold. The pair-level lead is {D51_PRIMARY['B3_behaviour']['pair'][0]:+.4f}, "
+                       f"which is {D51_PRIMARY['B3_behaviour']['pair'][0]:+.3f} at three decimals"),
+    ("docs/STATUS.md", f"offsets {R44_OFFSET:.0%} of FullyBlocked's"),
+    ("docs/STATUS.md", f"(with the route level's runs {R44_MIDDLE_ROUTE} kept, the terms are {R44_KEPT['CustomObstacles']:+.3f} and {R44_KEPT['FullyBlocked']:+.3f})"),
+    (D51_REPORT, f"offsets about 70% of that change ({R44_CHANGE['CustomObstacles']:+.4f} against {R44_CHANGE['FullyBlocked']:+.4f})"),
+    (D51_REPORT, f"Animals moves the lead by {R44_CHANGE['Animals']:+.4f}, because B3-behaviour rises from {D51_B3_ANIMALS[0]:.3f} to {D51_B3_ANIMALS[1]:.3f} "
+                 f"there, and PedestriansOnRoad ({R44_CHANGE['PedestriansOnRoad']:+.4f}), RightConstruction ({R44_CHANGE['RightConstruction']:+.4f}) and "
+                 f"BadParking ({R44_CHANGE['BadParking']:+.4f}) move it the other way (code audit r44)"),
+    (D51_REPORT, f"The two middle runs are runs {R44_MIDDLE_ROUTE} at route level and runs {R44_MIDDLE_PAIR} at pair level. With runs {R44_MIDDLE_ROUTE} "
+                 f"kept at pair level, CustomObstacles' term is {R44_KEPT['CustomObstacles']:+.4f} and FullyBlocked's {R44_KEPT['FullyBlocked']:+.4f}"),
+    (D51_REPORT, f"four caption runs rise, by {min(m for m in R44_CO_MOVES if m > 0):.3f} to {max(R44_CO_MOVES):.3f}, and two fall, by "
+                 + " and ".join(f"{-m:.3f}" for m in R44_CO_MOVES if m < 0)),
+    (D51_REPORT, f"The caption row leads B3-behaviour by {D51_PRIMARY['B3_behaviour']['route'][0]:+.4f} at route level and by "
+                 f"{D51_PRIMARY['B3_behaviour']['pair'][0]:+.4f} at pair level"),
+    (D51_REPORT, f"then carries more than the whole lead ({D51_CO:+.3f} of {D51_PRIMARY['B3_behaviour']['pair'][0]:+.3f})"),
+    (D51_REPORT, f"five-seed lead over B3-behaviour is {D51_LEAD}, as at route level ({D51_ROUTE_LEAD})"),
+    (D51_REPORT, f"leaves the primary lead at ${D51_PRIMARY['B3_behaviour']['pair'][0]:+.3f}$ ${span(*D51_PRIMARY['B3_behaviour']['pair'][1:3])}$"),
+    # round 16, after the merge: D52 in findings.md and STATUS.md, from its results.json
+    ("research/findings.md", f"(mean per size {min(D52_MEANS):+.3f} to {max(D52_MEANS):+.3f}; the five-seed point lies inside every smaller size's range)"),
+    ("research/findings.md", f"(mean width {D52_WIDTHS[0]:.3f} on one seed, {D52_WIDTHS[1]:.3f} on five; log-log slope {D52_FIT['primary_per_size_means']['slope']:.2f})"),
+    ("research/findings.md", f"scored on all {len(d52['subsets'])} subsets of the five fresh SimLingo seeds"),
+    ("research/findings.md", f"minus m23 near {sum(D52_RIVAL_MEANS['m23']) / len(D52_RIVAL_MEANS['m23']):.3f} at every size"),
+    ("docs/STATUS.md", f"Its mean per size runs from {min(D52_MEANS):+.3f} to {max(D52_MEANS):+.3f}, and its mean interval width falls from "
+                       f"{D52_WIDTHS[0]:.3f} on one seed to {D52_WIDTHS[1]:.3f} on five"),
+    ("docs/STATUS.md", f"(log-log slope {D52_FIT['primary_per_size_means']['slope']:.2f})"),
+    # round 16, after the merge: cite audit r42 in STATUS.md
+    ("docs/STATUS.md", f"of the {CITE_R42_ROWS[0]} claims it checked, {CITE_R42_ROWS[1]} are supported, and it changed no file; the name \"basic\""),
     ("research/research-state.yaml", f"caption minus B3-behaviour {LEAD}"),
     ("research/research-state.yaml", f"second description round {R2}"),
     ("research/research-state.yaml", f"order-free {OF}"),
@@ -726,6 +798,37 @@ FACTS = {
     f"whose lower end is above 0 in {NUMBER_WORDS[R56_ABOVE]} of {NUMBER_WORDS[len(R56_ENDS)]} bootstrap seeds" in paper and R56_ENDS[0][0] < 0,
     "r56 362: the mock scopes the leave-one-seed sentence to the primary pool": "On the primary pool, leaving out one seed moves either contrast" in paper,
     "cite audit r41: no claim row is wrong or unsupported": CITE_R41_ROWS[2:] == ("0", "0") and CITE_R41_ROWS[0] == CITE_R41_ROWS[1],
+    # round 16, after the merge: review r57, cite audit r42, code audit r44 of D51, D52
+    "r57 363: the mock prints D51 with both fixed words, the pair-level lead at three decimals and 'D46 to D51 name six checks'":
+    f"the primary lead stays at ${D51_PRIMARY['B3_behaviour']['pair'][0]:+.3f}$ with a wider interval (${span(*D51_PRIMARY['B3_behaviour']['pair'][1:3])}$), "
+    "``position kept''" in paper and "the plan's headline, ``sign flips'', comes only from caption minus the infraction log" in paper
+    and "D46 to D51 name six checks" in paper and d51["readings"]["any/rank_averaged"]["contrasts"]["B3_behaviour"]["description"] == "position kept",
+    "cite audit r42: no claim row is wrong or unsupported": CITE_R42_ROWS[2:] == ("0", "0") and CITE_R42_ROWS[0] == CITE_R42_ROWS[1],
+    "r44: every number of D51's results.json recounts within 1e-15, no leaf is left without a recount, and no word differs":
+    int(R44_NUMBERS) > 0 and float(R44_DIFF) < 1e-15 and R44_UNRECOUNTED == 0 and R44_MISMATCHES == 0,
+    "r44: its report's '598 of 603' is its compare.txt's count": f"**{R44_HOLD} of {R44_CHECKED} checks on `report.md` hold" in Path(CODE_AUDIT_R44).read_text(),
+    "r44: D51's unit terms change by +0.0007 in sum, and CustomObstacles offsets about 70% of FullyBlocked's change":
+    abs(sum(R44_CHANGE.values()) - (D51_PRIMARY["B3_behaviour"]["pair"][0] - D51_PRIMARY["B3_behaviour"]["route"][0])) < 1e-12 and 0.68 < R44_OFFSET < 0.75,
+    "r44: B3-behaviour's rise is most of FullyBlocked's term change ('mostly because')":
+    r44["fullyblocked_term_change_parts"]["B3_behaviour"] / R44_CHANGE["FullyBlocked"] > 0.75,
+    "r44: the caption's middle runs differ between levels, and with the route level's kept both directions hold":
+    r44["caption_middle_runs"]["route"] != r44["caption_middle_runs"]["any"] and R44_KEPT["FullyBlocked"] < 0
+    and R44_KEPT["CustomObstacles"] > D51_PRIMARY["B3_behaviour"]["pair"][0],
+    "r44: Kendall's tau over eight rows moves in steps of 2/28 and over four rows in steps of 2/6 (no ties)":
+    all(abs(tau * 28 - round(tau * 28)) < 1e-9 and round(tau * 28) % 2 == 0 for tau in D51_TAUS)
+    and all(abs(tau * 6 - round(tau * 6)) < 1e-9 and round(tau * 6) % 2 == 0 for tau in D51_TAUS_FOUR),
+    "D52 is labelled post hoc and descriptive, and its gate passed with H28's lead":
+    "post hoc" in d52["label"] and "descriptive" in d52["label"] and d52["gate"]["largest_difference"] < 1e-4
+    and f"{d52['gate']['lead']:+.3f} {span(*h28['rows']['caption']['minus_B3_behaviour']['interval'])}" == LEAD,
+    "D52: caption minus B3-behaviour includes 0 on all 31 subsets, and every size's range holds the five-seed point":
+    len(D52_SUBSET_WORDS) == 31 and set(D52_SUBSET_WORDS) == {"includes 0"}
+    and all(cell["place"] == "inside the spread" for cell in D52_READ["B3_behaviour"]["against_five"]["by_size"].values()),
+    "D52: the width shrinks slower than 1/sqrt(seeds) on both fits":
+    D52_FIT["words_agree"] and D52_FIT["primary_per_size_means"]["word"] == "shrinks slower than 1/sqrt(seeds)" and D52_FIT["primary_per_size_means"]["slope"] > -0.5,
+    "D52: B3-infraction's mean is within 0.006 of 0 and m23's within 0.003 of -0.048 at every size":
+    all(abs(m) < 0.006 for m in D52_RIVAL_MEANS["B3_infraction"]) and all(abs(m + 0.048) < 0.003 for m in D52_RIVAL_MEANS["m23"]),
+    "D52: the empty-group rule changes no interval word and moves the lead by at most 0.010":
+    all(not cell["word_changes"] for cell in d52["rule_dependence"].values()) and d52["rule_dependence"]["rank_averaged:B3_behaviour"]["largest_delta_difference"] <= 0.010,
 }
 
 
@@ -795,6 +898,7 @@ def exact_rows():
     d49_report = prose(D49_REPORT)
     d50_report = prose(D50_REPORT)
     d45_report = prose(D45_REPORT)
+    d51_report = prose(D51_REPORT)
     rows = [
         ("docs/STATUS.md", "no 'mock paper (r50), poster and research page carry this'", "the mock paper (r50), poster and research page carry this" not in status),
         ("docs/STATUS.md", "no 'then review r50 of the mock paper'", "then review r50 of the mock paper" not in status),
@@ -924,6 +1028,29 @@ def exact_rows():
         (WHAT_BROKE, "code audit r43's entry on D50's report is there", "said the restrict wording did not matter" in broke),
         (WHAT_BROKE, "fact check F5's entry on the rounded bound is there", "Judge an inequality on the unrounded value" in broke),
         ("research/research-state.yaml", "H28's note names D51 and code audit r43", "D51" in h28_note and "code audit r43" in h28_note),
+        # round 16, after the merge: review r57, cite audit r42, code audit r44 of the post hoc D51 and the post hoc D52
+        ("docs/STATUS.md", f"the Next paragraph opens with reviews r50 to r{latest_review()}", f"reviews r50 to r{latest_review()} put this" in next_line),
+        ("docs/STATUS.md", "the Next paragraph names D52 as landed", landed(next_said, r"\bD52\b")),
+        ("docs/STATUS.md", "names the reports of review r57, cite audit r42, code audit r44 and D52",
+         all(path in status for path in (REVIEW_R57, CITE_R42, CODE_AUDIT_R44, D52_REPORT))),
+        ("docs/STATUS.md", "the D51 paragraph says review r57 printed it and code audit r44 keeps it",
+         "Review r57 printed it in the mock paper's Appendix E" in status and "and keeps it, narrowed in wording" in status),
+        ("research/findings.md", "item 1 cites the reports of D52 and code audit r44", D52_REPORT in findings and CODE_AUDIT_R44 in findings),
+        ("research/findings.md", "D51's line says code audit r44 recounted it and review r57 put it in the mock",
+         any("recounted by code audit r44" in s and "review r57 put it in the NeurIPS mock paper" in s for s in sentences(findings) if names("D51", s))),
+        ("research/findings.md", "D51's line says the m23 contrast trails at the point, not a tie (r44)",
+         "still trails m23 at the point" in findings and "and m23 (-0.042) stay ties" not in findings),
+        ("research/findings.md", "D51's line says B3-behaviour's group is mostly, not wholly, why FullyBlocked turns (r44)",
+         "mostly because B3-behaviour's one-route `f2d-30` group" in findings),
+        (D51_REPORT, "r44 item 1: 'makes up the difference' is gone", "and makes up the difference" not in d51_report),
+        (D51_REPORT, "r44 item 3: '+0.022 at pair level' is gone", "+0.022 at pair level" not in d51_report),
+        (D51_REPORT, "r44 items 4, 6, 7: no '+0.022' is left", not re.search(r"\+0\.022(?!\d)", d51_report)),
+        (D51_REPORT, "r44 item 5: the tau steps 1/28 and 1/6 are gone", "steps of 1/28" not in d51_report and "steps of 1/6" not in d51_report),
+        (D51_REPORT, "r44 item 6: the findings line says recounted by code audit r44 and trails m23",
+         "recounted by code audit r44): when the seed copies of each Fail2Drive route count once" in d51_report and "and trails m23 at the point (-0.042)" in d51_report),
+        (WHAT_BROKE, "the post hoc D52's entry on the empty-group rule is there", "but D46's code keeps the first one in place" in broke),
+        (WHAT_BROKE, "code audit r44's entry on the middle runs is there", "depend on which caption runs are the middle two" in broke),
+        ("research/research-state.yaml", "H28's note names D52 and code audit r44", "D52" in h28_note and "code audit r44" in h28_note),
     ]
     for path, text in (("docs/STATUS.md", status), ("research/findings.md", findings)):
         said = sentences(text)
@@ -947,7 +1074,7 @@ def exact_rows():
 
 
 def kind(path):
-    return "OWNED" if path in OWNED or path in D48_FILES or path in (WHAT_BROKE, D49_REPORT, D50_REPORT, D45_REPORT) else "PROPOSED"
+    return "OWNED" if path in OWNED or path in D48_FILES or path in (WHAT_BROKE, D49_REPORT, D50_REPORT, D45_REPORT, D51_REPORT) else "PROPOSED"
 
 
 results = [(kind(path), f"{path}: {text}", " ".join(text.split()) in prose(path).replace("&apos;", "'")) for path, text in NUMBERS]
