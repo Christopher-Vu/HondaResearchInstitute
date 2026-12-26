@@ -3,6 +3,32 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Audit M1: H28's post hoc looks are labelled, but nobody says how many there are
+
+H28's locked read was `not_shown` (caption minus B3-behaviour +0.021 [-0.027, 0.062]). Since then, analysis after analysis
+has rescored the same pool, and each one was picked after the last result. Some of them put the lead above 0, most of all
+the top-10 score (+0.106 [0.033, 0.174]). The worry is the "garden of forking paths": with enough looks, one will look good by
+chance. Review r30 handled the same worry for m15-source by labelling each look post hoc and printing the count of post hoc
+checks. This audit asked whether every sentence that uses H28's above-0 looks carries that framing. A first attempt was stopped
+by the usage limit. This session resumed from its saved ledger, dropped its one unsaved mock-paper hunk (review r58 had already
+fixed that sentence) and added D53.
+
+- **The ledger** (`results/h21/m1-h28-posthoc-chain/ledger.md`) lists 18 looks after the locked read. 9 had a plan first. All 12
+  intervals they put on the locked contrast include 0, and 13 looks put some other interval above 0. The P5 top-10 lead is one
+  look printed five times. D53 adds that it depends on the grouping run: two of six runs include 0. No new score was computed.
+- **What the search found** (`results/h21/m1-h28-posthoc-chain/report.md`). Every sentence that prints an above-0 look says
+  "post hoc", and nearly all restate `not_shown`. None gives the number of looks. The mock paper said H28's own files hold two
+  looks, but they hold three (the order-free score and the order check are separate commits). `research/findings.md` and
+  `docs/STATUS.md` still give the paper's post hoc count as 49, but it is 52. One findings line prints caption minus m23 on seeds
+  30 + 31 (+0.112 [0.040, 0.186]) and leaves out that the pool is secondary and that m23 was never H28's rival.
+- **What changed.** The mock paper now says "three looks" (8559ec64). Its PDF rebuilds with tectonic: 29 pages and 0 undefined
+  references (measured). The report ranks seven concerns and proposes a standing rule for H28 like r30's. It also gives the exact
+  lines for `research/findings.md` and `docs/STATUS.md`, which wait for Jerry. The poster and the research page need nothing,
+  because they print only the locked read.
+- **Checks.** Two critic passes checked the citations. They found six slips, and five were real. All five were fixed.
+
+Left open: the proposed lines are not applied, and D53 is not in the mock paper. Once it is printed, the count becomes 53.
+
 ## 2026-12-25 — Fact check F6: the side documents since F4 hold, apart from one stale count
 
 Fact check F4 (merged 03c395d9, 2026-12-24) checked the side mock paper, the poster and the research page. Since then none of
