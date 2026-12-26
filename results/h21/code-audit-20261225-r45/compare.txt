@@ -1,0 +1,134 @@
+PART A: every leaf of D52's results.json against the recount
+numbers compared: 3075 (of which 15 are the gate's own differences, listed below)
+largest difference over the other numbers: 1.33e-15 at readings/scorer:rank_averaged:B3_behaviour/width_fit/check_all_subsets/intercept
+words, lists and flags compared: 511
+leaves with no recount: 0 []
+leaves not recounted by design: ['label', 'protocol', 'protocol_commit', 'seconds']
+mismatches above 1e-06 or unequal: 0
+gate differences (each side's own difference from the committed H28 and D46 values; both under 1e-4):
+  gate/largest_difference: run.py 5.55e-17, recount 2.01e-16
+  gate/by_check/P5 minus B3_behaviour: run.py 2.78e-17, recount 2.78e-17
+  gate/by_check/P5 minus B3_infraction: run.py 2.78e-17, recount 2.78e-17
+  gate/by_check/P5 minus m23: run.py 2.78e-17, recount 2.78e-17
+  gate/by_check/P5 top-10 minus B3_behaviour: run.py 5.55e-17, recount 1.39e-16
+  gate/by_check/without 27: run.py 0, recount 5.55e-17
+  gate/by_check/seed 27 alone: run.py 0, recount 4.16e-17
+  gate/by_check/without 28: run.py 2.78e-17, recount 2.01e-16
+  gate/by_check/seed 28 alone: run.py 0, recount 4.16e-17
+  gate/by_check/without 29: run.py 0, recount 1.39e-17
+  gate/by_check/seed 29 alone: run.py 0, recount 6.94e-17
+  gate/by_check/without 30: run.py 2.78e-17, recount 2.78e-17
+  gate/by_check/seed 30 alone: run.py 0, recount 2.78e-17
+  gate/by_check/without 31: run.py 0, recount 4.16e-17
+  gate/by_check/seed 31 alone: run.py 0, recount 1.39e-17
+
+PART B: report.md against the recount (a printed number holds within half a unit of its last place)
+checks: 1570, hold: 1566, fail: 4
+  FAIL Answer 5 :27-28: printed 'dropping it moves six later groups up a place'; recount kept groups moved up: [3, 4, 6]
+  FAIL Empty rule :180 dropped mean size 2: printed '+0.010'; recount +0.009457
+  FAIL Findings line :262: printed 'the same 100 pairs are resampled at every size'; recount 7 subsets resample 99 pairs
+  FAIL Appendix E line :267: printed 'the same 100 pairs are resampled at every size'; recount 7 subsets resample 99 pairs
+prose claims (all, holding or not):
+  ok   Answer 1 :10: all 31 primary intervals include 0 []
+  ok   Answer 1 :11 mean size 1: +0.016 [+0.016174]
+  ok   Answer 1 :11 mean size 2: +0.014 [+0.014448]
+  ok   Answer 1 :11 mean size 3: +0.016 [+0.016314]
+  ok   Answer 1 :11 mean size 4: +0.019 [+0.018524]
+  ok   Answer 1 :11 mean size 5: +0.021 [+0.020800]
+  ok   Answer 1 :11-12: five-seed point inside every smaller size; every mean centred []
+  ok   Answer 2 :13 mean width size 1: 0.124 [+0.124388]
+  ok   Answer 2 :13 mean width size 2: 0.101 [+0.101336]
+  ok   Answer 2 :13 mean width size 3: 0.099 [+0.099223]
+  ok   Answer 2 :13 mean width size 4: 0.097 [+0.097040]
+  ok   Answer 2 :13 mean width size 5: 0.089 [+0.088817]
+  ok   Answer 2 :14 slope: -0.19 [-0.188036]
+  ok   Answer 2 :14 check slope: -0.18 [-0.183815]
+  ok   Answer 2 :15 five/one: 0.71 [+0.714032]
+  ok   Answer 2 :16 1/sqrt(5): 0.45 [+0.447214]
+  ok   Answer 2 :16-17: every rival, metric and rule gives 'shrinks slower' [{'shrinks slower than 1/sqrt(seeds)'}]
+  ok   Answer 2 :17 slopes from: -0.23 [-0.230651]
+  ok   Answer 2 :17 slopes to: -0.17 [-0.169186]
+  ok   Answer 3 :18 B3-inf mean size 1: +0.005 [+0.005096]
+  ok   Answer 3 :19: B3-inf mean within 0.001 of 0 at sizes 2-5 [[0.0006, 0.00018, -0.00017, -0.00017]]
+  ok   Answer 3 :19: all 31 B3-inf intervals include 0 []
+  ok   Answer 3 :20 m23 means from: -0.048 [-0.048287]
+  ok   Answer 3 :20 m23 means to: -0.046 [-0.046152]
+  ok   Answer 3 :20: one m23 interval below 0, seeds 28 + 30 [['28+30']]
+  ok   Answer 3 :20 28+30 m23: -0.080 [-0.080235]
+  ok   Answer 3 :20 28+30 m23: -0.132 [-0.132223]
+  ok   Answer 3 :20 28+30 m23: -0.010 [-0.009908]
+  ok   Answer 4 :21: top-10 B3-b above 0 on 27 of 31 [27]
+  ok   Answer 4 :22 top-10 means from: +0.102 [+0.102014]
+  ok   Answer 4 :22 top-10 means to: +0.106 [+0.106068]
+  ok   Answer 4 :22: exceptions 27, 28+31, 27+28+31, 27+28+29+31 [['27', '28+31', '27+28+31', '27+28+29+31']]
+  ok   Answer 4 :23: top-10 B3-inf above 0 on 21 of 31 [21]
+  ok   Answer 4 :23: top-10 m23 includes 0 on all 31 []
+  ok   Answer 5 :24: no interval word changes under the dropped rule []
+  ok   Answer 5 :25: the lead never rises under the dropped rule []
+  ok   Answer 5 :25 falls by up to: 0.010 [+0.009919]
+  ok   Answer 5 :26: 15 subsets without 28, 16 with []
+  ok   Answer 5 :26 without 28 from: 0.006 [+0.006494]
+  ok   Answer 5 :26 without 28 to: 0.010 [+0.009919]
+  ok   Answer 5 :26 with 28 at most: 0.001 [+0.001017]
+  ok   Answer 5 :27: without 28 the first emptied B3-b group is always its fourth, one route, seed 28, f2d-30 [[{'id': '2801030', 'seed': 28, 'pair': 'f2d-30'}]]
+  FAIL Answer 5 :27-28: dropping it moves six later groups up a place [kept groups moved up: [3, 4, 6]]
+  ok   Answer 5 :28: with 28 the first emptied group is the seventh or later, or none []
+  ok   Answer 5 :28 dropped size-1 mean below five by: 0.012 [+0.011694]
+  ok   Answer 5 :28 dropped size-2 mean below five by: 0.011 [+0.011343]
+  ok   Answer 5 :29: centred fails only at sizes 1 and 2 under the dropped rule []
+  ok   Answer 5 :29: top-10 and m23 do not move []
+  ok   :31: guesses held: 'shrinks slower' and 'inside the spread' at every size (primary) []
+  ok   Gate :35: 14 checks, 42 values, all within 1e-4 [2.0122792321330962e-16]
+  ok   Gate :38 lead: +0.020800 [+0.020800]
+  ok   Pool :48: 963 routes, 315 failing, 7 units []
+  ok   Empty groups :54: seed 27 B3-b keeps 56, 5, 0, 51, 5, 30; dropped 56, 5, 51, 5, 30 [{'scorer': [56, 5, 0, 51, 5, 30], 'empty_dropped': [56, 5, 51, 5, 30]}]
+  ok   Rows :58: caption row has 6 runs []
+  ok   Interval :62-63: 99 of 100 pairs in the 7 subsets of seeds 28-30 only, 100 elsewhere [missing pair ['f2d-59']]
+  ok   Per-size :107: every other interval includes 0, except the one m23 below 0 at size 2 (rank-averaged) []
+  ok   Against five :149-150: inside the spread at sizes 1-4, all contrasts, both metrics (scorer) []
+  ok   Against five :150-151: only top-10 minus m23 at size 1 is not centred [[('scorer:top10:m23', '1', 'below by 0.0133')]]
+  ok   Against five :151 below by: 0.013 [+0.013310]
+  ok   Against five :151-152: 3 of 5, 6 of 10, 6 of 10, 3 of 5 below []
+  ok   Width :165 empty_dropped:rank_averaged:B3_behaviour slope: -0.194 [-0.193698]
+  ok   Width :165 empty_dropped:rank_averaged:B3_behaviour check: -0.189 [-0.188915]
+  ok   Width :165 empty_dropped:rank_averaged:B3_infraction slope: -0.227 [-0.226940]
+  ok   Width :165 empty_dropped:rank_averaged:B3_infraction check: -0.231 [-0.230651]
+  ok   Width :166: primary and check fit agree in every cell []
+  ok   Width :171 narrowing at ten seeds: 0.12 [+0.122200]
+  ok   Empty rule :176 largest diff B3-b: 0.0099 [+0.009919]
+  ok   Empty rule :177 largest diff B3-i: 0.0022 [+0.002189]
+  ok   Empty rule :177: m23 never has an emptied group []
+  ok   Empty rule :178: no run has more than 10 groups []
+  ok   Empty rule :180 dropped mean size 1: +0.009 [+0.009106]
+  FAIL Empty rule :180 dropped mean size 2: +0.010 [+0.009457]
+  ok   Empty rule :180 dropped mean size 3: +0.013 [+0.012994]
+  ok   Empty rule :180 dropped mean size 4: +0.017 [+0.016837]
+  ok   Empty rule :180 dropped mean size 5: +0.021 [+0.020800]
+  ok   Empty rule :181: dropped: inside the spread at every size, 3, 7, 6, 3 below []
+  ok   D46 :223: D46's largest drop came from leaving out seed 28 [{'27': 0.026364246183588902, '28': 0.0043221580392277525, '29': 0.018515603254254415, '30': 0.020050062548358116, '31': 0.023367648026871246}]
+  ok   D46 :224: at three seeds the six subsets with 28 are the six highest [['28+29+31', '28+29+30', '28+30+31', '27+28+29', '27+28+30', '27+28+31']]
+  ok   D46 :224 with-28 low: +0.017 [+0.016579]
+  ok   D46 :224 with-28 high: +0.030 [+0.029833]
+  ok   D46 :225 without-28 at most: +0.013 [+0.012780]
+  ok   D46 :225: at two seeds the three highest contain 28 [['28+29', '28+30', '28+31']]
+  ok   D46 :231-232 seed 27: r38 keep > scorer > dropped [+0.0010 > -0.0088 > -0.0182]
+  ok   D46 :231-232 seed 28: r38 keep > scorer > dropped [+0.0430 > +0.0406 > +0.0396]
+  ok   D46 :231-232 seed 29: r38 keep > scorer > dropped [+0.0450 > +0.0384 > +0.0319]
+  ok   D46 :231-232 seed 30: r38 keep > scorer > dropped [+0.0170 > +0.0040 > -0.0059]
+  ok   D46 :231-232 seed 31: r38 keep > scorer > dropped [+0.0170 > +0.0066 > -0.0018]
+  ok   D46 :233 seed 27 scorer: -0.009 [-0.008759]
+  ok   D46 :233 seed 27 dropped: -0.018 [-0.018217]
+  ok   Limits :242: seed 30 lost 8, seed 31 lost 18 [{'27': 1, '28': 6, '29': 4, '30': 8, '31': 18}]
+  ok   Findings line :262 mean from: +0.014 [+0.014448]
+  ok   Findings line :262 mean to: +0.021 [+0.020800]
+  ok   Findings line :262 width one seed: 0.124 [+0.124388]
+  ok   Findings line :262 width five seeds: 0.089 [+0.088817]
+  ok   Findings line :262 slope: -0.19 [-0.188036]
+  FAIL Findings line :262: the same 100 pairs are resampled at every size [7 subsets resample 99 pairs]
+  ok   Appendix E line :267 mean from: +0.014 [+0.014448]
+  ok   Appendix E line :267 mean to: +0.021 [+0.020800]
+  ok   Appendix E line :267 width one seed: 0.124 [+0.124388]
+  ok   Appendix E line :267 width five seeds: 0.089 [+0.088817]
+  ok   Appendix E line :267 slope: -0.19 [-0.188036]
+  FAIL Appendix E line :267: the same 100 pairs are resampled at every size [7 subsets resample 99 pairs]
+  ok   Findings line :264: minus B3-infraction near 0 and minus m23 near -0.048 at every size []
