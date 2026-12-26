@@ -53,6 +53,28 @@ of D52's, D46's or the scorer's code. Report: `results/h21/code-audit-20261225-r
   0.124 on one seed to 0.089 on five (log-log slope -0.19, slower than 1/sqrt(seeds)). The exact replacement text,
   including the Appendix E placement after D51 and the count 51 to 52, is in the report. Nothing in D52, the findings or
   the paper was edited.
+## 2026-12-25 — Review r58: D52 goes into the mock paper, and one wrong sentence about the scorer is fixed
+
+This was the 58th mock NeurIPS review of `docs/mock-paper/neurips/main.tex`, done by a laptop worker. It started from review
+r57's open items and three files that landed after it: code audit r44 (a second, separate scorer that recounted D51), the post
+hoc check D52, and cite audit r42. The review is `results/h21/review-20261225-r58.md`.
+
+- **A wrong sentence, fixed.** Appendix E said that, when the routes of some seeds are cut away, the scorer skips every one of
+  behaviour's groups that becomes empty. D52's report found that this is not what the code does. The scorer keeps the first empty
+  group in its place, where it matches nothing, and skips only groups equal to one it already kept. This review read the code and
+  printed the groups for three cases, which agree with D52. No printed number changes.
+- **D52 is printed.** D52 scored H28's caption lead on all 31 subsets of the five fresh seeds, with the groups fixed (measured,
+  post hoc). No subset puts the lead above 0, and the interval narrows slowly as seeds are added: its mean width is 0.124 on one
+  seed and 0.089 on five, much less than the square-root rule would give. The paper prints this in D52's own fixed words. Every
+  other protocol-first check of H28 is printed, so leaving D52 out would have been a selective report. **The paper's count of
+  reported post hoc checks goes from 51 to 52** at all five places that state it.
+- **One caveat from code audit r44, printed.** Two of D51's printed numbers for single failure types compare different caption
+  grouping runs. With the same runs, they are -0.011 and +0.035 instead of -0.009 and +0.043. The conclusions in words do not
+  change. r44's other corrections are about D51's report, not about any sentence the paper prints.
+- **Build.** 29 pages, the body still ends on page 9, 0 undefined references and 0 overfull boxes (measured).
+- **Left open.** D51's report still says +0.022 where the number is +0.021. D52's proposed lines say "the same 100 pairs", but 7
+  subsets have 99. Both are for those reports' owners or the next consistency round. D52 has no independent recount yet.
+  `research/findings.md` and `docs/STATUS.md` still give older post hoc counts.
 
 ## 2026-12-25 — H29 no longer waits for Chris's drives: all of its TransFuser++ drives will be new
 
