@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Cite audit r45: no new citation since r44, and Babu, Panda, Tas and RoboART hold in full text
+
+This round checked the citations in the NeurIPS mock paper that changed since cite audit r44, plus the four uses whose
+sources had gone longest without a fresh read (`results/h21/cite-audit-20261226-r45.md`). A **use** is one citation key
+in one sentence.
+
+- **Review r59, m1 and f7 added no citation.** Their changes (D53's paragraph, the post hoc count 52 to 53, "three looks"
+  and D52's same-pairs phrase) have no `\cite` command and make no claim about a cited work. The paper still has 56
+  citation commands, in the same order.
+- **The four oldest uses are supported.** Babu et al. probe the planning token of a driving vision-language-action model
+  (a model that reads camera images and language and outputs driving actions) and remove 8 of its 32 decoder layers.
+  Panda et al. remove objects from road images and measure how such a model's planned path changes. Tas and Wagner fit
+  control vectors (directions in a network's hidden activity that change its output when added) for motion-forecasting
+  transformers. RoboART predicts which chosen conditions will break a robot policy, then fine-tunes it on new data from
+  those conditions. These were last read on 2026-12-20, from abstracts only (Panda et al. from the title only). Today their
+  arXiv full texts were read, and each one says what the paper says.
+- **One caveat, not a fault.** RoboART's "new failures" come from a list of conditions the red team picks in advance. The
+  paper's sentence does not claim the search is open-ended, so it was left as it is.
+
+Nothing under `docs/mock-paper/` changed, so the PDF was not rebuilt; a fresh build has 29 pages, 0 undefined
+references, and the body ends on page 9 (measured). The report proposes four changes to `docs/paper/refs.bib`, which this
+round may not edit, to bring it in line with the mock's entries. Round 46's four are the other works in RoboART's
+citation: KING, AdvSim, ChatScene and the Corso et al. survey.
+
 ## 2026-12-26 — Code audit r46: D53's run-by-run reading of H28's caption lead recounts
 
 D53 asked whether H28's caption lead over B3-behaviour rests on one of the six grouping runs whose median makes the
