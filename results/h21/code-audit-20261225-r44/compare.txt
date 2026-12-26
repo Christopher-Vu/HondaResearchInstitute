@@ -1,0 +1,619 @@
+== Part A: every leaf of D51's results.json against the recount ==
+numbers compared: 1620; largest difference 2.22e-16 at readings.any/rank_averaged.tau_b_question_rows
+names, words, lists and flags compared: 136
+leaves with no recount: 0 []
+leaves not recounted by design: 6 ['gate.identity_key_equals_h28_scorer', 'gate.lead_tolerance', 'gate.rows_tolerance', 'label', 'protocol', 'protocol_commit']
+mismatches (numbers beyond 1e-06, or unequal words): 0
+
+== Part B: numbers and words of D51's report.md against the recount ==
+checked 603; hold 598; fail 5
+  FAIL report:24-25: CustomObstacles' term change 'makes up the difference' of FullyBlocked's [FullyBlocked -0.0227, CustomObstacles +0.0164, share made up 0.72]
+  FAIL report:172-173: printed +0.022, recount +0.021463
+  FAIL report:181: printed +0.022, recount +0.021463
+  FAIL report:194-195 findings: printed +0.022, recount +0.021463
+  FAIL report:203 Appendix E: printed +0.022, recount +0.021463
+
+-- all checks --
+  ok   report:76 any/rank_averaged B3_behaviour route: printed +0.0208, recount +0.020800
+  ok   report:76 any/rank_averaged B3_behaviour route: printed -0.0270, recount -0.027037
+  ok   report:76 any/rank_averaged B3_behaviour route: printed +0.0618, recount +0.061781
+  ok   report:76 any/rank_averaged B3_behaviour pair: printed +0.0215, recount +0.021463
+  ok   report:76 any/rank_averaged B3_behaviour pair: printed -0.0490, recount -0.048994
+  ok   report:76 any/rank_averaged B3_behaviour pair: printed +0.0717, recount +0.071670
+  ok   report:76 any/rank_averaged B3_behaviour change: printed +0.0007, recount +0.000663
+  ok   report:76 any/rank_averaged B3_behaviour change: printed -0.0415, recount -0.041544
+  ok   report:76 any/rank_averaged B3_behaviour change: printed +0.0436, recount +0.043623
+  ok   report:76 any/rank_averaged B3_behaviour change/h: printed +0.01, recount +0.014937
+  ok   report:76 any/rank_averaged B3_behaviour: description 'position kept' [position kept]
+  ok   report:77 any/rank_averaged B3_infraction route: printed -0.0002, recount -0.000169
+  ok   report:77 any/rank_averaged B3_infraction route: printed -0.0384, recount -0.038432
+  ok   report:77 any/rank_averaged B3_infraction route: printed +0.0361, recount +0.036076
+  ok   report:77 any/rank_averaged B3_infraction pair: printed +0.0038, recount +0.003769
+  ok   report:77 any/rank_averaged B3_infraction pair: printed -0.0299, recount -0.029871
+  ok   report:77 any/rank_averaged B3_infraction pair: printed +0.0418, recount +0.041786
+  ok   report:77 any/rank_averaged B3_infraction change: printed +0.0039, recount +0.003938
+  ok   report:77 any/rank_averaged B3_infraction change: printed -0.0246, recount -0.024598
+  ok   report:77 any/rank_averaged B3_infraction change: printed +0.0372, recount +0.037150
+  ok   report:77 any/rank_averaged B3_infraction change/h: printed +0.11, recount +0.105716
+  ok   report:77 any/rank_averaged B3_infraction: description 'sign flips' [sign flips]
+  ok   report:78 any/rank_averaged m23 route: printed -0.0483, recount -0.048287
+  ok   report:78 any/rank_averaged m23 route: printed -0.1084, recount -0.108415
+  ok   report:78 any/rank_averaged m23 route: printed +0.0215, recount +0.021495
+  ok   report:78 any/rank_averaged m23 pair: printed -0.0424, recount -0.042423
+  ok   report:78 any/rank_averaged m23 pair: printed -0.1133, recount -0.113292
+  ok   report:78 any/rank_averaged m23 pair: printed +0.0449, recount +0.044925
+  ok   report:78 any/rank_averaged m23 change: printed +0.0059, recount +0.005863
+  ok   report:78 any/rank_averaged m23 change: printed -0.0283, recount -0.028344
+  ok   report:78 any/rank_averaged m23 change: printed +0.0451, recount +0.045107
+  ok   report:78 any/rank_averaged m23 change/h: printed +0.09, recount +0.090267
+  ok   report:78 any/rank_averaged m23: description 'position kept' [position kept]
+  ok   report:79 majority/rank_averaged B3_behaviour route: printed +0.0208, recount +0.020800
+  ok   report:79 majority/rank_averaged B3_behaviour route: printed -0.0270, recount -0.027037
+  ok   report:79 majority/rank_averaged B3_behaviour route: printed +0.0618, recount +0.061781
+  ok   report:79 majority/rank_averaged B3_behaviour pair: printed +0.0048, recount +0.004755
+  ok   report:79 majority/rank_averaged B3_behaviour pair: printed -0.0658, recount -0.065834
+  ok   report:79 majority/rank_averaged B3_behaviour pair: printed +0.1082, recount +0.108211
+  ok   report:79 majority/rank_averaged B3_behaviour change: printed -0.0160, recount -0.016045
+  ok   report:79 majority/rank_averaged B3_behaviour change: printed -0.0732, recount -0.073199
+  ok   report:79 majority/rank_averaged B3_behaviour change: printed +0.0662, recount +0.066237
+  ok   report:79 majority/rank_averaged B3_behaviour change/h: printed -0.36, recount -0.361309
+  ok   report:79 majority/rank_averaged B3_behaviour: description 'position kept' [position kept]
+  ok   report:80 majority/rank_averaged B3_infraction route: printed -0.0002, recount -0.000169
+  ok   report:80 majority/rank_averaged B3_infraction route: printed -0.0384, recount -0.038432
+  ok   report:80 majority/rank_averaged B3_infraction route: printed +0.0361, recount +0.036076
+  ok   report:80 majority/rank_averaged B3_infraction pair: printed +0.0084, recount +0.008389
+  ok   report:80 majority/rank_averaged B3_infraction pair: printed -0.0542, recount -0.054180
+  ok   report:80 majority/rank_averaged B3_infraction pair: printed +0.0980, recount +0.098040
+  ok   report:80 majority/rank_averaged B3_infraction change: printed +0.0086, recount +0.008558
+  ok   report:80 majority/rank_averaged B3_infraction change: printed -0.0387, recount -0.038684
+  ok   report:80 majority/rank_averaged B3_infraction change: printed +0.0822, recount +0.082164
+  ok   report:80 majority/rank_averaged B3_infraction change/h: printed +0.23, recount +0.229731
+  ok   report:80 majority/rank_averaged B3_infraction: description 'sign flips' [sign flips]
+  ok   report:81 majority/rank_averaged m23 route: printed -0.0483, recount -0.048287
+  ok   report:81 majority/rank_averaged m23 route: printed -0.1084, recount -0.108415
+  ok   report:81 majority/rank_averaged m23 route: printed +0.0215, recount +0.021495
+  ok   report:81 majority/rank_averaged m23 pair: printed -0.0460, recount -0.045968
+  ok   report:81 majority/rank_averaged m23 pair: printed -0.1231, recount -0.123125
+  ok   report:81 majority/rank_averaged m23 pair: printed +0.0662, recount +0.066161
+  ok   report:81 majority/rank_averaged m23 change: printed +0.0023, recount +0.002319
+  ok   report:81 majority/rank_averaged m23 change: printed -0.0516, recount -0.051600
+  ok   report:81 majority/rank_averaged m23 change: printed +0.0815, recount +0.081452
+  ok   report:81 majority/rank_averaged m23 change/h: printed +0.04, recount +0.035705
+  ok   report:81 majority/rank_averaged m23: description 'position kept' [position kept]
+  ok   report:82 merged/rank_averaged B3_behaviour route: printed +0.0208, recount +0.020800
+  ok   report:82 merged/rank_averaged B3_behaviour route: printed -0.0270, recount -0.027037
+  ok   report:82 merged/rank_averaged B3_behaviour route: printed +0.0618, recount +0.061781
+  ok   report:82 merged/rank_averaged B3_behaviour pair: printed +0.0105, recount +0.010536
+  ok   report:82 merged/rank_averaged B3_behaviour pair: printed -0.0590, recount -0.058965
+  ok   report:82 merged/rank_averaged B3_behaviour pair: printed +0.0586, recount +0.058598
+  ok   report:82 merged/rank_averaged B3_behaviour change: printed -0.0103, recount -0.010264
+  ok   report:82 merged/rank_averaged B3_behaviour change: printed -0.0549, recount -0.054851
+  ok   report:82 merged/rank_averaged B3_behaviour change: printed +0.0307, recount +0.030696
+  ok   report:82 merged/rank_averaged B3_behaviour change/h: printed -0.23, recount -0.231123
+  ok   report:82 merged/rank_averaged B3_behaviour: description 'position kept' [position kept]
+  ok   report:83 merged/rank_averaged B3_infraction route: printed -0.0002, recount -0.000169
+  ok   report:83 merged/rank_averaged B3_infraction route: printed -0.0384, recount -0.038432
+  ok   report:83 merged/rank_averaged B3_infraction route: printed +0.0361, recount +0.036076
+  ok   report:83 merged/rank_averaged B3_infraction pair: printed -0.0154, recount -0.015388
+  ok   report:83 merged/rank_averaged B3_infraction pair: printed -0.0479, recount -0.047931
+  ok   report:83 merged/rank_averaged B3_infraction pair: printed +0.0275, recount +0.027523
+  ok   report:83 merged/rank_averaged B3_infraction change: printed -0.0152, recount -0.015219
+  ok   report:83 merged/rank_averaged B3_infraction change: printed -0.0422, recount -0.042242
+  ok   report:83 merged/rank_averaged B3_infraction change: printed +0.0240, recount +0.023963
+  ok   report:83 merged/rank_averaged B3_infraction change/h: printed -0.41, recount -0.408514
+  ok   report:83 merged/rank_averaged B3_infraction: description 'position kept' [position kept]
+  ok   report:84 merged/rank_averaged m23 route: printed -0.0483, recount -0.048287
+  ok   report:84 merged/rank_averaged m23 route: printed -0.1084, recount -0.108415
+  ok   report:84 merged/rank_averaged m23 route: printed +0.0215, recount +0.021495
+  ok   report:84 merged/rank_averaged m23 pair: printed -0.0466, recount -0.046615
+  ok   report:84 merged/rank_averaged m23 pair: printed -0.1136, recount -0.113631
+  ok   report:84 merged/rank_averaged m23 pair: printed +0.0341, recount +0.034142
+  ok   report:84 merged/rank_averaged m23 change: printed +0.0017, recount +0.001672
+  ok   report:84 merged/rank_averaged m23 change: printed -0.0327, recount -0.032671
+  ok   report:84 merged/rank_averaged m23 change: printed +0.0392, recount +0.039181
+  ok   report:84 merged/rank_averaged m23 change/h: printed +0.03, recount +0.025738
+  ok   report:84 merged/rank_averaged m23: description 'position kept' [position kept]
+  ok   report:85 any/top10 B3_behaviour route: printed +0.1061, recount +0.106068
+  ok   report:85 any/top10 B3_behaviour route: printed +0.0335, recount +0.033497
+  ok   report:85 any/top10 B3_behaviour route: printed +0.1736, recount +0.173573
+  ok   report:85 any/top10 B3_behaviour pair: printed +0.1286, recount +0.128553
+  ok   report:85 any/top10 B3_behaviour pair: printed +0.0235, recount +0.023489
+  ok   report:85 any/top10 B3_behaviour pair: printed +0.2010, recount +0.200967
+  ok   report:85 any/top10 B3_behaviour change: printed +0.0225, recount +0.022486
+  ok   report:85 any/top10 B3_behaviour change: printed -0.0597, recount -0.059718
+  ok   report:85 any/top10 B3_behaviour change: printed +0.0984, recount +0.098401
+  ok   report:85 any/top10 B3_behaviour change/h: printed +0.32, recount +0.321050
+  ok   report:85 any/top10 B3_behaviour: description 'position kept' [position kept]
+  ok   report:86 any/top10 B3_infraction route: printed +0.0921, recount +0.092122
+  ok   report:86 any/top10 B3_infraction route: printed +0.0164, recount +0.016428
+  ok   report:86 any/top10 B3_infraction route: printed +0.1619, recount +0.161874
+  ok   report:86 any/top10 B3_infraction pair: printed +0.1171, recount +0.117097
+  ok   report:86 any/top10 B3_infraction pair: printed +0.0088, recount +0.008814
+  ok   report:86 any/top10 B3_infraction pair: printed +0.1947, recount +0.194680
+  ok   report:86 any/top10 B3_infraction change: printed +0.0250, recount +0.024975
+  ok   report:86 any/top10 B3_infraction change: printed -0.0605, recount -0.060494
+  ok   report:86 any/top10 B3_infraction change: printed +0.1029, recount +0.102869
+  ok   report:86 any/top10 B3_infraction change/h: printed +0.34, recount +0.343422
+  ok   report:86 any/top10 B3_infraction: description 'position kept' [position kept]
+  ok   report:87 any/top10 m23 route: printed +0.0274, recount +0.027353
+  ok   report:87 any/top10 m23 route: printed -0.0778, recount -0.077789
+  ok   report:87 any/top10 m23 route: printed +0.1265, recount +0.126493
+  ok   report:87 any/top10 m23 pair: printed +0.0636, recount +0.063614
+  ok   report:87 any/top10 m23 pair: printed -0.0573, recount -0.057251
+  ok   report:87 any/top10 m23 pair: printed +0.1694, recount +0.169437
+  ok   report:87 any/top10 m23 change: printed +0.0363, recount +0.036261
+  ok   report:87 any/top10 m23 change: printed -0.0503, recount -0.050272
+  ok   report:87 any/top10 m23 change: printed +0.1201, recount +0.120135
+  ok   report:87 any/top10 m23 change/h: printed +0.36, recount +0.355007
+  ok   report:87 any/top10 m23: description 'position kept' [position kept]
+  ok   report:88 majority/top10 B3_behaviour route: printed +0.1061, recount +0.106068
+  ok   report:88 majority/top10 B3_behaviour route: printed +0.0335, recount +0.033497
+  ok   report:88 majority/top10 B3_behaviour route: printed +0.1736, recount +0.173573
+  ok   report:88 majority/top10 B3_behaviour pair: printed +0.0976, recount +0.097609
+  ok   report:88 majority/top10 B3_behaviour pair: printed +0.0030, recount +0.003004
+  ok   report:88 majority/top10 B3_behaviour pair: printed +0.2703, recount +0.270333
+  ok   report:88 majority/top10 B3_behaviour change: printed -0.0085, recount -0.008459
+  ok   report:88 majority/top10 B3_behaviour change: printed -0.0710, recount -0.071012
+  ok   report:88 majority/top10 B3_behaviour change: printed +0.1327, recount +0.132727
+  ok   report:88 majority/top10 B3_behaviour change/h: printed -0.12, recount -0.120772
+  ok   report:88 majority/top10 B3_behaviour: description 'position kept' [position kept]
+  ok   report:89 majority/top10 B3_infraction route: printed +0.0921, recount +0.092122
+  ok   report:89 majority/top10 B3_infraction route: printed +0.0164, recount +0.016428
+  ok   report:89 majority/top10 B3_infraction route: printed +0.1619, recount +0.161874
+  ok   report:89 majority/top10 B3_infraction pair: printed +0.0876, recount +0.087642
+  ok   report:89 majority/top10 B3_infraction pair: printed +0.0011, recount +0.001124
+  ok   report:89 majority/top10 B3_infraction pair: printed +0.2608, recount +0.260824
+  ok   report:89 majority/top10 B3_infraction change: printed -0.0045, recount -0.004481
+  ok   report:89 majority/top10 B3_infraction change: printed -0.0676, recount -0.067623
+  ok   report:89 majority/top10 B3_infraction change: printed +0.1387, recount +0.138658
+  ok   report:89 majority/top10 B3_infraction change/h: printed -0.06, recount -0.061612
+  ok   report:89 majority/top10 B3_infraction: description 'position kept' [position kept]
+  ok   report:90 majority/top10 m23 route: printed +0.0274, recount +0.027353
+  ok   report:90 majority/top10 m23 route: printed -0.0778, recount -0.077789
+  ok   report:90 majority/top10 m23 route: printed +0.1265, recount +0.126493
+  ok   report:90 majority/top10 m23 pair: printed +0.0090, recount +0.008985
+  ok   report:90 majority/top10 m23 pair: printed -0.1289, recount -0.128888
+  ok   report:90 majority/top10 m23 pair: printed +0.2047, recount +0.204748
+  ok   report:90 majority/top10 m23 change: printed -0.0184, recount -0.018368
+  ok   report:90 majority/top10 m23 change: printed -0.1153, recount -0.115297
+  ok   report:90 majority/top10 m23 change: printed +0.1394, recount +0.139378
+  ok   report:90 majority/top10 m23 change/h: printed -0.18, recount -0.179826
+  ok   report:90 majority/top10 m23: description 'position kept' [position kept]
+  ok   report:91 merged/top10 B3_behaviour route: printed +0.1061, recount +0.106068
+  ok   report:91 merged/top10 B3_behaviour route: printed +0.0335, recount +0.033497
+  ok   report:91 merged/top10 B3_behaviour route: printed +0.1736, recount +0.173573
+  ok   report:91 merged/top10 B3_behaviour pair: printed +0.0867, recount +0.086683
+  ok   report:91 merged/top10 B3_behaviour pair: printed -0.0227, recount -0.022679
+  ok   report:91 merged/top10 B3_behaviour pair: printed +0.1722, recount +0.172210
+  ok   report:91 merged/top10 B3_behaviour change: printed -0.0194, recount -0.019384
+  ok   report:91 merged/top10 B3_behaviour change: printed -0.1089, recount -0.108904
+  ok   report:91 merged/top10 B3_behaviour change: printed +0.0723, recount +0.072270
+  ok   report:91 merged/top10 B3_behaviour change/h: printed -0.28, recount -0.276768
+  ok   report:91 merged/top10 B3_behaviour: description 'side changes' [side changes]
+  ok   report:92 merged/top10 B3_infraction route: printed +0.0921, recount +0.092122
+  ok   report:92 merged/top10 B3_infraction route: printed +0.0164, recount +0.016428
+  ok   report:92 merged/top10 B3_infraction route: printed +0.1619, recount +0.161874
+  ok   report:92 merged/top10 B3_infraction pair: printed +0.0804, recount +0.080381
+  ok   report:92 merged/top10 B3_infraction pair: printed -0.0222, recount -0.022168
+  ok   report:92 merged/top10 B3_infraction pair: printed +0.1703, recount +0.170267
+  ok   report:92 merged/top10 B3_infraction change: printed -0.0117, recount -0.011741
+  ok   report:92 merged/top10 B3_infraction change: printed -0.0923, recount -0.092270
+  ok   report:92 merged/top10 B3_infraction change: printed +0.0834, recount +0.083450
+  ok   report:92 merged/top10 B3_infraction change/h: printed -0.16, recount -0.161449
+  ok   report:92 merged/top10 B3_infraction: description 'side changes' [side changes]
+  ok   report:93 merged/top10 m23 route: printed +0.0274, recount +0.027353
+  ok   report:93 merged/top10 m23 route: printed -0.0778, recount -0.077789
+  ok   report:93 merged/top10 m23 route: printed +0.1265, recount +0.126493
+  ok   report:93 merged/top10 m23 pair: printed +0.0438, recount +0.043835
+  ok   report:93 merged/top10 m23 pair: printed -0.0886, recount -0.088607
+  ok   report:93 merged/top10 m23 pair: printed +0.1493, recount +0.149310
+  ok   report:93 merged/top10 m23 change: printed +0.0165, recount +0.016482
+  ok   report:93 merged/top10 m23 change: printed -0.0874, recount -0.087376
+  ok   report:93 merged/top10 m23 change: printed +0.1002, recount +0.100241
+  ok   report:93 merged/top10 m23 change/h: printed +0.16, recount +0.161362
+  ok   report:93 merged/top10 m23: description 'position kept' [position kept]
+  ok   report:97 any/rank_averaged: headline 'sign flips' [sign flips]
+  ok   report:97 any/rank_averaged tau-b: printed 0.857, recount +0.857143
+  ok   report:97 any/rank_averaged: order 'kept' [order kept]
+  ok   report:97 any/rank_averaged tau-b question rows: printed 0.667, recount +0.666667
+  ok   report:97 any/rank_averaged: caption rank 4 to 3 [[4, 3]]
+  ok   report:98 any/top10: headline 'position kept' [position kept]
+  ok   report:98 any/top10 tau-b: printed 0.786, recount +0.785714
+  ok   report:98 any/top10: order 'partly changed' [order partly changed]
+  ok   report:98 any/top10 tau-b question rows: printed 1.000, recount +1.000000
+  ok   report:98 any/top10: caption rank 1 to 1 [[1, 1]]
+  ok   report:99 majority/rank_averaged: headline 'sign flips' [sign flips]
+  ok   report:99 majority/rank_averaged tau-b: printed 0.714, recount +0.714286
+  ok   report:99 majority/rank_averaged: order 'partly changed' [order partly changed]
+  ok   report:99 majority/rank_averaged tau-b question rows: printed 0.333, recount +0.333333
+  ok   report:99 majority/rank_averaged: caption rank 4 to 3 [[4, 3]]
+  ok   report:100 majority/top10: headline 'position kept' [position kept]
+  ok   report:100 majority/top10 tau-b: printed 0.714, recount +0.714286
+  ok   report:100 majority/top10: order 'partly changed' [order partly changed]
+  ok   report:100 majority/top10 tau-b question rows: printed 1.000, recount +1.000000
+  ok   report:100 majority/top10: caption rank 1 to 1 [[1, 1]]
+  ok   report:101 merged/rank_averaged: headline 'position kept' [position kept]
+  ok   report:101 merged/rank_averaged tau-b: printed 0.857, recount +0.857143
+  ok   report:101 merged/rank_averaged: order 'kept' [order kept]
+  ok   report:101 merged/rank_averaged tau-b question rows: printed 1.000, recount +1.000000
+  ok   report:101 merged/rank_averaged: caption rank 4 to 4 [[4, 4]]
+  ok   report:102 merged/top10: headline 'side changes' [side changes]
+  ok   report:102 merged/top10 tau-b: printed 0.714, recount +0.714286
+  ok   report:102 merged/top10: order 'partly changed' [order partly changed]
+  ok   report:102 merged/top10 tau-b question rows: printed 1.000, recount +1.000000
+  ok   report:102 merged/top10: caption rank 1 to 1 [[1, 1]]
+  ok   report:114 m23 route/rank_averaged score: printed 0.2158, recount +0.215785
+  ok   report:114 m23 route/rank_averaged: rank 1 [1]
+  ok   report:114 m23 any/rank_averaged score: printed 0.2148, recount +0.214754
+  ok   report:114 m23 any/rank_averaged: rank 1 [1]
+  ok   report:114 m23 majority/rank_averaged score: printed 0.2372, recount +0.237209
+  ok   report:114 m23 majority/rank_averaged: rank 1 [1]
+  ok   report:114 m23 merged/rank_averaged score: printed 0.2411, recount +0.241098
+  ok   report:114 m23 merged/rank_averaged: rank 1 [1]
+  ok   report:114 m23 route/top10 score: printed 0.2694, recount +0.269350
+  ok   report:114 m23 route/top10: rank 2 [2]
+  ok   report:114 m23 any/top10 score: printed 0.2719, recount +0.271856
+  ok   report:114 m23 any/top10: rank 2 [2]
+  ok   report:114 m23 majority/top10 score: printed 0.3067, recount +0.306718
+  ok   report:114 m23 majority/top10: rank 2 [2]
+  ok   report:114 m23 merged/top10 score: printed 0.2962, recount +0.296241
+  ok   report:114 m23 merged/top10: rank 2 [2]
+  ok   report:115 query-mean route/rank_averaged score: printed 0.1949, recount +0.194857
+  ok   report:115 query-mean route/rank_averaged: rank 2 [2]
+  ok   report:115 query-mean any/rank_averaged score: printed 0.1786, recount +0.178645
+  ok   report:115 query-mean any/rank_averaged: rank 2 [2]
+  ok   report:115 query-mean majority/rank_averaged score: printed 0.2161, recount +0.216109
+  ok   report:115 query-mean majority/rank_averaged: rank 2 [2]
+  ok   report:115 query-mean merged/rank_averaged score: printed 0.2188, recount +0.218777
+  ok   report:115 query-mean merged/rank_averaged: rank 2 [2]
+  ok   report:115 query-mean route/top10 score: printed 0.2598, recount +0.259770
+  ok   report:115 query-mean route/top10: rank 3 [3]
+  ok   report:115 query-mean any/top10 score: printed 0.2399, recount +0.239926
+  ok   report:115 query-mean any/top10: rank 3 [3]
+  ok   report:115 query-mean majority/top10 score: printed 0.2917, recount +0.291728
+  ok   report:115 query-mean majority/top10: rank 3 [3]
+  ok   report:115 query-mean merged/top10 score: printed 0.2843, recount +0.284317
+  ok   report:115 query-mean merged/top10: rank 3 [3]
+  ok   report:116 B3_infraction route/rank_averaged score: printed 0.1677, recount +0.167667
+  ok   report:116 B3_infraction route/rank_averaged: rank 3 [3]
+  ok   report:116 B3_infraction any/rank_averaged score: printed 0.1686, recount +0.168561
+  ok   report:116 B3_infraction any/rank_averaged: rank 4 [4]
+  ok   report:116 B3_infraction majority/rank_averaged score: printed 0.1829, recount +0.182852
+  ok   report:116 B3_infraction majority/rank_averaged: rank 5 [5]
+  ok   report:116 B3_infraction merged/rank_averaged score: printed 0.2099, recount +0.209871
+  ok   report:116 B3_infraction merged/rank_averaged: rank 3 [3]
+  ok   report:116 B3_infraction route/top10 score: printed 0.2046, recount +0.204581
+  ok   report:116 B3_infraction route/top10: rank 4 [4]
+  ok   report:116 B3_infraction any/top10 score: printed 0.2184, recount +0.218373
+  ok   report:116 B3_infraction any/top10: rank 4 [4]
+  ok   report:116 B3_infraction majority/top10 score: printed 0.2281, recount +0.228061
+  ok   report:116 B3_infraction majority/top10: rank 6 [6]
+  ok   report:116 B3_infraction merged/top10 score: printed 0.2597, recount +0.259694
+  ok   report:116 B3_infraction merged/top10: rank 4 [4]
+  ok   report:117 caption route/rank_averaged score: printed 0.1675, recount +0.167498
+  ok   report:117 caption route/rank_averaged: rank 4 [4]
+  ok   report:117 caption any/rank_averaged score: printed 0.1723, recount +0.172330
+  ok   report:117 caption any/rank_averaged: rank 3 [3]
+  ok   report:117 caption majority/rank_averaged score: printed 0.1912, recount +0.191241
+  ok   report:117 caption majority/rank_averaged: rank 3 [3]
+  ok   report:117 caption merged/rank_averaged score: printed 0.1945, recount +0.194483
+  ok   report:117 caption merged/rank_averaged: rank 4 [4]
+  ok   report:117 caption route/top10 score: printed 0.2967, recount +0.296703
+  ok   report:117 caption route/top10: rank 1 [1]
+  ok   report:117 caption any/top10 score: printed 0.3355, recount +0.335470
+  ok   report:117 caption any/top10: rank 1 [1]
+  ok   report:117 caption majority/top10 score: printed 0.3157, recount +0.315703
+  ok   report:117 caption majority/top10: rank 1 [1]
+  ok   report:117 caption merged/top10 score: printed 0.3401, recount +0.340075
+  ok   report:117 caption merged/top10: rank 1 [1]
+  ok   report:118 B3_behaviour route/rank_averaged score: printed 0.1467, recount +0.146698
+  ok   report:118 B3_behaviour route/rank_averaged: rank 5 [5]
+  ok   report:118 B3_behaviour any/rank_averaged score: printed 0.1509, recount +0.150867
+  ok   report:118 B3_behaviour any/rank_averaged: rank 5 [5]
+  ok   report:118 B3_behaviour majority/rank_averaged score: printed 0.1865, recount +0.186487
+  ok   report:118 B3_behaviour majority/rank_averaged: rank 4 [4]
+  ok   report:118 B3_behaviour merged/rank_averaged score: printed 0.1839, recount +0.183947
+  ok   report:118 B3_behaviour merged/rank_averaged: rank 5 [5]
+  ok   report:118 B3_behaviour route/top10 score: printed 0.1906, recount +0.190636
+  ok   report:118 B3_behaviour route/top10: rank 7 [7]
+  ok   report:118 B3_behaviour any/top10 score: printed 0.2069, recount +0.206916
+  ok   report:118 B3_behaviour any/top10: rank 5 [5]
+  ok   report:118 B3_behaviour majority/top10 score: printed 0.2181, recount +0.218094
+  ok   report:118 B3_behaviour majority/top10: rank 8 [8]
+  ok   report:118 B3_behaviour merged/top10 score: printed 0.2534, recount +0.253392
+  ok   report:118 B3_behaviour merged/top10: rank 5 [5]
+  ok   report:119 m40 route/rank_averaged score: printed 0.1388, recount +0.138826
+  ok   report:119 m40 route/rank_averaged: rank 6 [6]
+  ok   report:119 m40 any/rank_averaged score: printed 0.1076, recount +0.107626
+  ok   report:119 m40 any/rank_averaged: rank 6 [6]
+  ok   report:119 m40 majority/rank_averaged score: printed 0.1542, recount +0.154232
+  ok   report:119 m40 majority/rank_averaged: rank 8 [8]
+  ok   report:119 m40 merged/rank_averaged score: printed 0.1467, recount +0.146678
+  ok   report:119 m40 merged/rank_averaged: rank 7 [7]
+  ok   report:119 m40 route/top10 score: printed 0.1883, recount +0.188301
+  ok   report:119 m40 route/top10: rank 8 [8]
+  ok   report:119 m40 any/top10 score: printed 0.1443, recount +0.144316
+  ok   report:119 m40 any/top10: rank 8 [8]
+  ok   report:119 m40 majority/top10 score: printed 0.2190, recount +0.219048
+  ok   report:119 m40 majority/top10: rank 7 [7]
+  ok   report:119 m40 merged/top10 score: printed 0.1957, recount +0.195722
+  ok   report:119 m40 merged/top10: rank 7 [7]
+  ok   report:120 img-mean-allseq route/rank_averaged score: printed 0.1378, recount +0.137841
+  ok   report:120 img-mean-allseq route/rank_averaged: rank 7 [7]
+  ok   report:120 img-mean-allseq any/rank_averaged score: printed 0.1053, recount +0.105308
+  ok   report:120 img-mean-allseq any/rank_averaged: rank 8 [8]
+  ok   report:120 img-mean-allseq majority/rank_averaged score: printed 0.1620, recount +0.162003
+  ok   report:120 img-mean-allseq majority/rank_averaged: rank 6 [6]
+  ok   report:120 img-mean-allseq merged/rank_averaged score: printed 0.1413, recount +0.141270
+  ok   report:120 img-mean-allseq merged/rank_averaged: rank 8 [8]
+  ok   report:120 img-mean-allseq route/top10 score: printed 0.2042, recount +0.204210
+  ok   report:120 img-mean-allseq route/top10: rank 5 [5]
+  ok   report:120 img-mean-allseq any/top10 score: printed 0.1527, recount +0.152701
+  ok   report:120 img-mean-allseq any/top10: rank 7 [7]
+  ok   report:120 img-mean-allseq majority/top10 score: printed 0.2372, recount +0.237179
+  ok   report:120 img-mean-allseq majority/top10: rank 5 [5]
+  ok   report:120 img-mean-allseq merged/top10 score: printed 0.1889, recount +0.188853
+  ok   report:120 img-mean-allseq merged/top10: rank 8 [8]
+  ok   report:121 j09 route/rank_averaged score: printed 0.1275, recount +0.127455
+  ok   report:121 j09 route/rank_averaged: rank 8 [8]
+  ok   report:121 j09 any/rank_averaged score: printed 0.1070, recount +0.106971
+  ok   report:121 j09 any/rank_averaged: rank 7 [7]
+  ok   report:121 j09 majority/rank_averaged score: printed 0.1609, recount +0.160880
+  ok   report:121 j09 majority/rank_averaged: rank 7 [7]
+  ok   report:121 j09 merged/rank_averaged score: printed 0.1480, recount +0.147958
+  ok   report:121 j09 merged/rank_averaged: rank 6 [6]
+  ok   report:121 j09 route/top10 score: printed 0.2035, recount +0.203515
+  ok   report:121 j09 route/top10: rank 6 [6]
+  ok   report:121 j09 any/top10 score: printed 0.1603, recount +0.160320
+  ok   report:121 j09 any/top10: rank 6 [6]
+  ok   report:121 j09 majority/top10 score: printed 0.2586, recount +0.258643
+  ok   report:121 j09 majority/top10: rank 4 [4]
+  ok   report:121 j09 merged/top10 score: printed 0.2066, recount +0.206600
+  ok   report:121 j09 merged/top10: rank 6 [6]
+  ok   report:132 Animals routes: printed 22, recount +22.000000
+  ok   report:132 Animals items: printed 8, recount +8.000000
+  ok   report:132 Animals items majority: printed 4, recount +4.000000
+  ok   report:132 Animals caption: printed 0.196, recount +0.195964
+  ok   report:132 Animals caption: printed 0.175, recount +0.175221
+  ok   report:132 Animals B3-behaviour: printed 0.192, recount +0.192041
+  ok   report:132 Animals B3-behaviour: printed 0.263, recount +0.263459
+  ok   report:132 Animals term route: printed +0.0006, recount +0.000560
+  ok   report:132 Animals term pair: printed -0.0126, recount -0.012605
+  ok   report:132 Animals change: printed -0.0132, recount -0.013166
+  ok   report:133 BadParking routes: printed 21, recount +21.000000
+  ok   report:133 BadParking items: printed 8, recount +8.000000
+  ok   report:133 BadParking items majority: printed 4, recount +4.000000
+  ok   report:133 BadParking caption: printed 0.124, recount +0.124201
+  ok   report:133 BadParking caption: printed 0.126, recount +0.126352
+  ok   report:133 BadParking B3-behaviour: printed 0.136, recount +0.136461
+  ok   report:133 BadParking B3-behaviour: printed 0.107, recount +0.106558
+  ok   report:133 BadParking term route: printed -0.0018, recount -0.001751
+  ok   report:133 BadParking term pair: printed +0.0028, recount +0.002828
+  ok   report:133 BadParking change: printed +0.0046, recount +0.004579
+  ok   report:134 CustomObstacles routes: printed 44, recount +44.000000
+  ok   report:134 CustomObstacles items: printed 10, recount +10.000000
+  ok   report:134 CustomObstacles items majority: printed 9, recount +9.000000
+  ok   report:134 CustomObstacles caption: printed 0.352, recount +0.352124
+  ok   report:134 CustomObstacles caption: printed 0.418, recount +0.418056
+  ok   report:134 CustomObstacles B3-behaviour: printed 0.163, recount +0.163009
+  ok   report:134 CustomObstacles B3-behaviour: printed 0.114, recount +0.114176
+  ok   report:134 CustomObstacles term route: printed +0.0270, recount +0.027016
+  ok   report:134 CustomObstacles term pair: printed +0.0434, recount +0.043411
+  ok   report:134 CustomObstacles change: printed +0.0164, recount +0.016395
+  ok   report:135 FullyBlocked routes: printed 17, recount +17.000000
+  ok   report:135 FullyBlocked items: printed 4, recount +4.000000
+  ok   report:135 FullyBlocked items majority: printed 3, recount +3.000000
+  ok   report:135 FullyBlocked caption: printed 0.159, recount +0.158731
+  ok   report:135 FullyBlocked caption: printed 0.129, recount +0.129286
+  ok   report:135 FullyBlocked B3-behaviour: printed 0.062, recount +0.062325
+  ok   report:135 FullyBlocked B3-behaviour: printed 0.192, recount +0.191624
+  ok   report:135 FullyBlocked term route: printed +0.0138, recount +0.013772
+  ok   report:135 FullyBlocked term pair: printed -0.0089, recount -0.008905
+  ok   report:135 FullyBlocked change: printed -0.0227, recount -0.022678
+  ok   report:136 PedestrianCrowd routes: printed 6, recount +6.000000
+  ok   report:136 PedestrianCrowd items: printed 2, recount +2.000000
+  ok   report:136 PedestrianCrowd items majority: printed 1, recount +1.000000
+  ok   report:136 PedestrianCrowd caption: printed 0.084, recount +0.083984
+  ok   report:136 PedestrianCrowd caption: printed 0.067, recount +0.067373
+  ok   report:136 PedestrianCrowd B3-behaviour: printed 0.166, recount +0.166347
+  ok   report:136 PedestrianCrowd B3-behaviour: printed 0.150, recount +0.149738
+  ok   report:136 PedestrianCrowd term route: printed -0.0118, recount -0.011766
+  ok   report:136 PedestrianCrowd term pair: printed -0.0118, recount -0.011766
+  ok   report:136 PedestrianCrowd change: printed -0.0000, recount -0.000000
+  ok   report:137 PedestriansOnRoad routes: printed 17, recount +17.000000
+  ok   report:137 PedestriansOnRoad items: printed 5, recount +5.000000
+  ok   report:137 PedestriansOnRoad items majority: printed 5, recount +5.000000
+  ok   report:137 PedestriansOnRoad caption: printed 0.202, recount +0.201597
+  ok   report:137 PedestriansOnRoad caption: printed 0.239, recount +0.238584
+  ok   report:137 PedestriansOnRoad B3-behaviour: printed 0.186, recount +0.185764
+  ok   report:137 PedestriansOnRoad B3-behaviour: printed 0.165, recount +0.164662
+  ok   report:137 PedestriansOnRoad term route: printed +0.0023, recount +0.002262
+  ok   report:137 PedestriansOnRoad term pair: printed +0.0106, recount +0.010560
+  ok   report:137 PedestriansOnRoad change: printed +0.0083, recount +0.008298
+  ok   report:138 RightConstruction routes: printed 8, recount +8.000000
+  ok   report:138 RightConstruction items: printed 3, recount +3.000000
+  ok   report:138 RightConstruction items majority: printed 2, recount +2.000000
+  ok   report:138 RightConstruction caption: printed 0.056, recount +0.055883
+  ok   report:138 RightConstruction caption: printed 0.051, recount +0.051438
+  ok   report:138 RightConstruction B3-behaviour: printed 0.121, recount +0.120940
+  ok   report:138 RightConstruction B3-behaviour: printed 0.066, recount +0.065850
+  ok   report:138 RightConstruction term route: printed -0.0093, recount -0.009294
+  ok   report:138 RightConstruction term pair: printed -0.0021, recount -0.002059
+  ok   report:138 RightConstruction change: printed +0.0072, recount +0.007235
+  ok   report:5 lead route: printed +0.0208, recount +0.020800
+  ok   report:5 lead route: printed -0.0270, recount -0.027037
+  ok   report:5 lead route: printed +0.0618, recount +0.061781
+  ok   report:5 lead pair: printed +0.0215, recount +0.021463
+  ok   report:5 lead pair: printed -0.0490, recount -0.048994
+  ok   report:5 lead pair: printed +0.0717, recount +0.071670
+  ok   report:5 change: printed +0.0007, recount +0.000663
+  ok   report:5 change: printed -0.0415, recount -0.041544
+  ok   report:5 change: printed +0.0436, recount +0.043623
+  ok   report:5 change: printed 0.01, recount +0.014937
+  ok   report:6-7 m23: printed -0.0483, recount -0.048287
+  ok   report:6-7 m23: printed -0.1084, recount -0.108415
+  ok   report:6-7 m23: printed +0.0215, recount +0.021495
+  ok   report:6-7 m23: printed -0.0424, recount -0.042423
+  ok   report:6-7 m23: printed -0.1133, recount -0.113292
+  ok   report:6-7 m23: printed +0.0449, recount +0.044925
+  ok   report:7-8 B3-infraction points, h: printed -0.0002, recount -0.000169
+  ok   report:7-8 B3-infraction points, h: printed +0.0038, recount +0.003769
+  ok   report:7-8 B3-infraction points, h: printed 0.11, recount +0.105716
+  ok   report:8: both B3-infraction intervals include 0
+  ok   report:8: all six intervals include 0
+  ok   report:9: caption row 4th to 3rd
+  ok   report:9 tau-b: printed 0.857, recount +0.857143
+  ok   report:12: four of five other cells differ from the primary headline [{'any/top10': 'position kept', 'majority/top10': 'position kept', 'merged/rank_averaged': 'position kept', 'merged/top10': 'side changes'}]
+  ok   report:12-16: any/top10 reads 'position kept'
+  ok   report:12-16: majority/top10 reads 'position kept'
+  ok   report:12-16: merged/rank_averaged reads 'position kept'
+  ok   report:12-16: merged/top10 reads 'side changes'
+  ok   report:12-16: majority/rank_averaged reads 'sign flips'
+  ok   report:13-15 merged top-10 B3_behaviour: printed +0.1061, recount +0.106068
+  ok   report:13-15 merged top-10 B3_behaviour: printed +0.0335, recount +0.033497
+  ok   report:13-15 merged top-10 B3_behaviour: printed +0.1736, recount +0.173573
+  ok   report:13-15 merged top-10 B3_behaviour: printed +0.0867, recount +0.086683
+  ok   report:13-15 merged top-10 B3_behaviour: printed -0.0227, recount -0.022679
+  ok   report:13-15 merged top-10 B3_behaviour: printed +0.1722, recount +0.172210
+  ok   report:14-15: merged top-10 B3_behaviour: route above 0, pair includes 0
+  ok   report:13-15 merged top-10 B3_infraction: printed +0.0921, recount +0.092122
+  ok   report:13-15 merged top-10 B3_infraction: printed +0.0164, recount +0.016428
+  ok   report:13-15 merged top-10 B3_infraction: printed +0.1619, recount +0.161874
+  ok   report:13-15 merged top-10 B3_infraction: printed +0.0804, recount +0.080381
+  ok   report:13-15 merged top-10 B3_infraction: printed -0.0222, recount -0.022168
+  ok   report:13-15 merged top-10 B3_infraction: printed +0.1703, recount +0.170267
+  ok   report:14-15: merged top-10 B3_infraction: route above 0, pair includes 0
+  ok   report:16-17 majority lead: printed +0.0048, recount +0.004755
+  ok   report:16-17 majority lead: printed -0.0658, recount -0.065834
+  ok   report:16-17 majority lead: printed +0.1082, recount +0.108211
+  ok   report:17 majority B3-infraction: printed +0.0084, recount +0.008389
+  ok   report:21-22: B3-behaviour's group 4 is the one item f2d-30, one of FullyBlocked's 4 items
+  ok   report:22 group 4 Jaccard: printed 0.059, recount +0.058824
+  ok   report:22 group 4 Jaccard: printed 0.250, recount +0.250000
+  ok   report:23 B3-behaviour FullyBlocked: printed 0.062, recount +0.062325
+  ok   report:23 B3-behaviour FullyBlocked: printed 0.192, recount +0.191624
+  ok   report:23 caption FullyBlocked: printed 0.159, recount +0.158731
+  ok   report:23 caption FullyBlocked: printed 0.129, recount +0.129286
+  ok   report:24 FullyBlocked term: printed +0.0138, recount +0.013772
+  ok   report:24 FullyBlocked term: printed -0.0089, recount -0.008905
+  ok   report:24 CustomObstacles term: printed +0.0270, recount +0.027016
+  ok   report:24 CustomObstacles term: printed +0.0434, recount +0.043411
+  ok   report:25 CustomObstacles scores: printed 0.352, recount +0.352124
+  ok   report:25 CustomObstacles scores: printed 0.418, recount +0.418056
+  ok   report:25 CustomObstacles scores: printed 0.163, recount +0.163009
+  ok   report:25 CustomObstacles scores: printed 0.114, recount +0.114176
+  FAIL report:24-25: CustomObstacles' term change 'makes up the difference' of FullyBlocked's [FullyBlocked -0.0227, CustomObstacles +0.0164, share made up 0.72]
+  ok   report:34-35: 963 routes, 315 failing, 100 pairs
+  ok   report:38: caption median over 6 runs
+  ok   report:47: 200 items any and majority, 100 merged
+  ok   report:56 gate lead: printed +0.020800, recount +0.020800
+  ok   report:56 committed: printed +0.020800, recount +0.020800
+  ok   report:56: difference 2.8e-17 [2.8e-17]
+  ok   report:58: largest difference 5.6e-17 [5.6e-17]
+  ok   report:61: every stored group has a scored route
+  ok   report:65: FullyBlocked any-copy unit is f2d-30 to f2d-33
+  ok   report:71-72 h rank_averaged: printed 0.0444, recount +0.044409
+  ok   report:71-72 h rank_averaged: printed 0.0373, recount +0.037254
+  ok   report:71-72 h rank_averaged: printed 0.0650, recount +0.064955
+  ok   report:71-72 h top10: printed 0.0700, recount +0.070038
+  ok   report:71-72 h top10: printed 0.0727, recount +0.072723
+  ok   report:71-72 h top10: printed 0.1021, recount +0.102141
+  ok   report:104: no change interval excludes 0
+  ok   report:104-105: only any/rank_averaged B3-infraction is not wider at pair level [['any/rank_averaged/B3_infraction']]
+  ok   report:105 width: printed 0.0745, recount +0.074508
+  ok   report:105 width: printed 0.0717, recount +0.071657
+  ok   report:106 width: printed 0.0888, recount +0.088817
+  ok   report:106 width: printed 0.1207, recount +0.120664
+  ok   report:140: printed -0.0002, recount -0.000169
+  ok   report:140: printed +0.0038, recount +0.003769
+  ok   report:140-142 B3-infraction term Animals: printed -0.0065, recount -0.006460
+  ok   report:140-142 B3-infraction term Animals: printed -0.0218, recount -0.021841
+  ok   report:140-142 B3-infraction term CustomObstacles: printed +0.0008, recount +0.000824
+  ok   report:140-142 B3-infraction term CustomObstacles: printed +0.0128, recount +0.012839
+  ok   report:140-142 B3-infraction term FullyBlocked: printed +0.0125, recount +0.012472
+  ok   report:140-142 B3-infraction term FullyBlocked: printed +0.0033, recount +0.003315
+  ok   report:140-142 B3-infraction term PedestriansOnRoad: printed -0.0052, recount -0.005222
+  ok   report:140-142 B3-infraction term PedestriansOnRoad: printed +0.0051, recount +0.005121
+  ok   report:142: other three units' terms move by 0.004 or less [BadParking +0.0030, PedestrianCrowd -0.0006, RightConstruction +0.0037]
+  ok   report:142-143 B3-infraction scores: printed 0.241, recount +0.241187
+  ok   report:142-143 B3-infraction scores: printed 0.328, recount +0.328108
+  ok   report:142-143 B3-infraction scores: printed 0.346, recount +0.346357
+  ok   report:142-143 B3-infraction scores: printed 0.328, recount +0.328185
+  ok   report:145: printed -0.0483, recount -0.048287
+  ok   report:145: printed -0.0424, recount -0.042423
+  ok   report:145-146 m23 PedestriansOnRoad: printed -0.0772, recount -0.077219
+  ok   report:145-146 m23 PedestriansOnRoad: printed -0.0689, recount -0.068915
+  ok   report:145-146 m23 PedestriansOnRoad: printed 0.742, recount +0.742129
+  ok   report:145-146 m23 PedestriansOnRoad: printed 0.721, recount +0.720990
+  ok   report:146-147 m23 FullyBlocked: printed 0.098, recount +0.097782
+  ok   report:146-147 m23 FullyBlocked: printed 0.208, recount +0.208247
+  ok   report:146-147 m23 FullyBlocked: printed +0.0087, recount +0.008707
+  ok   report:146-147 m23 FullyBlocked: printed -0.0113, recount -0.011280
+  ok   report:147 m23 CustomObstacles: printed +0.0253, recount +0.025313
+  ok   report:147 m23 CustomObstacles: printed +0.0374, recount +0.037355
+  ok   report:145: PedestriansOnRoad still decides the m23 contrast (largest absolute term at both levels)
+  ok   report:150: f2d-30 has 2 failing copies of 5 and is not a majority FullyBlocked item [{'failing': 2, 'failing_seeds': [28, 30], 'majority_fails_fullyblocked': False, 'scored_copies': 5}]
+  ok   report:151: B3-behaviour's three one-route groups and its two-route group become empty [emptied groups' sizes [1, 2, 1, 1]]
+  ok   report:151-152: its 27- and 26-route groups become the same 4 items
+  ok   report:152: 5 of its 10 groups are left
+  ok   report:152-153 majority FullyBlocked: printed +0.0190, recount +0.018972
+  ok   report:152-153 majority FullyBlocked: printed 0.064, recount +0.063860
+  ok   report:153 majority PedestrianCrowd: printed 1, recount +1.000000
+  ok   report:153 majority PedestrianCrowd: printed -0.0179, recount -0.017857
+  ok   report:153 majority PedestriansOnRoad term: printed -0.0126, recount -0.012572
+  ok   report:154 majority lead: printed +0.0048, recount +0.004755
+  ok   report:155 merged: printed -0.0092, recount -0.009169
+  ok   report:155 merged: printed +0.0276, recount +0.027632
+  ok   report:155 merged: printed +0.0105, recount +0.010536
+  ok   report:162 unit routes: printed 17, recount +17.000000
+  ok   report:162 B3 best at route level: printed 0.066, recount +0.066390
+  ok   report:162 B3 best at route level: printed 5, recount +5.000000
+  ok   report:162 B3 best at route level: printed 240, recount +240.000000
+  ok   report:163 group 4: printed 4, recount +4.000000
+  ok   report:163 group 4: printed 0.059, recount +0.058824
+  ok   report:165: from k = 4 on group 4 is B3-behaviour's best match [[0.041237113402061855, 0.0625, 0.0625, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]]
+  ok   report:165-166 sum: printed 0.041, recount +0.041237
+  ok   report:165-166 sum: printed 0.062, recount +0.062500
+  ok   report:165-166 sum: printed 0.062, recount +0.062500
+  ok   report:165-166 sum: printed 0.250, recount +0.250000
+  ok   report:165-166 sum: printed 0.192, recount +0.191624
+  ok   report:166-167 caption best any: printed 0.097, recount +0.096774
+  ok   report:166-167 caption best any: printed 0.231, recount +0.230769
+  ok   report:167 caption best route: printed 0.128, recount +0.127907
+  ok   report:167 caption best route: printed 0.229, recount +0.229167
+  ok   report:167 best groups' items: printed 12, recount +12.000000
+  ok   report:167 best groups' items: printed 30, recount +30.000000
+  ok   report:172-173: printed +0.021, recount +0.020800
+  FAIL report:172-173: printed +0.022, recount +0.021463
+  ok   report:173: interval about a third wider at pair level [ratio 1.359]
+  ok   report:174-175: printed 0.0002, recount +0.000169
+  ok   report:174-175: printed 0.004, recount +0.003938
+  ok   report:177: printed +0.014, recount +0.013772
+  ok   report:177: printed +0.021, recount +0.020800
+  ok   report:177: two thirds [0.662]
+  ok   report:181: printed +0.043, recount +0.043411
+  FAIL report:181: printed +0.022, recount +0.021463
+  ok   report:185: printed +0.005, recount +0.004755
+  ok   report:184-185: under majority FullyBlocked supports the caption row again
+  ok   report:185-186: no rule moves the locked lead's interval off 0
+  ok   report:186-187: top-10 lead above 0 under any and majority, includes 0 under merged
+  FAIL report:194-195 findings: printed +0.022, recount +0.021463
+  ok   report:194-195 findings: printed -0.049, recount -0.048994
+  ok   report:194-195 findings: printed 0.072, recount +0.071670
+  ok   report:194-195 findings: printed +0.021, recount +0.020800
+  ok   report:195 findings ties: printed +0.004, recount +0.003769
+  ok   report:195 findings ties: printed -0.042, recount -0.042423
+  ok   report:196 findings FullyBlocked term: printed +0.014, recount +0.013772
+  ok   report:196 findings FullyBlocked term: printed -0.009, recount -0.008905
+  ok   report:197 findings CustomObstacles: printed +0.043, recount +0.043411
+  ok   report:197 findings majority: printed +0.005, recount +0.004755
+  ok   report:198 findings merged top-10: printed +0.087, recount +0.086683
+  ok   report:198 findings merged top-10: printed -0.023, recount -0.022679
+  ok   report:198 findings merged top-10: printed 0.172, recount +0.172210
+  FAIL report:203 Appendix E: printed +0.022, recount +0.021463
+  ok   report:203 Appendix E: printed -0.049, recount -0.048994
+  ok   report:203 Appendix E: printed 0.072, recount +0.071670
+  ok   report:196, :204: 'because' B3-behaviour's group: its rise is most of the FullyBlocked term change [B3-behaviour -0.0185, caption -0.0042]
+  ok   report:224: units 2 to 10 items (1 to 9 under majority) [{'any': [2, 10], 'majority': [1, 9], 'merged': [2, 10], 'route': [6, 44]}]
+  ok   report:229: tau-b over eight rows moves in steps of 1/28 [values are 24/28, 22/28, 20/28, 20/28, 24/28, 20/28; one swap moves tau by 2/28 = 1/14]
+  ok   report:229-230: over four rows in steps of 1/6 [values are 4/6, 6/6, 2/6, 6/6, 6/6, 6/6; one swap moves tau by 2/6 = 1/3]
