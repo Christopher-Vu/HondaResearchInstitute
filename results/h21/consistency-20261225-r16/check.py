@@ -1,5 +1,5 @@
 """Consistency round 16: do the documents outside the mock papers agree with reviews r56 and r57, cite audits r41 and r42,
-code audits r43 and r44 of the post hoc D50 and D51, fact check F5 and the post hoc D51 and D52?
+code audits r43 to r45 of the post hoc D50 to D52, fact check F5 and the post hoc D51 and D52?
 
 Run from the repository root: python results/h21/consistency-20261225-r16/check.py
 Round 15's check, carried forward, with round 16's additions (16 to 26). 22 to 26 came with the merge of main at 7daa19a7:
@@ -11,6 +11,9 @@ Round 15's check, carried forward, with round 16's additions (16 to 26). 22 to 2
     reaches the latest review.
 25. Cite audit r42's counts back STATUS.md's line.
 26. WHAT_BROKE.md has an entry for D52's empty-group rule and one for r44's middle runs.
+28. Code audit r45 of D52 (landed at b7f68bbd, merged second): its compare.txt and score.json back STATUS.md's line, its
+    replacement text in D52's report (owned this round) is there with the old text gone, and D52's findings line names the
+    empty-group rule its means depend on and marks the protocol's reason for the slow narrowing as untested.
 27. "Names X as landed" now needs X before "landed" in its sentence (or right after "so has"). Before, any sentence that named X
     and said "landed" passed, so "Review r57 has landed: it put D51 in Appendix E" counted as D51 landing (a mutation found it).
 16. D51's printed numbers in findings.md and STATUS.md equal its results.json (pair level, any-copy rule), and its claims are
@@ -109,6 +112,8 @@ def word(interval):
 def prose(path):
     """Text a reader sees, as one line: no LaTeX comments, no markup, no embedded images."""
     raw = Path(path).read_text()
+    if path.endswith(".md"):
+        raw = re.sub(r"^(\s*)> ?", r"\1", raw, flags=re.M)  # r16: a quoted proposed line reads as one text across its line breaks
     if path.endswith(".tex"):
         raw = re.sub(r"(?<!\\)%.*", "", raw)
     if path.endswith(".html"):
@@ -257,7 +262,8 @@ F5_DIR = Path("results/h21/factcheck-mock-20261225")
 REVIEW_R57 = "results/h21/review-20261225-r57.md"
 CITE_R42 = "results/h21/cite-audit-neurips-20261225-r42.md"
 CODE_AUDIT_R44 = "results/h21/code-audit-20261225-r44.md"
-D52_REPORT = "results/h21/d52-h28-seed-count/report.md"
+D52_REPORT = "results/h21/d52-h28-seed-count/report.md"  # r16: code audit r45's sentence changes, applied here
+CODE_AUDIT_R45 = "results/h21/code-audit-20261225-r45.md"
 
 # The post hoc count, read from the NeurIPS mock's visible text (comments dropped) each run, never typed in here.
 paper = prose("docs/mock-paper/neurips/main.tex")
@@ -429,6 +435,19 @@ D52_MEANS = [D52_SIZES[size]["mean_point"] for size in sorted(D52_SIZES)]
 D52_WIDTHS = (D52_SIZES["1"]["mean_width"], D52_SIZES["5"]["mean_width"])
 D52_FIT = D52_READ["B3_behaviour"]["width_fit"]
 D52_SUBSET_WORDS = [d52["subsets"][key]["scorer"]["rank_averaged"]["minus"]["B3_behaviour"]["word"] for key in d52["subsets"]]
+D52_DROPPED = d52["readings"]["empty_dropped:rank_averaged:B3_behaviour"]["per_size"]
+D52_DROPPED_MEANS = [D52_DROPPED[size]["mean_point"] for size in sorted(D52_DROPPED)]
+
+# Code audit r45 of D52: its compare.txt counts and its audit facts
+r45 = load("results/h21/code-audit-20261225-r45/score.json")["audit_facts"]
+r45_compare = Path("results/h21/code-audit-20261225-r45/compare.txt").read_text()
+R45_ALL, R45_GATE = (int(n) for n in re.search(r"numbers compared: (\d+) \(of which (\d+) are the gate's own differences", r45_compare).groups())
+R45_DIFF = float(re.search(r"largest difference over the other numbers: (\S+) at", r45_compare).group(1))
+R45_UNRECOUNTED = int(re.search(r"leaves with no recount: (\d+)", r45_compare).group(1))
+R45_MISMATCHES = int(re.search(r"mismatches above 1e-06 or unequal: (\d+)", r45_compare).group(1))
+R45_CHECKED, R45_HOLD = (int(n) for n in re.search(r"checks: (\d+), hold: (\d+), fail: \d+", r45_compare).groups())
+R45_MOVED = sorted({cell["moved_up_if_dropped"] for key, cell in r45["b3_behaviour_first_emptied"].items() if "28" not in key})
+R45_PAIRS_99 = [key for key, missing in r45["missing_pairs"].items() if len(missing) == 1]
 D52_RIVAL_MEANS = {rival: [cell["mean_point"] for cell in D52_READ[rival]["per_size"].values()] for rival in ("B3_infraction", "m23")}
 
 
@@ -627,12 +646,23 @@ NUMBERS = [
     (D51_REPORT, f"five-seed lead over B3-behaviour is {D51_LEAD}, as at route level ({D51_ROUTE_LEAD})"),
     (D51_REPORT, f"leaves the primary lead at ${D51_PRIMARY['B3_behaviour']['pair'][0]:+.3f}$ ${span(*D51_PRIMARY['B3_behaviour']['pair'][1:3])}$"),
     # round 16, after the merge: D52 in findings.md and STATUS.md, from its results.json
-    ("research/findings.md", f"(mean per size {min(D52_MEANS):+.3f} to {max(D52_MEANS):+.3f}; the five-seed point lies inside every smaller size's range)"),
+    ("research/findings.md", f"Its mean per size is {min(D52_MEANS):+.3f} to {max(D52_MEANS):+.3f} when a group that a seed cut empties keeps its place, "
+                             f"as the scorer does, and {min(D52_DROPPED_MEANS):+.3f} to {max(D52_DROPPED_MEANS):+.3f} when such groups are dropped"),
     ("research/findings.md", f"(mean width {D52_WIDTHS[0]:.3f} on one seed, {D52_WIDTHS[1]:.3f} on five; log-log slope {D52_FIT['primary_per_size_means']['slope']:.2f})"),
     ("research/findings.md", f"scored on all {len(d52['subsets'])} subsets of the five fresh SimLingo seeds"),
     ("research/findings.md", f"minus m23 near {sum(D52_RIVAL_MEANS['m23']) / len(D52_RIVAL_MEANS['m23']):.3f} at every size"),
-    ("docs/STATUS.md", f"Its mean per size runs from {min(D52_MEANS):+.3f} to {max(D52_MEANS):+.3f}, and its mean interval width falls from "
-                       f"{D52_WIDTHS[0]:.3f} on one seed to {D52_WIDTHS[1]:.3f} on five"),
+    ("docs/STATUS.md", f"Its mean per size runs from {min(D52_MEANS):+.3f} to {max(D52_MEANS):+.3f} when a group that a seed cut empties keeps its "
+                       f"place, as the scorer does ({min(D52_DROPPED_MEANS):+.3f} to {max(D52_DROPPED_MEANS):+.3f} when such groups are dropped), and its "
+                       f"mean interval width falls from {D52_WIDTHS[0]:.3f} on one seed to {D52_WIDTHS[1]:.3f} on five"),
+    # round 16, second merge: code audit r45 in STATUS.md and its replacement text in D52's report
+    ("docs/STATUS.md", f"recounts all {R45_ALL - R45_GATE:,} numbers of the post hoc D52 with separate code (within {R45_DIFF:.1e})"),
+    ("docs/STATUS.md", f"Of {R45_CHECKED:,} checks on its report, {R45_HOLD:,} hold"),
+    ("docs/STATUS.md", f"where {NUMBER_WORDS[len(R45_PAIRS_99)]} subsets hold 99"),
+    (D52_REPORT, f"+0.009, {D52_DROPPED_MEANS[1]:+.3f}, +0.013, +0.017 and +0.021"),
+    (D52_REPORT, f"so dropping it moves every later kept group up a place ({R45_MOVED[0]} to {R45_MOVED[-1]} groups, by subset; code audit r45)"),
+    (D52_REPORT, f"(100, or 99 on the {NUMBER_WORDS[len(R45_PAIRS_99)]} subsets drawn only from seeds 28 to 30)"),
+    (D52_REPORT, f"Its mean per size is {min(D52_MEANS):+.3f} to {max(D52_MEANS):+.3f} when a group that a seed cut empties keeps its place, "
+                 f"as the scorer does, and {min(D52_DROPPED_MEANS):+.3f} to {max(D52_DROPPED_MEANS):+.3f} when such groups are dropped"),
     ("docs/STATUS.md", f"(log-log slope {D52_FIT['primary_per_size_means']['slope']:.2f})"),
     # round 16, after the merge: cite audit r42 in STATUS.md
     ("docs/STATUS.md", f"of the {CITE_R42_ROWS[0]} claims it checked, {CITE_R42_ROWS[1]} are supported, and it changed no file; the name \"basic\""),
@@ -829,6 +859,15 @@ FACTS = {
     D52_FIT["words_agree"] and D52_FIT["primary_per_size_means"]["word"] == "shrinks slower than 1/sqrt(seeds)" and D52_FIT["primary_per_size_means"]["slope"] > -0.5,
     "D52: B3-infraction's mean is within 0.006 of 0 and m23's within 0.003 of -0.048 at every size":
     all(abs(m) < 0.006 for m in D52_RIVAL_MEANS["B3_infraction"]) and all(abs(m + 0.048) < 0.003 for m in D52_RIVAL_MEANS["m23"]),
+    "r45: every number of D52's results.json recounts within 1e-14, no leaf is left without a recount, and no word differs":
+    R45_ALL > R45_GATE > 0 and R45_DIFF < 1e-14 and R45_UNRECOUNTED == 0 and R45_MISMATCHES == 0,
+    "r45: its report's '1,566 of 1,570' is its compare.txt's count":
+    f"**{R45_HOLD:,} of {R45_CHECKED:,} checks on `report.md` hold" in Path(CODE_AUDIT_R45).read_text(),
+    "r45: the dropped rule's two-seed mean rounds to +0.009, and the seven 99-pair subsets are those drawn only from seeds 28 to 30":
+    f"{D52_DROPPED_MEANS[1]:+.3f}" == "+0.009" and len(R45_PAIRS_99) == 7 and all(set(key.split("+")) <= {"28", "29", "30"} for key in R45_PAIRS_99)
+    and all(d52["subsets"][key]["pairs"] == 99 for key in R45_PAIRS_99) and sum(cell["pairs"] == 99 for cell in d52["subsets"].values()) == 7,
+    "r45: dropping B3-behaviour's emptied fourth group moves 3 to 6 kept groups, not always six":
+    R45_MOVED[0] == 3 and R45_MOVED[-1] == 6 and len(R45_MOVED) > 1,
     "D52: the empty-group rule changes no interval word and moves the lead by at most 0.010":
     all(not cell["word_changes"] for cell in d52["rule_dependence"].values()) and d52["rule_dependence"]["rank_averaged:B3_behaviour"]["largest_delta_difference"] <= 0.010,
 }
@@ -906,6 +945,7 @@ def exact_rows():
     d50_report = prose(D50_REPORT)
     d45_report = prose(D45_REPORT)
     d51_report = prose(D51_REPORT)
+    d52_report = prose(D52_REPORT)
     rows = [
         ("docs/STATUS.md", "no 'mock paper (r50), poster and research page carry this'", "the mock paper (r50), poster and research page carry this" not in status),
         ("docs/STATUS.md", "no 'then review r50 of the mock paper'", "then review r50 of the mock paper" not in status),
@@ -1058,6 +1098,23 @@ def exact_rows():
         (WHAT_BROKE, "the post hoc D52's entry on the empty-group rule is there", "but D46's code keeps the first one in place" in broke),
         (WHAT_BROKE, "code audit r44's entry on the middle runs is there", "depend on which caption runs are the middle two" in broke),
         ("research/research-state.yaml", "H28's note names D52 and code audit r44", "D52" in h28_note and "code audit r44" in h28_note),
+        # round 16, second merge: code audit r45 of the post hoc D52
+        ("docs/STATUS.md", "names the report of code audit r45", CODE_AUDIT_R45 in status),
+        ("docs/STATUS.md", "the D52 paragraph says code audit r45 keeps it", "Code audit r45 (landed" in status and "post hoc D52 with separate code" in status),
+        ("research/findings.md", "item 1 cites code audit r45's report", CODE_AUDIT_R45 in findings),
+        ("research/findings.md", "D52's line says code audit r45 recounted it", any("recounted by code audit r45" in s for s in sentences(findings) if names("D52", s))),
+        ("research/findings.md", "D52's line marks the protocol's reason for the slow narrowing as untested (r45)",
+         "but that reason is not tested" in findings and "as expected when the same 100" not in findings),
+        (D52_REPORT, "r45 item 1: '+0.009, +0.010' is gone", "+0.009, +0.010, +0.013" not in d52_report),
+        (D52_REPORT, "r45 item 2: 'moves six later groups' is gone", "moves six later groups" not in d52_report),
+        (D52_REPORT, "r45 items 3, 6, 7: 'the same 100 pairs' is gone", "same 100 pairs" not in d52_report),
+        (D52_REPORT, "r45 item 4: 'carries it either' is gone, and the plain reading says above 0",
+         "carries it either" not in d52_report and "no subset of any size puts the lead above 0 (all 31 intervals include 0)" in d52_report),
+        (D52_REPORT, "r45 item 5: the test is said to check points", "every row's rank-averaged point score and the three contrasts' points" in d52_report),
+        (D52_REPORT, "r45 item 6: the findings line says recounted by code audit r45 and the reason is not tested",
+         "recounted by code audit r45" in d52_report and "but that reason is not tested" in d52_report),
+        (WHAT_BROKE, "code audit r45's entry on D52's untested reason is there", "the post hoc D52's proposed line gave an untested reason" in broke),
+        ("research/research-state.yaml", "H28's note names code audit r45", "code audit r45" in h28_note),
     ]
     for path, text in (("docs/STATUS.md", status), ("research/findings.md", findings)):
         said = sentences(text)
@@ -1081,7 +1138,7 @@ def exact_rows():
 
 
 def kind(path):
-    return "OWNED" if path in OWNED or path in D48_FILES or path in (WHAT_BROKE, D49_REPORT, D50_REPORT, D45_REPORT, D51_REPORT) else "PROPOSED"
+    return "OWNED" if path in OWNED or path in D48_FILES or path in (WHAT_BROKE, D49_REPORT, D50_REPORT, D45_REPORT, D51_REPORT, D52_REPORT) else "PROPOSED"
 
 
 results = [(kind(path), f"{path}: {text}", " ".join(text.split()) in prose(path).replace("&apos;", "'")) for path, text in NUMBERS]
