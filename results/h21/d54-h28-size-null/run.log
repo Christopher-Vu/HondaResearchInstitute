@@ -1,0 +1,4 @@
+gate passed: largest difference 5.55e-17 over 9 values
+rank_averaged: null median 0.0727 [0.0684, 0.0774] max 0.0820; caption 0.1675 p 0.0000 above every null draw; B3_behaviour 0.1467 p 0.0000 above every null draw; B1_random 0.0687 p 0.9632 inside the null; beat B3 0.0000
+top10: null median 0.0852 [0.0790, 0.0926] max 0.0987; caption 0.2967 p 0.0000 above every null draw; B3_behaviour 0.1906 p 0.0000 above every null draw; B1_random 0.0848 p 0.5564 inside the null; beat B3 0.0000
+answer: the lead does not come from the sizes  seconds 19.3
