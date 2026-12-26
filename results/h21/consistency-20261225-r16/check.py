@@ -1,5 +1,5 @@
-"""Consistency round 16: do the documents outside the mock papers agree with reviews r56 and r57, cite audits r41 and r42,
-code audits r43 to r45 of the post hoc D50 to D52, fact check F5 and the post hoc D51 and D52?
+"""Consistency round 16: do the documents outside the mock papers agree with reviews r56 to r59, cite audits r41 to r44,
+code audits r43 to r46 of the post hoc D50 to D53, fact checks F5 to F7, audit M1 and the post hoc D51 to D53?
 
 Run from the repository root: python results/h21/consistency-20261225-r16/check.py
 Round 15's check, carried forward, with round 16's additions (16 to 26). 22 to 26 came with the merge of main at 7daa19a7:
@@ -27,6 +27,13 @@ Round 15's check, carried forward, with round 16's additions (16 to 26). 22 to 2
     scope are in the mock (FACT). Cite audit r41's counts back STATUS.md's line.
 20. The latest review, cite audit and code audit rows read results/h21/ as before, so r56, r41 and r43 are asked for by name.
 21. STATUS.md and findings.md name each of these as landed or cite its report; WHAT_BROKE.md has an entry for each surprise.
+29. Third merge (main at 7dd4cda4): the post hoc D53, code audit r46 of it, reviews r58 and r59, cite audits r43 and r44,
+    fact checks F6 and F7 and audit M1. D53's printed numbers equal its results.json and its claims are rechecked there and in
+    the stored caption groups (FACT); r46's replacement text in D53's report (owned this round) is there with the old text
+    gone; STATUS.md's lines on each come from its compare.txt, claims.tsv, ledger or Counts; each is named as landed.
+30. Review r57's header row ("D46 to D51 name six checks") now asks for the header of every printed tracked check, which
+    r58 and r59 raised to seven and eight. Reviews r58 and r59 and F7 and M1 are checked against the mock (FACT).
+31. A "same pairs are resampled" clause outside the mock must give the 99 (fact check F7).
 Round 15's additions (11 to 15):
 11. D50's printed numbers in findings.md and STATUS.md equal its results.json, and its claims are rechecked there and in the
     stored B3-behaviour groups.
@@ -264,6 +271,15 @@ CITE_R42 = "results/h21/cite-audit-neurips-20261225-r42.md"
 CODE_AUDIT_R44 = "results/h21/code-audit-20261225-r44.md"
 D52_REPORT = "results/h21/d52-h28-seed-count/report.md"  # r16: code audit r45's sentence changes, applied here
 CODE_AUDIT_R45 = "results/h21/code-audit-20261225-r45.md"
+REVIEW_R58 = "results/h21/review-20261225-r58.md"
+REVIEW_R59 = "results/h21/review-20261226-r59.md"
+CITE_R43 = "results/h21/cite-audit-20261225-r43.md"
+CITE_R44 = "results/h21/cite-audit-20261226-r44.md"
+CODE_AUDIT_R46 = "results/h21/code-audit-20261226-r46.md"
+D53_REPORT = "results/h21/d53-h28-run-count/report.md"  # r16: code audit r46's sentence changes, applied here
+F6_DIR = Path("results/h21/factcheck-f6")
+F7_DIR = Path("results/h21/factcheck-mock-20261226-f7")
+M1_DIR = Path("results/h21/m1-h28-posthoc-chain")
 
 # The post hoc count, read from the NeurIPS mock's visible text (comments dropped) each run, never typed in here.
 paper = prose("docs/mock-paper/neurips/main.tex")
@@ -451,6 +467,65 @@ R45_PAIRS_99 = [key for key, missing in r45["missing_pairs"].items() if len(miss
 D52_RIVAL_MEANS = {rival: [cell["mean_point"] for cell in D52_READ[rival]["per_size"].values()] for rival in ("B3_infraction", "m23")}
 
 
+# D53: H28's lead by grouping run; one run, every subset of the six runs, rank-averaged (primary) and top-10 (secondary)
+d53 = load("results/h21/d53-h28-run-count/results.json")
+D53_RUNS = d53["per_run"]
+D53_LEADS = [D53_RUNS[run]["rank_averaged"]["minus"]["B3_behaviour"]["delta"] for run in sorted(D53_RUNS)]
+D53_SPREAD = d53["readings"]["rank_averaged:B3_behaviour"]["spread"]
+D53_LOO = d53["readings"]["rank_averaged:B3_behaviour"]["leave_one_run_out"]
+D53_MOVE = max(abs(cell["change"]) for cell in D53_LOO["without_run"].values())
+D53_TOP10 = {run: D53_RUNS[run]["top10"]["minus"]["B3_behaviour"] for run in sorted(D53_RUNS)}
+D53_MERGED = sorted(run for run, entry in ((str(e["run"]), e) for e in load("results/h28/axes-s27-31.json")["H25_caption_cluster"])
+                    if any("pedestrian" in n.lower() and "animal" in n.lower() for n in entry["names"]))
+D53_APART = [run for run in sorted(D53_RUNS) if run not in D53_MERGED]
+D53_APART_LEADS = [D53_TOP10[run]["delta"] for run in D53_APART]
+D53_MERGED_LEADS = sorted(D53_TOP10[run]["delta"] for run in D53_MERGED)
+D53_SUBSET_WORDS = [cell["minus"]["B3_behaviour"]["word"] for cell in d53["subsets"]["rank_averaged"].values()]
+D53_PED = {run: D53_RUNS[run]["per_unit_point"]["rank_averaged"][d53["units"].index("F2D_PedestriansOnRoad")] for run in D53_RUNS}
+
+
+def d53_top10_gap(units=None):
+    """Runs that keep people and animals apart minus the runs that merge them, on top-10: caption score or the named units' terms."""
+    def mean(runs, value):
+        return sum(value(run) for run in runs) / len(runs)
+    if units is None:
+        value = lambda run: D53_RUNS[run]["top10"]["caption"]
+    else:
+        value = lambda run: sum(D53_RUNS[run]["per_unit_point"]["top10"][d53["units"].index(u)] for u in units) / len(d53["units"])
+    return mean(D53_APART, value) - mean(D53_MERGED, value)
+
+
+# Code audit r46 of D53: its compare.txt counts
+r46_compare = Path("results/h21/code-audit-20261226-r46/compare.txt").read_text()
+R46_ALL, R46_GATE = (int(n) for n in re.search(r"numbers compared: (\d+) \(of which (\d+) are the gate's own differences", r46_compare).groups())
+R46_DIFF = float(re.search(r"largest difference over the other numbers: (\S+) at", r46_compare).group(1))
+R46_UNRECOUNTED = int(re.search(r"leaves with no recount: (\d+)", r46_compare).group(1))
+R46_MISMATCHES = int(re.search(r"mismatches above 1e-06 or unequal: (\d+)", r46_compare).group(1))
+R46_CHECKED, R46_HOLD = (int(n) for n in re.search(r"checks: (\d+); hold: (\d+); fail: \d+", r46_compare).groups())
+
+# Fact checks F6 and F7: their claims.tsv verdicts against their reports' Total rows; audit M1's ledger counts
+def verdicts(folder):
+    rows = list(csv.DictReader((folder / "claims.tsv").open(), delimiter="\t"))
+    return len(rows), {v: sum(row["verdict"] == v for row in rows) for v in ("S", "W", "U")}
+
+
+F6_COUNT, F6_VERDICTS = verdicts(F6_DIR)
+F6_TOTAL = tuple(int(n) for n in re.search(r"\| \*\*Total\*\* \| \*\*\d+\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \|",
+                                           (F6_DIR / "report.md").read_text()).groups())
+F7_COUNT, F7_VERDICTS = verdicts(F7_DIR)
+F7_TOTAL = tuple(int(n) for n in re.search(r"\| \*\*Total\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \|",
+                                           (F7_DIR / "report.md").read_text()).groups())
+m1_ledger = (M1_DIR / "ledger.md").read_text()
+M1_ROWS = [int(n) for n in re.findall(r"^\| (\d+) \|", m1_ledger, re.M)]
+M1_LOOKS = int(re.search(r"\*\*Looks: (\d+)\.\*\*", m1_ledger).group(1))
+M1_LOCKED_EXCLUDE, M1_LOCKED = (int(n) for n in re.search(r"\*\*On the locked cell, (\d+) of (\d+) exclude 0\.\*\*", m1_ledger).groups())
+M1_ABOVE = int(re.search(r"\*\*Above 0 for captions somewhere: (\d+) of \d+\*\*", m1_ledger).group(1))
+
+# Cite audits r43 and r44, from their reports' Counts
+CITE_USES = {path: re.search(r"(\d+) citation uses are in scope:.*?(\d+) supported, (\d+) partly, (\d+) unsupported\.",
+                             prose_text(Path(path).read_text()), re.S).groups() for path in (CITE_R43, CITE_R44)}
+
+
 def h28_post_hoc_checks():
     """The post hoc checks on H28, read from the result folders: report titled '# D<n>:', label says post hoc and names H28."""
     found = []
@@ -465,6 +540,7 @@ def h28_post_hoc_checks():
 
 TRACKED = h28_post_hoc_checks()
 PENDING = {name: not re.search(rf"\b{name}\b", paper) for name in TRACKED}
+PRINTED = [name for name in TRACKED if not PENDING[name]]
 LOGGED_FROM = 48  # WHAT_BROKE entries before round 13 named D46 and D47 without the label; the log is not rewritten
 PRESENT_COUNT = r"post hoc count (?:is|stays|remains) (\d+)|\bcounts (\d+) (?:reported )?post hoc checks|count of post hoc checks is (\d+)"
 RAISED = r"post hoc (?:checks|count) from (\d+) to (\d+)|would make it (\d+)"  # r15: "raise the post hoc count from 49 to 50"
@@ -666,6 +742,37 @@ NUMBERS = [
     ("docs/STATUS.md", f"(log-log slope {D52_FIT['primary_per_size_means']['slope']:.2f})"),
     # round 16, after the merge: cite audit r42 in STATUS.md
     ("docs/STATUS.md", f"of the {CITE_R42_ROWS[0]} claims it checked, {CITE_R42_ROWS[1]} are supported, and it changed no file; the name \"basic\""),
+    # round 16, third merge: D53 in findings.md and STATUS.md, from its results.json
+    ("research/findings.md", f"Each of the six runs leads B3-behaviour on its own by {min(D53_LEADS):+.3f} to {max(D53_LEADS):+.3f}, every interval "
+                             f"including 0, and leaving one run out moves the locked {D53_LOO['six_run_point']:+.3f} by at most {D53_MOVE:.4f}"),
+    ("research/findings.md", f"The run-to-run range ({D53_SPREAD['range']:.3f}) is a fifth of the interval width ({D53_SPREAD['six_run_width']:.3f}), "
+                             f"and all {len(D53_SUBSET_WORDS)} run subsets include 0"),
+    ("research/findings.md", f"the four that keep people and animals apart lead by {min(D53_APART_LEADS):+.3f} to {max(D53_APART_LEADS):+.3f}, above 0, "
+                             f"and the two that merge them lead by {D53_MERGED_LEADS[0]:+.3f} and {D53_MERGED_LEADS[1]:+.3f}, including 0"),
+    ("docs/STATUS.md", f"Each run leads B3-behaviour on its own by {min(D53_LEADS):+.3f} to {max(D53_LEADS):+.3f}, every interval including 0, and "
+                       f"leaving one run out moves the lead by at most {D53_MOVE:.4f}"),
+    ("docs/STATUS.md", f"The runs' leads span {D53_SPREAD['range']:.3f}, a fifth of the interval width ({D53_SPREAD['six_run_width']:.3f}), and all "
+                       f"{len(D53_SUBSET_WORDS)} subsets of runs include 0"),
+    ("docs/STATUS.md", f"lead by {min(D53_APART_LEADS):+.3f} to {max(D53_APART_LEADS):+.3f}, above 0, and the two that put them in one group by "
+                       f"{D53_MERGED_LEADS[0]:+.3f} and {D53_MERGED_LEADS[1]:+.3f}, including 0"),
+    # code audit r46 in STATUS.md and its replacement text in D53's report
+    ("docs/STATUS.md", f"recounts all {R46_ALL - R46_GATE:,} numbers of the post hoc D53 with separate code (within {R46_DIFF:.1e})"),
+    ("docs/STATUS.md", f"Of {R46_CHECKED:,} checks on its report, {R46_HOLD:,} hold: run 1 also scores high on PedestriansOnRoad ({D53_PED['1']:.3f}, "
+                       f"above runs 4 and 5), and the run took {d53['seconds']} seconds, not 0.3"),
+    (D53_REPORT, f"Run 1 scores higher still on PedestriansOnRoad ({D53_PED['1']:.3f}), because its people group sits at place 6"),
+    (D53_REPORT, f"trail the other four by {d53_top10_gap():.3f} on top-10, {d53_top10_gap(['F2D_Animals', 'F2D_PedestriansOnRoad']):.3f} of it on "
+                 "Animals and PedestriansOnRoad (code audit r46)"),
+    (D53_REPORT, f"The run took {d53['seconds']} seconds (`run.log`)."),
+    # cite audits r43 and r44, fact checks F6 and F7 and audit M1 in STATUS.md
+    ("docs/STATUS.md", f"it read the {CITE_USES[CITE_R43][0]} citation uses read longest ago in their full texts, found {CITE_USES[CITE_R43][1]} "
+                       "supported, and changed no file; so has cite audit r44"),
+    ("docs/STATUS.md", f"of the {F6_COUNT} claims on lines of `research/findings.md`, this file, the comparison table and "
+                       f"`research/research-state.yaml` changed since fact check F4, {F6_VERDICTS['S']} are supported, {F6_VERDICTS['U']} cannot be "
+                       f"checked here, and the {F6_VERDICTS['W']} wrong ones are one stale post hoc count"),
+    ("docs/STATUS.md", f"of the {F7_COUNT} claims in the mock paper's text changed since fact check F5, {F7_VERDICTS['S']} are supported and "
+                       f"{F7_VERDICTS['W']} was wrong"),
+    ("docs/STATUS.md", f"its ledger counts {M1_LOOKS} looks at H28's pool after the locked read; all {M1_LOCKED} intervals they put on the locked "
+                       f"contrast include 0, and {M1_ABOVE} looks put some other interval above 0"),
     ("research/research-state.yaml", f"caption minus B3-behaviour {LEAD}"),
     ("research/research-state.yaml", f"second description round {R2}"),
     ("research/research-state.yaml", f"order-free {OF}"),
@@ -831,10 +938,12 @@ FACTS = {
     "r56 362: the mock scopes the leave-one-seed sentence to the primary pool": "On the primary pool, leaving out one seed moves either contrast" in paper,
     "cite audit r41: no claim row is wrong or unsupported": CITE_R41_ROWS[2:] == ("0", "0") and CITE_R41_ROWS[0] == CITE_R41_ROWS[1],
     # round 16, after the merge: review r57, cite audit r42, code audit r44 of D51, D52
-    "r57 363: the mock prints D51 with both fixed words, the pair-level lead at three decimals and 'D46 to D51 name six checks'":
+    "r57 363: the mock prints D51 with both fixed words and the pair-level lead at three decimals":
     f"the primary lead stays at ${D51_PRIMARY['B3_behaviour']['pair'][0]:+.3f}$ with a wider interval (${span(*D51_PRIMARY['B3_behaviour']['pair'][1:3])}$), "
     "``position kept''" in paper and "the plan's headline, ``sign flips'', comes only from caption minus the infraction log" in paper
-    and "D46 to D51 name six checks" in paper and d51["readings"]["any/rank_averaged"]["contrasts"]["B3_behaviour"]["description"] == "position kept",
+    and d51["readings"]["any/rank_averaged"]["contrasts"]["B3_behaviour"]["description"] == "position kept",
+    "r57 to r59: Appendix E's header names every printed tracked check (r57 'D46 to D51 name six', r58 seven, r59 eight)":
+    f"D46 to {PRINTED[-1]} name {NUMBER_WORDS[len(PRINTED)]} checks" in paper,
     "cite audit r42: no claim row is wrong or unsupported": CITE_R42_ROWS[2:] == ("0", "0") and CITE_R42_ROWS[0] == CITE_R42_ROWS[1],
     "r44: every number of D51's results.json recounts within 1e-15, no leaf is left without a recount, and no word differs":
     int(R44_NUMBERS) > 0 and float(R44_DIFF) < 1e-15 and R44_UNRECOUNTED == 0 and R44_MISMATCHES == 0,
@@ -870,6 +979,42 @@ FACTS = {
     R45_MOVED[0] == 3 and R45_MOVED[-1] == 6 and len(R45_MOVED) > 1,
     "D52: the empty-group rule changes no interval word and moves the lead by at most 0.010":
     all(not cell["word_changes"] for cell in d52["rule_dependence"].values()) and d52["rule_dependence"]["rank_averaged:B3_behaviour"]["largest_delta_difference"] <= 0.010,
+    # round 16, third merge: D53, code audit r46, reviews r58 and r59, fact checks F6 and F7, audit M1, cite audits r43 and r44
+    "D53 is labelled post hoc and descriptive, and its gate passed with H28's lead":
+    "post hoc" in d53["label"] and "descriptive" in d53["label"] and d53["gate"]["largest_difference"] < 1e-4
+    and abs(d53["gate"]["lead"] - h28["rows"]["caption"]["minus_B3_behaviour"]["delta"]) < 1e-4,
+    "D53: every single-run and every run-subset interval of the lead includes 0, and no run carries it (at most 0.0005 moved)":
+    all(D53_RUNS[run]["rank_averaged"]["minus"]["B3_behaviour"]["word"] == "includes 0" for run in D53_RUNS) and set(D53_SUBSET_WORDS) == {"includes 0"}
+    and len(D53_SUBSET_WORDS) == 63 and D53_LOO["word"] == "not carried by one run" and D53_MOVE <= 0.0005,
+    "D53: the runs' spread is 'small against the interval' (q about a fifth)":
+    D53_SPREAD["word"] == "small against the interval" and 0.15 < D53_SPREAD["q"] < 0.25,
+    "D53: on top-10 the two runs with one people-and-animals group (axes file) include 0, and the other four are above 0":
+    D53_MERGED == ["4", "5"] and all(D53_TOP10[run]["word"] == "includes 0" for run in D53_MERGED)
+    and all(D53_TOP10[run]["word"] == "above 0" for run in D53_APART),
+    "r46: every number of D53's results.json recounts within 1e-15, no leaf is left without a recount, and no word differs":
+    R46_ALL > R46_GATE > 0 and R46_DIFF < 1e-15 and R46_UNRECOUNTED == 0 and R46_MISMATCHES == 0,
+    "r46: its report's '1,812 of 1,814' is its compare.txt's count":
+    f"**{R46_HOLD:,} of {R46_CHECKED:,} checks on `report.md` hold" in Path(CODE_AUDIT_R46).read_text(),
+    "r46: run 1 scores above runs 4 and 5 on PedestriansOnRoad, and D53 took 0.6 seconds":
+    D53_PED["1"] > max(D53_PED["4"], D53_PED["5"]) and d53["seconds"] == 0.6,
+    "r58 369: the mock says the scorer keeps the first emptied group in place after a seed cut":
+    "so the first group the cut leaves empty keeps its place and matches nothing" in paper and "empty or equal to an earlier group" not in paper,
+    "r58 370: the mock prints D52 with its fixed words":
+    "the five-seed point lies ``inside the spread'' of each smaller size" in paper and "``shrinks slower than $1/\\sqrt{\\text{seeds}}$''" in paper,
+    "r58 371: the mock prints code audit r44's terms with the route level's middle runs kept":
+    f"the terms are ${R44_KEPT['FullyBlocked']:+.3f}$ and ${R44_KEPT['CustomObstacles']:+.3f}$ (code audit)" in paper,
+    "r59 380: the mock prints D53 with its fixed words and numbers":
+    "``not carried by one run''" in paper and "``small against the interval''" in paper and "``a sizeable part of the" in paper
+    and f"by ${min(D53_LEADS):+.3f}$ to ${max(D53_LEADS):+.3f}$" in paper and f"lead by ${D53_MERGED_LEADS[0]:+.3f}$ and ${D53_MERGED_LEADS[1]:+.3f}$" in paper,
+    "r59 381 and F7: D52's width clause gives the set-up, not a reason, and the 99":
+    "where the bootstrap resamples the subset's pairs at every size (100, or 99 on the seven subsets drawn only from seeds 28 to 30)" in paper,
+    "F6: its claims.tsv gives its report's Total row": (F6_COUNT, F6_VERDICTS["S"], F6_VERDICTS["W"], F6_VERDICTS["U"]) == F6_TOTAL,
+    "F7: its claims.tsv gives its report's Total row, and its recount passed its fix check":
+    (F7_COUNT, F7_VERDICTS["S"], F7_VERDICTS["W"], F7_VERDICTS["U"]) == F7_TOTAL
+    and "fix present True, tag present True" in (F7_DIR / "recount.txt").read_text(),
+    "M1: the ledger's rows run 1 to its count of looks, and the mock counts three looks in H28's own files":
+    M1_ROWS == list(range(1, M1_LOOKS + 1)) and M1_LOCKED_EXCLUDE == 0 and "H28's own files hold three looks" in paper,
+    "cite audits r43 and r44: every use in scope is supported": all(uses[0] == uses[1] and uses[2:] == ("0", "0") for uses in CITE_USES.values()),
 }
 
 
@@ -946,6 +1091,7 @@ def exact_rows():
     d45_report = prose(D45_REPORT)
     d51_report = prose(D51_REPORT)
     d52_report = prose(D52_REPORT)
+    d53_report = prose(D53_REPORT)
     rows = [
         ("docs/STATUS.md", "no 'mock paper (r50), poster and research page carry this'", "the mock paper (r50), poster and research page carry this" not in status),
         ("docs/STATUS.md", "no 'then review r50 of the mock paper'", "then review r50 of the mock paper" not in status),
@@ -1117,6 +1263,41 @@ def exact_rows():
          "recounted by code audit r45" in d52_report and "but that reason is not tested" in d52_report),
         (WHAT_BROKE, "code audit r45's entry on D52's untested reason is there", "the post hoc D52's proposed line gave an untested reason" in broke),
         ("research/research-state.yaml", "H28's note names code audit r45", "code audit r45" in h28_note),
+        # round 16, third merge: reviews r58 and r59, cite audits r43 and r44, code audit r46 of the post hoc D53, F6, F7 and M1
+        ("docs/STATUS.md", "the Next paragraph names review r58, cite audit r43, D53, fact checks F6 and F7 and audit M1 as landed",
+         all(landed(next_said, pattern) for pattern in (r"[Rr]eview r58\b", r"[Cc]ite\s+audit r43\b", r"\bD53\b", r"[Ff]act check F6\b",
+                                                         r"[Ff]act check F7\b", r"[Aa]udit M1\b"))),
+        ("docs/STATUS.md", "names the reports of reviews r58 and r59, cite audits r43 and r44, code audit r46, D53, F6, F7 and M1",
+         all(path in status for path in (REVIEW_R58, REVIEW_R59, CITE_R43, CITE_R44, CODE_AUDIT_R46, D53_REPORT, str(F6_DIR / "report.md"),
+                                         str(F7_DIR / "report.md"), str(M1_DIR / "report.md")))),
+        ("docs/STATUS.md", "the D52 paragraph says review r58 printed it", "Review r58 printed it in the mock paper's Appendix E" in status),
+        ("docs/STATUS.md", "the D53 paragraph says review r59 printed it and code audit r46 keeps it",
+         "Review r59 printed it in the mock paper's Appendix E" in status and "post hoc D53 with separate code (within" in status),
+        ("research/findings.md", "item 1 cites the reports of D53 and code audit r46", D53_REPORT in findings and CODE_AUDIT_R46 in findings),
+        ("research/findings.md", "D52's line says review r58 put it in the mock",
+         any("review r58 put it in the NeurIPS mock paper" in s for s in sentences(findings) if names("D52", s))),
+        ("research/findings.md", "D53's line says code audit r46 recounted it and review r59 put it in the mock",
+         any("recounted by code audit r46" in s and "review r59 put it in the NeurIPS mock paper" in s for s in sentences(findings) if names("D53", s))),
+        ("research/findings.md", "every 'same pairs are resampled' clause gives the 99 (F7)",
+         all("99" in s for s in sentences(findings) if "same pairs are resampled" in s)),
+        (D53_REPORT, "r46 item 1: 'score higher on Animals and PedestriansOnRoad' is gone",
+         "Runs 4 and 5 score higher on Animals and PedestriansOnRoad" not in d53_report),
+        (D53_REPORT, "r46 item 1: the per-unit sentence says which runs, on each unit",
+         "Runs 4 and 5 score higher than runs 0 to 3 on Animals, and higher than runs 0, 2 and 3 on PedestriansOnRoad" in d53_report),
+        (D53_REPORT, "r46 item 2: '0.3 seconds' is gone", "0.3 seconds" not in d53_report),
+        (D53_REPORT, "r46 item 3: 'by about 0.08' is gone", "moves its top-10 lead by about 0.08" not in d53_report),
+        (D53_REPORT, "r46 item 4: 'cannot turn' is gone, and the sentence says not expected",
+         "alone cannot turn" not in d53_report and "More grouping runs like these are not expected to turn H28's `not_shown` into `replicates` on their own." in d53_report),
+        (D53_REPORT, "r46 item 5: the test is said to check points", "its caption point and the three contrasts' points, on both metrics" in d53_report),
+        (D53_REPORT, "r46 item 6: the median sentence is at the point", "At the point, the median of each of these is run 4, run 5 or, for runs 4 + 5, their mean." in d53_report),
+        (D53_REPORT, "r46 item 7: the top-10 comparison is said not to be like for like",
+         "on which seeds are kept. As on the primary, this is not like for like: a single seed holds a fifth of the routes." in d53_report),
+        (WHAT_BROKE, "audit M1's entry on the two looks that were three is there", "hold two looks made after the result; they hold three" in broke),
+        (WHAT_BROKE, "code audit r46's entry on D53's per-unit sentence is there", "but run 1 does too" in broke),
+        (WHAT_BROKE, "the post hoc D53's entry on the top-10 split by grouping run is there", "the order-free lead depends on the run" in broke),
+        (WHAT_BROKE, "fact check F7's entry on the half fix is there", "but kept \"the same pairs\"" in broke),
+        (WHAT_BROKE, "fact check F6's entry on the line stale at landing is there", "was wrong from the second it landed" in broke),
+        ("research/research-state.yaml", "H28's note names D53 and code audit r46", "D53" in h28_note and "code audit r46" in h28_note),
     ]
     for path, text in (("docs/STATUS.md", status), ("research/findings.md", findings)):
         said = sentences(text)
@@ -1140,7 +1321,7 @@ def exact_rows():
 
 
 def kind(path):
-    return "OWNED" if path in OWNED or path in D48_FILES or path in (WHAT_BROKE, D49_REPORT, D50_REPORT, D45_REPORT, D51_REPORT, D52_REPORT) else "PROPOSED"
+    return "OWNED" if path in OWNED or path in D48_FILES or path in (WHAT_BROKE, D49_REPORT, D50_REPORT, D45_REPORT, D51_REPORT, D52_REPORT, D53_REPORT) else "PROPOSED"
 
 
 results = [(kind(path), f"{path}: {text}", " ".join(text.split()) in prose(path).replace("&apos;", "'")) for path, text in NUMBERS]
