@@ -3,6 +3,27 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Code audit r46: D53's run-by-run reading of H28's caption lead recounts
+
+D53 asked whether H28's caption lead over B3-behaviour rests on one of the six grouping runs whose median makes the
+caption row (a grouping run is one pass in which a language model sorts the failure descriptions into about ten groups).
+This audit checked D53 from four sides (`results/h21/code-audit-20261226-r46.md`). The protocol (4e1aa9bb) was committed
+alone, 103 seconds before the code, and `run.py` follows it line by line with no mismatch. A separate scorer
+(`results/h21/code-audit-20261226-r46/recount_r46.py`, numpy and the standard library only, written from the protocol)
+matches all 3,103 stored numbers to 8.9e-16 and all 523 words exactly (measured). A rerun of D53's own code gives the same
+file byte for byte apart from the run time.
+
+- **The answer stands** (measured). Each run leads by +0.0116 to +0.0289, every interval includes 0, leaving one run out
+  moves the lead by at most 0.0005, and the run-to-run range is 0.19 of the interval width. All 63 subsets of runs include
+  0. On top-10 the two runs that put people and animals in one group trail the other four by 0.077.
+- **Two report sentences are wrong.** Run 1, not runs 4 and 5, scores highest on PedestriansOnRoad, and the run took 0.6
+  seconds, not 0.3. Two more need softer words: a four-against-two comparison cannot show the merged group causes the
+  top-10 gap, and "more runs cannot turn `not_shown` into `replicates`" is an inference, so "not expected to" fits.
+- **Call: keep, narrowed in wording.** The audit gives exact replacement text. D52 is already in the mock paper, so D53's
+  Appendix E sentence goes after D51's, and the printed post hoc count moves from 52 to 53 at five lines.
+
+Nothing was applied to D53's files, `research/findings.md`, `docs/STATUS.md` or the paper.
+
 ## 2026-12-25 — Fact check F6: the side documents since F4 hold, apart from one stale count
 
 Fact check F4 (merged 03c395d9, 2026-12-24) checked the side mock paper, the poster and the research page. Since then none of
