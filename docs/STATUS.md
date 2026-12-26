@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-25 PT 11:40 (consistency r15: review r55, the post hoc D50 and code audit r42 of the post hoc D49 carried into the documents outside the mock papers; H29 unchanged)
+Last updated: 2026-12-25 PT 16:40 (consistency r16: review r56, cite audit r41, code audit r43 of the post hoc D50, fact check F5 and the post hoc D51 carried into the documents outside the mock papers; H29 unchanged)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -44,24 +44,32 @@ lead is +0.022 [-0.033, 0.070], so concern 320 is answered on this pool; the tes
 group order the lead is +0.106 [0.033, 0.174], but +0.069 [-0.009, 0.131] without the Animals unit, and size order is not shown to
 score below a random order (`results/h28/check.md`). A new ranking rule for caption groups is not planned: no order of the same
 groups could add more than 0.089, and the evidence does not point to order as the cause.
-**Next:** reviews r50 to r54 put this in the mock paper (29 pages; the body ends on page 9), the poster's and research page's
+**Next:** reviews r50 to r56 put this in the mock paper (29 pages; the body ends on page 9), the poster's and research page's
 sources carry it (62acaeec), and fact check f4 put it in the side mock (d382fb52). Review r53
 (`results/h21/review-20261224-r53.md`, 6fe5ad14) put the post hoc D48 in the mock paper's Appendix E and applied cite audit
 r39's P1 to P4. Review r54 (`results/h21/review-20261224-r54.md`, 7f65f8a6) has landed: it put the post hoc D47, under a label
-that says D47 broke its own stop rule, and the post hoc D49 in Appendix E, so the mock paper now counts 49 reported post hoc
-checks and at least eight more that it does not report. Cite audit r40 (`results/h21/cite-audit-neurips-20261224-r40.md`,
-36c46ad5) has landed: of the 7 claims it checked, 6 are supported and 1 is unverified because the publisher's text is behind a
-bot check; it completed one reference (REFLECT's PMLR pages) and proposes a SEDE sentence that is not applied, because it would
-push Section 6's last bullet onto page 10 (measured by review r55). Review r55 (`results/h21/review-20261225-r55.md`, 22dcd327)
-has landed: it scoped two of the post hoc D48's clauses in Appendix E to the locked score, printed code audit r40's six-seed
-check, and kept the Attaoui et al. sentence with a source comment for Jerry to check; it left the count unchanged. The post hoc
-D48 (bfbcc4ed) has landed, and so has code audit r40 of it (`results/h21/code-audit-20261224-r40.md`, 19351e90). Code audit r41
+that says D47 broke its own stop rule, and the post hoc D49 in Appendix E. Cite audit r40
+(`results/h21/cite-audit-neurips-20261224-r40.md`, 36c46ad5) has landed: of the 7 claims it checked, 6 are supported and 1 is
+unverified because the publisher's text is behind a bot check; it completed one reference (REFLECT's PMLR pages) and proposes a
+SEDE sentence that is not applied, because it would push Section 6's last bullet onto page 10 (measured by review r55; review
+r56 freed no body line). Review r55 (`results/h21/review-20261225-r55.md`, 22dcd327) has landed: it scoped two of the post hoc
+D48's clauses in Appendix E to the locked score, printed code audit r40's six-seed check, and kept the Attaoui et al. sentence
+with a source comment for Jerry to check. Review r56 (`results/h21/review-20261225-r56.md`, 6b944155) has landed: it put the
+post hoc D50 in Appendix E and applied the two items of code audit r42 that touch printed sentences, so the mock paper now
+counts 50 reported post hoc checks and at least eight more that it does not report. Cite audit r41
+(`results/h21/cite-audit-neurips-20261225-r41.md`, d60aa347) has landed: of the 5 claims it checked, 5 are supported, and it
+changed no file; Jaccard 1912 rests on round 7's read, because the publisher's PDF was behind a bot check. Fact check F5
+(`results/h21/factcheck-mock-20261225/report.md`, 3de363be) has landed: of the 427 claims in the mock paper's text changed since
+2026-12-20, 423 are supported and 4 were wrong, and it fixed all 4 in the mock. The post hoc D48 (bfbcc4ed) has landed, and so
+has code audit r40 of it (`results/h21/code-audit-20261224-r40.md`, 19351e90). Code audit r41
 (`results/h21/code-audit-20261224-r41.md`, f9d3ba57) has landed and keeps the post hoc D47 with a narrowed claim. The post hoc
 D49 (below, 932276a1) and health check T2 (below, 0f290b01) have landed. Code audit r42
 (`results/h21/code-audit-20261224-r42.md`, 73916499) has landed and keeps the post hoc D49 (below). The post hoc D50
-(`results/h21/d50-h28-pair-influence/report.md`, a6612e95) has landed (below) and is not yet in the mock paper, where it would
-raise the post hoc count from 49 to 50. The research page's clip title and timeline and the status page's week block do not yet
-carry H28; consistency r15 proposes the edits for Jerry (its patch replaces r14's). Whether the live research page carries any
+(`results/h21/d50-h28-pair-influence/report.md`, a6612e95) has landed (below). Code audit r43
+(`results/h21/code-audit-20261225-r43.md`, 139b29b7) has landed and keeps the post hoc D50 (below). The post hoc D51
+(`results/h21/d51-h28-pair-collapsed/report.md`, b528a6a7) has landed (below) and is not yet in the mock paper, where it would
+raise the post hoc count from 50 to 51. The research page's clip title and timeline and the status page's week block do not yet
+carry H28; consistency r16 proposes the edits for Jerry (its patch replaces r15's). Whether the live research page carries any
 of it was not checked.
 
 **Consistency r11 (~05:30 PT, `results/h21/consistency-20261224-r11/report.md`):** `research/findings.md`, this file and the
@@ -117,7 +125,19 @@ replacement text to that report. The findings line and the mock paper's sentence
 five-seed pool and rescores the stored groups. No single pair carries the lead (+0.013 to +0.031 with one left out), but two
 FullyBlocked pairs hold up three quarters of it, and with three of that type's four pairs gone it is -0.034, mostly because a
 one-route B3-behaviour group then matches half of what is left of the unit. H28 stays `not_shown`; no interval was computed
-under any removal. It is not yet in the mock paper, where it would raise the post hoc count from 49 to 50.
+under any removal. Review r56 printed it in the mock paper's Appendix E. **Code audit r43** (landed 11:54 PT, 139b29b7;
+`results/h21/code-audit-20261225-r43.md`) recounts all 1,570 numbers of the post hoc D50 with separate code (within 8.9e-16) and
+keeps it. An exhaustive search finds greedy's three pairs the only set of up to three pairs that takes the lead to 0 or below;
+with four pairs removed, 80 of 677,040 sets do it with two of FullyBlocked's pairs left in, and every such set of four holds
+`f2d-31` and `f2d-32`. Two sentences of the post hoc D50's report said more than its numbers; consistency r16 applied r43's
+replacement text to that report.
+
+**D51, post hoc and descriptive (landed 12:07 PT 2026-12-25, b528a6a7):** D51
+(`results/h21/d51-h28-pair-collapsed/report.md`, protocol 63a1934e) rescores H28's stored groups with each Fail2Drive pair's
+seed copies counted once. Under the any-copy rule the lead over B3-behaviour is +0.021 [-0.049, 0.072] (+0.021 [-0.027, 0.062]
+by route). The protocol's fixed headline, "sign flips", comes only from caption minus B3-infraction, which moves from -0.0002 to
++0.004. FullyBlocked then counts against the caption row (term +0.014 to -0.009), because B3-behaviour's one-route `f2d-30`
+group holds a quarter of the unit, and CustomObstacles carries more than the whole lead. H28 stays `not_shown`.
 
 **Health check T2 (landed 20:22 PT, 0f290b01; `results/h21/test-health-20261224-t2/report.md`, measured):** at 16ef150a the
 suite has no real failure (1463 passed, 3 sandbox-only failures that pass outside it); the post hoc D45 to D48 rerun with

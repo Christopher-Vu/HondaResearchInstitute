@@ -8,6 +8,46 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-25 — The post hoc D51's fixed headline read "sign flips" from a contrast 0.0002 below zero
+
+Expected: the post hoc D51's fixed headline, which rescores H28's groups with each Fail2Drive pair's seed copies counted
+once, says whether the caption row moves against its rivals. What happened (D51, `results/h21/d51-h28-pair-collapsed/report.md`,
+measured): the locked lead over B3-behaviour moved by +0.0007 (0.01 of its half-width), but the headline is "sign flips",
+because caption minus B3-infraction sat at -0.0002 and moved to +0.0038 (0.11 of its half-width), inside an interval that
+includes 0 at both levels. Under the same rule FullyBlocked turns against the caption row (term +0.014 to -0.009) through
+B3-behaviour's one-route `f2d-30` group, the group that the post hoc D50 found deciding the sign only after three pairs were
+removed. Separately, D51's proposed findings line printed the pair-level lead as +0.022, a second rounding of the report's
++0.0215 for a stored +0.02146. What we did: consistency r16's findings line gives +0.021 [-0.049, 0.072] from `results.json` and
+says that the headline comes only from the B3-infraction contrast. A sign rule on a point needs a size beside it, and a
+three-decimal number should be rounded from the stored value, not from a four-decimal print.
+
+---
+
+## 2026-12-25 — The post hoc D50's report said the restrict wording did not matter, and one sentence held only up to three pairs
+
+Expected: the post hoc D50's report, whose every number recounts, states its claims as narrowly as its numbers. What happened
+(code audit r43, `results/h21/code-audit-20261225-r43.md`, measured): two sentences said more. "The lead turns negative only
+when three of FullyBlocked's four scenarios are gone" holds for every set of up to three pairs, but 80 of the 677,040 sets of four
+turn it negative with two of FullyBlocked's pairs left in. The deviation note said that the protocol's two descriptions of the
+restrict reading do not differ for `f2d-30`; under the literal wording `f2d-30`'s shift is +0.0149, not +0.0073, it becomes the
+top pair, and the protocol's agreement test would read "differ". No number, description or locked word changes. What we did:
+consistency r16 applied r43's replacement text to D50's report and put r43's exhaustive search in the findings line. A
+greedy search's "only when" needs an exhaustive check or a scope, and a deviation note should be scored, not argued.
+
+---
+
+## 2026-12-25 — "At most 0.27" for a fall of 0.2711, in the mock paper, the findings file and D45's report
+
+Expected: a bound rounded to two decimals is still a bound. What happened (fact check F5,
+`results/h21/factcheck-mock-20261225/report.md`, measured): without PedestriansOnRoad the infraction log falls by 0.2711 on seeds
+27 + 29 (2.0764 to 1.8054, `results/h21/unit-reliance/results.json`), so "at most 0.27" is false by a hair. F5 found it in the
+mock paper; the same words were in `research/findings.md` item 8 and in D45's report, its source. No consistency round caught
+them: their rows test that a printed text is there, and a number check that rounds the source to the printed precision passes a
+bound that is false. What we did: F5 fixed the mock ("at most about 0.27"); consistency r16 fixed the findings line and D45's report, and its check now
+compares the printed bound with the unrounded fall. Judge an inequality on the unrounded value.
+
+---
+
 ## 2026-12-25 — D50's greedy set turned H28's lead negative mostly through a one-route B3-behaviour group
 
 Expected: the post hoc D50's greedy search, which removes Fail2Drive pairs one at a time until the caption lead over
