@@ -1,0 +1,14 @@
+base c758ef60; F5 fb45acbd; claims 51: S 50, W 1, U 0
+  Section 4.2: 2 claims, S 2, W 0, U 0
+  Section 6: 3 claims, S 3, W 0, U 0
+  App. E, H28: 41 claims, S 40, W 1, U 0
+  App. G: 3 claims, S 3, W 0, U 0
+  App. H (Timeline): 1 claims, S 1, W 0, U 0
+  Checklist 7: 1 claims, S 1, W 0, U 0
+count: 52 reported (41 listed + fixed-units + D44, D45, H28 round 2 + D46-D52; protocols present True; unnamed [])
+unreported: 8 of r54's 8 still unprinted with protocols; D53 (protocol 4e1aa9bb, 2026-12-25 21:35 PT) unprinted True; so 9 unreported {'h27-pair-influence': True, 'h27-three-seed-resample-key': True, 'h27-three-seed-seed-repeat': True, 'h27-three-seed-rank-transfer': True, 'h27-three-seed-unit-size': True, 'h27-three-seed-unit-decomp': True, 'h27-unit-decomp': True, 'median-reversal': True}
+order: H28 result 6bbb8252 2026-12-24 01:48:28; d46 protocol 5d733478 12-24 05:28 alone True, run.py 23845874 12-24 05:37, report True; d47 protocol 0e5bb005 12-24 10:07 alone True, run.py ded51e37 12-24 15:07, report True; d48 protocol ff9cc553 12-24 10:10 alone True, run.py 358e022a 12-24 10:13, report True; d49 protocol fb468311 12-24 20:08 alone True, run.py e14aca26 12-24 20:11, report True; d50 protocol e1da2892 12-24 20:27 alone True, run.py 4ff45df7 12-25 01:19, report True; d51 protocol 63a1934e 12-25 11:39 alone True, run.py 77ead20f 12-25 11:40, report True; d52 protocol 273598c3 12-25 16:32 alone True, run.py ac88ed2a 12-25 16:33, report True
+changed printed lines 29: [722, 1148, 1741, 1758, 1764, 1765, 1766, 1768, 1769, 1770, 1771, 1772, 1785, 1787, 1790, 1791, 1792, 1793, 1795, 1796, 1797, 1798, 1799, 1801, 1802, 1803, 2298, 2560, 2696]
+covered by a row 28, layout [1785], uncovered []
+W main.tex:1770 the same pairs are resampled at every size | printed 'with the same pairs' | source 100 pairs on 24 subsets, 99 on 7 (28, 28+29, 28+29+30, 28+30, 29, 29+30, 30): one pair is absent from every subset drawn only from seeds 28 to 30 | results/h21/d52-h28-seed-count/results.json:212; docs/research/experiments/d52-h28-seed-count/protocol.md:69
+fix main.tex:1770: wrong phrase in base True, gone from tree True, fix present True, tag present True
