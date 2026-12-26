@@ -47,6 +47,28 @@ caption-sized random groups; why its interval includes 0 is a question of route 
 `not_shown`. The report (`results/h21/d54-h28-size-null/report.md`) proposes one line for `research/findings.md` and one for the
 mock paper's Appendix E (post hoc count 53 to 54); neither is applied. Three `tests/test_savio_runtime.py` tests fail in this
 laptop's sandbox because it refuses local port binding; they are unrelated to D54.
+## 2026-12-26 — Review r60: the mock paper now says how many times H28's pool was looked at
+
+H28 is the one locked retest of the caption method on fresh SimLingo drives, and its answer is "not shown" (+0.021
+[-0.027, 0.062]). Since then many post hoc analyses have scored the same pool, and some put an interval above 0 on another
+metric or a slice of the pool. Audit M1 counted them in a ledger: 18 looks, all 12 intervals on the locked lead include 0,
+and 13 looks put some other interval above 0. The paper printed the parts but never the total, so a reader could not weigh
+each above-0 number against how many tries it came from. This round (`results/h21/review-20261226-r60.md`) fixed that and
+applied code audit r46's wording fix for D53.
+
+- **Appendix E now gives the count** (from M1's ledger, as "at least 18", since the ledger is a floor). It says that all
+  12 locked-lead intervals include 0, that H28 stays "not shown", and that every top-10 number in the paragraph re-cuts one
+  post hoc look rather than adding a new result. Appendix G's top-10 sentence now says that the lead depends on the grouping
+  run (D53) and points to that count.
+- **D53's top-10 clause no longer reads as a cause.** It still gives the points of the two runs that merge people and
+  animals and of the other four, and it now says that four runs against two do not show that the merge causes the gap.
+- **One attribution fix.** The reverse-name tie order is code audit r37's, not part of H28's third look, and now says so.
+- **r46 closes D53's open recount** (3,103 numbers to 8.9e-16). Every printed D53 number holds. F7's one fix also holds.
+
+Measured build: 30 pages (was 29). The body still ends on page 9 at 707.1 pt with the same text, and there are 0 undefined
+references and 0 overfull boxes. The new lines push Appendix H to page 27 and leave page 26 one third empty, a choice this
+round accepted rather than cut other sentences. Left open: D54 (another worker) needs a ledger row before it is printed, and
+`research/findings.md` and `docs/STATUS.md` still give the old count of 49 (for the consistency round).
 
 ## 2026-12-26 — Code audit r46: D53's run-by-run reading of H28's caption lead recounts
 
