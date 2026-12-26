@@ -1,5 +1,5 @@
-"""Consistency round 16: do the documents outside the mock papers agree with reviews r56 to r59, cite audits r41 to r44,
-code audits r43 to r46 of the post hoc D50 to D53, fact checks F5 to F7, audit M1 and the post hoc D51 to D53?
+"""Consistency round 16: do the documents outside the mock papers agree with reviews r56 to r60, cite audits r41 to r45,
+code audits r43 to r47, fact checks F5 to F7, audit M1, W1's report fixes and the post hoc D51 to D54?
 
 Run from the repository root: python results/h21/consistency-20261225-r16/check.py
 Round 15's check, carried forward, with round 16's additions (16 to 26). 22 to 26 came with the merge of main at 7daa19a7:
@@ -34,6 +34,17 @@ Round 15's check, carried forward, with round 16's additions (16 to 26). 22 to 2
 30. Review r57's header row ("D46 to D51 name six checks") now asks for the header of every printed tracked check, which
     r58 and r59 raised to seven and eight. Reviews r58 and r59 and F7 and M1 are checked against the mock (FACT).
 31. A "same pairs are resampled" clause outside the mock must give the 99 (fact check F7).
+32. Fourth merge (main at 7cd3d34d): review r60, cite audit r45, code audit r47 (a second count of H28's looks), the post
+    hoc D54, which the mock does not print yet, and W1, which applied code audits r44 to r46's text to D51 to D53's reports.
+    D54's numbers equal its results.json, r47's counts its ledger.tsv, r60's fixes are in the mock (FACT); code audit r37's
+    reverse tie order is labelled post hoc in findings.md and STATUS.md (r47). The landed rows name r59, r60, cite audits
+    r44 and r45, code audits r46 and r47, D54 and W1, so they keep asking once newer reports become the latest.
+33. Run numbers: D51's middle runs are named by the caption file's `run` field (0 to 5), as in D47 and D53, not by code audit
+    r44's list places (1 to 6), which r16 had copied (W1 found it). A FACT row checks that r44's per-run scores are D53's runs
+    in that order and that r44's route-level middle runs are D53's two middle caption points.
+34. A report's "## Corrections" list is a log that quotes the old text on purpose (W1's, at the end of D51 to D53's reports),
+    so every row on those reports reads the text above it, and a row checks that the list is the last section.
+35. The comparison table is a proposed file now: this round does not edit it, and r47's label for it is in proposals.patch.
 Round 15's additions (11 to 15):
 11. D50's printed numbers in findings.md and STATUS.md equal its results.json, and its claims are rechecked there and in the
     stored B3-behaviour groups.
@@ -73,7 +84,7 @@ from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).parent
-OWNED = ["research/findings.md", "docs/STATUS.md", "docs/research/comparison-table.md"]
+OWNED = ["research/findings.md", "docs/STATUS.md"]  # r16: the comparison table is public, so its edits are proposed
 D48_DIR = Path("results/h21/d48-h28-metric-interval")
 D48_FILES = [str(D48_DIR / name) for name in ("report.md", "check.py", "check.log")]  # code audit r40's W1 to W7, applied here
 D49_REPORT = "results/h21/d49-h28-other-rivals/report.md"  # code audit r42's sentence changes, applied here
@@ -87,7 +98,9 @@ PROPOSED = [
     "docs/mock-paper/main.tex",
     "research/research-state.yaml",
     "docs/research/experiments/plant-fourth-model/plan.md",
+    "docs/research/comparison-table.md",
 ]
+CORRECTIONS = "\n## Corrections (W1, 2026-12-26)\n"  # r16: a log at the end of D51 to D53's reports that quotes the old text
 WHAT_BROKE = "docs/WHAT_BROKE.md"  # a log of past slips: exact rows and per-entry labels only
 
 
@@ -119,6 +132,8 @@ def word(interval):
 def prose(path):
     """Text a reader sees, as one line: no LaTeX comments, no markup, no embedded images."""
     raw = Path(path).read_text()
+    if path in (D51_REPORT, D52_REPORT, D53_REPORT):
+        raw = raw.split(CORRECTIONS)[0]  # r16: W1's list of what it changed is not the report's claim
     if path.endswith(".md"):
         raw = re.sub(r"^(\s*)> ?", r"\1", raw, flags=re.M)  # r16: a quoted proposed line reads as one text across its line breaks
     if path.endswith(".tex"):
@@ -280,6 +295,11 @@ D53_REPORT = "results/h21/d53-h28-run-count/report.md"  # r16: code audit r46's 
 F6_DIR = Path("results/h21/factcheck-f6")
 F7_DIR = Path("results/h21/factcheck-mock-20261226-f7")
 M1_DIR = Path("results/h21/m1-h28-posthoc-chain")
+REVIEW_R60 = "results/h21/review-20261226-r60.md"
+CITE_R45 = "results/h21/cite-audit-20261226-r45.md"
+CODE_AUDIT_R47 = "results/h21/code-audit-20261226-r47.md"
+D54_REPORT = "results/h21/d54-h28-size-null/report.md"
+W1_REPORT = "results/h21/w1-report-fixes-20261226.md"
 
 # The post hoc count, read from the NeurIPS mock's visible text (comments dropped) each run, never typed in here.
 paper = prose("docs/mock-paper/neurips/main.tex")
@@ -437,8 +457,26 @@ R44_CHANGE = {unit[4:]: D51_TERMS["any"][unit] - D51_TERMS["route"][unit] for un
 R44_OFFSET = -R44_CHANGE["CustomObstacles"] / R44_CHANGE["FullyBlocked"]
 R44_KEPT = {unit[4:]: cell["term"] for unit, cell in r44["route_middle_runs_kept"]["units"].items()}
 R44_CO_RUNS = r44["route_middle_runs_kept"]["units"]["F2D_CustomObstacles"]["per_run"]
-R44_MIDDLE_ROUTE, R44_MIDDLE_PAIR = (" and ".join(map(str, r44["caption_middle_runs"][level])) for level in ("route", "any"))
+# r16: r44 names a run by its place in its lists, from 1; the reports name it by the caption file's `run` field, from 0 (W1)
+AXES_RUNS = [entry["run"] for entry in load("results/h28/axes-s27-31.json")["H25_caption_cluster"]]
+R44_PLACES = {level: r44["caption_middle_runs"][level] for level in ("route", "any")}
+R44_PLACE_ROUTE, R44_PLACE_PAIR = (" and ".join(map(str, R44_PLACES[level])) for level in ("route", "any"))
+R44_MIDDLE_ROUTE, R44_MIDDLE_PAIR = (" and ".join(str(AXES_RUNS[place - 1]) for place in R44_PLACES[level]) for level in ("route", "any"))
 R44_CO_MOVES = [pair - route for route, pair in zip(R44_CO_RUNS["route"], R44_CO_RUNS["any"])]
+
+
+def run_names(runs):
+    """'run 4', 'runs 4 and 5', 'runs 0 to 3' (a run of three or more in a row) or 'runs 0, 2 and 3'."""
+    runs = list(runs)
+    if len(runs) == 1:
+        return f"run {runs[0]}"
+    if len(runs) > 2 and runs == list(range(runs[0], runs[-1] + 1)):
+        return f"runs {runs[0]} to {runs[-1]}"
+    return "runs " + ", ".join(map(str, runs[:-1])) + f" and {runs[-1]}"
+
+
+R44_RISE = [run for run, move in zip(AXES_RUNS, R44_CO_MOVES) if move > 0]
+R44_FALL = [run for run, move in zip(AXES_RUNS, R44_CO_MOVES) if move < 0]
 D51_B3_ANIMALS = [d51["cells"][level]["rank_averaged"]["rows"]["B3_behaviour"]["per_unit"]["F2D_Animals"] for level in ("route", "any")]
 D51_TAUS = [reading["tau_b"] for reading in D51_READ.values()]
 D51_TAUS_FOUR = [reading["tau_b_question_rows"] for reading in D51_READ.values()]
@@ -526,6 +564,18 @@ CITE_USES = {path: re.search(r"(\d+) citation uses are in scope:.*?(\d+) support
                              prose_text(Path(path).read_text()), re.S).groups() for path in (CITE_R43, CITE_R44)}
 
 
+# D54: random members in the caption row's own group sizes (null), rank-averaged; code audit r47's ledger; cite audit r45
+d54 = load("results/h21/d54-h28-size-null/results.json")
+D54_RA = d54["readings"]["rank_averaged"]
+D54_NULL = D54_RA["null"]
+D54_PLACES = D54_RA["places"]
+R47_ROWS = [row for row in csv.DictReader(Path("results/h21/code-audit-20261226-r47/ledger.tsv").open(), delimiter="\t") if row["id"].isdigit()]
+R47_LOCKED = sum(not row["locked_cell"].startswith("none") for row in R47_ROWS)
+R47_ABOVE = sum(row["above0_for_captions"].startswith("yes") for row in R47_ROWS)
+CITE_USES[CITE_R45] = re.search(r"(\d+) citation uses are in scope:.*?(\d+) uses supported, (\d+) partly, (\d+) unsupported",
+                                prose_text(Path(CITE_R45).read_text()), re.S).groups()
+
+
 def h28_post_hoc_checks():
     """The post hoc checks on H28, read from the result folders: report titled '# D<n>:', label says post hoc and names H28."""
     found = []
@@ -598,7 +648,7 @@ NUMBERS = [
     ("research/findings.md", f"the lead barely moves ({NO_PED})"),
     ("research/findings.md", f"captions lead by {OF}, but not without the Animals unit ({OF_ANIMALS})"),
     ("research/findings.md", f"({orders['random_order'][0]:.3f} against {orders['as_ranked'][0]:.3f}; post hoc"),
-    ("research/findings.md", f"with the reverse order on ties the lead is {TIES}"),
+    ("research/findings.md", f"with the reverse order on ties (post hoc) the lead is {TIES}"),  # r16: r47's label
     ("research/findings.md", f"leaving one out moves it by {SEED_RANGE}"),
     ("research/findings.md", f"(share {SHARE}; without it the lead is {NO_CUSTOM}, a locked secondary of H28)"),
     ("research/findings.md", f"(caption ratio {RATIO_PED})"),
@@ -624,7 +674,7 @@ NUMBERS = [
     ("docs/STATUS.md", f"could add more than {GAIN:.3f}"),  # replaces round 11's two-decimal row
     ("docs/STATUS.md", f"B3-behaviour on seeds 27 to 29 is {B3_27_29:.3f}, not 0.150"),
     ("docs/STATUS.md", f"the best order could add {GAIN:.3f}, not 0.090"),
-    ("docs/STATUS.md", f"the reverse order gives {TIES} on the primary pool"),
+    ("docs/STATUS.md", f"the reverse order (post hoc) gives {TIES} on the primary pool"),  # r16: r47's label
     ("docs/STATUS.md", f"one unit, CustomObstacles, does on all three fresh pools ({NO_CUSTOM} without it)"),
     ("docs/STATUS.md", f"top-1 ({TOP1}) and top-5 ({TOP5}) also include 0"),
     ("docs/STATUS.md", f"only top-10 is above 0 ({TOP10}, H28's post hoc order-free number)"),
@@ -707,15 +757,18 @@ NUMBERS = [
     ("docs/STATUS.md", f"Of {R44_CHECKED} checks on its report, {R44_HOLD} hold. The pair-level lead is {D51_PRIMARY['B3_behaviour']['pair'][0]:+.4f}, "
                        f"which is {D51_PRIMARY['B3_behaviour']['pair'][0]:+.3f} at three decimals"),
     ("docs/STATUS.md", f"offsets {R44_OFFSET:.0%} of FullyBlocked's"),
-    ("docs/STATUS.md", f"(with the route level's runs {R44_MIDDLE_ROUTE} kept, the terms are {R44_KEPT['CustomObstacles']:+.3f} and {R44_KEPT['FullyBlocked']:+.3f})"),
+    ("docs/STATUS.md", f"(with the route level's runs {R44_MIDDLE_ROUTE} kept, the terms are {R44_KEPT['CustomObstacles']:+.3f} and {R44_KEPT['FullyBlocked']:+.3f}; "
+                       f"r44 numbers the runs from 1 and calls them {R44_PLACE_ROUTE})"),  # r16: W1's numbering
     (D51_REPORT, f"offsets about 70% of that change ({R44_CHANGE['CustomObstacles']:+.4f} against {R44_CHANGE['FullyBlocked']:+.4f})"),
     (D51_REPORT, f"Animals moves the lead by {R44_CHANGE['Animals']:+.4f}, because B3-behaviour rises from {D51_B3_ANIMALS[0]:.3f} to {D51_B3_ANIMALS[1]:.3f} "
                  f"there, and PedestriansOnRoad ({R44_CHANGE['PedestriansOnRoad']:+.4f}), RightConstruction ({R44_CHANGE['RightConstruction']:+.4f}) and "
                  f"BadParking ({R44_CHANGE['BadParking']:+.4f}) move it the other way (code audit r44)"),
-    (D51_REPORT, f"The two middle runs are runs {R44_MIDDLE_ROUTE} at route level and runs {R44_MIDDLE_PAIR} at pair level. With runs {R44_MIDDLE_ROUTE} "
+    (D51_REPORT, f"The two middle runs are runs {R44_MIDDLE_ROUTE} at route level and runs {R44_MIDDLE_PAIR} at pair level. Runs are numbered "
+                 f"{AXES_RUNS[0]} to {AXES_RUNS[-1]} by the `run` field of `results/h28/axes-s27-31.json`, as in D47 and D53; code audit r44 counts "
+                 f"from 1 and calls them {R44_PLACE_ROUTE}, and {R44_PLACE_PAIR}. With runs {R44_MIDDLE_ROUTE} "
                  f"kept at pair level, CustomObstacles' term is {R44_KEPT['CustomObstacles']:+.4f} and FullyBlocked's {R44_KEPT['FullyBlocked']:+.4f}"),
-    (D51_REPORT, f"four caption runs rise, by {min(m for m in R44_CO_MOVES if m > 0):.3f} to {max(R44_CO_MOVES):.3f}, and two fall, by "
-                 + " and ".join(f"{-m:.3f}" for m in R44_CO_MOVES if m < 0)),
+    (D51_REPORT, f"On CustomObstacles {run_names(R44_RISE)} rise, by {min(m for m in R44_CO_MOVES if m > 0):.3f} to {max(R44_CO_MOVES):.3f}, and "
+                 f"{run_names(R44_FALL)} fall, by " + " and ".join(f"{-m:.3f}" for m in R44_CO_MOVES if m < 0) + " (code audit r44)"),
     (D51_REPORT, f"The caption row leads B3-behaviour by {D51_PRIMARY['B3_behaviour']['route'][0]:+.4f} at route level and by "
                  f"{D51_PRIMARY['B3_behaviour']['pair'][0]:+.4f} at pair level"),
     (D51_REPORT, f"then carries more than the whole lead ({D51_CO:+.3f} of {D51_PRIMARY['B3_behaviour']['pair'][0]:+.3f})"),
@@ -773,6 +826,19 @@ NUMBERS = [
                        f"{F7_VERDICTS['W']} was wrong"),
     ("docs/STATUS.md", f"its ledger counts {M1_LOOKS} looks at H28's pool after the locked read; all {M1_LOCKED} intervals they put on the locked "
                        f"contrast include 0, and {M1_ABOVE} looks put some other interval above 0"),
+    # round 16, fourth merge: D54, code audit r47 and cite audit r45
+    ("research/findings.md", f"the caption row scores {D54_NULL['quantiles']['50']:.3f} "
+                             f"{span(D54_NULL['quantiles']['2.5'], D54_NULL['quantiles']['97.5'])}, near B1 random ({D54_PLACES['B1_random']['value']:.3f}), "
+                             f"and no draw reaches B3-behaviour ({D54_PLACES['B3_behaviour']['value']:.3f}) or the real row ({D54_PLACES['caption']['value']:.3f})"),
+    ("research/findings.md", f"the members add {D54_RA['members_part']:+.3f} over that null, and the sizes alone fall {-D54_RA['sizes_part']:.3f} short of behaviour"),
+    ("research/findings.md", f"random members ({d54['null_draws']:,} draws)"),
+    ("docs/STATUS.md", f"Over {d54['null_draws']:,} draws that null row scores {D54_NULL['quantiles']['50']:.3f} {span(D54_NULL['quantiles']['2.5'], D54_NULL['quantiles']['97.5'])}, "
+                       f"near B1 random ({D54_PLACES['B1_random']['value']:.3f}), against {D54_PLACES['caption']['value']:.3f} for the real caption row and "
+                       f"{D54_PLACES['B3_behaviour']['value']:.3f} for B3-behaviour"),
+    ("docs/STATUS.md", f"it holds the {d54['routes']} routes fixed"),
+    ("docs/STATUS.md", f"under M1's own rule it counts at least {len(R47_ROWS)} looks, not {M1_LOOKS}"),
+    ("docs/STATUS.md", f"all {R47_LOCKED} intervals they put on the locked contrast include 0, and {R47_ABOVE} looks put some interval above 0"),
+    ("docs/STATUS.md", f"which found {CITE_USES[CITE_R45][1]} more uses supported"),
     ("research/research-state.yaml", f"caption minus B3-behaviour {LEAD}"),
     ("research/research-state.yaml", f"second description round {R2}"),
     ("research/research-state.yaml", f"order-free {OF}"),
@@ -1014,7 +1080,29 @@ FACTS = {
     and "fix present True, tag present True" in (F7_DIR / "recount.txt").read_text(),
     "M1: the ledger's rows run 1 to its count of looks, and the mock counts three looks in H28's own files":
     M1_ROWS == list(range(1, M1_LOOKS + 1)) and M1_LOCKED_EXCLUDE == 0 and "H28's own files hold three looks" in paper,
-    "cite audits r43 and r44: every use in scope is supported": all(uses[0] == uses[1] and uses[2:] == ("0", "0") for uses in CITE_USES.values()),
+    "cite audits r43 to r45: every use in scope is supported": all(uses[0] == uses[1] and uses[2:] == ("0", "0") for uses in CITE_USES.values()),
+    # round 16, fourth merge: D54, code audit r47, review r60
+    "D54 is labelled post hoc, descriptive and not a significance test, and its gate passed with H28's lead":
+    all(w in d54["label"] for w in ("post hoc", "descriptive", "not a significance test")) and d54["gate"]["largest_difference"] < 1e-4
+    and all(abs(a - b) < 1e-4 for a, b in zip([d54["gate"]["lead"]["delta"], *d54["gate"]["lead"]["interval"]],
+                                              [h28["rows"]["caption"]["minus_B3_behaviour"]["delta"], *h28["rows"]["caption"]["minus_B3_behaviour"]["interval"]])),
+    "D54: no null draw reaches the caption row or B3-behaviour, and B1 random is inside the null":
+    D54_PLACES["caption"]["at_or_above_count"] == 0 == D54_PLACES["B3_behaviour"]["at_or_above_count"] and D54_PLACES["B1_random"]["word"] == "inside the null"
+    and d54["answer"] == "the lead does not come from the sizes",
+    "D54: the members' part and the sizes' part sum to the lead": abs(D54_RA["members_part"] + D54_RA["sizes_part"] - D54_RA["lead"]) < 1e-12,
+    "r47: the ledger's looks are numbered 1 to N and more than M1's; every locked-cell interval includes 0":
+    [int(row["id"]) for row in R47_ROWS] == list(range(1, len(R47_ROWS) + 1)) and len(R47_ROWS) > M1_LOOKS
+    and all("include" in row["locked_cell"] or "not_shown" in row["locked_cell"] or "keep" in row["locked_cell"] for row in R47_ROWS if not row["locked_cell"].startswith("none")),
+    "r60 389 to 393: the mock counts the looks, frames top-10 as one look, softens D53's merge clause and gives the tie order to r37":
+    "at least 18\nanalyses looked at this pool after the result".replace("\n", " ") in paper and "so none of them is a separate result" in paper
+    and "with four runs against two this does not show that the merge causes the gap (code audit)" in paper,
+    # round 16, fourth merge: the run numbers W1 found (r44 counts list places from 1, the caption file's `run` field from 0)
+    "run numbers: the caption file's runs are 0 to 5 and are D53's; r44's per-run scores are those runs in order; r44's route-level middle runs are D53's middle two":
+    AXES_RUNS == list(range(len(AXES_RUNS))) == sorted(map(int, D53_RUNS))
+    and all(abs(cell["per_run"]["route"][place] - D53_RUNS[str(run)]["per_unit_point"]["rank_averaged"][d53["units"].index(unit)]) < 1e-12
+            for unit, cell in r44["route_middle_runs_kept"]["units"].items() for place, run in enumerate(AXES_RUNS))
+    and sorted(str(AXES_RUNS[place - 1]) for place in R44_PLACES["route"])
+    == sorted(sorted(D53_RUNS, key=lambda run: D53_RUNS[run]["rank_averaged"]["caption"])[len(D53_RUNS) // 2 - 1:len(D53_RUNS) // 2 + 1]),
 }
 
 
@@ -1298,7 +1386,33 @@ def exact_rows():
         (WHAT_BROKE, "fact check F7's entry on the half fix is there", "but kept \"the same pairs\"" in broke),
         (WHAT_BROKE, "fact check F6's entry on the line stale at landing is there", "was wrong from the second it landed" in broke),
         ("research/research-state.yaml", "H28's note names D53 and code audit r46", "D53" in h28_note and "code audit r46" in h28_note),
+        # round 16, fourth merge: review r60, cite audit r45, code audit r47 and the post hoc D54
+        ("docs/STATUS.md", "the Next paragraph names reviews r59 and r60, cite audits r44 and r45, code audits r46 and r47, D54 and W1 as landed",
+         all(landed(next_said, pattern) for pattern in (r"[Rr]eview\s+r59\b", r"[Rr]eview\s+r60\b", r"[Cc]ite\s+audit\s+r44\b", r"[Cc]ite\s+audit\s+r45\b",
+                                                        r"[Cc]ode\s+audit\s+r46\b", r"[Cc]ode\s+audit\s+r47\b", r"\bD54\b", r"\bW1\b"))),
+        ("docs/STATUS.md", "names the reports of review r60, cite audit r45, code audit r47 and D54",
+         all(path in status for path in (REVIEW_R60, CITE_R45, CODE_AUDIT_R47, D54_REPORT))),
+        ("docs/STATUS.md", "the D54 paragraph says it is not a significance test", "It is not a significance test, because" in status),
+        ("research/findings.md", "item 1 cites D54's report", D54_REPORT in findings),
+        (WHAT_BROKE, "code audit r47's entry on the missed look is there", "audit M1's ledger missed one look" in broke),
+        ("research/research-state.yaml", "H28's note names D54", "D54" in h28_note),
+        # round 16, fourth merge: W1 applied r44 to r46's text to the reports; its run numbers
+        ("docs/STATUS.md", "names W1's report", W1_REPORT in status),
+        ("docs/STATUS.md", "the D51, D52 and D53 paragraphs say W1 applied r44's, r45's and r46's text to the reports",
+         all(f"W1 applied r{n}'s replacement text to that report" in status for n in (44, 45, 46))
+         and not re.search(r"[Cc]onsistency r16 applied r4[4-6]'s replacement text", status)),
+        (WHAT_BROKE, "code audits r44 to r46's entries say W1 applied their text to the reports",
+         all(f"W1 applied r{n}'s replacement text to D5{n - 43}'s report" in broke for n in (44, 45, 46))),
+        (WHAT_BROKE, "the entry on r44's run numbers is there", "copied code audit r44's run numbers, which count from 1" in broke),
+        (WHAT_BROKE, "code audit r44's entry names the middle runs from 0",
+         f"runs {R44_MIDDLE_ROUTE} at route level and runs {R44_MIDDLE_PAIR} at pair level (numbered" in broke),
     ]
+    rows += [(path, f"r44's run names ({R44_PLACE_ROUTE}) come with 'from 1'", all("from 1" in s for s in sentences(prose(path)) if R44_PLACE_ROUTE in s))
+             for path in ("docs/STATUS.md", "research/findings.md", D51_REPORT)]
+    rows += [(path, "W1's Corrections list is there and is the last section",
+              CORRECTIONS in (raw := Path(path).read_text()) and "\n## " not in raw.split(CORRECTIONS)[1]) for path in (D51_REPORT, D52_REPORT, D53_REPORT)]
+    rows += [(path, "code audit r37's reverse tie order is labelled post hoc (r47)", all("post hoc" in s for s in sentences(prose(path)) if TIES in s))
+             for path in OWNED + ["docs/research/comparison-table.md"]]
     for path, text in (("docs/STATUS.md", status), ("research/findings.md", findings)):
         said = sentences(text)
         rows += [(path, f"says {name} is not yet in the mock", any(re.search(NOT_YET, s) for s in said if names(name, s)))
