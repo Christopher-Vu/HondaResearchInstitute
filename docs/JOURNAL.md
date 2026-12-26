@@ -3,6 +3,26 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — D55: H28's rival rows also score far above their own group sizes
+
+D54 showed that H28's caption row scores far above a *size-matched null*: the same groups, in the same order and with the same
+number of routes on every seed, but filled with random failing routes. It placed B3-behaviour (the speed-and-stop grouping
+that H28 locked as the rival) only in the caption row's null. D55 gives each rival row, B3-behaviour and B3-infraction (the
+infraction log), a null of its own shape. This is post hoc and descriptive, not a significance test, and it cannot change H28's
+locked `not_shown`. The protocol (83e6b9a6) was committed before the code (9411f8fd) and before any number.
+
+- **Both rivals sit above every one of 10,000 draws of their own null** (measured): B3-behaviour 0.147 against 0.069
+  [0.063, 0.082], B3-infraction 0.168 against 0.073 [0.065, 0.084]. The caption's null (D54) was 0.073, so all three nulls sit
+  at about the same level.
+- **Margins over the nulls tell the same story as raw scores** (points, no interval): the caption row's margin beats
+  B3-behaviour's by +0.017 of its +0.021 lead, and matches B3-infraction's (+0.0004), so the tie stays a tie.
+- **The rival groups overlap**, which D54's code refuses. D55 groups routes by the set of groups holding them and passes those
+  classes to D54's relabelling, imported. On disjoint groups this is exactly D54's rule (tested).
+
+The gate matched 22 committed values from H28, D49 and D54 to 5.6e-17. Lines for `research/findings.md` and the mock paper's
+Appendix E are proposed in `results/h21/d55-h28-rival-size-null/report.md` and not applied. Under code audit r47's count this is
+look 20 at H28's pool, or look 21 if D54 is entered too.
+
 ## 2026-12-26 — Cite audit r45: no new citation since r44, and Babu, Panda, Tas and RoboART hold in full text
 
 This round checked the citations in the NeurIPS mock paper that changed since cite audit r44, plus the four uses whose
