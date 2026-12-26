@@ -26,7 +26,7 @@ any UniAD file.
    and 0.302 on PedestriansOnRoad, against 0.414 to 0.448. The spread is 0.0875, q = 0.62, *a sizeable part of the interval*, and
    the run SD about equals the bootstrap SD (ratio 1.02). The six-run top-10 lead (+0.106 [0.033, 0.174]) is still *not carried by one run*,
    since leaving one out gives +0.104 or +0.108. But 7 of the 63 subsets include 0: run 4 alone, run 5 alone, runs 4 + 5, and
-   runs 4 + 5 with any one other run. In each of these the median falls on run 4 or run 5.
+   runs 4 + 5 with any one other run. At the point, the median of each of these is run 4, run 5 or, for runs 4 + 5, their mean.
 
 The protocol's guesses: *not carried by one run* (85%) held, and so did "every single-run interval includes 0" (70%). The spread
 guess *a sizeable part of the interval* (55%) did not hold: the primary reads *small* (guessed at 35%).
@@ -42,8 +42,8 @@ exactly:
 - D48's `row_score` on all six runs equals `score_views.model_row_scores`' own score in all 2,001 draws, on both metrics, with a
   largest difference of 0.
 
-`tests/test_d53_h28_run_count.py` reruns the gate. It also recomputes run 5 by hand on plain Python sets: its caption score and
-all three contrasts, on both metrics. Run 5 has 9 groups, so the test covers the scorer's padding to 10. A third test checks the
+`tests/test_d53_h28_run_count.py` reruns the gate. It also recomputes run 5 by hand on plain Python sets: its caption point and
+the three contrasts' points, on both metrics. Run 5 has 9 groups, so the test covers the scorer's padding to 10. A third test checks the
 median rule at the point. A two-run subset gives the mean of its two runs, the six-run subset gives the mean of the third and
 fourth runs in sorted order, and every leave-one-out subset gives the third or the fourth. All 3 tests pass.
 
@@ -76,8 +76,9 @@ fourth runs in sorted order, and every leave-one-out subset gives the third or t
 | all six (median) | | | 0.1675 | +0.0208 [-0.0270, +0.0618] | -0.0002 [-0.0384, +0.0361] | -0.0483 [-0.1084, +0.0215] | 0.0888 |
 
 The table below gives each run's score on each unit. It is not one of the protocol's outputs. It was added to explain the split,
-and no reading uses it. Runs 4 and 5 score higher on Animals and PedestriansOnRoad, because their merged group comes early, and
-lower on FullyBlocked:
+and no reading uses it. Runs 4 and 5 score higher than runs 0 to 3 on Animals, and higher than runs 0, 2 and 3 on
+PedestriansOnRoad, because their merged group comes early. Run 1 scores higher still on PedestriansOnRoad (0.231), because its
+people group sits at place 6. Runs 4 and 5 score lower on FullyBlocked (code audit r46):
 
 | Run | Animals | BadParking | CustomObstacles | FullyBlocked | PedestrianCrowd | PedestriansOnRoad | RightConstruction |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -272,16 +273,17 @@ committed `results.json` and were not recomputed.
   five-seed width. On one run they span 0.0173 (SD 0.0059), so q = 0.19. The run spread is about a third of the seed spread. This
   is not a like-for-like test of noise sources. A single seed holds a fifth of the routes, and its interval is wider (0.124 on
   average, against 0.093 for a single run on the full pool).
-- **On top-10 the two spreads are about the same.** Single seeds span 0.1017 (q 0.73), and single runs span 0.0875 (q 0.62). So the
-  secondary top-10 lead over behaviour depends on which runs are kept about as much as on which seeds are kept. Runs 0 to 3
-  average +0.112 and runs 4 and 5 average +0.035, so whether a run puts people and animals in one group moves its top-10 lead
-  by about 0.08.
+- **On top-10 the two spreads are about the same.** Single seeds span 0.1017 (q 0.73), and single runs span 0.0875 (q 0.62). So
+  the secondary top-10 lead over behaviour depends on which runs are kept about as much as on which seeds are kept. As on the
+  primary, this is not like for like: a single seed holds a fifth of the routes. Runs 0 to 3 average +0.112 and runs 4 and 5
+  average +0.035, so the two runs that put people and animals in one group trail the other four by 0.077 on top-10, 0.068 of it on
+  Animals and PedestriansOnRoad (code audit r46).
 - **Neither cut carries the lead.** D52: no seed subset puts caption minus B3-behaviour above 0, and the five-seed point lies inside
   the range of every smaller size. D53: no run subset does either, and leaving out one run moves the point by 0.0005 at most.
 - **Widths behave differently.** D52's width narrows slowly with seeds (0.124 to 0.089, a log-log slope of -0.19). D53's width
-  hardly narrows with runs (0.093 to 0.089), because the bootstrap resamples pairs, not runs. More runs steady the point and do not
-  shrink the interval. More grouping runs alone cannot turn H28's `not_shown` into `replicates`. This is an inference from these
-  widths, not a test.
+  hardly narrows with runs (0.093 to 0.089), because the bootstrap resamples pairs, not runs. More runs steady the point and do
+  not shrink the interval. More grouping runs like these are not expected to turn H28's `not_shown` into `replicates` on their
+  own. This is an inference from these widths, not a test.
 
 ## What this cannot show
 
@@ -301,7 +303,7 @@ committed `results.json` and were not recomputed.
   `results.json` was identical between the two runs (checked by comparing the files with that field and the timing removed).
 - **The word *centred*.** The arithmetic above makes it nearly automatic at sizes 1 to 4. The protocol did not foresee this. The
   word is reported as fixed, with this caveat.
-- The protocol estimated under 2 minutes. The run took 0.3 seconds.
+- The protocol estimated under 2 minutes. The run took 0.6 seconds (`run.log`).
 
 ## Proposed lines (not applied)
 
