@@ -1,4 +1,4 @@
-"""H29's read, as fixed in protocol.md: does the caption row beat B3-behaviour on fresh TF++ drives (seeds 107 to 112)?
+"""H29's read, as fixed in protocol.md: does the caption row beat B3-behaviour on fresh TF++ drives (seeds 113 to 118)?
 
     PYTHONPATH=src python docs/research/experiments/h29-fresh-tfpp-captions/read.py --pool POOL --caption AXES.json \
         [--second SECOND_ROUND_AXES.json] [--per-type] --output read.json
@@ -8,7 +8,7 @@ every scored route, as on TF++'s test pool; after that, failing routes without f
 It stops without a word on an unfinished pool, a missing grouping run, or a grouping run that was not sent every description.
 AXES.json must still lie in the folder of protocol.md's step 4, beside h29/ and h29-records/.
 Nothing about a single Fail2Drive type is printed or written without --per-type. That table stays off git until Chris
-agrees to publish it, because 65 of the pairs are closed loop round 2's test half.
+agrees to publish it, because 65 of the pairs are in closed loop round 2's test half.
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from route_ids import below_floor, missing_pairs  # noqa: E402
+from route_ids import below_floor, targeted_pairs  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("h28_read", HERE.parent / "h28-fresh-captions/read.py")
 h28 = importlib.util.module_from_spec(spec)
@@ -50,7 +50,7 @@ DIFFERENCES = [
     "still in B3-behaviour's fit if its activations were saved. On the test pool the captions saw only the 230 failures that "
     "reproduced, and B3-behaviour was fit on the whole first drive.",
     "Captions: `claude -p` here, the Batch API there. Prompts, model and effort are the same.",
-    "Drives: the routes are the test pool's; only the traffic seeds are new.",
+    "Drives: the routes are the test pool's; the traffic seeds are new, and so is the install of TF++'s pinned packages.",
 ]
 
 
@@ -65,10 +65,10 @@ def load_pool(manifest: Path, routes: Path):
     return subset(h27.load_model("tfpp", manifest, routes, None), lambda r: r["id"] in scored_ids)
 
 
-def round2_pairs(model):
-    """The 73 pairs that round 2 drove."""
-    missing = missing_pairs()
-    return subset(model, lambda r: views.pair_key(r) not in missing)
+def untargeted_pairs(model):
+    """The 73 pairs that closed loop round 2 kept."""
+    targeted = targeted_pairs()
+    return subset(model, lambda r: views.pair_key(r) not in targeted)
 
 
 def primary_units(model) -> list[str]:
@@ -167,13 +167,13 @@ def in_no_group(name: str, runs: list, with_frames: set[str]) -> dict:
 
 def secondaries(full, missing: set[str], units: list[str], pool: tuple, rows: dict[str, list]) -> dict[str, dict | None]:
     caption, behaviour = rows["caption"], rows["B3_behaviour"]
-    driven = round2_pairs(full)
+    untargeted = untargeted_pairs(full)
     out = {"minus B3-infraction": lead(pool, caption, rows["B3_infraction"], units),
            "equal-size groups averaged over their orders": lead(pool, caption, behaviour, units, average_ties=True),
            "order-free top 10": lead(pool, caption, behaviour, units, metric="top10"),
            "the test pool's six units, held fixed": lead(pool, caption, behaviour, TEST_POOL_UNITS),
-           "round 2's 73 pairs alone, units by rule": lead(weighted(subset(driven, lambda r: r["id"] not in missing)),
-                                                           caption, behaviour, primary_units(driven))}
+           "the 73 pairs of round 2 alone, units by rule": lead(
+               weighted(subset(untargeted, lambda r: r["id"] not in missing)), caption, behaviour, primary_units(untargeted))}
     if "second" in rows:
         out["second set of descriptions"] = lead(pool, rows["second"], behaviour, units)
     return {name: found and {"label": NO_BEARING, **found} for name, found in out.items()}

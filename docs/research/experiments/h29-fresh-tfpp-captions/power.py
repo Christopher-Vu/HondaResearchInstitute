@@ -153,7 +153,7 @@ def one_reading(test: TestPool, share: float, seed: int) -> dict:
     word = read.decide(len(units), read.failing_pairs(model, units), 0.0, found and found["interval"])
     fixed = views.contrast(*(views.model_row_scores(pool[0], pool[1][:2], runs, test.units)["rank_averaged"]["score"]
                              for runs in rows))["delta"]
-    seen = Counter(r["role"] for r in read.round2_pairs(model).routes if r["failed"])
+    seen = Counter(r["role"] for r in read.untargeted_pairs(model).routes if r["failed"])
     return {"word": word, "lead": fixed, "width": found and found["interval"][1] - found["interval"][0],
             "units": len(units), "failing": len(lent), "seen": seen}
 
@@ -216,7 +216,7 @@ def main() -> None:
     rows = [views.read_axes(args.caption), views.read_axes(args.behaviour)]
     whole = measured(full, kept, *rows)
     out = {"measured": {"test pool": whole, "test pool, round 2's 73 pairs alone":
-                        measured(read.round2_pairs(full), read.round2_pairs(kept), *rows)}}
+                        measured(read.untargeted_pairs(full), read.untargeted_pairs(kept), *rows)}}
     if args.reps:
         test = build(full, kept, *rows, read.primary_units(full))
         out["estimated"] = chances(test, whole["lead"]["delta"], args.reps)

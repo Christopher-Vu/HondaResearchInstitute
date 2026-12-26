@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
-# H29's pool, from finished TF++ drives of configs/rollout/f2d-r2.xml: closed loop round 2's job folders (generalisation and
-# base routes) plus H29's own: export.sh OUT FRAMES JOB_DIR [JOB_DIR ...]. One Savio CPU job after the last drive has ended.
+# H29's pool, from its own finished TF++ drives of configs/rollout/f2d-h29.xml: export.sh OUT FRAMES JOB_DIR [JOB_DIR ...],
+# with every job folder of all six seeds. One Savio CPU job after the last drive has ended.
 # protocol.md, step 3, has the command, which also sends the job's log out of the clone.
 # OUT gets manifest.json, routes.jsonl, mapping.json, b3_behaviour.json and b3_infraction.json, all that read.py needs.
 # FRAMES/h29 gets the pictures that caption.py describes, under one new salt. Both folders must be new, so an old salt or
 # shard is never reused. A route's attempt is the first with a valid outcome, in job order, as in score_routes.py. If that
 # drive skipped its scenario, the route is lost: it is not scored, and a later drive of it never counts.
-# Folders of another clone or account work by their full path if this account can read them. Joining two exports that were
-# made in two accounts is not supported: B3-behaviour is one clustering of all failing routes, so it needs them in one place.
-# routes.jsonl, summary.json and this job's log name single routes of round 2's test half: keep them off git.
+# Joining two exports is not supported: B3-behaviour is one clustering of all failing routes, so it needs them in one place.
+# routes.jsonl, summary.json and this job's log name single routes: keep them off git.
 set -euo pipefail
 [ $# -ge 3 ] || { echo "usage: export.sh OUT FRAMES JOB_DIR [JOB_DIR ...]" >&2; exit 2; }
 OUT=$1 FRAMES=$2/h29
@@ -20,7 +19,7 @@ python -c 'import PIL, scipy, sklearn, torch, yaml'  # a venv without one of the
 METHODS=docs/research/experiments/f2d-dev-simlingo
 mkdir -p "$OUT"
 git rev-parse HEAD > "$OUT/commit.txt"
-cp configs/rollout/f2d-r2.manifest.json "$OUT/manifest.json"
+cp configs/rollout/f2d-h29.manifest.json "$OUT/manifest.json"
 
 python - "$OUT" "$@" <<'PY'
 import json, sys
@@ -31,7 +30,7 @@ out = Path(sys.argv[1])
 seed = {entry["id"]: entry["seed"] for entry in json.loads((out / "manifest.json").read_text())}
 attempts = attempts_by_route([Path(job) for job in sys.argv[2:]])
 if stray := sorted(attempts.keys() - seed.keys()):
-    sys.exit(f"{len(stray)} routes are not in f2d-r2, for example {stray[0]}")
+    sys.exit(f"{len(stray)} routes are not in f2d-h29, for example {stray[0]}")
 chosen = {route: attempt for route, tried in sorted(attempts.items()) if (attempt := chosen_attempt(tried))}
 wrong = [str(attempt) for route, attempt in chosen.items() if (ready := attempt / "readiness.json").is_file()
          and json.loads(ready.read_text())["config"]["route"]["seed"] != seed[route]]
@@ -55,13 +54,12 @@ python - "$OUT" <<'PY'
 import json, sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from route_ids import below_floor, missing_pairs
+from route_ids import below_floor
 
 out = Path(sys.argv[1])
 manifest = json.loads((out / "manifest.json").read_text())
 role = {entry["id"]: entry["role"] for entry in manifest}
-missing = missing_pairs()
-driven_for_h29 = {entry["id"]: entry["seed"] for entry in manifest if entry["pair"] in missing}
+seed_of = {entry["id"]: entry["seed"] for entry in manifest}
 success = {r["id"]: r["success"] for r in map(json.loads, (out / "routes.jsonl").read_text().splitlines())}
 scored = {route for route, passed in success.items() if passed is not None}
 failing = {route for route in scored if not success[route]}
@@ -77,16 +75,12 @@ by_role = lambda routes: Counter(role[route] for route in routes)
 summary = {
     "planned": len(role), "scored": len(scored), "scored_by_role": by_role(scored),
     "failing": len(failing), "failing_by_role": by_role(failing), "below_the_floor": below_floor(manifest, scored),
-    "round2_valid_drives": by_role(success.keys() - driven_for_h29.keys()),
-    "round2_failing": by_role(failing - driven_for_h29.keys()),
     "failing_with_under_4_frames": sum(frames < 4 for frames in described.values()),
     "marker_check": sorted(frame for frames in last_frames.values() for frame in frames[:2]),
     "failing_without_frames": sorted(failing - described.keys()),
-    "scored_without_activations": sorted(scored - exported), "scenario_skipped": sorted(success.keys() - scored),
-    "round2_without_a_valid_drive": sorted(no_valid_drive - driven_for_h29.keys())}
-for seed in sorted(set(driven_for_h29.values())):
-    summary[f"rerun_seed_{seed}"] = sorted(route for route in no_valid_drive & driven_for_h29.keys()
-                                           if driven_for_h29[route] == seed)
+    "scored_without_activations": sorted(scored - exported), "scenario_skipped": sorted(success.keys() - scored)}
+for seed in sorted(set(seed_of.values())):
+    summary[f"rerun_seed_{seed}"] = sorted(route for route in no_valid_drive if seed_of[route] == seed)
 (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
 for name, value in summary.items():
     print(f"{name}: {len(value)} {' '.join(value)}" if isinstance(value, list) else f"{name}: {json.dumps(value)}")
