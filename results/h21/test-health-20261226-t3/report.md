@@ -82,3 +82,22 @@ the recount tests of code audits r41 to r46 and D49's `test_run.py`. Each file w
 | `results/h21/unit-reliance/test_run.py` | 3 |
 
 All 198 pass, in about 14 s together. No other tracked file outside `tests/` and `results/` has a test name.
+
+## 2. Guards (measured)
+
+Both exit 0. The sealed guard gives the same count as T2. The config check now counts 95 configs, 6 more than T2's 89: the
+six H29 rollout configs `configs/rollout/f2d-h29-tfpp-s113.yaml` to `s118.yaml`, added since T2 (read by the check only, not
+opened here).
+
+```
+$ python scripts/check_sealed_imports.py
+ok: 45 file(s) clean in src/discovery, src/baselines, src/gate
+$ python scripts/check_configs.py
+95 config(s), 0 unresolved placeholder(s).
+```
+
+The sealed guard reads only those three source folders. Outside them, `git grep "gaps/sealed"` over the tracked `.py`, `.sh`
+and `.sbatch` files now finds 17 files, 8 more than T2. The 8 new ones are fact-check scripts: `factcheck-f6/recount.py:17`,
+`factcheck-mock-20261225/recount.py:17`, its five `parts/recount-{A,B,M,N,R}.py` (lines 8 to 12) and
+`factcheck-mock-20261226-f7/recount.py:11`. Each names the folder only in its docstring, to say that it opens nothing under
+it. As in T2, this was a name search, not a read of what each file opens.
