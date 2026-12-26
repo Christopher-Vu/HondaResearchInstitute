@@ -31,6 +31,29 @@ unsupported or cannot be checked here.
 
 Left open: Jerry applies or rejects `proposals.patch`; r15's patch needs a rebase; someone with GitHub access checks C083 and C193.
 
+## 2026-12-25 — Code audit r45: D52 recounts, keep with narrower wording
+
+D52 scored H28's caption lead on all 31 subsets of its five fresh SimLingo seeds, to see how the point and the interval
+width move as seeds are added. This audit checked it with separate code, written from D52's protocol and importing none
+of D52's, D46's or the scorer's code. Report: `results/h21/code-audit-20261225-r45.md`; scripts and outputs in
+`results/h21/code-audit-20261225-r45/`.
+
+- **Every stored number recounts** (measured). All 3,060 numbers in D52's `results.json` match to 1.3e-15, and all 511
+  words and lists match exactly. A rerun of D52's committed code gives the same file byte for byte, apart from the run
+  time. The protocol was committed alone, 90 seconds before the code.
+- **The empty-group rule.** A seed cut can leave one of the stored groups with no routes. D52's brief said D46 drops such
+  groups. It does not: the scorer keeps the first one in its place, where it matches nothing. D52's protocol made the
+  scorer's rule primary and the brief's rule secondary, and the code follows that. The recount confirms why: under the
+  brief's rule, 8 of the gate's 10 checks against D46 would fail.
+- **Four slips in the report** (measured). One mean is misrounded (+0.010 should be +0.009). "Moves six later groups up"
+  is 3 to 6, by subset. "The same 100 pairs" is 99 on seven subsets. The findings line also needs to name the empty-group
+  rule its means depend on (+0.014 to +0.021 under the scorer's rule, +0.009 to +0.021 if empty groups are dropped). It
+  should mark the reason for the slow narrowing (the same pairs at every size) as a guess, because nothing tested it.
+- **Call: keep, narrowed in wording.** The answer stands: all 31 intervals of the lead include 0, and the width falls from
+  0.124 on one seed to 0.089 on five (log-log slope -0.19, slower than 1/sqrt(seeds)). The exact replacement text,
+  including the Appendix E placement after D51 and the count 51 to 52, is in the report. Nothing in D52, the findings or
+  the paper was edited.
+
 ## 2026-12-25 — H29 no longer waits for Chris's drives: all of its TransFuser++ drives will be new
 
 H29 asks whether picture descriptions ("captions") group TransFuser++'s (TF++'s) failures better than behaviour does, on drives that nobody has used. The
