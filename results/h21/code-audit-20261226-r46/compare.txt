@@ -1,0 +1,19 @@
+PART A: every leaf of D53's results.json against the recount
+numbers compared: 3108 (of which 5 are the gate's own differences, listed below)
+largest difference over the other numbers: 8.88e-16 at readings/top10:B3_behaviour/spread/sd_over_bootstrap_sd
+words, lists and flags compared: 523
+leaves with no recount: 0 []
+leaves not recounted by design: ['gate/row_score_against_scorer', 'label', 'protocol', 'protocol_commit', 'seconds']
+recount leaves with no D53 leaf (outside 'extra'): []
+mismatches above 1e-06 or unequal: 0
+gate differences (each side's own difference from H28's committed values; both under 1e-4):
+  gate/largest_difference: run.py 5.55e-17, recount 5.55e-17
+  gate/by_check/minus B3_behaviour: run.py 2.78e-17, recount 2.78e-17
+  gate/by_check/minus B3_infraction: run.py 2.78e-17, recount 2.78e-17
+  gate/by_check/minus m23: run.py 2.78e-17, recount 2.78e-17
+  gate/by_check/top-10 minus B3_behaviour: run.py 5.55e-17, recount 5.55e-17
+
+PART B: report.md against the recount
+checks: 1814; hold: 1812; fail: 2
+  Deviations 'The run took 0.3 seconds' (results.json and run.log): report '0.3', recount '0.600000'
+  'Runs 4 and 5 score higher on ... PedestriansOnRoad' than runs 0 to 3 (rank-averaged): report True, recount False
