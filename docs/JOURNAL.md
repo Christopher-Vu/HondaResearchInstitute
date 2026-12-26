@@ -3,6 +3,28 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — D54: H28's caption lead does not come from its group sizes
+
+H28's caption row leads B3-behaviour by +0.021 on the five fresh SimLingo seeds (27 to 31), `not_shown`. The caption groups are
+ranked by size, and the locked metric rewards large early groups, so one open question was whether the sizes alone give the
+score. D54 (post hoc, descriptive, not a significance test) built a null for it: keep every caption grouping run's groups, their
+order and each group's number of routes on every seed, and give the groups random members from the same seed, 10,000 times. A
+grouping run is one pass in which a language model sorts the failure descriptions into about ten groups; the caption row is the
+median over six such runs.
+
+The protocol (2e25a8c4) was committed alone, then the code and test (caf31513), then the results (da0e3923); the gate reproduced
+H28's caption score 0.1675 and its +0.0208 [-0.0270, 0.0618] lead exactly. Measured: the null row scores 0.073 [0.068, 0.077],
+about B1 random's 0.069 (the best-size random floor H28 divides by). No draw of 10,000 reaches B3-behaviour (0.147) or the real
+caption row (0.167), so in the protocol's fixed words *the lead does not come from the sizes*. At the null median the lead splits
+into +0.095 that the groups' members add and -0.074 by which the sizes alone fall short of behaviour. The members add most on
+CustomObstacles (+0.24) and almost nothing on RightConstruction. Top-10 reads the same way.
+
+Read with D52 (seeds) and D53 (runs), this says H28's small lead is a difference between two rows that both score far above
+caption-sized random groups; why its interval includes 0 is a question of route sampling, which this null holds fixed. H28 stays
+`not_shown`. The report (`results/h21/d54-h28-size-null/report.md`) proposes one line for `research/findings.md` and one for the
+mock paper's Appendix E (post hoc count 53 to 54); neither is applied. Three `tests/test_savio_runtime.py` tests fail in this
+laptop's sandbox because it refuses local port binding; they are unrelated to D54.
+
 ## 2026-12-26 — Code audit r46: D53's run-by-run reading of H28's caption lead recounts
 
 D53 asked whether H28's caption lead over B3-behaviour rests on one of the six grouping runs whose median makes the
