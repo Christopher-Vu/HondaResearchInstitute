@@ -104,7 +104,7 @@ not replaced. No side-mock sentence changed, so nothing in it was fixed.
   has not changed since F4, so it is outside this check, and r15 owns the proposal. It is not applied here.
 - **The GitHub comment** (C079, C184): its id, and whether Chris has answered, were not read.
 - **"Landed" times** in STATUS are judged against commit times. Where STATUS writes "~", the merge time is used. Consistency
-  r12 merged at 15:25 and r13 at 20:25. "Landed 05:37 to 05:47" for D46 and r37 is their commit times; both merged at 05:52.
+  r12 merged at 15:23 (0584d7f5) and r13 at 20:25 (2309d46c). "Landed 05:37 to 05:47" for D46 and r37 is their commit times; both merged at 05:52.
 - **H29**: only its protocol text was read, to check the STATUS and state lines. No H29 or TF++ seed 107-112 file was opened.
   "Not started" rests on there being no `results/h29/` folder.
 - Nothing under `gaps/sealed/`, no UniAD data file and not `VARIANTS.md` was read. Nothing under `docs/paper/` or

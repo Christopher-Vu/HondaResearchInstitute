@@ -10,7 +10,7 @@ grep matches: docs/research/comparison-table.md (TABLE) and research/research-st
 Each row: id, document, file:line, claim, printed, value read from the source, source, verdict, note. S = supported,
 W = wrong, U = unsupported or not checkable here. A printed number is S when the source value rounds to it at the printed
 precision. Every printed needle must sit on the named line or the two after it, and that span must touch a changed line;
-otherwise the run stops. The documents are read at HEAD with git show. The last part lists every changed line that holds
+otherwise the run stops. The documents are read at HEAD (3de363be) with git show. The last part lists every changed line that holds
 a digit, a backticked path or a locked word and that no claim covers.
 
 Reads committed json and md under results/, protocols, the NeurIPS mock's main.tex (read only) and git metadata. It opens
@@ -31,7 +31,7 @@ def git(*a):
     return subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True).stdout.strip()
 
 
-HEAD = git("rev-parse", "--short=8", "HEAD")
+HEAD = "3de363be"  # the commit checked; later commits on this branch add only this folder and the journal
 
 
 def text(p):
@@ -48,12 +48,12 @@ def lines_of(p):
 
 DOCS = {"FIND": "research/findings.md", "STAT": "docs/STATUS.md",
         "TABLE": "docs/research/comparison-table.md", "STATE": "research/research-state.yaml"}
-DOC = {k: git("show", f"HEAD:{p}").splitlines() for k, p in DOCS.items()}
+DOC = {k: git("show", f"{HEAD}:{p}").splitlines() for k, p in DOCS.items()}
 
 
 def changed_lines(path):
     out, new = set(), 0
-    for ln in git("diff", "-U0", BASE, "HEAD", "--", path).splitlines():
+    for ln in git("diff", "-U0", BASE, HEAD, "--", path).splitlines():
         m = re.match(r"@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", ln)
         if m:
             start, count = int(m.group(1)), int(m.group(2) or 1)
@@ -125,6 +125,14 @@ def commit(doc, line, claim, needles, sha, subject_words, when=None, note=""):
     if when and info:
         ok = ok and info.split("|")[1].startswith(when)
     judge(doc, line, claim, needles, info.replace("|", " ") if info else "no such commit", "git show " + sha, ok, note)
+
+
+def landed(sha):
+    """The first commit on HEAD's first-parent line that holds sha, and its time (HH:MM)."""
+    for m in git("rev-list", "--first-parent", "--reverse", f"{BASE}..{HEAD}").split():
+        if subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", sha, m]).returncode == 0:
+            return m[:8], git("log", "-1", "--format=%ad", "--date=format:%H:%M", m)
+    return "none", ""
 
 
 def iv(d, a="delta", b="interval"):
@@ -470,9 +478,9 @@ judge(S, 78, "seeds 30 + 31 replicates goes with that pool's own groups and unit
       own["word"] == "above 0" and c["word"] == "includes 0")
 quote(S, 79, "the NeurIPS mock counted 45 after r51; review r52 added D46, the 46th", ["counted 45 post hoc checks after review r51"],
       "results/h21/review-20261224-r52.md", 45, ["45 to 46 post hoc checks", "D46 protocol 5d733478"])
-t12 = git("log", "-1", "--format=%ad", "--date=format:%H:%M", "b0a4571e")
-judge(S, 80, "consistency r12 at about 15:30 PT", ["Consistency r12** (~15:30 PT"], f"commits 15:08-15:17, merged b0a4571e {t12}",
-      "git log -- results/h21/consistency-20261224-r12", t12 == "15:25" and "lw/20261224-150534-12303" in git("show", "-s", "--format=%s", "b0a4571e"),
+m12, t12 = landed("208d05b4")
+judge(S, 80, "consistency r12 at about 15:30 PT", ["Consistency r12** (~15:30 PT"], f"commits 15:08-15:17, merged {m12} {t12}",
+      "git log -- results/h21/consistency-20261224-r12; first-parent merge holding 208d05b4", "15:20" <= t12 <= "15:40",
       note="'~' read as within 10 minutes of the merge")
 commit(S, 83, "D48 landed 15:23 PT in bfbcc4ed", ["landed 15:23 PT, bfbcc4ed"], "bfbcc4ed", ["d48"], "2026-12-24 15:23")
 judge(S, 84, "D48 protocol ff9cc553", ["ff9cc553"], D48["protocol_commit"], P_D48, D48["protocol_commit"] == "ff9cc553")
@@ -482,15 +490,15 @@ for metric, ln in (("top1", 85), ("top5", 86), ("top10", 86)):
     v = iv(cell("P5", "locked", metric, "percentile"))
     num(S, ln, f"P5 lead at {metric}", pm(v), v, P_D48 + f" decision_table P5 locked {metric} percentile")
 judge(S, 87, "no variant is a read", ["no variant is a read"], D48["label"], P_D48 + " label", "no variant is a read" in D48["label"])
-t13 = git("log", "-1", "--format=%ad", "--date=format:%H:%M", "2309d46c")
+m13, t13 = landed("b03506f4")
 commit(S, 80, "consistency r12 carried r37 and D46 into findings, STATUS and the comparison table; no score changes",
        ["carried both into", "No score changes"], "af750a13", ["carry code audit r37 and d46 into findings, status, comparison table"])
 commit(S, 88, "consistency r13 carried review r52's count and D48 into findings and STATUS", ["carried review r52's count and the post hoc D48"],
        "132f57a6", ["carry review r52's post hoc count and d48 into findings, status"])
 commit(S, 88, "consistency r13 carried D48 into the comparison table", ["this file and the comparison table"], "504cd7e1",
        ["comparison table caveat for d48"])
-judge(S, 87, "consistency r13 at about 20:30 PT", ["Consistency r13** (~20:30 PT"], f"commits 20:11-20:21, merged 2309d46c {t13}",
-      "git log -- results/h21/consistency-20261224-r13", t13 == "20:25", note="'~' read as within 10 minutes of the merge")
+judge(S, 87, "consistency r13 at about 20:30 PT", ["Consistency r13** (~20:30 PT"], f"commits 20:11-20:21, merged {m13} {t13}",
+      "git log -- results/h21/consistency-20261224-r13; first-parent merge holding b03506f4", "20:20" <= t13 <= "20:40", note="'~' read as within 10 minutes of the merge")
 commit(S, 91, "code audit r40 landed 20:31 PT in 19351e90", ["landed 20:31 PT, 19351e90"], "19351e90", ["code audit r40"], "2026-12-24 20:31")
 quote(S, 92, "r40 reproduces 2,716 numbers within 4e-16", ["2,716 numbers, within 4e-16"], R40, (24, 26), ["2,716 numbers", "within 4e-16"])
 nd = sum(r["differs"] for r in DT)
