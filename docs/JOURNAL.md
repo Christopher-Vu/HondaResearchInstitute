@@ -46,6 +46,29 @@ run's groups, their order and each group's route count on every seed, and gave t
 
 D54 and this audit's new random stream each count as a look at H28's pool under the rule code audit r47 used. The
 floor is now at least 21 looks. Neither adds an interval on the locked contrast.
+## 2026-12-26 — Cite audit r46: no new citation since r45, and KING, AdvSim, ChatScene and Corso et al. hold in full text
+
+This round checked the NeurIPS mock paper's citations that changed since cite audit r45, plus the four uses whose sources
+had gone longest without a fresh read (`results/h21/cite-audit-20261226-r46.md`). A **use** is one citation key in one
+sentence.
+
+- **Review r60 added no citation.** Its changes (the count of post hoc looks at H28's pool, D53's merge clause, and the
+  credit for code audit r37's tie order) have no `\cite` command. The paper still has 56 citation commands, in the same
+  order.
+- **The four oldest uses are supported.** They are the other four works in RoboART's citation, in the sentence "Red-teaming
+  and scenario generation look for new failures rather than group known ones. All but the survey also train on what they
+  find". KING, AdvSim and ChatScene each generate traffic scenarios that make a driving model fail, then fine-tune a model
+  on those scenarios. The survey by Corso et al. covers methods that find failures and trains nothing itself. They were
+  last read on 2026-12-20, from abstracts only. Today their arXiv full texts were read.
+- **One caveat, recorded but not changed in the printed text.** KING does group failures: it sorts the crash scenarios it
+  generated into six "failure modes" with k-means, a standard clustering method (Sec. 4.3). These are its own new finds,
+  not known failures, and KING never scores the groups against anything. So the sentence holds. A comment in `main.tex`
+  now records this, so that a reviewer who knows KING's Figure 4 can see the answer.
+
+The printed text did not change, so the PDF was not recommitted. A fresh build has 30 pages, 0 undefined references, and
+the body ends on page 9 (measured). The report proposes two fields for `docs/paper/refs.bib`, which this round may not
+edit: KING's pages and ChatScene's DOI, both already in the mock's entries. Round 47's four are CAT, SPHINX, Ward (1963)
+and Efron (1979).
 
 ## 2026-12-26 — Cite audit r45: no new citation since r44, and Babu, Panda, Tas and RoboART hold in full text
 
