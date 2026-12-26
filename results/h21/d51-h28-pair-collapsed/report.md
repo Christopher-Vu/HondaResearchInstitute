@@ -214,7 +214,8 @@ after D49's last sentence):
 > unit, and CustomObstacles carries all of the lead.
 
 The paragraph's opening would then name one more check ("D46 to D51 name six checks" once D50 is in), and the post hoc
-count would go up by one wherever it is printed (from 50 to 51 once D50 is in).
+count would go up by one wherever it is printed (from 50 to 51 once D50 is in). Review r57 printed the Appendix E line in its
+own words, with $+0.021$. Consistency r16 put the findings line, with code audit r44's changes, in `research/findings.md`.
 
 ## Deviations and notes
 

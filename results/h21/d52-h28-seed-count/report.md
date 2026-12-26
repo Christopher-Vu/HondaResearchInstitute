@@ -272,7 +272,10 @@ point is still inside the spread at every size (3, 7, 6 and 3 points below it), 
   > 0.089 on five, more slowly than $1/\sqrt{\text{seeds}}$ (slope $-0.19$ on log scales), where the bootstrap resamples the same
   > pairs at every size.
 
-  The post hoc count printed in the paper would change with it. That is for the reviewer who applies the line.
+  The post hoc count printed in the paper would change with it. That is for the reviewer who applies the line. Review r58
+  printed the line in its own words after D51's sentences, opened the paragraph with "D46 to D52 name seven checks" and raised the
+  count from 51 to 52 at its five places, as code audit r45 asked. Consistency r16 put the findings line, with r45's changes, in
+  `research/findings.md`.
 
 ## Commands
 

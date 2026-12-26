@@ -104,6 +104,35 @@ here is an analysis, made after H28's locked result, that computed a new number 
 The paper builds to 30 pages with 0 undefined references; the body still ends on page 9, where only "53" became "54" (measured).
 Left open: D54 has no independent recount yet (code audit r48 is doing it), and r47's proposed fixes to `research/findings.md`,
 `docs/STATUS.md`, the comparison table and the research page belong to other owners.
+## 2026-12-26 — Consistency round 16: reviews r56 to r60, audits r41 to r47, F5 to F7, M1, W1 and D51 to D54 carried outside the mock papers
+
+A consistency round checks that the documents outside the mock papers (`research/findings.md`, `docs/STATUS.md`,
+`docs/WHAT_BROKE.md` and the result reports it owns) agree with the checks that have landed. Round 16 began on 2026-12-25 and
+needed four sessions, because the usage limit stopped three of them; their work was saved on a branch and merged here with main
+at 7cd3d34d. Over that time main gained five reviews of the mock paper (r56 to r60), five cite audits (r41 to r45), five code
+audits (r43 to r47), three fact checks (F5 to F7), audit M1 of H28's post hoc chain, W1's wording fixes to three reports, and the
+post hoc D51 to D54. Report: `results/h21/consistency-20261225-r16/report.md`. No score was computed.
+
+- **Counts (measured).** Round 16's check gives 126 failures on main and 0 on this branch, with 25 rows open in files that
+  others own. With `proposals.patch` applied (Jerry approves it; not applied), 0 are open. A wrong edit for each new row,
+  made on a copy of the branch, is caught every time: 266 of 266.
+- **The stale count is gone.** findings.md and STATUS.md had said the mock counts 49 post hoc checks; the mock now prints 53,
+  and the check reads that number from the mock each run. D51 to D53 are named as printed by reviews r57 to r59, and D54 as
+  not yet in the mock, where it would raise the count from 53 to 54.
+- **D54 and code audit r47 are in.** D54 (post hoc, not a significance test) finds that random members in the caption groups'
+  own sizes score 0.073, near random groups (0.069), so the lead does not come from the sizes. r47 counts at least 19 looks at
+  H28's pool, not M1's 18; all 14 intervals on the locked contrast include 0. Only r47's "post hoc" labels on code audit r37's
+  tie order were applied here; its other lines change framing, so this round left them for Jerry, as M1's are.
+- **One slip of this round, found by W1.** Code audit r44 numbers the six caption grouping runs from 1, while D47 and D53
+  number them from 0. Round 16 had copied r44's "runs 3 and 6", so the same two runs had two names. They are now runs 2 and 5
+  everywhere, and the check takes run numbers from the caption file and compares r44's per-run scores with D53's
+  ([WHAT_BROKE](WHAT_BROKE.md) entry of 2026-12-26).
+- **W1's corrections lists are allowed to quote old text.** The rows that ask "is the old text gone" now read each report
+  above its "Corrections" list, and a row checks that the list stays last.
+- **The comparison table is now a proposed file.** This round did not edit it; r47's label for it is in the patch.
+
+Not done: nothing in this round is unfinished. The mock still prints "at least 18" looks, which is for the next review, and D54
+has no independent recount yet.
 
 ## 2026-12-26 — Cite audit r45: no new citation since r44, and Babu, Panda, Tas and RoboART hold in full text
 

@@ -8,6 +8,174 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-26 — Consistency r16 copied code audit r44's run numbers, which count from 1, into files that count from 0
+
+Expected: each of the caption row's six grouping runs has one name in every file. What happened (W1,
+`results/h21/w1-report-fixes-20261226.md`; checked again here against D53's `results.json`, measured): code audit r44 numbers
+the runs 1 to 6 by their place in its lists, while the post hoc D47 and D53 number them 0 to 5 by the `run` field of
+`results/h28/axes-s27-31.json`. r44's per-run scores on CustomObstacles and FullyBlocked equal D53's runs 0 to 5 in that order, so
+r44's route-level middle runs "3 and 6" are D53's runs 2 and 5, whose caption points (0.1670 and 0.1680) are D53's middle two.
+Consistency r16 had copied "runs 3 and 6" into the post hoc D51's report, STATUS.md and r44's entry below, so the same two runs had two names.
+No number changes. What we did: the merge with main kept W1's numbering in D51's report, consistency r16 renumbered STATUS.md and
+r44's entry, and its check now takes the run numbers from the caption file and compares r44's per-run scores with D53's. A
+number that names a run, a seed or an item needs to say what it counts from.
+
+---
+
+## 2026-12-26 — Code audit r47: audit M1's ledger missed one look at H28's pool and two above-0 intervals
+
+Expected: audit M1's ledger lists every look at H28's pool made after the locked read, under its own rule that a new random
+stream counts. What happened (code audit r47, `results/h21/code-audit-20261226-r47.md` and `ledger.tsv`, read from committed
+files and git): H28's own recount with other random draws (600, seed 7), printed nine minutes after the locked read in 1f275c3a,
+is a look by that rule, so there are at least 19, not 18. Two rows said "above 0: none", but the order check's own recount gives
+[0.017, 0.109] on seeds 30 + 31, and code audit r37's reverse tie order gives +0.045 [0.005, 0.097] there. So 16 of 19 looks put
+some interval above 0, and all 14 on the locked contrast include 0. r37's tie-order number was also printed four times without
+"post hoc". Review r60 had already printed M1's "at least 18" in the mock. H28 stays `not_shown`. What we did: consistency r16
+named r47 in STATUS.md, added the "post hoc" labels in `research/findings.md` and STATUS.md, and proposes the comparison table's
+in its patch; the count in the mock is left for the next review. A count of looks is a floor until a second search, with its own patterns, agrees.
+
+---
+
+## 2026-12-26 — Audit M1: the mock paper said H28's own files hold two looks made after the result; they hold three
+
+Expected: the mock paper's Appendix E counts the analyses in `results/h28/` that came after H28's locked read. What happened
+(audit M1, `results/h21/m1-h28-posthoc-chain/report.md` and `ledger.md`, read from git): it said "two looks", but three
+analyses were committed after the result: the second description round (plan be847861), the order-free score (1f275c3a, no plan)
+and the order check (92ed9667, no plan), which tests the cause the order-free section proposed. Review r53's source tag also named
+the wrong commit for the order-free file. In all, M1 counts 18 looks at H28's pool after the locked read. No number changes. What
+we did: M1 fixed the mock (8559ec64); consistency r16 named it in STATUS.md. M1's proposed framing lines for `research/findings.md`
+and STATUS.md are left for Jerry. A count of looks has to be taken from the commits, not from memory of the plan.
+
+---
+
+## 2026-12-26 — Code audit r46: the post hoc D53's report said runs 4 and 5 score higher on PedestriansOnRoad, but run 1 does too
+
+Expected: the post hoc D53's report describes its own per-unit table. What happened (code audit r46,
+`results/h21/code-audit-20261226-r46.md`, measured): it said runs 4 and 5 "score higher on Animals and PedestriansOnRoad", but on
+PedestriansOnRoad run 1 scores 0.231, above runs 4 and 5 (0.215), because its people group sits at place 6. The report also gave
+the run time as 0.3 seconds, where `results.json` and `run.log` say 0.6. Of 1,814 checks on the report, 1,812 hold, and all 3,103
+numbers recount within 8.9e-16. No number of the answer changes. What we did: W1 applied r46's replacement text to D53's
+report. A sentence that sums up a table must be read against every row of it.
+
+---
+
+## 2026-12-26 — On top-10, two of the post hoc D53's six grouping runs include 0: the order-free lead depends on the run
+
+Expected: H28's post hoc top-10 lead, +0.106 [0.033, 0.174], printed in five places, reads about the same whichever grouping runs
+are kept. What happened (the post hoc D53, `results/h21/d53-h28-run-count/report.md`, measured): runs 0 to 3 lead B3-behaviour on
+top-10 by +0.104 to +0.119, above 0, but runs 4 and 5, which put people and animals in one group at place 4, lead by only +0.039
+and +0.031, and both intervals include 0. On the locked metric no run carries the lead (at most 0.0005 moved). The protocol's
+guess that the run spread would be "a sizeable part of the interval" did not hold there: it is small (q 0.19). H28 stays
+`not_shown`. What we did: review r59 printed D53 in the mock; consistency r16 put its line in `research/findings.md` and
+STATUS.md. A secondary number taken from one set of grouping runs is one look, not a result that holds across runs.
+
+---
+
+## 2026-12-26 — Fact check F7: review r58 dropped "100" from "the same 100 pairs" but kept "the same pairs"
+
+Expected: once review r58 saw that seven of the post hoc D52's 31 seed subsets hold 99 pairs, the mock's sentence would stop saying
+that the same pairs are resampled at every size. What happened (fact check F7, `results/h21/factcheck-mock-20261226-f7/report.md`,
+measured from D52's `results.json`): r58 printed "with the same pairs resampled at every size". The seven subsets drawn only from
+seeds 28 to 30 lack `f2d-59`, so their pairs are not the same. It was the one wrong claim of 51. What we did: F7 fixed the mock;
+consistency r16 gave `research/findings.md`'s D52 line the same "(100, or 99 ...)". A half fix leaves the claim wrong; fix the
+whole phrase the source contradicts.
+
+---
+
+## 2026-12-26 — Fact check F6: consistency r15's "not yet in the mock paper" was wrong from the second it landed
+
+Expected: lines that consistency r15 wrote about the post hoc D50 ("not yet in the mock paper", "now counts 49") stay true until
+the next review lands. What happened (fact check F6, `results/h21/factcheck-f6/report.md`, read from git): r15's merge 3fa3ffc9
+and review r56's merge 6b944155 landed in the same second, r15 first, and r56 printed D50 and raised the count to 50. So all five
+wrong claims of F6's 193 were that one stale fact, in `research/findings.md` and STATUS.md. This is the 2026-12-24 failure of
+consistency r12 again. What we did: consistency r16 rewrote those lines, and its check reads the count from the mock at run time.
+A line that says what another worker's file does not yet hold goes stale on that worker's landing, so recheck it after every merge.
+
+---
+
+## 2026-12-25 — Code audit r45: the post hoc D52's proposed line gave an untested reason, and "the same 100 pairs" where seven subsets hold 99
+
+Expected: the post hoc D52's proposed findings line states what D52 measured. What happened (code audit r45,
+`results/h21/code-audit-20261225-r45.md`, measured): it said that the interval narrows slowly "as expected when the same 100 pairs
+are resampled at every size", but the report itself calls that reason an inference that nothing in D52 tests, and the seven
+subsets drawn only from seeds 28 to 30 hold 99 pairs (`f2d-59` is missing). Its mean per size, +0.014 to +0.021, holds only under
+the scorer's empty-group rule; with emptied groups dropped it is +0.009 to +0.021. In the report one mean was printed +0.010 for a
+stored +0.00946, and "six later groups" move up on only 4 of the 15 subsets that lose B3-behaviour's fourth group. No number,
+interval or word of the answer changes. What we did: W1 applied r45's replacement text to D52's report, and consistency r16
+applied it to the findings line. A reason that a protocol guessed belongs in a sentence that says it is untested.
+
+---
+
+## 2026-12-25 — The post hoc D52's brief said D46 drops emptied groups, but D46's code keeps the first one in place
+
+Expected: the post hoc D52's brief described D46's rule for a seed subset as "empty groups dropped, first 10 distinct kept, as D46
+does". What happened (D52, `docs/research/experiments/d52-h28-seed-count/protocol.md` and
+`results/h21/d52-h28-seed-count/report.md`, measured): D46's code does not drop an emptied group. After a seed cut,
+`first_distinct` keeps the first emptied group in its place as one of the 10 distinct groups and skips later ones as copies. On
+seed 27 alone B3-behaviour keeps groups of 56, 5, 0, 51, 5 and 30 routes. Only that rule reproduces D46, so the protocol made it
+primary before any number existed and scored the brief's rule as a secondary. The two rules move the lead by up to 0.010 and
+change no interval word; code audit r45 found that under the dropped rule 8 of the gate's 10 D46 checks would fail. The mock
+paper's Appendix E says that the scorer skips groups that a seed cut leaves empty, which holds for every emptied group after the
+first. What we did: consistency r16 put the finding in the findings line and STATUS.md and left the mock's sentence for the next
+review. A brief's summary of another check's rule should be read against that check's code before a protocol copies it.
+
+---
+
+## 2026-12-25 — Code audit r44: the post hoc D51's per-unit sizes depend on which caption runs are the middle two
+
+Expected: the post hoc D51's per-unit story, read from D46's median-run split, compares the same caption runs at route and pair
+level. What happened (code audit r44, `results/h21/code-audit-20261225-r44.md`, measured): the split takes each level's own two
+middle runs, runs 2 and 5 at route level and runs 1 and 2 at pair level (numbered 0 to 5, as in D47 and D53; r44 counts from 1
+and calls them 3 and 6, and 2 and 3). With runs 2 and 5 kept, CustomObstacles' term is +0.035,
+not +0.043, and FullyBlocked's is -0.011, not -0.009. Both directions hold, and D51's report did not say this. r44 also found that
+the report gave CustomObstacles all of the offset to FullyBlocked's change, when it gives 72% of it and Animals (-0.013) moves the
+lead almost as much the other way. No number, interval or headline changes. What we did: W1 applied r44's replacement
+text to D51's report, and consistency r16 applied it to the findings line. Code audit r43 had asked the same of the post hoc D50's per-unit scores. A
+median-of-runs split should name its runs whenever two levels are compared.
+
+---
+
+## 2026-12-25 — The post hoc D51's fixed headline read "sign flips" from a contrast 0.0002 below zero
+
+Expected: the post hoc D51's fixed headline, which rescores H28's groups with the seed copies of each Fail2Drive route counted once,
+says whether the caption row moves against its rivals. What happened (D51, `results/h21/d51-h28-pair-collapsed/report.md`,
+measured): the locked lead over B3-behaviour moved by +0.0007 (0.01 of its half-width), but the headline is "sign flips", because
+caption minus B3-infraction sat at -0.0002 and moved to +0.0038 (0.11 of its half-width), inside an interval that includes 0 at
+both levels. Under the same rule FullyBlocked turns against the caption row (term +0.014 to -0.009) through B3-behaviour's
+one-route `f2d-30` group, the group that the post hoc D50 found deciding the sign only after three pairs were removed. Separately,
+D51's report printed the pair-level lead as +0.022 in four places, a second rounding of its own +0.0215 for a stored +0.02146
+(review r57, code audit r44). What we did: consistency r16's findings line gives +0.021 [-0.049, 0.072] from `results.json` and
+says that the headline comes only from the B3-infraction contrast; it also applied code audit r44's fix to D51's report. A sign
+rule on a point needs a size beside it, and a three-decimal number should be rounded from the stored value, not from a
+four-decimal print.
+
+---
+
+## 2026-12-25 — The post hoc D50's report said the restrict wording did not matter, and one sentence held only up to three pairs
+
+Expected: the post hoc D50's report, whose every number recounts, states its claims as narrowly as its numbers. What happened
+(code audit r43, `results/h21/code-audit-20261225-r43.md`, measured): two sentences said more. "The lead turns negative only
+when three of FullyBlocked's four scenarios are gone" holds for every set of up to three pairs, but 80 of the 677,040 sets of four
+turn it negative with two of FullyBlocked's pairs left in. The deviation note said that the protocol's two descriptions of the
+restrict reading do not differ for `f2d-30`; under the literal wording `f2d-30`'s shift is +0.0149, not +0.0073, it becomes the
+top pair, and the protocol's agreement test would read "differ". No number, description or locked word changes. What we did:
+consistency r16 applied r43's replacement text to D50's report and put r43's exhaustive search in the findings line. A
+greedy search's "only when" needs an exhaustive check or a scope, and a deviation note should be scored, not argued.
+
+---
+
+## 2026-12-25 — "At most 0.27" for a fall of 0.2711, in the mock paper, the findings file and D45's report
+
+Expected: a bound rounded to two decimals is still a bound. What happened (fact check F5,
+`results/h21/factcheck-mock-20261225/report.md`, measured): without PedestriansOnRoad the infraction log falls by 0.2711 on seeds
+27 + 29 (2.0764 to 1.8054, `results/h21/unit-reliance/results.json`), so "at most 0.27" is false by a hair. F5 found it in the
+mock paper; the same words were in `research/findings.md` item 8 and in D45's report, its source. No consistency round caught
+them: their rows test that a printed text is there, and a number check that rounds the source to the printed precision passes a
+bound that is false. What we did: F5 fixed the mock ("at most about 0.27"); consistency r16 fixed the findings line and D45's report, and its check now
+compares the printed bound with the unrounded fall. Judge an inequality on the unrounded value.
+
+---
+
 ## 2026-12-25 — D50's greedy set turned H28's lead negative mostly through a one-route B3-behaviour group
 
 Expected: the post hoc D50's greedy search, which removes Fail2Drive pairs one at a time until the caption lead over
