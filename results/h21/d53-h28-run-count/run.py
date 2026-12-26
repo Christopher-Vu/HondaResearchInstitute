@@ -111,7 +111,7 @@ def per_run(scored: dict, cells: dict) -> dict:
     out = {}
     for run in RUN_IDS:
         out[str(run)] = {"groups": len(entries[run]["axes"]), "place_primary": places[run],
-                         "per_unit_point": scored["caption"]["rank_averaged"][run, :, 0].tolist(),
+                         "per_unit_point": {m: scored["caption"][m][run, :, 0].tolist() for m in METRICS},
                          **{metric: {"caption": cells[metric][str(run)]["caption"], "minus": cells[metric][str(run)]["minus"]}
                             for metric in METRICS}}
     return out
