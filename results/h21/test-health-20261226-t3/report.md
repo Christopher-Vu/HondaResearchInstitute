@@ -154,3 +154,87 @@ D51 number (`cells.majority.top10.contrasts.B3_infraction.unit_terms.F2D_CustomO
 The protocol files were not edited after their first commit (one commit each, section 4). Where the result stores the
 protocol's SHA-256, it equals today's file: D50 `a0a960ad...`, D51 `506759ea...` (and D54 `0507912f...`). D49 prints its hash
 in the report (`7e7d21ee...`), which also equals the file. D52 and D53 store none.
+
+## 4. Protocol commits come before their results (measured)
+
+Six `docs/research/experiments/*/protocol.md` files were added since T2, and each has a `results/h21/` folder of the same name
+with a `report.md`: D49 to D54. No other report added since T2 has its own protocol; the other eight are reviews,
+consistency rounds, fact checks, the m1 ledger and T2 itself. `protocol_pairs.py` checks each pair from git alone. The protocol
+commit must be named in the report, must be the commit that added the protocol file, must be on `main`, and must come
+before the first commit that added a result file to the folder, both by committer time and by ancestry. A result file is
+anything in the folder except `run.py` and `test_*.py`. The output is `protocol_pairs.json`.
+
+| Pair | Protocol commit, named in report | Committed (PT) | `run.py` added | First result commit | Committed (PT) | Pass |
+|---|---|---|---|---|---|---|
+| D49 `d49-h28-other-rivals` | fb468311 | 2026-12-24 20:08:51 | e14aca26, 20:11:25 | 2ffed6ba (`results.json`, `run.log`) | 2026-12-24 20:11:49 | yes |
+| D50 `d50-h28-pair-influence` | e1da2892 | 2026-12-24 20:27:31 | 4ff45df7, 12-25 01:19:19 | 3f485c71 (`lopo.csv`, `results.json`, `run.log`) | 2026-12-25 06:26:30 | yes |
+| D51 `d51-h28-pair-collapsed` | 63a1934e | 2026-12-25 11:39:05 | 77ead20f, 11:40:39 | aa63d33e (report, results, log) | 2026-12-25 11:48:30 | yes |
+| D52 `d52-h28-seed-count` | 273598c3 | 2026-12-25 16:32:28 | ac88ed2a, 16:33:58 | 4930e044 (report, results, log) | 2026-12-25 16:39:30 | yes |
+| D53 `d53-h28-run-count` | 4e1aa9bb | 2026-12-25 21:35:16 | 001d3851, 21:36:59 | 2cc220d7 (report, results, log) | 2026-12-25 21:41:56 | yes |
+| D54 `d54-h28-size-null` | 2e25a8c4 | 2026-12-26 07:58:08 | caf31513, 07:59:39 | da0e3923 (report, results, log) | 2026-12-26 08:01:21 | yes |
+
+**None fails.** Each protocol commit changes only its own `protocol.md` ("committed alone", as each report says). Each also
+comes before its `run.py`, and no protocol file was changed after its first commit. `protocol_pairs.py` was checked on a
+planted fault: with every protocol commit's time moved one day later, all six pairs fail.
+
+T2's text check (`results/h21/test-health-20261224-t2/protocol_order.py`) was also rerun over all 151 reports. It finds 89
+protocol commits named in 75 reports, and 87 pass. The two that fail are the same dangling hash, d8603e27: once in
+`results/h21/small-axis-displacement/report.md`, which T2 already found, and once in T2's own report, which quotes it. The
+other 34 commits named near the word "protocol" are all on `main` before their report. Every folder that keeps its own
+`protocol.md` passes (53 of 53). The new reports' 16 hash-like strings that are not commits are number fragments and SHA-256
+prefixes, for example `0150089` in D50's BCa acceleration -0.0150089.
+
+## What should be fixed
+
+None of these changes a result. Nothing owned by Chris was found broken. The 8 folders under `docs/research/experiments/`
+whose git log shows only his commits, `f2d-dev-simlingo/sprint_score.py` and `f2d-unpooled/view_score.py` had no commit since
+T2, and their tests (`tests/test_sprint_tools.py`, `test_view_score.py`, `test_view_score_order.py`) pass.
+
+1. **Jerry: run the `results/h21` tests at landing, one file per process (open since T2).** The checks D50 to D54 put their
+   tests in `tests/`, as T2 asked, so the full suite now runs them. But the code audits r41 to r46 still add their recount
+   tests under `results/h21/`, so the files outside the suite grew from 22 to 29. One file per process runs all 198 in about
+   14 s: `for f in $(git ls-files 'results/**/test_*.py'); do python -m pytest -q "$f" || echo "FAIL $f"; done`.
+2. **Loop workers: name `small-axis-displacement`'s reachable protocol hash first (open since T2).** Its `report.md:10` still
+   gives d8603e27, which is on no branch, before its cherry-pick 34035699, which is on `main`.
+3. **Loop workers, minor: print the whole command.** D50 to D53 name their command but leave out `nice` and
+   `OMP_NUM_THREADS`. This rerun shows neither changes a number, so this only saves the next reader a guess.
+4. **Optional, Jerry: the three sandbox failures (unchanged).** They pass outside the sandbox. T2 and the check before it left
+   them as they are, because a skip when `bind` or `/tmp` is refused could hide a real port fault elsewhere. This check does
+   the same.
+5. **Still open from T2:** the 8 start-lock tests have still not run on Linux with a real `flock`
+   (`python -m pytest -q tests/test_savio_runtime.py tests/test_slow_watchdog.py` on Savio).
+
+No real regression was found, so no code was changed.
+
+## Proposed line for `docs/STATUS.md` (not edited here)
+
+> Health check T3 (2026-12-26, `results/h21/test-health-20261226-t3/report.md`, measured): at 7cd3d34d the suite has no real
+> failure (1488 passed, the same 3 sandbox-only failures, which pass outside it); the 29 test files under `results/h21/`
+> (198 tests) pass one file per process; D49 to D53 rerun with none of their 10,706 stored numbers moved; the D49 to D54
+> protocols each come before their first result. Open: the `results/h21` tests are still outside `testpaths`.
+
+## Not verified
+
+Nothing here ran on Linux. The report check in section 3 finds report numbers with no source, not numbers tied to the wrong
+one (one such false match is named there). D51's `report.md:132` cites two numbers from code audit r44 that this check did
+not rerun. `protocol_pairs.py` covers only protocols under `docs/research/experiments/` whose folder name equals the
+`results/h21/` folder name; all six new ones do. The protocol order shows what git records. It cannot show that no number
+was looked at before a protocol was committed.
+
+## Commands
+
+```
+PYTHONPATH=src nice -n 10 /opt/miniconda3/bin/python -m pytest -q -rfEsx --durations=15 -p no:cacheprovider
+PYTHONPATH=src /opt/miniconda3/bin/python -m pytest -q -p no:cacheprovider <the 3 failures>      # outside the sandbox
+for f in $(git ls-files 'results/**/test_*.py'); do PYTHONPATH=src nice -n 10 /opt/miniconda3/bin/python -m pytest -q -p no:cacheprovider "$f"; done
+PYTHONPATH=src /opt/miniconda3/bin/python -m pytest --co -q -p no:cacheprovider
+PYTHONPATH=src /opt/miniconda3/bin/python scripts/check_sealed_imports.py
+PYTHONPATH=src /opt/miniconda3/bin/python scripts/check_configs.py
+git grep -l "gaps/sealed" -- '*.py' '*.sh' '*.sbatch'
+OMP_NUM_THREADS=2 PYTHONPATH=src nice -n 10 /opt/miniconda3/bin/python results/h21/test-health-20261224-t2/rerun.py results/h21/<d>/run.py <scratch>/<d> > <scratch>/<d>/run.log 2> <scratch>/<d>/stderr.log
+/opt/miniconda3/bin/python results/h21/test-health-20261224-t2/diff_numbers.py results/h21/<d> <scratch>/<d>
+cmp results/h21/d50-h28-pair-influence/lopo.csv <scratch>/d50-h28-pair-influence/lopo.csv
+shasum -a 256 docs/research/experiments/<d>/protocol.md
+/opt/miniconda3/bin/python results/h21/test-health-20261226-t3/protocol_pairs.py 16ef150a > results/h21/test-health-20261226-t3/protocol_pairs.json
+/opt/miniconda3/bin/python results/h21/test-health-20261224-t2/protocol_order.py > <scratch>/protocol_order.json
+```
