@@ -3,6 +3,21 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Health check T3: main still passes, and D49 to D53 reproduce
+
+About thirty worker branches (191 commits, 37 of them merges) had landed since health check T2, and the orchestrator runs
+only the tests each worker names. So this session ran everything again at 7cd3d34d. The full suite passes apart from the
+same three tests that T2 named: they need to open a port or write to `/tmp`, which the laptop sandbox refuses, and they
+pass outside it. No commit since T2 changed `src/`, `adapters/` or `scripts/`. The 29 test files under `results/h21/` (198
+tests), which pytest does not collect, all pass when run one file per process (measured).
+
+The five newest post hoc checks, D49 to D53, were rerun into a scratch folder, and none of their 10,706 stored numbers
+moved; each `results.json` is the same apart from its run time (measured). Each of the six protocols added since T2 (D49 to
+D54) was committed alone and before its `run.py` and its first result, and none was edited later. A **protocol** here is
+the written plan of a check, committed before the check runs. No code or result was changed, because no real regression was
+found. Two items stay open from T2: the `results/h21` tests are still outside the suite, and `small-axis-displacement`'s
+report still names an unreachable protocol hash first. Details: `results/h21/test-health-20261226-t3/report.md`.
+
 ## 2026-12-26 — Cite audit r45: no new citation since r44, and Babu, Panda, Tas and RoboART hold in full text
 
 This round checked the citations in the NeurIPS mock paper that changed since cite audit r44, plus the four uses whose
