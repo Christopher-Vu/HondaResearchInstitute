@@ -1,4 +1,4 @@
-"""Consistency round 16: one deliberate wrong edit per new row of check.py, each on a fresh scratch tree.
+"""Consistency round 16: one deliberate wrong edit per new row of check.py, each on a fresh scratch tree (rows added up to the third merge).
 Text edits match across line breaks (any run of whitespace), so a rewrap does not break a case; each must match once.
 
 python mutate.py <repo> <scratch>   # scratch = git archive of the branch, results/savio linked in
@@ -23,6 +23,10 @@ D51R, D52J, R44J = "results/h21/d51-h28-pair-collapsed/report.md", "results/h21/
 D52R = "results/h21/d52-h28-seed-count/report.md"
 R45J, R45C, R45R = "results/h21/code-audit-20261225-r45/score.json", "results/h21/code-audit-20261225-r45/compare.txt", "results/h21/code-audit-20261225-r45.md"
 R44C, R44R, R42 = "results/h21/code-audit-20261225-r44/compare.txt", "results/h21/code-audit-20261225-r44.md", "results/h21/cite-audit-neurips-20261225-r42.md"
+D53J, D53R = "results/h21/d53-h28-run-count/results.json", "results/h21/d53-h28-run-count/report.md"
+R46C, R46R = "results/h21/code-audit-20261226-r46/compare.txt", "results/h21/code-audit-20261226-r46.md"
+F6T, F7T, M1L = "results/h21/factcheck-f6/claims.tsv", "results/h21/factcheck-mock-20261226-f7/claims.tsv", "results/h21/m1-h28-posthoc-chain/ledger.md"
+CITE44 = "results/h21/cite-audit-20261226-r44.md"
 
 
 def text(path, old, new):
@@ -49,6 +53,21 @@ def flip_one_verdict(path):
     cells[8] = "W"
     lines[index] = "\t".join(cells)
     path.write_text("".join(lines))
+
+
+def flip_verdict(path):
+    """Turn the first S row into W, finding the verdict column by its header (F6's and F7's tables differ in width)."""
+    lines = path.read_text().splitlines(keepends=True)
+    column = lines[0].rstrip("\n").split("\t").index("verdict")
+    index = next(i for i, line in enumerate(lines) if i and line.split("\t")[column] == "S")
+    cells = lines[index].split("\t")
+    cells[column] = "W"
+    lines[index] = "\t".join(cells)
+    path.write_text("".join(lines))
+
+
+def subset_word(word):
+    return set_in(["subsets", "rank_averaged", "0", "minus", "B3_behaviour", "word"], word)
 
 
 CASES = [
@@ -196,7 +215,7 @@ CASES = [
      ["changed no file; the name"]),
     # FACT rows: review r57, cite audit r42, code audit r44, D52
     ("r57 mock prints +0.022", [text(MOCK, "the primary lead stays at $+0.021$", "the primary lead stays at $+0.022$")], ["r57 363"]),
-    ("r57 mock drops 'D46 to D51'", [text(MOCK, "D46 to D51 name six checks", "D46 to D50 name five checks")], ["r57 363"]),
+    ("mock header back to seven checks", [text(MOCK, "D46 to D53 name eight checks", "D46 to D52 name seven checks")], ["r57 to r59: Appendix E's header"]),
     ("r42 a wrong row", [text(R42, "**5 supported, 0 unsupported, 0 wrong.**", "**4 supported, 0 unsupported, 1 wrong.**")],
      ["cite audit r42: no claim row is wrong or unsupported", "changed no file; the name"]),
     ("r44 compare largest difference 2.22e-12", [text(R44C, "largest difference 2.22e-16", "largest difference 2.22e-12")],
@@ -219,22 +238,22 @@ CASES = [
     ("D52 B3-infraction mean 0.01", [edit_json(D52J, set_in(["readings", "scorer:rank_averaged:B3_infraction", "per_size", "1", "mean_point"], 0.01))], ["D52: B3-infraction's mean"]),
     ("D52 rule changes a word", [edit_json(D52J, set_in(["rule_dependence", "rank_averaged:B3_behaviour", "word_changes"], ["27"]))], ["D52: the empty-group rule changes no interval word"]),
     # exact and count rows: review r57, code audit r44, D52
-    ("STATUS reviews r50 to r56", [text(STATUS, "reviews r50 to r57 put this", "reviews r50 to r56 put this")], ["docs/STATUS.md: the Next paragraph opens with reviews r50 to r57"]),
-    ("STATUS r57 not landed", [text(STATUS, "c5d5116c) has landed: it put the post hoc D51", "c5d5116c) is done: it put the post hoc D51")],
-     ["docs/STATUS.md: the Next paragraph names the latest review, r57"]),
-    ("STATUS r42 not landed", [text(STATUS, "0e11a49b) has landed: of the 5", "0e11a49b) is done: of the 5")], ["docs/STATUS.md: the Next paragraph names the latest cite audit, r42"]),
+    ("STATUS reviews r50 to r58", [text(STATUS, "reviews r50 to r59 put this", "reviews r50 to r58 put this")], ["docs/STATUS.md: the Next paragraph opens with reviews r50 to r59"]),
+    ("STATUS r59 not landed", [text(STATUS, "81a77994) has landed: it put the post hoc D53", "81a77994) is done: it put the post hoc D53")],
+     ["docs/STATUS.md: the Next paragraph names the latest review, r59"]),
+    ("STATUS cite r44 not landed", [text(STATUS, "and changed no file; so has cite audit r44", "and changed no file, as did cite audit r44")],
+     ["docs/STATUS.md: the Next paragraph names the latest cite audit, r44", "docs/STATUS.md: it read the 4 citation uses"]),
     ("STATUS r44 not landed", [text(STATUS, "b0df70c4) has landed and keeps the post hoc D51", "b0df70c4) keeps the post hoc D51")],
      ["docs/STATUS.md: the Next paragraph names review r56, cite audit r41 and code audits r43 and r44 as landed"]),
     ("STATUS D52 not landed", [text(STATUS, "093ac176) has landed (below)", "093ac176) is in (below)")], ["docs/STATUS.md: the Next paragraph names D52 as landed"]),
     ("STATUS r57 report path dropped", [text(STATUS, "(`results/h21/review-20261225-r57.md`, c5d5116c)", "(c5d5116c)")], ["docs/STATUS.md: names the reports of review r57"]),
     ("STATUS D51 paragraph without r57", [text(STATUS, "Review r57 printed it in the mock paper's Appendix E.", "It is in the mock.")], ["docs/STATUS.md: the D51 paragraph says review r57"]),
-    ("STATUS count back to 50", [text(STATUS, "now counts 51 reported post hoc checks", "now counts 50 reported post hoc checks")],
-     ["docs/STATUS.md: every present-tense post hoc count is the mock's, 51", "docs/STATUS.md: states the mock's post hoc count, 51", "docs/STATUS.md: the Next paragraph gives the mock's post hoc count, 51"]),
-    ("STATUS D52 said to be in the mock", [text(STATUS, "093ac176) has landed (below) and is not yet in the mock paper, where it would raise the post hoc count from 51 to 52.", "093ac176) has landed (below)."),
-                                            text(STATUS, "It is not yet in the mock paper, where the post hoc D52 would raise the post hoc count from 51 to 52.", "")],
-     ["docs/STATUS.md: says D52 is not yet in the mock"]),
-    ("findings count back to 50", [text(FINDINGS, "which now counts 51 reported post hoc checks", "which now counts 50 reported post hoc checks")],
-     ["research/findings.md: every present-tense post hoc count is the mock's, 51", "research/findings.md: states the mock's post hoc count, 51"]),
+    ("STATUS count back to 52", [text(STATUS, "now counts 53 reported post hoc checks", "now counts 52 reported post hoc checks")],
+     ["docs/STATUS.md: every present-tense post hoc count is the mock's, 53", "docs/STATUS.md: states the mock's post hoc count, 53", "docs/STATUS.md: the Next paragraph gives the mock's post hoc count, 53"]),
+    ("STATUS D52 waits again", [text(STATUS, "093ac176) has landed (below). Code audit r45", "093ac176) has landed (below) and is not yet in the mock paper, where it would raise the post hoc count from 52 to 53. Code audit r45")],
+     ["docs/STATUS.md: no sentence still waits for D52"]),
+    ("findings count back to 52", [text(FINDINGS, "which now counts 53 reported post hoc checks", "which now counts 52 reported post hoc checks")],
+     ["research/findings.md: every present-tense post hoc count is the mock's, 53", "research/findings.md: states the mock's post hoc count, 53"]),
     ("findings r44 report path dropped", [text(FINDINGS, "code audit r44, `results/h21/code-audit-20261225-r44.md`; review r57", "code audit r44; review r57")],
      ["research/findings.md: item 1 cites the reports of D52 and code audit r44"]),
     ("findings D51 line names r56", [text(FINDINGS, "review r57 put it in the NeurIPS mock paper", "review r56 put it in the NeurIPS mock paper")],
@@ -244,10 +263,8 @@ CASES = [
     ("findings D51 without 'mostly'", [text(FINDINGS, "mostly because B3-behaviour's one-route `f2d-30` group", "because B3-behaviour's one-route `f2d-30` group")],
      ["research/findings.md: D51's line says B3-behaviour's group is mostly"]),
     ("findings D52 line without post hoc", [text(FINDINGS, "Post hoc and descriptive (D52,", "Descriptive (D52,")], ["research/findings.md: every sentence naming D52 says post hoc"]),
-    ("findings D52 count from 50 to 51", [text(FINDINGS, "the post hoc count from 51 to 52", "the post hoc count from 50 to 51")],
-     ["research/findings.md: a count that D52 adds to is the mock's 51"]),
-    ("findings D52 said to be in the mock", [text(FINDINGS, "; not yet in the NeurIPS mock paper, where it would raise the post hoc count from 51 to 52):", "):")],
-     ["research/findings.md: says D52 is not yet in the mock"]),
+    ("findings D52 waits again", [text(FINDINGS, "; review r58 put it in the NeurIPS mock paper): scored", "; not yet in the NeurIPS mock paper, where it would raise the post hoc count from 52 to 53): scored")],
+     ["research/findings.md: no sentence still waits for D52", "research/findings.md: D52's line says review r58"]),
     ("D51 report item 1 reverted", [text(D51R, "and offsets about 70% of that change (+0.0164 against -0.0227). The caption row", "and makes up the difference: the caption row")],
      [f"{D51R}: r44 item 1", f"{D51R}: offsets about 70%"]),
     ("D51 report item 5 reverted", [text(D51R, "Without ties, Kendall's tau over eight rows changes in steps of 1/14, because each swapped pair of rows moves it by 2/28. "
@@ -264,18 +281,21 @@ CASES = [
      ["docs/STATUS.md: the Next paragraph names review r56, cite audit r41 and code audits r43 and r44 as landed"]),
     ("r45 STATUS 3,061 numbers", [text(STATUS, "recounts all 3,060 numbers", "recounts all 3,061 numbers")], ["docs/STATUS.md: recounts all 3,060 numbers of the post hoc D52"]),
     ("r45 STATUS 1,567 hold", [text(STATUS, "Of 1,570 checks on its report, 1,566 hold", "Of 1,570 checks on its report, 1,567 hold")], ["docs/STATUS.md: Of 1,570 checks"]),
-    ("r45 STATUS six subsets", [text(STATUS, "where seven subsets hold 99", "where six subsets hold 99")], ["docs/STATUS.md: where seven subsets hold 99"]),
+    ("r45 STATUS six subsets", [text(STATUS, "the same 100 pairs\" where seven subsets hold 99", "the same 100 pairs\" where six subsets hold 99")], ["docs/STATUS.md: said \"the same 100 pairs\" where seven subsets hold 99"]),
     ("r45 STATUS not landed", [text(STATUS, "b7f68bbd) has landed and keeps the post hoc D52", "b7f68bbd) keeps the post hoc D52")],
-     ["docs/STATUS.md: the Next paragraph names the latest code audit, r45"]),
+     ["docs/STATUS.md: the Next paragraph names reviews r57 and r58, cite audits r42 and r43, code audit r45"]),
+    ("STATUS r57 not landed", [text(STATUS, "c5d5116c) has landed: it put the post hoc D51", "c5d5116c) is done: it put the post hoc D51")],
+     ["docs/STATUS.md: the Next paragraph names reviews r57 and r58"]),
+    ("STATUS cite r42 not landed", [text(STATUS, "0e11a49b) has landed: of the 5", "0e11a49b) is done: of the 5")], ["docs/STATUS.md: the Next paragraph names reviews r57 and r58"]),
     ("r45 STATUS paragraph without the audit", [text(STATUS, "**Code audit r45** (landed 21:43 PT", "**Code audit r45** (21:43 PT")], ["docs/STATUS.md: the D52 paragraph says code audit r45"]),
     ("r45 STATUS report path dropped", [text(STATUS, "(`results/h21/code-audit-20261225-r45.md`, b7f68bbd) has landed", "(b7f68bbd) has landed"),
                                         text(STATUS, "b7f68bbd; `results/h21/code-audit-20261225-r45.md`)", "b7f68bbd)")],
      ["docs/STATUS.md: names the report of code audit r45"]),
-    ("r45 findings report path dropped", [text(FINDINGS, "code audit r45, `results/h21/code-audit-20261225-r45.md`; not yet", "code audit r45; not yet")],
+    ("r45 findings report path dropped", [text(FINDINGS, "code audit r45, `results/h21/code-audit-20261225-r45.md`; review r58", "code audit r45; review r58")],
      ["research/findings.md: item 1 cites code audit r45's report"]),
-    ("r45 findings D52 not recounted", [text(FINDINGS, "recounted by code audit r45, `results/h21/code-audit-20261225-r45.md`; not yet", "`results/h21/code-audit-20261225-r45.md`; not yet")],
+    ("r45 findings D52 not recounted", [text(FINDINGS, "recounted by code audit r45, `results/h21/code-audit-20261225-r45.md`; review r58", "`results/h21/code-audit-20261225-r45.md`; review r58")],
      ["research/findings.md: D52's line says code audit r45 recounted it"]),
-    ("r45 findings reason as cause", [text(FINDINGS, "The protocol guessed this because the same pairs are resampled at every size, but that reason is not tested.",
+    ("r45 findings reason as cause", [text(FINDINGS, "The protocol guessed this because the same pairs are resampled at every size (100, or 99 on the seven subsets drawn only from seeds 28 to 30; fact check F7), but that reason is not tested.",
                                            "This is as expected when the same 100 pairs are resampled at every size.")],
      ["research/findings.md: D52's line marks the protocol's reason"]),
     ("r45 D52 report item 1 reverted", [text(D52R, "+0.009, +0.009, +0.013, +0.017 and +0.021", "+0.009, +0.010, +0.013, +0.017 and +0.021")],
@@ -297,7 +317,7 @@ CASES = [
     ("r45 compare an unequal word", [text(R45C, "mismatches above 1e-06 or unequal: 0", "mismatches above 1e-06 or unequal: 1")], ["r45: every number of D52's results.json"]),
     ("r45 report 1,567 of 1,570", [text(R45R, "**1,566 of 1,570 checks on `report.md` hold", "**1,567 of 1,570 checks on `report.md` hold")], ["r45: its report's '1,566 of 1,570'"]),
     ("r45 a 99-pair subset with seed 27", [edit_json(R45J, set_in(["audit_facts", "missing_pairs", "27"], ["f2d-59"]))],
-     ["r45: the dropped rule's two-seed mean", "docs/STATUS.md: where ", f"{D52R}: (100, or 99 on the"]),
+     ["r45: the dropped rule's two-seed mean", "docs/STATUS.md: said \"the same 100 pairs\" where ", f"{D52R}: (100, or 99 on the"]),
     ("r45 dropped two-seed mean +0.0096", [edit_json(D52J, set_in(["readings", "empty_dropped:rank_averaged:B3_behaviour", "per_size", "2", "mean_point"], 0.0096))],
      ["r45: the dropped rule's two-seed mean", f"{D52R}: +0.009, "]),
     ("r45 always six groups", [("call", R45J, lambda path: path.write_text(json.dumps({**json.loads(path.read_text()), "audit_facts": {
@@ -305,12 +325,111 @@ CASES = [
         for key, cell in json.loads(path.read_text())["audit_facts"]["b3_behaviour_first_emptied"].items()}}})))],
      ["r45: dropping B3-behaviour's emptied fourth group", f"{D52R}: so dropping it moves"]),
     ("WHAT_BROKE r45 entry retitled", [text(BROKE, "the post hoc D52's proposed line gave an untested reason", "D52's line had slips")], ["docs/WHAT_BROKE.md: code audit r45's entry"]),
+    # round 16, third merge: D53 in findings.md and STATUS.md
+    ("findings D53 run leads from +0.013", [text(FINDINGS, "Each of the six runs leads B3-behaviour on its own by +0.012 to +0.029", "Each of the six runs leads B3-behaviour on its own by +0.013 to +0.029")],
+     ["research/findings.md: Each of the six runs leads B3-behaviour on its own by"]),
+    ("findings D53 at most 0.0004", [text(FINDINGS, "moves the locked +0.021 by at most 0.0005", "moves the locked +0.021 by at most 0.0004")],
+     ["research/findings.md: Each of the six runs leads B3-behaviour on its own by"]),
+    ("findings D53 range 0.018", [text(FINDINGS, "The run-to-run range (0.017)", "The run-to-run range (0.018)")], ["research/findings.md: The run-to-run range ("]),
+    ("findings D53 62 subsets", [text(FINDINGS, "all 63 run subsets include 0", "all 62 run subsets include 0")], ["research/findings.md: The run-to-run range ("]),
+    ("findings D53 top-10 +0.105", [text(FINDINGS, "apart lead by +0.104 to +0.119, above 0", "apart lead by +0.105 to +0.119, above 0")], ["research/findings.md: the four that keep people and animals apart"]),
+    ("STATUS D53 at most 0.0006", [text(STATUS, "leaving one run out moves the lead by at most 0.0005", "leaving one run out moves the lead by at most 0.0006")], ["docs/STATUS.md: Each run leads B3-behaviour on its own by"]),
+    ("STATUS D53 width 0.090", [text(STATUS, "a fifth of the interval width (0.089)", "a fifth of the interval width (0.090)")], ["docs/STATUS.md: The runs' leads span"]),
+    ("STATUS D53 merged +0.038", [text(STATUS, "in one group by +0.031 and +0.039, including 0", "in one group by +0.031 and +0.038, including 0")], ["docs/STATUS.md: lead by +0.104 to +0.119"]),
+    # code audit r46 in STATUS.md and D53's report
+    ("r46 STATUS 3,104 numbers", [text(STATUS, "recounts all 3,103 numbers", "recounts all 3,104 numbers")], ["docs/STATUS.md: recounts all 3,103 numbers of the post hoc D53"]),
+    ("r46 STATUS 1,813 hold", [text(STATUS, "Of 1,814 checks on its report, 1,812 hold", "Of 1,814 checks on its report, 1,813 hold")], ["docs/STATUS.md: Of 1,814 checks"]),
+    ("r46 STATUS run 1 0.213", [text(STATUS, "PedestriansOnRoad (0.231, above runs 4 and 5)", "PedestriansOnRoad (0.213, above runs 4 and 5)")], ["docs/STATUS.md: Of 1,814 checks"]),
+    ("r46 D53 report run 1 0.232", [text(D53R, "higher still on PedestriansOnRoad (0.231)", "higher still on PedestriansOnRoad (0.232)")], [f"{D53R}: Run 1 scores higher still"]),
+    ("r46 D53 report gap 0.078", [text(D53R, "trail the other four by 0.077 on top-10", "trail the other four by 0.078 on top-10")], [f"{D53R}: trail the other four by"]),
+    ("r46 D53 report 0.7 seconds", [text(D53R, "The run took 0.6 seconds (`run.log`).", "The run took 0.7 seconds (`run.log`).")], [f"{D53R}: The run took 0.6 seconds"]),
+    # cite audits r43 and r44, F6, F7 and M1 in STATUS.md
+    ("STATUS cite r43 3 supported", [text(STATUS, "in\ntheir full texts, found 4 supported", "in their full texts, found 3 supported")], ["docs/STATUS.md: it read the 4 citation uses"]),
+    ("STATUS F6 185 supported", [text(STATUS, "186 are supported, 2 cannot be checked here", "185 are supported, 2 cannot be checked here")], ["docs/STATUS.md: of the 193 claims on lines"]),
+    ("STATUS F7 49 supported", [text(STATUS, "50 are supported and 1 was wrong", "49 are supported and 2 were wrong")], ["docs/STATUS.md: of the 51 claims in the mock paper's text"]),
+    ("STATUS M1 17 looks", [text(STATUS, "its ledger counts 18 looks", "its ledger counts 17 looks")], ["docs/STATUS.md: its ledger counts 18 looks"]),
+    # FACT rows: D53 and code audit r46
+    ("D53 gate difference 0.01", [edit_json(D53J, set_in(["gate", "largest_difference"], 0.01))], ["D53 is labelled post hoc"]),
+    ("D53 label without descriptive", [edit_json(D53J, set_in(["label"], "post hoc; cannot change H28's locked not_shown"))], ["D53 is labelled post hoc"]),
+    ("D53 one run subset above 0", [edit_json(D53J, subset_word("above 0"))], ["D53: every single-run and every run-subset interval"]),
+    ("D53 carried by one run", [edit_json(D53J, set_in(["readings", "rank_averaged:B3_behaviour", "leave_one_run_out", "word"], "carried by one run"))],
+     ["D53: every single-run and every run-subset interval"]),
+    ("D53 spread sizeable", [edit_json(D53J, set_in(["readings", "rank_averaged:B3_behaviour", "spread", "word"], "a sizeable part of the interval"))], ["D53: the runs' spread is"]),
+    ("D53 run 4 above 0 on top-10", [edit_json(D53J, set_in(["per_run", "4", "top10", "minus", "B3_behaviour", "word"], "above 0"))], ["D53: on top-10 the two runs"]),
+    ("D53 run 1 PedestriansOnRoad 0.2", [edit_json(D53J, set_in(["per_run", "1", "per_unit_point", "rank_averaged", 5], 0.2))],
+     ["r46: run 1 scores above runs 4 and 5", "docs/STATUS.md: Of 1,814 checks", f"{D53R}: Run 1 scores higher still"]),
+    ("D53 seconds 0.7", [edit_json(D53J, set_in(["seconds"], 0.7))], ["r46: run 1 scores above runs 4 and 5", "docs/STATUS.md: Of 1,814 checks", f"{D53R}: The run took "]),
+    ("r46 compare largest difference 8.88e-13", [text(R46C, "largest difference over the other numbers: 8.88e-16", "largest difference over the other numbers: 8.88e-13")],
+     ["r46: every number of D53's results.json", "docs/STATUS.md: recounts all 3,103 numbers of the post hoc D53"]),
+    ("r46 compare an unequal word", [text(R46C, "mismatches above 1e-06 or unequal: 0", "mismatches above 1e-06 or unequal: 1")], ["r46: every number of D53's results.json"]),
+    ("r46 report 1,813 of 1,814", [text(R46R, "**1,812 of 1,814 checks on `report.md` hold", "**1,813 of 1,814 checks on `report.md` hold")], ["r46: its report's '1,812 of 1,814'"]),
+    # FACT rows: reviews r58 and r59, F6, F7, M1, cite audit r44, against the mock and the audits' files
+    ("r58 369 reverted", [text(MOCK, "so the\nfirst group the cut leaves empty keeps its place and matches nothing", "so the first group the cut leaves empty is skipped")], ["r58 369"]),
+    ("r58 370 without D52's word", [text(MOCK, "lies ``inside the spread'' of each smaller size", "lies inside the spread of each smaller size")], ["r58 370"]),
+    ("r58 371 term -0.012", [text(MOCK, "the terms are $-0.011$ and $+0.035$ (code audit)", "the terms are $-0.012$ and $+0.035$ (code audit)")], ["r58 371"]),
+    ("r59 380 without D53's word", [text(MOCK, "so it is ``not carried by one run'' in its plan's words", "so it is not carried by one run")], ["r59 380"]),
+    ("r59 380 merged lead +0.038", [text(MOCK, "lead by $+0.031$ and $+0.039$", "lead by $+0.031$ and $+0.038$")], ["r59 380"]),
+    ("r59 381 and F7 reverted", [text(MOCK, "where the bootstrap\nresamples the subset's pairs at every size (100, or 99 on the seven subsets drawn only from seeds 28 to 30)",
+                                     "with the same pairs resampled at every size")], ["r59 381 and F7"]),
+    ("F6 one S row made W", [("call", F6T, flip_verdict)], ["F6: its claims.tsv gives its report's Total row", "docs/STATUS.md: of the 193 claims on lines"]),
+    ("F7 one S row made W", [("call", F7T, flip_verdict)], ["F7: its claims.tsv gives", "docs/STATUS.md: of the 51 claims in the mock paper's text"]),
+    ("M1 ledger counts 19 looks", [text(M1L, "**Looks: 18.**", "**Looks: 19.**")], ["M1: the ledger's rows run", "docs/STATUS.md: its ledger counts "]),
+    ("M1 mock back to two looks", [text(MOCK, "H28's own files hold three looks", "H28's own files hold two looks")], ["M1: the ledger's rows run"]),
+    ("cite r44 one use partly", [text(CITE44, "**4 supported, 0 partly, 0 unsupported.**", "**3 supported, 1 partly, 0 unsupported.**")], ["cite audits r43 and r44"]),
+    # exact rows: landed, report paths, paragraphs, findings lines, D53's report, WHAT_BROKE
+    ("STATUS r58 not landed", [text(STATUS, "6c41c2c3) has landed: it put the post hoc D52", "6c41c2c3) is done: it put the post hoc D52")],
+     ["docs/STATUS.md: the Next paragraph names reviews r57 and r58"]),
+    ("STATUS cite r43 not landed", [text(STATUS, "8744446f) has landed: it read the 4", "8744446f) is done: it read the 4")],
+     ["docs/STATUS.md: the Next paragraph names reviews r57 and r58"]),
+    ("STATUS D53 and r46 not landed", [text(STATUS, "c758ef60) has landed (below), and so has code audit r46", "c758ef60) is in (below), and code audit r46 is too")],
+     ["docs/STATUS.md: the Next paragraph names reviews r57 and r58", "docs/STATUS.md: the Next paragraph names the latest code audit, r46"]),
+    ("STATUS F6 not landed", [text(STATUS, "4e66aa20) has landed: of", "4e66aa20) is done: of")], ["docs/STATUS.md: the Next paragraph names reviews r57 and r58"]),
+    ("STATUS F7 not landed", [text(STATUS, "5d02bee1) has landed: of the 51", "5d02bee1) is done: of the 51")], ["docs/STATUS.md: the Next paragraph names reviews r57 and r58"]),
+    ("STATUS M1 not landed", [text(STATUS, "7dd4cda4) has landed: its ledger", "7dd4cda4) is done: its ledger")], ["docs/STATUS.md: the Next paragraph names reviews r57 and r58"]),
+    ("STATUS M1 report path dropped", [text(STATUS, "(`results/h21/m1-h28-posthoc-chain/report.md`, 7dd4cda4)", "(7dd4cda4)")], ["docs/STATUS.md: names the reports of reviews r58 and r59"]),
+    ("STATUS D52 paragraph without r58", [text(STATUS, "Review r58 printed it in the mock paper's Appendix E and raised the post hoc count from 51 to 52.", "It is in the mock.")],
+     ["docs/STATUS.md: the D52 paragraph says review r58"]),
+    ("STATUS D53 paragraph without r59", [text(STATUS, "Review r59 printed it in the mock paper's Appendix E and raised the post hoc count from 52 to 53.", "It is in the mock.")],
+     ["docs/STATUS.md: the D53 paragraph says review r59"]),
+    ("findings r46 report path dropped", [text(FINDINGS, "audit r46, `results/h21/code-audit-20261226-r46.md`; review r59", "audit r46; review r59")],
+     ["research/findings.md: item 1 cites the reports of D53 and code audit r46"]),
+    ("findings D52 line names r57", [text(FINDINGS, "review r58 put it in the NeurIPS mock paper): scored", "review r57 put it in the NeurIPS mock paper): scored")],
+     ["research/findings.md: D52's line says review r58"]),
+    ("findings D53 line names r58", [text(FINDINGS, "review r59 put it in the NeurIPS mock paper, which now counts 53", "review r58 put it in the NeurIPS mock paper, which now counts 53")],
+     ["research/findings.md: D53's line says code audit r46 recounted it and review r59"]),
+    ("findings D53 line without post hoc", [text(FINDINGS, "Post hoc and descriptive (D53,", "Descriptive (D53,")], ["research/findings.md: every sentence naming D53 says post hoc"]),
+    ("findings same pairs without the 99", [text(FINDINGS, "at every size (100, or 99 on the seven subsets drawn only from seeds 28 to 30; fact check F7), but", "at every size, but")],
+     ["research/findings.md: every 'same pairs are resampled' clause gives the 99"]),
+    ("r46 D53 report item 1 reverted", [text(D53R, "Runs 4 and 5 score higher than runs 0 to 3 on Animals, and higher than runs 0, 2 and 3 on PedestriansOnRoad, because their merged "
+                                                   "group comes early. Run 1 scores higher still on PedestriansOnRoad (0.231), because its people group sits at place 6. Runs 4 and "
+                                                   "5 score lower on FullyBlocked (code audit r46):",
+                                              "Runs 4 and 5 score higher on Animals and PedestriansOnRoad, because their merged group comes early, and lower on FullyBlocked:")],
+     [f"{D53R}: r46 item 1: 'score higher", f"{D53R}: r46 item 1: the per-unit sentence", f"{D53R}: Run 1 scores higher still"]),
+    ("r46 D53 report item 2 reverted", [text(D53R, "The run took 0.6 seconds (`run.log`).", "The run took 0.3 seconds.")], [f"{D53R}: r46 item 2", f"{D53R}: The run took 0.6 seconds"]),
+    ("r46 D53 report item 3 reverted", [text(D53R, "so the two runs that put people and animals in one group trail the other four by 0.077 on top-10, 0.068 of it on Animals and PedestriansOnRoad (code audit r46).",
+                                              "so whether a run puts people and animals in one group moves its top-10 lead by about 0.08.")],
+     [f"{D53R}: r46 item 3", f"{D53R}: trail the other four by"]),
+    ("r46 D53 report item 4 reverted", [text(D53R, "More grouping runs like these are not expected to turn H28's `not_shown` into `replicates` on their own.",
+                                              "More grouping runs alone cannot turn H28's `not_shown` into `replicates`.")], [f"{D53R}: r46 item 4"]),
+    ("r46 D53 report item 5 reverted", [text(D53R, "its caption point and the three contrasts' points, on both metrics", "its caption score and all three contrasts, on both metrics")], [f"{D53R}: r46 item 5"]),
+    ("r46 D53 report item 6 reverted", [text(D53R, "At the point, the median of each of these is run 4, run 5 or, for runs 4 + 5, their mean.", "In each of these the median falls on run 4 or run 5.")],
+     [f"{D53R}: r46 item 6"]),
+    ("r46 D53 report item 7 reverted", [text(D53R, " As on the primary, this is not like for like: a single seed holds a fifth of the routes.", "")], [f"{D53R}: r46 item 7"]),
+    ("WHAT_BROKE M1 entry retitled", [text(BROKE, "hold two looks made after the result; they hold three", "undercounted looks")], ["docs/WHAT_BROKE.md: audit M1's entry"]),
+    ("WHAT_BROKE r46 entry retitled", [text(BROKE, "but run 1 does too", "but not only they")], ["docs/WHAT_BROKE.md: code audit r46's entry"]),
+    ("WHAT_BROKE D53 entry retitled", [text(BROKE, "the order-free lead depends on the run", "the runs differ")], ["docs/WHAT_BROKE.md: the post hoc D53's entry"]),
+    ("WHAT_BROKE D53 entry without a post hoc label", [text(BROKE, "two of the post hoc D53's six grouping runs include 0", "two of D53's six grouping runs include 0"),
+                                                        text(BROKE, "Expected: H28's post hoc top-10 lead", "Expected: H28's top-10 lead"),
+                                                        text(BROKE, "What happened (the post hoc D53, `results/h21/d53-h28-run-count/report.md`", "What happened (D53, `results/h21/d53-h28-run-count/report.md`")],
+     ["docs/WHAT_BROKE.md: every entry naming D53 says post hoc"]),
+    ("WHAT_BROKE F7 entry retitled", [text(BROKE, "but kept \"the same pairs\"", "but kept a phrase")], ["docs/WHAT_BROKE.md: fact check F7's entry"]),
+    ("WHAT_BROKE F6 entry retitled", [text(BROKE, "was wrong from the second it landed", "went stale")], ["docs/WHAT_BROKE.md: fact check F6's entry"]),
     # the latest review, cite audit and code audit rows read the folder: a new report file must be named
-    ("a file code-audit-20261226-r46.md added", [("new", "results/h21/code-audit-20261226-r46.md")], ["docs/STATUS.md: the Next paragraph names the latest code audit, r46"]),
-    ("a file cite-audit-neurips-20261226-r43.md added", [("new", "results/h21/cite-audit-neurips-20261226-r43.md")], ["docs/STATUS.md: the Next paragraph names the latest cite audit, r43"]),
-    ("a file review-20261226-r58.md added", [("new", "results/h21/review-20261226-r58.md")],
-     ["docs/STATUS.md: the Next paragraph names the latest review, r58", "docs/STATUS.md: the Next paragraph opens with reviews r50 to r58",
-      "research/research-state.yaml: the latest review named is r58"]),
+    ("a file code-audit-20261226-r47.md added", [("new", "results/h21/code-audit-20261226-r47.md")], ["docs/STATUS.md: the Next paragraph names the latest code audit, r47"]),
+    ("a file cite-audit-20261226-r45.md added", [("new", "results/h21/cite-audit-20261226-r45.md")], ["docs/STATUS.md: the Next paragraph names the latest cite audit, r45"]),
+    ("a file review-20261226-r60.md added", [("new", "results/h21/review-20261226-r60.md")],
+     ["docs/STATUS.md: the Next paragraph names the latest review, r60", "docs/STATUS.md: the Next paragraph opens with reviews r50 to r60",
+      "research/research-state.yaml: the latest review named is r60"]),
     # proposed row, on the tree with proposals.patch applied
     ("research-state H28 note names r42 for D50 (patch applied)", [("patch",), text(STATE, "D50, post hoc (recounted by code audit r43)", "D50, post hoc (recounted by code audit r42)")],
      ["research/research-state.yaml: H28's note names D51 and code audit r43"]),
@@ -318,12 +437,14 @@ CASES = [
      ["research/research-state.yaml: H28's note names D52 and code audit r44"]),
     ("research-state H28 note without r45 (patch applied)", [("patch",), text(STATE, "D52, post hoc (recounted by code audit r45)", "D52, post hoc")],
      ["research/research-state.yaml: H28's note names code audit r45"]),
-    ("research-state latest review r56 (patch applied)", [("patch",), text(STATE, "# latest review: r57 (2026-12-25), results/h21/review-20261225-r57.md", "# latest review: r56 (2026-12-25), results/h21/review-20261225-r56.md")],
-     ["research/research-state.yaml: the latest review named is r57"]),
-    ("progress.yaml week.next review 57 (patch applied)", [("patch",), text("docs/steps/progress.yaml", '{text: "Mock paper review 58"', '{text: "Mock paper review 57"')],
+    ("research-state latest review r58 (patch applied)", [("patch",), text(STATE, "# latest review: r59 (2026-12-26), results/h21/review-20261226-r59.md", "# latest review: r58 (2026-12-25), results/h21/review-20261225-r58.md")],
+     ["research/research-state.yaml: the latest review named is r59"]),
+    ("progress.yaml week.next review 59 (patch applied)", [("patch",), text("docs/steps/progress.yaml", '{text: "Mock paper review 60"', '{text: "Mock paper review 59"')],
      ["docs/steps/progress.yaml: week.next lists no review that already has a report"]),
-    ("progress.yaml week.done to 56 (patch applied)", [("patch",), text("docs/steps/progress.yaml", "Mock paper reviews 46 to 57:", "Mock paper reviews 46 to 56:")],
+    ("progress.yaml week.done to 58 (patch applied)", [("patch",), text("docs/steps/progress.yaml", "Mock paper reviews 46 to 59:", "Mock paper reviews 46 to 58:")],
      ["docs/steps/progress.yaml: week.done reaches the week's latest review"]),
+    ("research-state H28 note without D53 (patch applied)", [("patch",), text(STATE, "D53, post hoc (recounted by code audit r46): no one of the six", "no one of the six")],
+     ["research/research-state.yaml: H28's note names D53 and code audit r46"]),
 ]
 
 
