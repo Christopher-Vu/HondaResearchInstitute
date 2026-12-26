@@ -8,6 +8,63 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-26 — Audit M1: the mock paper said H28's own files hold two looks made after the result; they hold three
+
+Expected: the mock paper's Appendix E counts the analyses in `results/h28/` that came after H28's locked read. What happened
+(audit M1, `results/h21/m1-h28-posthoc-chain/report.md` and `ledger.md`, read from git): it said "two looks", but three
+analyses were committed after the result: the second description round (plan be847861), the order-free score (1f275c3a, no plan)
+and the order check (92ed9667, no plan), which tests the cause the order-free section proposed. Review r53's source tag also named
+the wrong commit for the order-free file. In all, M1 counts 18 looks at H28's pool after the locked read. No number changes. What
+we did: M1 fixed the mock (8559ec64); consistency r16 named it in STATUS.md. M1's proposed framing lines for `research/findings.md`
+and STATUS.md are left for Jerry. A count of looks has to be taken from the commits, not from memory of the plan.
+
+---
+
+## 2026-12-26 — Code audit r46: the post hoc D53's report said runs 4 and 5 score higher on PedestriansOnRoad, but run 1 does too
+
+Expected: the post hoc D53's report describes its own per-unit table. What happened (code audit r46,
+`results/h21/code-audit-20261226-r46.md`, measured): it said runs 4 and 5 "score higher on Animals and PedestriansOnRoad", but on
+PedestriansOnRoad run 1 scores 0.231, above runs 4 and 5 (0.215), because its people group sits at place 6. The report also gave
+the run time as 0.3 seconds, where `results.json` and `run.log` say 0.6. Of 1,814 checks on the report, 1,812 hold, and all 3,103
+numbers recount within 8.9e-16. No number of the answer changes. What we did: consistency r16 applied r46's replacement text to
+D53's report. A sentence that sums up a table must be read against every row of it.
+
+---
+
+## 2026-12-26 — On top-10, two of the post hoc D53's six grouping runs include 0: the order-free lead depends on the run
+
+Expected: H28's post hoc top-10 lead, +0.106 [0.033, 0.174], printed in five places, reads about the same whichever grouping runs
+are kept. What happened (the post hoc D53, `results/h21/d53-h28-run-count/report.md`, measured): runs 0 to 3 lead B3-behaviour on
+top-10 by +0.104 to +0.119, above 0, but runs 4 and 5, which put people and animals in one group at place 4, lead by only +0.039
+and +0.031, and both intervals include 0. On the locked metric no run carries the lead (at most 0.0005 moved). The protocol's
+guess that the run spread would be "a sizeable part of the interval" did not hold there: it is small (q 0.19). H28 stays
+`not_shown`. What we did: review r59 printed D53 in the mock; consistency r16 put its line in `research/findings.md` and
+STATUS.md. A secondary number taken from one set of grouping runs is one look, not a result that holds across runs.
+
+---
+
+## 2026-12-26 — Fact check F7: review r58 dropped "100" from "the same 100 pairs" but kept "the same pairs"
+
+Expected: once review r58 saw that seven of the post hoc D52's 31 seed subsets hold 99 pairs, the mock's sentence would stop saying
+that the same pairs are resampled at every size. What happened (fact check F7, `results/h21/factcheck-mock-20261226-f7/report.md`,
+measured from D52's `results.json`): r58 printed "with the same pairs resampled at every size". The seven subsets drawn only from
+seeds 28 to 30 lack `f2d-59`, so their pairs are not the same. It was the one wrong claim of 51. What we did: F7 fixed the mock;
+consistency r16 gave `research/findings.md`'s D52 line the same "(100, or 99 ...)". A half fix leaves the claim wrong; fix the
+whole phrase the source contradicts.
+
+---
+
+## 2026-12-26 — Fact check F6: consistency r15's "not yet in the mock paper" was wrong from the second it landed
+
+Expected: lines that consistency r15 wrote about the post hoc D50 ("not yet in the mock paper", "now counts 49") stay true until
+the next review lands. What happened (fact check F6, `results/h21/factcheck-f6/report.md`, read from git): r15's merge 3fa3ffc9
+and review r56's merge 6b944155 landed in the same second, r15 first, and r56 printed D50 and raised the count to 50. So all five
+wrong claims of F6's 193 were that one stale fact, in `research/findings.md` and STATUS.md. This is the 2026-12-24 failure of
+consistency r12 again. What we did: consistency r16 rewrote those lines, and its check reads the count from the mock at run time.
+A line that says what another worker's file does not yet hold goes stale on that worker's landing, so recheck it after every merge.
+
+---
+
 ## 2026-12-25 — Code audit r45: the post hoc D52's proposed line gave an untested reason, and "the same 100 pairs" where seven subsets hold 99
 
 Expected: the post hoc D52's proposed findings line states what D52 measured. What happened (code audit r45,
