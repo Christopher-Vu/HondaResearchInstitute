@@ -1,8 +1,8 @@
 # M1: audit of H28's post hoc chain (2026-12-26)
 
 **Answer.** No sentence in the repo turns an above-0 look into a result or changes H28's locked word. Every sentence that
-prints one says "post hoc", and nearly all of them restate `not_shown` close by. But r30 also counted the looks in
-m15-source's chain, and no text gives that count for H28. Outside the mock paper, no sentence says how many looks there were. The mock
+prints one says "post hoc", and nearly all of them restate `not_shown` close by. But r30 also had the paper say how
+many post hoc checks there are, so that a reader judges each interval against that number. No text gives that number for H28's pool. Outside the mock paper, no sentence says how many looks there were. The mock
 paper said H28's own files hold two looks when they hold three (now fixed). `research/findings.md` and `docs/STATUS.md` still say
 the paper counts 49 post hoc checks, but it counts 52. One findings line prints an above-0 interval from a secondary pool
 against a rival that was never H28's, and it drops both of those caveats.
@@ -33,10 +33,12 @@ seeds 30 and 31. These are secondary pools with "no bearing on the result" (`doc
 ## The framing test
 
 r30 concern 10 (`results/h21/review-20261214-r30.md:175-181`) called the m15-source chain's framing right for three
-reasons. Each look was printed as post hoc. Every interval on the lead was printed, and each included 0. And "the new count
-makes the chain's place in the family visible" (`:177-179`). Its standing rule (`:179-181`) then asked for context that applies
+reasons. Each look was printed as post hoc. Every interval on the lead was printed, and each included 0. And the new count
+of post hoc checks "makes the chain's place in the family visible" (`:177-179`). That count is study-wide: r30 put "33"
+into Section 6 and Appendix G so that "a statistician reads every interval ... against that number" (`:20-23`). Its standing rule (`:179-181`) then asked for context that applies
 to m15-source only: the 9-row field, the held-out seed and the intervals with axes fixed and refit. For H28 the brief asks for three
-things, which follow from r30's reasons, and each hit below is checked against them:
+things. P and N carry r30's first and third reasons over to H28's pool, and L is H28's own locked word. Each hit below is
+checked against them:
 
 - **P**: the sentence or its paragraph says the number is post hoc.
 - **N**: it gives the number of looks, or points to a place that prints it.
