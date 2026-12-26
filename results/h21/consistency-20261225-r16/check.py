@@ -733,7 +733,7 @@ NUMBERS = [
     # round 16, second merge: code audit r45 in STATUS.md and its replacement text in D52's report
     ("docs/STATUS.md", f"recounts all {R45_ALL - R45_GATE:,} numbers of the post hoc D52 with separate code (within {R45_DIFF:.1e})"),
     ("docs/STATUS.md", f"Of {R45_CHECKED:,} checks on its report, {R45_HOLD:,} hold"),
-    ("docs/STATUS.md", f"where {NUMBER_WORDS[len(R45_PAIRS_99)]} subsets hold 99"),
+    ("docs/STATUS.md", f"said \"the same 100 pairs\" where {NUMBER_WORDS[len(R45_PAIRS_99)]} subsets hold 99"),  # r16: F7's line also says "seven subsets hold 99"
     (D52_REPORT, f"+0.009, {D52_DROPPED_MEANS[1]:+.3f}, +0.013, +0.017 and +0.021"),
     (D52_REPORT, f"so dropping it moves every later kept group up a place ({R45_MOVED[0]} to {R45_MOVED[-1]} groups, by subset; code audit r45)"),
     (D52_REPORT, f"(100, or 99 on the {NUMBER_WORDS[len(R45_PAIRS_99)]} subsets drawn only from seeds 28 to 30)"),
@@ -1264,9 +1264,9 @@ def exact_rows():
         (WHAT_BROKE, "code audit r45's entry on D52's untested reason is there", "the post hoc D52's proposed line gave an untested reason" in broke),
         ("research/research-state.yaml", "H28's note names code audit r45", "code audit r45" in h28_note),
         # round 16, third merge: reviews r58 and r59, cite audits r43 and r44, code audit r46 of the post hoc D53, F6, F7 and M1
-        ("docs/STATUS.md", "the Next paragraph names review r58, cite audit r43, D53, fact checks F6 and F7 and audit M1 as landed",
-         all(landed(next_said, pattern) for pattern in (r"[Rr]eview r58\b", r"[Cc]ite\s+audit r43\b", r"\bD53\b", r"[Ff]act check F6\b",
-                                                         r"[Ff]act check F7\b", r"[Aa]udit M1\b"))),
+        ("docs/STATUS.md", "the Next paragraph names reviews r57 and r58, cite audits r42 and r43, code audit r45, D53, fact checks F6 and F7 and audit M1 as landed",
+         all(landed(next_said, pattern) for pattern in (r"[Rr]eview r57\b", r"[Rr]eview r58\b", r"[Cc]ite\s+audit r42\b", r"[Cc]ite\s+audit r43\b",
+                                                         r"[Cc]ode\s+audit r45\b", r"\bD53\b", r"[Ff]act check F6\b", r"[Ff]act check F7\b", r"[Aa]udit M1\b"))),
         ("docs/STATUS.md", "names the reports of reviews r58 and r59, cite audits r43 and r44, code audit r46, D53, F6, F7 and M1",
          all(path in status for path in (REVIEW_R58, REVIEW_R59, CITE_R43, CITE_R44, CODE_AUDIT_R46, D53_REPORT, str(F6_DIR / "report.md"),
                                          str(F7_DIR / "report.md"), str(M1_DIR / "report.md")))),
