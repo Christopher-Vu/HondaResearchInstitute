@@ -109,9 +109,10 @@ The size is **3**, out of 65 pairs with a failing route. So the fixed descriptio
 The set is 3 of FullyBlocked's 4 pairs. FullyBlocked has 17 failing slice routes on P5: 2 from `f2d-30` and 5
 each from `f2d-31`, `f2d-32` and `f2d-33`. On the FullyBlocked unit, the caption row falls from 0.159 to 0.034 and
 B3-behaviour rises from 0.062 to 0.358. On the other six units no row moves by more than 0.092: the caption row's
-CustomObstacles score rises from 0.352 to 0.444, because the removed routes leave its groups. The jump in step 3 is
-the case described in the answer: B3-behaviour's fourth group, one route of `f2d-30`, matches half of what is left
-of the unit.
+CustomObstacles score rises from 0.352 to 0.444, because the removed routes leave its groups. These per-unit scores
+are D46's median-run split, and the middle two runs change with the removal; with the full pool's two runs kept, the
+score rises to 0.408. Every run's score rises, by 0.040 to 0.072. The jump in step 3 is the case described in the
+answer: B3-behaviour's fourth group, one route of `f2d-30`, matches half of what is left of the unit.
 
 **D30's labels.**
 
@@ -180,10 +181,13 @@ and the same greedy set.
 
 H28's lead of +0.021 is not the work of one scenario. No single pair moves it below +0.013. Most of it sits in two
 FullyBlocked scenarios, `f2d-31` and `f2d-32`, whose 10 failing slice routes the caption groups match better than
-B3-behaviour's groups do. The lead turns negative only when three of FullyBlocked's four scenarios are gone, and
-then mostly because one of B3-behaviour's one-route groups matches the two routes that remain. CustomObstacles' part
-of the lead is spread over its ten scenarios, which pull both ways. None of this moves H28's locked `not_shown`:
-the lead was already inside its sampling noise (h = 0.044), and no interval was computed under any removal.
+B3-behaviour's groups do. Among all sets of up to three scenarios, the lead turns negative only when three of
+FullyBlocked's four are gone (an exhaustive search, code audit r43), and then mostly because one of B3-behaviour's
+one-route groups holds one of the two routes that remain. With four scenarios removed it can also turn negative with
+only `f2d-31` and `f2d-32` of FullyBlocked gone (80 of 677,040 sets), but every set of four that turns it negative
+includes both. CustomObstacles' part of the lead is spread over its ten scenarios, which pull both ways. None of this
+moves H28's locked `not_shown`: the lead was already inside its sampling noise (h = 0.044), and no interval was
+computed under any removal.
 
 ## Proposed lines (not applied)
 
@@ -224,8 +228,11 @@ them).
 - **The protocol words "restrict" a little wrongly.** It says that "an emptied group ... is skipped". The scorer
   keeps the first emptied group as an empty group. It skips only a group that equals an earlier one, and a second
   emptied group is such a group. The run follows the scorer, which the protocol names as the definition ("what a
-  scorer fed the reduced pool does"). The one case that matters here, `f2d-30`, is a skipped copy, not a skipped
-  empty group.
+  scorer fed the reduced pool does"). In the one case that matters here, `f2d-30`, the scorer skips a copy (group 2
+  then equals group 3) and keeps the emptied group 4. Under the protocol's literal wording group 4 would be skipped
+  too: `f2d-30`'s restrict shift would be +0.0149, not +0.0073, it would be restrict's top pair, and restrict's
+  greedy set would be `f2d-30`, `f2d-32` and `f2d-12` (-0.0029). The size class stays 3, but the protocol's
+  agreement test would then read "differ" (code audit r43, measured).
 - **Additions, all descriptive:** the D48 acceleration check in the gate, each row's per-unit scores before and after
   each greedy set (`results.json`, `greedy.unit_scores`), and the hand check of `f2d-30` in the test.
 
@@ -234,8 +241,9 @@ them).
 - **Post hoc.** H28's read, D46, D47, D48 and code audits r37 and r38 were known first.
 - **Groups are held fixed.** The H21b refit study found that refitting moves leads more than removing pairs does.
   Refitting was not run here.
-- **Greedy is not exhaustive.** A set of 2 pairs that turns the lead negative was not searched for. The best 2 that
-  greedy found leave +0.0054. Either way the description would be "a few pairs".
+- **Greedy is not exhaustive,** but code audit r43 searched every set of up to four pairs with a failing route. No
+  set of one or two pairs turns the lead negative (the lowest two leave +0.0054), greedy's three pairs are the only
+  set of three that does, and all 141 sets of four that do include `f2d-31` and `f2d-32`.
 - **h is a scale, not a test.** The lead is smaller than h, so a removal that wipes it out can still be inside its
   sampling noise. No interval was computed under any removal, and nothing is corrected for multiplicity.
 - **A pair's five seed copies leave together,** so this cannot separate one scenario from five correlated drives.

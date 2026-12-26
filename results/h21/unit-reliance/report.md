@@ -34,7 +34,7 @@ Bold: *carrier*, so leaving out no other unit lowers m23 more. Arrows: all units
 - **Even or not: not even.** Ten of the 13 refit pools read 1.7 or more. The unit is the carrier on eight of them, and on all
   seven fresh ones. The rule says that the paper must then state this for all pools at once.
 - **Size.** Without the unit m23 falls by 0.09 to 0.33 on the dev pools and by 0.48 to 1.46 on the fresh pools, H27 excepted. The
-  infraction log falls by at most 0.27.
+  infraction log falls by at most about 0.27 (0.271 on 27 + 29; fact check F5).
 - **Level without it.** Five of the ten stay at 1.7 or more: three dev pools (1.76 to 1.78), 27 + 29 (1.89) and all five seeds (1.87).
 - **H27's no conclusion does not rest on this unit:** 1.27 with it, 1.35 without. m23 scores 0.06 there.
 - **The gap between H27 and H27b does rest on it.** Without the unit the order turns around: 1.35 and 1.20.
