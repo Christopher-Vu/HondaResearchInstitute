@@ -1,0 +1,3710 @@
+{
+ "answer": {
+  "cell": "any/rank_averaged",
+  "contrasts": {
+   "B3_behaviour": "position kept",
+   "B3_infraction": "sign flips",
+   "m23": "position kept"
+  },
+  "headline": "sign flips",
+  "other_cells_differing": {
+   "any/top10": "position kept",
+   "majority/top10": "position kept",
+   "merged/rank_averaged": "position kept",
+   "merged/top10": "side changes"
+  }
+ },
+ "cells": {
+  "any": {
+   "rank_averaged": {
+    "contrasts": {
+     "B3_behaviour": {
+      "delta": 0.021463143811625535,
+      "interval": [
+       -0.048994465098126105,
+       0.07166969886272699
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": -0.012605444395815176,
+       "F2D_BadParking": 0.0028276689092609658,
+       "F2D_CustomObstacles": 0.04341139657553693,
+       "F2D_FullyBlocked": -0.008905428150641699,
+       "F2D_PedestrianCrowd": -0.01176641385825059,
+       "F2D_PedestriansOnRoad": 0.010560309188438791,
+       "F2D_RightConstruction": -0.002058944456903639
+      }
+     },
+     "B3_infraction": {
+      "delta": 0.003769023698849544,
+      "interval": [
+       -0.029871005198629702,
+       0.041785670486732214
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": -0.021840983322075756,
+       "F2D_BadParking": 0.00542906753416907,
+       "F2D_CustomObstacles": 0.012838705399903783,
+       "F2D_FullyBlocked": 0.003315018315018314,
+       "F2D_PedestrianCrowd": -0.00190583226297512,
+       "F2D_PedestriansOnRoad": 0.005120646150978831,
+       "F2D_RightConstruction": 0.0008124018838304546
+      }
+     },
+     "m23": {
+      "delta": -0.04242349922924524,
+      "interval": [
+       -0.1132920545094871,
+       0.044925301496389604
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": 0.012608104941445495,
+       "F2D_BadParking": 0.0014572202052722308,
+       "F2D_CustomObstacles": 0.03735534361315467,
+       "F2D_FullyBlocked": -0.011280244056385438,
+       "F2D_PedestrianCrowd": -0.0020525232417721367,
+       "F2D_PedestriansOnRoad": -0.06891512141795027,
+       "F2D_RightConstruction": -0.011596279273009756
+      }
+     }
+    },
+    "rows": {
+     "B3_behaviour": {
+      "per_unit": {
+       "F2D_Animals": 0.26345933562428403,
+       "F2D_BadParking": 0.10655806182121974,
+       "F2D_CustomObstacles": 0.11417648995589622,
+       "F2D_FullyBlocked": 0.19162371134020617,
+       "F2D_PedestrianCrowd": 0.149738356881214,
+       "F2D_PedestriansOnRoad": 0.16466208476517755,
+       "F2D_RightConstruction": 0.06585034013605441
+      },
+      "rank": 5,
+      "score": 0.15086691150343604
+     },
+     "B3_infraction": {
+      "per_unit": {
+       "F2D_Animals": 0.3281081081081081,
+       "F2D_BadParking": 0.08834827144686301,
+       "F2D_CustomObstacles": 0.32818532818532825,
+       "F2D_FullyBlocked": 0.10608058608058608,
+       "F2D_PedestrianCrowd": 0.08071428571428571,
+       "F2D_PedestriansOnRoad": 0.20273972602739726,
+       "F2D_RightConstruction": 0.045750915750915756
+      },
+      "rank": 4,
+      "score": 0.16856103161621203
+     },
+     "caption": {
+      "per_unit": {
+       "F2D_Animals": 0.1752212248535778,
+       "F2D_BadParking": 0.1263517441860465,
+       "F2D_CustomObstacles": 0.41805626598465473,
+       "F2D_FullyBlocked": 0.12928571428571428,
+       "F2D_PedestrianCrowd": 0.06737345987345987,
+       "F2D_PedestriansOnRoad": 0.23858424908424908,
+       "F2D_RightConstruction": 0.05143772893772894
+      },
+      "rank": 3,
+      "score": 0.17233005531506157
+     },
+     "img-mean-allseq": {
+      "per_unit": {
+       "F2D_Animals": 0.2446529080675422,
+       "F2D_BadParking": 0.09530508198426876,
+       "F2D_CustomObstacles": 0.1391144142573912,
+       "F2D_FullyBlocked": 0.04597160068846815,
+       "F2D_PedestrianCrowd": 0.08180112570356471,
+       "F2D_PedestriansOnRoad": 0.0784952952255072,
+       "F2D_RightConstruction": 0.05181440045897876
+      },
+      "rank": 8,
+      "score": 0.1053078323408173
+     },
+     "j09": {
+      "per_unit": {
+       "F2D_Animals": 0.14615644107105208,
+       "F2D_BadParking": 0.09127155172413794,
+       "F2D_CustomObstacles": 0.14840414649116823,
+       "F2D_FullyBlocked": 0.0661919504643963,
+       "F2D_PedestrianCrowd": 0.06782945736434108,
+       "F2D_PedestriansOnRoad": 0.1635107376283847,
+       "F2D_RightConstruction": 0.0654351395730706
+      },
+      "rank": 7,
+      "score": 0.10697134633093583
+     },
+     "m23": {
+      "per_unit": {
+       "F2D_Animals": 0.08696449026345934,
+       "F2D_BadParking": 0.11615120274914088,
+       "F2D_CustomObstacles": 0.15656886069257206,
+       "F2D_FullyBlocked": 0.20824742268041235,
+       "F2D_PedestrianCrowd": 0.08174112256586483,
+       "F2D_PedestriansOnRoad": 0.720990099009901,
+       "F2D_RightConstruction": 0.13261168384879723
+      },
+      "rank": 1,
+      "score": 0.2147535545443068
+     },
+     "m40": {
+      "per_unit": {
+       "F2D_Animals": 0.08493491794001133,
+       "F2D_BadParking": 0.08883276740237692,
+       "F2D_CustomObstacles": 0.10616864742501415,
+       "F2D_FullyBlocked": 0.06701754385964911,
+       "F2D_PedestrianCrowd": 0.1431845238095238,
+       "F2D_PedestriansOnRoad": 0.15143939393939393,
+       "F2D_RightConstruction": 0.11180555555555556
+      },
+      "rank": 6,
+      "score": 0.10762619284736068
+     },
+     "query-mean": {
+      "per_unit": {
+       "F2D_Animals": 0.11058798592783492,
+       "F2D_BadParking": 0.14106617647058825,
+       "F2D_CustomObstacles": 0.13331345793678098,
+       "F2D_FullyBlocked": 0.05976513649534848,
+       "F2D_PedestrianCrowd": 0.09796296296296295,
+       "F2D_PedestriansOnRoad": 0.5780722891566265,
+       "F2D_RightConstruction": 0.12974789915966384
+      },
+      "rank": 2,
+      "score": 0.17864512972997226
+     }
+    }
+   },
+   "top10": {
+    "contrasts": {
+     "B3_behaviour": {
+      "delta": 0.12855349599047086,
+      "interval": [
+       0.023488771073772195,
+       0.20096676514760572
+      ],
+      "side": "above 0",
+      "unit_terms": {
+       "F2D_Animals": 0.06150793650793651,
+       "F2D_BadParking": 0.009424603174603172,
+       "F2D_CustomObstacles": 0.039048952914499134,
+       "F2D_FullyBlocked": -0.013392857142857142,
+       "F2D_PedestrianCrowd": 0.0001665001665001688,
+       "F2D_PedestriansOnRoad": 0.031746031746031744,
+       "F2D_RightConstruction": 5.2328623757195e-05
+      }
+     },
+     "B3_infraction": {
+      "delta": 0.11709709524835582,
+      "interval": [
+       0.00881353104385709,
+       0.19467967327551264
+      ],
+      "side": "above 0",
+      "unit_terms": {
+       "F2D_Animals": 0.06785714285714285,
+       "F2D_BadParking": 0.012310606060606058,
+       "F2D_CustomObstacles": 0.006169134320394827,
+       "F2D_FullyBlocked": -0.013392857142857142,
+       "F2D_PedestrianCrowd": 0.00611888111888112,
+       "F2D_PedestriansOnRoad": 0.03571428571428571,
+       "F2D_RightConstruction": 0.0023199023199023195
+      }
+     },
+     "m23": {
+      "delta": 0.0636136739077916,
+      "interval": [
+       -0.05725090083269309,
+       0.1694369239782773
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": 0.1123015873015873,
+       "F2D_BadParking": 0.0014880952380952367,
+       "F2D_CustomObstacles": 0.024222509516627164,
+       "F2D_FullyBlocked": -0.013392857142857142,
+       "F2D_PedestrianCrowd": 0.0001665001665001688,
+       "F2D_PedestriansOnRoad": -0.042857142857142864,
+       "F2D_RightConstruction": -0.018315018315018316
+      }
+     }
+    },
+    "rows": {
+     "B3_behaviour": {
+      "per_unit": {
+       "F2D_Animals": 0.4444444444444444,
+       "F2D_BadParking": 0.1111111111111111,
+       "F2D_CustomObstacles": 0.12698412698412698,
+       "F2D_FullyBlocked": 0.25,
+       "F2D_PedestrianCrowd": 0.16666666666666666,
+       "F2D_PedestriansOnRoad": 0.2777777777777778,
+       "F2D_RightConstruction": 0.07142857142857142
+      },
+      "rank": 5,
+      "score": 0.20691609977324263
+     },
+     "B3_infraction": {
+      "per_unit": {
+       "F2D_Animals": 0.4,
+       "F2D_BadParking": 0.09090909090909091,
+       "F2D_CustomObstacles": 0.35714285714285715,
+       "F2D_FullyBlocked": 0.25,
+       "F2D_PedestrianCrowd": 0.125,
+       "F2D_PedestriansOnRoad": 0.25,
+       "F2D_RightConstruction": 0.05555555555555555
+      },
+      "rank": 4,
+      "score": 0.21837250051535767
+     },
+     "caption": {
+      "per_unit": {
+       "F2D_Animals": 0.875,
+       "F2D_BadParking": 0.17708333333333331,
+       "F2D_CustomObstacles": 0.40032679738562094,
+       "F2D_FullyBlocked": 0.15625,
+       "F2D_PedestrianCrowd": 0.16783216783216784,
+       "F2D_PedestriansOnRoad": 0.5,
+       "F2D_RightConstruction": 0.07179487179487179
+      },
+      "rank": 1,
+      "score": 0.3354695957637135
+     },
+     "img-mean-allseq": {
+      "per_unit": {
+       "F2D_Animals": 0.3076923076923077,
+       "F2D_BadParking": 0.11538461538461539,
+       "F2D_CustomObstacles": 0.1875,
+       "F2D_FullyBlocked": 0.05357142857142857,
+       "F2D_PedestrianCrowd": 0.16666666666666666,
+       "F2D_PedestriansOnRoad": 0.16666666666666666,
+       "F2D_RightConstruction": 0.07142857142857142
+      },
+      "rank": 7,
+      "score": 0.1527014652014652
+     },
+     "j09": {
+      "per_unit": {
+       "F2D_Animals": 0.2222222222222222,
+       "F2D_BadParking": 0.09375,
+       "F2D_CustomObstacles": 0.18181818181818182,
+       "F2D_FullyBlocked": 0.07894736842105263,
+       "F2D_PedestrianCrowd": 0.07407407407407407,
+       "F2D_PedestriansOnRoad": 0.4,
+       "F2D_RightConstruction": 0.07142857142857142
+      },
+      "rank": 6,
+      "score": 0.16032005970915744
+     },
+     "m23": {
+      "per_unit": {
+       "F2D_Animals": 0.08888888888888889,
+       "F2D_BadParking": 0.16666666666666666,
+       "F2D_CustomObstacles": 0.23076923076923078,
+       "F2D_FullyBlocked": 0.25,
+       "F2D_PedestrianCrowd": 0.16666666666666666,
+       "F2D_PedestriansOnRoad": 0.8,
+       "F2D_RightConstruction": 0.2
+      },
+      "rank": 2,
+      "score": 0.2718559218559219
+     },
+     "m40": {
+      "per_unit": {
+       "F2D_Animals": 0.08602150537634409,
+       "F2D_BadParking": 0.125,
+       "F2D_CustomObstacles": 0.10752688172043011,
+       "F2D_FullyBlocked": 0.16666666666666666,
+       "F2D_PedestrianCrowd": 0.2,
+       "F2D_PedestriansOnRoad": 0.2,
+       "F2D_RightConstruction": 0.125
+      },
+      "rank": 8,
+      "score": 0.14431643625192012
+     },
+     "query-mean": {
+      "per_unit": {
+       "F2D_Animals": 0.13559322033898305,
+       "F2D_BadParking": 0.17647058823529413,
+       "F2D_CustomObstacles": 0.15789473684210525,
+       "F2D_FullyBlocked": 0.06666666666666667,
+       "F2D_PedestrianCrowd": 0.14285714285714285,
+       "F2D_PedestriansOnRoad": 0.8,
+       "F2D_RightConstruction": 0.2
+      },
+      "rank": 3,
+      "score": 0.23992605070574172
+     }
+    }
+   }
+  },
+  "majority": {
+   "rank_averaged": {
+    "contrasts": {
+     "B3_behaviour": {
+      "delta": 0.0047545682456564264,
+      "interval": [
+       -0.06583384662229849,
+       0.10821132823515955
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": -0.0038516746411483243,
+       "F2D_BadParking": -0.003137322725700448,
+       "F2D_CustomObstacles": 0.02058945440524387,
+       "F2D_FullyBlocked": 0.018972431077694234,
+       "F2D_PedestrianCrowd": -0.017857142857142856,
+       "F2D_PedestriansOnRoad": -0.012572014451713711,
+       "F2D_RightConstruction": 0.0026108374384236515
+      }
+     },
+     "B3_infraction": {
+      "delta": 0.008389045273281714,
+      "interval": [
+       -0.05418008626375456,
+       0.09804006145218219
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": -0.0021428571428571447,
+       "F2D_BadParking": 0.0010591133004926093,
+       "F2D_CustomObstacles": -0.007261904761904779,
+       "F2D_FullyBlocked": 0.017891156462585038,
+       "F2D_PedestrianCrowd": -0.002857142857142856,
+       "F2D_PedestriansOnRoad": -0.010544217687074833,
+       "F2D_RightConstruction": 0.012244897959183676
+      }
+     },
+     "m23": {
+      "delta": -0.045967562166109366,
+      "interval": [
+       -0.12312489129173733,
+       0.06616106607737435
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": 0.015189669087974172,
+       "F2D_BadParking": -0.009604519774011295,
+       "F2D_CustomObstacles": 0.025307707828894264,
+       "F2D_FullyBlocked": 0.01031592297936124,
+       "F2D_PedestrianCrowd": -0.0038811541565778834,
+       "F2D_PedestriansOnRoad": -0.0755328798185941,
+       "F2D_RightConstruction": -0.007762308313155767
+      }
+     }
+    },
+    "rows": {
+     "B3_behaviour": {
+      "per_unit": {
+       "F2D_Animals": 0.21196172248803827,
+       "F2D_BadParking": 0.13196125907990314,
+       "F2D_CustomObstacles": 0.21004048582995954,
+       "F2D_FullyBlocked": 0.063859649122807,
+       "F2D_PedestrianCrowd": 0.225,
+       "F2D_PedestriansOnRoad": 0.2808612440191388,
+       "F2D_RightConstruction": 0.18172413793103445
+      },
+      "rank": 4,
+      "score": 0.18648692835298303
+     },
+     "B3_infraction": {
+      "per_unit": {
+       "F2D_Animals": 0.2,
+       "F2D_BadParking": 0.10258620689655173,
+       "F2D_CustomObstacles": 0.4050000000000001,
+       "F2D_FullyBlocked": 0.07142857142857141,
+       "F2D_PedestrianCrowd": 0.12,
+       "F2D_PedestriansOnRoad": 0.26666666666666666,
+       "F2D_RightConstruction": 0.11428571428571428
+      },
+      "rank": 5,
+      "score": 0.18285245132535774
+     },
+     "caption": {
+      "per_unit": {
+       "F2D_Animals": 0.185,
+       "F2D_BadParking": 0.11,
+       "F2D_CustomObstacles": 0.35416666666666663,
+       "F2D_FullyBlocked": 0.19666666666666666,
+       "F2D_PedestrianCrowd": 0.1,
+       "F2D_PedestriansOnRoad": 0.19285714285714284,
+       "F2D_RightConstruction": 0.2
+      },
+      "rank": 3,
+      "score": 0.19124149659863945
+     },
+     "img-mean-allseq": {
+      "per_unit": {
+       "F2D_Animals": 0.44553191489361704,
+       "F2D_BadParking": 0.0623010820489812,
+       "F2D_CustomObstacles": 0.21688311688311684,
+       "F2D_FullyBlocked": 0.06307246674893734,
+       "F2D_PedestrianCrowd": 0.11401141670991177,
+       "F2D_PedestriansOnRoad": 0.1241991341991342,
+       "F2D_RightConstruction": 0.10802283341982355
+      },
+      "rank": 6,
+      "score": 0.16200313784336023
+     },
+     "j09": {
+      "per_unit": {
+       "F2D_Animals": 0.152437641723356,
+       "F2D_BadParking": 0.13049450549450545,
+       "F2D_CustomObstacles": 0.19362745098039216,
+       "F2D_FullyBlocked": 0.09562224889955984,
+       "F2D_PedestrianCrowd": 0.075,
+       "F2D_PedestriansOnRoad": 0.32897959183673464,
+       "F2D_RightConstruction": 0.15
+      },
+      "rank": 7,
+      "score": 0.1608802055620783
+     },
+     "m23": {
+      "per_unit": {
+       "F2D_Animals": 0.07867231638418079,
+       "F2D_BadParking": 0.17723163841807907,
+       "F2D_CustomObstacles": 0.17701271186440679,
+       "F2D_FullyBlocked": 0.12445520581113798,
+       "F2D_PedestrianCrowd": 0.1271680790960452,
+       "F2D_PedestriansOnRoad": 0.7215873015873016,
+       "F2D_RightConstruction": 0.2543361581920904
+      },
+      "rank": 1,
+      "score": 0.23720905876474882
+     },
+     "m40": {
+      "per_unit": {
+       "F2D_Animals": 0.07214854111405836,
+       "F2D_BadParking": 0.08945623342175066,
+       "F2D_CustomObstacles": 0.1623342175066313,
+       "F2D_FullyBlocked": 0.09137931034482757,
+       "F2D_PedestrianCrowd": 0.2833333333333333,
+       "F2D_PedestriansOnRoad": 0.16427966101694913,
+       "F2D_RightConstruction": 0.2166949152542373
+      },
+      "rank": 8,
+      "score": 0.1542323159988268
+     },
+     "query-mean": {
+      "per_unit": {
+       "F2D_Animals": 0.10215028540151694,
+       "F2D_BadParking": 0.19478021978021978,
+       "F2D_CustomObstacles": 0.1596420605885562,
+       "F2D_FullyBlocked": 0.065578231292517,
+       "F2D_PedestrianCrowd": 0.13333333333333333,
+       "F2D_PedestriansOnRoad": 0.5906122448979592,
+       "F2D_RightConstruction": 0.26666666666666666
+      },
+      "rank": 2,
+      "score": 0.21610900599439556
+     }
+    }
+   },
+   "top10": {
+    "contrasts": {
+     "B3_behaviour": {
+      "delta": 0.09760913689485118,
+      "interval": [
+       0.0030039280628186018,
+       0.270333122367331
+      ],
+      "side": "above 0",
+      "unit_terms": {
+       "F2D_Animals": 0.03246753246753247,
+       "F2D_BadParking": 0.005782312925170071,
+       "F2D_CustomObstacles": 0.020604395604395604,
+       "F2D_FullyBlocked": 0.020634920634920634,
+       "F2D_PedestrianCrowd": 0.011904761904761902,
+       "F2D_PedestriansOnRoad": -0.0009276437847866502,
+       "F2D_RightConstruction": 0.007142857142857141
+      }
+     },
+     "B3_infraction": {
+      "delta": 0.08764172335600909,
+      "interval": [
+       0.0011241077218519945,
+       0.26082370448179265
+      ],
+      "side": "above 0",
+      "unit_terms": {
+       "F2D_Animals": 0.03571428571428571,
+       "F2D_BadParking": 0.008333333333333335,
+       "F2D_CustomObstacles": -0.010714285714285716,
+       "F2D_FullyBlocked": 0.019954648526077097,
+       "F2D_PedestrianCrowd": 0.019047619047619042,
+       "F2D_PedestriansOnRoad": 0.003401360544217683,
+       "F2D_RightConstruction": 0.011904761904761906
+      }
+     },
+     "m23": {
+      "delta": 0.008985260770975056,
+      "interval": [
+       -0.1288876784764943,
+       0.20474776969124042
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": 0.05952380952380953,
+       "F2D_BadParking": -0.021428571428571425,
+       "F2D_CustomObstacles": 0.026785714285714284,
+       "F2D_FullyBlocked": 0.009750566893424037,
+       "F2D_PedestrianCrowd": 0.019047619047619042,
+       "F2D_PedestriansOnRoad": -0.06326530612244899,
+       "F2D_RightConstruction": -0.021428571428571432
+      }
+     }
+    },
+    "rows": {
+     "B3_behaviour": {
+      "per_unit": {
+       "F2D_Animals": 0.2727272727272727,
+       "F2D_BadParking": 0.14285714285714285,
+       "F2D_CustomObstacles": 0.23076923076923078,
+       "F2D_FullyBlocked": 0.06666666666666667,
+       "F2D_PedestrianCrowd": 0.25,
+       "F2D_PedestriansOnRoad": 0.36363636363636365,
+       "F2D_RightConstruction": 0.2
+      },
+      "rank": 8,
+      "score": 0.21809381095095381
+     },
+     "B3_infraction": {
+      "per_unit": {
+       "F2D_Animals": 0.25,
+       "F2D_BadParking": 0.125,
+       "F2D_CustomObstacles": 0.45,
+       "F2D_FullyBlocked": 0.07142857142857142,
+       "F2D_PedestrianCrowd": 0.2,
+       "F2D_PedestriansOnRoad": 0.3333333333333333,
+       "F2D_RightConstruction": 0.16666666666666666
+      },
+      "rank": 6,
+      "score": 0.2280612244897959
+     },
+     "caption": {
+      "per_unit": {
+       "F2D_Animals": 0.5,
+       "F2D_BadParking": 0.18333333333333335,
+       "F2D_CustomObstacles": 0.375,
+       "F2D_FullyBlocked": 0.2111111111111111,
+       "F2D_PedestrianCrowd": 0.3333333333333333,
+       "F2D_PedestriansOnRoad": 0.3571428571428571,
+       "F2D_RightConstruction": 0.25
+      },
+      "rank": 1,
+      "score": 0.315702947845805
+     },
+     "img-mean-allseq": {
+      "per_unit": {
+       "F2D_Animals": 0.6,
+       "F2D_BadParking": 0.09090909090909091,
+       "F2D_CustomObstacles": 0.24242424242424243,
+       "F2D_FullyBlocked": 0.07692307692307693,
+       "F2D_PedestrianCrowd": 0.25,
+       "F2D_PedestriansOnRoad": 0.2,
+       "F2D_RightConstruction": 0.2
+      },
+      "rank": 5,
+      "score": 0.23717948717948717
+     },
+     "j09": {
+      "per_unit": {
+       "F2D_Animals": 0.25,
+       "F2D_BadParking": 0.14285714285714285,
+       "F2D_CustomObstacles": 0.25,
+       "F2D_FullyBlocked": 0.11764705882352941,
+       "F2D_PedestrianCrowd": 0.08333333333333333,
+       "F2D_PedestriansOnRoad": 0.8,
+       "F2D_RightConstruction": 0.16666666666666666
+      },
+      "rank": 4,
+      "score": 0.2586434573829532
+     },
+     "m23": {
+      "per_unit": {
+       "F2D_Animals": 0.08333333333333333,
+       "F2D_BadParking": 0.3333333333333333,
+       "F2D_CustomObstacles": 0.1875,
+       "F2D_FullyBlocked": 0.14285714285714285,
+       "F2D_PedestrianCrowd": 0.2,
+       "F2D_PedestriansOnRoad": 0.8,
+       "F2D_RightConstruction": 0.4
+      },
+      "rank": 2,
+      "score": 0.30671768707482994
+     },
+     "m40": {
+      "per_unit": {
+       "F2D_Animals": 0.07692307692307693,
+       "F2D_BadParking": 0.25,
+       "F2D_CustomObstacles": 0.17307692307692307,
+       "F2D_FullyBlocked": 0.25,
+       "F2D_PedestrianCrowd": 0.3333333333333333,
+       "F2D_PedestriansOnRoad": 0.2,
+       "F2D_RightConstruction": 0.25
+      },
+      "rank": 7,
+      "score": 0.21904761904761902
+     },
+     "query-mean": {
+      "per_unit": {
+       "F2D_Animals": 0.13793103448275862,
+       "F2D_BadParking": 0.25,
+       "F2D_CustomObstacles": 0.1875,
+       "F2D_FullyBlocked": 0.06666666666666667,
+       "F2D_PedestrianCrowd": 0.2,
+       "F2D_PedestriansOnRoad": 0.8,
+       "F2D_RightConstruction": 0.4
+      },
+      "rank": 3,
+      "score": 0.2917282430213465
+     }
+    }
+   }
+  },
+  "merged": {
+   "rank_averaged": {
+    "contrasts": {
+     "B3_behaviour": {
+      "delta": 0.01053595892383613,
+      "interval": [
+       -0.05896520733552528,
+       0.05859811997069216
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": -0.004049095277710643,
+       "F2D_BadParking": 0.003297698725001727,
+       "F2D_CustomObstacles": 0.027632380495622572,
+       "F2D_FullyBlocked": -0.009168917845224858,
+       "F2D_PedestrianCrowd": -0.008359933717076579,
+       "F2D_PedestriansOnRoad": 0.0016014510642966867,
+       "F2D_RightConstruction": -0.0004176245210727954
+      }
+     },
+     "B3_infraction": {
+      "delta": -0.015387980392612327,
+      "interval": [
+       -0.04793135364253713,
+       0.02752321672394398
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": -0.012944750313918674,
+       "F2D_BadParking": 0.0019200407435701577,
+       "F2D_CustomObstacles": -0.0023115913031879287,
+       "F2D_FullyBlocked": 0.0006637699185528256,
+       "F2D_PedestrianCrowd": -0.00043135435992578644,
+       "F2D_PedestriansOnRoad": -0.003450164640324216,
+       "F2D_RightConstruction": 0.0011660695626212866
+      }
+     },
+     "m23": {
+      "delta": -0.046614929917475345,
+      "interval": [
+       -0.113630835897283,
+       0.034142050603562964
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": 0.026328124496057086,
+       "F2D_BadParking": 0.00020263246878482862,
+       "F2D_CustomObstacles": 0.02141035016249814,
+       "F2D_FullyBlocked": -0.011848905757893892,
+       "F2D_PedestrianCrowd": -0.0016513033168401125,
+       "F2D_PedestriansOnRoad": -0.07020489926739926,
+       "F2D_RightConstruction": -0.010850928702682169
+      }
+     }
+    },
+    "rows": {
+     "B3_behaviour": {
+      "per_unit": {
+       "F2D_Animals": 0.35023041474654376,
+       "F2D_BadParking": 0.12368972746331235,
+       "F2D_CustomObstacles": 0.18316997518610423,
+       "F2D_FullyBlocked": 0.19435483870967743,
+       "F2D_PedestrianCrowd": 0.15030525030525033,
+       "F2D_PedestriansOnRoad": 0.21889400921658986,
+       "F2D_RightConstruction": 0.06698412698412697
+      },
+      "rank": 5,
+      "score": 0.18394690608737213
+     },
+     "B3_infraction": {
+      "per_unit": {
+       "F2D_Animals": 0.4125,
+       "F2D_BadParking": 0.13333333333333333,
+       "F2D_CustomObstacles": 0.3927777777777777,
+       "F2D_FullyBlocked": 0.12552602436323365,
+       "F2D_PedestrianCrowd": 0.09480519480519478,
+       "F2D_PedestriansOnRoad": 0.2542553191489362,
+       "F2D_RightConstruction": 0.05589826839826839
+      },
+      "rank": 3,
+      "score": 0.2098708454038206
+     },
+     "caption": {
+      "per_unit": {
+       "F2D_Animals": 0.32188674780256926,
+       "F2D_BadParking": 0.14677361853832444,
+       "F2D_CustomObstacles": 0.3765966386554622,
+       "F2D_FullyBlocked": 0.13017241379310343,
+       "F2D_PedestrianCrowd": 0.09178571428571428,
+       "F2D_PedestriansOnRoad": 0.23010416666666667,
+       "F2D_RightConstruction": 0.0640607553366174
+      },
+      "rank": 4,
+      "score": 0.19448286501120826
+     },
+     "img-mean-allseq": {
+      "per_unit": {
+       "F2D_Animals": 0.29740259740259745,
+       "F2D_BadParking": 0.13531117767318024,
+       "F2D_CustomObstacles": 0.21739455020530046,
+       "F2D_FullyBlocked": 0.06776315789473683,
+       "F2D_PedestrianCrowd": 0.10223719676549865,
+       "F2D_PedestriansOnRoad": 0.09622578905893575,
+       "F2D_RightConstruction": 0.07255639097744361
+      },
+      "rank": 8,
+      "score": 0.14127012285395615
+     },
+     "j09": {
+      "per_unit": {
+       "F2D_Animals": 0.18237675637056444,
+       "F2D_BadParking": 0.15750282485875708,
+       "F2D_CustomObstacles": 0.22491895078101978,
+       "F2D_FullyBlocked": 0.10066923406076164,
+       "F2D_PedestrianCrowd": 0.08902572523262178,
+       "F2D_PedestriansOnRoad": 0.19770258980785294,
+       "F2D_RightConstruction": 0.08351309707241913
+      },
+      "rank": 6,
+      "score": 0.14795845402628524
+     },
+     "m23": {
+      "per_unit": {
+       "F2D_Animals": 0.13758987633016967,
+       "F2D_BadParking": 0.14535519125683063,
+       "F2D_CustomObstacles": 0.22672418751797524,
+       "F2D_FullyBlocked": 0.21311475409836067,
+       "F2D_PedestrianCrowd": 0.10334483750359506,
+       "F2D_PedestriansOnRoad": 0.7215384615384615,
+       "F2D_RightConstruction": 0.14001725625539257
+      },
+      "rank": 1,
+      "score": 0.2410977949286836
+     },
+     "m40": {
+      "per_unit": {
+       "F2D_Animals": 0.130752688172043,
+       "F2D_BadParking": 0.130752688172043,
+       "F2D_CustomObstacles": 0.22052463665366892,
+       "F2D_FullyBlocked": 0.09447004608294932,
+       "F2D_PedestrianCrowd": 0.1837301587301587,
+       "F2D_PedestriansOnRoad": 0.1536219336219336,
+       "F2D_RightConstruction": 0.1128968253968254
+      },
+      "rank": 7,
+      "score": 0.14667842526137456
+     },
+     "query-mean": {
+      "per_unit": {
+       "F2D_Animals": 0.16605886700578235,
+       "F2D_BadParking": 0.20852631578947367,
+       "F2D_CustomObstacles": 0.22429149797570846,
+       "F2D_FullyBlocked": 0.07729055258467021,
+       "F2D_PedestrianCrowd": 0.12988095238095237,
+       "F2D_PedestriansOnRoad": 0.5872727272727272,
+       "F2D_RightConstruction": 0.13811802232854864
+      },
+      "rank": 2,
+      "score": 0.21877699076255183
+     }
+    }
+   },
+   "top10": {
+    "contrasts": {
+     "B3_behaviour": {
+      "delta": 0.08668346269325339,
+      "interval": [
+       -0.02267914573987894,
+       0.17221044460561913
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": 0.04336734693877552,
+       "F2D_BadParking": 0.008022831774219122,
+       "F2D_CustomObstacles": 0.02504668534080299,
+       "F2D_FullyBlocked": -0.013392857142857142,
+       "F2D_PedestrianCrowd": 0.002380952380952384,
+       "F2D_PedestriansOnRoad": 0.02040816326530612,
+       "F2D_RightConstruction": 0.0008503401360544227
+      }
+     },
+     "B3_infraction": {
+      "delta": 0.08038131919434438,
+      "interval": [
+       -0.022167989051167698,
+       0.17026650876274932
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": 0.05357142857142857,
+       "F2D_BadParking": 0.00784313725490196,
+       "F2D_CustomObstacles": -0.0023342670401493926,
+       "F2D_FullyBlocked": -0.013392857142857142,
+       "F2D_PedestrianCrowd": 0.005782312925170071,
+       "F2D_PedestriansOnRoad": 0.026785714285714284,
+       "F2D_RightConstruction": 0.0021258503401360546
+      }
+     },
+     "m23": {
+      "delta": 0.04383459524160538,
+      "interval": [
+       -0.08860655341998963,
+       0.14930983051722155
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": 0.1049498746867168,
+       "F2D_BadParking": 0.0030812324929971996,
+       "F2D_CustomObstacles": 0.01909430438842204,
+       "F2D_FullyBlocked": -0.013392857142857142,
+       "F2D_PedestrianCrowd": -0.009523809523809521,
+       "F2D_PedestriansOnRoad": -0.042857142857142864,
+       "F2D_RightConstruction": -0.01751700680272109
+      }
+     }
+    },
+    "rows": {
+     "B3_behaviour": {
+      "per_unit": {
+       "F2D_Animals": 0.5714285714285714,
+       "F2D_BadParking": 0.1320754716981132,
+       "F2D_CustomObstacles": 0.225,
+       "F2D_FullyBlocked": 0.25,
+       "F2D_PedestrianCrowd": 0.16666666666666666,
+       "F2D_PedestriansOnRoad": 0.35714285714285715,
+       "F2D_RightConstruction": 0.07142857142857142
+      },
+      "rank": 5,
+      "score": 0.2533917340521114
+     },
+     "B3_infraction": {
+      "per_unit": {
+       "F2D_Animals": 0.5,
+       "F2D_BadParking": 0.13333333333333333,
+       "F2D_CustomObstacles": 0.4166666666666667,
+       "F2D_FullyBlocked": 0.25,
+       "F2D_PedestrianCrowd": 0.14285714285714285,
+       "F2D_PedestriansOnRoad": 0.3125,
+       "F2D_RightConstruction": 0.0625
+      },
+      "rank": 4,
+      "score": 0.2596938775510204
+     },
+     "caption": {
+      "per_unit": {
+       "F2D_Animals": 0.875,
+       "F2D_BadParking": 0.18823529411764706,
+       "F2D_CustomObstacles": 0.40032679738562094,
+       "F2D_FullyBlocked": 0.15625,
+       "F2D_PedestrianCrowd": 0.18333333333333335,
+       "F2D_PedestriansOnRoad": 0.5,
+       "F2D_RightConstruction": 0.07738095238095238
+      },
+      "rank": 1,
+      "score": 0.3400751967453648
+     },
+     "img-mean-allseq": {
+      "per_unit": {
+       "F2D_Animals": 0.36363636363636365,
+       "F2D_BadParking": 0.16666666666666666,
+       "F2D_CustomObstacles": 0.26666666666666666,
+       "F2D_FullyBlocked": 0.075,
+       "F2D_PedestrianCrowd": 0.2,
+       "F2D_PedestriansOnRoad": 0.16666666666666666,
+       "F2D_RightConstruction": 0.08333333333333333
+      },
+      "rank": 8,
+      "score": 0.18885281385281383
+     },
+     "j09": {
+      "per_unit": {
+       "F2D_Animals": 0.23529411764705882,
+       "F2D_BadParking": 0.16666666666666666,
+       "F2D_CustomObstacles": 0.2777777777777778,
+       "F2D_FullyBlocked": 0.12,
+       "F2D_PedestrianCrowd": 0.1111111111111111,
+       "F2D_PedestriansOnRoad": 0.4444444444444444,
+       "F2D_RightConstruction": 0.09090909090909091
+      },
+      "rank": 6,
+      "score": 0.20660045836516422
+     },
+     "m23": {
+      "per_unit": {
+       "F2D_Animals": 0.14035087719298245,
+       "F2D_BadParking": 0.16666666666666666,
+       "F2D_CustomObstacles": 0.26666666666666666,
+       "F2D_FullyBlocked": 0.25,
+       "F2D_PedestrianCrowd": 0.25,
+       "F2D_PedestriansOnRoad": 0.8,
+       "F2D_RightConstruction": 0.2
+      },
+      "rank": 2,
+      "score": 0.2962406015037594
+     },
+     "m40": {
+      "per_unit": {
+       "F2D_Animals": 0.13333333333333333,
+       "F2D_BadParking": 0.13333333333333333,
+       "F2D_CustomObstacles": 0.23076923076923078,
+       "F2D_FullyBlocked": 0.21428571428571427,
+       "F2D_PedestrianCrowd": 0.3333333333333333,
+       "F2D_PedestriansOnRoad": 0.2,
+       "F2D_RightConstruction": 0.125
+      },
+      "rank": 7,
+      "score": 0.1957221350078493
+     },
+     "query-mean": {
+      "per_unit": {
+       "F2D_Animals": 0.1951219512195122,
+       "F2D_BadParking": 0.25,
+       "F2D_CustomObstacles": 0.26666666666666666,
+       "F2D_FullyBlocked": 0.0784313725490196,
+       "F2D_PedestrianCrowd": 0.2,
+       "F2D_PedestriansOnRoad": 0.8,
+       "F2D_RightConstruction": 0.2
+      },
+      "rank": 3,
+      "score": 0.28431714149074266
+     }
+    }
+   }
+  },
+  "route": {
+   "rank_averaged": {
+    "contrasts": {
+     "B3_behaviour": {
+      "delta": 0.020799805557481538,
+      "interval": [
+       -0.02703661312018452,
+       0.061780726825750275
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": 0.0005604861984197399,
+       "F2D_BadParking": -0.001751431446077845,
+       "F2D_CustomObstacles": 0.02701646806117899,
+       "F2D_FullyBlocked": 0.013772289308474916,
+       "F2D_PedestrianCrowd": -0.011766090102052469,
+       "F2D_PedestriansOnRoad": 0.002261902235071064,
+       "F2D_RightConstruction": -0.009293818697532834
+      }
+     },
+     "B3_infraction": {
+      "delta": -0.0001692959121203652,
+      "interval": [
+       -0.038432009781001066,
+       0.036075610284319756
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": -0.0064603810793826145,
+       "F2D_BadParking": 0.002456543472172279,
+       "F2D_CustomObstacles": 0.0008238115932531685,
+       "F2D_FullyBlocked": 0.012471832586855344,
+       "F2D_PedestrianCrowd": -0.0013294408672559924,
+       "F2D_PedestriansOnRoad": -0.005222450134057842,
+       "F2D_RightConstruction": -0.0029092114837046983
+      }
+     },
+     "m23": {
+      "delta": -0.04828674297468663,
+      "interval": [
+       -0.10841465208263185,
+       0.02149480068528664
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": 0.016765275633887616,
+       "F2D_BadParking": -0.00183785405812645,
+       "F2D_CustomObstacles": 0.025313106819554076,
+       "F2D_FullyBlocked": 0.008707033140992772,
+       "F2D_PedestrianCrowd": -0.002393254446494349,
+       "F2D_PedestriansOnRoad": -0.07721880671517568,
+       "F2D_RightConstruction": -0.017622243349324607
+      }
+     }
+    },
+    "rows": {
+     "B3_behaviour": {
+      "per_unit": {
+       "F2D_Animals": 0.1920405982905983,
+       "F2D_BadParking": 0.1364609258337481,
+       "F2D_CustomObstacles": 0.1630085475816621,
+       "F2D_FullyBlocked": 0.06232537437723441,
+       "F2D_PedestrianCrowd": 0.16634658793361862,
+       "F2D_PedestriansOnRoad": 0.1857638888888889,
+       "F2D_RightConstruction": 0.1209397554868169
+      },
+      "rank": 5,
+      "score": 0.14669795405608108
+     },
+     "B3_infraction": {
+      "per_unit": {
+       "F2D_Animals": 0.24118666923521478,
+       "F2D_BadParking": 0.10700510140599724,
+       "F2D_CustomObstacles": 0.34635714285714286,
+       "F2D_FullyBlocked": 0.07142857142857141,
+       "F2D_PedestrianCrowd": 0.09329004329004328,
+       "F2D_PedestriansOnRoad": 0.23815435547279123,
+       "F2D_RightConstruction": 0.07624750499001995
+      },
+      "rank": 3,
+      "score": 0.16766705552568298
+     },
+     "caption": {
+      "per_unit": {
+       "F2D_Animals": 0.19596400167953648,
+       "F2D_BadParking": 0.1242009057112032,
+       "F2D_CustomObstacles": 0.35212382400991504,
+       "F2D_FullyBlocked": 0.15873139953655882,
+       "F2D_PedestrianCrowd": 0.08398395721925134,
+       "F2D_PedestriansOnRoad": 0.20159720453438634,
+       "F2D_RightConstruction": 0.05588302460408706
+      },
+      "rank": 4,
+      "score": 0.1674977596135626
+     },
+     "img-mean-allseq": {
+      "per_unit": {
+       "F2D_Animals": 0.3426350563544501,
+       "F2D_BadParking": 0.07876631572135856,
+       "F2D_CustomObstacles": 0.19447489518355665,
+       "F2D_FullyBlocked": 0.06779623828223712,
+       "F2D_PedestrianCrowd": 0.1154387461349824,
+       "F2D_PedestriansOnRoad": 0.09069629540165823,
+       "F2D_RightConstruction": 0.07507765890497167
+      },
+      "rank": 7,
+      "score": 0.13784074371188781
+     },
+     "j09": {
+      "per_unit": {
+       "F2D_Animals": 0.14563809523809526,
+       "F2D_BadParking": 0.10849731663685154,
+       "F2D_CustomObstacles": 0.13565891472868216,
+       "F2D_FullyBlocked": 0.09721185974334705,
+       "F2D_PedestrianCrowd": 0.06755787989187918,
+       "F2D_PedestriansOnRoad": 0.24320007301935012,
+       "F2D_RightConstruction": 0.09442047574626863
+      },
+      "rank": 8,
+      "score": 0.12745494500063914
+     },
+     "m23": {
+      "per_unit": {
+       "F2D_Animals": 0.07860707224232316,
+       "F2D_BadParking": 0.13706588411808834,
+       "F2D_CustomObstacles": 0.1749320762730365,
+       "F2D_FullyBlocked": 0.09778216754960942,
+       "F2D_PedestrianCrowd": 0.10073673834471178,
+       "F2D_PedestriansOnRoad": 0.7421288515406161,
+       "F2D_RightConstruction": 0.1792387280493593
+      },
+      "rank": 1,
+      "score": 0.21578450258824924
+     },
+     "m40": {
+      "per_unit": {
+       "F2D_Animals": 0.07702702702702705,
+       "F2D_BadParking": 0.08603379126634941,
+       "F2D_CustomObstacles": 0.15025789147926555,
+       "F2D_FullyBlocked": 0.08849913743530766,
+       "F2D_PedestrianCrowd": 0.20346778711484595,
+       "F2D_PedestriansOnRoad": 0.18300980392156865,
+       "F2D_RightConstruction": 0.18348436308161709
+      },
+      "rank": 6,
+      "score": 0.1388256859037116
+     },
+     "query-mean": {
+      "per_unit": {
+       "F2D_Animals": 0.10330272278098629,
+       "F2D_BadParking": 0.1592665474060823,
+       "F2D_CustomObstacles": 0.15221388367729832,
+       "F2D_FullyBlocked": 0.06291388776637655,
+       "F2D_PedestrianCrowd": 0.1071675239791352,
+       "F2D_PedestriansOnRoad": 0.5969525159461374,
+       "F2D_RightConstruction": 0.18218166977611944
+      },
+      "rank": 2,
+      "score": 0.19485696447601936
+     }
+    }
+   },
+   "top10": {
+    "contrasts": {
+     "B3_behaviour": {
+      "delta": 0.10606774995786353,
+      "interval": [
+       0.03349714465001812,
+       0.17357336561951897
+      ],
+      "side": "above 0",
+      "unit_terms": {
+       "F2D_Animals": 0.04695304695304695,
+       "F2D_BadParking": 0.006893304454280067,
+       "F2D_CustomObstacles": 0.022789070583188232,
+       "F2D_FullyBlocked": 0.015301032323683844,
+       "F2D_PedestrianCrowd": 0.004659692159692161,
+       "F2D_PedestriansOnRoad": 0.01939655172413793,
+       "F2D_RightConstruction": -0.00992494824016563
+      }
+     },
+     "B3_infraction": {
+      "delta": 0.09212236896064785,
+      "interval": [
+       0.016428115340730985,
+       0.16187439793641012
+      ],
+      "side": "above 0",
+      "unit_terms": {
+       "F2D_Animals": 0.049037169726824904,
+       "F2D_BadParking": 0.009562145732358501,
+       "F2D_CustomObstacles": -0.0054889072746215585,
+       "F2D_FullyBlocked": 0.014581242332998774,
+       "F2D_PedestrianCrowd": 0.00946969696969697,
+       "F2D_PedestriansOnRoad": 0.02171136653895275,
+       "F2D_RightConstruction": -0.006750345065562455
+      }
+     },
+     "m23": {
+      "delta": 0.0273528516833193,
+      "interval": [
+       -0.07778939114982669,
+       0.12649281875856058
+      ],
+      "side": "includes 0",
+      "unit_terms": {
+       "F2D_Animals": 0.0793417109206583,
+       "F2D_BadParking": -0.0058142175789234595,
+       "F2D_CustomObstacles": 0.019832332332332333,
+       "F2D_FullyBlocked": 0.00934130852163639,
+       "F2D_PedestrianCrowd": 0.009136696636696636,
+       "F2D_PedestriansOnRoad": -0.05360764995653433,
+       "F2D_RightConstruction": -0.03087732919254659
+      }
+     }
+    },
+    "rows": {
+     "B3_behaviour": {
+      "per_unit": {
+       "F2D_Animals": 0.3076923076923077,
+       "F2D_BadParking": 0.14634146341463414,
+       "F2D_CustomObstacles": 0.1830065359477124,
+       "F2D_FullyBlocked": 0.06639004149377593,
+       "F2D_PedestrianCrowd": 0.18518518518518517,
+       "F2D_PedestriansOnRoad": 0.3125,
+       "F2D_RightConstruction": 0.13333333333333333
+      },
+      "rank": 7,
+      "score": 0.19063555243813554
+     },
+     "B3_infraction": {
+      "per_unit": {
+       "F2D_Animals": 0.29310344827586204,
+       "F2D_BadParking": 0.1276595744680851,
+       "F2D_CustomObstacles": 0.38095238095238093,
+       "F2D_FullyBlocked": 0.07142857142857142,
+       "F2D_PedestrianCrowd": 0.15151515151515152,
+       "F2D_PedestriansOnRoad": 0.2962962962962963,
+       "F2D_RightConstruction": 0.1111111111111111
+      },
+      "rank": 4,
+      "score": 0.20458093343535122
+     },
+     "caption": {
+      "per_unit": {
+       "F2D_Animals": 0.6363636363636364,
+       "F2D_BadParking": 0.1945945945945946,
+       "F2D_CustomObstacles": 0.34253003003003,
+       "F2D_FullyBlocked": 0.17349726775956284,
+       "F2D_PedestrianCrowd": 0.2178030303030303,
+       "F2D_PedestriansOnRoad": 0.4482758620689655,
+       "F2D_RightConstruction": 0.06385869565217392
+      },
+      "rank": 1,
+      "score": 0.29670330239599907
+     },
+     "img-mean-allseq": {
+      "per_unit": {
+       "F2D_Animals": 0.45161290322580644,
+       "F2D_BadParking": 0.109375,
+       "F2D_CustomObstacles": 0.21666666666666667,
+       "F2D_FullyBlocked": 0.07947019867549669,
+       "F2D_PedestrianCrowd": 0.25,
+       "F2D_PedestriansOnRoad": 0.1794871794871795,
+       "F2D_RightConstruction": 0.14285714285714285
+      },
+      "rank": 5,
+      "score": 0.20420987013032746
+     },
+     "j09": {
+      "per_unit": {
+       "F2D_Animals": 0.23809523809523808,
+       "F2D_BadParking": 0.11538461538461539,
+       "F2D_CustomObstacles": 0.13565891472868216,
+       "F2D_FullyBlocked": 0.12,
+       "F2D_PedestrianCrowd": 0.07462686567164178,
+       "F2D_PedestriansOnRoad": 0.6363636363636364,
+       "F2D_RightConstruction": 0.1044776119402985
+      },
+      "rank": 6,
+      "score": 0.2035152688834446
+     },
+     "m23": {
+      "per_unit": {
+       "F2D_Animals": 0.08097165991902834,
+       "F2D_BadParking": 0.23529411764705882,
+       "F2D_CustomObstacles": 0.2037037037037037,
+       "F2D_FullyBlocked": 0.10810810810810811,
+       "F2D_PedestrianCrowd": 0.15384615384615385,
+       "F2D_PedestriansOnRoad": 0.8235294117647058,
+       "F2D_RightConstruction": 0.28
+      },
+      "rank": 2,
+      "score": 0.26935045071267977
+     },
+     "m40": {
+      "per_unit": {
+       "F2D_Animals": 0.08108108108108109,
+       "F2D_BadParking": 0.19047619047619047,
+       "F2D_CustomObstacles": 0.15267175572519084,
+       "F2D_FullyBlocked": 0.2127659574468085,
+       "F2D_PedestrianCrowd": 0.23529411764705882,
+       "F2D_PedestriansOnRoad": 0.23529411764705882,
+       "F2D_RightConstruction": 0.21052631578947367
+      },
+      "rank": 8,
+      "score": 0.18830136225898034
+     },
+     "query-mean": {
+      "per_unit": {
+       "F2D_Animals": 0.12941176470588237,
+       "F2D_BadParking": 0.2,
+       "F2D_CustomObstacles": 0.16666666666666666,
+       "F2D_FullyBlocked": 0.06493506493506493,
+       "F2D_PedestrianCrowd": 0.15384615384615385,
+       "F2D_PedestriansOnRoad": 0.8235294117647058,
+       "F2D_RightConstruction": 0.28
+      },
+      "rank": 3,
+      "score": 0.2597698659883534
+     }
+    }
+   }
+  }
+ },
+ "checks": {
+  "caption_runs": 6,
+  "max_copies": {
+   "any": 5,
+   "majority": 5,
+   "merged": 10,
+   "route": 1
+  },
+  "route_contrast_differences": {
+   "B3_behaviour": 2.7755575615628914e-17,
+   "B3_infraction": 2.7755575615628914e-17,
+   "m23": 2.7755575615628914e-17
+  },
+  "route_rows_differences": {
+   "B3_behaviour/rank_averaged": 0.0,
+   "B3_behaviour/top10": 0.0,
+   "B3_infraction/rank_averaged": 0.0,
+   "B3_infraction/top10": 0.0,
+   "caption/rank_averaged": 2.7755575615628914e-17,
+   "caption/top10": 5.551115123125783e-17,
+   "img-mean-allseq/rank_averaged": 0.0,
+   "img-mean-allseq/top10": 0.0,
+   "j09/rank_averaged": 0.0,
+   "j09/top10": 0.0,
+   "m23/rank_averaged": 0.0,
+   "m23/top10": 0.0,
+   "m40/rank_averaged": 0.0,
+   "m40/top10": 0.0,
+   "query-mean/rank_averaged": 0.0,
+   "query-mean/top10": 0.0
+  },
+  "stored_groups_without_scored_route": {
+   "B3_behaviour": 0,
+   "B3_infraction": 0,
+   "caption": 0,
+   "img-mean-allseq": 0,
+   "j09": 0,
+   "m23": 0,
+   "m40": 0,
+   "query-mean": 0
+  },
+  "units_rule_equals_stored": true
+ },
+ "draws": 2000,
+ "extras": {
+  "any_b3_fullyblocked_running_best": [
+   0.041237113402061855,
+   0.0625,
+   0.0625,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25
+  ],
+  "any_b3_fullyblocked_without_f2d30_group": 0.06037371134020618,
+  "b3_behaviour_majority_groups": [
+   [
+    "('f2d-11', 'pilot_neighbourhood')",
+    "('f2d-11', 'pilot_slice')",
+    "('f2d-13', 'pilot_neighbourhood')",
+    "('f2d-13', 'pilot_slice')",
+    "('f2d-14', 'pilot_slice')",
+    "('f2d-15', 'pilot_neighbourhood')",
+    "('f2d-15', 'pilot_slice')",
+    "('f2d-18', 'pilot_neighbourhood')",
+    "('f2d-18', 'pilot_slice')",
+    "('f2d-19', 'pilot_neighbourhood')",
+    "('f2d-19', 'pilot_slice')",
+    "('f2d-20', 'pilot_neighbourhood')",
+    "('f2d-20', 'pilot_slice')",
+    "('f2d-21', 'pilot_slice')",
+    "('f2d-22', 'pilot_slice')",
+    "('f2d-23', 'pilot_slice')",
+    "('f2d-24', 'pilot_neighbourhood')",
+    "('f2d-24', 'pilot_slice')",
+    "('f2d-25', 'pilot_neighbourhood')",
+    "('f2d-25', 'pilot_slice')",
+    "('f2d-26', 'pilot_slice')",
+    "('f2d-27', 'pilot_slice')",
+    "('f2d-29', 'pilot_slice')",
+    "('f2d-3', 'pilot_slice')",
+    "('f2d-31', 'pilot_slice')",
+    "('f2d-32', 'pilot_neighbourhood')",
+    "('f2d-32', 'pilot_slice')",
+    "('f2d-33', 'pilot_slice')",
+    "('f2d-35', 'pilot_neighbourhood')",
+    "('f2d-35', 'pilot_slice')",
+    "('f2d-36', 'pilot_neighbourhood')",
+    "('f2d-36', 'pilot_slice')",
+    "('f2d-4', 'pilot_neighbourhood')",
+    "('f2d-4', 'pilot_slice')",
+    "('f2d-56', 'pilot_slice')",
+    "('f2d-57', 'pilot_neighbourhood')",
+    "('f2d-58', 'pilot_neighbourhood')",
+    "('f2d-58', 'pilot_slice')",
+    "('f2d-72', 'pilot_slice')",
+    "('f2d-75', 'pilot_neighbourhood')",
+    "('f2d-77', 'pilot_neighbourhood')",
+    "('f2d-79', 'pilot_slice')",
+    "('f2d-80', 'pilot_slice')",
+    "('f2d-83', 'pilot_slice')",
+    "('f2d-84', 'pilot_slice')",
+    "('f2d-85', 'pilot_neighbourhood')",
+    "('f2d-85', 'pilot_slice')",
+    "('f2d-86', 'pilot_slice')",
+    "('f2d-87', 'pilot_slice')",
+    "('f2d-88', 'pilot_slice')",
+    "('f2d-89', 'pilot_slice')",
+    "('f2d-90', 'pilot_slice')",
+    "('f2d-95', 'pilot_slice')",
+    "('f2d-96', 'pilot_slice')",
+    "('f2d-97', 'pilot_slice')",
+    "('f2d-98', 'pilot_slice')",
+    "('f2d-99', 'pilot_slice')"
+   ],
+   [
+    "('f2d-12', 'pilot_slice')",
+    "('f2d-69', 'pilot_slice')",
+    "('f2d-9', 'pilot_slice')",
+    "('f2d-94', 'pilot_slice')"
+   ],
+   [
+    "('f2d-11', 'pilot_neighbourhood')",
+    "('f2d-11', 'pilot_slice')",
+    "('f2d-13', 'pilot_neighbourhood')",
+    "('f2d-13', 'pilot_slice')",
+    "('f2d-14', 'pilot_slice')",
+    "('f2d-15', 'pilot_neighbourhood')",
+    "('f2d-15', 'pilot_slice')",
+    "('f2d-18', 'pilot_neighbourhood')",
+    "('f2d-18', 'pilot_slice')",
+    "('f2d-19', 'pilot_neighbourhood')",
+    "('f2d-19', 'pilot_slice')",
+    "('f2d-20', 'pilot_neighbourhood')",
+    "('f2d-20', 'pilot_slice')",
+    "('f2d-21', 'pilot_slice')",
+    "('f2d-22', 'pilot_slice')",
+    "('f2d-23', 'pilot_slice')",
+    "('f2d-24', 'pilot_neighbourhood')",
+    "('f2d-24', 'pilot_slice')",
+    "('f2d-25', 'pilot_neighbourhood')",
+    "('f2d-25', 'pilot_slice')",
+    "('f2d-26', 'pilot_slice')",
+    "('f2d-27', 'pilot_slice')",
+    "('f2d-29', 'pilot_slice')",
+    "('f2d-3', 'pilot_slice')",
+    "('f2d-31', 'pilot_slice')",
+    "('f2d-32', 'pilot_neighbourhood')",
+    "('f2d-32', 'pilot_slice')",
+    "('f2d-33', 'pilot_slice')",
+    "('f2d-35', 'pilot_neighbourhood')",
+    "('f2d-35', 'pilot_slice')",
+    "('f2d-36', 'pilot_neighbourhood')",
+    "('f2d-36', 'pilot_slice')",
+    "('f2d-4', 'pilot_neighbourhood')",
+    "('f2d-4', 'pilot_slice')",
+    "('f2d-56', 'pilot_slice')",
+    "('f2d-58', 'pilot_neighbourhood')",
+    "('f2d-58', 'pilot_slice')",
+    "('f2d-84', 'pilot_slice')",
+    "('f2d-85', 'pilot_neighbourhood')",
+    "('f2d-90', 'pilot_slice')",
+    "('f2d-95', 'pilot_slice')",
+    "('f2d-96', 'pilot_slice')",
+    "('f2d-97', 'pilot_slice')",
+    "('f2d-98', 'pilot_slice')",
+    "('f2d-99', 'pilot_slice')"
+   ],
+   [
+    "('f2d-72', 'pilot_slice')",
+    "('f2d-75', 'pilot_neighbourhood')",
+    "('f2d-77', 'pilot_neighbourhood')",
+    "('f2d-79', 'pilot_slice')",
+    "('f2d-80', 'pilot_slice')",
+    "('f2d-83', 'pilot_slice')",
+    "('f2d-86', 'pilot_slice')",
+    "('f2d-87', 'pilot_slice')",
+    "('f2d-88', 'pilot_slice')",
+    "('f2d-89', 'pilot_slice')"
+   ],
+   [
+    "('f2d-14', 'pilot_slice')",
+    "('f2d-18', 'pilot_neighbourhood')",
+    "('f2d-19', 'pilot_slice')",
+    "('f2d-20', 'pilot_neighbourhood')",
+    "('f2d-21', 'pilot_slice')",
+    "('f2d-23', 'pilot_slice')",
+    "('f2d-24', 'pilot_neighbourhood')",
+    "('f2d-24', 'pilot_slice')",
+    "('f2d-25', 'pilot_slice')",
+    "('f2d-26', 'pilot_slice')",
+    "('f2d-27', 'pilot_slice')",
+    "('f2d-31', 'pilot_slice')",
+    "('f2d-32', 'pilot_neighbourhood')",
+    "('f2d-35', 'pilot_neighbourhood')",
+    "('f2d-35', 'pilot_slice')",
+    "('f2d-36', 'pilot_neighbourhood')",
+    "('f2d-36', 'pilot_slice')",
+    "('f2d-4', 'pilot_neighbourhood')",
+    "('f2d-4', 'pilot_slice')",
+    "('f2d-56', 'pilot_slice')",
+    "('f2d-58', 'pilot_neighbourhood')",
+    "('f2d-58', 'pilot_slice')",
+    "('f2d-85', 'pilot_neighbourhood')"
+   ]
+  ],
+  "b3_behaviour_majority_mapping": [
+   [
+    "('f2d-11', 'pilot_neighbourhood')",
+    "('f2d-11', 'pilot_slice')",
+    "('f2d-13', 'pilot_neighbourhood')",
+    "('f2d-13', 'pilot_slice')",
+    "('f2d-14', 'pilot_slice')",
+    "('f2d-15', 'pilot_neighbourhood')",
+    "('f2d-15', 'pilot_slice')",
+    "('f2d-18', 'pilot_neighbourhood')",
+    "('f2d-18', 'pilot_slice')",
+    "('f2d-19', 'pilot_neighbourhood')",
+    "('f2d-19', 'pilot_slice')",
+    "('f2d-20', 'pilot_neighbourhood')",
+    "('f2d-20', 'pilot_slice')",
+    "('f2d-21', 'pilot_slice')",
+    "('f2d-22', 'pilot_slice')",
+    "('f2d-23', 'pilot_slice')",
+    "('f2d-24', 'pilot_neighbourhood')",
+    "('f2d-24', 'pilot_slice')",
+    "('f2d-25', 'pilot_neighbourhood')",
+    "('f2d-25', 'pilot_slice')",
+    "('f2d-26', 'pilot_slice')",
+    "('f2d-27', 'pilot_slice')",
+    "('f2d-29', 'pilot_slice')",
+    "('f2d-3', 'pilot_slice')",
+    "('f2d-31', 'pilot_slice')",
+    "('f2d-32', 'pilot_neighbourhood')",
+    "('f2d-32', 'pilot_slice')",
+    "('f2d-33', 'pilot_slice')",
+    "('f2d-35', 'pilot_neighbourhood')",
+    "('f2d-35', 'pilot_slice')",
+    "('f2d-36', 'pilot_neighbourhood')",
+    "('f2d-36', 'pilot_slice')",
+    "('f2d-4', 'pilot_neighbourhood')",
+    "('f2d-4', 'pilot_slice')",
+    "('f2d-56', 'pilot_slice')",
+    "('f2d-57', 'pilot_neighbourhood')",
+    "('f2d-58', 'pilot_neighbourhood')",
+    "('f2d-58', 'pilot_slice')",
+    "('f2d-72', 'pilot_slice')",
+    "('f2d-75', 'pilot_neighbourhood')",
+    "('f2d-77', 'pilot_neighbourhood')",
+    "('f2d-79', 'pilot_slice')",
+    "('f2d-80', 'pilot_slice')",
+    "('f2d-83', 'pilot_slice')",
+    "('f2d-84', 'pilot_slice')",
+    "('f2d-85', 'pilot_neighbourhood')",
+    "('f2d-85', 'pilot_slice')",
+    "('f2d-86', 'pilot_slice')",
+    "('f2d-87', 'pilot_slice')",
+    "('f2d-88', 'pilot_slice')",
+    "('f2d-89', 'pilot_slice')",
+    "('f2d-90', 'pilot_slice')",
+    "('f2d-95', 'pilot_slice')",
+    "('f2d-96', 'pilot_slice')",
+    "('f2d-97', 'pilot_slice')",
+    "('f2d-98', 'pilot_slice')",
+    "('f2d-99', 'pilot_slice')"
+   ],
+   [
+    "('f2d-12', 'pilot_slice')",
+    "('f2d-69', 'pilot_slice')",
+    "('f2d-9', 'pilot_slice')",
+    "('f2d-94', 'pilot_slice')"
+   ],
+   [
+    "('f2d-12', 'pilot_slice')",
+    "('f2d-69', 'pilot_slice')",
+    "('f2d-9', 'pilot_slice')",
+    "('f2d-94', 'pilot_slice')"
+   ],
+   [],
+   [
+    "('f2d-11', 'pilot_neighbourhood')",
+    "('f2d-11', 'pilot_slice')",
+    "('f2d-13', 'pilot_neighbourhood')",
+    "('f2d-13', 'pilot_slice')",
+    "('f2d-14', 'pilot_slice')",
+    "('f2d-15', 'pilot_neighbourhood')",
+    "('f2d-15', 'pilot_slice')",
+    "('f2d-18', 'pilot_neighbourhood')",
+    "('f2d-18', 'pilot_slice')",
+    "('f2d-19', 'pilot_neighbourhood')",
+    "('f2d-19', 'pilot_slice')",
+    "('f2d-20', 'pilot_neighbourhood')",
+    "('f2d-20', 'pilot_slice')",
+    "('f2d-21', 'pilot_slice')",
+    "('f2d-22', 'pilot_slice')",
+    "('f2d-23', 'pilot_slice')",
+    "('f2d-24', 'pilot_neighbourhood')",
+    "('f2d-24', 'pilot_slice')",
+    "('f2d-25', 'pilot_neighbourhood')",
+    "('f2d-25', 'pilot_slice')",
+    "('f2d-26', 'pilot_slice')",
+    "('f2d-27', 'pilot_slice')",
+    "('f2d-29', 'pilot_slice')",
+    "('f2d-3', 'pilot_slice')",
+    "('f2d-31', 'pilot_slice')",
+    "('f2d-32', 'pilot_neighbourhood')",
+    "('f2d-32', 'pilot_slice')",
+    "('f2d-33', 'pilot_slice')",
+    "('f2d-35', 'pilot_neighbourhood')",
+    "('f2d-35', 'pilot_slice')",
+    "('f2d-36', 'pilot_neighbourhood')",
+    "('f2d-36', 'pilot_slice')",
+    "('f2d-4', 'pilot_neighbourhood')",
+    "('f2d-4', 'pilot_slice')",
+    "('f2d-56', 'pilot_slice')",
+    "('f2d-58', 'pilot_neighbourhood')",
+    "('f2d-58', 'pilot_slice')",
+    "('f2d-84', 'pilot_slice')",
+    "('f2d-85', 'pilot_neighbourhood')",
+    "('f2d-90', 'pilot_slice')",
+    "('f2d-95', 'pilot_slice')",
+    "('f2d-96', 'pilot_slice')",
+    "('f2d-97', 'pilot_slice')",
+    "('f2d-98', 'pilot_slice')",
+    "('f2d-99', 'pilot_slice')"
+   ],
+   [
+    "('f2d-72', 'pilot_slice')",
+    "('f2d-75', 'pilot_neighbourhood')",
+    "('f2d-77', 'pilot_neighbourhood')",
+    "('f2d-79', 'pilot_slice')",
+    "('f2d-80', 'pilot_slice')",
+    "('f2d-83', 'pilot_slice')",
+    "('f2d-86', 'pilot_slice')",
+    "('f2d-87', 'pilot_slice')",
+    "('f2d-88', 'pilot_slice')",
+    "('f2d-89', 'pilot_slice')"
+   ],
+   [],
+   [],
+   [],
+   [
+    "('f2d-14', 'pilot_slice')",
+    "('f2d-18', 'pilot_neighbourhood')",
+    "('f2d-19', 'pilot_slice')",
+    "('f2d-20', 'pilot_neighbourhood')",
+    "('f2d-21', 'pilot_slice')",
+    "('f2d-23', 'pilot_slice')",
+    "('f2d-24', 'pilot_neighbourhood')",
+    "('f2d-24', 'pilot_slice')",
+    "('f2d-25', 'pilot_slice')",
+    "('f2d-26', 'pilot_slice')",
+    "('f2d-27', 'pilot_slice')",
+    "('f2d-31', 'pilot_slice')",
+    "('f2d-32', 'pilot_neighbourhood')",
+    "('f2d-35', 'pilot_neighbourhood')",
+    "('f2d-35', 'pilot_slice')",
+    "('f2d-36', 'pilot_neighbourhood')",
+    "('f2d-36', 'pilot_slice')",
+    "('f2d-4', 'pilot_neighbourhood')",
+    "('f2d-4', 'pilot_slice')",
+    "('f2d-56', 'pilot_slice')",
+    "('f2d-58', 'pilot_neighbourhood')",
+    "('f2d-58', 'pilot_slice')",
+    "('f2d-85', 'pilot_neighbourhood')"
+   ]
+  ],
+  "b3_behaviour_route_group_sizes": [
+   288,
+   27,
+   26,
+   1,
+   240,
+   46,
+   2,
+   1,
+   1,
+   137
+  ],
+  "caption_best_fullyblocked": {
+   "any": [
+    {
+     "group": 1,
+     "jaccard": 0.1875,
+     "size": 15
+    },
+    {
+     "group": 1,
+     "jaccard": 0.125,
+     "size": 14
+    },
+    {
+     "group": 2,
+     "jaccard": 0.14285714285714285,
+     "size": 12
+    },
+    {
+     "group": 2,
+     "jaccard": 0.23076923076923078,
+     "size": 12
+    },
+    {
+     "group": 1,
+     "jaccard": 0.0967741935483871,
+     "size": 30
+    },
+    {
+     "group": 1,
+     "jaccard": 0.1,
+     "size": 29
+    }
+   ],
+   "route": [
+    {
+     "group": 1,
+     "jaccard": 0.18032786885245902,
+     "size": 55
+    },
+    {
+     "group": 1,
+     "jaccard": 0.16666666666666666,
+     "size": 53
+    },
+    {
+     "group": 2,
+     "jaccard": 0.20408163265306123,
+     "size": 42
+    },
+    {
+     "group": 2,
+     "jaccard": 0.22916666666666666,
+     "size": 42
+    },
+    {
+     "group": 1,
+     "jaccard": 0.13924050632911392,
+     "size": 73
+    },
+    {
+     "group": 1,
+     "jaccard": 0.12790697674418605,
+     "size": 80
+    }
+   ]
+  },
+  "caption_middle_runs": {
+   "any": [
+    2,
+    3
+   ],
+   "majority": [
+    2,
+    3
+   ],
+   "merged": [
+    3,
+    6
+   ],
+   "route": [
+    3,
+    6
+   ]
+  },
+  "caption_run_fullyblocked": {
+   "any": [
+    0.1875,
+    0.125,
+    0.13357142857142854,
+    0.2124542124542125,
+    0.09677419354838711,
+    0.09999999999999999
+   ],
+   "majority": [
+    0.1933333333333333,
+    0.1933333333333333,
+    0.20000000000000004,
+    0.20000000000000004,
+    0.1933333333333333,
+    0.18666666666666665
+   ],
+   "merged": [
+    0.1875,
+    0.125,
+    0.13891625615763542,
+    0.2176923076923077,
+    0.12000000000000002,
+    0.12142857142857144
+   ],
+   "route": [
+    0.18032786885245902,
+    0.16666666666666669,
+    0.1895558223289316,
+    0.21035958904109592,
+    0.13924050632911394,
+    0.12790697674418605
+   ]
+  },
+  "f2d30_slice": {
+   "failing": 2,
+   "failing_seeds": [
+    28,
+    30
+   ],
+   "majority_fails_fullyblocked": false,
+   "scored_copies": 5
+  },
+  "fullyblocked_term_change_parts": {
+   "B3_behaviour": -0.018471190994710254,
+   "caption": -0.004206526464406363
+  },
+  "interval_widths": {
+   "any/rank_averaged/B3_behaviour": 0.1206641639608531,
+   "any/rank_averaged/B3_infraction": 0.07165667568536191,
+   "any/rank_averaged/m23": 0.1582173560058767,
+   "any/top10/B3_behaviour": 0.17747799407383352,
+   "any/top10/B3_infraction": 0.18586614223165554,
+   "any/top10/m23": 0.22668782481097038,
+   "majority/rank_averaged/B3_behaviour": 0.17404517485745805,
+   "majority/rank_averaged/B3_infraction": 0.15222014771593675,
+   "majority/rank_averaged/m23": 0.1892859573691117,
+   "majority/top10/B3_behaviour": 0.26732919430451235,
+   "majority/top10/B3_infraction": 0.25969959675994064,
+   "majority/top10/m23": 0.3336354481677347,
+   "merged/rank_averaged/B3_behaviour": 0.11756332730621744,
+   "merged/rank_averaged/B3_infraction": 0.07545457036648111,
+   "merged/rank_averaged/m23": 0.14777288650084597,
+   "merged/top10/B3_behaviour": 0.19488959034549808,
+   "merged/top10/B3_infraction": 0.19243449781391703,
+   "merged/top10/m23": 0.23791638393721118,
+   "route/rank_averaged/B3_behaviour": 0.0888173399459348,
+   "route/rank_averaged/B3_infraction": 0.07450762006532083,
+   "route/rank_averaged/m23": 0.1299094527679185,
+   "route/top10/B3_behaviour": 0.14007622096950084,
+   "route/top10/B3_infraction": 0.14544628259567913,
+   "route/top10/m23": 0.20428220990838727
+  },
+  "narrower_at_pair_level": [
+   "any/rank_averaged/B3_infraction"
+  ],
+  "route_middle_runs_kept": {
+   "runs": [
+    3,
+    6
+   ],
+   "units": {
+    "F2D_CustomObstacles": {
+     "caption_split": 0.36217391304347823,
+     "per_run": {
+      "any": [
+       0.3888888888888889,
+       0.4117647058823529,
+       0.42434782608695654,
+       0.4241666666666667,
+       0.29032258064516137,
+       0.29999999999999993
+      ],
+      "route": [
+       0.3378378378378378,
+       0.34722222222222227,
+       0.37091431468649666,
+       0.3718524590163935,
+       0.3764705882352941,
+       0.33333333333333337
+      ]
+     },
+     "term": 0.035428203298226005
+    },
+    "F2D_FullyBlocked": {
+     "caption_split": 0.11678571428571427,
+     "per_run": {
+      "any": [
+       0.1875,
+       0.125,
+       0.13357142857142854,
+       0.2124542124542125,
+       0.09677419354838711,
+       0.09999999999999999
+      ],
+      "route": [
+       0.18032786885245902,
+       0.16666666666666669,
+       0.1895558223289316,
+       0.21035958904109592,
+       0.13924050632911394,
+       0.12790697674418605
+      ]
+     },
+     "term": -0.010691142436355985
+    }
+   }
+  },
+  "unit_item_range": {
+   "any": [
+    2,
+    10
+   ],
+   "majority": [
+    1,
+    9
+   ],
+   "merged": [
+    2,
+    10
+   ],
+   "route": [
+    6,
+    44
+   ]
+  }
+ },
+ "focus_groups": {
+  "F2D_FullyBlocked": {
+   "any": {
+    "rows": {
+     "B3_behaviour": [
+      [
+       [
+        97,
+        0.041237113402061855
+       ],
+       [
+        13,
+        0.0625
+       ],
+       [
+        12,
+        0.0
+       ],
+       [
+        1,
+        0.25
+       ],
+       [
+        83,
+        0.04819277108433735
+       ],
+       [
+        18,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ],
+       [
+        1,
+        0.0
+       ],
+       [
+        1,
+        0.0
+       ],
+       [
+        61,
+        0.04838709677419355
+       ]
+      ]
+     ],
+     "caption": [
+      [
+       [
+        15,
+        0.1875
+       ],
+       [
+        33,
+        0.027777777777777776
+       ],
+       [
+        27,
+        0.03333333333333333
+       ],
+       [
+        26,
+        0.034482758620689655
+       ],
+       [
+        19,
+        0.0
+       ],
+       [
+        19,
+        0.0
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        13,
+        0.0
+       ],
+       [
+        7,
+        0.0
+       ],
+       [
+        6,
+        0.0
+       ]
+      ],
+      [
+       [
+        14,
+        0.125
+       ],
+       [
+        35,
+        0.02631578947368421
+       ],
+       [
+        28,
+        0.03225806451612903
+       ],
+       [
+        20,
+        0.0
+       ],
+       [
+        24,
+        0.0
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        13,
+        0.0
+       ],
+       [
+        11,
+        0.0
+       ],
+       [
+        11,
+        0.07142857142857142
+       ],
+       [
+        7,
+        0.0
+       ]
+      ],
+      [
+       [
+        38,
+        0.05
+       ],
+       [
+        12,
+        0.14285714285714285
+       ],
+       [
+        28,
+        0.03225806451612903
+       ],
+       [
+        24,
+        0.0
+       ],
+       [
+        19,
+        0.0
+       ],
+       [
+        21,
+        0.0
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        13,
+        0.0
+       ],
+       [
+        7,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ]
+      ],
+      [
+       [
+        40,
+        0.047619047619047616
+       ],
+       [
+        12,
+        0.23076923076923078
+       ],
+       [
+        28,
+        0.03225806451612903
+       ],
+       [
+        29,
+        0.0
+       ],
+       [
+        19,
+        0.0
+       ],
+       [
+        15,
+        0.0
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        12,
+        0.0
+       ],
+       [
+        7,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ]
+      ],
+      [
+       [
+        30,
+        0.0967741935483871
+       ],
+       [
+        36,
+        0.05263157894736842
+       ],
+       [
+        29,
+        0.03125
+       ],
+       [
+        17,
+        0.0
+       ],
+       [
+        26,
+        0.0
+       ],
+       [
+        14,
+        0.0
+       ],
+       [
+        11,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        6,
+        0.0
+       ],
+       [
+        7,
+        0.0
+       ]
+      ],
+      [
+       [
+        29,
+        0.1
+       ],
+       [
+        36,
+        0.05263157894736842
+       ],
+       [
+        28,
+        0.03225806451612903
+       ],
+       [
+        17,
+        0.0
+       ],
+       [
+        15,
+        0.0
+       ],
+       [
+        24,
+        0.0
+       ],
+       [
+        11,
+        0.0
+       ],
+       [
+        6,
+        0.0
+       ],
+       [
+        7,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "unit_items": [
+     "('f2d-30', 'pilot_slice')",
+     "('f2d-31', 'pilot_slice')",
+     "('f2d-32', 'pilot_slice')",
+     "('f2d-33', 'pilot_slice')"
+    ]
+   },
+   "majority": {
+    "rows": {
+     "B3_behaviour": [
+      [
+       [
+        57,
+        0.05263157894736842
+       ],
+       [
+        4,
+        0.0
+       ],
+       [
+        45,
+        0.06666666666666667
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        23,
+        0.04
+       ]
+      ]
+     ],
+     "caption": [
+      [
+       [
+        11,
+        0.16666666666666666
+       ],
+       [
+        1,
+        0.0
+       ],
+       [
+        3,
+        0.2
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        5,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ],
+       [
+        5,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ]
+      ],
+      [
+       [
+        11,
+        0.16666666666666666
+       ],
+       [
+        1,
+        0.0
+       ],
+       [
+        3,
+        0.2
+       ],
+       [
+        5,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ],
+       [
+        5,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ]
+      ],
+      [
+       [
+        1,
+        0.0
+       ],
+       [
+        8,
+        0.2222222222222222
+       ],
+       [
+        3,
+        0.2
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        4,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ],
+       [
+        5,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ]
+      ],
+      [
+       [
+        1,
+        0.0
+       ],
+       [
+        8,
+        0.2222222222222222
+       ],
+       [
+        3,
+        0.2
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        5,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        4,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ]
+      ],
+      [
+       [
+        11,
+        0.16666666666666666
+       ],
+       [
+        1,
+        0.0
+       ],
+       [
+        3,
+        0.2
+       ],
+       [
+        7,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ]
+      ],
+      [
+       [
+        14,
+        0.13333333333333333
+       ],
+       [
+        1,
+        0.0
+       ],
+       [
+        3,
+        0.2
+       ],
+       [
+        7,
+        0.0
+       ],
+       [
+        6,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "unit_items": [
+     "('f2d-31', 'pilot_slice')",
+     "('f2d-32', 'pilot_slice')",
+     "('f2d-33', 'pilot_slice')"
+    ]
+   },
+   "merged": {
+    "rows": {
+     "B3_behaviour": [
+      [
+       [
+        62,
+        0.06451612903225806
+       ],
+       [
+        13,
+        0.0625
+       ],
+       [
+        12,
+        0.0
+       ],
+       [
+        1,
+        0.25
+       ],
+       [
+        52,
+        0.07692307692307693
+       ],
+       [
+        14,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ],
+       [
+        1,
+        0.0
+       ],
+       [
+        1,
+        0.0
+       ],
+       [
+        39,
+        0.075
+       ]
+      ]
+     ],
+     "caption": [
+      [
+       [
+        15,
+        0.1875
+       ],
+       [
+        25,
+        0.07407407407407407
+       ],
+       [
+        22,
+        0.13043478260869565
+       ],
+       [
+        20,
+        0.043478260869565216
+       ],
+       [
+        13,
+        0.0
+       ],
+       [
+        14,
+        0.058823529411764705
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        12,
+        0.0
+       ],
+       [
+        7,
+        0.0
+       ],
+       [
+        4,
+        0.0
+       ]
+      ],
+      [
+       [
+        14,
+        0.125
+       ],
+       [
+        27,
+        0.06896551724137931
+       ],
+       [
+        23,
+        0.125
+       ],
+       [
+        14,
+        0.0
+       ],
+       [
+        16,
+        0.05263157894736842
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        11,
+        0.0
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        10,
+        0.07692307692307693
+       ],
+       [
+        7,
+        0.0
+       ]
+      ],
+      [
+       [
+        28,
+        0.10344827586206896
+       ],
+       [
+        12,
+        0.14285714285714285
+       ],
+       [
+        23,
+        0.125
+       ],
+       [
+        19,
+        0.0
+       ],
+       [
+        13,
+        0.0
+       ],
+       [
+        16,
+        0.05263157894736842
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        12,
+        0.0
+       ],
+       [
+        7,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ]
+      ],
+      [
+       [
+        29,
+        0.1
+       ],
+       [
+        12,
+        0.23076923076923078
+       ],
+       [
+        23,
+        0.125
+       ],
+       [
+        20,
+        0.043478260869565216
+       ],
+       [
+        13,
+        0.0
+       ],
+       [
+        12,
+        0.0
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        11,
+        0.0
+       ],
+       [
+        7,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ]
+      ],
+      [
+       [
+        24,
+        0.12
+       ],
+       [
+        28,
+        0.10344827586206896
+       ],
+       [
+        24,
+        0.12
+       ],
+       [
+        15,
+        0.0
+       ],
+       [
+        18,
+        0.047619047619047616
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        3,
+        0.0
+       ],
+       [
+        4,
+        0.0
+       ],
+       [
+        7,
+        0.0
+       ]
+      ],
+      [
+       [
+        27,
+        0.10714285714285714
+       ],
+       [
+        28,
+        0.10344827586206896
+       ],
+       [
+        23,
+        0.125
+       ],
+       [
+        15,
+        0.0
+       ],
+       [
+        11,
+        0.0
+       ],
+       [
+        16,
+        0.05263157894736842
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        4,
+        0.0
+       ],
+       [
+        7,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "unit_items": [
+     "f2d-30",
+     "f2d-31",
+     "f2d-32",
+     "f2d-33"
+    ]
+   },
+   "route": {
+    "rows": {
+     "B3_behaviour": [
+      [
+       [
+        288,
+        0.05536332179930796
+       ],
+       [
+        27,
+        0.023255813953488372
+       ],
+       [
+        26,
+        0.0
+       ],
+       [
+        1,
+        0.058823529411764705
+       ],
+       [
+        240,
+        0.06639004149377593
+       ],
+       [
+        46,
+        0.0
+       ],
+       [
+        2,
+        0.0
+       ],
+       [
+        1,
+        0.0
+       ],
+       [
+        1,
+        0.0
+       ],
+       [
+        137,
+        0.04054054054054054
+       ]
+      ]
+     ],
+     "caption": [
+      [
+       [
+        55,
+        0.18032786885245902
+       ],
+       [
+        46,
+        0.03278688524590164
+       ],
+       [
+        41,
+        0.05454545454545454
+       ],
+       [
+        39,
+        0.01818181818181818
+       ],
+       [
+        36,
+        0.0
+       ],
+       [
+        26,
+        0.0
+       ],
+       [
+        25,
+        0.0
+       ],
+       [
+        23,
+        0.0
+       ],
+       [
+        14,
+        0.0
+       ],
+       [
+        10,
+        0.0
+       ]
+      ],
+      [
+       [
+        53,
+        0.16666666666666666
+       ],
+       [
+        51,
+        0.030303030303030304
+       ],
+       [
+        43,
+        0.05263157894736842
+       ],
+       [
+        37,
+        0.0
+       ],
+       [
+        31,
+        0.0
+       ],
+       [
+        25,
+        0.0
+       ],
+       [
+        23,
+        0.0
+       ],
+       [
+        21,
+        0.0
+       ],
+       [
+        17,
+        0.0625
+       ],
+       [
+        14,
+        0.0
+       ]
+      ],
+      [
+       [
+        55,
+        0.058823529411764705
+       ],
+       [
+        42,
+        0.20408163265306123
+       ],
+       [
+        42,
+        0.05357142857142857
+       ],
+       [
+        38,
+        0.0
+       ],
+       [
+        35,
+        0.0
+       ],
+       [
+        28,
+        0.0
+       ],
+       [
+        25,
+        0.0
+       ],
+       [
+        23,
+        0.0
+       ],
+       [
+        14,
+        0.0
+       ],
+       [
+        12,
+        0.0
+       ]
+      ],
+      [
+       [
+        59,
+        0.0410958904109589
+       ],
+       [
+        42,
+        0.22916666666666666
+       ],
+       [
+        42,
+        0.05357142857142857
+       ],
+       [
+        39,
+        0.0
+       ],
+       [
+        36,
+        0.0
+       ],
+       [
+        25,
+        0.0
+       ],
+       [
+        24,
+        0.0
+       ],
+       [
+        22,
+        0.0
+       ],
+       [
+        14,
+        0.0
+       ],
+       [
+        12,
+        0.0
+       ]
+      ],
+      [
+       [
+        73,
+        0.13924050632911392
+       ],
+       [
+        52,
+        0.045454545454545456
+       ],
+       [
+        43,
+        0.05263157894736842
+       ],
+       [
+        39,
+        0.0
+       ],
+       [
+        33,
+        0.0
+       ],
+       [
+        25,
+        0.0
+       ],
+       [
+        21,
+        0.0
+       ],
+       [
+        12,
+        0.0
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        7,
+        0.0
+       ]
+      ],
+      [
+       [
+        80,
+        0.12790697674418605
+       ],
+       [
+        52,
+        0.045454545454545456
+       ],
+       [
+        42,
+        0.05357142857142857
+       ],
+       [
+        39,
+        0.0
+       ],
+       [
+        33,
+        0.0
+       ],
+       [
+        31,
+        0.0
+       ],
+       [
+        21,
+        0.0
+       ],
+       [
+        10,
+        0.0
+       ],
+       [
+        7,
+        0.0
+       ]
+      ]
+     ]
+    },
+    "unit_items": [
+     "2701031",
+     "2701032",
+     "2701033",
+     "2801030",
+     "2801031",
+     "2801032",
+     "2801033",
+     "2901031",
+     "2901032",
+     "2901033",
+     "3001030",
+     "3001031",
+     "3001032",
+     "3001033",
+     "3101031",
+     "3101032",
+     "3101033"
+    ]
+   }
+  }
+ },
+ "gate": {
+  "committed_lead": 0.02079980555748151,
+  "layout": {
+   "failing": 315,
+   "pairs": 100,
+   "routes": 963
+  },
+  "lead": 0.020799805557481538,
+  "lead_difference": 2.7755575615628914e-17,
+  "rows_and_contrasts_largest_difference": 5.551115123125783e-17
+ },
+ "pool": {
+  "failing": 315,
+  "failing_items_per_unit": {
+   "any": {
+    "F2D_Animals": 8,
+    "F2D_BadParking": 8,
+    "F2D_CustomObstacles": 10,
+    "F2D_FullyBlocked": 4,
+    "F2D_PedestrianCrowd": 2,
+    "F2D_PedestriansOnRoad": 5,
+    "F2D_RightConstruction": 3
+   },
+   "majority": {
+    "F2D_Animals": 4,
+    "F2D_BadParking": 4,
+    "F2D_CustomObstacles": 9,
+    "F2D_FullyBlocked": 3,
+    "F2D_PedestrianCrowd": 1,
+    "F2D_PedestriansOnRoad": 5,
+    "F2D_RightConstruction": 2
+   },
+   "merged": {
+    "F2D_Animals": 8,
+    "F2D_BadParking": 8,
+    "F2D_CustomObstacles": 10,
+    "F2D_FullyBlocked": 4,
+    "F2D_PedestrianCrowd": 2,
+    "F2D_PedestriansOnRoad": 5,
+    "F2D_RightConstruction": 3
+   },
+   "route": {
+    "F2D_Animals": 22,
+    "F2D_BadParking": 21,
+    "F2D_CustomObstacles": 44,
+    "F2D_FullyBlocked": 17,
+    "F2D_PedestrianCrowd": 6,
+    "F2D_PedestriansOnRoad": 17,
+    "F2D_RightConstruction": 8
+   }
+  },
+  "items": {
+   "any": 200,
+   "majority": 200,
+   "merged": 100,
+   "route": 963
+  },
+  "pairs": 100,
+  "res": "results/savio/f2d-h27/res-s27-31all",
+  "routes": 963,
+  "units": [
+   "F2D_Animals",
+   "F2D_BadParking",
+   "F2D_CustomObstacles",
+   "F2D_FullyBlocked",
+   "F2D_PedestrianCrowd",
+   "F2D_PedestriansOnRoad",
+   "F2D_RightConstruction"
+  ]
+ },
+ "protocol_sha256": "506759ea1f4f48478feaea8ff46170d491827875fe3df78d7280ea09cb981871",
+ "readings": {
+  "any/rank_averaged": {
+   "caption_rank": [
+    4,
+    3
+   ],
+   "contrasts": {
+    "B3_behaviour": {
+     "change": {
+      "delta": 0.0006633382541439969,
+      "interval": [
+       -0.041543664921959406,
+       0.04362303112128567
+      ]
+     },
+     "description": "position kept",
+     "h": 0.0444086699729674,
+     "pair": [
+      0.021463143811625535,
+      -0.048994465098126105,
+      0.07166969886272699,
+      "includes 0"
+     ],
+     "route": [
+      0.020799805557481538,
+      -0.02703661312018452,
+      0.061780726825750275,
+      "includes 0"
+     ],
+     "size_over_h": 0.014937133999910075
+    },
+    "B3_infraction": {
+     "change": {
+      "delta": 0.003938319610969909,
+      "interval": [
+       -0.024597586560302025,
+       0.03715043581292386
+      ]
+     },
+     "description": "sign flips",
+     "h": 0.037253810032660414,
+     "pair": [
+      0.003769023698849544,
+      -0.029871005198629702,
+      0.041785670486732214,
+      "includes 0"
+     ],
+     "route": [
+      -0.0001692959121203652,
+      -0.038432009781001066,
+      0.036075610284319756,
+      "includes 0"
+     ],
+     "size_over_h": 0.10571588805325373
+    },
+    "m23": {
+     "change": {
+      "delta": 0.005863243745441393,
+      "interval": [
+       -0.028343748133873234,
+       0.04510743044649157
+      ]
+     },
+     "description": "position kept",
+     "h": 0.06495472638395924,
+     "pair": [
+      -0.04242349922924524,
+      -0.1132920545094871,
+      0.044925301496389604,
+      "includes 0"
+     ],
+     "route": [
+      -0.04828674297468663,
+      -0.10841465208263185,
+      0.02149480068528664,
+      "includes 0"
+     ],
+     "size_over_h": 0.09026662218208248
+    }
+   },
+   "headline": "sign flips",
+   "order": "order kept",
+   "tau_b": 0.8571428571428571,
+   "tau_b_question_rows": 0.6666666666666666
+  },
+  "any/top10": {
+   "caption_rank": [
+    1,
+    1
+   ],
+   "contrasts": {
+    "B3_behaviour": {
+     "change": {
+      "delta": 0.022485746032607334,
+      "interval": [
+       -0.059717989091551224,
+       0.09840087481009105
+      ]
+     },
+     "description": "position kept",
+     "h": 0.07003811048475042,
+     "pair": [
+      0.12855349599047086,
+      0.023488771073772195,
+      0.20096676514760572,
+      "above 0"
+     ],
+     "route": [
+      0.10606774995786353,
+      0.03349714465001812,
+      0.17357336561951897,
+      "above 0"
+     ],
+     "size_over_h": 0.3210501522239555
+    },
+    "B3_infraction": {
+     "change": {
+      "delta": 0.02497472628770797,
+      "interval": [
+       -0.06049395840527601,
+       0.10286909183943141
+      ]
+     },
+     "description": "position kept",
+     "h": 0.07272314129783956,
+     "pair": [
+      0.11709709524835582,
+      0.00881353104385709,
+      0.19467967327551264,
+      "above 0"
+     ],
+     "route": [
+      0.09212236896064785,
+      0.016428115340730985,
+      0.16187439793641012,
+      "above 0"
+     ],
+     "size_over_h": 0.3434219952824
+    },
+    "m23": {
+     "change": {
+      "delta": 0.0362608222244723,
+      "interval": [
+       -0.050271593787473604,
+       0.12013513545835064
+      ]
+     },
+     "description": "position kept",
+     "h": 0.10214110495419364,
+     "pair": [
+      0.0636136739077916,
+      -0.05725090083269309,
+      0.1694369239782773,
+      "includes 0"
+     ],
+     "route": [
+      0.0273528516833193,
+      -0.07778939114982669,
+      0.12649281875856058,
+      "includes 0"
+     ],
+     "size_over_h": 0.3550071466402668
+    }
+   },
+   "headline": "position kept",
+   "order": "order partly changed",
+   "tau_b": 0.7857142857142857,
+   "tau_b_question_rows": 1.0
+  },
+  "majority/rank_averaged": {
+   "caption_rank": [
+    4,
+    3
+   ],
+   "contrasts": {
+    "B3_behaviour": {
+     "change": {
+      "delta": -0.01604523731182511,
+      "interval": [
+       -0.07319899143830538,
+       0.06623748460697083
+      ]
+     },
+     "description": "position kept",
+     "h": 0.0444086699729674,
+     "pair": [
+      0.0047545682456564264,
+      -0.06583384662229849,
+      0.10821132823515955,
+      "includes 0"
+     ],
+     "route": [
+      0.020799805557481538,
+      -0.02703661312018452,
+      0.061780726825750275,
+      "includes 0"
+     ],
+     "size_over_h": -0.3613086661138968
+    },
+    "B3_infraction": {
+     "change": {
+      "delta": 0.00855834118540208,
+      "interval": [
+       -0.03868438464042132,
+       0.08216430092269328
+      ]
+     },
+     "description": "sign flips",
+     "h": 0.037253810032660414,
+     "pair": [
+      0.008389045273281714,
+      -0.05418008626375456,
+      0.09804006145218219,
+      "includes 0"
+     ],
+     "route": [
+      -0.0001692959121203652,
+      -0.038432009781001066,
+      0.036075610284319756,
+      "includes 0"
+     ],
+     "size_over_h": 0.22973062830080956
+    },
+    "m23": {
+     "change": {
+      "delta": 0.0023191808085772647,
+      "interval": [
+       -0.05160021299224867,
+       0.08145159196651065
+      ]
+     },
+     "description": "position kept",
+     "h": 0.06495472638395924,
+     "pair": [
+      -0.045967562166109366,
+      -0.12312489129173733,
+      0.06616106607737435,
+      "includes 0"
+     ],
+     "route": [
+      -0.04828674297468663,
+      -0.10841465208263185,
+      0.02149480068528664,
+      "includes 0"
+     ],
+     "size_over_h": 0.035704573595894525
+    }
+   },
+   "headline": "sign flips",
+   "order": "order partly changed",
+   "tau_b": 0.7142857142857143,
+   "tau_b_question_rows": 0.3333333333333333
+  },
+  "majority/top10": {
+   "caption_rank": [
+    1,
+    1
+   ],
+   "contrasts": {
+    "B3_behaviour": {
+     "change": {
+      "delta": -0.008458613063012349,
+      "interval": [
+       -0.07101209129154169,
+       0.13272744807606293
+      ]
+     },
+     "description": "position kept",
+     "h": 0.07003811048475042,
+     "pair": [
+      0.09760913689485118,
+      0.0030039280628186018,
+      0.270333122367331,
+      "above 0"
+     ],
+     "route": [
+      0.10606774995786353,
+      0.03349714465001812,
+      0.17357336561951897,
+      "above 0"
+     ],
+     "size_over_h": -0.12077157713805065
+    },
+    "B3_infraction": {
+     "change": {
+      "delta": -0.004480645604638761,
+      "interval": [
+       -0.06762310048227248,
+       0.1386580168242637
+      ]
+     },
+     "description": "position kept",
+     "h": 0.07272314129783956,
+     "pair": [
+      0.08764172335600909,
+      0.0011241077218519945,
+      0.26082370448179265,
+      "above 0"
+     ],
+     "route": [
+      0.09212236896064785,
+      0.016428115340730985,
+      0.16187439793641012,
+      "above 0"
+     ],
+     "size_over_h": -0.061612377087619984
+    },
+    "m23": {
+     "change": {
+      "delta": -0.018367590912344245,
+      "interval": [
+       -0.11529689287395521,
+       0.1393779848343218
+      ]
+     },
+     "description": "position kept",
+     "h": 0.10214110495419364,
+     "pair": [
+      0.008985260770975056,
+      -0.1288876784764943,
+      0.20474776969124042,
+      "includes 0"
+     ],
+     "route": [
+      0.0273528516833193,
+      -0.07778939114982669,
+      0.12649281875856058,
+      "includes 0"
+     ],
+     "size_over_h": -0.17982565315483326
+    }
+   },
+   "headline": "position kept",
+   "order": "order partly changed",
+   "tau_b": 0.7142857142857143,
+   "tau_b_question_rows": 1.0
+  },
+  "merged/rank_averaged": {
+   "caption_rank": [
+    4,
+    4
+   ],
+   "contrasts": {
+    "B3_behaviour": {
+     "change": {
+      "delta": -0.010263846633645407,
+      "interval": [
+       -0.054850677563515596,
+       0.030696188506036566
+      ]
+     },
+     "description": "position kept",
+     "h": 0.0444086699729674,
+     "pair": [
+      0.01053595892383613,
+      -0.05896520733552528,
+      0.05859811997069216,
+      "includes 0"
+     ],
+     "route": [
+      0.020799805557481538,
+      -0.02703661312018452,
+      0.061780726825750275,
+      "includes 0"
+     ],
+     "size_over_h": -0.2311225857449289
+    },
+    "B3_infraction": {
+     "change": {
+      "delta": -0.015218684480491962,
+      "interval": [
+       -0.04224211753701702,
+       0.02396282218331393
+      ]
+     },
+     "description": "position kept",
+     "h": 0.037253810032660414,
+     "pair": [
+      -0.015387980392612327,
+      -0.04793135364253713,
+      0.02752321672394398,
+      "includes 0"
+     ],
+     "route": [
+      -0.0001692959121203652,
+      -0.038432009781001066,
+      0.036075610284319756,
+      "includes 0"
+     ],
+     "size_over_h": -0.408513504179834
+    },
+    "m23": {
+     "change": {
+      "delta": 0.0016718130572112855,
+      "interval": [
+       -0.03267063632545498,
+       0.039180577328670335
+      ]
+     },
+     "description": "position kept",
+     "h": 0.06495472638395924,
+     "pair": [
+      -0.046614929917475345,
+      -0.113630835897283,
+      0.034142050603562964,
+      "includes 0"
+     ],
+     "route": [
+      -0.04828674297468663,
+      -0.10841465208263185,
+      0.02149480068528664,
+      "includes 0"
+     ],
+     "size_over_h": 0.025738127928195607
+    }
+   },
+   "headline": "position kept",
+   "order": "order kept",
+   "tau_b": 0.8571428571428571,
+   "tau_b_question_rows": 1.0
+  },
+  "merged/top10": {
+   "caption_rank": [
+    1,
+    1
+   ],
+   "contrasts": {
+    "B3_behaviour": {
+     "change": {
+      "delta": -0.01938428726461014,
+      "interval": [
+       -0.10890355311965667,
+       0.07226961742367768
+      ]
+     },
+     "description": "side changes",
+     "h": 0.07003811048475042,
+     "pair": [
+      0.08668346269325339,
+      -0.02267914573987894,
+      0.17221044460561913,
+      "includes 0"
+     ],
+     "route": [
+      0.10606774995786353,
+      0.03349714465001812,
+      0.17357336561951897,
+      "above 0"
+     ],
+     "size_over_h": -0.27676770733029316
+    },
+    "B3_infraction": {
+     "change": {
+      "delta": -0.011741049766303469,
+      "interval": [
+       -0.09227008519421508,
+       0.08344965041492516
+      ]
+     },
+     "description": "side changes",
+     "h": 0.07272314129783956,
+     "pair": [
+      0.08038131919434438,
+      -0.022167989051167698,
+      0.17026650876274932,
+      "includes 0"
+     ],
+     "route": [
+      0.09212236896064785,
+      0.016428115340730985,
+      0.16187439793641012,
+      "above 0"
+     ],
+     "size_over_h": -0.16144860572259503
+    },
+    "m23": {
+     "change": {
+      "delta": 0.016481743558286077,
+      "interval": [
+       -0.0873757612023325,
+       0.10024103249498365
+      ]
+     },
+     "description": "position kept",
+     "h": 0.10214110495419364,
+     "pair": [
+      0.04383459524160538,
+      -0.08860655341998963,
+      0.14930983051722155,
+      "includes 0"
+     ],
+     "route": [
+      0.0273528516833193,
+      -0.07778939114982669,
+      0.12649281875856058,
+      "includes 0"
+     ],
+     "size_over_h": 0.16136249520384086
+    }
+   },
+   "headline": "side changes",
+   "order": "order partly changed",
+   "tau_b": 0.7142857142857143,
+   "tau_b_question_rows": 1.0
+  }
+ },
+ "seed": 0
+}

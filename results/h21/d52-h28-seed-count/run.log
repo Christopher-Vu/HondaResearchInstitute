@@ -1,0 +1,52 @@
+{
+ "gate": {
+  "largest_difference": 5.551115123125783e-17,
+  "values_checked": 42,
+  "lead": 0.020799805557481538
+ },
+ "width_fit": {
+  "primary_per_size_means": {
+   "slope": -0.18803644148566934,
+   "intercept": -2.107525238503161,
+   "word": "shrinks slower than 1/sqrt(seeds)"
+  },
+  "check_all_subsets": {
+   "slope": -0.18381510333017198,
+   "intercept": -2.134019414249583,
+   "word": "shrinks slower than 1/sqrt(seeds)"
+  },
+  "words_agree": true,
+  "five_over_one": 0.7140322183984223,
+  "five_over_one_if_root": 0.4472135954999579
+ },
+ "against_five": {
+  "five_seed_point": 0.020799805557481538,
+  "by_size": {
+   "1": {
+    "place": "inside the spread",
+    "points_below_five": 3,
+    "subsets": 5,
+    "centre": "centred on the five-seed point"
+   },
+   "2": {
+    "place": "inside the spread",
+    "points_below_five": 6,
+    "subsets": 10,
+    "centre": "centred on the five-seed point"
+   },
+   "3": {
+    "place": "inside the spread",
+    "points_below_five": 6,
+    "subsets": 10,
+    "centre": "centred on the five-seed point"
+   },
+   "4": {
+    "place": "inside the spread",
+    "points_below_five": 3,
+    "subsets": 5,
+    "centre": "centred on the five-seed point"
+   }
+  }
+ },
+ "seconds": 5.9
+}

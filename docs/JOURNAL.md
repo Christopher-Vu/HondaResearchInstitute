@@ -3,6 +3,109 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — H29 no longer waits for Chris's drives: all of its TransFuser++ drives will be new
+
+H29 asks whether picture descriptions ("captions") group TransFuser++'s (TF++'s) failures better than behaviour does, on drives that nobody has used. The
+plan locked yesterday borrowed 876 drives from Chris's side. Chris has not answered yet, and Jerry asked to spend more of the Savio compute. **The plan
+was changed before any drive. Nothing has been submitted.**
+
+- **What changed.** Jerry's account drives all 100 route pairs under six new traffic seeds, 113 to 118: 1,200 drives, about 1,600 to 2,000 units of compute
+  credit (SU, estimate), with a stop at 2,300. TF++'s code and model file are public, so this account can install them itself.
+- **What stayed.** The scoring, the limits and the four possible answers are as locked.
+- **Two checks are weaker, and the plan says so.** Chris's yes is no longer needed before the drives. It is still asked for before the results are sorted
+  by failure type. The check on TF++'s real test-pool groups runs only if Chris shares four files. Our public comment had promised
+  that nothing would be submitted before Chris's yes, so the notice to Chris says that this has changed.
+- **Why not more seeds.** Five SimLingo seeds showed that the interval narrows slowly as seeds are added, because the same 100 pairs repeat (D52).
+- **Checked.** 39 tests pass. One of them shows that the new route file holds the test pool's 1,200 routes, with only the ids changed. A fresh reviewer
+  found 12 problems, one of them the dropped consent above, and all are fixed. The install and the drive commands have not run on Savio, which is logged out.
+
+Left open: Jerry's yes to the cost, the Savio login and the notice to Chris.
+
+## 2026-12-25 — D52: H28's caption lead on every subset of its five seeds
+
+H28's locked read is `not_shown`: on five fresh SimLingo seeds (27 to 31) the caption row leads B3-behaviour by +0.0208, and
+the interval [-0.027, 0.062] includes 0. D46 had scored the subsets with one seed left out and the single seeds. D52 scores all
+31 non-empty subsets, with the five-seed groups and units held fixed, to see how the point and the interval width move as seeds
+are added. The work is post hoc and descriptive. The protocol (273598c3) was committed alone, before the code (ac88ed2a) and
+the results (4930e044). Report: `results/h21/d52-h28-seed-count/report.md`.
+
+- **The gate passed** (measured). The five-seed subset gives H28's committed contrasts, and the single-seed and
+  leave-one-seed-out subsets give D46's committed values, all to 6e-17.
+- **No subset shows the lead** (measured). All 31 intervals for caption minus B3-behaviour include 0. The mean lead per size runs
+  from +0.014 to +0.021, and the five-seed point lies inside the range of every smaller size. The tie with B3-infraction and the
+  deficit against m23 (about -0.048) hold at every size. One m23 interval, on seeds 28 + 30, is below 0.
+- **The interval narrows slowly** (measured). Its mean width falls from 0.124 on one seed to 0.089 on five, a log-log slope of
+  -0.19 against -0.5 for 1/sqrt(seeds). The likely reason is that the bootstrap resamples the same 100 pairs at every size, so
+  more seeds add copies of pairs rather than new pairs. That is an inference, not tested here.
+- **A rule the brief got wrong.** The brief said D46 drops groups that a seed cut leaves empty. It does not: the scorer keeps the
+  first emptied group in place, as a group with zero overlap. The protocol made that rule primary, because only it reproduces
+  D46, and reported "dropped" beside it. Dropping lowers the lead by up to 0.010 and changes no interval word. The mock paper's
+  Appendix E describes the scorer's rule loosely in the same way. This is flagged in the report and was not edited.
+
+Lines for `research/findings.md` and Appendix E are proposed in the report and were not applied. Nothing is left unfinished.
+## 2026-12-25 — Review r57: D51 goes into the mock paper, and the parallel F5 and r56 edits are found intact
+
+This round of the mock NeurIPS review read the paper as a hostile reviewer would, after fact check F5, review r56, code audit
+r43 and D51 had all landed on the same day. Report: `results/h21/review-20261225-r57.md`.
+
+- **F5 and r56 did not undo each other.** Both edited `main.tex` in parallel. After the merge, F5's four fixes and all of
+  r56's changes are present, no line was edited by both, and the committed PDF matched a fresh build.
+- **D51 is now printed in Appendix E.** D51 rescored H28's five-seed pool with each Fail2Drive scenario counted once instead of
+  once per seed copy. The caption lead keeps its size (+0.021), with a wider interval that still includes 0. But FullyBlocked,
+  which D50 found holding up three quarters of the lead, then counts against captions. The reason is that one of behaviour's
+  one-route groups stands for a whole scenario. The paper gives both of D51's fixed words: "position kept" for the locked
+  contrast, and the headline "sign flips", which comes only from a tie with the infraction log moving from 0.000 to +0.004.
+  The count of reported post hoc checks goes from 50 to 51 in all five places. H28's `not_shown` is unchanged.
+- **D51's report rounds one number twice.** It gives the pair-level lead as +0.022, but the stored +0.021463 is +0.021. The
+  paper prints +0.021. The report and its proposed findings line still need the fix.
+- **Code audit r43 changes no printed sentence.** Its corrections are to D50's report. One comment in the paper said that
+  D50's two readings agree. That holds only for one wording of the second reading, and the comment now says so.
+- **Build (measured):** 29 pages, the main text still ends on page 9, 0 undefined references and 0 overfull boxes. Appendix G
+  moved from page 23 to 24. `research/findings.md` and `docs/STATUS.md` still give the old count, which the next consistency
+  round should fix. D51 has no independent recount yet.
+## 2026-12-25 — Code audit r44: D51 recounts exactly, but its pair-level lead is +0.021, not +0.022
+
+D51 asked whether H28's caption row moves against B3-behaviour, B3-infraction and m23 when the seed copies of each
+Fail2Drive route count once. Under its primary **any-copy rule**, a group holds a pair's route if it holds any seed copy
+of it. This audit checked D51's code against its protocol, recounted every number with a separate scorer, and checked
+each claim in its report (`results/h21/code-audit-20261225-r44.md`).
+
+- **Every number recounts** (measured). `recount_r44.py` imports no D51, D26, D46, D48 or `score_views.py` code. It
+  matches all 1,620 numbers in D51's `results.json` to 2e-16 and all 136 words. `run.py` follows its protocol with no
+  mismatch. A rerun is byte-identical, and D51's own test passes.
+- **One rounding slip, printed four times.** The pair-level lead is +0.021463. The report prints "+0.022" in its plain
+  reading, its proposed findings line and its proposed Appendix E text, which suggests a rise from the route level's
+  +0.021. At three decimals both are +0.021.
+- **Where the lead comes from is told too simply.** CustomObstacles' gain offsets 72% of FullyBlocked's loss, not all of
+  it. Animals moves the lead by -0.013, almost as much as CustomObstacles and the other way, and the report does not name
+  it. The caption row's per-unit split also uses different middle runs at the two levels. With the route level's runs
+  kept, CustomObstacles' term is +0.035 instead of +0.043, so the direction holds and the size does not.
+
+Call: **keep, narrowed in wording**. The answer ("sign flips", only against B3-infraction), the lead +0.0215
+[-0.049, 0.072] and every interval stand, and H28's `not_shown` is unchanged. The exact replacement text is in part 4 of
+the audit. D51's files, `research/findings.md`, `docs/STATUS.md` and the mock paper were not edited. Nothing is left
+unfinished.
+## 2026-12-25 — Cite audit r42: no new citations to check, and the four uses read longest ago still hold
+
+This round checked the citations in the NeurIPS mock paper that changed since cite audit r41, plus the four uses whose
+sources had gone longest without a fresh read (`results/h21/cite-audit-neurips-20261225-r42.md`). A **use** is one
+citation key in one sentence.
+
+- **Review r56 and fact check F5 added no citation.** Their 14 changed passages (the post hoc count 49 to 50, the D50
+  paragraph, the H27b caption, checklist items) have no `\cite` command. One changed sentence makes a claim about
+  citations: checklist item 12 says that every benchmark, simulator and driving model is cited. The paper's own
+  citation commands bear it out. CARLA's Leaderboard 2.0 is named twice without its own citation, but the paper uses it
+  only as code, so this is left as a note for the next review.
+- **The four oldest uses are supported.** Domino and Spotlight were last read on 2026-12-20, from their abstracts only.
+  Today they were read in their arXiv full texts. Davison and Hinkley's two uses ("basic" interval) have never had the
+  book itself read. It is still closed in every allowed source. The name rests on Hesterberg's arXiv text, read again
+  today, which also says that this interval handles simple bias. That fits the paper's "corrected them for that bias".
+- **Nothing in the paper was edited.** A fresh tectonic build has the same text as the committed PDF: 29 pages, 0
+  undefined references (measured).
+
+Left open: the Davison book and Spotlight's published text are unread. The report lists the uses still tied at
+2026-12-20 for round 43 to take next. Review r57 had not landed on origin/main before the final commit.
+
 ## 2026-12-25 — Code audit r43: D50 recounts, and its "a few pairs" answer is exact
 
 D50 asked how much of H28's caption lead over B3-behaviour (+0.0208 on five fresh SimLingo seeds) rests on single

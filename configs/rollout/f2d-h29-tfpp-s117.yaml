@@ -1,0 +1,27 @@
+# H29 (docs/research/experiments/h29-fresh-tfpp-captions/protocol.md): base TransFuser++ on all 100 Fail2Drive pairs, traffic seed 117
+# of 113-118. Same policy and simulator settings as f2d-test-tfpp-s101.yaml; only the seed and the route files differ.
+# f2d-h29.xml holds all 200 routes per seed (ids seed * 100000 + id); ROUTE_IDS picks this seed's (route_ids.py).
+
+name: f2d-h29-tfpp-s117
+step: H29
+scope: savio_f2d_h29_tfpp
+
+policy:
+  name: tfpp
+  ckpt_sha256: d6fbdc28f7398354beadc7cf6765d866457c957f7b470c88ba206e73311a3b44
+  device: cuda
+
+simulator:
+  carla_version: "0.9.15"
+  carla_build: fail2drive
+  benchmark: fail2drive
+  debug_level: 0
+  quality: Epic
+  timeout_seconds: 600
+
+capture_every: 10
+
+route:
+  seed: 117
+  routes_file: configs/rollout/f2d-h29.xml
+  manifest: configs/rollout/f2d-h29.manifest.json

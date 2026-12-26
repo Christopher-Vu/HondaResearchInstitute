@@ -1,4 +1,4 @@
-"""H29's code: the missing drives, the export, the read's words, limits and refusals, the tie average, the power check.
+"""H29's code: the drives, the export, the read's words, limits and refusals, the tie average, the power check.
 
 Made-up pools use the real manifests' ids with made-up outcomes. The stand-in tests need H28's SimLingo pool, else they skip.
 """
@@ -12,13 +12,15 @@ import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+from xml.etree import ElementTree
 
 import numpy as np
 import pytest
+import yaml
 
 REPO = Path(__file__).resolve().parents[1]
 HERE = REPO / "docs/research/experiments/h29-fresh-tfpp-captions"
-R2 = REPO / "configs/rollout/f2d-r2.manifest.json"
+FRESH = REPO / "configs/rollout/f2d-h29.manifest.json"
 TEST_MANIFEST = REPO / "configs/rollout/f2d-test-simlingo.manifest.json"
 H27 = next((d for d in (REPO / "results/savio/f2d-h27", Path.home() / "autoresearch-local/data/results/savio/f2d-h27")
             if d.is_dir()), None)
@@ -69,8 +71,8 @@ def write_requests(folder, described):
 
 def write_pool(folder, groups, behaviour=None, without_frames=(), no_outcome=()):
     failing = {r for g in groups for r in g}
-    ids = [e["id"] for e in json.loads(R2.read_text())]
-    shutil.copy(R2, folder / "manifest.json")
+    ids = [e["id"] for e in json.loads(FRESH.read_text())]
+    shutil.copy(FRESH, folder / "manifest.json")
     (folder / "routes.jsonl").write_text("".join(
         json.dumps({"id": i, "success": None if i in no_outcome else i not in failing}) + "\n" for i in ids))
     described = sorted(failing - set(without_frames) - set(no_outcome))
@@ -89,15 +91,41 @@ def run_read(monkeypatch, capsys, pool, caption, *flags):
     return json.loads(output.read_text()), capsys.readouterr().out
 
 
-def test_the_missing_drives_are_27_pairs_54_routes_a_seed_and_324_in_all():
-    manifest = json.loads(R2.read_text())
-    ids = {seed: route_ids.route_ids(seed) for seed in range(107, 113)}
-    assert len(route_ids.missing_pairs()) == 27
-    assert [len(set(found)) for found in ids.values()] == [54] * 6
-    wanted = {e["id"] for e in manifest if e["pair"] in route_ids.missing_pairs()}
-    assert set().union(*ids.values()) == wanted and len(wanted) == 324
+def without_seed(entry):
+    return {key: value for key, value in entry.items() if key not in ("id", "base_id", "seed")} | {"route": int(entry["id"]) % 100_000}
+
+
+def test_the_drives_are_the_test_pools_routes_under_six_seeds_that_no_other_config_uses():
+    manifest = json.loads(FRESH.read_text())
+    ids = {seed: route_ids.route_ids(seed) for seed in range(113, 119)}
+    assert [len(set(found)) for found in ids.values()] == [200] * 6
+    assert set().union(*ids.values()) == {e["id"] for e in manifest} and len(manifest) == 1200
+    assert all(int(route) // 100_000 == seed for seed, found in ids.items() for route in found)
     role = {e["id"]: e["role"] for e in manifest}
-    assert Counter(role[i] for i in ids[107]) == {"pilot_slice": 27, "pilot_neighbourhood": 27}
+    assert Counter(role[i] for i in ids[113]) == {"pilot_slice": 100, "pilot_neighbourhood": 100}
+    test_pool = [without_seed(e) for e in json.loads(TEST_MANIFEST.read_text())]
+    assert sorted(map(str, map(without_seed, manifest))) == sorted(map(str, test_pool))
+    configs = {path.stem: yaml.safe_load(path.read_text()) for path in (REPO / "configs/rollout").glob("*.yaml")}
+    seeds = {name: (config.get("route") or {}).get("seed") for name, config in configs.items()}
+    assert {name for name, seed in seeds.items() if seed in ids} == {f"f2d-h29-tfpp-s{seed}" for seed in ids}
+    test_config = configs["f2d-test-tfpp-s101"]
+    for seed in ids:
+        config = configs[f"f2d-h29-tfpp-s{seed}"]
+        assert all(config[key] == test_config[key] for key in ("policy", "simulator", "capture_every"))
+        assert config["route"]["seed"] == seed and REPO / config["route"]["manifest"] == FRESH
+
+
+def test_the_route_file_holds_the_test_pools_routes_unchanged_under_the_manifests_ids():
+    parsed = {name: list(ElementTree.parse(REPO / f"configs/rollout/{name}.xml").getroot().iter("route"))
+              for name in ("f2d-h29", "f2d-test-simlingo")}
+    assert [route.get("id") for route in parsed["f2d-h29"]] == [entry["id"] for entry in json.loads(FRESH.read_text())]
+    def routes(name):
+        found = Counter()
+        for route in parsed[name]:
+            route.set("id", str(int(route.get("id")) % 100_000))
+            found[ElementTree.canonicalize(ElementTree.tostring(route, encoding="unicode"), strip_text=True)] += 1
+        return found
+    assert routes("f2d-h29") == routes("f2d-test-simlingo") and sum(routes("f2d-h29").values()) == 1200
 
 
 @pytest.mark.parametrize("units,pairs,missing,interval,expected", [
@@ -110,7 +138,7 @@ def test_decide(units, pairs, missing, interval, expected):
 
 
 def test_a_pool_whose_captions_follow_the_types_replicates_and_the_swapped_rows_reverse(tmp_path, monkeypatch, capsys):
-    groups = [generalisation(R2, kind, 3) for kind in UNITS]
+    groups = [generalisation(FRESH, kind, 3) for kind in UNITS]
     pool = write_pool(tmp_path, groups)
     good, mixed = axes(tmp_path, "good.json", groups), axes(tmp_path, "mixed.json", alternating(groups))
     out, _ = run_read(monkeypatch, capsys, pool, good)
@@ -125,13 +153,13 @@ def test_a_pool_whose_captions_follow_the_types_replicates_and_the_swapped_rows_
 
 @pytest.mark.parametrize("kinds,pairs,failures,units", [(1, 5, 30, 1), (2, 1, 6, 2), (1, 1, 4, 0)])
 def test_too_few_units_or_failing_pairs_is_untested(tmp_path, monkeypatch, capsys, kinds, pairs, failures, units):
-    groups = [generalisation(R2, kind, pairs)[:failures] for kind in UNITS[:kinds]]
+    groups = [generalisation(FRESH, kind, pairs)[:failures] for kind in UNITS[:kinds]]
     out, _ = run_read(monkeypatch, capsys, write_pool(tmp_path, groups), axes(tmp_path, "c.json", groups))
     assert out["result"] == "untested" and out["limits"]["primary_units"] == units
 
 
 def test_units_are_admitted_before_routes_without_frames_are_dropped(tmp_path, monkeypatch, capsys):
-    groups = [generalisation(R2, kind, 3) for kind in UNITS[:2]] + [generalisation(R2, UNITS[2], 1)]
+    groups = [generalisation(FRESH, kind, 3) for kind in UNITS[:2]] + [generalisation(FRESH, UNITS[2], 1)]
     pool = write_pool(tmp_path, groups, without_frames=groups[2][:2])
     described = [*groups[:2], groups[2][2:]]  # 4 of the third type's 6 failures: counted after the drop, it is no unit
     out, _ = run_read(monkeypatch, capsys, pool, axes(tmp_path, "c.json", described))
@@ -140,7 +168,7 @@ def test_units_are_admitted_before_routes_without_frames_are_dropped(tmp_path, m
 
 
 def test_a_route_without_a_valid_outcome_is_neither_failing_nor_scored(tmp_path, monkeypatch, capsys):
-    groups = [generalisation(R2, kind, 3) for kind in UNITS]
+    groups = [generalisation(FRESH, kind, 3) for kind in UNITS]
     lost = groups[0][:2]
     kept = [groups[0][2:], *groups[1:]]
     pool = write_pool(tmp_path, groups, behaviour=alternating(kept), no_outcome=lost)
@@ -150,23 +178,23 @@ def test_a_route_without_a_valid_outcome_is_neither_failing_nor_scored(tmp_path,
 
 
 def test_the_read_stops_when_the_rows_were_not_fit_on_this_pools_failures(tmp_path, monkeypatch, capsys):
-    groups = [generalisation(R2, kind, 3) for kind in UNITS]
+    groups = [generalisation(FRESH, kind, 3) for kind in UNITS]
     pool = write_pool(tmp_path, groups, behaviour=alternating(groups[:2]))
     with pytest.raises(SystemExit, match="fit without some failing routes"):
         run_read(monkeypatch, capsys, pool, axes(tmp_path, "c.json", groups))
     pool = write_pool(tmp_path, groups)
     with pytest.raises(SystemExit, match="caption groups 6 routes that are not failing"):
-        run_read(monkeypatch, capsys, pool, axes(tmp_path, "c.json", [*groups, generalisation(R2, "F2D_FullyBlocked", 1)]))
+        run_read(monkeypatch, capsys, pool, axes(tmp_path, "c.json", [*groups, generalisation(FRESH, "F2D_FullyBlocked", 1)]))
 
 
 @pytest.mark.parametrize("undriven,part", [
-    (lambda e, h29: h29 and e["seed"] != 107, "seed 112, the 27 pairs': '0 of 54"),
-    (lambda e, h29: h29 and e["role"] == "pilot_neighbourhood", "seed 107, the 27 pairs': '27 of 54"),
-    (lambda e, h29: not h29 and e["seed"] == 110 and e["role"] == "pilot_slice", "seed 110, the 73 pairs': '73 of 146")])
+    (lambda e, hit: hit and e["seed"] != 113, "seed 118, the 27 pairs': '0 of 54"),
+    (lambda e, hit: hit and e["role"] == "pilot_neighbourhood", "seed 113, the 27 pairs': '27 of 54"),
+    (lambda e, hit: not hit and e["seed"] == 116 and e["role"] == "pilot_slice", "seed 116, the 73 pairs': '73 of 146")])
 def test_no_word_is_read_on_an_unfinished_pool(tmp_path, monkeypatch, capsys, undriven, part):
-    groups = [generalisation(R2, kind, 3) for kind in UNITS]
-    missing = route_ids.missing_pairs()
-    lost = [e["id"] for e in json.loads(R2.read_text()) if undriven(e, e["pair"] in missing)]
+    groups = [generalisation(FRESH, kind, 3) for kind in UNITS]
+    targeted = route_ids.targeted_pairs()
+    lost = [e["id"] for e in json.loads(FRESH.read_text()) if undriven(e, e["pair"] in targeted)]
     pool = write_pool(tmp_path, groups, no_outcome=lost)
     with pytest.raises(SystemExit, match=f"not completed.*{part}"):
         run_read(monkeypatch, capsys, pool, axes(tmp_path, "c.json", groups))
@@ -174,7 +202,7 @@ def test_no_word_is_read_on_an_unfinished_pool(tmp_path, monkeypatch, capsys, un
 
 
 def test_the_read_stops_on_a_missing_or_empty_grouping_run_and_counts_ungrouped_routes(tmp_path, monkeypatch, capsys):
-    groups = [generalisation(R2, kind, 3) for kind in UNITS]
+    groups = [generalisation(FRESH, kind, 3) for kind in UNITS]
     pool, good = write_pool(tmp_path, groups), axes(tmp_path, "good.json", groups)
     half = [group[:9] for group in groups]
     def runs(*made):
@@ -192,19 +220,19 @@ def test_the_read_stops_on_a_missing_or_empty_grouping_run_and_counts_ungrouped_
 
 
 def test_the_73_pairs_alone_say_how_many_units_and_failing_pairs_they_rest_on(tmp_path, monkeypatch, capsys):
-    missing = route_ids.missing_pairs()  # none of them is an Animals pair
-    groups = [generalisation(R2, "F2D_Animals", 3),
-              *(generalisation(R2, kind, 2, missing.__contains__) for kind in ("F2D_BadParking", "F2D_FullyBlocked"))]
+    targeted = route_ids.targeted_pairs()  # none of them is an Animals pair
+    groups = [generalisation(FRESH, "F2D_Animals", 3),
+              *(generalisation(FRESH, kind, 2, targeted.__contains__) for kind in ("F2D_BadParking", "F2D_FullyBlocked"))]
     out, printed = run_read(monkeypatch, capsys, write_pool(tmp_path, groups), axes(tmp_path, "c.json", groups))
-    alone = out["secondary"]["round 2's 73 pairs alone, units by rule"]
+    alone = out["secondary"]["the 73 pairs of round 2 alone, units by rule"]
     assert (out["primary"]["units"], out["primary"]["failing_pairs"]) == (3, 7) and out["limits"]["primary_units"] == 3
     assert (alone["units"], alone["failing_pairs"]) == (1, 3)
-    line = next(line for line in printed.splitlines() if "73 pairs alone" in line)
+    line = next(line for line in printed.splitlines() if "the 73 pairs" in line)
     assert line.endswith("(units 1, failing pairs 3)")
 
 
 def test_no_type_is_named_without_the_flag_and_every_secondary_is_labelled(tmp_path, monkeypatch, capsys):
-    groups = [generalisation(R2, kind, 3) for kind in UNITS]
+    groups = [generalisation(FRESH, kind, 3) for kind in UNITS]
     pool, caption = write_pool(tmp_path, groups), axes(tmp_path, "c.json", groups)
     out, printed = run_read(monkeypatch, capsys, pool, caption, "--second", caption)
     text = json.dumps(out)
@@ -212,7 +240,7 @@ def test_no_type_is_named_without_the_flag_and_every_secondary_is_labelled(tmp_p
     assert not any(route in text + printed for g in groups for route in g)
     assert set(out["secondary"]) == {
         "minus B3-infraction", "equal-size groups averaged over their orders", "order-free top 10",
-        "the test pool's six units, held fixed", "round 2's 73 pairs alone, units by rule", "second set of descriptions"}
+        "the test pool's six units, held fixed", "the 73 pairs of round 2 alone, units by rule", "second set of descriptions"}
     labels = [cell["label"] for cell in [*filter(None, out["secondary"].values()), out["each_unit_left_out"]]]
     assert set(labels) == {read.NO_BEARING}
     assert printed.count(read.NO_BEARING) == len(out["secondary"]) + 1
@@ -233,7 +261,7 @@ def test_the_tie_average_is_the_mean_over_every_order_of_equal_size_groups():
 
 
 def test_reordering_ties_moves_the_primary_score_but_not_the_tie_average(tmp_path):
-    groups = [generalisation(R2, kind, 3) for kind in UNITS]
+    groups = [generalisation(FRESH, kind, 3) for kind in UNITS]
     write_pool(tmp_path, groups)
     model = read.load_pool(tmp_path / "manifest.json", tmp_path / "routes.jsonl")
     pool = read.weighted(model, 50)
@@ -341,9 +369,9 @@ def exported(tmp_path_factory):
     """Two job folders outside the clone and their export: 24 failing routes of two types, 12 twins, and the odd cases."""
     torch = pytest.importorskip("torch")
     folder = tmp_path_factory.mktemp("h29")
-    groups = [generalisation(R2, kind, 2) for kind in UNITS[:2]]
+    groups = [generalisation(FRESH, kind, 2) for kind in UNITS[:2]]
     failing = [r for g in groups for r in g]
-    twins = [[e["id"] for e in json.loads(R2.read_text()) if e["neighbourhood_of"] == [kind]][:6] for kind in UNITS[:2]]
+    twins = [[e["id"] for e in json.loads(FRESH.read_text()) if e["neighbourhood_of"] == [kind]][:6] for kind in UNITS[:2]]
     (crashed, skipped, *_), (blind, bare, redriven, finished, *_) = twins[0], failing
     first, second = folder / "900", folder / "1000"  # 900 comes first by number, not by name
     for route in [*failing, *twins[0], *twins[1]]:
@@ -363,20 +391,16 @@ def exported(tmp_path_factory):
 def test_the_export_counts_every_route_once_and_names_the_gaps(exported):
     summary = json.loads((exported["folder"] / "pool/summary.json").read_text())
     without_frames = sorted([exported["blind"], exported["bare"]])
-    manifest = {e["id"]: e for e in json.loads(R2.read_text())}
-    h29 = {i for i, e in manifest.items() if e["pair"] in route_ids.missing_pairs()}
+    manifest = {e["id"]: e for e in json.loads(FRESH.read_text())}
     drives = json.loads(f"[{','.join((exported['folder'] / 'pool/routes.jsonl').read_text().split(chr(10))[:-1])}]")
     scored = {r["id"]: r["success"] for r in drives if r["success"] is not None}
     assert summary["scored_by_role"] == {"pilot_slice": 24, "pilot_neighbourhood": 10}
     assert summary["failing_by_role"] == {"pilot_slice": 24}
     assert summary["scenario_skipped"] == [exported["skipped"]] and exported["skipped"] not in scored
-    assert exported["crashed"] in summary["round2_without_a_valid_drive"]
-    rerun = {route: seed for seed in range(107, 113) for route in summary[f"rerun_seed_{seed}"]}
-    assert rerun == {i: manifest[i]["seed"] for i in h29 - scored.keys()}
-    assert len(rerun) + len(summary["round2_without_a_valid_drive"]) == 1200 - 35
-    assert sum(summary["round2_valid_drives"].values()) == len(scored.keys() - h29) + 1  # the skipped one, as in round 2
-    assert sum(summary["round2_failing"].values()) == sum(not passed for i, passed in scored.items() if i not in h29)
-    assert summary["below_the_floor"]["seed 107, the 27 pairs"].endswith(" of 54") and len(summary["below_the_floor"]) == 12
+    rerun = {route: seed for seed in range(113, 119) for route in summary[f"rerun_seed_{seed}"]}
+    assert rerun == {i: manifest[i]["seed"] for i in manifest.keys() - scored.keys() - {exported["skipped"]}}
+    assert exported["crashed"] in rerun and len(rerun) == 1200 - 35
+    assert summary["below_the_floor"]["seed 113, the 27 pairs"].endswith(" of 54") and len(summary["below_the_floor"]) == 12
     assert summary["scored_without_activations"] == [exported["bare"]]
     assert summary["failing_without_frames"] == without_frames
     assert f"failing_without_frames: 2 {' '.join(without_frames)}" in exported["printed"]
@@ -510,9 +534,9 @@ def test_the_read_stops_on_a_void_grouping_until_all_six_are_made_again(exported
 
 def test_the_export_stops_when_a_route_ran_under_another_seeds_config(tmp_path):
     torch = pytest.importorskip("torch")
-    right, wrong = route_ids.route_ids(108)[:2]
-    finished_drive(torch, tmp_path / "900", right, seed=108)
-    finished_drive(torch, tmp_path / "900", wrong, seed=107)
+    right, wrong = route_ids.route_ids(114)[:2]
+    finished_drive(torch, tmp_path / "900", right, seed=114)
+    finished_drive(torch, tmp_path / "900", wrong, seed=113)
     done = run_export(tmp_path / "pool", tmp_path / "frames", tmp_path / "900")
     assert done.returncode != 0 and "1 drives ran under the traffic seed of another config" in done.stderr
     assert f"route-{wrong}" in done.stderr and f"route-{right}" not in done.stderr
