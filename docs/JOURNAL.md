@@ -3,6 +3,28 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Review r61: D54 in the mock paper, and the count of looks at H28's pool is now at least 20
+
+This round of the mock NeurIPS review (`results/h21/review-20261226-r61.md`) took three new sources into the paper. A **look**
+here is an analysis, made after H28's locked result, that computed a new number on H28's pool of fresh SimLingo drives.
+
+- **D54 is printed.** D54 kept the caption row's groups and their sizes and filled them with random routes, 10,000 times. Those
+  random rows score 0.073, near the random floor of 0.069, and none reaches behaviour's 0.147 or the real caption row's 0.167
+  (measured, from D54's `results.json`). So the caption row's score does not come from its group sizes. The sentence says this
+  is post hoc, describes the pool rather than testing anything, and leaves H28 at "not shown". The paper's count of reported
+  post hoc checks goes from 53 to 54 in all five places.
+- **The count of looks follows code audit r47.** r47 found one look the earlier audit missed (H28's own recount with new random
+  draws) and two rows that said "nothing above 0" when each had one interval above 0. With D54, the paper now says at least 20
+  looks, all 14 intervals on the locked lead include 0, and 16 looks put some other interval above 0. It also now says what
+  each look knew when it was chosen, which r30's standing rule asks for.
+- **Small framing fixes.** Three clauses gained "post hoc", "three looks" now adds the recount, and one D48 clause now says it
+  was added beyond D48's plan. Cite audit r45 asked for no change, and W1's edits to the D51 to D53 reports leave every printed
+  sentence true.
+
+The paper builds to 30 pages with 0 undefined references; the body still ends on page 9, where only "53" became "54" (measured).
+Left open: D54 has no independent recount yet (code audit r48 is doing it), and r47's proposed fixes to `research/findings.md`,
+`docs/STATUS.md`, the comparison table and the research page belong to other owners.
+
 ## 2026-12-26 — Cite audit r45: no new citation since r44, and Babu, Panda, Tas and RoboART hold in full text
 
 This round checked the citations in the NeurIPS mock paper that changed since cite audit r44, plus the four uses whose
