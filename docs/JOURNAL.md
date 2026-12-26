@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Fact check F7: the NeurIPS mock's D50 to D52 text holds, apart from one phrase
+
+Fact check F5 (landed at fb45acbd) judged the NeurIPS mock paper as it stood after review r55. Since then reviews r56, r57 and
+r58 printed D50, D51 and D52 in Appendix E's H28 paragraph, added two code-audit rereadings (r42 and r44), rewrote the sentence on
+how the scorer treats groups that a seed cut empties, and raised the count of reported post hoc checks from 49 to 52 in five
+places. The task named r57 and r58. r56 is in the same range, and F5 never judged it, so it is checked too. This round split
+every changed printed sentence into claims and checked each against the committed file it rests on, without rerunning anything
+(`results/h21/factcheck-mock-20261226-f7/report.md`; every row, with its source file and line, is in `claims.tsv`).
+
+- **51 claims: 50 supported, 1 wrong, 0 unsupported** (measured by `recount.py`). All 29 changed printed lines are covered (28 by
+  a row, 1 is layout). No printed number is off by more than its rounding.
+- **The count of 52 holds.** It was recounted from the repository: the 49 that F5 recounted, plus D50, D51 and D52. Each of the
+  three has a protocol committed alone, after H28's result and before its code, and is printed. "At least eight not" also holds.
+  Nine are unreported now, because D53 (protocol after r58) is printed nowhere. If r59 prints D53, all five counts move to 53.
+- **The one wrong claim** is "with the same pairs resampled at every size" in the D52 sentence. Seven of the 31 seed subsets
+  hold 99 pairs, not 100, because one pair (`f2d-59`, named by code audit r45) has no route on seeds 28 to 30. The fix takes
+  code audit r45's wording for D52's report: "(100, or 99 on the seven subsets drawn only from seeds 28 to 30)". Only one
+  printed line and one tag line change, so r59's parallel edit should merge cleanly.
+- **The paper rebuilds** with tectonic: 29 pages, 0 undefined references, 0 overfull boxes, and the body still ends on page 9
+  with the same text (measured). The committed PDF is this build.
+
+Left open: r45's proposal for D52's own report (the same phrase) is not applied; that is the report owner's or the consistency
+round's.
+
 ## 2026-12-25 — Fact check F6: the side documents since F4 hold, apart from one stale count
 
 Fact check F4 (merged 03c395d9, 2026-12-24) checked the side mock paper, the poster and the research page. Since then none of
