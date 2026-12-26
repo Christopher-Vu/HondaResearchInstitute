@@ -22,11 +22,12 @@ refit, chosen or added, and `VARIANTS.md` is unchanged. Nothing read `gaps/seale
    means +0.102 to +0.106 per size. The four exceptions are seed 27 alone, 28 + 31, 27 + 28 + 31 and 27 + 28 + 29 + 31. Its
    caption minus B3-infraction is above 0 on 21 of 31. Its caption minus m23 includes 0 on all 31.
 5. **The empty-group rule moves points but never an interval word.** If emptied groups are dropped (the secondary rule), the
-   rank-averaged lead over B3-behaviour falls by up to 0.010. It falls by 0.006 to 0.010 on the 15 subsets without seed 28 and
-   by at most 0.001 on the 16 with it. This follows from where the first emptied group sits. Without seed 28 it is always
-   B3-behaviour's fourth group, a single `f2d-30` route of seed 28 (the group D50 and D51 name), so dropping it moves six later
-   groups up a place. With seed 28 it is the seventh group or later, or there is none. Under the dropped rule, the one- and two-seed means sit 0.012 and 0.011 below the five-seed point.
-   That is outside the 0.01 band, so *centred* at those sizes holds only under the scorer's rule. Top-10 and m23 do not move.
+   rank-averaged lead over B3-behaviour falls by up to 0.010. It falls by 0.006 to 0.010 on the 15 subsets without seed 28 and by
+   at most 0.001 on the 16 with it. This follows from where the first emptied group sits. Without seed 28 it is always
+   B3-behaviour's fourth group, a single `f2d-30` route of seed 28 (the group D50 and D51 name), so dropping it moves every later
+   kept group up a place (3 to 6 groups, by subset; code audit r45). With seed 28 it is the seventh group or later, or there is
+   none. Under the dropped rule, the one- and two-seed means sit 0.012 and 0.011 below the five-seed point. That is outside the
+   0.01 band, so *centred* at those sizes holds only under the scorer's rule. Top-10 and m23 do not move.
 
 Both guesses in the protocol held: *shrinks slower* (guessed at 60%) and *inside the spread* at every size (guessed at 80%).
 
@@ -39,9 +40,9 @@ All 14 checks agree to within 5.6e-17, against a tolerance of 1e-4, and 42 value
 - On five seeds, top-10 caption minus B3-behaviour equals `results/h28/order-free-s27-31.json`.
 - Each leave-one-seed-out subset and each single seed equals D46's committed `results.json` (23845874; round 1, P5 groups).
 
-`tests/test_d52_h28_seed_count.py` reruns the gate. It also recomputes, by hand on plain Python sets, every row's point score and
-all three contrasts on seeds 27 + 30 under both empty-group rules. That subset has an emptied B3-behaviour group, and the two
-rules give different scores on it. The test passes.
+`tests/test_d52_h28_seed_count.py` reruns the gate. It also recomputes, by hand on plain Python sets, every row's rank-averaged
+point score and the three contrasts' points on seeds 27 + 30 under both empty-group rules. That subset has an emptied B3-behaviour
+group, and the two rules give different scores on it. The test passes.
 
 ## How it was measured
 
@@ -166,10 +167,10 @@ Under the dropped rule, the two rank-averaged B3 slopes are -0.194 and -0.227 (c
 In every cell the primary fit and the check fit give the same word. 1/sqrt(seeds) would give a slope of -0.5 and a width ratio
 of 0.447.
 
-What this probably means (an inference, not measured here): the bootstrap resamples the same 100 pairs at every size, and a
-pair's seed copies are drawn together, so more seeds mostly average out spread inside a pair. They do not add pairs. At the
-fitted slope, doubling the seeds to ten would narrow the primary interval by about 12% (2^-0.19). That is an extrapolation
-beyond five seeds, which nothing here tests.
+What this probably means (an inference, not measured here): the bootstrap resamples the same pairs at every size (100, or 99 on
+the seven subsets drawn only from seeds 28 to 30), and a pair's seed copies are drawn together, so more seeds mostly average out
+spread inside a pair. They do not add pairs. At the fitted slope, doubling the seeds to ten would narrow the primary interval by
+about 12% (2^-0.19). That is an extrapolation beyond five seeds, which nothing here tests.
 
 ## The empty-group rule (secondary)
 
@@ -177,7 +178,7 @@ No interval word changes for any subset, contrast or metric. The largest point d
 (minus B3-behaviour) and 0.0022 (minus B3-infraction). They are 0 for m23, which never has an emptied group, and 0 for top-10.
 Top-10 cannot change because no run has more than 10 groups, so an emptied group with Jaccard 0 changes no best match.
 
-Under the dropped rule, the primary contrast's means per size are +0.009, +0.010, +0.013, +0.017 and +0.021. The five-seed
+Under the dropped rule, the primary contrast's means per size are +0.009, +0.009, +0.013, +0.017 and +0.021. The five-seed
 point is still inside the spread at every size (3, 7, 6 and 3 points below it), but the one- and two-seed means are *below by*
 0.012 and 0.011.
 
@@ -217,9 +218,9 @@ point is still inside the spread at every size (3, 7, 6 and 3 points below it), 
 
 ## Plain reading against D46
 
-- D46 scored sizes 4 and 1, and D52 reproduces both exactly (the gate). D46 found that "no single seed carries the five-seed lead".
-  D52 extends that: no subset of any size carries it either, because every one of the 31 intervals includes 0, and the five-seed
-  point sits inside the range of every smaller size.
+- D46 scored sizes 4 and 1, and D52 reproduces both exactly (the gate). D46 found that "no single seed carries the five-seed
+  lead". D52 extends that: no subset of any size puts the lead above 0 (all 31 intervals include 0), and the five-seed point sits
+  inside the range of every smaller size.
 - D46's largest drop came from leaving out seed 28. The tables show the same seed from the other side. At three seeds, the six
   subsets that contain seed 28 have the six highest leads (+0.017 to +0.030), and the four without it have +0.013 at most. At
   two seeds, the three highest leads all contain seed 28. This is read off the table and is not one of the protocol's fixed
@@ -257,18 +258,24 @@ point is still inside the spread at every size (3, 7, 6 and 3 points below it), 
 ## Proposed lines (not applied)
 
 - **`research/findings.md`, item 1**, after the D50 sentence:
-  > Post hoc and descriptive (D52, protocol 273598c3, measured, `results/h21/d52-h28-seed-count/report.md`): scored on all 31
-  > subsets of the five fresh seeds with the five-seed groups and units, caption minus B3-behaviour includes 0 on every subset
-  > (mean per size +0.014 to +0.021; the five-seed point lies inside every smaller size's range), and its interval narrows more
-  > slowly than 1/sqrt(seeds) (mean width 0.124 on one seed, 0.089 on five; log-log slope -0.19), as expected when the same 100
-  > pairs are resampled at every size; caption minus B3-infraction stays near 0 and minus m23 near -0.048 at every size.
+  > Post hoc and descriptive (D52, protocol 273598c3, measured, `results/h21/d52-h28-seed-count/report.md`; recounted by code
+  > audit r45, `results/h21/code-audit-20261225-r45.md`): scored on all 31 subsets of the five fresh seeds with the five-seed
+  > groups and units, caption minus B3-behaviour includes 0 on every subset. Its mean per size is +0.014 to +0.021 when a group
+  > that a seed cut empties keeps its place, as the scorer does, and +0.009 to +0.021 when such groups are dropped. The
+  > five-seed point lies inside every smaller size's range under both. The interval narrows more slowly than 1/sqrt(seeds) (mean
+  > width 0.124 on one seed, 0.089 on five; log-log slope -0.19). The protocol guessed this because the same pairs are resampled
+  > at every size, but that reason is not tested. Caption minus B3-infraction stays near 0 and minus m23 near -0.048 at every
+  > size.
 - **Appendix E of `docs/mock-paper/neurips/main.tex`**, in the H28 paragraph after the D50 sentences:
   > Post hoc (D52), scored on all 31 subsets of the five seeds with the five-seed groups, every interval of caption minus
   > behaviour includes 0; the mean lead per size is $+0.014$ to $+0.021$, and the mean width falls from 0.124 on one seed to
-  > 0.089 on five, more slowly than $1/\sqrt{\text{seeds}}$ (slope $-0.19$ on log scales), with the same 100 pairs resampled at
-  > every size.
+  > 0.089 on five, more slowly than $1/\sqrt{\text{seeds}}$ (slope $-0.19$ on log scales), where the bootstrap resamples the same
+  > pairs at every size.
 
-  The post hoc count printed in the paper would change with it. That is for the reviewer who applies the line.
+  The post hoc count printed in the paper would change with it. That is for the reviewer who applies the line. Since review r57
+  printed D51, the line goes after D51's sentences, "D46 to D51 name six checks" becomes "D46 to D52 name seven checks", and the
+  count goes from 51 to 52 at its five places (code audit r45). Consistency r16 put the findings line, with r45's changes, in
+  `research/findings.md`.
 
 ## Commands
 
