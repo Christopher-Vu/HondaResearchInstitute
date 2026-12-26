@@ -75,6 +75,25 @@ hoc check D52, and cite audit r42. The review is `results/h21/review-20261225-r5
 - **Left open.** D51's report still says +0.022 where the number is +0.021. D52's proposed lines say "the same 100 pairs", but 7
   subsets have 99. Both are for those reports' owners or the next consistency round. D52 has no independent recount yet.
   `research/findings.md` and `docs/STATUS.md` still give older post hoc counts.
+## 2026-12-25 — Cite audit r43: review r57 added no citation, and George, FACTS, InfEmbed and PlaneSpot hold in full text
+
+This round checked the citations in the NeurIPS mock paper that changed since cite audit r42, plus the four uses whose
+sources had gone longest without a fresh read (`results/h21/cite-audit-20261225-r43.md`). A **use** is one citation key
+in one sentence.
+
+- **Review r57 added no citation.** Its changes (the post hoc count 50 to 51 and the new D51 paragraph) have no `\cite`
+  command and make no claim about a cited work. The paper still has 56 citation commands.
+- **The four oldest uses are supported.** George, FACTS, InfEmbed and PlaneSpot are four methods that look for groups of
+  inputs on which a model does badly. They were last read on 2026-12-20, from their abstracts only. Today their arXiv
+  full texts were read, and each one says what the paper says it does. PlaneSpot calls its groups "blindspots", not
+  "slices". Its definition is the one the paper gives for a slice, so no edit was made.
+- **The four bib entries match** arXiv, OpenAlex and, where a DOI exists, Crossref.
+- **Nothing in the paper was edited.** A fresh tectonic build has the same text as the committed PDF: 29 pages, 0
+  undefined references, body ends on page 9 (measured).
+
+Left open: no published version of the four was read, only arXiv and the OpenAlex abstracts. Davison and Hinkley's book is
+still unread and was not taken again, because no allowed source holds it. Round 44's four are B2T, Swann et al., EventSAE
+and Motzkus et al.
 
 ## 2026-12-25 — H29 no longer waits for Chris's drives: all of its TransFuser++ drives will be new
 
