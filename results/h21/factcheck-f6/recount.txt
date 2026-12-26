@@ -1,0 +1,16 @@
+F6 recount at HEAD 7daa19a7, base 03c395d9: 193 claims, S 186, W 5, U 2
+  research/findings.md: 71 claims, changed lines 46, covered 44, S 69, W 2, U 0
+  docs/STATUS.md: 106 claims, changed lines 83, covered 74, S 102, W 3, U 1
+  docs/research/comparison-table.md: 10 claims, changed lines 12, covered 11, S 10, W 0, U 0
+  research/research-state.yaml: 6 claims, changed lines 2, covered 2, S 5, W 0, U 1
+
+W and U:
+  C049 W research/findings.md:47: the NeurIPS mock 'now counts 49' reported post hoc checks | printed 'which now counts 49' | source 51 at HEAD | stale since review r56 (merged 6b944155, 2026-12-25 12:08 PT) printed D50 and raised the count to 50; review r57 (merged c5d5116c, 16:46 PT) printed D51 and raised it to 51
+  C061 W research/findings.md:54: D50 is 'not yet in the NeurIPS mock paper, where it would raise the post hoc count from 49 to 50' | printed 'not yet in' | source printed at docs/mock-paper/neurips/main.tex:1780; count 51 | stale: review r56 printed D50 in Appendix E and raised the count to 50; review r57 raised it to 51 with D51
+  C083 U docs/STATUS.md:37: the notice is drafted, not posted | printed '(drafted,' | source no draft in the repository; the post is on GitHub | 'not posted' agrees with the journal; 'drafted' has no committed copy, and issue 9 cannot be read from this sandbox
+  C094 W docs/STATUS.md:52: 'so the mock paper now counts 49 reported post hoc checks' | printed 'now counts 49' | source 51 at HEAD | true when r54 landed; stale since review r56 (50) and review r57 (51)
+  C112 W docs/STATUS.md:63: D50 'is not yet in the mock paper, where it would raise the post hoc count from 49 to 50' | printed 'is not yet in the mock paper' | source printed at docs/mock-paper/neurips/main.tex:1780; count 51 | stale since review r56 printed D50 (count 50); review r57 made it 51
+  C172 W docs/STATUS.md:121: D50 'is not yet in the mock paper, where it would raise the post hoc count from 49 to 50' | printed 'It is not yet in the mock paper' | source printed at docs/mock-paper/neurips/main.tex:1780; count 51 | stale since review r56 printed D50 (count 50); review r57 made it 51
+  C193 U research/research-state.yaml:17: issue 9 comment 8044684355, item 2 | printed 'comment 8044684355, item 2' | source 1b5607cf's state line listed the asks as 'use of round 2 drives, private read by type, whose account drives' | the comment id and its item numbering are not checkable here (GitHub API fails TLS in the sandbox)
+
+Changed lines with a digit, a path or a locked word that no claim covers: 0
