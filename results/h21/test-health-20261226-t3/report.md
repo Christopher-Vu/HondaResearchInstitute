@@ -101,3 +101,56 @@ and `.sbatch` files now finds 17 files, 8 more than T2. The 8 new ones are fact-
 `factcheck-mock-20261225/recount.py:17`, its five `parts/recount-{A,B,M,N,R}.py` (lines 8 to 12) and
 `factcheck-mock-20261226-f7/recount.py:11`. Each names the folder only in its docstring, to say that it opens nothing under
 it. As in T2, this was a name search, not a read of what each file opens.
+
+## 3. D49 to D53 rerun (measured)
+
+Each `run.py` was rerun at 7cd3d34d into a scratch folder with T2's `results/h21/test-health-20261224-t2/rerun.py`, which
+imports the script and points its output folder (`HERE`) at the scratch folder. All five scripts write only to `HERE`
+(`results.json`; D50 also `lopo.csv`) and read nothing from it, and the helper modules they load (D46's, D48's and others'
+`run.py`) are imported without running their `main`. So the committed files were not touched: `git status` was clean before
+and after the runs. Every run used `OMP_NUM_THREADS=2 PYTHONPATH=src nice -n 10`, as the task asked. Only D49's report names
+`nice`, and none of the five names `OMP_NUM_THREADS`; the numbers below show that neither changes a result. Then T2's
+`diff_numbers.py` compared every number in the two `results.json` files and checked each decimal printed in `report.md`
+against the rerun's numbers.
+
+| Check | Run time, committed → rerun (s) | `run.log` | `results.json` numbers compared | Moved by more than 0.0005 | Report decimals | Not found in the rerun's JSON |
+|---|---|---|---|---|---|---|
+| D49 `d49-h28-other-rivals` | 2.4 → 2.5 | run time only | 1,329 | 0 | 860 | 2 |
+| D50 `d50-h28-pair-influence` | 1.3 → 1.2 | run time only | 1,571 | 0 | 159 | 6 |
+| D51 `d51-h28-pair-collapsed` | not stored | identical | 1,622 | 0 | 473 | 9 |
+| D52 `d52-h28-seed-count` | 5.9 → 1.7 | run time only | 3,075 | 0 | 1,038 | 0 |
+| D53 `d53-h28-run-count` | 0.6 → 0.1 | run time only | 3,109 | 0 | 1,342 | 3 |
+
+**No number moved.** Every `results.json` is byte for byte the same once its `seconds` line is removed. D51's stores no run
+time and is byte for byte the same in full (SHA-256 `30890ff50c11d330...` for both, as its `report.md:66` says). D50's
+`lopo.csv` is byte for byte the same. D49's committed `run.log` starts with the `nice: setpriority` line because its command
+sent stderr into the log; this rerun sent stderr to a separate file, where the same line appears. So D49's three gate checks
+pass again, and every D50 to D53 gate passes again, since each gate's record is part of the unchanged `results.json`.
+
+The 20 report decimals with no equal in the rerun's JSON were each traced:
+
+| Report line | Printed | Source | Reproduced |
+|---|---|---|---|
+| D49 `report.md:300` | 3.14, 1.87 | D45's m23 ratio on seeds 27 to 31 and its level without PedestriansOnRoad, cited from `results/h21/unit-reliance/report.md:25`. `unit-reliance/results.json` stores 3.1397 and 1.8708 (`pools/27+28+29+30+31/rows/m23`); T2 reran D45 with no change. | yes |
+| D50 `report.md:59` | 2.8 | The mantissa of `2.8e-17`, the gate's largest difference (`gate.largest_difference` 2.78e-17) | yes |
+| D50 `report.md:124` | -0.0236 | Lead minus h: 0.020800 - 0.044409 = -0.023609 | yes |
+| D50 `report.md:125` | 0.055 | Lead minus the greedy set's Q_b: 0.020800 - (-0.034206) = 0.055006 | yes |
+| D50 `report.md:174` | 0.0076 | B3-behaviour without `f2d-30`, restrict minus keep (`lopo.csv`): 0.154090 - 0.146483 = 0.007607 | yes |
+| D50 `report.md:207` | 4.2 | "Section 4.2" of the mock paper, not a number | not a number |
+| D50 `report.md:220` | -0.019805 | The greedy set's Q_i, which the report calls "ad hoc, not stored". It is caption minus B3-infraction in the last greedy step's stored row scores: 0.157231 - 0.177036 = -0.019805. | yes |
+| D51 `report.md:26`, `:139` | -0.0132 | Animals' term, pair minus route (`cells.*.rank_averaged.contrasts.B3_behaviour.unit_terms`): -0.013166 | yes |
+| D51 `report.md:27`, `:145` | +0.0072 | The same for RightConstruction: +0.007235 | yes |
+| D51 `report.md:28`, `:140` | +0.0046 | The same for BadParking: +0.004579 | yes |
+| D51 `report.md:108` | 0.0745 | Width of caption minus B3-infraction's route-level interval: 0.074508 (the pair-level 0.0717 is 0.071657) | yes |
+| D51 `report.md:109` | 0.1207 | Width of the locked contrast's pair-level interval: 0.120664 (route level 0.0888 is 0.088817) | yes |
+| D51 `report.md:132` | +0.0354 | CustomObstacles' term with runs 2 and 5 kept at pair level. D51's `run.py` does not compute it; it is cited from code audit r44 (`results/h21/code-audit-20261225-r44/score.json:1883`, 0.035428). | cited, not rerun here |
+| D53 `report.md:186`, `:187`, `:193` | 0.0111 | Stored as text, `"centre": "below by 0.0111"`, at sizes 3 and 4 of `readings.top10:B3_behaviour.per_size.by_size`; the six-run point minus the mean point is 0.011093. The text fields are compared exactly and did not change. | yes |
+
+As T2 said, the report check is weak on its own: a decimal counts as found when any number in the JSON rounds to it. It
+finds numbers with no source. It does not prove that each number is the one its sentence names. One hit shows this: D51's
+`report.md:132` also prints FullyBlocked's -0.0107 from code audit r44, and the check counted it as found because an unrelated
+D51 number (`cells.majority.top10.contrasts.B3_infraction.unit_terms.F2D_CustomObstacles`, -0.010714) rounds to it.
+
+The protocol files were not edited after their first commit (one commit each, section 4). Where the result stores the
+protocol's SHA-256, it equals today's file: D50 `a0a960ad...`, D51 `506759ea...` (and D54 `0507912f...`). D49 prints its hash
+in the report (`7e7d21ee...`), which also equals the file. D52 and D53 store none.
