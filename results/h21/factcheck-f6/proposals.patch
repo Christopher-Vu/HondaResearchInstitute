@@ -1,0 +1,137 @@
+diff --git a/dashboard/src/app/research/page.tsx b/dashboard/src/app/research/page.tsx
+index fce6000f..e0736c06 100644
+--- a/dashboard/src/app/research/page.tsx
++++ b/dashboard/src/app/research/page.tsx
+@@ -20,7 +20,7 @@ export const metadata: Metadata = {
+ };
+ 
+ const TIMELINE = [
+-  { date: "2026-11-19", event: "Plan tagged as views-prereg-v1, before any UniAD outcome was read." },
++  { date: "2026-11-19", event: "Plan tagged as views-prereg-v1, before any UniAD test-pool outcome was read." },
+   { date: "2026-11-22", event: "Interim read on the UniAD routes driven by then." },
+   { date: "2026-11-25", event: "Final blind read on the full UniAD pool, the result of record." },
+   { date: "2026-11-28", event: "Two independent checks of the final table." },
+@@ -28,7 +28,7 @@ const TIMELINE = [
+   { date: "2026-11-30", event: "Chance check rerun with 100,000 draws and one bar over 16 comparisons." },
+   { date: "2026-12-01", event: "Ten new activation methods tried on the development pool; none beat the finalist." },
+   { date: "2026-12-04", event: "Retraining plan tagged as closed-loop-prereg-v1, before any retrained model drove." },
+-  { date: "2026-12-06", event: "PlanT 2.0 retraining test read once: targeted retraining did not help." },
++  { date: "2026-12-06", event: "PlanT 2.0 retraining test read once: targeted retraining did not measurably help." },
+   { date: "2026-12-07", event: "Scores divided by the random-group floor: the search finalists fell below it on the blind model, and behaviour fell to it." },
+   { date: "2026-12-08", event: "Fresh SimLingo seeds read once: the test fixed in advance reads no conclusion." },
+   { date: "2026-12-09", event: "TransFuser++ retraining test read once: the caption-targeted version missed the corrected level." },
+@@ -41,6 +41,7 @@ const OPEN = [
+   "The matching chance tests, random groups of each method's own sizes, are owed until those groups arrive.",
+   "A new method counts only on a fresh blind pool, since this one has now been read.",
+   "The TransFuser++ retraining test was read once; whether targeting adds anything over generic fine-tuning needs an interval the plan does not compute.",
++  "A second test of the caption method on fresh drives of TransFuser++ or UniAD; the TransFuser++ one (H29) is planned but not started.",
+ ];
+ 
+ function MethodList() {
+diff --git a/dashboard/src/components/research/BlindModelClip.tsx b/dashboard/src/components/research/BlindModelClip.tsx
+index ec4de7f5..15148248 100644
+--- a/dashboard/src/components/research/BlindModelClip.tsx
++++ b/dashboard/src/components/research/BlindModelClip.tsx
+@@ -13,7 +13,7 @@ export function BlindModelClip() {
+   return (
+     <Clip
+       id="clip-blind"
+-      title="Activation methods tie behaviour monitoring on the blind model"
++      title="No activation method beats behaviour monitoring on the blind model"
+       duration={rows.length * STEP_MS}
+       legend={<VerdictLegend />}
+       caption={
+diff --git a/dashboard/src/components/research/MethodSearch.tsx b/dashboard/src/components/research/MethodSearch.tsx
+index 2a160fa9..dab25670 100644
+--- a/dashboard/src/components/research/MethodSearch.tsx
++++ b/dashboard/src/components/research/MethodSearch.tsx
+@@ -69,7 +69,7 @@ function Matrix() {
+ const MEANING = [
+   {
+     term: "Changing the recipe did not help",
+-    text: "Ten different ways of reading the same activations score between 0.149 and 0.327 overall, all below the finalist's 0.395. A better clustering recipe is not what the activation methods were missing on the blind model.",
++    text: "Ten different ways of reading the same activations score between 0.149 and 0.327 overall on the top-10 score, all below the finalist's 0.395. None of them was scored on the blind model.",
+   },
+   {
+     term: "Pedestrians stay out of reach",
+@@ -81,7 +81,7 @@ const MEANING = [
+   },
+   {
+     term: "Why none of this counts yet",
+-    text: `This pool had been read by ${search.pool.triesAfter} methods after this batch and by 325 when the search was stopped on 2026-12-14, so a winner here would only be a candidate. A claim needs a method frozen in advance and scored on routes that no method was tuned on, and none exist yet.`,
++    text: `This pool had been read by ${search.pool.triesAfter} methods after this batch and by 325 when the search was stopped on 2026-12-14, so a winner here would only be a candidate. A claim needs a method frozen in advance and scored on routes that no method was tuned on, and none of these ten has been.`,
+   },
+ ];
+ 
+diff --git a/docs/STATUS.md b/docs/STATUS.md
+index 795b3802..e5deda17 100644
+--- a/docs/STATUS.md
++++ b/docs/STATUS.md
+@@ -48,7 +48,7 @@ groups could add more than 0.089, and the evidence does not point to order as th
+ sources carry it (62acaeec), and fact check f4 put it in the side mock (d382fb52). Review r53
+ (`results/h21/review-20261224-r53.md`, 6fe5ad14) put the post hoc D48 in the mock paper's Appendix E and applied cite audit
+ r39's P1 to P4. Review r54 (`results/h21/review-20261224-r54.md`, 7f65f8a6) has landed: it put the post hoc D47, under a label
+-that says D47 broke its own stop rule, and the post hoc D49 in Appendix E, so the mock paper now counts 49 reported post hoc
++that says D47 broke its own stop rule, and the post hoc D49 in Appendix E, so the mock paper then counted 49 reported post hoc
+ checks and at least eight more that it does not report. Cite audit r40 (`results/h21/cite-audit-neurips-20261224-r40.md`,
+ 36c46ad5) has landed: of the 7 claims it checked, 6 are supported and 1 is unverified because the publisher's text is behind a
+ bot check; it completed one reference (REFLECT's PMLR pages) and proposes a SEDE sentence that is not applied, because it would
+@@ -59,9 +59,9 @@ D48 (bfbcc4ed) has landed, and so has code audit r40 of it (`results/h21/code-au
+ (`results/h21/code-audit-20261224-r41.md`, f9d3ba57) has landed and keeps the post hoc D47 with a narrowed claim. The post hoc
+ D49 (below, 932276a1) and health check T2 (below, 0f290b01) have landed. Code audit r42
+ (`results/h21/code-audit-20261224-r42.md`, 73916499) has landed and keeps the post hoc D49 (below). The post hoc D50
+-(`results/h21/d50-h28-pair-influence/report.md`, a6612e95) has landed (below) and is not yet in the mock paper, where it would
+-raise the post hoc count from 49 to 50. The research page's clip title and timeline and the status page's week block do not yet
+-carry H28; consistency r15 proposes the edits for Jerry (its patch replaces r14's). Whether the live research page carries any
++(`results/h21/d50-h28-pair-influence/report.md`, a6612e95) has landed (below). Review r56 (`results/h21/review-20261225-r56.md`,
++6b944155) printed it in Appendix E and raised the post hoc count from 49 to 50. The research page's clip title and timeline
++and the status page's week block do not yet carry H28; consistency r15 proposes the edits for Jerry (its patch replaces r14's). Whether the live research page carries any
+ of it was not checked.
+ 
+ **Consistency r11 (~05:30 PT, `results/h21/consistency-20261224-r11/report.md`):** `research/findings.md`, this file and the
+@@ -117,7 +117,7 @@ replacement text to that report. The findings line and the mock paper's sentence
+ five-seed pool and rescores the stored groups. No single pair carries the lead (+0.013 to +0.031 with one left out), but two
+ FullyBlocked pairs hold up three quarters of it, and with three of that type's four pairs gone it is -0.034, mostly because a
+ one-route B3-behaviour group then matches half of what is left of the unit. H28 stays `not_shown`; no interval was computed
+-under any removal. It is not yet in the mock paper, where it would raise the post hoc count from 49 to 50.
++under any removal. Review r56 printed it in the mock paper's Appendix E and raised the post hoc count from 49 to 50.
+ 
+ **Health check T2 (landed 20:22 PT, 0f290b01; `results/h21/test-health-20261224-t2/report.md`, measured):** at 16ef150a the
+ suite has no real failure (1463 passed, 3 sandbox-only failures that pass outside it); the post hoc D45 to D48 rerun with
+diff --git a/poster/poster-v3.html b/poster/poster-v3.html
+index 938e4695..e4ae420b 100644
+--- a/poster/poster-v3.html
++++ b/poster/poster-v3.html
+@@ -70,7 +70,7 @@ svg.fig{flex:none;overflow:visible}svg.fig text{font-family:Alegreya,serif !impo
+ </svg>
+ <ul class="bl" style="font-size:24px;gap:6px">
+ <li>Models: <b>SimLingo, TransFuser++, UniAD</b></li>
+-<li><b>UniAD</b> blind until a <span style="white-space:nowrap">pre-registered</span> read</li>
++<li><b>UniAD</b>'s test pool blind until a <span style="white-space:nowrap">pre-registered</span> read</li>
+ <li>Compared with behaviour by <b>pair bootstrap</b></li>
+ <li><b>Random-group floor</b> added after the read</li>
+ </ul>
+diff --git a/research/findings.md b/research/findings.md
+index 71ec88d6..6a536ced 100644
+--- a/research/findings.md
++++ b/research/findings.md
+@@ -44,15 +44,15 @@ and the files tagged inline. This file only says what they mean together; every
+    and its rank-averaged lead includes 0 under BCa and two-stage clusters with reversed ties. The `not_shown` on seeds 27 to 29
+    becomes `replicates` only under pair-and-seed clusters, which prereg A1 rules out. No variant is a read.
+    Post hoc and descriptive (D49, protocol fb468311, measured, `results/h21/d49-h28-other-rivals/report.md`; recounted by
+-   code audit r42, `results/h21/code-audit-20261224-r42.md`; review r54 put it in the NeurIPS mock paper, which now counts 49
+-   reported post hoc checks and at least eight more that it does not report):
++   code audit r42, `results/h21/code-audit-20261224-r42.md`; review r54 put it in the NeurIPS mock paper, which counted 49
++   reported post hoc checks then (50 since review r56) and at least eight more that it does not report):
+    the caption row ties B3-infraction on seeds 27 to 31 because B3-infraction matches it on CustomObstacles (0.346 against
+    0.352), the unit that carries its lead over B3-behaviour (catch-up +0.026 [0.012, 0.045], more than B3-infraction's whole +0.021 over B3-behaviour); no unit's share
+    of the tie is above or below 0, and it includes 0 with any one seed or unit left out. It trails m23 because of
+    PedestriansOnRoad (share -0.077 [-0.116, -0.025] of -0.048; m23 scores 0.742 there); without that unit the caption row
+    leads m23 at the point on all three fresh pools (+0.034 [-0.016, 0.080]; on seeds 30 + 31, +0.112 [0.040, 0.186]).
+-   Post hoc and descriptive (D50, protocol e1da2892, measured, `results/h21/d50-h28-pair-influence/report.md`; not yet in
+-   the NeurIPS mock paper, where it would raise the post hoc count from 49 to 50): no single Fail2Drive pair carries H28's
++   Post hoc and descriptive (D50, protocol e1da2892, measured, `results/h21/d50-h28-pair-influence/report.md`; review r56
++   put it in the NeurIPS mock paper and raised the post hoc count from 49 to 50): no single Fail2Drive pair carries H28's
+    five-seed lead (leaving one of 100 out leaves +0.013 to +0.031), but two FullyBlocked pairs hold up three quarters of it
+    (+0.015 of +0.021), and with three of that type's four pairs removed it is -0.034, mostly through a one-route B3-behaviour
+    group (greedy, groups fixed; both of code audit r38's readings agree); CustomObstacles' share is spread over its ten
