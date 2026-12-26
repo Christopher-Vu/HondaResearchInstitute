@@ -1,0 +1,9 @@
+nice: setpriority: Operation not permitted
+gate passed: largest difference 5.55e-17 over 22 values
+B3_behaviour rank_averaged: real 0.1467; null median 0.0693 [0.0632, 0.0821] max 0.0965; p 0.0000 above every null draw; margin +0.0774; caption margin +0.0948; d +0.0174 the caption row's margin is the larger
+B3_behaviour top10: real 0.1906; null median 0.0745 [0.0660, 0.0947] max 0.1263; p 0.0000 above every null draw; margin +0.1161; caption margin +0.2115; d +0.0953 the caption row's margin is the larger
+B3_behaviour answer: the row scores above its own group sizes
+B3_infraction rank_averaged: real 0.1677; null median 0.0733 [0.0651, 0.0841] max 0.1010; p 0.0000 above every null draw; margin +0.0944; caption margin +0.0948; d +0.0004 about the same margin
+B3_infraction top10: real 0.2046; null median 0.0783 [0.0672, 0.0988] max 0.1209; p 0.0000 above every null draw; margin +0.1263; caption margin +0.2115; d +0.0852 the caption row's margin is the larger
+B3_infraction answer: the row scores above its own group sizes
+seconds 12.5
