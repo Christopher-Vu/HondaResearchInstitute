@@ -69,6 +69,28 @@ Measured build: 30 pages (was 29). The body still ends on page 9 at 707.1 pt wit
 references and 0 overfull boxes. The new lines push Appendix H to page 27 and leave page 26 one third empty, a choice this
 round accepted rather than cut other sentences. Left open: D54 (another worker) needs a ledger row before it is printed, and
 `research/findings.md` and `docs/STATUS.md` still give the old count of 49 (for the consistency round).
+## 2026-12-26 — Code audit r47: an independent count of the post hoc looks at H28's pool
+
+M1 had listed 18 analyses made after H28's locked caption read on SimLingo seeds 27 to 31, and it said the count was a
+floor. This audit built its own list from git history and from every folder in the repo, before it read M1's search patterns
+(`results/h21/code-audit-20261226-r47.md`, ledger `results/h21/code-audit-20261226-r47/ledger.tsv`). A **look** here uses
+M1's own rule: a committed analysis that computed a new number on this pool, a new random stream included.
+
+- **19 looks, not 18** (measured from git). The extra one is H28's own recount, which used separate code and 600 new
+  bootstrap draws (`results/h28/report.md:79-80`) and was printed nine minutes after the locked read. All 14 looks that give
+  an interval on the locked contrast include 0. 16 of 19 put some other interval above 0, not 13 of 18, because M1's rows for
+  the order check and for code audit r37 each hold an above-0 interval on seeds 30 and 31 that M1 marked "none".
+- **Framing.** Every sentence that prints an above-0 number says "post hoc", and none gives the number of looks. M1 missed
+  the research page's Transfer section, which prints the second description round, and the comparison table's D48
+  sentence. Four places print r37's tie-order number without "post hoc", and the mock paper's Appendix G prints the second
+  round without it. The study-wide counts in `research/findings.md` and `docs/STATUS.md` still say 49, and the paper now
+  says 53.
+- **The rule.** M1's proposed standing rule asks for "post hoc", a look count and the locked word. Review r30's rule asks
+  for the field, what was in view when the choice was made, and the intervals under both readings. So M1's rule is missing
+  the middle item, and the report gives a wording that adds it.
+
+Exact replacement lines for `research/findings.md`, `docs/STATUS.md`, the comparison table, the mock paper and the research
+page are in the report. None is applied, and no score was computed.
 
 ## 2026-12-26 — Code audit r46: D53's run-by-run reading of H28's caption lead recounts
 
