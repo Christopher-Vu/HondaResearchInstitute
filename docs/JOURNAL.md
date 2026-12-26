@@ -67,6 +67,26 @@ Call: **keep, narrowed in wording**. The answer ("sign flips", only against B3-i
 [-0.049, 0.072] and every interval stand, and H28's `not_shown` is unchanged. The exact replacement text is in part 4 of
 the audit. D51's files, `research/findings.md`, `docs/STATUS.md` and the mock paper were not edited. Nothing is left
 unfinished.
+## 2026-12-25 — Cite audit r42: no new citations to check, and the four uses read longest ago still hold
+
+This round checked the citations in the NeurIPS mock paper that changed since cite audit r41, plus the four uses whose
+sources had gone longest without a fresh read (`results/h21/cite-audit-neurips-20261225-r42.md`). A **use** is one
+citation key in one sentence.
+
+- **Review r56 and fact check F5 added no citation.** Their 14 changed passages (the post hoc count 49 to 50, the D50
+  paragraph, the H27b caption, checklist items) have no `\cite` command. One changed sentence makes a claim about
+  citations: checklist item 12 says that every benchmark, simulator and driving model is cited. The paper's own
+  citation commands bear it out. CARLA's Leaderboard 2.0 is named twice without its own citation, but the paper uses it
+  only as code, so this is left as a note for the next review.
+- **The four oldest uses are supported.** Domino and Spotlight were last read on 2026-12-20, from their abstracts only.
+  Today they were read in their arXiv full texts. Davison and Hinkley's two uses ("basic" interval) have never had the
+  book itself read. It is still closed in every allowed source. The name rests on Hesterberg's arXiv text, read again
+  today, which also says that this interval handles simple bias. That fits the paper's "corrected them for that bias".
+- **Nothing in the paper was edited.** A fresh tectonic build has the same text as the committed PDF: 29 pages, 0
+  undefined references (measured).
+
+Left open: the Davison book and Spotlight's published text are unread. The report lists the uses still tied at
+2026-12-20 for round 43 to take next. Review r57 had not landed on origin/main before the final commit.
 
 ## 2026-12-25 — Code audit r43: D50 recounts, and its "a few pairs" answer is exact
 
