@@ -383,6 +383,6 @@ and the files tagged inline. This file only says what they mean together; every 
   the three test pools would show whether the caption reading depends on the metric (review r50, concern 333); on H28's pool
   it does (D48, post hoc: only top-10 puts the lead above 0). A second caption test on fresh TF++ or UniAD drives would reach
   past SimLingo. The first needs the caption groups from Savio. H29
-  (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`, locked 2026-12-24, not started) is the TF++ test.
+  (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`, locked 2026-12-24, amended 2026-12-25 before any drive, not started) is the TF++ test.
 - Does breaking ties in caption group size by name move the caption row on the three test pools? On H28 the reverse order
   takes the lead from +0.021 to +0.016 and changes no word (code audit r37). This also needs the test pools' groups from Savio.

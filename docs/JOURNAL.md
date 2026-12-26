@@ -3,6 +3,24 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — H29 no longer waits for Chris's drives: all of its TransFuser++ drives will be new
+
+H29 asks whether picture descriptions ("captions") group TransFuser++'s (TF++'s) failures better than behaviour does, on drives that nobody has used. The
+plan locked yesterday borrowed 876 drives from Chris's side. Chris has not answered yet, and Jerry asked to spend more of the Savio compute. **The plan
+was changed before any drive. Nothing has been submitted.**
+
+- **What changed.** Jerry's account drives all 100 route pairs under six new traffic seeds, 113 to 118: 1,200 drives, about 1,600 to 2,000 units of compute
+  credit (SU, estimate), with a stop at 2,300. TF++'s code and model file are public, so this account can install them itself.
+- **What stayed.** The scoring, the limits and the four possible answers are as locked.
+- **Two checks are weaker, and the plan says so.** Chris's yes is no longer needed before the drives. It is still asked for before the results are sorted
+  by failure type. The check on TF++'s real test-pool groups runs only if Chris shares four files. Our public comment had promised
+  that nothing would be submitted before Chris's yes, so the notice to Chris says that this has changed.
+- **Why not more seeds.** Five SimLingo seeds showed that the interval narrows slowly as seeds are added, because the same 100 pairs repeat (D52).
+- **Checked.** 39 tests pass. One of them shows that the new route file holds the test pool's 1,200 routes, with only the ids changed. A fresh reviewer
+  found 12 problems, one of them the dropped consent above, and all are fixed. The install and the drive commands have not run on Savio, which is logged out.
+
+Left open: Jerry's yes to the cost, the Savio login and the notice to Chris.
+
 ## 2026-12-25 — D52: H28's caption lead on every subset of its five seeds
 
 H28's locked read is `not_shown`: on five fresh SimLingo seeds (27 to 31) the caption row leads B3-behaviour by +0.0208, and

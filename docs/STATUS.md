@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-25 PT 11:40 (consistency r15: review r55, the post hoc D50 and code audit r42 of the post hoc D49 carried into the documents outside the mock papers; H29 unchanged)
+Last updated: 2026-12-25 PT 18:30 (H29 amended: Jerry's account drives all of TF++'s fresh pool; waits for Jerry's yes and login)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -31,11 +31,12 @@ Last updated: 2026-12-25 PT 11:40 (consistency r15: review r55, the post hoc D50
 
 ## Current position
 
-**2026-12-24 PT 11:55: H29 is locked, not started** (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`, 783bd31e). It asks whether the
-caption row beats B3-behaviour again on fresh TF++ drives. It reuses round 2's 73 pairs on seeds 107 to 112 and needs the other 27 pairs
-driven: 324 routes, about 590 SU (estimate). **Blocked on three gates:** Chris agrees to share his round 2 drives (asked on
-issue 9, 2026-12-24 PT 11:56, https://github.com/Christopher-Vu/HondaResearchInstitute/issues/9#issuecomment-8044684355; no answer yet), Jerry approves the cost, and the power check passes on TF++'s real test-pool groups. Nobody on Jerry's side reads
-outcomes on these seeds until the last drive ends.
+**2026-12-25 PT 18:30: H29 is amended before any drive, not started** (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`,
+"Amendment"). It asks whether the caption row beats B3-behaviour again on fresh TF++ drives. It no longer uses Chris's round 2 drives:
+Jerry's account drives all 100 pairs on seeds 113 to 118, 1,200 routes, about 1,600 to 2,000 SU (estimate), cap 2,300. **Before the first
+array:** Jerry's yes to that cost, a Savio login, the install of TF++ in Jerry's account, and a notice to Chris on issue 9 (drafted,
+not posted) that withdraws the request of 2026-12-24. **Before the export:** Chris's yes to reading by failure type in private, or
+Jerry's own decision. Nobody reads outcomes on these seeds until the last drive ends.
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the
 caption row leads B3-behaviour by +0.021 [-0.027, 0.062], and by +0.023 [-0.014, 0.067] with a second set of descriptions (post hoc,
