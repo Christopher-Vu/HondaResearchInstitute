@@ -106,8 +106,8 @@ it. As in T2, this was a name search, not a read of what each file opens.
 
 Each `run.py` was rerun at 7cd3d34d into a scratch folder with T2's `results/h21/test-health-20261224-t2/rerun.py`, which
 imports the script and points its output folder (`HERE`) at the scratch folder. All five scripts write only to `HERE`
-(`results.json`; D50 also `lopo.csv`) and read nothing from it, and the helper modules they load (D46's, D48's and others'
-`run.py`) are imported without running their `main`. So the committed files were not touched: `git status` was clean before
+(`results.json`; D50 also `lopo.csv`) and read nothing from it, and the helper scripts they load (the `run.py` of D46, D48,
+D26 `pair-collapsed-rescore` and `pair-influence`) are imported without running their `main`. So the committed files were not touched: `git status` was clean before
 and after the runs. Every run used `OMP_NUM_THREADS=2 PYTHONPATH=src nice -n 10`, as the task asked. Only D49's report names
 `nice`, and none of the five names `OMP_NUM_THREADS`; the numbers below show that neither changes a result. Then T2's
 `diff_numbers.py` compared every number in the two `results.json` files and checked each decimal printed in `report.md`
@@ -124,8 +124,8 @@ against the rerun's numbers.
 **No number moved.** Every `results.json` is byte for byte the same once its `seconds` line is removed. D51's stores no run
 time and is byte for byte the same in full (SHA-256 `30890ff50c11d330...` for both, as its `report.md:66` says). D50's
 `lopo.csv` is byte for byte the same. D49's committed `run.log` starts with the `nice: setpriority` line because its command
-sent stderr into the log; this rerun sent stderr to a separate file, where the same line appears. So D49's three gate checks
-pass again, and every D50 to D53 gate passes again, since each gate's record is part of the unchanged `results.json`.
+sent stderr into the log; this rerun sent stderr to a separate file, where the same line appears. So D49's seven gate records
+(G1 to G4) pass again, and so does every D50 to D53 gate, since each gate's record is part of the unchanged `results.json`.
 
 The 20 report decimals with no equal in the rerun's JSON were each traced:
 
