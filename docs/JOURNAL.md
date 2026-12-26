@@ -48,6 +48,30 @@ in one sentence.
 
 Left open: no published version of the four was read, only arXiv, and the CoRL and NeurIPS venues were not rechecked.
 Davison and Hinkley's book is still unread. Round 45's four are Babu et al., Panda et al., Tas et al. and RoboART.
+## 2026-12-26 — Review r59: D53 goes into the mock paper, and the post hoc count is now 53
+
+This was the 59th mock NeurIPS review of `docs/mock-paper/neurips/main.tex`, done by a laptop worker. It started from review r58's
+open items and the files that landed after it: code audit r45 (a separate scorer that recounted D52), the post hoc check D53, cite
+audit r43 and fact check F6. The review is `results/h21/review-20261226-r59.md`; the paper change is 417e4111.
+
+- **D53 is printed in Appendix E.** D53 asked whether H28's caption lead rests on one of the six "grouping runs" (a grouping run
+  is one pass in which a language model sorts the failure descriptions into about ten groups; the caption row's score is the
+  median over six). The paper now says, in D53's own fixed words, that the lead is "not carried by one run" (each run leads by
+  +0.012 to +0.029, every interval including 0; measured) and that the runs' spread is "small against the interval". It also
+  says that D53 was planned after D52's results were read, and asks of the runs what D52 asked of the seeds.
+- **The top-10 split stays post hoc.** On top-10 (a score chosen after H28's locked read), the two runs that put people and
+  animals in one group lead by only +0.031 and +0.039, against +0.104 to +0.119 for the other four. The paper prints these as
+  points with D53's spread word and no interval word, so no new "above 0" claim enters. H28's locked `not_shown` is unchanged.
+- **The count of reported post hoc checks goes from 52 to 53** at all five places the paper states it. The floor of "at least
+  eight" unreported checks stays, because no other new protocol was found.
+- **One D52 clause changed.** Code audit r45 found that "with the same pairs resampled at every size" can read as the reason
+  the interval narrows slowly, which nothing tested. The paper now uses r45's words, "where the bootstrap resamples the same pairs
+  at every size". r45's other fixes are for D52's report, not for anything the paper prints.
+- **The paper builds** with tectonic: 29 pages, body ending on page 9 at the same place, 0 undefined references, 0 overfull
+  boxes (measured).
+
+Left open: D53 has no independent recount yet; another worker (M1) is auditing how the paper frames the top-10 looks, and D53's
+top-10 clause should follow its result; `research/findings.md` still gives the old count (for the consistency round).
 
 ## 2026-12-25 — Fact check F6: the side documents since F4 hold, apart from one stale count
 
