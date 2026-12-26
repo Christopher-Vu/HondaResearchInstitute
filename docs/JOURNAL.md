@@ -3,6 +3,29 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — D52: H28's caption lead on every subset of its five seeds
+
+H28's locked read is `not_shown`: on five fresh SimLingo seeds (27 to 31) the caption row leads B3-behaviour by +0.0208, and
+the interval [-0.027, 0.062] includes 0. D46 had scored the subsets with one seed left out and the single seeds. D52 scores all
+31 non-empty subsets, with the five-seed groups and units held fixed, to see how the point and the interval width move as seeds
+are added. The work is post hoc and descriptive. The protocol (273598c3) was committed alone, before the code (ac88ed2a) and
+the results (4930e044). Report: `results/h21/d52-h28-seed-count/report.md`.
+
+- **The gate passed** (measured). The five-seed subset gives H28's committed contrasts, and the single-seed and
+  leave-one-seed-out subsets give D46's committed values, all to 6e-17.
+- **No subset shows the lead** (measured). All 31 intervals for caption minus B3-behaviour include 0. The mean lead per size runs
+  from +0.014 to +0.021, and the five-seed point lies inside the range of every smaller size. The tie with B3-infraction and the
+  deficit against m23 (about -0.048) hold at every size. One m23 interval, on seeds 28 + 30, is below 0.
+- **The interval narrows slowly** (measured). Its mean width falls from 0.124 on one seed to 0.089 on five, a log-log slope of
+  -0.19 against -0.5 for 1/sqrt(seeds). The likely reason is that the bootstrap resamples the same 100 pairs at every size, so
+  more seeds add copies of pairs rather than new pairs. That is an inference, not tested here.
+- **A rule the brief got wrong.** The brief said D46 drops groups that a seed cut leaves empty. It does not: the scorer keeps the
+  first emptied group in place, as a group with zero overlap. The protocol made that rule primary, because only it reproduces
+  D46, and reported "dropped" beside it. Dropping lowers the lead by up to 0.010 and changes no interval word. The mock paper's
+  Appendix E describes the scorer's rule loosely in the same way. This is flagged in the report and was not edited.
+
+Lines for `research/findings.md` and Appendix E are proposed in the report and were not applied. Nothing is left unfinished.
+
 ## 2026-12-25 — Code audit r43: D50 recounts, and its "a few pairs" answer is exact
 
 D50 asked how much of H28's caption lead over B3-behaviour (+0.0208 on five fresh SimLingo seeds) rests on single
