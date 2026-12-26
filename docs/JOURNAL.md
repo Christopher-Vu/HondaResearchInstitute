@@ -3,6 +3,34 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-25 — Fact check F6: the side documents since F4 hold, apart from one stale count
+
+Fact check F4 (merged 03c395d9, 2026-12-24) checked the side mock paper, the poster and the research page. Since then none of
+those three changed. `research/findings.md` and `docs/STATUS.md` did (the D46 to D50 lines, the code audits, the H29 amendment),
+and so did two more files the task's search matches, the comparison table and `research/research-state.yaml`. This round checked
+every claim on a changed line against the file it rests on (`results/h21/factcheck-f6/report.md`; every row is in `claims.tsv`).
+A claim is **S** (supported) when the source value rounds to the printed number, **W** when it is wrong, and **U** when it is
+unsupported or cannot be checked here.
+
+- **A resumed round.** The first attempt checked commit 3de363be and hit the usage limit. Main then moved by 14 commits. So every
+  saved row was rerun against its source at 7daa19a7, and the H29 lines, which the amendment rewrote, were checked again from the
+  amended protocol, the route file and the seed configs. The saved report's claim ids did not match its table, and now they do.
+- **193 claims: 186 S, 5 W, 2 U** (measured by `recount.py`). Every changed line with a number, a path or a locked word is
+  covered. No number is wrong: the 39 rows that compare printed numbers with stored values all recount, and 19 of them were also
+  read straight from the JSON files by hand.
+- **All five W are one stale fact.** Reviews r56 and r57 printed D50 and D51 in the NeurIPS mock paper and raised its count of
+  reported post hoc checks from 49 to 51. Two lines in findings and three in STATUS still say D50 is "not yet in" the paper or that
+  it "now counts 49". They are public files, so the fix is a proposal (`proposals.patch`), not applied.
+- **The two U** are on GitHub: whether the notice to Chris is drafted, and the item number in the issue 9 comment. GitHub could
+  not be reached from the sandbox.
+- **None of F4's nine proposals for the poster and the research page was applied, and all are still needed.** Seven are in this
+  round's patch, and two are already in consistency r15's patch. Both patches apply together, except that r15's
+  `research-state.yaml` hunk no longer applies at HEAD, because the H29 amendment changed that file.
+- **The side mock rebuilds** with tectonic: 9 pages, no undefined references, the same text as the committed PDF (measured).
+  Nothing in it changed, so nothing was fixed.
+
+Left open: Jerry applies or rejects `proposals.patch`; r15's patch needs a rebase; someone with GitHub access checks C083 and C193.
+
 ## 2026-12-25 — H29 no longer waits for Chris's drives: all of its TransFuser++ drives will be new
 
 H29 asks whether picture descriptions ("captions") group TransFuser++'s (TF++'s) failures better than behaviour does, on drives that nobody has used. The

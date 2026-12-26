@@ -1,5 +1,5 @@
 diff --git a/dashboard/src/app/research/page.tsx b/dashboard/src/app/research/page.tsx
-index fce6000f..e0736c06 100644
+index fce6000f..7ffe712a 100644
 --- a/dashboard/src/app/research/page.tsx
 +++ b/dashboard/src/app/research/page.tsx
 @@ -20,7 +20,7 @@ export const metadata: Metadata = {
@@ -24,7 +24,7 @@ index fce6000f..e0736c06 100644
    "The matching chance tests, random groups of each method's own sizes, are owed until those groups arrive.",
    "A new method counts only on a fresh blind pool, since this one has now been read.",
    "The TransFuser++ retraining test was read once; whether targeting adds anything over generic fine-tuning needs an interval the plan does not compute.",
-+  "A second test of the caption method on fresh drives of TransFuser++ or UniAD; the TransFuser++ one (H29) is planned but not started.",
++  "A second test of the caption method on fresh drives of TransFuser++ or UniAD; the TransFuser++ one (H29) is locked but not started.",
  ];
  
  function MethodList() {
@@ -64,10 +64,10 @@ index 2a160fa9..dab25670 100644
  ];
  
 diff --git a/docs/STATUS.md b/docs/STATUS.md
-index 795b3802..e5deda17 100644
+index 04236435..6666a8c9 100644
 --- a/docs/STATUS.md
 +++ b/docs/STATUS.md
-@@ -48,7 +48,7 @@ groups could add more than 0.089, and the evidence does not point to order as th
+@@ -49,7 +49,7 @@ groups could add more than 0.089, and the evidence does not point to order as th
  sources carry it (62acaeec), and fact check f4 put it in the side mock (d382fb52). Review r53
  (`results/h21/review-20261224-r53.md`, 6fe5ad14) put the post hoc D48 in the mock paper's Appendix E and applied cite audit
  r39's P1 to P4. Review r54 (`results/h21/review-20261224-r54.md`, 7f65f8a6) has landed: it put the post hoc D47, under a label
@@ -76,25 +76,24 @@ index 795b3802..e5deda17 100644
  checks and at least eight more that it does not report. Cite audit r40 (`results/h21/cite-audit-neurips-20261224-r40.md`,
  36c46ad5) has landed: of the 7 claims it checked, 6 are supported and 1 is unverified because the publisher's text is behind a
  bot check; it completed one reference (REFLECT's PMLR pages) and proposes a SEDE sentence that is not applied, because it would
-@@ -59,9 +59,9 @@ D48 (bfbcc4ed) has landed, and so has code audit r40 of it (`results/h21/code-au
+@@ -60,8 +60,9 @@ D48 (bfbcc4ed) has landed, and so has code audit r40 of it (`results/h21/code-au
  (`results/h21/code-audit-20261224-r41.md`, f9d3ba57) has landed and keeps the post hoc D47 with a narrowed claim. The post hoc
  D49 (below, 932276a1) and health check T2 (below, 0f290b01) have landed. Code audit r42
  (`results/h21/code-audit-20261224-r42.md`, 73916499) has landed and keeps the post hoc D49 (below). The post hoc D50
 -(`results/h21/d50-h28-pair-influence/report.md`, a6612e95) has landed (below) and is not yet in the mock paper, where it would
 -raise the post hoc count from 49 to 50. The research page's clip title and timeline and the status page's week block do not yet
--carry H28; consistency r15 proposes the edits for Jerry (its patch replaces r14's). Whether the live research page carries any
 +(`results/h21/d50-h28-pair-influence/report.md`, a6612e95) has landed (below). Review r56 (`results/h21/review-20261225-r56.md`,
-+6b944155) printed it in Appendix E and raised the post hoc count from 49 to 50. The research page's clip title and timeline
-+and the status page's week block do not yet carry H28; consistency r15 proposes the edits for Jerry (its patch replaces r14's). Whether the live research page carries any
++6b944155) printed it in Appendix E and raised the post hoc count from 49 to 50; review r57
++(`results/h21/review-20261225-r57.md`, c5d5116c) printed the post hoc D51 and raised it to 51. The research page's clip title and timeline and the status page's week block do not yet
+ carry H28; consistency r15 proposes the edits for Jerry (its patch replaces r14's). Whether the live research page carries any
  of it was not checked.
  
- **Consistency r11 (~05:30 PT, `results/h21/consistency-20261224-r11/report.md`):** `research/findings.md`, this file and the
-@@ -117,7 +117,7 @@ replacement text to that report. The findings line and the mock paper's sentence
+@@ -118,7 +119,7 @@ replacement text to that report. The findings line and the mock paper's sentence
  five-seed pool and rescores the stored groups. No single pair carries the lead (+0.013 to +0.031 with one left out), but two
  FullyBlocked pairs hold up three quarters of it, and with three of that type's four pairs gone it is -0.034, mostly because a
  one-route B3-behaviour group then matches half of what is left of the unit. H28 stays `not_shown`; no interval was computed
 -under any removal. It is not yet in the mock paper, where it would raise the post hoc count from 49 to 50.
-+under any removal. Review r56 printed it in the mock paper's Appendix E and raised the post hoc count from 49 to 50.
++under any removal. Review r56 printed it in the mock paper's Appendix E and raised the post hoc count from 49 to 50 (51 since review r57).
  
  **Health check T2 (landed 20:22 PT, 0f290b01; `results/h21/test-health-20261224-t2/report.md`, measured):** at 16ef150a the
  suite has no real failure (1463 passed, 3 sandbox-only failures that pass outside it); the post hoc D45 to D48 rerun with
@@ -112,7 +111,7 @@ index 938e4695..e4ae420b 100644
  <li><b>Random-group floor</b> added after the read</li>
  </ul>
 diff --git a/research/findings.md b/research/findings.md
-index 71ec88d6..6a536ced 100644
+index 2d07c034..2592332b 100644
 --- a/research/findings.md
 +++ b/research/findings.md
 @@ -44,15 +44,15 @@ and the files tagged inline. This file only says what they mean together; every
@@ -122,7 +121,7 @@ index 71ec88d6..6a536ced 100644
 -   code audit r42, `results/h21/code-audit-20261224-r42.md`; review r54 put it in the NeurIPS mock paper, which now counts 49
 -   reported post hoc checks and at least eight more that it does not report):
 +   code audit r42, `results/h21/code-audit-20261224-r42.md`; review r54 put it in the NeurIPS mock paper, which counted 49
-+   reported post hoc checks then (50 since review r56) and at least eight more that it does not report):
++   reported post hoc checks then (51 since reviews r56 and r57) and at least eight more that it does not report):
     the caption row ties B3-infraction on seeds 27 to 31 because B3-infraction matches it on CustomObstacles (0.346 against
     0.352), the unit that carries its lead over B3-behaviour (catch-up +0.026 [0.012, 0.045], more than B3-infraction's whole +0.021 over B3-behaviour); no unit's share
     of the tie is above or below 0, and it includes 0 with any one seed or unit left out. It trails m23 because of
@@ -131,7 +130,7 @@ index 71ec88d6..6a536ced 100644
 -   Post hoc and descriptive (D50, protocol e1da2892, measured, `results/h21/d50-h28-pair-influence/report.md`; not yet in
 -   the NeurIPS mock paper, where it would raise the post hoc count from 49 to 50): no single Fail2Drive pair carries H28's
 +   Post hoc and descriptive (D50, protocol e1da2892, measured, `results/h21/d50-h28-pair-influence/report.md`; review r56
-+   put it in the NeurIPS mock paper and raised the post hoc count from 49 to 50): no single Fail2Drive pair carries H28's
++   put it in the NeurIPS mock paper and raised the post hoc count from 49 to 50, and review r57 to 51 with D51): no single Fail2Drive pair carries H28's
     five-seed lead (leaving one of 100 out leaves +0.013 to +0.031), but two FullyBlocked pairs hold up three quarters of it
     (+0.015 of +0.021), and with three of that type's four pairs removed it is -0.034, mostly through a one-route B3-behaviour
     group (greedy, groups fixed; both of code audit r38's readings agree); CustomObstacles' share is spread over its ten

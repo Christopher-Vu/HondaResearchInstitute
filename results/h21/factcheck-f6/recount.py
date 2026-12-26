@@ -10,11 +10,12 @@ grep matches: docs/research/comparison-table.md (TABLE) and research/research-st
 Each row: id, document, file:line, claim, printed, value read from the source, source, verdict, note. S = supported,
 W = wrong, U = unsupported or not checkable here. A printed number is S when the source value rounds to it at the printed
 precision. Every printed needle must sit on the named line or the two after it, and that span must touch a changed line;
-otherwise the run stops. The documents are read at HEAD (3de363be) with git show. The last part lists every changed line that holds
+otherwise the run stops. The documents are read at HEAD (7daa19a7) with git show; sources are read from the working tree. The last part lists every changed line that holds
 a digit, a backticked path or a locked word and that no claim covers.
 
 Reads committed json and md under results/, protocols, the NeurIPS mock's main.tex (read only) and git metadata. It opens
-nothing under gaps/sealed/, no UniAD data file, no H29 data and no TF++ seed 107-112 file, and not VARIANTS.md.
+nothing under gaps/sealed/, no UniAD data file, no H29 data (only its protocol, route file, manifest and seed configs, read only)
+and no TF++ seed 107-118 output, and not VARIANTS.md.
 """
 import json
 import re
@@ -31,7 +32,7 @@ def git(*a):
     return subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True).stdout.strip()
 
 
-HEAD = "3de363be"  # the commit checked; later commits on this branch add only this folder and the journal
+HEAD = "7daa19a7"  # the commit checked (main when this round started); later commits here add only this folder and the journal
 
 
 def text(p):
@@ -182,7 +183,7 @@ COUNT_LINE = next(i + 1 for i, t in enumerate(NEU) if "reported here and at leas
 COUNT_NOW = int(re.search(r"(\d+) reported here", NEU[COUNT_LINE - 1]).group(1))
 D50_LINE = next(i + 1 for i, t in enumerate(NEU) if t.startswith("Post hoc (D50)"))
 NEU_SRC = f"{NEURIPS}:{COUNT_LINE} ('{COUNT_NOW} reported here and at least eight not'), :{D50_LINE} (D50 printed in Appendix E); " \
-          "review r56, results/h21/review-20261225-r56.md:13-19"
+          "review r56, results/h21/review-20261225-r56.md:13-19; review r57 (D51, the 51st), results/h21/review-20261225-r57.md:18-22"
 
 # ================================================================ research/findings.md, item 1 (lines 20-59)
 F = "FIND"
@@ -308,7 +309,7 @@ quote(F, 47, "D49 recounted by code audit r42", ["code audit r42"], R42, 22, ["E
 quote(F, 47, "review r54 put D49 in the NeurIPS mock", ["review r54 put it in the NeurIPS mock paper"], "results/h21/review-20261224-r54.md",
       17, ["D49 goes in Appendix E"])
 judge(F, 47, "the NeurIPS mock 'now counts 49' reported post hoc checks", ["which now counts 49"], f"{COUNT_NOW} at HEAD",
-      NEU_SRC, COUNT_NOW == 49, note="stale since review r56 (merged 6b944155, 2026-12-25 12:08 PT) printed D50 and raised the count to 50")
+      NEU_SRC, COUNT_NOW == 49, note="stale since review r56 (merged 6b944155, 2026-12-25 12:08 PT) printed D50 and raised the count to 50; review r57 (merged c5d5116c, 16:46 PT) printed D51 and raised it to 51")
 judge(F, 48, "at least eight more post hoc checks it does not report", ["at least eight more"], NEU[COUNT_LINE - 1].strip(),
       f"{NEURIPS}:{COUNT_LINE}", "at least eight not" in NEU[COUNT_LINE - 1])
 q1i = D49["q1_shares"]["P5"]["B3_infraction"]["F2D_CustomObstacles"]
@@ -344,7 +345,7 @@ judge(F, 54, "D50 protocol e1da2892 committed alone", ["D50, protocol e1da2892"]
       protocol_commit("e1da2892", "d50-h28-pair-influence") and D50["protocol_commit"] == "e1da2892")
 judge(F, 54, "D50 is 'not yet in the NeurIPS mock paper, where it would raise the post hoc count from 49 to 50'", ["not yet in", "from 49 to 50"],
       f"printed at {NEURIPS}:{D50_LINE}; count {COUNT_NOW}", NEU_SRC, COUNT_NOW == 49,
-      note="stale: review r56 printed D50 in Appendix E and raised the count to 50")
+      note="stale: review r56 printed D50 in Appendix E and raised the count to 50; review r57 raised it to 51 with D51")
 qb = D50["readings"]["keep"]["quantities"]["Q_b"]
 num(F, 56, "leaving one of 100 pairs out leaves the lead between", ["+0.013", "+0.031"],
     [qb["without_spread"]["min"], qb["without_spread"]["max"]], P_D50 + " readings.keep.quantities.Q_b.without_spread")
@@ -367,10 +368,11 @@ quote(F, 383, "review r50, concern 333: a top-10 caption score on the test pools
       42, ["333", "top-10"])
 judge(F, 384, "on H28's pool the caption reading depends on the metric: only top-10 puts the lead above 0", ["only top-10 puts the lead above 0"],
       "see FIND:41", P_D48, set(words("P5", "locked", "top10").values()) == {"replicates"})
-judge(F, 385, "H29 protocol locked 2026-12-24, not started", ["H29", "locked 2026-12-24, not started"],
-      git("log", "--format=%h %ad", "--date=short", "--", H29), f"git log -- {H29}",
-      git("log", "--format=%ad", "--date=short", "--", H29) == "2026-12-24" and not (ROOT / "results/h29").exists(),
-      note="'not started': no results/h29/ folder; the drives are not checked (they are Chris's)")
+H29_DATES = git("log", "--format=%h %ad", "--date=short", "--", H29).split("\n")
+judge(F, 385, "H29 protocol locked 2026-12-24, amended 2026-12-25 before any drive, not started",
+      ["H29", "locked 2026-12-24, amended 2026-12-25 before any drive, not started"], "; ".join(H29_DATES), f"git log -- {H29}; {H29}:3",
+      [d.split()[1] for d in H29_DATES] == ["2026-12-25", "2026-12-24"] and "amended on 2026-12-25, before any drive" in lines_of(H29)[2]
+      and not (ROOT / "results/h29").exists(), note="'not started': no results/h29/ folder")
 num(F, 387, "H28 lead, locked ties then reversed ties", ["+0.021", "+0.016"],
     [cell("P5", "locked", "rank_averaged", "percentile")["delta"], p5r["delta"]], P_D48 + " decision_table P5 rank_averaged percentile")
 judge(F, 388, "the reverse order changes no word (code audit r37)", ["changes no word"], "P5/P3/P2 percentile words equal", P_D48,
@@ -379,190 +381,216 @@ judge(F, 388, "the reverse order changes no word (code audit r37)", ["changes no
 
 # ================================================================ docs/STATUS.md
 S = "STAT"
-st = git("log", "-1", "--format=%ad", "--date=format:%Y-%m-%d %H:%M:%S", "ab7cce30")
-judge(S, 9, "last updated 2026-12-25 PT 11:40 by consistency r15", ["2026-12-25 PT 11:40"], f"ab7cce30 {st}", "git show ab7cce30",
-      st.startswith("2026-12-25 11:4"), note="the STATUS edit was committed at 11:41:58")
-commit(S, 34, "H29 locked 2026-12-24 PT 11:55 in 783bd31e", ["2026-12-24 PT 11:55", "783bd31e"], "783bd31e", ["h29"], "2026-12-24 11:54",
-       note="committed 11:54:38, so 11:55 to the minute")
+am = git("log", "-1", "--format=%ad", "--date=format:%Y-%m-%d %H:%M:%S", "fddd4684")
+judge(S, 9, "last updated 2026-12-25 PT 18:30 for the H29 amendment", ["2026-12-25 PT 18:30", "H29 amended"], f"fddd4684 and 7daa19a7 {am}",
+      "git show fddd4684 7daa19a7", "2026-12-25 18:30" <= am[:16] <= "2026-12-25 18:32",
+      note="the amendment and the STATUS edit were committed at 18:31:19; a hand-written time within two minutes")
+H29_ROUTES = text("configs/rollout/f2d-h29.xml").count("<route ")
+H29_MAN = load("configs/rollout/f2d-h29.manifest.json")
+H29_PAIRS = {r["pair"] for r in H29_MAN}
+H29_SEEDS = sorted({int(re.search(r"^\s*seed:\s*(\d+)", text(f"configs/rollout/f2d-h29-tfpp-s{k}.yaml"), re.M).group(1))
+                    for k in range(113, 119)})
+judge(S, 34, "H29 amended 2026-12-25 PT 18:30, before any drive, not started", ["2026-12-25 PT 18:30: H29 is amended before any drive, not started"],
+      f"fddd4684 {am}; protocol.md:3 'amended on 2026-12-25, before any drive'; results/h29 exists: {(ROOT / 'results/h29').exists()}",
+      f"git show fddd4684; {H29}:3", am.startswith("2026-12-25 18:3") and "amended on 2026-12-25, before any drive" in lines_of(H29)[2]
+      and not (ROOT / "results/h29").exists(), note="'not started' rests on there being no results/h29/ folder")
 quote(S, 35, "H29 asks whether the caption row beats B3-behaviour again on fresh TF++ drives", ["caption row beats B3-behaviour again"],
       H29, 1, ["does the caption row beat behaviour on fresh TF++ drives"])
-quote(S, 35, "H29 reuses round 2's 73 pairs on seeds 107 to 112; the other 27 pairs need driving: 324 routes", ["73 pairs on seeds 107 to 112"],
-      H29, (59, 60), ["73 pairs (876 routes) are driven", "27", "missing pairs (324 routes)"])
-quote(S, 36, "about 590 SU (estimate)", ["about 590 SU (estimate)"], H29, (196, 198), ["estimate", "about 590 SU"])
-quote(S, 36, "blocked on three gates: Chris agrees, Jerry approves the cost, the power check", ["three gates"], H29, (172, 182),
-      ["Chris agrees in his own words", "Jerry approves the Savio cost", "The power check", "real test-pool groups"])
-commit(S, 37, "asked on issue 9, 2026-12-24 PT 11:56", ["2026-12-24 PT 11:56"], "1b5607cf", ["h29 request posted"], "2026-12-24 11:56",
-       note="the STATUS commit that records the post; the post itself was not read")
-judge(S, 37, "comment 8044684355 is the request, and it has no answer yet", ["no answer yet"], "not checkable here",
-      "GitHub API refused in this sandbox (TLS)", False, note="live fact on a public issue; recheck with gh", bad="U")
-quote(S, 37, "nobody on Jerry's side reads outcomes on these seeds until the last drive ends", ["Nobody on Jerry's side reads"],
-      H29, (146, 147), ["Until the last array of step 2 has ended, nobody on this side exports, counts, captions or scores"])
-judge(S, 46, "no order of the same groups could add more than 0.089", ["more than 0.089"],
+quote(S, 35, "it no longer uses Chris's round 2 drives", ["no longer uses Chris's round 2 drives"], H29, (23, 25),
+      ["The first version reused closed-loop round 2's drives", "Now H29 drives all 100 pairs itself"])
+num(S, 36, "all 100 pairs on seeds 113 to 118, 1,200 routes", ["100", "113", "118", "1,200"],
+    [len(H29_PAIRS), H29_SEEDS[0], H29_SEEDS[-1], H29_ROUTES], "configs/rollout/f2d-h29.xml (<route> count); f2d-h29.manifest.json "
+    "pair field; f2d-h29-tfpp-s113..s118.yaml seed", needles=["all 100 pairs on seeds 113 to 118, 1,200 routes"],
+    note=f"seeds {H29_SEEDS}; protocol.md:79 says the same")
+quote(S, 36, "Jerry's account drives them", ["Jerry's account drives"], H29, 245, ["Set up and drive on Savio, in Jerry's account"])
+quote(S, 36, "about 1,600 to 2,000 SU (estimate), cap 2,300", ["about 1,600 to 2,000 SU (estimate), cap 2,300"], H29, (212, 214),
+      ["Every total here is an estimate", "about 1,600 to 2,000 SU, with a cap of 2,300 SU"])
+quote(S, 37, "before the first array: Jerry's yes to the cost", ["Jerry's yes to that cost"], H29, (197, 198),
+      ["Jerry approves the Savio cost before the first array", "Pending"])
+quote(S, 37, "before the first array: a Savio login", ["a Savio login"], H29, 385, ["Gate 2, the Savio login"])
+quote(S, 37, "before the first array: the install of TF++ in Jerry's account", ["the install of TF++ in Jerry's account"], H29, 245,
+      ["in Jerry's account.** First install TF++"])
+quote(S, 37, "before the first array: a notice to Chris on issue 9 that withdraws the request of 2026-12-24",
+      ["a notice to Chris on issue 9"], H29, (192, 193),
+      ["Chris is told before the first array", "the request of 2026-12-24 for the round 2 drives is withdrawn"])
+judge(S, 37, "the notice is drafted, not posted", ["(drafted,", "not posted)"], "no draft in the repository; the post is on GitHub",
+      "git grep for a notice draft; docs/JOURNAL.md H29 amendment entry ('Left open: ... the notice to Chris')", False,
+      note="'not posted' agrees with the journal; 'drafted' has no committed copy, and issue 9 cannot be read from this sandbox", bad="U")
+quote(S, 38, "before the export: Chris's yes to reading by failure type in private, or Jerry's own decision",
+      ["Chris's yes to reading by failure type in private"], H29, (194, 196),
+      ["reading by failure type in private stays open", "step 3 waits for Chris's yes, or for Jerry's own", "decision to go on without it"])
+quote(S, 39, "nobody reads outcomes on these seeds until the last drive ends", ["Nobody reads outcomes on these seeds until the last drive ends"],
+      H29, (167, 168), ["Until the last array of step 2 has ended, nobody on this side exports, counts, captions or scores"])
+judge(S, 47, "no order of the same groups could add more than 0.089", ["more than 0.089"],
       "0.2566 - 0.1675 = 0.0891", "results/h28/report.md:66; code-audit-20261224-r37.md:32-33",
       "A better ranking rule could gain at most 0.089" in text("results/h28/report.md") and "0.2566 - 0.1675" in text(R37))
 pages = subprocess.run(["pdfinfo", str(ROOT / "docs/mock-paper/neurips/mock-paper-neurips.pdf")], capture_output=True, text=True).stdout
 npages = int(re.search(r"Pages:\s+(\d+)", pages).group(1)) if pages else None
-judge(S, 47, "the mock paper has 29 pages and the body ends on page 9", ["29 pages; the body ends on page 9"],
+judge(S, 48, "the mock paper has 29 pages and the body ends on page 9", ["29 pages; the body ends on page 9"],
       f"{npages} pages (pdfinfo); review r56: body ends on page 9, references on page 10",
       "pdfinfo docs/mock-paper/neurips/mock-paper-neurips.pdf; results/h21/review-20261225-r56.md:28-29",
       npages == 29 and "body ends on page 9" in text("results/h21/review-20261225-r56.md"))
-commit(S, 48, "the poster's and research page's sources carry H28 (62acaeec)", ["(62acaeec)"], "62acaeec", ["poster", "research page"])
-commit(S, 48, "fact check f4 put H28 in the side mock (d382fb52)", ["(d382fb52)"], "d382fb52", ["fact check f4", "side mock"])
-commit(S, 49, "review r53 report is 6fe5ad14", ["6fe5ad14"], "6fe5ad14", ["review r53"])
-quote(S, 49, "review r53 put D48 in Appendix E and applied cite audit r39's P1 to P4", ["applied cite audit"],
+commit(S, 49, "the poster's and research page's sources carry H28 (62acaeec)", ["(62acaeec)"], "62acaeec", ["poster", "research page"])
+commit(S, 49, "fact check f4 put H28 in the side mock (d382fb52)", ["(d382fb52)"], "d382fb52", ["fact check f4", "side mock"])
+commit(S, 50, "review r53 report is 6fe5ad14", ["6fe5ad14"], "6fe5ad14", ["review r53"])
+quote(S, 50, "review r53 put D48 in Appendix E and applied cite audit r39's P1 to P4", ["applied cite audit"],
       "results/h21/review-20261224-r53.md", (15, 21), ["D48 goes in Appendix E", "Cite audit r39's P1 to P4 are applied"])
-commit(S, 50, "review r54 landed in 7f65f8a6", ["7f65f8a6"], "7f65f8a6", ["review r54"])
-quote(S, 50, "r54 printed D47 under a label that says it broke its own stop rule, and D49 in Appendix E", ["broke its own stop rule"],
+commit(S, 51, "review r54 landed in 7f65f8a6", ["7f65f8a6"], "7f65f8a6", ["review r54"])
+quote(S, 51, "r54 printed D47 under a label that says it broke its own stop rule, and D49 in Appendix E", ["broke its own stop rule"],
       "results/h21/review-20261224-r54.md", (14, 17), ["under a label that says it broke its own stop rule", "D49 goes in Appendix E"])
-judge(S, 51, "'so the mock paper now counts 49 reported post hoc checks'", ["now counts 49"], f"{COUNT_NOW} at HEAD", NEU_SRC,
-      COUNT_NOW == 49, note="true when r54 landed; stale at HEAD since review r56")
-judge(S, 52, "and at least eight more that it does not report", ["at least eight more"], NEU[COUNT_LINE - 1].strip(),
+judge(S, 52, "'so the mock paper now counts 49 reported post hoc checks'", ["now counts 49"], f"{COUNT_NOW} at HEAD", NEU_SRC,
+      COUNT_NOW == 49, note="true when r54 landed; stale since review r56 (50) and review r57 (51)")
+judge(S, 53, "and at least eight more that it does not report", ["at least eight more"], NEU[COUNT_LINE - 1].strip(),
       f"{NEURIPS}:{COUNT_LINE}", "at least eight not" in NEU[COUNT_LINE - 1])
-commit(S, 53, "cite audit r40 landed in 36c46ad5", ["36c46ad5"], "36c46ad5", ["cite audit r40"])
+commit(S, 54, "cite audit r40 landed in 36c46ad5", ["36c46ad5"], "36c46ad5", ["cite audit r40"])
 CA40 = "results/h21/cite-audit-neurips-20261224-r40.md"
-quote(S, 53, "of 7 claims, 6 supported and 1 unverified (publisher's text behind a bot check)", ["of the 7 claims"], CA40, (13, 16),
+quote(S, 54, "of 7 claims, 6 supported and 1 unverified (publisher's text behind a bot check)", ["of the 7 claims"], CA40, (13, 16),
       ["7 claim rows", "6 supported, 1 unverified", "behind a", "bot check"])
-quote(S, 54, "it completed REFLECT's PMLR pages", ["REFLECT's PMLR pages"], CA40, (17, 18), ["liu2023reflect", "PMLR"])
-quote(S, 54, "its SEDE sentence is not applied because it would push Section 6's last bullet onto page 10 (r55)", ["SEDE"],
+quote(S, 55, "it completed REFLECT's PMLR pages", ["REFLECT's PMLR pages"], CA40, (17, 18), ["liu2023reflect", "PMLR"])
+quote(S, 55, "its SEDE sentence is not applied because it would push Section 6's last bullet onto page 10 (r55)", ["SEDE"],
       "results/h21/review-20261225-r55.md", (19, 20), ["SEDE is not added", "moves Section 6's last bullet to page 10"])
-commit(S, 55, "review r55 landed in 22dcd327", ["22dcd327"], "22dcd327", ["review r55"])
-quote(S, 56, "r55 scoped two of D48's clauses to the locked score, printed r40's six-seed check, kept Attaoui with a source comment",
+commit(S, 56, "review r55 landed in 22dcd327", ["22dcd327"], "22dcd327", ["review r55"])
+quote(S, 57, "r55 scoped two of D48's clauses to the locked score, printed r40's six-seed check, kept Attaoui with a source comment",
       ["scoped two of the post hoc D48's clauses"], "results/h21/review-20261225-r55.md", (14, 21),
       ["only for the", "locked score", "three of six bootstrap seeds (r40's seed check)", "The Attaoui et al. sentence is kept, with a source comment"])
-quote(S, 57, "r55 left the count unchanged", ["left the count unchanged"], "results/h21/review-20261225-r55.md", 53, ["the post hoc count stays 49"])
-commit(S, 58, "D48 landed in bfbcc4ed", ["D48 (bfbcc4ed)"], "bfbcc4ed", ["d48"])
-commit(S, 58, "code audit r40 landed in 19351e90", ["19351e90"], "19351e90", ["code audit r40"])
-commit(S, 59, "code audit r41 landed in f9d3ba57", ["f9d3ba57"], "f9d3ba57", ["code audit r41"])
-quote(S, 59, "r41 keeps D47 with a narrowed claim", ["keeps the post hoc D47 with a narrowed claim"], R41, 38, ["keep, with a narrowed claim"])
-commit(S, 60, "D49 landed in 932276a1", ["932276a1"], "932276a1", ["d49"])
-commit(S, 60, "health check T2 landed in 0f290b01", ["0f290b01"], "0f290b01", ["test health t2"])
-commit(S, 61, "code audit r42 landed in 73916499", ["73916499"], "73916499", ["code audit r42"])
-quote(S, 61, "r42 keeps D49", ["keeps the post hoc D49"], R42, 37, ["Call: keep"])
-commit(S, 62, "D50's tip commit a6612e95", ["a6612e95"], "a6612e95", ["d50"])
-judge(S, 62, "D50 'is not yet in the mock paper, where it would raise the post hoc count from 49 to 50'", ["is not yet in the mock paper"],
-      f"printed at {NEURIPS}:{D50_LINE}; count {COUNT_NOW}", NEU_SRC, COUNT_NOW == 49, note="stale at HEAD since review r56")
+quote(S, 58, "r55 left the count unchanged", ["left the count unchanged"], "results/h21/review-20261225-r55.md", 53, ["the post hoc count stays 49"])
+commit(S, 59, "D48 landed in bfbcc4ed", ["D48 (bfbcc4ed)"], "bfbcc4ed", ["d48"])
+commit(S, 59, "code audit r40 landed in 19351e90", ["19351e90"], "19351e90", ["code audit r40"])
+commit(S, 60, "code audit r41 landed in f9d3ba57", ["f9d3ba57"], "f9d3ba57", ["code audit r41"])
+quote(S, 60, "r41 keeps D47 with a narrowed claim", ["keeps the post hoc D47 with a narrowed claim"], R41, 38, ["keep, with a narrowed claim"])
+commit(S, 61, "D49 landed in 932276a1", ["932276a1"], "932276a1", ["d49"])
+commit(S, 61, "health check T2 landed in 0f290b01", ["0f290b01"], "0f290b01", ["test health t2"])
+commit(S, 62, "code audit r42 landed in 73916499", ["73916499"], "73916499", ["code audit r42"])
+quote(S, 62, "r42 keeps D49", ["keeps the post hoc D49"], R42, 37, ["Call: keep"])
+commit(S, 63, "D50's tip commit a6612e95", ["a6612e95"], "a6612e95", ["d50"])
+judge(S, 63, "D50 'is not yet in the mock paper, where it would raise the post hoc count from 49 to 50'", ["is not yet in the mock paper"],
+      f"printed at {NEURIPS}:{D50_LINE}; count {COUNT_NOW}", NEU_SRC, COUNT_NOW == 49, note="stale since review r56 printed D50 (count 50); review r57 made it 51")
 tm = text("dashboard/src/components/research/ThreeModelsClip.tsx") + text("dashboard/src/app/research/page.tsx")
-judge(S, 63, "the research page's clip title and timeline do not yet carry H28", ["clip title and timeline"],
+judge(S, 64, "the research page's clip title and timeline do not yet carry H28", ["clip title and timeline"],
       "ThreeModelsClip.tsx:133 'stays ahead on every model'; page.tsx TIMELINE ends 2026-12-23",
       "dashboard/src/components/research/ThreeModelsClip.tsx:133; dashboard/src/app/research/page.tsx:36",
       'title="Only the caption method stays ahead on every model"' in tm and '"2026-12-24"' not in tm)
-judge(S, 63, "the status page's week block does not yet carry H28", ["week block do not yet"], "progress.yaml week.done has no H28 row",
+judge(S, 64, "the status page's week block does not yet carry H28", ["week block do not yet"], "progress.yaml week.done has no H28 row",
       "docs/steps/progress.yaml:12-19", not re.search(r"(?i)caption|h28", "\n".join(lines_of("docs/steps/progress.yaml")[11:19])))
-quote(S, 64, "consistency r15 proposes the edits; its patch replaces r14's", ["its patch replaces r14's"],
+quote(S, 65, "consistency r15 proposes the edits; its patch replaces r14's", ["its patch replaces r14's"],
       "results/h21/consistency-20261225-r15/report.md", (118, 127), ["The patch replaces round 14's", "ThreeModelsClip.tsx", "progress.yaml"])
-quote(S, 64, "whether the live research page carries any of it was not checked", ["Whether the live research page carries any",
+quote(S, 65, "whether the live research page carries any of it was not checked", ["Whether the live research page carries any",
       "of it was not checked"], "results/h21/consistency-20261225-r15/report.md", 157, ["Whether the live research page carries any of this was not checked"])
-quote(S, 69, "the post hoc count was 45 then (review r50)", ["The post hoc count was 45 then (review r50)"],
+quote(S, 70, "the post hoc count was 45 then (review r50)", ["The post hoc count was 45 then (review r50)"],
       "results/h21/review-20261224-r50.md", 37, ["44 to 45"])
 t46 = git("log", "-1", "--format=%ad", "--date=format:%H:%M", "23845874")
 t37 = git("log", "-1", "--format=%ad", "--date=format:%H:%M", "bd088ec0")
-judge(S, 73, "code audit r37 and D46 landed 05:37 to 05:47 PT", ["landed 05:37 to 05:47 PT"], f"D46 result 23845874 {t46}; r37 bd088ec0 {t37}",
+judge(S, 74, "code audit r37 and D46 landed 05:37 to 05:47 PT", ["landed 05:37 to 05:47 PT"], f"D46 result 23845874 {t46}; r37 bd088ec0 {t37}",
       "git show 23845874 bd088ec0", (t46, t37) == ("05:37", "05:47"), note="commit times; both were merged at 05:52 PT (8d6ec93f, 3c8cfd85)")
-quote(S, 73, "r37 rescored H28 with separate code and matched every stored cell", ["matched every stored cell"], R37, (16, 19),
+quote(S, 74, "r37 rescored H28 with separate code and matched every stored cell", ["matched every stored cell"], R37, (16, 19),
       ["It matches every stored cell"])
-num(S, 74, "B3-behaviour on seeds 27 to 29 (r37's correction)", ["0.149", "0.150"], [R27_29["rows"]["B3_behaviour"]["rank_averaged"], 0.150],
+num(S, 75, "B3-behaviour on seeds 27 to 29 (r37's correction)", ["0.149", "0.150"], [R27_29["rows"]["B3_behaviour"]["rank_averaged"], 0.150],
     "results/h28/read-s27-29.json rows.B3_behaviour.rank_averaged; code-audit-20261224-r37.md:32", note="0.150 is the old printed value")
-judge(S, 75, "the best order could add 0.089, not 0.090", ["0.089, not 0.090"], "0.2566 - 0.1675 = 0.0891", "code-audit-20261224-r37.md:32-33",
+judge(S, 76, "the best order could add 0.089, not 0.090", ["0.089, not 0.090"], "0.2566 - 0.1675 = 0.0891", "code-audit-20261224-r37.md:32-33",
       "0.089, not 0.090" in text(R37))
-num(S, 76, "reverse tie order on the primary pool", pm(iv(p5r)), iv(p5r), P_D48 + " decision_table P5 reversed rank_averaged percentile")
-judge(S, 76, "no word changes under the reverse order", ["no word changes"], "P5/P3/P2 percentile words equal", P_D48,
+num(S, 77, "reverse tie order on the primary pool", pm(iv(p5r)), iv(p5r), P_D48 + " decision_table P5 reversed rank_averaged percentile")
+judge(S, 77, "no word changes under the reverse order", ["no word changes"], "P5/P3/P2 percentile words equal", P_D48,
       all(cell(p, "locked", "rank_averaged", "percentile")["word"] == cell(p, "reversed", "rank_averaged", "percentile")["word"]
           for p in ("P5", "P3", "P2")))
-judge(S, 77, "D46: no single seed carries the lead; CustomObstacles does on all three pools", ["no single seed carries"],
+judge(S, 78, "D46: no single seed carries the lead; CustomObstacles does on all three pools", ["no single seed carries"],
       carriers, P_D46, set(carriers.values()) == {"F2D_CustomObstacles"} and all(v["round1"]["word"] == "includes 0" for v in loso.values()))
-num(S, 78, "lead without CustomObstacles (P5)", ["-0.010"], [D46["q3_units"]["P5"]["without_unit"]["F2D_CustomObstacles"]["delta"]],
+num(S, 79, "lead without CustomObstacles (P5)", ["-0.010"], [D46["q3_units"]["P5"]["without_unit"]["F2D_CustomObstacles"]["delta"]],
     P_D46 + " q3_units.P5.without_unit")
 own = D46["q4_which_seeds"]["ladder"]["30 + 31"]["a_own_groups_own_units"]
-judge(S, 78, "seeds 30 + 31 replicates goes with that pool's own groups and units", ["goes with that pool's own"],
+judge(S, 79, "seeds 30 + 31 replicates goes with that pool's own groups and units", ["goes with that pool's own"],
       f"own {own['word']}; five-seed groups and units {pm(iv(c))} {c['word']}", P_D46 + " q4_which_seeds.ladder['30 + 31']",
       own["word"] == "above 0" and c["word"] == "includes 0")
-quote(S, 79, "the NeurIPS mock counted 45 after r51; review r52 added D46, the 46th", ["counted 45 post hoc checks after review r51"],
+quote(S, 80, "the NeurIPS mock counted 45 after r51; review r52 added D46, the 46th", ["counted 45 post hoc checks after review r51"],
       "results/h21/review-20261224-r52.md", 45, ["45 to 46 post hoc checks", "D46 protocol 5d733478"])
 m12, t12 = landed("208d05b4")
-judge(S, 80, "consistency r12 at about 15:30 PT", ["Consistency r12** (~15:30 PT"], f"commits 15:08-15:17, merged {m12} {t12}",
+judge(S, 81, "consistency r12 at about 15:30 PT", ["Consistency r12** (~15:30 PT"], f"commits 15:08-15:17, merged {m12} {t12}",
       "git log -- results/h21/consistency-20261224-r12; first-parent merge holding 208d05b4", "15:20" <= t12 <= "15:40",
       note="'~' read as within 10 minutes of the merge")
-commit(S, 83, "D48 landed 15:23 PT in bfbcc4ed", ["landed 15:23 PT, bfbcc4ed"], "bfbcc4ed", ["d48"], "2026-12-24 15:23")
-judge(S, 84, "D48 protocol ff9cc553", ["ff9cc553"], D48["protocol_commit"], P_D48, D48["protocol_commit"] == "ff9cc553")
-judge(S, 85, "P5 not_shown under all four methods, both tie orders and six bootstrap seeds", ["under all four interval methods, both tie orders and six bootstrap seeds"],
+commit(S, 84, "D48 landed 15:23 PT in bfbcc4ed", ["landed 15:23 PT, bfbcc4ed"], "bfbcc4ed", ["d48"], "2026-12-24 15:23")
+judge(S, 85, "D48 protocol ff9cc553", ["ff9cc553"], D48["protocol_commit"], P_D48, D48["protocol_commit"] == "ff9cc553")
+judge(S, 86, "P5 not_shown under all four methods, both tie orders and six bootstrap seeds", ["under all four interval methods, both tie orders and six bootstrap seeds"],
       "see FIND:40", P_D48, set(p5w.values()) == {"not_shown"} and all(m["words"] == ["not_shown"] for m in mc.values()))
-for metric, ln in (("top1", 85), ("top5", 86), ("top10", 86)):
+for metric, ln in (("top1", 86), ("top5", 87), ("top10", 87)):
     v = iv(cell("P5", "locked", metric, "percentile"))
     num(S, ln, f"P5 lead at {metric}", pm(v), v, P_D48 + f" decision_table P5 locked {metric} percentile")
-judge(S, 87, "no variant is a read", ["no variant is a read"], D48["label"], P_D48 + " label", "no variant is a read" in D48["label"])
+judge(S, 88, "no variant is a read", ["no variant is a read"], D48["label"], P_D48 + " label", "no variant is a read" in D48["label"])
 m13, t13 = landed("b03506f4")
-commit(S, 80, "consistency r12 carried r37 and D46 into findings, STATUS and the comparison table; no score changes",
+commit(S, 81, "consistency r12 carried r37 and D46 into findings, STATUS and the comparison table; no score changes",
        ["carried both into", "No score changes"], "af750a13", ["carry code audit r37 and d46 into findings, status, comparison table"])
-commit(S, 88, "consistency r13 carried review r52's count and D48 into findings and STATUS", ["carried review r52's count and the post hoc D48"],
+commit(S, 89, "consistency r13 carried review r52's count and D48 into findings and STATUS", ["carried review r52's count and the post hoc D48"],
        "132f57a6", ["carry review r52's post hoc count and d48 into findings, status"])
-commit(S, 88, "consistency r13 carried D48 into the comparison table", ["this file and the comparison table"], "504cd7e1",
+commit(S, 89, "consistency r13 carried D48 into the comparison table", ["this file and the comparison table"], "504cd7e1",
        ["comparison table caveat for d48"])
-judge(S, 87, "consistency r13 at about 20:30 PT", ["Consistency r13** (~20:30 PT"], f"commits 20:11-20:21, merged {m13} {t13}",
+judge(S, 88, "consistency r13 at about 20:30 PT", ["Consistency r13** (~20:30 PT"], f"commits 20:11-20:21, merged {m13} {t13}",
       "git log -- results/h21/consistency-20261224-r13; first-parent merge holding b03506f4", "20:20" <= t13 <= "20:40", note="'~' read as within 10 minutes of the merge")
-commit(S, 91, "code audit r40 landed 20:31 PT in 19351e90", ["landed 20:31 PT, 19351e90"], "19351e90", ["code audit r40"], "2026-12-24 20:31")
-quote(S, 92, "r40 reproduces 2,716 numbers within 4e-16", ["2,716 numbers, within 4e-16"], R40, (24, 26), ["2,716 numbers", "within 4e-16"])
+commit(S, 92, "code audit r40 landed 20:31 PT in 19351e90", ["landed 20:31 PT, 19351e90"], "19351e90", ["code audit r40"], "2026-12-24 20:31")
+quote(S, 93, "r40 reproduces 2,716 numbers within 4e-16", ["2,716 numbers, within 4e-16"], R40, (24, 26), ["2,716 numbers", "within 4e-16"])
 nd = sum(r["differs"] for r in DT)
-num(S, 92, "variant cells whose word differs from the stored one", [str(nd), str(len(DT))], [nd, len(DT)], P_D48 + " decision_table differs",
+num(S, 93, "variant cells whose word differs from the stored one", [str(nd), str(len(DT))], [nd, len(DT)], P_D48 + " decision_table differs",
     needles=["32 of 96"])
-quote(S, 93, "four sentences broader than their numbers", ["Four sentences in its report were broader"], R40, 36,
+quote(S, 94, "four sentences broader than their numbers", ["Four sentences in its report were broader"], R40, 36,
       ["Four sentences in the report are not borne out by the numbers"])
-quote(S, 94, "P3 reversed pair-and-seed is replicates on its stream and not_shown on three of six; no locked or percentile word changes",
+quote(S, 95, "P3 reversed pair-and-seed is replicates on its stream and not_shown on three of six; no locked or percentile word changes",
       ["not_shown` on three of six"], R40, (43, 47), ["Three of the six streams give `not_shown`", "No locked word and no percentile word changes"])
-commit(S, 95, "consistency r14 at about 06:35 PT 2026-12-25", ["Consistency r14** (~06:35 PT 2026-12-25"], "d7e04ecf", ["consistency r14"],
+commit(S, 96, "consistency r14 at about 06:35 PT 2026-12-25", ["Consistency r14** (~06:35 PT 2026-12-25"], "d7e04ecf", ["consistency r14"],
        "2026-12-25 06:35")
-quote(S, 96, "r14 applied r40's W1 to W7 to D48's report and check.py and its findings line", ["applied r40's W1 to W7"],
-      "results/h21/consistency-20261224-r14/report.md", (1, 400), ["W1", "W7"])
-commit(S, 99, "code audit r41 landed 20:25 PT in f9d3ba57", ["landed 20:25 PT, f9d3ba57"], "f9d3ba57", ["code audit r41"], "2026-12-24 20:25")
-commit(S, 100, "D47's report landed in 3526178a", ["3526178a"], "3526178a", ["d47"])
-quote(S, 100, "every number in D47 recounts; reported although G3 failed", ["recounts, and r41 keeps it"], R41, (21, 38),
+quote(S, 97, "r14 applied r40's W1 to W7 to D48's report and check.py and its findings line", ["applied r40's W1 to W7"],
+      "results/h21/consistency-20261224-r14/report.md", 14, ["r40's W1 to W7 in D48's report, `check.py`"])
+commit(S, 100, "code audit r41 landed 20:25 PT in f9d3ba57", ["landed 20:25 PT, f9d3ba57"], "f9d3ba57", ["code audit r41"], "2026-12-24 20:25")
+commit(S, 101, "D47's report landed in 3526178a", ["3526178a"], "3526178a", ["d47"])
+quote(S, 101, "every number in D47 recounts; reported although G3 failed", ["recounts, and r41 keeps it"], R41, (21, 38),
       ["Every number recounts", "reports after a failed gate", "keep, with a narrowed claim"])
-quote(S, 101, "the failure reaches past the f2d-28 rows into the subset search; no answer changes", ["reaches past the f2d-28 rows"],
+quote(S, 102, "the failure reaches past the f2d-28 rows into the subset search; no answer changes", ["reaches past the f2d-28 rows"],
       R41, (31, 40), ["The failure reaches past the f2d-28 rows", "Every answer (1 to 4)", "holds under both readings"])
-quote(S, 102, "review r54 printed D47 with its failed gate named", ["review r54 printed the post hoc D47"],
+judge(S, 102, "consistency r14 put r41's narrowed line in findings", ["Consistency r14 put r41's narrowed"],
+      "findings.md:30-32 names the failed gate; commit 972a8c18 carries code audit r41 into findings",
+      "research/findings.md:30-32; git show 972a8c18",
+      "although gate G3 failed" in " ".join(DOC["FIND"][29:32]) and "code audits r40 and r41" in git("show", "-s", "--format=%s", "972a8c18"))
+quote(S, 103, "review r54 printed D47 with its failed gate named", ["review r54 printed the post hoc D47"],
       "results/h21/review-20261224-r54.md", (14, 16), ["stops the run when a gate check fails"])
-quote(S, 105, "D49 asks why the caption row ties B3-infraction and trails m23", ["asks why the caption row ties B3-infraction and trails m23"],
+quote(S, 106, "D49 asks why the caption row ties B3-infraction and trails m23", ["asks why the caption row ties B3-infraction and trails m23"],
       "results/h21/d49-h28-other-rivals/report.md", 1, ["tie B3-infraction and trail m23"])
-commit(S, 104, "D49 landed 20:25 PT in 932276a1", ["landed 20:25 PT, 932276a1"], "932276a1", ["d49"], "2026-12-24 20:25")
-num(S, 106, "CustomObstacles catch-up (P5)", ["+0.026", "0.012", "0.045"], [cu["point"], *cu["interval"]], P_D49 + " q1_shares.P5.catch_up")
-num(S, 107, "PedestriansOnRoad share of caption minus m23 (P5)", ["-0.077", "-0.116", "-0.025"], [pr["point"], *pr["interval"]],
+commit(S, 105, "D49 landed 20:25 PT in 932276a1", ["landed 20:25 PT, 932276a1"], "932276a1", ["d49"], "2026-12-24 20:25")
+num(S, 107, "CustomObstacles catch-up (P5)", ["+0.026", "0.012", "0.045"], [cu["point"], *cu["interval"]], P_D49 + " q1_shares.P5.catch_up")
+num(S, 108, "PedestriansOnRoad share of caption minus m23 (P5)", ["-0.077", "-0.116", "-0.025"], [pr["point"], *pr["interval"]],
     P_D49 + " q1_shares.P5.m23")
-judge(S, 107, "without that unit the caption row leads m23 at the point on all three pools", ["leads m23 at the point on all three fresh"],
+judge(S, 108, "without that unit the caption row leads m23 at the point on all three pools", ["leads m23 at the point on all three fresh"],
       {p: round(v["delta"], 4) for p, v in wo.items()}, P_D49, all(v["delta"] > 0 for v in wo.values()))
-quote(S, 108, "neither rival was H28's locked rival", ["neither of the two was H28's locked rival"], "results/h21/d49-h28-other-rivals/report.md",
+quote(S, 109, "neither rival was H28's locked rival", ["neither of the two was H28's locked rival"], "results/h21/d49-h28-other-rivals/report.md",
       7, ["B3-infraction and m23 were never H28's locked rival"])
-commit(S, 109, "code audit r42 landed 06:42 PT 2026-12-25 in 73916499", ["landed 06:42 PT 2026-12-25, 73916499"], "73916499",
+commit(S, 110, "code audit r42 landed 06:42 PT 2026-12-25 in 73916499", ["landed 06:42 PT 2026-12-25, 73916499"], "73916499",
        ["code audit r42"], "2026-12-25 06:42")
-quote(S, 110, "r42 recounts all 1,147 numbers within 2.8e-17 and keeps D49", ["1,147 numbers"], R42, (23, 25),
+quote(S, 111, "r42 recounts all 1,147 numbers within 2.8e-17 and keeps D49", ["1,147 numbers"], R42, (23, 25),
       ["1,147 numbers", "within 2.8e-17"])
-quote(S, 110, "a second seed changes three interval words, all on ends D49 named within 0.008 of 0", ["changes three"], R42, (27, 28),
+quote(S, 111, "a second seed changes three interval words, all on ends D49 named within 0.008 of 0", ["changes three"], R42, (27, 28),
       ["the word of three intervals", "D49 had named all", "within 0.008 of 0"])
-quote(S, 111, "two sentences contradicted D49's tables, one word change not named, one word rests on such an end",
+quote(S, 112, "two sentences contradicted D49's tables, one word change not named, one word rests on such an end",
       ["contradicted its own tables"], R42, (31, 37), ["Two prose sentences are", "wrong against D49's own tables", "not named", "one narrowed"])
-quote(S, 112, "consistency r15 applied r42's replacement text to D49's report", ["applied r42's"], "results/h21/consistency-20261225-r15/report.md",
+quote(S, 113, "consistency r15 applied r42's replacement text to D49's report", ["applied r42's"], "results/h21/consistency-20261225-r15/report.md",
       (44, 50), ["r42"])
-quote(S, 113, "the findings line and the mock paper's sentences on D49 need no change (r42's call)", ["need no change"], R42, (198, 200),
+quote(S, 114, "the findings line and the mock paper's sentences on D49 need no change (r42's call)", ["need no change"], R42, (198, 200),
       ["The findings line and the paper's sentences are right"], note="r42 noted one nit (the paper's seed sentence named no pool); review r56 scoped it")
-commit(S, 115, "D50 committed 06:29 PT 2026-12-25, a6612e95", ["committed 06:29 PT 2026-12-25, a6612e95"], "a6612e95", ["d50"], "2026-12-25 06:29")
-judge(S, 116, "D50 protocol e1da2892; removes each of the 100 pairs and rescores the stored groups", ["protocol e1da2892"],
+commit(S, 116, "D50 committed 06:29 PT 2026-12-25, a6612e95", ["committed 06:29 PT 2026-12-25, a6612e95"], "a6612e95", ["d50"], "2026-12-25 06:29")
+judge(S, 117, "D50 protocol e1da2892; removes each of the 100 pairs and rescores the stored groups", ["protocol e1da2892"],
       f"{D50['protocol_commit']}; pairs {D50['pool']['pairs']}", P_D50, D50["protocol_commit"] == "e1da2892" and D50["pool"]["pairs"] == 100)
-num(S, 117, "one pair left out: lead between", ["+0.013", "+0.031"], [qb["without_spread"]["min"], qb["without_spread"]["max"]],
+num(S, 118, "one pair left out: lead between", ["+0.013", "+0.031"], [qb["without_spread"]["min"], qb["without_spread"]["max"]],
     P_D50 + " Q_b.without_spread")
-judge(S, 117, "two FullyBlocked pairs hold up three quarters", ["three quarters of it"], f"share {qb['top_k']['shares']['2']:.3f}", P_D50,
+judge(S, 118, "two FullyBlocked pairs hold up three quarters", ["three quarters of it"], f"share {qb['top_k']['shares']['2']:.3f}", P_D50,
       0.7 <= qb["top_k"]["shares"]["2"] <= 0.8 and len(fb) == 2)
-num(S, 118, "three of FullyBlocked's four pairs gone", ["-0.034"], [gr["steps"][-1]["value"]], P_D50 + " Q_b.greedy")
-quote(S, 118, "mostly because a one-route B3-behaviour group then matches half of what is left of the unit", ["one-route B3-behaviour group"],
+num(S, 119, "three of FullyBlocked's four pairs gone", ["-0.034"], [gr["steps"][-1]["value"]], P_D50 + " Q_b.greedy")
+quote(S, 119, "mostly because a one-route B3-behaviour group then matches half of what is left of the unit", ["one-route B3-behaviour group"],
       "results/h21/d50-h28-pair-influence/report.md", (10, 14), ["single failing FullyBlocked route", "matches half of them"])
-quote(S, 119, "no interval was computed under any removal", ["no interval was computed"], "results/h21/d50-h28-pair-influence/report.md",
+quote(S, 120, "no interval was computed under any removal", ["no interval was computed"], "results/h21/d50-h28-pair-influence/report.md",
       (24, 26), ["every value here is a point estimate without an interval"])
-judge(S, 120, "D50 'is not yet in the mock paper, where it would raise the post hoc count from 49 to 50'", ["It is not yet in the mock paper"],
-      f"printed at {NEURIPS}:{D50_LINE}; count {COUNT_NOW}", NEU_SRC, COUNT_NOW == 49, note="stale at HEAD since review r56")
-commit(S, 122, "T2 landed 20:22 PT in 0f290b01", ["landed 20:22 PT, 0f290b01"], "0f290b01", ["test health t2"], "2026-12-24 20:22")
-quote(S, 122, "at 16ef150a: 1463 passed, 3 sandbox-only failures that pass outside", ["1463 passed"], T2, (16, 20),
+judge(S, 121, "D50 'is not yet in the mock paper, where it would raise the post hoc count from 49 to 50'", ["It is not yet in the mock paper"],
+      f"printed at {NEURIPS}:{D50_LINE}; count {COUNT_NOW}", NEU_SRC, COUNT_NOW == 49, note="stale since review r56 printed D50 (count 50); review r57 made it 51")
+commit(S, 123, "T2 landed 20:22 PT in 0f290b01", ["landed 20:22 PT, 0f290b01"], "0f290b01", ["test health t2"], "2026-12-24 20:22")
+quote(S, 123, "at 16ef150a: 1463 passed, 3 sandbox-only failures that pass outside", ["1463 passed"], T2, (16, 20),
       ["16ef150a | 1463 | 3", "The 3 failures alone, outside the sandbox"])
-quote(S, 123, "D45 to D48 rerun with no number moved", ["no number moved"], T2, (99, 104), ["| 995 | 0 |", "| 699 | 0 |", "| 3,819 | 0 |", "| 3,027 | 0 |"])
-quote(S, 124, "69 of 70 protocol commits pass; the 70th is a dangling hash with a reachable cherry-pick", ["69 of 70"], T2, (137, 142),
+quote(S, 124, "D45 to D48 rerun with no number moved", ["no number moved"], T2, (99, 104), ["| 995 | 0 |", "| 699 | 0 |", "| 3,819 | 0 |", "| 3,027 | 0 |"])
+quote(S, 125, "69 of 70 protocol commits pass; the 70th is a dangling hash with a reachable cherry-pick", ["69 of 70"], T2, (137, 142),
       ["70, in 66 reports | 69 | 1", "dangling hash", "cherry-pick"])
-quote(S, 125, "156 tests in results/h21/*/ outside testpaths", ["156 tests"], T2, (5, 6), ["22 test files (156 tests)", "collects only `tests/`"])
+quote(S, 126, "156 tests in results/h21/*/ outside testpaths", ["156 tests"], T2, (5, 6), ["22 test files (156 tests)", "collects only `tests/`"])
 
 # ================================================================ docs/research/comparison-table.md
 T = "TABLE"
@@ -591,13 +619,21 @@ judge(T, 129, "on H28 the caption lead is above 0 only at top-10 under every int
 
 # ================================================================ research/research-state.yaml
 Y = "STATE"
-judge(Y, 15, "H29 protocol locked 2026-12-24 (783bd31e), not started", ["protocol locked 2026-12-24 (783bd31e), not started"],
-      git("show", "-s", "--format=%h %ad", "--date=short", "783bd31e"), "git show 783bd31e",
-      git("show", "-s", "--format=%ad", "--date=short", "783bd31e") == "2026-12-24" and not (ROOT / "results/h29").exists())
-quote(Y, 15, "waits for Chris's drives on seeds 107 to 112, Jerry's SU approval and the power check", ["Jerry's SU approval"], H29, (172, 182),
-      ["Chris agrees", "Jerry approves the Savio cost", "The power check"])
-judge(Y, 17, "issue 9 comment 8044684355, 2026-12-24", ["comment 8044684355, 2026-12-24"], "commit 1b5607cf 2026-12-24 11:56 records the post",
-      "git show 1b5607cf; the comment itself was not read", False, note="comment id not checkable here (no GitHub access)", bad="U")
+judge(Y, 15, "H29 amended 2026-12-25 before any drive, not started", ["amended 2026-12-25 before any drive, not started"],
+      f"fddd4684 {am}", f"git show fddd4684; {H29}:3", am.startswith("2026-12-25") and not (ROOT / "results/h29").exists())
+num(Y, 15, "all 100 pairs on seeds 113 to 118", ["100", "113", "118"], [len(H29_PAIRS), H29_SEEDS[0], H29_SEEDS[-1]],
+    "configs/rollout/f2d-h29.manifest.json pair field; f2d-h29-tfpp-s113..s118.yaml seed", needles=["all 100 pairs on seeds 113 to 118"])
+quote(Y, 15, "in Jerry's account, about 1,600 to 2,000 SU (estimate)", ["about 1,600 to 2,000 SU (estimate)"], H29, (212, 214),
+      ["Every total here is an estimate", "about 1,600 to 2,000 SU"])
+quote(Y, 15, "waits for Jerry's yes to the cost and a Savio login", ["waits for Jerry's yes to the cost and a Savio login"], H29,
+      (197, 198), ["Jerry approves the Savio cost before the first array"],
+      note="true but shorter than STATUS.md:37-38, which also lists the TF++ install and the notice to Chris (gate 1, protocol.md:192)")
+quote(Y, 17, "Chris's open question for H29: private read by failure type, before the export", ["private read by failure type, before the export"],
+      H29, (194, 196), ["reading by failure type in private stays open", "step 3 waits for Chris's yes"])
+judge(Y, 17, "issue 9 comment 8044684355, item 2", ["comment 8044684355, item 2"],
+      "1b5607cf's state line listed the asks as 'use of round 2 drives, private read by type, whose account drives'",
+      "git show 1b5607cf; the comment itself was not read", False,
+      note="the comment id and its item numbering are not checkable here (GitHub API fails TLS in the sandbox)", bad="U")
 
 # ================================================================ output
 if LINE_ERRORS:
