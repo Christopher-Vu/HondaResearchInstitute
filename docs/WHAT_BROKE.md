@@ -8,6 +8,19 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-25 — Code audit r45: the post hoc D52's proposed line gave an untested reason, and "the same 100 pairs" where seven subsets hold 99
+
+Expected: the post hoc D52's proposed findings line states what D52 measured. What happened (code audit r45,
+`results/h21/code-audit-20261225-r45.md`, measured): it said that the interval narrows slowly "as expected when the same 100 pairs
+are resampled at every size", but the report itself calls that reason an inference that nothing in D52 tests, and the seven
+subsets drawn only from seeds 28 to 30 hold 99 pairs (`f2d-59` is missing). Its mean per size, +0.014 to +0.021, holds only under
+the scorer's empty-group rule; with emptied groups dropped it is +0.009 to +0.021. In the report one mean was printed +0.010 for a
+stored +0.00946, and "six later groups" move up on only 4 of the 15 subsets that lose B3-behaviour's fourth group. No number,
+interval or word of the answer changes. What we did: consistency r16 applied r45's replacement text to D52's report and its
+findings line. A reason that a protocol guessed belongs in a sentence that says it is untested.
+
+---
+
 ## 2026-12-25 — The post hoc D52's brief said D46 drops emptied groups, but D46's code keeps the first one in place
 
 Expected: the post hoc D52's brief described D46's rule for a seed subset as "empty groups dropped, first 10 distinct kept, as D46
@@ -16,10 +29,10 @@ does". What happened (D52, `docs/research/experiments/d52-h28-seed-count/protoco
 `first_distinct` keeps the first emptied group in its place as one of the 10 distinct groups and skips later ones as copies. On
 seed 27 alone B3-behaviour keeps groups of 56, 5, 0, 51, 5 and 30 routes. Only that rule reproduces D46, so the protocol made it
 primary before any number existed and scored the brief's rule as a secondary. The two rules move the lead by up to 0.010 and
-change no interval word. The mock paper's Appendix E says that the scorer skips groups that a seed cut leaves empty, which holds
-for every emptied group after the first. What we did: consistency r16 put the finding in the findings line and STATUS.md and left
-the mock's sentence for the next review. A brief's summary of another check's rule should be read against that check's code before
-a protocol copies it.
+change no interval word; code audit r45 found that under the dropped rule 8 of the gate's 10 D46 checks would fail. The mock
+paper's Appendix E says that the scorer skips groups that a seed cut leaves empty, which holds for every emptied group after the
+first. What we did: consistency r16 put the finding in the findings line and STATUS.md and left the mock's sentence for the next
+review. A brief's summary of another check's rule should be read against that check's code before a protocol copies it.
 
 ---
 

@@ -67,13 +67,14 @@ and the files tagged inline. This file only says what they mean together; every 
    then holds a quarter of that unit, and CustomObstacles' term (+0.043) is more than the whole lead; both directions hold
    whichever caption runs are the middle two (code audit r44). Under the majority rule the lead is +0.005, and the top-10
    lead includes 0 only when twin routes merge with their pair (+0.087 [-0.023, 0.172]).
-   Post hoc and descriptive (D52, protocol 273598c3, measured, `results/h21/d52-h28-seed-count/report.md`; not yet in the
-   NeurIPS mock paper, where it would raise the post hoc count from 51 to 52): scored on all 31 subsets of the five fresh
-   SimLingo seeds with the five-seed groups and units, caption minus B3-behaviour includes 0 on every subset (mean per size
-   +0.014 to +0.021; the five-seed point lies inside every smaller size's range), and its interval narrows more slowly than
-   1/sqrt(seeds) (mean width 0.124 on one seed, 0.089 on five; log-log slope -0.19), which the report reads, as an inference,
-   as every size resampling the same 100 pairs. Caption minus B3-infraction stays near 0 and minus m23 near -0.048 at every
-   size.
+   Post hoc and descriptive (D52, protocol 273598c3, measured, `results/h21/d52-h28-seed-count/report.md`; recounted by code
+   audit r45, `results/h21/code-audit-20261225-r45.md`; not yet in the NeurIPS mock paper, where it would raise the post hoc
+   count from 51 to 52): scored on all 31 subsets of the five fresh SimLingo seeds with the five-seed groups and units, caption
+   minus B3-behaviour includes 0 on every subset. Its mean per size is +0.014 to +0.021 when a group that a seed cut empties
+   keeps its place, as the scorer does, and +0.009 to +0.021 when such groups are dropped. The five-seed point lies inside
+   every smaller size's range under both. The interval narrows more slowly than 1/sqrt(seeds) (mean width 0.124 on one seed,
+   0.089 on five; log-log slope -0.19). The protocol guessed this because the same pairs are resampled at every size, but that
+   reason is not tested. Caption minus B3-infraction stays near 0 and minus m23 near -0.048 at every size.
 2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
    a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
    query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%

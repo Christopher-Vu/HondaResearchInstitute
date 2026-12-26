@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-25 PT 21:50 (consistency r16: review r56 and r57, cite audits r41 and r42, code audits r43 and r44, fact check F5 and the post hoc D51 and D52 carried into the documents outside the mock papers; H29 as amended at 18:30, unchanged here)
+Last updated: 2026-12-25 PT 21:50 (consistency r16: review r56 and r57, cite audits r41 and r42, code audits r43 to r45, fact check F5 and the post hoc D51 and D52 carried into the documents outside the mock papers; H29 as amended at 18:30, unchanged here)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -75,9 +75,10 @@ post hoc D49 (below, 932276a1) and health check T2 (below, 0f290b01) have landed
 (`results/h21/d51-h28-pair-collapsed/report.md`, b528a6a7) has landed (below). Code audit r44
 (`results/h21/code-audit-20261225-r44.md`, b0df70c4) has landed and keeps the post hoc D51, narrowed in wording (below). The post
 hoc D52 (`results/h21/d52-h28-seed-count/report.md`, 093ac176) has landed (below) and is not yet in the mock paper, where it would
-raise the post hoc count from 51 to 52. The research page's clip title and timeline and the status page's week block do not yet
-carry H28; consistency r16 proposes the edits for Jerry (its patch replaces r15's). Whether the live research page carries any of
-it was not checked.
+raise the post hoc count from 51 to 52. Code audit r45 (`results/h21/code-audit-20261225-r45.md`, b7f68bbd) has landed and keeps
+the post hoc D52, narrowed in wording (below). The research page's clip title and timeline and the status page's week block do not
+yet carry H28; consistency r16 proposes the edits for Jerry (its patch replaces r15's). Whether the live research page carries any
+of it was not checked.
 
 **Consistency r11 (~05:30 PT, `results/h21/consistency-20261224-r11/report.md`):** `research/findings.md`, this file and the
 comparison table now label H28's second description round post hoc, name H28 beside the caption row's SimLingo column, and
@@ -153,12 +154,17 @@ route level's runs 3 and 6 kept, the terms are +0.035 and -0.011). Consistency r
 
 **D52, post hoc and descriptive (landed 16:39 PT 2026-12-25, 093ac176):** D52 (`results/h21/d52-h28-seed-count/report.md`,
 protocol 273598c3) scores H28's caption lead on all 31 subsets of the five fresh SimLingo seeds, with the five-seed groups and
-units held fixed. Caption minus B3-behaviour includes 0 on every subset. Its mean per size runs from +0.014 to +0.021, and its
-mean interval width falls from 0.124 on one seed to 0.089 on five, more slowly than 1/sqrt(seeds) (log-log slope -0.19). Caption
-minus B3-infraction stays near 0 and minus m23 near -0.048 at every size. The brief said that empty groups are dropped "as D46
-does", but the post hoc D46's code keeps the first emptied group in place; the protocol made that rule primary, and the other rule
-changes no interval word. H28 stays `not_shown`. The post hoc D52 has no independent recount yet, and it is not yet in the mock
-paper, where it would raise the post hoc count from 51 to 52.
+units held fixed. Caption minus B3-behaviour includes 0 on every subset. Its mean per size runs from +0.014 to +0.021 when a group
+that a seed cut empties keeps its place, as the scorer does (+0.009 to +0.021 when such groups are dropped), and its mean interval
+width falls from 0.124 on one seed to 0.089 on five, more slowly than 1/sqrt(seeds) (log-log slope -0.19). Caption minus
+B3-infraction stays near 0 and minus m23 near -0.048 at every size. The brief said that empty groups are dropped "as D46 does",
+but the post hoc D46's code keeps the first emptied group in place; the protocol made that rule primary, and the other rule
+changes no interval word. H28 stays `not_shown`. It is not yet in the mock paper, where the post hoc D52 would raise the post hoc
+count from 51 to 52. **Code audit r45** (landed 21:43 PT, b7f68bbd; `results/h21/code-audit-20261225-r45.md`) recounts all 3,060
+numbers of the post hoc D52 with separate code (within 1.3e-15) and keeps it, narrowed in wording. Of 1,570 checks on its report,
+1,566 hold: one mean was misrounded, one count of groups was wrong, and two proposed lines said "the same 100 pairs" where seven
+subsets hold 99. It confirms the empty-group finding: under the dropped rule 8 of the gate's 10 checks against the post hoc D46
+would fail. Consistency r16 applied r45's replacement text to that report.
 
 **Health check T2 (landed 20:22 PT, 0f290b01; `results/h21/test-health-20261224-t2/report.md`, measured):** at 16ef150a the
 suite has no real failure (1463 passed, 3 sandbox-only failures that pass outside it); the post hoc D45 to D48 rerun with
