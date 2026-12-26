@@ -1076,6 +1076,8 @@ def exact_rows():
         (WHAT_BROKE, "fact check F5's entry on the rounded bound is there", "Judge an inequality on the unrounded value" in broke),
         ("research/research-state.yaml", "H28's note names D51 and code audit r43", "D51" in h28_note and "code audit r43" in h28_note),
         # round 16, after the merge: review r57, cite audit r42, code audit r44 of the post hoc D51 and the post hoc D52
+        ("docs/STATUS.md", "the Next paragraph names review r56, cite audit r41 and code audits r43 and r44 as landed",
+         all(landed(next_said, pattern) for pattern in (r"[Rr]eview r56\b", r"[Cc]ite audit r41\b", r"[Cc]ode audit r43\b", r"[Cc]ode audit r44\b"))),
         ("docs/STATUS.md", f"the Next paragraph opens with reviews r50 to r{latest_review()}", f"reviews r50 to r{latest_review()} put this" in next_line),
         ("docs/STATUS.md", "the Next paragraph names D52 as landed", landed(next_said, r"\bD52\b")),
         ("docs/STATUS.md", "names the reports of review r57, cite audit r42, code audit r44 and D52",
