@@ -8,18 +8,47 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-25 — The post hoc D52's brief said D46 drops emptied groups, but D46's code keeps the first one in place
+
+Expected: the post hoc D52's brief described D46's rule for a seed subset as "empty groups dropped, first 10 distinct kept, as D46
+does". What happened (D52, `docs/research/experiments/d52-h28-seed-count/protocol.md` and
+`results/h21/d52-h28-seed-count/report.md`, measured): D46's code does not drop an emptied group. After a seed cut,
+`first_distinct` keeps the first emptied group in its place as one of the 10 distinct groups and skips later ones as copies. On
+seed 27 alone B3-behaviour keeps groups of 56, 5, 0, 51, 5 and 30 routes. Only that rule reproduces D46, so the protocol made it
+primary before any number existed and scored the brief's rule as a secondary. The two rules move the lead by up to 0.010 and
+change no interval word. The mock paper's Appendix E says that the scorer skips groups that a seed cut leaves empty, which holds
+for every emptied group after the first. What we did: consistency r16 put the finding in the findings line and STATUS.md and left
+the mock's sentence for the next review. A brief's summary of another check's rule should be read against that check's code before
+a protocol copies it.
+
+---
+
+## 2026-12-25 — Code audit r44: the post hoc D51's per-unit sizes depend on which caption runs are the middle two
+
+Expected: the post hoc D51's per-unit story, read from D46's median-run split, compares the same caption runs at route and pair
+level. What happened (code audit r44, `results/h21/code-audit-20261225-r44.md`, measured): the split takes each level's own two
+middle runs, runs 3 and 6 at route level and runs 2 and 3 at pair level. With runs 3 and 6 kept, CustomObstacles' term is +0.035,
+not +0.043, and FullyBlocked's is -0.011, not -0.009. Both directions hold, and D51's report did not say this. r44 also found that
+the report gave CustomObstacles all of the offset to FullyBlocked's change, when it gives 72% of it and Animals (-0.013) moves the
+lead almost as much the other way. No number, interval or headline changes. What we did: consistency r16 applied r44's replacement
+text to D51's report and the findings line. Code audit r43 had asked the same of the post hoc D50's per-unit scores. A
+median-of-runs split should name its runs whenever two levels are compared.
+
+---
+
 ## 2026-12-25 — The post hoc D51's fixed headline read "sign flips" from a contrast 0.0002 below zero
 
-Expected: the post hoc D51's fixed headline, which rescores H28's groups with each Fail2Drive pair's seed copies counted
-once, says whether the caption row moves against its rivals. What happened (D51, `results/h21/d51-h28-pair-collapsed/report.md`,
-measured): the locked lead over B3-behaviour moved by +0.0007 (0.01 of its half-width), but the headline is "sign flips",
-because caption minus B3-infraction sat at -0.0002 and moved to +0.0038 (0.11 of its half-width), inside an interval that
-includes 0 at both levels. Under the same rule FullyBlocked turns against the caption row (term +0.014 to -0.009) through
-B3-behaviour's one-route `f2d-30` group, the group that the post hoc D50 found deciding the sign only after three pairs were
-removed. Separately, D51's proposed findings line printed the pair-level lead as +0.022, a second rounding of the report's
-+0.0215 for a stored +0.02146. What we did: consistency r16's findings line gives +0.021 [-0.049, 0.072] from `results.json` and
-says that the headline comes only from the B3-infraction contrast. A sign rule on a point needs a size beside it, and a
-three-decimal number should be rounded from the stored value, not from a four-decimal print.
+Expected: the post hoc D51's fixed headline, which rescores H28's groups with the seed copies of each Fail2Drive route counted once,
+says whether the caption row moves against its rivals. What happened (D51, `results/h21/d51-h28-pair-collapsed/report.md`,
+measured): the locked lead over B3-behaviour moved by +0.0007 (0.01 of its half-width), but the headline is "sign flips", because
+caption minus B3-infraction sat at -0.0002 and moved to +0.0038 (0.11 of its half-width), inside an interval that includes 0 at
+both levels. Under the same rule FullyBlocked turns against the caption row (term +0.014 to -0.009) through B3-behaviour's
+one-route `f2d-30` group, the group that the post hoc D50 found deciding the sign only after three pairs were removed. Separately,
+D51's report printed the pair-level lead as +0.022 in four places, a second rounding of its own +0.0215 for a stored +0.02146
+(review r57, code audit r44). What we did: consistency r16's findings line gives +0.021 [-0.049, 0.072] from `results.json` and
+says that the headline comes only from the B3-infraction contrast; it also applied code audit r44's fix to D51's report. A sign
+rule on a point needs a size beside it, and a three-decimal number should be rounded from the stored value, not from a
+four-decimal print.
 
 ---
 

@@ -51,20 +51,29 @@ and the files tagged inline. This file only says what they mean together; every 
    PedestriansOnRoad (share -0.077 [-0.116, -0.025] of -0.048; m23 scores 0.742 there); without that unit the caption row
    leads m23 at the point on all three fresh pools (+0.034 [-0.016, 0.080]; on seeds 30 + 31, +0.112 [0.040, 0.186]).
    Post hoc and descriptive (D50, protocol e1da2892, measured, `results/h21/d50-h28-pair-influence/report.md`; recounted by
-   code audit r43, `results/h21/code-audit-20261225-r43.md`; review r56 put it in the NeurIPS mock paper, which now counts 50
-   reported post hoc checks and at least eight more that it does not report): no single Fail2Drive pair carries H28's
-   five-seed lead (leaving one of 100 out leaves +0.013 to +0.031), but two FullyBlocked pairs hold up three quarters of it
-   (+0.015 of +0.021), and with three of that type's four pairs removed it is -0.034, mostly through a one-route B3-behaviour
-   group (groups fixed; the only such set of up to three pairs, by code audit r43's exhaustive search; both of code audit
-   r38's readings agree); CustomObstacles' share is spread over its ten pairs, which pull both ways.
-   Post hoc and descriptive (D51, protocol 63a1934e, measured, `results/h21/d51-h28-pair-collapsed/report.md`; not yet in
-   the NeurIPS mock paper, where it would raise the post hoc count from 50 to 51): when each Fail2Drive pair's seed copies
-   count once (D26's any-copy rule), the five-seed lead over B3-behaviour is +0.021 [-0.049, 0.072] (+0.021 [-0.027, 0.062]
-   by route), and caption minus m23 is -0.042 [-0.113, 0.045]. The protocol's fixed headline, "sign flips", comes only from
-   caption minus B3-infraction, which moves from -0.0002 to +0.004 [-0.030, 0.042]. FullyBlocked then counts against the
-   caption row (term +0.014 to -0.009), because B3-behaviour's one-route `f2d-30` group holds a quarter of that unit, and
-   CustomObstacles carries more than the whole lead (+0.043). Under the majority rule the lead is +0.005, and the top-10
+   code audit r43, `results/h21/code-audit-20261225-r43.md`; review r56 put it in the NeurIPS mock paper): no single
+   Fail2Drive pair carries H28's five-seed lead (leaving one of 100 out leaves +0.013 to +0.031), but two FullyBlocked pairs
+   hold up three quarters of it (+0.015 of +0.021), and with three of that type's four pairs removed it is -0.034, mostly
+   through a one-route B3-behaviour group (groups fixed; the only such set of up to three pairs, by code audit r43's
+   exhaustive search; both of code audit r38's readings agree); CustomObstacles' share is spread over its ten pairs, which
+   pull both ways.
+   Post hoc and descriptive (D51, protocol 63a1934e, measured, `results/h21/d51-h28-pair-collapsed/report.md`; recounted by
+   code audit r44, `results/h21/code-audit-20261225-r44.md`; review r57 put it in the NeurIPS mock paper, which now counts 51
+   reported post hoc checks and at least eight more that it does not report): when the seed copies of each Fail2Drive route
+   count once (D26's any-copy rule), the five-seed lead over B3-behaviour is +0.021 [-0.049, 0.072], as at route level
+   (+0.021 [-0.027, 0.062]). The protocol's fixed headline, "sign flips", comes only from caption minus B3-infraction, which
+   moves from -0.0002 to +0.004 [-0.030, 0.042]; the caption row still trails m23 at the point (-0.042 [-0.113, 0.045]). But
+   FullyBlocked turns against the caption row (term +0.014 to -0.009), mostly because B3-behaviour's one-route `f2d-30` group
+   then holds a quarter of that unit, and CustomObstacles' term (+0.043) is more than the whole lead; both directions hold
+   whichever caption runs are the middle two (code audit r44). Under the majority rule the lead is +0.005, and the top-10
    lead includes 0 only when twin routes merge with their pair (+0.087 [-0.023, 0.172]).
+   Post hoc and descriptive (D52, protocol 273598c3, measured, `results/h21/d52-h28-seed-count/report.md`; not yet in the
+   NeurIPS mock paper, where it would raise the post hoc count from 51 to 52): scored on all 31 subsets of the five fresh
+   SimLingo seeds with the five-seed groups and units, caption minus B3-behaviour includes 0 on every subset (mean per size
+   +0.014 to +0.021; the five-seed point lies inside every smaller size's range), and its interval narrows more slowly than
+   1/sqrt(seeds) (mean width 0.124 on one seed, 0.089 on five; log-log slope -0.19), which the report reads, as an inference,
+   as every size resampling the same 100 pairs. Caption minus B3-infraction stays near 0 and minus m23 near -0.048 at every
+   size.
 2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
    a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
    query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%
