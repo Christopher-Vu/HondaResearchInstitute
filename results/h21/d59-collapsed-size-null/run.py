@@ -242,7 +242,8 @@ def readings_of(pool: str, runs: dict, units: dict, checked: dict, null: dict) -
 
 
 def q1_headline(per_row: dict) -> str:
-    lost = [row for row, c in per_row.items() if c["change"] != "kept"]
+    """Counts rows whose collapsed answer is above, not rows whose answer is unchanged (three-seed img-mean-allseq was not)."""
+    lost = [row for row, c in per_row.items() if c["answer"] != ABOVE]
     if not lost:
         return "every row still scores above its own-shape null"
     return f"{len(per_row) - len(lost)} of {len(per_row)} rows still score above their own-shape null; not: {', '.join(lost)}"
