@@ -1,0 +1,71 @@
+Seed 58 against D58: 3255 numbers, largest difference 0 (contrast H28: caption minus B3_infraction top10 mean); 939 words, flags and sets, 0 differ
+
+Seed 52 against D58 (seed 58), 10,000 draws each: 1865 numbers with an SE; largest gap 5.00 combined SEs (H27 j09 top10 F2D_BadParking share); 93 above 2, 10 above 3
+  largest absolute gaps: real 0.00000, mu 0.00037, nu 0.00045, sd 0.00036, nu_D 0.00000, mu_D 0.00000, M_D 0.00000, A 0.00037, S 0.00033, E 0.00045, M 0.00045, B 0.00363, R 0.00363, unit real 0.00000, unit mu 0.00212, unit nu 0.01090, unit sd 0.00172, unit a 0.00212, unit b 0.01090, share 0.00954
+  word, carrier-set and answer changes: 1
+    H27 B3_behaviour rank_averaged F2D_ConstructionPedestrian: holds a small part or none (0.2132) -> holds a large part (0.2173)
+  Carrier set kept under resampling of seed 58's draws (fraction of 200), lowest five:
+    H27_three_seed m40 rank_averaged: 0.95
+    H21b m40 rank_averaged: 0.96
+    H21b B3_behaviour rank_averaged: 1.00
+    H21b B3_behaviour top10: 1.00
+    H21b B3_infraction rank_averaged: 1.00
+
+Monte Carlo SE of one 10,000-draw stream (seed 58, resampled 200 times), range over all fields:
+  nu: 0.000033 to 0.000187
+  A: 0.000025 to 0.000162
+  S: 0.000018 to 0.000135
+  B: 0.000000 to 0.001880
+  mu_u: 0.000059 to 0.000510
+  nu_u: 0.000000 to 0.005419
+  shares: 0.000100 to 0.003812
+
+Committed per-unit parts against the studies' own margins (27 rank-averaged row-cells, read from D54 to D57's results.json, no recount):
+  largest |parts vs real-mean|: 5.55e-17
+  largest |parts + skew vs margin|: 5.55e-17
+  largest |unit reals vs row|: 2.78e-17
+  largest |margin vs real-median|: 0.00e+00
+
+Recount identity (seed 58, every cell, row and metric): |A + S + E - M_D| <= 7.7e-15; |mean a_u - A| <= 0.0e+00; |mean real_u - real| <= 5.6e-17
+  median-split remainder R, primary rank-averaged: -0.0075 to -0.0007, |R| > 0.001 in 13 of 15; top-10 -0.0147 to -0.0014, 15 of 15
+  skew S: rank-averaged +0.0001 to +0.0029; both metrics +0.0001 to +0.0047
+
+Answers from the brief's median split (seed 58) against the mean split:
+  Q1 H21b: the named units do not carry it (mean split: the named units do not carry it; PedestriansOnRoad 0.421 against 0.436)
+  Q1 H21b_named: PedestriansOnRoad and the route-L8 units together carry it (mean split: PedestriansOnRoad and the route-L8 units together carry it; PedestriansOnRoad 0.472 against 0.468)
+  Q1 H27: the named units do not carry it (mean split: the named units do not carry it; PedestriansOnRoad -0.018 against -0.063)
+  Q1 H27_three_seed: PedestriansOnRoad carries m23's margin (mean split: PedestriansOnRoad carries m23's margin; PedestriansOnRoad 0.785 against 0.801)
+  Q2: holds a large part (0.363; mean split 0.365); carriers ['F2D_CustomObstacles', 'F2D_PedestriansOnRoad'] against ['F2D_CustomObstacles', 'F2D_PedestriansOnRoad']
+  Q3 caption: read on fewer than two pools (mean split: read on fewer than two pools); median-split cells {'H28': ['F2D_CustomObstacles', 'F2D_PedestriansOnRoad']}
+  Q3 B3_behaviour: different carriers (mean split: different carriers); median-split cells {'H28': ['F2D_PedestrianCrowd', 'F2D_PedestriansOnRoad', 'F2D_Animals'], 'H21b': ['F2D_RightConstruction'], 'H27': ['F2D_BadParking', 'F2D_ConstructionPedestrian']}
+  Q3 B3_infraction: a shared carrier (mean split: a shared carrier); median-split cells {'H28': ['F2D_CustomObstacles', 'F2D_PedestriansOnRoad'], 'H21b': ['F2D_Animals', 'F2D_CustomObstacles'], 'H27': ['F2D_CustomObstacles', 'F2D_PedestriansOnRoad']}
+  Q3 m23: different carriers (mean split: different carriers); median-split cells {'H21b': ['F2D_PedestriansOnRoad', 'F2D_RightConstruction'], 'H27': ['F2D_ConstructionPedestrian', 'F2D_BadParking']}
+  Q3 m40: different carriers (mean split: different carriers); median-split cells {'H21b': ['F2D_RightConstruction', 'F2D_BadParking'], 'H27': ['F2D_PedestriansOnRoad']}
+  Q3 j09: a shared carrier (mean split: a shared carrier); median-split cells {'H21b': ['F2D_BadParking', 'F2D_Animals', 'F2D_PedestriansOnRoad'], 'H27': ['F2D_PedestriansOnRoad', 'F2D_Animals']}
+  Q3 query-mean: read on fewer than two pools (mean split: read on fewer than two pools); median-split cells {'H27': ['F2D_PedestriansOnRoad']}
+  Q3 img-mean-allseq: read on fewer than two pools (mean split: read on fewer than two pools); median-split cells {'H27': ['F2D_Animals']}
+  Where the median split's carriers differ from the mean split's (every cell, rank-averaged):
+    H21b m40: mean ['F2D_RightConstruction'] (0.5010) median ['F2D_RightConstruction', 'F2D_BadParking'] (0.7214)
+    H21b j09: mean ['F2D_BadParking', 'F2D_Animals'] (0.5040) median ['F2D_BadParking', 'F2D_Animals', 'F2D_PedestriansOnRoad'] (0.7091)
+    H27_three_seed m40: mean ['F2D_BadParking'] (0.5010) median ['F2D_BadParking', 'F2D_PedestriansOnRoad'] (0.8106)
+
+Edge marks (seed 58, rank-averaged), protocol rule against D58's:
+  H28 B3_behaviour Animals share 0.2156 holds a large part (edge)
+  H21b m40 carriers ['RightConstruction'] sum 0.5010: protocol edge True, sum before the last carrier within 0.01 False
+  H21b m40 BadParking share 0.2522 holds a large part (edge)
+  H21b m40 RightConstruction share 0.5010 carries the margin (edge)
+  H21b j09 carriers ['BadParking', 'Animals'] sum 0.5040: protocol edge True, sum before the last carrier within 0.01 False
+  H21b j09 Animals share 0.2516 holds a large part (edge)
+  H21b j09 BadParking share 0.2524 holds a large part (edge)
+  H27 m23 FullyBlocked share 0.2171 holds a large part (edge)
+  H27 j09 carriers ['PedestriansOnRoad', 'Animals'] sum 0.5099: protocol edge True, sum before the last carrier within 0.01 False
+  H27 B3_behaviour ConstructionPedestrian share 0.2132 holds a small part or none (edge)
+  H27 B3_infraction Animals share 0.2102 holds a small part or none (edge)
+  H27_three_seed m40 carriers ['BadParking'] sum 0.5010: protocol edge True, sum before the last carrier within 0.01 False
+  H27_three_seed m40 BadParking share 0.5010 carries the margin (edge)
+
+Input files against D56's and D57's recorded sha256: 35 files, 0 differ []
+
+Seed 58 gates: G1 204 values, largest 0.0e+00, failed []; G2 258 values, largest {'check': 'H21b m23 unit F2D_Animals mu_u-mu_D,u', 'difference': 0.0006450816455145364, 'bound': 0.0014494169963555268}, failed []; largest |E| {'rank_averaged': 0.0003533918773659106, 'top10': 0.0004779601274795958}, largest |mu - mu_D| {'rank_averaged': 0.00023421427456685184, 'top10': 0.0003661737861457848}; shapes kept in every checked draw True; middle-run ties 0; 126.0 s
+
+Seed 52 gates: G1 204 values, largest 0.0e+00, failed []; G2 258 values, largest {'check': 'H27_three_seed m40 unit F2D_RightConstruction mu_u-mu_D,u', 'difference': 0.001001690018639076, 'bound': 0.002237923040507067}, failed []; largest |E| {'rank_averaged': 0.00030618174012268795, 'top10': 0.0005632449292122255}, largest |mu - mu_D| {'rank_averaged': 0.0002554111384017177, 'top10': 0.0004930252155017634}; shapes kept in every checked draw True; middle-run ties 0; 126.5 s

@@ -71,6 +71,31 @@ file. Protocol 666146c8 was committed alone first
   Carlo error, and the collapse equals D26's code and committed points. After the first run, the code's Q1 headline was fixed to
   count rows that score above, not rows whose word is unchanged; this changed only the three-seed headline (see the report's
   "Deviation"). A one-line proposal for `research/findings.md` is in the report and is not applied.
+## 2026-12-27 — Code audit r52: D58's per-unit split holds; its "fresh seeds" headline needs a scope
+
+D58 asked which scoring units carry each row's *margin*, the row's real score minus the median of a null that keeps the row's
+own group shapes and fills them with random failing routes. This laptop session audited it
+([report](../results/h21/code-audit-20261226-r52.md)). The call is **keep, with corrections in wording**.
+
+- **The order and the code hold.** The protocol was committed alone (953c276e), 3.5 minutes before `run.py`, and `run.py` does
+  what it says. Three small deviations (an extra edge clause, an ordered comparison where the protocol means a set, an extra Q1
+  flag) change nothing on either stream I drew.
+- **The recount agrees.** My own code, which imports only the locked scorer and its loaders, reproduces all 3,255 numbers and
+  939 words of D58's `results.json` exactly on D58's random seed (58). On a fresh seed (52) no carrier set and no answer
+  changes. One unit word flips, on a share D58 had marked as near its bound (0.213 against 0.214). The largest gap, H27 j09's
+  BadParking null mean, I checked against 30 more random streams: it is two tail streams, not a fault, and it moves no word.
+- **The change from per-unit medians to per-unit means was declared before any D58 number,** but the mean split's shares were
+  already readable from the earlier studies' files. Medians do not add (the leftover passes 0.001 in 13 of 15 cells), and
+  reading every word from the median split gives the same answers to all three questions (measured).
+- **Every number in D58's report checks out** (565 checks). Seven lines need wording fixes. The main one: "not the same units on
+  the dev pool and on fresh seeds" is true of H27's locked two-seed pool, but on the three-seed pool, which is also fresh,
+  PedestriansOnRoad carries m23's margin (0.80), as on the dev pool. D58's own journal title above has the same gap. Proposed
+  lines for the report and for `research/findings.md` are in the audit, not applied.
+- **Look 24 is right** for D58 (M1's 18 plus r47, D54, r48, D55 and r49; r64 and F9 kept 23). My seed-58 run only rereads it.
+  My seed-52 stream on H28's pool reads nothing new, but under M1's rule a new random stream is a look, and code audits r48 and
+  r49 counted theirs (looks 21 and 23). The brief asked me to call it a rereading; I did, and left the count to the next review.
+
+Unfinished: the proposed lines are not applied, and whether this audit's seed-52 stream is look 25 is open.
 
 ## 2026-12-26 — Cite audit r49: CARLA, Gupta et al., Fail2Drive and SimLingo hold in their full texts
 
