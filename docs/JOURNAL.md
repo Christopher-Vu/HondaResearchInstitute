@@ -70,6 +70,29 @@ F8's script).
 - **Found, not fixed (not printed text).** D57 landed on main after r63 and is not printed, so ten checks are now unreported. The
   printed "at least nine" still holds as a floor, but r63's source tags say "only D49 to D56". D57 scores H27's rows on drives
   that H28's seeds 27 to 29 share. Whether that makes it a look at H28's pool is left for review r64 to decide.
+## 2026-12-26 — Code audit r51: D57's H27 null holds; m23 and behaviour clear their shape by small margins, not "only just"
+
+D57 gave the seven rows of H27's locked two-seed read (SimLingo seeds 27 and 28) a *size-matched null*: each row's own groups,
+with the same places, the same route count on every seed and the same overlaps, filled with random failing routes from the same
+seed. Code audit r51 checked it with code of its own ([audit](../results/h21/code-audit-20261226-r51.md),
+[recount folder](../results/h21/code-audit-20261226-r51/)). The call is **keep, with corrections in wording**. Post hoc and
+descriptive; H27 stays `no_conclusion`.
+
+- **The order and the code hold.** The protocol (390d39b3) was committed alone, 116 seconds before `run.py`, and has not
+  changed. `run.py` matches it item by item, and a rerun gives the same `results.json`.
+- **The recount agrees** (measured). It imports none of D57's, D56's, D55's or D54's code. On D57's seed it gives all 1,202
+  compared fields exactly. On two fresh seeds (51, and 5151 with 100,000 draws) no answer word and no margin word changes. d,
+  m23's margin over its null minus behaviour's, stays at +0.006, 28 Monte Carlo standard errors inside the 0.01 band.
+  img-mean-allseq's three-seed share stays near 0.041, 8 standard errors above the 0.025 line. m23's "2 of 10,000" is 32 of
+  100,000, so a fresh stream would print "above every null draw" about 4% of the time. One secondary place word changes: on
+  100,000 draws, 1 draw reaches j09's three-seed top-10 score.
+- **Every number in the report holds** (339 checks). Five lines of plain language go too far. m23 and behaviour do not clear
+  their nulls "only just": their tail shares are far below the line; it is their margins (+0.032 and +0.026) that are the two
+  smallest of the seven. "Almost all on PedestriansOnRoad" is 80% of m23's three-seed margin. The proposed findings line leaves
+  out m40, which is also in the top tail. The D57 entry below uses the first two phrases; the numbers here replace them.
+
+Unfinished: the replacement lines for D57's report and for `research/findings.md` are in the audit and not applied.
+
 ## 2026-12-26 — D57: on fresh seeds 27 and 28, m23 and behaviour clear their own shape by about the same small margin
 
 H27 is SimLingo's fresh two-seed pool (seeds 27 and 28). Its locked read is `no_conclusion`, with m23 at 1.27 times the random
