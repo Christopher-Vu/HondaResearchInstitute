@@ -1,0 +1,28 @@
+nice: setpriority: Operation not permitted
+gate passed: 80 values, largest difference 5.55e-17; locked scorer largest difference 0.00e+00
+primary rank_averaged m23: real 0.1900; null median 0.0939 [0.0825, 0.1149] max 0.1434; at or above 0 (ties 0) above every null draw; margin +0.0960; B1 0.0901 at or above 6899
+primary rank_averaged m40: real 0.1680; null median 0.0914 [0.0804, 0.1104] max 0.1387; at or above 0 (ties 0) above every null draw; margin +0.0766; B1 0.0901 at or above 5673
+primary rank_averaged j09: real 0.1332; null median 0.0961 [0.0860, 0.1091] max 0.1237; at or above 0 (ties 0) above every null draw; margin +0.0371; B1 0.0901 at or above 8593
+primary rank_averaged B3_behaviour: real 0.1330; null median 0.0902 [0.0806, 0.1087] max 0.1267; at or above 0 (ties 0) above every null draw; margin +0.0428; B1 0.0901 at or above 5018
+primary rank_averaged B3_infraction: real 0.2142; null median 0.0951 [0.0828, 0.1116] max 0.1354; at or above 0 (ties 0) above every null draw; margin +0.1191; B1 0.0901 at or above 7631
+primary rank_averaged m23 vs B3_behaviour: lead +0.0570 = d +0.0532 + gap +0.0038; m23's margin is the larger
+primary top10 m23: real 0.2381; null median 0.1064 [0.0885, 0.1340] max 0.1771; at or above 0 (ties 0) above every null draw; margin +0.1318; B1 0.1138 at or above 2702
+primary top10 m40: real 0.2242; null median 0.1035 [0.0841, 0.1333] max 0.1761; at or above 0 (ties 0) above every null draw; margin +0.1207; B1 0.1138 at or above 2219
+primary top10 j09: real 0.1648; null median 0.1093 [0.0940, 0.1305] max 0.1651; at or above 1 (ties 0) in the null's top tail; margin +0.0555; B1 0.1138 at or above 3195
+primary top10 B3_behaviour: real 0.1657; null median 0.1010 [0.0859, 0.1268] max 0.1593; at or above 0 (ties 0) above every null draw; margin +0.0647; B1 0.1138 at or above 1342
+primary top10 B3_infraction: real 0.2580; null median 0.1024 [0.0865, 0.1269] max 0.1566; at or above 0 (ties 0) above every null draw; margin +0.1555; B1 0.1138 at or above 1507
+primary top10 m23 vs B3_behaviour: lead +0.0725 = d +0.0670 + gap +0.0054; m23's margin is the larger
+named rank_averaged m23: real 0.2884; null median 0.1090 [0.0988, 0.1376] max 0.1929; at or above 0 (ties 0) above every null draw; margin +0.1794; B1 0.0955 at or above 9987
+named rank_averaged m40: real 0.1992; null median 0.1065 [0.0967, 0.1324] max 0.1804; at or above 0 (ties 0) above every null draw; margin +0.0927; B1 0.0955 at or above 9879
+named rank_averaged j09: real 0.1871; null median 0.1131 [0.0994, 0.1339] max 0.1718; at or above 0 (ties 0) above every null draw; margin +0.0741; B1 0.0955 at or above 9979
+named rank_averaged B3_behaviour: real 0.1157; null median 0.1063 [0.0960, 0.1325] max 0.1742; at or above 1684 (ties 0) inside the null; margin +0.0094; B1 0.0955 at or above 9814
+named rank_averaged B3_infraction: real 0.2523; null median 0.1098 [0.0929, 0.1348] max 0.1693; at or above 0 (ties 0) above every null draw; margin +0.1424; B1 0.0955 at or above 9446
+named rank_averaged m23 vs B3_behaviour: lead +0.1727 = d +0.1700 + gap +0.0027; m23's margin is the larger
+named top10 m23: real 0.3946; null median 0.1189 [0.1018, 0.1584] max 0.2356; at or above 0 (ties 0) above every null draw; margin +0.2757; B1 0.1191 at or above 4950
+named top10 m40: real 0.3102; null median 0.1128 [0.0979, 0.1561] max 0.2018; at or above 0 (ties 0) above every null draw; margin +0.1974; B1 0.1191 at or above 3780
+named top10 j09: real 0.2983; null median 0.1235 [0.1043, 0.1547] max 0.2148; at or above 0 (ties 0) above every null draw; margin +0.1748; B1 0.1191 at or above 6446
+named top10 B3_behaviour: real 0.1523; null median 0.1158 [0.0993, 0.1511] max 0.1973; at or above 220 (ties 0) in the null's top tail; margin +0.0365; B1 0.1191 at or above 3886
+named top10 B3_infraction: real 0.2869; null median 0.1159 [0.0950, 0.1502] max 0.2306; at or above 0 (ties 0) above every null draw; margin +0.1710; B1 0.1191 at or above 3937
+named top10 m23 vs B3_behaviour: lead +0.2424 = d +0.2392 + gap +0.0032; m23's margin is the larger
+overlap check: {"draws": 100, "m23": {"kept": 100, "moved": 100, "control_kept": 0, "control_sizes_kept": 100}, "m40": {"kept": 100, "moved": 100, "control_kept": 0, "control_sizes_kept": 100}, "j09": {"kept": 100, "moved": 100, "control_kept": 0, "control_sizes_kept": 100}, "B3_behaviour": {"kept": 100, "moved": 100, "control_kept": 0, "control_sizes_kept": 100}, "B3_infraction": {"kept": 100, "moved": 100, "control_kept": 0, "control_sizes_kept": 100}}
+answers: {"per_row": {"m23": "the row scores above its own group sizes", "m40": "the row scores above its own group sizes", "j09": "the row scores above its own group sizes", "B3_behaviour": "the row scores above its own group sizes", "B3_infraction": "the row scores above its own group sizes"}, "margins": "m23's margin is the larger", "task_cell_named_top10": "m23's margin is the larger"}  seconds 9.0
