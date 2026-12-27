@@ -1,0 +1,37 @@
+['H28'] drawn, 41 s
+['H21b', 'H21b_named'] drawn, 76 s
+['H27'] drawn, 99 s
+['H27_three_seed'] drawn, 126 s
+G1: 204 values, largest 0.00e+00, failed []
+G2: 258 values, largest {'check': 'H21b m23 unit F2D_Animals mu_u-mu_D,u', 'difference': 0.0006450816455145364, 'bound': 0.0014494169963555268}, failed []
+shape kept: {'H28': {'caption': '20 of 20', 'B3_behaviour': '20 of 20', 'B3_infraction': '20 of 20'}, 'H21b': {'m23': '20 of 20', 'm40': '20 of 20', 'j09': '20 of 20', 'B3_behaviour': '20 of 20', 'B3_infraction': '20 of 20'}, 'H27': {'m23': '20 of 20', 'm40': '20 of 20', 'j09': '20 of 20', 'B3_behaviour': '20 of 20', 'B3_infraction': '20 of 20', 'query-mean': '20 of 20', 'img-mean-allseq': '20 of 20'}, 'H27_three_seed': {'m23': '20 of 20', 'm40': '20 of 20', 'j09': '20 of 20', 'B3_behaviour': '20 of 20', 'B3_infraction': '20 of 20', 'query-mean': '20 of 20', 'img-mean-allseq': '20 of 20'}}; middle-run ties: 0
+H28 caption: M_D +0.0948 A +0.0948 S +0.0001 E -0.0000 B +0.0957 R -0.0009; CustomObstacles 0.365, PedestriansOnRoad 0.195
+H28 B3_behaviour: M_D +0.0774 A +0.0765 S +0.0009 E -0.0000 B +0.0798 R -0.0023; PedestrianCrowd 0.248, PedestriansOnRoad 0.228, Animals 0.216
+H28 B3_infraction: M_D +0.0944 A +0.0940 S +0.0003 E +0.0000 B +0.0966 R -0.0023; CustomObstacles 0.323, PedestriansOnRoad 0.257
+H21b m23: M_D +0.0960 A +0.0948 S +0.0011 E +0.0001 B +0.1019 R -0.0059; PedestriansOnRoad 0.436, RightConstruction 0.307
+H21b m40: M_D +0.0766 A +0.0757 S +0.0011 E -0.0002 B +0.0835 R -0.0068; RightConstruction 0.501
+H21b j09: M_D +0.0369 A +0.0366 S +0.0005 E -0.0002 B +0.0393 R -0.0024; BadParking 0.252, Animals 0.252
+H21b B3_behaviour: M_D +0.0427 A +0.0417 S +0.0011 E -0.0001 B +0.0474 R -0.0047; RightConstruction 0.590
+H21b B3_infraction: M_D +0.1192 A +0.1187 S +0.0006 E -0.0000 B +0.1215 R -0.0023; Animals 0.342, CustomObstacles 0.283
+H21b_named m23: M_D +0.1795 A +0.1766 S +0.0029 E -0.0000 B +0.1820 R -0.0025; Wall 0.483, PedestriansOnRoad 0.468
+H21b_named m40: M_D +0.0927 A +0.0902 S +0.0025 E -0.0000 B +0.0951 R -0.0024; Wall 0.739
+H21b_named j09: M_D +0.0738 A +0.0733 S +0.0009 E -0.0004 B +0.0748 R -0.0010; Wall 0.687
+H21b_named B3_behaviour: M_D +0.0096 A +0.0073 S +0.0023 E +0.0001 B +0.0111 R -0.0014; margin too small to split
+H21b_named B3_infraction: M_D +0.1424 A +0.1415 S +0.0011 E -0.0001 B +0.1445 R -0.0021; CustomObstacles 0.475, PedestriansOnRoad 0.330
+H27 m23: M_D +0.0316 A +0.0310 S +0.0006 E +0.0001 B +0.0384 R -0.0068; ConstructionPedestrian 0.461, BadParking 0.363
+H27 m40: M_D +0.0390 A +0.0376 S +0.0013 E +0.0001 B +0.0397 R -0.0007; PedestriansOnRoad 0.572
+H27 j09: M_D +0.0603 A +0.0599 S +0.0005 E -0.0001 B +0.0623 R -0.0021; PedestriansOnRoad 0.344, Animals 0.166
+H27 B3_behaviour: M_D +0.0256 A +0.0248 S +0.0009 E -0.0000 B +0.0331 R -0.0075; BadParking 0.431, ConstructionPedestrian 0.213
+H27 B3_infraction: M_D +0.0888 A +0.0882 S +0.0005 E +0.0001 B +0.0925 R -0.0036; CustomObstacles 0.360, PedestriansOnRoad 0.258
+H27 query-mean: M_D +0.0736 A +0.0725 S +0.0012 E -0.0000 B +0.0798 R -0.0061; PedestriansOnRoad 0.796
+H27 img-mean-allseq: M_D +0.0662 A +0.0656 S +0.0008 E -0.0001 B +0.0701 R -0.0038; Animals 0.676
+H27_three_seed m23: M_D +0.1468 A +0.1458 S +0.0010 E +0.0001 B +0.1508 R -0.0040; PedestriansOnRoad 0.801
+H27_three_seed m40: M_D +0.0829 A +0.0816 S +0.0014 E -0.0001 B +0.0865 R -0.0036; BadParking 0.501
+H27_three_seed j09: M_D +0.0560 A +0.0554 S +0.0006 E +0.0001 B +0.0576 R -0.0016; PedestriansOnRoad 0.550
+H27_three_seed B3_behaviour: M_D +0.0658 A +0.0645 S +0.0016 E -0.0002 B +0.0688 R -0.0029; PedestriansOnRoad 0.421, RightConstruction 0.255
+H27_three_seed B3_infraction: M_D +0.0895 A +0.0888 S +0.0005 E +0.0001 B +0.0927 R -0.0033; CustomObstacles 0.467, PedestriansOnRoad 0.386
+H27_three_seed query-mean: M_D +0.1454 A +0.1443 S +0.0011 E -0.0000 B +0.1502 R -0.0048; PedestriansOnRoad 0.521
+H27_three_seed img-mean-allseq: M_D +0.0163 A +0.0151 S +0.0011 E +0.0000 B +0.0185 R -0.0023; CustomObstacles 0.847
+answers: Q1 H21b the named units do not carry it; H21b_named PedestriansOnRoad and the route-L8 units together carry it; H27 the named units do not carry it; H27_three_seed PedestriansOnRoad carries m23's margin | Q2 0.365 holds a large part | Q3 caption read on fewer than two pools; B3_behaviour different carriers; B3_infraction a shared carrier; m23 different carriers; m40 different carriers; j09 a shared carrier; query-mean read on fewer than two pools; img-mean-allseq read on fewer than two pools
+answers_median_split: Q1 H21b the named units do not carry it; H21b_named PedestriansOnRoad and the route-L8 units together carry it; H27 the named units do not carry it; H27_three_seed PedestriansOnRoad carries m23's margin | Q2 0.363 holds a large part | Q3 caption read on fewer than two pools; B3_behaviour different carriers; B3_infraction a shared carrier; m23 different carriers; m40 different carriers; j09 a shared carrier; query-mean read on fewer than two pools; img-mean-allseq read on fewer than two pools
+seconds 126.0
