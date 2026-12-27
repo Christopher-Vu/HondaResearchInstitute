@@ -54,6 +54,34 @@ side document ([report](../results/h21/factcheck-f10/report.md)).
   23" is one behind. D58 and D59 have protocols and are not printed, so the mock's "at least nine not" floor is at least eleven.
 
 The side mock still builds: 9 pages, 0 undefined references, the same text as the committed PDF.
+## 2026-12-27 — Review r66: the mock paper prints D59, counts 25 looks at H28's pool, and leaves D58 unprinted
+
+Round 66 of the hostile NeurIPS review of the mock paper ([review](../results/h21/review-20261227-r66.md)). A "look" is any analysis
+made after H28's locked caption result that computed a new number on that pool; the paper prints how many there were, so that a
+reader can weigh the post hoc numbers against them.
+
+- **Looks 24 and 25 were added to the ledger first**, in their own commit before the paper changed, as the project's rule asks.
+  Look 24 is D58, which split each margin over random groups by failure type. Look 25 is code audit r52's second random stream on
+  the same pool: the ledger's rule counts any new random stream, as it did for earlier audits. The paper now says "at least 25"
+  (measured count 25; 20 under a narrower rule that drops reruns whose only change is the random stream). All 14 looks that put an
+  interval on the locked lead still include 0, and H28 stays `not_shown`.
+- **D57 and its audit r51 are not counted as looks.** Their three-seed cell does use the same routes and the same rival groups as
+  H28's seeds-27-to-29 read (checked: equal scores), but they never score the caption row. Code audit r47 defined H28's pool as the
+  caption row on those seeds, and this round keeps that definition. Counted on routes alone, the floor would be 28, so "at least 25"
+  holds either way.
+- **D59 is printed** in Appendix E, post hoc and descriptive. When each Fail2Drive pair's seed copies count once, B3-behaviour and
+  m40 no longer sit in the top 2.5% of their own random groups on fresh seeds 27 and 28 (283 and 3,760 of 10,000 draws reach them),
+  and behaviour's margin is larger than m23's by 0.004, where D57 had m23's larger by 0.006. H27's locked `no_conclusion` stands.
+  The reported post hoc count goes from 56 to 57.
+- **D58 is not printed**, because everything it adds that touches a printed sentence is already printed from D45, D46, D49 or D57.
+  It is counted as unreported ("at least ten").
+- **Code audit r51 confirms every printed D57 number** on two fresh random streams, so D57's sentence now says that a recount
+  agrees. Appendix A no longer counts a tie at chance on UniAD's RightConstruction (0.03 against 0.02) as a caption lead.
+- **One new concern is recorded, not fixed:** Section 6's lesson that a method "needs a blind model" is a design rule that these
+  results do not test, since TF++, held out but not blind, had already failed the finalists.
+
+The paper still builds to 30 pages with the body on 9, with 0 undefined references (measured). Left for round 67: code audit r53 of
+D59 and D60, both still running.
 
 ## 2026-12-27 — D58's report no longer says m23's margin moves to other failure types on all fresh seeds
 
