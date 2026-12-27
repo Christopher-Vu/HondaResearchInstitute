@@ -3,6 +3,19 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — H29 is approved: 1,200 new TransFuser++ drives, up to 2,300 SU
+
+H29 asks whether picture descriptions ("captions") group TransFuser++'s failures better than behaviour does, on drives that nobody has used. Its plan
+was locked on 2026-12-25 and waited for Jerry's yes to the cost. **Jerry said "Run it" today, for up to 2,300 SU** (Savio's unit of compute credit). The yes also
+covers starting without Chris's answer and downloading the public model file and its Python packages to Savio.
+
+- **Chris was told before any drive** ([comment](https://github.com/Christopher-Vu/HondaResearchInstitute/issues/9#issuecomment-8107520809)). The comment withdraws the
+  request for the round 2 drives, says openly that the earlier promise to wait for Chris's yes has changed, and offers to hold the drives back if Chris
+  needs the A40 queue.
+- **Nothing in the plan changed.** Gates 1 and 2 of the protocol now quote the notice and the approval.
+
+Left open: Savio is logged out, so nothing has been installed or submitted. Sorting results by failure type still waits for Chris's yes, or for Jerry's own decision.
+
 ## 2026-12-26 — D55: H28's rival rows also score far above their own group sizes
 
 D54 showed that H28's caption row scores far above a *size-matched null*: the same groups, in the same order and with the same

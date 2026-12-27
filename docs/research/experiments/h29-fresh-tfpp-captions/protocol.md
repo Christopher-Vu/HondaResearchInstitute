@@ -194,8 +194,11 @@ frames are not shared, the report says that this change is unmeasured.
    without the yes which that request promised to wait for, and it asks if anyone has driven seeds 113 to 118. The question about
    reading by failure type in private stays open. The scorer needs the types, so step 3 waits for Chris's yes, or for Jerry's own
    decision to go on without it. Either is quoted here.
+   **Told:** the notice was posted on 2026-12-26 at 16:29 PST, before any array (https://github.com/Christopher-Vu/HondaResearchInstitute/issues/9#issuecomment-8107520809).
 2. **Jerry approves the Savio cost before the first array.** Jerry asked on 2026-12-25 to "burn more service units". The figure and
-   the cap below were then put to Jerry. **Pending:** the answer is quoted here before the first array.
+   the cap below were then put to Jerry, as "Start the 1,200 drives without Chris's yes, up to 2,300 SU, and post the corrected
+   notice?" **Approved:** Jerry answered "Run it" on 2026-12-26, before any array. The message with the question said that this yes also covers the
+   download of the checkpoint and the Python packages to Savio.
 3. **The power check** (step 1) needs four small test-pool files from Chris. If they come before the first array, it runs and its
    output is committed. If the chance of `replicates` at the full test-pool lead is under 0.5, H29 stops and Jerry is asked. If they
    do not come, there is no check on TF++'s real groups, and Jerry decides on the table at the top.

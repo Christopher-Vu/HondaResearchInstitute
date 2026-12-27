@@ -31,11 +31,11 @@ Last updated: 2026-12-26 PT 13:00 (consistency r16: reviews r56 to r60, cite aud
 
 ## Current position
 
-**2026-12-25 PT 18:30: H29 is amended before any drive, not started** (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`,
+**2026-12-26 PT 16:30: H29 is approved, not started; it waits for a Savio login** (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`,
 "Amendment"). It asks whether the caption row beats B3-behaviour again on fresh TF++ drives. It no longer uses Chris's round 2 drives:
-Jerry's account drives all 100 pairs on seeds 113 to 118, 1,200 routes, about 1,600 to 2,000 SU (estimate), cap 2,300. **Before the first
-array:** Jerry's yes to that cost, a Savio login, the install of TF++ in Jerry's account, and a notice to Chris on issue 9 (drafted,
-not posted) that withdraws the request of 2026-12-24. **Before the export:** Chris's yes to reading by failure type in private, or
+Jerry's account drives all 100 pairs on seeds 113 to 118, 1,200 routes, about 1,600 to 2,000 SU (estimate), cap 2,300. Jerry approved
+the cost on 2026-12-26 ("Run it"), and Chris has been told on issue 9 (comment 8107520809). **Before the first array:** a Savio login and the
+install of TF++ in Jerry's account. **Before the export:** Chris's yes to reading by failure type in private, or
 Jerry's own decision. Nobody reads outcomes on these seeds until the last drive ends.
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the
