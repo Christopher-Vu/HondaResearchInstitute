@@ -3,6 +3,33 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Code audit r49: D55's rival-row null holds, with three wording fixes
+
+D55 gave H28's two rival rows, B3-behaviour and B3-infraction, a *size-matched null*: the same groups, sizes and overlaps on
+every seed, but filled with random failing routes. Code audit r49 checked it with code of its own
+([audit](../results/h21/code-audit-20261226-r49.md), [recount folder](../results/h21/code-audit-20261226-r49/)). The call
+is **keep, with corrections in wording**. Nothing here can change H28's locked `not_shown`.
+
+- **The order and the code hold.** The protocol (83e6b9a6) was committed alone, 64 seconds before the code and six minutes
+  before any result, and has not changed. `run.py` matches it item by item.
+- **The recount agrees** (measured). It imports none of D55's or D54's code. On D55's own random seed it gives every value
+  exactly. On a new seed (49, 10,000 draws per rival) every quantile is within 2.48 Monte Carlo standard errors (the
+  scatter that comes from a finite number of draws; about 0.0001 for a median), and every fixed word is the same. No draw
+  of 20,000 reaches either real row.
+- **Every overlap is kept** (measured): all group intersections on every seed, in 100 of 100 checked draws per rival. A
+  control that shuffles each group on its own keeps the sizes but fails this check in 100 of 100.
+- **Every number in D55's report checks out**, including the splits +0.0208 = +0.0174 + +0.0034 and −0.0002 = +0.0004 +
+  −0.0006.
+- **One line is wrong, two go too far.** "Behaviour's groups do no better than random" on CustomObstacles is wrong. Only 5
+  of 10,000 per-unit null draws reach behaviour's score there (measured here; D55 stored no per-unit places). "Neither
+  depends on the group sizes" and "no real head start" claim more than the points show. The two fixed phrases are fine as
+  points on this pool. "The caption row's margin is the larger" must not leave the report without its number and
+  "point", because the lead it comes from has an interval that includes 0.
+
+Proposed, not applied: a `research/findings.md` line, an Appendix E sentence (the post hoc count goes from 54 to 55, since
+review r61 has printed D54), and a fix to the D54 entry in findings, whose "not yet in the mock paper" is out of date. The
+look count for H28's pool is 21 by r61's tally, or 22 with code audit r48's stream entered; the audit explains both.
+
 ## 2026-12-26 — H29 is approved: 1,200 new TransFuser++ drives, up to 2,300 SU
 
 H29 asks whether picture descriptions ("captions") group TransFuser++'s failures better than behaviour does, on drives that nobody has used. Its plan
