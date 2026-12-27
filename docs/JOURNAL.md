@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — Cite audit r52: Bench2Drive's H4 sentence, Dunn, Clopper and Pearson, and Rabiner
+
+A cite audit round checks that each paper the NeurIPS mock paper cites says what our sentence claims it says. Each round
+takes the four uses whose sources were read longest ago. Round 51 named this round's four: Bench2Drive for the H4 test
+("On a Bench2Drive subset (H4), non-inferiority needs ..."), Dunn for "a Bonferroni correction", Clopper and Pearson for
+"exact binomial" intervals, and Rabiner for "j09 is a hidden Markov model". No citation was added or changed since
+865373a2; review r66, which landed during the round, changed no cited sentence
+([report](../results/h21/cite-audit-20261227-r52.md)).
+
+- **All four uses are supported.** Bench2Drive's paper defines the 220 routes and the driving score that H4 uses (Sec. 3.3,
+  pp. 6-7), and H4's 60 routes are drawn from those 220. This time the published NeurIPS 2024 PDF was also read, and it
+  has the same sentences. Dunn's and Rabiner's abstracts describe the method each sentence names. Clopper and Pearson's
+  1934 paper has no abstract, so its record and our code carry that use, as round 48 ruled for old journal papers.
+- **The three old papers stay closed.** The publishers' sites for Dunn and for Clopper and Pearson showed a bot check, and
+  IEEE's site returned an empty page for Rabiner. Each was tried once, and the report marks their texts unverified.
+- **All four mock bib entries match** Crossref and OpenAlex. Two proposals for `docs/paper/refs.bib`, which this round may
+  not edit: add Bench2Drive's volume, pages and DOI (round 14's proposal), and move its `note`, an instruction to authors
+  that would print in the reference list, into a comment.
+- **Round 53 takes** Halko et al., Hall and PlanT 2.0's construction-objects sentence (last read in round 38), then the
+  Claude Opus 5.5 announcement page (last read in round 39).
+
+Three comment lines naming the sources were added above the cited sentences. The printed text did not change: 30 pages,
+the body ends on page 9, 0 undefined references. So the PDF was not recommitted.
+
 ## 2026-12-27 — Cite audit r51: Bench2Drive, the bootstrap book and PlanT 2.0 checked again
 
 A cite audit round checks that each paper the NeurIPS mock paper cites says what our sentence claims it says. Each round
