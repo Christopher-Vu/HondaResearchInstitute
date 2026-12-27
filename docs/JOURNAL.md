@@ -3,6 +3,29 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — D57: on fresh seeds 27 and 28, m23 and behaviour clear their own shape by about the same small margin
+
+H27 is SimLingo's fresh two-seed pool (seeds 27 and 28). Its locked read is `no_conclusion`, with m23 at 1.27 times the random
+floor and only +0.008 above B3-behaviour. D54 to D56 had asked, on H28 and on the H21b dev pool, whether each row scores above a
+*size-matched null*: the row's own groups, kept in order with the same route count on every seed and the same overlaps, but filled
+with random failing routes from the same seed. Nobody had asked it on H27, so this laptop session did, protocol first
+(`docs/research/experiments/d57-h27-size-null/protocol.md`, 390d39b3), with D56's code imported and 10,000 draws per row
+(`results/h21/d57-h27-size-null/report.md`). Post hoc and descriptive; it is not a significance test, and H27 stays
+`no_conclusion`.
+
+- **The gate passed exactly.** With no shuffle, the code rebuilt every stored group and all 90 of the locked read's numbers
+  (points, per-unit points, intervals against behaviour, floor, ratios) to within 0.0, so all seven rows were kept.
+- **Every row scores above its own shape, but m23 and behaviour only just (measured).** Four rows sit above every null draw. m23
+  (2 of 10,000 draws at or above it), m40 (27) and B3-behaviour (76) sit in the null's top tail. The seven null medians lie between
+  0.091 and 0.099, close to the random floor (0.0985).
+- **m23's margin over its null is about the same as behaviour's** (+0.032 against +0.026, a difference of +0.006, inside the fixed
+  0.01 band; a point with no interval). On top-10 behaviour's margin is the larger. On the three-seed pool, a secondary cell, m23's
+  margin is more than twice behaviour's (+0.147 against +0.066), almost all of it on PedestriansOnRoad, the unit earlier checks
+  found carries m23's fresh level.
+
+The branch was fast-forwarded to the landed main to bring D56 in. Unfinished: the proposed line for `research/findings.md` is in
+the report and not applied, and D57 is not in the mock paper.
+
 ## 2026-12-26 — Review r62: D55 in the mock paper, and a null is not an interval
 
 Review r62 is the 62nd hostile-reviewer pass over the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`). A first session
