@@ -3,6 +3,21 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Consistency round 17: reviews r61 and r62, audits r46 to r49, T3, D55 and D56 carried outside the mock
+
+This round brought `research/findings.md`, `docs/STATUS.md`, `docs/WHAT_BROKE.md` and the reports of the post hoc D54 and D55 into
+line with what landed on 2026-12-26 (`results/h21/consistency-20261226-r17/report.md`). It resumed from a session stopped by the
+usage limit, checked each saved edit against its source, and merged main again when review r62, cite audit r47, code audit r49 and
+D56 landed during the round. Measured: round 16's check gave 13 failures on main b9d74706; round 17's check gives 1,107 rows with
+0 failures in owned files, and its 27 open rows on public files all pass with `proposals.patch` applied (not applied). 398 of 398
+deliberate wrong edits are caught.
+
+The two old [fact] failures were the mock changing on purpose (reviews r61 and r62 relabelled a clause and raised the count of
+looks, a *look* being an analysis made on H28's pool after its locked read), so those rows now read the count from the ledgers
+instead of typing it. Two wording slips were found and fixed outside the mock: code audit r48 showed that a findings line called
+D54's null row the caption row, and a rounded tie (0.000424) had been written as "within 0.0004" (`docs/WHAT_BROKE.md`). H28 stays
+`not_shown`. Left for review r63: whether to print D56, and code audit r49's own random stream as look 23.
+
 ## 2026-12-26 — Review r62: D55 in the mock paper, and a null is not an interval
 
 Review r62 is the 62nd hostile-reviewer pass over the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`). A first session

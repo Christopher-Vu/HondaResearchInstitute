@@ -8,6 +8,32 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-26 — "to within 0.0004" for a difference of 0.000424: a rounded number was read as a bound, twice
+
+Expected: a printed bound holds for the unrounded value. What happened (review r62, concern 417, and code audit r49, both on the
+post hoc D55, measured from D55's `results.json`): r62's first draft printed D55's tie with the infraction log as "to within
+0.0004", but d is 0.000424, so the bound is false at the fourth decimal; r62 changed it to "differs from the infraction log's by
+0.0004". Code audit r49's proposed findings line has the same tie as "equals B3-infraction's to +0.0004", and its replacement for
+D55's report says the three null medians "lie within 0.004 of each other", where they are 0.069266 and 0.073286, 0.00402 apart.
+Fact check F5 found the same slip on 2026-12-25 ("at most 0.27" for a fall of 0.2711). No number changes. What we did: consistency
+r17 took r62's "differs ... by 0.0004" in `research/findings.md` and STATUS.md, wrote "span 0.0040" in D55's report, and added a
+check row that no owned file says "within" D55's rounded tie. Write a rounded number as a value ("by 0.0004"), not as a bound.
+
+---
+
+## 2026-12-26 — Code audit r49: the post hoc D55's report said behaviour's groups do no better than random on CustomObstacles
+
+Expected: "no better than random" means the real score sits inside its null. What happened (code audit r49,
+`results/h21/code-audit-20261226-r49.md`, part 5, measured): D55 stores only each unit's null mean, so its report read
+B3-behaviour's +0.023 over that mean on CustomObstacles as random level. r49 placed the real per-unit score in its per-unit null:
+0.1630 is above the null's 97.5% quantile (0.1534), and only 5 of 10,000 draws reach it (7 on a second seed). On FullyBlocked the
+line holds (3,298 of 10,000 reach it). Two other plain lines claimed a cause ("Neither depends on the rows' group sizes") and a
+size ("no real head start") that were not measured. No number of the answer changes. What we did: consistency r17 applied r49's
+replacement text to D55's report, with "span 0.0040" for its one inexact bound. A small mean difference is not random level
+until the score is placed in its own null.
+
+---
+
 ## 2026-12-26 — Consistency r16's check typed the mock paper's exact words, so two of its rows failed when review r61 changed them on purpose
 
 Expected: a [fact] row of the consistency check that fails on main means that the mock paper lost a fix. What happened (round 16's
@@ -50,9 +76,12 @@ Expected: one count of the analyses made on H28's pool after its locked read (a 
 from the three reports, all written on main 7cd3d34d): review r61 printed "at least 20", code audit r47's 19 and the post hoc D54.
 Code audit r48 counts the post hoc D54 and its own second random stream as looks, so at least 21 from r47's 19. The post hoc D55
 calls itself look 20 under r47's count, or 21 with D54. Taken together under M1's rule that makes at least 22; that sum is our
-arithmetic, not a new ledger. No interval on the locked lead changes, and H28 stays `not_shown`. What we did: consistency r17 says
-in STATUS.md that the mock's 20 counts neither r48's stream nor D55, and leaves the mock's count to the next review. Work done in
-parallel needs one ledger that each new look is entered in before its number is printed, as M1 proposed.
+arithmetic, not a new ledger. No interval on the locked lead changes, and H28 stays `not_shown`. What happened next: review r62
+entered r48's stream and D55 as looks 21 and 22 in ledger rows before it printed "at least 22", and code audit r49, which landed
+after r62, counts its own second random stream as look 23. What we did: consistency r17 first wrote in STATUS.md that the mock's
+20 counted neither r48's stream nor D55; after the merge it says that the mock's 22 leaves out r49's stream, and it leaves the
+mock's count to the next review. Work done in parallel needs one ledger that each new look is entered in before its number is
+printed, as M1 proposed.
 
 ---
 

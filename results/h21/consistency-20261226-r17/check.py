@@ -1,5 +1,5 @@
-"""Consistency round 17: do the documents outside the mock papers agree with review r61, cite audit r46, code audit r48 of the
-post hoc D54, health check T3 and the post hoc D55?
+"""Consistency round 17: do the documents outside the mock papers agree with reviews r61 and r62, cite audits r46 and r47, code
+audits r48 (of D54) and r49 (of D55), health check T3 and the post hoc D55 and D56?
 
 Run from the repository root: python results/h21/consistency-20261226-r17/check.py
 Round 16's check, carried forward, with round 17's additions (36 to 43):
@@ -18,6 +18,18 @@ Round 16's check, carried forward, with round 17's additions (36 to 43):
     newer reports become the latest. STATUS.md says that the mock's count of looks does not yet include r48's stream or D55.
 42. WHAT_BROKE.md has an entry for each surprise: r16's exact-text rows, r48's wrong row, r61's D48 note, the three counts of looks.
 43. A paragraph or list item that names D54 in findings.md or STATUS.md, and D54's report, do not put its null "near" or "at" B1 random (r48).
+44. After the merge of main at 81a00891: review r62, cite audit r47, code audit r49 of D55 and the post hoc D56 landed. Review r62
+    changed two sentences that rows 37 typed, on purpose: D54's "near the random floor" became "just above" (concern 410, from
+    r48) and the in-view sentence names D55's question (416). Those rows take r62's words, and D55 is now printed (55).
+45. The count of looks is read from r47's ledger, r61's D54 row and r62's rows for looks 21 and 22; STATUS.md says that the mock's
+    count leaves out code audit r49's stream, which r49 counts as look 23.
+46. Code audit r49 of D55: its compare.txt (seed 55 exact, seed 49 within Monte Carlo error) and its overlap check back STATUS.md's
+    line, and its replacement text in D55's report (owned from now on) is there with the old text gone.
+47. D55's tie with B3-infraction is 0.000424: no owned file says "within 0.0004" (r62, concern 417), and D55's report says the three
+    null medians "span 0.0040", since they are 0.00402 apart, where r49 wrote "within 0.004".
+48. Cite audit r47's counts and the post hoc D56's numbers back STATUS.md's and findings.md's lines. D56 is on the H21b dev pool,
+    so it is not tracked as an H28 check and is not a look at H28's pool.
+49. WHAT_BROKE.md has an entry for "within" on a rounded number and one for r49's CustomObstacles finding.
 Round 16's additions (16 to 35). 22 to 26 came with the merge of main at 7daa19a7:
 22. D52's printed numbers in findings.md and STATUS.md equal its results.json, and its claims are rechecked there (FACT).
     D52 is tracked from its folder, so the pending-count rows ask for "from 51 to 52".
@@ -321,6 +333,10 @@ CITE_R46 = "results/h21/cite-audit-20261226-r46.md"
 CODE_AUDIT_R48 = "results/h21/code-audit-20261226-r48.md"
 D55_REPORT = "results/h21/d55-h28-rival-size-null/report.md"
 T3_DIR = Path("results/h21/test-health-20261226-t3")
+REVIEW_R62 = "results/h21/review-20261226-r62.md"  # r17, after the merge of main at 81a00891
+CITE_R47 = "results/h21/cite-audit-20261226-r47.md"
+CODE_AUDIT_R49 = "results/h21/code-audit-20261226-r49.md"
+D56_REPORT = "results/h21/d56-h21b-size-null/report.md"
 
 # The post hoc count, read from the NeurIPS mock's visible text (comments dropped) each run, never typed in here.
 paper = prose("docs/mock-paper/neurips/main.tex")
@@ -649,11 +665,53 @@ R61_D54_ID = int(re.search(r"^\| id, look \| (\d+), D54", r61_raw, re.M).group(1
 R61_D54_ROW = dict(re.findall(r"^\| (locked cell|above 0 for captions) \| (.*?) \|$", r61_raw, re.M))
 R61_LOCKED = R47_LOCKED + (not R61_D54_ROW["locked cell"].startswith("none"))
 R61_ABOVE = R47_ABOVE + R61_D54_ROW["above 0 for captions"].startswith("yes")
-LOOKS_FLOOR = len(R47_ROWS) + 1  # r47's ledger and r61's D54 row; r48's stream and D55 count themselves but are in no ledger yet
+# Review r62: ledger rows for looks 21 (code audit r48's stream) and 22 (D55), in r47's columns
+r62_raw = Path(REVIEW_R62).read_text()
+R62_IDS = {name: int(n) for n, name in re.findall(r"Look (\d+): (code audit r48|D55)\b", re.search(r"^\| Field \| Look .*$", r62_raw, re.M).group(0))}
+R62_CELLS = {field: [cell.strip() for cell in cells.split(" | ")] for field, cells in
+             re.findall(r"^\| (locked cell|above 0 for captions) \| (.*?) \|$", r62_raw, re.M)}
+R62_LOCKED = R61_LOCKED + sum(not cell.startswith("none") for cell in R62_CELLS["locked cell"])
+R62_ABOVE = R61_ABOVE + sum(cell.startswith("yes") for cell in R62_CELLS["above 0 for captions"])
+LOOKS_FLOOR = max(R62_IDS.values())  # r47's ledger, r61's D54 row and r62's two rows; r49's stream counts itself but is in no ledger yet
 LOOKS_PRINTED = [int(n) for n in re.findall(r"\bat least (\d+) analyses looked at this pool after the result", paper)]
 LOCKED_PRINTED = [int(n) for n in re.findall(r"\bThe (\d+) that put an interval on the locked lead or on a direct variant of it all include 0", paper)]
 ABOVE_PRINTED = [NUMBER_WORDS.index(w.lower()) for w in re.findall(r"\b(\w+) put some other interval above 0 for captions", paper) if w.lower() in NUMBER_WORDS]
 B1_NEAR = r"\b(?:near|at) B1 random\b"  # r48: B1 random is near the null's low end, so the null is "just above" it
+
+# Code audit r49 of D55: its compare.txt (seed 55 against D55, seed 49 within Monte Carlo error), its overlap check and per-unit places
+r49_compare = Path("results/h21/code-audit-20261226-r49/compare.txt").read_text()
+R49_SEED55, R49_SEED49 = r49_compare.split("== seed 49")
+R49_SEED55_ZERO = all(float(x) == 0 for x in re.findall(r"(?:real|largest|mean|sd|min|max|d|\|difference\|) ([+-]?\d\.\d+e[+-]\d+)", R49_SEED55))
+R49_Z = max(abs(float(z)) for z in re.findall(r"largest z ([+-]\d+\.\d+)", R49_SEED49))
+R49_WORDS = re.findall(r"words equal (\w+)", r49_compare)
+R49_GATES = re.findall(r"gate (\w+)", r49_compare)
+r49_text = prose_text(Path(CODE_AUDIT_R49).read_text())
+R49_CALL = re.search(r"Call: (.*?)\.", r49_text).group(1)
+R49_OVERLAP = tuple(int(n) for n in re.search(r"keeps every overlap between groups on every seed in (\d+) of (\d+) checked draws for each rival, "
+                                             r"and a control that does not keep overlaps fails the same check in (\d+) of (\d+)", r49_text).groups())
+R49_CO_REACH = int(re.search(r"Only (\d+) of 10,000 draws reach it on seed 55", r49_text).group(1))
+R49_FB_REACH = re.search(r"([\d,]+) of 10,000 draws reach behaviour's 0\.0623", r49_text).group(1)
+R49_OWN_LOOK = int(re.search(r"this audit's seed-49 stream is look (\d+)", r49_text).group(1))
+D55_UNITS = {rival: {unit[4:]: cell["real_minus_null_mean"] for unit, cell in d55["per_unit"][rival].items()} for rival in D55_RA}
+D54_UNITS = {unit[4:]: cell["real_minus_null_mean"] for unit, cell in d54["per_unit"].items()}
+D55_MEDIANS = [D55_CMP["B3_behaviour"]["rival_null_median"], D55_CMP["B3_behaviour"]["caption_null_median"], D55_CMP["B3_infraction"]["rival_null_median"]]
+D55_TIE = abs(D55_CMP["B3_infraction"]["difference"])
+TIE_WITHIN = r"\b(?:to within|within|equals? [^.]*?to) \+?" + re.escape(f"{D55_TIE:.4f}") + r"\b"  # r62 417: d is 0.000424, not within 0.0004
+
+# Cite audit r47, from its report's Counts
+CITE_R47_COUNTS = tuple(int(n) for n in re.search(
+    r"(\d+) citation uses are in scope.*?They carry (\d+) claims.*?(\d+) supported, (\d+) partly, (\d+) unsupported, (\d+) unverified",
+    prose_text(Path(CITE_R47).read_text()), re.S).groups())
+
+# The post hoc D56: five rows on the H21b dev pool, each against random members in its own groups (primary units, rank-averaged)
+d56 = load("results/h21/d56-h21b-size-null/results.json")
+D56_RA = {row: block["primary"]["rank_averaged"] for row, block in d56["readings"].items()}
+D56_MEDIANS = [cell["null"]["quantiles"]["50"] for cell in D56_RA.values()]
+D56_SPAN = max(D56_MEDIANS) - min(D56_MEDIANS)
+D56_BOUND = -(-round(D56_SPAN * 1e6) // 1000) / 1000  # the span rounded up to three decimals, the bound a sentence may print
+D56_NAMED_B3 = d56["readings"]["B3_behaviour"]["named"]["rank_averaged"]
+D56_CMP = d56["comparison"]
+D56_NAMED_TOP10 = {row: d56["readings"][row]["named"]["top10"]["real"]["value"] for row in ("m23", "B3_behaviour")}
 
 
 def h28_post_hoc_checks():
@@ -932,20 +990,21 @@ NUMBERS = [
                  + ", which hold the two largest first groups (73 and 80 routes), have the highest rank-averaged null medians, by about 0.001; on top-10 run "
                  + f"{min(D54_RUN_MEDIANS['top10'], key=D54_RUN_MEDIANS['top10'].get)}'s is the lowest"),
     # r17: the post hoc D55 in findings.md and STATUS.md, from its results.json (rank-averaged, primary)
-    ("research/findings.md", f"{d55['null_draws']:,} draws: {null_span(D55_RA['B3_behaviour'])} and {null_span(D55_RA['B3_infraction'])}, no draw reaching "
-                             f"{D55_RA['B3_behaviour']['real']['value']:.3f} or {D55_RA['B3_infraction']['real']['value']:.3f})"),
-    ("research/findings.md", f"their nulls sit near the caption row's null ({D55_CMP['B3_behaviour']['caption_null_median']:.3f}), so the caption row's margin "
-                             f"over its null exceeds B3-behaviour's by {D55_CMP['B3_behaviour']['difference']:+.3f} of the "
-                             f"{D55_CMP['B3_behaviour']['caption_minus_rival']:+.3f} lead and matches B3-infraction's ({D55_CMP['B3_infraction']['difference']:+.4f}; "
-                             "points, no interval)"),
+    ("research/findings.md", f"also score above every one of {d55['null_draws']:,} random relabellings that keep their own groups' places, sizes and overlaps"),
+    ("research/findings.md", "Their nulls have medians " + " and ".join(f"{D55_RA[r]['null']['quantiles']['50']:.3f}" for r in D55_RA) + " (the middle 95% of draws lie "
+                             + ", and ".join(f"between {D55_RA[r]['null']['quantiles']['2.5']:.3f} and {D55_RA[r]['null']['quantiles']['97.5']:.3f}" for r in D55_RA)
+                             + "), against real rows of " + " and ".join(f"{D55_RA[r]['real']['value']:.3f}" for r in D55_RA)
+                             + f", and the caption row's null median is {D55_CMP['B3_behaviour']['caption_null_median']:.3f}"),
+    ("research/findings.md", f"So the caption row's margin over its null exceeds B3-behaviour's by {D55_CMP['B3_behaviour']['difference']:+.3f} of the "
+                             f"{D55_CMP['B3_behaviour']['caption_minus_rival']:+.3f} lead and differs from B3-infraction's by {D55_TIE:.4f} (points, no interval)"),
     ("docs/STATUS.md", f"Over {d55['null_draws']:,} draws each, B3-behaviour's null scores {null_span(D55_RA['B3_behaviour'])} and B3-infraction's "
                        f"{null_span(D55_RA['B3_infraction'])}, and no draw reaches the real rows ({D55_RA['B3_behaviour']['real']['value']:.3f} and "
                        f"{D55_RA['B3_infraction']['real']['value']:.3f}): in the protocol's fixed words, for both rivals \"{D55_RA['B3_behaviour']['answer']}\""),
     ("docs/STATUS.md", f"exceeds B3-behaviour's by {D55_CMP['B3_behaviour']['difference']:+.3f} of the {D55_CMP['B3_behaviour']['caption_minus_rival']:+.3f} "
-                       f"lead and matches B3-infraction's ({D55_CMP['B3_infraction']['difference']:+.4f}); these are points with no interval"),
+                       f"lead and differs from B3-infraction's by {D55_TIE:.4f}; these are points with no interval"),
     ("docs/STATUS.md", f"designed after the rows' scores were read and it holds the {d55['routes']} routes fixed"),
     # r17: review r61, cite audit r46 and health check T3 in STATUS.md
-    ("docs/STATUS.md", f"It raised the count of looks at H28's pool to at least {LOOKS_FLOOR} (code audit r47's {len(R47_ROWS)} and the post hoc D54), of "
+    ("docs/STATUS.md", f"It raised the count of looks at H28's pool to at least {R61_D54_ID} (code audit r47's {len(R47_ROWS)} and the post hoc D54), of "
                        f"which the {R61_LOCKED} on the locked lead all include 0 and {R61_ABOVE} put some other interval above 0"),
     ("docs/STATUS.md", f"it read the next {CITE_R46_COUNTS[0]} citation uses (KING, AdvSim, ChatScene and Corso et al.) in their full texts, found all "
                        f"{CITE_R46_COUNTS[1]} of their claims supported"),
@@ -953,6 +1012,37 @@ NUMBERS = [
     ("docs/STATUS.md", f"the {T3_FILES} test files under `results/h21/` ({T3_TESTS} tests) pass one file per process"),
     ("docs/STATUS.md", f"rerun with none of their {sum(n for n, _ in T3_RERUN):,} stored numbers moved"),
     ("docs/STATUS.md", f"each come before their first result ({T3_PAIRS_OK} of {len(T3_PAIRS)})"),
+    # r17, after the merge of main at 81a00891: review r62, cite audit r47, code audit r49 of D55, D55's report and the post hoc D56
+    ("docs/STATUS.md", f"After ledger rows for code audit r48's second random stream (look {R62_IDS['code audit r48']}) and the post hoc D55 (look "
+                       f"{R62_IDS['D55']}), it raised the count of looks at H28's pool to at least {LOOKS_FLOOR}, of which the {R62_LOCKED} on the locked "
+                       f"lead all include 0 and {R62_ABOVE} put some other interval above 0"),
+    ("docs/STATUS.md", f"where an earlier draft had given that difference of {D55_TIE:.6f} as a bound"),
+    ("docs/STATUS.md", f"of the {CITE_R47_COUNTS[1]} claims of the next {CITE_R47_COUNTS[0]} citation uses, {CITE_R47_COUNTS[2]} are supported (CAT and SPHINX, "
+                       f"read in full) and {CITE_R47_COUNTS[5]} are unverified (Ward, Efron, and Field and Welsh)"),
+    ("docs/STATUS.md", f"on D55's generator seed every compared field matches (largest difference 0), and on another seed no quantile is more than "
+                       f"{R49_Z:.2f} Monte Carlo standard errors away, with every answer and fixed word the same"),
+    ("docs/STATUS.md", f"keeps every overlap between groups in {R49_OVERLAP[0]} of {R49_OVERLAP[1]} checked draws for each rival, and a control that does not "
+                       f"keep them fails in {R49_OVERLAP[2]} of {R49_OVERLAP[3]}"),
+    ("docs/STATUS.md", f"(only {R49_CO_REACH} of {d55['null_draws']:,} null draws reach its score there)"),
+    (D55_REPORT, f"on CustomObstacles ({D55_UNITS['B3_behaviour']['CustomObstacles']:+.3f}, though only {R49_CO_REACH} of {d55['null_draws']:,} null draws reach "
+                 f"its score there; code audit r49) and nothing on FullyBlocked ({D55_UNITS['B3_behaviour']['FullyBlocked']:+.3f}; {R49_FB_REACH} of "
+                 f"{d55['null_draws']:,} reach it)"),
+    (D55_REPORT, f"So the three null medians span {max(D55_MEDIANS) - min(D55_MEDIANS):.4f} ({min(D55_MEDIANS):.4f} to {max(D55_MEDIANS):.4f})"),
+    (D55_REPORT, f"The gaps between the null medians, {D55_CMP['B3_behaviour']['null_median_gap']:+.4f} and {D55_CMP['B3_infraction']['null_median_gap']:+.4f}, "
+                 "are the part of each that the group shapes account for (points)"),
+    (D55_REPORT, f"where behaviour's members add {D55_UNITS['B3_behaviour']['CustomObstacles']:+.3f} and {D55_UNITS['B3_behaviour']['FullyBlocked']:+.3f} over "
+                 f"random members and the caption row's add {D54_UNITS['CustomObstacles']:+.3f} and {D54_UNITS['FullyBlocked']:+.3f}"),
+    *[(path, f"(m23 {D56_RA['m23']['real']['value']:.3f} against {null_span(D56_RA['m23'])})") for path in ("research/findings.md", "docs/STATUS.md")],
+    *[(path, f"the five null medians lie within {D56_BOUND:.3f} of each other") for path in ("research/findings.md", "docs/STATUS.md")],
+    ("research/findings.md", f"B3-behaviour sits inside its null on the reports' three units ({D56_NAMED_B3['real']['value']:.3f} against "
+                             f"{D56_CMP['named']['rank_averaged']['B3_behaviour_null_median']:.3f}, {D56_NAMED_B3['real']['share_at_or_above']:.0%} of draws at or above)"),
+    ("research/findings.md", f"almost all margin ({D56_CMP['primary']['rank_averaged']['difference']:+.3f} of {D56_CMP['primary']['rank_averaged']['m23_minus_B3_behaviour']:+.3f} "
+                             f"primary; {D56_CMP['named']['top10']['difference']:+.3f} of {D56_CMP['named']['top10']['m23_minus_B3_behaviour']:+.3f} in the "
+                             f"{D56_NAMED_TOP10['m23']:.3f} against {D56_NAMED_TOP10['B3_behaviour']:.3f} named top-10 cell; points, no interval)"),
+    ("docs/STATUS.md", f"almost all margin ({D56_CMP['primary']['rank_averaged']['difference']:+.3f} of {D56_CMP['primary']['rank_averaged']['m23_minus_B3_behaviour']:+.3f}; "
+                       "points, no interval)"),
+    ("docs/STATUS.md", f"B3-behaviour sits inside its own null ({D56_NAMED_B3['real']['at_or_above_count']:,} of {d56['null_draws']:,} draws at or above it)"),
+    ("docs/STATUS.md", f"dev pool (SimLingo seeds 24 to 26, {d56['routes']} routes)"),
     ("docs/STATUS.md", f"under M1's own rule it counts at least {len(R47_ROWS)} looks, not {M1_LOOKS}"),
     ("docs/STATUS.md", f"all {R47_LOCKED} intervals they put on the locked contrast include 0, and {R47_ABOVE} looks put some interval above 0"),
     ("docs/STATUS.md", f"which found {CITE_USES[CITE_R45][1]} more uses supported"),
@@ -1210,9 +1300,9 @@ FACTS = {
     "r47: the ledger's looks are numbered 1 to N and more than M1's; every locked-cell interval includes 0":
     [int(row["id"]) for row in R47_ROWS] == list(range(1, len(R47_ROWS) + 1)) and len(R47_ROWS) > M1_LOOKS
     and all("include" in row["locked_cell"] or "not_shown" in row["locked_cell"] or "keep" in row["locked_cell"] for row in R47_ROWS if not row["locked_cell"].startswith("none")),
-    "r60 389 to 393 (r61 398, 400): the mock's count of looks is at least r47's ledger plus r61's D54 row, frames top-10 as one look, softens D53's merge clause":
-    len(LOOKS_PRINTED) == 1 and LOOKS_PRINTED[0] >= LOOKS_FLOOR == R61_D54_ID and LOCKED_PRINTED and LOCKED_PRINTED[0] >= R61_LOCKED
-    and ABOVE_PRINTED and ABOVE_PRINTED[0] >= R61_ABOVE and "so none of them is a separate result" in paper
+    "r60 389 to 393 (r61 398, 400; r62 412): the mock's count of looks is at least the ledgers' (r47, r61's D54 row, r62's two rows), frames top-10 as one look, softens D53's merge clause":
+    len(LOOKS_PRINTED) == 1 and LOOKS_PRINTED[0] >= LOOKS_FLOOR and sorted(R62_IDS.values()) == [R61_D54_ID + 1, R61_D54_ID + 2]
+    and LOCKED_PRINTED and LOCKED_PRINTED[0] >= R62_LOCKED and ABOVE_PRINTED and ABOVE_PRINTED[0] >= R62_ABOVE and "so none of them is a separate result" in paper
     and "with four runs against two this does not show that the merge causes the gap (code audit)" in paper,
     # round 16, fourth merge: the run numbers W1 found (r44 counts list places from 1, the caption file's `run` field from 0)
     "run numbers: the caption file's runs are 0 to 5 and are D53's; r44's per-run scores are those runs in order; r44's route-level middle runs are D53's middle two":
@@ -1222,14 +1312,15 @@ FACTS = {
     and sorted(str(AXES_RUNS[place - 1]) for place in R44_PLACES["route"])
     == sorted(sorted(D53_RUNS, key=lambda run: D53_RUNS[run]["rank_averaged"]["caption"])[len(D53_RUNS) // 2 - 1:len(D53_RUNS) // 2 + 1]),
     # round 17: review r61's other fixes, code audit r48, the post hoc D55, cite audit r46 and health check T3
-    "r61 404: the mock prints D54 with D54's numbers and fixed answer":
+    "r61 404 (r62 410, 411): the mock prints D54 with D54's numbers, 'just above' the floor, and its fixed answer scoped to the row's level":
     (f"score ${D54_Q['50']:.3f}$ over {d54['null_draws']:,} draws".replace(",", "{,}") + f" (the middle 95\\% of draws lie between {D54_Q['2.5']:.3f} and "
-     f"{D54_Q['97.5']:.3f}), near the random floor of {D54_B1['value']:.3f}, and no draw reaches behaviour's {D54_PLACES['B3_behaviour']['value']:.3f} or "
-     f"the caption row's {D54_PLACES['caption']['value']:.3f}, so ``{d54['answer']}'' in its plan's words") in paper,
+     f"{D54_Q['97.5']:.3f}), just above the random floor of {D54_B1['value']:.3f}, and no draw reaches behaviour's {D54_PLACES['B3_behaviour']['value']:.3f} or "
+     f"the caption row's {D54_PLACES['caption']['value']:.3f}. So the group sizes alone give neither the row's score nor any lead over behaviour "
+     f"(``{d54['answer']}'', in its plan's words)") in paper and "near the random floor" not in paper,
     "r61 399, 401, 403, 406: the recount among H28's looks, 'post hoc' on the second round, what was in view, D48's added note":
     "H28's own files hold three looks made after the result, besides a recount with other random draws that changes no word" in paper
     and "One rerun, post hoc, has measured it" in paper and "each with the locked read known" in paper
-    and "D47 its unit from D46, D49 the unit it leaves out from the one-unit-out check above, and D53 its question from D52" in paper
+    and "D47 its unit from D46, D49 the unit it leaves out from the one-unit-out check above, and D53 and D55 their questions from D52 and D54" in paper  # r62 416
     and "a note D48 added beyond its plan" in paper,
     "r61: D54's ledger row is look 20, one after r47's 19, with no new locked cell and no above-0 interval":
     R61_D54_ID == len(R47_ROWS) + 1 and R61_D54_ROW["locked cell"].startswith("none") and R61_D54_ROW["above 0 for captions"].startswith("no"),
@@ -1263,6 +1354,39 @@ FACTS = {
     "T3: all of the uncollected tests pass, the five reruns move no number, every protocol pair passes, and the 3 failures are T2's":
     T3_ALL_PASS == T3_TESTS and len(T3_RERUN) == 5 and all(moved == 0 for _, moved in T3_RERUN) and T3_PAIRS_OK == len(T3_PAIRS) == 6
     and T3_SUITE[2] == T2_SUITE[2],
+    # round 17, after the merge of main at 81a00891: review r62, code audit r49, cite audit r47 and the post hoc D56
+    "r62 413, 417: the mock prints D55 with D55's numbers, and its tie as 'differs ... by 0.0004', not 'within'":
+    (f"no draw of {d55['null_draws']:,} reaches their ".replace(",", "{,}") + " and ".join(f"{D55_RA[r]['real']['value']:.3f}" for r in D55_RA)
+     + ", and their nulls' medians, " + " and ".join(f"{D55_RA[r]['null']['quantiles']['50']:.3f}" for r in D55_RA)
+     + f", lie near the caption null's {D55_CMP['B3_behaviour']['caption_null_median']:.3f}") in paper
+    and (f"exceeds behaviour's by ${D55_CMP['B3_behaviour']['difference']:+.3f}$ of the ${D55_CMP['B3_behaviour']['caption_minus_rival']:+.3f}$ lead and differs "
+         f"from the infraction log's by {D55_TIE:.4f}") in paper and not re.search(TIE_WITHIN, paper) and round(D55_TIE, 4) < D55_TIE,
+    "r62 415, 418: the nulls put no interval on any contrast, and the count's rule names searches":
+    "The random-member nulls of D54 and D55 below put no new interval on any contrast" in paper and "a new reading, random stream or search as well" in paper,
+    "r62: its two ledger rows are looks 21 and 22, with no new locked cell and no above-0 interval":
+    all(cell.startswith("none") for cell in R62_CELLS["locked cell"]) and all(cell.startswith("no") for cell in R62_CELLS["above 0 for captions"])
+    and len(R62_CELLS["locked cell"]) == len(R62_CELLS["above 0 for captions"]) == 2,
+    "r49: seed 55 matches D55 exactly and seed 49 within 2.5 Monte Carlo SEs; every gate passed and every word is equal":
+    R49_SEED55_ZERO and 0 < R49_Z < 2.5 and set(R49_WORDS) == {"True"} and len(R49_WORDS) == 8 and R49_GATES == ["True", "True"],
+    "r49: its call is 'keep, with corrections in wording'; the overlap check passes 100 of 100 and its control fails 100 of 100":
+    R49_CALL == "keep, with corrections in wording" and R49_OVERLAP == (100, 100, 100, 100),
+    "r49: B3-behaviour's members add a little on CustomObstacles and nothing on FullyBlocked (D55's per-unit means)":
+    0.02 < D55_UNITS["B3_behaviour"]["CustomObstacles"] < 0.03 and -0.002 < D55_UNITS["B3_behaviour"]["FullyBlocked"] < 0 and R49_CO_REACH < 25,
+    "r49: its own stream is look 23, one after the mock's floor of 22": R49_OWN_LOOK == LOOKS_FLOOR + 1,
+    "D55: the three null medians are more than 0.004 apart, so 'within 0.004' would be false at the fourth decimal":
+    max(D55_MEDIANS) - min(D55_MEDIANS) > 0.004 and f"{max(D55_MEDIANS) - min(D55_MEDIANS):.4f}" == "0.0040",
+    "cite audit r47: of the claims judged, the ones not supported are all unverified, and no citation is in a sentence changed since r46":
+    CITE_R47_COUNTS[2] + CITE_R47_COUNTS[5] == CITE_R47_COUNTS[1] and CITE_R47_COUNTS[3:5] == (0, 0)
+    and "No `\\cite` command is in a sentence changed since r46's base" in prose_text(Path(CITE_R47).read_text()),
+    "D56 is labelled post hoc, dev data, not evidence and not a significance test, is not an H28 check, and its gate passed":
+    all(w in d56["label"] for w in ("post hoc", "dev data", "not evidence", "not a significance test")) and "D56" not in TRACKED
+    and d56["gate"]["largest_difference"] < 1e-4,
+    "D56: every row sits above every draw of its own null on the primary units, with the fixed answer, and B3-behaviour is inside its null on the named units":
+    all(cell["real"]["at_or_above_count"] == 0 and cell["answer"] == "the row scores above its own group sizes" for cell in D56_RA.values())
+    and D56_NAMED_B3["real"]["word"] == "inside the null",
+    "D56: the five null medians lie within 0.006, and m23 minus B3-behaviour is the margins' difference plus the null medians' gap":
+    D56_SPAN <= D56_BOUND == 0.006 and all(abs(c["m23_minus_B3_behaviour"] - c["difference"] - c["null_median_gap"]) < 1e-12
+                                           for block in D56_CMP.values() for c in block.values()),
 }
 
 
@@ -1341,6 +1465,7 @@ def exact_rows():
     d52_report = prose(D52_REPORT)
     d53_report = prose(D53_REPORT)
     d54_report = prose(D54_REPORT)
+    d55_report = prose(D55_REPORT)
     rows = [
         ("docs/STATUS.md", "no 'mock paper (r50), poster and research page carry this'", "the mock paper (r50), poster and research page carry this" not in status),
         ("docs/STATUS.md", "no 'then review r50 of the mock paper'", "then review r50 of the mock paper" not in status),
@@ -1577,17 +1702,21 @@ def exact_rows():
         ("docs/STATUS.md", "the D54 paragraph says review r61 printed it, code audit r48 keeps it and r17 applied r48's text",
          "Review r61 printed it in the mock paper's Appendix E" in status and "Code audit r48 (landed" in status
          and "recounts the post hoc D54 with separate code" in status and "Consistency r17 applied r48's replacement text to that report" in status),
-        ("docs/STATUS.md", "the Next paragraph says the mock's count of looks has neither r48's stream nor D55",
-         bool(LOOKS_PRINTED) and f"That {LOOKS_PRINTED[0]} counts neither code audit r48's second random stream nor the post hoc D55" in next_line),
-        ("docs/STATUS.md", "the D55 paragraph says it is not a significance test and has no recount",
-         "because it was designed after the rows' scores were read" in status and "has no independent recount yet" in status),
+        ("docs/STATUS.md", "the Next paragraph says the mock's count of looks leaves out code audit r49's stream, which counts itself as the next look",
+         bool(LOOKS_PRINTED) and f"That {LOOKS_PRINTED[0]} does not count code audit r49's second random stream, which counts itself as look "
+         f"{R49_OWN_LOOK}" in next_line),
+        ("docs/STATUS.md", "the D55 paragraph says it is not a significance test, review r62 printed it, code audit r49 keeps it and r17 applied r49's text",
+         "because it was designed after the rows' scores were read" in status and "Review r62 printed it in the mock paper's Appendix E" in status
+         and "Code audit r49 (landed" in status and "recounts the post hoc D55 with separate code" in status
+         and "Consistency r17 applied r49's replacement text to that report" in status),
         ("docs/STATUS.md", "T3's open item matches pytest.ini (still collects only tests/)",
          ("Open: the `results/h21` tests are still outside `testpaths`" in status) == bool(re.search(r"^testpaths = tests$", Path("pytest.ini").read_text(), re.M))),
         ("research/findings.md", "item 1 cites the reports of D55 and code audit r48", D55_REPORT in findings and CODE_AUDIT_R48 in findings),
         ("research/findings.md", "D54's line says code audit r48 recounted it and review r61 put it in the mock",
          any("recounted by code audit r48" in s and "review r61 put it in the NeurIPS mock paper" in s for s in sentences(findings) if names("D54", s))),
-        ("research/findings.md", "D55's line says not a significance test and no independent recount yet",
-         any("not a significance test" in s and "no independent recount yet" in s for s in sentences(findings) if names("D55", s))),
+        ("research/findings.md", "D55's line says not a significance test, recounted by code audit r49, and review r62 put it in the mock",
+         any("not a significance test" in s and "recounted by code audit r49" in s and "review r62 put it in the NeurIPS mock paper" in s
+             for s in sentences(findings) if names("D55", s))),
         *[(path, f"r48: no '{D54_Q['50']:.3f}' for the caption row; it is the relabelled row's", f"the caption row scores {D54_Q['50']:.3f}" not in text)
           for path, text in (("research/findings.md", findings), (D54_REPORT, d54_report))],
         (D54_REPORT, "r48 :14: the answer is scoped to the row's level, and the lead is not said to be real",
@@ -1611,6 +1740,30 @@ def exact_rows():
         (WHAT_BROKE, "code audit r48's entry on D54's findings line is there", "D54's proposed findings line called the null row the caption row" in broke),
         (WHAT_BROKE, "review r61's entry on D48's added note is there", "a note the post hoc D48 added beyond its plan was printed under" in broke),
         (WHAT_BROKE, "the entry on the three counts of looks is there", "each counted the looks at H28's pool differently" in broke),
+        # round 17, after the merge of main at 81a00891: review r62, cite audit r47, code audit r49 of D55 and the post hoc D56
+        ("docs/STATUS.md", "the Next paragraph names review r62, cite audit r47, code audit r49 and D56 as landed",
+         all(landed(next_said, pattern) for pattern in (r"[Rr]eview\s+r62\b", r"[Cc]ite\s+audit\s+r47\b", r"[Cc]ode\s+audit\s+r49\b", r"\bD56\b"))),
+        ("docs/STATUS.md", "names the reports of review r62, cite audit r47, code audit r49 and D56",
+         all(path in status for path in (REVIEW_R62, CITE_R47, CODE_AUDIT_R49, D56_REPORT))),
+        ("docs/STATUS.md", "the Next paragraph says D56 is not a look at H28's pool and not in the mock",
+         any(names("D56", s) and "not a look at H28's pool" in s and "not in the mock paper" in s for s in next_said)),
+        ("docs/STATUS.md", "the D56 paragraph says dev data, not evidence, not a significance test, no recount and not a look",
+         "the pool the method search used to choose m23, so it is not evidence" in status
+         and "It is not a significance test, it has no independent recount yet, and it is not a look at H28's pool" in status),
+        ("research/findings.md", "cites the reports of D56 and code audit r49", D56_REPORT in findings and CODE_AUDIT_R49 in findings),
+        ("research/findings.md", "D56's line says dev data, not evidence and not a significance test",
+         any("dev data, not evidence" in s and "not a significance test" in s for s in sentences(findings) if names("D56", s))),
+        *[(path, f"r62 417: D55's tie ({D55_TIE:.6f}) is not said to be within {D55_TIE:.4f}", not re.search(TIE_WITHIN, text))
+          for path, text in (("docs/STATUS.md", status), ("research/findings.md", findings), (D55_REPORT, d55_report))],
+        (D55_REPORT, "r49 :115: 'add almost nothing ... on CustomObstacles' is gone", "add almost nothing over random members on CustomObstacles" not in d55_report),
+        (D55_REPORT, "r49 :123: 'hand no row a real head start' is gone", "hand no row a real head start" not in d55_report),
+        (D55_REPORT, "r49 :125: 'Neither depends on the rows' group sizes' and 'do no better than random' are gone",
+         "Neither depends on the rows' group sizes" not in d55_report and "where behaviour's groups do no better than random" not in d55_report),
+        (D55_REPORT, "the note on later edits says r17 applied r49's text, with the span fix, and r62 printed the check",
+         "Consistency r17 applied them as r49 wrote them" in d55_report and "now reads \"span 0.0040\"" in d55_report and "Review r62 printed this check" in d55_report),
+        ("research/research-state.yaml", "H28's note names code audit r49", "code audit r49" in h28_note),
+        (WHAT_BROKE, "the entry on 'within' for a rounded tie is there", "\"to within 0.0004\" for a difference of 0.000424" in broke),
+        (WHAT_BROKE, "code audit r49's entry on behaviour's CustomObstacles groups is there", "report said behaviour's groups do no better than random on CustomObstacles" in broke),
     ]
     rows += [(path, f"r44's run names ({R44_PLACE_ROUTE}) come with 'from 1'", all("from 1" in s for s in sentences(prose(path)) if R44_PLACE_ROUTE in s))
              for path in ("docs/STATUS.md", "research/findings.md", D51_REPORT)]
@@ -1640,7 +1793,7 @@ def exact_rows():
 
 
 def kind(path):
-    return "OWNED" if path in OWNED or path in D48_FILES or path in (WHAT_BROKE, D49_REPORT, D50_REPORT, D45_REPORT, D51_REPORT, D52_REPORT, D53_REPORT, D54_REPORT) else "PROPOSED"
+    return "OWNED" if path in OWNED or path in D48_FILES or path in (WHAT_BROKE, D49_REPORT, D50_REPORT, D45_REPORT, D51_REPORT, D52_REPORT, D53_REPORT, D54_REPORT, D55_REPORT) else "PROPOSED"
 
 
 results = [(kind(path), f"{path}: {text}", " ".join(text.split()) in prose(path).replace("&apos;", "'")) for path, text in NUMBERS]
