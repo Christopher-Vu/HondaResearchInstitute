@@ -3,6 +3,29 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — Cite audit r50: TF++, UniAD and Gupta et al.'s method hold in their full texts
+
+A cite audit round checks that each paper the NeurIPS mock paper cites says what our sentence claims it says. Each round
+takes the uses whose sources were read longest ago. Round 49 named four for this round: the two TransFuser++ (TF++) papers
+for "a camera and LiDAR model", the UniAD paper for "joins perception, prediction and planning in one network", and Gupta et
+al. for how their method works. No citation had been added or changed since round 49, so these four were the whole scope
+([report](../results/h21/cite-audit-20261227-r50.md)).
+
+- **All four are supported.** Each was read in the full arXiv PDF. Both TF++ papers draw the model with a camera image and a
+  LiDAR bird's-eye view as its two inputs (Jaeger et al. Fig. 7; Zimmerlin et al. Fig. 3). The UniAD abstract calls it a
+  framework that "incorporates full-stack driving tasks in one network". This is the UniAD paper, not our UniAD data, which
+  was not opened. Gupta et al. explain failures with a vision-language model, cluster the explanations, and run on robot
+  logs and 1,500 dashcam crash videos. They score their clusters against RoboFail's expert-defined failure modes (Sec. V-A).
+- **All four mock bib entries match** arXiv, Crossref and OpenAlex. `docs/paper/refs.bib` still lists Zimmerlin et al. as a
+  CVPR workshop proceedings paper and Gupta et al. as a 2025 preprint. That file is not this round's to edit, so the fixes
+  are listed as proposals, the same ones that rounds 2, 17 and 18 made.
+- **Round 51 moves on to the 2026-12-24 tie.** No use is now older than round 38's reads. Round 51 takes the first four of
+  that tie in paper order: Bench2Drive twice (`main.tex:355`, `:367`), the percentile interval book (`:543`) and PlanT 2.0
+  (`:938`).
+
+Three comment lines in `main.tex` now name each source and passage. The printed text did not change. The build is the same
+as before: 30 pages, the body ends on page 9, 0 undefined references. So the PDF was not recommitted.
+
 ## 2026-12-26 — Cite audit r49: CARLA, Gupta et al., Fail2Drive and SimLingo hold in their full texts
 
 A cite audit round checks that each paper the NeurIPS mock paper cites says what our sentence claims it says. Each round
