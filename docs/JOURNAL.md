@@ -3,6 +3,31 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — Fact check F10: seven wrong claims in findings and STATUS, no number from a results file wrong
+
+A fact check takes every sentence that changed since the last check and compares each number, count or locked word with the
+file it should rest on. F10 covers the side documents changed since fact check F6 landed (4e66aa20, 2026-12-25 21:57 PT).
+Only `research/findings.md` (58 lines), `docs/STATUS.md` (181) and `research/research-state.yaml` (1) changed. The side mock,
+the poster, the research page and the comparison table did not, and the four merges for D58, D59 and code audit r52 touch no
+side document ([report](../results/h21/factcheck-f10/report.md)).
+
+- **305 claims: 298 supported, 7 wrong, 0 unsupported** (measured; `claims.tsv`). Every D45 and D48 to D56 number matches its
+  `results.json`. Ten derived numbers, recomputed a second way, also agree.
+- **The seven wrong claims are bookkeeping, not results.** Two lines say the NeurIPS mock "now counts 55" post hoc checks and
+  "at least eight" not reported. Reviews r63 and r64 made those 56 and nine. STATUS says that D56 "has no independent
+  recount yet", but code audit r50 had already landed. It says "30 pages since r62", but the mock reached 30 pages at r60. Two
+  STATUS lines call M1's 12 and code audit r47's 14 "intervals", but both counts are of looks, and the looks hold more
+  intervals than that. The "Last updated" time, 19:30, is later than the commit (18:53).
+- **The fixes are proposals, not edits.** The files belong to consistency r18. `proposals.patch` applies at HEAD and after
+  consistency r17's patch.
+- **F6's five stale count lines were all applied by consistency r16.** Its "drafted, not posted" claim is moot, because the
+  notice was posted. The issue-9 item number in `research-state.yaml` is still unverified, because GitHub fails TLS in the
+  sandbox. F4's poster and research-page proposals are still open.
+- **For review r66 and consistency r18** (not acted on here): D58 calls itself look 24 at H28's pool, so the mock's "at least
+  23" is one behind. D58 and D59 have protocols and are not printed, so the mock's "at least nine not" floor is at least eleven.
+
+The side mock still builds: 9 pages, 0 undefined references, the same text as the committed PDF.
+
 ## 2026-12-27 — D58's report no longer says m23's margin moves to other failure types on all fresh seeds
 
 D58 asked which failure types carry m23's lead over random groups of the same sizes. Its headline said they are not the same
