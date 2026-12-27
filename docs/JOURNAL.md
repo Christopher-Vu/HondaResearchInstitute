@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Review r63: code audit r49 in the mock paper, and D56 counted but not printed
+
+Review r63 is the 63rd hostile-reviewer pass over the mock NeurIPS paper ([review](../results/h21/review-20261226-r63.md)). Its
+inputs had not reached main, so it first merged review r62, code audit r49 of D55 and D56 from their workers' branches.
+
+Code audit r49 recounted D55, the null that fills H28's two rival rows' groups with random failing routes (a *null* is a
+reference made from random members, with the groups' shapes kept). r49 agreed with every printed number, with one catch:
+the gap between the caption row's margin and the infraction log's is 0.000424 on D55's random draws and 0.000472 on r49's, so
+the paper's "0.0004" was a property of one random stream. The sentence now says "less than 0.001", makes the null its subject
+so that it no longer reads like a test result (r49's wording), names the recount, and says the null kept each group's place as
+well as its size and overlaps. Because r49 drew a new random stream and computed new per-unit numbers on H28's pool, it counts
+as a post hoc look by audit M1's rule. Its row went into the review's ledger first (e5d7e28d), and then the paper's count moved
+from at least 22 to at least 23 looks (cce03572). On the locked number all 14 intervals still include 0, and H28 stays
+`not_shown`.
+
+D56 asked the same question on the dev pool (H21b), where the search chose m23. It was decided, once, not to print it: m23's
+large margin there is what selection alone gives, the paper already says as much in Appendix D, and no printed claim leans on
+it. It is still counted: the paper's line on unreported post hoc checks now says "at least nine" in three places, each with a
+tag naming D56. D56 read only dev-pool files, so it is not a look at H28's pool.
+
+The paper still builds to 30 pages with 0 undefined references and 0 overfull boxes, and the body still ends on page 9 (measured).
+Left open: code audit r50 of D56 and D57 (a null on H27's pool), both on other branches; whether D54's "score 0.073" should say
+"median" like D55's; and a shape null on the three test pools, which needs the caption groups from Savio.
+
 ## 2026-12-26 — Review r62: D55 in the mock paper, and a null is not an interval
 
 Review r62 is the 62nd hostile-reviewer pass over the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`). A first session
