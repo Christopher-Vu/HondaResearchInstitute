@@ -3,6 +3,28 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — Code audit r54: D60's interval for the margin difference d holds
+
+D60 put an interval on d, the number by which m23 beats a B3 rival once each row's score is measured against its own
+shuffled-group baseline (its "own-shape null"). It resampled the 100 Fail2Drive pairs 2,000 times, the locked bootstrap's own
+draws, and recomputed each row's score and null in every draw. This audit checked that work from scratch
+([report](../results/h21/code-audit-20261227-r54.md)). The call is **keep, with corrections in wording**.
+
+- **The protocol came first and the code follows it.** The protocol was committed alone, 33 minutes before `run.py`, and the
+  committed numbers come from the committed code. Every input file's hash matches.
+- **An independent recount agrees exactly.** The recount imports no D-series code, only the locked scorer's loaders and its
+  bootstrap. On D60's own random stream (seed 60) it gives all 1,494 numbers to 7e-16 and all 432 words (measured). On two fresh
+  streams (seeds 54 and 1060) all 24 d words stay the same, and no interval end moves by more than 0.0013 (measured). The two
+  intervals closest to 0, two-seed H27 against B3-infraction, stay *below 0* with 18 to 34 Monte Carlo standard errors to spare.
+- **Three small report errors.** The range of the interval ends' standard errors starts at 0.0012, not 0.0016. One sentence says
+  the collapsed lead was "already" below 0, but D60 computed that interval for the first time. And the H28 sentence predates
+  review r66, which settled concern 445. Replacement text is proposed, not applied.
+- **No H28 data file was opened** (a file trace shows only H28 code imported through D59). Under the look definition used
+  since code audit r47, D60 adds no look at H28's pool. Read by routes alone, D60 and this audit's fresh streams would each add
+  one, because the three-seed H27 pool's B3 rows are H28's rivals on seeds 27 to 29.
+
+Nothing in `research/findings.md`, `docs/STATUS.md` or the mock paper was changed. A findings line is proposed in the report.
+
 ## 2026-12-27 — Cite audit r52: Bench2Drive's H4 sentence, Dunn, Clopper and Pearson, and Rabiner
 
 A cite audit round checks that each paper the NeurIPS mock paper cites says what our sentence claims it says. Each round
