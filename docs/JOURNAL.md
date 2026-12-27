@@ -3,6 +3,29 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Review r62: D55 in the mock paper, and a null is not an interval
+
+Review r62 is the 62nd hostile-reviewer pass over the NeurIPS mock paper (`docs/mock-paper/neurips/main.tex`). A first session
+was stopped by the usage limit after committing most of the paper edits; this session moved those three commits onto the current
+branch, checked each one against its source, and finished the review (`results/h21/review-20261226-r62.md`).
+
+- **D55 is printed in Appendix E.** D55 showed that H28's two rival rows also score far above a *null* of their own group sizes
+  (the same groups filled with random failing routes; 0 of 10,000 draws reach either row, measured). Its ledger row was committed
+  before the sentence, as the post hoc rule asks. The count of later looks at H28's pool is now at least 22, and the post hoc
+  count is 55 at all five places in the paper.
+- **D54's sentence now uses code audit r48's corrections.** Its null sits "just above" the random floor, not "near" it, and the
+  sentence says that the sizes give neither the row's score nor any lead, and that an independent recount agrees.
+- **One open question was settled.** "Above every null draw" does not count as an interval above 0. A null built with the routes
+  held fixed gives no interval on any comparison, and D55 shows that every row clears its own null, so the statement favours none.
+  The count of looks with an interval above 0 for captions stays 16 of 22.
+- **Two small errors were fixed.** The first session had written that the caption row's margin equals the infraction log's "to
+  within 0.0004", but the measured difference is 0.000424. The count's definition also left out "search", which one counted audit
+  used.
+
+The paper still builds to 30 pages with 0 undefined references and 0 overfull boxes, and the body still ends on page 9. H28 stays
+`not_shown`; nothing here touches that. Left open: code audit r49's recount of D55, and D56 (a dev-pool null on an unlanded branch),
+which will change the post hoc count line when it lands.
+
 ## 2026-12-26 — H29 is approved: 1,200 new TransFuser++ drives, up to 2,300 SU
 
 H29 asks whether picture descriptions ("captions") group TransFuser++'s failures better than behaviour does, on drives that nobody has used. Its plan
