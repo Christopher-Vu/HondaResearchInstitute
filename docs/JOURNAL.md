@@ -3,6 +3,31 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — Review r65: the Discussion no longer says the fresh seeds show m23 did not fall
+
+Round 65 of the hostile mock review of `docs/mock-paper/neurips/main.tex`
+([review](../results/h21/review-20261226-r65.md)). It first checked that the merge of review r64, cite audit r49 and fact check
+F9 broke nothing, then went through the older open items, then read the paper fresh for a weak claim no earlier round had raised.
+
+- **The merge is clean.** Since r64, `main.tex` gained only cite audit r49's four comment lines, and every sentence r64 changed
+  is still there, word for word. F9's recount of the post hoc looks at H28's pool (23 looks; 14 with an interval on the locked
+  number, all including 0; 16 with some other interval above 0) still matches the printed count.
+- **One sentence was fixed (concern 443).** The Discussion said that on fresh seeds "m23 shows no fall". H27's locked words say
+  m23's level is "between its in-sample level and random groups", and Section 4.2 says both finalists "fell below their dev-pool
+  range". The tests support only an absence: no locked test read "fell". The sentence now says "no fall of m23 is shown". An
+  earlier round had shortened it for space and changed its meaning. The line still fits, the body still ends on page 9, and only
+  page 9's text changed.
+- **Two more were recorded, not changed.** Appendix A says the caption row is above behaviour "on every ... UniAD unit"; on one
+  of the two units that is 0.03 against 0.02, both at chance, and the 0.03 comes from one grouping run (concern 444, a judgment).
+  Review r64 decided that D57 is not a look at H28 because "H27's pool is not H28's", but D57's three-seed cell scores the same
+  589 routes as H28's seed-27-to-29 part (concern 445). The printed "at least 23 looks" is a floor, so it holds either way.
+- **Code audit r51 (of D57) and D58 are already on main**, although the task said they were still running. As the task asked,
+  this round printed neither and left both to round 66, with a pre-read: r51 finds every printed D57 number holds on D57's own
+  random stream, and D58 calls itself look 24 and forms no interval.
+
+The older items were sorted: 405 is closed (F9 verified it), 433 still needs Savio, 423 and 409 wait for their owners
+(`research/findings.md` still says 55 reported checks where the mock says 56), and the rest stay judgment calls. No score moved.
+
 ## 2026-12-26 — Cite audit r49: CARLA, Gupta et al., Fail2Drive and SimLingo hold in their full texts
 
 A cite audit round checks that each paper the NeurIPS mock paper cites says what our sentence claims it says. Each round
