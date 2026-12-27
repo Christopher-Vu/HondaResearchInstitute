@@ -54,6 +54,32 @@ chosen, so all of this is post hoc and not evidence. Code audit r50 checked D56 
 
 Proposed, not applied: the report fixes, a corrected `research/findings.md` line, and a post hoc count of 56 if the mock paper
 prints D56. H21b keeps no look ledger, so no look count changes.
+## 2026-12-26 — Cite audit r48: Holm and Efron (1987) stay behind bot checks, but allowed texts now back both
+
+This round checked the NeurIPS mock paper's citations that changed since cite audit r47, plus the four uses that r47
+named: two of Holm (1979) and two of Efron (1987) (`results/h21/cite-audit-20261226-r48.md`). A **use** is one
+citation key in one sentence. Cite audit r47 and review r62 landed during the session. This branch merged them
+(db2f123d), and neither added or changed a citation.
+
+- **Neither paper could be read in full.** JSTOR answered both with a bot check, a page that only lets a browser
+  through. Taylor and Francis did the same for Efron. The round's rules forbid working around that, so all four uses
+  are marked unverified. Their abstracts agree with how the paper uses them.
+- **Allowed full texts now back both claims.** Earlier rounds leaned on PubMed Central and Wikipedia, which this round
+  could not use. Goeman and Solari (Annals of Statistics, 2010; on arXiv) state Holm's rule: each hypothesis not yet
+  rejected is tested at the level α divided by the number still open. With two lanes that gives 0.025 first, and 0.05
+  only after a rejection. This is exactly what the paper prints and what `closed-loop-s6/score.py` computes. Efron's
+  own 2012 paper (Annals of Applied Statistics; on arXiv) says that the BCa interval ("bias-corrected and
+  accelerated") "was introduced in Efron (1987)", and it defines the bias correction the paper's code uses.
+- **The list of uses read longest ago had a gap.** Since r42, each round has taken the uses whose last read is oldest.
+  The CARLA citation (`carla2017`, "All driving runs in the CARLA simulator") was last read on 2026-12-20, but no list
+  since r42 included it. Round 49's four are CARLA, then Gupta et al., Fail2Drive and SimLingo, all last read on
+  2026-12-23.
+
+No printed text changed. Four comment lines in `main.tex` record which source refused and which allowed source holds
+each claim. A fresh build has 30 pages, 0 undefined references and 0 overfull boxes, and the body ends on page 9
+(measured). Its text equals the committed PDF, so the PDF was not recommitted. No bib entry is wrong. Neither key is in
+`docs/paper/refs.bib`, so there is no proposal for it. No code changed and no test reads these files, so no test was
+run. The sealed-key guard passed.
 
 ## 2026-12-26 — Review r62: D55 in the mock paper, and a null is not an interval
 
