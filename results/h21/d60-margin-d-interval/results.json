@@ -1,0 +1,4058 @@
+{
+ "protocol": "docs/research/experiments/d60-margin-d-interval/protocol.md",
+ "protocol_commit": "88d22a58",
+ "protocol_sha256": "0a09405d61bce29a6b2314667b29d7c015babc1c6eca56683a7027ba3a780658",
+ "label": "post hoc, descriptive; H21b chose m23 (not evidence); cannot change H27's locked no_conclusion; not a significance test; reads no H28 file; changes no tagged row, VARIANTS.md or the method count (325)",
+ "outer": "score_views.build_pool(pool, 2000, 0), column 0 the identity",
+ "inner_draws": 10000,
+ "generator": "numpy.random.default_rng(60)",
+ "collapse": "D26 any-copy rule: item = (pair key, role)",
+ "pools": {
+  "h21b": {
+   "role": "dev pool that chose m23, not evidence",
+   "routes": 593,
+   "failing": 174,
+   "failing_by_seed": {
+    "24": 52,
+    "25": 56,
+    "26": 66
+   },
+   "units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "inputs_sha256": {
+    "results/h21/d59-collapsed-size-null/results.json": "37f4ce0a31d61b1c16cc4d5bba6f6320eedcdcef1c884f425dbe1e0c87568a62",
+    "results/h21/pair-collapsed-rescore/results.json": "42b9a6bb577e8acff82831afcf488c0b6b93d94faa9cc9c771efbe451674cfc0",
+    "results/h21/rescore-final/h21b-check/score-seed0.json": "2d4e656797bee08970ea52a80a6a3bc518a1e927a7a054862dd2d70346d46f1b",
+    "results/h21/top10-secondary/top10.json": "edeebbbea7b74fce142230cb9042bafa9e01b9d76dd1b8dd5b16580fbf7ea247",
+    "results/h21/d56-h21b-size-null/results.json": "b9cceefab85e892f0ff289029735f0998a41a3689deaebc7077bb2f8eb2e36ca",
+    "results/h21/d57-h27-size-null/results.json": "2867997f2b336de53f77d3f5032f2e075a4ce82e5c40441e0b873bf8ca0ec804",
+    "results/h21/h21b/manifest.json": "676eec694cb192a2087a6c2592a3321502837c980f579f5164f3d8e088503ba0",
+    "results/h21/h21b/routes.jsonl": "bd73ec1dac14773b6abce6461df7e08f95a5b969ab94567c7b5da1a1c9e5e3ce",
+    "results/h21/h21b/axes/m23.json": "0a1018fd59438d05422ca3adbd2f67060bca6b4980ff7b74233de256aae17386",
+    "results/h21/h21b/axes/m40.json": "84a45b6861bad62c7abcd86df4151b4a5a2ccab0f1866fd9df007a3fcdc857b8",
+    "results/h21/h21b/axes/j09.json": "7a3b88ce8ccd2bf7b962c252af15b135453aede59c34f514c2b3148c9c90e096",
+    "results/h21/h21b/axes/b3_behaviour.json": "bad8cceb42586d4878723ae7f6aa8e4f59854283e969ff9c2998d19f924ba372",
+    "results/h21/h21b/axes/b3_infraction.json": "19c34545a7ca8f7c482d7b309dde5091a3ef2842763e6d1e1116fb83dbdb431a",
+    "results/h21/h21b/report-m23.json": "9719f329745dd0d39a0137dd791e0ae2692ea19451ce97777c725e3be501c255",
+    "results/h21/h21b/report-m40.json": "921699b4af17ec6d28c8221f5dee459f56aade74d6ef3a408969cb7632698f9a",
+    "results/h21/h21b/report-j09.json": "355451d4def9ec6dc54cd3a9f5c10cea35fd6ba677f2f439a029fc428e1ebd03",
+    "results/h21/h21b/report-B3-behaviour.json": "12110730995de59aca293c61ce05dd17b36a274c1b72ee58988fe37963199d95",
+    "results/h21/chance-floor/chance.json": "8fd8b9305818a922d5bd59a9a058506b5afd29a66d143ce002cd66090169e7be"
+   },
+   "gate": {
+    "largest_difference": 1.3877787807814457e-16,
+    "values_checked": 51,
+    "lead_intervals_checked": 13,
+    "by_check": {
+     "route rank_averaged m23 real": 0.0,
+     "any rank_averaged m23 real": 0.0,
+     "route rank_averaged B3_behaviour real": 0.0,
+     "any rank_averaged B3_behaviour real": 0.0,
+     "route rank_averaged B3_infraction real": 0.0,
+     "any rank_averaged B3_infraction real": 0.0,
+     "route top10 m23 real": 0.0,
+     "any top10 m23 real": 0.0,
+     "route top10 B3_behaviour real": 0.0,
+     "any top10 B3_behaviour real": 0.0,
+     "route top10 B3_infraction real": 0.0,
+     "any top10 B3_infraction real": 0.0,
+     "route rank_averaged m23 minus B3_behaviour delta (score-seed0.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour low (score-seed0.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour high (score-seed0.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour delta (top10.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour low (top10.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour high (top10.json)": 0.0,
+     "route top10 m23 minus B3_behaviour delta (top10.json)": 0.0,
+     "route top10 m23 minus B3_behaviour low (top10.json)": 0.0,
+     "route top10 m23 minus B3_behaviour high (top10.json)": 0.0,
+     "route rank_averaged m23 minus B3_infraction delta (top10.json)": 0.0,
+     "route rank_averaged m23 minus B3_infraction low (top10.json)": 0.0,
+     "route rank_averaged m23 minus B3_infraction high (top10.json)": 0.0,
+     "route top10 m23 minus B3_infraction delta (top10.json)": 0.0,
+     "route top10 m23 minus B3_infraction low (top10.json)": 0.0,
+     "route top10 m23 minus B3_infraction high (top10.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour delta (D26)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour low (D26)": 8.673617379884035e-19,
+     "route rank_averaged m23 minus B3_behaviour high (D26)": 0.0,
+     "route rank_averaged m23 minus B3_infraction delta (D26)": 0.0,
+     "route rank_averaged m23 minus B3_infraction low (D26)": 4.163336342344337e-17,
+     "route rank_averaged m23 minus B3_infraction high (D26)": 8.326672684688674e-17,
+     "any rank_averaged m23 minus B3_behaviour delta (D26)": 0.0,
+     "any rank_averaged m23 minus B3_behaviour low (D26)": 4.163336342344337e-17,
+     "any rank_averaged m23 minus B3_behaviour high (D26)": 8.326672684688674e-17,
+     "any rank_averaged m23 minus B3_infraction delta (D26)": 0.0,
+     "any rank_averaged m23 minus B3_infraction low (D26)": 2.7755575615628914e-17,
+     "any rank_averaged m23 minus B3_infraction high (D26)": 1.3877787807814457e-17,
+     "route top10 m23 minus B3_behaviour delta (D26)": 0.0,
+     "route top10 m23 minus B3_behaviour low (D26)": 8.673617379884035e-19,
+     "route top10 m23 minus B3_behaviour high (D26)": 5.551115123125783e-17,
+     "route top10 m23 minus B3_infraction delta (D26)": 0.0,
+     "route top10 m23 minus B3_infraction low (D26)": 1.3877787807814457e-16,
+     "route top10 m23 minus B3_infraction high (D26)": 4.163336342344337e-17,
+     "any top10 m23 minus B3_behaviour delta (D26)": 0.0,
+     "any top10 m23 minus B3_behaviour low (D26)": 1.3877787807814457e-17,
+     "any top10 m23 minus B3_behaviour high (D26)": 5.551115123125783e-17,
+     "any top10 m23 minus B3_infraction delta (D26)": 0.0,
+     "any top10 m23 minus B3_infraction low (D26)": 1.3877787807814457e-17,
+     "any top10 m23 minus B3_infraction high (D26)": 1.1102230246251565e-16
+    },
+    "median_gate": {
+     "band": [
+      0.4717157287525381,
+      0.5282842712474619
+     ],
+     "shares": {
+      "route rank_averaged m23": 0.4923,
+      "any rank_averaged m23": 0.5049,
+      "route rank_averaged B3_behaviour": 0.5018,
+      "any rank_averaged B3_behaviour": 0.494,
+      "route rank_averaged B3_infraction": 0.4954,
+      "any rank_averaged B3_infraction": 0.5163,
+      "route top10 m23": 0.4955,
+      "any top10 m23": 0.5061,
+      "route top10 B3_behaviour": 0.4971,
+      "any top10 B3_behaviour": 0.495,
+      "route top10 B3_infraction": 0.4959,
+      "any top10 B3_infraction": 0.5088
+     },
+     "furthest_from_half": 0.01629999999999998
+    }
+   },
+   "cells": {
+    "route": {
+     "rank_averaged": {
+      "rows": {
+       "m23": {
+        "real": {
+         "point": 0.1899614744107877,
+         "interval": [
+          0.10895914636758276,
+          0.2846988057833878
+         ],
+         "width": 0.17573965941580505,
+         "end_se": [
+          0.002232381472725495,
+          0.003366369829763269
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.09410728396755913,
+         "interval": [
+          0.08689149883796238,
+          0.12565909990698834
+         ],
+         "width": 0.038767601069025964,
+         "end_se": [
+          0.0005603652505337601,
+          0.0005761515849677347
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.09585419044322857,
+         "interval": [
+          0.008518940137217264,
+          0.17440361094184278
+         ],
+         "width": 0.16588467080462552,
+         "end_se": [
+          0.002130464195286128,
+          0.0025613282605563325
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00010326938399832882,
+         "median_over_draws": 0.00016691441592957084,
+         "largest": 0.00030444989723044314
+        }
+       },
+       "B3_behaviour": {
+        "real": {
+         "point": 0.13297039094510607,
+         "interval": [
+          0.08085499526888029,
+          0.18651723489642974
+         ],
+         "width": 0.10566223962754945,
+         "end_se": [
+          0.0013472318911894683,
+          0.0017831215918825236
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.09022197107630242,
+         "interval": [
+          0.08020049332200656,
+          0.119019037297673
+         ],
+         "width": 0.03881854397566645,
+         "end_se": [
+          0.0006910647048999338,
+          0.0004933392873324908
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.04274841986880365,
+         "interval": [
+          -0.009200646009872054,
+          0.07988029483825608
+         ],
+         "width": 0.08908094084812813,
+         "end_se": [
+          0.0009604184012560296,
+          0.0018506319134075934
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 8.617249073524298e-05,
+         "median_over_draws": 0.00014943761876595938,
+         "largest": 0.00027689152885440805
+        }
+       },
+       "B3_infraction": {
+        "real": {
+         "point": 0.21419007742468366,
+         "interval": [
+          0.1594831538625584,
+          0.26851669593214234
+         ],
+         "width": 0.10903354206958393,
+         "end_se": [
+          0.0016089483111406703,
+          0.001922461745746945
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.09504170386932129,
+         "interval": [
+          0.0875544081314778,
+          0.12869423982467015
+         ],
+         "width": 0.04113983169319235,
+         "end_se": [
+          0.000742877412352911,
+          0.0006303406202810637
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.11914837355536237,
+         "interval": [
+          0.06517712536987709,
+          0.1499167236891824
+         ],
+         "width": 0.08473959831930532,
+         "end_se": [
+          0.0010968857533586427,
+          0.0011930571783620584
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 8.699851036415144e-05,
+         "median_over_draws": 0.00014240598079966123,
+         "largest": 0.0002234482983940804
+        }
+       }
+      },
+      "contrasts": {
+       "B3_behaviour": {
+        "d": {
+         "point": 0.05310577057442492,
+         "interval": [
+          -0.011512949989569797,
+          0.12742089085583214
+         ],
+         "width": 0.13893384084540195,
+         "end_se": [
+          0.0016905792188163164,
+          0.0031913597693909545
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": 0.05699108346568163,
+         "interval": [
+          -0.004264943277461818,
+          0.13490906169533082
+         ],
+         "width": 0.13917400497279264,
+         "end_se": [
+          0.002025543885798601,
+          0.003206928425369485
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.003885312891256709,
+         "interval": [
+          0.004419873382204733,
+          0.009380147792672367
+         ],
+         "width": 0.0049602744104676345,
+         "end_se": [
+          9.258220497400468e-05,
+          0.00010620832829991709
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 0.9982743607368514,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.00030444989723044314,
+          "B3_behaviour": 0.00027689152885440805
+         },
+         "limit": 0.013893384084540196,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.01154498388954882,
+          0.12729780839270408
+         ],
+         "second_half": [
+          -0.011405005827955004,
+          0.12751927147632458
+         ],
+         "half_end_differences": [
+          6.99890307969079e-05,
+          0.00011073154181025224
+         ]
+        },
+        "identity": {
+         "d": 0.05310577057442492,
+         "committed_d": 0.05329868834187454,
+         "difference": -0.00019291776744961853,
+         "se": 0.00019021179685240256
+        },
+        "largest_split_error": 2.7755575615628914e-17
+       },
+       "B3_infraction": {
+        "d": {
+         "point": -0.0232941831121338,
+         "interval": [
+          -0.09286597892542205,
+          0.06089452233461228
+         ],
+         "width": 0.15376050126003432,
+         "end_se": [
+          0.0019217287126814403,
+          0.0030167838348570857
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": -0.024228603013895955,
+         "interval": [
+          -0.09297904373836367,
+          0.05997776581029565
+         ],
+         "width": 0.1529568095486593,
+         "end_se": [
+          0.002310781341779262,
+          0.003840541813616097
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": -0.0009344199017621568,
+         "interval": [
+          -0.005749222751781612,
+          0.003640501392998928
+         ],
+         "width": 0.00938972414478054,
+         "end_se": [
+          0.00011806865985836872,
+          0.00023749620349112704
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "width_ratio": 1.0052543702614256,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.00030444989723044314,
+          "B3_infraction": 0.0002234482983940804
+         },
+         "limit": 0.015376050126003432,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.0927123876139787,
+          0.06104656507228896
+         ],
+         "second_half": [
+          -0.09290311193721543,
+          0.06074955558305169
+         ],
+         "half_end_differences": [
+          9.536216161836614e-05,
+          0.0001485047446186348
+         ]
+        },
+        "identity": {
+         "d": -0.0232941831121338,
+         "committed_d": -0.023208212774111572,
+         "difference": -8.597033802222598e-05,
+         "se": 0.00019096233386181504
+        },
+        "largest_split_error": 2.7755575615628914e-17
+       }
+      }
+     },
+     "top10": {
+      "rows": {
+       "m23": {
+        "real": {
+         "point": 0.23813501454221533,
+         "interval": [
+          0.1366732862699535,
+          0.3745181804827467
+         ],
+         "width": 0.2378448942127932,
+         "end_se": [
+          0.00289432572774122,
+          0.005902153397808888
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.106470381755546,
+         "interval": [
+          0.10409597809535988,
+          0.14771235859644055
+         ],
+         "width": 0.04361638050108067,
+         "end_se": [
+          0.0010896413202904963,
+          0.000484666812327237
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.13166463278666934,
+         "interval": [
+          0.017587432904843273,
+          0.2454188910847101
+         ],
+         "width": 0.22783145817986683,
+         "end_se": [
+          0.0031544524407439373,
+          0.005096185550240788
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.0001588151591346123,
+         "median_over_draws": 0.00023848921516928095,
+         "largest": 0.0004362374131726197
+        }
+       },
+       "B3_behaviour": {
+        "real": {
+         "point": 0.1656794001972762,
+         "interval": [
+          0.104140010791543,
+          0.23035167585929237
+         ],
+         "width": 0.12621166506774936,
+         "end_se": [
+          0.0014806078243405664,
+          0.00241702773993962
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.10091979276352128,
+         "interval": [
+          0.09610367876616592,
+          0.13760235585684683
+         ],
+         "width": 0.041498677090680905,
+         "end_se": [
+          0.0007852753248122231,
+          0.0005264566627101326
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.06475960743375492,
+         "interval": [
+          -0.004750027259580062,
+          0.10772144509166946
+         ],
+         "width": 0.11247147235124952,
+         "end_se": [
+          0.0012214674555590852,
+          0.0016442347866320798
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.0001418459251509962,
+         "median_over_draws": 0.0002331561093028696,
+         "largest": 0.00041180973977229156
+        }
+       },
+       "B3_infraction": {
+        "real": {
+         "point": 0.25795456870182665,
+         "interval": [
+          0.18758105689337753,
+          0.32833257272550076
+         ],
+         "width": 0.14075151583212323,
+         "end_se": [
+          0.0016494931913857143,
+          0.0023577407995603113
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.10250205439579738,
+         "interval": [
+          0.09947603797062152,
+          0.14238454005375417
+         ],
+         "width": 0.042908502083132655,
+         "end_se": [
+          0.0008592825501191967,
+          0.0005582477276975319
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.15545251430602927,
+         "interval": [
+          0.07955506949873274,
+          0.19759076003041437
+         ],
+         "width": 0.11803569053168163,
+         "end_se": [
+          0.0011386388818741687,
+          0.0016266171831095311
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00013667385407361017,
+         "median_over_draws": 0.0002225520864984762,
+         "largest": 0.00042782939498648304
+        }
+       }
+      },
+      "contrasts": {
+       "B3_behaviour": {
+        "d": {
+         "point": 0.06690502535291443,
+         "interval": [
+          -0.013954179975567617,
+          0.1720959177338677
+         ],
+         "width": 0.1860500977094353,
+         "end_se": [
+          0.0019950041754565025,
+          0.00299528743418314
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": 0.07245561434493913,
+         "interval": [
+          -0.004923798000663261,
+          0.18311327217752615
+         ],
+         "width": 0.1880370701781894,
+         "end_se": [
+          0.0020140914210264303,
+          0.003530631898334545
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.0055505889920247214,
+         "interval": [
+          0.005717470349565916,
+          0.012706768574766304
+         ],
+         "width": 0.006989298225200388,
+         "end_se": [
+          0.00011649451772950595,
+          0.00013108103279461567
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 0.9894330811107024,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0004362374131726197,
+          "B3_behaviour": 0.00041180973977229156
+         },
+         "limit": 0.018605009770943533,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.013809710800656828,
+          0.17185033340453726
+         ],
+         "second_half": [
+          -0.013991081818398244,
+          0.17218721419952518
+         ],
+         "half_end_differences": [
+          9.06855088707078e-05,
+          0.00016844039749396023
+         ]
+        },
+        "identity": {
+         "d": 0.06690502535291443,
+         "committed_d": 0.06698442899788656,
+         "difference": -7.940364497213692e-05,
+         "se": 0.00030113957313144434
+        },
+        "largest_split_error": 5.551115123125783e-17
+       },
+       "B3_infraction": {
+        "d": {
+         "point": -0.023787881519359927,
+         "interval": [
+          -0.10978004433654592,
+          0.09214794504620756
+         ],
+         "width": 0.20192798938275347,
+         "end_se": [
+          0.0027905319982162347,
+          0.004221166385759805
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": -0.019819554159611313,
+         "interval": [
+          -0.10387819870107515,
+          0.09666581166123257
+         ],
+         "width": 0.20054401036230773,
+         "end_se": [
+          0.0031002569957593734,
+          0.004230388078908897
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.003968327359748627,
+         "interval": [
+          0.0014356834236841053,
+          0.009666669911124165
+         ],
+         "width": 0.00823098648744006,
+         "end_se": [
+          7.599098193186786e-05,
+          0.0003094825655137414
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 1.0069011236882388,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0004362374131726197,
+          "B3_infraction": 0.00042782939498648304
+         },
+         "limit": 0.020192798938275348,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.10966750361685486,
+          0.09170279276032134
+         ],
+         "second_half": [
+          -0.10985858832133166,
+          0.0917588046539176
+         ],
+         "half_end_differences": [
+          9.554235223840218e-05,
+          2.8005946798130565e-05
+         ]
+        },
+        "identity": {
+         "d": -0.023787881519359927,
+         "committed_d": -0.023707011239775422,
+         "difference": -8.08702795845051e-05,
+         "se": 0.0002963173878066784
+        },
+        "largest_split_error": 2.7755575615628914e-17
+       }
+      }
+     }
+    },
+    "any": {
+     "rank_averaged": {
+      "rows": {
+       "m23": {
+        "real": {
+         "point": 0.17791742204086194,
+         "interval": [
+          0.10043184852350438,
+          0.28151048550488345
+         ],
+         "width": 0.18107863698137905,
+         "end_se": [
+          0.00223415295514259,
+          0.0027270848314405417
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.11167407031537466,
+         "interval": [
+          0.10793509766982894,
+          0.1610473493084159
+         ],
+         "width": 0.053112251638586974,
+         "end_se": [
+          0.0005445401875961332,
+          0.0008084566136322951
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.06624335172548729,
+         "interval": [
+          -0.027087032140002788,
+          0.14234336388000932
+         ],
+         "width": 0.16943039602001211,
+         "end_se": [
+          0.0022154197586065597,
+          0.0030146630986326852
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00018621227732245252,
+         "median_over_draws": 0.0003164013159419573,
+         "largest": 0.0004912173447350643
+        }
+       },
+       "B3_behaviour": {
+        "real": {
+         "point": 0.1298989596197555,
+         "interval": [
+          0.08201087479315276,
+          0.2028453086908963
+         ],
+         "width": 0.12083443389774352,
+         "end_se": [
+          0.0015248367317314269,
+          0.002835851107503385
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.1064330906728978,
+         "interval": [
+          0.09768982690527316,
+          0.14393613997156265
+         ],
+         "width": 0.0462463130662895,
+         "end_se": [
+          0.0004925129469862493,
+          0.0006840154560453813
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.023465868946857704,
+         "interval": [
+          -0.030801564719604123,
+          0.07821813490461949
+         ],
+         "width": 0.10901969962422361,
+         "end_se": [
+          0.00111702474228705,
+          0.0021171947583495474
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.0001656882695916714,
+         "median_over_draws": 0.0003111962208060551,
+         "largest": 0.0005003089011613508
+        }
+       },
+       "B3_infraction": {
+        "real": {
+         "point": 0.19053232608675477,
+         "interval": [
+          0.14539488109977025,
+          0.2508855708096175
+         ],
+         "width": 0.10549068970984724,
+         "end_se": [
+          0.0016814167815527546,
+          0.0015579436637508793
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.1113545681629749,
+         "interval": [
+          0.10403220402387761,
+          0.15498759032060772
+         ],
+         "width": 0.050955386296730104,
+         "end_se": [
+          0.0007598748227924023,
+          0.0008010858612527213
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.07917775792377987,
+         "interval": [
+          0.029410349516584767,
+          0.10833649995797855
+         ],
+         "width": 0.07892615044139378,
+         "end_se": [
+          0.0010907302808441,
+          0.0013873071719160716
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.0001525734337092646,
+         "median_over_draws": 0.00023040557499261007,
+         "largest": 0.00037580266966810407
+        }
+       }
+      },
+      "contrasts": {
+       "B3_behaviour": {
+        "d": {
+         "point": 0.04277748277862958,
+         "interval": [
+          -0.05598031111889525,
+          0.1285788218208684
+         ],
+         "width": 0.18455913293976367,
+         "end_se": [
+          0.0034241248931226125,
+          0.003718430199961581
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": 0.04801846242110644,
+         "interval": [
+          -0.04215920037161317,
+          0.14314048416446357
+         ],
+         "width": 0.18529968453607673,
+         "end_se": [
+          0.0033679478626997693,
+          0.0034436427160936377
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.005240979642476856,
+         "interval": [
+          0.008847643118983287,
+          0.01865460874512258
+         ],
+         "width": 0.009806965626139294,
+         "end_se": [
+          0.00010734325616694094,
+          0.000211891622049269
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 0.996003492406546,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0004912173447350643,
+          "B3_behaviour": 0.0005003089011613508
+         },
+         "limit": 0.01845591329397637,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.05617009428187251,
+          0.12910113172989157
+         ],
+         "second_half": [
+          -0.05621518357834943,
+          0.12876331541106617
+         ],
+         "half_end_differences": [
+          2.254464823846225e-05,
+          0.00016890815941270065
+         ]
+        },
+        "identity": {
+         "d": 0.04277748277862958,
+         "committed_d": 0.04243442388258026,
+         "difference": 0.00034305889604932527,
+         "se": 0.0003524985529215584
+        },
+        "largest_split_error": 2.7755575615628914e-17
+       },
+       "B3_infraction": {
+        "d": {
+         "point": -0.012934406198292586,
+         "interval": [
+          -0.09337785137137421,
+          0.07786529960447844
+         ],
+         "width": 0.17124315097585263,
+         "end_se": [
+          0.002000074773046449,
+          0.0034878430377332644
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": -0.012614904045892827,
+         "interval": [
+          -0.08898224158505615,
+          0.08561787749563568
+         ],
+         "width": 0.17460011908069184,
+         "end_se": [
+          0.002066189704171378,
+          0.003201004616913524
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.00031950215239975877,
+         "interval": [
+          6.106269515741216e-05,
+          0.010020112068057668
+         ],
+         "width": 0.009959049372900257,
+         "end_se": [
+          0.00020587024676411056,
+          0.00016693277224861145
+         ],
+         "word": "above 0",
+         "on_edge": true
+        },
+        "width_ratio": 0.9807733916648259,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0004912173447350643,
+          "B3_infraction": 0.00037580266966810407
+         },
+         "limit": 0.017124315097585264,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.0930983109807192,
+          0.07782801152333828
+         ],
+         "second_half": [
+          -0.09370198534016703,
+          0.07805893654133426
+         ],
+         "half_end_differences": [
+          0.00030183717972391555,
+          0.00011546250899799326
+         ]
+        },
+        "identity": {
+         "d": -0.012934406198292586,
+         "committed_d": -0.012635188558881572,
+         "difference": -0.00029921763941101465,
+         "se": 0.0003404516555972355
+        },
+        "largest_split_error": 2.7755575615628914e-17
+       }
+      }
+     },
+     "top10": {
+      "rows": {
+       "m23": {
+        "real": {
+         "point": 0.22332329093725936,
+         "interval": [
+          0.12511113276738275,
+          0.37090277777777775
+         ],
+         "width": 0.245791645010395,
+         "end_se": [
+          0.00248419289379946,
+          0.00372667271974166
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.13850315698907248,
+         "interval": [
+          0.14074847409391722,
+          0.2073486170953065
+         ],
+         "width": 0.06660014300138928,
+         "end_se": [
+          0.001134232996804842,
+          0.0008564469449730456
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.08482013394818688,
+         "interval": [
+          -0.04012004233335388,
+          0.1878803304263448
+         ],
+         "width": 0.2280003727596987,
+         "end_se": [
+          0.0021656650266242425,
+          0.0032984836074001983
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00026589310672509877,
+         "median_over_draws": 0.00044566382285681844,
+         "largest": 0.0007444788799494843
+        }
+       },
+       "B3_behaviour": {
+        "real": {
+         "point": 0.16186181704474387,
+         "interval": [
+          0.10927957772665882,
+          0.2529106310170864
+         ],
+         "width": 0.14363105329042758,
+         "end_se": [
+          0.0018572595264419677,
+          0.0036876786248409947
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.1324627455877456,
+         "interval": [
+          0.12676324290989163,
+          0.18480898259603085
+         ],
+         "width": 0.058045739686139214,
+         "end_se": [
+          0.0009174064462106828,
+          0.0007538849661042518
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.02939907145699827,
+         "interval": [
+          -0.03915303424278207,
+          0.09275744369910634
+         ],
+         "width": 0.1319104779418884,
+         "end_se": [
+          0.0014444951686691195,
+          0.00327660955686931
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00023249217663825868,
+         "median_over_draws": 0.0005023942431352179,
+         "largest": 0.0008714865287813637
+        }
+       },
+       "B3_infraction": {
+        "real": {
+         "point": 0.2264263514263514,
+         "interval": [
+          0.16988929345920872,
+          0.30896485214266184
+         ],
+         "width": 0.13907555868345312,
+         "end_se": [
+          0.0014928486130588881,
+          0.002641781930665946
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.1343253968253968,
+         "interval": [
+          0.1293538768326796,
+          0.19047694249208727
+         ],
+         "width": 0.06112306565940767,
+         "end_se": [
+          0.0009363083336960959,
+          0.0008630799023882535
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.0921009546009546,
+         "interval": [
+          0.022418613543300922,
+          0.13908024793609972
+         ],
+         "width": 0.1166616343927988,
+         "end_se": [
+          0.0016330593493561114,
+          0.0025410342819958023
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.0002986170085881352,
+         "median_over_draws": 0.00046928035411978133,
+         "largest": 0.0009285546516743246
+        }
+       }
+      },
+      "contrasts": {
+       "B3_behaviour": {
+        "d": {
+         "point": 0.05542106249118861,
+         "interval": [
+          -0.07275243538648431,
+          0.16604927469288902
+         ],
+         "width": 0.23880171007937334,
+         "end_se": [
+          0.0042008737656539785,
+          0.00401068677687369
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": 0.061461473892515495,
+         "interval": [
+          -0.05372538063524414,
+          0.1836085950832593
+         ],
+         "width": 0.23733397571850345,
+         "end_se": [
+          0.004387938234309149,
+          0.004557776173313641
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.006040411401326884,
+         "interval": [
+          0.010426721421284191,
+          0.02613376684503831
+         ],
+         "width": 0.015707045423754118,
+         "end_se": [
+          0.00024274741293447695,
+          0.0004091075401123413
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 1.0061842572536295,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0007444788799494843,
+          "B3_behaviour": 0.0008714865287813637
+         },
+         "limit": 0.023880171007937337,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.07227871227297798,
+          0.16605403628557086
+         ],
+         "second_half": [
+          -0.0720543885838118,
+          0.1663403232833824
+         ],
+         "half_end_differences": [
+          0.00011216184458309048,
+          0.00014314349890577616
+         ]
+        },
+        "identity": {
+         "d": 0.05542106249118861,
+         "committed_d": 0.05491045345449702,
+         "difference": 0.0005106090366915894,
+         "se": 0.0004995032660592321
+        },
+        "largest_split_error": 5.551115123125783e-17
+       },
+       "B3_infraction": {
+        "d": {
+         "point": -0.007280820652767722,
+         "interval": [
+          -0.12344405533129939,
+          0.11578136877155168
+         ],
+         "width": 0.23922542410285108,
+         "end_se": [
+          0.003155440565694302,
+          0.00449882417148248
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": -0.0031030604890920355,
+         "interval": [
+          -0.10899856938473826,
+          0.13058286586059387
+         ],
+         "width": 0.23958143524533212,
+         "end_se": [
+          0.0034638056595913255,
+          0.004451644380381807
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.004177760163675687,
+         "interval": [
+          0.007758001974952957,
+          0.02176831620984548
+         ],
+         "width": 0.014010314234892523,
+         "end_se": [
+          0.0002239491558330148,
+          0.00037000126981833256
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 0.998514028676235,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0007444788799494843,
+          "B3_infraction": 0.0009285546516743246
+         },
+         "limit": 0.02392254241028511,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.12299490017986599,
+          0.11636739491018702
+         ],
+         "second_half": [
+          -0.12394324285934319,
+          0.11562655008707132
+         ],
+         "half_end_differences": [
+          0.00047417133973860076,
+          0.0003704224115578525
+         ]
+        },
+        "identity": {
+         "d": -0.007280820652767722,
+         "committed_d": -0.007092881732742001,
+         "difference": -0.00018793892002572088,
+         "se": 0.0005654578004096347
+        },
+        "largest_split_error": 0.0
+       }
+      }
+     }
+    }
+   }
+  },
+  "two_seed": {
+   "role": "the main H27 reading",
+   "routes": 393,
+   "failing": 126,
+   "failing_by_seed": {
+    "27": 61,
+    "28": 65
+   },
+   "units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_ConstructionPedestrian",
+    "F2D_ConstructionPermutations",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad"
+   ],
+   "inputs_sha256": {
+    "results/h21/d59-collapsed-size-null/results.json": "37f4ce0a31d61b1c16cc4d5bba6f6320eedcdcef1c884f425dbe1e0c87568a62",
+    "results/h21/pair-collapsed-rescore/results.json": "42b9a6bb577e8acff82831afcf488c0b6b93d94faa9cc9c771efbe451674cfc0",
+    "results/h21/rescore-final/h21b-check/score-seed0.json": "2d4e656797bee08970ea52a80a6a3bc518a1e927a7a054862dd2d70346d46f1b",
+    "results/h21/top10-secondary/top10.json": "edeebbbea7b74fce142230cb9042bafa9e01b9d76dd1b8dd5b16580fbf7ea247",
+    "results/h27/read.json": "d278e8de974875c55a4c24b83163b112187a9ac2ddb6781e232f191b101e1df4",
+    "results/h21/d56-h21b-size-null/results.json": "b9cceefab85e892f0ff289029735f0998a41a3689deaebc7077bb2f8eb2e36ca",
+    "results/h21/d57-h27-size-null/results.json": "2867997f2b336de53f77d3f5032f2e075a4ce82e5c40441e0b873bf8ca0ec804",
+    "results/h27/manifest.json": "7edabfc4dfc025ec6ec5d65744834d10e46aeebcbcb53d2de1c65d9682d37220",
+    "results/h27/routes.jsonl": "c4aabc94946ba58c0912e29aba0fa5f43e219c416d2d17a4ec38a831194aac00",
+    "results/h27/axes/m23.json": "e5608a33c9c6008b9db776910cd0ccdbc1f50246ec8262e9ae4b6f32f71d76ca",
+    "results/h27/axes/m40.json": "e0871a83d3ea621cc426831432c4f06d01cef9ccea4d110f0152c40b38d9328c",
+    "results/h27/axes/j09.json": "29219fe6565147e3b0449e3834db850ad82b2964a87d63329edb93de0afc446e",
+    "results/h27/axes/b3_behaviour.json": "bb5c587d69a4a6d91fbf3cb2daab35f633badc6f4c0b52d1f743dead76a7b2fd",
+    "results/h27/axes/b3_infraction.json": "1dc0ac31765f545865160b17ae50563298db3e36f978a0bfc8a7af6e243b9a1c",
+    "results/h27/axes/query-mean.json": "9aa4a15dff85914644b2de0eaea375a694d927b10459c811c937928e84d340a1",
+    "results/h27/axes/img-mean-allseq.json": "9664101f754e4a36d609ecd0b0414bc00329966deddbe98f07c03b7ea877505a"
+   },
+   "gate": {
+    "largest_difference": 0.0,
+    "values_checked": 27,
+    "lead_intervals_checked": 5,
+    "by_check": {
+     "route rank_averaged m23 real": 0.0,
+     "any rank_averaged m23 real": 0.0,
+     "route rank_averaged B3_behaviour real": 0.0,
+     "any rank_averaged B3_behaviour real": 0.0,
+     "route rank_averaged B3_infraction real": 0.0,
+     "any rank_averaged B3_infraction real": 0.0,
+     "route top10 m23 real": 0.0,
+     "any top10 m23 real": 0.0,
+     "route top10 B3_behaviour real": 0.0,
+     "any top10 B3_behaviour real": 0.0,
+     "route top10 B3_infraction real": 0.0,
+     "any top10 B3_infraction real": 0.0,
+     "route rank_averaged m23 minus B3_behaviour delta (read.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour low (read.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour high (read.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour delta (top10.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour low (top10.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour high (top10.json)": 0.0,
+     "route top10 m23 minus B3_behaviour delta (top10.json)": 0.0,
+     "route top10 m23 minus B3_behaviour low (top10.json)": 0.0,
+     "route top10 m23 minus B3_behaviour high (top10.json)": 0.0,
+     "route rank_averaged m23 minus B3_infraction delta (top10.json)": 0.0,
+     "route rank_averaged m23 minus B3_infraction low (top10.json)": 0.0,
+     "route rank_averaged m23 minus B3_infraction high (top10.json)": 0.0,
+     "route top10 m23 minus B3_infraction delta (top10.json)": 0.0,
+     "route top10 m23 minus B3_infraction low (top10.json)": 0.0,
+     "route top10 m23 minus B3_infraction high (top10.json)": 0.0
+    },
+    "median_gate": {
+     "band": [
+      0.4717157287525381,
+      0.5282842712474619
+     ],
+     "shares": {
+      "route rank_averaged m23": 0.5043,
+      "any rank_averaged m23": 0.5051,
+      "route rank_averaged B3_behaviour": 0.4975,
+      "any rank_averaged B3_behaviour": 0.5009,
+      "route rank_averaged B3_infraction": 0.4933,
+      "any rank_averaged B3_infraction": 0.5073,
+      "route top10 m23": 0.4991,
+      "any top10 m23": 0.504,
+      "route top10 B3_behaviour": 0.4991,
+      "any top10 B3_behaviour": 0.5036,
+      "route top10 B3_infraction": 0.496,
+      "any top10 B3_infraction": 0.5052
+     },
+     "furthest_from_half": 0.007299999999999973
+    }
+   },
+   "cells": {
+    "route": {
+     "rank_averaged": {
+      "rows": {
+       "m23": {
+        "real": {
+         "point": 0.1251568333215924,
+         "interval": [
+          0.09440812034228462,
+          0.1793893343220158
+         ],
+         "width": 0.08498121397973117,
+         "end_se": [
+          0.0009483328020418407,
+          0.0018024026129117281
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.0934662822657974,
+         "interval": [
+          0.08909157444384164,
+          0.12342037375163598
+         ],
+         "width": 0.03432879930779434,
+         "end_se": [
+          0.0006013893546158841,
+          0.0007144785843541629
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.03169055105579499,
+         "interval": [
+          -0.006625685996536698,
+          0.06715511370784447
+         ],
+         "width": 0.07378079970438116,
+         "end_se": [
+          0.0011227946450066235,
+          0.0014253978192228216
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 9.170016605040144e-05,
+         "median_over_draws": 0.00013655554256690886,
+         "largest": 0.0002580825819811139
+        }
+       },
+       "B3_behaviour": {
+        "real": {
+         "point": 0.11683308118383284,
+         "interval": [
+          0.0950719957986055,
+          0.2059257573307833
+         ],
+         "width": 0.11085376153217781,
+         "end_se": [
+          0.0009112886343122659,
+          0.004207727012124105
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.09124250808166337,
+         "interval": [
+          0.08642322406713158,
+          0.11851772653638767
+         ],
+         "width": 0.03209450246925609,
+         "end_se": [
+          0.0007550771818547972,
+          0.0007733667407243582
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.025590573102169473,
+         "interval": [
+          -0.0016541884511480558,
+          0.10782069568413313
+         ],
+         "width": 0.10947488413528118,
+         "end_se": [
+          0.0005691022773421352,
+          0.004835830644676915
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 9.51832922095445e-05,
+         "median_over_draws": 0.00017806176164728244,
+         "largest": 0.00030826762649499914
+        }
+       },
+       "B3_infraction": {
+        "real": {
+         "point": 0.18578140609699692,
+         "interval": [
+          0.15712787647554294,
+          0.25125264241536244
+         ],
+         "width": 0.0941247659398195,
+         "end_se": [
+          0.0014516804203509332,
+          0.002125788433001236
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.09705976811713521,
+         "interval": [
+          0.09511588690802673,
+          0.13074496211527672
+         ],
+         "width": 0.03562907520724999,
+         "end_se": [
+          0.00057769046581601,
+          0.0005392272048196509
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.08872163797986171,
+         "interval": [
+          0.04975832520350058,
+          0.13729285508340824
+         ],
+         "width": 0.08753452987990767,
+         "end_se": [
+          0.0009426217273932674,
+          0.0025511638379117595
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 9.982199710427268e-05,
+         "median_over_draws": 0.00015637926649270247,
+         "largest": 0.00022550306537480073
+        }
+       }
+      },
+      "contrasts": {
+       "B3_behaviour": {
+        "d": {
+         "point": 0.006099977953625518,
+         "interval": [
+          -0.08046107835522075,
+          0.034733457165189656
+         ],
+         "width": 0.1151945355204104,
+         "end_se": [
+          0.004790198049703153,
+          0.0011558553500660325
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": 0.008323752137759544,
+         "interval": [
+          -0.07482237375597676,
+          0.03850649879942653
+         ],
+         "width": 0.1133288725554033,
+         "end_se": [
+          0.005605694954477675,
+          0.001297815904135167
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.0022237741841340253,
+         "interval": [
+          0.002021338183858451,
+          0.006124954934402666
+         ],
+         "width": 0.0041036167505442145,
+         "end_se": [
+          4.666095288566191e-05,
+          0.0001020152144815273
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 1.0164623800002512,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0002580825819811139,
+          "B3_behaviour": 0.00030826762649499914
+         },
+         "limit": 0.01151945355204104,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.08061325385197256,
+          0.03478231337893344
+         ],
+         "second_half": [
+          -0.08029502983899314,
+          0.03464325925807651
+         ],
+         "half_end_differences": [
+          0.00015911200648970752,
+          6.952706042846757e-05
+         ]
+        },
+        "identity": {
+         "d": 0.006099977953625518,
+         "committed_d": 0.005951110833693984,
+         "difference": 0.0001488671199315339,
+         "se": 0.00018691591462215694
+        },
+        "largest_split_error": 1.3877787807814457e-17
+       },
+       "B3_infraction": {
+        "d": {
+         "point": -0.05703108692406672,
+         "interval": [
+          -0.11382837936453416,
+          -0.012025796972214129
+         ],
+         "width": 0.10180258239232003,
+         "end_se": [
+          0.0026860117266784937,
+          0.001448364961550171
+         ],
+         "word": "below 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": -0.060624572775404534,
+         "interval": [
+          -0.11999196123705157,
+          -0.019083237523424015
+         ],
+         "width": 0.10090872371362755,
+         "end_se": [
+          0.002609920849010541,
+          0.0016565327980614384
+         ],
+         "word": "below 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": -0.003593485851337813,
+         "interval": [
+          -0.009147573463057869,
+          -0.0035955711392360694
+         ],
+         "width": 0.0055520023238217996,
+         "end_se": [
+          0.00010049712385995998,
+          8.664385534097341e-05
+         ],
+         "word": "below 0",
+         "on_edge": false
+        },
+        "width_ratio": 1.008858091211511,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0002580825819811139,
+          "B3_infraction": 0.00022550306537480073
+         },
+         "limit": 0.010180258239232003,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.11372973459351195,
+          -0.011972180094390775
+         ],
+         "second_half": [
+          -0.11394122160659978,
+          -0.012074854061846883
+         ],
+         "half_end_differences": [
+          0.00010574350654391634,
+          5.1336983728053794e-05
+         ]
+        },
+        "identity": {
+         "d": -0.05703108692406672,
+         "committed_d": -0.05724450640181325,
+         "difference": 0.00021341947774652925,
+         "se": 0.0001916942960004633
+        },
+        "largest_split_error": 5.551115123125783e-17
+       }
+      }
+     },
+     "top10": {
+      "rows": {
+       "m23": {
+        "real": {
+         "point": 0.16562009419152277,
+         "interval": [
+          0.11370014842932576,
+          0.26333740227322067
+         ],
+         "width": 0.14963725384389492,
+         "end_se": [
+          0.0013308905437185367,
+          0.004268008642899734
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.10900498316109919,
+         "interval": [
+          0.11203045061233857,
+          0.14967274501378117
+         ],
+         "width": 0.037642294401442594,
+         "end_se": [
+          0.0005105494912614049,
+          0.0007355061725533546
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.056615111030423576,
+         "interval": [
+          -0.013545687494749298,
+          0.12761145063740556
+         ],
+         "width": 0.14115713813215486,
+         "end_se": [
+          0.0015444330079145687,
+          0.003867951596311854
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00016071900797020677,
+         "median_over_draws": 0.00026210597622143675,
+         "largest": 0.0005031872801019821
+        }
+       },
+       "B3_behaviour": {
+        "real": {
+         "point": 0.20192592572126666,
+         "interval": [
+          0.16131428244374676,
+          0.3240142692842686
+         ],
+         "width": 0.1626999868405218,
+         "end_se": [
+          0.0013694497112864443,
+          0.0060531344816675365
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.10909130368399102,
+         "interval": [
+          0.11119361824780588,
+          0.1492008183871458
+         ],
+         "width": 0.03800720013933992,
+         "end_se": [
+          0.0006246252328582774,
+          0.0005720524546298774
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.09283462203727565,
+         "interval": [
+          0.03735537952224953,
+          0.19911736201908903
+         ],
+         "width": 0.16176198249683948,
+         "end_se": [
+          0.0017089180295301117,
+          0.008082763251595276
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.0001530489796468985,
+         "median_over_draws": 0.00026580952919764256,
+         "largest": 0.0003906740952722242
+        }
+       },
+       "B3_infraction": {
+        "real": {
+         "point": 0.22250896101827777,
+         "interval": [
+          0.1832124889883291,
+          0.33973885257559155
+         ],
+         "width": 0.15652636358726246,
+         "end_se": [
+          0.0017236609326868634,
+          0.007184153013199591
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.10695756141482764,
+         "interval": [
+          0.1083748449291751,
+          0.1466494940646156
+         ],
+         "width": 0.038274649135440514,
+         "end_se": [
+          0.0006174152964872716,
+          0.0006629152543686996
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.11555139960345014,
+         "interval": [
+          0.06102630781090495,
+          0.21055576056185887
+         ],
+         "width": 0.14952945275095392,
+         "end_se": [
+          0.0013290483592092236,
+          0.00865587530758428
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.0001306145064921587,
+         "median_over_draws": 0.00023852014235565972,
+         "largest": 0.0003371803362536387
+        }
+       }
+      },
+      "contrasts": {
+       "B3_behaviour": {
+        "d": {
+         "point": -0.03621951100685207,
+         "interval": [
+          -0.14548558566700173,
+          0.037019040013133726
+         ],
+         "width": 0.18250462568013545,
+         "end_se": [
+          0.00690626826384701,
+          0.0030019199622721734
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": -0.0363058315297439,
+         "interval": [
+          -0.14395529973221613,
+          0.03778841561403338
+         ],
+         "width": 0.1817437153462495,
+         "end_se": [
+          0.006850939820759754,
+          0.003124138915492309
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": -8.63205228918279e-05,
+         "interval": [
+          -0.0007713797212659911,
+          0.0025206768044069524
+         ],
+         "width": 0.0032920565256729433,
+         "end_se": [
+          4.994226016105224e-05,
+          4.682541762002082e-05
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "width_ratio": 1.0041867215734877,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0005031872801019821,
+          "B3_behaviour": 0.0003906740952722242
+         },
+         "limit": 0.018250462568013544,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.145429167760228,
+          0.03711508321500064
+         ],
+         "second_half": [
+          -0.14547181910519041,
+          0.037139859279795594
+         ],
+         "half_end_differences": [
+          2.13256724812122e-05,
+          1.2388032397475657e-05
+         ]
+        },
+        "identity": {
+         "d": -0.03621951100685207,
+         "committed_d": -0.03622419559904172,
+         "difference": 4.684592189649339e-06,
+         "se": 0.00031386172016951714
+        },
+        "largest_split_error": 2.7755575615628914e-17
+       },
+       "B3_infraction": {
+        "d": {
+         "point": -0.05893628857302656,
+         "interval": [
+          -0.16737774408988446,
+          0.02097583841798675
+         ],
+         "width": 0.1883535825078712,
+         "end_se": [
+          0.005608263030766189,
+          0.002958821806794961
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": -0.05688886682675501,
+         "interval": [
+          -0.16368021446446718,
+          0.023795313577099086
+         ],
+         "width": 0.18747552804156625,
+         "end_se": [
+          0.004527330260502424,
+          0.0029809538694419544
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.002047421746271552,
+         "interval": [
+          0.0009546789274691256,
+          0.006811838027574098
+         ],
+         "width": 0.005857159100104973,
+         "end_se": [
+          9.171569874649874e-05,
+          0.0001209320352157602
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 1.0046835684394513,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0005031872801019821,
+          "B3_infraction": 0.0003371803362536387
+         },
+         "limit": 0.018835358250787124,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.1669748084446582,
+          0.021163719044408277
+         ],
+         "second_half": [
+          -0.16742266833071906,
+          0.020689978910094296
+         ],
+         "half_end_differences": [
+          0.00022392994303042923,
+          0.00023687006715699017
+         ]
+        },
+        "identity": {
+         "d": -0.05893628857302656,
+         "committed_d": -0.059000792771669974,
+         "difference": 6.450419864341417e-05,
+         "se": 0.0002928847856380306
+        },
+        "largest_split_error": 5.551115123125783e-17
+       }
+      }
+     }
+    },
+    "any": {
+     "rank_averaged": {
+      "rows": {
+       "m23": {
+        "real": {
+         "point": 0.11907005559998021,
+         "interval": [
+          0.09383886600475136,
+          0.1706121787935784
+         ],
+         "width": 0.07677331278882704,
+         "end_se": [
+          0.0010884756873637263,
+          0.0015672214158555494
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.09745475128296091,
+         "interval": [
+          0.09474662871350313,
+          0.1329543030293178
+         ],
+         "width": 0.03820767431581466,
+         "end_se": [
+          0.0007520862560651112,
+          0.0007921773763677937
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.0216153043170193,
+         "interval": [
+          -0.015280505824275335,
+          0.05092805979185336
+         ],
+         "width": 0.0662085656161287,
+         "end_se": [
+          0.0006826135786971404,
+          0.0013684015847313742
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 9.942510963234905e-05,
+         "median_over_draws": 0.00016282847496413937,
+         "largest": 0.0002353512484841383
+        }
+       },
+       "B3_behaviour": {
+        "real": {
+         "point": 0.1238368061534468,
+         "interval": [
+          0.08789316515668413,
+          0.2123552927546759
+         ],
+         "width": 0.12446212759799177,
+         "end_se": [
+          0.0014067168545748125,
+          0.0025604775284986513
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.09852332361544427,
+         "interval": [
+          0.09447815436001732,
+          0.12994926772667748
+         ],
+         "width": 0.03547111336666016,
+         "end_se": [
+          0.0007742546725602251,
+          0.0007496909171996098
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.02531348253800253,
+         "interval": [
+          -0.016817019439706492,
+          0.09759873703024248
+         ],
+         "width": 0.11441575646994898,
+         "end_se": [
+          0.0007292811114350124,
+          0.00243637977000876
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00013611633601167105,
+         "median_over_draws": 0.00024825588052023036,
+         "largest": 0.00039399018476326744
+        }
+       },
+       "B3_infraction": {
+        "real": {
+         "point": 0.18219405118024565,
+         "interval": [
+          0.1512705323631594,
+          0.24680149573193721
+         ],
+         "width": 0.09553096336877781,
+         "end_se": [
+          0.0011299079656160328,
+          0.002300964508109929
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.1063711657667269,
+         "interval": [
+          0.10414747583273073,
+          0.14471584782426652
+         ],
+         "width": 0.04056837199153579,
+         "end_se": [
+          0.0007295339655730191,
+          0.0006837294727819149
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.07582288541351875,
+         "interval": [
+          0.03388423803118178,
+          0.11753057800525378
+         ],
+         "width": 0.083646339974072,
+         "end_se": [
+          0.0007207232046668024,
+          0.0019527789931598287
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00011715871340652136,
+         "median_over_draws": 0.00019568602022515026,
+         "largest": 0.00028746506982701417
+        }
+       }
+      },
+      "contrasts": {
+       "B3_behaviour": {
+        "d": {
+         "point": -0.003698178220983228,
+         "interval": [
+          -0.07728536114207027,
+          0.033078125497077976
+         ],
+         "width": 0.11036348663914824,
+         "end_se": [
+          0.003215048513387011,
+          0.0012892854945939758
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": -0.004766750553466592,
+         "interval": [
+          -0.07578831861152589,
+          0.034744235405076984
+         ],
+         "width": 0.11053255401660288,
+         "end_se": [
+          0.003546274835023024,
+          0.0013779257837080174
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": -0.001068572332483364,
+         "interval": [
+          -0.0008849402283908076,
+          0.004010068038473187
+         ],
+         "width": 0.004895008266863995,
+         "end_se": [
+          7.052699948933374e-05,
+          6.121407778107855e-05
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "width_ratio": 0.9984704291060782,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0002353512484841383,
+          "B3_behaviour": 0.00039399018476326744
+         },
+         "limit": 0.011036348663914826,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.07775140329205035,
+          0.033189856458490465
+         ],
+         "second_half": [
+          -0.07705384581100297,
+          0.033411249683655164
+         ],
+         "half_end_differences": [
+          0.00034877874052369195,
+          0.00011069661258234983
+         ]
+        },
+        "identity": {
+         "d": -0.003698178220983228,
+         "committed_d": -0.003805867278202299,
+         "difference": 0.00010768905721907085,
+         "se": 0.00023838208554606937
+        },
+        "largest_split_error": 1.3877787807814457e-17
+       },
+       "B3_infraction": {
+        "d": {
+         "point": -0.05420758109649945,
+         "interval": [
+          -0.10524500563513857,
+          -0.007249541690943552
+         ],
+         "width": 0.09799546394419502,
+         "end_se": [
+          0.0016109703304820506,
+          0.001512421718364115
+         ],
+         "word": "below 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": -0.06312399558026544,
+         "interval": [
+          -0.11668373124916212,
+          -0.018158664522851982
+         ],
+         "width": 0.09852506672631015,
+         "end_se": [
+          0.0017693872451548466,
+          0.0015496386840832019
+         ],
+         "word": "below 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": -0.008916414483765983,
+         "interval": [
+          -0.013375568400531796,
+          -0.008644683211710864
+         ],
+         "width": 0.004730885188820932,
+         "end_se": [
+          0.00011695861179251197,
+          6.861155623670638e-05
+         ],
+         "word": "below 0",
+         "on_edge": false
+        },
+        "width_ratio": 0.9946246899422428,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0002353512484841383,
+          "B3_infraction": 0.00028746506982701417
+         },
+         "limit": 0.009799546394419503,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.10550222876440231,
+          -0.0070661627304280435
+         ],
+         "second_half": [
+          -0.10516676918123376,
+          -0.007268544296740359
+         ],
+         "half_end_differences": [
+          0.0001677297915842757,
+          0.00010119078315615768
+         ]
+        },
+        "identity": {
+         "d": -0.05420758109649945,
+         "committed_d": -0.05414844710499239,
+         "difference": -5.913399150705989e-05,
+         "se": 0.0002173086125880704
+        },
+        "largest_split_error": 2.7755575615628914e-17
+       }
+      }
+     },
+     "top10": {
+      "rows": {
+       "m23": {
+        "real": {
+         "point": 0.16558441558441558,
+         "interval": [
+          0.12067466638751843,
+          0.2591513979203732
+         ],
+         "width": 0.13847673153285478,
+         "end_se": [
+          0.002228397840499626,
+          0.0027850348550057056
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.12302111202213266,
+         "interval": [
+          0.12864434824924265,
+          0.1759201104658621
+         ],
+         "width": 0.047275762216619444,
+         "end_se": [
+          0.0007451635069787589,
+          0.0008274720051193706
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.042563303562282925,
+         "interval": [
+          -0.02781187219545833,
+          0.10480605281972874
+         ],
+         "width": 0.13261792501518707,
+         "end_se": [
+          0.001788730009490979,
+          0.0031114682746315367
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00020664241881957024,
+         "median_over_draws": 0.0003426368508552014,
+         "largest": 0.000549418544322521
+        }
+       },
+       "B3_behaviour": {
+        "real": {
+         "point": 0.20932914046121592,
+         "interval": [
+          0.15876374883343528,
+          0.3335476626548054
+         ],
+         "width": 0.17478391382137012,
+         "end_se": [
+          0.0018239604683673212,
+          0.004065319643747107
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.12548540366347277,
+         "interval": [
+          0.12866418918952635,
+          0.17358539041703214
+         ],
+         "width": 0.044921201227505786,
+         "end_se": [
+          0.000730257752684578,
+          0.0009604554990476695
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.08384373679774315,
+         "interval": [
+          0.012159257713351865,
+          0.17943236486503766
+         ],
+         "width": 0.1672731071516858,
+         "end_se": [
+          0.0015566589871355227,
+          0.004284522828414723
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00020451977555006602,
+         "median_over_draws": 0.00037443668166163086,
+         "largest": 0.0005453286377450387
+        }
+       },
+       "B3_infraction": {
+        "real": {
+         "point": 0.2249764191390842,
+         "interval": [
+          0.17661436621023088,
+          0.33745003834129217
+         ],
+         "width": 0.16083567213106129,
+         "end_se": [
+          0.001908527626209522,
+          0.0037260060251767565
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.1227022870075076,
+         "interval": [
+          0.12290367909271896,
+          0.16817758709300432
+         ],
+         "width": 0.04527390800028536,
+         "end_se": [
+          0.0006745550607487078,
+          0.0008060435106953016
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.1022741321315766,
+         "interval": [
+          0.03604030614619807,
+          0.19235258808348718
+         ],
+         "width": 0.1563122819372891,
+         "end_se": [
+          0.0014626857102305523,
+          0.004468438348589792
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00020841058283663583,
+         "median_over_draws": 0.0003333893854387821,
+         "largest": 0.0005158810109157411
+        }
+       }
+      },
+      "contrasts": {
+       "B3_behaviour": {
+        "d": {
+         "point": -0.041280433235460226,
+         "interval": [
+          -0.1431894065306772,
+          0.03258063636138416
+         ],
+         "width": 0.17577004289206136,
+         "end_se": [
+          0.004129010203130491,
+          0.002832175773310254
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": -0.04374472487680034,
+         "interval": [
+          -0.14186727961335432,
+          0.03331182456166241
+         ],
+         "width": 0.17517910417501673,
+         "end_se": [
+          0.004007812970118631,
+          0.002708819511486256
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": -0.0024642916413401134,
+         "interval": [
+          -0.0013151583198153904,
+          0.003702266616781172
+         ],
+         "width": 0.005017424936596563,
+         "end_se": [
+          7.45383353271021e-05,
+          0.00011003154971366173
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "width_ratio": 1.00337334021559,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.000549418544322521,
+          "B3_behaviour": 0.0005453286377450387
+         },
+         "limit": 0.017577004289206135,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.14335550819480844,
+          0.03238378390148603
+         ],
+         "second_half": [
+          -0.1430195424277932,
+          0.03254467830885633
+         ],
+         "half_end_differences": [
+          0.00016798288350762525,
+          8.044720368514946e-05
+         ]
+        },
+        "identity": {
+         "d": -0.041280433235460226,
+         "committed_d": -0.041266034348008115,
+         "difference": -1.4398887452110598e-05,
+         "se": 0.00041116767345367037
+        },
+        "largest_split_error": 2.7755575615628914e-17
+       },
+       "B3_infraction": {
+        "d": {
+         "point": -0.059710828569293675,
+         "interval": [
+          -0.15969938342347917,
+          0.02138466939914747
+         ],
+         "width": 0.18108405282262663,
+         "end_se": [
+          0.004522680256074969,
+          0.002347959641108216
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": -0.059392003554668615,
+         "interval": [
+          -0.15464424655377218,
+          0.029527902504092922
+         ],
+         "width": 0.1841721490578651,
+         "end_se": [
+          0.004878357390547843,
+          0.0026472962320844714
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.00031882501462505985,
+         "interval": [
+          0.002884004746996503,
+          0.010999234267737523
+         ],
+         "width": 0.00811522952074102,
+         "end_se": [
+          0.00018461371260619983,
+          0.0001587445156604849
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 0.9832325557852495,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.000549418544322521,
+          "B3_infraction": 0.0005158810109157411
+         },
+         "limit": 0.018108405282262662,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.15924674022429058,
+          0.02136000024320477
+         ],
+         "second_half": [
+          -0.16023466858428134,
+          0.02136478350762022
+         ],
+         "half_end_differences": [
+          0.0004939641799953792,
+          2.3916322077245644e-06
+         ]
+        },
+        "identity": {
+         "d": -0.059710828569293675,
+         "committed_d": -0.05963045143533059,
+         "difference": -8.037713396308321e-05,
+         "se": 0.0004150567679099063
+        },
+        "largest_split_error": 2.7755575615628914e-17
+       }
+      }
+     }
+    }
+   }
+  },
+  "three_seed": {
+   "role": "descriptive only, no answer read",
+   "routes": 589,
+   "failing": 188,
+   "failing_by_seed": {
+    "27": 61,
+    "28": 65,
+    "29": 62
+   },
+   "units": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "inputs_sha256": {
+    "results/h21/d59-collapsed-size-null/results.json": "37f4ce0a31d61b1c16cc4d5bba6f6320eedcdcef1c884f425dbe1e0c87568a62",
+    "results/h21/pair-collapsed-rescore/results.json": "42b9a6bb577e8acff82831afcf488c0b6b93d94faa9cc9c771efbe451674cfc0",
+    "results/h21/rescore-final/h21b-check/score-seed0.json": "2d4e656797bee08970ea52a80a6a3bc518a1e927a7a054862dd2d70346d46f1b",
+    "results/h21/top10-secondary/top10.json": "edeebbbea7b74fce142230cb9042bafa9e01b9d76dd1b8dd5b16580fbf7ea247",
+    "results/h27/read3.json": "0449fa82e78a7c92acc874ec25428e311cee7ccb671afb37aee6f7822e9d75fa",
+    "results/h21/d56-h21b-size-null/results.json": "b9cceefab85e892f0ff289029735f0998a41a3689deaebc7077bb2f8eb2e36ca",
+    "results/h21/d57-h27-size-null/results.json": "2867997f2b336de53f77d3f5032f2e075a4ce82e5c40441e0b873bf8ca0ec804",
+    "results/savio/f2d-h27/res3/manifest.json": "6cbe2b02da8212681d7dd277da3f79fcbc9ff0dcc9a47be0799ee09b7232f780",
+    "results/savio/f2d-h27/res3/routes.jsonl": "2f0d76b88e824801e86e75fc759687d147377160df7c3f4bd021db5caae44de6",
+    "results/h27/axes3/m23.json": "74ae8a99fdc2fd929141b048d7a59af2b19d1f38beb54738581a58142fc4e8dd",
+    "results/h27/axes3/m40.json": "9d1afd4087d7400a939e8dc06d35342467d84d01ff85fc9b0f58d87b4d642490",
+    "results/h27/axes3/j09.json": "a9084aa81cb4bd6ef78af074e4e6cefaa2260397cd01cd9ec73cb3f50332cac6",
+    "results/h27/axes3/b3_behaviour.json": "dc7bb2f3a7eaac9d24567b1e65852b1efc45814e785c64e67544de087cdb5611",
+    "results/h27/axes3/b3_infraction.json": "b5a7fa8b4974d9e4c0140a2ad209a9652a4306c277c7ec096169e566e96bc65c",
+    "results/h27/axes3/query-mean.json": "ca164b12fe58281befcf00ad9ca57bd09555e8078c896527f5cd0c364f55d296",
+    "results/h27/axes3/img-mean-allseq.json": "818b985e8e8ea4e20001a4240db5b833833e74097629819abd2f5aa18dc729ce",
+    "results/h21/h27-three-seed-robust/results.json": "85ea9ff8f856f705d79da114075a6b840692daf1d909f07c6650c37a3dd94beb"
+   },
+   "gate": {
+    "largest_difference": 1.5265566588595902e-16,
+    "values_checked": 39,
+    "lead_intervals_checked": 9,
+    "by_check": {
+     "route rank_averaged m23 real": 0.0,
+     "any rank_averaged m23 real": 0.0,
+     "route rank_averaged B3_behaviour real": 0.0,
+     "any rank_averaged B3_behaviour real": 0.0,
+     "route rank_averaged B3_infraction real": 0.0,
+     "any rank_averaged B3_infraction real": 0.0,
+     "route top10 m23 real": 0.0,
+     "any top10 m23 real": 0.0,
+     "route top10 B3_behaviour real": 0.0,
+     "any top10 B3_behaviour real": 0.0,
+     "route top10 B3_infraction real": 0.0,
+     "any top10 B3_infraction real": 0.0,
+     "route rank_averaged m23 minus B3_behaviour delta (read3.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour low (read3.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour high (read3.json)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour delta (D26)": 0.0,
+     "route rank_averaged m23 minus B3_behaviour low (D26)": 1.3877787807814457e-17,
+     "route rank_averaged m23 minus B3_behaviour high (D26)": 2.7755575615628914e-17,
+     "route rank_averaged m23 minus B3_infraction delta (D26)": 0.0,
+     "route rank_averaged m23 minus B3_infraction low (D26)": 5.551115123125783e-17,
+     "route rank_averaged m23 minus B3_infraction high (D26)": 1.3877787807814457e-17,
+     "any rank_averaged m23 minus B3_behaviour delta (D26)": 0.0,
+     "any rank_averaged m23 minus B3_behaviour low (D26)": 1.3877787807814457e-16,
+     "any rank_averaged m23 minus B3_behaviour high (D26)": 0.0,
+     "any rank_averaged m23 minus B3_infraction delta (D26)": 0.0,
+     "any rank_averaged m23 minus B3_infraction low (D26)": 1.5265566588595902e-16,
+     "any rank_averaged m23 minus B3_infraction high (D26)": 2.7755575615628914e-17,
+     "route top10 m23 minus B3_behaviour delta (D26)": 0.0,
+     "route top10 m23 minus B3_behaviour low (D26)": 0.0,
+     "route top10 m23 minus B3_behaviour high (D26)": 8.326672684688674e-17,
+     "route top10 m23 minus B3_infraction delta (D26)": 0.0,
+     "route top10 m23 minus B3_infraction low (D26)": 6.938893903907228e-17,
+     "route top10 m23 minus B3_infraction high (D26)": 1.1102230246251565e-16,
+     "any top10 m23 minus B3_behaviour delta (D26)": 0.0,
+     "any top10 m23 minus B3_behaviour low (D26)": 9.71445146547012e-17,
+     "any top10 m23 minus B3_behaviour high (D26)": 1.3877787807814457e-16,
+     "any top10 m23 minus B3_infraction delta (D26)": 0.0,
+     "any top10 m23 minus B3_infraction low (D26)": 0.0,
+     "any top10 m23 minus B3_infraction high (D26)": 5.551115123125783e-17
+    },
+    "median_gate": {
+     "band": [
+      0.4717157287525381,
+      0.5282842712474619
+     ],
+     "shares": {
+      "route rank_averaged m23": 0.5018,
+      "any rank_averaged m23": 0.4993,
+      "route rank_averaged B3_behaviour": 0.5068,
+      "any rank_averaged B3_behaviour": 0.4997,
+      "route rank_averaged B3_infraction": 0.4974,
+      "any rank_averaged B3_infraction": 0.4955,
+      "route top10 m23": 0.4965,
+      "any top10 m23": 0.5047,
+      "route top10 B3_behaviour": 0.5095,
+      "any top10 B3_behaviour": 0.5045,
+      "route top10 B3_infraction": 0.4925,
+      "any top10 B3_infraction": 0.4981
+     },
+     "furthest_from_half": 0.009499999999999953
+    }
+   },
+   "cells": {
+    "route": {
+     "rank_averaged": {
+      "rows": {
+       "m23": {
+        "real": {
+         "point": 0.23440944120366475,
+         "interval": [
+          0.15019877753437905,
+          0.309218487618993
+         ],
+         "width": 0.15901971008461396,
+         "end_se": [
+          0.004274369865786943,
+          0.0021183236941221192
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.08758915124808817,
+         "interval": [
+          0.0749653879477668,
+          0.11944479890453825
+         ],
+         "width": 0.04447941095677145,
+         "end_se": [
+          0.0006798968007114978,
+          0.0007938871034043815
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.14682028995557658,
+         "interval": [
+          0.05602626129807603,
+          0.20411772896410296
+         ],
+         "width": 0.14809146766602693,
+         "end_se": [
+          0.003844349823009094,
+          0.0015719156220784319
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 8.677532650189068e-05,
+         "median_over_draws": 0.0001399153954821964,
+         "largest": 0.0002331573161297876
+        }
+       },
+       "B3_behaviour": {
+        "real": {
+         "point": 0.14945458756571367,
+         "interval": [
+          0.09186108814893601,
+          0.26672186225563277
+         ],
+         "width": 0.17486077410669676,
+         "end_se": [
+          0.0018109674701719696,
+          0.007106557272917628
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.08351540011129996,
+         "interval": [
+          0.06897815726423699,
+          0.11204270864888068
+         ],
+         "width": 0.043064551384643684,
+         "end_se": [
+          0.0007144125216949613,
+          0.0007092100418058255
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.06593918745441371,
+         "interval": [
+          0.01391513949431301,
+          0.18127783031069827
+         ],
+         "width": 0.16736269081638527,
+         "end_se": [
+          0.0014034759634602067,
+          0.009713010357937932
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 9.049888592849731e-05,
+         "median_over_draws": 0.0001465854047655681,
+         "largest": 0.00024788115815410486
+        }
+       },
+       "B3_infraction": {
+        "real": {
+         "point": 0.1778092914471981,
+         "interval": [
+          0.12624327112887856,
+          0.2611841467963495
+         ],
+         "width": 0.13494087566747093,
+         "end_se": [
+          0.0020664976603686764,
+          0.0038306673584231616
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.0884021547347983,
+         "interval": [
+          0.0771397236344525,
+          0.1209970905333201
+         ],
+         "width": 0.0438573668988676,
+         "end_se": [
+          0.000825355756404335,
+          0.0009232845891761183
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.08940713671239979,
+         "interval": [
+          0.04265374054357731,
+          0.14892704123588305
+         ],
+         "width": 0.10627330069230573,
+         "end_se": [
+          0.0018532201588375167,
+          0.0033068028353350465
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 9.09005270982319e-05,
+         "median_over_draws": 0.000145742298902011,
+         "largest": 0.0002157176597831818
+        }
+       }
+      },
+      "contrasts": {
+       "B3_behaviour": {
+        "d": {
+         "point": 0.08088110250116287,
+         "interval": [
+          -0.047085929114836444,
+          0.14963983776798162
+         ],
+         "width": 0.19672576688281807,
+         "end_se": [
+          0.007339621861665247,
+          0.002070115236895131
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": 0.08495485363795108,
+         "interval": [
+          -0.04054529009582929,
+          0.15670924688197713
+         ],
+         "width": 0.19725453697780643,
+         "end_se": [
+          0.00761165781243884,
+          0.002201169025140882
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.004073751136788206,
+         "interval": [
+          0.004944568558399643,
+          0.008909886207134792
+         ],
+         "width": 0.003965317648735149,
+         "end_se": [
+          6.710499087645764e-05,
+          7.871774723057033e-05
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 0.9973193514172611,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0002331573161297876,
+          "B3_behaviour": 0.00024788115815410486
+         },
+         "limit": 0.019672576688281807,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.047070334055267025,
+          0.14966465372928064
+         ],
+         "second_half": [
+          -0.04709403171279402,
+          0.14945573372624732
+         ],
+         "half_end_differences": [
+          1.1848828763497132e-05,
+          0.00010446000151666246
+         ]
+        },
+        "identity": {
+         "d": 0.08088110250116287,
+         "committed_d": 0.08095923611594545,
+         "difference": -7.813361478258007e-05,
+         "se": 0.00017731331390399821
+        },
+        "largest_split_error": 5.551115123125783e-17
+       },
+       "B3_infraction": {
+        "d": {
+         "point": 0.05741315324317679,
+         "interval": [
+          -0.02951946803778039,
+          0.12616386898376372
+         ],
+         "width": 0.1556833370215441,
+         "end_se": [
+          0.002744017084754855,
+          0.0016407140077651463
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": 0.056600149756466656,
+         "interval": [
+          -0.03040772490320451,
+          0.12381132352192466
+         ],
+         "width": 0.15421904842512918,
+         "end_se": [
+          0.0025392232411684573,
+          0.0019756075560892813
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": -0.0008130034867101371,
+         "interval": [
+          -0.004808466019542914,
+          0.002240261976060345
+         ],
+         "width": 0.007048727995603259,
+         "end_se": [
+          8.927556487733927e-05,
+          0.00024654345747648497
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "width_ratio": 1.009494862089788,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0002331573161297876,
+          "B3_infraction": 0.0002157176597831818
+         },
+         "limit": 0.015568333702154411,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.02947799071988854,
+          0.12628726987940428
+         ],
+         "second_half": [
+          -0.02934588529992329,
+          0.126129190205498
+         ],
+         "half_end_differences": [
+          6.605270998262525e-05,
+          7.903983695313477e-05
+         ]
+        },
+        "identity": {
+         "d": 0.05741315324317679,
+         "committed_d": 0.05733897210931006,
+         "difference": 7.418113386672975e-05,
+         "se": 0.00017772373570373835
+        },
+        "largest_split_error": 5.551115123125783e-17
+       }
+      }
+     },
+     "top10": {
+      "rows": {
+       "m23": {
+        "real": {
+         "point": 0.3110873440285205,
+         "interval": [
+          0.1924908397465558,
+          0.44419414954816583
+         ],
+         "width": 0.25170330980161004,
+         "end_se": [
+          0.005914033605892705,
+          0.004049321066967233
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.10081111773489015,
+         "interval": [
+          0.09306354118358316,
+          0.14168832139991527
+         ],
+         "width": 0.04862478021633211,
+         "end_se": [
+          0.0009775702814106152,
+          0.0008233499862404579
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.21027622629363035,
+         "interval": [
+          0.0820434370164136,
+          0.31545226782614816
+         ],
+         "width": 0.23340883080973457,
+         "end_se": [
+          0.004743730958382239,
+          0.0038505548079342303
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00013904268854516555,
+         "median_over_draws": 0.00023698477334094164,
+         "largest": 0.0004752079008678902
+        }
+       },
+       "B3_behaviour": {
+        "real": {
+         "point": 0.20240256475550594,
+         "interval": [
+          0.12341181989779437,
+          0.3650423881673878
+         ],
+         "width": 0.24163056826959345,
+         "end_se": [
+          0.0024844219563095863,
+          0.009296108011061283
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.09338799020467876,
+         "interval": [
+          0.08217472112887661,
+          0.12806879314870795
+         ],
+         "width": 0.04589407201983134,
+         "end_se": [
+          0.0006576284590523719,
+          0.0007863728078496546
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.10901457455082718,
+         "interval": [
+          0.032123322114072254,
+          0.26982442166027953
+         ],
+         "width": 0.23770109954620727,
+         "end_se": [
+          0.0025668574407636557,
+          0.012136693928227733
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.0001468415789779277,
+         "median_over_draws": 0.0002325385339467622,
+         "largest": 0.0003718334529523686
+        }
+       },
+       "B3_infraction": {
+        "real": {
+         "point": 0.21632543382543382,
+         "interval": [
+          0.1481873030190369,
+          0.3794214762170595
+         ],
+         "width": 0.2312341731980226,
+         "end_se": [
+          0.002279295176717309,
+          0.008843594975628434
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.09583660299939206,
+         "interval": [
+          0.08641783180904332,
+          0.13280751160037804
+         ],
+         "width": 0.04638967979133472,
+         "end_se": [
+          0.000881962850683697,
+          0.000796694026439545
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.12048883082604175,
+         "interval": [
+          0.053643395052916015,
+          0.2816722900159074
+         ],
+         "width": 0.22802889496299136,
+         "end_se": [
+          0.0021006867241769823,
+          0.011915127360982714
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00014802222370780788,
+         "median_over_draws": 0.00021847102310699532,
+         "largest": 0.0003338809304730142
+        }
+       }
+      },
+      "contrasts": {
+       "B3_behaviour": {
+        "d": {
+         "point": 0.10126165174280317,
+         "interval": [
+          -0.07626169523550973,
+          0.21235941029337804
+         ],
+         "width": 0.28862110552888776,
+         "end_se": [
+          0.01257775830475322,
+          0.0034028063340112
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": 0.10868477927301456,
+         "interval": [
+          -0.061733450795188105,
+          0.22563295934365435
+         ],
+         "width": 0.28736641013884245,
+         "end_se": [
+          0.01332285708388127,
+          0.00401992907053517
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.00742312753021139,
+         "interval": [
+          0.00850237097338399,
+          0.01871470607347509
+         ],
+         "width": 0.010212335100091102,
+         "end_se": [
+          0.00018149281722033852,
+          0.00020036112180414183
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 1.0043661866724058,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0004752079008678902,
+          "B3_behaviour": 0.0003718334529523686
+         },
+         "limit": 0.028862110552888776,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.07617525009887138,
+          0.21263550535518888
+         ],
+         "second_half": [
+          -0.07644241358073807,
+          0.21216535619416702
+         ],
+         "half_end_differences": [
+          0.00013358174093334313,
+          0.00023507458051093277
+         ]
+        },
+        "identity": {
+         "d": 0.10126165174280317,
+         "committed_d": 0.10165850287927793,
+         "difference": -0.0003968511364747518,
+         "se": 0.000285990624163097
+        },
+        "largest_split_error": 5.551115123125783e-17
+       },
+       "B3_infraction": {
+        "d": {
+         "point": 0.0897873954675886,
+         "interval": [
+          -0.07796418375017422,
+          0.19413718598670554
+         ],
+         "width": 0.27210136973687976,
+         "end_se": [
+          0.012479614538473741,
+          0.003998351194984146
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": 0.09476191020308669,
+         "interval": [
+          -0.07071593930460729,
+          0.20354822638309658
+         ],
+         "width": 0.27426416568770384,
+         "end_se": [
+          0.0128819100667658,
+          0.0038737634856680758
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.004974514735498092,
+         "interval": [
+          0.004048553407101712,
+          0.014226162871738453
+         ],
+         "width": 0.010177609464636741,
+         "end_se": [
+          7.633143231808587e-05,
+          0.00023163933752358467
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 0.9921141868993313,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0004752079008678902,
+          "B3_infraction": 0.0003338809304730142
+         },
+         "limit": 0.027210136973687977,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.07846630542096765,
+          0.19456999634704447
+         ],
+         "second_half": [
+          -0.07802005887397223,
+          0.19384669895318393
+         ],
+         "half_end_differences": [
+          0.00022312327349770927,
+          0.0003616486969302696
+         ]
+        },
+        "identity": {
+         "d": 0.0897873954675886,
+         "committed_d": 0.08962711555379903,
+         "difference": 0.00016027991378957107,
+         "se": 0.00028720532010835813
+        },
+        "largest_split_error": 5.551115123125783e-17
+       }
+      }
+     }
+    },
+    "any": {
+     "rank_averaged": {
+      "rows": {
+       "m23": {
+        "real": {
+         "point": 0.21215208475734793,
+         "interval": [
+          0.1310101992379652,
+          0.28708400162132025
+         ],
+         "width": 0.15607380238335505,
+         "end_se": [
+          0.004396334036256966,
+          0.002367841619444078
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.09550321057674127,
+         "interval": [
+          0.08589537421869087,
+          0.13710211506145722
+         ],
+         "width": 0.05120674084276636,
+         "end_se": [
+          0.0007541806826649648,
+          0.0007572437624418329
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.11664887418060665,
+         "interval": [
+          0.028465651230339648,
+          0.16501757949281326
+         ],
+         "width": 0.13655192826247362,
+         "end_se": [
+          0.004688585643398274,
+          0.0014570652048024944
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.0001336164930327427,
+         "median_over_draws": 0.0002239727778964294,
+         "largest": 0.00037770592506637755
+        }
+       },
+       "B3_behaviour": {
+        "real": {
+         "point": 0.157850961747562,
+         "interval": [
+          0.08877894695069459,
+          0.27000301097347046
+         ],
+         "width": 0.18122406402277585,
+         "end_se": [
+          0.001497650710736388,
+          0.004326920061690855
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.09223878571841304,
+         "interval": [
+          0.07731405768992937,
+          0.12565188325217078
+         ],
+         "width": 0.04833782556224141,
+         "end_se": [
+          0.0007995080659163034,
+          0.0008398894812891252
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.06561217602914896,
+         "interval": [
+          5.4052337735501685e-05,
+          0.1676862885607872
+         ],
+         "width": 0.1676322362230517,
+         "end_se": [
+          0.001240265983541615,
+          0.004762729740488451
+         ],
+         "word": "above 0",
+         "on_edge": true
+        },
+        "median_se": {
+         "identity": 0.0002069589462399372,
+         "median_over_draws": 0.00026598119903956504,
+         "largest": 0.0004008866394200503
+        }
+       },
+       "B3_infraction": {
+        "real": {
+         "point": 0.17033947639141733,
+         "interval": [
+          0.11711939285675463,
+          0.25303791085798827
+         ],
+         "width": 0.13591851800123364,
+         "end_se": [
+          0.001944059229876162,
+          0.0030292282793658535
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.10097972288927773,
+         "interval": [
+          0.08786775360249159,
+          0.14107917497511768
+         ],
+         "width": 0.05321142137262609,
+         "end_se": [
+          0.0011323486986483894,
+          0.0009137551795540572
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.0693597535021396,
+         "interval": [
+          0.020894678861414634,
+          0.1268377482285426
+         ],
+         "width": 0.10594306936712797,
+         "end_se": [
+          0.0009258582457113732,
+          0.0023377005422291534
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00014174293651396868,
+         "median_over_draws": 0.0002174053147590478,
+         "largest": 0.00034126843333052027
+        }
+       }
+      },
+      "contrasts": {
+       "B3_behaviour": {
+        "d": {
+         "point": 0.0510366981514577,
+         "interval": [
+          -0.07090758129344371,
+          0.13673323531061993
+         ],
+         "width": 0.20764081660406364,
+         "end_se": [
+          0.0030984885135151457,
+          0.001984699386791911
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": 0.05430112300978593,
+         "interval": [
+          -0.06108055149007891,
+          0.14740502181987303
+         ],
+         "width": 0.20848557330995193,
+         "end_se": [
+          0.003379568589051822,
+          0.0023292524616125004
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.00326442485832823,
+         "interval": [
+          0.0065966698347081805,
+          0.01303129688903203
+         ],
+         "width": 0.006434627054323849,
+         "end_se": [
+          6.953999169548493e-05,
+          0.0001421504196132546
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 0.9959481287243199,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.00037770592506637755,
+          "B3_behaviour": 0.0004008866394200503
+         },
+         "limit": 0.020764081660406365,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.07054907342093604,
+          0.13703537509642513
+         ],
+         "second_half": [
+          -0.07142769187024554,
+          0.13718934747030082
+         ],
+         "half_end_differences": [
+          0.000439309224654752,
+          7.698618693784132e-05
+         ]
+        },
+        "identity": {
+         "d": 0.0510366981514577,
+         "committed_d": 0.051028960165178994,
+         "difference": 7.737986278705256e-06,
+         "se": 0.0003483830439017209
+        },
+        "largest_split_error": 5.551115123125783e-17
+       },
+       "B3_infraction": {
+        "d": {
+         "point": 0.04728912067846705,
+         "interval": [
+          -0.04534734458645899,
+          0.12305191636023542
+         ],
+         "width": 0.1683992609466944,
+         "end_se": [
+          0.0032345234203269577,
+          0.0017425717857778799
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": 0.04181260836593059,
+         "interval": [
+          -0.04877549557409373,
+          0.12066842335316263
+         ],
+         "width": 0.16944391892725635,
+         "end_se": [
+          0.003461255081728349,
+          0.0016997294635758776
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": -0.005476512312536458,
+         "interval": [
+          -0.005652011683136866,
+          -0.00019435723342254527
+         ],
+         "width": 0.005457654449714321,
+         "end_se": [
+          8.611476019121931e-05,
+          7.023324569635262e-05
+         ],
+         "word": "below 0",
+         "on_edge": false
+        },
+        "width_ratio": 0.9938347862397445,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.00037770592506637755,
+          "B3_infraction": 0.00034126843333052027
+         },
+         "limit": 0.01683992609466944,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.045092193895574534,
+          0.12288775828865783
+         ],
+         "second_half": [
+          -0.045593785863201466,
+          0.1226797630649381
+         ],
+         "half_end_differences": [
+          0.0002507959838134663,
+          0.00010399761185986983
+         ]
+        },
+        "identity": {
+         "d": 0.04728912067846705,
+         "committed_d": 0.04718576081177808,
+         "difference": 0.0001033598666889679,
+         "se": 0.0002754793177789285
+        },
+        "largest_split_error": 2.7755575615628914e-17
+       }
+      }
+     },
+     "top10": {
+      "rows": {
+       "m23": {
+        "real": {
+         "point": 0.27865689865689863,
+         "interval": [
+          0.17994371423783187,
+          0.4142571052136267
+         ],
+         "width": 0.23431339097579482,
+         "end_se": [
+          0.005574260490886187,
+          0.006079833063168779
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.12259932877579938,
+         "interval": [
+          0.1209791036768358,
+          0.18939083776744212
+         ],
+         "width": 0.06841173409060632,
+         "end_se": [
+          0.0012109228341774005,
+          0.0012028158749347168
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.15605756988109926,
+         "interval": [
+          0.03184243913278161,
+          0.24607279301795715
+         ],
+         "width": 0.21423035388517553,
+         "end_se": [
+          0.005395920809606578,
+          0.004312483906011472
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.00022086511258295933,
+         "median_over_draws": 0.0003728764232965921,
+         "largest": 0.0005879991387477231
+        }
+       },
+       "B3_behaviour": {
+        "real": {
+         "point": 0.22313108038914492,
+         "interval": [
+          0.12305072509941029,
+          0.376967062100412
+         ],
+         "width": 0.2539163370010017,
+         "end_se": [
+          0.002264536767087793,
+          0.006176335002865611
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.11473636822597617,
+         "interval": [
+          0.10048014278867186,
+          0.15827746757787384
+         ],
+         "width": 0.05779732478920198,
+         "end_se": [
+          0.0009041828007231716,
+          0.0009489817580094326
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.10839471216316875,
+         "interval": [
+          0.005494454098557514,
+          0.2489599503327777
+         ],
+         "width": 0.2434654962342202,
+         "end_se": [
+          0.0018768605503373705,
+          0.006312921018454784
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.0003085436537571503,
+         "median_over_draws": 0.00045102436234944804,
+         "largest": 0.000695045246837736
+        }
+       },
+       "B3_infraction": {
+        "real": {
+         "point": 0.22312271062271063,
+         "interval": [
+          0.141667325428195,
+          0.3761503668315479
+         ],
+         "width": 0.2344830414033529,
+         "end_se": [
+          0.002193103381029836,
+          0.007065802249341269
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "null_median": {
+         "point": 0.11873275824781487,
+         "interval": [
+          0.10362702590785167,
+          0.16524578915089883
+         ],
+         "width": 0.06161876324304716,
+         "end_se": [
+          0.001087460727827812,
+          0.0010966162306014513
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "margin": {
+         "point": 0.10438995237489576,
+         "interval": [
+          0.022907407923878003,
+          0.24479542952278835
+         ],
+         "width": 0.22188802159891036,
+         "end_se": [
+          0.00196990975389056,
+          0.006544958262826779
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "median_se": {
+         "identity": 0.0003125497690715074,
+         "median_over_draws": 0.0004088105273536651,
+         "largest": 0.0007129774986917958
+        }
+       }
+      },
+      "contrasts": {
+       "B3_behaviour": {
+        "d": {
+         "point": 0.04766285771793051,
+         "interval": [
+          -0.12955005587344018,
+          0.18862457283911047
+         ],
+         "width": 0.31817462871255064,
+         "end_se": [
+          0.00551279306735048,
+          0.0044907954435956425
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": 0.05552581826775371,
+         "interval": [
+          -0.10249632817497599,
+          0.21534065939385832
+         ],
+         "width": 0.31783698756883433,
+         "end_se": [
+          0.006084029996042894,
+          0.004878915886682528
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.007862960549823203,
+         "interval": [
+          0.015146919178560586,
+          0.035112501454663214
+         ],
+         "width": 0.01996558227610263,
+         "end_se": [
+          0.0001513557623825342,
+          0.0005180322487352053
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 1.001062309161369,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0005879991387477231,
+          "B3_behaviour": 0.000695045246837736
+         },
+         "limit": 0.031817462871255066,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.1287098032210174,
+          0.18841482007008434
+         ],
+         "second_half": [
+          -0.13034725382794213,
+          0.18907507665598497
+         ],
+         "half_end_differences": [
+          0.0008187253034623587,
+          0.00033012829295031576
+         ]
+        },
+        "identity": {
+         "d": 0.04766285771793051,
+         "committed_d": 0.047713371522646986,
+         "difference": -5.051380471647604e-05,
+         "se": 0.0005366201342292247
+        },
+        "largest_split_error": 5.551115123125783e-17
+       },
+       "B3_infraction": {
+        "d": {
+         "point": 0.051667617506203495,
+         "interval": [
+          -0.12164253219721945,
+          0.18253200004407136
+         ],
+         "width": 0.3041745322412908,
+         "end_se": [
+          0.006084539448998757,
+          0.004355135532539703
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "lead": {
+         "point": 0.055534188034188,
+         "interval": [
+          -0.10244513130292292,
+          0.20421405598941716
+         ],
+         "width": 0.3066591872923401,
+         "end_se": [
+          0.006465680617504852,
+          0.004818784465824732
+         ],
+         "word": "interval includes 0",
+         "on_edge": false
+        },
+        "gap": {
+         "point": 0.003866570527984503,
+         "interval": [
+          0.010848912574127328,
+          0.029920180809686763
+         ],
+         "width": 0.019071268235559435,
+         "end_se": [
+          0.00022162950907813548,
+          0.0004443344818040213
+         ],
+         "word": "above 0",
+         "on_edge": false
+        },
+        "width_ratio": 0.9918976663540146,
+        "width_word": "about as wide as the lead's interval",
+        "same_word_as_lead": true,
+        "monte_carlo": {
+         "largest_median_se": {
+          "m23": 0.0005879991387477231,
+          "B3_infraction": 0.0007129774986917958
+         },
+         "limit": 0.030417453224129084,
+         "passes": true,
+         "word": "small enough"
+        },
+        "split_half": {
+         "first_half": [
+          -0.12093209068982558,
+          0.18212553383143498
+         ],
+         "second_half": [
+          -0.12238484952323817,
+          0.18276502737867692
+         ],
+         "half_end_differences": [
+          0.0007263794167062937,
+          0.0003197467736209686
+         ]
+        },
+        "identity": {
+         "d": 0.051667617506203495,
+         "committed_d": 0.05132688559004345,
+         "difference": 0.0003407319161600475,
+         "se": 0.0005412370203578759
+        },
+        "largest_split_error": 5.551115123125783e-17
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "answers": {
+  "h21b route rank_averaged m23 vs B3_behaviour": {
+   "d": 0.05310577057442492,
+   "interval": [
+    -0.011512949989569797,
+    0.12742089085583214
+   ],
+   "word": "interval includes 0",
+   "on_edge": false,
+   "width_word": "about as wide as the lead's interval",
+   "lead_interval": [
+    -0.004264943277461818,
+    0.13490906169533082
+   ],
+   "monte_carlo": "small enough"
+  },
+  "two_seed route rank_averaged m23 vs B3_behaviour": {
+   "d": 0.006099977953625518,
+   "interval": [
+    -0.08046107835522075,
+    0.034733457165189656
+   ],
+   "word": "interval includes 0",
+   "on_edge": false,
+   "width_word": "about as wide as the lead's interval",
+   "lead_interval": [
+    -0.07482237375597676,
+    0.03850649879942653
+   ],
+   "monte_carlo": "small enough"
+  }
+ },
+ "seconds": 1331.4
+}
