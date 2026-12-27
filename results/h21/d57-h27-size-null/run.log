@@ -1,0 +1,37 @@
+two_seed gate passed: largest difference 0.00e+00 over 90 values
+two_seed rank_averaged m23: real 0.1252; null median 0.0936 [0.0821, 0.1098] max 0.1274; p 0.0002 (2) in the null's top tail; margin +0.0316; B1 0.0985 p 0.2530
+two_seed rank_averaged m40: real 0.1355; null median 0.0965 [0.0817, 0.1208] max 0.1562; p 0.0027 (27) in the null's top tail; margin +0.0390; B1 0.0985 p 0.4219
+two_seed rank_averaged j09: real 0.1591; null median 0.0988 [0.0871, 0.1140] max 0.1288; p 0.0000 (0) above every null draw; margin +0.0603; B1 0.0985 p 0.5180
+two_seed rank_averaged B3_behaviour: real 0.1168; null median 0.0912 [0.0787, 0.1116] max 0.1315; p 0.0076 (76) in the null's top tail; margin +0.0256; B1 0.0985 p 0.2236
+two_seed rank_averaged B3_infraction: real 0.1858; null median 0.0969 [0.0831, 0.1147] max 0.1304; p 0.0000 (0) above every null draw; margin +0.0888; B1 0.0985 p 0.4209
+two_seed rank_averaged query-mean: real 0.1672; null median 0.0936 [0.0810, 0.1142] max 0.1395; p 0.0000 (0) above every null draw; margin +0.0736; B1 0.0985 p 0.2905
+two_seed rank_averaged img-mean-allseq: real 0.1634; null median 0.0972 [0.0849, 0.1151] max 0.1397; p 0.0000 (0) above every null draw; margin +0.0662; B1 0.0985 p 0.4314
+two_seed rank_averaged m23 vs B3_behaviour: lead +0.0083 = d +0.0060 + null-median gap +0.0024; about the same margin
+two_seed top10 m23: real 0.1656; null median 0.1090 [0.0890, 0.1396] max 0.1765; p 0.0007 (7) in the null's top tail; margin +0.0566; B1 0.1285 p 0.0938
+two_seed top10 m40: real 0.1691; null median 0.1132 [0.0909, 0.1473] max 0.1836; p 0.0014 (14) in the null's top tail; margin +0.0559; B1 0.1285 p 0.1653
+two_seed top10 j09: real 0.2607; null median 0.1172 [0.0982, 0.1433] max 0.1682; p 0.0000 (0) above every null draw; margin +0.1435; B1 0.1285 p 0.1830
+two_seed top10 B3_behaviour: real 0.2019; null median 0.1091 [0.0897, 0.1372] max 0.1787; p 0.0000 (0) above every null draw; margin +0.0929; B1 0.1285 p 0.0810
+two_seed top10 B3_infraction: real 0.2225; null median 0.1069 [0.0879, 0.1324] max 0.1559; p 0.0000 (0) above every null draw; margin +0.1156; B1 0.1285 p 0.0461
+two_seed top10 query-mean: real 0.2404; null median 0.1103 [0.0896, 0.1419] max 0.1794; p 0.0000 (0) above every null draw; margin +0.1301; B1 0.1285 p 0.1127
+two_seed top10 img-mean-allseq: real 0.2145; null median 0.1153 [0.0957, 0.1424] max 0.1707; p 0.0000 (0) above every null draw; margin +0.0992; B1 0.1285 p 0.1483
+two_seed top10 m23 vs B3_behaviour: lead -0.0363 = d -0.0362 + null-median gap -0.0001; B3-behaviour's margin is the larger
+two_seed answers: {"per_row": {"m23": "the row scores above its own group sizes", "m40": "the row scores above its own group sizes", "j09": "the row scores above its own group sizes", "B3_behaviour": "the row scores above its own group sizes", "B3_infraction": "the row scores above its own group sizes", "query-mean": "the row scores above its own group sizes", "img-mean-allseq": "the row scores above its own group sizes"}, "margins": "about the same margin"}
+three_seed gate passed: largest difference 0.00e+00 over 76 values
+three_seed rank_averaged m23: real 0.2344; null median 0.0876 [0.0771, 0.1059] max 0.1397; p 0.0000 (0) above every null draw; margin +0.1468; B1 0.0844 p 0.6878
+three_seed rank_averaged m40: real 0.1684; null median 0.0855 [0.0750, 0.1091] max 0.1487; p 0.0000 (0) above every null draw; margin +0.0829; B1 0.0844 p 0.5479
+three_seed rank_averaged j09: real 0.1456; null median 0.0896 [0.0792, 0.1038] max 0.1171; p 0.0000 (0) above every null draw; margin +0.0560; B1 0.0844 p 0.8215
+three_seed rank_averaged B3_behaviour: real 0.1495; null median 0.0836 [0.0740, 0.1042] max 0.1245; p 0.0000 (0) above every null draw; margin +0.0658; B1 0.0844 p 0.4634
+three_seed rank_averaged B3_infraction: real 0.1778; null median 0.0884 [0.0753, 0.1059] max 0.1300; p 0.0000 (0) above every null draw; margin +0.0895; B1 0.0844 p 0.7084
+three_seed rank_averaged query-mean: real 0.2322; null median 0.0869 [0.0760, 0.1064] max 0.1333; p 0.0000 (0) above every null draw; margin +0.1454; B1 0.0844 p 0.6235
+three_seed rank_averaged img-mean-allseq: real 0.1044; null median 0.0881 [0.0784, 0.1069] max 0.1307; p 0.0416 (416) inside the null; margin +0.0163; B1 0.0844 p 0.7296
+three_seed rank_averaged m23 vs B3_behaviour: lead +0.0850 = d +0.0810 + null-median gap +0.0040; m23's margin is the larger
+three_seed top10 m23: real 0.3111; null median 0.1007 [0.0829, 0.1299] max 0.1718; p 0.0000 (0) above every null draw; margin +0.2104; B1 0.1067 p 0.3237
+three_seed top10 m40: real 0.2578; null median 0.1009 [0.0814, 0.1321] max 0.1903; p 0.0000 (0) above every null draw; margin +0.1569; B1 0.1067 p 0.3322
+three_seed top10 j09: real 0.2031; null median 0.1021 [0.0855, 0.1265] max 0.1748; p 0.0000 (0) above every null draw; margin +0.1011; B1 0.1067 p 0.3354
+three_seed top10 B3_behaviour: real 0.2024; null median 0.0937 [0.0782, 0.1228] max 0.1537; p 0.0000 (0) above every null draw; margin +0.1087; B1 0.1067 p 0.1661
+three_seed top10 B3_infraction: real 0.2163; null median 0.0956 [0.0783, 0.1234] max 0.1706; p 0.0000 (0) above every null draw; margin +0.1207; B1 0.1067 p 0.1930
+three_seed top10 query-mean: real 0.3360; null median 0.0991 [0.0820, 0.1271] max 0.1838; p 0.0000 (0) above every null draw; margin +0.2369; B1 0.1067 p 0.2659
+three_seed top10 img-mean-allseq: real 0.1307; null median 0.1014 [0.0847, 0.1266] max 0.1573; p 0.0135 (135) in the null's top tail; margin +0.0294; B1 0.1067 p 0.3101
+three_seed top10 m23 vs B3_behaviour: lead +0.1087 = d +0.1017 + null-median gap +0.0070; m23's margin is the larger
+three_seed answers: {"per_row": {"m23": "the row scores above its own group sizes", "m40": "the row scores above its own group sizes", "j09": "the row scores above its own group sizes", "B3_behaviour": "the row scores above its own group sizes", "B3_infraction": "the row scores above its own group sizes", "query-mean": "the row scores above its own group sizes", "img-mean-allseq": "the row is not told apart from its own group sizes"}, "margins": "m23's margin is the larger"}
+seconds 52.1
