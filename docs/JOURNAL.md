@@ -3,6 +3,32 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Review r64: D57 goes into the mock paper, and the post hoc count becomes 56
+
+Round 64 of the hostile mock review of `docs/mock-paper/neurips/main.tex`
+([review](../results/h21/review-20261226-r64.md)). Its main job was to decide, once, whether D57 belongs in the paper. D57 is the
+*size-matched null* on H27, SimLingo's fresh two-seed pool: each row's own groups, kept in place with the same route count on every
+seed and the same overlaps, filled with random failing routes. It is post hoc and descriptive, and H27's locked word stays
+`no_conclusion`.
+
+- **D57 is printed, because it bears on two claims the paper makes.** H27's locked sentence says m23 sits "between its in-sample
+  level and random groups", and those random groups are the *floor*: ten disjoint random groups of one size. Section 3 already
+  warns that the floor ignores nested groups. D57 keeps each row's nesting and finds the seven null medians at 0.93 to 1.00 times
+  the floor (measured), so on this pool the floor is not too low. It also shows that m23 and behaviour clear their own shapes only
+  just (2 and 76 of 10,000 draws reach them), by margins that differ by 0.006 (with the top-10 metric, behaviour's is larger by
+  0.036). D56, the same check on the dev pool, stayed out in round 63 because selection alone explains its result; seeds 27 and 28
+  were never seen by the search, so that reason does not apply here.
+- **The count of reported post hoc checks went from 55 to 56** at the five places that print it, each with a source tag. The
+  "at least nine" unreported checks stay nine (r54's eight plus D56).
+- **D54's sentence now says "a median of 0.073"**, so it matches D55's sentence, which compares medians with it. This was r63's
+  open item 432.
+- **Nothing else moved.** D57 and code audit r50 do not read H28's pool, so the count of looks at H28 stays 23 and every H28
+  statement is as before. Cite audits r48 and r47 added comments only, and no printed number from D55 or D56 changed.
+- **Build:** 30 pages, body still ends on page 9, 0 undefined references, 0 overfull boxes (commits 7d79013c and ca03e491).
+
+Left open: code audit r51 is recounting D57 now, and the review's tag says "no independent recount yet". `research/findings.md` and
+`docs/STATUS.md` still need "56 reported" and D57's line; consistency r18 owns them.
+
 ## 2026-12-26 — D57: on fresh seeds 27 and 28, m23 and behaviour clear their own shape by about the same small margin
 
 H27 is SimLingo's fresh two-seed pool (seeds 27 and 28). Its locked read is `no_conclusion`, with m23 at 1.27 times the random
