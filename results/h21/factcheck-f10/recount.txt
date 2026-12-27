@@ -1,0 +1,43 @@
+F10 recount at HEAD 865373a2, base 4e66aa20: 305 claims, S 298, W 7, U 0
+  research/findings.md: 93 claims, changed lines 58, covered 55, S 92, W 1, U 0
+  docs/STATUS.md: 207 claims, changed lines 181, covered 169, S 201, W 6, U 0
+  research/research-state.yaml: 5 claims, changed lines 1, covered 1, S 5, W 0, U 0
+Unchanged since F6 (git diff --stat empty): side mock yes, poster yes, research page yes, comparison table yes; side mock outside neurips/ yes
+Files changed by the four named merges, in scope: 3d46d007 none, 5753d727 none, 367bbc91 none, 865373a2 none
+NeurIPS mock at HEAD: 56 reported post hoc checks, at least nine not (docs/mock-paper/neurips/main.tex:1170); at least 23 looks at H28's pool (docs/mock-paper/neurips/main.tex:1789); pages {'r59': 29, 'r60': 30, 'r61': 30, 'r62': 30, 'HEAD': 30}
+
+W and U:
+  C073 W research/findings.md:93: the NeurIPS mock 'now counts 55 reported post hoc checks and at least eight more that it does not report' | printed 'which now counts 55 reported post hoc checks' | source 56 reported, at least nine not | true when review r62 landed (1a35f84e); stale since review r63 (98e35b4b) made the floor nine for D56 and review r64 (bc845763) made the count 56 for D57
+  C099 W docs/STATUS.md:9: last updated 2026-12-26 PT 19:30 (consistency r17) | printed '2026-12-26 PT 19:30 (consistency r17' | source last STATUS commit 49f533a1 2026-12-26 18:53:55; landed on main in 9501cd68 2026-12-26 19:01:54 | the time is later than both the commit (18:53) and its landing (19:01)
+  C109 W docs/STATUS.md:48: reviews r50 to r62 put H28 in the mock paper, 30 pages since r62 | printed '30 pages since r62' | source pages: r59 29, r60 30, r61 30, r62 30, HEAD 30 | 30 pages since review r60 (f20dd13a; 'Build: 30 pages (29 before)'), not since r62
+  C139 W docs/STATUS.md:74: the mock paper 'now counts 55 reported post hoc checks and at least eight more that it does not report' | printed 'so the mock paper now counts 55 reported post hoc checks' | source 56 reported, at least nine not | true when r62 landed; stale since review r63 (nine, D56 not printed) and review r64 (56, D57 printed)
+  C168 W docs/STATUS.md:104: M1: 'all 12 intervals they put on the locked contrast include 0' | printed 'all 12 intervals they put on the locked' | source M1 counts 12 looks with an interval on the locked cell or a direct variant, and these hold more than 12 intervals | the conclusion (every such interval includes 0) holds; 12 counts looks, not intervals: look 1 alone prints two locked-cell intervals, look 5 one per left-out seed, look 9 one per method and tie order; 'all 12 looks that put an interval on the locked contrast'
+  C174 W docs/STATUS.md:108: r47: 'all 14 intervals they put on the locked contrast include 0' | printed 'all 14 intervals they put on the locked contrast' | source r47 counts 14 looks with an interval on the locked cell ('All 14 looks that put an interval on the locked contrast include 0') | as M1's 12: the conclusion holds, but 14 counts looks, not intervals (look 1 alone holds two)
+  C298 W docs/STATUS.md:272: D56 'has no independent recount yet' | printed 'it has no' | source code audit r50 recounts D56 with code that imports nothing from D56, D55 or D54 (612 fields, largest difference 0) | stale: code audit r50 (35c1cf9b) landed on main in 424fe047 at 18:42 PT, before consistency r17 committed this line (49f533a1, 18:53)
+
+Changed lines with a digit, a path or a locked word that no claim covers: 0
+
+Count ledger (printed text of the NeurIPS mock at each commit that changed it since F6's base 7daa19a7):
+  commit   time (PT)         reported  not reported  looks  subject
+  5d258df8 12-25 21:51             52         eight   none  review r58: print d52 in appendix e, post hoc count 52, fix seed-cut s
+  417e4111 12-26 02:48             53         eight   none  review r59: print d53 in appendix e, post hoc count 53, r45 wording on
+  8559ec64 12-26 02:52             52         eight   none  m1: mock paper counts three looks in h28's own files, not two
+  0a23a05a 12-26 02:56             52         eight   none  f7: fix d52 same-pairs phrase in appendix e, rebuild pdf
+  f20dd13a 12-26 08:00             53         eight     18  review r60: count h28's looks in appendix e, soften d53 merge clause, 
+  c228bd6d 12-26 13:00             54         eight     20  review r61: print d54, count 20 looks and 54 post hoc checks, apply co
+  b3fdccfc 12-26 13:01             54         eight     20  review r61: mark d48's per-run top-10 note as added beyond its plan, r
+  b1dd3bce 12-26 13:01             54         eight     20  review r61: note r44's run numbering in d51 tag
+  dba9f51d 12-26 13:07             53         eight     18  cite audit r46: king, advsim, chatscene, corso hold in full text; comm
+  323fcac7 12-26 13:29             54         eight     20  cite audit r47: cat, sphinx hold in full text; ward, efron, field unve
+  9b3bb484 12-26 13:29             55         eight     22  review r62: print d55, apply code audit r48's d54 wording, count 22 lo
+  40719a25 12-26 13:29             55         eight     22  review r62: name d54's question in d55's opener, rebuild pdf
+  1a35f84e 12-26 18:17             55         eight     22  review r62: fix d55 tie wording and look-rule wording, finish review, 
+  cce03572 12-26 18:33             55          nine     23  review r63: apply code audit r49 to d55, count 23 looks, d56 not print
+  2b4cb849 12-26 18:38             54         eight     20  cite audit r48: holm and efron 1987 unverified behind bot checks; sour
+  8bee6b35 12-26 23:13             55          nine     23  cite audit r49: carla, gupta, fail2drive and simlingo supported in ful
+  7d79013c 12-26 23:13             56          nine     23  review r64: print d57 in appendix e, count 56 post hoc checks, name d5
+  ca03e491 12-26 23:15             56          nine     23  review r64: print d57's top-10 margin beside its primary point, rebuil
+  752df209 12-27 05:24             56          nine     23  cite audit r50: tf++, uniad and gupta method supported in full texts; 
+  c378d748 12-27 06:22             56          nine     23  review r65: say no fall of m23 is shown, not that m23 shows no fall; r
+Look ledger: M1 18 numbered rows (results/h21/m1-h28-posthoc-chain/ledger.md); r47 19 numbered rows (results/h21/code-audit-20261226-r47/ledger.tsv); later rows found at {20: 192, 21: 58, 22: 33, 23: 37, 24: 6} (line numbers; 0 = not found)
+Protocols added since 2026-12-24 18:00 (review r62's search): d49-h28-other-rivals, d50-h28-pair-influence, d51-h28-pair-collapsed, d52-h28-seed-count, d53-h28-run-count, d54-h28-size-null, d55-h28-rival-size-null, d56-h21b-size-null, d57-h27-size-null, d58-size-null-per-unit, d59-collapsed-size-null
