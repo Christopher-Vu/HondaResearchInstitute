@@ -1,0 +1,70 @@
+ok   protocol sha256 in results.json equals the committed protocol: 0a09405d
+ok   report's run time 1,331.4 s: 1331.4
+ok   inner draws 10,000, generator 60
+ok   all 39 input files hashed in results.json match the files here: []
+ok   protocol table h21b route rank_averaged
+ok   protocol table h21b route top10
+ok   protocol table h21b any rank_averaged
+ok   protocol table h21b any top10
+ok   protocol table two_seed route rank_averaged
+ok   protocol table two_seed route top10
+ok   protocol table two_seed any rank_averaged
+ok   protocol table two_seed any top10
+ok   protocol table three_seed route rank_averaged
+ok   protocol table three_seed route top10
+ok   protocol table three_seed any rank_averaged
+ok   protocol table three_seed any top10
+ok   protocol 'Already known' rows checked: 12
+ok   identity d within 4 SE of committed d in all 24 cells: largest 1.39 SE at ('three_seed', 'route', 'top10', 'B3_behaviour', -0.0003968511364747518)
+     every committed_d in results.json equals the committed margins' difference to 1e-12
+ok   protocol: committed null medians of m23 and each rival within 0.009 in every cell: largest 0.0090
+ok   gap 95% range 0.003 to 0.020 wide; d 0.10 to 0.32: gap 0.0033-0.0200, d 0.0980-0.3182
+ok   gap interval misses its point in 14 of 24, above in 13: 14 miss, 13 above
+ok   every null median's 95% range centred above its point (36): not: []
+ok   m23's null median rises more than B3-behaviour's in 12 of 12, B3-infraction's in 8 of 12: {'B3_behaviour': 12, 'B3_infraction': 8}
+ok   against B3-behaviour, d's ends sit 0.001 to 0.027 below the lead's: 0.0007 to 0.0271
+ok   width ratio 0.981 to 1.016, all 'about as wide': 0.9808 to 1.0165
+ok   d's word equals the lead's in all 24 cells
+ok   only two-seed rank-averaged B3-infraction cells (route, collapsed) are below 0: {('two_seed', 'route', 'rank_averaged', 'B3_infraction'): 'below 0', ('two_seed', 'any', 'rank_averaged', 'B3_infraction'): 'below 0'}
+ok   no word on the edge; nearer end at least 4.8 SEs from 0: smallest 4.79 at ('two_seed', 'any', 'rank_averaged', 'B3_infraction')
+ok   largest median SE 0.00093 (H21b, collapsed, top-10, B3-infraction); at most 0.039 of the limit; limit >= 25x: (0.0009285546516743246, 'h21b', 'any', 'top10', 'B3_infraction'); largest share 0.0388 (limit 25.8x)
+ok   split halves differ by at most 0.0016 (three-seed, collapsed, top-10): (0.0016374506069247174, 'three_seed', 'any', 'top10', 'B3_behaviour')
+     lower ends only: 0.0016 to 0.0126; upper ends 0.0012 to 0.0045
+FAIL d's end SEs 0.0016 to 0.0126; largest three-seed route top-10 lower end: min (0.0011558553500660325, 'two_seed', 'route', 'rank_averaged', 'B3_behaviour', 1), max (0.01257775830475322, 'three_seed', 'route', 'top10', 'B3_behaviour', 0)
+ok   headline margin H21b m23: [0.0959, 0.0085, 0.1744]
+ok   headline margin H21b B3-behaviour: [0.0427, -0.0092, 0.0799]
+ok   headline margin two-seed m23: [0.0317, -0.0066, 0.0672]
+ok   headline margin two-seed B3-behaviour: [0.0256, -0.0017, 0.1078]
+ok   m23's H21b null median 0.0941 [0.0869, 0.1257]
+     mean share of distinct pairs in one draw: 1 - 0.99^100 = 0.6340
+ok   gate h21b: 51 values, 13 lead intervals, largest 1.4e-16, shares within 0.0163: 51, 13, 1.39e-16, 0.0163
+ok   gate two_seed: 27 values, 5 lead intervals, largest 0.0e+00, shares within 0.0073: 27, 5, 0.00e+00, 0.0073
+ok   gate three_seed: 39 values, 9 lead intervals, largest 1.5e-16, shares within 0.0095: 39, 9, 1.53e-16, 0.0095
+ok   report.md:98 h21b route rank-averaged B3-behaviour
+ok   report.md:99 h21b route rank-averaged B3-infraction
+ok   report.md:100 h21b route top-10 B3-behaviour
+ok   report.md:101 h21b route top-10 B3-infraction
+ok   report.md:102 h21b collapsed rank-averaged B3-behaviour
+ok   report.md:103 h21b collapsed rank-averaged B3-infraction
+ok   report.md:104 h21b collapsed top-10 B3-behaviour
+ok   report.md:105 h21b collapsed top-10 B3-infraction
+ok   report.md:115 two_seed route rank-averaged B3-behaviour
+ok   report.md:116 two_seed route rank-averaged B3-infraction
+ok   report.md:117 two_seed route top-10 B3-behaviour
+ok   report.md:118 two_seed route top-10 B3-infraction
+ok   report.md:119 two_seed collapsed rank-averaged B3-behaviour
+ok   report.md:120 two_seed collapsed rank-averaged B3-infraction
+ok   report.md:121 two_seed collapsed top-10 B3-behaviour
+ok   report.md:122 two_seed collapsed top-10 B3-infraction
+ok   report.md:133 three_seed route rank-averaged B3-behaviour
+ok   report.md:134 three_seed route rank-averaged B3-infraction
+ok   report.md:135 three_seed route top-10 B3-behaviour
+ok   report.md:136 three_seed route top-10 B3-infraction
+ok   report.md:137 three_seed collapsed rank-averaged B3-behaviour
+ok   report.md:138 three_seed collapsed rank-averaged B3-infraction
+ok   report.md:139 three_seed collapsed top-10 B3-behaviour
+ok   report.md:140 three_seed collapsed top-10 B3-infraction
+ok   table rows checked: 24
+
+problems: 1
+  d's end SEs 0.0016 to 0.0126; largest three-seed route top-10 lower end
