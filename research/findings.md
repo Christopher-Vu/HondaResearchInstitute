@@ -76,17 +76,27 @@ and the files tagged inline. This file only says what they mean together; every 
    30; fact check F7), but that reason is not tested. Caption minus B3-infraction stays near 0 and minus m23 near -0.048 at
    every size.
    Post hoc and descriptive (D53, protocol 4e1aa9bb, measured, `results/h21/d53-h28-run-count/report.md`; recounted by code
-   audit r46, `results/h21/code-audit-20261226-r46.md`; review r59 put it in the NeurIPS mock paper, which now counts 53
-   reported post hoc checks and at least eight more that it does not report): no grouping run carries the caption lead. Each
-   of the six runs leads B3-behaviour on its own by +0.012 to +0.029, every interval including 0, and leaving one run out
-   moves the locked +0.021 by at most 0.0005. The run-to-run range (0.017) is a fifth of the interval width (0.089), and all
+   audit r46, `results/h21/code-audit-20261226-r46.md`; review r59 put it in the NeurIPS mock paper): no grouping run carries
+   the caption lead. Each of the six runs leads B3-behaviour on its own by +0.012 to +0.029, every interval including 0, and
+   leaving one run out moves the locked +0.021 by at most 0.0005. The run-to-run range (0.017) is a fifth of the interval width (0.089), and all
    63 run subsets include 0. On top-10 the runs split: the four that keep people and animals apart lead by +0.104 to +0.119,
    above 0, and the two that merge them lead by +0.031 and +0.039, including 0.
-   Post hoc and descriptive (D54, protocol 2e25a8c4, measured, `results/h21/d54-h28-size-null/report.md`; not a significance
-   test; not yet in the NeurIPS mock paper, where it would raise the post hoc count from 53 to 54): the five-seed lead does not
-   come from the caption groups' sizes. With each run's group sizes kept on every seed and random members (10,000 draws), the
-   caption row scores 0.073 [0.068, 0.077], near B1 random (0.069), and no draw reaches B3-behaviour (0.147) or the real row
-   (0.167); the members add +0.095 over that null, and the sizes alone fall 0.074 short of behaviour.
+   Post hoc and descriptive (D54, protocol 2e25a8c4, measured, `results/h21/d54-h28-size-null/report.md`; recounted by code
+   audit r48, `results/h21/code-audit-20261226-r48.md`; not a significance test; review r61 put it in the NeurIPS mock paper,
+   and review r62 gave it code audit r48's wording): the caption groups' sizes alone give neither the caption row's score
+   nor its five-seed point lead. With each run's groups, their order and each group's route count on every seed kept, and
+   random members from the same seed (10,000 draws, routes fixed), the relabelled row scores 0.073 [0.068, 0.077], just above B1 random (0.069, near the null's 4th percentile). No draw reaches B3-behaviour
+   (0.147) or the real caption row (0.167). At the null median the members add +0.095, and the sizes alone fall 0.074 short of
+   behaviour (point numbers). This says nothing on whether the lead is real: H28 stays `not_shown` (+0.021 [-0.027, 0.062]).
+   Post hoc and descriptive (D55, protocol 83e6b9a6, measured, `results/h21/d55-h28-rival-size-null/report.md`; recounted by
+   code audit r49, `results/h21/code-audit-20261226-r49.md`; not a significance test; review r62 put it in the NeurIPS mock
+   paper, which now counts 55 reported post hoc checks and at least eight more that it does not report): B3-behaviour and
+   B3-infraction also score above every one of 10,000 random relabellings that keep their own groups' places, sizes and
+   overlaps on every seed, with the routes held fixed. Their nulls have medians 0.069 and 0.073 (the middle 95% of draws lie
+   between 0.063 and 0.082, and between 0.065 and 0.084), against real rows of 0.147 and 0.168, and the caption row's null
+   median is 0.073. So the caption row's margin over its null exceeds B3-behaviour's by +0.017 of the +0.021 lead and differs
+   from B3-infraction's by 0.0004 (points, no interval). This says nothing on whether the lead is real: H28 stays
+   `not_shown`.
 2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
    a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
    query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%
@@ -365,6 +375,13 @@ and the files tagged inline. This file only says what they mean together; every 
   its rank-averaged 0.288 (0 of 20,000 draws), Ward cuts on random projections of m15's own space reach it in 4.6% of
   single draws and their best of 300 has median 0.346; independent draws overstate the chance maximum for correlated
   tries, which leans this reading towards "ordinary".
+- Size-matched relabelling null on H21b (D56, post hoc, descriptive, dev data, not evidence: H21b chose m23; not a
+  significance test; protocol e9a2ef46, measured, `results/h21/d56-h21b-size-null/report.md`): with each row's groups,
+  per-seed sizes and overlaps kept and failing members relabelled within seed (10,000 draws per row, routes fixed), m23, m40,
+  j09 and both logs sit above every draw on the primary units (m23 0.190 against 0.094 [0.083, 0.114]), the five null medians
+  lie within 0.006 of each other, and B3-behaviour sits inside its null on the reports' three units (0.116 against 0.106, 17%
+  of draws at or above), so m23's dev lead over B3-behaviour is almost all margin (+0.053 of +0.057 primary; +0.239 of +0.242
+  in the 0.395 against 0.152 named top-10 cell; points, no interval).
 - Method-search synthesis after 325 tries (post hoc, descriptive, protocol 94f78db, tallies of committed JSON,
   `results/h21/method-search-synthesis-20261214/report.md`): the 52 tries since j71 (26 scored families) all keep m23's
   whole-route L8 axes (50 pool a new source with them; j193 and j194 only reorder m23's own ten axes), so all 52 hold

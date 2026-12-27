@@ -112,18 +112,20 @@ Each unit's real score minus its null's mean there. The caption column is D54's 
 | PedestrianCrowd | +0.0413 | +0.1329 | +0.0556 |
 | RightConstruction | +0.0065 | +0.0806 | +0.0314 |
 
-B3-behaviour's members add almost nothing over random members on CustomObstacles (+0.023) and FullyBlocked (-0.001). Those are
-the two units without which H28's lead goes (H28 report, D46). The caption row's members add +0.242 and +0.086 there.
+B3-behaviour's members add little over random members on CustomObstacles (+0.023, though only 5 of 10,000 null draws reach its
+score there; code audit r49) and nothing on FullyBlocked (-0.001; 3,298 of 10,000 reach it). Those are the two units without which H28's lead goes (H28 report, D46). The caption row's members add +0.242 and +0.086 there.
 B3-infraction's members add +0.212 on CustomObstacles, close to the caption's, which is where D49 found the two rows tie.
 
 ## Plain reading against D54
 
 D54 found the caption row far above random members in its own groups, and said that behaviour had been placed only in the
 caption's null. D55 places each rival in its own null. Both rivals are also far above random members in their own groups, and
-their nulls sit near the caption's (0.069 and 0.073 against 0.073). So the group shapes hand no row a real head start, and
-comparing margins gives about what comparing raw scores gives. The +0.021 lead over behaviour becomes +0.017 in margins. The tie
-with B3-infraction stays a tie (+0.0004). Neither depends on the rows' group sizes. Per unit, the caption row's margin over
-behaviour sits on CustomObstacles and FullyBlocked, where behaviour's groups do no better than random. None of this changes
+their nulls sit near the caption's (0.069 and 0.073 against 0.073). So the three null medians span 0.0040 (0.0693 to 0.0733),
+and comparing margins gives about what comparing raw scores gives. The +0.021 lead over behaviour becomes +0.017 in margins. The tie
+with B3-infraction stays a tie (+0.0004). The gaps between the null medians, +0.0034 and -0.0006,
+are the part of each that the group shapes account for (points). Per unit, the caption row's margin over behaviour sits on
+CustomObstacles and FullyBlocked, where behaviour's members add +0.023 and -0.001 over random members and the caption row's add
++0.242 and +0.086. None of this changes
 H28's `not_shown`. The question that stays open is route sampling, which these nulls hold fixed.
 
 ## What this cannot show
@@ -164,3 +166,11 @@ OMP_NUM_THREADS=2 PYTHONPATH=src nice -n 10 /opt/miniconda3/bin/python results/h
 
 The sandbox refused `nice`'s priority change ("setpriority: Operation not permitted"), so both ran at normal priority with two
 threads; the run took 12.5 seconds. `run.log` holds the run's printed lines.
+
+## Note on later edits
+
+Code audit r49 (`results/h21/code-audit-20261226-r49.md`) proposed three wording fixes to the plain reading above and a new
+findings line. Consistency r17 applied them as r49 wrote them, with one change: r49's "the three null medians lie within 0.004 of
+each other" now reads "span 0.0040", because the medians are 0.069266 and 0.073286, 0.00402 apart (`results.json`). No number
+changed. Review r62 printed this check in the NeurIPS mock paper's Appendix E with its own wording, and consistency r17 put r49's
+findings line in `research/findings.md`, with review r62's wording for the tie ("differs ... by 0.0004").
