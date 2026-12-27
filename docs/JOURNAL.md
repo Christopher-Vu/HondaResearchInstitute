@@ -3,6 +3,28 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — D60: d's interval is as wide as the lead's and includes 0 wherever the lead's does
+
+D56, D57 and D59 split m23's lead over B3-behaviour into two parts: d, how much further m23 sits above random groups of its own
+shape than B3-behaviour sits above random groups of its own, and the gap between the two rows' random-group medians. Every report
+said d was a point with no interval. D60 (post hoc, descriptive, not a significance test) gives it one
+([protocol](research/experiments/d60-margin-d-interval/protocol.md), committed alone first;
+[report](../results/h21/d60-margin-d-interval/report.md)). It reuses the locked pair bootstrap's own 2,000 resamples of the 100
+Fail2Drive pairs, and inside each one recomputes both rows' real scores and their random-group medians from 10,000 relabellings.
+No H28 file was read.
+
+- **Measured:** d's interval includes 0 in both headline cells: H21b (the dev pool that chose m23, not evidence) +0.053
+  [-0.012, +0.127], and H27 two-seed, the main H27 reading, +0.006 [-0.080, +0.035]. It includes 0 in all 12 cells for m23
+  against B3-behaviour (three pools, two metrics, seed copies counted once or not), and its width is 0.98 to 1.02 times the lead's
+  in all 24 cells. Against B3-infraction it is below 0 only on two-seed H27, rank-averaged, where the lead was already below 0.
+- **Why:** the gap between the two random-group medians moves little when pairs are resampled, so d's interval is the lead's
+  moved a little. The gap does shift: a resampled pool holds fewer distinct pairs, every random-group median rises, and m23's
+  rises more, so d's interval sits up to 0.027 below the lead's. No word moves.
+- The gate reproduced every committed point and 27 committed lead intervals to 1e-9, and all 36 committed medians within Monte
+  Carlo error. The largest Monte Carlo error of a median was 0.00093, against a limit of at least 0.0098.
+
+H27's locked `no_conclusion` stands. A proposed line for `research/findings.md` is in the report and is not applied.
+
 ## 2026-12-27 — D58's report no longer says m23's margin moves to other failure types on all fresh seeds
 
 D58 asked which failure types carry m23's lead over random groups of the same sizes. Its headline said they are not the same
