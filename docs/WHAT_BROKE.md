@@ -8,6 +8,54 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-26 — Consistency r16's check typed the mock paper's exact words, so two of its rows failed when review r61 changed them on purpose
+
+Expected: a [fact] row of the consistency check that fails on main means that the mock paper lost a fix. What happened (round 16's
+`check.py` on main b9d74706, measured): two such rows failed. One asked for "(code audit)" after code audit r44's middle-run terms,
+and review r61 had changed it to "(code audit, post hoc)" (its concern 402, a line code audit r47 proposed). The other asked for "at
+least 18" looks at H28's pool, and r61 had raised it to "at least 20": r47's 19 and the post hoc D54 (concerns 398 and 400). Both
+edits are on purpose and are in r61's report. No number is wrong. What we did: consistency r17 read r61's report before touching
+either row. It rewrote the first to r61's words, and the second now takes the count from r47's ledger and r61's D54 row; the mock
+paper was not edited. When a row pins a sentence in a file that another worker edits, take its number from the source, and read
+that worker's report before deciding which side is wrong.
+
+---
+
+## 2026-12-26 — Code audit r48: the post hoc D54's proposed findings line called the null row the caption row, and consistency r16 copied it
+
+Expected: the findings line says which row scores 0.073. What happened (code audit r48, `results/h21/code-audit-20261226-r48.md`,
+measured): 0.073 [0.068, 0.077] is the relabelled row, the null; the caption row scores 0.167. The line also said the null sits
+"near B1 random", but B1 random (0.0687) lies near the null's low end, with 96.3% of draws at or above it (about the 4th
+percentile). And "the lead does not come from the sizes", read alone, can suggest that a real lead exists and has another cause,
+while H28's lead is not shown. Consistency r16 had copied the line into `research/findings.md`. The report also gave the run time
+as 20 and 19.7 seconds, where `results.json` says 19.3. No number of the answer changes. What we did: consistency r17 replaced the
+findings line with r48's and applied r48's replacement text to D54's report and STATUS.md. Read a proposed line against its own
+table, row by row, before copying it.
+
+---
+
+## 2026-12-26 — Review r61: a note the post hoc D48 added beyond its plan was printed under "protocol first"
+
+Expected: what the mock paper prints under a protocol-first label came from that protocol. What happened (review r61, concern
+406): the clause "in four of the six caption runs their best match comes after the fifth group" is one of the post hoc D48's
+"Added beyond the protocol" items in its report, but the mock printed it under "Post hoc (D48, protocol first)". No number
+changes. What we did: r61 ended the clause "a note D48 added beyond its plan". A report's list of what it added beyond its
+protocol has to follow each item into every file that prints it.
+
+---
+
+## 2026-12-26 — Three reports written on the same base each counted the looks at H28's pool differently
+
+Expected: one count of the analyses made on H28's pool after its locked read (a *look*, audit M1's term). What happened (read
+from the three reports, all written on main 7cd3d34d): review r61 printed "at least 20", code audit r47's 19 and the post hoc D54.
+Code audit r48 counts the post hoc D54 and its own second random stream as looks, so at least 21 from r47's 19. The post hoc D55
+calls itself look 20 under r47's count, or 21 with D54. Taken together under M1's rule that makes at least 22; that sum is our
+arithmetic, not a new ledger. No interval on the locked lead changes, and H28 stays `not_shown`. What we did: consistency r17 says
+in STATUS.md that the mock's 20 counts neither r48's stream nor D55, and leaves the mock's count to the next review. Work done in
+parallel needs one ledger that each new look is entered in before its number is printed, as M1 proposed.
+
+---
+
 ## 2026-12-26 — Consistency r16 copied code audit r44's run numbers, which count from 1, into files that count from 0
 
 Expected: each of the caption row's six grouping runs has one name in every file. What happened (W1,

@@ -76,17 +76,26 @@ and the files tagged inline. This file only says what they mean together; every 
    30; fact check F7), but that reason is not tested. Caption minus B3-infraction stays near 0 and minus m23 near -0.048 at
    every size.
    Post hoc and descriptive (D53, protocol 4e1aa9bb, measured, `results/h21/d53-h28-run-count/report.md`; recounted by code
-   audit r46, `results/h21/code-audit-20261226-r46.md`; review r59 put it in the NeurIPS mock paper, which now counts 53
-   reported post hoc checks and at least eight more that it does not report): no grouping run carries the caption lead. Each
-   of the six runs leads B3-behaviour on its own by +0.012 to +0.029, every interval including 0, and leaving one run out
-   moves the locked +0.021 by at most 0.0005. The run-to-run range (0.017) is a fifth of the interval width (0.089), and all
+   audit r46, `results/h21/code-audit-20261226-r46.md`; review r59 put it in the NeurIPS mock paper): no grouping run carries
+   the caption lead. Each of the six runs leads B3-behaviour on its own by +0.012 to +0.029, every interval including 0, and
+   leaving one run out moves the locked +0.021 by at most 0.0005. The run-to-run range (0.017) is a fifth of the interval width (0.089), and all
    63 run subsets include 0. On top-10 the runs split: the four that keep people and animals apart lead by +0.104 to +0.119,
    above 0, and the two that merge them lead by +0.031 and +0.039, including 0.
-   Post hoc and descriptive (D54, protocol 2e25a8c4, measured, `results/h21/d54-h28-size-null/report.md`; not a significance
-   test; not yet in the NeurIPS mock paper, where it would raise the post hoc count from 53 to 54): the five-seed lead does not
-   come from the caption groups' sizes. With each run's group sizes kept on every seed and random members (10,000 draws), the
-   caption row scores 0.073 [0.068, 0.077], near B1 random (0.069), and no draw reaches B3-behaviour (0.147) or the real row
-   (0.167); the members add +0.095 over that null, and the sizes alone fall 0.074 short of behaviour.
+   Post hoc and descriptive (D54, protocol 2e25a8c4, measured, `results/h21/d54-h28-size-null/report.md`; recounted by code
+   audit r48, `results/h21/code-audit-20261226-r48.md`; not a significance test; review r61 put it in the NeurIPS mock paper,
+   which now counts 54 reported post hoc checks and at least eight more that it does not report): the caption groups' sizes
+   alone give neither the caption row's score nor its five-seed point lead. With each run's groups, their order and each
+   group's route count on every seed kept, and random members from the same seed (10,000 draws, routes fixed), the relabelled
+   row scores 0.073 [0.068, 0.077], just above B1 random (0.069, near the null's 4th percentile). No draw reaches B3-behaviour
+   (0.147) or the real caption row (0.167). At the null median the members add +0.095, and the sizes alone fall 0.074 short of
+   behaviour (point numbers). This says nothing on whether the lead is real: H28 stays `not_shown` (+0.021 [-0.027, 0.062]).
+   Post hoc and descriptive (D55, protocol 83e6b9a6, measured, `results/h21/d55-h28-rival-size-null/report.md`; not a
+   significance test; no independent recount yet; not yet in the NeurIPS mock paper, where it would raise the post hoc count
+   from 54 to 55): B3-behaviour and B3-infraction also score far above random members in their own groups (each group's size
+   and every overlap kept on every seed, 10,000 draws: 0.069 [0.063, 0.082] and 0.073 [0.065, 0.084], no draw reaching 0.147
+   or 0.168), and their nulls sit near the caption row's null (0.073), so the caption row's margin over its null exceeds
+   B3-behaviour's by +0.017 of the +0.021 lead and matches B3-infraction's (+0.0004; points, no interval). H28 stays
+   `not_shown`.
 2. **What held on the blind model (post hoc, descriptive).** Score over the best-size random floor, UniAD level as
    a share of the SimLingo level (SimLingo is the pool the search was developed on, so in-sample): img-mean 116%,
    query-mean 101%, caption 93%; B3-infraction 61%, B3-behaviour 45%, m40 36%, B7-pool 35%, m23 27%
