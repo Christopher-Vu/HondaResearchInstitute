@@ -1,0 +1,183 @@
+{
+ "base": "2e25a8c4^",
+ "pairs": [
+  {
+   "pair": "d54-h28-size-null",
+   "named_protocol_commits": [
+    "2e25a8c4"
+   ],
+   "named_is_first_protocol_commit": true,
+   "protocol_commit": "2e25a8c4",
+   "protocol_date": "2026-12-26 07:58:08 -0800",
+   "protocol_on_main": true,
+   "protocol_commit_files": [
+    "docs/research/experiments/d54-h28-size-null/protocol.md"
+   ],
+   "run_py_commit": "caf31513",
+   "run_py_date": "2026-12-26 07:59:39 -0800",
+   "first_result_commit": "da0e3923",
+   "first_result_date": "2026-12-26 08:01:21 -0800",
+   "first_result_files": [
+    "results/h21/d54-h28-size-null/report.md",
+    "results/h21/d54-h28-size-null/results.json",
+    "results/h21/d54-h28-size-null/run.log"
+   ],
+   "protocol_before_first_result": true,
+   "protocol_before_run_py": true,
+   "later_protocol_commits": [],
+   "verdict": "ok"
+  },
+  {
+   "pair": "d55-h28-rival-size-null",
+   "named_protocol_commits": [
+    "83e6b9a6"
+   ],
+   "named_is_first_protocol_commit": true,
+   "protocol_commit": "83e6b9a6",
+   "protocol_date": "2026-12-26 12:58:17 -0800",
+   "protocol_on_main": true,
+   "protocol_commit_files": [
+    "docs/research/experiments/d55-h28-rival-size-null/protocol.md"
+   ],
+   "run_py_commit": "9411f8fd",
+   "run_py_date": "2026-12-26 12:59:21 -0800",
+   "first_result_commit": "edca56ed",
+   "first_result_date": "2026-12-26 13:04:43 -0800",
+   "first_result_files": [
+    "results/h21/d55-h28-rival-size-null/report.md",
+    "results/h21/d55-h28-rival-size-null/results.json",
+    "results/h21/d55-h28-rival-size-null/run.log"
+   ],
+   "protocol_before_first_result": true,
+   "protocol_before_run_py": true,
+   "later_protocol_commits": [],
+   "verdict": "ok"
+  },
+  {
+   "pair": "d56-h21b-size-null",
+   "named_protocol_commits": [
+    "e9a2ef46"
+   ],
+   "named_is_first_protocol_commit": true,
+   "protocol_commit": "e9a2ef46",
+   "protocol_date": "2026-12-26 13:28:28 -0800",
+   "protocol_on_main": true,
+   "protocol_commit_files": [
+    "docs/research/experiments/d56-h21b-size-null/protocol.md"
+   ],
+   "run_py_commit": "add6a387",
+   "run_py_date": "2026-12-26 13:30:04 -0800",
+   "first_result_commit": "18e84a25",
+   "first_result_date": "2026-12-26 18:12:25 -0800",
+   "first_result_files": [
+    "results/h21/d56-h21b-size-null/results.json",
+    "results/h21/d56-h21b-size-null/run.log"
+   ],
+   "protocol_before_first_result": true,
+   "protocol_before_run_py": true,
+   "later_protocol_commits": [],
+   "verdict": "ok"
+  },
+  {
+   "pair": "d57-h27-size-null",
+   "named_protocol_commits": [
+    "390d39b3"
+   ],
+   "named_is_first_protocol_commit": true,
+   "protocol_commit": "390d39b3",
+   "protocol_date": "2026-12-26 18:30:27 -0800",
+   "protocol_on_main": true,
+   "protocol_commit_files": [
+    "docs/research/experiments/d57-h27-size-null/protocol.md"
+   ],
+   "run_py_commit": "835f9e0e",
+   "run_py_date": "2026-12-26 18:32:23 -0800",
+   "first_result_commit": "f67121cc",
+   "first_result_date": "2026-12-26 18:36:08 -0800",
+   "first_result_files": [
+    "results/h21/d57-h27-size-null/results.json",
+    "results/h21/d57-h27-size-null/run.log"
+   ],
+   "protocol_before_first_result": true,
+   "protocol_before_run_py": true,
+   "later_protocol_commits": [],
+   "verdict": "ok"
+  },
+  {
+   "pair": "d58-size-null-per-unit",
+   "named_protocol_commits": [
+    "953c276e"
+   ],
+   "named_is_first_protocol_commit": true,
+   "protocol_commit": "953c276e",
+   "protocol_date": "2026-12-26 23:15:09 -0800",
+   "protocol_on_main": true,
+   "protocol_commit_files": [
+    "docs/research/experiments/d58-size-null-per-unit/protocol.md"
+   ],
+   "run_py_commit": "895257b4",
+   "run_py_date": "2026-12-26 23:18:43 -0800",
+   "first_result_commit": "9cb0266f",
+   "first_result_date": "2026-12-26 23:21:42 -0800",
+   "first_result_files": [
+    "results/h21/d58-size-null-per-unit/results.json",
+    "results/h21/d58-size-null-per-unit/run.log"
+   ],
+   "protocol_before_first_result": true,
+   "protocol_before_run_py": true,
+   "later_protocol_commits": [],
+   "verdict": "ok"
+  },
+  {
+   "pair": "d59-collapsed-size-null",
+   "named_protocol_commits": [
+    "666146c8"
+   ],
+   "named_is_first_protocol_commit": true,
+   "protocol_commit": "666146c8",
+   "protocol_date": "2026-12-27 05:23:53 -0800",
+   "protocol_on_main": true,
+   "protocol_commit_files": [
+    "docs/research/experiments/d59-collapsed-size-null/protocol.md"
+   ],
+   "run_py_commit": "f126d202",
+   "run_py_date": "2026-12-27 05:41:46 -0800",
+   "first_result_commit": "ecc0daa7",
+   "first_result_date": "2026-12-27 06:05:04 -0800",
+   "first_result_files": [
+    "results/h21/d59-collapsed-size-null/results.json",
+    "results/h21/d59-collapsed-size-null/run.log"
+   ],
+   "protocol_before_first_result": true,
+   "protocol_before_run_py": true,
+   "later_protocol_commits": [],
+   "verdict": "ok"
+  },
+  {
+   "pair": "d60-margin-d-interval",
+   "named_protocol_commits": [
+    "88d22a58"
+   ],
+   "named_is_first_protocol_commit": true,
+   "protocol_commit": "88d22a58",
+   "protocol_date": "2026-12-27 10:27:22 -0800",
+   "protocol_on_main": true,
+   "protocol_commit_files": [
+    "docs/research/experiments/d60-margin-d-interval/protocol.md"
+   ],
+   "run_py_commit": "6a6749b0",
+   "run_py_date": "2026-12-27 11:00:30 -0800",
+   "first_result_commit": "b9672bb6",
+   "first_result_date": "2026-12-27 11:23:13 -0800",
+   "first_result_files": [
+    "results/h21/d60-margin-d-interval/results.json",
+    "results/h21/d60-margin-d-interval/run.log"
+   ],
+   "protocol_before_first_result": true,
+   "protocol_before_run_py": true,
+   "later_protocol_commits": [],
+   "verdict": "ok"
+  }
+ ],
+ "protocols_without_a_results_h21_report": []
+}

@@ -1,0 +1,43 @@
+nice: setpriority: Operation not permitted
+........................................................................ [ 34%]
+.......................s....................sssssssssssss....ss......... [ 68%]
+............................................x.....................       [100%]
+=============================== warnings summary ===============================
+tests/test_dev_eval.py::test_contrastive_over_an_sae_recovers_the_planted_failures_and_the_audit_says_slice_not_neighbourhood
+tests/test_dev_eval.py::test_neighbourhood_failures_are_background_not_part_of_the_key
+tests/test_dev_eval.py::test_an_sae_that_explains_under_80_percent_is_reported_but_does_not_count
+tests/test_dev_eval.py::test_an_sae_for_another_layer_is_skipped_with_a_note
+tests/test_dev_eval.py::test_without_an_sae_probe_residual_alone_recovers_a_planted_misperception
+tests/test_dev_eval.py::test_methods_do_not_change_when_the_answer_key_and_roles_are_scrambled
+tests/test_dev_eval.py::test_methods_do_not_change_when_the_answer_key_and_roles_are_scrambled
+tests/test_dev_eval.py::test_inventory_is_additive_and_retains_axes_that_are_not_best_for_any_gap
+tests/test_dev_eval.py::test_inventory_is_additive_and_retains_axes_that_are_not_best_for_any_gap
+  /opt/miniconda3/lib/python3.12/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+    warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+7.51s setup    tests/test_d58_size_null_per_unit.py::test_gate_g1_on_every_cell
+3.89s call     tests/test_d60_margin_d_interval.py::test_identity_d_within_monte_carlo_error[h21b]
+3.66s call     tests/test_d60_margin_d_interval.py::test_identity_d_within_monte_carlo_error[three_seed]
+3.46s call     tests/test_d60_margin_d_interval.py::test_identity_d_within_monte_carlo_error[two_seed]
+2.40s call     tests/test_d56_h21b_size_null.py::test_gate_passes
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_debug_level.py:60: evaluator not installed
+SKIPPED [1] tests/test_dev_routes.py:35: pinned routes file not installed
+SKIPPED [1] tests/test_dev_routes.py:41: pinned routes file not installed
+SKIPPED [1] tests/test_dev_routes.py:48: pinned routes file not installed
+SKIPPED [1] tests/test_dev_routes.py:54: pinned routes file not installed
+SKIPPED [1] tests/test_dev_routes.py:63: pinned routes file not installed
+SKIPPED [1] tests/test_dev_routes.py:71: pinned routes file not installed
+SKIPPED [1] tests/test_dev_routes.py:76: pinned routes file not installed
+SKIPPED [1] tests/test_dev_routes.py:83: pinned routes file not installed
+SKIPPED [1] tests/test_dev_routes.py:91: pinned routes file not installed
+SKIPPED [1] tests/test_dev_routes.py:107: pinned routes file not installed
+SKIPPED [1] tests/test_dev_routes.py:116: pinned routes file not installed
+SKIPPED [1] tests/test_dev_routes.py:126: pinned routes file not installed
+SKIPPED [1] tests/test_dev_routes.py:144: could not import 'carla': No module named 'carla'
+SKIPPED [1] tests/test_dev_routes.py:188: pinned routes file not installed
+SKIPPED [1] tests/test_dev_routes.py:194: pinned routes file not installed
+XFAIL tests/test_final_read_rules.py::test_units_rule_admits_exactly_one_and_a_half_times - rs >= 1.5 * rt in floating point: 9/30 vs 6/30 is exactly 1.5x but rejected
+193 passed, 16 skipped, 1 xfailed, 9 warnings in 35.64s

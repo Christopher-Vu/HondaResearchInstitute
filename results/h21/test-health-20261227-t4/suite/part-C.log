@@ -1,0 +1,21 @@
+nice: setpriority: Operation not permitted
+............................................................s........... [ 21%]
+........................................................................ [ 42%]
+........................................................................ [ 64%]
+........................................................................ [ 85%]
+...............................................                          [100%]
+=============================== warnings summary ===============================
+tests/test_h27_three_seed_resample_key.py::test_an_undefined_ratio_draw_is_dropped_and_bounded
+  /opt/miniconda3/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:4597: RuntimeWarning: invalid value encountered in scalar multiply
+    lerp_interpolation = add(a, diff_b_a * t, out=... if out is None else out)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+8.61s call     tests/test_h24_grouping.py::test_a_perfect_method_is_ahead_and_a_random_one_is_not
+4.60s call     tests/test_h29_fresh_tfpp_captions.py::test_the_power_check_starts_from_the_published_lead_and_shrinks_it_to_zero
+4.21s call     tests/test_h29_fresh_tfpp_captions.py::test_the_gate_opens_for_a_strong_lead_and_stops_without_one
+3.75s setup    tests/test_h29_fresh_tfpp_captions.py::test_the_export_counts_every_route_once_and_names_the_gaps
+2.59s call     tests/test_h27b_read.py::test_refit_pools_reproduce_both_h27_reads
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_h14_analyze.py:424: evaluator not installed
+334 passed, 1 skipped, 1 warning in 35.78s

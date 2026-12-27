@@ -1,0 +1,29 @@
+nice: setpriority: Operation not permitted
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+......................ssssssss...sssssssss.s.s........s................. [ 75%]
+......................................................................   [100%]
+=============================== warnings summary ===============================
+tests/test_probe_residual.py::test_two_kinds_of_misperception_become_two_axes
+tests/test_probe_residual.py::test_small_groups_fall_below_the_support_floor
+tests/test_probe_residual.py::test_axes_hold_failing_rollouts_only_and_validate
+tests/test_probe_residual.py::test_one_misperceiving_population_is_all_noise_under_the_defaults
+  /opt/miniconda3/lib/python3.12/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+    warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+2.76s call     tests/test_routes_file.py::test_committed_dev_pool_routes_resolve_through_its_config
+2.60s call     tests/test_marker_replay.py::test_summary_reports_excess_by_row_band_and_by_how_well_the_placebo_matched
+2.58s call     tests/test_marker_replay.py::test_summary_takes_painted_median_minus_placebo_median_and_splits_groups
+1.99s call     tests/test_marker_replay.py::test_summary_written_from_rows_survives_a_job_that_ran_out_of_time
+0.46s call     tests/test_layer_sweep.py::test_stability_drops_a_fifth_of_base_routes_and_keeps_the_planted_layer
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_pilot_routes.py:33: pinned routes file not installed
+SKIPPED [1] tests/test_pilot_routes.py:39: pinned routes file not installed
+SKIPPED [1] tests/test_pilot_routes.py:51: pinned routes file not installed
+SKIPPED [1] tests/test_pilot_routes.py:59: pinned routes file not installed
+SKIPPED [1] tests/test_pilot_routes.py:67: pinned routes file not installed
+SKIPPED [14] tests/test_pilot_routes.py:76: pinned routes file not installed
+SKIPPED [1] tests/test_pilot_routes.py:299: long routes not installed
+266 passed, 20 skipped, 4 warnings in 16.83s

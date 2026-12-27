@@ -1,0 +1,18 @@
+nice: setpriority: Operation not permitted
+........................................................................ [ 31%]
+........................................................................ [ 62%]
+........................................................................ [ 93%]
+................                                                         [100%]
+=============================== warnings summary ===============================
+tests/test_contrastive.py::test_a_latent_firing_everywhere_is_not_kept_and_small_support_is_dropped
+  /opt/miniconda3/lib/python3.12/site-packages/scipy/stats/_axis_nan_policy.py:644: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+    res = hypotest_fun_out(*samples, axis=axis, **kwds)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+1.91s call     tests/test_code_audit_r40.py::test_locked_p5_lead_reproduces_h28
+0.88s call     tests/test_code_audit_r50.py::test_gate_passes_on_the_stored_rows
+0.87s call     tests/test_code_audit_r50.py::test_gate_refuses_a_row_that_is_not_the_stored_one
+0.64s call     tests/test_chance_floor.py::test_top10_size_one_floor_matches_the_hand_expectation
+0.61s call     tests/test_chance_floor.py::test_size_one_floor_matches_the_hand_expectation
+232 passed, 1 warning in 13.01s

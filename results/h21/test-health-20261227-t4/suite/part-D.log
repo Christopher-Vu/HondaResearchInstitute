@@ -1,0 +1,13 @@
+nice: setpriority: Operation not permitted
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 64%]
+........................................................................ [ 86%]
+..............................................                           [100%]
+============================= slowest 5 durations ==============================
+26.83s call     tests/test_j10_hmmfisher.py::test_fisher_groups_where_occupancy_and_means_fail
+24.53s call     tests/test_j09_hmm.py::test_order_groups_recovered_when_window_means_match
+19.27s call     tests/test_j128_hmm.py::test_routes_drawn_from_three_known_hmms_are_grouped_back
+7.72s call     tests/test_j128_hmm.py::test_source_is_deterministic_and_groups_failing_routes_only
+7.68s call     tests/test_j65_bicluster.py::test_plaid_recovers_a_small_planted_block_with_its_mixed_signs
+334 passed in 162.69s (0:02:42)

@@ -1,0 +1,6 @@
+part A [abc] exit 0 wall 14s 25 files
+part B [def] exit 0 wall 36s 25 files
+part C [hi] exit 0 wall 36s 24 files
+part D [j] exit 0 wall 163s 65 files
+part E [lmpr] exit 0 wall 17s 21 files
+part F [stuv] exit 1 wall 25s 21 files

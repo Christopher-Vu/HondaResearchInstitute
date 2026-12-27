@@ -1,0 +1,103 @@
+nice: setpriority: Operation not permitted
+........F........ss..F........ssssssFss..sss............................ [ 35%]
+........................................................................ [ 70%]
+......................................s....................              [100%]
+=================================== FAILURES ===================================
+________________ test_occupied_port_moves_the_whole_carla_block ________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/pytest-of-yanzihao/pytest-67/test_occupied_port_moves_the_w0')
+
+    def test_occupied_port_moves_the_whole_carla_block(tmp_path):
+>       held, taken = hold_port_below(59000)
+                      ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_savio_runtime.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+limit = 59000
+
+    def hold_port_below(limit: int) -> tuple[socket.socket, int]:
+        """Port 0 can return an ephemeral port above the CARLA search range, so hold one inside it."""
+        for port in range(30001, limit):
+            held = socket.socket()
+            try:
+                held.bind(("", port))
+                return held, port
+            except OSError:
+                held.close()
+>       raise RuntimeError("no free port to hold")
+E       RuntimeError: no free port to hold
+
+tests/test_savio_runtime.py:23: RuntimeError
+_________________ test_two_slots_of_one_job_get_disjoint_ports _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x3083927b0>
+
+    def test_two_slots_of_one_job_get_disjoint_ports(monkeypatch):
+        monkeypatch.setenv("SLURM_JOB_ID", "39732999")
+>       first, second = job_ports(0), job_ports(1)
+                        ^^^^^^^^^^^^
+
+tests/test_savio_runtime.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+adapters/simlingo/run_savio.py:65: in job_ports
+    rpc = free_port_block(CARLA_PORTS_PER_SERVER, 20000 + (job % 1000) * 10 + slot * PORTS_PER_SLOT)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+count = 3, start = 29990
+
+    def free_port_block(count: int, start: int) -> int:
+        """GPU nodes are shared, so another job's CARLA may already hold the default ports."""
+        for first in range(start, 60000 - count, count):
+            if port_block_is_free(first, count):
+                return first
+>       raise RuntimeError("No free port block for CARLA on this node")
+E       RuntimeError: No free port block for CARLA on this node
+
+adapters/simlingo/run_savio.py:58: RuntimeError
+_____ test_route_sample_refuses_a_tar_without_the_server_at_its_top_level ______
+
+route_sample = namespace(run=<function route_sample.<locals>.run at 0x30838cae0>, carla_tar=<function route_sample.<locals>.carla_tar...ixPath('/private/tmp/claude-501/pytest-of-yanzihao/pytest-67/test_route_sample_refuses_a_ta0/results/savio/1/route-7'))
+
+    def test_route_sample_refuses_a_tar_without_the_server_at_its_top_level(route_sample):
+        finished = route_sample.run(stage=route_sample.carla_tar("Engine"))
+>       assert finished.returncode == 2 and "no CarlaUE4.sh" in finished.stderr
+E       AssertionError: assert (1 == 2)
+E        +  where 1 = CompletedProcess(args=['bash', '/Users/yanzihao/autoresearch-local/wt/20261227-154028-7622/scripts/route_sample.sbatch...ncode=1, stdout='', stderr='mktemp: mkdtemp failed on /tmp/route-local-pytest-82936.DiDn1E: Operation not permitted\n').returncode
+
+tests/test_savio_runtime.py:353: AssertionError
+=============================== warnings summary ===============================
+tests/test_scoring_run.py::test_both_variants_emit_and_only_the_raw_pool_runs_activation_free_baselines
+tests/test_scoring_run.py::test_both_variants_emit_and_only_the_raw_pool_runs_activation_free_baselines
+tests/test_scoring_run.py::test_emission_never_reads_practice_gaps_or_role
+tests/test_stub_adapter.py::test_probe_residual_recovers_the_planted_gap_from_the_stub_s_activations
+  /opt/miniconda3/lib/python3.12/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+    warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+1.94s call     tests/test_sprint_tools.py::test_cache_methods_and_b3_emit_only_failing_routes_with_zero_variance_columns
+1.92s setup    tests/test_stub_adapter.py::test_every_stub_shard_meets_the_contract
+1.81s call     tests/test_savio_runtime.py::test_chatty_evaluator_finishes_normally
+1.53s call     tests/test_slow_watchdog.py::test_slow_stop_records_a_reason_and_the_route_goes_to_rerun
+1.41s call     tests/test_savio_runtime.py::test_silent_evaluator_is_stopped_and_reported
+=========================== short test summary info ============================
+FAILED tests/test_savio_runtime.py::test_occupied_port_moves_the_whole_carla_block
+FAILED tests/test_savio_runtime.py::test_two_slots_of_one_job_get_disjoint_ports
+FAILED tests/test_savio_runtime.py::test_route_sample_refuses_a_tar_without_the_server_at_its_top_level
+SKIPPED [1] tests/test_savio_runtime.py:122: pinned routes file not installed
+SKIPPED [1] tests/test_savio_runtime.py:135: pinned routes file not installed
+SKIPPED [1] tests/test_savio_runtime.py:304: not on PATH: bash 4.1 or newer (`exec {LOCK}>file`), flock
+SKIPPED [1] tests/test_savio_runtime.py:312: not on PATH: bash 4.1 or newer (`exec {LOCK}>file`), flock
+SKIPPED [1] tests/test_savio_runtime.py:321: not on PATH: bash 4.1 or newer (`exec {LOCK}>file`), flock
+SKIPPED [1] tests/test_savio_runtime.py:329: not on PATH: bash 4.1 or newer (`exec {LOCK}>file`), flock
+SKIPPED [1] tests/test_savio_runtime.py:336: not on PATH: bash 4.1 or newer (`exec {LOCK}>file`), flock
+SKIPPED [1] tests/test_savio_runtime.py:344: not on PATH: bash 4.1 or newer (`exec {LOCK}>file`), flock
+SKIPPED [1] tests/test_savio_runtime.py:357: not on PATH: bash 4.1 or newer (`exec {LOCK}>file`), flock
+SKIPPED [1] tests/test_savio_runtime.py:380: not on PATH: bash 4.1 or newer (`exec {LOCK}>file`), flock
+SKIPPED [1] tests/test_score_routes.py:38: Bench2Drive source not installed
+SKIPPED [1] tests/test_score_routes.py:53: Bench2Drive source not installed
+SKIPPED [1] tests/test_score_routes.py:60: Bench2Drive source not installed
+SKIPPED [1] tests/test_taxonomy.py:167: Bench2Drive checkout not present
+3 failed, 186 passed, 14 skipped, 4 warnings in 23.59s

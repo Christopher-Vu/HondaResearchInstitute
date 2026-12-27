@@ -3,6 +3,23 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — Health check T4: main still passes, and D54 to D60 reproduce
+
+Since health check T3, 160 commits (34 of them merges) landed, adding seven post hoc checks (D54 to D60) and ten test files.
+The orchestrator runs only the tests each worker names, so this session ran the whole suite again at eb670361, in six parts
+so each finished. It passes apart from the same three tests T2 and T3 named: two need to open a port and one needs to write
+to `/tmp`, which the laptop sandbox refuses, and all three pass outside it (measured: 1545 passed, 51 skipped, 1 expected
+failure). No commit since T3 changed `src/`, `adapters/`, `scripts/` or `configs/`. The 29 test files under `results/h21/`
+(198 tests), which pytest does not collect, all pass one file per process.
+
+D54 to D60 were rerun in full from their committed `run.py`, with their own seeds, into a scratch folder. None of their 11,680
+stored numbers moved: the largest absolute difference is 0, and each `results.json` is byte for byte the same once its run
+time is removed (measured). D60 took 263 seconds here against 1,331 committed, so it did not need the gate-only fallback. Each
+of the seven protocols was committed alone, before its `run.py` and its first result, and was never edited; each report's
+protocol commit and stored SHA-256 match the file. No code or result was changed, because no real regression was found.
+The two items open since T2 stay open: the `results/h21` tests are outside the suite, and `small-axis-displacement`'s report
+names an unreachable protocol hash first. Details: `results/h21/test-health-20261227-t4/report.md`.
+
 ## 2026-12-27 — Cite audit r52: Bench2Drive's H4 sentence, Dunn, Clopper and Pearson, and Rabiner
 
 A cite audit round checks that each paper the NeurIPS mock paper cites says what our sentence claims it says. Each round
