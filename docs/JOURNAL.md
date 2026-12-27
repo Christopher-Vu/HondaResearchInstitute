@@ -79,6 +79,30 @@ is **keep, with corrections in wording**. Nothing here can change H28's locked `
 Proposed, not applied: a `research/findings.md` line, an Appendix E sentence (the post hoc count goes from 54 to 55, since
 review r61 has printed D54), and a fix to the D54 entry in findings, whose "not yet in the mock paper" is out of date. The
 look count for H28's pool is 21 by r61's tally, or 22 with code audit r48's stream entered; the audit explains both.
+## 2026-12-26 — D56: on the dev pool, every row beats random groups of its own shape
+
+D54 and D55 asked, on H28's fresh pool, whether a row scores well only because of its group shape. They used a *size-matched
+null*: the row's own groups, in the same order, with the same route count on every seed and the same overlaps, but filled with
+random failing routes from the same seed. D56 asks the same question on H21b, the three-seed SimLingo pool where the method
+search chose m23. It covers m23, m40, j09, B3-behaviour and B3-infraction. This is post hoc, descriptive and dev data, not
+evidence. H21b chose m23, so a large m23 margin there is expected and says nothing about held-out pools. The protocol (e9a2ef46)
+was committed before the code (add6a387, 49c76995) and before any number. A first session ran it and was stopped by a usage limit.
+This session merged that work, checked it and wrote the report.
+
+- **All five rows sit above every one of 10,000 draws of their own null** on the primary units (measured). For example, m23 scores
+  0.190 against its null's 0.094 [0.083, 0.114]. The five null medians lie between 0.090 and 0.096, so no shape gives a row a
+  real head start.
+- **m23's lead over B3-behaviour is almost all margin over the nulls** (points, no interval). On the primary cell it is +0.053 of
+  +0.057. In the task's cell (named units, top-10, 0.395 against 0.152) it is +0.239 of +0.242. The gap between the two rows'
+  null medians is only 0.003 to 0.006.
+- **On the three units the search used, behaviour's groups are hardly better than random groups of their shape.** 17% of draws
+  reach its 0.116. Per unit, m23's margin sits on PedestriansOnRoad and Wall, where behaviour adds nothing.
+
+The gate matched 80 committed values to 5.6e-17, and a second run reproduced `results.json` exactly. The saved branch could not
+be fast-forwarded past this branch's newer H29 commit, so it was merged, which keeps the protocol's commit hash. One line for
+`research/findings.md` is proposed in `results/h21/d56-h21b-size-null/report.md` and not applied. Left open: why B1 random sits
+below four of the five nulls on the named units, and how much of the PedestriansOnRoad margin is seed copies of one pair, which
+this null cannot see.
 
 ## 2026-12-26 — H29 is approved: 1,200 new TransFuser++ drives, up to 2,300 SU
 
