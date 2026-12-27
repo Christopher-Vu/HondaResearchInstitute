@@ -3,6 +3,34 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — Cite audit r51: Bench2Drive, the bootstrap book and PlanT 2.0 checked again
+
+A cite audit round checks that each paper the NeurIPS mock paper cites says what our sentence claims it says. Each round
+takes the uses whose sources were read longest ago. Round 50 named four for this round: Bench2Drive twice (our UniAD is
+"Bench2Drive's version, trained on its data", and a route passes "with no infraction other than low speed, as in
+Bench2Drive"), Efron and Tibshirani's bootstrap book for "a 95% percentile interval", and PlanT 2.0 for "Lane P retrains
+PlanT 2.0". No citation had been added or changed since round 50
+([report](../results/h21/cite-audit-20261227-r51.md)).
+
+An earlier run of this round stopped before committing and left four comment lines as an uncommitted patch. This session
+applied it and checked every quote, page and record in it against freshly fetched sources. All four lines held word for
+word and were kept.
+
+- **Three uses are supported, one partly.** Bench2Drive's paper says it trained UniAD on its own 1,000-clip base set
+  (Sec. 4.1, p. 8). PlanT 2.0's paper calls it a planning transformer trained by imitation, with code and model released.
+  The bootstrap book is closed and Springer's site returned a server error, so only its Crossref chapter record was read:
+  chapter 13, "Confidence intervals based on bootstrap percentiles". The low-speed rule is only partly in Bench2Drive's
+  paper, which asks for no "rule infractions". The exemption is in Bench2Drive's merge script, and Appendix G already says
+  so (review r52). No sentence changed.
+- **All three mock bib entries match** arXiv, Crossref and OpenAlex. `docs/paper/refs.bib` still lacks Bench2Drive's
+  volume, pages and DOI, a proposal from round 14 that is restated in the report.
+- **Round 52 takes** Bench2Drive's H4 sentence (`main.tex:1082`), Dunn's Bonferroni correction, Clopper and Pearson's
+  intervals and Rabiner's hidden Markov model tutorial. Today's reads also cover the two later bootstrap-book uses and two
+  later Bench2Drive uses that make the same claims, so the report moves them to this round, as round 48 did for the book.
+
+The printed text did not change: 30 pages, the body ends on page 9, 0 undefined references. So the PDF was not
+recommitted.
+
 ## 2026-12-27 — D58's report no longer says m23's margin moves to other failure types on all fresh seeds
 
 D58 asked which failure types carry m23's lead over random groups of the same sizes. Its headline said they are not the same
