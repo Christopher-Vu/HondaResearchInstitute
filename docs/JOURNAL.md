@@ -3,6 +3,28 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — Code audit r53: D59's copies-counted-once null holds, and its late headline fix changed no answer
+
+D59 asked whether each grouping still beats random groups of its own shape when the seed copies of one Fail2Drive pair count
+once. A null is the spread of scores that random groups get; here each random draw keeps a row's group places, sizes per seed
+and overlaps, and shuffles which failing routes fill them. Code audit r53 checked D59 with separate code
+([report](../results/h21/code-audit-20261227-r53.md)). The call is **keep, with corrections in wording**.
+
+- **The numbers hold.** My recount shares no code with D59 and uses the committed scorer only as a cross-check. On D59's own
+  random seed (59) it matches all 2,865 compared fields (measured). On two fresh seeds (53 and 1059) nothing differs by more
+  than 4 Monte Carlo standard errors, that is, by more than the scatter expected from a finite number of draws. No answer or
+  margin word changes once copies are counted once.
+- **The boundary word is stable but close.** B3-behaviour's two-seed H27 share is 0.0283, against a line at 0.025. The fresh
+  seeds give 0.0289 and 0.0285, so it stays *not told apart* on all three; a fresh stream would cross the line about 2% of
+  the time.
+- **The late fix only changed words.** After the first run, D59 changed how the code words the Q1 headline. That changed only
+  the three-seed headline, a pool the protocol reads no answer from. On the two pools that answer Q1 the old and new rules
+  give the same sentence, and the headline draws nothing from the random generator.
+- **No look at H28.** A file trace of D59's run opens 55 files and no H28 data file. The H28-named files it opens are code that
+  D59 imports through D57 and D56.
+- **Wording.** The report's Answer leaves out one changed word (m40 on two-seed top-10), and five lines need narrower wording.
+  The fixes and a findings line are proposed in the audit, not applied. `research/findings.md` and D59's report are unchanged.
+
 ## 2026-12-27 — D58's report no longer says m23's margin moves to other failure types on all fresh seeds
 
 D58 asked which failure types carry m23's lead over random groups of the same sizes. Its headline said they are not the same
