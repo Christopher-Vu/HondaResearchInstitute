@@ -3,6 +3,25 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Fact check F9: the mock paper's text since F8 holds, 51 of 51 claims
+
+A *fact check* reads each printed sentence that changed in the NeurIPS mock paper and checks every number and word in it
+against the committed file it rests on, without rerunning anything. F8 had judged the text at 6bd5d045. This laptop session
+judged everything that changed from there to main 9501cd68: reviews r62 and r63 (D55 printed, D54 and D55 given code audits
+r48's and r49's wording, the look count raised to 23, the unreported checks to "at least nine") and cite audits r47 and r48,
+which changed no printed word ([report](../results/h21/factcheck-mock-20261226-f9/report.md), `recount.py` beside it, built on
+F8's script).
+
+- **All 51 claims in 19 sentences are supported** (measured by `recount.py`). None is wrong or unsupported, so nothing in
+  `docs/mock-paper/neurips/` was edited. The PDF builds to 30 pages with 0 undefined references and the body ending on page 9.
+  Its text equals the committed PDF on every page, so the PDF was not recommitted.
+- **The look ledger recounts to the printed numbers.** A *look* is an analysis of H28's fresh pool made after its locked read.
+  All 23 rows (r47's 19 plus the rows r61, r62 and r63 added) were checked one by one against their sources. 14 put an interval
+  on the locked lead, and all 14 include 0. 16 put some other interval above 0 for captions. The three new rows (r48, D55, r49)
+  add no interval.
+- **Found, not fixed (not printed text).** D57 landed on main after r63 and is not printed, so ten checks are now unreported. The
+  printed "at least nine" still holds as a floor, but r63's source tags say "only D49 to D56". D57 scores H27's rows on drives
+  that H28's seeds 27 to 29 share. Whether that makes it a look at H28's pool is left for review r64 to decide.
 ## 2026-12-26 — D57: on fresh seeds 27 and 28, m23 and behaviour clear their own shape by about the same small margin
 
 H27 is SimLingo's fresh two-seed pool (seeds 27 and 28). Its locked read is `no_conclusion`, with m23 at 1.27 times the random
