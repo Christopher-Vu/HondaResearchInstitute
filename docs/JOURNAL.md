@@ -25,6 +25,34 @@ branch, checked each one against its source, and finished the review (`results/h
 The paper still builds to 30 pages with 0 undefined references and 0 overfull boxes, and the body still ends on page 9. H28 stays
 `not_shown`; nothing here touches that. Left open: code audit r49's recount of D55, and D56 (a dev-pool null on an unlanded branch),
 which will change the post hoc count line when it lands.
+## 2026-12-26 — Cite audit r47: CAT and SPHINX hold in full text, and three statistics sources stay at abstract level
+
+This round checked the NeurIPS mock paper's citations that changed since cite audit r46, plus the five uses whose sources
+had gone longest without a fresh read (`results/h21/cite-audit-20261226-r47.md`). A **use** is one citation key in one
+sentence.
+
+- **Review r61 added no citation.** It landed during this session, together with r46. Its changes (D54 printed, the
+  post hoc counts raised from 53 to 54, code audit r47's framing lines) have no `\cite` command. The paper still has 56
+  citation commands, in the same order.
+- **CAT and SPHINX are supported in full text.** The sentence says both train on what they find: CAT "in closed loop",
+  SPHINX "from a vision-language model's account of a driving policy's failures". CAT generates attacking traffic against
+  the policy it is training and trains on it in one loop (Sec. 3.3 and Algorithm 1). SPHINX has a vision-language model
+  explain each failure. A language model then plans new scenes from that explanation, and the policy is retrained on them
+  (Sec. IV-B to IV-D). Before today both had been read from their abstracts only.
+- **Ward (1963), Efron (1979) and Field and Welsh (2007) are unverified in full text.** Every publisher that holds them
+  (Taylor and Francis, JSTOR, Project Euclid, Oxford University Press) answered with a bot check, a page that only lets a
+  browser through. The round's rules forbid working around that. Their abstracts agree with how the paper uses them: they
+  name hierarchical grouping, the bootstrap and the cluster bootstrap.
+
+No printed text changed. Three comment lines in `main.tex` now record where each claim sits in the source, or that the
+source was refused. A fresh build has 30 pages, 0 undefined references, and the body ends on page 9 (measured). Its text
+matches the committed PDF, so the PDF was not recommitted. The report proposes one stale-comment fix for CAT's entry in
+`docs/paper/refs.bib`, which this round may not edit. Round 48's four are the two Holm (1979) uses and two Efron (1987)
+uses. Their texts are likely closed too.
+
+The full test suite gave 1492 passed, 3 failed, 51 skipped and 1 expected failure (measured). The three failures are
+in `tests/test_savio_runtime.py`. The session's sandbox caused them, because it does not let a test bind a local port or
+write to `/tmp`. They passed when run outside the sandbox. The sealed-key guard and the config check both passed.
 
 ## 2026-12-26 — H29 is approved: 1,200 new TransFuser++ drives, up to 2,300 SU
 
