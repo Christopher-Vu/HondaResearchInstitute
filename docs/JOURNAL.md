@@ -25,6 +25,35 @@ with random failing routes from the same seed. Nobody had asked it on H27, so th
 
 The branch was fast-forwarded to the landed main to bring D56 in. Unfinished: the proposed line for `research/findings.md` is in
 the report and not applied, and D57 is not in the mock paper.
+## 2026-12-26 — Code audit r50: D56's dev-pool null holds, but some "0 of 10,000" counts are luck
+
+D56 gave five H21b rows (m23, m40, j09, B3-behaviour, B3-infraction) a *size-matched null*: each row's own groups, with the
+same route count on every seed and the same overlaps, filled with random failing routes. H21b is the dev pool on which m23 was
+chosen, so all of this is post hoc and not evidence. Code audit r50 checked D56 with code of its own
+([audit](../results/h21/code-audit-20261226-r50.md), [recount folder](../results/h21/code-audit-20261226-r50/)). The call is
+**keep, with corrections in wording**.
+
+- **The order and the code hold.** The protocol (e9a2ef46) was committed alone, 96 seconds before `run.py`, and has not
+  changed. `run.py` matches it item by item. Rerunning it gives the same `results.json`.
+- **The recount agrees** (measured). It imports none of D56's, D55's or D54's code. On D56's seed it gives all 612 compared
+  fields exactly. On a new seed (50) every quantile is within 2.80 Monte Carlo standard errors (the scatter from a finite
+  number of random draws), and no answer word and no margin word changes. Every overlap is kept in 100 of 100 checked draws
+  per row.
+- **"Above every null draw" is partly luck for two rows.** On a 100,000-draw stream, 7 draws reach B3-behaviour's primary
+  score and 1 reaches j09's. With 10,000 draws that gives "0 of 10,000" about half the time for B3-behaviour. The answer word
+  ("the row scores above its own group sizes") does not depend on it. On seed 50, one draw reaches j09's top-10 score, so a
+  secondary place word changes.
+- **The share near the 0.025 line is below it.** B3-behaviour's named top-10 share is 0.0214 in D56 and 0.0226 over 120,000
+  draws, so its word holds, but a fresh 10,000-draw stream would flip it about one time in twenty.
+- **Every printed number checks out** (295 checks). Two lines call the H21b axes and report files "committed", but they are
+  not in git. The report leaves out the protocol's answer words for the three secondary cells. Six plain-language lines go
+  further than the data, for example "m23's members add only +0.026" on CustomObstacles, where only 34 of 10,000 per-unit
+  draws reach m23's score.
+- **D56's open question has a likely answer.** One group of all 174 failing routes already scores above B1 random on the named
+  units, and every row's first group is large. That this is the cause is reasoning, not a measurement.
+
+Proposed, not applied: the report fixes, a corrected `research/findings.md` line, and a post hoc count of 56 if the mock paper
+prints D56. H21b keeps no look ledger, so no look count changes.
 
 ## 2026-12-26 — Review r62: D55 in the mock paper, and a null is not an interval
 

@@ -1,0 +1,35 @@
+seed 56: 612 fields; words or exact fields that differ: 0
+  largest numeric gap: m23 primary rank_averaged mean 0
+  largest gap on real points, B1 values and leads: 0
+  quantiles: 180; over 2 SE: 0; over 3 SE: 0
+    m23 primary rank_averaged q0.5: 0.00 SE
+    m23 primary rank_averaged q2.5: 0.00 SE
+    m23 primary rank_averaged q5: 0.00 SE
+    m23 primary rank_averaged q25: 0.00 SE
+    m23 primary rank_averaged q50: 0.00 SE
+  nonzero counts: 44; largest gap m23 primary rank_averaged B1_random at or above: D56 6872 recount 6872 (0.00 SE)
+  largest gap, margin: 0
+  largest gap, unit mean: 0
+  largest gap, ratio: 0
+  largest gap, null mean: 0
+  largest gap, null sd: 0
+  largest gap, null min: 0
+  largest gap, null max: 0
+seed 50: 612 fields; words or exact fields that differ: 1
+  differs: j09 primary top10 real word: D56 'above every null draw' recount "in the null's top tail"
+  largest numeric gap: j09 primary rank_averaged B1_random at or above 109
+  largest gap on real points, B1 values and leads: 0
+  quantiles: 180; over 2 SE: 11; over 3 SE: 0
+    j09 primary rank_averaged q75: 2.80 SE
+    j09 primary rank_averaged q97.5: 2.76 SE
+    B3_infraction primary top10 q99.5: 2.61 SE
+    m40 named top10 q99.5: 2.60 SE
+    B3_behaviour primary top10 q97.5: 2.58 SE
+  nonzero counts: 46; largest gap j09 primary rank_averaged B1_random at or above: D56 8702 recount 8593 (2.25 SE)
+  largest gap, margin: 0.000313
+  largest gap, unit mean: 0.000598
+  largest gap, ratio: 0.00499
+  largest gap, null mean: 0.000359
+  largest gap, null sd: 0.000535
+  largest gap, null min: 0.00447
+  largest gap, null max: 0.0325
