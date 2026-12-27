@@ -5,21 +5,25 @@
 point on a fixed set of routes, with no interval. **H21b is the dev pool that chose m23**, so its rows are not evidence. **This
 is a look at H28's pool** (a new random stream and per-unit null medians and spreads that D54 and D55 did not store); a ledger
 row is proposed below and not applied. Nothing here changes any locked word (H27 `no_conclusion`, H28 `not_shown`), any tagged
-row, `VARIANTS.md` or the method count (325). Nothing read `gaps/sealed/` or any UniAD file.
+row, `VARIANTS.md` or the method count (325). Nothing read `gaps/sealed/` or any UniAD file. Wording corrected on 2026-12-27
+after code audit r52 (`results/h21/code-audit-20261226-r52.md`); no number, word or carrier set changed.
 
 ## Answer
 
-- **Q1, m23: not the same units on the dev pool and on fresh seeds.** On H21b's six primary units, PedestriansOnRoad holds 0.44
+- **Q1, m23: on the locked two-seed pool, not the units that carry it on the dev pool.** On H21b's six primary units,
+  PedestriansOnRoad holds 0.44
   of m23's margin and RightConstruction 0.31; CustomObstacles holds 0.05. The fixed word is *the named units do not carry it*
   (PedestriansOnRoad plus CustomObstacles 0.48, under 0.5). On H21b's three named units (secondary, the only cell with Wall),
   Wall holds 0.48 and PedestriansOnRoad 0.47, so *PedestriansOnRoad and the route-L8 units together carry it*, but of the two
   route-L8 units only Wall does: CustomObstacles holds 0.05. On H27's fresh two-seed pool *the named units do not carry it*:
   ConstructionPedestrian (0.46) and BadParking (0.36) carry m23's margin, PedestriansOnRoad holds -0.06 and CustomObstacles 0.10.
-  On H27's three-seed pool (secondary) *PedestriansOnRoad carries m23's margin* (0.80).
+  On H27's three-seed pool (secondary) *PedestriansOnRoad carries m23's margin* (0.80). So on the
+  three-seed pool, which adds seed 29, the unit is the one that leads on the dev pool.
 - **Q2, the caption row on H28: *CustomObstacles holds a large part of the caption row's margin*** (0.36, against a large-part
-  bound of 0.21 and a carry bound of 0.5). The carriers are CustomObstacles and PedestriansOnRoad (0.20). CustomObstacles does
-  carry the difference between the caption row's margin and B3-behaviour's: its term, +0.031 (a per-unit difference of +0.219
-  over seven units), is more than the whole difference of +0.018, as D46 and D51 found for the lead. On top-10 (secondary) it
+  bound of 0.21 and a carry bound of 0.5). The carriers are CustomObstacles and PedestriansOnRoad (0.20). Of the difference
+  between the caption row's and B3-behaviour's parts (+0.018; the committed d is +0.017), CustomObstacles' term is +0.031 (a
+  per-unit difference of +0.219 over seven units), more than the whole, as D46 and D51 found for the lead (points, no word: the
+  protocol fixes none for contrasts). On top-10 (secondary) it
   holds only 0.15 of the caption row's margin, and Animals and PedestriansOnRoad carry it.
 - **Q3, the same units on all three pools?** *Different carriers* for m23, m40 and B3-behaviour. *A shared carrier* for
   B3-infraction (CustomObstacles is a carrier on H28, H21b and H27) and for j09 (Animals, on H21b and H27; both of j09's carrier
@@ -57,10 +61,12 @@ row, `VARIANTS.md` or the method count (325). Nothing read `gaps/sealed/` or any
 
 As the protocol expected, medians do not add. On the 15 primary rank-averaged row-cells R lies between -0.0075 and -0.0007, and
 |R| > 0.001 in 13 of them (on top-10, -0.0147 to -0.0014, 15 of 15). So the brief's gate, applied to the median split, would
-have failed for reasons that are not errors, and the words come from the mean split, as fixed in the protocol. The skew term S,
+have failed for reasons that are not errors, and the words come from the mean split, as fixed in the protocol. The mean split's
+shares had been read off the committed tables before the protocol was written (protocol, Already known), and the median split's
+had not. Read from the median split, every answer to Q1, Q2 and Q3 is the same (code audit r52). The skew term S,
 which no unit owns, is +0.0001 to +0.0029. **The median split names the same carriers in 13 of the 15 primary rank-averaged
-row-cells** (15 of 15 on top-10). The two that differ, m40 and j09 on H21b, are the two whose mean-split carriers are marked
-*(edge)*.
+row-cells** (15 of 15 on top-10). The two that differ, m40 and j09 on H21b, are two of the three primary carrier sets marked
+*(edge)*; the third, j09 on H27, agrees.
 
 ## Tables, one per pool (rank-averaged, primary metric)
 
@@ -108,7 +114,8 @@ B3-behaviour's Animals share (0.216) is *(edge)* against the large-part bound (0
 | median split | agrees | differs | differs | agrees | agrees |
 | top-10 carriers (secondary) | PedestriansOnRoad 0.45, RightConstruction 0.31 | PedestriansOnRoad 0.33, RightConstruction 0.33 | PedestriansOnRoad 0.52 | RightConstruction 0.48, BadParking 0.31 | Animals 0.34, CustomObstacles 0.25 |
 
-m40's carrier set (RightConstruction 0.501) and j09's (BadParking 0.252, Animals 0.252) are *(edge)*.
+m40's carrier set (RightConstruction 0.501) and its BadParking share (0.252), and j09's carrier set (BadParking 0.252, Animals
+0.252), are *(edge)*.
 
 ### H21b, named units (secondary; read for Q1, the only cell with Wall)
 
@@ -149,7 +156,7 @@ B3-behaviour's named margin (A = 0.0073) is under the 0.01 band: *margin too sma
 | top-10 carriers (secondary) | BadParking 0.45, ConstructionPedestrian 0.35 | PedestriansOnRoad 0.59 | PedestriansOnRoad 0.52 | PedestriansOnRoad 0.40, Animals 0.22 | CustomObstacles 0.32, PedestriansOnRoad 0.26 | PedestriansOnRoad 0.63 | Animals 0.63 |
 
 j09's carrier set (0.510) is *(edge)*; so are m23's FullyBlocked (0.22), B3-behaviour's ConstructionPedestrian (0.213, just
-under the large-part bound but still a carrier) and B3-infraction's Animals (0.21).
+under the large-part bound but still a carrier; on a second stream it is 0.217, *holds a large part*, code audit r52) and B3-infraction's Animals (0.21).
 
 ### H27, three-seed pool (seeds 27 to 29, secondary)
 
@@ -214,7 +221,7 @@ Following review r63's columns (`results/h21/review-20261226-r63.md`, "Ledger ro
 |---|---|
 | kind | planned, post hoc, protocol first |
 | protocol | 953c276e, 2026-12-26 23:15:09 PT, committed alone |
-| first number | 9cb0266f, 2026-12-26 23:21:42 PT (`results.json`, `run.log`). Before it, a 50-draw smoke run and the test's 40-draw null drew on H27's two-seed pool only (seed 0, nothing kept); on P5 only the real per-unit scores were recomputed, equal to D54's and D55's |
+| first number | 9cb0266f, 2026-12-26 23:21:42 PT (`results.json`, `run.log`). Before it, a 50-draw smoke run and the test's 40-draw null drew on H27's two-seed pool only (seed 0, nothing kept); on P5 the real per-unit scores were recomputed, equal to D54's and D55's, and the test scored one relabelled draw per row on generator seed 58 (not kept) |
 | chosen after | D54 to D57, code audits r48 to r50, review r63 |
 | reported | on generator seed 58 (new stream), per-unit null medians and SDs for the caption row, B3-behaviour and B3-infraction on P5; shares of each margin: caption CustomObstacles 0.365, PedestriansOnRoad 0.195; B3-behaviour PedestrianCrowd 0.248, PedestriansOnRoad 0.228, Animals 0.216; B3-infraction CustomObstacles 0.323, PedestriansOnRoad 0.257; median remainders -0.0009, -0.0023, -0.0023; per-unit difference caption minus B3-behaviour on CustomObstacles +0.219 (points) |
 | locked cell | none; D58 forms no interval |
@@ -228,12 +235,14 @@ cell 14 of 14 still include 0, and 16 of 24 put some interval above 0 for captio
 ## Proposed line for `research/findings.md` (not applied)
 
 - Per-unit split of the size-matched null margins (D58, post hoc, descriptive, protocol 953c276e, measured,
-  `results/h21/d58-size-null-per-unit/report.md`; points, no interval; a look at H28's pool): m23's margin over its own null
-  rests on different units on the dev pool and on fresh seeds, PedestriansOnRoad (0.44) and RightConstruction (0.31) on H21b's
-  primary units and Wall (0.48) and PedestriansOnRoad (0.47) on its three named units, but ConstructionPedestrian (0.46) and
-  BadParking (0.36) on H27, where PedestriansOnRoad holds -0.06 and CustomObstacles 0.10; CustomObstacles holds 0.36 of the
-  caption row's H28 margin, a large part but not most, and only B3-infraction keeps a carrier (CustomObstacles) on all three
-  pools.
+  `results/h21/d58-size-null-per-unit/report.md`; recounted by code audit r52, `results/h21/code-audit-20261226-r52.md`;
+  points, no interval; a look at H28's pool): m23's margin over its own null rests on PedestriansOnRoad (0.44) and
+  RightConstruction (0.31) on H21b's primary units, the dev pool, and on Wall (0.48) and PedestriansOnRoad (0.47) on its three
+  named units. On H27's locked two-seed pool it rests on ConstructionPedestrian (0.46) and BadParking (0.36), with
+  PedestriansOnRoad at -0.06 and CustomObstacles at 0.10; on the three-seed pool (secondary) PedestriansOnRoad carries it
+  (0.80). CustomObstacles holds 0.36 of the caption row's H28 margin, a large part but not most. Of the rows scored on all
+  three pools, only B3-infraction keeps a carrier (CustomObstacles) on each. The same answers follow from per-unit null
+  medians.
 
 ## Commands
 

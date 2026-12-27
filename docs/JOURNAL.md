@@ -3,6 +3,15 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — D58's report no longer says m23's margin moves to other failure types on all fresh seeds
+
+D58 asked which failure types carry m23's lead over random groups of the same sizes. Its headline said they are not the same
+types on the dev pool (the drives that chose m23) and on fresh seeds. Code audit r52 found that this holds only on H27's locked
+two-seed pool. On the three-seed pool, which adds seed 29, PedestriansOnRoad holds 0.80 of the lead, and it also leads on the dev
+pool. The audit's wording fixes are now in [D58's report](../results/h21/d58-size-null-per-unit/report.md), including its
+proposed line for `research/findings.md`, which is still not applied. No number changed, and the mock paper never printed the
+claim. D58's own journal title below has the same gap and stays as written.
+
 ## 2026-12-27 — Cite audit r50: TF++, UniAD and Gupta et al.'s method hold in their full texts
 
 A cite audit round checks that each paper the NeurIPS mock paper cites says what our sentence claims it says. Each round
