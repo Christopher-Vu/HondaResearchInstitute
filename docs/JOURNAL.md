@@ -49,6 +49,28 @@ F9 broke nothing, then went through the older open items, then read the paper fr
 
 The older items were sorted: 405 is closed (F9 verified it), 433 still needs Savio, 423 and 409 wait for their owners
 (`research/findings.md` still says 55 reported checks where the mock says 56), and the rest stay judgment calls. No score moved.
+## 2026-12-27 — D59: the own-shape nulls with a pair's seed copies counted once
+
+D56 (H21b) and D57 (H27) found every row above a null of its own shape: the row's groups keep their places, their route counts on
+every seed and their overlaps, and get random failing routes from the same seed. But one Fail2Drive pair's copies on different
+seeds tend to fail together, and the real groups keep them together while the shuffle splits them. So the nulls might be too
+narrow. D59 reran both nulls (10,000 draws per row, generator 59) and then counted each pair's seed copies once, with D26's
+any-copy rule. It is post hoc and descriptive, not a significance test; H21b chose m23, so H21b is not evidence; it read no H28
+file. Protocol 666146c8 was committed alone first
+([protocol](research/experiments/d59-collapsed-size-null/protocol.md), [report](../results/h21/d59-collapsed-size-null/report.md)).
+
+- **Most rows still sit above their own-shape null, but B3-behaviour does not** (measured). On H21b's primary units 4 of 5 rows
+  do; B3-behaviour has 785 of 10,000 draws at or above it. On two-seed H27, 5 of 7 do; B3-behaviour (283 of 10,000, only 2.0
+  standard errors past the 0.025 line) and m40 (3,760) do not. m23 stays in its null's top tail on both (6 and 108).
+- **The margin order does not change** (points, no interval). H21b: m23's margin is the larger (d +0.042). Two-seed H27: about the
+  same margin, rank-averaged (d -0.004), and behaviour's the larger on top-10 (d -0.041). Every secondary cell keeps its word too.
+- **Why:** collapsing raises and mostly widens every null, because units shrink to 3 to 10 pairs. The real rows keep part of their
+  copy-grouping credit, because a group that holds a pair's copies together covers fewer pairs than a shuffled one. A null that
+  keeps copies together while shuffling was not run.
+- The gate passed: with collapsing off, the code reproduced D56's and D57's real scores exactly and their null medians within Monte
+  Carlo error, and the collapse equals D26's code and committed points. After the first run, the code's Q1 headline was fixed to
+  count rows that score above, not rows whose word is unchanged; this changed only the three-seed headline (see the report's
+  "Deviation"). A one-line proposal for `research/findings.md` is in the report and is not applied.
 
 ## 2026-12-26 — Cite audit r49: CARLA, Gupta et al., Fail2Drive and SimLingo hold in their full texts
 
