@@ -56,6 +56,13 @@ def test_one_draw_by_hand(pool):
                 np.testing.assert_allclose(collapsed[m], hand, rtol=0, atol=1e-12)
 
 
+def test_q1_headline_names_every_row_not_above_even_if_unchanged():
+    below = "the row is not told apart from its own group sizes"
+    per_row = {"a": {"answer": run.ABOVE, "change": "kept"}, "b": {"answer": below, "change": "kept"}}
+    assert run.q1_headline(per_row) == "1 of 2 rows still score above their own-shape null; not: b"
+    assert run.q1_headline({"a": per_row["a"]}) == "every row still scores above its own-shape null"
+
+
 def test_median_share_counts_ties_as_half():
     null = np.array([0.1, 0.2, 0.2, 0.3])
     assert run.median_share(null, 0.2) == 0.5
