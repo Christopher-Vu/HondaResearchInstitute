@@ -1,0 +1,28 @@
+== seed 55, 10000 draws, gate True, tally 5.6e-17
+B3_behaviour rank_averaged: real +0.0e+00; quantiles largest 0.00e+00, largest z +0.00 at 0.5%; mean +0.0e+00 sd +0.0e+00 min +0.0e+00 max +0.0e+00; counts real +0 B1 +0 (z +0.00); d +0.0e+00; words equal True
+B3_behaviour top10: real +0.0e+00; quantiles largest 0.00e+00, largest z +0.00 at 0.5%; mean +0.0e+00 sd +0.0e+00 min +0.0e+00 max +0.0e+00; counts real +0 B1 +0 (z +0.00); d +0.0e+00; words equal True
+B3_behaviour per_unit null_mean: largest |difference| 0.00e+00
+B3_behaviour per_unit real: largest |difference| 0.00e+00
+B3_infraction rank_averaged: real +0.0e+00; quantiles largest 0.00e+00, largest z +0.00 at 0.5%; mean +0.0e+00 sd +0.0e+00 min +0.0e+00 max +0.0e+00; counts real +0 B1 +0 (z +0.00); d +0.0e+00; words equal True
+B3_infraction top10: real +0.0e+00; quantiles largest 0.00e+00, largest z +0.00 at 0.5%; mean +0.0e+00 sd +0.0e+00 min +0.0e+00 max +0.0e+00; counts real +0 B1 +0 (z +0.00); d +0.0e+00; words equal True
+B3_infraction per_unit null_mean: largest |difference| 0.00e+00
+B3_infraction per_unit real: largest |difference| 0.00e+00
+B1_random: largest |difference| 0.00e+00
+  B3_behaviour rank_averaged MC SE: median 0.00007, 2.5% 0.00005, 97.5% 0.00021, B1 share 0.0050; identity error 0.0e+00
+  B3_behaviour top10 MC SE: median 0.00008, 2.5% 0.00008, 97.5% 0.00027, B1 share 0.0033; identity error 2.8e-17
+  B3_infraction rank_averaged MC SE: median 0.00006, 2.5% 0.00009, 97.5% 0.00019, B1 share 0.0036; identity error 0.0e+00
+  B3_infraction top10 MC SE: median 0.00010, 2.5% 0.00012, 97.5% 0.00028, B1 share 0.0042; identity error 1.4e-17
+== seed 49, 10000 draws, gate True, tally 5.6e-17
+B3_behaviour rank_averaged: real +0.0e+00; quantiles largest 7.34e-04, largest z -1.10 at 99.5%; mean -3.5e-05 sd -6.9e-05 min -1.0e-04 max +1.1e-03; counts real +0 B1 +18 (z +0.26); d +3.4e-05; words equal True
+B3_behaviour top10: real +0.0e+00; quantiles largest 1.63e-03, largest z -2.00 at 99.5%; mean +8.0e-05 sd -3.9e-05 min +4.6e-04 max +1.5e-03; counts real +0 B1 +51 (z +1.08); d +1.9e-04; words equal True
+B3_behaviour per_unit null_mean: largest |difference| 2.07e-04
+B3_behaviour per_unit real: largest |difference| 0.00e+00
+B3_infraction rank_averaged: real +0.0e+00; quantiles largest 3.86e-04, largest z -1.87 at 0.5%; mean +4.8e-05 sd +6.0e-06 min -5.9e-04 max +1.6e-03; counts real +0 B1 +103 (z +2.07); d +4.7e-05; words equal True
+B3_infraction top10: real +0.0e+00; quantiles largest 8.99e-04, largest z -2.48 at 0.5%; mean -1.8e-05 sd -5.7e-05 min -1.4e-03 max +9.8e-03; counts real +0 B1 +17 (z +0.29); d +4.1e-05; words equal True
+B3_infraction per_unit null_mean: largest |difference| 3.38e-04
+B3_infraction per_unit real: largest |difference| 0.00e+00
+B1_random: largest |difference| 0.00e+00
+  B3_behaviour rank_averaged MC SE: median 0.00007, 2.5% 0.00006, 97.5% 0.00020, B1 share 0.0050; identity error 0.0e+00
+  B3_behaviour top10 MC SE: median 0.00008, 2.5% 0.00009, 97.5% 0.00037, B1 share 0.0033; identity error 2.8e-17
+  B3_infraction rank_averaged MC SE: median 0.00006, 2.5% 0.00011, 97.5% 0.00015, B1 share 0.0035; identity error 0.0e+00
+  B3_infraction top10 MC SE: median 0.00009, 2.5% 0.00010, 97.5% 0.00031, B1 share 0.0042; identity error 0.0e+00

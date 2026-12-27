@@ -1,0 +1,9 @@
+nice: setpriority: Operation not permitted
+gate passed: largest difference 5.55e-17 over 23 values
+B3_behaviour rank_averaged: null median 0.0693 [0.0632, 0.0821] max 0.0965; real 0.1467 0/10000 above every null draw; B1 5437; margin +0.0774; d +0.0174 the caption row's margin is the larger; gap +0.0034
+B3_behaviour top10: null median 0.0745 [0.0660, 0.0947] max 0.1263; real 0.1906 0/10000 above every null draw; B1 1230; margin +0.1161; d +0.0953 the caption row's margin is the larger; gap +0.0107
+B3_behaviour answer: the row scores above its own group sizes; overlaps kept 100/100, moved 100; control {'draws': 100, 'sizes_kept': 100, 'overlaps_kept': 0}
+B3_infraction rank_averaged: null median 0.0733 [0.0651, 0.0841] max 0.1010; real 0.1677 0/10000 above every null draw; B1 8456; margin +0.0944; d +0.0004 about the same margin; gap -0.0006
+B3_infraction top10: null median 0.0783 [0.0672, 0.0988] max 0.1209; real 0.2046 0/10000 above every null draw; B1 2272; margin +0.1263; d +0.0852 the caption row's margin is the larger; gap +0.0069
+B3_infraction answer: the row scores above its own group sizes; overlaps kept 100/100, moved 100; control {'draws': 100, 'sizes_kept': 100, 'overlaps_kept': 0}
+tally check 5.6e-17; seconds 12.5
