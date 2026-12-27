@@ -1,0 +1,58 @@
+recount-seed57.json (numpy.random.default_rng(57), 10,000 draws): 1202 fields compared; largest difference 0.00e+00 (two_seed routes); 0 fields differ by more than 1e-12
+
+recount-seed51.json (numpy.random.default_rng(51), 10,000 draws) against D57 (seed 57, 10,000 draws):
+  two_seed rank_averaged: d D57 +0.00595, here +0.00594; null-median gap D57 +0.00237, here +0.00238; word here 'about the same margin'
+  two_seed top10: d D57 -0.03622, here -0.03622; null-median gap D57 -0.00008, here -0.00008; word here 'B3-behaviour's margin is the larger'
+  three_seed rank_averaged: d D57 +0.08096, here +0.08072; null-median gap D57 +0.00400, here +0.00423; word here 'm23's margin is the larger'
+  three_seed top10: d D57 +0.10166, here +0.10134; null-median gap D57 +0.00703, here +0.00735; word here 'm23's margin is the larger'
+  largest quantile gap: 3.23 combined SE (three_seed top10 img-mean-allseq q2.5: D57 0.08469, here 0.08526)
+  largest count gap: 2.09 binomial SE (two_seed top10 B3_behaviour B1_random: D57 810 of 10,000, here 731 of 10,000)
+  largest d difference: 0.00032
+  two_seed: d +0.0059, its stream SE about 0.00014, 28 SE inside the band
+  three_seed: d +0.0807, its stream SE about 0.00015, 485 SE past the band
+  words that change: 0
+
+recount-seed5151.json (numpy.random.default_rng(5151), 100,000 draws) against D57 (seed 57, 10,000 draws):
+  two_seed rank_averaged: d D57 +0.00595, here +0.00595; null-median gap D57 +0.00237, here +0.00238; word here 'about the same margin'
+  two_seed top10: d D57 -0.03622, here -0.03629; null-median gap D57 -0.00008, here -0.00002; word here 'B3-behaviour's margin is the larger'
+  three_seed rank_averaged: d D57 +0.08096, here +0.08095; null-median gap D57 +0.00400, here +0.00401; word here 'm23's margin is the larger'
+  three_seed top10: d D57 +0.10166, here +0.10163; null-median gap D57 +0.00703, here +0.00705; word here 'm23's margin is the larger'
+  largest quantile gap: 2.95 combined SE (two_seed rank_averaged B3_behaviour q75: D57 0.09766, here 0.09726)
+  largest count gap: 2.70 binomial SE (two_seed rank_averaged B3_behaviour B1_random: D57 2236 of 10,000, here 21200 of 100,000)
+  largest d difference: 0.00006
+  two_seed: d +0.0059, its stream SE about 0.00004, 92 SE inside the band
+  three_seed: d +0.0809, its stream SE about 0.00004, 1597 SE past the band
+  words that change: 1
+    three_seed top10 j09 real place: D57 'above every null draw', here 'in the null's top tail'
+
+Tail shares near a word boundary (share at or above the real row):
+  two_seed rank_averaged m23: D57 2 of 10,000; seed 5151 32 of 100,000 = 0.00032; on 10,000 draws its SE is 0.00018, so 0.025 is 138 SE away; chance a 10,000-draw stream gives 0 draws: 0.041
+  two_seed rank_averaged m40: D57 27 of 10,000; seed 5151 210 of 100,000 = 0.00210; on 10,000 draws its SE is 0.00046, so 0.025 is 50 SE away; chance a 10,000-draw stream gives 0 draws: 0.000
+  two_seed rank_averaged B3_behaviour: D57 76 of 10,000; seed 5151 823 of 100,000 = 0.00823; on 10,000 draws its SE is 0.00090, so 0.025 is 19 SE away; chance a 10,000-draw stream gives 0 draws: 0.000
+  two_seed top10 m23: D57 7 of 10,000; seed 5151 76 of 100,000 = 0.00076; on 10,000 draws its SE is 0.00028, so 0.025 is 88 SE away; chance a 10,000-draw stream gives 0 draws: 0.000
+  two_seed top10 m40: D57 14 of 10,000; seed 5151 154 of 100,000 = 0.00154; on 10,000 draws its SE is 0.00039, so 0.025 is 60 SE away; chance a 10,000-draw stream gives 0 draws: 0.000
+  three_seed rank_averaged img-mean-allseq: D57 416 of 10,000; seed 5151 4079 of 100,000 = 0.04079; on 10,000 draws its SE is 0.00198, so 0.025 is 8 SE away; chance a 10,000-draw stream gives 0 draws: 0.000
+  three_seed top10 img-mean-allseq: D57 135 of 10,000; seed 5151 1364 of 100,000 = 0.01364; on 10,000 draws its SE is 0.00116, so 0.025 is 10 SE away; chance a 10,000-draw stream gives 0 draws: 0.000
+
+Cells at 0 of 10,000 in D57 that the 100,000-draw stream reaches (real row, null maximum, count):
+  two_seed rank_averaged j09: real 0.1591; null maximum D57 0.1288, seed 5151 0.1353; seed 5151 0 of 100,000
+  two_seed rank_averaged B3_infraction: real 0.1858; null maximum D57 0.1304, seed 5151 0.1436; seed 5151 0 of 100,000
+  two_seed rank_averaged query-mean: real 0.1672; null maximum D57 0.1395, seed 5151 0.1589; seed 5151 0 of 100,000
+  two_seed rank_averaged img-mean-allseq: real 0.1634; null maximum D57 0.1397, seed 5151 0.1434; seed 5151 0 of 100,000
+  two_seed top10 j09: real 0.2607; null maximum D57 0.1682, seed 5151 0.1899; seed 5151 0 of 100,000
+  two_seed top10 B3_behaviour: real 0.2019; null maximum D57 0.1787, seed 5151 0.1876; seed 5151 0 of 100,000
+  two_seed top10 B3_infraction: real 0.2225; null maximum D57 0.1559, seed 5151 0.1815; seed 5151 0 of 100,000
+  two_seed top10 query-mean: real 0.2404; null maximum D57 0.1794, seed 5151 0.2065; seed 5151 0 of 100,000
+  two_seed top10 img-mean-allseq: real 0.2145; null maximum D57 0.1707, seed 5151 0.1857; seed 5151 0 of 100,000
+  three_seed rank_averaged m23: real 0.2344; null maximum D57 0.1397, seed 5151 0.1441; seed 5151 0 of 100,000
+  three_seed rank_averaged m40: real 0.1684; null maximum D57 0.1487, seed 5151 0.1611; seed 5151 0 of 100,000
+  three_seed rank_averaged j09: real 0.1456; null maximum D57 0.1171, seed 5151 0.1308; seed 5151 0 of 100,000
+  three_seed rank_averaged B3_behaviour: real 0.1495; null maximum D57 0.1245, seed 5151 0.1374; seed 5151 0 of 100,000
+  three_seed rank_averaged B3_infraction: real 0.1778; null maximum D57 0.1300, seed 5151 0.1317; seed 5151 0 of 100,000
+  three_seed rank_averaged query-mean: real 0.2322; null maximum D57 0.1333, seed 5151 0.1425; seed 5151 0 of 100,000
+  three_seed top10 m23: real 0.3111; null maximum D57 0.1718, seed 5151 0.1842; seed 5151 0 of 100,000
+  three_seed top10 m40: real 0.2578; null maximum D57 0.1903, seed 5151 0.1976; seed 5151 0 of 100,000
+  three_seed top10 j09: real 0.2031; null maximum D57 0.1748, seed 5151 0.2269; seed 5151 1 of 100,000  <- reached
+  three_seed top10 B3_behaviour: real 0.2024; null maximum D57 0.1537, seed 5151 0.1734; seed 5151 0 of 100,000
+  three_seed top10 B3_infraction: real 0.2163; null maximum D57 0.1706, seed 5151 0.1666; seed 5151 0 of 100,000
+  three_seed top10 query-mean: real 0.3360; null maximum D57 0.1838, seed 5151 0.1965; seed 5151 0 of 100,000
