@@ -281,6 +281,7 @@ vision-language model's account of a driving policy's failures, and
 \citet{gupta2025caption}, whose targeted data beat as much uniform data in
 % review 2026-12-24 r53, cite audit r39 P2 (item 305; work C3), re-read here: arXiv 2306.15724v4 abstract (arXiv API, 2026-12-24), REFLECT "queries LLM for failure reasoning based on a hierarchical summary of robot past experiences generated from multisensory observations"; the full text (export.arxiv.org PDF, fetched 2026-12-24) has no clustering step (the word "cluster" occurs 0 times); "one at a time", not "does not group", because RoboFail's taxonomy was made by hand; arXiv comment "Conference on Robot Learning (CoRL) 2023"
 % cite audit r40 (2026-12-25), published versions: PMLR 229:3468-3484 (proceedings.mlr.press/v229/liu23g.html) gives the same abstract, and the published PDF (liu23g.pdf) has 0 occurrences of "cluster" and Fig. 5 reads "Given a failed robot task execution, REFLECT is able to generate informative failure explanations", so "one robot failure at a time" holds; SAFE's abstract (OpenAlex W4417308971, NeurIPS 38 page; arXiv 2506.09937v2) "predict a single scalar indicating the likelihood of task failure", so "predict failure, not its cause" holds; supported (results/h21/cite-audit-neurips-20261224-r40.md)
+% cite audit r49 (2026-12-26), full text (export.arxiv.org/pdf/2506.06570v4), text unchanged, supported: Sec. VI-B, p. 7, "For the indoor navigation system, we use the discovered failure modes to identify high-risk regions of the environment and collect additional demonstrations there [...] fine-tuned on the dataset containing 40K additional samples. Consequently, failure rates in sampled trajectories reduce from 46% to 18% [...] fine-tuning with an equal number of uniformly collected samples reduces the failure rate only to 34%" (results/h21/cite-audit-20261226-r49.md)
 indoor navigation. Failure detectors such as SAFE~\citep{safe2025} predict
 failure, not its cause, and REFLECT~\citep{liu2023reflect} explains one robot
 failure at a time in language.
@@ -300,10 +301,12 @@ m-numbers are configurations from the activation search.
 
 \paragraph{Benchmark and units.}
 % cite audit r24: re-read in the local PDF (docs/source/papers/fail2drive_2604.08535.pdf), Sec. 3.3: "By pairing each generalization route with an in-distribution counterpart at the same location and with identical traffic configuration, we isolate the effect of a targeted structural change while keeping all other factors fixed"; abstract (arXiv 2604.08535v1, fetched 2026-12-19): "200 routes and 17 new scenario classes"; supported (results/h21/cite-audit-neurips-20261219-r24.md, Task 3)
+% cite audit r49 (2026-12-26), full text (export.arxiv.org/pdf/2604.08535v1), text unchanged, supported: Sec. 3, pp. 2-3, "Each generalization route has a corresponding in-distribution route representing an equivalent traffic situation at the same location without the shift"; Sec. 3.1, p. 3, "the generalization route introduces only the targeted shift while preserving road geometry, spawn points, and traffic goals"; p. 4, "at the same location and with identical traffic configuration, we isolate the effect of a targeted structural change while keeping all other factors fixed" (results/h21/cite-audit-20261226-r49.md)
 Fail2Drive pairs each \emph{generalisation} route (our slice) with a \emph{base} twin on the
 same road, so that only one targeted change differs between
 them~\citep{gerstenecker2026fail2drive}.
 % measured: 100 pairs, 17 scenario types (docs/paper/data.tex, Fail2Drive pairs; published, CITATION_AUDIT.md) -- tag reused from ../main.tex
+% cite audit r49 (2026-12-26), full text (export.arxiv.org/pdf/1711.03938v1; the PMLR 78 PDF has the same abstract), text unchanged, supported: abstract, p. 1, "We introduce CARLA, an open-source simulator for autonomous driving research"; Sec. 1, p. 2, "an open simulator for urban driving"; Sec. 2, pp. 2-3, a server-client system over Unreal Engine 4. The paper describes the 2017 release; our runs use CARLA 0.9.15 and Fail2Drive's custom simulator package (docs/step0-trackA-findings.md:118-121; configs/cluster/savio.yaml:75-79) (results/h21/cite-audit-20261226-r49.md)
 It has 100 pairs over 17 scenario types. All driving runs in the CARLA
 simulator~\citep{carla2017}. A fixed rule decides which types are units.
 % review 2026-12-23 r47, pays for lines: cut a second definition of "unit"; the terms paragraph above has it
@@ -320,6 +323,7 @@ name; it fails on every slice. It is reported beside the primary units. On
 development data the finalists gained mostly through it.
 
 \paragraph{Models and what was blind.}
+% cite audit r49 (2026-12-26), full text (export.arxiv.org/pdf/2503.09594v1), text unchanged, supported: Fig. 1 caption, p. 1, "SimLingo is a vision-language-action model unifying the tasks of autonomous driving, vision-language understanding and language-action alignment"; Sec. 1, p. 1, "Our model SimLingo is based on a vision language model (VLM)"; Fig. 2 caption, p. 3, an LLM "which we finetune with LoRA to predict language and actions" (results/h21/cite-audit-20261226-r49.md)
 SimLingo~\citep{Renz2025cvpr}, a vision-language-action driving model, is the
 model the activation search was developed on.
 % measured: test pool seeds 101-106, 1,185 scored routes, 357 failing (docs/STATUS.md, 2026-11-06 entry, seeds 101-106; results/h21/chance-floor/report.md:55-57); dev pool seeds 24-26 (H21b), 593 routes, 174 failing (docs/prereg-views.md:76; results/h21/chance-floor/report.md:82-84); review 2026-12-08 r2 fix (d)

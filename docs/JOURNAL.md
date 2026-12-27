@@ -3,6 +3,29 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — Cite audit r49: CARLA, Gupta et al., Fail2Drive and SimLingo hold in their full texts
+
+A cite audit round checks that each paper the NeurIPS mock paper cites says what our sentence claims it says. Each round
+takes the uses whose sources were read longest ago. Round 48 named four for this round: the CARLA simulator paper, Gupta et
+al.'s targeted-data result, Fail2Drive's paired routes and SimLingo's description of itself. No citation had been added or
+changed since round 48, so these four were the whole scope
+([report](../results/h21/cite-audit-20261226-r49.md)).
+
+- **All four are supported.** Each was read in the full arXiv PDF. CARLA had only ever been read in its abstract before. Its
+  published PMLR PDF has the same opening. Gupta et al. report that 40,000 targeted samples cut indoor-navigation failures
+  from 46% to 18%, and that as many uniform samples cut them only to 34% (Sec. VI-B; the paper's figures). Fail2Drive puts
+  each route's twin "at the same location" and changes "only the targeted shift" (Sec. 3, 3.1). The SimLingo paper calls
+  SimLingo "a vision-language-action model" (Fig. 1).
+- **The same Fail2Drive pages also hold the paper's earlier twin sentence (`main.tex:162`).** So round 50 takes Gupta et al.'s
+  other claim (`:249`) in that place, after the TF++ and UniAD descriptions, which were last read on 2026-12-23.
+- **All four mock bib entries match** arXiv, Crossref, OpenAlex and PMLR. `docs/paper/refs.bib` still lacks the published
+  IROS and CVPR records for Gupta et al., Fail2Drive and SimLingo. That file is not this round's to edit, so the fixes are
+  listed as proposals. They are the same ones that rounds 17 and 18 proposed.
+
+Four comment lines in `main.tex` now name each source and passage. The printed text did not change, and the build is the
+same as before: 30 pages, the body ends on page 9, 0 undefined references. So the PDF was not recommitted. Review r64 is
+rebuilding it at the same time, and two different binary copies would only cause a merge conflict.
+
 ## 2026-12-26 — D57: on fresh seeds 27 and 28, m23 and behaviour clear their own shape by about the same small margin
 
 H27 is SimLingo's fresh two-seed pool (seeds 27 and 28). Its locked read is `no_conclusion`, with m23 at 1.27 times the random
