@@ -1,0 +1,72 @@
+seed 59 against D59: 2865 fields compared; largest numeric difference 2.9e-15 (h21b named rank_averaged B3_behaviour any margin_over_sd); 0 word or count mismatches
+seed 53: 1152 quantiles, means, SDs and counts against D59; largest |z| 3.21 (two_seed primary rank_averaged B3_behaviour route q99.5); 55 above 2, 1 above 3, 0 above 4.0
+  z -3.21 two_seed primary rank_averaged B3_behaviour route q99.5
+  z +2.99 three_seed primary rank_averaged query-mean route q2.5
+  z +2.84 two_seed primary rank_averaged img-mean-allseq route q25
+  z +2.82 three_seed primary top10 m23 route q5
+  z -2.81 h21b primary rank_averaged m40 any q99.5
+seed 53: 10 place or answer words differ from D59
+  h21b primary rank_averaged B3_behaviour route place: D59 "in the null's top tail" (2), seed 53 'above every null draw' (0)
+  h21b named rank_averaged m23 any place: D59 "in the null's top tail" (1), seed 53 'above every null draw' (0)
+  h21b named top10 m23 any place: D59 "in the null's top tail" (1), seed 53 'above every null draw' (0)
+  h21b named top10 B3_behaviour route place: D59 "in the null's top tail" (236), seed 53 'inside the null' (251)
+  h21b named top10 B3_behaviour route answer: D59 'the row scores above its own group sizes' (236), seed 53 'the row is not told apart from its own group sizes' (251)
+  two_seed primary top10 B3_behaviour any place: D59 "in the null's top tail" (1), seed 53 'above every null draw' (0)
+  two_seed primary top10 img-mean-allseq any place: D59 "in the null's top tail" (1), seed 53 'above every null draw' (0)
+  three_seed primary rank_averaged j09 any place: D59 "in the null's top tail" (1), seed 53 'above every null draw' (0)
+  three_seed primary rank_averaged B3_behaviour any place: D59 'above every null draw' (0), seed 53 "in the null's top tail" (4)
+  three_seed primary rank_averaged B3_infraction any place: D59 "in the null's top tail" (1), seed 53 'above every null draw' (0)
+seed 53: 16 d values; 0 margin words differ; largest |z| 1.84 (h21b named rank_averaged route: D59 +0.1702, here +0.1698, one-stream SE 0.00015)
+  d h21b primary rank_averaged route: D59 +0.0531 (m23's margin is the larger), seed 53 +0.0530 (m23's margin is the larger)
+  d h21b primary rank_averaged any: D59 +0.0424 (m23's margin is the larger), seed 53 +0.0430 (m23's margin is the larger)
+  d h21b primary top10 route: D59 +0.0669 (m23's margin is the larger), seed 53 +0.0669 (m23's margin is the larger)
+  d h21b primary top10 any: D59 +0.0549 (m23's margin is the larger), seed 53 +0.0557 (m23's margin is the larger)
+  d h21b named rank_averaged route: D59 +0.1702 (m23's margin is the larger), seed 53 +0.1698 (m23's margin is the larger)
+  d h21b named rank_averaged any: D59 +0.1764 (m23's margin is the larger), seed 53 +0.1761 (m23's margin is the larger)
+  d h21b named top10 route: D59 +0.2396 (m23's margin is the larger), seed 53 +0.2390 (m23's margin is the larger)
+  d h21b named top10 any: D59 +0.2311 (m23's margin is the larger), seed 53 +0.2317 (m23's margin is the larger)
+  d two_seed primary rank_averaged route: D59 +0.0059 (about the same margin), seed 53 +0.0061 (about the same margin)
+  d two_seed primary rank_averaged any: D59 -0.0038 (about the same margin), seed 53 -0.0036 (about the same margin)
+  d two_seed primary top10 route: D59 -0.0364 (B3-behaviour's margin is the larger), seed 53 -0.0360 (B3-behaviour's margin is the larger)
+  d two_seed primary top10 any: D59 -0.0413 (B3-behaviour's margin is the larger), seed 53 -0.0411 (B3-behaviour's margin is the larger)
+  d three_seed primary rank_averaged route: D59 +0.0809 (m23's margin is the larger), seed 53 +0.0808 (m23's margin is the larger)
+  d three_seed primary rank_averaged any: D59 +0.0510 (m23's margin is the larger), seed 53 +0.0509 (m23's margin is the larger)
+  d three_seed primary top10 route: D59 +0.1017 (m23's margin is the larger), seed 53 +0.1014 (m23's margin is the larger)
+  d three_seed primary top10 any: D59 +0.0477 (m23's margin is the larger), seed 53 +0.0479 (m23's margin is the larger)
+seed 1059: 1152 quantiles, means, SDs and counts against D59; largest |z| 3.30 (h21b named top10 B3_infraction route q25); 51 above 2, 2 above 3, 0 above 4.0
+  z -3.30 h21b named top10 B3_infraction route q25
+  z -3.05 h21b named top10 B3_infraction route sd
+  z -2.84 h21b named rank_averaged B3_infraction route q25
+  z +2.81 three_seed primary top10 m23 any q0.5
+  z +2.74 two_seed primary rank_averaged img-mean-allseq route q25
+seed 1059: 3 place or answer words differ from D59
+  h21b named top10 m23 any place: D59 "in the null's top tail" (1), seed 1059 'above every null draw' (0)
+  three_seed primary rank_averaged B3_behaviour any place: D59 'above every null draw' (0), seed 1059 "in the null's top tail" (7)
+  three_seed primary rank_averaged B3_infraction any place: D59 "in the null's top tail" (1), seed 1059 'above every null draw' (0)
+seed 1059: 16 d values; 0 margin words differ; largest |z| 1.54 (h21b named top10 any: D59 +0.2311, here +0.2322, one-stream SE 0.00052)
+  d h21b primary rank_averaged route: D59 +0.0531 (m23's margin is the larger), seed 1059 +0.0533 (m23's margin is the larger)
+  d h21b primary rank_averaged any: D59 +0.0424 (m23's margin is the larger), seed 1059 +0.0427 (m23's margin is the larger)
+  d h21b primary top10 route: D59 +0.0669 (m23's margin is the larger), seed 1059 +0.0671 (m23's margin is the larger)
+  d h21b primary top10 any: D59 +0.0549 (m23's margin is the larger), seed 1059 +0.0552 (m23's margin is the larger)
+  d h21b named rank_averaged route: D59 +0.1702 (m23's margin is the larger), seed 1059 +0.1702 (m23's margin is the larger)
+  d h21b named rank_averaged any: D59 +0.1764 (m23's margin is the larger), seed 1059 +0.1766 (m23's margin is the larger)
+  d h21b named top10 route: D59 +0.2396 (m23's margin is the larger), seed 1059 +0.2396 (m23's margin is the larger)
+  d h21b named top10 any: D59 +0.2311 (m23's margin is the larger), seed 1059 +0.2322 (m23's margin is the larger)
+  d two_seed primary rank_averaged route: D59 +0.0059 (about the same margin), seed 1059 +0.0060 (about the same margin)
+  d two_seed primary rank_averaged any: D59 -0.0038 (about the same margin), seed 1059 -0.0036 (about the same margin)
+  d two_seed primary top10 route: D59 -0.0364 (B3-behaviour's margin is the larger), seed 1059 -0.0361 (B3-behaviour's margin is the larger)
+  d two_seed primary top10 any: D59 -0.0413 (B3-behaviour's margin is the larger), seed 1059 -0.0408 (B3-behaviour's margin is the larger)
+  d three_seed primary rank_averaged route: D59 +0.0809 (m23's margin is the larger), seed 1059 +0.0811 (m23's margin is the larger)
+  d three_seed primary rank_averaged any: D59 +0.0510 (m23's margin is the larger), seed 1059 +0.0512 (m23's margin is the larger)
+  d three_seed primary top10 route: D59 +0.1017 (m23's margin is the larger), seed 1059 +0.1017 (m23's margin is the larger)
+  d three_seed primary top10 any: D59 +0.0477 (m23's margin is the larger), seed 1059 +0.0479 (m23's margin is the larger)
+seed 59 route level against D56/D57's committed nulls: 432 quantiles, largest |z| 3.11 (two_seed primary top10 B3_infraction q99.5), 0 above 4.0; 1 words differ
+  h21b primary rank_averaged B3_behaviour place: committed 'above every null draw' (0), seed 59 "in the null's top tail" (2)
+seed 53 route level against D56/D57's committed nulls: 432 quantiles, largest |z| 3.35 (three_seed primary rank_averaged query-mean q97.5), 0 above 4.0; 2 words differ
+  h21b named top10 B3_behaviour answer: committed 'the row scores above its own group sizes' (214), seed 53 'the row is not told apart from its own group sizes' (251)
+  h21b named top10 B3_behaviour place: committed "in the null's top tail" (214), seed 53 'inside the null' (251)
+seed 1059 route level against D56/D57's committed nulls: 432 quantiles, largest |z| 2.91 (three_seed primary top10 query-mean q99.5), 0 above 4.0; 1 words differ
+  h21b primary rank_averaged B3_behaviour place: committed 'above every null draw' (0), seed 1059 "in the null's top tail" (1)
+B3-behaviour, two-seed H27, primary rank-averaged, collapsed (real 0.1238): draws at or above
+  seed 59 (D59's stream) 283, seed 53 289 (0.0289), seed 1059 285 (0.0285)
+  pooled over 30,000 draws: 857 (0.0286); one 10,000-draw stream has SE 0.0017, so the line is 2.14 SE below the pooled share; chance a fresh 10,000-draw stream reads below 0.025: 0.016

@@ -1,0 +1,60 @@
+h21b: gate passed, 175 values (largest 2.8e-17; 20 D26 points), scorer gap 5.6e-17
+  primary rank_averaged m23: any 0.1779 med 0.1116 count 2 (in the null's top tail); route count 0
+  primary rank_averaged m40: any 0.1590 med 0.1171 count 169 (in the null's top tail); route count 0
+  primary rank_averaged j09: any 0.1128 med 0.0997 count 212 (in the null's top tail); route count 0
+  primary rank_averaged B3_behaviour: any 0.1299 med 0.1063 count 785 (inside the null); route count 1
+  primary rank_averaged B3_infraction: any 0.1905 med 0.1115 count 0 (above every null draw); route count 0
+  primary rank_averaged d +0.0427 (m23's margin is the larger)
+  primary top10 m23: any 0.2233 med 0.1386 count 6 (in the null's top tail); route count 0
+  primary top10 m40: any 0.2038 med 0.1538 count 416 (inside the null); route count 0
+  primary top10 j09: any 0.1425 med 0.1236 count 661 (inside the null); route count 0
+  primary top10 B3_behaviour: any 0.1619 med 0.1324 count 1027 (inside the null); route count 0
+  primary top10 B3_infraction: any 0.2264 med 0.1345 count 12 (in the null's top tail); route count 0
+  primary top10 d +0.0552 (m23's margin is the larger)
+  named rank_averaged m23: any 0.2829 med 0.1234 count 1 (in the null's top tail); route count 0
+  named rank_averaged m40: any 0.1691 med 0.1251 count 515 (inside the null); route count 0
+  named rank_averaged j09: any 0.1730 med 0.1182 count 0 (above every null draw); route count 0
+  named rank_averaged B3_behaviour: any 0.0986 med 0.1157 count 8429 (inside the null); route count 1703
+  named rank_averaged B3_infraction: any 0.2298 med 0.1268 count 0 (above every null draw); route count 0
+  named rank_averaged d +0.1766 (m23's margin is the larger)
+  named top10 m23: any 0.3842 med 0.1505 count 0 (above every null draw); route count 0
+  named top10 m40: any 0.2600 med 0.1579 count 104 (in the null's top tail); route count 0
+  named top10 j09: any 0.2886 med 0.1427 count 0 (above every null draw); route count 0
+  named top10 B3_behaviour: any 0.1420 med 0.1405 count 4784 (inside the null); route count 222
+  named top10 B3_infraction: any 0.2619 med 0.1454 count 23 (in the null's top tail); route count 0
+  named top10 d +0.2322 (m23's margin is the larger)
+two_seed: gate passed, 63 values (largest 5.6e-17; 0 D26 points), scorer gap 5.6e-17
+  primary rank_averaged m23: any 0.1191 med 0.0976 count 120 (in the null's top tail); route count 5
+  primary rank_averaged m40: any 0.1149 med 0.1104 count 3683 (inside the null); route count 22
+  primary rank_averaged j09: any 0.1458 med 0.1035 count 0 (above every null draw); route count 0
+  primary rank_averaged B3_behaviour: any 0.1238 med 0.0988 count 285 (inside the null); route count 82
+  primary rank_averaged B3_infraction: any 0.1822 med 0.1066 count 0 (above every null draw); route count 0
+  primary rank_averaged query-mean: any 0.1527 med 0.1025 count 6 (in the null's top tail); route count 0
+  primary rank_averaged img-mean-allseq: any 0.1540 med 0.1027 count 0 (above every null draw); route count 0
+  primary rank_averaged d -0.0036 (about the same margin)
+  primary top10 m23: any 0.1656 med 0.1230 count 152 (in the null's top tail); route count 9
+  primary top10 m40: any 0.1425 med 0.1387 count 4261 (inside the null); route count 16
+  primary top10 j09: any 0.2408 med 0.1292 count 0 (above every null draw); route count 0
+  primary top10 B3_behaviour: any 0.2093 med 0.1260 count 1 (in the null's top tail); route count 0
+  primary top10 B3_infraction: any 0.2250 med 0.1231 count 0 (above every null draw); route count 0
+  primary top10 query-mean: any 0.2210 med 0.1297 count 2 (in the null's top tail); route count 0
+  primary top10 img-mean-allseq: any 0.1971 med 0.1278 count 3 (in the null's top tail); route count 0
+  primary top10 d -0.0408 (B3-behaviour's margin is the larger)
+three_seed: gate passed, 109 values (largest 5.6e-17; 10 D26 points), scorer gap 5.6e-17
+  primary rank_averaged m23: any 0.2122 med 0.0954 count 0 (above every null draw); route count 0
+  primary rank_averaged m40: any 0.1559 med 0.1046 count 133 (in the null's top tail); route count 0
+  primary rank_averaged j09: any 0.1227 med 0.0949 count 4 (in the null's top tail); route count 0
+  primary rank_averaged B3_behaviour: any 0.1579 med 0.0924 count 7 (in the null's top tail); route count 0
+  primary rank_averaged B3_infraction: any 0.1703 med 0.1009 count 0 (above every null draw); route count 0
+  primary rank_averaged query-mean: any 0.2233 med 0.0959 count 0 (above every null draw); route count 0
+  primary rank_averaged img-mean-allseq: any 0.0855 med 0.0953 count 8601 (inside the null); route count 413
+  primary rank_averaged d +0.0512 (m23's margin is the larger)
+  primary top10 m23: any 0.2787 med 0.1225 count 0 (above every null draw); route count 0
+  primary top10 m40: any 0.2349 med 0.1377 count 19 (in the null's top tail); route count 0
+  primary top10 j09: any 0.1611 med 0.1185 count 139 (in the null's top tail); route count 0
+  primary top10 B3_behaviour: any 0.2231 med 0.1149 count 2 (in the null's top tail); route count 0
+  primary top10 B3_infraction: any 0.2231 med 0.1185 count 2 (in the null's top tail); route count 0
+  primary top10 query-mean: any 0.3340 med 0.1200 count 0 (above every null draw); route count 0
+  primary top10 img-mean-allseq: any 0.1034 med 0.1179 count 8785 (inside the null); route count 116
+  primary top10 d +0.0479 (m23's margin is the larger)
+seconds 21.0
