@@ -19,6 +19,29 @@ of the seven protocols was committed alone, before its `run.py` and its first re
 protocol commit and stored SHA-256 match the file. No code or result was changed, because no real regression was found.
 The two items open since T2 stay open: the `results/h21` tests are outside the suite, and `small-axis-displacement`'s report
 names an unreachable protocol hash first. Details: `results/h21/test-health-20261227-t4/report.md`.
+## 2026-12-27 — Cite audit r53: Halko et al., Hall and Martin, PlanT 2.0's construction sentence, and Claude Opus 5.5
+
+A cite audit round checks that each paper the NeurIPS mock paper cites says what our sentence claims it says. Each round
+takes the four uses whose sources were read longest ago. Round 52 named this round's four: Halko et al. for "the
+randomized solver" that exact PCA replaced, Hall and Martin for "double bootstraps", PlanT 2.0 for "PlanT's list holds
+static objects from construction scenarios only", and Anthropic's announcement page for the captioning model, Claude Opus
+5.5. No citation was added or changed since round 52's base, and main had not moved
+([report](../results/h21/cite-audit-20261227-r53.md)).
+
+- **All four uses are supported.** Halko et al.'s arXiv paper was read in full for the first time: it presents the
+  randomized algorithms (its Algorithm 4.3, the randomized power iteration) that scikit-learn's PCA solver says it follows.
+  PlanT 2.0's supplement says in so many words that static objects are included "only from construction scenarios". The
+  Opus 5.5 page gives the model's name, its release date (2026-09-22) and its API id, and our own records show the model
+  answered the image requests.
+- **Hall and Martin stays at the abstract.** Their 1988 paper is closed, and the publisher's site showed a bot check. The
+  abstract describes "bootstrap iteration" aimed at the coverage error of confidence intervals, which is what our double
+  bootstrap measures, but it does not use the words "double bootstrap". The report marks the text unverified.
+- **All four bib entries match** arXiv, Crossref, OpenAlex or the page. `docs/paper/refs.bib` holds none of the four;
+  round 52's two Bench2Drive proposals for it are still open.
+- **Round 54 takes** Attaoui et al., HUDD, SAFE and REFLECT in the related-work section, all last read in round 40.
+
+Four comment lines naming the sources were added above the cited sentences (d3906261). The printed text did not change:
+30 pages, the body ends on page 9, 0 undefined references. So the PDF was not recommitted.
 
 ## 2026-12-27 — Cite audit r52: Bench2Drive's H4 sentence, Dunn, Clopper and Pearson, and Rabiner
 
