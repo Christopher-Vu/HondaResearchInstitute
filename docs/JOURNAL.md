@@ -3,6 +3,31 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-26 — D58: m23's margin over its own null rests on different units on the dev pool and on fresh seeds
+
+D54 to D57 had found that each row scores above a *size-matched null*: its own groups, kept in order with the same route count on
+every seed and the same overlaps, filled with random failing routes from the same seed. The *margin* is the real score minus that
+null's median. This laptop session asked which scoring units carry each margin, and whether they are the same on H28, H21b and
+H27, protocol first (`docs/research/experiments/d58-size-null-per-unit/protocol.md`, 953c276e), with D54 to D57's code imported
+and 10,000 new draws per row ([report](../results/h21/d58-size-null-per-unit/report.md)). Post hoc and descriptive; it is not a
+significance test, no locked word moves, and on H28's pool it is a look (look 24 under review r63's count; the ledger row is
+proposed in the report, not applied).
+
+- **The split.** Each unit's part is the row's score on that unit minus the mean of that unit's null scores. The parts' mean plus
+  the null's skew (its mean minus its median) plus a stream term gives each study's committed margin exactly. The brief asked
+  for medians per unit, but medians do not add: that split left 0.0007 to 0.0075 over on the primary cells, more than 0.001 in
+  13 of 15 (measured). So the protocol read the words from the mean split and reported the median split beside it; it names the
+  same carrier units in 13 of 15 cells. All gates passed (every real per-unit score matched exactly; the new stream moved every
+  null median by at most 0.0005).
+- **What was found (measured, points with no interval).** m23's margin on H21b's primary units rests on PedestriansOnRoad (0.44)
+  and RightConstruction (0.31); on its three named units on Wall (0.48) and PedestriansOnRoad (0.47), with CustomObstacles at
+  0.05; on H27's fresh two-seed pool on ConstructionPedestrian (0.46) and BadParking (0.36), with PedestriansOnRoad at -0.06. The
+  caption row's H28 margin: CustomObstacles holds 0.36, a large part but not most. Only B3-infraction keeps one carrier,
+  CustomObstacles, on all three pools.
+
+Unfinished: the proposed `research/findings.md` line and the look-24 ledger row are in the report and not applied; D58 is not in
+the mock paper.
+
 ## 2026-12-26 — D57: on fresh seeds 27 and 28, m23 and behaviour clear their own shape by about the same small margin
 
 H27 is SimLingo's fresh two-seed pool (seeds 27 and 28). Its locked read is `no_conclusion`, with m23 at 1.27 times the random
