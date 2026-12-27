@@ -230,6 +230,27 @@ be fast-forwarded past this branch's newer H29 commit, so it was merged, which k
 `research/findings.md` is proposed in `results/h21/d56-h21b-size-null/report.md` and not applied. Left open: why B1 random sits
 below four of the five nulls on the named units, and how much of the PedestriansOnRoad margin is seed copies of one pair, which
 this null cannot see.
+## 2026-12-26 — Fact check F8: the mock paper's text since F7 holds, and so does its count of 20 looks
+
+A fact check reads each printed sentence that changed in `docs/mock-paper/neurips/main.tex` and checks every number and word in it
+against the committed file it rests on, without rerunning anything. F8 judged the text added by reviews r59, r60 and r61, audit
+M1 and cite audit r46. The task named F7's merge (7dd4cda4) as the start, but r59 (which printed D53) and M1 landed between F7's
+base and that merge, and no fact check had read them. So F8 started at F7's own fix (0a23a05a).
+
+- **All 63 claims are supported** (in 28 sentences; 0 wrong, 0 unsupported). They cover the post hoc count of 54 in five places,
+  D53's and D54's sentences, D52's merged clause, the "post hoc" marks that r60 and r61 added, and H28's own looks.
+- **The count of looks holds** (measured from the ledgers and git). A *look* is an analysis of H28's pool made after its locked
+  result. The mock says there were at least 20: 14 put an interval on the locked lead and all 14 include 0, and 16 put some other
+  interval above 0. F8 rechecked each of the 20 rows (code audit r47's 19 and review r61's row for D54) against its own sources:
+  the commit time, the plan's order, the locked-cell interval and the above-0 interval. Every row matches.
+- **Nothing was edited in the mock paper.** It builds with tectonic to 30 pages with 0 undefined references, the body ends on
+  page 9, and its text equals the committed PDF on every page.
+- **Notes for later rounds** (no fix needed): "the one-unit-out check above" could be read as H28's own lines, not D45's
+  paragraph. D55 and code audit r48 are on main but not printed. The "at least" counts still hold, but the next fact check should
+  add D55's row once review r62 prints it.
+
+The report, claims and ledger are in `results/h21/factcheck-mock-20261226-f8/` (`report.md`, `claims.tsv`, `ledger.tsv`,
+`recount.py`).
 
 ## 2026-12-26 — H29 is approved: 1,200 new TransFuser++ drives, up to 2,300 SU
 
