@@ -164,6 +164,18 @@ secondaries" is listed here as a deviation, with its time and what had been seen
 still reported first. If a bug is fixed, the report shows the result with and without the fix. Adding an answer from Chris or gate
 3's output is not a change.
 
+**Added on 2026-12-28 at 01:06 PST, before any caption or score. None of it can change the word.** By then the totals of scored and
+failing routes, the reasons for the crashes and the 29 marker frames had been seen, and nothing by type.
+
+- **A second count.** `results/h29/recount.py` was written from these rules by an agent that had not opened the scorer. It runs once,
+  after `read.py`, with its own 20,000 draws. The word stays `read.py`'s. If the two words differ, the report says that the interval
+  ends too close to 0 for the number of draws.
+- **Random groups.** `results/h29/random_groups.py` fills groups of the real sizes with random failing routes, 40 times, and counts how
+  often the rule says `replicates`. A rehearsal on made-up drives, where neither row held a signal, gave that word 20 times out of 20.
+  On H28's three pools it gave it 0 times out of 120.
+- **Emptied groups.** The plan did not say what happens to a group that loses all its routes in a cut. In the scorer the first one
+  keeps its place and scores 0. The report gives the primary number under the other rule too.
+
 **The drives stay closed.** Until the last array of step 2 has ended, nobody on this side exports, counts, captions or scores any
 drive of seeds 113 to 118. Only the cost, the job states, the names of the saved frame files and the number of `result.json` files
 are looked at, unopened. So a stop after seed 113 rests on cost alone.
