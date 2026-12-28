@@ -2,6 +2,7 @@
 reading, and the command for a private pool: run to its end and into a crash on made-up drives, it may print no type, route, group name or word."""
 import importlib.util
 import json
+import os
 import re
 import subprocess
 import sys
@@ -309,6 +310,48 @@ def test_a_crash_prints_no_name(folder, tmp_path, expected_line, file, spoil):
     done = command(tmp_path, "--check-line", expected_line)
     assert done.returncode != 0 and "message withheld" in done.stderr and not done.stdout
     assert not SECRET.search(done.stdout + done.stderr)
+
+
+# ---------------------------------------------------------------- the second reader's recount of a private pool
+
+SECOND = RUN.parent / "second_read.py"
+
+
+@pytest.fixture
+def second(folder, monkeypatch):
+    spec = importlib.util.spec_from_file_location("d64_second_read", SECOND)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    for name, value in {"H29": folder, "DEALS": 300, "DRAWS": 60, "CUTS": 6, "TRIES": 60, "MANY_DEALS": 400, "MANY_DRAWS": 80, "REPEATS": 2}.items():
+        monkeypatch.setattr(module, name, value)
+    return module
+
+
+@pytest.mark.filterwarnings("ignore")
+def test_the_recounts_public_text_holds_no_name_and_no_small_share(second):
+    for part in second.PARTS:
+        lines, _ = json.loads(second.private_part(part))
+        public = second.told("\n".join(lines), public=True)
+        assert not SECRET.search(public) and "<" not in public and not re.search(r"\d pairs\b", public)
+    assert second.told(f"share {second.marked(0.0004)}, {second.marked(0.0123)}", public=True) == "share 0.001 or less, 0.012"
+
+
+def test_the_recount_stops_on_another_pool_and_a_crash_prints_no_name(folder, tmp_path):
+    home = tmp_path / "autoresearch-local/data/results/h29"
+    for path in folder.rglob("*.json*"):
+        copy = home / path.relative_to(folder)
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        copy.write_text(path.read_text())
+
+    def recount():
+        return subprocess.run([sys.executable, str(SECOND), "private"], capture_output=True, text=True, env={**os.environ, "HOME": str(tmp_path)})
+    done = recount()
+    assert done.stdout.strip() == "check line: not equal. Stopped, no number was made." and not done.stderr
+    mapping = home / "pool/mapping.json"
+    mapping.write_text(json.dumps({"mapping": dict(list(json.loads(mapping.read_text())["mapping"].items())[1:])}))
+    done = recount()
+    assert done.returncode != 0 and "message withheld" in done.stderr and not done.stdout and not SECRET.search(done.stderr)
+    assert not (home / "d64-second-read.txt").exists()
 
 
 # ---------------------------------------------------------------- the stored result
