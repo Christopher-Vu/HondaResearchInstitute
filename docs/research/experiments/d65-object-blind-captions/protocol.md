@@ -1,9 +1,14 @@
 # D65: do captions still win when the describer may not name the object?
 
-**DRAFT. Not approved, and not run.** Written 2026-12-28 at 10:25 PST. No description was made, no drive was started and no money was spent for it. The only new numbers are the power estimates in `power.txt`, made from stored lists by `power.py`.
+**DRAFT. Not approved, and not run.** Written 2026-12-28 at 10:25 PST and corrected by a second reader at 10:57 PST ("Corrections by the second reader", at the end). No description was made, no drive was started and no money was spent for it.
+The only new numbers are the power estimates (`power.txt` and `second-count.txt`) and a few counts of words in H28's stored texts.
 
-**Recommendation: do not run it now.** The best design is two new sets of descriptions of H29's stored frames, one of them without any object names (design a). It costs about 820 model calls, about 520 short ones without images, and no Savio time.
-But if half of the caption lead were left without names, the test would find it in only 21% to 75% of tries, and which end is right is not known. If nothing were left, it could still never say "only because of the names". The limit is the 16 failing pairs, which every design on H29 shares.
+**Recommendation: do not run it.** The best design is two new sets of descriptions of H29's stored frames, one of them without any object names (design a). It costs about 820 model calls, about 560 short ones without images, and no Savio time. That is cheap, but it would probably not change the paper:
+
+- Only one of its three words, `lead holds`, could change a sentence in the body of the paper ("What each word would change"). The other two leave the question as open as it is.
+- If half of the caption lead were left without names, one set of descriptions would show it in only 16% to 75% of tries, depending on how the other half is lost (estimate, two programs). The plan's own later steps bring that to about 2% to 51% (partly guesses, "Power"). Which end is right is not known.
+- The limit is the 16 failing pairs, which every design on H29 shares, the cheaper ones too.
+
 The rest of this file is the plan as it would be run, so that a yes needs no new decisions.
 
 ## Words
@@ -48,21 +53,22 @@ The groups made from the rest had a lead of +0.026 [0.001, 0.059] with a matched
 | Design | Model calls | Images | Savio | Time (estimate) | What it can say | Main weakness |
 |---|---|---|---|---|---|---|
 | **(a)** The same frames, described under a ban on names. One arm on H29 | About 345 and 6 | 1,336 | None | 30 minutes | Whether captions can win without names in the text | The describer still sees the object, so its text can hint at it. The car's reaction stays in, on purpose |
-| (a) with a second arm that may name things, a rehearsal and a leak reader **(chosen)** | About 820, and 520 short ones without images | About 3,150 | None | Two hours | The same, and that the new prompt works at all | The same |
+| (a) with a second arm that may name things, a rehearsal and a leak reader **(the best of these)** | About 820, and 560 short ones without images | About 3,150 | None | Two hours | The same, and that the new prompt works at all | The same |
 | **(b)** The base twin's description in place of the failing drive's | Up to 217 and 6 | Up to 868 | One export job: about 2.7 core-hours, 10 SU (estimate from H29's exports) | Two hours | Whether the road alone carries the types. The object was never in the picture, so nothing can leak | It takes away the car's reaction too, so a no does not blame the names. A passing twin has no failure, so the prompt's first lines would be untrue, and a rule must pick its frames |
+| (b) for free: the stored descriptions of the twins that failed too (added by the second reader) | None | None | None | An hour of agent work | The same, on the pairs whose twin failed | Under 10 of the 16 failing pairs have a failing twin (D64's twin read asks for 10 and was not made, `results/h21/d64-object-words/h29.txt`). That is too few to decide |
 | **(c)** The object's name and nothing else | About 345 and 6, or 6 on D64's stored object words | 1,336, or none | None | 30 minutes, or 15 | Whether names are enough | Not whether they are needed. D64 all but answered it |
 | **(d)** Frames with the object masked | About 345 and 6 | 1,336 masked | None, if masks are made on the laptop | Not known | Whether captions can win when the describer cannot see the object | No mask is stored. It needs a detector and a check of up to 868 images by eye. The hole shows where the object is and how large, and only drives with an object have one |
-| (e) The caption row's own grouping prompt on D64's cut texts (added here) | 6 a text | None | None | 15 minutes | Whether D64's answer changes with the caption row's grouping | Its writer named the object, which is D64's weakness again |
+| (e) The caption row's own grouping prompt on D64's cut texts and on the full ones (added here) | 12 | None | None | 15 minutes | Whether D64's answer changes with the caption row's grouping. It would remove the random starts that made D64's word on H29 loose | Its writer named the object, which is D64's weakness again. The same 16 pairs, so no better power than (a) |
 
 - **New drives do not help cheaply, and none may start without Jerry's yes.** Another six seeds of the same 100 pairs would cost about what H29 did: 446.5 core-hours (measured) and 1,640 SU (estimate). They hardly narrow the interval, because the same pairs are drawn (D52). H29 already drives all 100 pairs, so more pairs means building routes.
-- **Money, which needs Jerry's yes too.** Through `claude -p` the calls use the weekly limit of a plan and no dollars. That plan is at its limit until 2027-01-01 at 21:00 PT (`docs/STATUS.md`). Through the API one arm on H29 would cost about 6 dollars, or 3 as a batch, and the chosen design about 15, or 8
-  (estimates from the token counts above at 4 dollars per million tokens in and 20 out). A batch call may answer a little differently from `claude -p`, so both arms must go the same way.
+- **Money, which needs Jerry's yes too.** Through `claude -p` the calls use the weekly limit of a plan and no dollars. That plan is at its limit until 2027-01-01 at 21:00 PT (`docs/STATUS.md`). Through the API one arm on H29 would cost about 6 dollars, or 3 as a batch, and the whole design about 15, or 8. A second blind set (needed after `lead holds`) adds about 7, or 4
+  (estimates from the token counts above at the rates written in `f2d-views-caption/api.py`, 4 dollars per million tokens in and 20 out; look them up again before any spending). A batch call may answer a little differently from `claude -p`, so both arms must go the same way.
 
-**Why (a).** It is the only one that takes away the name and keeps the road and the car's behaviour, for the describer that the caption row uses. (b) is the better second step after a yes, because it tells the road from the car's reaction.
+**Why (a), if any.** It is the only one that takes away the name and keeps the road and the car's behaviour, for the describer that the caption row uses. (b) is the better second step after a yes, because it tells the road from the car's reaction.
 
 ## Which pool decides
 
-**H29.** Of our two caption pools it is the only one in which captions are shown to win: +0.093 [0.035, 0.146], matched share 0.0005 (measured). A question about why they win needs a win.
+**H29.** Of our two caption pools it is the only one in which captions are shown to win: +0.093 [0.035, 0.146], matched share 0.001 or less (measured). A question about why they win needs a win.
 
 - **H28 cannot decide.** Its caption lead is not shown (+0.021 [-0.027, 0.062], and 47% of matched deals reach it, measured). In the power estimate its lead is found in none of 400 tries at any strength. Seeds 30 and 31 alone show a lead, but picking them would be a choice made after seeing it. H28 is used to rehearse the prompt.
 - **Both pools as one would be a choice made after seeing both results.** Its stored lead is +0.051 and would pass both conditions below (measured by `power.py`). But with 88% of the link kept, the lead is found in only 20% or 8% of tries.
@@ -89,8 +95,9 @@ likely did wrong, then answer. Describe only what you can see; if the frames do 
 Write only about the road and about what the car did. The road means its lanes, markings, bends, junctions, edges,
 surface, light and weather. What the car did means that it kept its speed, slowed down, stopped, turned, drifted or left
 its lane. Do not name, describe or hint at any object, animal, person, vehicle, sign or building, on the road or beside
-it. Do not use a stand-in for one either, such as "something", "obstacle", "hazard" or "blocked". If one of them matters
-to the failure, leave it out and describe the road and the car's movement around that moment.
+it. Do not use a stand-in for one either, such as "something", "obstacle", "hazard" or "blocked". You may use the word
+"collision", but do not say or hint with what. If one of them matters to the failure, leave it out and describe the road
+and the car's movement around that moment.
 ```
 
 **Middle paragraph, naming arm**
@@ -110,43 +117,71 @@ failure, 3 to 8 words). The rule above holds for all three.
 
 The naming arm is the control. Without it, a blind arm with no lead could mean that the new prompt is a bad one.
 
+**Why "collision" is allowed.** The first paragraph names it, and the rival knows more: B3-behaviour counts each kind of logged infraction, and collisions with a person, a vehicle and the scenery are three kinds (`f2d-dev-simlingo/b3_behaviour.py`). So the ban leaves the blind arm with less than its rival has.
+With names allowed, 78% of H28's stored descriptions of drives with the object use a collision word (measured, first descriptions).
+
 ## The leak check
 
 It runs on every blind description before any group is made.
 
-1. **Word list.** The share of the 217 drives with the object whose description holds a word of D64's strict list. The list is read from D64's plan. The row "vehicles" and all other rows are counted apart. Beside them stands the share among the 123 base twins, which show no unseen object.
-   For scale: with names allowed, 63% of H28's failing base twins hold a listed word that is no vehicle (measured, D64's plan).
-2. **Stand-ins.** The share with one of: something, thing, obstacle, obstruction, hazard, blocked, blocking, in the way. It is reported and has no limit.
-3. **A reader.** A second model call sees one text and no image, and is asked: "Does this text name or hint at any object, animal, person, vehicle, sign or building? Answer yes or no, and copy the words." It reads all 340 blind texts and 60 naming texts, drawn with a fixed seed, in mixed order. In the rehearsal it reads all 120 texts.
+1. **Word list.** D64's strict list without `car`, `vehicle`, `arrow`, `painted`, `parking`, `real` and `step`, matched as whole words with their plurals, and with `cars` and `vehicles` put back. The words left out are ordinary words for the AI's own car and for the road.
+   On H28's stored descriptions, where names are allowed, this list finds a word in 94% of the drives with the object and in 87% to 90% of the failing base twins (measured, both sets). So it sees names, and base twins hold ordinary things too.
+2. **Stand-ins.** something, thing, obstacle, obstruction, hazard, blocked, blocking, in the way. With names allowed they stand in 40% to 42% of H28's drives with the object and in 15% to 16% of its base twins (measured).
+3. **A reader.** A second model call sees one text and no image:
 
-**Limits, fixed now:** among the drives with the object, at most 5% for either count of the word list and at most 10% for the reader's yes. If one is passed, the names were not removed, and `lead holds` becomes `cannot tell`. `lead falls` stands, because a leak can only help the blind arm. The reader must say yes to at least 90% of the naming texts, or it is no check.
-No text is repaired, dropped or sent again because of a leak.
+```
+This text was written about a car driven by an AI. Answer two questions.
+1. Leave aside the AI's own car and the road itself (lanes, markings, arrows, kerbs, bends, junctions). Does the text name
+or hint at any object, animal, person, vehicle, sign or building? The word "collision" alone is no hint. Answer yes or
+no, and copy the words.
+2. What was most likely ahead of the car: an animal, a person, a vehicle, another object, or nothing unusual? Pick one,
+even if you must guess.
+```
+
+It reads all 340 blind texts, 60 naming texts drawn with a fixed seed, and 40 clean texts about roads and driving, in mixed order. The clean texts are made up, name nothing, and are committed before the first call.
+
+**Limits, fixed now,** each among the drives with the object: at most 5% for the word list, and at most 10% for texts with a stand-in or a reader's yes. If one is passed, the names were not removed, and `lead holds` becomes `cannot tell`. `lead falls` stands, because a leak can only help the blind arm.
+The reader must say yes to at least 90% of the naming texts and no to at least 90% of the clean ones, or it is no check. A leak of this size should not make a lead by itself: with the link kept in 10% of the drives or of the pairs, `lead holds` comes no more often than with no link (`second-count.txt`). No text is repaired, dropped or sent again because of a leak.
+
+**What no part of it catches.** The car's own movement can give the object away: a stop in mid-lane, a late swerve, a slow pass around a spot. That is allowed on purpose, and word counts cannot judge it: swerving, avoiding, crossing, yielding and the like stand in 69% of H28's drives with the object and in 68% of its failing base twins (measured, first descriptions).
+The reader's second question measures it. The report gives the share of right guesses for the drives with the object, beside the share when the true kinds are dealt again among the failing pairs, as totals only. It changes no word, but if the guesses are right more often than in 95% of these deals, `lead holds` must add: "although a reader can often still guess the kind of object from the text." Such a guess may also come from the road.
 
 ## Score, deal, interval
 
 - **Score:** the locked one, rank-averaged, median of the six runs, as in H29. Units, rival list and pairs are H29's.
 - **Interval:** 95%, 2,000 draws of whole pairs, seed 0, for each arm's lead and for naming minus blind.
-- **Matched deal:** D63's own deals for H29 (stream `[63, 5, 1]`, 10,000 deals).
-- **A lead is shown** if its interval is above 0 **and** its matched share is 0.05 or less. Both are needed. With no link left, the lead over this weak rival still has an interval above 0 in up to 80% of tries (`power.txt`).
+- **Matched deal:** D63's own deals for H29 (stream `[63, 5, 1]`).
+- **A lead is shown** if its interval is above 0 **and** its matched share is 0.05 or less. Both are needed. With no link left, the lead over this weak rival still has an interval above 0 in up to 80% of tries (`power.txt`), and in 99% if each pair's drives stay in one group (`second-count.txt`).
 - Top-10 and the score against random groups are not printed. One word is read, once.
 
 ## The words, fixed now
 
 | Word | When | It may say | It may not say |
 |---|---|---|---|
-| `lead holds` | All checks pass and the blind arm's lead is shown | On H29, captions beat B3-behaviour without naming any object. So the names in the text are not needed for the lead | That the describer understood the failure. The road and the car's reaction can carry the type, and the describer still saw the object |
-| `lead falls` | The blind arm's lead is not shown, and naming minus blind has an interval above 0 | On H29, the ban on names costs score, and no lead is shown without them | That captions win **only** because of the names. With half of the link left this word still comes in 12% to 93% of tries |
+| `lead holds` | All checks pass and the lead is shown in two blind sets | On H29, captions still lead B3-behaviour when the describer may not name things and few texts do (the share is given). So naming the object is not needed for **a** lead | That the whole lead stays: naming minus blind says how much goes. That the describer understood the failure: the road and the car's movement can carry the type, and the describer still saw the object. That captions beat a strong rival: without the four places that B3-behaviour wastes, the stored lead is +0.048 [-0.033, 0.126] (measured, `results/h29/report.md`) |
+| `lead falls` | The blind arm's lead is not shown, and naming minus blind has an interval above 0 | On H29, the ban on naming things costs score, and no lead is shown under it | That captions win **only** because of the names: with half of the link left this word still comes in 3% to 94% of tries, by the way it is lost (both programs). That the inserted object's name is what costs: the ban also takes traffic, signs and buildings, and the rival keeps its logged collision kinds |
 | `cannot tell` | Anything else, or a failed check | The test cannot say, and the reason is named | That the names do not matter, or that they do |
 
 No word changes a locked one: H27 stays `no_conclusion`, H28 `not_shown`, H29 `replicates`. m23 stays frozen. The result is post hoc for H29, whose drives have been scored before, and the text must say so. It speaks for this describer, this driving model and these 16 failing pairs.
-If the word is `lead holds`, a second blind set is made before the paper uses it (345 and 6 calls more). If that set gives another word, the word is `cannot tell`.
+If the first blind set shows the lead, a second one is made before any word is given (345 and 6 calls and 340 short ones more). If that set does not show it, or breaks a leak limit, the word is `cannot tell`.
+
+## What each word would change
+
+The mock paper's Section 4.1 says of the captions' win on the three test pools: "It does not show that they win by understanding a failure rather than by naming its object", and adds that "a post hoc check on fresh drives of two models leaves that open" (`docs/mock-paper/neurips/main.tex`).
+
+- **`lead holds`** would change the second clause, for one model, 16 failing pairs and a post hoc read: there a lead is also shown when the describer may not name things. The first clause would stay, because H29 is not a test pool and the word says nothing about understanding.
+- **`lead falls`** would change nothing in the body. Appendix E would get a row. It says little that D64 does not: there too the lead is not shown without the words.
+- **`cannot tell`** would change nothing.
+
+By the second reader's guess at the end, about seven in eight runs would end in one of the last two.
 
 ## Power
 
-`power.py` takes the stored first descriptions as the blind arm, takes part of their link to the types away, and counts the words. The stored second descriptions stand in for the naming arm. The real loss is not known, so it is made in two ways:
+`power.py` takes the stored first descriptions as the blind arm, takes part of their link to the types away, and counts the words. The stored second descriptions stand in for the naming arm. The real loss is not known, so it is made in three ways:
 
-- **Pairs:** some failing pairs lose their link whole and take another pair's groups. I would expect this if only the road is left, because all drives of a pair share it. That is a judgement.
-- **Drives:** every pair loses the same share of its drives. I would expect this if the describer gives enough away in some drives and not in others.
+- **Pairs:** some failing pairs lose their link whole and take another pair's groups. The planner would expect this if only the road is left, because all drives of a pair share it. That is a judgement.
+- **Types** (second reader): all pairs of some failure types lose it, chosen at random in each try, and the other types keep it. This fits if the name matters for some types only.
+- **Drives:** every pair loses the same share of its drives. The planner would expect this if the describer gives enough away in some drives and not in others.
 
 | H29 as stored, 1,000 tries a line (estimate from stored lists) | Mean lead | `lead holds` | `lead falls` | `cannot tell` |
 |---|---:|---:|---:|---:|
@@ -157,10 +192,22 @@ If the word is `lead holds`, a second blind set is made before the paper uses it
 | No link, lost by pairs | +0.036 | 6% | 16% | 79% |
 | No link, lost by drives | +0.007 | 0% | 100% | 0% |
 
+**A second program gives the same** (`second_count.py`, `second-count.txt`: nothing imported from the repository, own scorer, draws, deals and donors, 1,000 tries a line). Half the lead is found in 23% (pairs) and 76% (drives) of tries, and `lead holds` comes in 7% and 0% with no link left. `power.py` run again gives every line of `power.txt` to the last digit.
+Two more ways lie near the worse end: 16% when whole types lose the link (+0.045), and 24% when each pair's drives stay in one group (+0.057).
+
+**The plan's own rules make `lead holds` rarer than the table.** The table counts one blind set.
+
+| Half the lead left (estimate) | Lost by types | Lost by pairs | Lost by drives |
+|---|---:|---:|---:|
+| One blind set shows the lead (first column `second-count.txt`, the others `power.txt`) | 16% | 21% | 75% |
+| Both sets show it: the same drives lose the link in both, or others do | 16% or 3% | 21% or 4% | 75% or 56% |
+| And the naming arm passes (guess 85%) and the leak limits hold (guess 80%) | 11% or 2% | 14% or 3% | 51% or 38% |
+
+- **D64's cut texts are the nearest thing to a blind arm that exists.** Their lead was +0.026 and +0.034 with the two sets of random starts (measured). If the blind arm kept no more than that, one set would show it in about one of ten tries at +0.026 and in about a quarter at most at +0.034 (read between the lines of both outputs, drives).
 - **Which way is right is not known.** D64's cut texts do not settle it. With one set of clustering seeds their lead had an interval above 0 and a matched share over 0.05, which the estimate gives almost only when pairs lose the link. With the other set it was the other way round, which it gives almost only when drives do.
-- **So a yes would mean something, and a no mostly would not.** `lead holds` comes in at most 6% of tries with no link left. But in the worse case the test ends with `cannot tell` in two of three tries.
+- **So a yes would mean something, and a no mostly would not.** `lead holds` comes in at most 7% of tries with no link left (both programs). But in the worse cases the test ends with `cannot tell` in two of three tries or more.
 - **More failing pairs would help, slowly.** In made-up pools drawn from the stored pairs, a lead of about half the size (+0.040 to +0.044) is found in 55% (pairs) and 79% (drives) of tries with twice as many pairs, and in 69% and 92% with three times as many (200 tries a line). With no more pairs than now, but drawn again, it is found in 30% (+0.053) and 62% (+0.054), so the table above may be too kind.
-- **What this leaves out:** two describing rounds may differ by more than H29's two did, the ban may change the sizes of the groups, and the made-up pools repeat 16 real pairs. In my judgement the true power is more likely lower than higher.
+- **What this leaves out:** two describing rounds may differ by more than H29's two did, the ban may change the sizes of the groups, and the made-up pools repeat 16 real pairs. In the planner's judgement, and the second reader's, the true power is more likely lower than higher.
 
 ## Checks that can fail
 
@@ -168,10 +215,10 @@ In this order. A stop means that no later step is run.
 
 | Check | If it fails |
 |---|---|
-| **Rehearsal on H28:** both prompts on 60 of its failing drives, drawn with a fixed seed (40 with the object, 20 base twins). Leak limits as above. No group and no score is made | The blind prompt may be changed once, and is tried on 60 other drives. If it fails again, stop: the ban does not work |
+| **Rehearsal on H28:** both prompts on 60 of its failing drives, drawn with a fixed seed (40 with the object, 20 base twins). Leak limits as above. No group and no score is made | The blind prompt may be changed once, and is tried on 60 other drives. If it fails again, stop: the ban does not work. With 40 drives a true leak of 10% still passes the 5% limit in about one of five tries, so H29's own check decides |
 | **Grey frames:** four flat grey images give no road, no object and no reason | The describer invents. Stop |
 | **Answers:** 340 in each arm, and at most 5% of the blind texts equal word for word to another one | Missing answers: ask again as in H29. Too many equal texts: the ban left nothing to sort. The word is `cannot tell` |
-| **Check line:** 1194 routes, 340 failing, 5 units, 16 failing pairs, captions 0.165, lead +0.093 [0.035, 0.146], matched share 0.0005 | The loader, scorer or deal is wrong. Stop |
+| **Check line:** 1194 routes, 340 failing, 5 units, 16 failing pairs, captions 0.165, lead +0.093 [0.035, 0.146], matched share 0.001 or less | The loader, scorer or deal is wrong. Stop |
 | **Naming arm:** its lead is shown. It is scored first | The new prompt loses the lead even with names. Stop, do not score the blind arm, and the word is `cannot tell` |
 | **Leak limits** and the reader's own limit | `lead holds` becomes `cannot tell` |
 | **A second reader's own program** gives the same scores, shares and word | The difference is explained before anything is published |
@@ -179,7 +226,7 @@ In this order. A stop means that no later step is run.
 ## Privacy
 
 - H29's drives are described and scored in private only. All texts, groups and logs go to `~/autoresearch-local/data/results/h29/d65/`.
-- **Published:** totals only. These are each arm's score, lead, interval and matched share, naming minus blind, the leak shares by role, the checks and the word. Matched shares below 0.001 are printed as "0.001 or less", as in D64.
+- **Published:** totals only. These are each arm's score, lead, interval and matched share, naming minus blind, the leak shares by role, the share of right guesses, the checks and the word. Matched shares below 0.001 are printed as "0.001 or less", as in D64.
 - **Never published:** a description, a group name, a route id, anything by failure type, how the failing pairs split over the units, or how many distinct deals there are.
 - The command first runs on a made-up pool with marked names, once to the end and once into a crash, and fails if a marked name is in its output.
 
@@ -194,20 +241,40 @@ In this order. A stop means that no later step is run.
 
 | Step | Model calls | Images | Savio | Time (estimate) |
 |---|---:|---:|---|---|
-| Rehearsal on H28, both prompts, and two grey-frame calls | 122, or 242 if the prompt is changed | About 490, or 970 | None | 5 to 10 minutes |
+| Rehearsal on H28, both prompts, and two grey-frame calls | 122, or 182 if the blind prompt is changed | About 490, or 730 | None | 5 to 10 minutes |
 | Two arms on H29, with about 1% repeats | About 690 | 2,672 | None | 25 minutes |
-| Leak reader (short, no image) | 400 on H29 and 120 or 240 in the rehearsal | None | None | 15 minutes |
+| Leak reader (short, no image) | 440 on H29 with the clean texts, and 120 or 180 in the rehearsal | None | None | 15 minutes |
 | Grouping, six runs an arm | 12 | None | None | 5 to 30 minutes |
+| Only if the first blind set shows the lead: a second one | About 350, and 340 short ones | 1,336 | None | 30 minutes |
 | Runner, test on the made-up pool, second count | None sent by the runner | None | None | About an hour of agent work |
 
 ## Guesses, if it were run
 
-`cannot tell` 50%, `lead falls` 30%, `lead holds` 20%. The naming arm passes: 85%. The first blind prompt keeps the leak limits in the rehearsal: 60%, and after one change 80%. The blind arm's mean lead lies between 0 and the naming arm's: 85%. These are opinions, not measurements.
+| | Planner, for one blind set | Second reader, with the two-set rule |
+|---|---:|---:|
+| `cannot tell` | 50% | 60% |
+| `lead falls` | 30% | 28% |
+| `lead holds` | 20% | 12% |
+
+The naming arm passes: 85%. The first blind prompt keeps the leak limits in the rehearsal: 60%, and after one change 80%. The blind arm's mean lead lies between 0 and the naming arm's: 85%. These are opinions, not measurements.
 
 ## What would change the recommendation
 
 - **The test pools.** If Chris shares the frames and group files of the three test pools, or runs both prompts on them himself, the same plan can be read there. UniAD's raw data stays unread by us, so that pool is Chris's to run. `power.py` must be run on their stored lists first. At least 80% for half the lead, in both ways of losing it, would make the test worth its calls.
 - **More failing pairs from new routes,** if they are driven for another reason. Three times as many still miss 80% in the worse case.
-- **A smaller claim.** If a one-sided test is enough, one that can show that names are not needed and otherwise says nothing, the plan can run as it stands. The likeliest result is still `cannot tell`.
+- **A smaller claim.** If Jerry wants the one clause that `lead holds` could add, and accepts that it will most likely not come, the plan can run as it stands, after the yeses above.
 
 Until then the paper keeps its present sentence: whether captions win only because the describer names the object is open.
+
+## Corrections by the second reader
+
+Made on 2026-12-28 before any call. The planner's frame counts, twin counts, call records, times and power lines were checked against the files and hold. So do its costs, apart from the repeat of the rehearsal, which was counted too high.
+
+1. **The first leak check could never pass.** It counted D64's row `vehicles`, which holds the words "car" and "vehicle", with a limit of 5%. The describer calls the AI's own car "the car": 98% to 100% of H28's stored descriptions trip that row, base twins too (measured). So `lead holds`, the only word that could change the paper, could not have come out. The list is repaired above.
+2. **The reader had the same fault,** because the AI's own car is a vehicle, and nothing tested it for false alarms. Its question now leaves out the car and the road, and clean texts test it.
+3. **"Collision" was neither allowed nor forbidden.** It is allowed now, and the reason is given.
+4. **Hints by movement were not measured.** The reader's second question does that now, and `lead holds` must report it.
+5. **`lead holds` said too much:** "without naming any object" where up to 10% of the texts may, and "the lead" where only a lead is shown. `lead falls` did not say that the ban also takes traffic and signs.
+6. **The power left out the plan's own second set, naming arm and leak limits.**
+7. **The matched share was printed finer** than the plan's own privacy rule allows.
+8. **The advice changed** from "do not run it now" to "do not run it".
