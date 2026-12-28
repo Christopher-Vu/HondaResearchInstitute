@@ -174,7 +174,7 @@ The plan left these points open, so the program could have been built in more th
 | "Inside the middle 90%" and "the highest median" | Between the 5th and the 95th percentile of the 60 counts, ends included. H29's median must be above each of the other three, and a tie is not enough | A tie would say that the pools do not explain why H29 is worse |
 | How the grid is read if neither line is `alike` | Both questions are read on all four columns, and the report says beside each word that no number goes into the body | The plan only says that the grid stays in the report, marked so |
 
-## Second part, added after the result (2026-12-28, 15:36 PST, post hoc even for D67)
+## Second part, added after the result (2026-12-28, 15:22 PST, post hoc even for D67)
 
 A recount with its own program agreed with the first run. A critic then tried to break the reading, and two of the objections need new numbers. This part was written after both, committed alone and before its code.
 
