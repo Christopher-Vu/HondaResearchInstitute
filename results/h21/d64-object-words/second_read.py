@@ -599,9 +599,7 @@ def marked(p):
 
 
 def told(text, public):
-    """The public text drops every line that starts with "#"."""
-    lines = [line for line in text.splitlines() if not (public and line.startswith("#"))]
-    return "\n".join(re.sub(r"<([0-9.]+)>", lambda m: cut_off(float(m[1])) if public else f"{float(m[1]):.5f}", line) for line in lines)
+    return re.sub(r"<([0-9.]+)>", lambda m: cut_off(float(m[1])) if public else f"{float(m[1]):.5f}", text)
 
 
 def shown(delta, interval):
@@ -622,9 +620,12 @@ class Look:
     def lead_share(self, name):
         return share(self.null[name] - self.null["B3-behaviour"], self.value[name] - self.value["B3-behaviour"])
 
+    def lead_holds(self, name):
+        """The plan's two conditions for a lead: the interval is above 0, and the matched share is 0.05 or less."""
+        return self.minus(name, "B3-behaviour")[1][0] > 0, self.lead_share(name) <= 0.05
+
     def lead_word(self):
-        """The plan's: a lead is shown if its interval is above 0 and its matched share is 0.05 or less."""
-        full, rest = (self.minus(n, "B3-behaviour")[1][0] > 0 and self.lead_share(n) <= 0.05 for n in ("full", "rest"))
+        full, rest = (all(self.lead_holds(n)) for n in ("full", "rest"))
         return "lead cannot be read" if not full else "lead without the object words" if rest else "lead not shown without them"
 
 
@@ -686,13 +687,19 @@ def tally(words):
     return ", ".join(f"`{word}` {n}" for word, n in Counter(words).most_common())
 
 
+def leads(looks):
+    above, small = np.sum([k.lead_holds("rest") for k in looks], axis=0)
+    return f"lead's word: {tally(k.lead_word() for k in looks)} (the rest's lead: interval above 0 in {above}, matched share 0.05 or less in {small})"
+
+
 def seeds_part(pool, first):
     """h29.txt's block again, then the same lists on other deals, draws and random cuts."""
     seeds = list(range(first, first + 6))
     blocks, lists = (HERE / "h29.txt").read_text().split("\nK-means seeds 6 to 11\n"), h29_lists(pool, seeds)
     look, lines, needed, word, as_truth = plan_streams(pool, lists, seeds)
     out = [f"\nK-means seeds {first} to {first + 5}, the plan's random streams", *compared(lines, blocks[first > 0].splitlines()),
-           f"deals as the truth: {'passes' if as_truth <= 0.07 else 'fails'}", f"lead's word with these seeds: {look.lead_word()}", *limits(look)]
+           f"deals as the truth: {'passes' if as_truth <= 0.07 else 'fails'}", f"lead's word with these seeds: {look.lead_word()}", *limits(look),
+           f"word of these seeds if the anchor asked for no margin: {word_of(look.rows | {'caption row': (0, 0, 0)}, *needed)}"]
     own = np.random.default_rng([2026, 1228, 29, first])
     dealt = pool.deal(MANY_DEALS, own)
     fresh = Look(pool, lists, dealt, pool.draws(own, MANY_DRAWS))
@@ -701,8 +708,10 @@ def seeds_part(pool, first):
     cut_share = (np.sum(margins <= fresh.rows["rest"][1] + EPS) + 1) / (CUTS + 1)
     out += [f"\nK-means seeds {first} to {first + 5}, fresh streams: {MANY_DEALS:,} other deals, {MANY_DRAWS:,} other pair draws, {CUTS:,} other random cuts",
             f"word of these seeds: {word_of(fresh.rows, cut_share, half, needed[2])}; lead's word: {fresh.lead_word()}; cut share {cut_share:.3f}, half strength found in {half:.1%}", *limits(fresh)]
+    if first == 0:
+        out.append(f"rest likeness: share {marked(likeness(pool, normed(raw_weights([t['rest'] for t in pool.texts])[0]), pool.unseen, dealt)[3])}")
     sets = [Look(pool, lists, pool.deal(DEALS, own), pool.draws(own, DRAWS)) for _ in range(REPEATS)]
-    out += [f"{REPEATS} other sets of the plan's size ({DEALS:,} deals, {DRAWS:,} draws): word {tally(word_of(s.rows, *needed) for s in sets)}; lead's word {tally(s.lead_word() for s in sets)}"]
+    out += [f"{REPEATS} other sets of the plan's size ({DEALS:,} deals, {DRAWS:,} draws): word: {tally(word_of(s.rows, *needed) for s in sets)}; {leads(sets)}"]
     return out, word, look.lead_word()
 
 
@@ -729,8 +738,8 @@ def other_seeds_part(pool):
         words.append(word_of(looks[-1].rows, 0.0, half, road(pool, lists["rest"], rng, TRIES)[2]))
     margin = {n: np.array([k.rows[n][1] for k in looks]) for n in looks[0].rows}
     ratio, follow = margin["full"] / margin["caption row"], {n: sum(k.rows[n][2] <= 0.05 for k in looks) for n in NAMES[:4]}
-    return [f"\n{REPEATS} other sets of six K-means seeds (12 to {11 + 6 * REPEATS}), the plan's deals and draws. No random cuts: their share is taken as 0.05 or less, as in both sets of the run",
-            f"word: {tally(words)}; lead's word: {tally(k.lead_word() for k in looks)}",
+    return [f"\n{REPEATS} other sets of six K-means seeds (12 to {11 + 6 * REPEATS}), the plan's deals and draws. No random cuts were made, so `both` stands for `both` or `rest follows`",
+            f"word: {tally(words)}; {leads(looks)}",
             f"anchor: the full text's margin is {ratio.min():.2f} to {ratio.max():.2f} of the caption row's, median {np.median(ratio):.2f}, and at least 0.5 in {np.sum(ratio >= 0.5)} of {REPEATS}",
             f"share of 0.05 or less in: {', '.join(f'{n} {k}' for n, k in follow.items())} of {REPEATS}",
             f"margins, lowest to highest: {', '.join(f'{n} {margin[n].min():+.3f} to {margin[n].max():+.3f}' for n in NAMES[:4])}; the rest's is below the full text's in {np.sum(margin['rest'] < margin['full'])}"]
