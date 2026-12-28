@@ -1,0 +1,144 @@
+nice: setpriority: Operation not permitted
+h21b: gate passed, 72 committed values
+s27_28: gate passed, 55 committed values
+s27_29: gate passed, 135 committed values
+s30_31: gate passed, 135 committed values
+s27_31: gate passed, 135 committed values
+{
+ "answers": {
+  "rank_averaged": {
+   "B3_behaviour": {
+    "cells": 18,
+    "above": [
+     "h21b m23",
+     "h21b B3_infraction",
+     "s27_28 B3_infraction",
+     "s27_29 m23",
+     "s27_29 B3_infraction",
+     "s30_31 caption",
+     "s30_31 m23",
+     "s30_31 m40",
+     "s30_31 B3_infraction",
+     "s27_31 m23",
+     "s27_31 B3_infraction"
+    ],
+    "without_h21b": [
+     9,
+     15
+    ]
+   },
+   "B3_infraction": {
+    "cells": 8,
+    "above": [
+     "s27_29 m23",
+     "s27_31 m23"
+    ],
+    "without_h21b": [
+     2,
+     7
+    ]
+   }
+  },
+  "top10": {
+   "B3_behaviour": {
+    "cells": 18,
+    "above": [
+     "h21b m23",
+     "h21b B3_infraction",
+     "s27_28 B3_infraction",
+     "s27_29 m23",
+     "s27_29 B3_infraction",
+     "s30_31 caption",
+     "s30_31 m23",
+     "s27_31 caption",
+     "s27_31 m23",
+     "s27_31 B3_infraction"
+    ],
+    "without_h21b": [
+     8,
+     15
+    ]
+   },
+   "B3_infraction": {
+    "cells": 8,
+    "above": [
+     "s27_29 m23",
+     "s30_31 caption",
+     "s27_31 caption"
+    ],
+    "without_h21b": [
+     3,
+     7
+    ]
+   }
+  }
+ },
+ "calibration": {
+  "rank_averaged": {
+   "C1": {
+    "cells": 26,
+    "lowest": 0.0452,
+    "highest": 0.0582,
+    "words": {
+     "about right": 26,
+     "too many": 0,
+     "too few": 0
+    }
+   },
+   "C2": {
+    "cells": 26,
+    "lowest": 0.0294,
+    "highest": 0.1955,
+    "words": {
+     "about right": 8,
+     "too many": 16,
+     "too few": 2
+    }
+   },
+   "C3": {
+    "tries": 5000,
+    "at_or_below": 207,
+    "rate": 0.0414,
+    "interval": [
+     0.03604748356611371,
+     0.04729591702567464
+    ],
+    "word": "about right"
+   }
+  },
+  "top10": {
+   "C1": {
+    "cells": 26,
+    "lowest": 0.0464,
+    "highest": 0.0549,
+    "words": {
+     "about right": 26,
+     "too many": 0,
+     "too few": 0
+    }
+   },
+   "C2": {
+    "cells": 26,
+    "lowest": 0.029,
+    "highest": 0.1526,
+    "words": {
+     "about right": 9,
+     "too many": 15,
+     "too few": 2
+    }
+   },
+   "C3": {
+    "tries": 5000,
+    "at_or_below": 215,
+    "rate": 0.043,
+    "interval": [
+     0.03754555055822771,
+     0.048995730855136505
+    ],
+    "word": "about right"
+   }
+  }
+ },
+ "seconds": 96.1
+}
+nice -n 10 /opt/miniconda3/bin/python results/h21/d63-dealt-units-null/run.py  85.75s user 10.88s system 99% cpu 1:36.73 total
