@@ -1,0 +1,18 @@
+as read: 0.1646 vs 0.0719, +0.0927 [0.0351, 0.1457] (units 5, failing pairs 16)
+two failures with the same logged infraction: 0.77 within a pair, 0.39 between pairs
+B3-behaviour's list 0.0719; with its routes shuffled 0.0478, and below the real one in 200 of 200
+  1. Random captions, B3-behaviour's list with its routes shuffled
+      `replicates` 96, `reversed` 0 of 200; caption 0.0567 (highest 0.063), rival 0.0478, lead +0.0089 (highest +0.0207)
+      lead at or above H29's 0.0927: 0; lower end at or above H29's 0.035: 0; lead at or above this pool's: 0
+  2. Both real lists, the pairs dealt again into units of the real sizes
+      `replicates` 160, `reversed` 0 of 200; caption 0.1061 (highest 0.147), rival 0.0681, lead +0.0380 (highest +0.0751)
+      lead at or above H29's 0.0927: 0; lower end at or above H29's 0.035: 0; lead at or above this pool's: 0
+  3. The same, dealt into H29's unit sizes (5 units, 16 pairs)
+      `replicates` 185, `reversed` 0 of 200; caption 0.1109 (highest 0.143), rival 0.0712, lead +0.0397 (highest +0.0740)
+      lead at or above H29's 0.0927: 0; lower end at or above H29's 0.035: 0; lead at or above this pool's: 0
+  4. Random captions, a made-up rival with the rehearsal's flaw
+      `replicates` 185, `reversed` 0 of 200; caption 0.0567 (highest 0.063), rival 0.0455, lead +0.0111 (highest +0.0192)
+      lead at or above H29's 0.0927: 0; lower end at or above H29's 0.035: 0; lead at or above this pool's: 0
+  5. Random captions, the same made-up rival without the flaw
+      `replicates` 45, `reversed` 0 of 200; caption 0.0567 (highest 0.063), rival 0.0510, lead +0.0056 (highest +0.0158)
+      lead at or above H29's 0.0927: 0; lower end at or above H29's 0.035: 0; lead at or above this pool's: 0
