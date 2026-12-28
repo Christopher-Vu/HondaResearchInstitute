@@ -12,7 +12,7 @@ infractions. D62 asks the same on the five SimLingo pools stored here, for every
 measured, after the fact and descriptive). One rule for all rows drops a group that nearly copies an earlier one or holds a single route.
 
 - **Counts.** B3-behaviour wastes 1, 1, 2, 2 and 4 of its ten places. The infraction log wastes 0 to 3, the search method m40 0 or 1, and m23 and the captions none.
-- **Leads.** They move by -0.014 to +0.008, where H29's moved by -0.045. One of 18 leads over B3-behaviour changes word: the infraction log's on seeds 30 and 31,
+- **Leads.** Those over B3-behaviour move by -0.014 to +0.008, where H29's moved by -0.045. One of the 18 changes word: the infraction log's on seeds 30 and 31,
   now +0.031 [-0.001, 0.068]. A second reader's recount matches every number. It also found one word that needs more random draws than the planned 2,000:
   m23's lead on seeds 27 to 29 falls from +0.085 to +0.079, but its lower end goes from -0.041 to about 0 (just above it in 40,000 draws). That is
   not evidence for m23. H28's caption lead falls from +0.021 to +0.007 [-0.029, 0.049]. It already included 0. No lead over the infraction log
