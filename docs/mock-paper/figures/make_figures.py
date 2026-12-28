@@ -164,9 +164,8 @@ def transfer() -> dict[str, tuple[float, float]]:
         color = ACCENT if row == "caption" else (INK if row in tuned else MUTED)
         width = 1.6 if row in tuned or row == "caption" else 0.9
         ax.plot([0, 1], [left, ends[row]], "-o", color=color, lw=width, ms=3)
-    for row, y in spread_labels(ends, gap=0.17).items():
-        color = ACCENT if row == "caption" else (INK if row in tuned else MUTED)
-        ax.text(1.05, y, row, va="center", fontsize=7.5, color=color)
+    for row, y in spread_labels(ends, gap=0.21).items():
+        ax.text(1.05, y, row, va="center", fontsize=10, color=row_color(row))
     ax.set_xlim(-0.08, 1.55)
     ax.set_xticks([0, 1], ["SimLingo\n(search pool)", "UniAD\n(blind)"])
     ax.set_ylabel("Score relative to random groups")
@@ -184,7 +183,7 @@ def closed_loop() -> str:
     lanes = [("PlanT 2.0", SCORE_P, "o")] + ([("TF++", SCORE_T, "s")] if SCORE_T.exists() else [])
     names = {"A0": "Released", "A1": "Generic data", "A2": "Caption-targeted", "A3": "Hazard-targeted"}
     labels = ["Caption-targeted", "Hazard-targeted", "Generic data"]
-    fig, ax = plt.subplots(figsize=(3.25, 1.5 + 0.25 * (len(lanes) - 1)))
+    fig, ax = plt.subplots(figsize=(3.25, 1.5))
     ax.axvline(0, color=MUTED, lw=0.6, zorder=0)
     offsets = [0.0] if len(lanes) == 1 else [-0.16, 0.16]
     lines, bounds = [], [-8.0, 14.0]
@@ -206,7 +205,8 @@ def closed_loop() -> str:
     if len(lanes) > 1:
         handles = [plt.Line2D([], [], ls="", marker=m, ms=3.6, color=INK, mfc="white", mew=1.0, label=lane)
                    for lane, _, m in lanes]
-        ax.legend(handles=handles, frameon=False, fontsize=6, loc="lower right", handletextpad=0.3)
+        ax.legend(handles=handles, frameon=False, fontsize=8.5, loc="lower right", bbox_to_anchor=(1, 1), ncol=2,
+                  handletextpad=0.3)
     save(fig, "fig-closed-loop")
     plt.close(fig)
     return "\n".join(lines)
