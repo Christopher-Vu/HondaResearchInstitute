@@ -298,7 +298,8 @@ SimLingo's first line was run here with the files that are local, and it matches
 **How to read it, fixed now, before any test pool is read:** use the matched share, because of section 4, and print the main one beside it. If the matched share is above 0.05, the report must say that lists with no link to
 failure types give such a lead too often to rule that out. The first line also says how many pairs the matched deal cannot move. If that is more than a third of them, read neither as evidence.
 
-**The matched deal on H29,** for the main session only, since its drives are private. The first line must read 1194 routes, 340 failing, 5 units and 16 failing pairs, and the lead +0.093:
+**The matched deal on H29,** for the main session only, since its drives are private. The first line must read 1194 routes, 340 failing, 5 units and 16 failing pairs, and the lead +0.093. The rule above holds here too,
+written before the run: the matched share of captions over B3-behaviour decides, 0.05 is the line, and more than a third of unmovable pairs means no evidence either way:
 
 ```bash
 D=~/autoresearch-local/data/results/h29
