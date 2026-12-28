@@ -1,7 +1,7 @@
 """Code audit r57, part 4: does "losing the object's words costs more" hang on how the random cuts are drawn?
 
     export OMP_NUM_THREADS=2 PYTHONPATH=src; A=results/h21/code-audit-20261228-r57; P=/opt/miniconda3/bin/python
-    $P $A/cuts.py run first; $P $A/cuts.py run second; $P $A/cuts.py seeds; $P $A/cuts.py keep; $P $A/cuts.py tie    # about 80 minutes with one process; writes cuts/*.json
+    $P $A/cuts.py run first; $P $A/cuts.py run second; $P $A/cuts.py seeds; $P $A/cuts.py keep; $P $A/cuts.py tie; $P $A/cuts.py sets    # about 80 minutes with one process; writes cuts/*.json
     $P $A/cuts.py show > $A/cuts.txt
 """
 import json
@@ -182,6 +182,30 @@ def keep() -> None:
     save("keep", out)
 
 
+def sets() -> None:
+    """Added after the results: the main pool with the 20 other sets of six K-means seeds that H29's recount used, with every deal."""
+    out = {}
+    for which in CUTS:
+        src = base.source("s27_31", which)
+        table = base.small_pair_table(src)
+        half = src.stored["first_seeds"]["rows"][d64.CAPTION]["margin"] / 2
+        out[which] = {"half of the caption row's margin": half} | {name: [base.read(base.Counts(table, base.one_hot(d64.ranked_groups(src.weights[name], tuple(range(12 + 6 * i, 18 + 6 * i))))), src.table.labels, src.deals, len(src.units))
+                                                                          for i in range(20)] for name in (d64.FULL, d64.OBJECT, d64.REST, d64.TRAFFIC)}
+    save("sets", out)
+
+
+def show_sets() -> None:
+    print("\nAdded after the results: 20 other sets of six K-means seeds (12 to 131), all 10,000 deals")
+    for which, found in json.loads((OUT / "sets.json").read_text()).items():
+        half = found.pop("half of the caption row's margin")
+        print(f"  {which} descriptions; the full text's margin is at least half of the caption row's in {sum(c['margin'] >= half for c in found[d64.FULL])} of 20")
+        for name, cells in found.items():
+            margins, shares = (np.array([c[k] for c in cells]) for k in ("margin", "share"))
+            print(f"    {name}: margin {margins.min():+.3f} to {margins.max():+.3f}, median {np.median(margins):+.3f}; share {shares.min():.4f} to {shares.max():.4f}, a yes in {np.sum(shares <= 0.05)} of 20")
+        fall = np.array([a["margin"] - b["margin"] for a, b in zip(found[d64.FULL], found[d64.REST])])
+        print(f"    full minus rest: {fall.min():+.3f} to {fall.max():+.3f}, median {np.median(fall):+.3f}; the rest keeps {np.median([b['margin'] / a['margin'] for a, b in zip(found[d64.FULL], found[d64.REST])]):.0%} of the full text's margin (median)")
+
+
 def tie() -> None:
     """Added after the results: the tie to the route beyond chance of the words that each cut took (the same random numbers again, no groups)."""
     out = {}
@@ -242,7 +266,9 @@ def show() -> None:
             print(f"  {KINDS[k]}: mean {got.mean():+.3f}, highest {got.max():+.3f}; {np.sum(got >= found['object words'] - base.TIE)} of {len(got)} as high as the object words")
     if (OUT / "tie.json").exists():
         show_tie()
+    if (OUT / "sets.json").exists():
+        show_sets()
 
 
 if __name__ == "__main__":
-    {"run": lambda: run(sys.argv[2]), "seeds": seeds, "keep": keep, "tie": tie, "show": show}[sys.argv[1]]()
+    {"run": lambda: run(sys.argv[2]), "seeds": seeds, "keep": keep, "tie": tie, "sets": sets, "show": show}[sys.argv[1]]()

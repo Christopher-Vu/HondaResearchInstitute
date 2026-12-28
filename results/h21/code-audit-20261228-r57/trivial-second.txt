@@ -1,0 +1,111 @@
+Measured. H28, seeds 27 to 31, second descriptions. Locked score, matched deal, 10,000 deals.
+
+What the matched deal holds fixed, on 2,000 of D64's own deals
+  pairs in each unit: equal to the real units in 1.000 of the deals
+  failing drives with the object in each unit: equal to the real units in 1.000 of the deals
+  failing base twins in each unit: equal to the real units in 0.000 of the deals
+  words per description, summed over the pairs: equal to the real units in 0.000 of the deals
+  the pairs in the units are always the same ones: True; all seeds of a pair move together: by construction, a pair is one card
+  pairs that can change their unit: 40 of 40; on average 0.33 of the pairs keep it
+
+The road files: towns 1, weathers 2 (the commonest in 198 of 200 routes). So the town and the weather cannot make a link
+  two pairs share scenario of the twin: 23% of couples in one unit, 4% of couples in two
+  two pairs share scenario of the route with the object: 50% of couples in one unit, 0% of couples in two
+  two pairs share a place within 300 m: 1% of couples in one unit, 1% of couples in two
+
+A list from the trivial thing alone, beside the rest
+  the rest, K-means seeds 0 to 5                             score 0.129, margin +0.026, share 0.0002
+  the rest, K-means seeds 6 to 11                            score 0.123, margin +0.024, share 0.0004
+  words in the full text                                     score 0.084, margin +0.003, share 0.2547, 10 groups
+  words in the rest                                          score 0.080, margin +0.002, share 0.2965, 10 groups
+  failing drives with the object of the pair                 score 0.109, margin -0.000, share 1.0000, 6 groups
+  failing base twins of the pair                             score 0.104, margin -0.006, share 0.7416, 6 groups
+  seed of the drive                                          score 0.061, margin +0.002, share 0.1752, 5 groups
+  both failure counts                                        score 0.143, margin -0.001, share 0.4900, 10 groups
+  scenario of the twin                                       score 0.164, margin +0.036, share 0.0032, 10 groups
+  place on the map                                           score 0.112, margin +0.006, share 0.2436, 10 groups
+
+The rest under a stricter deal: pairs trade places only if they also agree in this thing
+  nothing more (D64's deal), seeds 0 to 5                    score 0.129, margin +0.026, share 0.0002, 40 pairs can move
+  nothing more (D64's deal), seeds 6 to 11                   score 0.123, margin +0.024, share 0.0002, 40 pairs can move
+  words in the full text, seeds 0 to 5                       score 0.129, margin +0.021, share 0.0017, 34 pairs can move
+  words in the full text, seeds 6 to 11                      score 0.123, margin +0.020, share 0.0024, 34 pairs can move
+  words in the rest, seeds 0 to 5                            score 0.129, margin +0.023, share 0.0009, 35 pairs can move
+  words in the rest, seeds 6 to 11                           score 0.123, margin +0.022, share 0.0012, 35 pairs can move
+  failing base twins, in two halves, seeds 0 to 5            score 0.129, margin +0.025, share 0.0003, 38 pairs can move
+  failing base twins, in two halves, seeds 6 to 11           score 0.123, margin +0.023, share 0.0002, 38 pairs can move
+  failing base twins, the exact number, seeds 0 to 5         score 0.129, margin +0.021, share 0.0029, 31 pairs can move
+  failing base twins, the exact number, seeds 6 to 11        score 0.123, margin +0.019, share 0.0024, 31 pairs can move
+  mean failing seed, seeds 0 to 5                            score 0.129, margin +0.026, share 0.0004, 40 pairs can move
+  mean failing seed, seeds 6 to 11                           score 0.123, margin +0.024, share 0.0001, 40 pairs can move
+  words, twins and seed, each in halves, seeds 0 to 5        score 0.129, margin +0.019, share 0.0058, 22 pairs can move
+  words, twins and seed, each in halves, seeds 6 to 11       score 0.123, margin +0.019, share 0.0017, 22 pairs can move
+  scenario of the twin, seeds 0 to 5                         score 0.129, margin +0.010, share 0.0448, 15 pairs can move
+  scenario of the twin, seeds 6 to 11                        score 0.123, margin +0.007, share 0.0692, 15 pairs can move
+  place, in quarters, seeds 0 to 5                           score 0.129, margin +0.020, share 0.0040, 27 pairs can move
+  place, in quarters, seeds 6 to 11                          score 0.123, margin +0.018, share 0.0062, 27 pairs can move
+  added after the first output: other lists under the deal that holds the twin's scenario fixed, with and without the number of failures
+  scenario and number: full, seeds 0 to 5                    score 0.151, margin +0.014, share 0.0046, 15 pairs can move
+  scenario and number: full, seeds 6 to 11                   score 0.151, margin +0.015, share 0.0046, 15 pairs can move
+  scenario and number: object words, seeds 0 to 5            score 0.167, margin +0.016, share 0.0133, 15 pairs can move
+  scenario and number: object words, seeds 6 to 11           score 0.172, margin +0.013, share 0.0133, 15 pairs can move
+  scenario and number: rest, seeds 0 to 5                    score 0.129, margin +0.009, share 0.0464, 15 pairs can move
+  scenario and number: rest, seeds 6 to 11                   score 0.123, margin +0.007, share 0.0710, 15 pairs can move
+  scenario and number: caption row                           score 0.170, margin +0.015, share 0.0088, 15 pairs can move
+  scenario and number: B3-behaviour                          score 0.147, margin +0.017, share 0.0133, 15 pairs can move
+  scenario only: full, seeds 0 to 5                          score 0.151, margin +0.020, share 0.0009, 32 pairs can move
+  scenario only: full, seeds 6 to 11                         score 0.151, margin +0.022, share 0.0004, 32 pairs can move
+  scenario only: object words, seeds 0 to 5                  score 0.167, margin +0.028, share 0.0001, 32 pairs can move
+  scenario only: object words, seeds 6 to 11                 score 0.172, margin +0.035, share 0.0001, 32 pairs can move
+  scenario only: rest, seeds 0 to 5                          score 0.129, margin +0.014, share 0.0096, 32 pairs can move
+  scenario only: rest, seeds 6 to 11                         score 0.123, margin +0.014, share 0.0056, 32 pairs can move
+  scenario only: caption row                                 score 0.170, margin +0.036, share 0.0001, 32 pairs can move
+  scenario only: B3-behaviour                                score 0.147, margin +0.034, share 0.0001, 32 pairs can move
+
+One text per route: 300 draws of one failing drive for each route. Every pair then has one drive, and all pairs in the units trade places
+  full: 101 texts, mean margin +0.042, median share 0.0005, a yes in 300 of 300
+  rest: 101 texts, mean margin +0.021, median share 0.0030, a yes in 265 of 300
+
+Near-identical descriptions: couples of drives by the cosine of their word weights
+  full: one route: mean 0.41, 2 of 437 at 0.8 or more; a route and its twin: mean 0.30, 0 of 330 at 0.8 or more; two pairs of one unit, with the object: mean 0.24, 0 of 1500 at 0.8 or more; two pairs of two units, with the object: mean 0.18, 0 of 7343 at 0.8 or more
+    identical texts in two drives: 0
+  rest: one route: mean 0.36, 0 of 437 at 0.8 or more; a route and its twin: mean 0.30, 0 of 330 at 0.8 or more; two pairs of one unit, with the object: mean 0.25, 0 of 1500 at 0.8 or more; two pairs of two units, with the object: mean 0.21, 0 of 7343 at 0.8 or more
+    identical texts in two drives: 0
+
+The road: rest likeness, counting only couples of pairs that do not share the thing named
+  drives with the object, nothing left out (D64's read): 0.249, dealt mean 0.223, share 0.0001, 121 couples of 40 pairs
+  drives with the object, scenario of the twin: 0.248, dealt mean 0.221, share 0.0001, 93 couples of 40 pairs
+  drives with the object, scenario of the route with the object: 0.239, dealt mean 0.218, share 0.0001, 60 couples of 40 pairs
+  drives with the object, a place within 300 m: 0.249, dealt mean 0.223, share 0.0001, 120 couples of 40 pairs
+  drives with the object, any of the three: 0.239, dealt mean 0.218, share 0.0001, 59 couples of 40 pairs
+  base twins, nothing left out (D64's read): 0.264, dealt mean 0.229, share 0.0040, 41 couples of 21 pairs
+  base twins, scenario of the twin: 0.249, dealt mean 0.217, share 0.0037, 27 couples of 21 pairs
+  base twins, scenario of the route with the object: 0.223, dealt mean 0.215, share 0.2158, 20 couples of 21 pairs
+  base twins, a place within 300 m: 0.264, dealt mean 0.228, share 0.0041, 41 couples of 21 pairs
+  base twins, any of the three: 0.223, dealt mean 0.212, share 0.1485, 20 couples of 21 pairs
+  added later, drives with the object of the pairs whose twin fails too, nothing left out (D64's read): 0.244, dealt mean 0.225, share 0.0097, 41 couples of 21 pairs
+  added later, drives with the object of the pairs whose twin fails too, scenario of the twin: 0.244, dealt mean 0.223, share 0.0066, 27 couples of 21 pairs
+  added later, drives with the object of the pairs whose twin fails too, scenario of the route with the object: 0.235, dealt mean 0.221, share 0.0466, 20 couples of 21 pairs
+  added later, drives with the object of the pairs whose twin fails too, a place within 300 m: 0.244, dealt mean 0.225, share 0.0102, 41 couples of 21 pairs
+  added later, drives with the object of the pairs whose twin fails too, any of the three: 0.235, dealt mean 0.221, share 0.0503, 20 couples of 21 pairs
+
+The rest's groups with no two pairs of a unit on a shared road: 300 draws
+  by scenario of the twin, seeds 0 to 5: 24.0 pairs left of 40, mean margin +0.014, median share 0.0072, a yes in 286 of 300
+    as many pairs of each unit left out at random (changed after the first output): mean margin +0.014, median share 0.0085, a yes in 263 of 300
+  by scenario of the twin, seeds 6 to 11: 24.0 pairs left of 40, mean margin +0.010, median share 0.0195, a yes in 246 of 300
+    as many pairs of each unit left out at random (changed after the first output): mean margin +0.011, median share 0.0155, a yes in 221 of 300
+  by any of the three, seeds 0 to 5: 13.0 pairs left of 40, mean margin +0.006, median share 0.0413, a yes in 171 of 300
+    as many pairs of each unit left out at random (changed after the first output): mean margin +0.006, median share 0.0380, a yes in 176 of 300
+  by any of the three, seeds 6 to 11: 13.0 pairs left of 40, mean margin +0.005, median share 0.0542, a yes in 141 of 300
+    as many pairs of each unit left out at random (changed after the first output): mean margin +0.005, median share 0.0480, a yes in 152 of 300
+
+Pairs in units whose two routes both fail: each drive with the object gets a rest of its own base twin. 300 draws
+  21 pairs in 7 units
+  their own rests, groups of all texts, seeds 0 to 5         score 0.073, margin +0.005, share 0.1274
+  their own rests, groups of all texts, seeds 6 to 11        score 0.077, margin +0.009, share 0.0230
+  their own object words, groups of all texts, seeds 0 to 5  score 0.083, margin +0.009, share 0.0330
+  their own object words, groups of all texts, seeds 6 to 11 score 0.092, margin +0.018, share 0.0007
+  their own full, groups of all texts, seeds 0 to 5          score 0.082, margin +0.010, share 0.0318
+  their own full, groups of all texts, seeds 6 to 11         score 0.083, margin +0.016, share 0.0007
+  base twins' rest in their place: mean margin +0.012, median share 0.0138, a yes in 262 of 300
+  base twins' object words in their place: mean margin +0.011, median share 0.0333, a yes in 206 of 300
