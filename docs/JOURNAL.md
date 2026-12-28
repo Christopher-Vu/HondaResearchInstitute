@@ -3,6 +3,36 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — Audit of D63, and every matched deal on H29's drives: the small share holds, but it does not single out the failure type
+
+D63 asks how large a lead two fixed lists of failing drives get when the failing route pairs are dealt at random among the failure types, as one deals cards. A **list** is a method's ranked groups of failing drives. The **share** is the part of the deals that reach the real lead.
+In the stricter, **matched** deal two pairs trade places only if they have equally many failing drives. On H29, the locked test on fresh TransFuser++ drives, 4 of 10,000 such deals reached the caption method's lead of +0.093 over the behaviour method. An independent reader checked D63 with their own code
+([report](../results/h21/code-audit-20261228-r56.md), [plan of the test](../results/h21/code-audit-20261228-r56/calibration-plan.md), committed before its code). Then the main session ran the audit's one command on H29's private drives
+([output](../results/h29/rehearsal-check/h29-exact-deal.txt)). Everything here is measured, and done after the locked results were known. No locked word changes.
+
+**What the audit found**
+
+- **The deals do what the text says, and the shares hold.** Three programs give the same scores. With a million deals for each lead, no share on the SimLingo pools changes in a way that matters. One printed number was off: captions on seeds 30 and 31 read 0.3% in both deals, not 0.2%.
+- **The matched deal had hardly been tested.** D63's check used made-up lists with which it could hardly fail. The audit built lists from the real drives' features that follow routes, or how often a route fails, but no type. A share of 0.05 or less should then come in 5% of tries, and for lists that follow
+  routes it came in 4.5% to 5.7%.
+- **It has one weak point.** On small pools like H29's, with a list that strongly follows how often a route fails, the rate was 7.2%, and 7.4% in a second reader's recount. Shares of 0.001 or less then come about twice as often as they should. The cause is that the deal ignores failures of the **base twins**, which are
+  the same routes without the unseen situation. The real caption groups on SimLingo follow this much less.
+- **The audit's test has its own failure.** It was meant to show again that D63's first deal is too generous on seeds 27 to 31, and it did not. So it is weaker evidence than planned.
+
+**What the run on H29's drives said** (07:26 PST, once, after the rule for reading it was public)
+
+- **The share stays 0.0005.** Every distinct matched deal was scored once, so this number has no random error now. The deals give a lead of +0.039 on average. When base twins are matched too the share is below 0.01.
+- **It does not rest on the four places that the behaviour method wastes.** Its list of ten groups holds two near copies and two groups of one route. Without them the lead is +0.048, and 0.014 of the deals reach it. But the usual 95% interval of that lead is [-0.033, 0.126], which includes 0. The study has to say both.
+- **Captions are still not shown to beat the infraction log,** a rival that uses only the logged rule breaks. The lead is +0.050 with a share of 0.020, and its interval includes 0. The infraction log leads the behaviour method too (share 0.003).
+
+**What a small share means.** The deal breaks everything that drives of one type have in common. So the share ties the lead to something that they share. That can be the road or the inserted object, and not only the failure type. In the audit's test, lists that follow only the road got a small share a little too often (5.8% to 6.5% of tries), which is weak evidence for the road. The study's texts said "failure types" too freely, and now say this.
+
+**What changed in the texts.** The audit made ten proposals. The mock paper (still 35 pages, body ending on page 9), the reports of H29 and D63, the findings, the research page and the poster now carry them; the end of the audit's report says what became of each. "Random failure types" became "failures dealt at random among the failure types", because the
+types are real and only the dealing is random. A second reader of these texts gave the base-twin shares more coarsely, because the finer ones gave away a number that the study withholds ([what broke](WHAT_BROKE.md)). The ledger counts the audit as look 30 at H28's drives, and the paper now counts eleven code audits. It still counts 62 checks made after the results, because an audit's rereading belongs to the check it rereads.
+
+**Left open.** The same check on the three test pools, which carry the main finding, needs Chris's group files. The side draft's text has two small changes, but its PDF was not rebuilt. The audit's count of how often two pairs of one type
+share a base scenario (97 of 275, against 86 of 4,675 for other pairs) was repeated by a second reader; the paper prints no number for it.
+
 ## 2026-12-28 — Review round 69: the mock paper now says that its first finding rests on a rule nobody has tested where it matters
 
 A round of hostile review read the mock NeurIPS paper from start to end ([report](../results/h21/review-20261228-r69.md)). It looked hardest at the checks added since the last round. Nothing new was computed. No locked

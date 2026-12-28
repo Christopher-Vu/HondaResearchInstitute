@@ -8,6 +8,14 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-28 — Shares with three decimals gave away the number that the same file withheld
+
+Expected: the totals of code audit r56's run on H29's drives say nothing about how the 16 failing pairs split over the units, because the file leaves out the number of distinct deals and rounds the shares. What happened: the
+deal that also matches base twins has few distinct outcomes. So each of its shares is a multiple of one small fraction, and a column of them gives the number away. The landing's author saw it before anything was pushed. What we did: that block of
+`results/h29/rehearsal-check/h29-exact-deal.txt` now has coarse shares, and the texts say "below 0.01". Lesson: rounding hides a count only if the count is large beside the rounding. Before private totals are committed, ask what a whole column of them gives away together.
+
+---
+
 ## 2026-12-28 — The stricter deal has a soft spot too: it ignores failing base twins, and its first check could not show that
 
 Expected: the matched deal, which lets two route pairs trade failure types only if they have equally many failing drives, gives a share of 0.05 or less in about 5% of tries for lists that know no type. D63's check
@@ -15,7 +23,7 @@ said so. What happened (code audit r56, measured, `results/h21/code-audit-202612
 drives' features the rate is 4.5% to 5.7% for lists that follow routes, but 7.2% on small pools when one list strongly follows how often a pair fails. The cause is the failing base twins (the same routes without the unseen
 situation). They sit in the lists, a list can follow how often they fail, and the deal does not match them. The audit's own test also missed something: it was meant to see the fault of the first deal again on seeds 27 to 31, and did not. The audit also said that shares as small as 0.001
 show no excess, from 4,000 tries. The second reader's 24,000 tries show about twice as many as there should be (50, where 24 are due). What we did: nothing changes in the share that is quoted. The real caption groups on SimLingo follow how often a pair fails much less than
-that worst case, and a share of 0.0005 is rare even there. The report proposes wording and gives one command for H29's private drives. Lesson: before trusting a calibration check, ask which fault it could show at all, and whether it has enough tries to show it at the level that is quoted.
+that worst case, and a share of 0.0005 is rare even there. The report proposes wording and gives one command for H29's private drives. That command was run the same day: the share is 0.0005 again, and below 0.01 with failing base twins matched too (`results/h29/rehearsal-check/report.md`). Lesson: before trusting a calibration check, ask which fault it could show at all, and whether it has enough tries to show it at the level that is quoted.
 
 ---
 
