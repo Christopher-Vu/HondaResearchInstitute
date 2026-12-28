@@ -1,0 +1,99 @@
+Run on 2026-12-28 from 09:22 to 09:25 PST with the program of commit 60f14ec4. All numbers are measured. D64 is post hoc and descriptive: this recount chooses nothing, and the plan's word stands.
+A first run (3dfbdb3a, 09:18 to 09:21 PST) gave the same values. After it these lines were added: the word without the anchor's margin, the rest likeness on other deals, and the counts in brackets.
+
+What it shows, for K-means seeds 0 to 5 and 6 to 11:
+1. 28 of the 30 lines compared are equal to h29.txt, the word and the lead's word among them. The two others are the rest by clause. Its groups change with rounding in 20 of 20 tries, so that row of h29.txt cannot be repeated and no word uses it.
+2. With seeds 6 to 11 the anchor is missed narrowly: the full text's margin is 0.483 of the caption row's, and the plan asks for 0.5. The word `cannot tell` does not hang on that miss.
+   Without that limit seeds 6 to 11 give `both` and seeds 0 to 5 `vehicles or traffic`. These are two different words, and the plan then also says `cannot tell`.
+   20 other sets of six seeds give `cannot tell` 12 times, `both` (or `rest follows`) 6 times and `vehicles or traffic` 2 times. So on this pool the word depends on the K-means seeds.
+3. Rounding changes no group of the full text, the object words, the rest or the rest with traffic.
+4. The lead's word holds with seeds 6 to 11 and with other deals and draws, but not firmly. With seeds 0 to 5 the matched share fails and the interval passes. With seeds 6 to 11 the share passes and the interval
+   starts at -0.0003, so that 12 of 20 other sets of deals and draws give `lead without the object words`. So do 5 of 20 other sets of K-means seeds. "Not shown" is not "absent".
+
+H29, a recount of D64's one private run by the second reader's own program, which imports nothing from the repository (second_read.py private). Totals only.
+"=": h29.txt has the same line, to the last printed digit. "!": it does not. Shares from deals are cut off at 0.001. Table rows have h29.txt's columns.
+
+check line: equal
+= the caption row sorted these descriptions: yes
+= new words: 0.8%
+= word: cannot tell
+= lead: lead not shown without them
+
+K-means seeds 0 to 5, the plan's random streams
+= | caption row | 0.165 | +0.047 | 0.001 or less |  | +0.093 [0.035, 0.146] | 0.001 or less | 0.264, +0.080, 0.001 or less |
+= | B3-behaviour | 0.072 | -0.006 | 0.726 |  |  |  | 0.164, -0.002, 0.509 |
+= | full | 0.147 | +0.033 | 0.001 or less |  | +0.075 [0.030, 0.123] | 0.001 | 0.290, +0.072, 0.001 or less |
+= | object words | 0.155 | +0.039 | 0.001 or less | +0.008 [-0.030, 0.045] | +0.083 [0.031, 0.139] | 0.001 or less | 0.266, +0.056, 0.013 |
+= | rest | 0.097 | +0.006 | 0.117 | -0.050 [-0.082, -0.013] | +0.026 [0.001, 0.059] | 0.119 | 0.181, +0.023, 0.063 |
+= | rest with traffic | 0.097 | +0.009 | 0.048 | -0.050 [-0.080, -0.010] | +0.025 [-0.005, 0.065] | 0.068 | 0.200, +0.014, 0.200 |
+! | rest by clause | 0.075 | +0.005 | 0.066 | -0.072 [-0.111, -0.031] | +0.004 [-0.026, 0.037] | 0.142 | 0.096, +0.001, 0.428 |
+= word of these seeds: vehicles or traffic; anchor holds
+= random cuts: mean margin +0.028, cut share 0.001
+= full text minus caption row -0.018 [-0.062, 0.025]; lists alike 0.47, caption row with itself 0.93
+= half strength: found in 64.7% of tries, mean margin +0.019
+= road: same group 0.41, shuffled 0.12, passes
+= rest likeness: share 0.030
+= twin likeness: not read
+deals as the truth: passes
+lead's word with these seeds: lead not shown without them
+anchor: the full text's margin 0.0326 against half of the caption row's 0.0237, so 0.686 of the caption row's where 0.5 is needed (+0.0088); its share 0.001 or less
+shares against 0.05: rest 0.117, rest with traffic 0.048, object words 0.001 or less
+lead of the full text: the interval starts at +0.0297 (above 0 is needed), matched share 0.001
+lead of the rest text: the interval starts at +0.0010 (above 0 is needed), matched share 0.119
+word of these seeds if the anchor asked for no margin: vehicles or traffic
+
+K-means seeds 0 to 5, fresh streams: 100,000 other deals, 10,000 other pair draws, 1,000 other random cuts
+word of these seeds: vehicles or traffic; lead's word: lead not shown without them; cut share 0.001, half strength found in 67.2%
+anchor: the full text's margin 0.0326 against half of the caption row's 0.0237, so 0.687 of the caption row's where 0.5 is needed (+0.0089); its share 0.001 or less
+shares against 0.05: rest 0.118, rest with traffic 0.046, object words 0.001 or less
+lead of the full text: the interval starts at +0.0275 (above 0 is needed), matched share 0.001
+lead of the rest text: the interval starts at +0.0009 (above 0 is needed), matched share 0.113
+rest likeness: share 0.028
+20 other sets of the plan's size (10,000 deals, 2,000 draws): word: `vehicles or traffic` 20; lead's word: `lead not shown without them` 20 (the rest's lead: interval above 0 in 20, matched share 0.05 or less in 0)
+
+K-means seeds 6 to 11, the plan's random streams
+= | caption row | 0.165 | +0.047 | 0.001 or less |  | +0.093 [0.035, 0.146] | 0.001 or less | 0.264, +0.080, 0.001 or less |
+= | B3-behaviour | 0.072 | -0.006 | 0.726 |  |  |  | 0.164, -0.002, 0.509 |
+= | full | 0.134 | +0.023 | 0.001 or less |  | +0.062 [0.020, 0.116] | 0.003 | 0.261, +0.043, 0.028 |
+= | object words | 0.145 | +0.034 | 0.001 or less | +0.011 [-0.014, 0.034] | +0.073 [0.028, 0.130] | 0.001 or less | 0.249, +0.044, 0.050 |
+= | rest | 0.106 | +0.015 | 0.001 or less | -0.028 [-0.073, -0.000] | +0.034 [-0.000, 0.066] | 0.002 | 0.211, +0.029, 0.015 |
+= | rest with traffic | 0.096 | +0.008 | 0.032 | -0.038 [-0.077, -0.010] | +0.024 [-0.009, 0.059] | 0.060 | 0.208, +0.029, 0.005 |
+! | rest by clause | 0.076 | +0.005 | 0.055 | -0.058 [-0.099, -0.026] | +0.004 [-0.024, 0.036] | 0.122 | 0.095, +0.004, 0.224 |
+= word of these seeds: cannot tell; anchor fails
+= random cuts: mean margin +0.027, cut share 0.005
+= full text minus caption row -0.031 [-0.072, 0.016]; lists alike 0.50, caption row with itself 0.93
+= half strength: found in 59.1% of tries, mean margin +0.014
+= road: same group 0.40, shuffled 0.11, passes
+deals as the truth: passes
+lead's word with these seeds: lead not shown without them
+anchor: the full text's margin 0.0229 against half of the caption row's 0.0237, so 0.483 of the caption row's where 0.5 is needed (-0.0008); its share 0.001 or less
+shares against 0.05: rest 0.001 or less, rest with traffic 0.032, object words 0.001 or less
+lead of the full text: the interval starts at +0.0197 (above 0 is needed), matched share 0.003
+lead of the rest text: the interval starts at -0.0003 (above 0 is needed), matched share 0.002
+word of these seeds if the anchor asked for no margin: both
+
+K-means seeds 6 to 11, fresh streams: 100,000 other deals, 10,000 other pair draws, 1,000 other random cuts
+word of these seeds: cannot tell; lead's word: lead not shown without them; cut share 0.007, half strength found in 60.7%
+anchor: the full text's margin 0.0230 against half of the caption row's 0.0237, so 0.484 of the caption row's where 0.5 is needed (-0.0008); its share 0.001 or less
+shares against 0.05: rest 0.001 or less, rest with traffic 0.032, object words 0.001 or less
+lead of the full text: the interval starts at +0.0198 (above 0 is needed), matched share 0.002
+lead of the rest text: the interval starts at -0.0004 (above 0 is needed), matched share 0.001
+20 other sets of the plan's size (10,000 deals, 2,000 draws): word: `cannot tell` 20; lead's word: `lead without the object words` 12, `lead not shown without them` 8 (the rest's lead: interval above 0 in 12, matched share 0.05 or less in 20)
+
+Each weight times 1 +- 1e-15, 20 times: lowest and highest value
+  seeds 0 to 5, full: all six runs keep their groups in 20 of 20; score 0.147 to 0.147, margin +0.033 to +0.033, share 0.001 or less to 0.001 or less, at 0.05 or less in 20
+  seeds 0 to 5, object words: all six runs keep their groups in 20 of 20; score 0.155 to 0.155, margin +0.039 to +0.039, share 0.001 or less to 0.001 or less, at 0.05 or less in 20
+  seeds 0 to 5, rest: all six runs keep their groups in 20 of 20; score 0.097 to 0.097, margin +0.006 to +0.006, share 0.117 to 0.117, at 0.05 or less in 0
+  seeds 0 to 5, rest with traffic: all six runs keep their groups in 20 of 20; score 0.097 to 0.097, margin +0.009 to +0.009, share 0.048 to 0.048, at 0.05 or less in 20
+  seeds 0 to 5, rest by clause: all six runs keep their groups in 0 of 20; score 0.067 to 0.078, margin -0.002 to +0.007, share 0.025 to 0.700, at 0.05 or less in 4
+  seeds 6 to 11, full: all six runs keep their groups in 20 of 20; score 0.134 to 0.134, margin +0.023 to +0.023, share 0.001 or less to 0.001 or less, at 0.05 or less in 20
+  seeds 6 to 11, object words: all six runs keep their groups in 20 of 20; score 0.145 to 0.145, margin +0.034 to +0.034, share 0.001 or less to 0.001 or less, at 0.05 or less in 20
+  seeds 6 to 11, rest: all six runs keep their groups in 20 of 20; score 0.106 to 0.106, margin +0.015 to +0.015, share 0.001 or less to 0.001 or less, at 0.05 or less in 20
+  seeds 6 to 11, rest with traffic: all six runs keep their groups in 20 of 20; score 0.096 to 0.096, margin +0.008 to +0.008, share 0.032 to 0.032, at 0.05 or less in 20
+  seeds 6 to 11, rest by clause: all six runs keep their groups in 0 of 20; score 0.068 to 0.076, margin +0.001 to +0.006, share 0.023 to 0.355, at 0.05 or less in 3
+
+20 other sets of six K-means seeds (12 to 131), the plan's deals and draws. No random cuts were made, so `both` stands for `both` or `rest follows`
+word: `cannot tell` 12, `both` 6, `vehicles or traffic` 2; lead's word: `lead not shown without them` 15, `lead without the object words` 5 (the rest's lead: interval above 0 in 11, matched share 0.05 or less in 8)
+anchor: the full text's margin is 0.37 to 0.90 of the caption row's, median 0.55, and at least 0.5 in 14 of 20
+share of 0.05 or less in: full 20, object words 20, rest 10, rest with traffic 2 of 20
+margins, lowest to highest: full +0.018 to +0.043, object words +0.019 to +0.034, rest +0.002 to +0.020, rest with traffic -0.001 to +0.017; the rest's is below the full text's in 20
