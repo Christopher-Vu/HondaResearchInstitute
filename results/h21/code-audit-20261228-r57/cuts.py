@@ -1,7 +1,7 @@
 """Code audit r57, part 4: does "losing the object's words costs more" hang on how the random cuts are drawn?
 
     export OMP_NUM_THREADS=2 PYTHONPATH=src; A=results/h21/code-audit-20261228-r57; P=/opt/miniconda3/bin/python
-    $P $A/cuts.py run first; $P $A/cuts.py run second; $P $A/cuts.py seeds; $P $A/cuts.py keep    # about 40 minutes with one process; writes cuts/*.json
+    $P $A/cuts.py run first; $P $A/cuts.py run second; $P $A/cuts.py seeds; $P $A/cuts.py keep; $P $A/cuts.py tie    # about 80 minutes with one process; writes cuts/*.json
     $P $A/cuts.py show > $A/cuts.txt
 """
 import json
@@ -182,6 +182,37 @@ def keep() -> None:
     save("keep", out)
 
 
+def tie() -> None:
+    """Added after the results: the tie to the route beyond chance of the words that each cut took (the same random numbers again, no groups)."""
+    out = {}
+    for which in CUTS:
+        cutter = Cutter(base.source("s27_31", which))
+        beyond = cutter.bound - cutter.frequency / len(cutter.src.words)
+        mean = lambda stems: float(np.average(beyond[stems], weights=cutter.share[stems]))
+        best = cutter.enough(cutter.free[np.argsort(-beyond[cutter.free])], cutter.share, cutter.target)
+        cuts = []
+        for k, kind in enumerate(KINDS):
+            for i in range(CUTS[which]):
+                cutter.cut(kind, base.rng(4, which == "second", k, i))
+                cuts.append(mean(cutter.taken))
+        out[which] = {"listed": mean(cutter.names), "highest": mean(best), "cuts": np.reshape(cuts, (len(KINDS), -1)).tolist()}
+    save("tie", out)
+
+
+def show_tie() -> None:
+    found = json.loads((OUT / "tie.json").read_text())
+    print("\nAdded after the results: how tied to their route the taken words are, beyond chance (mean over their weight)")
+    for which, tied in found.items():
+        margins = [json.loads((OUT / f"{which}-{k}.json").read_text()) for k in range(len(KINDS))]
+        print(f"  {which} descriptions: listed words {tied['listed']:.2f}; the highest that unlisted words of that weight can reach {tied['highest']:.2f}; " + ", ".join(f"{kind} {np.mean(t):.2f}" for kind, t in zip(KINDS, tied["cuts"])))
+        for s, name in enumerate(("0 to 5", "6 to 11")):
+            x, y = np.concatenate(tied["cuts"]), np.concatenate([np.array(m["cuts"])[:, s] for m in margins])
+            fits = [np.polyval(np.polyfit(x[pick], y[pick], 1), tied["listed"]) for pick in base.rng(4, 5, s).integers(len(x), size=(2000, len(x)))]
+            slope = np.polyfit(x, y, 1)
+            print(f"    seeds {name}: margin falls by {-slope[0] / 10:.4f} for each 0.1 of tie; the line read at the listed words' value (an extrapolation) {np.polyval(slope, tied['listed']):+.3f} "
+                  f"[{np.percentile(fits, 2.5):+.3f}, {np.percentile(fits, 97.5):+.3f}], the rest {margins[0]['rest'][s]:+.3f}")
+
+
 def show() -> None:
     print("Measured. H28, seeds 27 to 31, locked score, margins over the first 2,000 of D64's deals. 'as low': the cut's margin is at or below the rest's\n")
     for which in CUTS:
@@ -209,7 +240,9 @@ def show() -> None:
         for k in (0, 4):
             got = np.array(found[KINDS[k]])
             print(f"  {KINDS[k]}: mean {got.mean():+.3f}, highest {got.max():+.3f}; {np.sum(got >= found['object words'] - base.TIE)} of {len(got)} as high as the object words")
+    if (OUT / "tie.json").exists():
+        show_tie()
 
 
 if __name__ == "__main__":
-    {"run": lambda: run(sys.argv[2]), "seeds": seeds, "keep": keep, "show": show}[sys.argv[1]]()
+    {"run": lambda: run(sys.argv[2]), "seeds": seeds, "keep": keep, "tie": tie, "show": show}[sys.argv[1]]()

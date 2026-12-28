@@ -192,7 +192,8 @@ def the_road(src, roads, card_road, table, count, rest, dealt, of_text) -> None:
     labels, units, inside = src.table.labels, len(src.units), src.table.labels >= 0
     print("\nThe road: rest likeness, counting only couples of pairs that do not share the thing named")
     shared = {name: found[np.ix_(card_road, card_road)] for name, found in (roads.shared | {"any of the three": roads.any}).items()}
-    for who, use in (("drives with the object", src.unseen), ("base twins", ~src.unseen)):
+    twin_fails = np.array([p >= 0 and np.any((src.pair == p) & ~src.unseen) for p in src.pair])
+    for who, use in (("drives with the object", src.unseen), ("base twins", ~src.unseen), ("added later, drives with the object of the pairs whose twin fails too", src.unseen & twin_fails)):
         for name, kept in {"nothing left out (D64's read)": np.zeros_like(shared["any of the three"]), **shared}.items():
             found = likeness(src, use, ~kept, src.weights[d64.REST], dealt)
             print(f"  {who}, {name}: " + ("no couple left" if found is None else f"{found['value']:.3f}, dealt mean {found['mean']:.3f}, share {found['share']:.4f}, {found['couples']} couples of {found['pairs']} pairs"))

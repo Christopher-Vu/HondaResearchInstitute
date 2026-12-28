@@ -86,3 +86,13 @@ Names or hints among the left-over content words with the object: 15% of them. T
 ## Limits known now
 
 This is one more look at H28's drives after their results. The three test pools are not here. The shuffled texts are SimLingo's, so part 1 says nothing about how TF++'s descriptions behave, only about the pool's shape. No number by failure type is made.
+
+## Added after results were seen (10:35 PST)
+
+These follow-ups were written after the numbers they follow. They explain, and none of them takes back a part of the plan.
+
+- **Part 2.** The first output showed that the scenario of the base twin alone gives a list with the rest's margin, and that the rest loses its yes in one of two reads when the deal also holds that scenario fixed. Added: the same deal for the other lists (so that few movable pairs can be told from no link), and the deal that holds the
+  scenario and not the number of failures. For the draws with no two pairs of a unit on one road, the pairs left out at random are now taken unit by unit, which is the fair comparison. For the twin texts: the same pairs' own full texts and object words.
+  The likeness of the base twins went away without couples that share a scenario, so the drives with the object are now read on the same pairs too.
+- **Part 4.** The unlisted words cannot match the listed ones in how they are bound to a route (0.46 was reached, 0.60 is needed), and this number also grows with how common a word is. Added: the same number minus the share of all drives that hold the word (**tie to the route beyond chance**), what the
+  unlisted words can reach at most, and a straight line of margin on it over the cuts, read at the listed words' value. That is an extrapolation and is called so.
