@@ -159,7 +159,7 @@ to match published facts, and not to reach a rate.
 
 **Order:** this plan, then the program and its test, then the gate, then the grid whatever the gate says, then the report. A second reader checks the report before a sentence of the paper changes.
 
-## Added before the first run (2026-12-28, 14:41 PST, before any D67 code is committed and before any D67 number is known)
+## Added before the first run (2026-12-28, 14:36 PST, before any D67 code is committed and before any D67 number is known)
 
 The plan left these points open, so the program could have been built in more than one way. They are fixed here. No word, threshold, grid cell or seed above changes.
 
