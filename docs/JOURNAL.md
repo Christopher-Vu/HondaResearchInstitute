@@ -3,6 +3,36 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — H29's word "replicates" says little; the size of its lead still says something
+
+H29 is the locked test on fresh TransFuser++ drives. In it, the caption method (failures grouped by descriptions of the camera images) led B3-behaviour (failures
+grouped by speed and logged infractions) by +0.093 [0.035, 0.146] (measured), and the locked rule reads `replicates` when that interval is above 0. One thing was
+left unexplained. In a rehearsal on made-up drives, where neither method knew anything, the same rule had said `replicates` 20 times out of 20. This session found out why, and what
+it means for H29 ([report](../results/h29/rehearsal-check/report.md)). It was done after the result was seen, so it is descriptive. How to read the run on H29's drives was public before it ran.
+
+- **The flaw is not in H29's drives.** The made-up drives had scattered infractions in a way that pushed B3-behaviour below random groups. On H29's real drives two failures of one route pair
+  share an infraction 0.77 of the time, against 0.39 for different pairs (0.23 and 0.33 in the rehearsal), and B3-behaviour beats its own shuffled list 200 times out of 200.
+- **The rule still leans toward captions.** The two methods' groups differ in size and overlap, and that alone can put the interval above 0. On H29's drives, with no signal in either method, the rule
+  says `replicates` in 96 of 200 tries, with leads of at most +0.021. With both real lists kept and the failing pairs dealt at random into made-up failure types, it says it in 160 of 200.
+- **The size holds up better.** Those 160 come with a mean lead of +0.038 and a highest of +0.075. None of the 200 reaches +0.093, which as a one-sided permutation test is at most 1 in 201.
+  So the lead should be read beside +0.038, not beside 0. The +0.038 is not "the part that recognising routes causes", because dealing changes more than one thing.
+- **What it does not show.** The describer may still win only because it names the object that Fail2Drive placed on the road. The three test pools, on which the paper's first finding rests, have had
+  neither this check nor the check of the rival's wasted places; both need Chris's group files. The rate changes with the pool: on H28's three pools the two counts are 69 and 33 of 600.
+- **What changed.** No locked word changes. The mock paper's abstract, first finding, limits and appendix, H29's report, the findings, the research page and the poster no longer let the word stand
+  alone. The paper now prints 61 checks made after a result was seen. The check also counts as the 28th look at H28's pools, and its row went into the
+  [list of looks](../results/h21/review-20261228-r68.md) before the paper used it. The story of the flaw is in `docs/WHAT_BROKE.md`.
+
+**Code audit r55 landed in the same session** ([report](../results/h21/code-audit-20261228-r55.md)). An agent that wrote neither D61 nor D62 counted both again with its own program. D61 simulates
+the interval for d, the gap between two methods' margins over random groups. D62 counts the wasted places in each method's list. The call is to keep both, with corrections in wording.
+
+- **The numbers hold.** All 1,600 of D61's simulated pools and all 3,696 values of D62 come out equal (measured), with programs that use no code from the repository.
+- **"Too wide" was too strong.** The D61 entry further down this page says that the interval is, if anything, too wide. It holds 0 too often in all 16 cells, but it is wider than needed in 14. In the other two its width
+  fits, and it leans toward 0. The paper now says "covers too often, not too rarely".
+- **D61 says little about its main case on H27's drives.** There the real interval against B3-behaviour is wider than all 400 simulated ones, mostly because B3-behaviour has a group of one route, which the
+  simulation breaks up.
+- **D62's report** quoted an older study on intervals too broadly, and that line is fixed.
+- **Tests.** Nineteen test files failed on a machine without the H21b or H27 drives. They now skip there, and still run where the data is.
+
 ## 2026-12-28 — D62: the rival's wasted places matter less on the SimLingo drives
 
 A method hands in a ranked list of groups of failures, and the score counts its first ten. H29 (below) found that four of the main rival's ten
