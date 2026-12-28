@@ -129,7 +129,8 @@ was 2,300 SU.
   that lead's interval includes 0.
 - The routes are the test pool's. Only the traffic is new, so this says nothing about new routes or other models.
 - The frames show the inserted object that defines each failure type, and about two thirds of the group names match a type word. The win can
-  mean that the describer named the object. It says nothing about the driving model's insides.
+  mean that the describer named the object. It says nothing about the driving model's insides. Post hoc (D64, `results/h21/d64-object-words/report.md`), simple word groups made from these descriptions lead B3-behaviour by +0.075 [0.030, 0.123],
+  and that lead is not shown once the words for things and vehicles are cut (+0.026 [0.001, 0.059], matched share 0.119), so this win may not be read as understanding the failure.
 - The lead rests on 16 failing pairs. The interval holds the groups, units and descriptions fixed, and the study's own check found no interval
   method that is calibrated at 100 pairs when the rows are fit again (`results/h21/paired-gap-double-bootstrap/`).
 - The seeds, the shared fit, the installed packages and the route to the model all changed from the test pool. H29 cannot say what each did.

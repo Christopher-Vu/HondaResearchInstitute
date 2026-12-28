@@ -94,4 +94,5 @@ the laptop (`~/autoresearch-local/data/results/h28-captions/`), as the closed-lo
 - The calls went through the command line, not the Batch API used for the test pools. The prompts, model and effort are the same, but the command line adds one neutral
   system line and some account and machine details. The effect of this on the score was not measured.
 - The outcomes and the other rows' scores were already read when the plan was locked. No caption or frame was.
-- The frames show the inserted object that defines each type, as in every caption result here.
+- The frames show the inserted object that defines each type, as in every caption result here. Post hoc (D64, `results/h21/d64-object-words/report.md`), groups made from these descriptions still follow the types on seeds 27 to 31 without the words for things and vehicles,
+  but what is left may describe the road, and no caption lead is shown on this pool.
