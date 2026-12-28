@@ -124,3 +124,10 @@ type, a number for one unit, how the pairs split over the units, how many distin
 
 `results/h21/d66-test-pool-checks/run.py` and `tests/test_d66_test_pool_checks.py`. One command for the three pools, on a processor with no graphics card. The time is measured on H28's pool and given for the test pools as an estimate. The report on H28's reproduction is the
 test's result. The outputs of the test pools go to a report only after Chris has run the command and agreed to share them.
+
+## Added after the program was written
+
+- **One number of H28's was shown against this plan** (2026-12-28, about 13:05 PST). A first version of the test compared the matched share of a single row with the second reader's stored count, which comes from another random stream. It failed on seeds 27 to 29, and the failure message showed
+  one count of deals for the caption row that is stored nowhere. It is not repeated here, no word of D63 depends on it, and nothing uses it. That comparison was taken out, and a failing test now shows names only. So the matched share of one row alone is
+  checked on H28 for its scores and its deals (they are the lead's own) and not for its count.
+- **Each stop also covers** a failing pair in two units, which D63's code refuses.
