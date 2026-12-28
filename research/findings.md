@@ -21,7 +21,7 @@ and the files tagged inline. This file only says what they mean together; every 
    differently, which does not show that the models differ. The table by type is private until Chris agrees.
    Post hoc (D62, protocol 7a91cbdc, measured, `results/h21/d62-wasted-list-places/report.md`; it is in the NeurIPS mock paper): by the
    rule of H29's list check B3-behaviour wastes 1 to 4 of its ten places on the five SimLingo pools stored here, and m23 and captions
-   none. Without them 1 of the 4 leads over B3-behaviour that were above 0 no longer is (B3-infraction on seeds 30 and 31, now +0.031
+   (stored on three of the pools) none. Without them 1 of the 4 leads over B3-behaviour that were above 0 no longer is (B3-infraction on seeds 30 and 31, now +0.031
    [-0.001, 0.068]), and H28's caption lead goes from +0.021 to +0.007 [-0.029, 0.049]. No locked word changes, and the three test
    pools are still unchecked.
    On five fresh SimLingo seeds (27 to 31, H28, locked first) the lead is +0.021 [-0.027, 0.062], `not_shown`, and a second set of
