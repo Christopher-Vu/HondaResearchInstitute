@@ -158,3 +158,18 @@ gate and 13 for the grid, so about 19 minutes, and under 4 minutes for the longe
 to match published facts, and not to reach a rate.
 
 **Order:** this plan, then the program and its test, then the gate, then the grid whatever the gate says, then the report. A second reader checks the report before a sentence of the paper changes.
+
+## Added before the first run (2026-12-28, 14:41 PST, before any D67 code is committed and before any D67 number is known)
+
+The plan left these points open, so the program could have been built in more than one way. They are fixed here. No word, threshold, grid cell or seed above changes.
+
+| Open point | Fixed as | Why |
+|---|---|---|
+| Which failing drives have a type to name (columns E and F) | Only drives with the object. A failing twin names its pair with the usual chance, or nothing shared | A twin has no object, and the scorer counts no twin in a unit |
+| The "other drives" on which the remaining failures fall | Every twin, and the drives with the object of types that are not units | A failing drive with the object of a unit's type would put its pair behind the unit, and the number of pairs would no longer be the published one |
+| How the pairs behind the units are dealt | A random set of the drawn types' pairs, drawn again until every unit has its two (or three) | "At random, at least two for each unit" allows several ways |
+| Where a split of the rival's largest group falls | At a random rank on the line. Drives at the same place stand side by side in random order, so a split can go through them. A peel takes a random drive | "At a random point" can mean a rank or a place |
+| The order of a caption run's groups | Largest first, and an empty group is left out | As in the study's caption lists |
+| What one lead of the dial is | One pool, one pair of lists, no shuffles: 300 leads for each number of peels | "300 made-up pools" |
+| "Inside the middle 90%" and "the highest median" | Between the 5th and the 95th percentile of the 60 counts, ends included. H29's median must be above each of the other three, and a tie is not enough | A tie would say that the pools do not explain why H29 is worse |
+| How the grid is read if neither line is `alike` | Both questions are read on all four columns, and the report says beside each word that no number goes into the body | The plan only says that the grid stays in the report, marked so |
