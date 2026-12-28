@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 13:55 (D66 is planned and waits for Chris: one command for five checks of Finding 1 on the test pools, nothing read; before that, consistency round 19 traced about 2,400 printed claims and fixed 39 sentences, none of them a score, and a second reader corrected some of the fixes; before that, code audit r57 kept D64 and both of its words, D65 stays a draft plan with the advice not to run it, and its power estimate is look 33 at H28's pool; review r70 scores the mock paper 4 of 10)
+Last updated: 2026-12-28 PT 14:20 (H29's overall result and two requests to Chris are posted on issue 9; D66 is planned and waits for Chris: one command for five checks of Finding 1 on the test pools, nothing read; before that, consistency round 19 traced about 2,400 printed claims and fixed 39 sentences, none of them a score, and a second reader corrected some of the fixes; before that, code audit r57 kept D64 and both of its words, D65 stays a draft plan with the advice not to run it, and its power estimate is look 33 at H28's pool; review r70 scores the mock paper 4 of 10)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -29,7 +29,7 @@ Last updated: 2026-12-28 PT 13:55 (D66 is planned and waits for Chris: one comma
 - [ ] **H29:** say whether a table by failure type may be published. For the control and the power check, share the TF++ test pool's caption
   frames, its mapping and the four files of step 1 (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`, "Who does what").
 - [ ] **D66:** run one command on the three test pools, or share the files that it names, and say whether its output (totals only) may be published. Plan, files and command:
-  `docs/research/experiments/d66-test-pool-checks/protocol.md`. Nothing has been read there.
+  `docs/research/experiments/d66-test-pool-checks/protocol.md`. Nothing has been read there. Asked on issue 9 on 2026-12-28 at 14:17 PST with Jerry's yes ([post](https://github.com/Christopher-Vu/HondaResearchInstitute/issues/9#issuecomment-8166093783)), together with a table of the released model's development drives in the closed-loop test (for the failure rate per target).
 - [ ] Rotate the Anthropic API key (captioning is done; ~$17.70 of $70 spent).
 
 ---

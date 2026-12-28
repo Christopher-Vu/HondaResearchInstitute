@@ -22,6 +22,8 @@ A second reader then tried to break the plan and changed four things before any 
 
 **Left open.** Chris has to run the command or share twelve files, and to agree before the output goes into a report. Whether captions only name the inserted object (D64) is not part of D66. While the command was being built, a failing test showed one count from H28's drives that is stored nowhere. The plan says so without the number. It is not counted as a look at those drives: our ledger counts committed analyses only (`results/h21/m1-h28-posthoc-chain/ledger.md`), and this came from a test that was thrown away. So the count stays at 33 or more.
 
+**Asked.** With Jerry's yes, the overall result of the new TransFuser++ drives (H29), its limits and two requests went to Chris on issue 9 at 14:17 PST ([post](https://github.com/Christopher-Vu/HondaResearchInstitute/issues/9#issuecomment-8166093783)): run the command or share the files, and share a table of the released model's development drives in the closed-loop test.
+
 ## 2026-12-28 — Consistency round 19: 39 sentences said something other than their source, and no score was wrong
 
 Seven readers followed the printed numbers, dates and claims of the mock paper back to the committed files they come from, and did the same for the texts that repeat them: the side draft, the findings, the status page, the research page and
