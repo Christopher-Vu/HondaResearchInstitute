@@ -60,3 +60,14 @@ In L1 to L3 pairs with the same two counts are interchangeable. So the matched d
 ## Guesses
 
 L1 `about right` in both (90%). L2 and L3 matched `about right` or `too few` in all four (75%). Main deal under L3 on seeds 27 to 31 `too many` (85%). L4 `too many` on the stored pools (75%) and on H29's shape (60%). C3's 0.073 falls to 0.06 or less (65%).
+
+## Added after the results above were known: two follow-ups
+
+Written after `calibration.txt` was read and committed, and committed before the code below ran. They explain two results and change neither. L3 read `too many` on H29's shape (0.072), and the main deal
+under L3 did **not** read `too many` on seeds 27 to 31 (0.035), so the test did not see the fault that D63 found in C2.
+
+- **F1. Is L3's 0.072 due to the failing base twins?** By design nothing else is left. The same 4,000 list pairs and pools (same random numbers), with the base twins taken out of the groups, and with the deal that matches them too.
+  If either rate is `about right` or `too few`, yes. Guess: yes (85%).
+- **F2. Is D63's C2 a fair picture of "no link"?** C2 uses matched deals as the truth. But a matched deal leaves more pairs in their real unit than a main deal does (13.4 against 7.0 of 40 on seeds 27 to 31), and the real lists follow the types. So some of
+  C2's excess may be link that is left, and not the number of drives. For each lead of the locked score on the five pools: 200,000 matched deals and 200,000 main deals, the C2 rate, and the same rate with the matched deals weighted so that the
+  number of failing drives still in their real unit is spread as in main deals. If the weighted rate is at most half as far above 0.05 as the plain one on seeds 27 to 31, link that is left explains most of the excess. Guess: yes for m23 over B3-behaviour (60%).
