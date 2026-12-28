@@ -3,6 +3,29 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — Review r70: the mock paper now says early that captions win mainly where the rival is weak
+
+An independent reader, who had not seen the paper before, read it from the first page to the last ([review r70](../results/h21/review-20261228-r70.md)). The score is 4 of 10, a borderline reject, as in the rounds before. No number was wrong. The reader's main point is about honesty of emphasis: the paper had each
+caveat somewhere, but a reader of page 1 did not meet the most important one. This session put the review's texts into the paper, after checking each number against its source file. No new test was run, and no locked result word changes.
+
+**The most important change.** Our best method lets a language model describe the camera pictures before each crash and groups the descriptions (**captions**). Its rival groups drives by logged speed and acceleration (**behaviour**). Captions rank above behaviour on all three test pools. But on UniAD,
+the one model nobody had looked at before, behaviour does no better than random groups, so beating it there is a low bar. On the fresh TransFuser++ drives behaviour shows no clear link to the failure types either. It does work on SimLingo, where captions lead on the test pool but not clearly on five fresh seeds.
+TransFuser++'s test pool has no random baseline, so nobody can say how good behaviour is there. So only SimLingo's test pool shows a lead over a rival known to work. All of this was checked after the results were known, and no cause was tested.
+
+**What else the paper now says**
+
+- **A shorter abstract.** It leads with the result and its limits. A comment under it in the source lists what left it and where the body says it. Two of the review's sentences were changed because they could mislead: one number that only the appendix explains, and a count of routes that read as if it were a count of types.
+- **Object words alone do as well.** Section 4.1 says that the words for things and vehicles, 14 of the 87 words in a description, group SimLingo's fresh failures about as well as the whole text. Whether captions win only by naming the object stays open.
+- **The scores are low.** Captions reach 0.169 on SimLingo's test pool, where a method that is allowed to read the answers reaches 0.312.
+- **A result that was not reported.** In November the study also tried DINOv2, a general image model that uses no language, on SimLingo's test pool. Three ways to group its output score 0.105, 0.107 and 0.084, against 0.131 for behaviour. The files show that this was planned before its scores, so it is not one more check
+  made after the results, and that count stays 63. Its simplest version, the plain average, was never scored, so this does not show that language is what helps. It is in Appendix B.
+- **Clearer names and figures.** Appendix E opens with a list of the project's names. Two figures have larger labels.
+
+The paper has 36 pages now, and its body still ends at the foot of page 9. The poster, the research page, the side draft and the findings say the same about the weak rival.
+
+**Left open.** Jerry decides whether to cite newer related work (concern 483) and DINOv2, and whether to make the five pages of cuts that review r69 lists; without them the appendix keeps its page-long paragraphs. A higher score needs data and not text: the rate of false alarms and the random baseline on the test pools, which need Chris's
+files. The figure script also still deletes the fresh-seed blocks of the research page's data file on each run, so that file has to be restored by hand.
+
 ## 2026-12-28 — D64: we may not say that captions win by understanding a failure rather than by naming the object in the picture
 
 Our best way to group a driving model's failures is to let a language model describe the camera pictures before each crash, and then sort the descriptions by cause. The groups match the test's failure types. But each type is defined by an
