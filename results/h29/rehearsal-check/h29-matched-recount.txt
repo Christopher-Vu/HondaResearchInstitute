@@ -1,0 +1,27 @@
+units 5, failing pairs behind them 16; each deal: mean, share
+stream 1
+  rank_averaged, caption minus B3_behaviour                 +0.0927  main +0.0379 0.00024  matched +0.0393 0.00040  wide +0.0354 0.00034
+  rank_averaged, second captions minus B3_behaviour         +0.0933  main +0.0366 0.00002  matched +0.0386 0.00022  wide +0.0359 0.00024
+  rank_averaged, caption minus B3_infraction                +0.0497  main +0.0218 0.00644  matched +0.0250 0.01930  wide +0.0251 0.05720
+  rank_averaged, B3_infraction minus B3_behaviour           +0.0431  main +0.0161 0.00506  matched +0.0143 0.00302  wide +0.0104 0.00366
+  top10, caption minus B3_behaviour                         +0.1002  main +0.0323 0.03876  matched +0.0194 0.02724  wide +0.0504 0.08674
+  top10, second captions minus B3_behaviour                 +0.1518  main +0.0518 0.00540  matched +0.0519 0.01590  wide +0.0550 0.00618
+  top10, caption minus B3_infraction                        +0.1298  main +0.0683 0.00304  matched +0.0759 0.00990  wide +0.0565 0.01780
+  top10, B3_infraction minus B3_behaviour                   -0.0296  main -0.0360 0.52513  matched -0.0565 0.21610  wide -0.0060 0.85602
+  rank_averaged, B3_infraction alone                        +0.1150  main +0.0848 0.00074  matched +0.0924 0.01204  wide +0.0733 0.00312
+  rank_averaged, B3_behaviour alone                         +0.0719  main +0.0687 0.37065  matched +0.0780 0.72431  wide +0.0629 0.21018
+  rank_averaged, caption alone                              +0.1646  main +0.1066 0.00002  matched +0.1173 0.00040  wide +0.0983 0.00010
+  rank_averaged, second captions alone                      +0.1652  main +0.1053 0.00002  matched +0.1166 0.00022  wide +0.0988 0.00004
+stream 2
+  rank_averaged, caption minus B3_behaviour                 +0.0927  main +0.0379 0.00010  matched +0.0389 0.00068  wide +0.0354 0.00038
+  rank_averaged, second captions minus B3_behaviour         +0.0933  main +0.0365 0.00002  matched +0.0383 0.00032  wide +0.0359 0.00026
+  rank_averaged, caption minus B3_infraction                +0.0497  main +0.0218 0.00588  matched +0.0248 0.02014  wide +0.0251 0.06036
+  rank_averaged, B3_infraction minus B3_behaviour           +0.0431  main +0.0161 0.00496  matched +0.0141 0.00312  wide +0.0103 0.00348
+  top10, caption minus B3_behaviour                         +0.1002  main +0.0323 0.03762  matched +0.0185 0.02518  wide +0.0502 0.08640
+  top10, second captions minus B3_behaviour                 +0.1518  main +0.0517 0.00506  matched +0.0510 0.01528  wide +0.0547 0.00554
+  top10, caption minus B3_infraction                        +0.1298  main +0.0683 0.00278  matched +0.0756 0.01030  wide +0.0564 0.01870
+  top10, B3_infraction minus B3_behaviour                   -0.0296  main -0.0359 0.52815  matched -0.0570 0.21078  wide -0.0063 0.85516
+  rank_averaged, B3_infraction alone                        +0.1150  main +0.0848 0.00066  matched +0.0922 0.01110  wide +0.0731 0.00326
+  rank_averaged, B3_behaviour alone                         +0.0719  main +0.0687 0.37139  matched +0.0781 0.73027  wide +0.0629 0.21016
+  rank_averaged, caption alone                              +0.1646  main +0.1066 0.00006  matched +0.1170 0.00068  wide +0.0983 0.00016
+  rank_averaged, second captions alone                      +0.1652  main +0.1052 0.00002  matched +0.1164 0.00032  wide +0.0987 0.00008
