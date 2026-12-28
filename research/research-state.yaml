@@ -1,6 +1,6 @@
 goal: "Findings presentable at a NeurIPS-level venue (Jerry, 2026-12-07)"
 deliverables:
-  neurips_mock_paper: docs/mock-paper/neurips/  # latest review: r70 (2026-12-28), score 4 of 10, results/h21/review-20261228-r70.md; 477 to 482 and 484 applied; 483, citing DINOv2 and the cuts of r69 wait for Jerry
+  neurips_mock_paper: docs/mock-paper/neurips/  # latest review: r70 (2026-12-28), score 4 of 10, results/h21/review-20261228-r70.md; 477 to 484 applied (483: SRP and Janus cited after a full read, Jerry may take them out); citing DINOv2 and the cuts of r69 wait for Jerry
   figures: docs/mock-paper/figures/make_figures.py  # forest, transfer, closed-loop; self-checked against sources
 hypotheses:
   F1_caption_beats_behaviour: {status: supported, kind: pre-registered, source: docs/research/comparison-table.md}

@@ -3,7 +3,7 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
-## 2026-12-28 — Review r70: the mock paper now says early that captions win mainly where the rival is weak
+## 2026-12-28 — Review r70: the mock paper now says early that its rival is at chance on the blind model
 
 An independent reader, who had not seen the paper before, read it from the first page to the last ([review r70](../results/h21/review-20261228-r70.md)). The score is 4 of 10, a borderline reject, as in the rounds before. No number was wrong. The reader's main point is about honesty of emphasis: the paper had each
 caveat somewhere, but a reader of page 1 did not meet the most important one. This session put the review's texts into the paper, after checking each number against its source file. No new test was run, and no locked result word changes.
@@ -23,7 +23,12 @@ TransFuser++'s test pool has no random baseline, so nobody can say how good beha
 
 The paper has 36 pages now, and its body still ends at the foot of page 9. The poster, the research page, the side draft and the findings say the same about the weak rival.
 
-**Left open.** Jerry decides whether to cite newer related work (concern 483) and DINOv2, and whether to make the five pages of cuts that review r69 lists; without them the appendix keeps its page-long paragraphs. A higher score needs data and not text: the rate of false alarms and the random baseline on the test pools, which need Chris's
+**A second reader went over all of this the same day** and changed five things. (1) The poster, the findings and this entry's title said that captions lead "mainly" where the rival is weak. That is more than the evidence holds: of the four leads shown so far, two are over a weak rival, one is over
+a rival that works, and for TransFuser++'s test pool nobody knows. They now say that. (2) The shorter abstract had lost two facts: two simple averages of a model's activations kept their level on UniAD, and TransFuser++ failed 7.7 points less after retraining, which just misses the corrected level. Both are back.
+(3) The introduction told only that shuffled types earn the word `replicates` often, and not that they rarely reach a lead that large. (4) The heading of Section 4.1 could be read as "captions lead by chance". (5) Two newer papers are cited now, after both were read in full
+(concern 483): SRP, which reads UniAD's internals to warn of a failure up to 2 seconds ahead, and Janus, which shuffles properties of test questions in a way close to our shuffles. Neither looks for groups of driving failures without labels. A few sentences elsewhere were shortened to make room, and no caveat was cut.
+
+**Left open.** Jerry decides whether the two new citations stay, whether to cite DINOv2, and whether to make the five pages of cuts that review r69 lists; without them the appendix keeps its page-long paragraphs. A higher score needs data and not text: the rate of false alarms and the random baseline on the test pools, which need Chris's
 files. The figure script also still deletes the fresh-seed blocks of the research page's data file on each run, so that file has to be restored by hand.
 
 ## 2026-12-28 — D64: we may not say that captions win by understanding a failure rather than by naming the object in the picture

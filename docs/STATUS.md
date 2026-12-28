@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 11:02 (review r70 scores the mock paper 4 of 10; its texts are in, and the paper now says that captions lead mainly where the behaviour rival is weak)
+Last updated: 2026-12-28 PT 11:17 (review r70 scores the mock paper 4 of 10; its texts are in, and the paper now says that behaviour is at chance on UniAD and that only SimLingo's test pool shows a caption lead over a rival known to work)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -59,9 +59,9 @@ but captions' lead is not shown there. On H29's TF++ drives, where captions do l
 Not shown is not absent, and no test compares the two models. A second reader's recount gives both TF++ words again, but neither is firm: 5 of 20 other sets of random starts do show that lead (`results/h21/d64-object-words/h29-second-read.txt`). The mock paper leaves the question open in Section 4.1 and gives both words in Appendix E and the limits in Appendix G. No locked word changes.
 Review r69 (`results/h21/review-20261228-r69.md`): the paper now says that Finding 1 rests on the plan's rule, whose false alarms nobody has measured on the three test pools (Chris holds the group files). It has 35 pages,
 and r69 lists about five that could be cut, which is Jerry's decision. Cite audit r57 found its four uses supported.
-**Review r70 scores the mock paper 4 of 10** (`results/h21/review-20261228-r70.md`; soundness 2, presentation 2, contribution 2, confidence 4). Applied: 477 to 482 and 484, but not the shortening of page-long appendix paragraphs, which needs r69's cuts. The abstract is shorter, and says that behaviour is at chance on UniAD. Section 4.1 says that only SimLingo's test pool
+**Review r70 scores the mock paper 4 of 10** (`results/h21/review-20261228-r70.md`; soundness 2, presentation 2, contribution 2, confidence 4). Applied: 477 to 484, but not the shortening of page-long appendix paragraphs, which needs r69's cuts. For 483, two newer papers (SRP, arXiv 2610.37299, and Janus, 2606.09046) were read in full and are cited in Section 2. The abstract is shorter, and says that behaviour is at chance on UniAD. Section 4.1 says that only SimLingo's test pool
 shows a caption lead over a rival known to work. Appendix B reports the DINOv2 trial, an image model without language (planned, SimLingo only), so the count of post hoc checks stays 63. The paper now has 36 pages, and its body still ends on page 9. The poster, the research page, the side draft and the findings say the same.
-**Jerry decides:** whether to cite newer related work (483) and DINOv2, and whether to make r69's cuts.
+**Jerry decides:** whether SRP and Janus stay cited (each is one sentence and one entry in `refs.bib`), whether to cite DINOv2, and whether to make r69's cuts.
 **Next:** the list check, the no-signal check and D63's matched deal on the three test pools. All need Chris's group files, and D64's question there needs his descriptions; D63's commands and its reading rule are at the end of its report. Chris's yes or no on a table by type. The control and the power check need Chris's files.
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the
