@@ -1,7 +1,7 @@
 """Second reader of code audit r57: attacks on its findings, with this file's own scorer, deals and random streams (they start with 571). D64's loader is used, and nothing else of the audit but `base.source`, which stops if D64's stored margins do not come back.
 
     export OMP_NUM_THREADS=2 PYTHONPATH=src; A=results/h21/code-audit-20261228-r57; P=/opt/miniconda3/bin/python
-    for part in likeness twins length cuts; do $P $A/second_read.py $part; done > $A/second-read.txt
+    for part in roads likeness twins length cuts; do $P $A/second_read.py $part; done > $A/second-read.txt
 
 Written after the audit's results were known. It prints counts and totals only: no text, word, route or failure type.
 """
@@ -83,7 +83,7 @@ def renumbered(unit):
 def likeness(pool: Pool) -> None:
     """Does the base twins' likeness go away because the roads are taken out, or because half of the couples are?"""
     weights = pool.src.weights[d64.REST]
-    print(f"\n{pool.which} descriptions. Likeness of the rests, and what is left without couples that share a scenario")
+    print(f"\n{pool.which} descriptions. Likeness of the rests, and what is left without couples that share the scenario of either route")
     same = np.zeros((len(pool.inside),) * 2, bool)
     for names in pool.scenario.values():
         same |= (names[:, None] == names) & (names != "None")[:, None]
@@ -195,14 +195,26 @@ def cuts(pool: Pool) -> None:
 
 
 def roads(pool: Pool) -> None:
-    """How often two pairs share a named scenario, over the pairs in units and over all pairs."""
+    """How often two pairs share a named scenario, whether that goes with the units, and how many units still have couples when such couples are left out."""
     print("\nCouples of pairs that share a named scenario")
     a, b = np.triu_indices(len(pool.inside), 1)
+    one, dealt, left = pool.unit[a] == pool.unit[b], pool.deals(pool.unit, pool.count, rng(9)), {}
     for who, names in pool.scenario.items():
-        shared, one = (names[a] == names[b]) & (names[a] != "None"), pool.unit[a] == pool.unit[b]
-        print(f"  route {who}, {len(names)} pairs in units: {shared[one].sum()} of {one.sum()} in one unit ({shared[one].mean():.0%}), {shared[~one].sum()} of {(~one).sum()} in two ({shared[~one].mean():.0%})")
+        shared = (names[a] == names[b]) & (names[a] != "None")
+        left[who], null = ~shared, np.array([np.sum(shared & (row[a] == row[b])) for row in dealt])
+        print(f"  route {who}, {len(names)} pairs in units: {shared[one].sum()} of {one.sum()} in one unit ({shared[one].mean():.0%}), {shared[~one].sum()} of {(~one).sum()} in two ({shared[~one].mean():.0%}); "
+              f"in one unit when dealt: {null.mean():.1f} on average, share {(np.sum(null >= shared[one].sum()) + 1) / (DEALS + 1):.4f}")
+    fails = np.array([len(pool.twins[p]) > 0 for p in pool.inside])
+    for who, use in (("all pairs", np.ones(len(a), bool)), ("pairs whose twin fails too", fails[a] & fails[b])):
+        for how, kept in (("nothing left out", use), ("without a shared scenario of the twin", use & left["twin"]), ("without a shared scenario of the route with the object", use & left["object"])):
+            print(f"  {who}, {how}: {np.sum(kept & one)} couples in one unit, from {len(set(pool.unit[a][kept & one]))} of 7 units")
     twin = np.array([e["twin"] is None for e in pool.every.values()])
     print(f"  twins that name no scenario: {np.sum(pool.scenario['twin'] == 'None')} of {len(pool.inside)} in units, {twin.sum()} of {len(twin)} in all")
+    print("\nThe audit's own stored cuts, first descriptions, mean over ten sets of K-means seeds: a line through the first and the fifth kind")
+    many, tie = (json.loads((base.HERE / f"cuts/{name}.json").read_text()) for name in ("many-seeds", "tie"))
+    x, y = ([np.mean(v) for v in pair] for pair in ((tie["first"]["cuts"][0], tie["first"]["cuts"][4]), (many["as stored"], many["as route-bound"])))
+    at = tie["first"]["listed"]
+    print(f"  tie {x[0]:.2f} margin {y[0]:+.3f}, tie {x[1]:.2f} margin {y[1]:+.3f}; read at the listed words' {at:.2f}: {y[0] + (y[1] - y[0]) / (x[1] - x[0]) * (at - x[0]):+.3f}; the rest {np.mean(many['rest']):+.3f}")
 
 
 if __name__ == "__main__":

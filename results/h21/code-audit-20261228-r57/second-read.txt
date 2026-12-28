@@ -1,0 +1,87 @@
+Couples of pairs that share a named scenario
+  route object, 40 pairs in units: 61 of 121 in one unit (50%), 0 of 659 in two (0%); in one unit when dealt: 12.7 on average, share 0.0002
+  route twin, 40 pairs in units: 28 of 121 in one unit (23%), 24 of 659 in two (4%); in one unit when dealt: 9.4 on average, share 0.0002
+  all pairs, nothing left out: 121 couples in one unit, from 7 of 7 units
+  all pairs, without a shared scenario of the twin: 93 couples in one unit, from 7 of 7 units
+  all pairs, without a shared scenario of the route with the object: 60 couples in one unit, from 4 of 7 units
+  pairs whose twin fails too, nothing left out: 41 couples in one unit, from 4 of 7 units
+  pairs whose twin fails too, without a shared scenario of the twin: 27 couples in one unit, from 3 of 7 units
+  pairs whose twin fails too, without a shared scenario of the route with the object: 20 couples in one unit, from 2 of 7 units
+  twins that name no scenario: 12 of 40 in units, 31 of 100 in all
+
+The audit's own stored cuts, first descriptions, mean over ten sets of K-means seeds: a line through the first and the fifth kind
+  tie 0.16 margin +0.054, tie 0.28 margin +0.046; read at the listed words' 0.47: +0.033; the rest +0.026
+
+first descriptions. Likeness of the rests, and what is left without couples that share the scenario of either route
+  base twins: all 41 couples: +0.025 above dealt, share 0.0140; without a shared scenario 20: +0.002, share 0.4063
+    as many couples left out at random, 400 draws: a yes in 360, an excess as low as without the shared scenarios in 1
+  drives with the object, the same pairs: all 41 couples: +0.020 above dealt, share 0.0106; without a shared scenario 20: +0.023, share 0.0050
+    as many couples left out at random, 400 draws: a yes in 351, an excess as low as without the shared scenarios in 192
+  drives with the object, all pairs: all 121 couples: +0.030 above dealt, share 0.0002; without a shared scenario 60: +0.031, share 0.0002
+    as many couples left out at random, 400 draws: a yes in 400, an excess as low as without the shared scenarios in 147
+
+second descriptions. Likeness of the rests, and what is left without couples that share the scenario of either route
+  base twins: all 41 couples: +0.036 above dealt, share 0.0064; without a shared scenario 20: +0.009, share 0.1690
+    as many couples left out at random, 400 draws: a yes in 393, an excess as low as without the shared scenarios in 1
+  drives with the object, the same pairs: all 41 couples: +0.019 above dealt, share 0.0090; without a shared scenario 20: +0.014, share 0.0390
+    as many couples left out at random, 400 draws: a yes in 340, an excess as low as without the shared scenarios in 70
+  drives with the object, all pairs: all 121 couples: +0.026 above dealt, share 0.0002; without a shared scenario 60: +0.021, share 0.0002
+    as many couples left out at random, 400 draws: a yes in 400, an excess as low as without the shared scenarios in 18
+
+first descriptions. 21 pairs whose two routes fail, 150 draws. 'Copied' draws as many different texts of the pair as its twin has, and then copies them
+  rest, the pairs' own, not copied: margin mean +0.012, middle 80% +0.008 to +0.016; a yes in 141 of 150
+  rest, the pairs' own, copied: margin mean +0.009, middle 80% +0.004 to +0.013; a yes in 98 of 150
+  rest, the twins', copied: margin mean +0.011, middle 80% +0.007 to +0.016; a yes in 120 of 150
+  rest, another pair's twins', copied: margin mean +0.000, middle 80% -0.006 to +0.005; a yes in 8 of 150
+    twins' minus own, both copied: +0.002, the twins' as high or higher in 101 of 150
+  object words, the pairs' own, not copied: margin mean +0.010, middle 80% +0.007 to +0.013; a yes in 116 of 150
+  object words, the pairs' own, copied: margin mean +0.007, middle 80% +0.002 to +0.013; a yes in 75 of 150
+  object words, the twins', copied: margin mean +0.010, middle 80% +0.007 to +0.014; a yes in 110 of 150
+  object words, another pair's twins', copied: margin mean -0.000, middle 80% -0.005 to +0.005; a yes in 6 of 150
+    twins' minus own, both copied: +0.003, the twins' as high or higher in 105 of 150
+  full, the pairs' own, not copied: margin mean +0.015, middle 80% +0.011 to +0.018; a yes in 147 of 150
+  full, the pairs' own, copied: margin mean +0.011, middle 80% +0.006 to +0.017; a yes in 123 of 150
+  full, the twins', copied: margin mean +0.012, middle 80% +0.008 to +0.017; a yes in 129 of 150
+  full, another pair's twins', copied: margin mean -0.000, middle 80% -0.007 to +0.006; a yes in 8 of 150
+    twins' minus own, both copied: +0.001, the twins' as high or higher in 86 of 150
+
+second descriptions. 21 pairs whose two routes fail, 150 draws. 'Copied' draws as many different texts of the pair as its twin has, and then copies them
+  rest, the pairs' own, not copied: margin mean +0.007, middle 80% +0.004 to +0.010; a yes in 78 of 150
+  rest, the pairs' own, copied: margin mean +0.007, middle 80% +0.002 to +0.012; a yes in 67 of 150
+  rest, the twins', copied: margin mean +0.012, middle 80% +0.007 to +0.017; a yes in 130 of 150
+  rest, another pair's twins', copied: margin mean -0.000, middle 80% -0.006 to +0.007; a yes in 8 of 150
+    twins' minus own, both copied: +0.005, the twins' as high or higher in 124 of 150
+  object words, the pairs' own, not copied: margin mean +0.015, middle 80% +0.011 to +0.018; a yes in 150 of 150
+  object words, the pairs' own, copied: margin mean +0.011, middle 80% +0.006 to +0.017; a yes in 126 of 150
+  object words, the twins', copied: margin mean +0.012, middle 80% +0.008 to +0.015; a yes in 113 of 150
+  object words, another pair's twins', copied: margin mean -0.000, middle 80% -0.006 to +0.006; a yes in 7 of 150
+    twins' minus own, both copied: +0.000, the twins' as high or higher in 90 of 150
+  full, the pairs' own, not copied: margin mean +0.016, middle 80% +0.011 to +0.020; a yes in 146 of 150
+  full, the pairs' own, copied: margin mean +0.012, middle 80% +0.007 to +0.017; a yes in 129 of 150
+  full, the twins', copied: margin mean +0.013, middle 80% +0.008 to +0.019; a yes in 127 of 150
+  full, another pair's twins', copied: margin mean -0.000, middle 80% -0.006 to +0.006; a yes in 7 of 150
+    twins' minus own, both copied: +0.001, the twins' as high or higher in 88 of 150
+
+first descriptions. The rest has 44 to 107 words, median 73
+  every rest cut to 44 random words: margin +0.024, a yes in 100 of 100
+  every rest cut to 40 random words: margin +0.022, a yes in 100 of 100
+  deal that holds length in thirds: seeds 0 to 5: margin +0.030, share 0.0006; seeds 6 to 11: margin +0.025, share 0.0004
+  deal that holds the twin's scenario and nothing else: seeds 0 to 5: margin +0.020, share 0.0022; seeds 6 to 11: margin +0.019, share 0.0028
+  deal that holds no more than D64's deal: seeds 0 to 5: margin +0.035, share 0.0002; seeds 6 to 11: margin +0.030, share 0.0002
+
+second descriptions. The rest has 41 to 115 words, median 72
+  every rest cut to 41 random words: margin +0.022, a yes in 100 of 100
+  every rest cut to 40 random words: margin +0.022, a yes in 100 of 100
+  deal that holds length in thirds: seeds 0 to 5: margin +0.022, share 0.0046; seeds 6 to 11: margin +0.021, share 0.0028
+  deal that holds the twin's scenario and nothing else: seeds 0 to 5: margin +0.014, share 0.0096; seeds 6 to 11: margin +0.014, share 0.0060
+  deal that holds no more than D64's deal: seeds 0 to 5: margin +0.026, share 0.0002; seeds 6 to 11: margin +0.024, share 0.0002
+
+first descriptions. Tie to the route beyond chance: listed words 0.47, the most tied unlisted words of the strict cut's weight (0.247) 0.30
+  full: seeds 0 to 5 +0.050, 6 to 11 +0.059; 20 fresh sets: +0.044 to +0.063, median +0.055, a yes in 20 of 20
+  rest: seeds 0 to 5 +0.035, 6 to 11 +0.029; 20 fresh sets: +0.014 to +0.032, median +0.024, a yes in 20 of 20
+  without the most tied unlisted words: seeds 0 to 5 +0.035, 6 to 11 +0.047; 20 fresh sets: +0.037 to +0.059, median +0.049, a yes in 20 of 20
+
+second descriptions. Tie to the route beyond chance: listed words 0.47, the most tied unlisted words of the strict cut's weight (0.246) 0.31
+  full: seeds 0 to 5 +0.042, 6 to 11 +0.051; 20 fresh sets: +0.049 to +0.069, median +0.058, a yes in 20 of 20
+  rest: seeds 0 to 5 +0.026, 6 to 11 +0.024; 20 fresh sets: +0.021 to +0.032, median +0.026, a yes in 20 of 20
+  without the most tied unlisted words: seeds 0 to 5 +0.053, 6 to 11 +0.060; 20 fresh sets: +0.042 to +0.073, median +0.057, a yes in 20 of 20
