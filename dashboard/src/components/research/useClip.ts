@@ -40,9 +40,10 @@ export function useClip<T extends Element>(duration: number, hold: number) {
   useEffect(() => {
     if (!onScreen || reduced) return;
     let frame = 0;
-    let last = performance.now();
+    // The first frame's timestamp can lie before this effect ran, so time counts from that frame.
+    let last: number | undefined;
     const tick = (now: number) => {
-      elapsed.current += Math.min(now - last, LONGEST_FRAME_MS);
+      elapsed.current += Math.min(now - (last ?? now), LONGEST_FRAME_MS);
       last = now;
       if (elapsed.current > duration + hold) elapsed.current = 0;
       setProgress(Math.min(1, elapsed.current / duration));
