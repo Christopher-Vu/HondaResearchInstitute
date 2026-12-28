@@ -1,0 +1,47 @@
+F1. L3 on pools of H29's shape, matched shares of the locked lead: 0.05 or less; 0.01; 0.001
+  as they were: 0.0717 [0.0639, 0.0802] too many; 0.0143; 0.0008
+  no base twins in the groups: 0.0595 [0.0524, 0.0673] about right; 0.0107; 0.0003
+  deal matches base twins: 0.0185 [0.0146, 0.0232] too few; 0.0005; 0.0000
+F2. Rate of main shares of 0.05 or less when matched deals stand in for the truth: plain (as D63's C2), and weighted to keep as many drives in place as main deals do
+  h21b: failing drives left in their real unit, main 16.1, matched 20.6 of 80; matched deals after weighting count as 80845; main deals that keep a number no matched deal keeps 0.0057
+    B3_infraction - B3_behaviour   plain 0.056, weighted 0.041 | mean lead: main +0.0103, matched +0.0104, weighted +0.0099
+    m23 - B3_behaviour             plain 0.061, weighted 0.048 | mean lead: main +0.0231, matched +0.0251, weighted +0.0230
+    m23 - B3_infraction            plain 0.062, weighted 0.053 | mean lead: main +0.0127, matched +0.0147, weighted +0.0131
+    m40 - B3_behaviour             plain 0.058, weighted 0.044 | mean lead: main +0.0237, matched +0.0256, weighted +0.0235
+    m40 - B3_infraction            plain 0.060, weighted 0.052 | mean lead: main +0.0134, matched +0.0152, weighted +0.0136
+  s27_28: failing drives left in their real unit, main 9.9, matched 13.0 of 62; matched deals after weighting count as 101339; main deals that keep a number no matched deal keeps 0.0000
+    B3_infraction - B3_behaviour   plain 0.087, weighted 0.055 | mean lead: main +0.0105, matched +0.0115, weighted +0.0096
+    m23 - B3_behaviour             plain 0.027, weighted 0.022 | mean lead: main +0.0002, matched -0.0025, weighted -0.0032
+    m23 - B3_infraction            plain 0.027, weighted 0.031 | mean lead: main -0.0102, matched -0.0140, weighted -0.0127
+    m40 - B3_behaviour             plain 0.039, weighted 0.030 | mean lead: main +0.0094, matched +0.0059, weighted +0.0038
+    m40 - B3_infraction            plain 0.034, weighted 0.033 | mean lead: main -0.0011, matched -0.0056, weighted -0.0058
+  s27_29: failing drives left in their real unit, main 16.4, matched 22.8 of 66; matched deals after weighting count as 23956; main deals that keep a number no matched deal keeps 0.0013
+    B3_infraction - B3_behaviour   plain 0.092, weighted 0.041 | mean lead: main -0.0016, matched +0.0008, weighted -0.0018
+    caption - B3_behaviour         plain 0.068, weighted 0.058 | mean lead: main +0.0298, matched +0.0312, weighted +0.0305
+    caption - B3_infraction        plain 0.045, weighted 0.053 | mean lead: main +0.0313, matched +0.0304, weighted +0.0323
+    caption_round2 - B3_behaviour  plain 0.081, weighted 0.063 | mean lead: main +0.0256, matched +0.0285, weighted +0.0272
+    caption_round2 - B3_infraction plain 0.059, weighted 0.068 | mean lead: main +0.0272, matched +0.0277, weighted +0.0290
+    m23 - B3_behaviour             plain 0.088, weighted 0.054 | mean lead: main +0.0185, matched +0.0223, weighted +0.0179
+    m23 - B3_infraction            plain 0.070, weighted 0.057 | mean lead: main +0.0200, matched +0.0215, weighted +0.0197
+    m40 - B3_behaviour             plain 0.053, weighted 0.036 | mean lead: main +0.0276, matched +0.0225, weighted +0.0186
+    m40 - B3_infraction            plain 0.041, weighted 0.033 | mean lead: main +0.0292, matched +0.0217, weighted +0.0204
+  s30_31: failing drives left in their real unit, main 11.1, matched 13.0 of 50; matched deals after weighting count as 153587; main deals that keep a number no matched deal keeps 0.0000
+    B3_infraction - B3_behaviour   plain 0.045, weighted 0.042 | mean lead: main +0.0030, matched +0.0027, weighted +0.0025
+    caption - B3_behaviour         plain 0.052, weighted 0.046 | mean lead: main +0.0193, matched +0.0197, weighted +0.0190
+    caption - B3_infraction        plain 0.053, weighted 0.049 | mean lead: main +0.0163, matched +0.0170, weighted +0.0165
+    caption_round2 - B3_behaviour  plain 0.055, weighted 0.049 | mean lead: main +0.0148, matched +0.0155, weighted +0.0148
+    caption_round2 - B3_infraction plain 0.057, weighted 0.054 | mean lead: main +0.0118, matched +0.0128, weighted +0.0123
+    m23 - B3_behaviour             plain 0.072, weighted 0.056 | mean lead: main +0.0034, matched +0.0051, weighted +0.0031
+    m23 - B3_infraction            plain 0.071, weighted 0.058 | mean lead: main +0.0004, matched +0.0024, weighted +0.0006
+    m40 - B3_behaviour             plain 0.063, weighted 0.052 | mean lead: main +0.0059, matched +0.0059, weighted +0.0041
+    m40 - B3_infraction            plain 0.062, weighted 0.053 | mean lead: main +0.0029, matched +0.0032, weighted +0.0016
+  s27_31: failing drives left in their real unit, main 24.3, matched 44.0 of 135; matched deals after weighting count as 2474; main deals that keep a number no matched deal keeps 0.0249
+    B3_infraction - B3_behaviour   plain 0.079, weighted 0.058 | mean lead: main -0.0005, matched +0.0009, weighted +0.0002
+    caption - B3_behaviour         plain 0.127, weighted 0.109 | mean lead: main +0.0149, matched +0.0199, weighted +0.0193
+    caption - B3_infraction        plain 0.103, weighted 0.104 | mean lead: main +0.0154, matched +0.0190, weighted +0.0190
+    caption_round2 - B3_behaviour  plain 0.187, weighted 0.128 | mean lead: main +0.0084, matched +0.0158, weighted +0.0140
+    caption_round2 - B3_infraction plain 0.164, weighted 0.122 | mean lead: main +0.0089, matched +0.0149, weighted +0.0137
+    m23 - B3_behaviour             plain 0.207, weighted 0.196 | mean lead: main +0.0209, matched +0.0328, weighted +0.0321
+    m23 - B3_infraction            plain 0.180, weighted 0.171 | mean lead: main +0.0214, matched +0.0319, weighted +0.0319
+    m40 - B3_behaviour             plain 0.124, weighted 0.134 | mean lead: main -0.0005, matched +0.0042, weighted +0.0039
+    m40 - B3_infraction            plain 0.107, weighted 0.115 | mean lead: main +0.0000, matched +0.0033, weighted +0.0036

@@ -1,0 +1,28 @@
+{"way": "L4", "shape": "h29", "bare": false, "seed": 20261228, "pairs": 4000, "highest": 0.07524752843112048, "h29": 0, "main": [227, 52, 6], "matched": [216, 43, 4], "twins": [75, 3, 0]}
+{"way": "L3", "shape": "h29", "bare": false, "seed": 3, "pairs": 8000, "highest": 0.06820062728365373, "h29": 0, "main": [674, 139, 17], "matched": [603, 122, 16], "twins": [130, 5, 0]}
+{"way": "L3", "shape": "h29", "bare": false, "seed": 20261228, "pairs": 8000, "highest": 0.078997510737963, "h29": 0, "main": [612, 121, 18], "matched": [577, 130, 18], "twins": [136, 7, 0]}
+{"way": "L4", "shape": "h29", "bare": false, "seed": 2, "pairs": 6000, "highest": 0.08103414072102916, "h29": 0, "main": [353, 74, 9], "matched": [368, 77, 3], "twins": [101, 2, 0]}
+{"way": "L1", "shape": "h29", "bare": false, "seed": 20261228, "pairs": 4000, "highest": 0.06159250560104682, "h29": 0, "main": [230, 53, 4], "matched": [218, 45, 6], "twins": [91, 6, 0]}
+{"way": "L2", "shape": "h29", "bare": false, "seed": 2, "pairs": 8000, "highest": 0.07210278527624564, "h29": 0, "main": [439, 109, 8], "matched": [424, 97, 9], "twins": [145, 11, 0]}
+{"way": "L3", "shape": "h29", "bare": false, "seed": 2, "pairs": 8000, "highest": 0.0717283994744506, "h29": 0, "main": [670, 162, 15], "matched": [604, 142, 16], "twins": [158, 5, 0]}
+{"way": "L4", "shape": "s27_28", "bare": false, "seed": 20261228, "pairs": 1000, "highest": 0.06170792953340272, "h29": 0, "main": [14, 3, 1], "matched": [15, 4, 0], "twins": [20, 5, 1]}
+{"way": "L1", "shape": "s27_28", "bare": false, "seed": 20261228, "pairs": 2000, "highest": 0.06185561975952547, "h29": 0, "main": [74, 15, 2], "matched": [95, 19, 2], "twins": [102, 22, 3]}
+{"way": "L4", "shape": "s27_29", "bare": false, "seed": 20261228, "pairs": 1000, "highest": 0.06633965054463917, "h29": 0, "main": [40, 12, 1], "matched": [44, 17, 1], "twins": [44, 16, 4]}
+{"way": "L4", "shape": "s30_31", "bare": false, "seed": 20261228, "pairs": 1000, "highest": 0.06693111548618291, "h29": 0, "main": [97, 25, 4], "matched": [107, 32, 3], "twins": [97, 27, 4]}
+{"way": "L2", "shape": "h29", "bare": false, "seed": 20261228, "pairs": 4000, "highest": 0.06903258855811611, "h29": 0, "main": [227, 45, 8], "matched": [232, 52, 5], "twins": [68, 1, 0]}
+{"way": "L1", "shape": "s27_29", "bare": false, "seed": 20261228, "pairs": 2000, "highest": 0.05782673892015924, "h29": 0, "main": [69, 13, 1], "matched": [95, 17, 1], "twins": [95, 17, 3]}
+{"way": "L4", "shape": "s27_31", "bare": false, "seed": 20261228, "pairs": 1000, "highest": 0.05708508031970798, "h29": 0, "main": [77, 31, 2], "matched": [91, 28, 4], "twins": [74, 26, 7]}
+{"way": "L1", "shape": "s30_31", "bare": false, "seed": 20261228, "pairs": 2000, "highest": 0.056484114650199646, "h29": 0, "main": [89, 18, 0], "matched": [103, 21, 0], "twins": [101, 23, 0]}
+{"way": "L1", "shape": "s27_31", "bare": false, "seed": 20261228, "pairs": 2000, "highest": 0.053490810519834814, "h29": 0, "main": [58, 12, 2], "matched": [102, 21, 3], "twins": [108, 26, 1]}
+{"way": "L3", "shape": "h29", "bare": true, "seed": 20261228, "pairs": 4000, "highest": 0.12355160086701636, "h29": 19, "main": [262, 49, 2], "matched": [264, 62, 5], "twins": [75, 6, 0]}
+{"way": "L3", "shape": "s27_31", "bare": false, "seed": 20261228, "pairs": 2000, "highest": 0.06561577188839308, "h29": 0, "main": [70, 12, 1], "matched": [57, 8, 1], "twins": [101, 20, 3]}
+{"way": "L3", "shape": "s27_28", "bare": false, "seed": 20261228, "pairs": 2000, "highest": 0.06468649674853452, "h29": 0, "main": [119, 18, 1], "matched": [106, 21, 1], "twins": [110, 24, 3]}
+{"way": "L2", "shape": "s27_31", "bare": false, "seed": 20261228, "pairs": 2000, "highest": 0.05430251139768111, "h29": 0, "main": [71, 12, 1], "matched": [88, 21, 1], "twins": [98, 24, 3]}
+{"way": "L3a", "shape": "h29", "bare": true, "seed": 20261228, "pairs": 6000, "highest": 0.10104667600633006, "h29": 3, "main": [359, 74, 6], "matched": [327, 71, 4], "twins": [110, 9, 0]}
+{"way": "L2", "shape": "s27_28", "bare": false, "seed": 20261228, "pairs": 2000, "highest": 0.06470046036980849, "h29": 0, "main": [81, 15, 1], "matched": [86, 21, 3], "twins": [91, 21, 3]}
+{"way": "L2", "shape": "s27_29", "bare": false, "seed": 20261228, "pairs": 2000, "highest": 0.08748905793173202, "h29": 0, "main": [74, 14, 2], "matched": [91, 18, 2], "twins": [101, 13, 3]}
+{"way": "L2", "shape": "s30_31", "bare": false, "seed": 20261228, "pairs": 2000, "highest": 0.05633105075582043, "h29": 0, "main": [81, 15, 4], "matched": [95, 18, 3], "twins": [108, 22, 2]}
+{"way": "L3", "shape": "s27_29", "bare": false, "seed": 20261228, "pairs": 2000, "highest": 0.07287967571096644, "h29": 0, "main": [64, 10, 0], "matched": [60, 12, 1], "twins": [104, 22, 1]}
+{"way": "L3", "shape": "s30_31", "bare": false, "seed": 20261228, "pairs": 2000, "highest": 0.06555757101366846, "h29": 0, "main": [60, 6, 1], "matched": [59, 6, 1], "twins": [96, 13, 0]}
+{"c3_top10_matched": "as it is", "tries": 4000, "at_or_below": 208}
+{"c3_top10_matched": "no failing base twins", "tries": 4000, "at_or_below": 212}

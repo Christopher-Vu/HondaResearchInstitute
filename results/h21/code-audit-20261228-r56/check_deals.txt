@@ -1,0 +1,24 @@
+1. Deals of the two programs on the stored pools, 500 of each kind, against the text
+  h21b: units 6, pairs in them 32, outside 23, pairs by failing seeds {1: 4, 2: 8, 3: 20}, rules broken: none
+  s27_28: units 7, pairs in them 37, outside 17, pairs by failing seeds {1: 12, 2: 25}, rules broken: none
+  s27_29: units 5, pairs in them 27, outside 29, pairs by failing seeds {1: 3, 2: 9, 3: 15}, rules broken: none
+  s30_31: units 5, pairs in them 33, outside 25, pairs by failing seeds {1: 16, 2: 17}, rules broken: none
+  s27_31: units 7, pairs in them 40, outside 24, pairs by failing seeds {1: 7, 2: 5, 3: 5, 4: 12, 5: 11}, rules broken: none
+2. Does every distinct deal come equally often? A made-up pool of 9 pairs in 3 units and 2 outside, 60,000 deals, chi-square p
+  main: 1680 distinct deals; run.py 1680 seen, p 0.27; second_read.py 1680 seen, p 0.32; own.py 1680 seen, p 0.23
+  matched: 54 distinct deals; run.py 54 seen, p 0.08; second_read.py 54 seen, p 0.70; own.py 54 seen, p 0.84
+  wide: 92400 distinct deals; run.py 44149 seen, p 0.26; second_read.py 44156 seen, p 0.58; own.py 44252 seen, p 0.95
+3. Exact fractions on plain sets against the three programs, 10 deals of each kind and the real units, every row
+  h21b: 248 scores, largest difference run.py 6e-17, second_read.py 3e-17, own.py 3e-17
+  s27_28: 248 scores, largest difference run.py 6e-17, second_read.py 6e-17, own.py 6e-17
+  s27_29: 372 scores, largest difference run.py 6e-17, second_read.py 6e-17, own.py 6e-17
+  s30_31: 372 scores, largest difference run.py 6e-17, second_read.py 6e-17, own.py 6e-17
+  s27_31: 372 scores, largest difference run.py 6e-17, second_read.py 6e-17, own.py 6e-17
+4. Made-up pools with one kind of odd record, 200 of each: pools on which a program differs from own.py
+  nothing odd: of 199 pools, run.py 0, second_read.py 0
+  a null outcome: of 200 pools, run.py 0, second_read.py 76
+  a repeated group: of 199 pools, run.py 0, second_read.py 0
+  a group with no scored drive: of 199 pools, run.py 0, second_read.py 0
+  passing drives in a group: of 199 pools, run.py 0, second_read.py 0
+  unknown ids in a group: of 199 pools, run.py 0, second_read.py 0
+  more than ten groups: of 200 pools, run.py 0, second_read.py 0

@@ -1,0 +1,109 @@
+{
+ "way": "L3",
+ "shape": "s30_31",
+ "list_pairs": 2000,
+ "highest_lead": 0.0810237037352258,
+ "mean_lead": 0.020973856313472213,
+ "leads_at_or_above_h29": 0,
+ "rank_averaged|lead|main": {
+  "0.05": 67,
+  "0.01": 11,
+  "0.001": 2
+ },
+ "rank_averaged|lead|matched": {
+  "0.05": 67,
+  "0.01": 10,
+  "0.001": 1
+ },
+ "rank_averaged|lead|twins": {
+  "0.05": 91,
+  "0.01": 22,
+  "0.001": 5
+ },
+ "rank_averaged|caption-like|main": {
+  "0.05": 52,
+  "0.01": 13,
+  "0.001": 1
+ },
+ "rank_averaged|caption-like|matched": {
+  "0.05": 54,
+  "0.01": 12,
+  "0.001": 1
+ },
+ "rank_averaged|caption-like|twins": {
+  "0.05": 95,
+  "0.01": 26,
+  "0.001": 4
+ },
+ "rank_averaged|rival-like|main": {
+  "0.05": 69,
+  "0.01": 16,
+  "0.001": 0
+ },
+ "rank_averaged|rival-like|matched": {
+  "0.05": 77,
+  "0.01": 16,
+  "0.001": 1
+ },
+ "rank_averaged|rival-like|twins": {
+  "0.05": 74,
+  "0.01": 16,
+  "0.001": 2
+ },
+ "top10|lead|main": {
+  "0.05": 76,
+  "0.01": 13,
+  "0.001": 1
+ },
+ "top10|lead|matched": {
+  "0.05": 77,
+  "0.01": 13,
+  "0.001": 1
+ },
+ "top10|lead|twins": {
+  "0.05": 106,
+  "0.01": 26,
+  "0.001": 4
+ },
+ "top10|caption-like|main": {
+  "0.05": 60,
+  "0.01": 10,
+  "0.001": 2
+ },
+ "top10|caption-like|matched": {
+  "0.05": 68,
+  "0.01": 12,
+  "0.001": 1
+ },
+ "top10|caption-like|twins": {
+  "0.05": 93,
+  "0.01": 27,
+  "0.001": 4
+ },
+ "top10|rival-like|main": {
+  "0.05": 93,
+  "0.01": 15,
+  "0.001": 2
+ },
+ "top10|rival-like|matched": {
+  "0.05": 97,
+  "0.01": 20,
+  "0.001": 2
+ },
+ "top10|rival-like|twins": {
+  "0.05": 97,
+  "0.01": 19,
+  "0.001": 1
+ },
+ "mean_dealt_lead": {
+  "main": 0.021922635729642745,
+  "matched": 0.02203481620641086,
+  "twins": 0.020685231714215737
+ },
+ "together": {
+  "caption-like, one pair": 0.8266348314606635,
+  "caption-like, two pairs": 0.13514004044489378,
+  "rival-like, one pair": 0.4734269662921335,
+  "rival-like, two pairs": 0.1973372724974721
+ }
+}
