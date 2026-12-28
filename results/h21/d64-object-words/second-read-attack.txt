@@ -1,0 +1,21 @@
+The rest without every stem that is more frequent when the object is there (type-blind). Seeds 27 to 31. Post hoc, chooses nothing.
+
+first descriptions, 73.3 words per text in the rest
+ clearly more frequent (Fisher, 0.05): 35 of 659 stems go, 0.12 of the rest's weight; 63.1 words per text stay, 0 texts empty
+   likeness of pairs in one unit 0.242, dealt mean 0.214, share 0.0001
+   seeds 0 to 5: score 0.132, margin +0.028, share 0.0002; random cuts of equal weight: mean margin +0.026, 132 of 200 at or below
+   seeds 6 to 11: score 0.134, margin +0.028, share 0.0005; random cuts of equal weight: mean margin +0.027, 122 of 200 at or below
+ more frequent at all: 364 of 659 stems go, 0.47 of the rest's weight; 44.9 words per text stay, 0 texts empty
+   likeness of pairs in one unit 0.321, dealt mean 0.287, share 0.0001
+   seeds 0 to 5: score 0.131, margin +0.032, share 0.0001; random cuts of equal weight: mean margin +0.023, 188 of 200 at or below
+   seeds 6 to 11: score 0.117, margin +0.020, share 0.0012; random cuts of equal weight: mean margin +0.024, 68 of 200 at or below
+
+second descriptions, 73.8 words per text in the rest
+ clearly more frequent (Fisher, 0.05): 26 of 688 stems go, 0.08 of the rest's weight; 69.5 words per text stay, 0 texts empty
+   likeness of pairs in one unit 0.250, dealt mean 0.224, share 0.0001
+   seeds 0 to 5: score 0.127, margin +0.024, share 0.0001; random cuts of equal weight: mean margin +0.025, 76 of 200 at or below
+   seeds 6 to 11: score 0.133, margin +0.031, share 0.0001; random cuts of equal weight: mean margin +0.027, 171 of 200 at or below
+ more frequent at all: 380 of 688 stems go, 0.47 of the rest's weight; 47.6 words per text stay, 0 texts empty
+   likeness of pairs in one unit 0.318, dealt mean 0.300, share 0.0008
+   seeds 0 to 5: score 0.113, margin +0.014, share 0.0067; random cuts of equal weight: mean margin +0.024, 6 of 200 at or below
+   seeds 6 to 11: score 0.113, margin +0.012, share 0.0120; random cuts of equal weight: mean margin +0.024, 1 of 200 at or below
