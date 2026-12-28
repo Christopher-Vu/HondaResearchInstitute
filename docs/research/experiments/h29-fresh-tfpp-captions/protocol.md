@@ -173,6 +173,11 @@ failing routes, the reasons for the crashes and the 29 marker frames had been se
 - **Random groups.** `results/h29/random_groups.py` fills groups of the real sizes with random failing routes, 40 times, and counts how
   often the rule says `replicates`. A rehearsal on made-up drives, where neither row held a signal, gave that word 20 times out of 20.
   On H28's three pools it gave it 0 times out of 120.
+
+  *Note added on 2026-12-28 at 04:32 PST, after the read. It changes no rule and no word.* The rehearsal's made-up drives had a flaw that pushed
+  B3-behaviour below random groups, and H28's 0 of 120 was counted against the real B3-behaviour, which holds signal. So neither is the rule's rate
+  of false alarms. On H29's own drives the rule gives `replicates` in 96 of 200 tries with no signal in either row, and in 160 of 200 with both
+  real lists and random units. None of them reaches H29's lead (`results/h29/rehearsal-check/report.md`).
 - **Emptied groups.** The plan did not say what happens to a group that loses all its routes in a cut. In the scorer the first one
   keeps its place and scores 0. The report gives the primary number under the other rule too.
 
