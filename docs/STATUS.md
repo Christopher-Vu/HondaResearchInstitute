@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 04:38 (H29's word `replicates` is weak evidence, its size carries the result; code audit r55 landed)
+Last updated: 2026-12-28 PT 05:07 (H29's word `replicates` is weak evidence, its size carries the result; code audit r55 landed)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -51,7 +51,7 @@ result, beside +0.038 and not beside 0. The check does not test whether the desc
 wastes one to four of its ten places there, H28's caption lead without them is +0.007 [-0.029, 0.049], and no locked word changes. Review r68
 (`results/h21/review-20261228-r68.md`) put H29's limits in the mock paper's abstract and Finding 1; the paper has 34 pages, the body ends on page 9, and it now counts
 61 reported post hoc checks and at least 28 looks at H28's pool (the check above is the 28th). Code audit r55 (`results/h21/code-audit-20261228-r55.md`) keeps D61 and D62; its wording is in the paper and both reports.
-**Unfinished:** `docs/mock-paper/mock-paper.pdf`, the side draft, still prints H29's lead as "shown again". Its source is corrected (c60f642f), but a rebuild needs a figure in `docs/paper/`, which that session was told not to open.
+The side draft's PDF is rebuilt too (9 pages).
 **Next:** the list check and the no-signal check on the three test pools (both need Chris's group files). Chris's yes or no on a table by type. The control and the power check need Chris's files.
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the
