@@ -2,6 +2,7 @@
 
 **DRAFT. Not approved, and not run.** Written 2026-12-28 at 10:25 PST and corrected by a second reader at 10:57 PST ("Corrections by the second reader", at the end). No description was made, no drive was started and no money was spent for it.
 The only new numbers are the power estimates (`power.txt` and `second-count.txt`) and a few counts of words in H28's stored texts.
+Those on H28's drives (seeds 27 to 31) are look 33 in the ledger of looks at that pool (`results/h21/review-20261228-r68.md`, section 3), although the plan was not run. They were committed before that row.
 
 **Recommendation: do not run it.** The best design is two new sets of descriptions of H29's stored frames, one of them without any object names (design a). It costs about 820 model calls, about 560 short ones without images, and no Savio time. That is cheap, but it would probably not change the paper:
 
@@ -281,4 +282,4 @@ Made on 2026-12-28 before any call. The planner's frame counts, twin counts, cal
 7. **The matched share was printed finer** than the plan's own privacy rule allows.
 8. **The advice changed** from "do not run it now" to "do not run it".
 
-At the landing, on the same day, the quote from the paper was brought up to date after review r70, and the plan now says what D64's cut words name (code audit r57). No rule of the plan changed.
+At the landing, on the same day, the quote from the paper was brought up to date after review r70, and the plan now says what D64's cut words name (code audit r57). The ledger's look 33 was named at the top after that. No rule of the plan changed.
