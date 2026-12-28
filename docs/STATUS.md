@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 03:21 (H29 read: `replicates`, checked; D62 and review r68 landed)
+Last updated: 2026-12-28 PT 03:26 (H29 read: `replicates`, checked; D62 and review r68 landed)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -54,7 +54,7 @@ lead is +0.022 [-0.033, 0.070], so concern 320 is answered on this pool; the tes
 group order the lead is +0.106 [0.033, 0.174], but +0.069 [-0.009, 0.131] without the Animals unit, and size order is not shown to
 score below a random order (`results/h28/check.md`). A new ranking rule for caption groups is not planned: no order of the same
 groups could add more than 0.089, and the evidence does not point to order as the cause.
-**Next:** reviews r50 to r62 put this in the mock paper (30 pages since r62; the body ends on page 9), the poster's and research page's
+**Next:** reviews r50 to r62 put this in the mock paper (30 pages at r62, 33 since r68; the body ends on page 9), the poster's and research page's
 sources carry it (62acaeec), and fact check f4 put it in the side mock (d382fb52). Review r53
 (`results/h21/review-20261224-r53.md`, 6fe5ad14) put the post hoc D48 in the mock paper's Appendix E and applied cite audit r39's
 P1 to P4. Review r54 (`results/h21/review-20261224-r54.md`, 7f65f8a6) has landed: it put the post hoc D47, under a label that says
