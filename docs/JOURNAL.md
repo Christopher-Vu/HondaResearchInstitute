@@ -3,6 +3,26 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — Cite audit r55: Jaccard, SliceLine and Dr. VLA
+
+This round checked the four citation uses in the mock paper whose sources were read longest ago, all last read in round
+41: Jaccard's 1912 paper for the definition of the overlap score, SliceLine for "finds slices with linear algebra", and
+Dr. VLA (Swann et al.) twice, as the basis of our B7 rival
+([report](../results/h21/cite-audit-20261227-r55.md)).
+
+- **All four uses are supported.** Dr. VLA's full paper defines four per-feature statistics (how many episodes a
+  feature fires in, how often it switches on, how strongly, and for how long) and uses them only to tell general
+  features from memorized ones, so treating them as a failure signal is, as the paper says, our own step. Our B7 code
+  computes the same definitions, and its 20 tests pass. SliceLine's published abstract names its "linear-algebra-based
+  enumeration algorithm".
+- **Two texts stayed out of reach.** The publishers' sites for Jaccard (Wiley) and SliceLine (ACM) served bot checks.
+  SliceLine's claim is fully in its abstract. Jaccard's definition still rests on round 7's read of the 1912 text, and our
+  scoring code computes exactly the printed definition. Both are marked unverified.
+- **All three bib entries match** Crossref, OpenAlex or arXiv. Dr. VLA's CoRL 2026 venue still rests on the authors'
+  repository, since no proceedings list it yet.
+- **Nothing in the mock paper changed**, so no rebuild was needed.
+- **Round 56 takes** Domino and Spotlight (last read in round 42), then George and FACTS (round 43).
+
 ## 2026-12-27 — Cite audit r54: Attaoui et al., HUDD, SAFE and REFLECT
 
 Round 53 named this round's four citation uses, all in the mock paper's related-work section and last read in round 40:
