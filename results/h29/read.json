@@ -1,0 +1,148 @@
+{
+ "protocol": "docs/research/experiments/h29-fresh-tfpp-captions/protocol.md",
+ "result": "replicates",
+ "sentence": "With fresh traffic seeds on 100 of the test pool's Fail2Drive pairs, and captions sent through `claude -p` instead of the test pool's Batch API, TF++'s caption row beats B3-behaviour again.",
+ "primary": {
+  "units": 5,
+  "failing_pairs": 16,
+  "caption": 0.16461055648213285,
+  "rival": 0.07186943679991939,
+  "delta": 0.09274111968221346,
+  "interval": [
+   0.035108950904678644,
+   0.1457496669455401
+  ]
+ },
+ "limits": {
+  "primary_units": 5,
+  "failing_pairs_behind_them": 16,
+  "worst_unit_share_without_frames": 0.0
+ },
+ "coverage": {
+  "planned": 1200,
+  "scored": 1194,
+  "failing": 340,
+  "failing_without_frames": 0,
+  "failing_in_no_group": {
+   "caption": {
+    "each_run": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "every_run": 0
+   },
+   "second": {
+    "each_run": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "every_run": 0
+   }
+  },
+  "test_pool_units_without_a_failure": 0
+ },
+ "differences_from_the_test_pool": [
+  "Fitting: both rows are fit on this pool's own failures, with no reproduction filter. A failing route without frames is still in B3-behaviour's fit if its activations were saved. On the test pool the captions saw only the 230 failures that reproduced, and B3-behaviour was fit on the whole first drive.",
+  "Captions: `claude -p` here, the Batch API there. Prompts, model and effort are the same.",
+  "Drives: the routes are the test pool's; the traffic seeds are new, and so is the install of TF++'s pinned packages."
+ ],
+ "secondary": {
+  "minus B3-infraction": {
+   "label": "secondary, no bearing on the word",
+   "units": 5,
+   "failing_pairs": 16,
+   "caption": 0.16461055648213285,
+   "rival": 0.11495965300287922,
+   "delta": 0.04965090347925363,
+   "interval": [
+    -0.006324532222298954,
+    0.09434283855801964
+   ]
+  },
+  "equal-size groups averaged over their orders": {
+   "label": "secondary, no bearing on the word",
+   "units": 5,
+   "failing_pairs": 16,
+   "caption": 0.1606814038139836,
+   "rival": 0.07186943679991939,
+   "delta": 0.08881196701406421,
+   "interval": [
+    0.03399975961735842,
+    0.14348158722128912
+   ]
+  },
+  "order-free top 10": {
+   "label": "secondary, no bearing on the word",
+   "units": 5,
+   "failing_pairs": 16,
+   "caption": 0.2638907799190058,
+   "rival": 0.16367672347517492,
+   "delta": 0.10021405644383086,
+   "interval": [
+    -0.029148958271830425,
+    0.23392602053512349
+   ]
+  },
+  "the test pool's six units, held fixed": {
+   "label": "secondary, no bearing on the word",
+   "units": 6,
+   "failing_pairs": 17,
+   "caption": 0.14486283433552477,
+   "rival": 0.06325837369507521,
+   "delta": 0.08160446064044956,
+   "interval": [
+    0.03417614768432659,
+    0.12482908979099974
+   ]
+  },
+  "the 73 pairs of round 2 alone, units by rule": {
+   "label": "secondary, no bearing on the word",
+   "units": 4,
+   "failing_pairs": 9,
+   "caption": 0.22198292669510689,
+   "rival": 0.111815441069564,
+   "delta": 0.11016748562554289,
+   "interval": [
+    -0.015334871376648374,
+    0.20030857815833966
+   ]
+  },
+  "second set of descriptions": {
+   "label": "secondary, no bearing on the word",
+   "units": 5,
+   "failing_pairs": 16,
+   "caption": 0.16519946183629208,
+   "rival": 0.07186943679991939,
+   "delta": 0.0933300250363727,
+   "interval": [
+    0.03362131510609539,
+    0.1430385533415107
+   ]
+  }
+ },
+ "each_unit_left_out": {
+  "label": "secondary, no bearing on the word",
+  "units": 5,
+  "interval_includes_0": 0,
+  "lowest": {
+   "units": 4,
+   "failing_pairs": 14,
+   "caption": 0.15366478991393961,
+   "rival": 0.0757608182961089,
+   "delta": 0.07790397161783072,
+   "interval": [
+    0.023322411901876963,
+    0.126950336403207
+   ]
+  }
+ },
+ "per_type": "withheld: --per-type adds it, for a file that stays off git until Chris agrees to publish it"
+}
