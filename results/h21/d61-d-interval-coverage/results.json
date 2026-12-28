@@ -1,0 +1,918 @@
+{
+ "protocol": "docs/research/experiments/d61-d-interval-coverage/protocol.md",
+ "protocol_commit": "ad6b83a5",
+ "protocol_sha256": "f3e2508482c7a217e3ea1fac6b5776de709f65350d8539bee65e17236ed16c2e",
+ "label": "post hoc, descriptive; a test of D60's interval procedure, not a try; H21b chose m23 (not evidence); cannot change H27's locked no_conclusion or H28's not_shown; reads no H28 data file; changes no tagged row, VARIANTS.md or the method count (325)",
+ "settings": {
+  "simulated_per_pool_and_rival": 400,
+  "inner_draws": 500,
+  "workers": 4,
+  "outer": "score_views.build_pool(pool, 2000, 0), column 0 the identity",
+  "mask": "numpy.random.default_rng((61, P, F, k, 0)).integers(0, 2, size=100)",
+  "relabelling": "numpy.random.default_rng((61, P, F, k, 1)), fresh for each row",
+  "pools": [
+   "h21b",
+   "two_seed"
+  ],
+  "rivals": [
+   "B3_behaviour",
+   "B3_infraction"
+  ],
+  "nominal": 0.95
+ },
+ "gates": {
+  "h21b": {
+   "fixed": {
+    "largest_difference": 1.3877787807814457e-16,
+    "values_checked": 51,
+    "lead_intervals_checked": 13
+   },
+   "identity_and_reverse": "exact",
+   "antisymmetry_k0": {
+    "B3_behaviour": {
+     "largest_abs_sum": 0.0,
+     "swapped_pairs": 53
+    },
+    "B3_infraction": {
+     "largest_abs_sum": 0.0,
+     "swapped_pairs": 58
+    }
+   }
+  },
+  "two_seed": {
+   "fixed": {
+    "largest_difference": 0.0,
+    "values_checked": 27,
+    "lead_intervals_checked": 5
+   },
+   "identity_and_reverse": "exact",
+   "antisymmetry_k0": {
+    "B3_behaviour": {
+     "largest_abs_sum": 0.0,
+     "swapped_pairs": 53
+    },
+    "B3_infraction": {
+     "largest_abs_sum": 0.0,
+     "swapped_pairs": 57
+    }
+   }
+  }
+ },
+ "cells": {
+  "h21b": {
+   "B3_behaviour": {
+    "route": {
+     "rank_averaged": {
+      "n": 400,
+      "coverage": {
+       "count": 399,
+       "share": 0.9975,
+       "interval": [
+        0.9861502300379867,
+        0.9999367074830952
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 1,
+       "share": 0.0025,
+       "interval": [
+        6.329251690485727e-05,
+        0.013849769962013312
+       ]
+      },
+      "right_miss": {
+       "count": 0,
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.009179804583665262
+       ]
+      },
+      "width": {
+       "mean": 0.11506300781378975,
+       "median": 0.11404422596903324,
+       "d60": 0.13893384084540195,
+       "mean_over_d60": 0.8281856106017081
+      },
+      "point": {
+       "mean": 0.00043620919228860524,
+       "sd": 0.022747658279149666
+      },
+      "outer_sd_mean": 0.0290007543642939,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.0017784987374343175,
+       "identity_d_error_if_independent_mean": 0.0005255484603677454
+      }
+     },
+     "top10": {
+      "n": 400,
+      "coverage": {
+       "count": 398,
+       "share": 0.995,
+       "interval": [
+        0.9820558553944148,
+        0.9993939021906778
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 1,
+       "share": 0.0025,
+       "interval": [
+        6.329251690485727e-05,
+        0.013849769962013312
+       ]
+      },
+      "right_miss": {
+       "count": 1,
+       "share": 0.0025,
+       "interval": [
+        6.329251690485727e-05,
+        0.013849769962013312
+       ]
+      },
+      "width": {
+       "mean": 0.18408895540943676,
+       "median": 0.183710205135378,
+       "d60": 0.1860500977094353,
+       "mean_over_d60": 0.9894590633160463
+      },
+      "point": {
+       "mean": 7.692805547338838e-05,
+       "sd": 0.03822881568997116
+      },
+      "outer_sd_mean": 0.04645415672956435,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.002706014876418109,
+       "identity_d_error_if_independent_mean": 0.0007873508745174404
+      }
+     }
+    },
+    "any": {
+     "rank_averaged": {
+      "n": 400,
+      "coverage": {
+       "count": 397,
+       "share": 0.9925,
+       "interval": [
+        0.978239331485583,
+        0.9984506410500943
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 1,
+       "share": 0.0025,
+       "interval": [
+        6.329251690485727e-05,
+        0.013849769962013312
+       ]
+      },
+      "right_miss": {
+       "count": 2,
+       "share": 0.005,
+       "interval": [
+        0.0006060978093221485,
+        0.017944144605585417
+       ]
+      },
+      "width": {
+       "mean": 0.13552058752664103,
+       "median": 0.13431928984491592,
+       "d60": 0.18455913293976367,
+       "mean_over_d60": 0.7342935858442301
+      },
+      "point": {
+       "mean": -1.4461212901958898e-05,
+       "sd": 0.02561749824514419
+      },
+      "outer_sd_mean": 0.034021998014473066,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.003645331590738486,
+       "identity_d_error_if_independent_mean": 0.0010060567614785841
+      }
+     },
+     "top10": {
+      "n": 400,
+      "coverage": {
+       "count": 398,
+       "share": 0.995,
+       "interval": [
+        0.9820558553944148,
+        0.9993939021906778
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 0,
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.009179804583665262
+       ]
+      },
+      "right_miss": {
+       "count": 2,
+       "share": 0.005,
+       "interval": [
+        0.0006060978093221485,
+        0.017944144605585417
+       ]
+      },
+      "width": {
+       "mean": 0.22220427145689675,
+       "median": 0.2235541159420401,
+       "d60": 0.23880171007937334,
+       "mean_over_d60": 0.9304969859011483
+      },
+      "point": {
+       "mean": -0.0012110348292201048,
+       "sd": 0.04086037611890185
+      },
+      "outer_sd_mean": 0.05513104234449214,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.004814028786117617,
+       "identity_d_error_if_independent_mean": 0.0014583177748114897
+      }
+     }
+    }
+   },
+   "B3_infraction": {
+    "route": {
+     "rank_averaged": {
+      "n": 400,
+      "coverage": {
+       "count": 392,
+       "share": 0.98,
+       "interval": [
+        0.9609737232883799,
+        0.9913268296308817
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 4,
+       "share": 0.01,
+       "interval": [
+        0.002731195971242955,
+        0.025404800907336253
+       ]
+      },
+      "right_miss": {
+       "count": 4,
+       "share": 0.01,
+       "interval": [
+        0.002731195971242955,
+        0.025404800907336253
+       ]
+      },
+      "width": {
+       "mean": 0.1326880326066513,
+       "median": 0.1328217563198812,
+       "d60": 0.15376050126003432,
+       "mean_over_d60": 0.8629526537654426
+      },
+      "point": {
+       "mean": 0.0005770856890354652,
+       "sd": 0.03350803198962312
+      },
+      "outer_sd_mean": 0.03381677733188562,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.0015384727859873227,
+       "identity_d_error_if_independent_mean": 0.0005993682619469548
+      }
+     },
+     "top10": {
+      "n": 400,
+      "coverage": {
+       "count": 398,
+       "share": 0.995,
+       "interval": [
+        0.9820558553944148,
+        0.9993939021906778
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 0,
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.009179804583665262
+       ]
+      },
+      "right_miss": {
+       "count": 2,
+       "share": 0.005,
+       "interval": [
+        0.0006060978093221485,
+        0.017944144605585417
+       ]
+      },
+      "width": {
+       "mean": 0.22076047466076276,
+       "median": 0.21960508015490207,
+       "d60": 0.20192798938275347,
+       "mean_over_d60": 1.0932633724308145
+      },
+      "point": {
+       "mean": 0.0027467930466248615,
+       "sd": 0.04511561888754396
+      },
+      "outer_sd_mean": 0.0557893296270363,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.0028480385428850947,
+       "identity_d_error_if_independent_mean": 0.0008590788700605258
+      }
+     }
+    },
+    "any": {
+     "rank_averaged": {
+      "n": 400,
+      "coverage": {
+       "count": 391,
+       "share": 0.9775,
+       "interval": [
+        0.9577189699633272,
+        0.9896611490413162
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 3,
+       "share": 0.0075,
+       "interval": [
+        0.0015493589499056576,
+        0.021760668514417093
+       ]
+      },
+      "right_miss": {
+       "count": 6,
+       "share": 0.015,
+       "interval": [
+        0.00552410950458066,
+        0.03236129448077503
+       ]
+      },
+      "width": {
+       "mean": 0.1311527377902707,
+       "median": 0.1309654668015128,
+       "d60": 0.17124315097585263,
+       "mean_over_d60": 0.7658860342319024
+      },
+      "point": {
+       "mean": -0.0005733743100201367,
+       "sd": 0.03210539659277995
+      },
+      "outer_sd_mean": 0.033331846712887775,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.0023870609188268947,
+       "identity_d_error_if_independent_mean": 0.0008134990614698805
+      }
+     },
+     "top10": {
+      "n": 400,
+      "coverage": {
+       "count": 394,
+       "share": 0.985,
+       "interval": [
+        0.9676387055192249,
+        0.9944758904954194
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 0,
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.009179804583665262
+       ]
+      },
+      "right_miss": {
+       "count": 6,
+       "share": 0.015,
+       "interval": [
+        0.00552410950458066,
+        0.03236129448077503
+       ]
+      },
+      "width": {
+       "mean": 0.24219572106089463,
+       "median": 0.24491903129617532,
+       "d60": 0.23922542410285108,
+       "mean_over_d60": 1.0124163097178438
+      },
+      "point": {
+       "mean": 0.002180896719034312,
+       "sd": 0.04289808542108925
+      },
+      "outer_sd_mean": 0.059808887236764384,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.005356457051906629,
+       "identity_d_error_if_independent_mean": 0.0014762924402992007
+      }
+     }
+    }
+   }
+  },
+  "two_seed": {
+   "B3_behaviour": {
+    "route": {
+     "rank_averaged": {
+      "n": 400,
+      "coverage": {
+       "count": 398,
+       "share": 0.995,
+       "interval": [
+        0.9820558553944148,
+        0.9993939021906778
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 1,
+       "share": 0.0025,
+       "interval": [
+        6.329251690485727e-05,
+        0.013849769962013312
+       ]
+      },
+      "right_miss": {
+       "count": 1,
+       "share": 0.0025,
+       "interval": [
+        6.329251690485727e-05,
+        0.013849769962013312
+       ]
+      },
+      "width": {
+       "mean": 0.07594903501362987,
+       "median": 0.07525480062079629,
+       "d60": 0.1151945355204104,
+       "mean_over_d60": 0.6593110920628095
+      },
+      "point": {
+       "mean": -4.3800340797398827e-05,
+       "sd": 0.014001010285828265
+      },
+      "outer_sd_mean": 0.019269471399215723,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.0016596018920444534,
+       "identity_d_error_if_independent_mean": 0.0005781735275492992
+      }
+     },
+     "top10": {
+      "n": 400,
+      "coverage": {
+       "count": 398,
+       "share": 0.995,
+       "interval": [
+        0.9820558553944148,
+        0.9993939021906778
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 0,
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.009179804583665262
+       ]
+      },
+      "right_miss": {
+       "count": 2,
+       "share": 0.005,
+       "interval": [
+        0.0006060978093221485,
+        0.017944144605585417
+       ]
+      },
+      "width": {
+       "mean": 0.17363089084344033,
+       "median": 0.172449986300524,
+       "d60": 0.18250462568013545,
+       "mean_over_d60": 0.9513780277972375
+      },
+      "point": {
+       "mean": 0.0005600937455532424,
+       "sd": 0.034589590362624094
+      },
+      "outer_sd_mean": 0.04407476843432221,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.0027526379111655983,
+       "identity_d_error_if_independent_mean": 0.0009597964686872406
+      }
+     }
+    },
+    "any": {
+     "rank_averaged": {
+      "n": 400,
+      "coverage": {
+       "count": 399,
+       "share": 0.9975,
+       "interval": [
+        0.9861502300379867,
+        0.9999367074830952
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 0,
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.009179804583665262
+       ]
+      },
+      "right_miss": {
+       "count": 1,
+       "share": 0.0025,
+       "interval": [
+        6.329251690485727e-05,
+        0.013849769962013312
+       ]
+      },
+      "width": {
+       "mean": 0.07257404450050631,
+       "median": 0.07169307161397964,
+       "d60": 0.11036348663914824,
+       "mean_over_d60": 0.6575910811679881
+      },
+      "point": {
+       "mean": -0.00012420362953520525,
+       "sd": 0.01379056828247119
+      },
+      "outer_sd_mean": 0.01836860860372912,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.001909114217944055,
+       "identity_d_error_if_independent_mean": 0.0006933320515941387
+      }
+     },
+     "top10": {
+      "n": 400,
+      "coverage": {
+       "count": 396,
+       "share": 0.99,
+       "interval": [
+        0.9745951990926639,
+        0.9972688040287571
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 2,
+       "share": 0.005,
+       "interval": [
+        0.0006060978093221485,
+        0.017944144605585417
+       ]
+      },
+      "right_miss": {
+       "count": 2,
+       "share": 0.005,
+       "interval": [
+        0.0006060978093221485,
+        0.017944144605585417
+       ]
+      },
+      "width": {
+       "mean": 0.17322371801188433,
+       "median": 0.17212750362748713,
+       "d60": 0.17577004289206136,
+       "mean_over_d60": 0.985513317068821
+      },
+      "point": {
+       "mean": 0.001525752897825384,
+       "sd": 0.036102678557063735
+      },
+      "outer_sd_mean": 0.04394463395845007,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.0034698043396864434,
+       "identity_d_error_if_independent_mean": 0.0012080456975992213
+      }
+     }
+    }
+   },
+   "B3_infraction": {
+    "route": {
+     "rank_averaged": {
+      "n": 400,
+      "coverage": {
+       "count": 397,
+       "share": 0.9925,
+       "interval": [
+        0.978239331485583,
+        0.9984506410500943
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 2,
+       "share": 0.005,
+       "interval": [
+        0.0006060978093221485,
+        0.017944144605585417
+       ]
+      },
+      "right_miss": {
+       "count": 1,
+       "share": 0.0025,
+       "interval": [
+        6.329251690485727e-05,
+        0.013849769962013312
+       ]
+      },
+      "width": {
+       "mean": 0.09814693459908791,
+       "median": 0.09791914720363311,
+       "d60": 0.10180258239232003,
+       "mean_over_d60": 0.9640908147187837
+      },
+      "point": {
+       "mean": -0.0010621742927314787,
+       "sd": 0.019326088666627272
+      },
+      "outer_sd_mean": 0.024884604234078837,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.0018106478933203737,
+       "identity_d_error_if_independent_mean": 0.0005940932664111193
+      }
+     },
+     "top10": {
+      "n": 400,
+      "coverage": {
+       "count": 399,
+       "share": 0.9975,
+       "interval": [
+        0.9861502300379867,
+        0.9999367074830952
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 1,
+       "share": 0.0025,
+       "interval": [
+        6.329251690485727e-05,
+        0.013849769962013312
+       ]
+      },
+      "right_miss": {
+       "count": 0,
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.009179804583665262
+       ]
+      },
+      "width": {
+       "mean": 0.18655605118020396,
+       "median": 0.186317071009145,
+       "d60": 0.1883535825078712,
+       "mean_over_d60": 0.9904566119543167
+      },
+      "point": {
+       "mean": -0.0023628759147208476,
+       "sd": 0.036032856391388354
+      },
+      "outer_sd_mean": 0.04693727693859442,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.003239979202350233,
+       "identity_d_error_if_independent_mean": 0.0009924952879852103
+      }
+     }
+    },
+    "any": {
+     "rank_averaged": {
+      "n": 400,
+      "coverage": {
+       "count": 400,
+       "share": 1.0,
+       "interval": [
+        0.9908201954163347,
+        1.0
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 0,
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.009179804583665262
+       ]
+      },
+      "right_miss": {
+       "count": 0,
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.009179804583665262
+       ]
+      },
+      "width": {
+       "mean": 0.09527808505969187,
+       "median": 0.09463581142866326,
+       "d60": 0.09799546394419502,
+       "mean_over_d60": 0.9722703605337223
+      },
+      "point": {
+       "mean": -0.00028257712555159646,
+       "sd": 0.017653753909988374
+      },
+      "outer_sd_mean": 0.024136624290892143,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.0022369733505033544,
+       "identity_d_error_if_independent_mean": 0.0007072857193430894
+      }
+     },
+     "top10": {
+      "n": 400,
+      "coverage": {
+       "count": 399,
+       "share": 0.9975,
+       "interval": [
+        0.9861502300379867,
+        0.9999367074830952
+       ]
+      },
+      "word": "overcovers",
+      "left_miss": {
+       "count": 1,
+       "share": 0.0025,
+       "interval": [
+        6.329251690485727e-05,
+        0.013849769962013312
+       ]
+      },
+      "right_miss": {
+       "count": 0,
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.009179804583665262
+       ]
+      },
+      "width": {
+       "mean": 0.1903164311060839,
+       "median": 0.18740311487631406,
+       "d60": 0.18108405282262663,
+       "mean_over_d60": 1.050983938892181
+      },
+      "point": {
+       "mean": -0.0012041352820067975,
+       "sd": 0.030591515922070215
+      },
+      "outer_sd_mean": 0.04742330904947289,
+      "monte_carlo": {
+       "share_passing": 1.0,
+       "largest_median_se": 0.004220994158896613,
+       "identity_d_error_if_independent_mean": 0.0013435453215957377
+      }
+     }
+    }
+   }
+  }
+ },
+ "answers": {
+  "h21b route rank_averaged m23 vs B3_behaviour": {
+   "n": 400,
+   "coverage": {
+    "count": 399,
+    "share": 0.9975,
+    "interval": [
+     0.9861502300379867,
+     0.9999367074830952
+    ]
+   },
+   "word": "overcovers",
+   "left_miss": {
+    "count": 1,
+    "share": 0.0025,
+    "interval": [
+     6.329251690485727e-05,
+     0.013849769962013312
+    ]
+   },
+   "right_miss": {
+    "count": 0,
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.009179804583665262
+    ]
+   },
+   "width": {
+    "mean": 0.11506300781378975,
+    "median": 0.11404422596903324,
+    "d60": 0.13893384084540195,
+    "mean_over_d60": 0.8281856106017081
+   },
+   "point": {
+    "mean": 0.00043620919228860524,
+    "sd": 0.022747658279149666
+   },
+   "outer_sd_mean": 0.0290007543642939,
+   "monte_carlo": {
+    "share_passing": 1.0,
+    "largest_median_se": 0.0017784987374343175,
+    "identity_d_error_if_independent_mean": 0.0005255484603677454
+   }
+  },
+  "two_seed route rank_averaged m23 vs B3_behaviour": {
+   "n": 400,
+   "coverage": {
+    "count": 398,
+    "share": 0.995,
+    "interval": [
+     0.9820558553944148,
+     0.9993939021906778
+    ]
+   },
+   "word": "overcovers",
+   "left_miss": {
+    "count": 1,
+    "share": 0.0025,
+    "interval": [
+     6.329251690485727e-05,
+     0.013849769962013312
+    ]
+   },
+   "right_miss": {
+    "count": 1,
+    "share": 0.0025,
+    "interval": [
+     6.329251690485727e-05,
+     0.013849769962013312
+    ]
+   },
+   "width": {
+    "mean": 0.07594903501362987,
+    "median": 0.07525480062079629,
+    "d60": 0.1151945355204104,
+    "mean_over_d60": 0.6593110920628095
+   },
+   "point": {
+    "mean": -4.3800340797398827e-05,
+    "sd": 0.014001010285828265
+   },
+   "outer_sd_mean": 0.019269471399215723,
+   "monte_carlo": {
+    "share_passing": 1.0,
+    "largest_median_se": 0.0016596018920444534,
+    "identity_d_error_if_independent_mean": 0.0005781735275492992
+   }
+  }
+ },
+ "inputs_sha256": {
+  "results/h21/d60-margin-d-interval/run.py": "45175c12d42d812142384a6274d35e47903cc7b5d9ddba4f402254366ddc2101",
+  "results/h21/d60-margin-d-interval/results.json": "d16fe4a30cc8244568183e0522caae17d055426478a11a630f125ba367f545b7",
+  "results/h21/d59-collapsed-size-null/results.json": "37f4ce0a31d61b1c16cc4d5bba6f6320eedcdcef1c884f425dbe1e0c87568a62",
+  "results/h21/pair-collapsed-rescore/results.json": "42b9a6bb577e8acff82831afcf488c0b6b93d94faa9cc9c771efbe451674cfc0",
+  "results/h21/rescore-final/h21b-check/score-seed0.json": "2d4e656797bee08970ea52a80a6a3bc518a1e927a7a054862dd2d70346d46f1b",
+  "results/h21/top10-secondary/top10.json": "edeebbbea7b74fce142230cb9042bafa9e01b9d76dd1b8dd5b16580fbf7ea247",
+  "results/h21/d56-h21b-size-null/results.json": "b9cceefab85e892f0ff289029735f0998a41a3689deaebc7077bb2f8eb2e36ca",
+  "results/h21/d57-h27-size-null/results.json": "2867997f2b336de53f77d3f5032f2e075a4ce82e5c40441e0b873bf8ca0ec804",
+  "results/h21/h21b/manifest.json": "676eec694cb192a2087a6c2592a3321502837c980f579f5164f3d8e088503ba0",
+  "results/h21/h21b/routes.jsonl": "bd73ec1dac14773b6abce6461df7e08f95a5b969ab94567c7b5da1a1c9e5e3ce",
+  "results/h21/h21b/axes/m23.json": "0a1018fd59438d05422ca3adbd2f67060bca6b4980ff7b74233de256aae17386",
+  "results/h21/h21b/axes/m40.json": "84a45b6861bad62c7abcd86df4151b4a5a2ccab0f1866fd9df007a3fcdc857b8",
+  "results/h21/h21b/axes/j09.json": "7a3b88ce8ccd2bf7b962c252af15b135453aede59c34f514c2b3148c9c90e096",
+  "results/h21/h21b/axes/b3_behaviour.json": "bad8cceb42586d4878723ae7f6aa8e4f59854283e969ff9c2998d19f924ba372",
+  "results/h21/h21b/axes/b3_infraction.json": "19c34545a7ca8f7c482d7b309dde5091a3ef2842763e6d1e1116fb83dbdb431a",
+  "results/h21/h21b/report-m23.json": "9719f329745dd0d39a0137dd791e0ae2692ea19451ce97777c725e3be501c255",
+  "results/h21/h21b/report-m40.json": "921699b4af17ec6d28c8221f5dee459f56aade74d6ef3a408969cb7632698f9a",
+  "results/h21/h21b/report-j09.json": "355451d4def9ec6dc54cd3a9f5c10cea35fd6ba677f2f439a029fc428e1ebd03",
+  "results/h21/h21b/report-B3-behaviour.json": "12110730995de59aca293c61ce05dd17b36a274c1b72ee58988fe37963199d95",
+  "results/h21/chance-floor/chance.json": "8fd8b9305818a922d5bd59a9a058506b5afd29a66d143ce002cd66090169e7be",
+  "results/h27/read.json": "d278e8de974875c55a4c24b83163b112187a9ac2ddb6781e232f191b101e1df4",
+  "results/h27/manifest.json": "7edabfc4dfc025ec6ec5d65744834d10e46aeebcbcb53d2de1c65d9682d37220",
+  "results/h27/routes.jsonl": "c4aabc94946ba58c0912e29aba0fa5f43e219c416d2d17a4ec38a831194aac00",
+  "results/h27/axes/m23.json": "e5608a33c9c6008b9db776910cd0ccdbc1f50246ec8262e9ae4b6f32f71d76ca",
+  "results/h27/axes/m40.json": "e0871a83d3ea621cc426831432c4f06d01cef9ccea4d110f0152c40b38d9328c",
+  "results/h27/axes/j09.json": "29219fe6565147e3b0449e3834db850ad82b2964a87d63329edb93de0afc446e",
+  "results/h27/axes/b3_behaviour.json": "bb5c587d69a4a6d91fbf3cb2daab35f633badc6f4c0b52d1f743dead76a7b2fd",
+  "results/h27/axes/b3_infraction.json": "1dc0ac31765f545865160b17ae50563298db3e36f978a0bfc8a7af6e243b9a1c",
+  "results/h27/axes/query-mean.json": "9aa4a15dff85914644b2de0eaea375a694d927b10459c811c937928e84d340a1",
+  "results/h27/axes/img-mean-allseq.json": "9664101f754e4a36d609ecd0b0414bc00329966deddbe98f07c03b7ea877505a"
+ },
+ "seconds": 4875.6
+}
