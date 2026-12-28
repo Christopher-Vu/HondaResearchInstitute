@@ -6,14 +6,19 @@ and the files tagged inline. This file only says what they mean together; every 
 
 ## Current understanding
 
-1. **Captions beat behaviour on all three test pools (pre-registered, blind on UniAD), and again on fresh TF++ drives, but this is not shown on fresh SimLingo seeds.** Grouping a language model's
+1. **Captions beat behaviour on all three test pools (pre-registered, blind on UniAD). On fresh TF++ drives they lead by more than random failure types gave in 200 tries. On fresh SimLingo seeds no lead is shown.** Grouping a language model's
    descriptions of the frames before each failure is the only row whose interval clears B3-behaviour on the SimLingo,
    TF++ and UniAD test pools and pooled (UniAD +0.048 [0.010, 0.114]; pooled +0.065 [0.030, 0.095], two of its three
    models read before scoring). It reads what is in view,
    and Fail2Drive's types are inserted visible objects, so this favours captions by construction.
    On six fresh TF++ seeds (113 to 118, H29, locked before any drive; 1,194 routes, 340 failing, 5 units, 16 failing pairs) the lead is
    +0.093 [0.035, 0.146], `replicates` (measured, `results/h29/report.md`), beside the test pool's +0.103 [0.033, 0.143]. It stays above 0
-   with each unit left out and with a second set of descriptions, and a second program gives the same word. It is not shown over the
+   with each unit left out and with a second set of descriptions, and a second program gives the same word.
+   The word itself says little, and the size of the lead carries the result (post hoc, measured, `results/h29/rehearsal-check/report.md`; the rule for reading
+   this run was public before it ran). On H29's own drives the same rule gives `replicates` in 96 of 200 tries with no signal in either row, and in 160 of 200 with both
+   real lists and the failing pairs dealt into random units. None of the 200 dealt pools reaches +0.093 (one-sided permutation test, at most 1 in 201). Their mean lead is +0.038
+   and the highest +0.075, so read the lead beside +0.038 and not beside 0. That mean is not the part of the lead that routes cause. The check holds the 16 pairs fixed, and H29's
+   interval starts at 0.035. It is not shown over the
    infraction log (+0.050 [-0.006, 0.094]), as on the test pool, and two planned secondaries include 0 (the order-free score and the 73
    pairs of closed-loop round 2 alone). Post hoc, the size of the lead depends on B3-behaviour's list: four of its ten
    places add almost nothing, and without them the lead is +0.048 [-0.033, 0.126] (`results/h29/rival_places.py`).
@@ -103,7 +108,7 @@ and the files tagged inline. This file only says what they mean together; every 
    behaviour (point numbers). This says nothing on whether the lead is real: H28 stays `not_shown` (+0.021 [-0.027, 0.062]).
    Post hoc and descriptive (D55, protocol 83e6b9a6, measured, `results/h21/d55-h28-rival-size-null/report.md`; recounted by
    code audit r49, `results/h21/code-audit-20261226-r49.md`; not a significance test; review r62 put it in the NeurIPS mock
-   paper, which on 2026-12-28 counts 60 reported post hoc checks and at least ten more that it does not report): B3-behaviour and
+   paper, which on 2026-12-28 counts 61 reported post hoc checks and at least ten more that it does not report): B3-behaviour and
    B3-infraction also score above every one of 10,000 random relabellings that keep their own groups' places, sizes and
    overlaps on every seed, with the routes held fixed. Their nulls have medians 0.069 and 0.073 (the middle 95% of draws lie
    between 0.063 and 0.082, and between 0.065 and 0.084), against real rows of 0.147 and 0.168, and the caption row's null
@@ -449,11 +454,15 @@ and the files tagged inline. This file only says what they mean together; every 
   one-route groups)? On H29's pool four of its ten places do, and without them the lead's interval includes 0 (`results/h29/rival_places.py`, post hoc).
   The stored SimLingo pools are done (D62, post hoc, `results/h21/d62-wasted-list-places/report.md`): one to four of its ten places do, and
   H28's caption lead without them is +0.007 [-0.029, 0.049]. The three test pools still need Chris's group files.
-- Why does H29's random-group check read `replicates` on made-up drives that hold no signal? In a rehearsal where neither row held a signal it
-  gave that word 20 times out of 20 (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`, "Random groups"), and no committed file
-  records the reason. On real drives it never did: 0 of 120 on H28's three pools and 0 of 80 on H29's (`results/h29/report.md`).
-- Is D60's interval for d, the gap between two methods' margins over random groups of their own shape, too narrow? Not when the true d is 0
-  (D61, post hoc, `results/h21/d61-d-interval-coverage/report.md`): it holds 0 in 0.9775 to 1.0000 of 400 simulated pools in all 16 cells. Coverage
-  at another true d is not measured.
+- How often does the rule put a lead over B3-behaviour above 0 on the three test pools when there is no signal? It is not measured there, and Finding 1 rests on the same score,
+  interval and rival. The rate changes with the pool: 69 of 600 tries on H28's three pools and 96 of 200 on H29's (random captions against B3-behaviour's list with its routes
+  shuffled). With both real lists and random units it is 33 of 600 and 160 of 200 (post hoc, `results/h29/rehearsal-check/report.md`). `real_pool.py` in that folder would measure it, but it needs Chris's group files.
+  The older question is answered there: H29's rehearsal read `replicates` 20 times out of 20 because its made-up drives pushed B3-behaviour below random groups. H29's own drives do not have that flaw.
+- Do captions win only because the describer names the inserted object that defines each failure type? No check here tests it. Dealing the pairs into random units does not, because the pairs of one type hold
+  the same kind of object. About two thirds of H29's group names match a type word (`results/h29/report.md`).
+- Is D60's interval for d, the gap between two methods' margins over random groups of their own shape, too narrow? Not on rows made by swapping the two methods' groups
+  pair by pair, where the true d is 0 (D61, post hoc, `results/h21/d61-d-interval-coverage/report.md`; recounted by code audit r55): it holds 0 in 0.9775 to 1.0000 of 400
+  simulated pools in all 16 cells. Coverage at another true d is not measured, and H27's stored interval against B3-behaviour is unlike the simulated ones,
+  mostly because of a group of one route that the swaps break up.
 - Does breaking ties in caption group size by name move the caption row on the three test pools? On H28 the reverse order
   takes the lead from +0.021 to +0.016 and changes no word (code audit r37, post hoc). This also needs the test pools' groups from Savio.
