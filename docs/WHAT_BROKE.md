@@ -8,6 +8,21 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-28 — H29's rehearsal "with no signal" held a flaw against the rival, and the rule's false-alarm rate had been measured only against the real rival
+
+Expected: on made-up drives where neither method knows anything, H29's rule (`replicates` if the 95% interval of the captions' lead over
+B3-behaviour is above 0) gives that word in about 1 of 40 tries. What happened (measured, `results/h29/rehearsal-check/report.md`): the
+rehearsal gave it 20 times out of 20, and the plan and the paper printed that with "why is not recorded". The made-up drives had a flaw. Two failures
+of one route pair shared a logged infraction less often than failures of different pairs (0.23 against 0.33), which pushed B3-behaviour below random groups. H29's own drives do
+not have it (0.77 against 0.39). But the rule leans toward captions without the flaw too: on H29's drives it says `replicates` in 96 of 200 tries with no
+signal in either method, and in 160 of 200 with the failing pairs dealt into random failure types. The earlier checks (0 of 80 on H29, 0 of
+120 on H28) kept B3-behaviour's real list, which knows something, so they could not show this. What we did: fixed in public how to read one run on H29's drives, ran it once,
+and corrected the report, the papers, the notes, the page and the poster. The word stays, because the rule was locked. The size of the lead now carries the result: none
+of the 200 dealt pools reaches +0.093. Two lessons. Before a rule is locked, measure how often it fires when neither side has a signal, on drives like the real ones.
+And a rehearsal result that nobody can explain is a finding to chase before the read, not a note.
+
+---
+
 ## 2026-12-27 — Three A40 nodes hang jobs without failing them: n0210, n0274 and n0275
 
 Expected: H29's first task unpacks the simulator in about 4 minutes, as earlier tasks did. What happened (measured, job 43927336 on
