@@ -16,7 +16,7 @@ Every figure on screen or in the narration, with where it was read on 2026-12-07
 | img-mean minus behaviour, UniAD primary | +0.040 [-0.019, 0.160] (tie) | Table |
 | m23 minus behaviour, UniAD primary | -0.009 [-0.025, -0.002] (below) | Table |
 | m40 minus behaviour, UniAD primary | -0.002 [-0.012, 0.003] (tie) | Table |
-| Interim read | 869 routes driven, 552 failing; query-mean +0.169 [0.047, 0.206] | Paper, "An interim lead that did not hold" |
+| Interim read | 872 routes driven, 869 scored, 552 failing; query-mean +0.169 [0.047, 0.206] | Paper, "An interim lead that did not hold" |
 | query-mean on PedestriansOnRoad | 0.42 (interim, 14 failing) to 0.07 (final, 16 failing) | Table, reading list |
 | Score / random-group floor, SimLingo to UniAD (post hoc) | caption 2.71 to 2.51; query-mean 2.51 to 2.55; img-mean 1.94 to 2.25; m23 2.40 to 0.65; m40 2.47 to 0.88; behaviour 2.10 to 0.95 | `dashboard/src/data/transfer.json` |
 | Method variants tried | 219 in total across the project; about 190 before the first freeze, mostly on SimLingo | `docs/STATUS.md` (2026-11-16 entry: 188 tried; prereg count 219) |
