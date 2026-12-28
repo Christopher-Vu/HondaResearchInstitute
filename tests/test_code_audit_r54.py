@@ -12,6 +12,12 @@ spec = importlib.util.spec_from_file_location("recount_r54", REPO / "results/h21
 r54 = importlib.util.module_from_spec(spec)
 sys.modules["recount_r54"] = r54
 spec.loader.exec_module(r54)
+NOT_IN_GIT = {"h21b": "h21/h21b", "three_seed": "savio/f2d-h27/res3"}
+
+
+def needs(pool):
+    missing = pool in NOT_IN_GIT and not (REPO / "results" / NOT_IN_GIT[pool] / "routes.jsonl").exists()
+    return pytest.mark.skipif(missing, reason=f"{pool} dev data not present")
 
 
 def real(pool, rows):
@@ -19,7 +25,7 @@ def real(pool, rows):
             for row, r in rows.items()}
 
 
-@pytest.fixture(scope="module", params=["h21b", "two_seed", "three_seed"])
+@pytest.fixture(scope="module", params=[pytest.param(p, marks=needs(p)) for p in ("h21b", "two_seed", "three_seed")])
 def loaded(request):
     pool, rows = r54.load(request.param)
     return pool, rows, real(pool, rows)

@@ -18,6 +18,8 @@ spec.loader.exec_module(r50)
 
 @pytest.fixture(scope="module")
 def loaded():
+    if not (REPO / "results/h21/h21b/routes.jsonl").exists():
+        pytest.skip("H21b dev data not present")
     pool = r50.Pool(r50.load_pool())
     return pool, {row: r50.Row(pool, r50.stored_run(stem)) for row, stem in r50.ROWS.items()}
 

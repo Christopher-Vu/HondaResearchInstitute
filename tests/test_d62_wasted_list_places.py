@@ -16,6 +16,8 @@ views = run.views
 
 @pytest.fixture(scope="module", params=list(run.POOLS))
 def pool(request):
+    if request.param != "s27_28" and not (run.POOLS[request.param]["res"] / "routes.jsonl").exists():  # seeds 27 and 28 are in git
+        pytest.skip(f"{request.param} dev data not present")
     return run.Pool(request.param)
 
 

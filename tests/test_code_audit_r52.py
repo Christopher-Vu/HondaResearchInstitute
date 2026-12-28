@@ -8,7 +8,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-RECOUNT = Path(__file__).resolve().parents[1] / "results/h21/code-audit-20261226-r52/recount.py"
+REPO = Path(__file__).resolve().parents[1]
+RECOUNT = REPO / "results/h21/code-audit-20261226-r52/recount.py"
 spec = importlib.util.spec_from_file_location("code_audit_r52_recount", RECOUNT)
 recount = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = recount
@@ -17,6 +18,8 @@ spec.loader.exec_module(recount)
 
 @pytest.fixture(scope="module")
 def pools():
+    if not all((REPO / "results" / d / "routes.jsonl").exists() for d in ("h21/h21b", "savio/f2d-h27/res3", "savio/f2d-h27/res-s27-31all")):
+        pytest.skip("H21b, H27 or H28 dev data not present")
     return [recount.pool_h28(), recount.pool_h21b(), recount.pool_h27(True), recount.pool_h27(False)]
 
 

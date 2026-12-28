@@ -6,14 +6,21 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-RUN = Path(__file__).resolve().parents[1] / "results/h21/d59-collapsed-size-null/run.py"
+REPO = Path(__file__).resolve().parents[1]
+RUN = REPO / "results/h21/d59-collapsed-size-null/run.py"
 spec = importlib.util.spec_from_file_location("d59_collapsed_size_null_run", RUN)
 run = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run)
 views = run.views
+NOT_IN_GIT = {"h21b": "h21/h21b", "three_seed": "savio/f2d-h27/res3"}
 
 
-@pytest.fixture(scope="module", params=list(run.POOLS))
+def needs(pool):
+    missing = pool in NOT_IN_GIT and not (REPO / "results" / NOT_IN_GIT[pool] / "routes.jsonl").exists()
+    return pytest.mark.skipif(missing, reason=f"{pool} dev data not present")
+
+
+@pytest.fixture(scope="module", params=[pytest.param(p, marks=needs(p)) for p in run.POOLS])
 def pool(request):
     model, runs, units = run.load(request.param)
     levels = {lv: run.Level(model, lv, units) for lv in run.LEVELS}

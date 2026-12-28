@@ -7,7 +7,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "results/h21/h27-three-seed-resample-key/run.py"
+REPO = Path(__file__).resolve().parents[1]
+SCRIPT = REPO / "results/h21/h27-three-seed-resample-key/run.py"
 spec = importlib.util.spec_from_file_location("h27_three_seed_resample_key", SCRIPT)
 run = importlib.util.module_from_spec(spec)
 sys.modules["h27_three_seed_resample_key"] = run
@@ -19,6 +20,8 @@ summary = run.rk.summary
 
 @pytest.fixture(scope="module")
 def real():
+    if not all((REPO / "results" / d / "routes.jsonl").exists() for d in ("h21/h21b", "savio/f2d-h27/res3")):
+        pytest.skip("H21b or three-seed H27 dev data not present")
     models = {name: run.load_pool(name)[0] for name in run.POOLS}
     return models, {name: run.draws(model) for name, model in models.items()}
 
