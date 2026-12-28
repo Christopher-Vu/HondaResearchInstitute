@@ -8,6 +8,16 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-28 — The stricter deal has a soft spot too: it ignores failing base twins, and its first check could not show that
+
+Expected: the matched deal, which lets two route pairs trade failure types only if they have equally many failing drives, gives a share of 0.05 or less in about 5% of tries for lists that know no type. D63's check
+said so. What happened (code audit r56, measured, `results/h21/code-audit-20261228-r56.md`, part 3): that check's made-up lists treat all pairs with equal counts alike, so it could hardly fail. With lists built from the real
+drives' features the rate is 4.8% to 5.7% for lists that follow routes, but 7.2% on small pools when one list strongly follows how often a pair fails. The cause is the failing base twins (the same routes without the unseen
+situation). They sit in the lists, and the deal does not match them. The audit's own test also missed something: it was meant to see the fault of the first deal again on seeds 27 to 31, and did not. What we did: nothing changes in the share that is quoted,
+because at 0.001 no excess was seen. The report proposes wording and gives one command for H29's private drives. Lesson: before trusting a calibration check, ask which fault it could show at all.
+
+---
+
 ## 2026-12-28 — The deal behind "0 of 200" was too generous: it kept the number of pairs in a unit, not the number of failing drives
 
 Expected: dealing the failing route pairs into random units of the same sizes shows how often two lists with no link to failure types reach a printed lead, so a share
