@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 11:44 (code audit r57 keeps D64 and both of its words, and its corrections are in; D65, new descriptions that may not name any object, is a draft plan with the advice not to run it; review r70 scores the mock paper 4 of 10)
+Last updated: 2026-12-28 PT 11:54 (code audit r57 keeps D64 and both of its words, and its corrections are in; D65, new descriptions that may not name any object, is a draft plan with the advice not to run it, and its power estimate is look 33 at H28's pool; review r70 scores the mock paper 4 of 10)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -53,7 +53,7 @@ the rival is weak there. Whether captions win there only because the describer n
 2027-01-01 21:00 PT. D62 (`results/h21/d62-wasted-list-places/report.md`, post hoc, measured) ran the list check on the five stored SimLingo pools: behaviour
 wastes one to four of its ten places there, H28's caption lead without them is +0.007 [-0.029, 0.049], and no locked word changes. Review r68
 (`results/h21/review-20261228-r68.md`) put H29's limits in the mock paper's abstract and Finding 1; the body ends on page 9, and the paper now counts
-63 reported post hoc checks, twelve code audits and at least 32 looks at H28's pool (code audit r57 is the 32nd). Code audit r56 (`results/h21/code-audit-20261228-r56.md`) keeps D63 and its stricter deal; what became of its ten proposals is at the end of its report. Code audit r55 (`results/h21/code-audit-20261228-r55.md`) keeps D61 and D62; its wording is in the paper and both reports.
+63 reported post hoc checks, twelve code audits and at least 33 looks at H28's pool (code audit r57 is the 32nd, and the power estimate of D65, a plan that was not run, is the 33rd). The 15 looks with an interval on the locked lead all include 0, and 19 of the 33 put some other interval above 0 for captions. Code audit r56 (`results/h21/code-audit-20261228-r56.md`) keeps D63 and its stricter deal; what became of its ten proposals is at the end of its report. Code audit r55 (`results/h21/code-audit-20261228-r55.md`) keeps D61 and D62; its wording is in the paper and both reports.
 The side draft's PDF was rebuilt after that and again at the landing of code audit r56 (9 pages). **D64 is done** (`results/h21/d64-object-words/report.md`, post hoc, measured). It cuts the words for things and vehicles from the stored descriptions and sorts what is left into groups by counting words. On H28's SimLingo drives those groups still follow the failure types (`both`), perhaps in part through the road,
 but captions' lead is not shown there. On H29's TF++ drives, where captions do lead, the test cannot say (`cannot tell`): the word groups lead behaviour by +0.075 [0.030, 0.123] with the full text, and the lead is not shown without those words (+0.026 [0.001, 0.059], share 0.119, where the plan asks for 0.05 or less).
 Not shown is not absent, and no test compares the two models. A second reader's recount gives both TF++ words again, but neither is firm: 5 of 20 other sets of random starts do show that lead (`results/h21/d64-object-words/h29-second-read.txt`). The mock paper leaves the question open in Section 4.1 and gives both words in Appendix E and the limits in Appendix G. No locked word changes.
