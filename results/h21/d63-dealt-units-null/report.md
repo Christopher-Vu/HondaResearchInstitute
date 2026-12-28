@@ -9,6 +9,8 @@
 2. **All rows.** By the fixed rule 11 of 18 leads over B3-behaviour and 2 of 8 over B3-infraction are `above dealt units`. Without the dev pool it is 9 of 15 and 2 of 7.
 3. **How the check failed.** When units keep their real number of failing drives and have no link to types, a
    share of 0.05 or less came in 3% to 20% of tries, not 5%. It is worst on seeds 27 to 31. A stricter deal that keeps the number of drives gives 11 of 18 and 1 of 8.
+4. **H29, added after this report.** The stricter deal was run once on H29's TF++ drives at 05:05 PST, under the rule at the end of this report. 4 of 10,000 tries reach its caption lead of +0.093 over B3-behaviour (share
+   0.0005). By that rule, lists with no link to failure types rarely give such a lead ("The run on H29's drives", below).
 
 **No locked word changes:** H27 stays `no_conclusion`, H28 `not_shown`, H29 `replicates`. m23 stays frozen and nothing is chosen here. H21b chose m23, so
 nothing on it is evidence. No correction is made for the number of cells: with no link anywhere, about 1.3 of the 26 would read `above`.
@@ -115,7 +117,8 @@ Rate of shares at or below 0.05 when there is no link, for the locked score. `ab
   that could have failed, and its rate over the five pools is `about right`. I chose the matched deal as the safer one after seeing C2, not before.
 - **It changes one word of 26:** m23 over B3-infraction on seeds 27 to 31 is then not above (0.165). For captions on H28's primary pool it gives 0.47 in place of 0.30.
 - **What this means for H29's line 2.** `real_pool.py` uses the main deal (0 of 200 tries reached H29's +0.093, with a dealt mean of +0.038, as given to me by the main session). Whether the main deal is
-  too generous on H29 has not been checked. The matched deal should be run there before "0 of 200" is leaned on. The command is at the end.
+  too generous on H29 has not been checked. The matched deal should be run there before "0 of 200" is leaned on. The command is at the end. **Settled after this report:** it was run there, and its
+  share is 0.0005. So H29's reading no longer rests on the main deal. Still not checked: the rate of either deal on H29's drives when there is no link.
 - **C3 by pool,** which the protocol asked for. Each rate has 1,000 list pairs, so its 95% interval is about 0.013 to each side:
 
   | C3 rate | H21b (dev) | 27, 28 | 27 to 29 | 30, 31 | 27 to 31 | All five |
@@ -127,6 +130,27 @@ Rate of shares at or below 0.05 when there is no link, for the locked score. `ab
 
 - **Top-10** gives nearly the same picture: C1 0.046 to 0.055, C2 0.029 to 0.153 with 15 `too many`, C3 0.043; matched 0.044 to 0.055 and 0.052. But on seeds 27 to 31 the matched deal reads
   0.073 [0.058, 0.091] in C3, `too many`, so its top-10 shares there are a little too small.
+
+### The run on H29's drives (added after this report)
+
+The main session ran the last command of this report once, on 2026-12-28 at 05:05 PST, after its rule was public (b3cced71). The output has totals only (`results/h29/rehearsal-check/h29-matched-deal.txt`, cd4dfef6). Its first
+line gives the 1194 routes, 340 failing, 5 units and 16 failing pairs that the rule asks for, and the lead is +0.093. The matched deal cannot move 1 of the 16 pairs, which is below a third, so it may be read.
+
+| Lead on H29 | Printed lead | Dealt mean | At or above, of 10,000 | Share | Share, matched deal | Share, wide deal |
+|---|---|---:|---:|---:|---:|---:|
+| **Captions over B3-behaviour** | +0.093 [0.035, 0.146] | +0.038 | 2 | 0.0003 | **0.0005** | 0.0008 |
+| B3-infraction over B3-behaviour | +0.043 | +0.016 | 44 | 0.0045 | 0.0035 | 0.0044 |
+| Captions over B3-infraction | +0.050 [-0.006, 0.094] | +0.022 | 85 | 0.0086 | 0.022 | 0.063 * |
+| Captions over B3-behaviour, top-10 | +0.100 [-0.029, 0.234] | +0.032 | 381 | 0.038 | 0.022 | 0.088 * |
+| B3-infraction over B3-behaviour, top-10 | -0.030 | -0.036 | 5,261 | 0.526 | 0.210 | 0.856 |
+| Captions over B3-infraction, top-10 | +0.130 | +0.068 | 29 | 0.0030 | 0.012 | 0.019 |
+
+- **By the rule, for the first row only:** the matched share is 0.0005, so lists with no link to failure types rarely give such a lead. The matched deal's mean is +0.039.
+- **Alone, B3-behaviour does not follow the types there** beyond what the deal gives: 0.072 against 0.069, share 0.37 (main deal). On H28's three pools it does (section 3). Captions (0.165 against 0.107, 0.0001)
+  and B3-infraction (0.115 against 0.085, 0.0004) do on H29 too. A share of 0.37 does not show that behaviour's list has no link.
+- **Captions over B3-infraction is not a win.** The word differs between deals, and the interval includes 0.
+- **H29 and H28 read differently here too:** H28's primary pool stays `not above dealt units` (matched share 0.466). No test compares the two.
+- It was planned after H29's result, and it corrects for none of the leads looked at. It cannot separate a type from the object that defines it.
 
 ## 5. Side reads
 
@@ -224,7 +248,10 @@ On H28's primary pool the two scores disagree, as they did before (D48): the cap
 - **Four separate results.** The four fresh pools share drives and the same 100 pairs. Two of them (27 to 29 and 30, 31) make up the third.
 - Anything about new routes, a locked word, or the three test pools.
 
-## Proposed, not applied
+## Proposed in this report, since applied
+
+**Added after this report:** the landing put these into `research/findings.md` and Appendix E of the NeurIPS mock paper in shorter words, with H29's run beside them. The paper leads with the matched shares. The ledger row for look 29 is
+aa5a5dba.
 
 **One line for `research/findings.md`** (Finding 1, after D62):
 
@@ -243,7 +270,7 @@ On H28's primary pool the two scores disagree, as they did before (D48): the cap
 ## Commands
 
 From the repository root. `results/savio/f2d-h27` is a link to a local data folder, which was only read. No file under `~/autoresearch-local/data/results/h29` was opened. From `results/h29/` I used the committed code and
-reports, and the route counts in `read.json`. H29's dealt numbers above were given to me by the main session, and its output file is not in this clone.
+reports, and the route counts in `read.json`. H29's dealt numbers of line 2 were given to me by the main session. The table of the later run was copied from its committed output.
 
 ```bash
 export OMP_NUM_THREADS=2 PYTHONPATH=src; D63=results/h21/d63-dealt-units-null
@@ -299,7 +326,8 @@ SimLingo's first line was run here with the files that are local, and it matches
 failure types give such a lead too often to rule that out. The first line also says how many pairs the matched deal cannot move. If that is more than a third of them, read neither as evidence.
 
 **The matched deal on H29,** for the main session only, since its drives are private. The first line must read 1194 routes, 340 failing, 5 units and 16 failing pairs, and the lead +0.093. The rule above holds here too,
-written before the run: the matched share of captions over B3-behaviour decides, 0.05 is the line, and more than a third of unmovable pairs means no evidence either way:
+written before the run: the matched share of captions over B3-behaviour decides, 0.05 is the line, and more than a third of unmovable pairs means no evidence either way.
+**Done** once, at 05:05 PST on 2026-12-28 ("The run on H29's drives", above). The rule and the command stand as they were:
 
 ```bash
 D=~/autoresearch-local/data/results/h29
