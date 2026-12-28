@@ -72,8 +72,8 @@ For each pool the routes, the failing routes, the units, both scores and the lea
 - Otherwise `above dealt units` if the matched share of the lead is 0.05 or less, and `not above dealt units` if it is more.
 - Each row alone, with the same lines: `no reading`, `follows the types` or `not shown to follow the types`. D63 printed these with the main deal. D66 uses the matched deal, because the main one was too generous for single rows too (D63's second reader).
 
-**On UniAD the word will most likely be `no reading`.** Its two types have 5 pairs each, and 16 and 11 failing drives (public, comparison table). There are 800 ways in which these drives can lie on the pairs, if only the number of drives per pair counts. 582 of them break the one-third
-rule, 172 more leave 20 different deals or fewer, and 46 can be read. Which of them is real was not looked up. `no reading` is no evidence for a lead or against one. The main share is printed beside it, and no word rests on it.
+**On UniAD there may be no reading, because the pool is small.** Its two types have 5 pairs each, and 16 and 11 failing drives (public, comparison table). There are 800 ways in which these drives can lie on the pairs, if only the number of drives per pair counts. 582 of them break the one-third
+rule, 172 more leave 20 different deals or fewer, and 46 can be read. Which of them is real was not looked up, and this count is not a chance. `no reading` is no evidence for a lead or against one. The main share is printed beside it, and no word rests on it.
 
 **If a pool's word is not `above dealt units`, checks 3 to 5 are printed, and none of their words counts as support for a lead there.** Without that word nobody has shown that lists with no link to types rarely give such a lead, so a lead that survives another cut shows nothing.
 
@@ -95,9 +95,9 @@ rule, 172 more leave 20 different deals or fewer, and 46 can be read. Which of t
 |---|---|---|
 | 1, `above dealt units` on two or three pools | Section 4.1, "No such check ran on the test pools" | "On ... a lead of that size is rare with shuffled types (share ...)." The first paragraph stays |
 | 1, `above dealt units` on one pool | The same | The same sentence, and "one of ... pools that could be read, which chance alone gives in ...% of cases" (5% for one pool, 10% for two, 14% for three) |
-| 1, `not above dealt units` | Section 4.1, first paragraph, and the abstract's "First" | After that pool's lead: "post hoc, lists with no link to the types reach it in ...% of tries, so it is no evidence of a link". Finding 1 then rests on the pools with `above dealt units`, and the text names them. If there is none, the abstract and the first paragraph say that on no test pool the lead is shown to go with the types |
+| 1, `not above dealt units` | Section 4.1, first paragraph, and the abstract's "First" | After that pool's lead: "post hoc, lists with no link to the types reach it in ...% of tries, so it is no evidence of a link". Finding 1 then rests on the pools with `above dealt units`, and the text names them. If the pool is SimLingo, the sentence that only its test pool shows a lead over a rival known to work says this too. If there is none, the abstract and the first paragraph say that on no test pool the lead is shown to go with the types |
 | 1, `no reading` | "No such check ran" | It stays for that pool, with the reason: "too few failing pairs there for this check" |
-| 1, rival alone on TF++ | Section 4.1, "TF++'s test pool has no floor. So of these five pools only SimLingo's test pool shows a lead over a rival known to work" | `follows the types`: "SimLingo's and TF++'s test pools do", if TF++'s lead is also `above dealt units`. Otherwise "on TF++ too the rival is not shown to work" |
+| 1, rival alone on TF++ | Section 4.1, "TF++'s test pool has no floor. So of these five pools only SimLingo's test pool shows a lead over a rival known to work" | `follows the types`, and TF++'s lead is `above dealt units`: "SimLingo's and TF++'s test pools do". `follows the types`, and the lead is not: "on TF++ the rival's list follows the types, but lists with no link reach that lead too". `not shown to follow the types`: "on TF++ too the rival is not shown to work". `no reading`: no change |
 | 1, rival alone on the other two pools | The same place: behaviour "works on SimLingo" and is "at chance on UniAD", both by the random-group floor | SimLingo, `not shown to follow the types`: "by the floor, though its list is not shown to follow the types". UniAD, `follows the types`: "at chance by the floor, though its list follows the types". Else no change |
 | 1, caption row alone, `not shown to follow the types` | Section 4.1, "captions recover Fail2Drive's visible types better than behaviour" | That pool leaves the sentence |
 | 2, any word | The abstract, the introduction, the setup, Figure 1's caption, the discussion's "ours has none on the test pools" | "Not measured" becomes both counts of each pool. The discussion says on which pools line 1 is above 2.5%, or that it is not shown to be |
@@ -159,10 +159,10 @@ test's result. The outputs of the test pools go to a report only after Chris has
 
 | Change | Why | Whom it helps |
 |---|---|---|
-| Check 1 gives `no reading` if no deal can give a share below 0.05 | On most ways in which UniAD's published failures can lie on its pairs, the word could only be a no, also with a perfect link | It takes away a no that would have meant nothing, so it spares Finding 1 one. It gives no support either |
+| Check 1 gives `no reading` if no deal can give a share below 0.05 | The first version could read 218 of the 800 ways in which UniAD's published failures can lie on its pairs. On 172 of them the word could only be a no, also with a perfect link | It takes away a no that would have meant nothing, so it spares Finding 1 one. It gives no support either |
 | A row alone gets `no reading` in the same pools | The same reason | The same |
-| Line 2 of check 2 has a count and no word, and both counts are always given together | A real link raises line 2, so it is not a rate without a signal | Line 1 is likely the lower count on SimLingo and TF++. Line 2 stands beside it, so nothing is hidden |
-| One pool alone with `above dealt units`, no such pool, and the rival alone on SimLingo and UniAD have a sentence | These cases had none, or two that did not agree | Neither side |
+| Line 2 of check 2 has a count and no word, and both counts are always given together | A real link raises line 2, so it is not a rate without a signal | It can help Finding 1, because line 1 was the lower count on many made-up pools. Line 2 stands beside it, so nothing is hidden |
+| One pool alone with `above dealt units`, no such pool, and every word for the rival alone have a sentence | These cases had none, or two that did not agree | Neither side |
 | A group that names a route the manifest does not have stops the pool | Such routes were dropped without a word | Neither side |
 | The number of failing pairs behind the units, and the number that cannot move, are no longer printed. UniAD's shares have two decimals | With two types they could tell on how many pairs each type fails | Neither side |
 
@@ -190,4 +190,4 @@ CMD='python results/h21/d66-test-pool-checks/run.py /global/scratch/users/christ
 A pool that lacks a file or differs from the table is named and left out, and the others go on. Read each pool from the top: the first line, then check 1, then the rest.
 
 **Time, measured on a laptop (M5 Pro) with the first version:** 6.6 seconds for H28's pool of seeds 27 to 31 (963 routes, 315 failing, 7 units). Made-up pools with the routes, failing routes and units of SimLingo, TF++ and UniAD took 7.3, 5.5 and 6.1 seconds. So the three test pools should take about
-20 seconds on such a machine. This is an estimate, and it has not been run on Savio.
+20 seconds on such a machine. This is an estimate, and it has not been run on Savio. The final version took 11.3 seconds on the same H28 pool, with the test's comparisons and with other work on the laptop.
