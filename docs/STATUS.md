@@ -38,8 +38,8 @@ the cost on 2026-12-26 ("Run it"), and Chris has been told on issue 9 (comment 8
 (`results/h29/tfpp-install.txt`), and the clone `hri-h29` sits at the lock commit fddd4684. Seed 113 (jobs
 43928755 and 43930794): 196 of 200 drives finished, 4 crashed, 66.9 core-hours (measured), about 242 SU (estimate). Seeds 114 to
 118 are jobs 43933858, 43933860, 43933865, 43933866 and 43933867. **Next:** when they end, check states and cost. Crashed drives
-are driven once more after the export, by the locked rule. Exclude n0210, n0274 and n0275 (`docs/WHAT_BROKE.md`, 2026-12-27). **Before the export:** Chris's yes to reading by failure type in private, or
-Jerry's own decision. Nobody reads outcomes on these seeds until the last drive ends.
+are driven once more after the export, by the locked rule. Exclude n0210, n0274 and n0275 (`docs/WHAT_BROKE.md`, 2026-12-27). **Before the export:** the last drive must end. Jerry decided on 2026-12-27
+that the drives may be scored by failure type in private without Chris's yes (gate 1). Nobody reads outcomes on these seeds until the last drive ends.
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the
 caption row leads B3-behaviour by +0.021 [-0.027, 0.062], and by +0.023 [-0.014, 0.067] with a second set of descriptions (post hoc,

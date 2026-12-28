@@ -195,6 +195,10 @@ frames are not shared, the report says that this change is unmeasured.
    reading by failure type in private stays open. The scorer needs the types, so step 3 waits for Chris's yes, or for Jerry's own
    decision to go on without it. Either is quoted here.
    **Told:** the notice was posted on 2026-12-26 at 16:29 PST, before any array (https://github.com/Christopher-Vu/HondaResearchInstitute/issues/9#issuecomment-8107520809).
+   **Decided without Chris's yes:** Chris had not answered by 2026-12-27 at 23:45 PST. Jerry was asked "May I score these drives by
+   failure type, in private, without Chris's yes?" and answered "Yes, privately". The message with the question said that crashed drives
+   are rerun, the failures are described, grouped and scored once by the fixed rules, only the overall result is published, and
+   nothing from these drives is used for the retraining. The last drives were still running then, and no outcome had been opened.
 2. **Jerry approves the Savio cost before the first array.** Jerry asked on 2026-12-25 to "burn more service units". The figure and
    the cap below were then put to Jerry, as "Start the 1,200 drives without Chris's yes, up to 2,300 SU, and post the corrected
    notice?" **Approved:** Jerry answered "Run it" on 2026-12-26, before any array. The message with the question said that this yes also covers the
