@@ -230,7 +230,8 @@ def site_data(ratios: dict[str, tuple[float, float]]) -> None:
         h27 = json.loads(H27_READ.read_text())
         data["freshSeeds"] = {"source": "results/h27/read.json", "result": h27["result"], "routes": h27["routes"],
                               "ratios": {k: round(v, 3) for k, v in h27["ratios"].items()}}
-    SITE_DATA.write_text(json.dumps(data, indent=2) + "\n")
+    written_by_hand = json.loads(SITE_DATA.read_text())  # blocks for later fresh-seed reads that this script does not know
+    SITE_DATA.write_text(json.dumps(written_by_hand | data, indent=2) + "\n")
 
 
 def main() -> None:

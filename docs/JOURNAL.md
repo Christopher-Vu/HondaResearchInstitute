@@ -29,7 +29,7 @@ a rival that works, and for TransFuser++'s test pool nobody knows. They now say 
 (concern 483): SRP, which reads UniAD's internals to warn of a failure up to 2 seconds ahead, and Janus, which shuffles properties of test questions in a way close to our shuffles. Neither looks for groups of driving failures without labels. A few sentences elsewhere were shortened to make room, and no caveat was cut.
 
 **Left open.** Jerry decides whether the two new citations stay, whether to cite DINOv2, and whether to make the five pages of cuts that review r69 lists; without them the appendix keeps its page-long paragraphs. A higher score needs data and not text: the rate of false alarms and the random baseline on the test pools, which need Chris's
-files. The figure script also still deletes the fresh-seed blocks of the research page's data file on each run, so that file has to be restored by hand.
+files. The figure script used to delete the fresh-seed blocks of the research page's data file on each run. It now keeps them, and the file holds the same values as before.
 
 ## 2026-12-28 — D64: we may not say that captions win by understanding a failure rather than by naming the object in the picture
 
