@@ -1,0 +1,6685 @@
+{
+ "protocol": "docs/research/experiments/d63-dealt-units-null/protocol.md",
+ "protocol_commit": "27d75982",
+ "protocol_sha256": "7d3bd5fa60734cc5fca625339d208039a8bcbf9b977515cebb1b33cd63efd782",
+ "label": "post hoc, descriptive; changes no locked word; H21b chose m23, not evidence",
+ "tries": 10000,
+ "level": 0.05,
+ "answers": {
+  "rank_averaged": {
+   "B3_behaviour": {
+    "cells": 18,
+    "above": [
+     "h21b m23",
+     "h21b B3_infraction",
+     "s27_28 B3_infraction",
+     "s27_29 m23",
+     "s27_29 B3_infraction",
+     "s30_31 caption",
+     "s30_31 m23",
+     "s30_31 m40",
+     "s30_31 B3_infraction",
+     "s27_31 m23",
+     "s27_31 B3_infraction"
+    ],
+    "without_h21b": [
+     9,
+     15
+    ],
+    "above_in_the_matched_deal": [
+     "h21b m23",
+     "h21b B3_infraction",
+     "s27_28 B3_infraction",
+     "s27_29 m23",
+     "s27_29 B3_infraction",
+     "s30_31 caption",
+     "s30_31 m23",
+     "s30_31 m40",
+     "s30_31 B3_infraction",
+     "s27_31 m23",
+     "s27_31 B3_infraction"
+    ]
+   },
+   "B3_infraction": {
+    "cells": 8,
+    "above": [
+     "s27_29 m23",
+     "s27_31 m23"
+    ],
+    "without_h21b": [
+     2,
+     7
+    ],
+    "above_in_the_matched_deal": [
+     "s27_29 m23"
+    ]
+   }
+  },
+  "top10": {
+   "B3_behaviour": {
+    "cells": 18,
+    "above": [
+     "h21b m23",
+     "h21b B3_infraction",
+     "s27_28 B3_infraction",
+     "s27_29 m23",
+     "s27_29 B3_infraction",
+     "s30_31 caption",
+     "s30_31 m23",
+     "s27_31 caption",
+     "s27_31 m23",
+     "s27_31 B3_infraction"
+    ],
+    "without_h21b": [
+     8,
+     15
+    ],
+    "above_in_the_matched_deal": [
+     "h21b m23",
+     "h21b B3_infraction",
+     "s27_28 B3_infraction",
+     "s27_29 m23",
+     "s27_29 B3_infraction",
+     "s30_31 caption",
+     "s30_31 m23",
+     "s27_31 caption",
+     "s27_31 B3_infraction"
+    ]
+   },
+   "B3_infraction": {
+    "cells": 8,
+    "above": [
+     "s27_29 m23",
+     "s30_31 caption",
+     "s27_31 caption"
+    ],
+    "without_h21b": [
+     3,
+     7
+    ],
+    "above_in_the_matched_deal": [
+     "s27_29 m23",
+     "s30_31 caption",
+     "s27_31 caption"
+    ]
+   }
+  }
+ },
+ "calibration": {
+  "rank_averaged": {
+   "C1": {
+    "cells": 26,
+    "lowest": 0.0452,
+    "highest": 0.0582,
+    "words": {
+     "about right": 26,
+     "too many": 0,
+     "too few": 0
+    }
+   },
+   "C2": {
+    "cells": 26,
+    "lowest": 0.0294,
+    "highest": 0.1955,
+    "words": {
+     "about right": 8,
+     "too many": 16,
+     "too few": 2
+    }
+   },
+   "C1 matched": {
+    "cells": 26,
+    "lowest": 0.0409,
+    "highest": 0.0542,
+    "words": {
+     "about right": 26,
+     "too many": 0,
+     "too few": 0
+    }
+   },
+   "C3": {
+    "tries": 5000,
+    "at_or_below": 207,
+    "rate": 0.0414,
+    "interval": [
+     0.03604748356611371,
+     0.04729591702567464
+    ],
+    "word": "about right"
+   },
+   "C3 matched": {
+    "tries": 5000,
+    "at_or_below": 267,
+    "rate": 0.0534,
+    "interval": [
+     0.047330425331740485,
+     0.05999737027671331
+    ],
+    "word": "about right"
+   }
+  },
+  "top10": {
+   "C1": {
+    "cells": 26,
+    "lowest": 0.0464,
+    "highest": 0.0549,
+    "words": {
+     "about right": 26,
+     "too many": 0,
+     "too few": 0
+    }
+   },
+   "C2": {
+    "cells": 26,
+    "lowest": 0.029,
+    "highest": 0.1526,
+    "words": {
+     "about right": 9,
+     "too many": 15,
+     "too few": 2
+    }
+   },
+   "C1 matched": {
+    "cells": 26,
+    "lowest": 0.0436,
+    "highest": 0.0548,
+    "words": {
+     "about right": 26,
+     "too many": 0,
+     "too few": 0
+    }
+   },
+   "C3": {
+    "tries": 5000,
+    "at_or_below": 215,
+    "rate": 0.043,
+    "interval": [
+     0.03754555055822771,
+     0.048995730855136505
+    ],
+    "word": "about right"
+   },
+   "C3 matched": {
+    "tries": 5000,
+    "at_or_below": 262,
+    "rate": 0.0524,
+    "interval": [
+     0.0463863748804973,
+     0.05894269950365744
+    ],
+    "word": "about right"
+   }
+  }
+ },
+ "added_after_the_first_run": [
+  "C1 matched",
+  "C3 matched",
+  "above_in_the_matched_deal"
+ ],
+ "pools": {
+  "h21b": {
+   "name": "H21b (dev, chose m23)",
+   "units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "pairs_per_unit": [
+    5,
+    6,
+    10,
+    4,
+    4,
+    3
+   ],
+   "failing_pairs_behind_the_units": 32,
+   "failing_pairs_in_no_unit": 23,
+   "gate": {
+    "committed": {
+     "values_checked": 72,
+     "largest_difference": 0.0,
+     "by_file": {
+      "score-seed0.json": {
+       "scores": 16,
+       "leads": 6,
+       "largest_difference": 0.0
+      },
+      "top10.json": {
+       "scores": 8,
+       "leads": 10,
+       "largest_difference": 0.0
+      }
+     }
+    },
+    "real_units": 0.0
+   },
+   "cells": [
+    {
+     "metric": "rank_averaged",
+     "row": "m23",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.05699108346568163,
+       "dealt_mean": 0.02293978673026927,
+       "dealt_95th": 0.05384481862859042,
+       "dealt_highest": 0.11219024442568128,
+       "at_or_above": 377,
+       "share": 0.0377962203779622
+      },
+      "matched": {
+       "printed": 0.05699108346568163,
+       "dealt_mean": 0.02504661625440643,
+       "dealt_95th": 0.056197442809873904,
+       "dealt_highest": 0.1195463580276228,
+       "at_or_above": 462,
+       "share": 0.046295370462953706
+      },
+      "wide": {
+       "printed": 0.05699108346568163,
+       "dealt_mean": 0.022981541206532813,
+       "dealt_95th": 0.0558897362125604,
+       "dealt_highest": 0.12207021001532561,
+       "at_or_above": 460,
+       "share": 0.04609539046095391
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.034052046359563506,
+      0.04162024238928695
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.1899614744107877,
+       "dealt_mean": 0.12817899194186322,
+       "dealt_95th": 0.1600165163214495,
+       "dealt_highest": 0.22878210113813044,
+       "at_or_above": 42,
+       "share": 0.004299570042995701
+      },
+      "B3_behaviour": {
+       "printed": 0.13297039094510607,
+       "dealt_mean": 0.10523920521159394,
+       "dealt_95th": 0.1262123473892536,
+       "dealt_highest": 0.1553125045225668,
+       "at_or_above": 190,
+       "share": 0.019098090190980903
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 484,
+       "rate": 0.0484,
+       "interval": [
+        0.04427577298783495,
+        0.0527896987962683
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 611,
+       "rate": 0.0611,
+       "interval": [
+        0.05648397606947509,
+        0.06597361887292195
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 511,
+       "rate": 0.0511,
+       "interval": [
+        0.04686539012190468,
+        0.055598391826375784
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "m40",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.035056028457996546,
+       "dealt_mean": 0.023586047465337413,
+       "dealt_95th": 0.0463789047254174,
+       "dealt_highest": 0.08947531646919397,
+       "at_or_above": 2025,
+       "share": 0.20257974202579743
+      },
+      "matched": {
+       "printed": 0.035056028457996546,
+       "dealt_mean": 0.02561439881194491,
+       "dealt_95th": 0.04731595191249419,
+       "dealt_highest": 0.08698155038139944,
+       "at_or_above": 2274,
+       "share": 0.22747725227477253
+      },
+      "wide": {
+       "printed": 0.035056028457996546,
+       "dealt_mean": 0.022871575316036414,
+       "dealt_95th": 0.05144228309332215,
+       "dealt_highest": 0.11736457730212983,
+       "at_or_above": 2223,
+       "share": 0.22237776222377761
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.1946611365815552,
+      0.21051249556494614
+     ],
+     "alone": {
+      "m40": {
+       "printed": 0.16802641940310262,
+       "dealt_mean": 0.12882525267693135,
+       "dealt_95th": 0.15780476869613422,
+       "dealt_highest": 0.20342817919803083,
+       "at_or_above": 151,
+       "share": 0.015198480151984802
+      },
+      "B3_behaviour": {
+       "printed": 0.13297039094510607,
+       "dealt_mean": 0.10523920521159394,
+       "dealt_95th": 0.1262123473892536,
+       "dealt_highest": 0.1553125045225668,
+       "at_or_above": 190,
+       "share": 0.019098090190980903
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 525,
+       "rate": 0.0525,
+       "interval": [
+        0.048209488727761846,
+        0.057053420683275985
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 576,
+       "rate": 0.0576,
+       "interval": [
+        0.0531129418536585,
+        0.06234680741113481
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 524,
+       "rate": 0.0524,
+       "interval": [
+        0.04811345257452058,
+        0.05694951908265006
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "B3_infraction",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.08121968647957759,
+       "dealt_mean": 0.010353893382695314,
+       "dealt_95th": 0.030366422093172803,
+       "dealt_highest": 0.05304887576803498,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "matched": {
+       "printed": 0.08121968647957759,
+       "dealt_mean": 0.01047364891987383,
+       "dealt_95th": 0.031272697020034414,
+       "dealt_highest": 0.07290200990133258,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "wide": {
+       "printed": 0.08121968647957759,
+       "dealt_mean": 0.011145028564778099,
+       "dealt_95th": 0.031610650917214524,
+       "dealt_highest": 0.06540367357308455,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.0,
+      0.0003688199146187622
+     ],
+     "alone": {
+      "B3_infraction": {
+       "printed": 0.21419007742468366,
+       "dealt_mean": 0.11559309859428926,
+       "dealt_95th": 0.13564294551604583,
+       "dealt_highest": 0.16753916819162684,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.13297039094510607,
+       "dealt_mean": 0.10523920521159394,
+       "dealt_95th": 0.1262123473892536,
+       "dealt_highest": 0.1553125045225668,
+       "at_or_above": 190,
+       "share": 0.019098090190980903
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 490,
+       "rate": 0.049,
+       "interval": [
+        0.04485094081521228,
+        0.05341415459614046
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 580,
+       "rate": 0.058,
+       "interval": [
+        0.053497969995831444,
+        0.06276153251365478
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 472,
+       "rate": 0.0472,
+       "interval": [
+        0.04312597611664474,
+        0.051540249975318544
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "m23",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": -0.024228603013895955,
+       "dealt_mean": 0.012585893347573957,
+       "dealt_95th": 0.04646893158743375,
+       "dealt_highest": 0.10598598390593224,
+       "at_or_above": 9753,
+       "share": 0.9753024697530247
+      },
+      "matched": {
+       "printed": -0.024228603013895955,
+       "dealt_mean": 0.014572967334532604,
+       "dealt_95th": 0.04884652389056551,
+       "dealt_highest": 0.12238398412770131,
+       "at_or_above": 9874,
+       "share": 0.9874012598740126
+      },
+      "wide": {
+       "printed": -0.024228603013895955,
+       "dealt_mean": 0.011836512641754712,
+       "dealt_95th": 0.045751818249809624,
+       "dealt_highest": 0.10380187038412457,
+       "at_or_above": 9742,
+       "share": 0.9742025797420258
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.9720659688207175,
+      0.9782529945790436
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.1899614744107877,
+       "dealt_mean": 0.12817899194186322,
+       "dealt_95th": 0.1600165163214495,
+       "dealt_highest": 0.22878210113813044,
+       "at_or_above": 42,
+       "share": 0.004299570042995701
+      },
+      "B3_infraction": {
+       "printed": 0.21419007742468366,
+       "dealt_mean": 0.11559309859428926,
+       "dealt_95th": 0.13564294551604583,
+       "dealt_highest": 0.16753916819162684,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 519,
+       "rate": 0.0519,
+       "interval": [
+        0.047633338495995166,
+        0.056429944569456436
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 607,
+       "rate": 0.0607,
+       "interval": [
+        0.0560984870188795,
+        0.06555935360485443
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 542,
+       "rate": 0.0542,
+       "interval": [
+        0.04984276971756133,
+        0.05881908325733754
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m23",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.07245561434493913,
+       "dealt_mean": 0.023888641108090195,
+       "dealt_95th": 0.06380461570994804,
+       "dealt_highest": 0.12728821468154097,
+       "at_or_above": 253,
+       "share": 0.025397460253974602
+      },
+      "matched": {
+       "printed": 0.07245561434493913,
+       "dealt_mean": 0.027354017540348264,
+       "dealt_95th": 0.06668986138727069,
+       "dealt_highest": 0.13418638088433002,
+       "at_or_above": 328,
+       "share": 0.032896710328967106
+      },
+      "wide": {
+       "printed": 0.07245561434493913,
+       "dealt_mean": 0.03008928410550605,
+       "dealt_95th": 0.07713036419090648,
+       "dealt_highest": 0.1571240670476775,
+       "at_or_above": 657,
+       "share": 0.06579342065793421
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [
+      "deal"
+     ],
+     "share_interval": [
+      0.022311045264484367,
+      0.028569568273258232
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.23813501454221533,
+       "dealt_mean": 0.1514537968603991,
+       "dealt_95th": 0.1918101862004264,
+       "dealt_highest": 0.26105879752431477,
+       "at_or_above": 12,
+       "share": 0.0012998700129987
+      },
+      "B3_behaviour": {
+       "printed": 0.1656794001972762,
+       "dealt_mean": 0.12756515575230887,
+       "dealt_95th": 0.15486989307391388,
+       "dealt_highest": 0.19355770763589988,
+       "at_or_above": 160,
+       "share": 0.0160983901609839
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 467,
+       "rate": 0.0467,
+       "interval": [
+        0.04264711100748263,
+        0.05101943001906277
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 606,
+       "rate": 0.0606,
+       "interval": [
+        0.05600212373541261,
+        0.06545577832903626
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 514,
+       "rate": 0.0514,
+       "interval": [
+        0.047153336680560855,
+        0.05591025809440157
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m40",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.05851148097446959,
+       "dealt_mean": 0.043327381320129886,
+       "dealt_95th": 0.091287691064908,
+       "dealt_highest": 0.172577935969288,
+       "at_or_above": 2840,
+       "share": 0.2840715928407159
+      },
+      "matched": {
+       "printed": 0.05851148097446959,
+       "dealt_mean": 0.04725158157018895,
+       "dealt_95th": 0.09407120858902372,
+       "dealt_highest": 0.1635268664775269,
+       "at_or_above": 3249,
+       "share": 0.32496750324967505
+      },
+      "wide": {
+       "printed": 0.05851148097446959,
+       "dealt_mean": 0.04230362839768643,
+       "dealt_95th": 0.09991800328379491,
+       "dealt_highest": 0.22481906767548648,
+       "at_or_above": 2909,
+       "share": 0.290970902909709
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.2751757295450806,
+      0.2929502223036606
+     ],
+     "alone": {
+      "m40": {
+       "printed": 0.2241908811717458,
+       "dealt_mean": 0.1708925370724388,
+       "dealt_95th": 0.2200996318020142,
+       "dealt_highest": 0.3056798623063683,
+       "at_or_above": 399,
+       "share": 0.039996000399960006
+      },
+      "B3_behaviour": {
+       "printed": 0.1656794001972762,
+       "dealt_mean": 0.12756515575230887,
+       "dealt_95th": 0.15486989307391388,
+       "dealt_highest": 0.19355770763589988,
+       "at_or_above": 160,
+       "share": 0.0160983901609839
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 526,
+       "rate": 0.0526,
+       "interval": [
+        0.0483055292988202,
+        0.05715731787779605
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 583,
+       "rate": 0.0583,
+       "interval": [
+        0.05378678143194527,
+        0.06307253610735862
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 509,
+       "rate": 0.0509,
+       "interval": [
+        0.04667344868082044,
+        0.05539045811216987
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "B3_infraction",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.09227516850455045,
+       "dealt_mean": 0.005240336822104093,
+       "dealt_95th": 0.028842672104394448,
+       "dealt_highest": 0.05958556904493295,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "matched": {
+       "printed": 0.09227516850455045,
+       "dealt_mean": 0.005080234188138434,
+       "dealt_95th": 0.02998475669955448,
+       "dealt_highest": 0.07131399497057389,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "wide": {
+       "printed": 0.09227516850455045,
+       "dealt_mean": 0.004768456359776815,
+       "dealt_95th": 0.027745441071685844,
+       "dealt_highest": 0.06397202110428858,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.0,
+      0.0003688199146187622
+     ],
+     "alone": {
+      "B3_infraction": {
+       "printed": 0.25795456870182665,
+       "dealt_mean": 0.132805492574413,
+       "dealt_95th": 0.16044186187826356,
+       "dealt_highest": 0.20281173304785416,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.1656794001972762,
+       "dealt_mean": 0.12756515575230887,
+       "dealt_95th": 0.15486989307391388,
+       "dealt_highest": 0.19355770763589988,
+       "at_or_above": 160,
+       "share": 0.0160983901609839
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 481,
+       "rate": 0.0481,
+       "interval": [
+        0.04398825582415211,
+        0.052477404338613864
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 558,
+       "rate": 0.0558,
+       "interval": [
+        0.05138109147392501,
+        0.06047977007224544
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 446,
+       "rate": 0.0446,
+       "interval": [
+        0.04063732605252518,
+        0.04883054209385682
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m23",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": -0.019819554159611313,
+       "dealt_mean": 0.018648304285986104,
+       "dealt_95th": 0.06120940814917484,
+       "dealt_highest": 0.12984947442847167,
+       "at_or_above": 9402,
+       "share": 0.9402059794020597
+      },
+      "matched": {
+       "printed": -0.019819554159611313,
+       "dealt_mean": 0.022273783352209826,
+       "dealt_95th": 0.06498840903792899,
+       "dealt_highest": 0.14264047112870865,
+       "at_or_above": 9670,
+       "share": 0.967003299670033
+      },
+      "wide": {
+       "printed": -0.019819554159611313,
+       "dealt_mean": 0.02532082774572924,
+       "dealt_95th": 0.07236535516820179,
+       "dealt_highest": 0.16475204397998508,
+       "at_or_above": 9587,
+       "share": 0.9587041295870413
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.9353729541855573,
+      0.9447686519255564
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.23813501454221533,
+       "dealt_mean": 0.1514537968603991,
+       "dealt_95th": 0.1918101862004264,
+       "dealt_highest": 0.26105879752431477,
+       "at_or_above": 12,
+       "share": 0.0012998700129987
+      },
+      "B3_infraction": {
+       "printed": 0.25795456870182665,
+       "dealt_mean": 0.132805492574413,
+       "dealt_95th": 0.16044186187826356,
+       "dealt_highest": 0.20281173304785416,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 515,
+       "rate": 0.0515,
+       "interval": [
+        0.04724932798861333,
+        0.05601420442000237
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 634,
+       "rate": 0.0634,
+       "interval": [
+        0.05870162991864719,
+        0.06835455479489355
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 497,
+       "rate": 0.0497,
+       "interval": [
+        0.045522191449508,
+        0.054142465491152335
+       ],
+       "word": "about right"
+      }
+     }
+    }
+   ],
+   "made_up_lists": {
+    "rank_averaged": {
+     "tries": 1000,
+     "at_or_below": 50,
+     "rate": 0.05,
+     "interval": [
+      0.037335397604661785,
+      0.06539048791549365
+     ],
+     "word": "about right",
+     "mean_lead_on_the_real_units": 0.019308471745950514,
+     "mean_lead_on_dealt_units": 0.01995928702014724,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 53,
+      "rate": 0.053,
+      "interval": [
+       0.039949252360019366,
+       0.06875518328996323
+      ],
+      "word": "about right"
+     }
+    },
+    "top10": {
+     "tries": 1000,
+     "at_or_below": 43,
+     "rate": 0.043,
+     "interval": [
+      0.0312911704560926,
+      0.057486257961972334
+     ],
+     "word": "about right",
+     "mean_lead_on_the_real_units": 0.03359623602918682,
+     "mean_lead_on_dealt_units": 0.03405499993266771,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 45,
+      "rate": 0.045,
+      "interval": [
+       0.03300962543114876,
+       0.05975283269340779
+      ],
+      "word": "about right"
+     }
+    }
+   },
+   "inputs_sha256": {
+    "results/h21/h21b/manifest.json": "676eec694cb192a2087a6c2592a3321502837c980f579f5164f3d8e088503ba0",
+    "results/h21/h21b/routes.jsonl": "bd73ec1dac14773b6abce6461df7e08f95a5b969ab94567c7b5da1a1c9e5e3ce",
+    "results/h21/h21b/axes/m23.json": "0a1018fd59438d05422ca3adbd2f67060bca6b4980ff7b74233de256aae17386",
+    "results/h21/h21b/axes/m40.json": "84a45b6861bad62c7abcd86df4151b4a5a2ccab0f1866fd9df007a3fcdc857b8",
+    "results/h21/h21b/axes/b3_infraction.json": "19c34545a7ca8f7c482d7b309dde5091a3ef2842763e6d1e1116fb83dbdb431a",
+    "results/h21/h21b/axes/b3_behaviour.json": "bad8cceb42586d4878723ae7f6aa8e4f59854283e969ff9c2998d19f924ba372"
+   }
+  },
+  "s27_28": {
+   "name": "Seeds 27, 28",
+   "units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_ConstructionPedestrian",
+    "F2D_ConstructionPermutations",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad"
+   ],
+   "pairs_per_unit": [
+    5,
+    5,
+    4,
+    5,
+    9,
+    4,
+    5
+   ],
+   "failing_pairs_behind_the_units": 37,
+   "failing_pairs_in_no_unit": 17,
+   "gate": {
+    "committed": {
+     "values_checked": 55,
+     "largest_difference": 0.0,
+     "by_file": {
+      "read.json": {
+       "scores": 8,
+       "leads": 3,
+       "largest_difference": 0.0
+      },
+      "top10.json": {
+       "scores": 8,
+       "leads": 10,
+       "largest_difference": 0.0
+      }
+     }
+    },
+    "real_units": 0.0
+   },
+   "cells": [
+    {
+     "metric": "rank_averaged",
+     "row": "m23",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.008323752137759544,
+       "dealt_mean": 0.0002646975680938584,
+       "dealt_95th": 0.016676106284097315,
+       "dealt_highest": 0.03688288333150659,
+       "at_or_above": 2102,
+       "share": 0.21027897210278973
+      },
+      "matched": {
+       "printed": 0.008323752137759544,
+       "dealt_mean": -0.0024633131848150803,
+       "dealt_95th": 0.01471820092409257,
+       "dealt_highest": 0.03350756585017317,
+       "at_or_above": 1504,
+       "share": 0.1504849515048495
+      },
+      "wide": {
+       "printed": 0.008323752137759544,
+       "dealt_mean": 0.001992928686007311,
+       "dealt_95th": 0.02314159003011383,
+       "dealt_highest": 0.05924030747180027,
+       "at_or_above": 3100,
+       "share": 0.3100689931006899
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.20224939403049988,
+      0.21831972486669438
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.1251568333215924,
+       "dealt_mean": 0.10778202929559239,
+       "dealt_95th": 0.12168227538418246,
+       "dealt_highest": 0.14614200277126846,
+       "at_or_above": 222,
+       "share": 0.022297770222977704
+      },
+      "B3_behaviour": {
+       "printed": 0.11683308118383284,
+       "dealt_mean": 0.1075173317274985,
+       "dealt_95th": 0.12376646582841562,
+       "dealt_highest": 0.14911432436336566,
+       "at_or_above": 1570,
+       "share": 0.15708429157084292
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 488,
+       "rate": 0.0488,
+       "interval": [
+        0.044659198563290634,
+        0.05320602224934481
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 294,
+       "rate": 0.0294,
+       "interval": [
+        0.026176772423689786,
+        0.03290101190642767
+       ],
+       "word": "too few"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 409,
+       "rate": 0.0409,
+       "interval": [
+        0.037102367863460606,
+        0.044967857969135494
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "m40",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.0186497322733625,
+       "dealt_mean": 0.009127718057969926,
+       "dealt_95th": 0.034964760586802646,
+       "dealt_highest": 0.08204755917304911,
+       "at_or_above": 2487,
+       "share": 0.24877512248775122
+      },
+      "matched": {
+       "printed": 0.0186497322733625,
+       "dealt_mean": 0.006118591058523971,
+       "dealt_95th": 0.03401798423538324,
+       "dealt_highest": 0.07382759162755755,
+       "at_or_above": 1919,
+       "share": 0.19198080191980801
+      },
+      "wide": {
+       "printed": 0.0186497322733625,
+       "dealt_mean": 0.014861350957810052,
+       "dealt_95th": 0.04739082724099201,
+       "dealt_highest": 0.10929098388986151,
+       "at_or_above": 4064,
+       "share": 0.40645935406459355
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.2402520139804121,
+      0.25729456854285593
+     ],
+     "alone": {
+      "m40": {
+       "printed": 0.13548281345719534,
+       "dealt_mean": 0.11664504978546845,
+       "dealt_95th": 0.13978620079571907,
+       "dealt_highest": 0.18382949124021492,
+       "at_or_above": 802,
+       "share": 0.08029197080291971
+      },
+      "B3_behaviour": {
+       "printed": 0.11683308118383284,
+       "dealt_mean": 0.1075173317274985,
+       "dealt_95th": 0.12376646582841562,
+       "dealt_highest": 0.14911432436336566,
+       "at_or_above": 1570,
+       "share": 0.15708429157084292
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 565,
+       "rate": 0.0565,
+       "interval": [
+        0.05205443602944525,
+        0.06120599258883226
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 460,
+       "rate": 0.046,
+       "interval": [
+        0.04197691947716993,
+        0.05029006311694697
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 446,
+       "rate": 0.0446,
+       "interval": [
+        0.04063732605252518,
+        0.04883054209385682
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "B3_infraction",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.06894832491316408,
+       "dealt_mean": 0.010450921464723826,
+       "dealt_95th": 0.028370967455392176,
+       "dealt_highest": 0.06357380747933823,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "matched": {
+       "printed": 0.06894832491316408,
+       "dealt_mean": 0.01181302014919769,
+       "dealt_95th": 0.03201014689055014,
+       "dealt_highest": 0.07147260395125624,
+       "at_or_above": 1,
+       "share": 0.00019998000199980003
+      },
+      "wide": {
+       "printed": 0.06894832491316408,
+       "dealt_mean": 0.0030180286411652796,
+       "dealt_95th": 0.021260417847374615,
+       "dealt_highest": 0.04988017265501887,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.0,
+      0.0003688199146187622
+     ],
+     "alone": {
+      "B3_infraction": {
+       "printed": 0.18578140609699692,
+       "dealt_mean": 0.11796825319222234,
+       "dealt_95th": 0.13653024310793946,
+       "dealt_highest": 0.1745885866997447,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.11683308118383284,
+       "dealt_mean": 0.1075173317274985,
+       "dealt_95th": 0.12376646582841562,
+       "dealt_highest": 0.14911432436336566,
+       "at_or_above": 1570,
+       "share": 0.15708429157084292
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 452,
+       "rate": 0.0452,
+       "interval": [
+        0.04121130657222069,
+        0.04945618164636416
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 864,
+       "rate": 0.0864,
+       "interval": [
+        0.08096443963279268,
+        0.09207781308728134
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 456,
+       "rate": 0.0456,
+       "interval": [
+        0.04159406983273582,
+        0.04987316544092496
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "m23",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": -0.060624572775404534,
+       "dealt_mean": -0.010186223896629968,
+       "dealt_95th": 0.009510906123122794,
+       "dealt_highest": 0.03381838163462367,
+       "at_or_above": 9999,
+       "share": 0.9999000099990001
+      },
+      "matched": {
+       "printed": -0.060624572775404534,
+       "dealt_mean": -0.014276333334012771,
+       "dealt_95th": 0.006121831463487546,
+       "dealt_highest": 0.037141150828838954,
+       "at_or_above": 9996,
+       "share": 0.9996000399960004
+      },
+      "wide": {
+       "printed": -0.060624572775404534,
+       "dealt_mean": -0.0010250999551579686,
+       "dealt_95th": 0.02141453266784221,
+       "dealt_highest": 0.05499052470883846,
+       "at_or_above": 10000,
+       "share": 1.0
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.9994429630020529,
+      0.9999974682224065
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.1251568333215924,
+       "dealt_mean": 0.10778202929559239,
+       "dealt_95th": 0.12168227538418246,
+       "dealt_highest": 0.14614200277126846,
+       "at_or_above": 222,
+       "share": 0.022297770222977704
+      },
+      "B3_infraction": {
+       "printed": 0.18578140609699692,
+       "dealt_mean": 0.11796825319222234,
+       "dealt_95th": 0.13653024310793946,
+       "dealt_highest": 0.1745885866997447,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 519,
+       "rate": 0.0519,
+       "interval": [
+        0.047633338495995166,
+        0.056429944569456436
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 296,
+       "rate": 0.0296,
+       "interval": [
+        0.026365812722147552,
+        0.03311183597082796
+       ],
+       "word": "too few"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 495,
+       "rate": 0.0495,
+       "interval": [
+        0.04533038147060663,
+        0.05393440067933994
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m23",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": -0.0363058315297439,
+       "dealt_mean": 0.002638727162425732,
+       "dealt_95th": 0.034276471953481075,
+       "dealt_highest": 0.0724994999250756,
+       "at_or_above": 9791,
+       "share": 0.9791020897910209
+      },
+      "matched": {
+       "printed": -0.0363058315297439,
+       "dealt_mean": -0.0031932546340717283,
+       "dealt_95th": 0.029901295333382292,
+       "dealt_highest": 0.06784941564219613,
+       "at_or_above": 9529,
+       "share": 0.952904709529047
+      },
+      "wide": {
+       "printed": -0.0363058315297439,
+       "dealt_mean": 0.012994382241319125,
+       "dealt_95th": 0.05539764588051058,
+       "dealt_highest": 0.1287580709939653,
+       "at_or_above": 9803,
+       "share": 0.9803019698030196
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.9761027000546321,
+      0.9818135130159777
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.16562009419152277,
+       "dealt_mean": 0.14204008157214168,
+       "dealt_95th": 0.16914705666559,
+       "dealt_highest": 0.21560407452155456,
+       "at_or_above": 725,
+       "share": 0.0725927407259274
+      },
+      "B3_behaviour": {
+       "printed": 0.20192592572126666,
+       "dealt_mean": 0.13940135440971593,
+       "dealt_95th": 0.16593069153835197,
+       "dealt_highest": 0.2156462835410204,
+       "at_or_above": 1,
+       "share": 0.00019998000199980003
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 523,
+       "rate": 0.0523,
+       "interval": [
+        0.04801742085105165,
+        0.056845613064018384
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 316,
+       "rate": 0.0316,
+       "interval": [
+        0.028258368799671547,
+        0.0352179336365538
+       ],
+       "word": "too few"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 464,
+       "rate": 0.0464,
+       "interval": [
+        0.04235985443442302,
+        0.050706875739866264
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m40",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": -0.03281111773683315,
+       "dealt_mean": 0.0035806561492479835,
+       "dealt_95th": 0.042545416396850555,
+       "dealt_highest": 0.1036781567087016,
+       "at_or_above": 9405,
+       "share": 0.9405059494050595
+      },
+      "matched": {
+       "printed": -0.03281111773683315,
+       "dealt_mean": -0.00068174092272112,
+       "dealt_95th": 0.040750537016502164,
+       "dealt_highest": 0.1006644982461818,
+       "at_or_above": 9130,
+       "share": 0.913008699130087
+      },
+      "wide": {
+       "printed": -0.03281111773683315,
+       "dealt_mean": 0.013003446104563372,
+       "dealt_95th": 0.05702708471345298,
+       "dealt_highest": 0.1283287538260413,
+       "at_or_above": 9595,
+       "share": 0.9595040495950405
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.9356837891627118,
+      0.9450576323750592
+     ],
+     "alone": {
+      "m40": {
+       "printed": 0.1691148079844335,
+       "dealt_mean": 0.14298201055896392,
+       "dealt_95th": 0.174445439365689,
+       "dealt_highest": 0.22729035602291697,
+       "at_or_above": 869,
+       "share": 0.08699130086991301
+      },
+      "B3_behaviour": {
+       "printed": 0.20192592572126666,
+       "dealt_mean": 0.13940135440971593,
+       "dealt_95th": 0.16593069153835197,
+       "dealt_highest": 0.2156462835410204,
+       "at_or_above": 1,
+       "share": 0.00019998000199980003
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 544,
+       "rate": 0.0544,
+       "interval": [
+        0.050035001725441446,
+        0.059026727173349704
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 440,
+       "rate": 0.044,
+       "interval": [
+        0.04006354616326318,
+        0.04820470254168679
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 438,
+       "rate": 0.0438,
+       "interval": [
+        0.03987233145960343,
+        0.047996044242054295
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "B3_infraction",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.02058303529701111,
+       "dealt_mean": -0.004685688877475191,
+       "dealt_95th": 0.013859400022468653,
+       "dealt_highest": 0.03691369776878578,
+       "at_or_above": 146,
+       "share": 0.014698530146985302
+      },
+      "matched": {
+       "printed": 0.02058303529701111,
+       "dealt_mean": -0.0037202801372988956,
+       "dealt_95th": 0.018364193505690508,
+       "dealt_highest": 0.043193027528415195,
+       "at_or_above": 337,
+       "share": 0.0337966203379662
+      },
+      "wide": {
+       "printed": 0.02058303529701111,
+       "dealt_mean": -0.007107182437087833,
+       "dealt_95th": 0.011133077630542262,
+       "dealt_highest": 0.03323768266386283,
+       "at_or_above": 77,
+       "share": 0.007799220077992201
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.012341305353309977,
+      0.017147463198049117
+     ],
+     "alone": {
+      "B3_infraction": {
+       "printed": 0.22250896101827777,
+       "dealt_mean": 0.13471566553224074,
+       "dealt_95th": 0.15952294146219048,
+       "dealt_highest": 0.20864870727859403,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.20192592572126666,
+       "dealt_mean": 0.13940135440971593,
+       "dealt_95th": 0.16593069153835197,
+       "dealt_highest": 0.2156462835410204,
+       "at_or_above": 1,
+       "share": 0.00019998000199980003
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 522,
+       "rate": 0.0522,
+       "interval": [
+        0.04792139356936689,
+        0.056741702615424765
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 903,
+       "rate": 0.0903,
+       "interval": [
+        0.0847524319873711,
+        0.09608748061697472
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 436,
+       "rate": 0.0436,
+       "interval": [
+        0.039681139632147325,
+        0.04778736313950036
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m23",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": -0.05688886682675501,
+       "dealt_mean": 0.007324416039900923,
+       "dealt_95th": 0.0398219487802369,
+       "dealt_highest": 0.07797022291050044,
+       "at_or_above": 9994,
+       "share": 0.9994000599940006
+      },
+      "matched": {
+       "printed": -0.05688886682675501,
+       "dealt_mean": 0.0005270255032271677,
+       "dealt_95th": 0.03422001844289904,
+       "dealt_highest": 0.0823532027941991,
+       "at_or_above": 9985,
+       "share": 0.9985001499850015
+      },
+      "wide": {
+       "printed": -0.05688886682675501,
+       "dealt_mean": 0.020101564678406958,
+       "dealt_95th": 0.06207623256982404,
+       "dealt_highest": 0.13286933949320495,
+       "at_or_above": 9994,
+       "share": 0.9994000599940006
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.9986945135169888,
+      0.9997797797613424
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.16562009419152277,
+       "dealt_mean": 0.14204008157214168,
+       "dealt_95th": 0.16914705666559,
+       "dealt_highest": 0.21560407452155456,
+       "at_or_above": 725,
+       "share": 0.0725927407259274
+      },
+      "B3_infraction": {
+       "printed": 0.22250896101827777,
+       "dealt_mean": 0.13471566553224074,
+       "dealt_95th": 0.15952294146219048,
+       "dealt_highest": 0.20864870727859403,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 510,
+       "rate": 0.051,
+       "interval": [
+        0.046769417099724646,
+        0.05549442726462059
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 290,
+       "rate": 0.029,
+       "interval": [
+        0.025798814294531063,
+        0.032479241902133714
+       ],
+       "word": "too few"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 440,
+       "rate": 0.044,
+       "interval": [
+        0.04006354616326318,
+        0.04820470254168679
+       ],
+       "word": "about right"
+      }
+     }
+    }
+   ],
+   "made_up_lists": {
+    "rank_averaged": {
+     "tries": 1000,
+     "at_or_below": 42,
+     "rate": 0.042,
+     "interval": [
+      0.030434706263140023,
+      0.05635029157574475
+     ],
+     "word": "about right",
+     "mean_lead_on_the_real_units": 0.017909599026743633,
+     "mean_lead_on_dealt_units": 0.018722453102797854,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 55,
+      "rate": 0.055,
+      "interval": [
+       0.04169879507953599,
+       0.07099151554205747
+      ],
+      "word": "about right"
+     }
+    },
+    "top10": {
+     "tries": 1000,
+     "at_or_below": 43,
+     "rate": 0.043,
+     "interval": [
+      0.0312911704560926,
+      0.057486257961972334
+     ],
+     "word": "about right",
+     "mean_lead_on_the_real_units": 0.0297242089242476,
+     "mean_lead_on_dealt_units": 0.03036824922675219,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 39,
+      "rate": 0.039,
+      "interval": [
+       0.027877148795336405,
+       0.052930935785445096
+      ],
+      "word": "too few"
+     }
+    }
+   },
+   "inputs_sha256": {
+    "results/h27/manifest.json": "7edabfc4dfc025ec6ec5d65744834d10e46aeebcbcb53d2de1c65d9682d37220",
+    "results/h27/routes.jsonl": "c4aabc94946ba58c0912e29aba0fa5f43e219c416d2d17a4ec38a831194aac00",
+    "results/h27/axes/m23.json": "e5608a33c9c6008b9db776910cd0ccdbc1f50246ec8262e9ae4b6f32f71d76ca",
+    "results/h27/axes/m40.json": "e0871a83d3ea621cc426831432c4f06d01cef9ccea4d110f0152c40b38d9328c",
+    "results/h27/axes/b3_infraction.json": "1dc0ac31765f545865160b17ae50563298db3e36f978a0bfc8a7af6e243b9a1c",
+    "results/h27/axes/b3_behaviour.json": "bb5c587d69a4a6d91fbf3cb2daab35f633badc6f4c0b52d1f743dead76a7b2fd"
+   }
+  },
+  "s27_29": {
+   "name": "Seeds 27 to 29",
+   "units": [
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "pairs_per_unit": [
+    5,
+    10,
+    4,
+    5,
+    3
+   ],
+   "failing_pairs_behind_the_units": 27,
+   "failing_pairs_in_no_unit": 29,
+   "gate": {
+    "committed": {
+     "values_checked": 135,
+     "largest_difference": 2.7755575615628914e-17,
+     "by_file": {
+      "read3.json": {
+       "scores": 8,
+       "leads": 3,
+       "largest_difference": 0.0
+      },
+      "h28/read-s27-29.json": {
+       "scores": 10,
+       "leads": 5,
+       "largest_difference": 2.7755575615628914e-17
+      },
+      "h28/order-free-s27-29.json": {
+       "scores": 10,
+       "leads": 8,
+       "largest_difference": 0.0
+      },
+      "round2/read-s27-29.json": {
+       "scores": 10,
+       "leads": 5,
+       "largest_difference": 2.7755575615628914e-17
+      },
+      "round2/order-free-s27-29.json": {
+       "scores": 10,
+       "leads": 8,
+       "largest_difference": 0.0
+      }
+     }
+    },
+    "real_units": 0.0,
+    "real_pool_line_2": {
+     "at_or_above_of_200": 16,
+     "interval": [
+      0.046417608399822556,
+      0.1266648560220817
+     ],
+     "largest_difference": 0.0,
+     "printed_lines_equal": true
+    }
+   },
+   "cells": [
+    {
+     "metric": "rank_averaged",
+     "row": "caption",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.050963872924297854,
+       "dealt_mean": 0.02977586478989073,
+       "dealt_95th": 0.0545845064118257,
+       "dealt_highest": 0.08720263447389752,
+       "at_or_above": 805,
+       "share": 0.0805919408059194
+      },
+      "matched": {
+       "printed": 0.050963872924297854,
+       "dealt_mean": 0.031370334899806014,
+       "dealt_95th": 0.056768455422516594,
+       "dealt_highest": 0.09420806943430347,
+       "at_or_above": 998,
+       "share": 0.09989001099890012
+      },
+      "wide": {
+       "printed": 0.050963872924297854,
+       "dealt_mean": 0.019888517402734705,
+       "dealt_95th": 0.050858551270395284,
+       "dealt_highest": 0.09668745151923461,
+       "at_or_above": 493,
+       "share": 0.04939506049395061
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [
+      "deal"
+     ],
+     "share_interval": [
+      0.07524034890095346,
+      0.08600545411711051
+     ],
+     "alone": {
+      "caption": {
+       "printed": 0.20041846049001152,
+       "dealt_mean": 0.13630540027660065,
+       "dealt_95th": 0.1587759245622321,
+       "dealt_highest": 0.19811849173061455,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.14945458756571367,
+       "dealt_mean": 0.10652953548670992,
+       "dealt_95th": 0.12925649285073323,
+       "dealt_highest": 0.15857854092253776,
+       "at_or_above": 17,
+       "share": 0.0017998200179982
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 527,
+       "rate": 0.0527,
+       "interval": [
+        0.048401574275796874,
+        0.057261210678054265
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 651,
+       "rate": 0.0651,
+       "interval": [
+        0.06034192238981058,
+        0.07011322250171592
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 539,
+       "rate": 0.0539,
+       "interval": [
+        0.049554453405258464,
+        0.058507585765116055
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "m23",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.08495485363795108,
+       "dealt_mean": 0.01839581497434531,
+       "dealt_95th": 0.04903670298911432,
+       "dealt_highest": 0.09869776479775408,
+       "at_or_above": 10,
+       "share": 0.0010998900109989002
+      },
+      "matched": {
+       "printed": 0.08495485363795108,
+       "dealt_mean": 0.022417776478237072,
+       "dealt_95th": 0.05478089513757085,
+       "dealt_highest": 0.10756471694182064,
+       "at_or_above": 24,
+       "share": 0.0024997500249975004
+      },
+      "wide": {
+       "printed": 0.08495485363795108,
+       "dealt_mean": 0.010028816054936057,
+       "dealt_95th": 0.04116086954090316,
+       "dealt_highest": 0.10110376938995959,
+       "at_or_above": 7,
+       "share": 0.0007999200079992001
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.00047963972377107705,
+      0.0018382641342106754
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.23440944120366475,
+       "dealt_mean": 0.12492535046105523,
+       "dealt_95th": 0.15734265562078625,
+       "dealt_highest": 0.23093718582312306,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.14945458756571367,
+       "dealt_mean": 0.10652953548670992,
+       "dealt_95th": 0.12925649285073323,
+       "dealt_highest": 0.15857854092253776,
+       "at_or_above": 17,
+       "share": 0.0017998200179982
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 500,
+       "rate": 0.05,
+       "interval": [
+        0.04580994219877064,
+        0.0544545270283589
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 845,
+       "rate": 0.0845,
+       "interval": [
+        0.07912021273603925,
+        0.09012318189484272
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 513,
+       "rate": 0.0513,
+       "interval": [
+        0.047057349925014896,
+        0.05580630722863428
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "m40",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.018896793805918383,
+       "dealt_mean": 0.027384426405008058,
+       "dealt_95th": 0.06575764503850397,
+       "dealt_highest": 0.11979136895794705,
+       "at_or_above": 6294,
+       "share": 0.6294370562943705
+      },
+      "matched": {
+       "printed": 0.018896793805918383,
+       "dealt_mean": 0.022377415122482477,
+       "dealt_95th": 0.06728831195856362,
+       "dealt_highest": 0.1322081540678396,
+       "at_or_above": 5113,
+       "share": 0.5113488651134886
+      },
+      "wide": {
+       "printed": 0.018896793805918383,
+       "dealt_mean": 0.014356910298315043,
+       "dealt_95th": 0.05505927381714012,
+       "dealt_highest": 0.13822077968645644,
+       "at_or_above": 4018,
+       "share": 0.40185981401859816
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.6198474581351541,
+      0.6388771244384828
+     ],
+     "alone": {
+      "m40": {
+       "printed": 0.16835138137163205,
+       "dealt_mean": 0.13391396189171798,
+       "dealt_95th": 0.1722613944692705,
+       "dealt_highest": 0.22051864085376166,
+       "at_or_above": 686,
+       "share": 0.06869313068693131
+      },
+      "B3_behaviour": {
+       "printed": 0.14945458756571367,
+       "dealt_mean": 0.10652953548670992,
+       "dealt_95th": 0.12925649285073323,
+       "dealt_highest": 0.15857854092253776,
+       "at_or_above": 17,
+       "share": 0.0017998200179982
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 496,
+       "rate": 0.0496,
+       "interval": [
+        0.04542628406555424,
+        0.05403843547301157
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 543,
+       "rate": 0.0543,
+       "interval": [
+        0.049938883615547554,
+        0.058922907315909434
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 472,
+       "rate": 0.0472,
+       "interval": [
+        0.04312597611664474,
+        0.051540249975318544
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "B3_infraction",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.028354703881484422,
+       "dealt_mean": -0.0015653289280336611,
+       "dealt_95th": 0.013817089921288897,
+       "dealt_highest": 0.03144423882735446,
+       "at_or_above": 11,
+       "share": 0.0011998800119988001
+      },
+      "matched": {
+       "printed": 0.028354703881484422,
+       "dealt_mean": 0.0008881149072763847,
+       "dealt_95th": 0.016975813204394966,
+       "dealt_highest": 0.04526196488742355,
+       "at_or_above": 30,
+       "share": 0.0030996900309969004
+      },
+      "wide": {
+       "printed": 0.028354703881484422,
+       "dealt_mean": 0.0068443658332806205,
+       "dealt_95th": 0.027979514483593308,
+       "dealt_highest": 0.05299505729415821,
+       "at_or_above": 472,
+       "share": 0.047295270472952705
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.0005492398846923649,
+      0.0019673494805419467
+     ],
+     "alone": {
+      "B3_infraction": {
+       "printed": 0.1778092914471981,
+       "dealt_mean": 0.10496420655867626,
+       "dealt_95th": 0.1237045395579844,
+       "dealt_highest": 0.16148741799248173,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.14945458756571367,
+       "dealt_mean": 0.10652953548670992,
+       "dealt_95th": 0.12925649285073323,
+       "dealt_highest": 0.15857854092253776,
+       "at_or_above": 17,
+       "share": 0.0017998200179982
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 472,
+       "rate": 0.0472,
+       "interval": [
+        0.04312597611664474,
+        0.051540249975318544
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 929,
+       "rate": 0.0929,
+       "interval": [
+        0.0872795311076397,
+        0.09875882405034803
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 523,
+       "rate": 0.0523,
+       "interval": [
+        0.04801742085105165,
+        0.056845613064018384
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "caption",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.022609169042813432,
+       "dealt_mean": 0.03134119371792439,
+       "dealt_95th": 0.05279401786408373,
+       "dealt_highest": 0.08419251382290395,
+       "at_or_above": 7562,
+       "share": 0.7562243775622438
+      },
+      "matched": {
+       "printed": 0.022609169042813432,
+       "dealt_mean": 0.03048221999252964,
+       "dealt_95th": 0.05189078991275444,
+       "dealt_highest": 0.08417832503815517,
+       "at_or_above": 7231,
+       "share": 0.7231276872312768
+      },
+      "wide": {
+       "printed": 0.022609169042813432,
+       "dealt_mean": 0.013044151569454078,
+       "dealt_95th": 0.03719073401915618,
+       "dealt_highest": 0.0688133755194225,
+       "at_or_above": 2428,
+       "share": 0.24287571242875713
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.7476605493584789,
+      0.764590002208759
+     ],
+     "alone": {
+      "caption": {
+       "printed": 0.20041846049001152,
+       "dealt_mean": 0.13630540027660065,
+       "dealt_95th": 0.1587759245622321,
+       "dealt_highest": 0.19811849173061455,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.1778092914471981,
+       "dealt_mean": 0.10496420655867626,
+       "dealt_95th": 0.1237045395579844,
+       "dealt_highest": 0.16148741799248173,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 514,
+       "rate": 0.0514,
+       "interval": [
+        0.047153336680560855,
+        0.05591025809440157
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 440,
+       "rate": 0.044,
+       "interval": [
+        0.04006354616326318,
+        0.04820470254168679
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 508,
+       "rate": 0.0508,
+       "interval": [
+        0.046577484878039185,
+        0.05528648435623755
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "m23",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.056600149756466656,
+       "dealt_mean": 0.019961143902378974,
+       "dealt_95th": 0.04627760585568233,
+       "dealt_highest": 0.08890974484621192,
+       "at_or_above": 140,
+       "share": 0.014098590140985901
+      },
+      "matched": {
+       "printed": 0.056600149756466656,
+       "dealt_mean": 0.021529661570960687,
+       "dealt_95th": 0.04862287380890927,
+       "dealt_highest": 0.08554115852935712,
+       "at_or_above": 222,
+       "share": 0.022297770222977704
+      },
+      "wide": {
+       "printed": 0.056600149756466656,
+       "dealt_mean": 0.0031844502216554346,
+       "dealt_95th": 0.03235522774914172,
+       "dealt_highest": 0.0916351254760834,
+       "at_or_above": 34,
+       "share": 0.0034996500349965005
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.011789612168412353,
+      0.0164996747684313
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.23440944120366475,
+       "dealt_mean": 0.12492535046105523,
+       "dealt_95th": 0.15734265562078625,
+       "dealt_highest": 0.23093718582312306,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.1778092914471981,
+       "dealt_mean": 0.10496420655867626,
+       "dealt_95th": 0.1237045395579844,
+       "dealt_highest": 0.16148741799248173,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 476,
+       "rate": 0.0476,
+       "interval": [
+        0.04350916081105694,
+        0.05195681360789742
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 650,
+       "rate": 0.065,
+       "interval": [
+        0.060245408143544905,
+        0.07000979785760146
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 514,
+       "rate": 0.0514,
+       "interval": [
+        0.047153336680560855,
+        0.05591025809440157
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "caption_round2",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.044777059095666594,
+       "dealt_mean": 0.025590148782999395,
+       "dealt_95th": 0.047767367028081126,
+       "dealt_highest": 0.07910484509179459,
+       "at_or_above": 797,
+       "share": 0.07979202079792021
+      },
+      "matched": {
+       "printed": 0.044777059095666594,
+       "dealt_mean": 0.02858523259340925,
+       "dealt_95th": 0.05111758078919496,
+       "dealt_highest": 0.08643092100811366,
+       "at_or_above": 1251,
+       "share": 0.12518748125187482
+      },
+      "wide": {
+       "printed": 0.044777059095666594,
+       "dealt_mean": 0.020287660183313534,
+       "dealt_95th": 0.051477998045310766,
+       "dealt_highest": 0.0980708160993137,
+       "at_or_above": 968,
+       "share": 0.0968903109689031
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.07446483514390749,
+      0.08518145031046385
+     ],
+     "alone": {
+      "caption_round2": {
+       "printed": 0.19423164666138026,
+       "dealt_mean": 0.13211968426970933,
+       "dealt_95th": 0.15251267729512039,
+       "dealt_highest": 0.19397560727932128,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.14945458756571367,
+       "dealt_mean": 0.10652953548670992,
+       "dealt_95th": 0.12925649285073323,
+       "dealt_highest": 0.15857854092253776,
+       "at_or_above": 17,
+       "share": 0.0017998200179982
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 534,
+       "rate": 0.0534,
+       "interval": [
+        0.04907401149250298,
+        0.05798833822383658
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 824,
+       "rate": 0.0824,
+       "interval": [
+        0.07708281443287299,
+        0.08796184383402625
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 549,
+       "rate": 0.0549,
+       "interval": [
+        0.05051565507216518,
+        0.05954576382324038
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "caption_round2",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.01642235521418217,
+       "dealt_mean": 0.027155477711033056,
+       "dealt_95th": 0.04498478210854739,
+       "dealt_highest": 0.0642487678494175,
+       "at_or_above": 8541,
+       "share": 0.8541145885411459
+      },
+      "matched": {
+       "printed": 0.01642235521418217,
+       "dealt_mean": 0.027697117686132863,
+       "dealt_95th": 0.0459578260585033,
+       "dealt_highest": 0.06585072131426206,
+       "at_or_above": 8518,
+       "share": 0.8518148185181482
+      },
+      "wide": {
+       "printed": 0.01642235521418217,
+       "dealt_mean": 0.013443294350032909,
+       "dealt_95th": 0.03752270221599834,
+       "dealt_highest": 0.06730397507301525,
+       "at_or_above": 4054,
+       "share": 0.40545945405459455
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.8470281593519274,
+      0.8609649374918228
+     ],
+     "alone": {
+      "caption_round2": {
+       "printed": 0.19423164666138026,
+       "dealt_mean": 0.13211968426970933,
+       "dealt_95th": 0.15251267729512039,
+       "dealt_highest": 0.19397560727932128,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.1778092914471981,
+       "dealt_mean": 0.10496420655867626,
+       "dealt_95th": 0.1237045395579844,
+       "dealt_highest": 0.16148741799248173,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 495,
+       "rate": 0.0495,
+       "interval": [
+        0.04533038147060663,
+        0.05393440067933994
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 605,
+       "rate": 0.0605,
+       "interval": [
+        0.05590576406024916,
+        0.06535219945313339
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 471,
+       "rate": 0.0471,
+       "interval": [
+        0.04303019275323221,
+        0.05143609629486349
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "caption",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.05304142609944634,
+       "dealt_mean": 0.027538528459389967,
+       "dealt_95th": 0.058871175661451045,
+       "dealt_highest": 0.10606161887267876,
+       "at_or_above": 901,
+       "share": 0.09019098090190981
+      },
+      "matched": {
+       "printed": 0.05304142609944634,
+       "dealt_mean": 0.028977100264956618,
+       "dealt_95th": 0.06309861486643849,
+       "dealt_highest": 0.11029064697902641,
+       "at_or_above": 1211,
+       "share": 0.12118788121187882
+      },
+      "wide": {
+       "printed": 0.05304142609944634,
+       "dealt_mean": 0.03109528003305903,
+       "dealt_95th": 0.06767843023128027,
+       "dealt_highest": 0.13443496873016764,
+       "at_or_above": 1587,
+       "share": 0.15878412158784122
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.08455809734010282,
+      0.09588193515204058
+     ],
+     "alone": {
+      "caption": {
+       "printed": 0.2554439908549523,
+       "dealt_mean": 0.15517133049836007,
+       "dealt_95th": 0.18755201570140895,
+       "dealt_highest": 0.2608084538557789,
+       "at_or_above": 1,
+       "share": 0.00019998000199980003
+      },
+      "B3_behaviour": {
+       "printed": 0.20240256475550594,
+       "dealt_mean": 0.1276328020389701,
+       "dealt_95th": 0.157981755997885,
+       "dealt_highest": 0.20848146349360533,
+       "at_or_above": 3,
+       "share": 0.00039996000399960006
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 532,
+       "rate": 0.0532,
+       "interval": [
+        0.048881864836892205,
+        0.057780609176083735
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 740,
+       "rate": 0.074,
+       "interval": [
+        0.0689440041291051,
+        0.07930572684837202
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 541,
+       "rate": 0.0541,
+       "interval": [
+        0.049746660042478574,
+        0.058715254986687566
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m23",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.10868477927301456,
+       "dealt_mean": 0.020293239510899706,
+       "dealt_95th": 0.057295623459440025,
+       "dealt_highest": 0.11571276294123403,
+       "at_or_above": 5,
+       "share": 0.0005999400059994001
+      },
+      "matched": {
+       "printed": 0.10868477927301456,
+       "dealt_mean": 0.023131037906097333,
+       "dealt_95th": 0.06451631170113639,
+       "dealt_highest": 0.1459067708729573,
+       "at_or_above": 10,
+       "share": 0.0010998900109989002
+      },
+      "wide": {
+       "printed": 0.10868477927301456,
+       "dealt_mean": 0.022901733180584558,
+       "dealt_95th": 0.07104138013205885,
+       "dealt_highest": 0.17271880026734882,
+       "at_or_above": 49,
+       "share": 0.004999500049995001
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.00016236793419884254,
+      0.001166444209066586
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.3110873440285205,
+       "dealt_mean": 0.1479260415498698,
+       "dealt_95th": 0.18943509104850956,
+       "dealt_highest": 0.2796408029301639,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.20240256475550594,
+       "dealt_mean": 0.1276328020389701,
+       "dealt_95th": 0.157981755997885,
+       "dealt_highest": 0.20848146349360533,
+       "at_or_above": 3,
+       "share": 0.00039996000399960006
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 549,
+       "rate": 0.0549,
+       "interval": [
+        0.05051565507216518,
+        0.05954576382324038
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 833,
+       "rate": 0.0833,
+       "interval": [
+        0.07795585992625544,
+        0.08888825658041716
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 478,
+       "rate": 0.0478,
+       "interval": [
+        0.04370078368784694,
+        0.05216506498441757
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m40",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.0554040404040404,
+       "dealt_mean": 0.05008554484644567,
+       "dealt_95th": 0.10138697028201502,
+       "dealt_highest": 0.16298966253267144,
+       "at_or_above": 4119,
+       "share": 0.411958804119588
+      },
+      "matched": {
+       "printed": 0.0554040404040404,
+       "dealt_mean": 0.044618794887566565,
+       "dealt_95th": 0.10171602018523689,
+       "dealt_highest": 0.1779366495701754,
+       "at_or_above": 3410,
+       "share": 0.34106589341065896
+      },
+      "wide": {
+       "printed": 0.0554040404040404,
+       "dealt_mean": 0.038385177080616374,
+       "dealt_95th": 0.10208554046236275,
+       "dealt_highest": 0.21452381926631156,
+       "at_or_above": 2990,
+       "share": 0.2990700929907009
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.40223033623552473,
+      0.42162100390859086
+     ],
+     "alone": {
+      "m40": {
+       "printed": 0.25780660515954634,
+       "dealt_mean": 0.17771834688541577,
+       "dealt_95th": 0.2286168294984646,
+       "dealt_highest": 0.2921078334121813,
+       "at_or_above": 60,
+       "share": 0.006099390060993901
+      },
+      "B3_behaviour": {
+       "printed": 0.20240256475550594,
+       "dealt_mean": 0.1276328020389701,
+       "dealt_95th": 0.157981755997885,
+       "dealt_highest": 0.20848146349360533,
+       "at_or_above": 3,
+       "share": 0.00039996000399960006
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 484,
+       "rate": 0.0484,
+       "interval": [
+        0.04427577298783495,
+        0.0527896987962683
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 511,
+       "rate": 0.0511,
+       "interval": [
+        0.04686539012190468,
+        0.055598391826375784
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 488,
+       "rate": 0.0488,
+       "interval": [
+        0.044659198563290634,
+        0.05320602224934481
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "B3_infraction",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.013922869069927873,
+       "dealt_mean": -0.006699356266570518,
+       "dealt_95th": 0.01009904418354485,
+       "dealt_highest": 0.028057185000374338,
+       "at_or_above": 228,
+       "share": 0.022897710228977103
+      },
+      "matched": {
+       "printed": 0.013922869069927873,
+       "dealt_mean": -0.004302265740466525,
+       "dealt_95th": 0.013760193782595203,
+       "dealt_highest": 0.03981988669410402,
+       "at_or_above": 485,
+       "share": 0.048595140485951406
+      },
+      "wide": {
+       "printed": 0.013922869069927873,
+       "dealt_mean": 0.002943197101043081,
+       "dealt_95th": 0.026094838437377324,
+       "dealt_highest": 0.06007582499909865,
+       "at_or_above": 2073,
+       "share": 0.20737926207379262
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [
+      "deal"
+     ],
+     "share_interval": [
+      0.01996407876856352,
+      0.0259183163024173
+     ],
+     "alone": {
+      "B3_infraction": {
+       "printed": 0.21632543382543382,
+       "dealt_mean": 0.12093344577239956,
+       "dealt_95th": 0.1493319698361676,
+       "dealt_highest": 0.20949891067538123,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.20240256475550594,
+       "dealt_mean": 0.1276328020389701,
+       "dealt_95th": 0.157981755997885,
+       "dealt_highest": 0.20848146349360533,
+       "at_or_above": 3,
+       "share": 0.00039996000399960006
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 464,
+       "rate": 0.0464,
+       "interval": [
+        0.04235985443442302,
+        0.050706875739866264
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 964,
+       "rate": 0.0964,
+       "interval": [
+        0.09068352506375202,
+        0.10235273656942355
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 548,
+       "rate": 0.0548,
+       "interval": [
+        0.05041951606592638,
+        0.05944196480899063
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "caption",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.03911855702951847,
+       "dealt_mean": 0.03423788472596048,
+       "dealt_95th": 0.06343178491358725,
+       "dealt_highest": 0.11690373055893784,
+       "at_or_above": 3867,
+       "share": 0.38676132386761325
+      },
+      "matched": {
+       "printed": 0.03911855702951847,
+       "dealt_mean": 0.033279366005423146,
+       "dealt_95th": 0.06486352572250792,
+       "dealt_highest": 0.11509560075051953,
+       "at_or_above": 3665,
+       "share": 0.3665633436656334
+      },
+      "wide": {
+       "printed": 0.03911855702951847,
+       "dealt_mean": 0.028152082932015952,
+       "dealt_95th": 0.0601986911039271,
+       "dealt_highest": 0.12001537847780644,
+       "at_or_above": 2822,
+       "share": 0.2822717728227177
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.37713924514675884,
+      0.39632678503292584
+     ],
+     "alone": {
+      "caption": {
+       "printed": 0.2554439908549523,
+       "dealt_mean": 0.15517133049836007,
+       "dealt_95th": 0.18755201570140895,
+       "dealt_highest": 0.2608084538557789,
+       "at_or_above": 1,
+       "share": 0.00019998000199980003
+      },
+      "B3_infraction": {
+       "printed": 0.21632543382543382,
+       "dealt_mean": 0.12093344577239956,
+       "dealt_95th": 0.1493319698361676,
+       "dealt_highest": 0.20949891067538123,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 524,
+       "rate": 0.0524,
+       "interval": [
+        0.04811345257452058,
+        0.05694951908265006
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 583,
+       "rate": 0.0583,
+       "interval": [
+        0.05378678143194527,
+        0.06307253610735862
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 481,
+       "rate": 0.0481,
+       "interval": [
+        0.04398825582415211,
+        0.052477404338613864
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m23",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.09476191020308669,
+       "dealt_mean": 0.026992595777470228,
+       "dealt_95th": 0.06374721224585787,
+       "dealt_highest": 0.13209635033120914,
+       "at_or_above": 34,
+       "share": 0.0034996500349965005
+      },
+      "matched": {
+       "printed": 0.09476191020308669,
+       "dealt_mean": 0.027433303646563854,
+       "dealt_95th": 0.0663068410270909,
+       "dealt_highest": 0.13933810783203096,
+       "at_or_above": 40,
+       "share": 0.0040995900409959
+      },
+      "wide": {
+       "printed": 0.09476191020308669,
+       "dealt_mean": 0.019958536079541477,
+       "dealt_95th": 0.06631267858273167,
+       "dealt_highest": 0.15901285094833476,
+       "at_or_above": 84,
+       "share": 0.0084991500849915
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.002355713194788786,
+      0.004747948272573795
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.3110873440285205,
+       "dealt_mean": 0.1479260415498698,
+       "dealt_95th": 0.18943509104850956,
+       "dealt_highest": 0.2796408029301639,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.21632543382543382,
+       "dealt_mean": 0.12093344577239956,
+       "dealt_95th": 0.1493319698361676,
+       "dealt_highest": 0.20949891067538123,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 506,
+       "rate": 0.0506,
+       "interval": [
+        0.04638557117254768,
+        0.05507852298247235
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 619,
+       "rate": 0.0619,
+       "interval": [
+        0.057255124865748276,
+        0.06680197909850934
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 539,
+       "rate": 0.0539,
+       "interval": [
+        0.049554453405258464,
+        0.058507585765116055
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "caption_round2",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.04945747993860461,
+       "dealt_mean": 0.02431868296270551,
+       "dealt_95th": 0.0529495795771008,
+       "dealt_highest": 0.10164419980216188,
+       "at_or_above": 756,
+       "share": 0.0756924307569243
+      },
+      "matched": {
+       "printed": 0.04945747993860461,
+       "dealt_mean": 0.027201059699266516,
+       "dealt_95th": 0.05830361652948034,
+       "dealt_highest": 0.10098463231672453,
+       "at_or_above": 1171,
+       "share": 0.1171882811718828
+      },
+      "wide": {
+       "printed": 0.04945747993860461,
+       "dealt_mean": 0.031417638585415186,
+       "dealt_95th": 0.06768542645758346,
+       "dealt_highest": 0.12501106654372743,
+       "at_or_above": 2044,
+       "share": 0.2044795520447955
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.07049285369094202,
+      0.08095590859990097
+     ],
+     "alone": {
+      "caption_round2": {
+       "printed": 0.25186004469411055,
+       "dealt_mean": 0.15195148500167557,
+       "dealt_95th": 0.1832785395713022,
+       "dealt_highest": 0.26936653276916966,
+       "at_or_above": 1,
+       "share": 0.00019998000199980003
+      },
+      "B3_behaviour": {
+       "printed": 0.20240256475550594,
+       "dealt_mean": 0.1276328020389701,
+       "dealt_95th": 0.157981755997885,
+       "dealt_highest": 0.20848146349360533,
+       "at_or_above": 3,
+       "share": 0.00039996000399960006
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 509,
+       "rate": 0.0509,
+       "interval": [
+        0.04667344868082044,
+        0.05539045811216987
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 861,
+       "rate": 0.0861,
+       "interval": [
+        0.0806731922599942,
+        0.09176924067777976
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 518,
+       "rate": 0.0518,
+       "interval": [
+        0.04753732910271337,
+        0.05632601628031235
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "caption_round2",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.035534610868676736,
+       "dealt_mean": 0.03101803922927603,
+       "dealt_95th": 0.057137681750718636,
+       "dealt_highest": 0.09459217816533252,
+       "at_or_above": 3857,
+       "share": 0.38576142385761425
+      },
+      "matched": {
+       "printed": 0.035534610868676736,
+       "dealt_mean": 0.03150332543973305,
+       "dealt_95th": 0.05914890964163101,
+       "dealt_highest": 0.09079662926904956,
+       "at_or_above": 4049,
+       "share": 0.404959504049595
+      },
+      "wide": {
+       "printed": 0.035534610868676736,
+       "dealt_mean": 0.028474441484372108,
+       "dealt_95th": 0.060265511618497164,
+       "dealt_highest": 0.10530338375704926,
+       "at_or_above": 3485,
+       "share": 0.34856514348565143
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.3761441165997913,
+      0.39532249659007906
+     ],
+     "alone": {
+      "caption_round2": {
+       "printed": 0.25186004469411055,
+       "dealt_mean": 0.15195148500167557,
+       "dealt_95th": 0.1832785395713022,
+       "dealt_highest": 0.26936653276916966,
+       "at_or_above": 1,
+       "share": 0.00019998000199980003
+      },
+      "B3_infraction": {
+       "printed": 0.21632543382543382,
+       "dealt_mean": 0.12093344577239956,
+       "dealt_95th": 0.1493319698361676,
+       "dealt_highest": 0.20949891067538123,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 505,
+       "rate": 0.0505,
+       "interval": [
+        0.046289621295847176,
+        0.054974535338754134
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 637,
+       "rate": 0.0637,
+       "interval": [
+        0.05899102319777133,
+        0.06866497786728713
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 532,
+       "rate": 0.0532,
+       "interval": [
+        0.048881864836892205,
+        0.057780609176083735
+       ],
+       "word": "about right"
+      }
+     }
+    }
+   ],
+   "made_up_lists": {
+    "rank_averaged": {
+     "tries": 1000,
+     "at_or_below": 35,
+     "rate": 0.035,
+     "interval": [
+      0.02449752789475872,
+      0.048342381614221705
+     ],
+     "word": "too few",
+     "mean_lead_on_the_real_units": 0.01837894500387976,
+     "mean_lead_on_dealt_units": 0.019619978031930527,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 48,
+      "rate": 0.048,
+      "interval": [
+       0.03560026534288328,
+       0.06314011540150924
+      ],
+      "word": "about right"
+     }
+    },
+    "top10": {
+     "tries": 1000,
+     "at_or_below": 45,
+     "rate": 0.045,
+     "interval": [
+      0.03300962543114876,
+      0.05975283269340779
+     ],
+     "word": "about right",
+     "mean_lead_on_the_real_units": 0.03165277642468299,
+     "mean_lead_on_dealt_units": 0.0330849804603893,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 52,
+      "rate": 0.052,
+      "interval": [
+       0.03907653494398049,
+       0.06763501405050731
+      ],
+      "word": "about right"
+     }
+    }
+   },
+   "inputs_sha256": {
+    "results/savio/f2d-h27/res3/manifest.json": "6cbe2b02da8212681d7dd277da3f79fcbc9ff0dcc9a47be0799ee09b7232f780",
+    "results/savio/f2d-h27/res3/routes.jsonl": "2f0d76b88e824801e86e75fc759687d147377160df7c3f4bd021db5caae44de6",
+    "results/h27/axes3/m23.json": "74ae8a99fdc2fd929141b048d7a59af2b19d1f38beb54738581a58142fc4e8dd",
+    "results/h27/axes3/m40.json": "9d1afd4087d7400a939e8dc06d35342467d84d01ff85fc9b0f58d87b4d642490",
+    "results/h27/axes3/b3_infraction.json": "b5a7fa8b4974d9e4c0140a2ad209a9652a4306c277c7ec096169e566e96bc65c",
+    "results/h27/axes3/b3_behaviour.json": "dc7bb2f3a7eaac9d24567b1e65852b1efc45814e785c64e67544de087cdb5611",
+    "results/h28/axes-s27-29.json": "4f16ee308ac0def8bde4b84d0e4c8f8a1a568b7f2dd2d2b409757300de5566d3",
+    "results/h28/round2/axes-s27-29.json": "34df7cc9e3865594a93245f7d1e66283ddf092f80658c576c465457d245cbc9c"
+   }
+  },
+  "s30_31": {
+   "name": "Seeds 30, 31",
+   "units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestriansOnRoad"
+   ],
+   "pairs_per_unit": [
+    7,
+    7,
+    10,
+    4,
+    5
+   ],
+   "failing_pairs_behind_the_units": 33,
+   "failing_pairs_in_no_unit": 25,
+   "gate": {
+    "committed": {
+     "values_checked": 135,
+     "largest_difference": 2.7755575615628914e-17,
+     "by_file": {
+      "read-s30-31.json": {
+       "scores": 8,
+       "leads": 3,
+       "largest_difference": 0.0
+      },
+      "h28/read-s30-31.json": {
+       "scores": 10,
+       "leads": 5,
+       "largest_difference": 2.7755575615628914e-17
+      },
+      "h28/order-free-s30-31.json": {
+       "scores": 10,
+       "leads": 8,
+       "largest_difference": 2.7755575615628914e-17
+      },
+      "round2/read-s30-31.json": {
+       "scores": 10,
+       "leads": 5,
+       "largest_difference": 2.7755575615628914e-17
+      },
+      "round2/order-free-s30-31.json": {
+       "scores": 10,
+       "leads": 8,
+       "largest_difference": 2.7755575615628914e-17
+      }
+     }
+    },
+    "real_units": 5.551115123125783e-17,
+    "real_pool_line_2": {
+     "at_or_above_of_200": 1,
+     "interval": [
+      0.00012658102786701839,
+      0.02754189845720563
+     ],
+     "largest_difference": 0.0,
+     "printed_lines_equal": true
+    }
+   },
+   "cells": [
+    {
+     "metric": "rank_averaged",
+     "row": "caption",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.05630718727351408,
+       "dealt_mean": 0.019281748256832994,
+       "dealt_95th": 0.04027664077776873,
+       "dealt_highest": 0.07175873619288495,
+       "at_or_above": 26,
+       "share": 0.0026997300269973002
+      },
+      "matched": {
+       "printed": 0.05630718727351408,
+       "dealt_mean": 0.019412318623077175,
+       "dealt_95th": 0.04072011146526106,
+       "dealt_highest": 0.0695358003153014,
+       "at_or_above": 19,
+       "share": 0.001999800019998
+      },
+      "wide": {
+       "printed": 0.05630718727351408,
+       "dealt_mean": 0.015458902597597381,
+       "dealt_95th": 0.041036193304897245,
+       "dealt_highest": 0.08025402393055002,
+       "at_or_above": 42,
+       "share": 0.004299570042995701
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.0016990876810313827,
+      0.003807297869077463
+     ],
+     "alone": {
+      "caption": {
+       "printed": 0.22845394214718956,
+       "dealt_mean": 0.13456836070234468,
+       "dealt_95th": 0.15601950408842719,
+       "dealt_highest": 0.19750214149365986,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.17214675487367548,
+       "dealt_mean": 0.11528661244551168,
+       "dealt_95th": 0.1315042278787337,
+       "dealt_highest": 0.15783337215264287,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 515,
+       "rate": 0.0515,
+       "interval": [
+        0.04724932798861333,
+        0.05601420442000237
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 532,
+       "rate": 0.0532,
+       "interval": [
+        0.048881864836892205,
+        0.057780609176083735
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 466,
+       "rate": 0.0466,
+       "interval": [
+        0.042551353576909604,
+        0.05091525048313577
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "m23",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.047743937624384225,
+       "dealt_mean": 0.003315367521318872,
+       "dealt_95th": 0.029009852471617255,
+       "dealt_highest": 0.07624537956309987,
+       "at_or_above": 43,
+       "share": 0.004399560043995601
+      },
+      "matched": {
+       "printed": 0.047743937624384225,
+       "dealt_mean": 0.004898271022445732,
+       "dealt_95th": 0.0321798854196256,
+       "dealt_highest": 0.09254364249776542,
+       "at_or_above": 74,
+       "share": 0.007499250074992501
+      },
+      "wide": {
+       "printed": 0.047743937624384225,
+       "dealt_mean": 0.010327885871578018,
+       "dealt_95th": 0.037507474619869224,
+       "dealt_highest": 0.08321910172924704,
+       "at_or_above": 156,
+       "share": 0.0156984301569843
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.0031136268248464645,
+      0.005787748393062183
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.2198906924980597,
+       "dealt_mean": 0.11860197996683057,
+       "dealt_95th": 0.14253758904494201,
+       "dealt_highest": 0.18841105467091857,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.17214675487367548,
+       "dealt_mean": 0.11528661244551168,
+       "dealt_95th": 0.1315042278787337,
+       "dealt_highest": 0.15783337215264287,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 521,
+       "rate": 0.0521,
+       "interval": [
+        0.04782537074153536,
+        0.0566377877248562
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 725,
+       "rate": 0.0725,
+       "interval": [
+        0.06749259255377989,
+        0.07775804773390557
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 487,
+       "rate": 0.0487,
+       "interval": [
+        0.044563334781850386,
+        0.053101948752432196
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "m40",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.04703382029474415,
+       "dealt_mean": 0.00570122537981253,
+       "dealt_95th": 0.03740976939585886,
+       "dealt_highest": 0.12034995112626348,
+       "at_or_above": 208,
+       "share": 0.020897910208979104
+      },
+      "matched": {
+       "printed": 0.04703382029474415,
+       "dealt_mean": 0.005825242177855394,
+       "dealt_95th": 0.04138855932990537,
+       "dealt_highest": 0.09746569970140768,
+       "at_or_above": 289,
+       "share": 0.028997100289971003
+      },
+      "wide": {
+       "printed": 0.04703382029474415,
+       "dealt_mean": 0.01940757924255933,
+       "dealt_95th": 0.05679947648817146,
+       "dealt_highest": 0.12229934768144624,
+       "at_or_above": 1070,
+       "share": 0.1070892910708929
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [
+      "deal"
+     ],
+     "share_interval": [
+      0.018093090386335442,
+      0.023790770864884927
+     ],
+     "alone": {
+      "m40": {
+       "printed": 0.21918057516841963,
+       "dealt_mean": 0.12098783782532423,
+       "dealt_95th": 0.15272886963565327,
+       "dealt_highest": 0.23251562623408217,
+       "at_or_above": 4,
+       "share": 0.0004999500049995
+      },
+      "B3_behaviour": {
+       "printed": 0.17214675487367548,
+       "dealt_mean": 0.11528661244551168,
+       "dealt_95th": 0.1315042278787337,
+       "dealt_highest": 0.15783337215264287,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 543,
+       "rate": 0.0543,
+       "interval": [
+        0.049938883615547554,
+        0.058922907315909434
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 663,
+       "rate": 0.0663,
+       "interval": [
+        0.061500345961286895,
+        0.07135406614467203
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 466,
+       "rate": 0.0466,
+       "interval": [
+        0.042551353576909604,
+        0.05091525048313577
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "B3_infraction",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.034796211798206855,
+       "dealt_mean": 0.0029716983778526837,
+       "dealt_95th": 0.016282388680751415,
+       "dealt_highest": 0.039179643329980474,
+       "at_or_above": 1,
+       "share": 0.00019998000199980003
+      },
+      "matched": {
+       "printed": 0.034796211798206855,
+       "dealt_mean": 0.002562215224926539,
+       "dealt_95th": 0.01565651237243728,
+       "dealt_highest": 0.030685360425529107,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "wide": {
+       "printed": 0.034796211798206855,
+       "dealt_mean": 0.009952539544520194,
+       "dealt_95th": 0.028455349666525066,
+       "dealt_highest": 0.05476838527666737,
+       "at_or_above": 163,
+       "share": 0.0163983601639836
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      2.531777593474689e-06,
+      0.0005570369979470138
+     ],
+     "alone": {
+      "B3_infraction": {
+       "printed": 0.20694296667188233,
+       "dealt_mean": 0.11825831082336438,
+       "dealt_95th": 0.13782629191206647,
+       "dealt_highest": 0.16646609176988925,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.17214675487367548,
+       "dealt_mean": 0.11528661244551168,
+       "dealt_95th": 0.1315042278787337,
+       "dealt_highest": 0.15783337215264287,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 474,
+       "rate": 0.0474,
+       "interval": [
+        0.0433175582465553,
+        0.05174854197875741
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 437,
+       "rate": 0.0437,
+       "interval": [
+        0.03977673267698867,
+        0.04789170655045197
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 496,
+       "rate": 0.0496,
+       "interval": [
+        0.04542628406555424,
+        0.05403843547301157
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "caption",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.021510975475307226,
+       "dealt_mean": 0.016310049878980312,
+       "dealt_95th": 0.035371743236251856,
+       "dealt_highest": 0.0627874629857682,
+       "at_or_above": 3257,
+       "share": 0.3257674232576742
+      },
+      "matched": {
+       "printed": 0.021510975475307226,
+       "dealt_mean": 0.01685010339815064,
+       "dealt_95th": 0.03618315811344337,
+       "dealt_highest": 0.07084463661460574,
+       "at_or_above": 3413,
+       "share": 0.34136586341365865
+      },
+      "wide": {
+       "printed": 0.021510975475307226,
+       "dealt_mean": 0.005506363053077184,
+       "dealt_95th": 0.02832506913120531,
+       "dealt_highest": 0.06610583347189072,
+       "at_or_above": 1229,
+       "share": 0.12298770122987701
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.316516754691042,
+      0.33498485302683306
+     ],
+     "alone": {
+      "caption": {
+       "printed": 0.22845394214718956,
+       "dealt_mean": 0.13456836070234468,
+       "dealt_95th": 0.15601950408842719,
+       "dealt_highest": 0.19750214149365986,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.20694296667188233,
+       "dealt_mean": 0.11825831082336438,
+       "dealt_95th": 0.13782629191206647,
+       "dealt_highest": 0.16646609176988925,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 582,
+       "rate": 0.0582,
+       "interval": [
+        0.05369050713095179,
+        0.06296887205598614
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 569,
+       "rate": 0.0569,
+       "interval": [
+        0.05243929217535197,
+        0.06162088927145094
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 500,
+       "rate": 0.05,
+       "interval": [
+        0.04580994219877064,
+        0.0544545270283589
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "m23",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.01294772582617737,
+       "dealt_mean": 0.0003436691434661885,
+       "dealt_95th": 0.027540512996576085,
+       "dealt_highest": 0.07870208592840669,
+       "at_or_above": 2069,
+       "share": 0.206979302069793
+      },
+      "matched": {
+       "printed": 0.01294772582617737,
+       "dealt_mean": 0.002336055797519194,
+       "dealt_95th": 0.031075251664028206,
+       "dealt_highest": 0.09126833664512536,
+       "at_or_above": 2601,
+       "share": 0.26017398260173985
+      },
+      "wide": {
+       "printed": 0.01294772582617737,
+       "dealt_mean": 0.0003753463270578215,
+       "dealt_95th": 0.029063571359041543,
+       "dealt_highest": 0.07580872629110588,
+       "at_or_above": 2248,
+       "share": 0.2248775122487751
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.19899674747309504,
+      0.21497430538801707
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.2198906924980597,
+       "dealt_mean": 0.11860197996683057,
+       "dealt_95th": 0.14253758904494201,
+       "dealt_highest": 0.18841105467091857,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.20694296667188233,
+       "dealt_mean": 0.11825831082336438,
+       "dealt_95th": 0.13782629191206647,
+       "dealt_highest": 0.16646609176988925,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 539,
+       "rate": 0.0539,
+       "interval": [
+        0.049554453405258464,
+        0.058507585765116055
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 747,
+       "rate": 0.0747,
+       "interval": [
+        0.06962154096493528,
+        0.08002776605792924
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 470,
+       "rate": 0.047,
+       "interval": [
+        0.042934414544915235,
+        0.051331937474623945
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "caption_round2",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.04570314126114347,
+       "dealt_mean": 0.014756511204701356,
+       "dealt_95th": 0.03487833259718068,
+       "dealt_highest": 0.061627372489058294,
+       "at_or_above": 72,
+       "share": 0.0072992700729927005
+      },
+      "matched": {
+       "printed": 0.04570314126114347,
+       "dealt_mean": 0.015218078737036086,
+       "dealt_95th": 0.03575640305777428,
+       "dealt_highest": 0.06450079023309274,
+       "at_or_above": 79,
+       "share": 0.007999200079992
+      },
+      "wide": {
+       "printed": 0.04570314126114347,
+       "dealt_mean": 0.01676550106462292,
+       "dealt_95th": 0.042876260291499255,
+       "dealt_highest": 0.08093406974113114,
+       "at_or_above": 358,
+       "share": 0.035896410358964105
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.005637696935134881,
+      0.009058733758478139
+     ],
+     "alone": {
+      "caption_round2": {
+       "printed": 0.21784989613481895,
+       "dealt_mean": 0.13004312365021306,
+       "dealt_95th": 0.15013988494701505,
+       "dealt_highest": 0.1858784900816533,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.17214675487367548,
+       "dealt_mean": 0.11528661244551168,
+       "dealt_95th": 0.1315042278787337,
+       "dealt_highest": 0.15783337215264287,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 534,
+       "rate": 0.0534,
+       "interval": [
+        0.04907401149250298,
+        0.05798833822383658
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 565,
+       "rate": 0.0565,
+       "interval": [
+        0.05205443602944525,
+        0.06120599258883226
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 463,
+       "rate": 0.0463,
+       "interval": [
+        0.04226411275474249,
+        0.05060268050045864
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "caption_round2",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.010906929462936615,
+       "dealt_mean": 0.011784812826848673,
+       "dealt_95th": 0.030756546230162236,
+       "dealt_highest": 0.054830934966737674,
+       "at_or_above": 5283,
+       "share": 0.5283471652834717
+      },
+      "matched": {
+       "printed": 0.010906929462936615,
+       "dealt_mean": 0.012655863512109546,
+       "dealt_95th": 0.03150725920548381,
+       "dealt_highest": 0.06342289187659048,
+       "at_or_above": 5570,
+       "share": 0.557044295570443
+      },
+      "wide": {
+       "printed": 0.010906929462936615,
+       "dealt_mean": 0.006812961520102723,
+       "dealt_95th": 0.029704684757610286,
+       "dealt_highest": 0.06678587928247184,
+       "at_or_above": 3877,
+       "share": 0.38776122387761225
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.5184588412920133,
+      0.5381246685006295
+     ],
+     "alone": {
+      "caption_round2": {
+       "printed": 0.21784989613481895,
+       "dealt_mean": 0.13004312365021306,
+       "dealt_95th": 0.15013988494701505,
+       "dealt_highest": 0.1858784900816533,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.20694296667188233,
+       "dealt_mean": 0.11825831082336438,
+       "dealt_95th": 0.13782629191206647,
+       "dealt_highest": 0.16646609176988925,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 548,
+       "rate": 0.0548,
+       "interval": [
+        0.05041951606592638,
+        0.05944196480899063
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 574,
+       "rate": 0.0574,
+       "interval": [
+        0.05292045099696294,
+        0.06213942170122026
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 508,
+       "rate": 0.0508,
+       "interval": [
+        0.046577484878039185,
+        0.05528648435623755
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "caption",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.11823169960022056,
+       "dealt_mean": 0.031970588755594234,
+       "dealt_95th": 0.06837294336855435,
+       "dealt_highest": 0.1544203586155058,
+       "at_or_above": 7,
+       "share": 0.0007999200079992001
+      },
+      "matched": {
+       "printed": 0.11823169960022056,
+       "dealt_mean": 0.03239407662728579,
+       "dealt_95th": 0.07000668909477174,
+       "dealt_highest": 0.1311305925314869,
+       "at_or_above": 2,
+       "share": 0.00029997000299970003
+      },
+      "wide": {
+       "printed": 0.11823169960022056,
+       "dealt_mean": 0.031309412655744676,
+       "dealt_95th": 0.0678932718425365,
+       "dealt_highest": 0.12377302748146218,
+       "at_or_above": 1,
+       "share": 0.00019998000199980003
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.0002814811457427945,
+      0.0014417323091498457
+     ],
+     "alone": {
+      "caption": {
+       "printed": 0.3430073119728292,
+       "dealt_mean": 0.16598843318529055,
+       "dealt_95th": 0.206354497508533,
+       "dealt_highest": 0.31155891475364095,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.22477561237260862,
+       "dealt_mean": 0.13401784442969628,
+       "dealt_95th": 0.1581833152479704,
+       "dealt_highest": 0.20355586679116092,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 527,
+       "rate": 0.0527,
+       "interval": [
+        0.048401574275796874,
+        0.057261210678054265
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 574,
+       "rate": 0.0574,
+       "interval": [
+        0.05292045099696294,
+        0.06213942170122026
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 486,
+       "rate": 0.0486,
+       "interval": [
+        0.04446747591584424,
+        0.05299787035418409
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m23",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.05863020701265104,
+       "dealt_mean": 0.009468547210109327,
+       "dealt_95th": 0.049857945999257365,
+       "dealt_highest": 0.1304425897459953,
+       "at_or_above": 268,
+       "share": 0.0268973102689731
+      },
+      "matched": {
+       "printed": 0.05863020701265104,
+       "dealt_mean": 0.012435270097447614,
+       "dealt_95th": 0.055710100399179854,
+       "dealt_highest": 0.1331598963696151,
+       "at_or_above": 395,
+       "share": 0.0395960403959604
+      },
+      "wide": {
+       "printed": 0.05863020701265104,
+       "dealt_mean": 0.016774871961062546,
+       "dealt_95th": 0.058208059859116,
+       "dealt_highest": 0.14912236618032654,
+       "at_or_above": 485,
+       "share": 0.048595140485951406
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.023723106303886993,
+      0.030156460475296774
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.28340581938525966,
+       "dealt_mean": 0.14348639163980564,
+       "dealt_95th": 0.18150413801884388,
+       "dealt_highest": 0.26067119155354446,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.22477561237260862,
+       "dealt_mean": 0.13401784442969628,
+       "dealt_95th": 0.1581833152479704,
+       "dealt_highest": 0.20355586679116092,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 507,
+       "rate": 0.0507,
+       "interval": [
+        0.04648152570429055,
+        0.05518250598397539
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 754,
+       "rate": 0.0754,
+       "interval": [
+        0.0702992099471857,
+        0.08074967336147222
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 477,
+       "rate": 0.0477,
+       "interval": [
+        0.04360496971801007,
+        0.05206094182017943
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m40",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.029380293892336373,
+       "dealt_mean": 0.0028550236146987432,
+       "dealt_95th": 0.04443075515900916,
+       "dealt_highest": 0.1288518823947756,
+       "at_or_above": 1469,
+       "share": 0.146985301469853
+      },
+      "matched": {
+       "printed": 0.029380293892336373,
+       "dealt_mean": 0.0023274513999332683,
+       "dealt_95th": 0.047324639634858424,
+       "dealt_highest": 0.10663622378929352,
+       "at_or_above": 1602,
+       "share": 0.16028397160283972
+      },
+      "wide": {
+       "printed": 0.029380293892336373,
+       "dealt_mean": 0.0273620204908613,
+       "dealt_95th": 0.08042539539012941,
+       "dealt_highest": 0.1730983073199716,
+       "at_or_above": 4537,
+       "share": 0.4537546245375462
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.1400151689497754,
+      0.15399114440660114
+     ],
+     "alone": {
+      "m40": {
+       "printed": 0.254155906264945,
+       "dealt_mean": 0.13687286804439505,
+       "dealt_95th": 0.17661541371907222,
+       "dealt_highest": 0.2560616619153205,
+       "at_or_above": 1,
+       "share": 0.00019998000199980003
+      },
+      "B3_behaviour": {
+       "printed": 0.22477561237260862,
+       "dealt_mean": 0.13401784442969628,
+       "dealt_95th": 0.1581833152479704,
+       "dealt_highest": 0.20355586679116092,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 540,
+       "rate": 0.054,
+       "interval": [
+        0.04965055460134535,
+        0.05861142249296276
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 631,
+       "rate": 0.0631,
+       "interval": [
+        0.05841226712266407,
+        0.06804410130552772
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 507,
+       "rate": 0.0507,
+       "interval": [
+        0.04648152570429055,
+        0.05518250598397539
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "B3_infraction",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.014055556458560214,
+       "dealt_mean": -0.001227697000983326,
+       "dealt_95th": 0.014604053246988768,
+       "dealt_highest": 0.034307689070679506,
+       "at_or_above": 560,
+       "share": 0.0560943905609439
+      },
+      "matched": {
+       "printed": 0.014055556458560214,
+       "dealt_mean": -0.0013571832138152976,
+       "dealt_95th": 0.014404611257809646,
+       "dealt_highest": 0.03323608163397761,
+       "at_or_above": 546,
+       "share": 0.05469453054694531
+      },
+      "wide": {
+       "printed": 0.014055556458560214,
+       "dealt_mean": 0.004614870315797295,
+       "dealt_95th": 0.02668391121916217,
+       "dealt_highest": 0.05647976408966912,
+       "at_or_above": 2284,
+       "share": 0.22847715228477153
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.05157345552117537,
+      0.060687282281596804
+     ],
+     "alone": {
+      "B3_infraction": {
+       "printed": 0.23883116883116884,
+       "dealt_mean": 0.13279014742871298,
+       "dealt_95th": 0.15727968014194957,
+       "dealt_highest": 0.19598573729008512,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.22477561237260862,
+       "dealt_mean": 0.13401784442969628,
+       "dealt_95th": 0.1581833152479704,
+       "dealt_highest": 0.20355586679116092,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 485,
+       "rate": 0.0485,
+       "interval": [
+        0.04437162197967895,
+        0.0528937870402655
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 474,
+       "rate": 0.0474,
+       "interval": [
+        0.0433175582465553,
+        0.05174854197875741
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 487,
+       "rate": 0.0487,
+       "interval": [
+        0.044563334781850386,
+        0.053101948752432196
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "caption",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.10417614314166035,
+       "dealt_mean": 0.03319828575657756,
+       "dealt_95th": 0.06781233276141943,
+       "dealt_highest": 0.15940101550666427,
+       "at_or_above": 15,
+       "share": 0.0015998400159984002
+      },
+      "matched": {
+       "printed": 0.10417614314166035,
+       "dealt_mean": 0.03375125984110108,
+       "dealt_95th": 0.06954126030661674,
+       "dealt_highest": 0.12869414958290631,
+       "at_or_above": 16,
+       "share": 0.0016998300169983002
+      },
+      "wide": {
+       "printed": 0.10417614314166035,
+       "dealt_mean": 0.026694542339947384,
+       "dealt_95th": 0.06199013697035907,
+       "dealt_highest": 0.1264514089642173,
+       "at_or_above": 7,
+       "share": 0.0007999200079992001
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.0008397740139624509,
+      0.0024728169815557144
+     ],
+     "alone": {
+      "caption": {
+       "printed": 0.3430073119728292,
+       "dealt_mean": 0.16598843318529055,
+       "dealt_95th": 0.206354497508533,
+       "dealt_highest": 0.31155891475364095,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.23883116883116884,
+       "dealt_mean": 0.13279014742871298,
+       "dealt_95th": 0.15727968014194957,
+       "dealt_highest": 0.19598573729008512,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 544,
+       "rate": 0.0544,
+       "interval": [
+        0.050035001725441446,
+        0.059026727173349704
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 579,
+       "rate": 0.0579,
+       "interval": [
+        0.05340170718025924,
+        0.06265785700421883
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 468,
+       "rate": 0.0468,
+       "interval": [
+        0.0427428736562629,
+        0.051123604352419666
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m23",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.04457465055409082,
+       "dealt_mean": 0.010696244211092653,
+       "dealt_95th": 0.05154033084746558,
+       "dealt_highest": 0.13306838647372582,
+       "at_or_above": 821,
+       "share": 0.0821917808219178
+      },
+      "matched": {
+       "printed": 0.04457465055409082,
+       "dealt_mean": 0.01379245331126291,
+       "dealt_95th": 0.057605251725925365,
+       "dealt_highest": 0.13274697151890913,
+       "at_or_above": 1172,
+       "share": 0.11728827117288271
+      },
+      "wide": {
+       "printed": 0.04457465055409082,
+       "dealt_mean": 0.01216000164526525,
+       "dealt_95th": 0.05614737010075998,
+       "dealt_highest": 0.155345785440613,
+       "at_or_above": 1069,
+       "share": 0.10698930106989302
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.07679184155573876,
+      0.08765299736682734
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.28340581938525966,
+       "dealt_mean": 0.14348639163980564,
+       "dealt_95th": 0.18150413801884388,
+       "dealt_highest": 0.26067119155354446,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.23883116883116884,
+       "dealt_mean": 0.13279014742871298,
+       "dealt_95th": 0.15727968014194957,
+       "dealt_highest": 0.19598573729008512,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 533,
+       "rate": 0.0533,
+       "interval": [
+        0.04897793600261117,
+        0.05788447585640555
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 760,
+       "rate": 0.076,
+       "interval": [
+        0.07088017297169169,
+        0.0813683473405561
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 460,
+       "rate": 0.046,
+       "interval": [
+        0.04197691947716993,
+        0.05029006311694697
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "caption_round2",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.10326987240257579,
+       "dealt_mean": 0.027194031265271427,
+       "dealt_95th": 0.06241613037117811,
+       "dealt_highest": 0.14570881813001713,
+       "at_or_above": 8,
+       "share": 0.0008999100089991
+      },
+      "matched": {
+       "printed": 0.10326987240257579,
+       "dealt_mean": 0.027808266752321367,
+       "dealt_95th": 0.0637173909864309,
+       "dealt_highest": 0.1311915830179502,
+       "at_or_above": 8,
+       "share": 0.0008999100089991
+      },
+      "wide": {
+       "printed": 0.10326987240257579,
+       "dealt_mean": 0.035268412157746745,
+       "dealt_95th": 0.07394453371490714,
+       "dealt_highest": 0.13462529454028435,
+       "at_or_above": 54,
+       "share": 0.005499450054994501
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.0003454444769963139,
+      0.001575707105365753
+     ],
+     "alone": {
+      "caption_round2": {
+       "printed": 0.3280454847751844,
+       "dealt_mean": 0.16121187569496773,
+       "dealt_95th": 0.20009961688486844,
+       "dealt_highest": 0.3028473742681523,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.22477561237260862,
+       "dealt_mean": 0.13401784442969628,
+       "dealt_95th": 0.1581833152479704,
+       "dealt_highest": 0.20355586679116092,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 527,
+       "rate": 0.0527,
+       "interval": [
+        0.048401574275796874,
+        0.057261210678054265
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 560,
+       "rate": 0.056,
+       "interval": [
+        0.05157345552117537,
+        0.060687282281596804
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 479,
+       "rate": 0.0479,
+       "interval": [
+        0.04379660270547778,
+        0.05226918311562508
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "caption_round2",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.08921431594401558,
+       "dealt_mean": 0.02842172826625475,
+       "dealt_95th": 0.062246211962622734,
+       "dealt_highest": 0.1506894750211756,
+       "at_or_above": 42,
+       "share": 0.004299570042995701
+      },
+      "matched": {
+       "printed": 0.08921431594401558,
+       "dealt_mean": 0.02916544996613667,
+       "dealt_95th": 0.06341309691152776,
+       "dealt_highest": 0.12465040005177691,
+       "at_or_above": 38,
+       "share": 0.0038996100389961006
+      },
+      "wide": {
+       "printed": 0.08921431594401558,
+       "dealt_mean": 0.030653541841949447,
+       "dealt_95th": 0.06818570239650455,
+       "dealt_highest": 0.13430331371071186,
+       "at_or_above": 106,
+       "share": 0.010698930106989302
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.0030286169219236017,
+      0.005672984624942502
+     ],
+     "alone": {
+      "caption_round2": {
+       "printed": 0.3280454847751844,
+       "dealt_mean": 0.16121187569496773,
+       "dealt_95th": 0.20009961688486844,
+       "dealt_highest": 0.3028473742681523,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.23883116883116884,
+       "dealt_mean": 0.13279014742871298,
+       "dealt_95th": 0.15727968014194957,
+       "dealt_highest": 0.19598573729008512,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 551,
+       "rate": 0.0551,
+       "interval": [
+        0.05070794551491335,
+        0.05975334945288523
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 547,
+       "rate": 0.0547,
+       "interval": [
+        0.0503233812173618,
+        0.05933816164760178
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 483,
+       "rate": 0.0483,
+       "interval": [
+        0.04417992895486694,
+        0.05268560560771054
+       ],
+       "word": "about right"
+      }
+     }
+    }
+   ],
+   "made_up_lists": {
+    "rank_averaged": {
+     "tries": 1000,
+     "at_or_below": 50,
+     "rate": 0.05,
+     "interval": [
+      0.037335397604661785,
+      0.06539048791549365
+     ],
+     "word": "about right",
+     "mean_lead_on_the_real_units": 0.012875709661389864,
+     "mean_lead_on_dealt_units": 0.012930697677476522,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 56,
+      "rate": 0.056,
+      "interval": [
+       0.0425755496866172,
+       0.07210774628325271
+      ],
+      "word": "about right"
+     }
+    },
+    "top10": {
+     "tries": 1000,
+     "at_or_below": 45,
+     "rate": 0.045,
+     "interval": [
+      0.03300962543114876,
+      0.05975283269340779
+     ],
+     "word": "about right",
+     "mean_lead_on_the_real_units": 0.02332417653438364,
+     "mean_lead_on_dealt_units": 0.02323166041808176,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 53,
+      "rate": 0.053,
+      "interval": [
+       0.039949252360019366,
+       0.06875518328996323
+      ],
+      "word": "about right"
+     }
+    }
+   },
+   "inputs_sha256": {
+    "results/savio/f2d-h27/res-s30-31/manifest.json": "539cfaf6fb1c57d9af05b487db955878c1d98dc6840843b75867436aa04924b6",
+    "results/savio/f2d-h27/res-s30-31/routes.jsonl": "3cb8cfe757b062a68791fb3e146c5f33c02dcbb58edaad15e0918ac57e2d4e35",
+    "results/savio/f2d-h27/axes-s30-31/m23.json": "7f4bcaed1ef1d08c3faef7b181371fa89061bbc6ca76c27e3da7819e28ca2d60",
+    "results/savio/f2d-h27/axes-s30-31/m40.json": "5745675278b994ce554baa9512a666ee1661d56108411076e4354f198d642efa",
+    "results/savio/f2d-h27/axes-s30-31/b3_infraction.json": "6756fc8758056c26ad53fba070c72c22fc43e33adf79b070f0318e9d7e771f11",
+    "results/savio/f2d-h27/axes-s30-31/b3_behaviour.json": "e170646e84534b16397611b20a883cc17d0c2381e6fa0d663ccd41f84c7a5029",
+    "results/h28/axes-s30-31.json": "0844d36ad6ed77e83b9f093c291ed0e006dd70b80bd753d951718fdf1a9e8dbf",
+    "results/h28/round2/axes-s30-31.json": "80354047d270125d7747d017571b00d842c0fa3f6f1c24bf2e1959a6d336270f"
+   }
+  },
+  "s27_31": {
+   "name": "Seeds 27 to 31",
+   "units": [
+    "F2D_Animals",
+    "F2D_BadParking",
+    "F2D_CustomObstacles",
+    "F2D_FullyBlocked",
+    "F2D_PedestrianCrowd",
+    "F2D_PedestriansOnRoad",
+    "F2D_RightConstruction"
+   ],
+   "pairs_per_unit": [
+    8,
+    8,
+    10,
+    4,
+    2,
+    5,
+    3
+   ],
+   "failing_pairs_behind_the_units": 40,
+   "failing_pairs_in_no_unit": 24,
+   "gate": {
+    "committed": {
+     "values_checked": 135,
+     "largest_difference": 5.551115123125783e-17,
+     "by_file": {
+      "read-s27-31all.json": {
+       "scores": 8,
+       "leads": 3,
+       "largest_difference": 0.0
+      },
+      "h28/read-s27-31.json": {
+       "scores": 10,
+       "leads": 5,
+       "largest_difference": 5.551115123125783e-17
+      },
+      "h28/order-free-s27-31.json": {
+       "scores": 10,
+       "leads": 8,
+       "largest_difference": 5.551115123125783e-17
+      },
+      "round2/read-s27-31.json": {
+       "scores": 10,
+       "leads": 5,
+       "largest_difference": 2.7755575615628914e-17
+      },
+      "round2/order-free-s27-31.json": {
+       "scores": 10,
+       "leads": 8,
+       "largest_difference": 2.7755575615628914e-17
+      }
+     }
+    },
+    "real_units": 0.0,
+    "real_pool_line_2": {
+     "at_or_above_of_200": 56,
+     "interval": [
+      0.21896115567003238,
+      0.34768873720460824
+     ],
+     "largest_difference": 0.0,
+     "printed_lines_equal": true
+    }
+   },
+   "cells": [
+    {
+     "metric": "rank_averaged",
+     "row": "caption",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.020799805557481538,
+       "dealt_mean": 0.014982458940029534,
+       "dealt_95th": 0.032337830801035174,
+       "dealt_highest": 0.054126968114383125,
+       "at_or_above": 2989,
+       "share": 0.298970102989701
+      },
+      "matched": {
+       "printed": 0.020799805557481538,
+       "dealt_mean": 0.01985156554597915,
+       "dealt_95th": 0.0379120320196855,
+       "dealt_highest": 0.0535368919289986,
+       "at_or_above": 4656,
+       "share": 0.46565343465653436
+      },
+      "wide": {
+       "printed": 0.020799805557481538,
+       "dealt_mean": 0.017625314771717977,
+       "dealt_95th": 0.03909619572386298,
+       "dealt_highest": 0.06890301769851037,
+       "at_or_above": 4034,
+       "share": 0.40345965403459655
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.28993737016656673,
+      0.30797988036399465
+     ],
+     "alone": {
+      "caption": {
+       "printed": 0.1674977596135626,
+       "dealt_mean": 0.11120959151445865,
+       "dealt_95th": 0.12567232098522843,
+       "dealt_highest": 0.14954696316386468,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.14669795405608108,
+       "dealt_mean": 0.09622713257442912,
+       "dealt_95th": 0.11397686864127658,
+       "dealt_highest": 0.14403481421820089,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 489,
+       "rate": 0.0489,
+       "interval": [
+        0.04475506724583153,
+        0.0533100908591842
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 1312,
+       "rate": 0.1312,
+       "interval": [
+        0.12464088554103214,
+        0.13797469944512603
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 496,
+       "rate": 0.0496,
+       "interval": [
+        0.04542628406555424,
+        0.05403843547301157
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "m23",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.06908654853216817,
+       "dealt_mean": 0.02110318911807107,
+       "dealt_95th": 0.04843412183783338,
+       "dealt_highest": 0.09149349271591657,
+       "at_or_above": 61,
+       "share": 0.006199380061993801
+      },
+      "matched": {
+       "printed": 0.06908654853216817,
+       "dealt_mean": 0.03266026784714691,
+       "dealt_95th": 0.06371694059330575,
+       "dealt_highest": 0.10693308531969874,
+       "at_or_above": 290,
+       "share": 0.029097090290970903
+      },
+      "wide": {
+       "printed": 0.06908654853216817,
+       "dealt_mean": 0.025688486883954625,
+       "dealt_95th": 0.05613050403134463,
+       "dealt_highest": 0.1057240683790177,
+       "at_or_above": 136,
+       "share": 0.0136986301369863
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.004669135155517156,
+      0.007828898895855507
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.21578450258824924,
+       "dealt_mean": 0.11733032169250018,
+       "dealt_95th": 0.14426214523930347,
+       "dealt_highest": 0.2052048850896677,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.14669795405608108,
+       "dealt_mean": 0.09622713257442912,
+       "dealt_95th": 0.11397686864127658,
+       "dealt_highest": 0.14403481421820089,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 472,
+       "rate": 0.0472,
+       "interval": [
+        0.04312597611664474,
+        0.051540249975318544
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 1955,
+       "rate": 0.1955,
+       "interval": [
+        0.187766601146582,
+        0.20341113607863304
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 517,
+       "rate": 0.0517,
+       "interval": [
+        0.047441324212139056,
+        0.056222083500566664
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "m40",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": -0.007872268152369466,
+       "dealt_mean": -0.0002787205551847401,
+       "dealt_95th": 0.030516326798257613,
+       "dealt_highest": 0.08472186879254616,
+       "at_or_above": 6626,
+       "share": 0.6626337366263374
+      },
+      "matched": {
+       "printed": -0.007872268152369466,
+       "dealt_mean": 0.004198467189820694,
+       "dealt_95th": 0.04651946465861744,
+       "dealt_highest": 0.07550111655533914,
+       "at_or_above": 7324,
+       "share": 0.7324267573242675
+      },
+      "wide": {
+       "printed": -0.007872268152369466,
+       "dealt_mean": 0.019602642036854728,
+       "dealt_95th": 0.06036357337855603,
+       "dealt_highest": 0.134216249221199,
+       "at_or_above": 9150,
+       "share": 0.915008499150085
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.653236521035457,
+      0.6718686977140386
+     ],
+     "alone": {
+      "m40": {
+       "printed": 0.1388256859037116,
+       "dealt_mean": 0.09594841201924438,
+       "dealt_95th": 0.127608719255297,
+       "dealt_highest": 0.1898425083963163,
+       "at_or_above": 212,
+       "share": 0.0212978702129787
+      },
+      "B3_behaviour": {
+       "printed": 0.14669795405608108,
+       "dealt_mean": 0.09622713257442912,
+       "dealt_95th": 0.11397686864127658,
+       "dealt_highest": 0.14403481421820089,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 520,
+       "rate": 0.052,
+       "interval": [
+        0.0477293523796833,
+        0.056533868380242595
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 1205,
+       "rate": 0.1205,
+       "interval": [
+        0.1141806135932296,
+        0.12704130713419182
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 483,
+       "rate": 0.0483,
+       "interval": [
+        0.04417992895486694,
+        0.05268560560771054
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "B3_infraction",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.020969101469601903,
+       "dealt_mean": -0.0004349101365227714,
+       "dealt_95th": 0.011486274681436938,
+       "dealt_highest": 0.025492117939306308,
+       "at_or_above": 15,
+       "share": 0.0015998400159984002
+      },
+      "matched": {
+       "printed": 0.020969101469601903,
+       "dealt_mean": 0.0008691579999924338,
+       "dealt_95th": 0.013335886622316382,
+       "dealt_highest": 0.029652184596211772,
+       "at_or_above": 32,
+       "share": 0.0032996700329967
+      },
+      "wide": {
+       "printed": 0.020969101469601903,
+       "dealt_mean": 0.009336692473983884,
+       "dealt_95th": 0.02512221115443566,
+       "dealt_highest": 0.045819617297696555,
+       "at_or_above": 1086,
+       "share": 0.10868913108689131
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [
+      "deal"
+     ],
+     "share_interval": [
+      0.0008397740139624509,
+      0.0024728169815557144
+     ],
+     "alone": {
+      "B3_infraction": {
+       "printed": 0.16766705552568298,
+       "dealt_mean": 0.09579222243790635,
+       "dealt_95th": 0.1108412783081553,
+       "dealt_highest": 0.13158372826489467,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.14669795405608108,
+       "dealt_mean": 0.09622713257442912,
+       "dealt_95th": 0.11397686864127658,
+       "dealt_highest": 0.14403481421820089,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 507,
+       "rate": 0.0507,
+       "interval": [
+        0.04648152570429055,
+        0.05518250598397539
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 821,
+       "rate": 0.0821,
+       "interval": [
+        0.07679184155573876,
+        0.08765299736682734
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 470,
+       "rate": 0.047,
+       "interval": [
+        0.042934414544915235,
+        0.051331937474623945
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "caption",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": -0.0001692959121203652,
+       "dealt_mean": 0.015417369076552305,
+       "dealt_95th": 0.029527615242253138,
+       "dealt_highest": 0.0523565595171728,
+       "at_or_above": 9709,
+       "share": 0.9709029097090291
+      },
+      "matched": {
+       "printed": -0.0001692959121203652,
+       "dealt_mean": 0.018982407545986717,
+       "dealt_95th": 0.03282839791507752,
+       "dealt_highest": 0.05018491059154524,
+       "at_or_above": 9881,
+       "share": 0.9881011898810119
+      },
+      "wide": {
+       "printed": -0.0001692959121203652,
+       "dealt_mean": 0.008288622297734092,
+       "dealt_95th": 0.0255158074970326,
+       "dealt_highest": 0.05582700928266468,
+       "at_or_above": 7970,
+       "share": 0.797020297970203
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.967415300236174,
+      0.9741067116088784
+     ],
+     "alone": {
+      "caption": {
+       "printed": 0.1674977596135626,
+       "dealt_mean": 0.11120959151445865,
+       "dealt_95th": 0.12567232098522843,
+       "dealt_highest": 0.14954696316386468,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.16766705552568298,
+       "dealt_mean": 0.09579222243790635,
+       "dealt_95th": 0.1108412783081553,
+       "dealt_highest": 0.13158372826489467,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 493,
+       "rate": 0.0493,
+       "interval": [
+        0.04513859070286427,
+        0.05372631671053946
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 1038,
+       "rate": 0.1038,
+       "interval": [
+        0.09788809809533909,
+        0.10994374746041337
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 467,
+       "rate": 0.0467,
+       "interval": [
+        0.04264711100748263,
+        0.05101943001906277
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "m23",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.048117447062566265,
+       "dealt_mean": 0.021538099254593844,
+       "dealt_95th": 0.04782743222883093,
+       "dealt_highest": 0.10023774717990895,
+       "at_or_above": 483,
+       "share": 0.04839516048395161
+      },
+      "matched": {
+       "printed": 0.048117447062566265,
+       "dealt_mean": 0.031791109847154476,
+       "dealt_95th": 0.06087348971235663,
+       "dealt_highest": 0.10066571247402695,
+       "at_or_above": 1653,
+       "share": 0.1653834616538346
+      },
+      "wide": {
+       "printed": 0.048117447062566265,
+       "dealt_mean": 0.01635179440997074,
+       "dealt_95th": 0.045379308256311056,
+       "dealt_highest": 0.09622401208644997,
+       "at_or_above": 380,
+       "share": 0.0380961903809619
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "not above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [
+      "edge",
+      "deal"
+     ],
+     "share_interval": [
+      0.04417992895486694,
+      0.05268560560771054
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.21578450258824924,
+       "dealt_mean": 0.11733032169250018,
+       "dealt_95th": 0.14426214523930347,
+       "dealt_highest": 0.2052048850896677,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.16766705552568298,
+       "dealt_mean": 0.09579222243790635,
+       "dealt_95th": 0.1108412783081553,
+       "dealt_highest": 0.13158372826489467,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 481,
+       "rate": 0.0481,
+       "interval": [
+        0.04398825582415211,
+        0.052477404338613864
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 1697,
+       "rate": 0.1697,
+       "interval": [
+        0.16238988156539474,
+        0.17720300671929473
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 506,
+       "rate": 0.0506,
+       "interval": [
+        0.04638557117254768,
+        0.05507852298247235
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "caption_round2",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.022884913810283042,
+       "dealt_mean": 0.00855763992598257,
+       "dealt_95th": 0.025400016081803846,
+       "dealt_highest": 0.04924176483777608,
+       "at_or_above": 826,
+       "share": 0.0826917308269173
+      },
+      "matched": {
+       "printed": 0.022884913810283042,
+       "dealt_mean": 0.015752858283758046,
+       "dealt_95th": 0.03336832609742274,
+       "dealt_highest": 0.05425656066738248,
+       "at_or_above": 2614,
+       "share": 0.26147385261473854
+      },
+      "wide": {
+       "printed": 0.022884913810283042,
+       "dealt_mean": 0.01584216110951756,
+       "dealt_95th": 0.035247740118903366,
+       "dealt_highest": 0.05743926583873245,
+       "at_or_above": 2835,
+       "share": 0.28357164283571645
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.07727680814274454,
+      0.08816772970632246
+     ],
+     "alone": {
+      "caption_round2": {
+       "printed": 0.16958286786636412,
+       "dealt_mean": 0.1047847725004117,
+       "dealt_95th": 0.11905694755198956,
+       "dealt_highest": 0.1415230320632782,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.14669795405608108,
+       "dealt_mean": 0.09622713257442912,
+       "dealt_95th": 0.11397686864127658,
+       "dealt_highest": 0.14403481421820089,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 480,
+       "rate": 0.048,
+       "interval": [
+        0.04389242675589087,
+        0.052373296228737605
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 1890,
+       "rate": 0.189,
+       "interval": [
+        0.18136797655183678,
+        0.1968135745145501
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 506,
+       "rate": 0.0506,
+       "interval": [
+        0.04638557117254768,
+        0.05507852298247235
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "rank_averaged",
+     "row": "caption_round2",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.001915812340681139,
+       "dealt_mean": 0.008992550062505343,
+       "dealt_95th": 0.0227419744004997,
+       "dealt_highest": 0.036527058384821245,
+       "at_or_above": 8022,
+       "share": 0.8022197780221978
+      },
+      "matched": {
+       "printed": 0.001915812340681139,
+       "dealt_mean": 0.014883700283765615,
+       "dealt_95th": 0.027882955359184405,
+       "dealt_highest": 0.0451915308948686,
+       "at_or_above": 9405,
+       "share": 0.9405059494050595
+      },
+      "wide": {
+       "printed": 0.001915812340681139,
+       "dealt_mean": 0.006505468635533677,
+       "dealt_95th": 0.021671909310157472,
+       "dealt_highest": 0.03986099428263126,
+       "at_or_above": 6931,
+       "share": 0.6931306869313069
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.7942551432258561,
+      0.8099684685955368
+     ],
+     "alone": {
+      "caption_round2": {
+       "printed": 0.16958286786636412,
+       "dealt_mean": 0.1047847725004117,
+       "dealt_95th": 0.11905694755198956,
+       "dealt_highest": 0.1415230320632782,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.16766705552568298,
+       "dealt_mean": 0.09579222243790635,
+       "dealt_95th": 0.1108412783081553,
+       "dealt_highest": 0.13158372826489467,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 528,
+       "rate": 0.0528,
+       "interval": [
+        0.04849762364684902,
+        0.05736509909583896
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 1656,
+       "rate": 0.1656,
+       "interval": [
+        0.158362562084359,
+        0.17303273751249834
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 525,
+       "rate": 0.0525,
+       "interval": [
+        0.048209488727761846,
+        0.057053420683275985
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "caption",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.10606774995786353,
+       "dealt_mean": 0.038234334523089816,
+       "dealt_95th": 0.06880115721081355,
+       "dealt_highest": 0.11744798039276307,
+       "at_or_above": 13,
+       "share": 0.0013998600139986002
+      },
+      "matched": {
+       "printed": 0.10606774995786353,
+       "dealt_mean": 0.04641103467672414,
+       "dealt_95th": 0.07765547002385158,
+       "dealt_highest": 0.11777767336879616,
+       "at_or_above": 14,
+       "share": 0.0014998500149985001
+      },
+      "wide": {
+       "printed": 0.10606774995786353,
+       "dealt_mean": 0.04116511922240173,
+       "dealt_95th": 0.06918271160272071,
+       "dealt_highest": 0.10829668877635724,
+       "at_or_above": 1,
+       "share": 0.00019998000199980003
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.0006923710885752357,
+      0.002222013621259012
+     ],
+     "alone": {
+      "caption": {
+       "printed": 0.29670330239599907,
+       "dealt_mean": 0.15101289029350104,
+       "dealt_95th": 0.1837205503650758,
+       "dealt_highest": 0.25522550356403106,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.19063555243813554,
+       "dealt_mean": 0.11277855577041125,
+       "dealt_95th": 0.13623162898627744,
+       "dealt_highest": 0.17869403639976852,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 542,
+       "rate": 0.0542,
+       "interval": [
+        0.04984276971756133,
+        0.05881908325733754
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 1117,
+       "rate": 0.1117,
+       "interval": [
+        0.10558989734199824,
+        0.11803724692754174
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 497,
+       "rate": 0.0497,
+       "interval": [
+        0.045522191449508,
+        0.054142465491152335
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m23",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.07871489827454423,
+       "dealt_mean": 0.03285935359091676,
+       "dealt_95th": 0.06786414753211448,
+       "dealt_highest": 0.13211679532088993,
+       "at_or_above": 176,
+       "share": 0.017698230176982303
+      },
+      "matched": {
+       "printed": 0.07871489827454423,
+       "dealt_mean": 0.044694800825852955,
+       "dealt_95th": 0.08315617358277515,
+       "dealt_highest": 0.14246615162320805,
+       "at_or_above": 701,
+       "share": 0.07019298070192981
+      },
+      "wide": {
+       "printed": 0.07871489827454423,
+       "dealt_mean": 0.037603499913626826,
+       "dealt_95th": 0.07679010864196428,
+       "dealt_highest": 0.1457006899234332,
+       "at_or_above": 430,
+       "share": 0.0430956904309569
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "not above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [
+      "deal"
+     ],
+     "share_interval": [
+      0.015114028955385312,
+      0.020372280222435576
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.26935045071267977,
+       "dealt_mean": 0.145637909361328,
+       "dealt_95th": 0.18241170589200145,
+       "dealt_highest": 0.2572816526858017,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.19063555243813554,
+       "dealt_mean": 0.11277855577041125,
+       "dealt_95th": 0.13623162898627744,
+       "dealt_highest": 0.17869403639976852,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 499,
+       "rate": 0.0499,
+       "interval": [
+        0.04571402052971173,
+        0.05435051125529656
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 1526,
+       "rate": 0.1526,
+       "interval": [
+        0.1456038573536397,
+        0.15979909586344224
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 491,
+       "rate": 0.0491,
+       "interval": [
+        0.044946819257244135,
+        0.05351821347433202
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m40",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": -0.0023341901791552044,
+       "dealt_mean": 0.011393392580074067,
+       "dealt_95th": 0.0658102984614881,
+       "dealt_highest": 0.15259885978835877,
+       "at_or_above": 6535,
+       "share": 0.6535346465353464
+      },
+      "matched": {
+       "printed": -0.0023341901791552044,
+       "dealt_mean": 0.022407299088090353,
+       "dealt_95th": 0.08665493767702698,
+       "dealt_highest": 0.15563212062962542,
+       "at_or_above": 7316,
+       "share": 0.7316268373162683
+      },
+      "wide": {
+       "printed": -0.0023341901791552044,
+       "dealt_mean": 0.04053108714875584,
+       "dealt_95th": 0.10413973625498488,
+       "dealt_highest": 0.2423507548292456,
+       "at_or_above": 9147,
+       "share": 0.9147085291470853
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.6440797620357804,
+      0.6628307652285005
+     ],
+     "alone": {
+      "m40": {
+       "printed": 0.18830136225898034,
+       "dealt_mean": 0.12417194835048531,
+       "dealt_95th": 0.18111243541894734,
+       "dealt_highest": 0.28228834846481904,
+       "at_or_above": 389,
+       "share": 0.03899610038996101
+      },
+      "B3_behaviour": {
+       "printed": 0.19063555243813554,
+       "dealt_mean": 0.11277855577041125,
+       "dealt_95th": 0.13623162898627744,
+       "dealt_highest": 0.17869403639976852,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 515,
+       "rate": 0.0515,
+       "interval": [
+        0.04724932798861333,
+        0.05601420442000237
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 1489,
+       "rate": 0.1489,
+       "interval": [
+        0.14197571224463512,
+        0.1560294217877761
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 505,
+       "rate": 0.0505,
+       "interval": [
+        0.046289621295847176,
+        0.054974535338754134
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "B3_infraction",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.013945380997215678,
+       "dealt_mean": -0.0002660302752416171,
+       "dealt_95th": 0.011778125519413258,
+       "dealt_highest": 0.028862264244623084,
+       "at_or_above": 293,
+       "share": 0.029397060293970604
+      },
+      "matched": {
+       "printed": 0.013945380997215678,
+       "dealt_mean": 0.0015429665328384422,
+       "dealt_95th": 0.011650941735546406,
+       "dealt_highest": 0.02771320102447511,
+       "at_or_above": 228,
+       "share": 0.022897710228977103
+      },
+      "wide": {
+       "printed": 0.013945380997215678,
+       "dealt_mean": 0.010073346517823071,
+       "dealt_95th": 0.026358744433050366,
+       "dealt_highest": 0.055595769820112356,
+       "at_or_above": 3291,
+       "share": 0.3291670832916708
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [
+      "deal"
+     ],
+     "share_interval": [
+      0.02608226750691698,
+      0.032795584715179696
+     ],
+     "alone": {
+      "B3_infraction": {
+       "printed": 0.20458093343535122,
+       "dealt_mean": 0.11251252549516962,
+       "dealt_95th": 0.1355819906050703,
+       "dealt_highest": 0.1782766291259181,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.19063555243813554,
+       "dealt_mean": 0.11277855577041125,
+       "dealt_95th": 0.13623162898627744,
+       "dealt_highest": 0.17869403639976852,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 506,
+       "rate": 0.0506,
+       "interval": [
+        0.04638557117254768,
+        0.05507852298247235
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 482,
+       "rate": 0.0482,
+       "interval": [
+        0.044084089895404376,
+        0.052581507460036044
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 502,
+       "rate": 0.0502,
+       "interval": [
+        0.04600179972732943,
+        0.05466254442360921
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "caption",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.09212236896064785,
+       "dealt_mean": 0.03850036479833144,
+       "dealt_95th": 0.06802906876848727,
+       "dealt_highest": 0.1289630784219848,
+       "at_or_above": 39,
+       "share": 0.003999600039996
+      },
+      "matched": {
+       "printed": 0.09212236896064785,
+       "dealt_mean": 0.04486806814388569,
+       "dealt_95th": 0.07470978203121995,
+       "dealt_highest": 0.11421752713071798,
+       "at_or_above": 62,
+       "share": 0.006299370062993701
+      },
+      "wide": {
+       "printed": 0.09212236896064785,
+       "dealt_mean": 0.03109177270457866,
+       "dealt_95th": 0.05746959944936763,
+       "dealt_highest": 0.10958508190887198,
+       "at_or_above": 4,
+       "share": 0.0004999500049995
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.002774706870329878,
+      0.005327610876898197
+     ],
+     "alone": {
+      "caption": {
+       "printed": 0.29670330239599907,
+       "dealt_mean": 0.15101289029350104,
+       "dealt_95th": 0.1837205503650758,
+       "dealt_highest": 0.25522550356403106,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.20458093343535122,
+       "dealt_mean": 0.11251252549516962,
+       "dealt_95th": 0.1355819906050703,
+       "dealt_highest": 0.1782766291259181,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 546,
+       "rate": 0.0546,
+       "interval": [
+        0.05022725053721973,
+        0.059234354328373054
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 977,
+       "rate": 0.0977,
+       "interval": [
+        0.09194846660378396,
+        0.10368701826666163
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 477,
+       "rate": 0.0477,
+       "interval": [
+        0.04360496971801007,
+        0.05206094182017943
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "m23",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.06476951727732855,
+       "dealt_mean": 0.03312538386615838,
+       "dealt_95th": 0.0694823915071155,
+       "dealt_highest": 0.1308492817836342,
+       "at_or_above": 723,
+       "share": 0.07239276072392761
+      },
+      "matched": {
+       "printed": 0.06476951727732855,
+       "dealt_mean": 0.04315183429301452,
+       "dealt_95th": 0.08266461799261475,
+       "dealt_highest": 0.14589791415697867,
+       "at_or_above": 1722,
+       "share": 0.17228277172282772
+      },
+      "wide": {
+       "printed": 0.06476951727732855,
+       "dealt_mean": 0.027530153395803756,
+       "dealt_95th": 0.06591570786902515,
+       "dealt_highest": 0.1387701987638482,
+       "at_or_above": 553,
+       "share": 0.055394460553944605
+      }
+     },
+     "word": "not above dealt units",
+     "words": {
+      "main": "not above dealt units",
+      "matched": "not above dealt units",
+      "wide": "not above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.06729911839860502,
+      0.07755164321892295
+     ],
+     "alone": {
+      "m23": {
+       "printed": 0.26935045071267977,
+       "dealt_mean": 0.145637909361328,
+       "dealt_95th": 0.18241170589200145,
+       "dealt_highest": 0.2572816526858017,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.20458093343535122,
+       "dealt_mean": 0.11251252549516962,
+       "dealt_95th": 0.1355819906050703,
+       "dealt_highest": 0.1782766291259181,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 487,
+       "rate": 0.0487,
+       "interval": [
+        0.044563334781850386,
+        0.053101948752432196
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 1295,
+       "rate": 0.1295,
+       "interval": [
+        0.12297795793165243,
+        0.1362386326535756
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 516,
+       "rate": 0.0516,
+       "interval": [
+        0.047345323836632515,
+        0.05611814621791712
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "caption_round2",
+     "rival": "B3_behaviour",
+     "lead": {
+      "main": {
+       "printed": 0.09277625193336084,
+       "dealt_mean": 0.02781465025442227,
+       "dealt_95th": 0.05559153235610216,
+       "dealt_highest": 0.11132712588626631,
+       "at_or_above": 6,
+       "share": 0.0006999300069993001
+      },
+      "matched": {
+       "printed": 0.09277625193336084,
+       "dealt_mean": 0.03775234635300451,
+       "dealt_95th": 0.06639934993862337,
+       "dealt_highest": 0.099635255733748,
+       "at_or_above": 12,
+       "share": 0.0012998700129987
+      },
+      "wide": {
+       "printed": 0.09277625193336084,
+       "dealt_mean": 0.034733680230483864,
+       "dealt_95th": 0.06242985258728813,
+       "dealt_highest": 0.11019052081403093,
+       "at_or_above": 10,
+       "share": 0.0010998900109989002
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.00022022023865768774,
+      0.0013054864830111537
+     ],
+     "alone": {
+      "caption_round2": {
+       "printed": 0.2834118043714964,
+       "dealt_mean": 0.14059320602483352,
+       "dealt_95th": 0.17115706024327415,
+       "dealt_highest": 0.2526119808291488,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_behaviour": {
+       "printed": 0.19063555243813554,
+       "dealt_mean": 0.11277855577041125,
+       "dealt_95th": 0.13623162898627744,
+       "dealt_highest": 0.17869403639976852,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 541,
+       "rate": 0.0541,
+       "interval": [
+        0.049746660042478574,
+        0.058715254986687566
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 1454,
+       "rate": 0.1454,
+       "interval": [
+        0.13854505099822734,
+        0.15246214709311615
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 497,
+       "rate": 0.0497,
+       "interval": [
+        0.045522191449508,
+        0.054142465491152335
+       ],
+       "word": "about right"
+      }
+     }
+    },
+    {
+     "metric": "top10",
+     "row": "caption_round2",
+     "rival": "B3_infraction",
+     "lead": {
+      "main": {
+       "printed": 0.07883087093614516,
+       "dealt_mean": 0.028080680529663893,
+       "dealt_95th": 0.05567707426210438,
+       "dealt_highest": 0.12634955568710254,
+       "at_or_above": 28,
+       "share": 0.0028997100289971
+      },
+      "matched": {
+       "printed": 0.07883087093614516,
+       "dealt_mean": 0.03620937982016607,
+       "dealt_95th": 0.06318730201830351,
+       "dealt_highest": 0.10114282368493867,
+       "at_or_above": 56,
+       "share": 0.005699430056994301
+      },
+      "wide": {
+       "printed": 0.07883087093614516,
+       "dealt_mean": 0.02466033371266079,
+       "dealt_95th": 0.051739537004086456,
+       "dealt_highest": 0.09686398137944825,
+       "at_or_above": 19,
+       "share": 0.001999800019998
+      }
+     },
+     "word": "above dealt units",
+     "words": {
+      "main": "above dealt units",
+      "matched": "above dealt units",
+      "wide": "above dealt units"
+     },
+     "notes": [],
+     "share_interval": [
+      0.001861361358410045,
+      0.004044256248843028
+     ],
+     "alone": {
+      "caption_round2": {
+       "printed": 0.2834118043714964,
+       "dealt_mean": 0.14059320602483352,
+       "dealt_95th": 0.17115706024327415,
+       "dealt_highest": 0.2526119808291488,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      },
+      "B3_infraction": {
+       "printed": 0.20458093343535122,
+       "dealt_mean": 0.11251252549516962,
+       "dealt_95th": 0.1355819906050703,
+       "dealt_highest": 0.1782766291259181,
+       "at_or_above": 0,
+       "share": 9.999000099990002e-05
+      }
+     },
+     "calibration": {
+      "C1": {
+       "tries": 10000,
+       "at_or_below": 525,
+       "rate": 0.0525,
+       "interval": [
+        0.048209488727761846,
+        0.057053420683275985
+       ],
+       "word": "about right"
+      },
+      "C2": {
+       "tries": 10000,
+       "at_or_below": 1155,
+       "rate": 0.1155,
+       "interval": [
+        0.10929810505612549,
+        0.1219267820133256
+       ],
+       "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 495,
+       "rate": 0.0495,
+       "interval": [
+        0.04533038147060663,
+        0.05393440067933994
+       ],
+       "word": "about right"
+      }
+     }
+    }
+   ],
+   "made_up_lists": {
+    "rank_averaged": {
+     "tries": 1000,
+     "at_or_below": 30,
+     "rate": 0.03,
+     "interval": [
+      0.020330485683109627,
+      0.04255140247002904
+     ],
+     "word": "too few",
+     "mean_lead_on_the_real_units": 0.020906436995970466,
+     "mean_lead_on_dealt_units": 0.02189002074144634,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 55,
+      "rate": 0.055,
+      "interval": [
+       0.04169879507953599,
+       0.07099151554205747
+      ],
+      "word": "about right"
+     }
+    },
+    "top10": {
+     "tries": 1000,
+     "at_or_below": 39,
+     "rate": 0.039,
+     "interval": [
+      0.027877148795336405,
+      0.052930935785445096
+     ],
+     "word": "too few",
+     "mean_lead_on_the_real_units": 0.03618123169539989,
+     "mean_lead_on_dealt_units": 0.03774914222170145,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 73,
+      "rate": 0.073,
+      "interval": [
+       0.05765362522793264,
+       0.09091417539450122
+      ],
+      "word": "too many"
+     }
+    }
+   },
+   "inputs_sha256": {
+    "results/savio/f2d-h27/res-s27-31all/manifest.json": "e3cb15efd751570b0f148e41ad0ead191f1d4b3cb0e029e18df6f304ed814127",
+    "results/savio/f2d-h27/res-s27-31all/routes.jsonl": "820665381ebd9847cb4423d0c2981c87cb9dfcb89bac475f944abd8b2c8cb3bf",
+    "results/savio/f2d-h27/axes-s27-31all/m23.json": "c6088ad559da47582e23652a4ca68f88f9121c8a80cac4336b171672db5db061",
+    "results/savio/f2d-h27/axes-s27-31all/m40.json": "21be274cccc54c1a01508e962281ab6958b3cc228737d051d9b73629b690c9a5",
+    "results/savio/f2d-h27/axes-s27-31all/b3_infraction.json": "fb28821f408da6a358e694415af719808fb7edff30fa654f2ccc0c5cb6125b62",
+    "results/savio/f2d-h27/axes-s27-31all/b3_behaviour.json": "08dd46727725026baaf26a34dd3b85dae68978da82a0643c940219a358a9c5ba",
+    "results/h28/axes-s27-31.json": "db1d06c5d53abd001e9c1afcb66d6d3fa74949420ed2d06b82717e9bfb832e29",
+    "results/h28/round2/axes-s27-31.json": "3532f9b10061298e4b4e2aed4722604b0a6411441925b15758a2adc077171a98"
+   }
+  }
+ },
+ "seconds": 145.2
+}
