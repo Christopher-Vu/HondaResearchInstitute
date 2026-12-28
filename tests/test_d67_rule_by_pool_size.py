@@ -17,6 +17,10 @@ spec = importlib.util.spec_from_file_location("d67_rule_by_pool_size_run", RUN)
 run = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = run
 spec.loader.exec_module(run)
+spec = importlib.util.spec_from_file_location("d67_rule_by_pool_size_second", RUN.with_name("second.py"))
+second = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = second
+spec.loader.exec_module(second)
 
 
 @pytest.mark.parametrize("shape", [*(shape for shape, *_ in run.GATE.values()), run.GRID[1], run.GRID[5], run.GRID[8]])
@@ -96,3 +100,28 @@ def test_the_words_at_the_plans_limits():
     assert run.alike({"a": [1, 2, 3], "b": [4, 5, 6], "c": [7, 8, 9], "H29": [7, 8, 9]}, {"a": 2, "b": 5, "c": 8, "H29": 8}) == "not alike"
     assert run.leaks({"no_reading": 0, **{c: {"matched_yes": 60} for c in "ABCD"}})
     assert not run.leaks({"no_reading": 0, **{c: {"matched_yes": 40} for c in "ABCD"}})
+
+
+@pytest.mark.parametrize("row", [4, 8])
+def test_the_second_part_keeps_the_first_parts_pools_and_lists(row):
+    before, after = run.one_try(row, 1), second.one_try(row, 1)
+    for column, old in second.OLD.items():
+        assert after[column]["words"][0] == before[old]["word"] and after[column]["lead"] == before[old]["lead"]
+
+
+def test_the_two_parts_are_taken_off_the_interval():
+    """The words are read on the moved interval, and the shift is the distance from the lead to the middle of the draws."""
+    tries = [second.one_try(9, attempt) for attempt in range(6)]
+    for cell in (cell for found in tries for cell in found.values()):
+        low, high = cell["interval"]
+        for word, moved in zip(cell["words"], (0, cell["shift"], cell["shift"] + cell["chance"])):
+            assert word == ("above 0" if low - moved > 0 else "below 0" if high - moved < 0 else "includes 0")
+    assert low < cell["lead"] + cell["shift"] < high
+
+
+def test_the_second_parts_words():
+    cells = {column: {count: [0, 0] for count in second.COUNTS} for column in second.COLUMNS}
+    found = {str(row): {column: dict(cell) for column, cell in cells.items()} for row in range(len(second.SHAPES))}
+    assert second.cause(found) == "the two parts explain it" and second.by_size(found, range(4), ["routes 1"]) == "nothing to mend"
+    found["0"]["routes 1"]["as it is"], found["12"]["nothing 2"]["without both"] = [76, 0], [0, 76]
+    assert second.by_size(found, range(4), ["routes 1"]) == "size mends it" and second.cause(found) == "the two parts do not explain it"
