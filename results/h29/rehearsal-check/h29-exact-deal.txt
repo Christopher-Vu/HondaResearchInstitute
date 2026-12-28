@@ -1,0 +1,104 @@
+H29, code audit r56's command (h29.py), run once by the main session on 2026-12-28 at 07:26 PST, after the reading rule in part 8 of the audit's report was public (a62ccd4a).
+Totals only. Shares are rounded here, most coarsely in the block that also matches base twins. The number of distinct deals is withheld, because it says something about how the 16 pairs split over the units.
+"B3-behaviour cut" is the rival's list without its four wasted places. Columns: printed value, mean over the deals, share.
+drives 1194, failing 340, units 5, failing pairs behind them 16, places left in the cut B3-behaviour list 6
+matched, every distinct deal once: mean, share
+  rank_averaged, captions minus B3-behaviour                        +0.0927  +0.0390  0.0005
+  rank_averaged, second captions minus B3-behaviour                 +0.0933  +0.0384  0.0002
+  rank_averaged, captions minus B3-behaviour cut                    +0.0479  -0.0028  0.014
+  rank_averaged, second captions minus B3-behaviour cut             +0.0485  -0.0034  0.008
+  rank_averaged, captions minus B3-infraction                       +0.0497  +0.0249  0.020
+  rank_averaged, second captions minus B3-infraction                +0.0502  +0.0242  0.018
+  rank_averaged, B3-infraction minus B3-behaviour                   +0.0431  +0.0142  0.003
+  top10, captions minus B3-behaviour                                +0.1002  +0.0187  0.025
+  top10, second captions minus B3-behaviour                         +0.1518  +0.0513  0.015
+  top10, captions minus B3-behaviour cut                            +0.1002  +0.0187  0.025
+  top10, second captions minus B3-behaviour cut                     +0.1518  +0.0513  0.015
+  top10, captions minus B3-infraction                               +0.1298  +0.0758  0.010
+  top10, second captions minus B3-infraction                        +0.1814  +0.1084  0.006
+  top10, B3-infraction minus B3-behaviour                           -0.0296  -0.0570  0.211
+  rank_averaged, captions alone                                     +0.1646  +0.1172  0.0005
+  rank_averaged, second captions alone                              +0.1652  +0.1165  0.0002
+  rank_averaged, B3-behaviour alone                                 +0.0719  +0.0781  0.730
+  rank_averaged, B3-behaviour cut alone                             +0.1167  +0.1199  0.559
+  rank_averaged, B3-infraction alone                                +0.1150  +0.0923  0.011
+the same, only deals whose units all pass the unit rule: mean, share
+  rank_averaged, captions minus B3-behaviour                        +0.0927  +0.0453  0.001
+  rank_averaged, second captions minus B3-behaviour                 +0.0933  +0.0454  0.0006
+  rank_averaged, captions minus B3-behaviour cut                    +0.0479  +0.0034  0.008
+  rank_averaged, second captions minus B3-behaviour cut             +0.0485  +0.0036  0.017
+  rank_averaged, captions minus B3-infraction                       +0.0497  +0.0267  0.033
+  rank_averaged, second captions minus B3-infraction                +0.0502  +0.0269  0.032
+  rank_averaged, B3-infraction minus B3-behaviour                   +0.0431  +0.0185  0.007
+  top10, captions minus B3-behaviour                                +0.1002  +0.0299  0.012
+  top10, second captions minus B3-behaviour                         +0.1518  +0.0831  0.033
+  top10, captions minus B3-behaviour cut                            +0.1002  +0.0299  0.012
+  top10, second captions minus B3-behaviour cut                     +0.1518  +0.0831  0.033
+  top10, captions minus B3-infraction                               +0.1298  +0.0816  0.019
+  top10, second captions minus B3-infraction                        +0.1814  +0.1347  0.012
+  top10, B3-infraction minus B3-behaviour                           -0.0296  -0.0517  0.226
+  rank_averaged, captions alone                                     +0.1646  +0.1234  0.001
+  rank_averaged, second captions alone                              +0.1652  +0.1236  0.0006
+  rank_averaged, B3-behaviour alone                                 +0.0719  +0.0782  0.732
+  rank_averaged, B3-behaviour cut alone                             +0.1167  +0.1200  0.560
+  rank_averaged, B3-infraction alone                                +0.1150  +0.0967  0.026
+matched on failing base twins too, 1000000 deals: mean, share (shares given coarsely)
+  rank_averaged, captions minus B3-behaviour                        +0.0927  +0.0507  below 0.01
+  rank_averaged, second captions minus B3-behaviour                 +0.0933  +0.0511  below 0.01
+  rank_averaged, captions minus B3-behaviour cut                    +0.0479  +0.0091  below 0.01
+  rank_averaged, second captions minus B3-behaviour cut             +0.0485  +0.0096  below 0.01
+  rank_averaged, captions minus B3-infraction                       +0.0497  +0.0238  0.02
+  rank_averaged, second captions minus B3-infraction                +0.0502  +0.0242  0.03
+  rank_averaged, B3-infraction minus B3-behaviour                   +0.0431  +0.0269  0.06
+  top10, captions minus B3-behaviour                                +0.1002  +0.0403  below 0.01
+  top10, second captions minus B3-behaviour                         +0.1518  +0.0961  0.03
+  top10, captions minus B3-behaviour cut                            +0.1002  +0.0403  below 0.01
+  top10, second captions minus B3-behaviour cut                     +0.1518  +0.0961  0.03
+  top10, captions minus B3-infraction                               +0.1298  +0.0813  0.02
+  top10, second captions minus B3-infraction                        +0.1814  +0.1371  0.03
+  top10, B3-infraction minus B3-behaviour                           -0.0296  -0.0410  above 0.1
+  rank_averaged, captions alone                                     +0.1646  +0.1287  below 0.01
+  rank_averaged, second captions alone                              +0.1652  +0.1291  below 0.01
+  rank_averaged, B3-behaviour alone                                 +0.0719  +0.0780  above 0.1
+  rank_averaged, B3-behaviour cut alone                             +0.1167  +0.1196  above 0.1
+  rank_averaged, B3-infraction alone                                +0.1150  +0.1049  above 0.1
+matched, pairs of no unit shuffled in, 1000000 deals: mean, share
+  rank_averaged, captions minus B3-behaviour                        +0.0927  +0.0345  below 0.0001
+  rank_averaged, second captions minus B3-behaviour                 +0.0933  +0.0346  below 0.0001
+  rank_averaged, captions minus B3-behaviour cut                    +0.0479  +0.0214  0.067
+  rank_averaged, second captions minus B3-behaviour cut             +0.0485  +0.0215  0.062
+  rank_averaged, captions minus B3-infraction                       +0.0497  +0.0240  0.035
+  rank_averaged, second captions minus B3-infraction                +0.0502  +0.0241  0.034
+  rank_averaged, B3-infraction minus B3-behaviour                   +0.0431  +0.0105  0.005
+  top10, captions minus B3-behaviour                                +0.1002  +0.0487  0.098
+  top10, second captions minus B3-behaviour                         +0.1518  +0.0548  0.012
+  top10, captions minus B3-behaviour cut                            +0.1002  +0.0494  0.100
+  top10, second captions minus B3-behaviour cut                     +0.1518  +0.0555  0.012
+  top10, captions minus B3-infraction                               +0.1298  +0.0579  0.021
+  top10, second captions minus B3-infraction                        +0.1814  +0.0641  0.001
+  top10, B3-infraction minus B3-behaviour                           -0.0296  -0.0092  0.824
+  rank_averaged, captions alone                                     +0.1646  +0.0955  below 0.0001
+  rank_averaged, second captions alone                              +0.1652  +0.0956  below 0.0001
+  rank_averaged, B3-behaviour alone                                 +0.0719  +0.0610  0.155
+  rank_averaged, B3-behaviour cut alone                             +0.1167  +0.0741  0.068
+  rank_averaged, B3-infraction alone                                +0.1150  +0.0715  0.002
+main, 1000000 deals: mean, share
+  rank_averaged, captions minus B3-behaviour                        +0.0927  +0.0379  0.0002
+  rank_averaged, second captions minus B3-behaviour                 +0.0933  +0.0365  below 0.0001
+  rank_averaged, captions minus B3-behaviour cut                    +0.0479  +0.0065  0.023
+  rank_averaged, second captions minus B3-behaviour cut             +0.0485  +0.0052  0.007
+  rank_averaged, captions minus B3-infraction                       +0.0497  +0.0218  0.006
+  rank_averaged, second captions minus B3-infraction                +0.0502  +0.0205  0.002
+  rank_averaged, B3-infraction minus B3-behaviour                   +0.0431  +0.0160  0.005
+  top10, captions minus B3-behaviour                                +0.1002  +0.0321  0.038
+  top10, second captions minus B3-behaviour                         +0.1518  +0.0514  0.005
+  top10, captions minus B3-behaviour cut                            +0.1002  +0.0322  0.038
+  top10, second captions minus B3-behaviour cut                     +0.1518  +0.0515  0.005
+  top10, captions minus B3-infraction                               +0.1298  +0.0682  0.003
+  top10, second captions minus B3-infraction                        +0.1814  +0.0875  0.0005
+  top10, B3-infraction minus B3-behaviour                           -0.0296  -0.0361  0.526
+  rank_averaged, captions alone                                     +0.1646  +0.1065  below 0.0001
+  rank_averaged, second captions alone                              +0.1652  +0.1052  below 0.0001
+  rank_averaged, B3-behaviour alone                                 +0.0719  +0.0687  0.373
+  rank_averaged, B3-behaviour cut alone                             +0.1167  +0.1000  0.254
+  rank_averaged, B3-infraction alone                                +0.1150  +0.0847  0.0008
