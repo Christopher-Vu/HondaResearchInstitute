@@ -32,6 +32,20 @@ speed and infractions (B3-behaviour, the main rival). H28 had tested this on fre
   ends on page 9.
 - **Left open:** the same list check on the three test pools, and the control on the test pool's images. Both need files from Chris.
 
+## 2026-12-28 — D61: the interval for the margin difference is, if anything, too wide
+
+D60 (2026-12-27) gave an interval to d, the gap between two methods' leads over random groups of their own shape. Nobody had tested
+whether that interval does its job. D61 tests it by simulation: it swaps the two methods' group memberships within random pairs of routes, so the
+true gap is exactly 0, and counts how often the interval holds 0 ([report](../results/h21/d61-d-interval-coverage/report.md), plan
+committed first, measured).
+
+- **Result:** a well-set 95% interval would hold 0 in about 380 of 400 simulated pools. D60's holds it in 391 to 400, in all 16 cells. So it is
+  wider than it needs to be when the true gap is 0, and D60's readings stand.
+- **What it does not show:** how the interval behaves when the true gap is not 0, or on new routes. No locked reading changes.
+- **How it landed:** a laptop worker ran it and wrote the report, then hit the weekly Claude limit before committing the report. The app session
+  recounted all 16 cells from the 1,600 raw records (0 differences) and landed it. The mock paper's count of unprinted post hoc checks goes from
+  at least ten to at least 11.
+
 ## 2026-12-27 — Fact check F11 of the mock paper: one scope word fixed, the look count holds
 
 A fact check reads each new or changed sentence of the NeurIPS mock paper and checks every number and word in it against the

@@ -442,5 +442,8 @@ and the files tagged inline. This file only says what they mean together; every 
   Does it hold on fresh UniAD drives, or on routes outside the test pool? No such test has run.
 - How much of Finding 1's lead on the three test pools rests on places in B3-behaviour's list that add almost nothing (near copies and
   one-route groups)? On H29's pool four of its ten places do, and without them the lead's interval includes 0 (`results/h29/rival_places.py`, post hoc). The test pools need Chris's group files.
+- Is D60's interval for d, the gap between two methods' margins over random groups of their own shape, too narrow? Not when the true d is 0
+  (D61, post hoc, `results/h21/d61-d-interval-coverage/report.md`): it holds 0 in 0.9775 to 1.0000 of 400 simulated pools in all 16 cells. Coverage
+  at another true d is not measured.
 - Does breaking ties in caption group size by name move the caption row on the three test pools? On H28 the reverse order
   takes the lead from +0.021 to +0.016 and changes no word (code audit r37, post hoc). This also needs the test pools' groups from Savio.
