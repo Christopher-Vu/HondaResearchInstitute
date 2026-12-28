@@ -271,9 +271,12 @@ by $+0.048$ $[0.010, 0.114]$, and pooled by $+0.065$ $[0.030, 0.095]$.
 A later test on five fresh SimLingo seeds (H28), under a plan locked before any
 frame was described, puts the lead at $+0.021$ $[-0.027, 0.062]$, so it is not
 shown again there.
-% measured: H29 (results/h29/read.json, report.md), 2026-12-28; post hoc list check results/h29/rival-places.txt
+% measured: H29 (results/h29/read.json, report.md), 2026-12-28; post hoc list check results/h29/rival-places.txt; post hoc check of the word results/h29/rehearsal-check/h29-pool.txt, line 2 (mean lead +0.0380, highest +0.0751)
 A second one on six fresh TransFuser++ seeds (H29), locked before any drive, puts
-it at $+0.093$ $[0.035, 0.146]$, so it is shown again there, on the same routes. It
+it at $+0.093$ $[0.035, 0.146]$, on the same routes. Its locked word, ``replicates'',
+says little: post hoc, the same rule gives it in 160 of 200 tries in which the failing
+pairs are dealt into random failure types. None of these reaches that lead, so its size
+carries the result. The row
 is not shown to beat the infraction log ($+0.050$ $[-0.006, 0.094]$). Post hoc, its
 lead over behaviour depends on four places in behaviour's list that add almost
 nothing (two near copies and two groups of one route): without them it is $+0.048$ $[-0.033, 0.126]$.
@@ -490,7 +493,7 @@ The pre-registered caption row ranks above behaviour on the blind model, and of
 the other rows only the infraction log does, by small margins. The caption row
 reads camera frames through an outside model and not the driving model's
 activations, and on five fresh SimLingo seeds its lead is not shown again
-(H28), while on six fresh TransFuser++ seeds it is (H29). No activation method is shown to rank above
+(H28), while on six fresh TransFuser++ seeds its interval lies above 0 (H29). No activation method is shown to rank above
 behaviour on that model. The two new activation views tie it with wide
 intervals, one frozen finalist ties it and the other sits slightly below it.
 On the blind model no row clearly beats random groups. The test sits at the
@@ -585,7 +588,7 @@ Date & Event \\
 % date: 2026-12-24, plan 7c8b2b77, result 6bbb8252 (results/h28/report.md)
 2026-12-24 & H28: caption lead on fresh SimLingo seeds not shown \\
 % date: read 92e779d8 (results/h29/report.md)
-2026-12-28 & H29: caption lead on fresh TransFuser++ seeds shown again \\
+2026-12-28 & H29: caption lead on fresh TransFuser++ seeds above 0 \\
 Open & Independent rescore, B1, per-row label shuffles: wait for the rows' groups \\
 \bottomrule
 \end{tabular}
