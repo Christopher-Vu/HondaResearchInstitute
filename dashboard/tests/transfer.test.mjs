@@ -87,3 +87,11 @@ test("the caption read on fresh TransFuser++ seeds matches the H29 result file",
   assert.deepEqual(fresh.secondRound.map((value) => value.toFixed(3)), three(stored.secondary["second set of descriptions"]));
   assert.deepEqual(fresh.minusInfraction.map((value) => value.toFixed(3)), three(stored.secondary["minus B3-infraction"]));
 });
+
+test("the random failure types on the fresh TransFuser++ drives match the check's output", () => {
+  const { source, tries, replicates, highestLead } = data.captionFreshTfpp.randomTypes;
+  const line = readFileSync(new URL(`../../${source}`, import.meta.url), "utf8").split("dealt again into units of the real sizes")[1];
+  const [, word, total, lead] = line.match(/`replicates` (\d+), .*? of (\d+);.*\(highest \+([\d.]+)\)/);
+  assert.deepEqual([replicates, tries, highestLead], [word, total, lead].map(Number));
+  assert.ok(highestLead < data.captionFreshTfpp.minusBehaviour[0]);
+});
