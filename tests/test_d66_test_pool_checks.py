@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -82,8 +83,9 @@ def made_up(folder: Path) -> dict[str, Path]:
     rival = [failing[:25], [*same, dropped[0]], [*same, dropped[1]], failing[30:45], [failing[-1]], failing[45:52]]
     files = {"manifest": json.dumps(manifest), "routes": "\n".join(json.dumps({"id": r, "success": not f}) for r, f in fails.items()),
              "keep": "\n".join(r for r in fails if r not in dropped),
-             run.ROW: json.dumps({"H25_caption_cluster": [{"run": n, "names": [f"{MARK} mode {i}" for i in range(7)], "axes": axes}
-                                                          for n, axes in enumerate(cuts)]}),
+             "crash": json.dumps(manifest).replace(f'"pair": "{MARK}pair07"', f'"pair": ["{MARK}"]'),
+             run.ROW: json.dumps({"H25_caption_cluster": [{"run": n, "names": [f"{MARK} mode {i}" for i in range(8)], "axes": axes}
+                                                          for n, axes in enumerate(cuts)]}),  # to_axes.py keeps the name of an empty eighth group
              run.RIVAL: json.dumps({"method": "B3_behaviour", "axes": [{"name": f"{MARK} group", "rollouts": group} for group in rival]})}
     for name, text in files.items():
         (folder / f"{name}.json").write_text(text)  # view_score.py knows a group file by this ending
@@ -119,36 +121,41 @@ def test_same_leads_as_the_comparison_tables_scorer(pool):
 
 def test_the_output_names_nothing(pool, monkeypatch, capsys):
     files, line, _ = pool
-    other = files["manifest"].parent / "other-shape"
-    other.write_text(json.dumps({"H25_caption_cluster": [{"names": [MARK], "axes": [[f"{MARK}001p"]]}]}))
+    odd, strangers = (files["manifest"].parent / name for name in ("odd-shape", "strangers"))
+    odd.write_text(json.dumps({"H25_caption_cluster": [{"names": [MARK]}]}))
+    strangers.write_text(json.dumps({"axes": [{"rollouts": [f"{MARK}001p", f"{MARK}999p"]}]}))
     monkeypatch.setattr(run, "test_pools", lambda *_: {
-        "good": (files, line), "wrong table": (files, line.replace("routes", "drives")), "odd": ({**files, run.ROW: other}, line),
-        "gone": ({**files, "keep": files["keep"].parent / "nowhere"}, line)})
+        "good": (files, line), "wrong table": (files, line.replace("routes", "drives")), "odd": ({**files, run.ROW: odd}, line),
+        "strangers": ({**files, run.RIVAL: strangers}, line), "gone": ({**files, "keep": files["keep"].parent / "nowhere"}, line),
+        "crash": ({**files, "manifest": files["crash"]}, line)})
     run.main(REPO, REPO)
     out = capsys.readouterr().out
     assert not re.search(f"{MARK}|F2D_|pair\\d|mode|{'|'.join(TYPES)}", out)
-    good, wrong, odd, gone = out.strip().split("\n\n")
+    good, *stopped = out.strip().split("\n\n")
     assert good.startswith(f"good: {line}, as in the comparison table") and [n in good for n in ("1. ", "2. ", "3. ", "4. ", "5. ")] == [True] * 5
     assert "the rival loses 2 of 6" in good
-    for text, reason in ((wrong, "the comparison table has"), (odd, "other-shape does not have the shape"), (gone, "no such file")):
+    reasons = ("the comparison table has", "odd-shape is missing or does not have the shape", "strangers names 1 routes that", "nowhere is missing", "TypeError")
+    for text, reason in zip(stopped, reasons, strict=True):
         assert "stopped, no check is printed" in text and reason in text and "Dealt units" not in text
 
 
-def test_a_crash_keeps_its_message_to_itself(tmp_path):
-    for name, path in run.test_pools(tmp_path, tmp_path)["UniAD"][0].items():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(made_up(tmp_path)[name].read_text().replace(f'"pair": "{MARK}pair07"', f'"pair": ["{MARK}"]'))
-    done = subprocess.run([sys.executable, run.__file__, tmp_path, tmp_path], capture_output=True, text=True, cwd=REPO)
-    assert done.returncode and done.stdout.count("no such file") == 2 and MARK not in done.stdout + done.stderr
-    assert done.stderr.startswith("crashed: ") and done.stderr.count("\n") == 1
+def dealt_table(*units_by_size: list[int]) -> SimpleNamespace:
+    """The matched deal's cards: for each number of failing drives, the unit of every pair that has it."""
+    ends = np.cumsum([len(units) for units in units_by_size])
+    return SimpleNamespace(labels=np.concatenate(units_by_size), shuffled_together={d63.MATCHED: np.split(np.arange(ends[-1]), ends[:-1])})
+
+
+def test_a_deal_that_can_give_one_word_only_is_not_read():
+    assert "third" in run.unread(dealt_table([0, 0, 1, 1, 0, 1], [0], [1], [0], [1]))  # 4 of 10 pairs are alone
+    assert "too few different deals" in run.unread(dealt_table([0, 0, 0, 1, 1, 1]))  # 20 deals, so no share is below 1 in 20
+    assert run.unread(dealt_table([0, 0, 0, 1, 1, 1, 1])) is None  # 35 deals
 
 
 def test_words():
     leads = [{"delta": 0.1, "interval": [0.01, 0.2]}] * 11 + [{"delta": -0.1, "interval": [0.0, 0.2]}] * 189
-    assert "11 of 200 tries, more often than 2.5%" in run.fires_line("", leads)
-    assert "10 of 200 tries, not shown to be more often" in run.fires_line("", leads[1:] + leads[-1:])
-    word = {"dealt": {"words": {d63.MATCHED: d63.ABOVE}}, "as_read": {"failing_pairs": 9}}
-    assert [run.dealt_word({**word, "stuck": n}) for n in (3, 4)] == [d63.ABOVE, "no reading"]
+    assert "11 of 200 tries, more often than 2.5%" in run.fires_line(run.LINES[0], leads)
+    assert "10 of 200 tries, not shown to be more often" in run.fires_line(run.LINES[0], leads[1:] + leads[-1:])
+    assert "11 of 200 tries; " in run.fires_line(run.LINES[1], leads)
 
 
 def test_the_gate_lines_are_the_comparison_tables():
