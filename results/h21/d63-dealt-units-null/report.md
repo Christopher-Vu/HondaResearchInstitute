@@ -15,6 +15,7 @@ nothing on it is evidence. No correction is made for the number of cells: with n
 
 Protocol `docs/research/experiments/d63-dealt-units-null/protocol.md` (27d75982, 04:32:52 PST on 2026-12-28) was committed alone, before any D63 code or
 number. Runner and tests followed (e9517d04), then the first run (e34443a9). All numbers are measured on 2026-12-28, from `results.json`, unless a source is named.
+A second reader recounted them with a program of their own (`second_read.py`, `second-read.txt`) and corrected this report. The changes are listed under Departures.
 
 **Words.** A **pair** is one Fail2Drive route with an unseen situation and the same route without it. Its **seeds** are repeat drives. A **unit** is a failure type
 that counts. A **row** is one method's ranked list of groups of failing drives, and a **lead** is one row's score minus another's. The **share** is (tries at or above
@@ -83,7 +84,9 @@ Score, dealt mean, share. Here the share is of tries in which the same list scor
   (17 tries at most), and so does B3-infraction. So the small lead on H28's primary pool is not a sign that captions find nothing. The rivals find types as well.
 - **Captions score higher than both rivals on random units too.** Their dealt mean lead is above 0 on every pool, over both rivals. B3-infraction's over B3-behaviour is between
   -0.002 and +0.010. A likely reason is that captions keep the seeds of one route together (36% to 49% of the time on H28, `results/h29/rehearsal-check/report.md`, a scratch run). D63 does not test it.
-- These shares come from the main deal, and their calibration was not measured (section 4 covers leads only). Read the ones near 0.05 with care.
+- **These shares come from the main deal, which is too generous here as well.** The second reader ran C2 on each row alone: 0.03 to 0.31, and 0.21 for captions on seeds 27 to 31. In the matched deal
+  captions and B3-infraction still have no try at or above, and on H28's three pools B3-behaviour has 55 at most (seeds 27 to 29), so the first point stands. One word changes: m40 on seeds 27 to 31
+  goes from 0.021 to 0.072. Another random stream can move a count of 0 by one or two.
 - **Because both rows follow types, the share is not a test of which one follows them better.** It asks how often two lists with *no* link would give such a lead.
 
 ## 4. Is the share calibrated? Not where it matters most
@@ -106,17 +109,28 @@ Rate of shares at or below 0.05 when there is no link, for the locked score. `ab
 
 - **What goes wrong.** The main deal keeps each unit's number of pairs, but not of drives. On seeds 27 to 31 a pair fails on one to five seeds, and the real units hold 6 to 44 failing
   drives. When units keep those numbers, random units give higher leads (m23 over B3-behaviour: mean +0.033, against +0.021 in the main deal). Why the lists respond to this is not tested.
-- **C3 did not show it.** Made-up lists do not tell pairs that fail often from pairs that fail rarely. The stored lists may.
+- **C3 did not show it.** Made-up lists do not tell pairs that fail often from pairs that fail rarely. The stored lists may. The second reader made lists of another design, 400 list pairs a pool. When
+  one list puts pairs that fail often together, the main deal reads 0.07 over the five pools (0.10 on seeds 27 to 31) and the matched deal 0.05. When neither does, both read 0.05.
 - **The matched deal is the safer read,** but its own calibration is thin. C1 tests a deal against itself, so it must come out right if the code is right. C3 is the one check
-  that could have failed, and its rate is `about right`. I chose the matched deal as the safer one after seeing C2, not before.
+  that could have failed, and its rate over the five pools is `about right`. I chose the matched deal as the safer one after seeing C2, not before.
 - **It changes one word of 26:** m23 over B3-infraction on seeds 27 to 31 is then not above (0.165). For captions on H28's primary pool it gives 0.47 in place of 0.30.
 - **What this means for H29's line 2.** `real_pool.py` uses the main deal (0 of 200 tries reached H29's +0.093, with a dealt mean of +0.038, as given to me by the main session). Whether the main deal is
   too generous on H29 has not been checked. The matched deal should be run there before "0 of 200" is leaned on. The command is at the end.
-- Top-10 reads the same: C1 0.046 to 0.055, C2 0.029 to 0.153 with 15 `too many`, C3 0.043; matched 0.044 to 0.055 and 0.052.
+- **C3 by pool,** which the protocol asked for. Each rate has 1,000 list pairs, so its 95% interval is about 0.013 to each side:
+
+  | C3 rate | H21b (dev) | 27, 28 | 27 to 29 | 30, 31 | 27 to 31 | All five |
+  |---|---:|---:|---:|---:|---:|---:|
+  | Locked score, main deal | 0.050 | 0.042 | 0.035 | 0.050 | 0.030 | 0.041 |
+  | Locked score, matched deal | 0.053 | 0.055 | 0.048 | 0.056 | 0.055 | 0.053 |
+  | Top-10, main deal | 0.043 | 0.043 | 0.045 | 0.045 | 0.039 | 0.043 |
+  | Top-10, matched deal | 0.045 | 0.039 | 0.052 | 0.053 | **0.073** | 0.052 |
+
+- **Top-10** gives nearly the same picture: C1 0.046 to 0.055, C2 0.029 to 0.153 with 15 `too many`, C3 0.043; matched 0.044 to 0.055 and 0.052. But on seeds 27 to 31 the matched deal reads
+  0.073 [0.058, 0.091] in C3, `too many`, so its top-10 shares there are a little too small.
 
 ## 5. Side reads
 
-**Top-10,** the best match in any order. 10 of 18 leads over B3-behaviour and 3 of 8 over B3-infraction are above dealt units (matched: 9 and 3).
+**Top-10,** the best match in any order. 10 of 18 leads over B3-behaviour and 3 of 8 over B3-infraction are above dealt units (matched: 9 and 3, with infraction on 27 to 29 at the edge).
 
 | Pool (seeds) | Row minus rival | Printed lead | Dealt mean | 95th | Highest | At or above | Share | Word | Matched | Wide |
 |---|---|---|---:|---:|---:|---:|---:|---|---:|---:|
@@ -184,6 +198,7 @@ On H28's primary pool the two scores disagree, as they did before (D48): the cap
 | Its 56, 16 and 1 of 200 beside the new 0.299, 0.081 and 0.0027 | each new share lies inside the exact 95% interval of the old count |
 | One try of each deal recounted from plain sets, all rows, all pools (tests) | within 1e-12 |
 | `recount.py`: plain Python, imports nothing from the repository, own stream, 52 shares | every word equal, furthest share 2.5 standard errors apart |
+| `second_read.py`, by the second reader: numpy only, own streams, all 192 shares | every lead within 1e-12, furthest share 2.5 standard errors apart; two words differ, both in the wide deal at 0.049 |
 
 ## Guesses against results
 
@@ -194,6 +209,8 @@ On H28's primary pool the two scores disagree, as they did before (D48): the cap
 ## Departures from the protocol
 
 - **Added after the first run,** when its numbers had been seen: the matched deal's own calibration (C1 and C3), its count of cells, and `recount.py`. No value of the first run changed.
+- **Corrected by the second reader:** C3 by pool was missing, although the protocol asks for it. The rows alone (section 3) had only the main deal's shares. `second_read.py` and the numbers marked as
+  the second reader's are new. No table number, word or value in `results.json` changed.
 - **The `--pool` command for other pools had a mistake,** found and fixed after the first run (390ede2c). It admitted units after dropping the routes that `--keep` leaves out. The project's own
   scoring admits them on all scored routes first. On TF++ and UniAD that could have given other units. A new test fails on the old order. The command now also skips drives
   without an outcome and counts the pairs that the matched deal cannot move (1ea87738). It never touched `results.json`: a last run of the final code gave the same file apart from the run time.
@@ -213,7 +230,7 @@ On H28's primary pool the two scores disagree, as they did before (D48): the cap
 
 > Post hoc (D63, protocol 27d75982, measured, `results/h21/d63-dealt-units-null/report.md`): with the failing pairs dealt into random units and both lists kept, captions still lead B3-behaviour by +0.015 to
 > +0.030 on average on H28's three pools. The printed lead is reached or passed in 30% of 10,000 deals on seeds 27 to 31 (47% if units also keep their number of failing drives), 8% on 27 to 29 and 0.3% on 30 and 31.
-> Each of the two rows alone scores above at least 99.8% of deals, so both lists follow failure types or something that drives of one type share. The share does not compare the two, and it is not calibrated: with no link, 0.05 or
+> Each of the two rows alone scores above at least 99% of deals of either kind, so both lists follow failure types or something that drives of one type share. The share does not compare the two, and it is not calibrated: with no link, 0.05 or
 > less came up to 20% of the time when units kept their real number of drives.
 
 **Two sentences for the mock paper's appendix** (beside H29's group check):
@@ -233,6 +250,7 @@ export OMP_NUM_THREADS=2 PYTHONPATH=src; D63=results/h21/d63-dealt-units-null
 /opt/miniconda3/bin/python $D63/run.py > $D63/run.log            # gate, then results.json; 145 seconds
 /opt/miniconda3/bin/python $D63/run.py --tables                  # every table, from results.json
 /opt/miniconda3/bin/python $D63/recount.py > $D63/recount.txt    # 16 seconds
+/opt/miniconda3/bin/python $D63/second_read.py > $D63/second-read.txt    # 20 seconds
 /opt/miniconda3/bin/python -m pytest -q tests/test_d63_dealt_units_null.py    # 36 tests, 10 seconds
 /opt/miniconda3/bin/python scripts/check_sealed_imports.py
 ```
