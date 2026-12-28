@@ -95,8 +95,8 @@ A read without groups: how alike are the rests of two failing pairs of one type 
 | 30 and 31 | second | 0.281, 0.252, 0.0002 | 0.296, 0.268, 0.086 | 13 |
 
 - **On the deciding pool,** in the plan's words: descriptions of the same routes without the object are also alike within a type. So the road, the traffic or what the car did there can make such a link without a trace of the object. This shows that they *can*, and not that they make all of the rest's link.
-- **Does the twins' likeness need a shared road? (code audit r57, post hoc; a couple is two failing pairs of one type.)** Without couples whose base routes name one scenario it is still there (share 0.027 and 0.0037, for the first and the second descriptions). Without couples whose routes with the object name
-  one it is not shown (0.45 and 0.22), but only two of the seven types then have couples left. The likeness of the drives with the object, over all 40 pairs, holds both times (0.0001), from all seven types in the first case and four in the second. "Road" means here what the route files name; two roads with other names can still look alike.
+- **Does the twins' likeness need a shared road? (code audit r57, post hoc; a couple is two failing pairs of one type.)** Its 41 couples come from four of the seven types. Without couples whose base routes name one scenario it is still there (share 0.027 and 0.0037, for the first and the second descriptions; three types). Without couples whose routes with the object name
+  one it is not shown (0.45 and 0.22), but only two types then have couples left. The likeness of the drives with the object, over all 40 pairs, holds both times (0.0001), from all seven types in the first case and four in the second. "Road" means here what the route files name; two roads with other names can still look alike.
 - **Is a trace of the object needed? No sign of it (second reader, added after the result, seeds 27 to 31).** Some words that the list leaves in are far more frequent when the object is there. So the second reader cut those too, by one rule that knows no types: every stem that stands in
   a larger share of the drives with the object than of the base-twin drives, however small the difference. That takes 364 of the rest's 659 stems and 0.47 of its weight. The groups still follow the types with both sets of descriptions and both sets of K-means seeds: margins +0.012 to +0.032, shares 0.0001 to
   0.0120. With only the clearly more frequent stems cut, the shares are 0.0001 to 0.0005. **Two limits.** With the second descriptions the wide cut costs more than nearly all random cuts of equal weight (6 and 1 of 200 are as low), so there such words carry part of the link. And a trace in words
@@ -207,13 +207,13 @@ All were in the committed code before any score existed.
 - **Added after the output:** `recount.py`, and one change to the private command (3a428f2b). It printed the two likeness values beside their shares. The plan allows the shares only. No stored number changed.
 - **Added at the landing, after H29's run:** the section on H29, points 5 and 6 at the top, the last guess, and "Where this is written". The rule for reading H29 is the plan's and was not touched.
 - **Added after H29's word was known:** the recount's other K-means seeds, other deals and draws, and the word without the anchor's margin (`h29-second-read.txt`). They choose nothing, and the plan's words stand.
-- **Corrected after code audit r57** (`results/h21/code-audit-20261228-r57.md`): points 2 and 3 at the top, the meaning of "the object's words", two bullets of section 3, and the section on the test pools below. No word, stored number or program changed.
+- **Corrected after code audit r57** (`results/h21/code-audit-20261228-r57.md`): points 2 and 3 at the top, the meaning of "the object's words", two bullets of section 3, a clause under "What this cannot show", and the section on the test pools below. No word, stored number or program changed.
 
 ## What this cannot show
 
 - **How the language model used the text.** It was told to group by cause. A link in the rest shows that the description carries it, and not that the caption row used it.
 - **That the link in the rest is about the failure.** It may be the road, the traffic, or a trace of the object in words that are as frequent without it. The describer saw the object when it wrote every word, except for the base twins.
-- **How much each part adds.** The object words alone do as well as the full text, and the rest keeps half to two thirds of its margin on the deciding pool. The two overlap, so the margins do not add up.
+- **How much each part adds.** The object words alone do as well as the full text, and the rest keeps half to two thirds of its margin on the deciding pool (about half with 20 other sets of random starts, code audit r57). The two overlap, so the margins do not add up.
 - **That the cut removes the unseen object alone.** The listed words name ordinary things too, and the cut takes most of the traffic (critic's counts in the plan).
 - **What a describer would write if the object were not in the picture.** That needs new descriptions.
 - **That dealt types are a fair null in every way.** The matched deal ignores failures of the base twins, which made small shares a little too frequent in one case (code audit r56).
