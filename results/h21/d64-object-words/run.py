@@ -589,7 +589,10 @@ def row_line(name: str, c: dict, show) -> str:
 
 
 def likeness_line(name: str, cell: dict, show) -> str:
-    return f"{name}: " + (f"{cell['value']:.3f}, dealt mean {cell['dealt_mean']:.3f}, share {show(cell['share'])}" if cell["read"] else "not read")
+    """For a private pool the share alone, as the protocol says."""
+    if not cell["read"]:
+        return f"{name}: not read"
+    return f"{name}: " + (f"{cell['value']:.3f}, dealt mean {cell['dealt_mean']:.3f}, " if show is exact else "") + f"share {show(cell['share'])}"
 
 
 def seed_lines(found: dict, show) -> list[str]:

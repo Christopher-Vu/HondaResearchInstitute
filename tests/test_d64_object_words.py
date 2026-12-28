@@ -286,6 +286,7 @@ def test_the_private_command_runs_to_its_end_and_prints_no_name(folder, expected
     assert done.returncode == 0, done.stderr
     assert "check line: equal" in done.stdout and "\nword: " in done.stdout and "twin likeness" in done.stdout and "\nlead: " in done.stdout
     assert not SECRET.search(done.stdout + done.stderr)
+    assert len(re.findall(r"^(?:rest|twin) likeness: (?:share [0-9.]+(?: or less)?|not read)$", done.stdout, flags=re.M)) == 2
     assert not re.search(r"\bpairs\b", done.stdout) and "0.000" not in re.sub(r"[-+]0\.000", "", done.stdout.split("matched share")[-1].split("half strength")[0])
 
 
