@@ -31,13 +31,14 @@ Last updated: 2026-12-26 PT 19:30 (consistency r17: reviews r61 and r62, cite au
 
 ## Current position
 
-**2026-12-27 PT 18:00: H29 has started; the first test task is driving** (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`,
+**2026-12-27 PT 19:50: H29's seed 113 is driven, and seeds 114 to 118 are submitted** (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`,
 "Amendment"). It asks whether the caption row beats B3-behaviour again on fresh TF++ drives. It no longer uses Chris's round 2 drives:
-Jerry's account drives all 100 pairs on seeds 113 to 118, 1,200 routes, about 1,600 to 2,000 SU (estimate), cap 2,300. Jerry approved
+Jerry's account drives all 100 pairs on seeds 113 to 118, 1,200 routes, about 1,500 SU (estimate from seed 113), cap 2,300. Jerry approved
 the cost on 2026-12-26 ("Run it"), and Chris has been told on issue 9 (comment 8107520809). TF++ is installed in Jerry's account
-(`results/h29/tfpp-install.txt`), and the clone `hri-h29` sits at the lock commit fddd4684. **Next:** when task 0 of seed 113 (job
-43928755) ends with files in `capture/inputs`, send tasks 1 to 22, read the cost, then send seeds 114 to 118 if the total stays
-under the cap. Exclude n0210, n0274 and n0275 (`docs/WHAT_BROKE.md`, 2026-12-27). **Before the export:** Chris's yes to reading by failure type in private, or
+(`results/h29/tfpp-install.txt`), and the clone `hri-h29` sits at the lock commit fddd4684. Seed 113 (jobs
+43928755 and 43930794): 196 of 200 drives finished, 4 crashed, 66.9 core-hours (measured), about 242 SU (estimate). Seeds 114 to
+118 are jobs 43933858, 43933860, 43933865, 43933866 and 43933867. **Next:** when they end, check states and cost. Crashed drives
+are driven once more after the export, by the locked rule. Exclude n0210, n0274 and n0275 (`docs/WHAT_BROKE.md`, 2026-12-27). **Before the export:** Chris's yes to reading by failure type in private, or
 Jerry's own decision. Nobody reads outcomes on these seeds until the last drive ends.
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the

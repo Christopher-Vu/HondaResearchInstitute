@@ -3,6 +3,19 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — H29's first seed is driven, and the other five are submitted
+
+H29 repeats the captions-against-behaviour test on fresh drives of TransFuser++. Its plan sends one seed (one set of 200 drives)
+first and the other five only if the cost allows it.
+
+Seed 113 is done: 196 of its 200 drives finished and 4 crashed. It used 66.9 core-hours (measured), about 242 SU (estimate). Six
+seeds and the 15 SU lost on the broken node then come to about 1,500 SU, under Jerry's cap of 2,300, so seeds 114 to 118 were
+submitted, 1,000 drives. A script on the laptop checks them every three minutes and reports if a task lands on a hung node or the
+cost nears the cap.
+
+No outcome has been opened. Unfinished: the 1,000 drives, then one rerun of each crashed drive. The export still needs Chris's
+yes to reading by failure type, or Jerry's own decision.
+
 ## 2026-12-27 — H29's drives have started on Savio
 
 H29 asks whether the caption row beats the behaviour baseline again on fresh drives of TransFuser++ (TF++), a public driving model. Jerry
