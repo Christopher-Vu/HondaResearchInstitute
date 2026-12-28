@@ -653,13 +653,14 @@ of no lead, or that the test pool's $+0.038$ shrank.
 % measured: 1,194 of 1,200 routes scored, 340 failing, 5 units, 16 failing pairs; minus B3-infraction +0.0497 [-0.0063, 0.0943]; each unit left out, 0 of 5 intervals include 0; second descriptions +0.0933 [0.0336, 0.1430] (results/h29/read.json, results/h29/report.md)
 H29, planned after H28's result and locked before its drives, reads
 \ci{+0.093}{0.035}{0.146}, ``replicates'', on six new TF++ seeds (5 units), also without any one unit, but the row is not shown above the infraction log
-(\ci{+0.050}{-0.006}{0.094}). Post hoc, that word says little: with the failing pairs dealt into random units, which leaves no link to failure types, the
-same rule and lists give it in 160 of 200 tries. The lead's size says more: 4 of 10{,}000 deals that also keep each unit's number of failing drives reach it
-(share 0.0005, mean $+0.039$). Behaviour alone scores about as on random units (0.072 against 0.069). Four of the ten groups in its list add almost nothing;
+(\ci{+0.050}{-0.006}{0.094}). Post hoc, that word says little: with the failing pairs dealt into random units, leaving no link to failure types, the
+same rule and lists give it in 160 of 200 tries. The lead's size says more: a stricter deal, chosen after this one failed a calibration check,
+reaches it in 4 of 10{,}000 tries (mean $+0.039$). Behaviour alone scores about as on random units (0.072 against 0.069). Four of its list's ten groups add almost nothing;
 without them the interval includes 0 (\ci{+0.048}{-0.033}{0.126}). No such check has been run on the test pools. Neither test covers UniAD or new routes, or
 shows that the models differ (Appendix~\ref{app:h27}).
 % landing of the check of H29's rehearsal, 2026-12-28. measured, post hoc: results/h29/rehearsal-check/report.md, h29-pool.txt (dfdee511, run 2026-12-28 04:27 PST; its reading rule public at 6e2c34c6 before); line 2: 160 of 200, mean +0.0380, highest +0.0751, 0 at or above +0.0927, so (0 + 1) / (200 + 1). "Neither check" is this one and the list check of results/h29/rival-places.txt; both need the test pools' group files. Cut here to pay: 315 and 340 failing routes and what the four groups are, all in Appendix E. The heading gives the locked words; "shown again" is gone because the word does not carry it
 % landing of D63, 2026-12-28: "none reaches +0.093 (at most 1 in 201)" -> the matched deal's share. measured, post hoc: results/h29/rehearsal-check/h29-matched-deal.txt (cd4dfef6, run once 2026-12-28 05:05 PT; its reading rule public at b3cced71 before), captions over B3-behaviour: matched share 0.0005 = (4 + 1) / (10,000 + 1), mean +0.039; main deal 0.0003, mean +0.038; wide 0.0008; B3-behaviour alone 0.072, dealt mean 0.069, share 0.37 (main deal). The matched deal is the safer read because the main deal, line 2's, failed D63's calibration check on H28's and H27's pools (results/h21/d63-dealt-units-null/report.md, section 4); it was preferred after that was seen. The 160 of 200 stays line 2's. Paid for on the same lines: "is not shown to rank above" -> "is not shown above", "read ``replicates'' in" -> "give it in", "the two words do not show that" -> "Neither test ... shows that"
+% second reader of that landing, 2026-12-28: this passage and Appendix G now say that the first deal failed its calibration check and that the stricter one was chosen after it; the share 0.0005 and what the stricter deal keeps are in Appendix E. Paid for: "which leaves" -> "leaving", "of the ten groups in its list" -> "of its list's ten groups". Appendix E: "follows the types too" gets D63's own limit, "or something that drives of one type share" (report.md, section 3)
 % review 2026-12-28 r68, concerns 455, 458, 459 and 460. measured, post hoc: results/h29/rival-places.txt, line "neither". design: one script and rule for every pool (docs/research/experiments/f2d-dev-simlingo/b3_behaviour.py, cache_methods.py axes_from: exact duplicates only); unchecked on the test pools (research/findings.md:443-444); H29 planned 2026-12-24 after H28's read (docs/research/experiments/h29-fresh-tfpp-captions/protocol.md); "do not show that the models differ" (results/h29/report.md)
 
 \paragraph{What Finding 1 does and does not mean.}
@@ -2037,7 +2038,7 @@ So on these drives behaviour's list shows no link to failure types beyond the de
 top-10. Neither is shown: their intervals include 0, and their shares are 0.063 and 0.088 when the failing pairs whose type is no unit are dealt too.
 
 On H28's five seeds matched deals still give captions a lead over behaviour of $+0.020$ on average, and 47\% of them reach the printed $+0.021$ (30\% in the main deal). On seeds 27 to 29 10\% do
-(8\%), and on seeds 30 and 31 0.2\% (0.3\%). On these pools behaviour's list follows the types too: alone, it and the captions each score above at least 99\% of deals of either kind. So H28's small lead does not mean that captions
+(8\%), and on seeds 30 and 31 0.2\% (0.3\%). On these pools behaviour's list follows the types too, or something that drives of one type share: alone, it and the captions each score above at least 99\% of deals of either kind. So H28's small lead does not mean that captions
 find nothing.
 
 These checks have limits. The pairs of one type hold the same kind of object, so they do not show whether the describer only names that object. A share describes lists with no link to failure types, so it does not compare how
@@ -2552,7 +2553,7 @@ sample of PlanT's released training set, is a different kind of control.
   % review 2026-12-24 r50, concern 328: a limit of its own in the full list (results/h28/report.md, What this cannot show)
   \item \textbf{The caption lead on fresh drives is not settled.} The caption row's lead over behaviour is above 0 on
         six fresh TF++ seeds (H29), but the word ``replicates'' is weak evidence there. Post hoc, the same rule gives it in 160 of 200 tries with the failing pairs dealt into random units, and in 96 of 200 with
-        no signal in either row. A stricter deal reaches the lead in 4 of 10{,}000 tries (D63), so its size, and not the word, ties it to failure types. The describer may still earn it by naming the inserted object,
+        no signal in either row. A stricter deal (D63), preferred after that one failed a calibration check on SimLingo, reaches the lead in 4 of 10{,}000 tries, so its size, and not the word, ties it to failure types. The describer may still earn it by naming the inserted object,
         and on these drives behaviour's own list scores no better than on dealt units (0.072 against 0.069).
         H29's lead over the infraction log is not shown, and its lead over behaviour includes 0, post hoc, without four places in
         behaviour's list that add almost nothing. On the three test pools the list, the rule's rate of false alarms and the share of random units that reach the lead are all unchecked, and Finding~1 rests on the same score, interval and rival. The lead over behaviour is not shown on five fresh SimLingo seeds (H28;
