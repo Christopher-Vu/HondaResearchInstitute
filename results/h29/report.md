@@ -6,7 +6,7 @@
 fddd4684, input hashes 0ee1655c, raw result 92e779d8, read once on 2026-12-28 at 01:58 PST. All numbers here are measured unless marked.
 
 **H28 beside it:** on five fresh SimLingo seeds the same row's word is `not_shown`, +0.021 [-0.027, 0.062] (`results/h28/report.md`). So
-the lead is shown again on fresh drives of one model, on the same routes, and is not shown on the other. The two words do not show that the models differ.
+the interval lies above 0 on fresh drives of one model, on the same routes, and includes 0 on the other. The two words do not show that the models differ.
 
 **The word alone says little, and the size of the lead carries the result (post hoc, added on 2026-12-28 at 04:32 PST).** On H29's own drives the
 same rule gives `replicates` in 96 of 200 tries when neither row holds a signal. It gives it in 160 of 200 when both real lists are kept and the failing pairs
