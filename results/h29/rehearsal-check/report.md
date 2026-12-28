@@ -1,9 +1,15 @@
-# Why H29's rehearsal said `replicates` 20 times out of 20
+# Why H29's rehearsal said `replicates` 20 times out of 20, and what the word is worth on H29's drives
 
-**Post hoc.** Written and run on 2026-12-28, 03:39 to 03:56 PST, after H29's read. It has no bearing on any word: H29 stays `replicates` and H28
-stays `not_shown`. No file of H29's private drives was opened. All numbers are measured on that day unless marked.
+**Post hoc.** Most of this was written and run on 2026-12-28, 03:39 to 03:56 PST, after H29's read and without opening H29's private drives. It also fixed how to read
+one more run, on those drives. That rule was public at 6e2c34c6 before the run at 04:27 PST (`h29-pool.txt`, totals only). Text marked **added after** was written after
+that run. The rest stands as it was at 6e2c34c6. Nothing here has a bearing on any word: H29 stays `replicates` and H28 stays `not_shown`. All numbers are measured on that
+day unless marked.
 
-**Short answer.**
+**Answer from H29's own drives (added after).** The word `replicates` says little there. H29's rule gives it in 96 of 200 tries when neither row holds a signal, and in 160 of
+200 when the failing pairs are dealt into random units, so that no link to a failure type is left. The size of the lead still carries the result: none of
+the 200 dealt pools reaches H29's +0.093. But the same two lists get +0.038 on average with random units, so read the lead beside that number and not beside 0.
+
+**Short answer from before that run.**
 
 1. **H29's rule does lean toward the caption row.** When neither row holds a signal, a fair 95% interval would give the word `replicates` in about
    2.5% of tries. This rule gave it in 12% on H28's real drives, 16% on made-up pools with H29's published totals, and 33% on pools made like the
@@ -12,7 +18,47 @@ stays `not_shown`. No file of H29's private drives was opened. All numbers are m
    The five real pools checked do not have this flaw.
 3. **The lean is much smaller than H29's lead.** With no signal in either row, the highest lead in the committed runs is +0.032. H29's lead is +0.093.
 4. **One question stays open.** Captions that recognise only the route, and not the failure type, can also earn the word. One command on H29's
-   private drives would test that (below).
+   private drives would test that (below). **Added after:** it was run once, and the next section reads it.
+
+## The run on H29's drives (added after)
+
+Each line has 200 tries. The locked read is 0.1646 for the captions against 0.0719 for B3-behaviour, a lead of +0.0927 [0.0351, 0.1457] with 5 units and 16 failing pairs.
+
+| Line | What is real and what is random | `replicates` | Captions | Rival | Mean lead | Highest lead | Tries that reach +0.0927 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | Random captions, B3-behaviour's list with its routes shuffled | 96 | 0.0567 | 0.0478 | +0.0089 | +0.0207 | 0 |
+| 2 | Both real lists, the failing pairs dealt again into random units of the real sizes | 160 | 0.1061 | 0.0681 | +0.0380 | +0.0751 | 0 |
+| 3 | As line 2, with 3, 3, 3, 3 and 4 pairs in the units | 185 | 0.1109 | 0.0712 | +0.0397 | +0.0740 | 0 |
+| 4 | Random captions, a made-up rival with the rehearsal's flaw | 185 | 0.0567 | 0.0455 | +0.0111 | +0.0192 | 0 |
+| 5 | Random captions, the same made-up rival without the flaw | 45 | 0.0567 | 0.0510 | +0.0056 | +0.0158 | 0 |
+
+`reversed` never came, and no try's lower end reached H29's 0.035.
+
+**The reading, by the rule fixed before the run** ("How to read it", below):
+
+- **The flaw is absent.** Two failures share a logged infraction 0.77 of the time within a pair and 0.39 between pairs. B3-behaviour's list beats all 200 shuffles of its
+  own routes (0.072 against a mean of 0.048).
+- **Line 1:** no try reaches H29's lead, so group shape alone does not give a lead of that size.
+- **Line 2:** 0 of 200 tries reach it, and the rule allowed 10. So recognising routes rarely gives such a lead.
+
+**What the rule did not ask, seen after the run:**
+
+- **How often the word comes.** A fair 95% interval would give it in about 2.5% of tries without a signal. Lines 1 and 2 give it in 48% and 80%. H28's three pools gave 69 and 33 of
+  600 for the same two lines, so its rate does not carry over to H29's drives. Why the two differ was not looked for.
+- **A named test for the size.** As a one-sided permutation test (deal the failing pairs into units again and count the leads that reach the real one), line 2 gives a share of at
+  most 1 in 201. It holds for these 16 pairs, these two lists and these unit sizes.
+- **What the dealing changes.** With random units the captions' mean score is 0.106 in place of 0.165. B3-behaviour's is 0.068 in place of 0.072, so its list
+  scores about the same whether the units are failure types or not.
+
+**What the run cannot show:**
+
+- **It does not split the lead.** +0.038 stands beside +0.093. It is not the part of the lead that routes cause, because a score takes the best match and does not add up.
+- **It does not test whether the describer only names the inserted object.** Dealing changes only which pairs form a unit. The pairs of one failure type hold the same kind of object, so
+  captions that name the object pass this test.
+- **The 16 pairs are held fixed.** H29's interval draws the pairs again and starts at 0.035, just below +0.038. So the run does not show that the lead would stay above that mean with other
+  pairs.
+- **The four wasted places are still in B3-behaviour's list.** Without them the lead is +0.048 [-0.033, 0.126] (`results/h29/report.md`). The pairs were not dealt again for that shorter list.
+- It is one run, with one random stream and the first set of descriptions.
 
 ## Question
 
@@ -81,7 +127,7 @@ captions trail it. Those counts are not the rule's false-alarm rate when there i
 |---|---|
 | **Shown** | The rehearsal's 20 of 20 needed the made-up flaw. The rule leans toward captions when neither row holds a signal. No no-signal pool came near H29's lead. |
 | **Likely** | H29's lead is not a product of this lean. Taking the highest no-signal lead at H29's size (+0.023, scratch) off its lower end still leaves about +0.012 (rough arithmetic, not an interval). The published totals show no sign that H29's rival is below chance: it scores 0.015 above random caption groups (`results/h29/report.md`). |
-| **Unknown** | The size of the lean on H29's own lists, and how much of the lead comes from recognising routes. |
+| **Unknown** | The size of the lean on H29's own lists, and how much of the lead comes from recognising routes. **Added after:** the lean there is +0.009 on average (line 1). How much comes from routes is still not known, but routes alone did not give a lead of this size in 200 tries (line 2). |
 
 - **The word alone is weaker evidence than "95%" suggests. The size of the lead carries the result.**
 - **Recognising the route is the larger risk.** On H28, two failures of one pair share a caption group 36% to 49% of the time, against 11% to 13% for two different pairs (scratch
@@ -93,9 +139,11 @@ captions trail it. Those counts are not the rule's false-alarm rate when there i
 - **When the rival holds signal, list shape can cost more.** The H29 report already shows this: without four wasted places in B3-behaviour's list the lead is
   +0.048 [-0.033, 0.126].
 - **The plan's 0.00 to 0.11** (its estimate of the chance of `replicates` at a true lead of 0 to +0.03) does not cover this case. When neither row holds a signal, the chance is
-  higher (line F).
+  higher (line F). **Added after:** on H29's own drives it is 96 of 200.
 
 ### The check that someone with access must run
+
+**Added after:** it was run once, at 04:27 PST, and the output is `h29-pool.txt`. The rest of this section is unchanged, because it holds the rule.
 
 It prints totals only: no failure type, group name or route id. It takes under a minute.
 
@@ -116,13 +164,14 @@ captions follow routes, and line 2 reaches the pool's own lead 193 of 200 times.
 
 ## Limits
 
-- H29's own lists, unit sizes and infraction kinds were not seen. The H29-sized pools use its published totals, H28's group sizes and a guess at the failure rate (0.63 in
+- Before the run on H29's drives, H29's own lists, unit sizes and infraction kinds were not seen. The made-up H29-sized pools use its published totals, H28's group sizes and a guess at the failure rate (0.63 in
   the units), chosen so that random captions score the published 0.057. 5 of the 200 pools have 15 failing pairs and not 16.
-- "No signal" is a choice. Random routes, and lists that follow routes but not types, give different rates.
+- "No signal" is a choice. Random routes, and lists that follow routes but not types, give different rates. **Added after:** on H29's drives, 48% and 80%.
 - H28's three pools share drives, and the tries reuse them, so counts such as 69 of 600 are not independent.
 - The same scorer and rival are used on the three test pools and for other methods. The lean was not measured there. TF++'s group files are in Chris's account.
+  **Added after:** the rate moved from 12% on H28's pools to 48% on H29's (line 1), so no rate measured here says what it is on the test pools.
 - Only the primary number was tested, not the secondaries.
-- This is one more look at H28's drives after its result, the 28th by the mock paper's count.
+- This is one more look at H28's drives after its result, the 28th by the mock paper's count (row in `results/h21/review-20261228-r68.md`, section 3).
 - Runs marked "scratch" are not committed. The two scripts here carry the main claims without them.
 
 ## Commands
@@ -136,6 +185,9 @@ real() { echo "H28, seeds $1"; python $C/real_pool.py --pool $3 --axes $4 --mapp
 (real "27 to 31" s27-31 $D/res-s27-31all $D/axes-s27-31all; real "27 to 29" s27-29 $D/res3 results/h27/axes3
  real "30 and 31" s30-31 $D/res-s30-31 $D/axes-s30-31) > $C/h28-pools.txt
 ```
+
+**Added after:** the run on H29's drives is the command under "The check that someone with access must run", with its output sent to `$C/h29-pool.txt`. `real_pool.py` has not changed since
+8481dac3.
 
 The rehearsal itself (scratch, made-up drives) was run again unchanged and gave 20 of 20 again, with a mean lead of +0.0087. Its 349 failing routes and all ten rival groups come
 out identical from its generator's own seed, so the pool holds no real outcome.
