@@ -32,7 +32,7 @@ Each line has 200 tries. The locked read is 0.1646 for the captions against 0.07
 | 4 | Random captions, a made-up rival with the rehearsal's flaw | 185 | 0.0567 | 0.0455 | +0.0111 | +0.0192 | 0 |
 | 5 | Random captions, the same made-up rival without the flaw | 45 | 0.0567 | 0.0510 | +0.0056 | +0.0158 | 0 |
 
-`reversed` never came, and no try's lower end reached H29's 0.035.
+`reversed` never came, and no try's lower end reached H29's 0.035. The split in line 3 is made up, because how H29's 16 pairs split over its 5 units is not published.
 
 **The reading, by the rule fixed before the run** ("How to read it", below):
 

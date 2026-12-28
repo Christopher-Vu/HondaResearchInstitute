@@ -1,7 +1,7 @@
 # H29: captions on fresh TransFuser++ drives
 
 **Locked result: `replicates`.** With fresh traffic seeds on 100 of the test pool's Fail2Drive pairs, and captions sent through
-`claude -p` instead of the test pool's Batch API, TF++'s caption row beats B3-behaviour again. The caption row minus B3-behaviour is
+`claude -p` instead of the test pool's Batch API, TF++'s caption row leads B3-behaviour again. The caption row minus B3-behaviour is
 **+0.093 [0.035, 0.146]** (seeds 113 to 118; 1,194 routes, 340 failing; 5 units with 16 failing pairs behind them). Protocol lock
 fddd4684, input hashes 0ee1655c, raw result 92e779d8, read once on 2026-12-28 at 01:58 PST. All numbers here are measured unless marked.
 
@@ -111,7 +111,7 @@ was 2,300 SU.
 
 ## What this cannot show
 
-- The word `replicates` does not show a link to failure types, because the rule gives it in 48% to 80% of tries without one (top of this report). The lead's size does, for
+- The word `replicates` does not show a link to failure types, because the rule gives it in 96 and in 160 of 200 tries without one (top of this report). The lead's size does, for
   these 16 pairs and these two lists. The failing pairs were not dealt again for the list without its four wasted places.
 - The routes are the test pool's. Only the traffic is new, so this says nothing about new routes or other models.
 - The frames show the inserted object that defines each failure type, and about two thirds of the group names match a type word. The win can
