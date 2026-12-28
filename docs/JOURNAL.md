@@ -21,6 +21,8 @@ it means for H29 ([report](../results/h29/rehearsal-check/report.md)). It was do
 - **What changed.** No locked word changes. The mock paper's abstract, first finding, limits and appendix, H29's report, the findings, the research page and the poster no longer let the word stand
   alone. The paper now prints 61 checks made after a result was seen. The check also counts as the 28th look at H28's pools, and its row went into the
   [list of looks](../results/h21/review-20261228-r68.md) before the paper used it. The story of the flaw is in `docs/WHAT_BROKE.md`.
+- **Second reader.** Another agent checked every changed number and the wording. It tied the abstract's 160 of 200 to the TransFuser++ drives, because on H28's SimLingo drives the same count is 33 of 600,
+  and it labelled the check on the poster and in the page's timeline as made after the result. `docs/mock-paper/mock-paper.pdf`, the side draft, still prints the old wording ("Unfinished" in `docs/STATUS.md`).
 
 **Code audit r55 landed in the same session** ([report](../results/h21/code-audit-20261228-r55.md)). An agent that wrote neither D61 nor D62 counted both again with its own program. D61 simulates
 the interval for d, the gap between two methods' margins over random groups. D62 counts the wasted places in each method's list. The call is to keep both, with corrections in wording.
