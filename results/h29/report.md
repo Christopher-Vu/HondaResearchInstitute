@@ -8,6 +8,12 @@ fddd4684, input hashes 0ee1655c, raw result 92e779d8, read once on 2026-12-28 at
 **H28 beside it:** on five fresh SimLingo seeds the same row's word is `not_shown`, +0.021 [-0.027, 0.062] (`results/h28/report.md`). So
 the lead is shown again on fresh drives of one model, on the same routes, and is not shown on the other. The two words do not show that the models differ.
 
+**The word alone says little, and the size of the lead carries the result (post hoc, added on 2026-12-28 at 04:32 PST).** On H29's own drives the
+same rule gives `replicates` in 96 of 200 tries when neither row holds a signal. It gives it in 160 of 200 when both real lists are kept and the failing pairs
+are dealt into random units, so that no link to a failure type is left. None of these 200 reaches +0.093: the mean lead is +0.038 and the
+highest +0.075. As a one-sided permutation test that is a share of at most 1 in 201. So the lead goes with the failure types, but it should be read beside +0.038 and not
+beside 0. The describer can still have earned it by naming the inserted object (`rehearsal-check/report.md`, where the rule for reading this run was public before it ran).
+
 TF++'s test pool gave +0.103 [0.033, 0.143] (`docs/research/comparison-table.md`), so the fresh lead is 0.010 smaller.
 
 **The caption row is not shown to beat the infraction log.** Against B3-infraction, which groups failures by the logged infraction type,
@@ -60,7 +66,10 @@ went silent). None of the 1,186 outcomes from the first export changed in the fi
   its own 20,000 draws. It gives the same scores and +0.093 [0.034, 0.147], so the same word. It also gives the same word on the second
   descriptions, and the same differences for secondaries 1, 3, 5, 6 and 7. Its intervals for 3, 5 and 6 include 0 too.
 - **Random groups** (`random_groups.py`): groups of the real sizes filled with random failing routes were called `replicates` 0 times out of 40
-  for each set of descriptions. Their mean lead is -0.015. So the group sizes alone do not produce this result.
+  for each set of descriptions. Their mean lead is -0.015. **Corrected after the read:** this line used to conclude that the group sizes alone do not
+  produce the result. The count does not test that, because its rival is the real B3-behaviour list, which holds signal (it beats all 200 shuffles of its own routes), so random captions
+  trail it. It is not the rule's rate of false alarms either. With that list's routes shuffled too, random captions get the word in 96 of 200 tries. Their highest lead is +0.021,
+  so the group sizes alone do give the word, but not a lead of this size (`rehearsal-check/report.md`).
 - **Places the rival wastes** (`rival_places.py`, `rival-places.txt`; post hoc, written after the read, no bearing on the word): a row counts its
   first ten distinct groups. Two of B3-behaviour's ten nearly repeat an earlier group (overlap above 0.95) and two hold one route each.
   Dropping them from every row gives the table below. It uses the second count's code and its 20,000 draws, so its first interval is that
@@ -102,6 +111,8 @@ was 2,300 SU.
 
 ## What this cannot show
 
+- The word `replicates` does not show a link to failure types, because the rule gives it in 48% to 80% of tries without one (top of this report). The lead's size does, for
+  these 16 pairs and these two lists. The failing pairs were not dealt again for the list without its four wasted places.
 - The routes are the test pool's. Only the traffic is new, so this says nothing about new routes or other models.
 - The frames show the inserted object that defines each failure type, and about two thirds of the group names match a type word. The win can
   mean that the describer named the object. It says nothing about the driving model's insides.
