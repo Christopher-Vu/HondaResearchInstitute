@@ -37,6 +37,7 @@ no test compares the two models, so this is no claim about how they differ.
 
 **A second reader recounted the SimLingo part** with a program of their own ([program](../results/h21/d64-object-words/second_read.py), [output](../results/h21/d64-object-words/second-read.txt)). All numbers come back but those of one text, and the answer is the same. That text is the
 shortest one, where whole parts of a sentence are cut. Its groups change when the numbers change in the 15th digit, so its result with the first descriptions cannot be read. The report had read it, and now says so. No answer used it.
+The same reader then recounted the TransFuser++ part ([output](../results/h21/d64-object-words/h29-second-read.txt), measured): both answers come back, but neither is firm, because with 20 other sets of random starts the test says `cannot tell` 12 times, and the lead without the object's words is shown 5 times.
 
 **What changed in the texts.** The mock paper says this in Section 4.1, in Appendix E with the numbers of both models, and in its limits (still 35 pages, body ending on page 9). It now counts 63 checks made after the results and at least 31 looks at H28's drives. H29's run is not one of those looks, because it scores other drives. The findings,
 the reports of H28 and H29 and the status page carry the same limit. The abstract, the poster and the research page say nothing about why captions win that is now wrong, so they did not change.

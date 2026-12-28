@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 09:19 (D64 landed: the study may not say that captions win by understanding the failure rather than by naming the object; the word is `both` on SimLingo and `cannot tell` on TF++)
+Last updated: 2026-12-28 PT 09:32 (D64 landed and recounted: the study may not say that captions win by understanding the failure rather than by naming the object; the word is `both` on SimLingo and `cannot tell` on TF++)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -56,7 +56,7 @@ wastes one to four of its ten places there, H28's caption lead without them is +
 63 reported post hoc checks, eleven code audits and at least 31 looks at H28's pool (D64 is the 31st). Code audit r56 (`results/h21/code-audit-20261228-r56.md`) keeps D63 and its stricter deal; what became of its ten proposals is at the end of its report. Code audit r55 (`results/h21/code-audit-20261228-r55.md`) keeps D61 and D62; its wording is in the paper and both reports.
 The side draft's PDF was rebuilt after that and again at the landing of code audit r56 (9 pages). **D64 is done** (`results/h21/d64-object-words/report.md`, post hoc, measured). It cuts the words for things and vehicles from the stored descriptions and sorts what is left into groups by counting words. On H28's SimLingo drives those groups still follow the failure types (`both`), perhaps through the road,
 but captions' lead is not shown there. On H29's TF++ drives, where captions do lead, the test cannot say (`cannot tell`): the word groups lead behaviour by +0.075 [0.030, 0.123] with the full text, and the lead is not shown without those words (+0.026 [0.001, 0.059], share 0.119, where the plan asks for 0.05 or less).
-Not shown is not absent, and no test compares the two models. The mock paper says so in Section 4.1 and Appendices E and G. No locked word changes.
+Not shown is not absent, and no test compares the two models. A second reader's recount gives both TF++ words again, but neither is firm: 5 of 20 other sets of random starts do show that lead (`results/h21/d64-object-words/h29-second-read.txt`). The mock paper leaves the question open in Section 4.1 and gives both words in Appendix E and the limits in Appendix G. No locked word changes.
 Review r69 (`results/h21/review-20261228-r69.md`): the paper now says that Finding 1 rests on the plan's rule, whose false alarms nobody has measured on the three test pools (Chris holds the group files). It has 35 pages,
 and r69 lists about five that could be cut, which is Jerry's decision. Cite audit r57 found its four uses supported.
 **Next:** the list check, the no-signal check and D63's matched deal on the three test pools. All need Chris's group files, and D64's question there needs his descriptions; D63's commands and its reading rule are at the end of its report. Chris's yes or no on a table by type. The control and the power check need Chris's files.
