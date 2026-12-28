@@ -250,7 +250,8 @@ On H28's primary pool the two scores disagree, as they did before (D48): the cap
 
 ## Proposed in this report, since applied
 
-**Added after this report:** the landing put these into `research/findings.md` and Appendix E of the NeurIPS mock paper in shorter words, with H29's run beside them. The paper leads with the matched shares. The ledger row for look 29 is
+**Added after this report:** the landing put these into `research/findings.md` and Appendix E of the NeurIPS mock paper in shorter words, with H29's run beside them. The paper leads with the matched shares and
+the matched deal's mean leads, which `results.json` has and no table here shows (captions over B3-behaviour: +0.020 on seeds 27 to 31, +0.031 on 27 to 29, +0.019 on 30 and 31). The ledger row for look 29 is
 aa5a5dba.
 
 **One line for `research/findings.md`** (Finding 1, after D62):
