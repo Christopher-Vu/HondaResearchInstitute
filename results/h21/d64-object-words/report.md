@@ -1,15 +1,19 @@
 # D64: do the descriptions follow the failure types without the words for the object? (report)
 
-**Post hoc and descriptive.** The words for things and vehicles were cut from H28's stored descriptions, the rest was sorted into ten groups by one fixed rule, and those groups were scored like the caption row.
+**Post hoc and descriptive.** The words for things and vehicles were cut from the stored descriptions of H28 (SimLingo) and H29 (TransFuser++), the rest was sorted into ten groups by one fixed rule, and those groups were scored like the caption row. Points 1 to 4 are about SimLingo, point 5 is about TransFuser++.
 
-1. **Yes. The object's name is not the only link.** On H28's primary pool (seeds 27 to 31) groups made from the rest still follow the failure types: they score 0.137, against 0.102 on average with dealt types, and none of 10,000 deals reaches their score.
+1. **On SimLingo yes: the object's name is not the only link.** On H28's primary pool (seeds 27 to 31) groups made from the rest still follow the failure types: they score 0.137, against 0.102 on average with dealt types, and none of 10,000 deals reaches their score.
 2. **But the object's words matter more than other words.** Without them the margin over dealt types falls from 0.050 to 0.035. Only 3 of 1,000 random cuts that remove as much text cost that much. The plan's word is **`both`**, and a second set of descriptions gives the same word.
 3. **The object's words are also enough on their own.** They are 14 of 87 words per description, and groups made from them alone score as well as groups made from the whole text (margin 0.049 against 0.050).
 4. **The rest need not be about the failure.** It may be the road, the traffic, or a trace of the object that the word list misses. A trace is not needed for the link, as far as words can show it: the second reader also cut every word that is more
    frequent when the object is there, and the groups still follow the types (section 3). A list that uses no words at all, B3-behaviour, has a margin of 0.047. Descriptions of the same routes *without* the object are also alike within a type (share 0.010, 21 pairs).
-5. **Why captions win stays open.** On H28's primary pool their lead is not shown in the first place. On seeds 30 and 31, where it is, these word groups do not show it even with the full text: `lead cannot be read`.
+5. **On TransFuser++ this test cannot say.** H29's drives were read once, after everything above was public. The plan's word there is **`cannot tell`**, because the two sets of K-means seeds disagree. The word for the lead is **`lead not shown without them`**: groups made from the full text lead
+   B3-behaviour by +0.075 [0.030, 0.123] (matched share 0.001), and groups made without the object's words by +0.026 [0.001, 0.059] (share 0.119, where the plan asks for 0.05 or less). Groups made from the object's words alone lead by +0.083 [0.031, 0.139] ("H29's private drives", below).
+6. **So the study may not say that captions win by understanding the failure rather than by naming the object.** Where the link is shown without the object's words (H28's primary pool), the captions' lead is not shown. Where the captions do lead (H29), the link is not settled and the lead is not shown
+   once those words are cut. Not shown is not absent. The two words differ, so the plan gives each with its model and makes no general claim, and no test compares the models.
 
-**The smaller pools are less clear.** On seeds 30 and 31 the rest follows the types in every read. On seeds 27 to 29 it is not shown to with the first descriptions (share 0.127) and it does with the second (0.033). H29's private drives were not read here. The command for them is tested, below.
+**The smaller SimLingo pools are less clear.** On seeds 30 and 31 the rest follows the types in every read. On seeds 27 to 29 it is not shown to with the first descriptions (share 0.127) and it does with the second (0.033). On seeds 30 and 31, where the captions' lead is above 0, these word groups do not show it even
+with the full text, so the word there is `lead cannot be read`.
 
 A second reader recounted D64 with a program of their own (`second_read.py`) and corrected this report. The changes are listed under Departures. No word and no value in `results.json` changed.
 
@@ -133,14 +137,36 @@ Lead with its interval, then its matched share. K-means seeds 0 to 5.
 | **The second reader's own program** (`second_read.py`, nothing imported from the repository; own word rule, text weights, scorer, deals, draws, random cuts and likeness) | on the plan's random streams every score, margin, share, interval, cut share, likeness and word is equal within 1.7e-16, on all pools, apart from the rest by clause. With 100,000 other deals no share changes its side of 0.05; 5 of 1,000 other random cuts are at or below the rest's |
 | The same texts with weights changed by 1e-15 of their size, 20 times (second reader) | four texts: the same result every time. **The rest by clause fails:** other groups, and in 9 of 12 rows shares on both sides of 0.05 |
 
-## H29's private drives: the command is ready and was not run there
+## H29's private drives
 
-- **What was tested.** The plan's command ran on H28's pools of seeds 27 to 31 and of seeds 30 and 31, laid out like H29's folder (`pool/`, `a1/`, `a2/`). It gave the same scores and words as the main run, with other random streams, in 4 and 2 minutes. No H29 file was opened.
-- **What it prints:** totals only, all at the end. If the pool does not give H29's known line, or a second process gives other groups, it stops and says so without a D64 number. Tests run it on made-up drives with marked types, routes, group names and words, to the end and into
-  four crashes, and look for the marks. On real H28 files three broken inputs gave only the kind of error.
-- **The second reader** ran it on H28's seeds 30 and 31 too: totals only, the main run's word, and with another pool's check line it stops without a number.
-- **The line "rest by clause" may hang on rounding there as well.** Its sentence is to be quoted only with that warning. No word uses it.
-- **How to read it** is fixed in the plan ("H29's private drives") and is not changed here. It is to be run **once**, by the main session, after this report is public:
+Added on 2026-12-28 after the run. The main session ran the plan's command **once**, from 09:07 to 09:11 PST, after the plan, the runner and the H28 results above were public (1cdea787). Its output is `h29.txt` (36bfdda1), totals only. All numbers in this section are measured and come from that file.
+H29 is 1,194 drives of TransFuser++ on seeds 113 to 118, with 340 failing, 5 units and 16 failing pairs behind them. Its locked caption lead over B3-behaviour is +0.093 [0.035, 0.146].
+
+| Text | Margin, share (seeds 0 to 5) | Lead over B3-behaviour, share (seeds 0 to 5) | Margin, share (seeds 6 to 11) | Lead over B3-behaviour, share (seeds 6 to 11) |
+|---|---|---|---|---|
+| *Caption row, as stored* | +0.047, 0.001 or less | +0.093 [0.035, 0.146], 0.001 or less | the same list | |
+| *B3-behaviour, as stored* | -0.006, 0.726 | | the same list | |
+| Full text | +0.033, 0.001 or less | +0.075 [0.030, 0.123], 0.001 | +0.023, 0.001 or less | +0.062 [0.020, 0.116], 0.003 |
+| Object words alone | +0.039, 0.001 or less | +0.083 [0.031, 0.139], 0.001 or less | +0.034, 0.001 or less | +0.073 [0.028, 0.130], 0.001 or less |
+| **Rest** | +0.006, **0.117** | +0.026 [0.001, 0.059], **0.119** | +0.015, 0.001 or less | +0.034 [-0.000, 0.066], 0.002 |
+| Rest with traffic | +0.009, 0.048 | +0.025 [-0.005, 0.065], 0.068 | +0.008, 0.032 | +0.024 [-0.009, 0.059], 0.060 |
+| Rest by clause (may hang on rounding, as on H28; no word uses it) | +0.005, 0.056 | +0.002 [-0.030, 0.038], 0.123 | +0.003, 0.204 | -0.002 [-0.032, 0.030], 0.157 |
+
+- **The word is `cannot tell`: this test cannot say.** K-means seeds 0 to 5 give `vehicles or traffic`: the rest does not follow the types, and the rest with traffic does, just (0.048 against the limit of 0.05). Seeds 6 to 11 give `cannot tell`, because the anchor fails: the full text's margin, +0.023, is just
+  under half of the caption row's +0.047. That near miss does not decide the word. Had the anchor held, those seeds would have given `both` (the rest's share is 0.001 or less and its cut share 0.005), and the two sets would still disagree.
+- **The word for the lead is `lead not shown without them`.** The plan asks for an interval above 0 and a matched share of 0.05 or less. The full text's groups meet both. The rest's meet only the first with seeds 0 to 5, which decide. With seeds 6 to 11 they meet only the second and miss the first by a hair (-0.000), so the word would be the same there.
+- **The object's words alone are enough for a lead.** Groups made from them do about as well as groups made from the full text (score +0.008 [-0.030, 0.045] and +0.011 [-0.014, 0.034] above it).
+- **Losing those words costs more than losing as much other text,** as on H28: cut share 0.001 and 0.005. The fall from the full text to the rest is -0.050 [-0.082, -0.013] with seeds 0 to 5 and -0.028 [-0.073, -0.000] with seeds 6 to 11.
+- **Not shown is not absent.** H29 has 16 failing pairs behind its units, H28's primary pool 40. A link about half as strong as the full text's would be found in only 64.7% and 59.1% of tries.
+- **One read without groups points to a link in the rest.** Two failing pairs of one type have rests that are more alike than dealt types give (share 0.030). By the plan this is a read of the descriptions, and not of the caption row or of any groups. The same read for the base twins
+  was not made, by the plan's rule for too few pairs. So nothing here tells the road from a trace of the object.
+- **B3-behaviour is not shown to follow the types here** (share 0.726), as D63 had found. So the captions lead a weak rival on these drives.
+- **The other checks pass:** the known check line is equal, a second process gives the same groups, the deals that stand in for the truth pass, the road is visible in the rest's groups, and 0.8% of the content words are new, where more than 5% would have changed a yes into `cannot tell`.
+- **These word groups are not the caption row.** The full text's lists and the caption row's are alike to 0.47 and 0.50, and the caption row's own runs to 0.93. If the first is under half of the second, the plan lets the report speak of the descriptions only. The rounded output cannot settle that for 0.47, so
+  this section speaks of groups made from the descriptions.
+
+**How it was tested before.** The command ran on H28's pools of seeds 27 to 31 and of seeds 30 and 31, laid out like H29's folder. It gave the same scores and words as the main run, with other random streams, in 4 and 2 minutes. If the pool does not give H29's known line, or a second process gives other groups,
+it stops without a D64 number. Tests run it on made-up drives with marked types, routes, group names and words, to the end and into four crashes, and look for the marks. The second reader ran it on seeds 30 and 31 too. The command:
 
 ```bash
 export OMP_NUM_THREADS=2 PYTHONPATH=src; D=~/autoresearch-local/data/results/h29
@@ -152,7 +178,7 @@ export OMP_NUM_THREADS=2 PYTHONPATH=src; D=~/autoresearch-local/data/results/h29
 
 - **Right:** the anchor holds (70%); `both` was the likeliest word for the author (40%) and for the critic (35%); the second descriptions give the same word (65%); the twin likeness is at 0.05 or less (55%).
 - **The rest by clause follows the types** had 35%. With the first descriptions this cannot be read (rounding), and with the second it does.
-- **Open:** H29 gets the same word as H28 (45%).
+- **Wrong:** H29 gets the same word as H28 (45%). It is `cannot tell` there and `both` on H28.
 
 ## Choices that the plan left open
 
@@ -172,6 +198,7 @@ All were in the committed code before any score existed.
 - **Corrected by the second reader:** the first sentence answered another question than the title; "scores lower" stood beside margins; "never leads" stood beside +0.004; the plan's sentence on the fall was missing for the smaller pools; the clause text was read as if its groups could be
   repeated; and the cut of the object's traces is new. No code and no stored number changed.
 - **Added after the output:** `recount.py`, and one change to the private command (3a428f2b). It printed the two likeness values beside their shares. The plan allows the shares only. No stored number changed.
+- **Added at the landing, after H29's run:** the section on H29, points 5 and 6 at the top, the last guess, and "Where this is written". The rule for reading H29 is the plan's and was not touched.
 
 ## What this cannot show
 
@@ -181,27 +208,13 @@ All were in the committed code before any score existed.
 - **That the cut removes the unseen object alone.** The listed words name ordinary things too, and the cut takes most of the traffic (critic's counts in the plan).
 - **What a describer would write if the object were not in the picture.** That needs new descriptions.
 - **That dealt types are a fair null in every way.** The matched deal ignores failures of the base twins, which made small shares a little too frequent in one case (code audit r56).
-- Anything about H29, the three test pools, new routes or a locked word.
+- **Whether the link on H29 survives without the object's words, and whether the models differ.** The word there is `cannot tell`, and no test compares the two pools.
+- Anything about the three test pools, new routes or a locked word.
 
-## Proposed text, not applied
+## Where this is written
 
-**`research/findings.md`, open questions,** in place of "Do captions win only because the describer names the inserted object that defines each failure type? No check here tests it. ...":
-
-> Do captions win only because the describer names the inserted object that defines each failure type? For the match with the types: not only, on H28's primary pool (D64, post hoc, protocol 56bcea3d, measured, `results/h21/d64-object-words/report.md`). Word groups made
-> without the words for things and vehicles still follow the types (score 0.137, dealt mean 0.102, share 0.0001; with the full text 0.158 and 0.108). Losing those words costs more than losing as much other text (3 of 1,000 random cuts cost as much), and groups made from
-> them alone do as well as the full text. The rest may be the road: B3-behaviour, which uses no words, has a larger margin (0.047 against 0.035), and descriptions of the same routes without the object are alike within a type too (share 0.010, 21 pairs). Seeds 27 to 29
-> alone do not show it with the first descriptions. The link also stays when every word that is more frequent with the object is cut (second reader, shares 0.0120 or less). Why captions *win* stays open: these word groups do not show the lead even with the full text. H29 is not read yet.
-
-**The mock paper, Appendix E,** after "so they do not show whether the describer only names that object":
-
-> A later check cuts every listed word for a thing or a vehicle from H28's descriptions and groups the rest by a fixed rule (post hoc, D64). On the five seeds these groups still follow the failure types: none of 10,000 deals reaches their score. The cut costs more than losing as much other text, so the
-> object's name matters, but it is not the only link. What is left may be the road, because behaviour's list, which uses no words, follows the types as well.
-
-**The limits of `results/h28/report.md`,** after "as in every caption result here":
-
-> Post hoc (D64), groups made without the words for things and vehicles still follow the types on the primary pool, so the object's name is not the only link. The rest may describe the road.
-
-`results/h29/report.md` needs no change before its own run. **Row for the ledger of looks at H28's pool:** one more for D64, with its recount (look 31, if code audit r56 is entered as the 30th). It puts new intervals on word groups and none on the locked lead.
+This report proposed three texts before H29's run (a84cccd8). They were reworked to hold both pools and are now in the NeurIPS mock paper (Appendix E, one sentence in Section 4.1 and the limits in Appendix G), `research/findings.md` (open questions) and the limits of `results/h28/report.md` and
+`results/h29/report.md`. In the ledger of looks at H28's pool D64 is look 31 (`results/h21/review-20261228-r68.md`, 43c8b262). H29's run is no look at that pool. The paper counts D64 as its 63rd reported post hoc check.
 
 ## Commands
 
