@@ -27,6 +27,8 @@ def test_gate_passes_on_the_stored_rows_of_both_pools(two_seed):
     assert checked["values_checked"] == 90 and checked["largest_difference"] <= r51.TOL
     assert len(pool.routes) == 393 and Counter(pool.seed.tolist()) == {27: 61, 28: 65}
     assert round(checked["real"]["m23"]["rank_averaged"]["row"] / checked["B1_random"]["rank_averaged"], 2) == 1.27
+    if not (REPO / "results/savio/f2d-h27/res3/routes.jsonl").exists():
+        pytest.skip("three-seed H27 dev data not present")
     three = r51.gate(*r51.load("three_seed"))
     assert three["values_checked"] == 76 and three["largest_difference"] <= r51.TOL
 
