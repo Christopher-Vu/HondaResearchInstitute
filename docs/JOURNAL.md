@@ -3,6 +3,43 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — Audit of D64: both answers stand, the road is only a part of what is left, and a follow-up test is planned but not worth running
+
+Our best way to group a driving model's failures is to let a language model describe the camera pictures before each crash, and then sort the descriptions by cause (**captions**). Each failure type of the test is defined by an object that the test puts on the road. So maybe the describer only names that object. The check D64 (entry
+"we may not say that captions win by understanding a failure", below) cut the words for things and vehicles out of the stored descriptions and grouped what was left. On SimLingo's fresh drives the groups still followed the failure types. On TransFuser++'s fresh drives the check could not tell.
+
+An independent reader then audited D64 ([report](../results/h21/code-audit-20261228-r57.md), [plan](../results/h21/code-audit-20261228-r57/plan.md), committed before any of its programs). A second reader tried to refute the audit and corrected it. This session put its nine proposals into the texts. Everything here is measured unless it is
+called an estimate, and was done after the locked results were known. No locked result word changes: H27 `no_conclusion`, H28 `not_shown`, H29 `replicates`. D64's own two answers stay as well: `both` on SimLingo and `cannot tell` on TransFuser++.
+
+Three words first. A **pair** is a route with the inserted object and its **base twin**, the same route without it. To **deal** is to hand the failing pairs out to the failure types again at random, as one deals cards. The **margin** of a set of groups is its score minus its mean score over many deals.
+
+**What holds**
+
+- **The test does not see links that are not there.** When the descriptions were given to other routes, the test found a link in 4.0% to 5.8% of tries. About 5% comes by design, so this checks the program and is no surprise.
+- **Nothing trivial explains the link on SimLingo.** The length of the text, the number of failures and several drives of one route were each held fixed or taken out, and the link stayed.
+- **The word list is fair.** Of 400 random words that it left in, 4 name a thing. With every further word cut that names or hints at a thing, the link still stays.
+- **Losing those words costs more than losing as much other text,** in each of six ways of drawing the other text.
+
+**What was corrected**
+
+- **"What is left may be the road" told half of it.** On the 21 pairs whose base twin fails too, the twins' descriptions, written with no inserted object in view, carry about as much of the link as the pairs' own. That speaks for the road, the ordinary traffic or what the car did there. But the link does not need two routes with the same
+  named scenario: without such couples of pairs, drives with the object are still alike within a type. So the texts now say "the road in part".
+- **"The object's words" are not only the object's name.** The list holds every thing and vehicle. On those 21 pairs the twins' words for things do about as well as the pairs' own. Section 4.1 of the mock paper now says "the words for things".
+- **The cut costs more than one printed number suggested.** With one set of random starts of the grouping program the margin fell from 0.050 to 0.035. With 20 other sets about half of the full text's margin is left.
+
+The second reader took back two claims of the audit's first version. One said that the road's name does not go with the failure types. It does; only the score of a list made from it shows no link. The other said that the twins' likeness hangs on shared roads. That came from leaving out couples by the scenario of the route *with* the object,
+which is close to the name of the failure type itself.
+
+**D65, a test that was planned and not run.** The direct question is whether captions still win when the describer may not name any object. A [draft plan](../docs/research/experiments/d65-object-blind-captions/protocol.md) exists. No description was made for it. Its author and its second reader both advise not to run it, for two reasons.
+Only one of its three possible answers could change a sentence in the body of the paper. And the TransFuser++ drives hold only 16 failing pairs behind their results. If half of the caption lead were left without names, one set of new descriptions would show it in 16% to 75% of tries, and after the plan's own later steps in about 2% to 51%.
+That is an estimate from stored groups, and a part of it is guessed. The second reader also found that the draft's first check for leaked names could never pass, because the describer calls the AI's own car "the car", and repaired it. Running the test would need Jerry's yes.
+
+**What changed in the texts.** The mock paper has the corrections in Section 4.1 and Appendix E (still 36 pages, body ending on page 9). The findings, the status page and the reports of H28 and D64 have them too, and the end of the audit's report says what became of each proposal. The ledger counts the audit as look 32 at H28's drives, so
+the paper now counts at least 32 looks and twelve code audits. It still counts 63 checks made after the results, because an audit's rereading is named apart. The poster and the research page did not carry the corrected sentences, so they did not change.
+
+**Left open.** The three test pools, which carry the main finding, are still unchecked, because their descriptions are with Chris. Four things that a plan for them should fix first are now at the end of [D64's report](../results/h21/d64-object-words/report.md). And D65's estimate scored weakened caption groups on H28's drives. By the ledger's
+own rule that may be one more look, and nobody has decided it yet. The paper prints no number of D65 and says "at least 32".
+
 ## 2026-12-28 — Review r70: the mock paper now says early that its rival is at chance on the blind model
 
 An independent reader, who had not seen the paper before, read it from the first page to the last ([review r70](../results/h21/review-20261228-r70.md)). The score is 4 of 10, a borderline reject, as in the rounds before. No number was wrong. The reader's main point is about honesty of emphasis: the paper had each
