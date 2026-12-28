@@ -1,0 +1,7 @@
+D61, every cell: 16 of 16 rows as printed
+D62 section 2, main table: 18 of 18 rows as printed
+D62 section 2, second descriptions: 3 of 3 rows as printed
+D62 section 3: 13 of 13 rows as printed
+D62 section 4, top-10: 10 of 10 rows as printed
+D62 words that change, locked metric, primary units: [('s30_31', 'B3_infraction', 'B3_behaviour', 'lost'), ('s30_31', 'caption_round2', 'B3_behaviour', 'lost')]
+H28's primary pool, both description sets, minus B3-behaviour: 14 of 14 leads include 0

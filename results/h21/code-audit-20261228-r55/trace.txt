@@ -1,0 +1,20 @@
+D61, gate and one simulated pool on each pool: 37 files of the repository opened, 24 of them data
+  outside the repository and Python's own folder: ../../../../../../../../System/Library/CoreServices/SystemVersion.plist
+  path names sealed: code none; data none
+  path names uniad: code none; data none
+  path names h29: code none; data none
+  path names h28: code docs/research/experiments/h28-fresh-captions/read.py, results/h21/d46-h28-seeds-units/run.py, results/h21/d52-h28-seed-count/run.py, results/h21/d54-h28-size-null/run.py, results/h21/d55-h28-rival-size-null/run.py; data none
+D62, runner 96e784fd: 58 files of the repository opened, 55 of them data
+  outside the repository and Python's own folder: none
+  path names sealed: code none; data none
+  path names uniad: code none; data none
+  path names h29: code results/h29/recount.py, results/h29/rival_places.py; data none
+  path names h28: code none; data 9 in results/h28, 9 in results/h28/round2
+  every value it gives is in the committed results.json: True
+D62, runner HEAD: 57 files of the repository opened, 55 of them data
+  outside the repository and Python's own folder: none
+  path names sealed: code none; data none
+  path names uniad: code none; data none
+  path names h29: code results/h29/rival_places.py; data none
+  path names h28: code none; data 9 in results/h28, 9 in results/h28/round2
+  every value it gives is in the committed results.json: True
