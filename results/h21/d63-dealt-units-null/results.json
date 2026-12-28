@@ -25,6 +25,19 @@
     "without_h21b": [
      9,
      15
+    ],
+    "above_in_the_matched_deal": [
+     "h21b m23",
+     "h21b B3_infraction",
+     "s27_28 B3_infraction",
+     "s27_29 m23",
+     "s27_29 B3_infraction",
+     "s30_31 caption",
+     "s30_31 m23",
+     "s30_31 m40",
+     "s30_31 B3_infraction",
+     "s27_31 m23",
+     "s27_31 B3_infraction"
     ]
    },
    "B3_infraction": {
@@ -36,6 +49,9 @@
     "without_h21b": [
      2,
      7
+    ],
+    "above_in_the_matched_deal": [
+     "s27_29 m23"
     ]
    }
   },
@@ -57,6 +73,17 @@
     "without_h21b": [
      8,
      15
+    ],
+    "above_in_the_matched_deal": [
+     "h21b m23",
+     "h21b B3_infraction",
+     "s27_28 B3_infraction",
+     "s27_29 m23",
+     "s27_29 B3_infraction",
+     "s30_31 caption",
+     "s30_31 m23",
+     "s27_31 caption",
+     "s27_31 B3_infraction"
     ]
    },
    "B3_infraction": {
@@ -69,6 +96,11 @@
     "without_h21b": [
      3,
      7
+    ],
+    "above_in_the_matched_deal": [
+     "s27_29 m23",
+     "s30_31 caption",
+     "s27_31 caption"
     ]
    }
   }
@@ -95,6 +127,16 @@
      "too few": 2
     }
    },
+   "C1 matched": {
+    "cells": 26,
+    "lowest": 0.0409,
+    "highest": 0.0542,
+    "words": {
+     "about right": 26,
+     "too many": 0,
+     "too few": 0
+    }
+   },
    "C3": {
     "tries": 5000,
     "at_or_below": 207,
@@ -102,6 +144,16 @@
     "interval": [
      0.03604748356611371,
      0.04729591702567464
+    ],
+    "word": "about right"
+   },
+   "C3 matched": {
+    "tries": 5000,
+    "at_or_below": 267,
+    "rate": 0.0534,
+    "interval": [
+     0.047330425331740485,
+     0.05999737027671331
     ],
     "word": "about right"
    }
@@ -127,6 +179,16 @@
      "too few": 2
     }
    },
+   "C1 matched": {
+    "cells": 26,
+    "lowest": 0.0436,
+    "highest": 0.0548,
+    "words": {
+     "about right": 26,
+     "too many": 0,
+     "too few": 0
+    }
+   },
    "C3": {
     "tries": 5000,
     "at_or_below": 215,
@@ -136,9 +198,24 @@
      0.048995730855136505
     ],
     "word": "about right"
+   },
+   "C3 matched": {
+    "tries": 5000,
+    "at_or_below": 262,
+    "rate": 0.0524,
+    "interval": [
+     0.0463863748804973,
+     0.05894269950365744
+    ],
+    "word": "about right"
    }
   }
  },
+ "added_after_the_first_run": [
+  "C1 matched",
+  "C3 matched",
+  "above_in_the_matched_deal"
+ ],
  "pools": {
   "h21b": {
    "name": "H21b (dev, chose m23)",
@@ -259,6 +336,16 @@
         0.06597361887292195
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 511,
+       "rate": 0.0511,
+       "interval": [
+        0.04686539012190468,
+        0.055598391826375784
+       ],
+       "word": "about right"
       }
      }
     },
@@ -339,6 +426,16 @@
        "interval": [
         0.0531129418536585,
         0.06234680741113481
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 524,
+       "rate": 0.0524,
+       "interval": [
+        0.04811345257452058,
+        0.05694951908265006
        ],
        "word": "about right"
       }
@@ -423,6 +520,16 @@
         0.06276153251365478
        ],
        "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 472,
+       "rate": 0.0472,
+       "interval": [
+        0.04312597611664474,
+        0.051540249975318544
+       ],
+       "word": "about right"
       }
      }
     },
@@ -505,6 +612,16 @@
         0.06555935360485443
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 542,
+       "rate": 0.0542,
+       "interval": [
+        0.04984276971756133,
+        0.05881908325733754
+       ],
+       "word": "about right"
       }
      }
     },
@@ -589,6 +706,16 @@
         0.06545577832903626
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 514,
+       "rate": 0.0514,
+       "interval": [
+        0.047153336680560855,
+        0.05591025809440157
+       ],
+       "word": "about right"
       }
      }
     },
@@ -669,6 +796,16 @@
        "interval": [
         0.05378678143194527,
         0.06307253610735862
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 509,
+       "rate": 0.0509,
+       "interval": [
+        0.04667344868082044,
+        0.05539045811216987
        ],
        "word": "about right"
       }
@@ -753,6 +890,16 @@
         0.06047977007224544
        ],
        "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 446,
+       "rate": 0.0446,
+       "interval": [
+        0.04063732605252518,
+        0.04883054209385682
+       ],
+       "word": "about right"
       }
      }
     },
@@ -835,6 +982,16 @@
         0.06835455479489355
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 497,
+       "rate": 0.0497,
+       "interval": [
+        0.045522191449508,
+        0.054142465491152335
+       ],
+       "word": "about right"
       }
      }
     }
@@ -850,7 +1007,17 @@
      ],
      "word": "about right",
      "mean_lead_on_the_real_units": 0.019308471745950514,
-     "mean_lead_on_dealt_units": 0.01995928702014724
+     "mean_lead_on_dealt_units": 0.01995928702014724,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 53,
+      "rate": 0.053,
+      "interval": [
+       0.039949252360019366,
+       0.06875518328996323
+      ],
+      "word": "about right"
+     }
     },
     "top10": {
      "tries": 1000,
@@ -862,7 +1029,17 @@
      ],
      "word": "about right",
      "mean_lead_on_the_real_units": 0.03359623602918682,
-     "mean_lead_on_dealt_units": 0.03405499993266771
+     "mean_lead_on_dealt_units": 0.03405499993266771,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 45,
+      "rate": 0.045,
+      "interval": [
+       0.03300962543114876,
+       0.05975283269340779
+      ],
+      "word": "about right"
+     }
     }
    },
    "inputs_sha256": {
@@ -995,6 +1172,16 @@
         0.03290101190642767
        ],
        "word": "too few"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 409,
+       "rate": 0.0409,
+       "interval": [
+        0.037102367863460606,
+        0.044967857969135494
+       ],
+       "word": "about right"
       }
      }
     },
@@ -1075,6 +1262,16 @@
        "interval": [
         0.04197691947716993,
         0.05029006311694697
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 446,
+       "rate": 0.0446,
+       "interval": [
+        0.04063732605252518,
+        0.04883054209385682
        ],
        "word": "about right"
       }
@@ -1159,6 +1356,16 @@
         0.09207781308728134
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 456,
+       "rate": 0.0456,
+       "interval": [
+        0.04159406983273582,
+        0.04987316544092496
+       ],
+       "word": "about right"
       }
      }
     },
@@ -1241,6 +1448,16 @@
         0.03311183597082796
        ],
        "word": "too few"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 495,
+       "rate": 0.0495,
+       "interval": [
+        0.04533038147060663,
+        0.05393440067933994
+       ],
+       "word": "about right"
       }
      }
     },
@@ -1323,6 +1540,16 @@
         0.0352179336365538
        ],
        "word": "too few"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 464,
+       "rate": 0.0464,
+       "interval": [
+        0.04235985443442302,
+        0.050706875739866264
+       ],
+       "word": "about right"
       }
      }
     },
@@ -1403,6 +1630,16 @@
        "interval": [
         0.04006354616326318,
         0.04820470254168679
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 438,
+       "rate": 0.0438,
+       "interval": [
+        0.03987233145960343,
+        0.047996044242054295
        ],
        "word": "about right"
       }
@@ -1487,6 +1724,16 @@
         0.09608748061697472
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 436,
+       "rate": 0.0436,
+       "interval": [
+        0.039681139632147325,
+        0.04778736313950036
+       ],
+       "word": "about right"
       }
      }
     },
@@ -1569,6 +1816,16 @@
         0.032479241902133714
        ],
        "word": "too few"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 440,
+       "rate": 0.044,
+       "interval": [
+        0.04006354616326318,
+        0.04820470254168679
+       ],
+       "word": "about right"
       }
      }
     }
@@ -1584,7 +1841,17 @@
      ],
      "word": "about right",
      "mean_lead_on_the_real_units": 0.017909599026743633,
-     "mean_lead_on_dealt_units": 0.018722453102797854
+     "mean_lead_on_dealt_units": 0.018722453102797854,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 55,
+      "rate": 0.055,
+      "interval": [
+       0.04169879507953599,
+       0.07099151554205747
+      ],
+      "word": "about right"
+     }
     },
     "top10": {
      "tries": 1000,
@@ -1596,7 +1863,17 @@
      ],
      "word": "about right",
      "mean_lead_on_the_real_units": 0.0297242089242476,
-     "mean_lead_on_dealt_units": 0.03036824922675219
+     "mean_lead_on_dealt_units": 0.03036824922675219,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 39,
+      "rate": 0.039,
+      "interval": [
+       0.027877148795336405,
+       0.052930935785445096
+      ],
+      "word": "too few"
+     }
     }
    },
    "inputs_sha256": {
@@ -1751,6 +2028,16 @@
         0.07011322250171592
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 539,
+       "rate": 0.0539,
+       "interval": [
+        0.049554453405258464,
+        0.058507585765116055
+       ],
+       "word": "about right"
       }
      }
     },
@@ -1833,6 +2120,16 @@
         0.09012318189484272
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 513,
+       "rate": 0.0513,
+       "interval": [
+        0.047057349925014896,
+        0.05580630722863428
+       ],
+       "word": "about right"
       }
      }
     },
@@ -1913,6 +2210,16 @@
        "interval": [
         0.049938883615547554,
         0.058922907315909434
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 472,
+       "rate": 0.0472,
+       "interval": [
+        0.04312597611664474,
+        0.051540249975318544
        ],
        "word": "about right"
       }
@@ -1997,6 +2304,16 @@
         0.09875882405034803
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 523,
+       "rate": 0.0523,
+       "interval": [
+        0.04801742085105165,
+        0.056845613064018384
+       ],
+       "word": "about right"
       }
      }
     },
@@ -2077,6 +2394,16 @@
        "interval": [
         0.04006354616326318,
         0.04820470254168679
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 508,
+       "rate": 0.0508,
+       "interval": [
+        0.046577484878039185,
+        0.05528648435623755
        ],
        "word": "about right"
       }
@@ -2161,6 +2488,16 @@
         0.07000979785760146
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 514,
+       "rate": 0.0514,
+       "interval": [
+        0.047153336680560855,
+        0.05591025809440157
+       ],
+       "word": "about right"
       }
      }
     },
@@ -2243,6 +2580,16 @@
         0.08796184383402625
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 549,
+       "rate": 0.0549,
+       "interval": [
+        0.05051565507216518,
+        0.05954576382324038
+       ],
+       "word": "about right"
       }
      }
     },
@@ -2325,6 +2672,16 @@
         0.06535219945313339
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 471,
+       "rate": 0.0471,
+       "interval": [
+        0.04303019275323221,
+        0.05143609629486349
+       ],
+       "word": "about right"
       }
      }
     },
@@ -2407,6 +2764,16 @@
         0.07930572684837202
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 541,
+       "rate": 0.0541,
+       "interval": [
+        0.049746660042478574,
+        0.058715254986687566
+       ],
+       "word": "about right"
       }
      }
     },
@@ -2489,6 +2856,16 @@
         0.08888825658041716
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 478,
+       "rate": 0.0478,
+       "interval": [
+        0.04370078368784694,
+        0.05216506498441757
+       ],
+       "word": "about right"
       }
      }
     },
@@ -2569,6 +2946,16 @@
        "interval": [
         0.04686539012190468,
         0.055598391826375784
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 488,
+       "rate": 0.0488,
+       "interval": [
+        0.044659198563290634,
+        0.05320602224934481
        ],
        "word": "about right"
       }
@@ -2655,6 +3042,16 @@
         0.10235273656942355
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 548,
+       "rate": 0.0548,
+       "interval": [
+        0.05041951606592638,
+        0.05944196480899063
+       ],
+       "word": "about right"
       }
      }
     },
@@ -2735,6 +3132,16 @@
        "interval": [
         0.05378678143194527,
         0.06307253610735862
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 481,
+       "rate": 0.0481,
+       "interval": [
+        0.04398825582415211,
+        0.052477404338613864
        ],
        "word": "about right"
       }
@@ -2819,6 +3226,16 @@
         0.06680197909850934
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 539,
+       "rate": 0.0539,
+       "interval": [
+        0.049554453405258464,
+        0.058507585765116055
+       ],
+       "word": "about right"
       }
      }
     },
@@ -2901,6 +3318,16 @@
         0.09176924067777976
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 518,
+       "rate": 0.0518,
+       "interval": [
+        0.04753732910271337,
+        0.05632601628031235
+       ],
+       "word": "about right"
       }
      }
     },
@@ -2983,6 +3410,16 @@
         0.06866497786728713
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 532,
+       "rate": 0.0532,
+       "interval": [
+        0.048881864836892205,
+        0.057780609176083735
+       ],
+       "word": "about right"
       }
      }
     }
@@ -2998,7 +3435,17 @@
      ],
      "word": "too few",
      "mean_lead_on_the_real_units": 0.01837894500387976,
-     "mean_lead_on_dealt_units": 0.019619978031930527
+     "mean_lead_on_dealt_units": 0.019619978031930527,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 48,
+      "rate": 0.048,
+      "interval": [
+       0.03560026534288328,
+       0.06314011540150924
+      ],
+      "word": "about right"
+     }
     },
     "top10": {
      "tries": 1000,
@@ -3010,7 +3457,17 @@
      ],
      "word": "about right",
      "mean_lead_on_the_real_units": 0.03165277642468299,
-     "mean_lead_on_dealt_units": 0.0330849804603893
+     "mean_lead_on_dealt_units": 0.0330849804603893,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 52,
+      "rate": 0.052,
+      "interval": [
+       0.03907653494398049,
+       0.06763501405050731
+      ],
+      "word": "about right"
+     }
     }
    },
    "inputs_sha256": {
@@ -3165,6 +3622,16 @@
         0.057780609176083735
        ],
        "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 466,
+       "rate": 0.0466,
+       "interval": [
+        0.042551353576909604,
+        0.05091525048313577
+       ],
+       "word": "about right"
       }
      }
     },
@@ -3247,6 +3714,16 @@
         0.07775804773390557
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 487,
+       "rate": 0.0487,
+       "interval": [
+        0.044563334781850386,
+        0.053101948752432196
+       ],
+       "word": "about right"
       }
      }
     },
@@ -3331,6 +3808,16 @@
         0.07135406614467203
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 466,
+       "rate": 0.0466,
+       "interval": [
+        0.042551353576909604,
+        0.05091525048313577
+       ],
+       "word": "about right"
       }
      }
     },
@@ -3411,6 +3898,16 @@
        "interval": [
         0.03977673267698867,
         0.04789170655045197
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 496,
+       "rate": 0.0496,
+       "interval": [
+        0.04542628406555424,
+        0.05403843547301157
        ],
        "word": "about right"
       }
@@ -3495,6 +3992,16 @@
         0.06162088927145094
        ],
        "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 500,
+       "rate": 0.05,
+       "interval": [
+        0.04580994219877064,
+        0.0544545270283589
+       ],
+       "word": "about right"
       }
      }
     },
@@ -3577,6 +4084,16 @@
         0.08002776605792924
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 470,
+       "rate": 0.047,
+       "interval": [
+        0.042934414544915235,
+        0.051331937474623945
+       ],
+       "word": "about right"
       }
      }
     },
@@ -3657,6 +4174,16 @@
        "interval": [
         0.05205443602944525,
         0.06120599258883226
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 463,
+       "rate": 0.0463,
+       "interval": [
+        0.04226411275474249,
+        0.05060268050045864
        ],
        "word": "about right"
       }
@@ -3741,6 +4268,16 @@
         0.06213942170122026
        ],
        "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 508,
+       "rate": 0.0508,
+       "interval": [
+        0.046577484878039185,
+        0.05528648435623755
+       ],
+       "word": "about right"
       }
      }
     },
@@ -3821,6 +4358,16 @@
        "interval": [
         0.05292045099696294,
         0.06213942170122026
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 486,
+       "rate": 0.0486,
+       "interval": [
+        0.04446747591584424,
+        0.05299787035418409
        ],
        "word": "about right"
       }
@@ -3905,6 +4452,16 @@
         0.08074967336147222
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 477,
+       "rate": 0.0477,
+       "interval": [
+        0.04360496971801007,
+        0.05206094182017943
+       ],
+       "word": "about right"
       }
      }
     },
@@ -3987,6 +4544,16 @@
         0.06804410130552772
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 507,
+       "rate": 0.0507,
+       "interval": [
+        0.04648152570429055,
+        0.05518250598397539
+       ],
+       "word": "about right"
       }
      }
     },
@@ -4067,6 +4634,16 @@
        "interval": [
         0.0433175582465553,
         0.05174854197875741
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 487,
+       "rate": 0.0487,
+       "interval": [
+        0.044563334781850386,
+        0.053101948752432196
        ],
        "word": "about right"
       }
@@ -4151,6 +4728,16 @@
         0.06265785700421883
        ],
        "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 468,
+       "rate": 0.0468,
+       "interval": [
+        0.0427428736562629,
+        0.051123604352419666
+       ],
+       "word": "about right"
       }
      }
     },
@@ -4233,6 +4820,16 @@
         0.0813683473405561
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 460,
+       "rate": 0.046,
+       "interval": [
+        0.04197691947716993,
+        0.05029006311694697
+       ],
+       "word": "about right"
       }
      }
     },
@@ -4313,6 +4910,16 @@
        "interval": [
         0.05157345552117537,
         0.060687282281596804
+       ],
+       "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 479,
+       "rate": 0.0479,
+       "interval": [
+        0.04379660270547778,
+        0.05226918311562508
        ],
        "word": "about right"
       }
@@ -4397,6 +5004,16 @@
         0.05933816164760178
        ],
        "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 483,
+       "rate": 0.0483,
+       "interval": [
+        0.04417992895486694,
+        0.05268560560771054
+       ],
+       "word": "about right"
       }
      }
     }
@@ -4412,7 +5029,17 @@
      ],
      "word": "about right",
      "mean_lead_on_the_real_units": 0.012875709661389864,
-     "mean_lead_on_dealt_units": 0.012930697677476522
+     "mean_lead_on_dealt_units": 0.012930697677476522,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 56,
+      "rate": 0.056,
+      "interval": [
+       0.0425755496866172,
+       0.07210774628325271
+      ],
+      "word": "about right"
+     }
     },
     "top10": {
      "tries": 1000,
@@ -4424,7 +5051,17 @@
      ],
      "word": "about right",
      "mean_lead_on_the_real_units": 0.02332417653438364,
-     "mean_lead_on_dealt_units": 0.02323166041808176
+     "mean_lead_on_dealt_units": 0.02323166041808176,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 53,
+      "rate": 0.053,
+      "interval": [
+       0.039949252360019366,
+       0.06875518328996323
+      ],
+      "word": "about right"
+     }
     }
    },
    "inputs_sha256": {
@@ -4583,6 +5220,16 @@
         0.13797469944512603
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 496,
+       "rate": 0.0496,
+       "interval": [
+        0.04542628406555424,
+        0.05403843547301157
+       ],
+       "word": "about right"
       }
      }
     },
@@ -4665,6 +5312,16 @@
         0.20341113607863304
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 517,
+       "rate": 0.0517,
+       "interval": [
+        0.047441324212139056,
+        0.056222083500566664
+       ],
+       "word": "about right"
       }
      }
     },
@@ -4747,6 +5404,16 @@
         0.12704130713419182
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 483,
+       "rate": 0.0483,
+       "interval": [
+        0.04417992895486694,
+        0.05268560560771054
+       ],
+       "word": "about right"
       }
      }
     },
@@ -4831,6 +5498,16 @@
         0.08765299736682734
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 470,
+       "rate": 0.047,
+       "interval": [
+        0.042934414544915235,
+        0.051331937474623945
+       ],
+       "word": "about right"
       }
      }
     },
@@ -4913,6 +5590,16 @@
         0.10994374746041337
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 467,
+       "rate": 0.0467,
+       "interval": [
+        0.04264711100748263,
+        0.05101943001906277
+       ],
+       "word": "about right"
       }
      }
     },
@@ -4998,6 +5685,16 @@
         0.17720300671929473
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 506,
+       "rate": 0.0506,
+       "interval": [
+        0.04638557117254768,
+        0.05507852298247235
+       ],
+       "word": "about right"
       }
      }
     },
@@ -5080,6 +5777,16 @@
         0.1968135745145501
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 506,
+       "rate": 0.0506,
+       "interval": [
+        0.04638557117254768,
+        0.05507852298247235
+       ],
+       "word": "about right"
       }
      }
     },
@@ -5162,6 +5869,16 @@
         0.17303273751249834
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 525,
+       "rate": 0.0525,
+       "interval": [
+        0.048209488727761846,
+        0.057053420683275985
+       ],
+       "word": "about right"
       }
      }
     },
@@ -5244,6 +5961,16 @@
         0.11803724692754174
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 497,
+       "rate": 0.0497,
+       "interval": [
+        0.045522191449508,
+        0.054142465491152335
+       ],
+       "word": "about right"
       }
      }
     },
@@ -5328,6 +6055,16 @@
         0.15979909586344224
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 491,
+       "rate": 0.0491,
+       "interval": [
+        0.044946819257244135,
+        0.05351821347433202
+       ],
+       "word": "about right"
       }
      }
     },
@@ -5410,6 +6147,16 @@
         0.1560294217877761
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 505,
+       "rate": 0.0505,
+       "interval": [
+        0.046289621295847176,
+        0.054974535338754134
+       ],
+       "word": "about right"
       }
      }
     },
@@ -5494,6 +6241,16 @@
         0.052581507460036044
        ],
        "word": "about right"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 502,
+       "rate": 0.0502,
+       "interval": [
+        0.04600179972732943,
+        0.05466254442360921
+       ],
+       "word": "about right"
       }
      }
     },
@@ -5576,6 +6333,16 @@
         0.10368701826666163
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 477,
+       "rate": 0.0477,
+       "interval": [
+        0.04360496971801007,
+        0.05206094182017943
+       ],
+       "word": "about right"
       }
      }
     },
@@ -5658,6 +6425,16 @@
         0.1362386326535756
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 516,
+       "rate": 0.0516,
+       "interval": [
+        0.047345323836632515,
+        0.05611814621791712
+       ],
+       "word": "about right"
       }
      }
     },
@@ -5740,6 +6517,16 @@
         0.15246214709311615
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 497,
+       "rate": 0.0497,
+       "interval": [
+        0.045522191449508,
+        0.054142465491152335
+       ],
+       "word": "about right"
       }
      }
     },
@@ -5822,6 +6609,16 @@
         0.1219267820133256
        ],
        "word": "too many"
+      },
+      "C1 matched": {
+       "tries": 10000,
+       "at_or_below": 495,
+       "rate": 0.0495,
+       "interval": [
+        0.04533038147060663,
+        0.05393440067933994
+       ],
+       "word": "about right"
       }
      }
     }
@@ -5837,7 +6634,17 @@
      ],
      "word": "too few",
      "mean_lead_on_the_real_units": 0.020906436995970466,
-     "mean_lead_on_dealt_units": 0.02189002074144634
+     "mean_lead_on_dealt_units": 0.02189002074144634,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 55,
+      "rate": 0.055,
+      "interval": [
+       0.04169879507953599,
+       0.07099151554205747
+      ],
+      "word": "about right"
+     }
     },
     "top10": {
      "tries": 1000,
@@ -5849,7 +6656,17 @@
      ],
      "word": "too few",
      "mean_lead_on_the_real_units": 0.03618123169539989,
-     "mean_lead_on_dealt_units": 0.03774914222170145
+     "mean_lead_on_dealt_units": 0.03774914222170145,
+     "matched": {
+      "tries": 1000,
+      "at_or_below": 73,
+      "rate": 0.073,
+      "interval": [
+       0.05765362522793264,
+       0.09091417539450122
+      ],
+      "word": "too many"
+     }
     }
    },
    "inputs_sha256": {
@@ -5864,5 +6681,5 @@
    }
   }
  },
- "seconds": 96.1
+ "seconds": 138.3
 }

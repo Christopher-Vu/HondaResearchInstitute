@@ -4,7 +4,9 @@ Protocol docs/research/experiments/d63-dealt-units-null/protocol.md (27d75982), 
 come from D62's run.py, the scorer is score_views.py, and the gate runs results/h29/rehearsal-check/real_pool.py's own functions. All imported.
 Nothing is refit or chosen, and no locked word changes. H21b chose m23: not evidence.
 
-    OMP_NUM_THREADS=2 PYTHONPATH=src nice -n 10 /opt/miniconda3/bin/python results/h21/d63-dealt-units-null/run.py
+Added after the first run (e9517d04), and labelled so in the report: the matched deal's own calibration, and its count of cells in `answers`.
+
+    OMP_NUM_THREADS=2 PYTHONPATH=src /opt/miniconda3/bin/python results/h21/d63-dealt-units-null/run.py
     PYTHONPATH=src /opt/miniconda3/bin/python results/h21/d63-dealt-units-null/run.py --tables   # markdown from results.json
 
 On another pool it writes nothing, and prints totals only: no failure type, group name or route id.
@@ -45,7 +47,7 @@ PROTOCOL_COMMIT = "27d75982"
 LABEL = "post hoc, descriptive; changes no locked word; H21b chose m23, not evidence"
 TRIES, BATCH, LEVEL, TOL = 10_000, 1000, 0.05, 1e-12
 MAIN, MATCHED, WIDE = "main", "matched", "wide"
-STREAMS = {MAIN: 0, MATCHED: 1, WIDE: 2, "C1": 3, "C3": 4}
+STREAMS = {MAIN: 0, MATCHED: 1, WIDE: 2, "C1": 3, "C3": 4, "C1 matched": 5}
 RIGHT = (0.04, 0.06)
 LIST_PAIRS, OWN_DEALS, KIND_FROM_PAIR = 1000, 999, 0.74
 LOCKED = "rank_averaged"
@@ -173,12 +175,13 @@ def rate(found: np.ndarray) -> dict:
 
 
 def dealt_as_truth(table: Table, stream: int, dealt: dict, cells: list[dict]) -> None:
-    """C1 and C2: other deals stand in for the truth and get their share from the stored main deals."""
-    fresh = table.scores(table.deal(MAIN, TRIES, np.random.default_rng([63, stream, STREAMS["C1"]])))
+    """C1 and C2: other deals stand in for the truth and get their share from the stored main deals. "C1 matched" is C1 for the matched deal."""
+    fresh = {name: table.scores(table.deal(kind, TRIES, np.random.default_rng([63, stream, STREAMS[name]])))
+             for name, kind in (("C1", MAIN), ("C1 matched", MATCHED))}
     for c in cells:
         a, b = (c["metric"], c["row"]), (c["metric"], c["rival"])
-        null = dealt[MAIN][a] - dealt[MAIN][b]
-        c["calibration"] = {name: rate(shares(null, truth[a] - truth[b])) for name, truth in (("C1", fresh), ("C2", dealt[MATCHED]))}
+        c["calibration"] = {name: rate(shares(null[a] - null[b], truth[a] - truth[b])) for name, null, truth in (
+            ("C1", dealt[MAIN], fresh["C1"]), ("C2", dealt[MAIN], dealt[MATCHED]), ("C1 matched", dealt[MATCHED], fresh["C1 matched"]))}
 
 
 def route_lists(model, rng) -> dict:
@@ -191,18 +194,21 @@ def route_lists(model, rng) -> dict:
 
 def made_up_lists(model, table: Table, stream: int, list_pairs: int = LIST_PAIRS) -> dict:
     alike = views.Model(model.name, [{**r, "pair": views.pair_key(r)} for r in model.routes])
-    found = {m: {"share": [], "lead": [], "own": []} for m in METRICS}
+    found = {m: {"share": [], "matched": [], "lead": [], "own": []} for m in METRICS}
     for i in range(list_pairs):
         rng = np.random.default_rng([63, stream, STREAMS["C3"], i])
         lists = {row: table.matrices(runs) for row, runs in route_lists(alike, rng).items()}
-        tries = table.scores(np.vstack([table.labels[None], table.deal(MAIN, OWN_DEALS, rng)]), lists)
+        tries = table.scores(np.vstack([table.labels[None], table.deal(MAIN, OWN_DEALS, rng), table.deal(MATCHED, OWN_DEALS, rng)]), lists)
         for m, out in found.items():
             lead = tries[m, "captions"] - tries[m, "rival"]
-            out["share"].append(float(shares(lead[1:], lead[0])))
+            main_deal, matched = lead[1:OWN_DEALS + 1], lead[OWN_DEALS + 1:]
+            out["share"].append(float(shares(main_deal, lead[0])))
+            out["matched"].append(float(shares(matched, lead[0])))
             out["lead"].append(float(lead[0]))
-            out["own"].append(float(lead[1:].mean()))
+            out["own"].append(float(main_deal.mean()))
     return {m: rate(np.array(out["share"])) | {"mean_lead_on_the_real_units": float(np.mean(out["lead"])),
-                                               "mean_lead_on_dealt_units": float(np.mean(out["own"]))} for m, out in found.items()}
+                                               "mean_lead_on_dealt_units": float(np.mean(out["own"])),
+                                               "matched": rate(np.array(out["matched"]))} for m, out in found.items()}
 
 
 # ---------------------------------------------------------------- the gate
@@ -283,9 +289,10 @@ def pick(pools: dict, metric: str, rival: str, second: bool = False) -> list[tup
 
 def answer(pools: dict, metric: str, rival: str) -> dict:
     cells = pick(pools, metric, rival)
-    above = [(key, c["row"]) for key, c in cells if c["word"] == ABOVE]
+    above, matched = ([(key, c["row"]) for key, c in cells if c["words"][kind] == ABOVE] for kind in (MAIN, MATCHED))
     return {"cells": len(cells), "above": [f"{key} {row}" for key, row in above], "without_h21b": [
-        sum(key != "h21b" for key, _ in above), sum(key != "h21b" for key, _ in cells)]}
+        sum(key != "h21b" for key, _ in above), sum(key != "h21b" for key, _ in cells)],
+        "above_in_the_matched_deal": [f"{key} {row}" for key, row in matched]}
 
 
 def calibration(pools: dict) -> dict:
@@ -293,12 +300,15 @@ def calibration(pools: dict) -> dict:
     out = {}
     for m in METRICS:
         out[m] = {}
-        for name in ("C1", "C2"):
+        for name in ("C1", "C2", "C1 matched"):
             rates = [c["calibration"][name] for c in main_cells if c["metric"] == m]
             out[m][name] = {"cells": len(rates), "lowest": min(r["rate"] for r in rates), "highest": max(r["rate"] for r in rates),
                             "words": {w: sum(r["word"] == w for r in rates) for w in ("about right", "too many", "too few")}}
-        count, tries = (sum(p["made_up_lists"][m][k] for p in pools.values()) for k in ("at_or_below", "tries"))
-        out[m]["C3"] = {"tries": tries, "at_or_below": count, "rate": count / tries, "interval": interval(count, tries), "word": rate_word(count / tries)}
+        made = [p["made_up_lists"][m] for p in pools.values()]
+        for name, rates in (("C3", made), ("C3 matched", [r["matched"] for r in made])):
+            count, tries = (sum(r[k] for r in rates) for k in ("at_or_below", "tries"))
+            out[m][name] = {"tries": tries, "at_or_below": count, "rate": count / tries, "interval": interval(count, tries),
+                            "word": rate_word(count / tries)}
     return out
 
 
@@ -325,14 +335,14 @@ def tables(result: dict) -> str:
                 lines += ["", f"minus {rival}, {metric}" + (", second descriptions" if second else ""), "", HEAD]
                 lines += [cell_line(pools[key]["name"], c) for key, c in pick(pools, metric, rival, second)]
     for metric in METRICS:
-        lines += ["", f"calibration, {metric}", "", "| Pool | Row | Rival | C1 | C2 |", "|---|---|---|---|---|"]
+        lines += ["", f"calibration, {metric}", "", "| Pool | Row | Rival | C1 | C2 | C1, matched deal |", "|---|---|---|---|---|---|"]
         for p in pools.values():
             lines += [f"| {p['name']} | {c['row']} | {c['rival']} | {c['calibration']['C1']['rate']:.4f} | {c['calibration']['C2']['rate']:.4f} "
-                      f"{c['calibration']['C2']['word']} |" for c in p["cells"] if c["metric"] == metric]
-        lines += ["", "| Pool | C3 rate | 95% | Mean lead, real units | Mean lead, dealt units |", "|---|---|---|---|---|"]
+                      f"{c['calibration']['C2']['word']} | {c['calibration']['C1 matched']['rate']:.4f} |" for c in p["cells"] if c["metric"] == metric]
+        lines += ["", "| Pool | C3 rate | 95% | C3, matched deal | Mean lead, real units | Mean lead, dealt units |", "|---|---|---|---|---|---|"]
         for p in pools.values():
             c = p["made_up_lists"][metric]
-            lines.append(f"| {p['name']} | {c['rate']:.3f} | [{c['interval'][0]:.3f}, {c['interval'][1]:.3f}] | "
+            lines.append(f"| {p['name']} | {c['rate']:.3f} | [{c['interval'][0]:.3f}, {c['interval'][1]:.3f}] | {c['matched']['rate']:.3f} | "
                          f"{c['mean_lead_on_the_real_units']:+.4f} | {c['mean_lead_on_dealt_units']:+.4f} |")
     return "\n".join(lines)
 
@@ -378,7 +388,8 @@ def main() -> None:
     result = {"protocol": str(PROTOCOL.relative_to(REPO)), "protocol_commit": PROTOCOL_COMMIT,
               "protocol_sha256": hashlib.sha256(PROTOCOL.read_bytes()).hexdigest(), "label": LABEL, "tries": TRIES, "level": LEVEL,
               "answers": {m: {rival: answer(pools, m, rival) for rival in ("B3_behaviour", "B3_infraction")} for m in METRICS},
-              "calibration": calibration(pools), "pools": pools, "seconds": round(time.time() - start, 1)}
+              "calibration": calibration(pools),
+              "added_after_the_first_run": ["C1 matched", "C3 matched", "above_in_the_matched_deal"], "pools": pools, "seconds": round(time.time() - start, 1)}
     (HERE / "results.json").write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({k: result[k] for k in ("answers", "calibration", "seconds")}, indent=1))
 
