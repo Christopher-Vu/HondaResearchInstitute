@@ -3,6 +3,29 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — Cite audit r54: Attaoui et al., HUDD, SAFE and REFLECT
+
+Round 53 named this round's four citation uses, all in the mock paper's related-work section and last read in round 40:
+Attaoui et al. for "scored 99 variants of two clustering methods ... on nine failure causes injected into automotive
+images", HUDD as one of those two methods, SAFE for "predict failure, not its cause", and REFLECT for "explains one robot
+failure at a time in language". The session that did the reading hit the usage limit before it committed, so this session
+copied its report onto the branch, checked it against round 53's report, and moved its line numbers to main
+([report](../results/h21/cite-audit-20261227-r54.md)).
+
+- **All four uses are supported, each on full text.** Attaoui et al.'s arXiv version says they evaluate "99 alternative
+  configurations for SAFE and HUDD", scored by purity and coverage on "nine different root causes" injected into
+  automotive images. HUDD's own paper calls it hierarchical clustering of heatmaps. SAFE outputs "a single scalar
+  indicating the likelihood of task failure", and REFLECT asks a language model to explain one failed run per query; the
+  word "cluster" does not occur in its paper.
+- **Two published versions were not reached.** ACM served a bot check for Attaoui et al. and the university repository
+  copies of Attaoui et al. and HUDD failed a certificate check, so both rest on their arXiv versions (marked unverified).
+- **All four bib entries match** Crossref, OpenAlex or arXiv. `docs/paper/refs.bib` still has SAFE's wrong pages, a fix
+  first proposed in round 12 for that file's owner.
+- **Nothing in the mock paper changed**, so no rebuild was needed.
+- **Round 55 takes** Jaccard, SliceLine and Swann et al. twice. Round 53 names the same four. The two reports disagree
+  only on whether Jaccard ranks first: round 41 reached Jaccard's catalogue record but not his words, and the ranking
+  rule counts only reads of the source's own words, so this report puts Jaccard first.
+
 ## 2026-12-27 — H29's first seed is driven, and the other five are submitted
 
 H29 repeats the captions-against-behaviour test on fresh drives of TransFuser++. Its plan sends one seed (one set of 200 drives)
