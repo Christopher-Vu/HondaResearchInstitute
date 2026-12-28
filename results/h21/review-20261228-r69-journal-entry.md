@@ -15,7 +15,7 @@ nothing is there. Earlier today we learned that the rule gives far too many: on 
   of 0.072 beside 0.069, the average of the first way, in a sentence about the second. The right number is 0.078, so behaviour scores a little below its own average with made-up types.
 - **What "4 in 10,000" means.** Random types reach H29's caption lead that rarely. But the captions alone have the same small chance as their lead does. So the number shows that captions follow the failure types. It does not show that they beat a rival that follows them too.
 - **Plain words.** The paper never explained its made-up types. It does now, and it also says that the stricter way was chosen late and has had little testing of its own.
-- **The paper is too crowded.** It has 35 pages and reports 62 checks made after the results were known. Section 4.2 lost about nine lines that the appendix already had. The report lists about five more pages that could go, with line numbers. That is Jerry's decision, so
+- **The paper is too crowded.** It has 35 pages and reports 62 checks made after the results were known. Section 4.2 lost about 100 words that the appendix already had, while the abstract grew by about 30. The report lists about five more pages that could go, with line numbers. That is Jerry's decision, so
   they are still there.
 
 Left open: running the shuffle check, the false-alarm count and the count of wasted list places on the three test pools, which needs Chris's files and a plan committed first. If captions' lead on SimLingo's test pool does not stand out there, the
