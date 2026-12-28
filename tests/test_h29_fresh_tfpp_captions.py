@@ -10,6 +10,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree
@@ -508,11 +509,14 @@ def never_described(steps):
 
 def timed_out(steps):
     """One call passes caption.py's limit. The other five answers stay, but the log of that pass is lost."""
-    answer = steps.caption.answer
+    answer, answered = steps.caption.answer, threading.Semaphore(0)
     def slow(name, *rest):
         if name == "group-3":
+            assert all(answered.acquire(timeout=60) for _ in range(5))  # a crash cancels the calls that have not started
             raise subprocess.TimeoutExpired("claude", 1800)
-        return answer(name, *rest)
+        note = answer(name, *rest)
+        answered.release()
+        return note
     steps.describe()
     steps.caption.answer = slow
     with pytest.raises(subprocess.TimeoutExpired):
