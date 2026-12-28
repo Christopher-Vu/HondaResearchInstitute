@@ -1,0 +1,177 @@
+"""D66 (post hoc for the test pools): five checks of Finding 1 on the three test pools, for whoever holds Chris's group files.
+
+Protocol docs/research/experiments/d66-test-pool-checks/protocol.md (37f1aa7c), committed before this file. Every check is an earlier program's own
+code, imported. This file writes nothing, opens no description, and prints totals only: no route, group name or failure type.
+
+    OMP_NUM_THREADS=2 PYTHONPATH=src python results/h21/d66-test-pool-checks/run.py HRI_TFPP_CLONE HRI_DEV_CLONE
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+from unittest.mock import patch
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[3]
+_spec = importlib.util.spec_from_file_location("d66_d63_run", REPO / "results/h21/d63-dealt-units-null/run.py")
+d63 = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = d63
+_spec.loader.exec_module(d63)
+d62, real_pool, views = d63.d62, d63.real_pool, d63.views
+read, first_distinct = real_pool.read, views.first_distinct
+r37 = d62.load_module("d66_r37", REPO / "results/h21/code-audit-20261224-r37/score_r37.py")
+
+FAIR = 0.025
+ROW, RIVAL = "caption", "B3_behaviour"
+LINES = ("random captions, the rival's list with its routes shuffled", "both real lists, dealt units")
+
+
+class Stop(Exception):
+    """Why a pool is not read. The reason names a file or a total, never a route, a group or a type."""
+
+
+def test_pools(tfpp: Path, dev: Path) -> dict[str, tuple[dict, str]]:
+    """Each pool's files, and its line in docs/research/comparison-table.md."""
+    manifest, savio = REPO / "configs/rollout/f2d-test-simlingo.manifest.json", tfpp / "results/savio"
+    uniad = dev / "results/savio/f2d-views/uniad-test-final-20261122-1744"
+    return {
+        "SimLingo": ({"manifest": manifest, "routes": savio / "f2d-test-simlingo/routes.jsonl", ROW: savio / "f2d-views/caption-c/axes.json",
+                      RIVAL: savio / "f2d-dev/simlingo/sprint/a3/b3_behaviour.json"},
+                     "1185 routes, 357 failing, 7 units, 0.169 vs 0.131, +0.038 [0.006, 0.077]"),
+        "TF++": ({"manifest": manifest, "routes": savio / "f2d-test-tfpp/routes.jsonl", "keep": savio / "f2d-views/caption-d/routes.txt",
+                  ROW: savio / "f2d-views/caption-d/axes.json", RIVAL: savio / "f2d-heldout/tfpp/b3_behaviour.json"},
+                 "1071 routes, 230 failing, 6 units, 0.169 vs 0.066, +0.103 [0.033, 0.143]"),
+        "UniAD": ({"manifest": uniad / "manifest.json", "routes": uniad / "merge/routes.jsonl", "keep": uniad / "caption/routes-uniad.txt",
+                   ROW: uniad / "caption/axes.json", RIVAL: uniad / "rows/b3_behaviour.json"},
+                  "1198 routes, 837 failing, 2 units, 0.077 vs 0.029, +0.048 [0.010, 0.114]"),
+    }
+
+
+def check_files(files: dict[str, Path]) -> None:
+    missing = [str(path) for path in files.values() if not path.is_file()]
+    if missing:
+        raise Stop("no such file: " + ", ".join(missing))
+    known: set[str] = set()
+
+    def grouped(groups: list) -> bool:
+        return all(isinstance(group, list) for group in groups) and bool(known & set().union(*groups))
+
+    def manifest(text: str) -> bool:
+        routes = json.loads(text)
+        known.update(r["id"] for r in routes)
+        return all({"pair", "role", "practice_gaps", "neighbourhood_of"} <= set(r) for r in routes)
+
+    def six_runs(text: str) -> bool:
+        runs = json.loads(text)["H25_caption_cluster"]
+        return len(runs) == 6 and all(len(run["names"]) == len(run["axes"]) and grouped(run["axes"]) for run in runs)
+
+    fits = {"manifest": manifest, "routes": lambda text: bool(known & {json.loads(line)["id"] for line in text.splitlines()}),
+            "keep": lambda text: bool(known & set(text.split())), ROW: six_runs,
+            RIVAL: lambda text: grouped([axis["rollouts"] for axis in json.loads(text)["axes"]])}
+    for key, path in files.items():
+        try:
+            good = fits[key](path.read_text())
+        except (ValueError, KeyError, TypeError, AttributeError):
+            good = False
+        if not good:
+            raise Stop(f"{path} does not have the shape that the plan gives for it ({key})")
+
+
+def places(runs: list, scored: set[str]) -> list[list[list[str]]]:
+    """The places that view_score.py counts: a run's first ten distinct groups, cut to the scored routes after that."""
+    return [[sorted(group & scored) for group in first_distinct([frozenset(group) for group in run])] for run in runs]
+
+
+def rule_fires(pool: tuple, captions: list, rival: list, units: list[str], routes: int) -> dict[str, list[dict]]:
+    """Lines 1 and 2 of real_pool.py, with its functions and its random stream. Its own main() takes no keep list."""
+    model, weights = pool
+    pair = {r["id"]: views.pair_key(r) for r in model.routes}
+    counts = [len({pair[route] for route in model.failing_slice(unit)}) for unit in units]
+    found: dict[str, list] = {line: [] for line in LINES}
+    for attempt in range(real_pool.TRIES):
+        rng = np.random.default_rng([3, attempt])
+        by_chance = [real_pool.fill([len(group) for group in run], rng.permutation(sorted(model.ids))) for run in captions]
+        rng.random(routes)  # real_pool.py draws one speed a route here, for a line that the plan leaves out
+        found[LINES[0]].append(read.lead(pool, by_chance, [real_pool.shuffled(rival, rng)], units))
+        dealt, names = real_pool.dealt(model, units, pair, counts, rng)
+        found[LINES[1]].append(read.lead((dealt, weights), captions, [rival], names))
+    return found
+
+
+def read_pool(files: dict[str, Path], table_line: str, stream: int = len(d62.POOLS)) -> dict:
+    """The five checks as numbers. Units are admitted on every scored route, and the keep list drops routes after that, as for the table."""
+    check_files(files)
+    full = read.load_pool(files["manifest"], files["routes"])
+    units = read.primary_units(full)
+    if "keep" in files:
+        kept = set(files["keep"].read_text().split())
+        full = read.subset(full, lambda r: r["id"] in kept)
+    pool = model, _ = read.weighted(full)
+    captions, other_order, (rival,) = (places(runs, set(model.ids)) for runs in (
+        views.read_axes(files[ROW]), r37.flip_ties(files[ROW]), views.read_axes(files[RIVAL])))
+    # A group that the cut turned into a copy keeps its place, so nothing may drop it a second time.
+    with patch.object(views, "first_distinct", lambda groups: groups):
+        as_read = read.lead(pool, captions, [rival], units)
+        line = (f"{len(full.ids)} routes, {len(model.ids)} failing, {len(units)} units" + (
+            f", {as_read['caption']:.3f} vs {as_read['rival']:.3f}, {shown(as_read)}" if as_read else ""))
+        if line != table_line:
+            raise Stop(f"these files give {line}, and the comparison table has {table_line}")
+        table = d63.Table(model, {ROW: captions, RIVAL: [rival]}, units)
+        cells, real, dealt = d63.cells_of(table, stream)
+        tidy, tidy_rival = ([d62.tidy(run, *d62.RULES[d62.MAIN]) for run in runs] for runs in (captions, [rival]))
+        return {
+            "line": line, "as_read": as_read, "dealt": cells[0],
+            "alone": {row: d63.beside(dealt[d63.MATCHED][d63.LOCKED, row], float(real[d63.LOCKED, row][0])) for row in (ROW, RIVAL)},
+            "stuck": sum(len(cards) for cards in table.shuffled_together[d63.MATCHED] if len(set(table.labels[cards])) == 1),
+            "fires": rule_fires(pool, captions, rival, units, len(full.ids)),
+            "wasted": (len(rival) - len(tidy_rival[0]), len(rival)), "tidy": read.lead(pool, tidy, tidy_rival, units),
+            "other_order": read.lead(pool, other_order, [rival], units), "top10": read.lead(pool, captions, [rival], units, "top10")}
+
+
+def shown(lead: dict) -> str:
+    return f"{lead['delta']:+.3f} [{lead['interval'][0]:.3f}, {lead['interval'][1]:.3f}]"
+
+
+def dealt_word(found: dict) -> str:
+    if 3 * found["stuck"] > found["as_read"]["failing_pairs"]:
+        return "no reading"
+    return found["dealt"]["words"][d63.MATCHED]
+
+
+def fires_line(line: str, leads: list[dict]) -> str:
+    count = sum(lead["interval"][0] > 0 for lead in leads)
+    word = "more often than 2.5%" if d63.interval(count, len(leads))[0] > FAIR else "not shown to be more often than 2.5%"
+    delta = [lead["delta"] for lead in leads]
+    return f"   {line}: {count} of {len(leads)} tries, {word}; mean lead {np.mean(delta):+.3f}, highest {max(delta):+.3f}"
+
+
+def report(name: str, found: dict) -> str:
+    matched, main_deal = (found["dealt"]["lead"][kind] for kind in (d63.MATCHED, d63.MAIN))
+    alone = [f"   {row} alone: {'follows the types' if own['share'] <= d63.LEVEL else 'not shown to follow the types'}, share {own['share']:.4f}, "
+             f"score {own['printed']:.3f}, dealt mean {own['dealt_mean']:.3f}" for row, own in found["alone"].items()]
+    leads = {"3. Without wasted places (the rival loses {} of {})".format(*found["wasted"]): "tidy",
+             "4. Equally large caption groups in the other order": "other_order", "5. Top-10 score": "top10"}
+    return "\n".join([
+        f"{name}: {found['line']}, as in the comparison table; {found['as_read']['failing_pairs']} failing pairs behind the units",
+        f"1. Dealt units, read first: {dealt_word(found)}. Matched share {matched['share']:.4f} (mean lead {matched['dealt_mean']:+.3f}), main share "
+        f"{main_deal['share']:.4f} (mean lead {main_deal['dealt_mean']:+.3f}); pairs that the matched deal cannot move: {found['stuck']}", *alone,
+        "2. How often the rule shows a lead with no signal", *(fires_line(*item) for item in found["fires"].items()),
+        *(f"{label}: {shown(found[key])}, {d62.lead_word(found[key]['interval'])}" for label, key in leads.items())])
+
+
+def main(tfpp: Path, dev: Path) -> None:
+    for name, (files, table_line) in test_pools(tfpp, dev).items():
+        try:
+            print(report(name, read_pool(files, table_line)), end="\n\n", flush=True)
+        except (Stop, d62.GateFailed) as reason:
+            print(f"{name}: stopped, no check is printed. {reason}\n", flush=True)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        raise SystemExit(__doc__)
+    sys.excepthook = real_pool.quiet_crash
+    main(*map(Path, sys.argv[1:]))
