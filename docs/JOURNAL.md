@@ -3,6 +3,27 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — Review round 67 of the mock paper: D60 printed, and its recount added
+
+Review r67 is the 67th hostile-reviewer pass over the mock NeurIPS paper (`docs/mock-paper/neurips/main.tex`). Its first run
+stopped at the usage limit with the report nearly done and the paper edits saved on a branch (6581b9dd). This run merged that
+branch onto main, saved the report, and checked that each fix it claims is in the merged text. Cite audit r53 had added only
+comment lines in the meantime, so no printed word moved.
+
+The first run printed D60, a post hoc check that puts a bootstrap interval on d, the difference between m23's margin over its own
+null and a rival's. The paper had printed d only as a point. D60's interval includes 0 in all 12 cells of m23 against behaviour,
+and it is about as wide as the lead itself. H27's locked reading stays "no conclusion", and the reported post hoc count went from
+57 to 58. Code audit r54 then recounted D60 with its own code. It matched every number on D60's random stream and kept every
+printed word on two fresh streams (measured), so this run added "A recount on two other random streams agrees" and a source tag.
+r54's wording fixes are for D60's report, not the paper.
+
+D60 and r54 score H27's three-seed pool, which shares routes with H28's seeds 27 to 29, but neither scores the caption row. So
+under the definition used since code audit r47 neither is a new look at H28's pool, and the printed "at least 25" stands; read by
+routes alone, the floor would be 31. The round's new concern (450, not changed) is that the body never says in words that
+behaviour ranks above m23 on the blind model, though Table 2 shows it; the sentence costs the one free body line. The paper still
+builds at 30 pages with the body ending on page 9 and 0 undefined references. Report:
+[`results/h21/review-20261227-r67.md`](../results/h21/review-20261227-r67.md).
+
 ## 2026-12-27 — H29's first seed is driven, and the other five are submitted
 
 H29 repeats the captions-against-behaviour test on fresh drives of TransFuser++. Its plan sends one seed (one set of 200 drives)
