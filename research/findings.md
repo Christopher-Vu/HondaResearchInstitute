@@ -6,7 +6,7 @@ and the files tagged inline. This file only says what they mean together; every 
 
 ## Current understanding
 
-1. **Captions beat behaviour on all three test pools (pre-registered, blind on UniAD). On fresh TF++ drives their lead is one that random failure types rarely give (4 of 10,000 tries, post hoc). On fresh SimLingo seeds no lead is shown.** Grouping a language model's
+1. **Captions beat behaviour on all three test pools (pre-registered, blind on UniAD). On fresh TF++ drives their lead is one that rarely comes when the failures are dealt at random among the failure types (share 0.0005, post hoc). On fresh SimLingo seeds no lead is shown.** Grouping a language model's
    descriptions of the frames before each failure is the only row whose interval clears B3-behaviour on the SimLingo,
    TF++ and UniAD test pools and pooled (UniAD +0.048 [0.010, 0.114]; pooled +0.065 [0.030, 0.095], two of its three
    models read before scoring). It reads what is in view,
@@ -18,13 +18,15 @@ and the files tagged inline. This file only says what they mean together; every 
    this run was public before it ran). On H29's own drives the same rule gives `replicates` in 96 of 200 tries with no signal in either row, and in 160 of 200 with both
    real lists and the failing pairs dealt into random units. That deal was later found too generous on the SimLingo pools (D63, below). The matched deal, preferred only after that was seen, also keeps each unit's number of
    failing drives. It was run once with 10,000 tries under a rule made public before (`results/h29/rehearsal-check/h29-matched-deal.txt`): 4 of them reach +0.093 (share 0.0005) and their mean is
-   +0.039. So lists with no link to failure types rarely give such a lead. Read it beside +0.039 and not beside 0. That mean is not the part of the lead that routes cause. The check holds the 16 pairs fixed, and H29's
+   +0.039. Then every distinct matched deal was scored once, with code audit r56's command and its reading rule public before (`results/h29/rehearsal-check/h29-exact-deal.txt`): the share is again 0.0005, now with no random error, and below 0.01 when failing base twins
+   are matched too. So lists with no link to failure types rarely give such a lead. A small share ties it to something that drives of one type share, which may be the road or the inserted object; it cannot say which. Read it beside +0.039 and not beside 0. That mean is not the part of the lead that routes cause. The check holds the 16 pairs fixed, and H29's
    interval starts at 0.035. The rival is weak there: B3-behaviour's 0.072 is no better than its own mean on dealt units, 0.069 (main deal, share 0.37), so its list shows no link to failure types beyond the
    deal, which does not show that it has none. Captions score 0.165 against 0.107 (share 0.0001). With the matched deal the two means are 0.078 and 0.117 (`h29-matched-recount.txt`). So the check shows that captions follow the
-   types there, and not that they beat a rival that follows them too (review r69). H29's lead is not shown over the
-   infraction log (+0.050 [-0.006, 0.094]; matched share 0.022, but 0.063 in a wider deal), as on the test pool, and two planned secondaries include 0 (the order-free score and the 73
+   types there, or what drives of one type share, and not that they beat a rival that follows them too (review r69). H29's lead is not shown over the
+   infraction log (+0.050 [-0.006, 0.094]; matched share 0.020, but 0.063 in a wider deal), as on the test pool. The log leads behaviour too (+0.043, matched share 0.003, 0.06 with base twins matched). Two planned secondaries include 0 (the order-free score and the 73
    pairs of closed-loop round 2 alone). Post hoc, the size of the lead depends on B3-behaviour's list: four of its ten
-   places add almost nothing, and without them the lead is +0.048 [-0.033, 0.126] (`results/h29/rival_places.py`).
+   places add almost nothing, and without them the lead is +0.048 [-0.033, 0.126] (`results/h29/rival_places.py`). The small share does not rest on those places: without them the matched deals give -0.003 on average and 0.014 of them reach +0.048
+   (0.067 when the failing pairs of no unit are shuffled in too). Say both, because the interval includes 0. Behaviour without those places still scores no better than on dealt units (0.117 against 0.120, share 0.56).
    The routes are the test pool's, and the describer may name the inserted object. H28 and H29 read
    differently, which does not show that the models differ. The table by type is private until Chris agrees.
    Post hoc (D62, protocol 7a91cbdc, measured, `results/h21/d62-wasted-list-places/report.md`; it is in the NeurIPS mock paper): by the
@@ -34,9 +36,10 @@ and the files tagged inline. This file only says what they mean together; every 
    pools are still unchecked.
    Post hoc (D63, protocol 27d75982, measured, `results/h21/d63-dealt-units-null/report.md`; it is in the NeurIPS mock paper): with the failing pairs dealt into random units and both lists kept, captions still
    lead B3-behaviour by +0.019 to +0.031 on average on H28's three pools (matched deal). On seeds 27 to 31 47% of 10,000 matched deals reach the printed lead (30% in the main deal), on 27 to 29 10% (8%), and on 30 and
-   31 0.2% (0.3%). So H28's primary lead is one that random units often give, as its word `not_shown` already allowed. Alone, captions and B3-behaviour each score above at least 99% of deals there, so both lists follow failure types
-   or something that drives of one type share. The share does not compare the two. The main deal failed its planned calibration check: with no link, 0.05 or less came in 3% to 20% of tries. The matched deal was
-   preferred only after that was seen. No correction is made for the 26 leads looked at.
+   31 0.3% (0.3%); all measured again with 1,000,000 deals, code audit r56. So H28's primary lead is one that random units often give, as its word `not_shown` already allowed. Alone, captions and B3-behaviour each score above at least 99% of deals there, so both lists follow failure types
+   or something that drives of one type share. The share does not compare the two. The main deal failed its planned calibration check: with matched deals standing for no link, 0.05 or less came in 3% to 20% of tries, the large rates on seeds 27 to 31. The matched deal was
+   preferred only after that was seen. Code audit r56 (`results/h21/code-audit-20261228-r56.md`) keeps D63 and tested the matched deal on lists built from the drives' real features: 0.05 or less came in 4.5% to 5.7% of tries for lists that follow routes and no type. It came in 7.4%
+   on small pools when one list strongly follows how often a pair fails, base twins included, which is more than captions do on SimLingo. That test did not find the main deal's fault again, so it is weak evidence. No correction is made for the 26 leads looked at.
    On five fresh SimLingo seeds (27 to 31, H28, locked first) the lead is +0.021 [-0.027, 0.062], `not_shown`, and a second set of
    descriptions (post hoc, plan locked first) gives +0.023 [-0.014, 0.067]. H28 does not show that this lead differs from the
    test pool's +0.038 [0.006, 0.077], and it covers SimLingo only. Without PedestriansOnRoad, the unit that carries m23's fresh
@@ -459,13 +462,13 @@ and the files tagged inline. This file only says what they mean together; every 
 - Does the caption lead differ between fresh TF++ drives (H29) and fresh SimLingo drives (H28)? No test compares the two models.
   Does it hold on fresh UniAD drives, or on routes outside the test pool? No such test has run.
 - How much of Finding 1's lead on the three test pools rests on places in B3-behaviour's list that add almost nothing (near copies and
-  one-route groups)? On H29's pool four of its ten places do, and without them the lead's interval includes 0 (`results/h29/rival_places.py`, post hoc).
+  one-route groups)? On H29's pool four of its ten places do. Without them the lead's interval includes 0 (`results/h29/rival_places.py`, post hoc), though only 0.014 of matched deals reach that lead.
   The stored SimLingo pools are done (D62, post hoc, `results/h21/d62-wasted-list-places/report.md`): one to four of its ten places do, and
   H28's caption lead without them is +0.007 [-0.029, 0.049]. The three test pools still need Chris's group files.
 - How often does the rule put a lead over B3-behaviour above 0 on the three test pools when there is no signal? It is not measured there, and Finding 1 rests on the same score,
   interval and rival. The rate changes with the pool: 69 of 600 tries on H28's three pools and 96 of 200 on H29's (random captions against B3-behaviour's list with its routes
   shuffled). With both real lists and random units it is 33 of 600 and 160 of 200 (post hoc, `results/h29/rehearsal-check/report.md`). `real_pool.py` in that folder would measure it, but it needs Chris's group files.
-- How often do random units reach the caption lead on the three test pools? H28's primary pool and H29's drives are done (D63, post hoc): 47% of matched deals, and 4 of 10,000. The test pools, which carry Finding 1, are not. The commands, the
+- How often do random units reach the caption lead on the three test pools? H28's primary pool and H29's drives are done (D63, post hoc): 47% of matched deals, and a share of 0.0005 over every one. The test pools, which carry Finding 1, are not. The commands, the
   files and the reading rule, fixed before any test pool is read, are at the end of `results/h21/d63-dealt-units-null/report.md`. It needs Chris's group files. It would also show whether B3-behaviour's list follows failure types
   there: on H28's pools it does, and on H29's drives no link shows.
 - Do captions win only because the describer names the inserted object that defines each failure type? No check here tests it. Dealing the pairs into random units does not, with either deal, because the pairs of one type hold
