@@ -10,7 +10,7 @@ day unless marked.
 the 200 dealt pools reaches H29's +0.093. But the same two lists get +0.038 on average with random units, so read the lead beside that number and not beside 0.
 
 **The matched deal, added after.** The share to quote is now **0.0005**: 4 of 10,000 tries of a stricter deal reach +0.093, and their mean lead is +0.039. It replaces "0 of 200", because the
-deal behind the 200 tries was found too generous on the SimLingo pools. On the same drives the rival's own list shows no link to failure types beyond the deal ("The matched deal on H29's drives", below).
+deal behind the 200 tries was found too generous on the SimLingo pools. The stricter deal was preferred only after that was seen. On the same drives the rival's own list shows no link to failure types beyond the deal ("The matched deal on H29's drives", below).
 
 **Short answer from before that run.**
 
@@ -49,7 +49,7 @@ Each line has 200 tries. The locked read is 0.1646 for the captions against 0.07
 - **How often the word comes.** A fair 95% interval would give it in about 2.5% of tries without a signal. Lines 1 and 2 give it in 48% and 80%. H28's three pools gave 69 and 33 of
   600 for the same two lines, so its rate does not carry over to H29's drives. Why the two differ was not looked for.
 - **A named test for the size.** As a one-sided permutation test (deal the failing pairs into units again and count the leads that reach the real one), line 2 gives a share of at
-  most 1 in 201. It holds for these 16 pairs, these two lists and these unit sizes. **Matched deal, added after:** quote 0.0005 of 10,000 tries in its place (next section).
+  most 1 in 201. It holds for these 16 pairs, these two lists and these unit sizes. **Matched deal, added after:** quote the share of 0.0005 (4 of 10,000 tries) in its place (next section).
 - **What the dealing changes.** With random units the captions' mean score is 0.106 in place of 0.165. B3-behaviour's is 0.068 in place of 0.072, so its list
   scores about the same whether the units are failure types or not.
 

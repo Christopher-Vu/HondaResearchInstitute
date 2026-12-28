@@ -15,9 +15,9 @@ highest +0.075. As a one-sided permutation test that is a share of at most 1 in 
 beside 0. The describer can still have earned it by naming the inserted object (`rehearsal-check/report.md`, where the rule for reading this run was public before it ran).
 
 **A stricter deal gives the same reading (post hoc, added on 2026-12-28 after a run at 05:05 PST).** The deal behind those 200 tries keeps each unit's number of failing pairs but not of failing
-drives, and D63 found it too generous on the SimLingo pools (`results/h21/d63-dealt-units-null/report.md`, section 4). The matched deal keeps both, so it is the safer read. 4 of its 10,000 tries reach +0.093, a
+drives, and D63 found it too generous on the SimLingo pools (`results/h21/d63-dealt-units-null/report.md`, section 4). The matched deal keeps both, so it is the safer read, but it was preferred only after that was seen. 4 of its 10,000 tries reach +0.093, a
 share of **0.0005**, and their mean lead is +0.039. By the rule that was public before the run, lists with no link to failure types rarely give such a lead. Quote this share in place of "0 of 200". The same run
-shows that B3-behaviour's own score, 0.072, is no better than its mean on dealt units, 0.069 (share 0.37), while the captions' 0.165 is far above theirs, 0.107 (0.0001). So on these drives the rival's list
+shows that B3-behaviour's own score, 0.072, is no better than its mean on units of the first deal, 0.069 (share 0.37), while the captions' 0.165 is far above theirs, 0.107 (0.0001). So on these drives the rival's list
 shows no link to failure types beyond the deal, which does not show that it has none.
 
 TF++'s test pool gave +0.103 [0.033, 0.143] (`docs/research/comparison-table.md`), so the fresh lead is 0.010 smaller.

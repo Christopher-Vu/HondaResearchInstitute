@@ -10,7 +10,7 @@
 3. **How the check failed.** When units keep their real number of failing drives and have no link to types, a
    share of 0.05 or less came in 3% to 20% of tries, not 5%. It is worst on seeds 27 to 31. A stricter deal that keeps the number of drives gives 11 of 18 and 1 of 8.
 4. **H29, added after this report.** The stricter deal was run once on H29's TF++ drives at 05:05 PST, under the rule at the end of this report. 4 of 10,000 tries reach its caption lead of +0.093 over B3-behaviour (share
-   0.0005). By that rule, lists with no link to failure types rarely give such a lead ("The run on H29's drives", below).
+   0.0005). By that rule, lists with no link to failure types rarely give such a lead ("The run on H29's drives", below). The stricter deal was preferred only after the failure in point 3 was seen.
 
 **No locked word changes:** H27 stays `no_conclusion`, H28 `not_shown`, H29 `replicates`. m23 stays frozen and nothing is chosen here. H21b chose m23, so
 nothing on it is evidence. No correction is made for the number of cells: with no link anywhere, about 1.3 of the 26 would read `above`.
@@ -146,7 +146,7 @@ line gives the 1194 routes, 340 failing, 5 units and 16 failing pairs that the r
 | Captions over B3-infraction, top-10 | +0.130 | +0.068 | 29 | 0.0030 | 0.012 | 0.019 |
 
 - **By the rule, for the first row only:** the matched share is 0.0005, so lists with no link to failure types rarely give such a lead. The matched deal's mean is +0.039.
-- **Alone, B3-behaviour does not follow the types there** beyond what the deal gives: 0.072 against 0.069, share 0.37 (main deal). On H28's three pools it does (section 3). Captions (0.165 against 0.107, 0.0001)
+- **Alone, B3-behaviour shows no link to the types there** beyond the deal: 0.072 against 0.069, share 0.37 (main deal). On H28's three pools it shows one (section 3). Captions (0.165 against 0.107, 0.0001)
   and B3-infraction (0.115 against 0.085, 0.0004) do on H29 too. A share of 0.37 does not show that behaviour's list has no link.
 - **Captions over B3-infraction is not a win.** The word differs between deals, and the interval includes 0.
 - **H29 and H28 read differently here too:** H28's primary pool stays `not above dealt units` (matched share 0.466). No test compares the two.
