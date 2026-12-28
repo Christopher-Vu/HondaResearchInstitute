@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 02:52 (H29 read: `replicates`; checked)
+Last updated: 2026-12-28 PT 03:21 (H29 read: `replicates`, checked; D62 and review r68 landed)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -42,7 +42,10 @@ places that add almost nothing (two near copies, two one-route groups) the lead 
 core-hours, about 1,640 SU (estimate) of the 2,300 approved. H28 on SimLingo stays `not_shown`. The mock paper and `research/findings.md` carry
 both. Not published: anything by failure type, captions and group names. Jerry allowed the private read on 2026-12-27; Chris has not answered.
 An audit of the data path from drives to score found no error. The laptop workers are stopped by the command-line plan's weekly limit until
-2027-01-01 21:00 PT. **Next:** the same list check on the three test pools (needs Chris's group files). Chris's yes or no on a table by type. The control and the power check need Chris's files.
+2027-01-01 21:00 PT. D62 (`results/h21/d62-wasted-list-places/report.md`, post hoc, measured) ran the list check on the five stored SimLingo pools: behaviour
+wastes one to four of its ten places there, H28's caption lead without them is +0.007 [-0.029, 0.049], and no locked word changes. Review r68
+(`results/h21/review-20261228-r68.md`) put H29's limits in the mock paper's abstract and Finding 1; the paper has 33 pages, the body ends on page 9, and it now counts
+at least 27 looks at H28's pool (D62 is the 27th). **Next:** the same list check on the three test pools (needs Chris's group files). Chris's yes or no on a table by type. The control and the power check need Chris's files.
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the
 caption row leads B3-behaviour by +0.021 [-0.027, 0.062], and by +0.023 [-0.014, 0.067] with a second set of descriptions (post hoc,
@@ -77,8 +80,8 @@ from 53 to 54. It raised the count of looks at H28's pool to at least 20
 (code audit r47's 19 and the post hoc D54), of which the 14 on the locked lead all include 0 and 16 put some other interval above 0,
 named what was in view when each look was chosen, applied code audit r47's lines that touch printed sentences, and marked a per-run
 note of the post hoc D48 as added beyond its plan. Review r62 (`results/h21/review-20261226-r62.md`, 1a35f84e) has landed: it
-put the post hoc D55 in Appendix E, so the mock paper now counts 55 reported post hoc checks and at least eight more that it does
-not report, and gave the post hoc D54's sentence code audit r48's corrections ("just above the random floor", the answer scoped
+put the post hoc D55 in Appendix E, so the mock paper then counted 55 reported post hoc checks and at least eight more that it did
+not report (60 and at least ten more on 2026-12-28), and gave the post hoc D54's sentence code audit r48's corrections ("just above the random floor", the answer scoped
 to the row's level). After ledger rows for code audit r48's second random stream (look 21) and the post hoc D55 (look 22), it
 raised the count of looks at H28's pool to at least 22, of which the 14 on the locked lead all include 0 and 16 put some other
 interval above 0. It settled that a null's "above every null draw" is not above 0, because it is not an interval on a contrast,

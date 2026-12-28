@@ -19,6 +19,11 @@ and the files tagged inline. This file only says what they mean together; every 
    places add almost nothing, and without them the lead is +0.048 [-0.033, 0.126] (`results/h29/rival_places.py`).
    The routes are the test pool's, and the describer may name the inserted object. H28 and H29 read
    differently, which does not show that the models differ. The table by type is private until Chris agrees.
+   Post hoc (D62, protocol 7a91cbdc, measured, `results/h21/d62-wasted-list-places/report.md`; it is in the NeurIPS mock paper): by the
+   rule of H29's list check B3-behaviour wastes 1 to 4 of its ten places on the five SimLingo pools stored here, and m23 and captions
+   none. Without them 1 of the 4 leads over B3-behaviour that were above 0 no longer is (B3-infraction on seeds 30 and 31, now +0.031
+   [-0.001, 0.068]), and H28's caption lead goes from +0.021 to +0.007 [-0.029, 0.049]. No locked word changes, and the three test
+   pools are still unchecked.
    On five fresh SimLingo seeds (27 to 31, H28, locked first) the lead is +0.021 [-0.027, 0.062], `not_shown`, and a second set of
    descriptions (post hoc, plan locked first) gives +0.023 [-0.014, 0.067]. H28 does not show that this lead differs from the
    test pool's +0.038 [0.006, 0.077], and it covers SimLingo only. Without PedestriansOnRoad, the unit that carries m23's fresh
@@ -98,7 +103,7 @@ and the files tagged inline. This file only says what they mean together; every 
    behaviour (point numbers). This says nothing on whether the lead is real: H28 stays `not_shown` (+0.021 [-0.027, 0.062]).
    Post hoc and descriptive (D55, protocol 83e6b9a6, measured, `results/h21/d55-h28-rival-size-null/report.md`; recounted by
    code audit r49, `results/h21/code-audit-20261226-r49.md`; not a significance test; review r62 put it in the NeurIPS mock
-   paper, which now counts 55 reported post hoc checks and at least eight more that it does not report): B3-behaviour and
+   paper, which on 2026-12-28 counts 60 reported post hoc checks and at least ten more that it does not report): B3-behaviour and
    B3-infraction also score above every one of 10,000 random relabellings that keep their own groups' places, sizes and
    overlaps on every seed, with the routes held fixed. Their nulls have medians 0.069 and 0.073 (the middle 95% of draws lie
    between 0.063 and 0.082, and between 0.065 and 0.084), against real rows of 0.147 and 0.168, and the caption row's null
@@ -441,7 +446,12 @@ and the files tagged inline. This file only says what they mean together; every 
 - Does the caption lead differ between fresh TF++ drives (H29) and fresh SimLingo drives (H28)? No test compares the two models.
   Does it hold on fresh UniAD drives, or on routes outside the test pool? No such test has run.
 - How much of Finding 1's lead on the three test pools rests on places in B3-behaviour's list that add almost nothing (near copies and
-  one-route groups)? On H29's pool four of its ten places do, and without them the lead's interval includes 0 (`results/h29/rival_places.py`, post hoc). The test pools need Chris's group files.
+  one-route groups)? On H29's pool four of its ten places do, and without them the lead's interval includes 0 (`results/h29/rival_places.py`, post hoc).
+  The stored SimLingo pools are done (D62, post hoc, `results/h21/d62-wasted-list-places/report.md`): one to four of its ten places do, and
+  H28's caption lead without them is +0.007 [-0.029, 0.049]. The three test pools still need Chris's group files.
+- Why does H29's random-group check read `replicates` on made-up drives that hold no signal? In a rehearsal where neither row held a signal it
+  gave that word 20 times out of 20 (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`, "Random groups"), and no committed file
+  records the reason. On real drives it never did: 0 of 120 on H28's three pools and 0 of 80 on H29's (`results/h29/report.md`).
 - Is D60's interval for d, the gap between two methods' margins over random groups of their own shape, too narrow? Not when the true d is 0
   (D61, post hoc, `results/h21/d61-d-interval-coverage/report.md`): it holds 0 in 0.9775 to 1.0000 of 400 simulated pools in all 16 cells. Coverage
   at another true d is not measured.
