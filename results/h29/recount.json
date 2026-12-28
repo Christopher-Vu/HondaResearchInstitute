@@ -1,0 +1,299 @@
+{
+ "coverage": {
+  "planned": 1200,
+  "scored": 1194,
+  "lost": 6,
+  "lost_because_skipped_or_null": 6,
+  "failing": 340,
+  "failing_generalisation": 217,
+  "failing_base": 123,
+  "failing_without_frames": 0,
+  "27 pairs_planned": 324,
+  "27 pairs_scored": 324,
+  "27 pairs_failing": 217,
+  "73 pairs_planned": 876,
+  "73 pairs_scored": 870,
+  "73 pairs_failing": 123,
+  "seed_parts_below_80_percent": 0,
+  "by_seed": [
+   {
+    "seed": 113,
+    "part": "27 pairs",
+    "planned": 54,
+    "scored": 54,
+    "failing": 37,
+    "below": false
+   },
+   {
+    "seed": 113,
+    "part": "73 pairs",
+    "planned": 146,
+    "scored": 144,
+    "failing": 18,
+    "below": false
+   },
+   {
+    "seed": 114,
+    "part": "27 pairs",
+    "planned": 54,
+    "scored": 54,
+    "failing": 32,
+    "below": false
+   },
+   {
+    "seed": 114,
+    "part": "73 pairs",
+    "planned": 146,
+    "scored": 145,
+    "failing": 19,
+    "below": false
+   },
+   {
+    "seed": 115,
+    "part": "27 pairs",
+    "planned": 54,
+    "scored": 54,
+    "failing": 37,
+    "below": false
+   },
+   {
+    "seed": 115,
+    "part": "73 pairs",
+    "planned": 146,
+    "scored": 146,
+    "failing": 23,
+    "below": false
+   },
+   {
+    "seed": 116,
+    "part": "27 pairs",
+    "planned": 54,
+    "scored": 54,
+    "failing": 36,
+    "below": false
+   },
+   {
+    "seed": 116,
+    "part": "73 pairs",
+    "planned": 146,
+    "scored": 143,
+    "failing": 23,
+    "below": false
+   },
+   {
+    "seed": 117,
+    "part": "27 pairs",
+    "planned": 54,
+    "scored": 54,
+    "failing": 38,
+    "below": false
+   },
+   {
+    "seed": 117,
+    "part": "73 pairs",
+    "planned": 146,
+    "scored": 146,
+    "failing": 17,
+    "below": false
+   },
+   {
+    "seed": 118,
+    "part": "27 pairs",
+    "planned": 54,
+    "scored": 54,
+    "failing": 37,
+    "below": false
+   },
+   {
+    "seed": 118,
+    "part": "73 pairs",
+    "planned": 146,
+    "scored": 146,
+    "failing": 23,
+    "below": false
+   }
+  ]
+ },
+ "rival_groups": {
+  "B3-behaviour": {
+   "kept_failures_in_no_group": 0,
+   "not_failing": 0
+  },
+  "B3-infraction": {
+   "kept_failures_in_no_group": 0,
+   "not_failing": 0
+  }
+ },
+ "types_with_no_scored_base_twin": 0,
+ "grouping": {
+  "groups_per_run": [
+   10,
+   9,
+   9,
+   9,
+   10,
+   9
+  ],
+  "routes_in_no_group_per_run": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "routes_in_no_group_of_any_run": 0,
+  "placed_but_not_a_kept_failure": 0,
+  "runs_out_of_rank_order": 0
+ },
+ "primary": {
+  "units": 5,
+  "failing_pairs": 16,
+  "pairs_drawn": 100,
+  "caption": 0.16461055648213285,
+  "rival": 0.07186943679991939,
+  "difference": 0.09274111968221346,
+  "interval": [
+   0.03372899069033818,
+   0.14705577356639726
+  ],
+  "per_run": [
+   0.15155853470979697,
+   0.1656139631579102,
+   0.164959662049589,
+   0.1642614509146767,
+   0.175669279197505,
+   0.1609040018127143
+  ]
+ },
+ "word": "replicates",
+ "secondary": {
+  "1 the test pool's six units": {
+   "units": 6,
+   "failing_pairs": 17,
+   "pairs_drawn": 100,
+   "caption": 0.14486283433552477,
+   "rival": 0.06325837369507521,
+   "difference": 0.08160446064044956,
+   "interval": [
+    0.03209294682382193,
+    0.12756741850917658
+   ],
+   "per_run": [
+    0.1360941005622577,
+    0.14610280405609324,
+    0.14512684052786662,
+    0.14459882814318295,
+    0.15238753866106017,
+    0.14192349050683786
+   ]
+  },
+  "3 best match in any order": {
+   "units": 5,
+   "failing_pairs": 16,
+   "pairs_drawn": 100,
+   "caption": 0.2638907799190058,
+   "rival": 0.16367672347517492,
+   "difference": 0.10021405644383086,
+   "interval": [
+    -0.03578167201061052,
+    0.2325634647634537
+   ],
+   "per_run": [
+    0.23259469317498768,
+    0.2781956513041145,
+    0.2739011660382628,
+    0.2620915374947633,
+    0.2656900223432482,
+    0.2597935153082212
+   ]
+  },
+  "5 the 73 pairs alone": {
+   "units": 4,
+   "failing_pairs": 9,
+   "pairs_drawn": 73,
+   "caption": 0.22198292669510689,
+   "rival": 0.111815441069564,
+   "difference": 0.11016748562554289,
+   "interval": [
+    -0.01858012622072236,
+    0.201981942010848
+   ],
+   "per_run": [
+    0.21536717016555723,
+    0.22668072889290908,
+    0.223603805815986,
+    0.2169137717121588,
+    0.23167183622828785,
+    0.22036204757422778
+   ]
+  },
+  "6 minus B3-infraction": {
+   "units": 5,
+   "failing_pairs": 16,
+   "pairs_drawn": 100,
+   "caption": 0.16461055648213285,
+   "rival": 0.11495965300287922,
+   "difference": 0.04965090347925363,
+   "interval": [
+    -0.004922132449996819,
+    0.09328769960662425
+   ],
+   "per_run": [
+    0.15155853470979697,
+    0.1656139631579102,
+    0.164959662049589,
+    0.1642614509146767,
+    0.175669279197505,
+    0.1609040018127143
+   ]
+  },
+  "7 the second descriptions": {
+   "units": 5,
+   "failing_pairs": 16,
+   "pairs_drawn": 100,
+   "caption": 0.16519946183629208,
+   "rival": 0.07186943679991939,
+   "difference": 0.0933300250363727,
+   "interval": [
+    0.03231441050850386,
+    0.1442805882894401
+   ],
+   "per_run": [
+    0.15906086425894722,
+    0.17133805941363697,
+    0.17779935981719805,
+    0.14210785844738555,
+    0.17179426234962225,
+    0.15052537242572478
+   ],
+   "word": "replicates"
+  }
+ },
+ "grouping_second": {
+  "groups_per_run": [
+   10,
+   10,
+   9,
+   9,
+   9,
+   10
+  ],
+  "routes_in_no_group_per_run": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "routes_in_no_group_of_any_run": 0,
+  "placed_but_not_a_kept_failure": 0,
+  "runs_out_of_rank_order": 0
+ },
+ "if_emptied_groups_gave_up_their_place": {
+  "primary": 0.09274111968221346,
+  "5": 0.11016748562554289,
+  "6": 0.04965090347925363
+ }
+}

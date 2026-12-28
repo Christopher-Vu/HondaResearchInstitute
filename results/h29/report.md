@@ -1,0 +1,95 @@
+# H29: captions on fresh TransFuser++ drives
+
+**Locked result: `replicates`.** With fresh traffic seeds on 100 of the test pool's Fail2Drive pairs, and captions sent through
+`claude -p` instead of the test pool's Batch API, TF++'s caption row beats B3-behaviour again. The caption row minus B3-behaviour is
+**+0.093 [0.035, 0.146]** (seeds 113 to 118; 1,194 routes, 340 failing; 5 units with 16 failing pairs behind them). Protocol lock
+fddd4684, input hashes 0ee1655c, raw result 92e779d8, read once on 2026-12-28 at 01:58 PST. All numbers here are measured unless marked.
+
+**H28 beside it:** on five fresh SimLingo seeds the same row's word is `not_shown`, +0.021 [-0.027, 0.062] (`results/h28/report.md`). So
+the lead held on fresh drives of one model and is not shown on the other. The two words do not show that the models differ.
+
+TF++'s test pool gave +0.103 [0.033, 0.143] (`docs/research/comparison-table.md`), so the fresh lead is 0.010 smaller.
+
+**The caption row is not shown to beat the infraction log.** Against B3-infraction, which groups failures by the logged infraction type,
+the lead is +0.050 [-0.006, 0.094]. On TF++'s test pool the two were also tied.
+
+## Main read and planned secondaries
+
+Only the first row decides the word.
+
+| Read | Caption | Rival | Difference | Units, failing pairs |
+|---|---:|---:|---|---|
+| **Primary: minus B3-behaviour** | 0.165 | 0.072 | **+0.093 [0.035, 0.146]** | 5, 16 |
+| 1. The test pool's six units, held fixed | 0.145 | 0.063 | +0.082 [0.034, 0.125] | 6, 17 |
+| 2. Equal-size groups averaged over their orders | 0.161 | 0.072 | +0.089 [0.034, 0.143] | 5, 16 |
+| 3. Best match among ten groups, in any order | 0.264 | 0.164 | +0.100 [-0.029, 0.234] | 5, 16 |
+| 4. Each unit left out, lowest of 5 | 0.154 | 0.076 | +0.078 [0.023, 0.127] | 4, 14 |
+| 5. The 73 pairs of closed-loop round 2 alone | 0.222 | 0.112 | +0.110 [-0.015, 0.200] | 4, 9 |
+| 6. Minus B3-infraction | 0.165 | 0.115 | +0.050 [-0.006, 0.094] | 5, 16 |
+| 7. Second set of descriptions | 0.165 | 0.072 | +0.093 [0.034, 0.143] | 5, 16 |
+
+- **No single unit carries the lead.** None of the five leave-one-out intervals includes 0. In H28 the lead was gone without either of two units.
+- **The second set of descriptions gives the same word**, so the reading does not come from one lucky set.
+- **Three secondaries include 0:** the order-free score, the 73 pairs alone, and the lead over B3-infraction. The first two have leads as
+  large as the primary one but wider intervals. The 73 pairs leave out 27 pairs that hold 217 of the 340 failures, so only 9
+  failing pairs stand behind that read.
+
+## Coverage
+
+| Item | Count |
+|---|---:|
+| Planned routes | 1,200 |
+| Scored | 1,194 |
+| Lost, because the scenario never started | 6 |
+| Drives that crashed at first | 14 |
+| Driven once more, all valid | 8 |
+| Failing routes | 340 (217 with the unseen situation, 123 base twins; by chance the 27 and the 73 pairs also split 217 to 123) |
+| Failing routes without frames | 0 |
+| Failing routes with fewer than 4 frames | 8 (1 frame each) |
+
+The 14 crashed drives are the 6 lost routes and the 8 driven again. The 8 had simulator faults (a CARLA crash, or an evaluator that froze or
+went silent). None of the 1,186 outcomes from the first export changed in the final one.
+
+## Checks
+
+- **Second count** (`recount.py`, `recount.json`): a program written from the plan's text by an agent that had not opened the scorer, with
+  its own 20,000 draws. It gives the same scores and +0.093 [0.034, 0.147], so the same word. It also gives the same word on the second
+  descriptions, and the same differences for secondaries 1, 3, 5, 6 and 7. Its intervals for 3, 5 and 6 include 0 too.
+- **Random groups** (`random_groups.py`): groups of the real sizes filled with random failing routes were called `replicates` 0 times out of 40
+  for each set of descriptions. Their mean lead is -0.015. So the group sizes alone do not produce this result.
+- **Emptied groups:** if a group that loses all its routes gives up its place, the primary number is still +0.093.
+- **Markers:** an agent looked at the last frame of 29 failing routes. None shows a route line, trigger box or debug text.
+- **Grey frames:** on flat grey frames the describer said that nothing could be identified.
+- **Calls:** round 1 took 344 describing calls for 340 answers and 6 grouping calls. Round 2 took 343 and 6. The extra 7 calls repeat
+  questions whose first answer did not have the asked-for form. No call ended in an error, no answer lacks a logged call, no pass was
+  stopped and no grouping was void. Every call reports `claude-opus-5-5` and no tools.
+- **Grouping:** 9 or 10 groups per run, 56 in round 1 and 57 in round 2. One route was left out of every group in one run of round 1.
+  No route was left out by all runs.
+- **Group names:** 38 of 56 and 39 of 57 match the frozen list of type synonyms.
+
+## Not run
+
+- **The power check** (gate 3) and **the control** need files that only Chris's account holds. So nobody has measured what the change from the
+  Batch API to `claude -p` does to the score.
+- **Secondary 5's other half**, the test pool cut to the same 73 pairs, needs the same files.
+- **A table by failure type** exists but is not published. Jerry allowed private scoring by type on 2026-12-27. Chris has not answered.
+
+## Cost
+
+The drives used 446.5 core-hours (measured), about 1,640 SU at 3.67 SU per core-hour (estimate). The two exports add 5.4 core-hours. The cap
+was 2,300 SU.
+
+## What this cannot show
+
+- The routes are the test pool's. Only the traffic is new, so this says nothing about new routes or other models.
+- The frames show the inserted object that defines each failure type, and about two thirds of the group names match a type word. The win can
+  mean that the describer named the object. It says nothing about the driving model's insides.
+- The lead rests on 16 failing pairs. The interval holds the groups, units and descriptions fixed, and the study's own check found no interval
+  method that is calibrated at 100 pairs when the rows are fit again (`results/h21/paired-gap-double-bootstrap/`).
+- The seeds, the shared fit, the installed packages and the route to the model all changed from the test pool. H29 cannot say what each did.
+- The totals of failing routes and the marker frames were seen before the captions were made. Nothing by type was.
+
+## Files
+
+`read.json` is the locked read, `recount.json` the second count, `inputs.txt` the hashes of every input, pushed before the read, and
+`tfpp-install.txt` the installed packages. Captions, group names, single-route files and the table by type stay off git.
