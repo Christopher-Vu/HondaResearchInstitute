@@ -24,6 +24,9 @@ known, so it is descriptive.
 - **A mistake found while writing up.** The command for pools that are not stored here chose the failure types after dropping routes, and the project's scoring chooses them before. It was fixed, with a test, before the run on
   H29. No number in the report used it.
 - **A second reader** recounted every SimLingo lead and share with their own program, and they agree. H29's run has no second count, because its drives are private.
+- **Second reader of these texts.** Another agent checked every changed number against the outputs. One was loose: the findings gave 4 of 10,000 deals as 0.05%, which is the share with the real lead counted in. The rest of the changes are wording: Section 4.1 of the mock paper, the page and the reports now say, beside the
+  4 in 10,000, that the stricter deal was preferred only after the first one had failed its check. The D63 report no longer says that B3-behaviour's list "does not follow" the types on H29's drives, only that no link shows. The
+  poster now says 4 of 10,000 *tries*, not "random types". The short side draft (`docs/mock-paper/main.tex`) still gives the older 200 tries.
 - **What it cannot show.** All drives of one type show the same inserted object, so this cannot tell a failure type from the object that defines it. It says nothing about the three test pools, on which the paper's first finding
   rests. They need Chris's group files, and the report ends with the commands.
 - **What changed.** No locked word changes. The mock paper's abstract, first finding, limits and appendix, the reports of H29 and D63, the findings, the research page and the poster now quote the stricter share. The paper prints 62 checks made

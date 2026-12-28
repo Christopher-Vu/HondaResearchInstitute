@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 05:17 (D63 landed: random failure types reach H29's lead in 4 of 10,000 tries of the stricter deal; H28's in 47%)
+Last updated: 2026-12-28 PT 05:28 (D63 landed and second-read: random failure types reach H29's lead in 4 of 10,000 tries of the stricter deal; H28's in 47%)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -47,8 +47,8 @@ An audit of the data path from drives to score found no error.
 `replicates` 20 times out of 20 is not in H29's drives. But the same rule gives that word there in 96 of 200 tries with no signal in either row, and in 160 of 200 with both real
 lists and the failing pairs dealt into random failure types. So the size of the lead carries the result. How often random types reach that size is now measured with a stricter deal, which also keeps each type's number of
 failing drives (D63, post hoc, `results/h21/d63-dealt-units-null/report.md`; the reading rule was public before the one run on H29's drives): 4 of 10,000 tries reach +0.093 (share 0.0005), with a mean lead of
-+0.039. That replaces "0 of 200", whose deal failed a planned calibration check on the SimLingo pools. Two limits: on H29's drives B3-behaviour alone scores no better than on random types (0.072 against 0.069), so
-the rival is weak there, and no check tests whether the describer only names the inserted object. On H28's primary pool random types reach the caption lead in 47% of tries, so it stays `not_shown`. The laptop workers are stopped by the command-line plan's weekly limit until
++0.039. That replaces "0 of 200", whose deal failed a planned calibration check on the SimLingo pools; the stricter deal was preferred only after that was seen. Two limits: on H29's drives B3-behaviour alone scores no better than on random types (0.072 against 0.069), so
+the rival is weak there, and no check tests whether the describer only names the inserted object. On H28's primary pool random types reach the caption lead in 47% of tries. Its locked word stays `not_shown`. The laptop workers are stopped by the command-line plan's weekly limit until
 2027-01-01 21:00 PT. D62 (`results/h21/d62-wasted-list-places/report.md`, post hoc, measured) ran the list check on the five stored SimLingo pools: behaviour
 wastes one to four of its ten places there, H28's caption lead without them is +0.007 [-0.029, 0.049], and no locked word changes. Review r68
 (`results/h21/review-20261228-r68.md`) put H29's limits in the mock paper's abstract and Finding 1; the paper has 34 pages, the body ends on page 9, and it now counts
