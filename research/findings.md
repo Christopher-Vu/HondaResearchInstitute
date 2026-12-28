@@ -469,19 +469,19 @@ and the files tagged inline. This file only says what they mean together; every 
 - Is Finding 1's lead smaller on fresh SimLingo drives, or only noisier? H28's interval allows no real change. A top-10 caption score on
   the three test pools would show whether the caption reading depends on the metric (review r50, concern 333); on H28's pool
   it does (D48, post hoc: only top-10 puts the lead above 0), and on H29's pool it does the other way round (the planned top-10 read, +0.100
-  [-0.029, 0.234], includes 0). This needs the caption groups from Savio.
+  [-0.029, 0.234], includes 0). This needs the caption groups from Savio (D66, below).
 - Does the caption lead differ between fresh TF++ drives (H29) and fresh SimLingo drives (H28)? No test compares the two models.
   Does it hold on fresh UniAD drives, or on routes outside the test pool? No such test has run.
 - How much of Finding 1's lead on the three test pools rests on places in B3-behaviour's list that add almost nothing (near copies and
   one-route groups)? On H29's pool four of its ten places do. Without them the lead's interval includes 0 (`results/h29/rival_places.py`, post hoc), though only 0.014 of matched deals reach that lead.
   The stored SimLingo pools are done (D62, post hoc, `results/h21/d62-wasted-list-places/report.md`): one to four of its ten places do, and
-  H28's caption lead without them is +0.007 [-0.029, 0.049]. The three test pools still need Chris's group files.
+  H28's caption lead without them is +0.007 [-0.029, 0.049]. The three test pools still need Chris's group files (D66, below).
 - How often does the rule put a lead over B3-behaviour above 0 on the three test pools when there is no signal? It is not measured there, and Finding 1 rests on the same score,
   interval and rival. The rate changes with the pool: 69 of 600 tries on H28's three pools and 96 of 200 on H29's (random captions against B3-behaviour's list with its routes
-  shuffled). With both real lists and random units it is 33 of 600 and 160 of 200 (post hoc, `results/h29/rehearsal-check/report.md`). `real_pool.py` in that folder would measure it, but it needs Chris's group files.
+  shuffled). With both real lists and random units it is 33 of 600 and 160 of 200 (post hoc, `results/h29/rehearsal-check/report.md`). `real_pool.py` in that folder would measure it, but it needs Chris's group files (D66, below).
 - How often do random units reach the caption lead on the three test pools? H28's primary pool and H29's drives are done (D63, post hoc): 47% of matched deals, and a share of 0.0005 over every one. The test pools, which carry Finding 1, are not. The commands, the
   files and the reading rule, fixed before any test pool is read, are at the end of `results/h21/d63-dealt-units-null/report.md`. It needs Chris's group files. It would also show whether B3-behaviour's list follows failure types
-  there: on H28's pools it does, and on H29's drives no link shows.
+  there: on H28's pools it does, and on H29's drives no link shows. D66 (below) replaces those commands with one.
 - Do captions win only because the describer names the inserted object that defines each failure type? Still open. D64 (post hoc, item 1) is the one check of it. On SimLingo the descriptions follow the types without the words for things and vehicles, but captions are not shown to win there. On TF++, where they do win, the
   test cannot tell, and the lead of groups made from the words is not shown once those words are cut. Groups made from those words alone do about as well as the full text on both. On SimLingo's 21 pairs whose base twins (the same routes without the inserted object) fail too, the twins' words for things do about as well
   as the pairs' own. So the good score of those words alone does not show that the inserted object's name does it (code audit r57). A firmer answer needs new descriptions that leave the object out (D65, next item), or the same test on the three test pools, whose descriptions are with
@@ -494,4 +494,7 @@ and the files tagged inline. This file only says what they mean together; every 
   simulated pools in all 16 cells. Coverage at another true d is not measured, and H27's stored interval against B3-behaviour is unlike the simulated ones,
   mostly because of a group of one route that the swaps break up.
 - Does breaking ties in caption group size by name move the caption row on the three test pools? On H28 the reverse order
-  takes the lead from +0.021 to +0.016 and changes no word (code audit r37, post hoc). This also needs the test pools' groups from Savio.
+  takes the lead from +0.021 to +0.016 and changes no word (code audit r37, post hoc). This also needs the test pools' groups from Savio (D66, next item).
+- **D66 is a plan and one command for the five questions above that need Chris's group files** (`docs/research/experiments/d66-test-pool-checks/protocol.md`, `results/h21/d66-test-pool-checks/run.py`): random units, the rule's rate
+  without a signal, the places that add almost nothing, ties, and the top-10 score. It has not been run on any test pool, and only Chris can run it or share the files. What each answer changes in the mock paper is written down before
+  any of them is known. On UniAD the random-unit check will most likely give no reading, because its two types have only five route pairs each. D66 needs no descriptions, so it says nothing about the inserted object's name (D64).

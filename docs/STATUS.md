@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 12:22 (consistency round 19 traced about 2,400 printed claims and fixed 39 sentences, none of them a score, and a second reader corrected some of the fixes; before that, code audit r57 kept D64 and both of its words, D65 stays a draft plan with the advice not to run it, and its power estimate is look 33 at H28's pool; review r70 scores the mock paper 4 of 10)
+Last updated: 2026-12-28 PT 13:55 (D66 is planned and waits for Chris: one command for five checks of Finding 1 on the test pools, nothing read; before that, consistency round 19 traced about 2,400 printed claims and fixed 39 sentences, none of them a score, and a second reader corrected some of the fixes; before that, code audit r57 kept D64 and both of its words, D65 stays a draft plan with the advice not to run it, and its power estimate is look 33 at H28's pool; review r70 scores the mock paper 4 of 10)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -28,6 +28,8 @@ Last updated: 2026-12-28 PT 12:22 (consistency round 19 traced about 2,400 print
   needs BRC to add you. Configs still use `ic_cdss170fall`.
 - [ ] **H29:** say whether a table by failure type may be published. For the control and the power check, share the TF++ test pool's caption
   frames, its mapping and the four files of step 1 (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`, "Who does what").
+- [ ] **D66:** run one command on the three test pools, or share the files that it names, and say whether its output (totals only) may be published. Plan, files and command:
+  `docs/research/experiments/d66-test-pool-checks/protocol.md`. Nothing has been read there.
 - [ ] Rotate the Anthropic API key (captioning is done; ~$17.70 of $70 spent).
 
 ---
@@ -67,7 +69,8 @@ and r69 lists about five that could be cut, which is Jerry's decision. Cite audi
 **Review r70 scores the mock paper 4 of 10** (`results/h21/review-20261228-r70.md`; soundness 2, presentation 2, contribution 2, confidence 4). Applied: 477 to 484, but not the shortening of page-long appendix paragraphs, which needs r69's cuts. For 483, two newer papers (SRP, arXiv 2610.37299, and Janus, 2606.09046) were read in full and are cited in Section 2. The abstract is shorter, and says that behaviour is at chance on UniAD. Section 4.1 says that only SimLingo's test pool
 shows a caption lead over a rival known to work. Appendix B reports the DINOv2 trial, an image model without language (planned, SimLingo only), so the count of post hoc checks stays 63. The paper now has 36 pages, and its body still ends on page 9. The poster, the research page, the side draft and the findings say the same.
 **Jerry decides:** whether SRP and Janus stay cited (each is one sentence and one entry in `refs.bib`), whether to cite DINOv2, and whether to make r69's cuts. D65 would also need Jerry's yes, and the advice is no.
-**Next:** the list check, the no-signal check and D63's matched deal on the three test pools. All need Chris's group files, and D64's question there needs his descriptions; D63's commands and its reading rule are at the end of its report, and four things that a plan for D64's question should fix first are at the end of D64's report. Chris's yes or no on a table by type. The control and the power check need Chris's files.
+**Next:** D66 (`docs/research/experiments/d66-test-pool-checks/protocol.md`), a plan and one command for the list check, the no-signal check, D63's matched deal, ties and the top-10 score on the three test pools. Nothing was read, and it waits for Chris, who has the group files. On UniAD the matched deal will most likely
+give no reading, because its two types have five route pairs each. D64's question there needs his descriptions and is not part of D66; four things that a plan for D64's question should fix first are at the end of D64's report. Chris's yes or no on a table by type. The control and the power check need Chris's files.
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the
 caption row leads B3-behaviour by +0.021 [-0.027, 0.062], and by +0.023 [-0.014, 0.067] with a second set of descriptions (post hoc,

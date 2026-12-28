@@ -3,6 +3,25 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — D66: one command would put the missing checks on our main result, and it waits for Chris
+
+Our main result says that grouping a driving model's failures by a language model's descriptions of the camera pictures (**captions**) finds the benchmark's failure types better than grouping them by speed and logged faults
+(**behaviour**), on three test pools. A test pool is one driving model's 1,200 test drives. On newer drives we later found reasons for care: the rule that calls a lead real can also do so when there is nothing to find. Those checks never ran on the three test pools, because the groups are in Chris's cluster account.
+
+D66 is a [plan](research/experiments/d66-test-pool-checks/protocol.md) and [one command](../results/h21/d66-test-pool-checks/run.py) for that. **Nothing was read: no test pool was opened, and we do not know what the checks will say.** The plan fixes five checks, in this order: does a lead of this size also come when the failures are handed
+out to the failure types at random, how often does the rule fire without a signal, and does the lead stay without wasted places in behaviour's list, with ties broken the other way, and with the plan's second score. It also fixes, for every possible answer, which sentence of the mock paper changes. All five are
+earlier programs, used again. On H28's stored drives the command gives every stored number again, and it prints totals only.
+
+A second reader then tried to break the plan and changed four things before any run:
+
+- **On UniAD the first check could hardly say yes.** That pool has two failure types with five routes each, so there are few ways to hand the failures out. Of the 800 ways in which the published failure counts can lie on the routes, 172 would have forced a "no" whatever the groups hold. Such a pool now gets "no reading". This spares Finding 1 a "no" that
+  would have meant nothing, and it gives it no support either. "No reading" is also the most likely answer there.
+- **The second check's main count was called a rate "with no signal", and it is not.** It keeps the real groups and shuffles the failure types. On made-up drives a real link between groups and types raised it from 0 to as many as 200 of 200 tries. The paper will now print it beside the count with random groups, which a link does not move.
+- **Some answers had no sentence yet,** for example if no pool passes the first check. They have one now.
+- **Groups that name routes from another pool were dropped without a word.** The command now stops and says so.
+
+**Left open.** Chris has to run the command or share twelve files, and to agree before the output goes into a report. Whether captions only name the inserted object (D64) is not part of D66.
+
 ## 2026-12-28 — Consistency round 19: 39 sentences said something other than their source, and no score was wrong
 
 Seven readers followed the printed numbers, dates and claims of the mock paper back to the committed files they come from, and did the same for the texts that repeat them: the side draft, the findings, the status page, the research page and
