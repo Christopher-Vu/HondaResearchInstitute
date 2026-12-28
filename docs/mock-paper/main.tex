@@ -76,7 +76,8 @@ behaviour, at $+0.048$ $[0.010, 0.114]$, and of the other rows only the
 infraction log does, by a small margin. The caption row groups
 descriptions of camera frames, not activations. No activation method is shown
 to rank above behaviour, though the ties allow sizeable leads. A check added
-after the read finds that, on UniAD, no row clearly beats random groups, and
+after the read finds that, on UniAD, behaviour scores no better than random
+groups, no row clearly beats them, and
 % fact check 2026-12-24: "because" cut; results/h21/chance-floor/report.md states no cause
 the scores sit at the bottom of the metric's range. The results await an
 independent rescore. In a separate pre-registered test, PlanT~2.0 was retrained
@@ -281,6 +282,13 @@ to something that drives of one type share, which may be the road or the inserte
 is not shown to beat the infraction log ($+0.050$ $[-0.006, 0.094]$). Post hoc, the size of its
 lead over behaviour depends on four places in behaviour's list that add almost
 nothing (two near copies and two groups of one route): without them it is $+0.048$ $[-0.033, 0.126]$.
+% review 2026-12-28 r70, concern 477, post hoc: behaviour 0.95 times the floor on UniAD (results/h21/chance-floor/report.md, section C) and 2.10 on SimLingo's test pool (dashboard/src/data/transfer.json);
+% H29 0.0719 against 0.0781 on average over matched deals and 0.0687 over the main deal (results/h29/rehearsal-check/h29-exact-deal.txt); H28 0.147 against 0.096 (results/h21/d63-dealt-units-null/report.md, section 3); TF++'s test pool has no floor
+Post hoc, behaviour is a weak rival on two of these five pools: it is at chance on UniAD
+(Section~\ref{sec:chance}) and shows no clear link to the failure types on H29's drives. It
+works on SimLingo, where the lead is shown on the test pool and not on the fresh seeds, and
+TransFuser++'s test pool has no random floor. So only SimLingo's test pool shows a lead over a
+rival known to work.
 % measured: query-mean minus caption +0.001 [-0.082, 0.082] on UniAD; -0.055 [-0.096, -0.003] pooled primary (comparison-table.md, Final UniAD read, Reading)
 On UniAD alone it ties the two activation views: \code{query-mean} minus caption
 is $+0.001$ $[-0.082, 0.082]$. Pooled, it ranks above every other row. The
@@ -491,7 +499,8 @@ from chance.
 
 % fact check 2026-12-24: said the caption row "is the only method that ranks above behaviour on the blind model"; B3-infraction +0.015 [0.002, 0.042] does too (comparison-table.md, Final UniAD read); H28 as in Section 3 (results/h28/read-s27-31.json)
 The pre-registered caption row ranks above behaviour on the blind model, and of
-the other rows only the infraction log does, by small margins. The caption row
+the other rows only the infraction log does, by small margins. Behaviour is at
+chance there, so that is a low bar. The caption row
 reads camera frames through an outside model and not the driving model's
 activations, and on five fresh SimLingo seeds its lead is not shown again
 (H28), while on six fresh TransFuser++ seeds its interval lies above 0 (H29). No activation method is shown to rank above
