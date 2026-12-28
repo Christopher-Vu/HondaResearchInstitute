@@ -2,9 +2,9 @@
 
 Run from the repo root: PYTHONPATH=src python results/h21/factcheck-mock-20261227-f11/recount.py
 
-F9 judged main.tex at 9501cd68 and made no fix. The range here is PREV = 9501cd68 to BASE = eb670361 (origin/main): reviews
-r64 (7d79013c, ca03e491), r65 (c378d748) and r66 (52ebd261), and cite audits r49 to r52 (8bee6b35, 752df209, 5a2ec549,
-b2a5181b), which change no printed word. Reads main.tex at BASE with git show, so line numbers stay fixed while the working
+F9 judged main.tex at 9501cd68 and made no fix. The range here is PREV = 9501cd68 to BASE = fe082e93 (origin/main): reviews
+r64 (7d79013c, ca03e491), r65 (c378d748) and r66 (52ebd261), and cite audits r49 to r53 (8bee6b35, 752df209, 5a2ec549,
+b2a5181b, d3906261), which change no printed word. Reads main.tex at BASE with git show, so line numbers stay fixed while the working
 tree is edited. The helpers and ledger rows 1 to 23 are F9's code (results/h21/factcheck-mock-20261226-f9/recount.py); rows 24
 and 25 (review r66's looks: D58 and code audit r52's seed-52 stream) are added, and the post hoc count gains D57 and D59. Every
 claim asserts that its printed needles are on the named line or the next two printed lines. Each value is read from the
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-BASE = "eb670361"
+BASE = "fe082e93"
 PREV = "9501cd68"
 TEXFILE = "docs/mock-paper/neurips/main.tex"
 OUT = Path(__file__).with_name("claims.tsv")
@@ -563,6 +563,13 @@ S42, S6, SA, SEC, SEH, SG, STL, SCL = ("Section 4.2", "Section 6", "App. A", "Ap
                                        "App. H (Timeline)", "Checklist 7")
 
 
+def R(words):
+    """the one line of main.tex, printed or comment, that holds these words (raw TeX)"""
+    hits = [i + 1 for i, t in enumerate(TEX) if words in t]
+    assert len(hits) == 1, (words, hits)
+    return hits[0]
+
+
 def P(words):
     """the printed line that holds these words (raw TeX)"""
     hits = [n for n in PRINTED if words in TEX[n - 1]]
@@ -636,7 +643,7 @@ UA_UNITS = "two primary units, PedestriansOnRoad and RightConstruction" if \
     "PedestriansOnRoad, RightConstruction." in text("results/h21/chance-floor/report.md") else "?"
 judge(L1298, SA, s_1298, "UniAD: caption above B3-behaviour at the point on both primary units (PedestriansOnRoad, RightConstruction)",
       ["at the point, on both UniAD units"], f"caption {ua_cap}, behaviour {ua_beh}; {UA_UNITS}",
-      f"{CT}:30; {CT}:37; results/h21/chance-floor/report.md:59; main.tex:2358 (units with 16 and 11 failing routes)",
+      f"{CT}:30; {CT}:37; results/h21/chance-floor/report.md:59; main.tex:{R('UniAD units with 16 and 11 of 837 failing routes')} (units with 16 and 11 failing routes)",
       all(c > b for c, b in zip(ua_cap, ua_beh)) and UA_UNITS != "?", "read",
       "Wall (caption 0.15, behaviour 0.07) is not a primary UniAD unit and has no floor (chance-floor/report.md:168)")
 pt_rows = ct[95:103]
@@ -658,7 +665,7 @@ judge(L1298, SA, s_1298, "both at chance on RightConstruction: a large share of 
       "report: 'caption ... is at chance on RightConstruction'",
       f"{CF}:{rc_head + 3}-{rc_head + 14}; {tline(CF, 'is at chance on RightConstruction')}",
       len(rc_rows) == 12 and min(cap_sh) > 0.05 and min(beh_sh) > 0.05, "read",
-      "Section 4.2 already prints caption's 53% to 62% there (main.tex:926)")
+      f"Section 4.2 already prints caption's 53% to 62% there (main.tex:{R('which 53\\% to 62\\% of draws reach')})")
 
 # ================================================================ Appendix E, H28: the count passage (r66)
 L1801 = P("an eleventh, D58, splits D54's and D55's margins")
@@ -750,7 +757,7 @@ quote(L1941, SEH, s_1941, "the locked sentences name 'random groups', and R is t
       f"the floor: {tline(H27PR, 'null 2 best-size mean')}")
 quote(L1941, SEH, s_1941, "the floor's groups are disjoint and of one size (null 2: 10 disjoint random axes of s failing routes each)",
       ["are the floor's, disjoint and of one size"], CF, ["10 disjoint random axes of s failing routes each"],
-      "main.tex:1369 prints the same definition in Appendix C")
+      f"main.tex:{R('Null~2 draws 10 disjoint axes of')} prints the same definition in Appendix C")
 L1942 = P("Post hoc (D57), planned after this reading")
 s_1942 = ("Post hoc (D57), planned after this reading and many checks of H27 were known, random members from the same seed fill each "
           "H27 row's own groups instead, with each group's place, size and overlaps with the others kept on every seed, as in D55 above.")
@@ -764,7 +771,7 @@ judge(L1942, SEH, s_1942, "planned: protocol committed alone before run.py and r
 quote(L1942, SEH, s_1942, "same-seed members fill each row's own groups; place, size and overlaps kept on every seed (D55's class rule)",
       ["with each group's place, size and overlaps with the others kept on every seed, as in D55 above"], D57PR,
       ["So every group keeps its place, its route count on every seed and every overlap on every seed"],
-      "same-seed members: protocol.md:19-20; D55's class rule, imported through D56's run.py (tag at main.tex:1939)")
+      f"same-seed members: protocol.md:19-20; D55's class rule, imported through D56's run.py (tag at main.tex:{R('r64, concern 434 (decided: print)')})")
 L1943 = P("10{,}000 draws per row the seven null medians are 0.93 to 1.00 times the floor")
 s_1943 = "Over 10,000 draws per row the seven null medians are 0.93 to 1.00 times the floor."
 ratios = [v["null_median_over_B1"] for v in RD7.values()]
@@ -945,8 +952,8 @@ judge(L2825, SCL, "The 42 final intervals, those of the 57 reported post hoc che
       ["those of the 57 reported post hoc checks and at least ten unreported ones"], f"{COUNT_VALUE}; {UNREP_VALUE}", UNREP_SRC,
       COUNT_OK and UNREP_OK, "counted")
 
-# ================================================================ cite audits r49 to r52: no printed word changed
-CITES = {"r49": "8bee6b35", "r50": "752df209", "r51": "5a2ec549", "r52": "b2a5181b"}
+# ================================================================ cite audits r49 to r53: no printed word changed
+CITES = {"r49": "8bee6b35", "r50": "752df209", "r51": "5a2ec549", "r52": "b2a5181b", "r53": "d3906261"}
 CITE = {c: [x for x in git("show", "-U0", sha, "--", TEXFILE).splitlines() if x[:1] in "+-" and x[:3] not in ("+++", "---")
             and x[1:].strip() and not x[1:].lstrip().startswith("%")] for c, sha in CITES.items()}
 CITE_OK = not any(CITE.values())
