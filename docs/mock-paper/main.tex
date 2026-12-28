@@ -147,7 +147,8 @@ it ties or ranks below.
 The comparison plan was tagged \code{views-prereg-v1} on 2026-11-19, before any
 UniAD test-pool outcome was read.
 % measured: try count 216 -> 219 (docs/prereg-views.md, Rows)
-It added three new rows, which brought the project's count of scored
+% consistency r19 (2026-12-28): 216 were scored at the tag; the three new rows were not yet (docs/STATUS.md, 2026-11-19 ~12:30)
+It added three new rows, which brought the project's count of
 configurations from 216 to 219. It named an interim UniAD read and a final read,
 and it made the final read the result of record. Methods see no scenario
 label. Only the scorer holds each unit's failing routes.
@@ -156,14 +157,17 @@ label. Only the scorer holds each unit's failing routes.
 \label{sec:methods}
 
 Table~\ref{tab:methods} lists the eight rows of the comparison. Five read the
-driving model's activations. Two read only what a fleet logs, and one reads
+% consistency r19 (2026-12-28): the infraction counts are the simulator's, so "what a fleet logs" is the plan's reading, not a fact (neurips/main.tex, Section 3, Rows)
+driving model's activations. Two read only what the plan counts as fleet logs, and one reads
 camera frames through an outside model. Several rows share one recipe, which we
 call m03.
 % design: PCA 32, cuts 2, 3, 5, 10 axes (docs/paper/methods.tex, The core recipe, m03)
 It standardises one summary vector per route, keeps 32 principal components
 fit on all routes, builds a Ward tree~\cite{ward1963hierarchical} on the
-failing routes alone, and cuts the tree into 2, 3 and 5 clusters. The distinct
-clusters, largest first, become the axes, up to 10. Only the pass or fail
+% consistency r19 (2026-12-28): after 2, 3 and 5 the tree is cut at 6, 7, ... until 10 distinct clusters are listed, in cut order, largest first within a cut (axes_from_partitions in f2d-dev-simlingo/cache_methods.py; neurips/main.tex, Section 3)
+failing routes alone, and cuts the tree into 2, 3 and 5 clusters, then into 6, 7
+and so on until 10 distinct clusters are listed. These are the axes, in the
+order of the cuts and largest first within a cut. Only the pass or fail
 outcome is read, never a scenario label.
 
 \begin{table}[t]
@@ -174,7 +178,8 @@ outcome is read, never a scenario label.
 \toprule
 Row & What it reads & How it groups \\
 \midrule
-\code{caption} & The last 4 front-camera frames of each failing route,
+% consistency r19 (2026-12-28): the frames end at the failure, 1 s apart, not at the route's end (f2d-views-caption/protocol.md; docs/prereg-views.md, The caption row)
+\code{caption} & The last 4 front-camera frames before each failure, 1\,s apart,
   described by an outside vision-language model (Claude Opus 5.5) &
   6 independent runs of the same model sort the descriptions into at most 10
   modes; the score is the median over runs \\
@@ -188,17 +193,18 @@ m23 (primary finalist) & Driving queries at relative depth of SimLingo layer 8:
   ranked lists merged in turn \\
 m40 (second finalist) & The 50-frame window at layer 8 with 64 components, and
   the whole-route mean at layer 20 & As m23 \\
+% consistency r19 (2026-12-28): only speed is summarised over the route (b3_behaviour.py, features()); a list for failing routes with no infraction added (b3_infractions.py)
 B3-behaviour (primary rival) & Logged speed and acceleration in the last 6
-  frames and over the route, and infraction counts & Ward tree cut as in m03 \\
-B3-infraction & The infraction log & One axis per infraction type, largest
-  first \\
+  frames, speed over the route, and infraction counts & Ward tree cut as in m03 \\
+B3-infraction & The infraction log & One axis per infraction type, and one for
+  failing routes with none, largest first \\
 B7-pool & Statistics of a sparse dictionary's latents on the queries, after
   Dr.~VLA~\cite{swann2026sparse} & Latents ranked as a gap signal \\
 \bottomrule
 \end{tabular}
 \caption{The eight rows. The two finalists were frozen on SimLingo before any
-held-out model was read. B3-behaviour is the pre-registered primary rival and
-uses no information a deployed car lacks.}
+held-out model was read. B3-behaviour is the pre-registered primary rival; its
+infraction counts are the simulator's.}
 \label{tab:methods}
 \end{table}
 
@@ -327,10 +333,12 @@ none of these is a blind result.
 \paragraph{The interim lead of \code{query-mean} did not hold.}
 % date: interim read 2026-11-22 on routes driven by 2026-11-21 09:00 PT (docs/JOURNAL.md, 2026-11-22; docs/paper/prereg.tex)
 % measured: interim query-mean +0.169 [0.047, 0.206]; 869 routes, 552 failing (comparison-table.md, Primary units table, UniAD interim column)
-The interim read on 2026-11-22 covered 869 routes, of which 552 failed. On it,
+% consistency r19 (2026-12-28): 872 routes read, 869 scored (docs/JOURNAL.md, 2026-11-22; comparison-table.md:64); same change in the Timeline
+The interim read on 2026-11-22 covered 872 routes, of which 869 were scored and 552 failed. On it,
 \code{query-mean} led behaviour by $+0.169$ $[0.047, 0.206]$.
 % measured: PedestriansOnRoad 0.42 interim, 14 failing routes in one cluster; 0.07 final, 16 failing routes among 837 (comparison-table.md, Final UniAD read, Reading, and "Where the leads come from")
-That lead came from one cluster, which held exactly the 14 failing
+% consistency r19 (2026-12-28): "came from" -> "came mostly from": the row also led on the other unit (comparison-table.md, "Where the leads come from")
+That lead came mostly from one cluster, which held exactly the 14 failing
 PedestriansOnRoad routes driven by then. The row scored 0.42 on that unit. In
 the final read, with all 16 such routes among 837 failures, the cluster did not
 form again and the score on that unit fell to 0.07. The lead fell to $+0.049$
@@ -364,13 +372,16 @@ above behaviour on UniAD without being clearly above chance.
 % design: one family of 16 comparisons, bar 0.05/16 = 0.003125 (report.md, section C, Multiplicity); fixed after the read
 The check makes one set of 16 comparisons: eight rows on the two-unit mean, and
 four rows on each of the two units. A comparison passes when at most
-$0.05/16 = 0.31\%$ of draws reach its score, at the size that favours chance most.
+% consistency r19 (2026-12-28): "its score" -> the low end of its rounded score: the shares below are the conservative ones (report.md, section C)
+$0.05/16 = 0.31\%$ of draws reach the low end of its rounded score, at the size
+that favours chance most.
 % measured: query-mean 0.078, share 0.00304 [0.00271, 0.00340]; caption 0.077, 0.00325 [0.00291, 0.00362]; caption PedestriansOnRoad 0.11, 0.00371 [0.00334, 0.00411] (report.md, section C, Multiplicity table)
-Three comparisons sit at that bar. On the two-unit mean \code{query-mean}
+% consistency r19 (2026-12-28): "Three comparisons sit at that bar" -> two: the PedestriansOnRoad share's interval, 0.00334 to 0.00411, lies above 0.003125
+Two comparisons sit at that bar. On the two-unit mean \code{query-mean}
 (0.078) is reached by 0.30\% of draws and the caption row (0.077) by 0.33\%.
 The sampling interval of each share contains the bar, so neither is clearly on
 one side. On PedestriansOnRoad the caption row (0.11) is reached by 0.37\%,
-just above the bar.
+and that share's interval lies just above the bar.
 % measured: bar 0.05/8 = 0.00625; all three shares below it (report.md, section C)
 If the comparisons were corrected as two sets of eight, the bar would be
 0.63\% and all three would pass. That choice was not fixed in advance, so these
@@ -380,7 +391,7 @@ three are candidates and not results.
 
 \paragraph{The floor does not match a row's shape.}
 The random axes are disjoint and of one size. A row's axes are nested and of
-mixed sizes, because m03 lists clusters of one tree cut three times. The tests
+mixed sizes, because m03 lists clusters of one tree cut at several levels. The tests
 that match each row's shape are still owed. One is B1, the pre-registered
 chance rival, which draws random axes with the row's own sizes. The other
 shuffles route labels under the row's own axes. Both need the rows' groups,
@@ -401,7 +412,8 @@ while the row's score is the median over runs of each run's unit mean
 read in the code and is not yet confirmed on the data.
 % measured: caption RightConstruction 0.03, conservative share 0.620 (report.md, section C)
 It also means that the 0.11 is one run's number. On RightConstruction the
-caption row scores 0.03, which 62\% of draws reach, so its lead over the floor
+% consistency r19 (2026-12-28): 62% is the share at the low end of the rounded score; at the score it is 53% (report.md, section C, 0.529 / 0.620 at s = 16)
+caption row scores 0.03, which 53\% to 62\% of draws reach, so its lead over the floor
 comes from PedestriansOnRoad.
 
 \section{Closed loop: retraining on the found failures}
@@ -582,7 +594,7 @@ Date & Event \\
 % date: 2026-11-19, commit 69668f5, 219 tries (docs/paper/prereg.tex; docs/prereg-views.md)
 2026-11-19 & Comparison plan \code{views-prereg-v1}: three new rows, two UniAD reads \\
 % date: 2026-11-22; 869 routes, 552 failing (docs/JOURNAL.md; comparison-table.md, interim column)
-2026-11-22 & Interim UniAD read on 869 routes \\
+2026-11-22 & Interim UniAD read on 872 routes (869 scored) \\
 % date: 2026-11-25; job 41710304, 1,198 routes (docs/JOURNAL.md, 2026-11-25; comparison-table.md)
 2026-11-25 & Final UniAD read on 1{,}198 routes, the result of record \\
 % date: 2026-11-29 first floor; 2026-11-30 refresh to 100,000 draws and one family of 16 (results/h21/chance-floor/report.md; docs/JOURNAL.md)
