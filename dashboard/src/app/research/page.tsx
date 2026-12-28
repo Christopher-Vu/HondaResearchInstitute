@@ -110,7 +110,7 @@ export default function ResearchPage() {
           described in words, then grouped) is ahead of behaviour monitoring there; apart from it, only the infraction log is
           ahead, by a small margin. The activation methods tie with behaviour monitoring or trail it. Against random groups,
           no method on UniAD is clearly better than luck. On fresh drives of the same routes, the caption method leads
-          behaviour monitoring on TransFuser++, by a margin that 4 of 10,000 tries with random failure types reach, but not clearly on SimLingo. In a separate test, retraining PlanT 2.0 on the failures the
+          behaviour monitoring on TransFuser++, by a margin that 4 of 10,000 tries with random failure types reach (a check added afterwards), but not clearly on SimLingo. In a separate test, retraining PlanT 2.0 on the failures the
           caption method found did not make it fail measurably less. On TransFuser++ the caption-targeted version failed
           less, but it missed the corrected level, and generic fine-tuning gained about as much.
         </p>
