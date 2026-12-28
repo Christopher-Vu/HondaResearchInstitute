@@ -1,0 +1,26 @@
+{
+ "as it is": {
+  "rank_averaged": {
+   "tries": 4000,
+   "main": 144,
+   "matched": 224
+  },
+  "top10": {
+   "tries": 4000,
+   "main": 186,
+   "matched": 248
+  }
+ },
+ "no failing base twins": {
+  "rank_averaged": {
+   "tries": 4000,
+   "main": 123,
+   "matched": 217
+  },
+  "top10": {
+   "tries": 4000,
+   "main": 142,
+   "matched": 201
+  }
+ }
+}
