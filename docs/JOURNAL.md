@@ -3,6 +3,32 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — D63: random failure types reach H29's caption lead 4 times in 10,000, and H28's almost half the time
+
+A method hands in a ranked list of groups of failing drives, and the score asks how well those groups match the real failure types. The caption method groups
+failures by descriptions of the camera images. Its main rival, B3-behaviour, groups them by speed and logged infractions. A list can also score by keeping repeat drives of one
+route together, without knowing anything about types. So D63 asks how large a lead the *same two lists* get when the failing routes are dealt at random into made-up types of the same sizes.
+It covers 26 leads on the five SimLingo pools, 10,000 deals each ([report](../results/h21/d63-dealt-units-null/report.md), [plan](research/experiments/d63-dealt-units-null/protocol.md) committed
+first). Then the main session ran it once on H29's private TransFuser++ drives, after the rule for reading that run was public. Everything here is measured, and done after the locked results were
+known, so it is descriptive.
+
+- **H29, the fresh TransFuser++ drives.** Captions lead B3-behaviour there by +0.093 [0.035, 0.146]. Random types reach that lead in 4 of 10,000 deals, and give +0.039 on average. By the rule fixed before the run, lists
+  that know nothing about failure types rarely give such a lead. This replaces the "0 of 200" of the entry on H29's word, further down this page.
+- **The rival is weak on those drives.** B3-behaviour alone scores 0.072, and its list scores 0.069 on average with random types. So no link between its groups and the failure types shows there, which does not prove that it has
+  none. The captions alone score 0.165, against 0.107 with random types.
+- **The infraction log.** Captions lead it by +0.050 on H29, and 2.2% of deals reach that. But a wider way of dealing gives 6.3%, and the interval still includes 0 (-0.006), so this is not a win.
+- **H28, the fresh SimLingo drives.** Random types still give captions a lead of +0.019 to +0.031 on average. On H28's primary pool, seeds 27 to 31, 47% of deals reach the printed +0.021. On seeds 27 to 29 10% do, and on seeds
+  30 and 31 0.2%. H28's word was already `not_shown`, and it stays. Both lists follow something real there: alone, each scores above at least 99% of deals.
+- **A planned check failed.** The first way of dealing keeps how many routes each type has, but not how many failing drives. With made-up types that keep the real number of drives, the 5% line was passed in 3% to 20% of tries on
+  the SimLingo pools, not 5%. The leads and shares above come from a stricter deal that keeps both; the scores of one list alone with random types come from the first. It was preferred only after the failure was seen, so that is a choice made late. On H29 the two deals agree (0.0005 and 0.0003).
+- **A mistake found while writing up.** The command for pools that are not stored here chose the failure types after dropping routes, and the project's scoring chooses them before. It was fixed, with a test, before the run on
+  H29. No number in the report used it.
+- **A second reader** recounted every SimLingo lead and share with their own program, and they agree. H29's run has no second count, because its drives are private.
+- **What it cannot show.** All drives of one type show the same inserted object, so this cannot tell a failure type from the object that defines it. It says nothing about the three test pools, on which the paper's first finding
+  rests. They need Chris's group files, and the report ends with the commands.
+- **What changed.** No locked word changes. The mock paper's abstract, first finding, limits and appendix, the reports of H29 and D63, the findings, the research page and the poster now quote the stricter share. The paper prints 62 checks made
+  after a result was seen. D63 is the 29th analysis that looked at H28's drives after H28's result, and its row went into the [list of looks](../results/h21/review-20261228-r68.md) before the paper used it. The failed check is in `docs/WHAT_BROKE.md`.
+
 ## 2026-12-28 — H29's word "replicates" says little; the size of its lead still says something
 
 H29 is the locked test on fresh TransFuser++ drives. In it, the caption method (failures grouped by descriptions of the camera images) led B3-behaviour (failures
