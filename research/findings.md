@@ -145,7 +145,8 @@ and the files tagged inline. This file only says what they mean together; every 
    pattern is not general. Critic review 2026-12-07 removed the earlier "the search overfit" claim.
    Leave-one-seed-out check inside SimLingo (protocol 39b0b30, result f62cb5e): selection inflation +0.042, -0.058,
    +0.008 over 53 candidates, mixed signs, so no conclusion; m23 stays on top in most folds. Weak test: candidates
-   built after 2026-11-19 had all three seeds visible. m23 and m40 were frozen on seed 24's scores alone; whether
+   built after 2026-11-19 had all three seeds visible. m23 and m40 were frozen on scores from SimLingo's test pool (seeds 101 to 106) and dev
+   seed 24, and on no score from seeds 25 and 26; whether
    seeds 25-26 outcomes were seen before the freeze is unrecorded (results/h21/freeze-provenance.md).
    The same check on the fresh three-seed H27 pool (D19, protocol 09f98d9, results/h21/h27-selection-inflation/)
    also shows no consistent drop: +0.012, -0.025, +0.006 over 9 stored groupings (measured), but there, on the
@@ -262,7 +263,7 @@ and the files tagged inline. This file only says what they mean together; every 
    stable under a new seed. No method is calibrated with refit rows, as in D42, but with fixed axes only the percentile
    method is calibrated on m23's gap (`results/h21/d42-seed-streams/report.md`). The mock paper prints this gap the other
    way round (three seeds minus H21b), so an upper end here is a lower end there.
-   m23 and m40 were frozen on seed 24's scores alone: for seeds 25-26 the audit
+   m23 and m40 were frozen on scores from SimLingo's test pool and dev seed 24: for seeds 25-26 the audit
    says "cannot tell whether outcomes were read, not used by the selection" (`results/h21/freeze-provenance.md`).
 6. **Lane T (TF++) retraining: A2 below A0 but misses the Holm level; A1 and A3 dropped as much (descriptive) (pre-registered, scored once 2026-12-09).**
    Caption-targeted A2 failed 79.8% vs released A0 87.4%: +7.7 points [0.0, 16.3], one-sided p 0.027. Holm across

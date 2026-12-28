@@ -85,8 +85,8 @@ export function AgainstLuckClip() {
       caption={
         <>
           Added after the results were in, so this check is post hoc. Each strip is 1,000 random groupings of UniAD&apos;s failing
-          routes (the share is from {draws.toLocaleString("en-US")} draws). Three scores sit at the bar: the caption method and the
-          query-token view here, and the caption method on the pedestrians-on-road gap alone ({perThousand(captionPedestrians.share)} in 1,000).
+          routes (the share is from {draws.toLocaleString("en-US")} draws). Two scores sit at the bar: the caption method and the
+          query-token view. The caption method on the pedestrians-on-road gap alone ({perThousand(captionPedestrians.share)} in 1,000) just misses it.
           None is clearly past it. Behaviour monitoring scores no better than chance.
         </>
       }

@@ -12,7 +12,7 @@
         "id": "query-mean",
         "name": "Activation view: query tokens",
         "reads": "The driving model's query tokens, averaged over the approach window.",
-        "groups": "Standardise, keep 32 principal components, build a Ward tree on the failing routes and cut it at 2, 3 and 5 groups."
+        "groups": "Standardise, keep 32 principal components, build a Ward tree on the failing routes and cut it at 2, 3 and 5 groups, then finer until ten distinct groups are listed."
       },
       {
         "id": "img-mean",

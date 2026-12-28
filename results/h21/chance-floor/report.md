@@ -298,9 +298,10 @@ B3-infraction axes and all five H21b rows carry 0 passing routes. Whether the Un
 
 ## Caveats
 
-- UniAD absolutes are 3-decimal table values, so the B3-behaviour gap to the floor (−0.002) is within rounding of
-  zero. The conclusion "at chance, not above it" does not depend on that sign: about half the random draws reach
-  0.029.
+- UniAD absolutes are 3-decimal table values. The B3-behaviour gap to the floor (0.029 − 0.0306 = −0.0016) is larger
+  than that rounding can move it (0.0005), so its sign holds, but it is small beside the spread of the random draws.
+  The conclusion "at chance, not above it" does not depend on that sign: about half the random draws reach 0.029.
+  (Corrected 2026-12-28; the line said "within rounding of zero".)
 - The UniAD caption row is a median over 6 grouping runs per draw; the floor treats every row as a single grouping.
 - **Null 2 and null 3 do not model nested groups.** Null 2 draws disjoint groups of one size. Real rows hold nested
   groups of mixed sizes: m03, for example, cuts one Ward tree at 2, 3 and 5 groups

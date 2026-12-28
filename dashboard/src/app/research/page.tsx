@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 const TIMELINE = [
-  { date: "2026-11-19", event: "Plan tagged as views-prereg-v1, before any UniAD outcome was read." },
+  { date: "2026-11-19", event: "Plan tagged as views-prereg-v1, before any UniAD test-pool outcome was read." },
   { date: "2026-11-22", event: "Interim read on the UniAD routes driven by then." },
   { date: "2026-11-25", event: "Final blind read on the full UniAD pool, the result of record." },
   { date: "2026-11-28", event: "Two independent checks of the final table." },
