@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 12:01 (code audit r57 keeps D64 and both of its words, and its corrections are in; D65, new descriptions that may not name any object, is a draft plan with the advice not to run it, and its power estimate is look 33 at H28's pool; review r70 scores the mock paper 4 of 10)
+Last updated: 2026-12-28 PT 12:09 (consistency round 19 traced about 2,400 printed claims and fixed 39 sentences, none of them a score; before that, code audit r57 kept D64 and both of its words, D65 stays a draft plan with the advice not to run it, and its power estimate is look 33 at H28's pool; review r70 scores the mock paper 4 of 10)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -57,6 +57,7 @@ wastes one to four of its ten places there, H28's caption lead without them is +
 The side draft's PDF was rebuilt after that and again at the landing of code audit r56 (9 pages). **D64 is done** (`results/h21/d64-object-words/report.md`, post hoc, measured). It cuts the words for things and vehicles from the stored descriptions and sorts what is left into groups by counting words. On H28's SimLingo drives those groups still follow the failure types (`both`), perhaps in part through the road,
 but captions' lead is not shown there. On H29's TF++ drives, where captions do lead, the test cannot say (`cannot tell`): the word groups lead behaviour by +0.075 [0.030, 0.123] with the full text, and the lead is not shown without those words (+0.026 [0.001, 0.059], share 0.119, where the plan asks for 0.05 or less).
 Not shown is not absent, and no test compares the two models. A second reader's recount gives both TF++ words again, but neither is firm: 5 of 20 other sets of random starts do show that lead (`results/h21/d64-object-words/h29-second-read.txt`). The mock paper leaves the question open in Section 4.1 and gives both words in Appendix E and the limits in Appendix G. No locked word changes.
+**Consistency round 19** (`results/h21/consistency-20261228-r19/report.md`; reads stored files only, so no new look): 39 sentences in the mock paper, side draft, findings, research page and poster now match their sources; no score or locked word changed. Still untraced: 3 routes of the interim UniAD read, and when the UniAD dev screen's two units were first seen.
 **Code audit r57** (`results/h21/code-audit-20261228-r57.md`, post hoc, measured) keeps D64 and both of its words, with corrections in wording. Lists with no link get a share of 0.05 or less in about 5% of tries, which the deal gives by design, so that part checks the code. Text length, the seeds and the number of failures do not explain the link. The cut words name any thing or vehicle and not only the inserted
 object, and what is left may be the road in part. Its nine proposals are in the mock paper, the findings and the reports of H28 and D64; the end of the audit says what became of each.
 **D65 is a draft plan and was not run** (`docs/research/experiments/d65-object-blind-captions/protocol.md`): new descriptions of H29's pictures that may not name any object. Its author and its second reader both advise not to run it. Only one of its three words could change a sentence in the paper's body, and if half of the lead were left without names, H29's 16 failing pairs
@@ -75,7 +76,7 @@ lead is +0.022 [-0.033, 0.070], so concern 320 is answered on this pool; the tes
 group order the lead is +0.106 [0.033, 0.174], but +0.069 [-0.009, 0.131] without the Animals unit, and size order is not shown to
 score below a random order (`results/h28/check.md`). A new ranking rule for caption groups is not planned: no order of the same
 groups could add more than 0.089, and the evidence does not point to order as the cause.
-**Next:** reviews r50 to r62 put this in the mock paper (30 pages at r62, 33 at r68, 34 now; the body ends on page 9), the poster's and research page's
+**Next:** reviews r50 to r62 put this in the mock paper (30 pages at r62, 33 at r68, 36 at r70; the body ends on page 9), the poster's and research page's
 sources carry it (62acaeec), and fact check f4 put it in the side mock (d382fb52). Review r53
 (`results/h21/review-20261224-r53.md`, 6fe5ad14) put the post hoc D48 in the mock paper's Appendix E and applied cite audit r39's
 P1 to P4. Review r54 (`results/h21/review-20261224-r54.md`, 7f65f8a6) has landed: it put the post hoc D47, under a label that says

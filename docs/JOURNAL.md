@@ -3,6 +3,26 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — Consistency round 19: 39 sentences said something other than their source, and no score was wrong
+
+Seven readers followed the printed numbers, dates and claims of the mock paper back to the committed files they come from, and did the same for the texts that repeat them: the side draft, the findings, the status page, the research page and
+the poster. That is about 2,400 claims by their own count. They reported 40 problems, one of them twice. A further reader opened each source and tried to show that the problem was not real. All 39 held up, and all are fixed
+([report](../results/h21/consistency-20261228-r19/report.md)). Nothing was run, so this adds no look at H28's drives, and no locked result word changes.
+
+None of the 39 is a wrong score. Most are words beside a number that claim more than the file says. The ones a reader should know:
+
+- **A plan item with no result was not mentioned.** The retraining plan had a fifth, descriptive part (H5). Its drives on all other Fail2Drive routes never ran, and nobody recorded how often each target failure came back. The limits now say so.
+- **A sentence about power checks was out of date.** A power check asks how likely a test is to find a real effect. The paper said that none had used a planner's own results. One did, after both retraining tests were read, for a second round that the paper does not report.
+- **The caption method's first trial read better than it was.** It scored above an older behaviour baseline and not the one used in this paper, and on its second planned set of drives it scored below that baseline. Both were in its record and only half was in the paper.
+- **One of the three ways to draw an interval was left out** where the paper says that the methods disagree about the search finalist's rise on fresh seeds. One of three puts it above 0.
+- **The finalist's "only lead on SimLingo" is its only lead on SimLingo's test pool.** On two other sets of SimLingo drives it leads as well.
+- **The interim UniAD read covered 872 routes, of which 869 were scored.** The texts gave only 869. No committed file says what happened to the other three.
+- **The cost of UniAD's descriptions was given as $1.93.** That was the last part only. The first part cost about $6.30.
+
+On the research page, one title said that the caption method is ahead "on every model". It now says "on every model's test pool", because the lead was not shown on fresh SimLingo drives. The poster's PDF and picture were made again for one changed line.
+
+**Left open.** The report lists what nobody could trace, for example when the two failure types of UniAD's practice drives were first seen. The research page was not built here, because its packages are not installed; its own 54 tests pass.
+
 ## 2026-12-28 — Audit of D64: both answers stand, what is left may be the road in part, and a follow-up test is planned but not worth running
 
 Our best way to group a driving model's failures is to let a language model describe the camera pictures before each crash, and then sort the descriptions by cause (**captions**). Each failure type of the test is defined by an object that the test puts on the road. So maybe the describer only names that object. The check D64 (entry
