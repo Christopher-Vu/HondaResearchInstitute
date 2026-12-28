@@ -131,3 +131,18 @@ test's result. The outputs of the test pools go to a report only after Chris has
   one count of deals for the caption row that is stored nowhere. It is not repeated here, no word of D63 depends on it, and nothing uses it. That comparison was taken out, and a failing test now shows names only. So the matched share of one row alone is
   checked on H28 for its scores and its deals (they are the lead's own) and not for its count.
 - **Each stop also covers** a failing pair in two units, which D63's code refuses.
+
+## The command
+
+From the root of a checkout that has this commit. It needs no job if a login node allows a short run, and one job on one processor otherwise.
+
+```bash
+export OMP_NUM_THREADS=2 PYTHONPATH=src
+S=/global/scratch/users/christophervu
+python results/h21/d66-test-pool-checks/run.py $S/hri-tfpp $S/hri-dev
+```
+
+A pool that lacks a file or differs from the table is named and left out, and the others go on. Read each pool from the top: the first line, then check 1, then the rest.
+
+**Time, measured on a laptop (M5 Pro):** 6.6 seconds for H28's pool of seeds 27 to 31 (963 routes, 315 failing, 7 units). Made-up pools with the routes, failing routes and units of SimLingo, TF++ and UniAD took 7.3, 5.5 and 6.1 seconds. So the three test pools should take about
+20 seconds on such a machine. This is an estimate, and it has not been run on Savio.
