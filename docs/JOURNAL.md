@@ -11,15 +11,17 @@ the poster. That is about 2,400 claims by their own count. They reported 40 prob
 
 None of the 39 is a wrong score. Most are words beside a number that claim more than the file says. The ones a reader should know:
 
-- **A plan item with no result was not mentioned.** The retraining plan had a fifth, descriptive part (H5). Its drives on all other Fail2Drive routes never ran, and nobody recorded how often each target failure came back. The limits now say so.
-- **A sentence about power checks was out of date.** A power check asks how likely a test is to find a real effect. The paper said that none had used a planner's own results. One did, after both retraining tests were read, for a second round that the paper does not report.
-- **The caption method's first trial read better than it was.** It scored above an older behaviour baseline and not the one used in this paper, and on its second planned set of drives it scored below that baseline. Both were in its record and only half was in the paper.
+- **A plan item with no result was not mentioned.** The retraining plan had a fifth, descriptive part (H5). Its drives on all other Fail2Drive routes never ran. It also asked how often the released model fails on each target's scenarios, against the same roads without the hazard. The records give that failure rate for all targets together and for one TransFuser++ target (82%), and no drives without the hazard. The limits now say so.
+- **A sentence about power checks was out of date.** A power check asks how likely a test is to find a real effect. The paper said that none had used a planner's own results. Two did, after both retraining tests were read, for a second round on TransFuser++. That round is paused with development results only, so the paper does not report it.
+- **The caption method's first trial read better than it was.** The behaviour baseline that it scored above was an older one, which also read the simulator's exact distances. It was not compared with the one used in this paper. On its second planned set of drives it scored below that older baseline, and its fixed rule read `not_ahead` on both sets.
 - **One of the three ways to draw an interval was left out** where the paper says that the methods disagree about the search finalist's rise on fresh seeds. One of three puts it above 0.
-- **The finalist's "only lead on SimLingo" is its only lead on SimLingo's test pool.** On two other sets of SimLingo drives it leads as well.
-- **The interim UniAD read covered 872 routes, of which 869 were scored.** The texts gave only 869. No committed file says what happened to the other three.
-- **The cost of UniAD's descriptions was given as $1.93.** That was the last part only. The first part cost about $6.30.
+- **The finalist's "only lead on SimLingo" is its only lead on SimLingo's test pool.** Its interval over behaviour is also above 0 on the development drives (with all or the named failure types, not with the primary ones), part of which helped to choose it, and on fresh seeds 28 and 30 taken alone. On all five fresh seeds together it includes 0.
+- **The interim UniAD read covered 872 routes, of which 869 were scored.** The texts gave only 869. By the scoring code, a route with a valid drive is left out only when the simulator skipped its scenario. No committed file names the three. The final read's 1,198 routes are counted like the 872, so its scored number is not recorded either.
+- **The cost of UniAD's captions was given as $1.93.** That was only the final read's 285 new descriptions. The interim read cost about $6.30, for 552 descriptions (about $3.70) and its grouping runs. The cost of the final read's grouping runs is not recorded.
 
 On the research page, one title said that the caption method is ahead "on every model". It now says "on every model's test pool", because the lead was not shown on fresh SimLingo drives. The poster's PDF and picture were made again for one changed line.
+
+Two more readers then checked these fixes, and a third looked for the missing part of H5. They found that several fixes were themselves too strong or left something out, and all of that is corrected here and in the texts (section "Second reader" of the report). For example, two of the comparison plan's three rows were not new on SimLingo.
 
 **Left open.** The report lists what nobody could trace, for example when the two failure types of UniAD's practice drives were first seen. The research page was not built here, because its packages are not installed; its own 54 tests pass.
 
