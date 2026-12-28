@@ -1,0 +1,13 @@
+   239 s  s27_31 first read: both
+   239 s  s27_31 second read: both
+   407 s  s27_29 first read: cannot tell
+   413 s  s27_29 second read: both
+   560 s  s30_31 first read: cannot tell
+   567 s  s30_31 second read: both
+   567 s  s27_31 first again: groups made again
+   567 s  s27_31 second again: groups made again
+   569 s  s27_29 first again: groups made again
+   570 s  s27_29 second again: groups made again
+   572 s  s30_31 first again: groups made again
+   572 s  s30_31 second again: groups made again
+word: both; second descriptions: both; 573 s

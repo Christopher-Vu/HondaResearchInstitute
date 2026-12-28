@@ -1,0 +1,85 @@
+Lowest and highest value of 20 groupings whose weights differ by 1e-15 of their size. No text, deal or seed changes.
+
+s27_31, first descriptions, seeds 0 to 5
+  full               score 0.1579 to 0.1579, margin +0.0501 to +0.0501, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  object words       score 0.1555 to 0.1555, margin +0.0493 to +0.0493, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest               score 0.1371 to 0.1371, margin +0.0347 to +0.0347, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest with traffic  score 0.1235 to 0.1235, margin +0.0224 to +0.0224, share 0.0007 to 0.0007, at 0.05 or less in 20 of 20
+  rest by clause     score 0.0845 to 0.0958, margin +0.0026 to +0.0089, share 0.0172 to 0.2162, at 0.05 or less in 5 of 20
+
+s27_31, first descriptions, seeds 6 to 11
+  full               score 0.1660 to 0.1660, margin +0.0594 to +0.0594, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  object words       score 0.1699 to 0.1699, margin +0.0553 to +0.0553, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest               score 0.1358 to 0.1358, margin +0.0296 to +0.0296, share 0.0003 to 0.0003, at 0.05 or less in 20 of 20
+  rest with traffic  score 0.1344 to 0.1344, margin +0.0308 to +0.0308, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest by clause     score 0.0841 to 0.0981, margin +0.0015 to +0.0124, share 0.0031 to 0.3384, at 0.05 or less in 9 of 20
+
+s27_31, second descriptions, seeds 0 to 5
+  full               score 0.1514 to 0.1514, margin +0.0426 to +0.0426, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  object words       score 0.1669 to 0.1669, margin +0.0550 to +0.0550, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest               score 0.1290 to 0.1290, margin +0.0257 to +0.0257, share 0.0002 to 0.0002, at 0.05 or less in 20 of 20
+  rest with traffic  score 0.1242 to 0.1242, margin +0.0260 to +0.0260, share 0.0003 to 0.0003, at 0.05 or less in 20 of 20
+  rest by clause     score 0.0958 to 0.1068, margin +0.0114 to +0.0196, share 0.0001 to 0.0088, at 0.05 or less in 20 of 20
+
+s27_31, second descriptions, seeds 6 to 11
+  full               score 0.1515 to 0.1515, margin +0.0507 to +0.0507, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  object words       score 0.1718 to 0.1718, margin +0.0586 to +0.0586, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest               score 0.1234 to 0.1234, margin +0.0237 to +0.0237, share 0.0004 to 0.0004, at 0.05 or less in 20 of 20
+  rest with traffic  score 0.1230 to 0.1230, margin +0.0264 to +0.0264, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest by clause     score 0.0878 to 0.0996, margin +0.0059 to +0.0158, share 0.0002 to 0.0562, at 0.05 or less in 19 of 20
+
+s27_29, first descriptions, seeds 0 to 5
+  full               score 0.1710 to 0.1710, margin +0.0475 to +0.0475, share 0.0003 to 0.0003, at 0.05 or less in 20 of 20
+  object words       score 0.1874 to 0.1874, margin +0.0638 to +0.0638, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest               score 0.1317 to 0.1317, margin +0.0088 to +0.0088, share 0.1268 to 0.1268, at 0.05 or less in 0 of 20
+  rest with traffic  score 0.1313 to 0.1313, margin +0.0113 to +0.0113, share 0.0878 to 0.0878, at 0.05 or less in 0 of 20
+  rest by clause     score 0.0999 to 0.1083, margin +0.0024 to +0.0128, share 0.0098 to 0.2851, at 0.05 or less in 8 of 20
+
+s27_29, first descriptions, seeds 6 to 11
+  full               score 0.1619 to 0.1619, margin +0.0416 to +0.0416, share 0.0003 to 0.0003, at 0.05 or less in 20 of 20
+  object words       score 0.1826 to 0.1826, margin +0.0538 to +0.0538, share 0.0002 to 0.0002, at 0.05 or less in 20 of 20
+  rest               score 0.1218 to 0.1218, margin +0.0050 to +0.0050, share 0.2204 to 0.2204, at 0.05 or less in 0 of 20
+  rest with traffic  score 0.1286 to 0.1286, margin +0.0050 to +0.0050, share 0.2459 to 0.2459, at 0.05 or less in 0 of 20
+  rest by clause     score 0.0941 to 0.1038, margin +0.0006 to +0.0093, share 0.0433 to 0.4254, at 0.05 or less in 1 of 20
+
+s27_29, second descriptions, seeds 0 to 5
+  full               score 0.1494 to 0.1494, margin +0.0392 to +0.0392, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  object words       score 0.1752 to 0.1752, margin +0.0573 to +0.0573, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest               score 0.1251 to 0.1251, margin +0.0145 to +0.0145, share 0.0329 to 0.0329, at 0.05 or less in 20 of 20
+  rest with traffic  score 0.1277 to 0.1277, margin +0.0165 to +0.0165, share 0.0202 to 0.0202, at 0.05 or less in 20 of 20
+  rest by clause     score 0.1157 to 0.1343, margin +0.0155 to +0.0299, share 0.0002 to 0.0215, at 0.05 or less in 20 of 20
+
+s27_29, second descriptions, seeds 6 to 11
+  full               score 0.1705 to 0.1705, margin +0.0359 to +0.0359, share 0.0010 to 0.0010, at 0.05 or less in 20 of 20
+  object words       score 0.1881 to 0.1881, margin +0.0689 to +0.0689, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest               score 0.1411 to 0.1411, margin +0.0231 to +0.0231, share 0.0065 to 0.0065, at 0.05 or less in 20 of 20
+  rest with traffic  score 0.1320 to 0.1320, margin +0.0225 to +0.0225, share 0.0024 to 0.0024, at 0.05 or less in 20 of 20
+  rest by clause     score 0.1028 to 0.1218, margin +0.0069 to +0.0202, share 0.0005 to 0.1088, at 0.05 or less in 18 of 20
+
+s30_31, first descriptions, seeds 0 to 5
+  full               score 0.1891 to 0.1891, margin +0.0617 to +0.0617, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  object words       score 0.1785 to 0.1785, margin +0.0625 to +0.0625, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest               score 0.1763 to 0.1763, margin +0.0535 to +0.0535, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest with traffic  score 0.1896 to 0.1896, margin +0.0614 to +0.0614, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest by clause     score 0.1130 to 0.1248, margin +0.0032 to +0.0147, share 0.0111 to 0.2884, at 0.05 or less in 6 of 20
+
+s30_31, first descriptions, seeds 6 to 11
+  full               score 0.2063 to 0.2063, margin +0.0804 to +0.0804, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  object words       score 0.1770 to 0.1770, margin +0.0597 to +0.0597, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest               score 0.1582 to 0.1582, margin +0.0323 to +0.0323, share 0.0005 to 0.0005, at 0.05 or less in 20 of 20
+  rest with traffic  score 0.1619 to 0.1619, margin +0.0432 to +0.0432, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest by clause     score 0.1137 to 0.1287, margin +0.0078 to +0.0172, share 0.0066 to 0.1048, at 0.05 or less in 16 of 20
+
+s30_31, second descriptions, seeds 0 to 5
+  full               score 0.1919 to 0.1919, margin +0.0710 to +0.0710, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  object words       score 0.2107 to 0.2107, margin +0.0845 to +0.0845, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest               score 0.1639 to 0.1639, margin +0.0363 to +0.0363, share 0.0004 to 0.0004, at 0.05 or less in 20 of 20
+  rest with traffic  score 0.1661 to 0.1661, margin +0.0450 to +0.0450, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest by clause     score 0.1006 to 0.1111, margin -0.0017 to +0.0051, share 0.1881 to 0.5807, at 0.05 or less in 0 of 20
+
+s30_31, second descriptions, seeds 6 to 11
+  full               score 0.2077 to 0.2077, margin +0.0749 to +0.0749, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  object words       score 0.2162 to 0.2162, margin +0.0861 to +0.0861, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest               score 0.1540 to 0.1540, margin +0.0311 to +0.0311, share 0.0009 to 0.0009, at 0.05 or less in 20 of 20
+  rest with traffic  score 0.1553 to 0.1553, margin +0.0337 to +0.0337, share 0.0001 to 0.0001, at 0.05 or less in 20 of 20
+  rest by clause     score 0.1106 to 0.1228, margin +0.0016 to +0.0130, share 0.0237 to 0.3745, at 0.05 or less in 3 of 20
