@@ -15,7 +15,9 @@ and the files tagged inline. This file only says what they mean together; every 
    +0.093 [0.035, 0.146], `replicates` (measured, `results/h29/report.md`), beside the test pool's +0.103 [0.033, 0.143]. It stays above 0
    with each unit left out and with a second set of descriptions, and a second program gives the same word. It is not shown over the
    infraction log (+0.050 [-0.006, 0.094]), as on the test pool, and two planned secondaries include 0 (the order-free score and the 73
-   pairs of closed-loop round 2 alone). The routes are the test pool's, and the describer may name the inserted object. H28 and H29 read
+   pairs of closed-loop round 2 alone). Post hoc, the size of the lead depends on B3-behaviour's list: four of its ten
+   places add almost nothing, and without them the lead is +0.048 [-0.033, 0.126] (`results/h29/rival_places.py`).
+   The routes are the test pool's, and the describer may name the inserted object. H28 and H29 read
    differently, which does not show that the models differ. The table by type is private until Chris agrees.
    On five fresh SimLingo seeds (27 to 31, H28, locked first) the lead is +0.021 [-0.027, 0.062], `not_shown`, and a second set of
    descriptions (post hoc, plan locked first) gives +0.023 [-0.014, 0.067]. H28 does not show that this lead differs from the
@@ -434,8 +436,11 @@ and the files tagged inline. This file only says what they mean together; every 
 - Does targeting add anything over generic data on TF++? Needs an A2-vs-A1 interval, which the plan does not compute.
 - Is Finding 1's lead smaller on fresh SimLingo drives, or only noisier? H28's interval allows no real change. A top-10 caption score on
   the three test pools would show whether the caption reading depends on the metric (review r50, concern 333); on H28's pool
-  it does (D48, post hoc: only top-10 puts the lead above 0). This needs the caption groups from Savio.
-- Why does the caption lead hold on fresh TF++ drives (H29) and not clearly on fresh SimLingo drives (H28)? Neither test compares the two models.
+  it does (D48, post hoc: only top-10 puts the lead above 0), and on H29's pool it does the other way round (the planned top-10 read, +0.100
+  [-0.029, 0.234], includes 0). This needs the caption groups from Savio.
+- Does the caption lead differ between fresh TF++ drives (H29) and fresh SimLingo drives (H28)? No test compares the two models.
   Does it hold on fresh UniAD drives, or on routes outside the test pool? No such test has run.
+- How much of Finding 1's lead on the three test pools rests on places in B3-behaviour's list that add almost nothing (near copies and
+  one-route groups)? On H29's pool four of its ten places do, and without them the lead's interval includes 0 (`results/h29/rival_places.py`, post hoc). The test pools need Chris's group files.
 - Does breaking ties in caption group size by name move the caption row on the three test pools? On H28 the reverse order
   takes the lead from +0.021 to +0.016 and changes no word (code audit r37, post hoc). This also needs the test pools' groups from Savio.

@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 02:15 (H29 read: `replicates`)
+Last updated: 2026-12-28 PT 02:52 (H29 read: `replicates`; checked)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -25,6 +25,8 @@ Last updated: 2026-12-28 PT 02:15 (H29 read: `replicates`)
   **Update 2026-12-09:** BRC extended `ic_cdss170fall` to 2027-01-30 (200K SUs) and `ic_research001f` to 2027-05-30
   (200K SUs), ticket INC2039542. christophervu has no association with `ic_research001f` yet, so using it after January
   needs BRC to add you. Configs still use `ic_cdss170fall`.
+- [ ] **H29:** say whether a table by failure type may be published. For the control and the power check, share the TF++ test pool's caption
+  frames, its mapping and the four files of step 1 (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`, "Who does what").
 - [ ] Rotate the Anthropic API key (captioning is done; ~$17.70 of $70 spent).
 
 ---
@@ -34,10 +36,13 @@ Last updated: 2026-12-28 PT 02:15 (H29 read: `replicates`)
 **2026-12-28 PT 02:00: H29 is read; the locked result is `replicates`** (`results/h29/report.md`, measured). On six fresh TF++ seeds (113 to
 118, all 100 pairs, driven in Jerry's account) the caption row leads B3-behaviour by +0.093 [0.035, 0.146], beside +0.103 on TF++'s test
 pool. A second set of descriptions gives +0.093 [0.034, 0.143], a second program gives the same word, and no single unit carries the lead.
-It is not shown over the infraction log (+0.050 [-0.006, 0.094]). 1,194 of 1,200 routes were scored, and 340 failed. The drives used 446.5
+It is not shown over the infraction log (+0.050 [-0.006, 0.094]). Two other planned secondaries include 0: the order-free score (+0.100
+[-0.029, 0.234]) and the 73 pairs of round 2 alone (+0.110 [-0.015, 0.200]). Post hoc, the size depends on the rival's list: without the four
+places that add almost nothing (two near copies, two one-route groups) the lead is +0.048 [-0.033, 0.126]. The routes are the test pool's. 1,194 of 1,200 routes were scored, and 340 failed. The drives used 446.5
 core-hours, about 1,640 SU (estimate) of the 2,300 approved. H28 on SimLingo stays `not_shown`. The mock paper and `research/findings.md` carry
 both. Not published: anything by failure type, captions and group names. Jerry allowed the private read on 2026-12-27; Chris has not answered.
-**Next:** a review and a code audit of H29. Chris's yes or no on a table by type. The control and the power check need Chris's files.
+An audit of the data path from drives to score found no error. The laptop workers are stopped by the command-line plan's weekly limit until
+2027-01-01 21:00 PT. **Next:** the same list check on the three test pools (needs Chris's group files). Chris's yes or no on a table by type. The control and the power check need Chris's files.
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the
 caption row leads B3-behaviour by +0.021 [-0.027, 0.062], and by +0.023 [-0.014, 0.067] with a second set of descriptions (post hoc,

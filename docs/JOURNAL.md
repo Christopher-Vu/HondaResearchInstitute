@@ -6,8 +6,8 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 ## 2026-12-28 — H29: the caption method beats behaviour again on fresh TransFuser++ drives
 
 The study's main finding is that failures group better by descriptions of the camera images (the caption row) than by the car's logged
-speed and infractions (B3-behaviour, the main rival). H28 had tested this on fresh SimLingo drives and did not show it again. H29 asks the same
-on fresh drives of a second driving model, TransFuser++ (TF++), with the rule fixed before any drive
+speed and infractions (B3-behaviour, the main rival). H28 had tested this on fresh SimLingo drives and did not show it again
+(`not_shown`, +0.021 [-0.027, 0.062]). H29 asks the same on fresh drives of a second driving model, TransFuser++ (TF++), with the rule fixed before any drive
 ([plan](research/experiments/h29-fresh-tfpp-captions/protocol.md)).
 
 - **Result: `replicates`** ([report](../results/h29/report.md), measured). The caption row leads by +0.093 [0.035, 0.146], close to the +0.103 on
@@ -17,13 +17,20 @@ on fresh drives of a second driving model, TransFuser++ (TF++), with the rule fi
   were pushed before the one scoring run.
 - **Checks.** A second program, written from the plan by an agent that had not opened the scorer, gives the same word. Random groups of the same sizes
   give `replicates` 0 times in 80.
-- **What it does not show.** The caption row is not shown to beat the infraction log (+0.050 [-0.006, 0.094]). The routes are the same as in
+- **What the checkers found.** Five agents checked the numbers, the claims, the data path and the fixes. They found no error in the data or the
+  scoring, but the rival's list wastes places: of its ten groups, two nearly repeat an earlier one and
+  two hold a single route. Without those four, the lead is +0.048 [-0.033, 0.126], which includes 0. This was looked at after the result, and the
+  list rule was fixed long before, so the locked word stands, but the size of the lead depends on it. The first
+  version of these notes (b368da32) went out before the checks were done, because an automatic round pushed it; this entry is the corrected one.
+- **What it does not show.** The caption row is not shown to beat the infraction log (+0.050 [-0.006, 0.094]). Two other planned secondaries
+  also include 0: the best match in any order (+0.100 [-0.029, 0.234]) and the 73 pairs outside the 27 that the closed-loop test targeted
+  (+0.110 [-0.015, 0.200]). The routes are the same as in
   the test pool. The descriptions may simply name the object that defines each failure type.
 - **Kept private.** Results by failure type, captions and group names stay off git. Jerry allowed the private scoring on 2026-12-27, and
   Chris has not answered yet.
 - **Mock paper.** The abstract, Finding 1, Section 4.1, the limits, the timeline and Appendix E now carry H29 beside H28. The main text still
   ends on page 9.
-- **Left open:** a review and a code audit of H29, and the control on the test pool's images, which needs files from Chris.
+- **Left open:** the same list check on the three test pools, and the control on the test pool's images. Both need files from Chris.
 
 ## 2026-12-27 — Fact check F11 of the mock paper: one scope word fixed, the look count holds
 
