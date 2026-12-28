@@ -20,6 +20,48 @@ had and what was meant. The look ledger (the list of analyses that saw H28's poo
 The PDF was rebuilt (body 9 pages, 0 undefined references) and committed. D60 landed after r66 and is not printed; the report
 notes that it would be a 29th look only under a reading by routes alone, and that it changes no printed count. Review r67 edits the
 mock in parallel, so its new sentences are for a later check.
+## 2026-12-27 — Cite audit r55: Jaccard, SliceLine and Dr. VLA
+
+This round checked the four citation uses in the mock paper whose sources were read longest ago, all last read in round
+41: Jaccard's 1912 paper for the definition of the overlap score, SliceLine for "finds slices with linear algebra", and
+Dr. VLA (Swann et al.) twice, as the basis of our B7 rival
+([report](../results/h21/cite-audit-20261227-r55.md)).
+
+- **All four uses are supported.** Dr. VLA's full paper defines four per-feature statistics (how many episodes a
+  feature fires in, how often it switches on, how strongly, and for how long) and uses them only to tell general
+  features from memorized ones, so treating them as a failure signal is, as the paper says, our own step. Our B7 code
+  computes the same definitions, and its 20 tests pass. SliceLine's published abstract names its "linear-algebra-based
+  enumeration algorithm".
+- **Two texts stayed out of reach.** The publishers' sites for Jaccard (Wiley) and SliceLine (ACM) served bot checks.
+  SliceLine's claim is fully in its abstract. Jaccard's definition still rests on round 7's read of the 1912 text, and our
+  scoring code computes exactly the printed definition. Both are marked unverified.
+- **All three bib entries match** Crossref, OpenAlex or arXiv. Dr. VLA's CoRL 2026 venue still rests on the authors'
+  repository, since no proceedings list it yet.
+- **Nothing in the mock paper changed**, so no rebuild was needed.
+- **Round 56 takes** Domino and Spotlight (last read in round 42), then George and FACTS (round 43).
+
+## 2026-12-27 — Cite audit r54: Attaoui et al., HUDD, SAFE and REFLECT
+
+Round 53 named this round's four citation uses, all in the mock paper's related-work section and last read in round 40:
+Attaoui et al. for "scored 99 variants of two clustering methods ... on nine failure causes injected into automotive
+images", HUDD as one of those two methods, SAFE for "predict failure, not its cause", and REFLECT for "explains one robot
+failure at a time in language". The session that did the reading hit the usage limit before it committed, so this session
+copied its report onto the branch, checked it against round 53's report, and moved its line numbers to main
+([report](../results/h21/cite-audit-20261227-r54.md)).
+
+- **All four uses are supported, each on full text.** Attaoui et al.'s arXiv version says they evaluate "99 alternative
+  configurations for SAFE and HUDD", scored by purity and coverage on "nine different root causes" injected into
+  automotive images. HUDD's own paper calls it hierarchical clustering of heatmaps. SAFE outputs "a single scalar
+  indicating the likelihood of task failure", and REFLECT asks a language model to explain one failed run per query; the
+  word "cluster" does not occur in its paper.
+- **Two published versions were not reached.** ACM served a bot check for Attaoui et al. and the university repository
+  copies of Attaoui et al. and HUDD failed a certificate check, so both rest on their arXiv versions (marked unverified).
+- **All four bib entries match** Crossref, OpenAlex or arXiv. `docs/paper/refs.bib` still has SAFE's wrong pages, a fix
+  first proposed in round 12 for that file's owner.
+- **Nothing in the mock paper changed**, so no rebuild was needed.
+- **Round 55 takes** Jaccard, SliceLine and Swann et al. twice. Round 53 names the same four. The two reports disagree
+  only on whether Jaccard ranks first: round 41 reached Jaccard's catalogue record but not his words, and the ranking
+  rule counts only reads of the source's own words, so this report puts Jaccard first.
 
 ## 2026-12-27 — H29's first seed is driven, and the other five are submitted
 
