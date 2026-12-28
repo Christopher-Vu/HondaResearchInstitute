@@ -1,0 +1,46 @@
+base eb670361; prev 9501cd68; claims 68: S 67, W 1, U 0
+  Section 4.2: 2 claims, S 2, W 0, U 0
+  Section 6: 7 claims, S 7, W 0, U 0
+  App. A: 5 claims, S 5, W 0, U 0
+  App. E, H28: 15 claims, S 14, W 1, U 0
+  App. E, H27: 34 claims, S 34, W 0, U 0
+  App. G: 3 claims, S 3, W 0, U 0
+  App. H (Timeline): 1 claims, S 1, W 0, U 0
+  Checklist 7: 1 claims, S 1, W 0, U 0
+count: 57 reported (41 listed + fixed-units + D44, D45, H28 round 2 + D46-D55 + D57, D59; protocols present True; unnamed [])
+unreported: 8 of r54's 8 still unprinted with protocols; unprinted: D56 True, D58 True, D60 True (D58 named only on lines [1801, 1806]); so 11 unreported; protocols added since 2026-12-24 18:00 PT: ['d49', 'd50', 'd51', 'd52', 'd53', 'd54', 'd55', 'd56', 'd57', 'd58', 'd59', 'd60']
+order: H28 result 6bbb8252 2026-12-24 01:48:28; d46 protocol 5d733478 12-24 05:28 alone True, run.py 23845874 12-24 05:37, report True; d47 protocol 0e5bb005 12-24 10:07 alone True, run.py ded51e37 12-24 15:07, report True; d48 protocol ff9cc553 12-24 10:10 alone True, run.py 358e022a 12-24 10:13, report True; d49 protocol fb468311 12-24 20:08 alone True, run.py e14aca26 12-24 20:11, report True; d50 protocol e1da2892 12-24 20:27 alone True, run.py 4ff45df7 12-25 01:19, report True; d51 protocol 63a1934e 12-25 11:39 alone True, run.py 77ead20f 12-25 11:40, report True; d52 protocol 273598c3 12-25 16:32 alone True, run.py ac88ed2a 12-25 16:33, report True; d53 protocol 4e1aa9bb 12-25 21:35 alone True, run.py 001d3851 12-25 21:36, report True; d54 protocol 2e25a8c4 12-26 07:58 alone True, run.py caf31513 12-26 07:59, report True; d55 protocol 83e6b9a6 12-26 12:58 alone True, run.py 9411f8fd 12-26 12:59, report True; d58 protocol 953c276e 12-26 23:15 alone True, run.py 895257b4 12-26 23:18, report True
+dev order: d57 protocol 390d39b3 12-26 18:30 alone True, run.py 835f9e0e 12-26 18:32, results f67121cc 12-26 18:36; d59 protocol 666146c8 12-27 05:23 alone True, run.py f126d202 12-27 05:41, results ecc0daa7 12-27 06:05 True
+not H28: {'d56': True, 'd57': True, 'd59': True, 'd60': True}
+ledger: 25 looks: 4 in H28's files (3 + recount), 11 D-checks with a protocol, 10 code audits ['r37', 'r38', 'r41', 'r40', 'r42', 'r43', 'r44', 'r48', 'r49', 'r52']; every first number after 6bbb8252 True; locked cell 14, all include 0 True; above 0 for captions 16
+non-looks: name no H28 file: {'d56': True, 'd57': True, 'd59': True, 'd60': True, 'r51': True, 'r53': True}; r47's definition present True; D57's three-seed real rows equal H28's seeds-27-to-29 rival rows True (7 rows), so a routes-only reading counts them (r66: 28)
+  row  1 H28 second set of descriptions         1f275c3a 2026-12-24 01:57:30 after True plan True locked includes 0 above yes agrees
+  row  2 H28 order-free score (top-10)          1f275c3a 2026-12-24 01:57:30 after True plan True locked none       above yes agrees
+  row  3 H28 recount, other draws (600, seed 7) 1f275c3a 2026-12-24 01:57:30 after True plan True locked includes 0 above yes agrees
+  row  4 H28 order check and its own recount    92ed9667 2026-12-24 02:06:26 after True plan True locked includes 0 above yes agrees
+  row  5 code audit r37 (reverse tie order)     bd088ec0 2026-12-24 05:47:20 after True plan True locked includes 0 above yes agrees
+  row  6 D46 seeds and units                    23845874 2026-12-24 05:37:36 after True plan True locked includes 0 above yes agrees
+  row  7 code audit r38 of D46                  e2656969 2026-12-24 15:06:34 after True plan True locked includes 0 above yes agrees
+  row  8 D47 inside CustomObstacles             ded51e37 2026-12-24 15:07:52 after True plan True locked includes 0 above yes agrees
+  row  9 code audit r41 of D47                  e6cc3050 2026-12-24 20:12:26 after True plan True locked none       above yes agrees
+  row 10 D48 metric, interval and tie order     358e022a 2026-12-24 10:13:34 after True plan True locked includes 0 above yes agrees
+  row 11 code audit r40 of D48                  8368ef0c 2026-12-24 20:09:15 after True plan True locked includes 0 above yes agrees
+  row 12 D49 other rivals                       2ffed6ba 2026-12-24 20:11:49 after True plan True locked includes 0 above yes agrees
+  row 13 code audit r42 of D49                  072733b0 2026-12-25 06:29:09 after True plan True locked includes 0 above yes agrees
+  row 14 D50 single pairs                       3f485c71 2026-12-25 06:26:30 after True plan True locked none       above no  agrees
+  row 15 code audit r43 of D50                  eaafbf5d 2026-12-25 11:41:09 after True plan True locked none       above no  agrees
+  row 16 D51 seed copies counted once           aa63d33e 2026-12-25 11:48:30 after True plan True locked includes 0 above yes agrees
+  row 17 code audit r44 of D51                  d7110a21 2026-12-25 16:42:31 after True plan True locked none       above no  agrees
+  row 18 D52 every seed subset                  4930e044 2026-12-25 16:39:30 after True plan True locked includes 0 above yes agrees
+  row 19 D53 each grouping run                  2cc220d7 2026-12-25 21:41:56 after True plan True locked includes 0 above yes agrees
+  row 20 D54 size-matched null                  da0e3923 2026-12-26 08:01:21 after True plan True locked none       above no  agrees
+  row 21 code audit r48 of D54 (seed-48 stream) a6be1299 2026-12-26 13:03:17 after True plan True locked none       above no  agrees
+  row 22 D55 rival size-matched null            edca56ed 2026-12-26 13:04:43 after True plan True locked none       above no  agrees
+  row 23 code audit r49 of D55 (seed-49 stream, 98ec5bbd 2026-12-26 18:19:24 after True plan True locked none       above no  agrees
+  row 24 D58 per-unit split on P5               9cb0266f 2026-12-26 23:21:42 after True plan True locked none       above no  agrees
+  row 25 code audit r52 of D58 (seed-52 stream) bbd993d6 2026-12-27 07:23:59 after True plan True locked none       above no  agrees
+cite audits {'r49': '8bee6b35', 'r50': '752df209', 'r51': '5a2ec549', 'r52': 'b2a5181b'} printed lines changed: 0
+changed printed lines 29: [741, 1132, 1177, 1296, 1298, 1299, 1801, 1802, 1803, 1806, 1840, 1941, 1942, 1943, 1944, 1945, 1946, 1947, 1948, 1949, 1951, 1952, 1953, 1954, 1955, 1956, 2413, 2683, 2825]
+fixes applied in the working tree: [True]; working-tree diff against eb670361: 3 lines, 2 printed: ['-that the plan rules out, or another rival. The random-member nulls of D54 and D55 below, D58 and the recounts put no new interval on any contrast. Some took their unit or', '+that the plan rules out, or another rival. The random-member nulls of D54 and D55 below, D58 and their recounts put no new interval on any contrast. Some took their unit or']
+covered by a row 29, uncovered []
+W main.tex:1806 scope: 'the recounts' (no possessive) covers the recounts the passage names, H28's own among them | printed 'D58 and the recounts put no new interval' | source recounts on this pool that put a new interval: ['H28 recount, other draws (600, seed 7)', 'code audit r37 (reverse tie order)', 'code audit r38 of D46', 'code audit r41 of D47', 'code audit r40 of D48', 'code audit r42 of D49']; H28's recount: +0.021 [-0.024, 0.060] with other draws | results/h28/report.md:79; ledger.tsv here, rows 3, 5, 7, 9, 11, 13
