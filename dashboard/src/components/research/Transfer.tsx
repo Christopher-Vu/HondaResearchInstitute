@@ -102,7 +102,7 @@ const MEANING = [
   },
   {
     term: "Behaviour sat at chance on the blind model",
-    text: `Behaviour scored ${ratio(behaviour.uniadRatio)} the random floor on UniAD, so beating it there is a low bar.`,
+    text: `Behaviour scored ${ratio(behaviour.uniadRatio)} the random floor on UniAD, so beating it there is a low bar. It shows no clear link to the failure types on the fresh TransFuser++ drives either. It does work on SimLingo, where captions lead it on the test pool but not clearly on fresh seeds.`,
   },
   {
     term: "Fresh seeds, same model",
