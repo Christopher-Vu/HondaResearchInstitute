@@ -1,5 +1,5 @@
 """D62 (results/h21/d62-wasted-list-places): the gate against every committed lead, the drop rule on a toy list, one pair draw
-recounted by hand under the main rule, the claim that a later group never lowers a score, and the fixed words."""
+recounted by hand under the main rule, the claim that a later group never lowers a score, the two additions, and the fixed words."""
 import importlib.util
 from pathlib import Path
 from statistics import median
@@ -45,6 +45,20 @@ def test_the_rule_on_a_toy_list():
     assert [len(g) for g in run.keep(toy, ids, "one-route only")] == [100, 96, 92, 2]
     assert [(w["place"], w["why"], w.get("of_place")) for w in run.wasted(toy, ids, run.MAIN)] == [
         (2, "near copy", 1), (3, "one route", None), (6, "one route", None)]
+
+
+def test_an_overlap_of_exactly_19_in_20_is_kept_by_the_main_rule_only():
+    routes = [f"r{i:02d}" for i in range(20)]
+    toy = [routes, routes[:19]]
+    assert [len(run.keep(toy, set(routes), rule)) for rule in (run.MAIN, run.EDGE)] == [2, 1]
+
+
+def test_a_one_route_group_can_match_a_whole_unit_in_a_draw():
+    """Why some lower ends rise: on seeds 27 and 28 one draw in thirty leaves a unit with one drawn failing route."""
+    pool = run.Pool("s27_28")
+    cell = run.one_route_matches(pool, {rule: pool.scores(rule) for rule in (run.STORED, "one-route only")})["B3_behaviour"]
+    assert 0.025 < cell["share_of_draws_with_a_perfect_match"] < 0.04
+    assert cell["change_there"][1] < -0.05
 
 
 def weighted_overlap(a: set, b: set, weight: dict) -> float:

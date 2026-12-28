@@ -4,6 +4,8 @@ Protocol docs/research/experiments/d62-wasted-list-places/protocol.md (7a91cbdc)
 `tidy` (results/h29/rival_places.py); loading, units, scoring and the pair bootstrap are H27's read.py and score_views. All imported.
 Nothing is refit or chosen, and no locked word changes. H21b chose m23: not evidence.
 
+Added after the first run (96e784fd), and labelled so in the report: the rule EDGE, the lower ends in the other streams, and one_route_matches.
+
     OMP_NUM_THREADS=2 PYTHONPATH=src nice -n 10 /opt/miniconda3/bin/python results/h21/d62-wasted-list-places/run.py
     PYTHONPATH=src /opt/miniconda3/bin/python results/h21/d62-wasted-list-places/run.py --tables   # markdown from results.json
 """
@@ -62,6 +64,8 @@ STORED, MAIN = "as stored", "0.95 and 2"
 RULES = {STORED: (1, 1), MAIN: (0.95, 2), "0.80 and 2": (0.80, 2), "0.96 and 2": (0.96, 2),
          "near copies only": (0.95, 1), "one-route only": (1, 2)}
 CUT_OFFS = ("0.80 and 2", MAIN, "0.96 and 2")
+EDGE = "0.95 or more, and 2"  # after the first run: one overlap is exactly 19/20, and the checker had dropped that copy
+RULES[EDGE] = (0.95 - 1e-9, 2)
 OTHER_STREAMS = range(1, 11)
 TOL = 1e-12
 ABOVE = "above 0"
@@ -274,13 +278,13 @@ def lead_cells(scores: dict) -> list[dict]:
 
 
 def stream_words(pool: Pool) -> dict:
-    """(row, rival) -> for each rule, the lead's word in each of the ten other pair-draw streams (primary units, locked metric)."""
+    """(row, rival) -> for each rule, the lead's word and lower end in each of the ten other streams (primary units, locked metric)."""
     out: dict = {}
     for seed in OTHER_STREAMS:
         for rule in (STORED, MAIN):
             for (_, metric, row, rival), lead in leads(pool.scores(rule, seed, ("primary",))).items():
                 if metric == "rank_averaged":
-                    out.setdefault((row, rival), {}).setdefault(rule, []).append(summary(lead)["word"])
+                    out.setdefault((row, rival), {}).setdefault(rule, []).append(summary(lead))
     return out
 
 
@@ -288,8 +292,29 @@ def add_streams(cells: list[dict], words: dict) -> None:
     for cell in cells:
         if (cell["units"], cell["metric"]) == ("primary", "rank_averaged"):
             other = words[cell["row"], cell["rival"]]
-            same = {rule: sum(w == cell["leads"][rule]["word"] for w in other[rule]) for rule in (STORED, MAIN)}
-            cell |= {"other_streams_with_the_same_word": same, "depends_on_the_draws": min(same.values()) < len(OTHER_STREAMS)}
+            same = {rule: sum(x["word"] == cell["leads"][rule]["word"] for x in other[rule]) for rule in (STORED, MAIN)}
+            ends = {rule: [f(x["interval"][0] for x in other[rule]) for f in (min, max)] for rule in (STORED, MAIN)}
+            cell |= {"other_streams_with_the_same_word": same, "depends_on_the_draws": min(same.values()) < len(OTHER_STREAMS),
+                     "other_streams_lower_end_range": ends}
+
+
+def one_route_matches(pool: Pool, scores: dict) -> dict:
+    """After the first run. A draw that takes one of a unit's failing routes and none of the others makes a one-route group a perfect match
+    for that unit. Per row: the share of draws where that happens, and the row's own change without its one-route groups there."""
+    index = {r: i for i, r in enumerate(pool.model.ids)}
+    weights = views.build_pool({pool.key: pool.model}, h27.DRAWS, 0).weights[pool.key]
+    units = views.membership([pool.model.failing_slice(u) for u in pool.units["primary"]], index)
+    out = {}
+    for row, runs in pool.runs.items():
+        singles = [g for g in counted(runs[0], pool.ids) if len(g) == 1]
+        if len(runs) > 1 or not singles:
+            continue
+        perfect = (views.weighted_jaccard(views.membership(singles, index), units, weights).max(axis=(0, 1)) > 1 - TOL)[1:]
+        key = ("primary", "rank_averaged", row)
+        change = (scores["one-route only"][key] - scores[STORED][key])[1:]
+        out[row] = {"one_route_groups": len(singles), "share_of_draws_with_a_perfect_match": float(perfect.mean()),
+                    "change_there": [float(change[perfect].min()), float(change[perfect].max())] if perfect.any() else None}
+    return out
 
 
 def read_pool(key: str) -> dict:
@@ -299,13 +324,14 @@ def read_pool(key: str) -> dict:
     print(f"{key}: gate passed, {checked['values_checked']} values, largest difference {checked['largest_difference']:.1e}", flush=True)
     scores |= {rule: pool.scores(rule) for rule in RULES if rule != STORED}
     cells = lead_cells(scores)
+    matches = one_route_matches(pool, scores)
     add_streams(cells, stream_words(pool))
     files = [pool.spec["res"] / "manifest.json", pool.spec["res"] / "routes.jsonl", *pool.paths.values()]
     return {"name": pool.spec["name"], "routes": len(pool.ids), "failing": pool.spec["layout"][1], "units": pool.units,
             "gate": checked, "places": counts(pool),
             "scores": {rule: [{"units": u, "metric": m, "row": row, "score": float(v[0])} for (u, m, row), v in s.items()]
                        for rule, s in scores.items()},
-            "cells": cells, "inputs_sha256": {str(f.relative_to(REPO)): hashlib.sha256(f.read_bytes()).hexdigest() for f in files}}
+            "cells": cells, "one_route_matches": matches, "inputs_sha256": {str(f.relative_to(REPO)): hashlib.sha256(f.read_bytes()).hexdigest() for f in files}}
 
 
 def table_cells(pools: dict, rival: str, units="primary", metric="rank_averaged", round2=False) -> list[tuple[str, dict]]:
@@ -325,10 +351,10 @@ def answer(pools: dict, rival: str) -> dict:
 
 def known_before(pools: dict) -> dict:
     """The checker's three points and the hand counts of the protocol, against this run."""
-    points = {key: next(c for k, c in table_cells(pools, "B3_behaviour") if k == key and c["row"] == "caption")["leads"][MAIN]["point"]
-              for key in CHECKER_POINTS}
+    points = {key: {rule: c["leads"][rule]["point"] for rule in (MAIN, EDGE)} for key, c in table_cells(pools, "B3_behaviour")
+              if c["row"] == "caption"}
     hand = {key: tuple(pools[key]["places"]["B3_behaviour"]["wasted"][rule][0] for rule in CUT_OFFS) for key in HAND_COUNTS}
-    return {"checker_points": {k: {"here": v, "checker": CHECKER_POINTS[k], "agree": round(v, 3) == CHECKER_POINTS[k]}
+    return {"checker_points": {k: {"checker": CHECKER_POINTS[k], "here": v, "agree": {rule: round(x, 3) == CHECKER_POINTS[k] for rule, x in v.items()}}
                                for k, v in points.items()},
             "hand_counts": {k: {"here": v, "by_hand": HAND_COUNTS[k], "agree": v == HAND_COUNTS[k]} for k, v in hand.items()}}
 
@@ -366,6 +392,12 @@ def tables(result: dict) -> str:
                          f"{at[MAIN]['shift']['word']} | {own['row']:+.3f}, {own['rival']:+.3f} | {c['word']} | {show(at['0.80 and 2'])} | "
                          f"{show(at['0.96 and 2'])} | {show(at['near copies only'])} | {show(at['one-route only'])} | "
                          f"{f'{same[STORED]}, {same[MAIN]}' if same else ''} | {', '.join(notes)} |")
+    lines += ["", "cells where the edge rule (0.95 or more) differs from the main rule", "",
+              "| Pool | Row | Rival | Main rule | 0.95 or more |", "|---|---|---|---|---|"]
+    for rival in RIVALS:
+        for second in (False, True):
+            lines += [f"| {pools[key]['name']} | {c['row']} | {rival} | {show(c['leads'][MAIN])} | {show(c['leads'][EDGE])} |"
+                      for key, c in table_cells(pools, rival, round2=second) if c["leads"][MAIN]["point"] != c["leads"][EDGE]["point"]]
     return "\n".join(lines)
 
 
@@ -381,7 +413,8 @@ def main() -> None:
     result = {"protocol": str(PROTOCOL.relative_to(REPO)), "protocol_commit": PROTOCOL_COMMIT,
               "protocol_sha256": hashlib.sha256(PROTOCOL.read_bytes()).hexdigest(), "label": LABEL, "draws": h27.DRAWS, "seed": 0,
               "other_streams": list(OTHER_STREAMS), "rules": {k: list(v) for k, v in RULES.items()}, "main_rule": MAIN,
-              "answers": {rival: answer(pools, rival) for rival in RIVALS}, "known_before": known_before(pools), "pools": pools,
+              "answers": {rival: answer(pools, rival) for rival in RIVALS}, "known_before": known_before(pools),
+              "added_after_the_first_run": [EDGE, "other_streams_lower_end_range", "one_route_matches"], "pools": pools,
               "seconds": round(time.time() - start, 1)}
     (HERE / "results.json").write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({k: result[k] for k in ("answers", "known_before", "seconds")}, indent=1))

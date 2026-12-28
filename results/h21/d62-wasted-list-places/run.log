@@ -1,0 +1,118 @@
+h21b: gate passed, 72 values, largest difference 0.0e+00
+s27_28: gate passed, 55 values, largest difference 0.0e+00
+s27_29: gate passed, 135 values, largest difference 2.8e-17
+s30_31: gate passed, 135 values, largest difference 2.8e-17
+s27_31: gate passed, 135 values, largest difference 5.6e-17
+{
+ "answers": {
+  "B3_behaviour": {
+   "cells": 18,
+   "words_that_change": [
+    {
+     "pool": "s30_31",
+     "row": "B3_infraction",
+     "word": "lost"
+    }
+   ],
+   "above_0_as_stored": 4,
+   "above_0_under_the_rule": 3,
+   "shift_words": {
+    "shrinks": 6,
+    "grows": 0,
+    "same": 0,
+    "no clear move": 12
+   }
+  },
+  "B3_infraction": {
+   "cells": 13,
+   "words_that_change": [],
+   "above_0_as_stored": 0,
+   "above_0_under_the_rule": 0,
+   "shift_words": {
+    "shrinks": 0,
+    "grows": 1,
+    "same": 4,
+    "no clear move": 8
+   }
+  }
+ },
+ "known_before": {
+  "checker_points": {
+   "s27_29": {
+    "checker": 0.037,
+    "here": {
+     "0.95 and 2": 0.04493529045321404,
+     "0.95 or more, and 2": 0.0365709056988244
+    },
+    "agree": {
+     "0.95 and 2": false,
+     "0.95 or more, and 2": true
+    }
+   },
+   "s30_31": {
+    "checker": 0.052,
+    "here": {
+     "0.95 and 2": 0.05219523236987306,
+     "0.95 or more, and 2": 0.05219523236987306
+    },
+    "agree": {
+     "0.95 and 2": true,
+     "0.95 or more, and 2": true
+    }
+   },
+   "s27_31": {
+    "checker": 0.007,
+    "here": {
+     "0.95 and 2": 0.006968165162227785,
+     "0.95 or more, and 2": 0.006968165162227785
+    },
+    "agree": {
+     "0.95 and 2": true,
+     "0.95 or more, and 2": true
+    }
+   }
+  },
+  "hand_counts": {
+   "h21b": {
+    "here": [
+     2,
+     1,
+     1
+    ],
+    "by_hand": [
+     2,
+     1,
+     1
+    ],
+    "agree": true
+   },
+   "s27_28": {
+    "here": [
+     3,
+     1,
+     1
+    ],
+    "by_hand": [
+     3,
+     1,
+     1
+    ],
+    "agree": true
+   },
+   "s27_31": {
+    "here": [
+     5,
+     4,
+     4
+    ],
+    "by_hand": [
+     5,
+     4,
+     4
+    ],
+    "agree": true
+   }
+  }
+ },
+ "seconds": 10.5
+}
