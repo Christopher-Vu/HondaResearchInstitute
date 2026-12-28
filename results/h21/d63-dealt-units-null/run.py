@@ -348,14 +348,19 @@ def tables(result: dict) -> str:
 
 
 def another_pool(manifest: Path, routes: Path, keep: Path | None, rows: dict[str, Path], tries: int = TRIES) -> str:
-    """The same null on files that are not stored here: totals only."""
-    model = views.load_model("pool", manifest, routes, keep)
+    """The same null on files that are not stored here: totals only. A drive without an outcome is not scored."""
+    model = real_pool.read.load_pool(manifest, routes)
+    if keep:
+        kept = set(keep.read_text().split())
+        model = real_pool.read.subset(model, lambda r: r["id"] in kept)
     units = views.unit_sets(views.units_rule(model)["admitted"], [])["primary"]
     table = Table(model, {row: views.read_axes(path) for row, path in rows.items()}, units)
     cells, _, _ = cells_of(table, len(d62.POOLS), tries)
     counts = np.bincount(table.labels[table.labels != NO_UNIT]).tolist()
+    stuck = sum(len(cards) for cards in table.shuffled_together[MATCHED] if len(set(table.labels[cards])) == 1)
     lines = [f"routes {len(model.ids)}, failing {sum(r['failed'] for r in model.routes)}, units {len(units)}, failing pairs behind them "
-             f"{sum(counts)} ({', '.join(map(str, sorted(counts)))}), {tries} deals"]
+             f"{sum(counts)} ({', '.join(map(str, sorted(counts)))}), {tries} deals. "
+             f"Pairs that the matched deal cannot move to another unit: {stuck}"]
     for metric in METRICS:
         for rival in ("B3_behaviour", "B3_infraction"):
             mine = [cell_line("this pool", c) for c in cells if (c["metric"], c["rival"]) == (metric, rival)]
@@ -378,6 +383,7 @@ def main() -> None:
         print(tables(json.loads((HERE / "results.json").read_text())))
         return
     if args.pool:
+        sys.excepthook = real_pool.quiet_crash
         print(another_pool(*args.pool, args.keep, {row: Path(path) for row, path in (spec.split("=", 1) for spec in args.row)}))
         return
     start = time.time()

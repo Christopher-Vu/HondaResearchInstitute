@@ -136,6 +136,7 @@ def test_another_pool_prints_the_same_cells_and_no_name():
     text = run.another_pool(here["res"] / "manifest.json", here["res"] / "routes.jsonl", None, rows, tries=200)
     lead = json.loads(here["read"].read_text())["scores"]["rows"]["m23"]["minus_B3_behaviour"]["delta"]
     assert f"| this pool | m23 | {lead:+.3f} |" in text and "units 7, failing pairs behind them 37" in text
+    assert "cannot move to another unit: 0" in text
     assert "F2D_" not in text and "f2d-" not in text
 
 
