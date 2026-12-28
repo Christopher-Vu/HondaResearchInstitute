@@ -140,6 +140,19 @@ def test_another_pool_prints_the_same_cells_and_no_name():
     assert "F2D_" not in text and "f2d-" not in text
 
 
+@pytest.mark.parametrize("key", [needs("s27_28")])
+def test_another_pool_admits_units_before_it_drops_routes(key, tmp_path):
+    """As the test pools were scored: a unit that the kept routes alone would no longer admit stays a unit."""
+    here, model = d62.POOLS[key], d62.Pool(key).model
+    failing = [r["id"] for r in model.routes if r["failed"] and "F2D_Animals" in r["practice_gaps"] and r["role"] == "pilot_slice"]
+    kept = views.Model("kept", [r for r in model.routes if r["id"] not in failing[1:]])
+    assert "F2D_Animals" in views.units_rule(model)["admitted"] and "F2D_Animals" not in views.units_rule(kept)["admitted"]
+    keep = tmp_path / "keep.txt"
+    keep.write_text("\n".join(kept.ids))
+    text = run.another_pool(here["res"] / "manifest.json", here["res"] / "routes.jsonl", keep, {"m23": here["axes"] / "m23.json"}, tries=20)
+    assert f"routes {len(kept.ids)}, " in text and "units 7, " in text
+
+
 @pytest.mark.skipif(not (run.HERE / "results.json").exists(), reason="D63 has not run yet")
 def test_the_stored_words_follow_from_the_stored_counts():
     stored = json.loads((run.HERE / "results.json").read_text())

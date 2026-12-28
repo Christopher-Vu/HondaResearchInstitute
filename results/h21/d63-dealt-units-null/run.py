@@ -348,15 +348,16 @@ def tables(result: dict) -> str:
 
 
 def another_pool(manifest: Path, routes: Path, keep: Path | None, rows: dict[str, Path], tries: int = TRIES) -> str:
-    """The same null on files that are not stored here: totals only. A drive without an outcome is not scored."""
+    """The same null on files that are not stored here: totals only. A drive without an outcome is not scored. Units are admitted on every
+    scored route and --keep drops routes after that, as in units_rule.py and view_score.py --restrict."""
     model = real_pool.read.load_pool(manifest, routes)
+    units = views.unit_sets(views.units_rule(model)["admitted"], [])["primary"]
     if keep:
         kept = set(keep.read_text().split())
         model = real_pool.read.subset(model, lambda r: r["id"] in kept)
-    units = views.unit_sets(views.units_rule(model)["admitted"], [])["primary"]
     table = Table(model, {row: views.read_axes(path) for row, path in rows.items()}, units)
     cells, _, _ = cells_of(table, len(d62.POOLS), tries)
-    counts = np.bincount(table.labels[table.labels != NO_UNIT]).tolist()
+    counts = np.bincount(table.labels[table.labels != NO_UNIT], minlength=len(units)).tolist()
     stuck = sum(len(cards) for cards in table.shuffled_together[MATCHED] if len(set(table.labels[cards])) == 1)
     lines = [f"routes {len(model.ids)}, failing {sum(r['failed'] for r in model.routes)}, units {len(units)}, failing pairs behind them "
              f"{sum(counts)} ({', '.join(map(str, sorted(counts)))}), {tries} deals. "
