@@ -96,8 +96,9 @@ When a driving policy fails many times in simulation, an engineer wants the
 failures sorted into groups that share a cause, so that data can be collected
 for each group. We ask whether the policy's own activations, read without any
 scenario label, sort its failures into the groups that a benchmark already
-knows. Known groups stand in for unknown ones. The rival is the signal a vehicle
-fleet already logs: the car's speed, its acceleration and its infractions.
+knows. Known groups stand in for unknown ones. The rival is what the plan counts
+as a fleet's logs: the car's speed, its acceleration and its infractions, which
+here are the simulator's counts.
 
 \paragraph{Fail2Drive.}
 Fail2Drive~\cite{gerstenecker2026fail2drive} pairs each \emph{generalisation}
@@ -120,7 +121,9 @@ below was scored, so their numbers are not blind. UniAD~\cite{hu2023uniad} is
 the blind model. No method or person read its test-pool outcomes before the
 % fact check 2026-12-24: said no one read "its outcomes"; the seed-24 dev screen's coverage and two rule units were seen before the tag (docs/prereg-views.md:74-76; docs/JOURNAL.md, 2026-11-19 entry)
 comparison plan was fixed. A one-seed dev screen (seed 24, never counted as
-evidence) was driven and partly seen before then.
+evidence) was driven before then.
+% consistency r19 (2026-12-28), second reader: "and partly seen" -> what is known: how many of its routes had been driven was in docs/STATUS.md before the tag; when its two rule units were first seen is not settled (neurips/main.tex, Section 3)
+How much of it had been seen by then is not settled.
 
 \paragraph{The score.}
 Each method returns a ranked list of \emph{axes}. An axis is a set of failing
@@ -147,8 +150,8 @@ it ties or ranks below.
 The comparison plan was tagged \code{views-prereg-v1} on 2026-11-19, before any
 UniAD test-pool outcome was read.
 % measured: try count 216 -> 219 (docs/prereg-views.md, Rows)
-% consistency r19 (2026-12-28): 216 were scored at the tag; the three new rows were not yet (docs/STATUS.md, 2026-11-19 ~12:30)
-It added three new rows, which brought the project's count of
+% consistency r19 (2026-12-28): 216 were scored at the tag (docs/STATUS.md, 2026-11-19 ~12:30); "new" cut by the second reader: on SimLingo img-mean was one of the 216 (llm10-mean) and query-mean nearly repeats one (neurips/main.tex, Appendix~\ref{app:dev})
+It added three rows, which brought the project's count of
 configurations from 216 to 219. It named an interim UniAD read and a final read,
 and it made the final read the result of record. Methods see no scenario
 label. Only the scorer holds each unit's failing routes.
@@ -193,9 +196,9 @@ m23 (primary finalist) & Driving queries at relative depth of SimLingo layer 8:
   ranked lists merged in turn \\
 m40 (second finalist) & The 50-frame window at layer 8 with 64 components, and
   the whole-route mean at layer 20 & As m23 \\
-% consistency r19 (2026-12-28): only speed is summarised over the route (b3_behaviour.py, features()); a list for failing routes with no infraction added (b3_infractions.py)
+% consistency r19 (2026-12-28): over the route: mean speed, share of frames below 0.5 m/s and log of the frame count, no acceleration (b3_behaviour.py, kinematics(); the duration was added by the second reader); a list for failing routes with no infraction added (b3_infractions.py)
 B3-behaviour (primary rival) & Logged speed and acceleration in the last 6
-  frames, speed over the route, and infraction counts & Ward tree cut as in m03 \\
+  frames, the route's speed and duration, and infraction counts & Ward tree cut as in m03 \\
 B3-infraction & The infraction log & One axis per infraction type, and one for
   failing routes with none, largest first \\
 B7-pool & Statistics of a sparse dictionary's latents on the queries, after
@@ -213,7 +216,7 @@ infraction counts are the simulator's.}
 
 \paragraph{Coverage.}
 % measured: 1,198 of 1,200 routes, 598 of 600 pairs, 837 failing (docs/research/comparison-table.md, Final UniAD read)
-The final UniAD read covers 1{,}198 of 1{,}200 test routes. Of these, 837 fail.
+The final UniAD read has 1{,}198 of 1{,}200 test routes driven. Of these, 837 fail.
 % measured: PedestriansOnRoad 16/30 vs 0/30, RightConstruction 11/30 vs 6/30, FullyBlocked ratio 1.43 (comparison-table.md, Final UniAD read)
 The rule admits three types. PedestriansOnRoad fails on 16 of 30
 generalisation routes and on none of their twins. RightConstruction fails on 11
@@ -337,7 +340,7 @@ none of these is a blind result.
 The interim read on 2026-11-22 covered 872 routes, of which 869 were scored and 552 failed. On it,
 \code{query-mean} led behaviour by $+0.169$ $[0.047, 0.206]$.
 % measured: PedestriansOnRoad 0.42 interim, 14 failing routes in one cluster; 0.07 final, 16 failing routes among 837 (comparison-table.md, Final UniAD read, Reading, and "Where the leads come from")
-% consistency r19 (2026-12-28): "came from" -> "came mostly from": the row also led on the other unit (comparison-table.md, "Where the leads come from")
+% consistency r19 (2026-12-28): "came from" -> "came mostly from": the row also led on the other two primary units, FullyBlocked and RightConstruction (comparison-table.md, "Where the leads come from")
 That lead came mostly from one cluster, which held exactly the 14 failing
 PedestriansOnRoad routes driven by then. The row scored 0.42 on that unit. In
 the final read, with all 16 such routes among 837 failures, the cluster did not
