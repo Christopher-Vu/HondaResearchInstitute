@@ -1,0 +1,64 @@
+Measured. One reader, a language model. The samples and the classes are private; SHA-256 of the files:
+  left-base-twins.txt 418179d5a06b022e
+  left-with-the-object.txt 383106b724016071
+  taken-with-the-object.txt e30466c5e4ada997
+  vocabulary.txt e505bd6407a3d468
+  classes.json 921817763cf19a2f
+
+left, with the object, 400 random words
+  road or scene: 133, 0.333 [0.286, 0.381]
+  what the car did: 98, 0.245 [0.204, 0.290]
+  hints: where a thing is, or contact with it: 86, 0.215 [0.176, 0.259]
+  other: 47, 0.117 [0.088, 0.153]
+  hints: what a thing is like or does: 32, 0.080 [0.055, 0.111]
+  names a thing: 3, 0.007 [0.002, 0.022]
+  names a thing (the word traffic): 1, 0.003 [0.000, 0.014]
+
+left, base twins, 200 random words
+  road or scene: 81, 0.405 [0.336, 0.477]
+  hints: where a thing is, or contact with it: 44, 0.220 [0.165, 0.284]
+  what the car did: 44, 0.220 [0.165, 0.284]
+  other: 17, 0.085 [0.050, 0.133]
+  hints: what a thing is like or does: 11, 0.055 [0.028, 0.096]
+  names a thing (the word traffic): 2, 0.010 [0.001, 0.036]
+  names a thing: 1, 0.005 [0.000, 0.028]
+
+taken, with the object, 300 random words
+  names a thing: 156, 0.520 [0.462, 0.578]
+  describes the thing: 75, 0.250 [0.202, 0.303]
+  the car itself (ego car): 38, 0.127 [0.091, 0.170]
+  road, traffic or driving word that is lost: 31, 0.103 [0.071, 0.143]
+
+The left-over vocabulary of the first descriptions, 364 content stems, each by itself
+  names: 5 stems with 0.01 of the rest's weight
+  like or does: 65 stems with 0.10 of the rest's weight
+  place or contact: 61 stems with 0.13 of the rest's weight
+  neither: 233
+
+first descriptions. The strict cut and more
+  + names
+    72.7 words per text stay, 0.26 of the full text's weight is gone; rest likeness 0.257, dealt mean 0.227, share 0.0001
+    seeds 0 to 5: score 0.118, margin +0.021, share 0.0008; 200 random cuts of equal weight (from words that neither list has): mean +0.053, 0 at or below
+    seeds 6 to 11: score 0.133, margin +0.028, share 0.0001; 200 random cuts of equal weight (from words that neither list has): mean +0.055, 0 at or below
+  + names, and words for what a thing is like or does
+    68.9 words per text stay, 0.33 of the full text's weight is gone; rest likeness 0.273, dealt mean 0.243, share 0.0001
+    seeds 0 to 5: score 0.117, margin +0.018, share 0.0021; 200 random cuts of equal weight (from words that neither list has): mean +0.051, 0 at or below
+    seeds 6 to 11: score 0.127, margin +0.027, share 0.0002; 200 random cuts of equal weight (from words that neither list has): mean +0.053, 0 at or below
+  + every name and hint (the plan's second cut)
+    60.9 words per text stay, 0.45 of the full text's weight is gone; rest likeness 0.288, dealt mean 0.257, share 0.0001
+    seeds 0 to 5: score 0.127, margin +0.032, share 0.0001; 200 random cuts of equal weight (from all content words, listed ones too, because the others do not weigh enough): mean +0.038, 56 at or below
+    seeds 6 to 11: score 0.124, margin +0.029, share 0.0001; 200 random cuts of equal weight (from all content words, listed ones too, because the others do not weigh enough): mean +0.038, 33 at or below
+
+second descriptions. The strict cut and more
+  + names
+    73.1 words per text stay, 0.26 of the full text's weight is gone; rest likeness 0.251, dealt mean 0.225, share 0.0001
+    seeds 0 to 5: score 0.136, margin +0.033, share 0.0001; 200 random cuts of equal weight (from words that neither list has): mean +0.061, 0 at or below
+    seeds 6 to 11: score 0.125, margin +0.027, share 0.0001; 200 random cuts of equal weight (from words that neither list has): mean +0.061, 0 at or below
+  + names, and words for what a thing is like or does
+    69.2 words per text stay, 0.33 of the full text's weight is gone; rest likeness 0.268, dealt mean 0.241, share 0.0001
+    seeds 0 to 5: score 0.124, margin +0.026, share 0.0001; 200 random cuts of equal weight (from words that neither list has): mean +0.061, 0 at or below
+    seeds 6 to 11: score 0.129, margin +0.030, share 0.0001; 200 random cuts of equal weight (from words that neither list has): mean +0.061, 0 at or below
+  + every name and hint (the plan's second cut)
+    61.3 words per text stay, 0.45 of the full text's weight is gone; rest likeness 0.281, dealt mean 0.254, share 0.0001
+    seeds 0 to 5: score 0.136, margin +0.034, share 0.0001; 200 random cuts of equal weight (from all content words, listed ones too, because the others do not weigh enough): mean +0.040, 59 at or below
+    seeds 6 to 11: score 0.124, margin +0.025, share 0.0011; 200 random cuts of equal weight (from all content words, listed ones too, because the others do not weigh enough): mean +0.040, 8 at or below

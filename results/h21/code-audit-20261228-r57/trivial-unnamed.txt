@@ -1,0 +1,24 @@
+
+Added after the results, first descriptions: twins that name no scenario, 12 of the 40 pairs in units
+  units in which either every twin names one or none does: 7 of 7
+  scenario of the twin, unnamed ones in one group (above)    score 0.164, margin +0.036, share 0.0032, 10 groups
+  each unnamed pair its own group                            score 0.110, margin -0.009, share 0.7684, 10 groups
+  unnamed ones in no group                                   score 0.103, margin -0.017, share 0.9300, 10 groups
+  the rest, scenario only, unnamed pairs stay in place, seeds 0 to 5 score 0.137, margin +0.020, share 0.0006, 20 pairs can move
+  the rest, scenario only, unnamed pairs stay in place, seeds 6 to 11 score 0.136, margin +0.017, share 0.0013, 20 pairs can move
+  the rest, scenario and number, unnamed pairs stay in place: only 8 pairs can change their unit, not read
+  rest likeness without couples that share a road by any of the three, or whose two twins name no scenario, drives with the object: 0.253, dealt mean 0.221, share 0.0001, 59 couples of 40 pairs
+  rest likeness without couples that share a road by any of the three, or whose two twins name no scenario, those of the pairs whose twin fails too: 0.263, dealt mean 0.238, share 0.0032, 20 couples of 21 pairs
+  rest likeness without couples that share a road by any of the three, or whose two twins name no scenario, base twins: 0.217, dealt mean 0.214, share 0.3504, 20 couples of 21 pairs
+
+Added after the results, second descriptions: twins that name no scenario, 12 of the 40 pairs in units
+  units in which either every twin names one or none does: 7 of 7
+  scenario of the twin, unnamed ones in one group (above)    score 0.164, margin +0.036, share 0.0032, 10 groups
+  each unnamed pair its own group                            score 0.110, margin -0.009, share 0.7684, 10 groups
+  unnamed ones in no group                                   score 0.103, margin -0.017, share 0.9300, 10 groups
+  the rest, scenario only, unnamed pairs stay in place, seeds 0 to 5 score 0.129, margin +0.013, share 0.0040, 20 pairs can move
+  the rest, scenario only, unnamed pairs stay in place, seeds 6 to 11 score 0.123, margin +0.011, share 0.0032, 20 pairs can move
+  the rest, scenario and number, unnamed pairs stay in place: only 8 pairs can change their unit, not read
+  rest likeness without couples that share a road by any of the three, or whose two twins name no scenario, drives with the object: 0.239, dealt mean 0.218, share 0.0001, 59 couples of 40 pairs
+  rest likeness without couples that share a road by any of the three, or whose two twins name no scenario, those of the pairs whose twin fails too: 0.235, dealt mean 0.221, share 0.0454, 20 couples of 21 pairs
+  rest likeness without couples that share a road by any of the three, or whose two twins name no scenario, base twins: 0.223, dealt mean 0.211, share 0.1294, 20 couples of 21 pairs

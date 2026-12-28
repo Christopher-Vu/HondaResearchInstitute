@@ -1,0 +1,46 @@
+Measured. H28, seeds 27 to 31, locked score, margins over the first 2,000 of D64's deals. 'as low': the cut's margin is at or below the rest's
+
+first descriptions
+  as stored              weight gone 0.248 (strict cut 0.247), route-bound 0.33 (listed words 0.60); seeds 0 to 5: mean +0.054 (rest +0.035), 4 of 1000 as low, cut share 0.005; seeds 6 to 11: mean +0.054 (rest +0.030), 0 of 1000 as low, cut share 0.001
+  by words               weight gone 0.211 (strict cut 0.247), route-bound 0.33 (listed words 0.60); seeds 0 to 5: mean +0.054 (rest +0.035), 3 of 1000 as low, cut share 0.004; seeds 6 to 11: mean +0.055 (rest +0.030), 0 of 1000 as low, cut share 0.001
+  any word               weight gone 0.249 (strict cut 0.247), route-bound 0.36 (listed words 0.60); seeds 0 to 5: mean +0.054 (rest +0.035), 1 of 1000 as low, cut share 0.002; seeds 6 to 11: mean +0.055 (rest +0.030), 0 of 1000 as low, cut share 0.001
+  as frequent            weight gone 0.248 (strict cut 0.247), route-bound 0.29 (listed words 0.60); seeds 0 to 5: mean +0.053 (rest +0.035), 2 of 1000 as low, cut share 0.003; seeds 6 to 11: mean +0.054 (rest +0.030), 0 of 1000 as low, cut share 0.001
+  as route-bound         weight gone 0.249 (strict cut 0.247), route-bound 0.46 (listed words 0.60); seeds 0 to 5: mean +0.047 (rest +0.035), 14 of 1000 as low, cut share 0.015; seeds 6 to 11: mean +0.046 (rest +0.030), 1 of 1000 as low, cut share 0.002
+  by the cut's own rule  weight gone 0.249 (strict cut 0.247), route-bound 0.33 (listed words 0.60); seeds 0 to 5: mean +0.056 (rest +0.035), 2 of 1000 as low, cut share 0.003; seeds 6 to 11: mean +0.056 (rest +0.030), 0 of 1000 as low, cut share 0.001
+second descriptions
+  as stored              weight gone 0.248 (strict cut 0.246), route-bound 0.33 (listed words 0.59); seeds 0 to 5: mean +0.060 (rest +0.026), 0 of 300 as low, cut share 0.003; seeds 6 to 11: mean +0.060 (rest +0.024), 0 of 300 as low, cut share 0.003
+  by words               weight gone 0.204 (strict cut 0.246), route-bound 0.33 (listed words 0.59); seeds 0 to 5: mean +0.060 (rest +0.026), 0 of 300 as low, cut share 0.003; seeds 6 to 11: mean +0.060 (rest +0.024), 0 of 300 as low, cut share 0.003
+  any word               weight gone 0.248 (strict cut 0.246), route-bound 0.37 (listed words 0.59); seeds 0 to 5: mean +0.060 (rest +0.026), 0 of 300 as low, cut share 0.003; seeds 6 to 11: mean +0.060 (rest +0.024), 0 of 300 as low, cut share 0.003
+  as frequent            weight gone 0.247 (strict cut 0.246), route-bound 0.29 (listed words 0.59); seeds 0 to 5: mean +0.061 (rest +0.026), 0 of 300 as low, cut share 0.003; seeds 6 to 11: mean +0.061 (rest +0.024), 0 of 300 as low, cut share 0.003
+  as route-bound         weight gone 0.248 (strict cut 0.246), route-bound 0.46 (listed words 0.59); seeds 0 to 5: mean +0.057 (rest +0.026), 0 of 300 as low, cut share 0.003; seeds 6 to 11: mean +0.056 (rest +0.024), 0 of 300 as low, cut share 0.003
+  by the cut's own rule  weight gone 0.249 (strict cut 0.246), route-bound 0.33 (listed words 0.59); seeds 0 to 5: mean +0.062 (rest +0.026), 0 of 300 as low, cut share 0.003; seeds 6 to 11: mean +0.062 (rest +0.024), 0 of 300 as low, cut share 0.003
+
+Mean over ten other sets of six K-means seeds, first descriptions: full +0.056, object words +0.051, rest +0.026
+  as stored: mean +0.054, lowest +0.042; 0 of 300 as low as the rest
+  as route-bound: mean +0.046, lowest +0.040; 0 of 300 as low as the rest
+
+Texts that keep only random unlisted words of the object words' weight; the object words' margin is +0.049
+  as stored: mean +0.016, highest +0.036; 0 of 1000 as high as the object words
+  as route-bound: mean +0.021, highest +0.037; 0 of 1000 as high as the object words
+
+Added after the results: how tied to their route the taken words are, beyond chance (mean over their weight)
+  first descriptions: listed words 0.47; the highest that unlisted words of that weight can reach 0.30; as stored 0.16, by words 0.16, any word 0.13, as frequent 0.16, as route-bound 0.28, by the cut's own rule 0.16
+    seeds 0 to 5: margin falls by 0.0055 for each 0.1 of tie; the line read at the listed words' value (an extrapolation) +0.036 [+0.035, +0.037], the rest +0.035
+    seeds 6 to 11: margin falls by 0.0069 for each 0.1 of tie; the line read at the listed words' value (an extrapolation) +0.033 [+0.032, +0.034], the rest +0.030
+  second descriptions: listed words 0.47; the highest that unlisted words of that weight can reach 0.31; as stored 0.16, by words 0.16, any word 0.13, as frequent 0.16, as route-bound 0.28, by the cut's own rule 0.16
+    seeds 0 to 5: margin falls by 0.0028 for each 0.1 of tie; the line read at the listed words' value (an extrapolation) +0.052 [+0.050, +0.053], the rest +0.026
+    seeds 6 to 11: margin falls by 0.0035 for each 0.1 of tie; the line read at the listed words' value (an extrapolation) +0.049 [+0.048, +0.051], the rest +0.024
+
+Added after the results: 20 other sets of six K-means seeds (12 to 131), all 10,000 deals
+  first descriptions; the full text's margin is at least half of the caption row's in 20 of 20
+    full: margin +0.038 to +0.059, median +0.053; share 0.0001 to 0.0001, a yes in 20 of 20
+    object words: margin +0.039 to +0.057, median +0.049; share 0.0001 to 0.0001, a yes in 20 of 20
+    rest: margin +0.021 to +0.037, median +0.026; share 0.0001 to 0.0008, a yes in 20 of 20
+    rest with traffic: margin +0.016 to +0.044, median +0.028; share 0.0001 to 0.0096, a yes in 20 of 20
+    full minus rest: +0.010 to +0.034, median +0.026; the rest keeps 50% of the full text's margin (median)
+  second descriptions; the full text's margin is at least half of the caption row's in 20 of 20
+    full: margin +0.048 to +0.071, median +0.057; share 0.0001 to 0.0001, a yes in 20 of 20
+    object words: margin +0.054 to +0.070, median +0.060; share 0.0001 to 0.0001, a yes in 20 of 20
+    rest: margin +0.019 to +0.034, median +0.025; share 0.0001 to 0.0033, a yes in 20 of 20
+    rest with traffic: margin +0.018 to +0.036, median +0.028; share 0.0001 to 0.0012, a yes in 20 of 20
+    full minus rest: +0.019 to +0.045, median +0.032; the rest keeps 45% of the full text's margin (median)

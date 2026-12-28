@@ -1,0 +1,42 @@
+Measured. Rate of a yes (matched share of 0.05 or less) for word groups of texts that were handed to other routes. 1,999 deals a try. Exact 95% intervals.
+
+S0, seeds 27 to 31, 2000 tries
+  rest  alone 0.049 [0.040, 0.059] about right; both sets of K-means seeds 0.025 [0.018, 0.032]; share of 0.001 or less 0.0010; lead over behaviour 0.051 [0.042, 0.062] about right
+  full  alone 0.045 [0.037, 0.056] about right; both sets of K-means seeds 0.026 [0.020, 0.035]; share of 0.001 or less 0.0005; lead over behaviour 0.052 [0.043, 0.063] about right
+S0, seeds 27 to 29, 400 tries
+  rest  alone 0.050 [0.031, 0.076] about right; both sets of K-means seeds 0.013 [0.004, 0.029]; share of 0.001 or less 0.0000; lead over behaviour 0.060 [0.039, 0.088] about right
+  full  alone 0.037 [0.021, 0.061] too few; both sets of K-means seeds 0.022 [0.010, 0.042]; share of 0.001 or less 0.0000; lead over behaviour 0.058 [0.037, 0.085] about right
+S0, seeds 30 and 31, 400 tries
+  rest  alone 0.065 [0.043, 0.094] too many; both sets of K-means seeds 0.033 [0.017, 0.055]; share of 0.001 or less 0.0000; lead over behaviour 0.068 [0.045, 0.097] too many
+  full  alone 0.070 [0.047, 0.100] too many; both sets of K-means seeds 0.040 [0.023, 0.064]; share of 0.001 or less 0.0025; lead over behaviour 0.050 [0.031, 0.076] about right
+S0, H29's shape, 400 tries
+  rest  alone 0.040 [0.023, 0.064] about right; both sets of K-means seeds 0.033 [0.017, 0.055]; share of 0.001 or less 0.0000; lead over behaviour 0.043 [0.025, 0.067] about right
+  full  alone 0.045 [0.027, 0.070] about right; both sets of K-means seeds 0.025 [0.012, 0.045]; share of 0.001 or less 0.0000; lead over behaviour 0.037 [0.021, 0.061] too few
+S1, seeds 27 to 31, 1000 tries
+  rest  alone 0.051 [0.038, 0.067] about right; both sets of K-means seeds 0.020 [0.012, 0.031]; share of 0.001 or less 0.0000; lead over behaviour 0.062 [0.048, 0.079] too many
+  full  alone 0.041 [0.030, 0.055] about right; both sets of K-means seeds 0.028 [0.019, 0.040]; share of 0.001 or less 0.0010; lead over behaviour 0.050 [0.037, 0.065] about right
+S1, seeds 27 to 29, 1000 tries
+  rest  alone 0.048 [0.036, 0.063] about right; both sets of K-means seeds 0.025 [0.016, 0.037]; share of 0.001 or less 0.0000; lead over behaviour 0.039 [0.028, 0.053] too few
+  full  alone 0.058 [0.044, 0.074] about right; both sets of K-means seeds 0.032 [0.022, 0.045]; share of 0.001 or less 0.0000; lead over behaviour 0.050 [0.037, 0.065] about right
+S1, seeds 30 and 31, 1000 tries
+  rest  alone 0.049 [0.036, 0.064] about right; both sets of K-means seeds 0.019 [0.011, 0.030]; share of 0.001 or less 0.0000; lead over behaviour 0.048 [0.036, 0.063] about right
+  full  alone 0.043 [0.031, 0.057] about right; both sets of K-means seeds 0.016 [0.009, 0.026]; share of 0.001 or less 0.0020; lead over behaviour 0.062 [0.048, 0.079] too many
+S1, H29's shape, 2000 tries
+  rest  alone 0.050 [0.040, 0.060] about right; both sets of K-means seeds 0.028 [0.021, 0.036]; share of 0.001 or less 0.0010; lead over behaviour 0.041 [0.033, 0.051] about right
+  full  alone 0.046 [0.038, 0.057] about right; both sets of K-means seeds 0.019 [0.013, 0.026]; share of 0.001 or less 0.0000; lead over behaviour 0.041 [0.032, 0.050] about right
+S2, seeds 27 to 31, 1000 tries
+  rest  alone 0.056 [0.043, 0.072] about right; both sets of K-means seeds 0.028 [0.019, 0.040]; share of 0.001 or less 0.0010; lead over behaviour 0.046 [0.034, 0.061] about right
+  full  alone 0.054 [0.041, 0.070] about right; both sets of K-means seeds 0.029 [0.020, 0.041]; share of 0.001 or less 0.0020; lead over behaviour 0.044 [0.032, 0.059] about right
+S2, seeds 27 to 29, 1000 tries
+  rest  alone 0.047 [0.035, 0.062] about right; both sets of K-means seeds 0.024 [0.015, 0.036]; share of 0.001 or less 0.0020; lead over behaviour 0.050 [0.037, 0.065] about right
+  full  alone 0.043 [0.031, 0.057] about right; both sets of K-means seeds 0.021 [0.013, 0.032]; share of 0.001 or less 0.0010; lead over behaviour 0.043 [0.031, 0.057] about right
+S2, seeds 30 and 31, 1000 tries
+  rest  alone 0.045 [0.033, 0.060] about right; both sets of K-means seeds 0.021 [0.013, 0.032]; share of 0.001 or less 0.0000; lead over behaviour 0.048 [0.036, 0.063] about right
+  full  alone 0.040 [0.029, 0.054] about right; both sets of K-means seeds 0.021 [0.013, 0.032]; share of 0.001 or less 0.0000; lead over behaviour 0.049 [0.036, 0.064] about right
+S2, H29's shape, 2000 tries
+  rest  alone 0.053 [0.044, 0.064] about right; both sets of K-means seeds 0.021 [0.015, 0.028]; share of 0.001 or less 0.0000; lead over behaviour 0.054 [0.045, 0.065] about right
+  full  alone 0.045 [0.037, 0.056] about right; both sets of K-means seeds 0.022 [0.016, 0.029]; share of 0.001 or less 0.0005; lead over behaviour 0.049 [0.040, 0.059] about right
+
+Rest, S1, H29's shape, 300 lists without a link, each grouped with 20 sets of six K-means seeds
+  alone: some sets say yes and some do not in 0.177 of lists; no yes at all in 0.823; at least 10 of 20 (H29's recount) in 0.050 [0.028, 0.081]
+  lead over behaviour: some sets say yes and some do not in 0.150 of lists; no yes at all in 0.837; at least 8 of 20 (H29's recount) in 0.063 [0.039, 0.097]
