@@ -6,11 +6,16 @@ and the files tagged inline. This file only says what they mean together; every 
 
 ## Current understanding
 
-1. **Captions beat behaviour on all three test pools (pre-registered, blind on UniAD). On fresh TF++ drives their lead is one that rarely comes when the failures are dealt at random among the failure types (share 0.0005, post hoc). On fresh SimLingo seeds no lead is shown.** Grouping a language model's
+1. **Captions beat behaviour on all three test pools (pre-registered, blind on UniAD). On fresh TF++ drives their lead is one that rarely comes when the failures are dealt at random among the failure types (share 0.0005, post hoc). On fresh SimLingo seeds no lead is shown. Behaviour is a weak rival on UniAD and on the fresh TF++ drives (post hoc).** Grouping a language model's
    descriptions of the frames before each failure is the only row whose interval clears B3-behaviour on the SimLingo,
    TF++ and UniAD test pools and pooled (UniAD +0.048 [0.010, 0.114]; pooled +0.065 [0.030, 0.095], two of its three
    models read before scoring). It reads what is in view,
    and Fail2Drive's types are inserted visible objects, so this favours captions by construction.
+   Captions lead mainly where behaviour is weak (post hoc, review r70, concern 477). Behaviour is at chance on UniAD (0.95 times the random floor) and shows no clear link to the failure types on H29's drives. It works on SimLingo
+   (2.10 times the floor on the test pool; 0.147 against 0.096 on dealt types on H28's pool), where a caption lead is shown on the test pool and not on the five fresh seeds. TF++'s test pool has no floor. So of these five pools
+   only SimLingo's test pool shows a lead over a rival known to work. No cause was tested.
+   An image model without language was tried on SimLingo's test pool only, before the comparison plan (planned, `docs/research/experiments/f2d-dev-simlingo/VARIANTS.md`): three groupings of DINOv2's image tokens score 0.105, 0.107 and 0.084
+   against behaviour's 0.131, and the best of the three is not shown to beat it (-0.024 [-0.037, 0.068]). DINOv2's plain average was not scored, so this does not show that language is what helps.
    On six fresh TF++ seeds (113 to 118, H29, locked before any drive; 1,194 routes, 340 failing, 5 units, 16 failing pairs) the lead is
    +0.093 [0.035, 0.146], `replicates` (measured, `results/h29/report.md`), beside the test pool's +0.103 [0.033, 0.143]. It stays above 0
    with each unit left out and with a second set of descriptions, and a second program gives the same word.
