@@ -1,0 +1,27 @@
+routes 1194, failing 340, units 5, failing pairs behind them 16 (split withheld), 10000 deals. Pairs that the matched deal cannot move to another unit: 1
+
+minus B3_behaviour, rank_averaged
+
+| Pool | Row | Printed lead | Dealt mean | 95th | Highest | At or above | Share | Word | Notes | Matched: mean, share | Wide: mean, share | Row alone: score, dealt mean, share | Rival alone |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| this pool | caption | +0.093 | +0.038 | +0.061 | +0.094 | 2 | 0.0003 | above dealt units |  | +0.039, 0.0005 | +0.036, 0.0008 | 0.165, 0.107, 0.0001 | 0.072, 0.069, 0.3737 |
+| this pool | B3_infraction | +0.043 | +0.016 | +0.033 | +0.057 | 44 | 0.0045 | above dealt units |  | +0.014, 0.0035 | +0.010, 0.0044 | 0.115, 0.085, 0.0004 | 0.072, 0.069, 0.3737 |
+
+minus B3_infraction, rank_averaged
+
+| Pool | Row | Printed lead | Dealt mean | 95th | Highest | At or above | Share | Word | Notes | Matched: mean, share | Wide: mean, share | Row alone: score, dealt mean, share | Rival alone |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| this pool | caption | +0.050 | +0.022 | +0.039 | +0.061 | 85 | 0.0086 | above dealt units | deal | +0.025, 0.0221 | +0.025, 0.0632 | 0.165, 0.107, 0.0001 | 0.115, 0.085, 0.0004 |
+
+minus B3_behaviour, top10
+
+| Pool | Row | Printed lead | Dealt mean | 95th | Highest | At or above | Share | Word | Notes | Matched: mean, share | Wide: mean, share | Row alone: score, dealt mean, share | Rival alone |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| this pool | caption | +0.100 | +0.032 | +0.096 | +0.166 | 381 | 0.0382 | above dealt units | deal | +0.019, 0.0224 | +0.051, 0.0883 | 0.264, 0.166, 0.0004 | 0.164, 0.134, 0.2379 |
+| this pool | B3_infraction | -0.030 | -0.036 | +0.014 | +0.039 | 5261 | 0.5261 | not above dealt units |  | -0.057, 0.2097 | -0.006, 0.8560 | 0.134, 0.098, 0.0014 | 0.164, 0.134, 0.2379 |
+
+minus B3_infraction, top10
+
+| Pool | Row | Printed lead | Dealt mean | 95th | Highest | At or above | Share | Word | Notes | Matched: mean, share | Wide: mean, share | Row alone: score, dealt mean, share | Rival alone |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| this pool | caption | +0.130 | +0.068 | +0.103 | +0.151 | 29 | 0.0030 | above dealt units |  | +0.076, 0.0116 | +0.057, 0.0191 | 0.264, 0.166, 0.0004 | 0.134, 0.098, 0.0014 |
