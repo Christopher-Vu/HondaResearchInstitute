@@ -8,6 +8,18 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-27 — Three A40 nodes hang jobs without failing them: n0210, n0274 and n0275
+
+Expected: H29's first task unpacks the simulator in about 4 minutes, as earlier tasks did. What happened (measured, job 43927336 on
+n0210): after 30 minutes nothing was unpacked and the log was empty, while Slurm, Savio's job scheduler, still called the job
+RUNNING. A probe command sent to the node hung too. Slurm gives n0210 a load of 7,593 on 16 cores, and n0274 and n0275 have loads
+of 7,616 and 7,617. The other A40 nodes that answer are at 1 to 33. What put the load there is not known. What we did: cancelled
+the task (about 15 SU lost, estimate) and sent it again with `--exclude=n0210.savio3,n0274.savio3,n0275.savio3`. It unpacked in 66
+seconds on n0217 (job 43928755). `configs/cluster/savio.yaml` is unchanged, because the load may clear. Before an A40 array, read each
+node's load with `scontrol show node <name>`. A task with an empty log after 15 minutes is on a node like this.
+
+---
+
 ## 2026-12-26 — "to within 0.0004" for a difference of 0.000424: a rounded number was read as a bound, twice
 
 Expected: a printed bound holds for the unrounded value. What happened (review r62, concern 417, and code audit r49, both on the

@@ -3,6 +3,21 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — H29's drives have started on Savio
+
+H29 asks whether the caption row beats the behaviour baseline again on fresh drives of TransFuser++ (TF++), a public driving model. Jerry
+approved up to 2,300 SU (Savio's unit of cost) on 2026-12-26 and logged in to Savio today, so this session set the drives up.
+
+TF++ and its Python packages were installed in Jerry's account. All 49 pinned packages have the pinned version, the checkpoint's
+fingerprint matches the locked one, and the agent imports (measured; `results/h29/tfpp-install.txt`). The drives run from a new
+clone at the lock commit fddd4684. The first task landed on a broken node and hung for 30 minutes, so it was cancelled and sent
+again without three such nodes (`docs/WHAT_BROKE.md`, 2026-12-27). The shared allowance stood at 166,453 of 200,000 SU before the
+first task (measured).
+
+Unfinished: only the first task, 9 of the 1,200 drives, is running. The other 191 drives of seed 113 wait for it to end with saved frames, and
+seeds 114 to 118 wait for seed 113's cost. Nobody opens an outcome before the last drive ends. The export still needs Chris's
+yes to reading by failure type, or Jerry's own decision.
+
 ## 2026-12-27 — Health check T4: main still passes, and D54 to D60 reproduce
 
 Since health check T3, 160 commits (34 of them merges) landed, adding seven post hoc checks (D54 to D60) and ten test files.
