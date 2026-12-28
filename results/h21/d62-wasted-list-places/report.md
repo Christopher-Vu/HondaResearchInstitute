@@ -180,8 +180,8 @@ The recount and its 40,000-draw streams were added by the second reader.
   only hit the two B3 rows, and in fact hits only B3-behaviour.
 - **The three test pools**, where captions lead. Their group files are with Chris, so the question stays open there.
 - **Four separate results.** The four fresh pools share drives and the same 100 pairs.
-- **Refit noise.** Groups and units are fixed in each draw, and no interval method here is calibrated at 100 pairs
-  (`results/h21/paired-gap-double-bootstrap/`). The words describe intervals, with no correction for the number of cells.
+- **Refit noise.** Groups and units are fixed in each draw, so noise from fitting them again is not in these intervals. In
+  `results/h21/paired-gap-double-bootstrap/` no interval method was calibrated once that noise was in, for a different quantity (wording from code audit r55). The words describe intervals, with no correction for the number of cells.
 
 ## Proposed, not applied
 

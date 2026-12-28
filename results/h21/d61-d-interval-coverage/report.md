@@ -44,13 +44,16 @@ chance if every cell covered exactly 0.95. All 16 read *overcovers*.
 
 ## What this means for D60's intervals
 
-Under this null, D60's percentile interval for d is, if anything, **wider than it needs to be**. Over the outer draws, d's spread
+Wording corrected on 2026-12-28 after code audit r55 (`results/h21/code-audit-20261228-r55.md`, part 5). No number changed.
+
+Under this null, D60's percentile interval for d covers too often in every cell. In 14 of 16 cells it is **wider than it needs to be**. In the
+two H21b cells against B3-infraction, rank-averaged, its width fits, and it covers too often because it leans toward 0 (code audit r55). Over the outer draws, d's spread
 averages 1.01 to 1.55 times d's real spread over the 400 masks (computed from `results.json`: `outer_sd_mean` over `point.sd`).
 By the protocol's reading rule, **D60's words stand as they are**:
 
-- D60's two *below 0* words (m23 against B3-infraction, H27 two-seed, rank-averaged, route and collapsed) are not the result of a
-  too-narrow interval. Those two cells cover 0.9925 and 1.0000 here.
-- D60's *interval includes 0* words are, if anything, conservative under this null: a calibrated interval would be narrower.
+- Under this null, an interval wholly below 0 came up in 1 and 0 of 400 pools in the two cells where D60 reads *below 0* (m23 against
+  B3-infraction, H27 two-seed, rank-averaged, route and collapsed). Those two cells cover 0.9925 and 1.0000 here.
+- D60's *interval includes 0* words are, if anything, conservative under this null.
   D61 does not say whether any of them would then exclude 0, because it measures coverage at d = 0 on swapped rows, not the
   interval D60 needs on the stored rows.
 
@@ -93,7 +96,7 @@ the symmetry requires. d's spread over outer draws, averaged over pools, is larg
 two closest are H21b against B3-infraction, rank-averaged: 1.009 times at route level and 1.038 collapsed (computed). These are
 the two cells with the lowest coverage (0.9800 and 0.9775). The simulated widths are 0.658 to 1.093 times D60's widths. They are
 smallest in the rank-averaged B3-behaviour cells on H27 two-seed (0.659 and 0.658), so there the swapped rows' d moves less under
-resampling than the stored rows' d does. Why is not tested.
+resampling than the stored rows' d does. Most of it is B3-behaviour's one-route group, which the swaps break up (code audit r55).
 
 ## Gate: passed (measured)
 
@@ -145,6 +148,9 @@ record the exact command, so whether it ran under `nice` and outside the sandbox
   not measured, and that is the case D60's stored rows are in if their d is not 0.
 - The swapped rows are mixtures of two stored groupings, not groupings any method produced. Their intervals are 0.66 to 1.09 times
   as wide as D60's, so they are not D60's intervals; what this says about D60's own intervals is an inference.
+- A swap treats both rows alike, so an error that falls on one row only cannot show, and it breaks up B3-behaviour's one-route group on H27.
+  The stored interval against B3-behaviour there (rank-averaged) is wider and further below its point than all 400 simulated ones; without that group it is inside their range
+  (code audit r55). On H21b, collapsed, the stored intervals against both rivals are wider than all 400 too.
 - The 100 pairs are held fixed and only each pair's side varies. Drawing fresh pairs is not simulated, so coverage is conditional
   on these pairs.
 - The null uses 500 inner draws per row, both rows share them, and the 2,000 outer draws are the same in every simulated pool.
