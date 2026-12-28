@@ -1,0 +1,21 @@
+h21b: units, places, drops and words equal; 892 values, largest difference 1.1e-16
+h21b: the ten other streams' words and lower ends equal
+  m40: 1 one-route groups, a perfect match in 0.00% of draws
+s27_28: units, places, drops and words equal; 446 values, largest difference 1.0e-16
+s27_28: the ten other streams' words and lower ends equal
+  B3_infraction: 1 one-route groups, a perfect match in 3.10% of draws, the row's change there -0.055 to -0.040
+  B3_behaviour: 1 one-route groups, a perfect match in 3.10% of draws, the row's change there -0.088 to -0.052
+s27_29: units, places, drops and words equal; 786 values, largest difference 1.1e-16
+s27_29: the ten other streams' words and lower ends equal
+  m40: 1 one-route groups, a perfect match in 0.00% of draws
+  B3_infraction: 2 one-route groups, a perfect match in 3.10% of draws, the row's change there -0.059 to -0.047
+  B3_behaviour: 2 one-route groups, a perfect match in 3.10% of draws, the row's change there -0.129 to -0.087
+s30_31: units, places, drops and words equal; 786 values, largest difference 1.7e-16
+s30_31: the ten other streams' words and lower ends equal
+  B3_infraction: 1 one-route groups, a perfect match in 0.00% of draws
+  B3_behaviour: 1 one-route groups, a perfect match in 0.00% of draws
+s27_31: units, places, drops and words equal; 786 values, largest difference 1.4e-16
+s27_31: the ten other streams' words and lower ends equal
+  B3_infraction: 3 one-route groups, a perfect match in 0.00% of draws
+  B3_behaviour: 3 one-route groups, a perfect match in 0.00% of draws
+the five streams of 40,000 draws: all 8 printed leads equal at both ends

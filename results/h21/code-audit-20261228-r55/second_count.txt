@@ -1,0 +1,40 @@
+1600 of 1600 records, 44800 numbers, largest difference 8.3e-17
+Intervals that hold 0, of 400: outer pair draws of seed 0 (as stored), then of seed 1 with its exact 95% interval
+h21b B3_behaviour route rank_averaged: 399, 398 of 400 [0.9821, 0.9994] overcovers; verdict differs on 1
+h21b B3_behaviour route top10: 398, 399 of 400 [0.9862, 0.9999] overcovers; verdict differs on 1
+h21b B3_behaviour any rank_averaged: 397, 397 of 400 [0.9782, 0.9985] overcovers; verdict differs on 0
+h21b B3_behaviour any top10: 398, 399 of 400 [0.9862, 0.9999] overcovers; verdict differs on 1
+h21b B3_infraction route rank_averaged: 392, 390 of 400 [0.9545, 0.9879] overcovers; verdict differs on 2
+h21b B3_infraction route top10: 398, 398 of 400 [0.9821, 0.9994] overcovers; verdict differs on 0
+h21b B3_infraction any rank_averaged: 391, 391 of 400 [0.9577, 0.9897] overcovers; verdict differs on 2
+h21b B3_infraction any top10: 394, 394 of 400 [0.9676, 0.9945] overcovers; verdict differs on 0
+two_seed B3_behaviour route rank_averaged: 398, 398 of 400 [0.9821, 0.9994] overcovers; verdict differs on 0
+two_seed B3_behaviour route top10: 398, 398 of 400 [0.9821, 0.9994] overcovers; verdict differs on 0
+two_seed B3_behaviour any rank_averaged: 399, 400 of 400 [0.9908, 1.0000] overcovers; verdict differs on 1
+two_seed B3_behaviour any top10: 396, 393 of 400 [0.9643, 0.9929] overcovers; verdict differs on 5
+two_seed B3_infraction route rank_averaged: 397, 397 of 400 [0.9782, 0.9985] overcovers; verdict differs on 0
+two_seed B3_infraction route top10: 399, 398 of 400 [0.9821, 0.9994] overcovers; verdict differs on 1
+two_seed B3_infraction any rank_averaged: 400, 400 of 400 [0.9908, 1.0000] overcovers; verdict differs on 0
+two_seed B3_infraction any top10: 399, 400 of 400 [0.9908, 1.0000] overcovers; verdict differs on 1
+
+Stored rows beside the simulated pools, rank-averaged. Lean = middle of the interval minus the point
+h21b B3_behaviour route: width 0.1389, simulated 0.0985 to 0.1480; lean +0.0048, simulated -0.0240 to +0.0164
+h21b B3_behaviour any: width 0.1846, simulated 0.1023 to 0.1760; lean -0.0065, simulated -0.0273 to +0.0256 WIDER THAN ALL
+h21b B3_infraction route: width 0.1538, simulated 0.1051 to 0.1645; lean +0.0073, simulated -0.0234 to +0.0242
+h21b B3_infraction any: width 0.1712, simulated 0.1015 to 0.1598; lean +0.0052, simulated -0.0205 to +0.0215 WIDER THAN ALL
+two_seed B3_behaviour route: width 0.1152, simulated 0.0638 to 0.0986; lean -0.0290, simulated -0.0159 to +0.0149 WIDER THAN ALL, LEAN OUTSIDE ALL
+two_seed B3_behaviour any: width 0.1104, simulated 0.0608 to 0.0952; lean -0.0184, simulated -0.0117 to +0.0135 WIDER THAN ALL, LEAN OUTSIDE ALL
+two_seed B3_infraction route: width 0.1018, simulated 0.0779 to 0.1146; lean -0.0059, simulated -0.0140 to +0.0151
+two_seed B3_infraction any: width 0.0980, simulated 0.0775 to 0.1170; lean -0.0020, simulated -0.0129 to +0.0124
+
+H27 two-seed, rank-averaged, outer seed 0, 2,000 shuffles on each of three streams: d with its interval, width and lean
+B3_behaviour route, as stored: +0.0060 [-0.0807, +0.0349], width 0.1155, lean -0.0289 (medians; streams differ by 0.0007 at most)
+B3_behaviour route, without one-route groups: +0.0039 [-0.0376, +0.0308], width 0.0683, lean -0.0072 (medians; streams differ by 0.0004 at most)
+B3_behaviour any, as stored: -0.0038 [-0.0770, +0.0331], width 0.1101, lean -0.0181 (medians; streams differ by 0.0020 at most)
+B3_behaviour any, without one-route groups: +0.0034 [-0.0386, +0.0306], width 0.0693, lean -0.0073 (medians; streams differ by 0.0007 at most)
+B3_infraction route, as stored: -0.0568 [-0.1138, -0.0117], width 0.1020, lean -0.0058 (medians; streams differ by 0.0004 at most)
+B3_infraction route, without one-route groups: -0.0537 [-0.1039, -0.0062], width 0.0978, lean -0.0014 (medians; streams differ by 0.0006 at most)
+B3_infraction any, as stored: -0.0542 [-0.1053, -0.0071], width 0.0982, lean -0.0020 (medians; streams differ by 0.0005 at most)
+B3_infraction any, without one-route groups: -0.0465 [-0.0939, -0.0004], width 0.0934, lean -0.0007 (medians; streams differ by 0.0007 at most)
+B3_behaviour: 1 one-route group; it is still a group of its own in 9 of 400 simulated pools
+B3_infraction: 1 one-route group; it is still a group of its own in 33 of 400 simulated pools

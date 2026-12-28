@@ -7,13 +7,15 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-RUN = Path(__file__).resolve().parents[1] / "results/h21/d61-d-interval-coverage/run.py"
+REPO = Path(__file__).resolve().parents[1]
+RUN = REPO / "results/h21/d61-d-interval-coverage/run.py"
 spec = importlib.util.spec_from_file_location("d61_d_interval_coverage_run", RUN)
 run = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run)
 d60 = run.d60
 SMALL_INNER = 30
-CASES = [(pool, rival) for pool in run.POOLS for rival in run.RIVALS]
+needs_h21b = pytest.mark.skipif(not (REPO / "results/h21/h21b/routes.jsonl").exists(), reason="H21b dev data not present")
+CASES = [pytest.param(pool, rival, marks=needs_h21b if pool == "h21b" else ()) for pool in run.POOLS for rival in run.RIVALS]
 
 
 @pytest.mark.parametrize("pool,rival", CASES)

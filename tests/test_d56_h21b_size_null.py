@@ -15,6 +15,8 @@ spec.loader.exec_module(run)
 
 @pytest.fixture(scope="module")
 def loaded():
+    if not (run.H21B / "routes.jsonl").exists():
+        pytest.skip("H21b dev data not present")
     return run.load()
 
 

@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-RUN = Path(__file__).resolve().parents[1] / "results/h21/d51-h28-pair-collapsed/run.py"
+REPO = Path(__file__).resolve().parents[1]
+RUN = REPO / "results/h21/d51-h28-pair-collapsed/run.py"
 spec = importlib.util.spec_from_file_location("d51_h28_pair_collapsed_run", RUN)
 run = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run)
@@ -14,6 +15,8 @@ views = run.views
 
 @pytest.fixture(scope="module")
 def loaded():
+    if not (REPO / "results/savio/f2d-h27/res-s27-31all/routes.jsonl").exists():
+        pytest.skip("H28 dev data not present")
     model, runs, units, stored = run.load_pool()
     weights = views.build_pool({"h28": model}, run.DRAWS, run.SEED).weights["h28"]
     return model, runs, units, stored, weights

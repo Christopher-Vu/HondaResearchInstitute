@@ -7,7 +7,8 @@ from pathlib import Path
 
 import pytest
 
-RUN = Path(__file__).resolve().parents[1] / "results/h21/d53-h28-run-count/run.py"
+REPO = Path(__file__).resolve().parents[1]
+RUN = REPO / "results/h21/d53-h28-run-count/run.py"
 spec = importlib.util.spec_from_file_location("d53_h28_run_count_run", RUN)
 run = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run)
@@ -17,6 +18,8 @@ HAND_RUN = 5  # 9 groups, so the scorer's padding to 10 is exercised
 
 @pytest.fixture(scope="module")
 def loaded():
+    if not (REPO / "results/savio/f2d-h27/res-s27-31all/routes.jsonl").exists():
+        pytest.skip("H28 dev data not present")
     model, runs, units = run.d52.load_pool()
     weights = run.h27.build_pool({"h28": model}, run.DRAWS, run.SEED).weights["h28"]
     scored = run.score_rows(model, runs, units, weights)

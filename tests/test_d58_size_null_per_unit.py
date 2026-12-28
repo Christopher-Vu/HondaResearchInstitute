@@ -8,7 +8,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-RUN = Path(__file__).resolve().parents[1] / "results/h21/d58-size-null-per-unit/run.py"
+REPO = Path(__file__).resolve().parents[1]
+RUN = REPO / "results/h21/d58-size-null-per-unit/run.py"
 spec = importlib.util.spec_from_file_location("d58_size_null_per_unit_run", RUN)
 run = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = run
@@ -17,6 +18,8 @@ spec.loader.exec_module(run)
 
 @pytest.fixture(scope="module")
 def pools():
+    if not all((REPO / "results" / d / "routes.jsonl").exists() for d in ("h21/h21b", "savio/f2d-h27/res3", "savio/f2d-h27/res-s27-31all")):
+        pytest.skip("H21b, H27 or H28 dev data not present")
     loaded, dropped = run.load_pools()
     assert dropped is None
     return loaded

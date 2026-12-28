@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-RUN = Path(__file__).resolve().parents[1] / "results/h21/h27-pair-influence/run.py"
+REPO = Path(__file__).resolve().parents[1]
+RUN = REPO / "results/h21/h27-pair-influence/run.py"
 spec = importlib.util.spec_from_file_location("h27_pair_influence_run", RUN)
 run = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run)
@@ -12,6 +13,8 @@ spec.loader.exec_module(run)
 
 @pytest.fixture(scope="module")
 def three_seed_full():
+    if not (REPO / "results/savio/f2d-h27/res3/routes.jsonl").exists():
+        pytest.skip("three-seed H27 dev data not present")
     model, runs, units = run.load_pool("h27x3")
     return run.RatioPool(model, runs, units, "F").values(), units
 

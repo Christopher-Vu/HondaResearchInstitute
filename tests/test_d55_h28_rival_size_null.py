@@ -7,7 +7,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-RUN = Path(__file__).resolve().parents[1] / "results/h21/d55-h28-rival-size-null/run.py"
+REPO = Path(__file__).resolve().parents[1]
+RUN = REPO / "results/h21/d55-h28-rival-size-null/run.py"
 spec = importlib.util.spec_from_file_location("d55_h28_rival_size_null_run", RUN)
 run = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run)
@@ -15,6 +16,8 @@ spec.loader.exec_module(run)
 
 @pytest.fixture(scope="module")
 def loaded():
+    if not (REPO / "results/savio/f2d-h27/res-s27-31all/routes.jsonl").exists():
+        pytest.skip("H28 dev data not present")
     return run.d54.d52.load_pool()
 
 
