@@ -151,6 +151,15 @@ def test_a_deal_that_can_give_one_word_only_is_not_read():
     assert run.unread(dealt_table([0, 0, 0, 1, 1, 1, 1])) is None  # 35 deals
 
 
+def test_a_pool_without_a_reading_shows_no_matched_share():
+    own = {"share": 0.1234, "printed": 0.1, "dealt_mean": 0.1}
+    found = {"as_read": {"units": 2}, "unread": "why", "alone": {run.ROW: own},
+             "dealt": {"lead": {d63.MATCHED: own, d63.MAIN: {**own, "share": 0.4321}}, "words": {d63.MATCHED: d63.NOT_ABOVE}}}
+    (line,) = run.dealt_lines(found)
+    assert "no reading" in line and "main share 0.43 (" in line and "0.12" not in line and d63.NOT_ABOVE not in line
+    assert "Matched share 0.12 (" in run.dealt_lines({**found, "unread": None})[0]
+
+
 def test_words():
     leads = [{"delta": 0.1, "interval": [0.01, 0.2]}] * 11 + [{"delta": -0.1, "interval": [0.0, 0.2]}] * 189
     assert "11 of 200 tries, more often than 2.5%" in run.fires_line(run.LINES[0], leads)
