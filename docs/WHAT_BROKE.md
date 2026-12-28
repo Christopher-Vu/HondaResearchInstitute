@@ -8,6 +8,16 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-28 — The deal behind "0 of 200" was too generous: it kept the number of pairs in a unit, not the number of failing drives
+
+Expected: dealing the failing route pairs into random units of the same sizes shows how often two lists with no link to failure types reach a printed lead, so a share
+of 0.05 or less comes in about 5% of tries. What happened (D63, measured, `results/h21/d63-dealt-units-null/report.md`, section 4): when units with no link kept their real number of failing drives, that share came in 3% to
+20% of tries on the five SimLingo pools. A pair can fail on one seed or on several, so two units with equally many pairs can hold very different numbers of drives. H29's "0 of 200" had just gone into the paper on
+that deal. What we did: a stricter deal, which moves a pair only to the place of a pair that fails equally often, now gives the share that is quoted. On H29's drives it says the same (0.0005 against 0.0003), but on SimLingo it changed one
+word of 26. It was preferred after the failure was seen, so it is a late choice. Lesson: check a random reference against made-up truth with no link before quoting it, and keep in it everything that a unit's score can depend on.
+
+---
+
 ## 2026-12-28 — H29's rehearsal "with no signal" held a flaw against the rival, and the rule's false-alarm rate had been measured only against the real rival
 
 Expected: on made-up drives where neither method knows anything, H29's rule (`replicates` if the 95% interval of the captions' lead over
