@@ -96,3 +96,4 @@ These follow-ups were written after the numbers they follow. They explain, and n
   The likeness of the base twins went away without couples that share a scenario, so the drives with the object are now read on the same pairs too.
 - **Part 4.** The unlisted words cannot match the listed ones in how they are bound to a route (0.46 was reached, 0.60 is needed), and this number also grows with how common a word is. Added: the same number minus the share of all drives that hold the word (**tie to the route beyond chance**), what the
   unlisted words can reach at most, and a straight line of margin on it over the cuts, read at the listed words' value. That is an extrapolation and is called so.
+- **Part 1.** S0 on the main pool read 0.077 in its first 400 tries. It must give 0.05 by design, so 1,600 more tries were added, to tell a coding error from chance.

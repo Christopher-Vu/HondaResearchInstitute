@@ -16,6 +16,7 @@ OUT = base.HERE / "alarms"
 WAYS, POOLS = ("S0", "S1", "S2"), ("s27_31", "s27_29", "s30_31", "h29_shape")
 TEXTS, DEALS, CHUNK = (d64.REST, d64.FULL), 1999, 200
 TRIES = {"S0": (400, 400), "S1": (1000, 2000), "S2": (1000, 2000)}  # a stored pool, H29's shape
+MORE = {("S0", "s27_31"): 2000}  # added after the first 400 read 0.077, where the deal itself must give 0.05
 SETS, SET_LISTS = [tuple(range(12 + 6 * i, 18 + 6 * i)) for i in range(20)], 300
 
 
@@ -102,7 +103,7 @@ def job(task) -> None:
 
 def run() -> None:
     OUT.mkdir(exist_ok=True)
-    jobs = [(way, pool, c, CHUNK) for pool in POOLS for way in WAYS for c in range(TRIES[way][pool == "h29_shape"] // CHUNK)]
+    jobs = [(way, pool, c, CHUNK) for pool in POOLS for way in WAYS for c in range(MORE.get((way, pool), TRIES[way][pool == "h29_shape"]) // CHUNK)]
     jobs += [("sets", "h29_shape", c, 100) for c in range(SET_LISTS // 100)]
     base.side_by_side(job, [j for j in jobs if not (OUT / f"{j[0]}-{j[1]}-{j[2]}.json").exists()], processes=2)
 
