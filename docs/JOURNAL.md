@@ -3,6 +3,28 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — H29: the caption method beats behaviour again on fresh TransFuser++ drives
+
+The study's main finding is that failures group better by descriptions of the camera images (the caption row) than by the car's logged
+speed and infractions (B3-behaviour, the main rival). H28 had tested this on fresh SimLingo drives and did not show it again. H29 asks the same
+on fresh drives of a second driving model, TransFuser++ (TF++), with the rule fixed before any drive
+([plan](research/experiments/h29-fresh-tfpp-captions/protocol.md)).
+
+- **Result: `replicates`** ([report](../results/h29/report.md), measured). The caption row leads by +0.093 [0.035, 0.146], close to the +0.103 on
+  TF++'s test pool. It holds without any one failure type and with a second set of descriptions.
+- **What was done.** 1,200 drives on Savio in Jerry's account, about 1,640 SU (estimate). Eight that crashed from simulator faults were
+  driven once more, and six never started their scenario and count as lost. Claude described the 340 failures twice. Hashes of every input
+  were pushed before the one scoring run.
+- **Checks.** A second program, written from the plan by an agent that had not opened the scorer, gives the same word. Random groups of the same sizes
+  give `replicates` 0 times in 80.
+- **What it does not show.** The caption row is not shown to beat the infraction log (+0.050 [-0.006, 0.094]). The routes are the same as in
+  the test pool. The descriptions may simply name the object that defines each failure type.
+- **Kept private.** Results by failure type, captions and group names stay off git. Jerry allowed the private scoring on 2026-12-27, and
+  Chris has not answered yet.
+- **Mock paper.** The abstract, Finding 1, Section 4.1, the limits, the timeline and Appendix E now carry H29 beside H28. The main text still
+  ends on page 9.
+- **Left open:** a review and a code audit of H29, and the control on the test pool's images, which needs files from Chris.
+
 ## 2026-12-27 — Fact check F11 of the mock paper: one scope word fixed, the look count holds
 
 A fact check reads each new or changed sentence of the NeurIPS mock paper and checks every number and word in it against the

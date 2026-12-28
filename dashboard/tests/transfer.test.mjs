@@ -76,3 +76,14 @@ test("the caption read on fresh seeds matches the H28 result files", () => {
   assert.deepEqual(fresh.minusBehaviour.map((value) => value.toFixed(3)), three(stored.rows.caption.minus_B3_behaviour));
   assert.deepEqual(fresh.secondRound.map((value) => value.toFixed(3)), three(readJson(fresh.secondRoundSource).rows.caption.minus_B3_behaviour));
 });
+
+test("the caption read on fresh TransFuser++ seeds matches the H29 result file", () => {
+  const fresh = data.captionFreshTfpp;
+  const stored = readJson(fresh.source);
+  const three = ({ delta, interval }) => [delta, ...interval].map((value) => value.toFixed(3));
+  assert.equal(fresh.result, stored.result);
+  assert.equal(fresh.routes, stored.coverage.scored);
+  assert.deepEqual(fresh.minusBehaviour.map((value) => value.toFixed(3)), three(stored.primary));
+  assert.deepEqual(fresh.secondRound.map((value) => value.toFixed(3)), three(stored.secondary["second set of descriptions"]));
+  assert.deepEqual(fresh.minusInfraction.map((value) => value.toFixed(3)), three(stored.secondary["minus B3-infraction"]));
+});

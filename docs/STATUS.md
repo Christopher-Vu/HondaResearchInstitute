@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-26 PT 19:30 (consistency r17: reviews r61 and r62, cite audits r46 and r47, code audits r48 and r49, health check T3 and the post hoc D55 and D56 carried into the documents outside the mock papers; H29 as approved at 16:30, unchanged here)
+Last updated: 2026-12-28 PT 02:15 (H29 read: `replicates`)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -16,7 +16,7 @@ Last updated: 2026-12-26 PT 19:30 (consistency r17: reviews r61 and r62, cite au
   2026-11-22: each model's median over its own runs.
 - [x] ~~Look at `query-mean`'s PedestriansOnRoad axis~~: moot, it did not survive the final read (0.42 → 0.07).
 - [ ] **Read the final comparison** (`docs/research/comparison-table.md`) and decide what to present. H28 did not show
-  the caption lead again on fresh SimLingo seeds (`results/h28/report.md`).
+  the caption lead again on fresh SimLingo seeds (`results/h28/report.md`); H29 did on fresh TF++ seeds (`results/h29/report.md`).
 - [ ] **Review the paper's results draft** (`docs/paper/results.tex`, from the final read; not built to PDF here).
 - [ ] Two UniAD routes (10301059, 10501067) have no valid attempt; the final read used 1,198 of 1,200. Rerun only if
   you want full coverage (it would make a second "final").
@@ -31,15 +31,13 @@ Last updated: 2026-12-26 PT 19:30 (consistency r17: reviews r61 and r62, cite au
 
 ## Current position
 
-**2026-12-27 PT 19:50: H29's seed 113 is driven, and seeds 114 to 118 are submitted** (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`,
-"Amendment"). It asks whether the caption row beats B3-behaviour again on fresh TF++ drives. It no longer uses Chris's round 2 drives:
-Jerry's account drives all 100 pairs on seeds 113 to 118, 1,200 routes, about 1,500 SU (estimate from seed 113), cap 2,300. Jerry approved
-the cost on 2026-12-26 ("Run it"), and Chris has been told on issue 9 (comment 8107520809). TF++ is installed in Jerry's account
-(`results/h29/tfpp-install.txt`), and the clone `hri-h29` sits at the lock commit fddd4684. Seed 113 (jobs
-43928755 and 43930794): 196 of 200 drives finished, 4 crashed, 66.9 core-hours (measured), about 242 SU (estimate). Seeds 114 to
-118 are jobs 43933858, 43933860, 43933865, 43933866 and 43933867. **Next:** when they end, check states and cost. Crashed drives
-are driven once more after the export, by the locked rule. Exclude n0210, n0274 and n0275 (`docs/WHAT_BROKE.md`, 2026-12-27). **Before the export:** the last drive must end. Jerry decided on 2026-12-27
-that the drives may be scored by failure type in private without Chris's yes (gate 1). Nobody reads outcomes on these seeds until the last drive ends.
+**2026-12-28 PT 02:00: H29 is read; the locked result is `replicates`** (`results/h29/report.md`, measured). On six fresh TF++ seeds (113 to
+118, all 100 pairs, driven in Jerry's account) the caption row leads B3-behaviour by +0.093 [0.035, 0.146], beside +0.103 on TF++'s test
+pool. A second set of descriptions gives +0.093 [0.034, 0.143], a second program gives the same word, and no single unit carries the lead.
+It is not shown over the infraction log (+0.050 [-0.006, 0.094]). 1,194 of 1,200 routes were scored, and 340 failed. The drives used 446.5
+core-hours, about 1,640 SU (estimate) of the 2,300 approved. H28 on SimLingo stays `not_shown`. The mock paper and `research/findings.md` carry
+both. Not published: anything by failure type, captions and group names. Jerry allowed the private read on 2026-12-27; Chris has not answered.
+**Next:** a review and a code audit of H29. Chris's yes or no on a table by type. The control and the power check need Chris's files.
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the
 caption row leads B3-behaviour by +0.021 [-0.027, 0.062], and by +0.023 [-0.014, 0.067] with a second set of descriptions (post hoc,

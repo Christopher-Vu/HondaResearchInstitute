@@ -6,11 +6,17 @@ and the files tagged inline. This file only says what they mean together; every 
 
 ## Current understanding
 
-1. **Captions beat behaviour on all three test pools (pre-registered, blind on UniAD), but this is not shown again on fresh SimLingo seeds.** Grouping a language model's
+1. **Captions beat behaviour on all three test pools (pre-registered, blind on UniAD), and again on fresh TF++ drives, but this is not shown on fresh SimLingo seeds.** Grouping a language model's
    descriptions of the frames before each failure is the only row whose interval clears B3-behaviour on the SimLingo,
    TF++ and UniAD test pools and pooled (UniAD +0.048 [0.010, 0.114]; pooled +0.065 [0.030, 0.095], two of its three
    models read before scoring). It reads what is in view,
    and Fail2Drive's types are inserted visible objects, so this favours captions by construction.
+   On six fresh TF++ seeds (113 to 118, H29, locked before any drive; 1,194 routes, 340 failing, 5 units, 16 failing pairs) the lead is
+   +0.093 [0.035, 0.146], `replicates` (measured, `results/h29/report.md`), beside the test pool's +0.103 [0.033, 0.143]. It stays above 0
+   with each unit left out and with a second set of descriptions, and a second program gives the same word. It is not shown over the
+   infraction log (+0.050 [-0.006, 0.094]), as on the test pool, and two planned secondaries include 0 (the order-free score and the 73
+   pairs of closed-loop round 2 alone). The routes are the test pool's, and the describer may name the inserted object. H28 and H29 read
+   differently, which does not show that the models differ. The table by type is private until Chris agrees.
    On five fresh SimLingo seeds (27 to 31, H28, locked first) the lead is +0.021 [-0.027, 0.062], `not_shown`, and a second set of
    descriptions (post hoc, plan locked first) gives +0.023 [-0.014, 0.067]. H28 does not show that this lead differs from the
    test pool's +0.038 [0.006, 0.077], and it covers SimLingo only. Without PedestriansOnRoad, the unit that carries m23's fresh
@@ -428,8 +434,8 @@ and the files tagged inline. This file only says what they mean together; every 
 - Does targeting add anything over generic data on TF++? Needs an A2-vs-A1 interval, which the plan does not compute.
 - Is Finding 1's lead smaller on fresh SimLingo drives, or only noisier? H28's interval allows no real change. A top-10 caption score on
   the three test pools would show whether the caption reading depends on the metric (review r50, concern 333); on H28's pool
-  it does (D48, post hoc: only top-10 puts the lead above 0). A second caption test on fresh TF++ or UniAD drives would reach
-  past SimLingo. The first needs the caption groups from Savio. H29
-  (`docs/research/experiments/h29-fresh-tfpp-captions/protocol.md`, locked 2026-12-24, amended 2026-12-25 before any drive, drives started 2026-12-27) is the TF++ test.
+  it does (D48, post hoc: only top-10 puts the lead above 0). This needs the caption groups from Savio.
+- Why does the caption lead hold on fresh TF++ drives (H29) and not clearly on fresh SimLingo drives (H28)? Neither test compares the two models.
+  Does it hold on fresh UniAD drives, or on routes outside the test pool? No such test has run.
 - Does breaking ties in caption group size by name move the caption row on the three test pools? On H28 the reverse order
   takes the lead from +0.021 to +0.016 and changes no word (code audit r37, post hoc). This also needs the test pools' groups from Savio.

@@ -34,6 +34,7 @@ const TIMELINE = [
   { date: "2026-12-09", event: "TransFuser++ retraining test read once: the caption-targeted version missed the corrected level." },
   { date: "2026-12-14", event: "Method search on the development pool stopped after 325 tries; the finalist stays frozen." },
   { date: "2026-12-23", event: "Two more fresh SimLingo seeds read once under a new locked rule: m23 reads high, resting on one failure type." },
+  { date: "2026-12-28", event: "Captions scored once on 1,194 fresh TransFuser++ drives under a locked rule: the lead over behaviour holds." },
 ];
 
 const OPEN = [
@@ -107,8 +108,8 @@ export default function ResearchPage() {
           UniAD is the one driving model no method was tuned on. Of the eight methods tested, the caption method (camera frames,
           described in words, then grouped) is ahead of behaviour monitoring there; apart from it, only the infraction log is
           ahead, by a small margin. The activation methods tie with behaviour monitoring or trail it. Against random groups,
-          no method on UniAD is clearly better than luck. On five fresh sets of SimLingo drives the caption method&apos;s lead over
-          behaviour monitoring is not shown again. In a separate test, retraining PlanT 2.0 on the failures the
+          no method on UniAD is clearly better than luck. The caption method&apos;s lead over behaviour monitoring
+          holds on fresh TransFuser++ drives, but on fresh SimLingo drives it is not shown again. In a separate test, retraining PlanT 2.0 on the failures the
           caption method found did not make it fail measurably less. On TransFuser++ the caption-targeted version failed
           less, but it missed the corrected level, and generic fine-tuning gained about as much.
         </p>
