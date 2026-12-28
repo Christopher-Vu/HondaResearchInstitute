@@ -7,7 +7,7 @@
 3. **The object's words are also enough on their own.** They are 14 of 87 words per description, and groups made from them alone score as well as groups made from the whole text (margin 0.049 against 0.050).
 4. **The rest need not be about the failure.** It may be the road, the traffic, or a trace of the object that the word list misses. A trace is not needed for the link, as far as words can show it: the second reader also cut every word that is more
    frequent when the object is there, and the groups still follow the types (section 3). A list that uses no words at all, B3-behaviour, has a margin of 0.047. Descriptions of the same routes *without* the object are also alike within a type (share 0.010, 21 pairs).
-5. **On TransFuser++ this test cannot say.** H29's drives were read once, after everything above was public. The plan's word there is **`cannot tell`**, because the two sets of K-means seeds disagree. The word for the lead is **`lead not shown without them`**: groups made from the full text lead
+5. **On TransFuser++ this test cannot say.** The plan's command read H29's drives once, after everything above was public. The plan's word there is **`cannot tell`**, because the two sets of K-means seeds disagree. The word for the lead is **`lead not shown without them`**: groups made from the full text lead
    B3-behaviour by +0.075 [0.030, 0.123] (matched share 0.001), and groups made without the object's words by +0.026 [0.001, 0.059] (share 0.119, where the plan asks for 0.05 or less). Groups made from the object's words alone lead by +0.083 [0.031, 0.139] ("H29's private drives", below).
 6. **So the study may not say that captions win by understanding the failure rather than by naming the object.** Where the link is shown without the object's words (H28's primary pool), the captions' lead is not shown. Where the captions do lead (H29), the link is not settled and the lead is not shown
    once those words are cut. Not shown is not absent. The two words differ, so the plan gives each with its model and makes no general claim, and no test compares the models.
@@ -16,6 +16,8 @@
 with the full text, so the word there is `lead cannot be read`.
 
 A second reader recounted the SimLingo part with a program of their own (`second_read.py`) and corrected this report. The changes are listed under Departures. No word and no value in `results.json` changed.
+The same program then recounted H29's run (`h29-second-read.txt`, 51323872, measured) and gives both words and 28 of 30 lines again (the other two are the rest by clause), but it shows that neither word is firm: 20 other sets of six K-means seeds give
+`cannot tell` 12 times and `lead not shown without them` 15 times, and `lead without the object words` in the other 5.
 
 **No locked word changes:** H28 stays `not_shown`, H29 stays `replicates`, and m23 stays frozen. Nothing is chosen. These groups are a tool to look at a fixed row and enter no comparison table. No correction is made for the number of values looked at.
 
@@ -139,7 +141,7 @@ Lead with its interval, then its matched share. K-means seeds 0 to 5.
 
 ## H29's private drives
 
-Added on 2026-12-28 after the run. The main session ran the plan's command **once**, from 09:07 to 09:11 PST, after the plan, the runner and the H28 results above were public (1cdea787). Its output is `h29.txt` (36bfdda1), totals only. All numbers in this section are measured and come from that file.
+Added on 2026-12-28 after the run. The main session ran the plan's command **once**, from 09:07 to 09:11 PST, after the plan, the runner and the H28 results above were public (1cdea787). Its output is `h29.txt` (36bfdda1), totals only. All numbers in this section are measured and come from that file, unless the recount is named.
 H29 is 1,194 drives of TransFuser++ on seeds 113 to 118, with 340 failing, 5 units and 16 failing pairs behind them. Its locked caption lead over B3-behaviour is +0.093 [0.035, 0.146].
 
 | Text | Margin, share (seeds 0 to 5) | Lead over B3-behaviour, share (seeds 0 to 5) | Margin, share (seeds 6 to 11) | Lead over B3-behaviour, share (seeds 6 to 11) |
@@ -150,11 +152,12 @@ H29 is 1,194 drives of TransFuser++ on seeds 113 to 118, with 340 failing, 5 uni
 | Object words alone | +0.039, 0.001 or less | +0.083 [0.031, 0.139], 0.001 or less | +0.034, 0.001 or less | +0.073 [0.028, 0.130], 0.001 or less |
 | **Rest** | +0.006, **0.117** | +0.026 [0.001, 0.059], **0.119** | +0.015, 0.001 or less | +0.034 [-0.000, 0.066], 0.002 |
 | Rest with traffic | +0.009, 0.048 | +0.025 [-0.005, 0.065], 0.068 | +0.008, 0.032 | +0.024 [-0.009, 0.059], 0.060 |
-| Rest by clause (may hang on rounding, as on H28; no word uses it) | +0.005, 0.056 | +0.002 [-0.030, 0.038], 0.123 | +0.003, 0.204 | -0.002 [-0.032, 0.030], 0.157 |
+| Rest by clause (hangs on rounding, as on H28, so not to be quoted; no word uses it) | +0.005, 0.056 | +0.002 [-0.030, 0.038], 0.123 | +0.003, 0.204 | -0.002 [-0.032, 0.030], 0.157 |
 
 - **The word is `cannot tell`: this test cannot say.** K-means seeds 0 to 5 give `vehicles or traffic`: the rest does not follow the types, and the rest with traffic does, just (0.048 against the limit of 0.05). Seeds 6 to 11 give `cannot tell`, because the anchor fails: the full text's margin, +0.023, is just
   under half of the caption row's +0.047. That near miss does not decide the word. Had the anchor held, those seeds would have given `both` (the rest's share is 0.001 or less and its cut share 0.005), and the two sets would still disagree.
 - **The word for the lead is `lead not shown without them`.** The plan asks for an interval above 0 and a matched share of 0.05 or less. The full text's groups meet both. The rest's meet only the first with seeds 0 to 5, which decide. With seeds 6 to 11 they meet only the second and miss the first by a hair (-0.000), so the word would be the same there.
+  That miss is not firm: with seeds 6 to 11, 12 of 20 other sets of deals and pair draws give `lead without the object words` (recount). With seeds 0 to 5 none does. So this word is no evidence that the lead comes from the object's words.
 - **The object's words alone are enough for a lead.** Groups made from them do about as well as groups made from the full text (score +0.008 [-0.030, 0.045] and +0.011 [-0.014, 0.034] above it).
 - **Losing those words costs more than losing as much other text,** as on H28: cut share 0.001 and 0.005. The fall from the full text to the rest is -0.050 [-0.082, -0.013] with seeds 0 to 5 and -0.028 [-0.073, -0.000] with seeds 6 to 11.
 - **Not shown is not absent.** H29 has 16 failing pairs behind its units, H28's primary pool 40. A link about half as strong as the full text's would be found in only 64.7% and 59.1% of tries.
@@ -166,7 +169,7 @@ H29 is 1,194 drives of TransFuser++ on seeds 113 to 118, with 340 failing, 5 uni
   this section speaks of groups made from the descriptions.
 
 **How it was tested before.** The command ran on H28's pools of seeds 27 to 31 and of seeds 30 and 31, laid out like H29's folder. It gave the same scores and words as the main run, with other random streams, in 4 and 2 minutes. If the pool does not give H29's known line, or a second process gives other groups,
-it stops without a D64 number. Tests run it on made-up drives with marked types, routes, group names and words, to the end and into four crashes, and look for the marks. The second reader ran it on seeds 30 and 31 too. The command:
+it stops without a D64 number. Tests run it on made-up drives with marked types, routes, group names and words, to the end and into four crashes, and look for the marks. The second reader ran it on seeds 30 and 31 too. The recount later read the same private files with its own program, and its totals alone are public. The command:
 
 ```bash
 export OMP_NUM_THREADS=2 PYTHONPATH=src; D=~/autoresearch-local/data/results/h29
@@ -199,6 +202,7 @@ All were in the committed code before any score existed.
   repeated; and the cut of the object's traces is new. No code and no stored number changed.
 - **Added after the output:** `recount.py`, and one change to the private command (3a428f2b). It printed the two likeness values beside their shares. The plan allows the shares only. No stored number changed.
 - **Added at the landing, after H29's run:** the section on H29, points 5 and 6 at the top, the last guess, and "Where this is written". The rule for reading H29 is the plan's and was not touched.
+- **Added after H29's word was known:** the recount's other K-means seeds, other deals and draws, and the word without the anchor's margin (`h29-second-read.txt`). They choose nothing, and the plan's words stand.
 
 ## What this cannot show
 
@@ -228,7 +232,8 @@ export OMP_NUM_THREADS=2 PYTHONPATH=src; D64=results/h21/d64-object-words
 /opt/miniconda3/bin/python $D64/second_read.py numbers > $D64/second-read.txt    # 10 minutes; the second reader's program
 /opt/miniconda3/bin/python $D64/second_read.py attack > $D64/second-read-attack.txt    # 3 minutes
 /opt/miniconda3/bin/python $D64/second_read.py rounding > $D64/second-read-rounding.txt    # 2 minutes
-/opt/miniconda3/bin/python -m pytest -q tests/test_d64_object_words.py    # 58 tests, 10 seconds
+/opt/miniconda3/bin/python $D64/second_read.py private > $D64/h29-second-read.txt    # 3 minutes; needs H29's private files; the lines above "H29, a recount" and the sentence on the columns were added by hand
+/opt/miniconda3/bin/python -m pytest -q tests/test_d64_object_words.py    # 60 tests
 /opt/miniconda3/bin/python scripts/check_sealed_imports.py
 ```
 
