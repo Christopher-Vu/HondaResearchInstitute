@@ -10,8 +10,9 @@ features ([report](../results/h21/cite-audit-20261228-r57.md)).
 - **"In some cases, steered" is the right strength for Dr. VLA.** Steering means turning one inner feature up or down and
   watching what the robot does. Turning up one feature closes the gripper when the written command does not. Turning up
   another changes almost nothing. The authors say themselves that many clear features steer weakly or unpredictably.
-- **InfEmbed's paper backs last round's correction.** It describes Domino's 1,235 test settings as models whose training data
-  was changed on purpose, with the weak group known in advance. That agrees with the sentence that round 56 corrected.
+- **InfEmbed's paper fits last round's correction.** It describes Domino's 1,235 test settings as models whose training data
+  was changed on purpose, with the weak group known in advance. It does not say whether the groups come from the data's own
+  labels, so that part still rests on Domino's paper.
 - **What was read.** The main text of all four. InfEmbed's was the published paper, for the first time. The publishers' sites
   refused B2T and PlaneSpot, once each, so arXiv versions were read; PlaneSpot's carries the journal's heading. Dr. VLA has
   no published proceedings yet.
@@ -22,6 +23,8 @@ features ([report](../results/h21/cite-audit-20261228-r57.md)).
   free line, so nothing was changed.
 - **One slip.** A word search over `docs/` also ran over `docs/paper/`, which agents were told not to open in this round. It
   printed one file name and no text.
+- **A second reader** fetched the four papers and the index records again. The quotes, pages, verdicts and bib entries hold.
+  Three loose statements in the report were corrected, among them that InfEmbed "confirms" round 56's correction.
 - **Round 58 takes** Event-SAE, Motzkus and Bernhard, Babu et al. and Panda et al., all in the paragraph on reading a
   policy's internals.
 
