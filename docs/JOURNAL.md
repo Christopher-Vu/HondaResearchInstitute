@@ -3,7 +3,7 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
-## 2026-12-28 — Audit of D64: both answers stand, the road is only a part of what is left, and a follow-up test is planned but not worth running
+## 2026-12-28 — Audit of D64: both answers stand, what is left may be the road in part, and a follow-up test is planned but not worth running
 
 Our best way to group a driving model's failures is to let a language model describe the camera pictures before each crash, and then sort the descriptions by cause (**captions**). Each failure type of the test is defined by an object that the test puts on the road. So maybe the describer only names that object. The check D64 (entry
 "we may not say that captions win by understanding a failure", below) cut the words for things and vehicles out of the stored descriptions and grouped what was left. On SimLingo's fresh drives the groups still followed the failure types. On TransFuser++'s fresh drives the check could not tell.
@@ -16,14 +16,14 @@ Three words first. A **pair** is a route with the inserted object and its **base
 **What holds**
 
 - **The test does not see links that are not there.** When the descriptions were given to other routes, the test found a link in 4.0% to 5.8% of tries. About 5% comes by design, so this checks the program and is no surprise.
-- **Nothing trivial explains the link on SimLingo.** The length of the text, the number of failures and several drives of one route were each held fixed or taken out, and the link stayed.
+- **None of the simple causes that were tried explains the link on SimLingo.** The length of the text, the number of failures and several drives of one route were each held fixed or taken out, and the link stayed.
 - **The word list is fair.** Of 400 random words that it left in, 4 name a thing. With every further word cut that names or hints at a thing, the link still stays.
 - **Losing those words costs more than losing as much other text,** in each of six ways of drawing the other text.
 
 **What was corrected**
 
 - **"What is left may be the road" told half of it.** On the 21 pairs whose base twin fails too, the twins' descriptions, written with no inserted object in view, carry about as much of the link as the pairs' own. That speaks for the road, the ordinary traffic or what the car did there. But the link does not need two routes with the same
-  named scenario: without such couples of pairs, drives with the object are still alike within a type. So the texts now say "the road in part".
+  named scenario: without such couples of pairs, drives with the object are still alike within a type. Roads with other names can still look alike, and nobody has checked that. So the texts now say "may be the road in part".
 - **"The object's words" are not only the object's name.** The list holds every thing and vehicle. On those 21 pairs the twins' words for things do about as well as the pairs' own. Section 4.1 of the mock paper now says "the words for things".
 - **The cut costs more than one printed number suggested.** With one set of random starts of the grouping program the margin fell from 0.050 to 0.035. With 20 other sets about half of the full text's margin is left.
 
@@ -38,7 +38,7 @@ That is an estimate from stored groups, and a part of it is guessed. The second 
 the paper now counts at least 32 looks and twelve code audits. It still counts 63 checks made after the results, because an audit's rereading is named apart. The poster and the research page did not carry the corrected sentences, so they did not change.
 
 **Left open.** The three test pools, which carry the main finding, are still unchecked, because their descriptions are with Chris. Four things that a plan for them should fix first are now at the end of [D64's report](../results/h21/d64-object-words/report.md). And D65's estimate scored weakened caption groups on H28's drives. By the ledger's
-own rule that may be one more look, and nobody has decided it yet. The paper prints no number of D65 and says "at least 32".
+own rule that may be one more look, and nobody has decided it yet. The paper prints no number of D65 and says "at least 32". A second reader checked these texts against the audit's stored numbers and corrected their wording in a few places; no number was wrong.
 
 ## 2026-12-28 — Review r70: the mock paper now says early that its rival is at chance on the blind model
 

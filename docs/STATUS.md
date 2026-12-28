@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 11:34 (code audit r57 keeps D64 and both of its words, and its corrections are in; D65, new descriptions that may not name any object, is a draft plan with the advice not to run it; review r70 scores the mock paper 4 of 10)
+Last updated: 2026-12-28 PT 11:44 (code audit r57 keeps D64 and both of its words, and its corrections are in; D65, new descriptions that may not name any object, is a draft plan with the advice not to run it; review r70 scores the mock paper 4 of 10)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -59,7 +59,7 @@ but captions' lead is not shown there. On H29's TF++ drives, where captions do l
 Not shown is not absent, and no test compares the two models. A second reader's recount gives both TF++ words again, but neither is firm: 5 of 20 other sets of random starts do show that lead (`results/h21/d64-object-words/h29-second-read.txt`). The mock paper leaves the question open in Section 4.1 and gives both words in Appendix E and the limits in Appendix G. No locked word changes.
 **Code audit r57** (`results/h21/code-audit-20261228-r57.md`, post hoc, measured) keeps D64 and both of its words, with corrections in wording. Lists with no link get a share of 0.05 or less in about 5% of tries, which the deal gives by design, so that part checks the code. Text length, the seeds and the number of failures do not explain the link. The cut words name any thing or vehicle and not only the inserted
 object, and what is left may be the road in part. Its nine proposals are in the mock paper, the findings and the reports of H28 and D64; the end of the audit says what became of each.
-**D65 is a draft plan and was not run** (`docs/research/experiments/d65-object-blind-captions/protocol.md`): new descriptions of H29's pictures that may not name any object. Its author and its second reader both advise not to run it. Only one of its three words could change the paper, and if half of the lead were left without names, H29's 16 failing pairs
+**D65 is a draft plan and was not run** (`docs/research/experiments/d65-object-blind-captions/protocol.md`): new descriptions of H29's pictures that may not name any object. Its author and its second reader both advise not to run it. Only one of its three words could change a sentence in the paper's body, and if half of the lead were left without names, H29's 16 failing pairs
 would show it in about 2% to 51% of tries after the plan's own later steps (an estimate, partly guessed).
 Review r69 (`results/h21/review-20261228-r69.md`): the paper now says that Finding 1 rests on the plan's rule, whose false alarms nobody has measured on the three test pools (Chris holds the group files). It has 35 pages,
 and r69 lists about five that could be cut, which is Jerry's decision. Cite audit r57 found its four uses supported.

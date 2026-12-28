@@ -24,7 +24,7 @@ The rest of this file is the plan as it would be run, so that a yes needs no new
 
 Do captions still beat B3-behaviour on H29's drives when the describer may not name any object, animal, person or vehicle?
 
-D64 could not answer it (`results/h21/d64-object-words/report.md`). It cut words from texts whose writer had named the object. On H29 the groups made from the object's words alone did about as well as the full text (lead +0.083 [0.031, 0.139] against +0.075 [0.030, 0.123]).
+D64 could not answer it (`results/h21/d64-object-words/report.md`). It cut words from texts whose writer had named the object. On H29 the groups made from the cut words alone, which name any thing or vehicle and not only the object, did about as well as the full text (lead +0.083 [0.031, 0.139] against +0.075 [0.030, 0.123]).
 The groups made from the rest had a lead of +0.026 [0.001, 0.059] with a matched share of 0.119, and another set of clustering seeds gave another answer. All of these are measured.
 
 ## What exists (looked up 2026-12-28)
@@ -56,7 +56,7 @@ The groups made from the rest had a lead of +0.026 [0.001, 0.059] with a matched
 | (a) with a second arm that may name things, a rehearsal and a leak reader **(the best of these)** | About 820, and 560 short ones without images | About 3,150 | None | Two hours | The same, and that the new prompt works at all | The same |
 | **(b)** The base twin's description in place of the failing drive's | Up to 217 and 6 | Up to 868 | One export job: about 2.7 core-hours, 10 SU (estimate from H29's exports) | Two hours | Whether the road alone carries the types. The object was never in the picture, so nothing can leak | It takes away the car's reaction too, so a no does not blame the names. A passing twin has no failure, so the prompt's first lines would be untrue, and a rule must pick its frames |
 | (b) for free: the stored descriptions of the twins that failed too (added by the second reader) | None | None | None | An hour of agent work | The same, on the pairs whose twin failed | Under 10 of the 16 failing pairs have a failing twin (D64's twin read asks for 10 and was not made, `results/h21/d64-object-words/h29.txt`). That is too few to decide |
-| **(c)** The object's name and nothing else | About 345 and 6, or 6 on D64's stored object words | 1,336, or none | None | 30 minutes, or 15 | Whether names are enough | Not whether they are needed. D64 all but answered it |
+| **(c)** The object's name and nothing else | About 345 and 6, or 6 on D64's stored object words | 1,336, or none | None | 30 minutes, or 15 | Whether names are enough | Not whether they are needed. D64 all but answered it, for the names of all things in view |
 | **(d)** Frames with the object masked | About 345 and 6 | 1,336 masked | None, if masks are made on the laptop | Not known | Whether captions can win when the describer cannot see the object | No mask is stored. It needs a detector and a check of up to 868 images by eye. The hole shows where the object is and how large, and only drives with an object have one |
 | (e) The caption row's own grouping prompt on D64's cut texts and on the full ones (added here) | 12 | None | None | 15 minutes | Whether D64's answer changes with the caption row's grouping. It would remove the random starts that made D64's word on H29 loose | Its writer named the object, which is D64's weakness again. The same 16 pairs, so no better power than (a) |
 
@@ -169,7 +169,7 @@ If the first blind set shows the lead, a second one is made before any word is g
 
 ## What each word would change
 
-The mock paper's Section 4.1 says of the captions' win on the three test pools: "It does not show that they win by understanding a failure rather than by naming its object", and adds that "a post hoc check on fresh drives of two models leaves that open" (`docs/mock-paper/neurips/main.tex`).
+The mock paper's Section 4.1 says of the captions' win on the three test pools: "It does not show that they win by understanding a failure rather than by naming its object", and ends with "so the question is open" (`docs/mock-paper/neurips/main.tex`, since review r70; when this plan was written it said that "a post hoc check on fresh drives of two models leaves that open").
 
 - **`lead holds`** would change the second clause, for one model, 16 failing pairs and a post hoc read: there a lead is also shown when the describer may not name things. The first clause would stay, because H29 is not a test pool and the word says nothing about understanding.
 - **`lead falls`** would change nothing in the body. Appendix E would get a row. It says little that D64 does not: there too the lead is not shown without the words.
@@ -280,3 +280,5 @@ Made on 2026-12-28 before any call. The planner's frame counts, twin counts, cal
 6. **The power left out the plan's own second set, naming arm and leak limits.**
 7. **The matched share was printed finer** than the plan's own privacy rule allows.
 8. **The advice changed** from "do not run it now" to "do not run it".
+
+At the landing, on the same day, the quote from the paper was brought up to date after review r70, and the plan now says what D64's cut words name (code audit r57). No rule of the plan changed.
