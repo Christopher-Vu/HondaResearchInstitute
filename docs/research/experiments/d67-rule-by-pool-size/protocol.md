@@ -173,3 +173,43 @@ The plan left these points open, so the program could have been built in more th
 | What one lead of the dial is | One pool, one pair of lists, no shuffles: 300 leads for each number of peels | "300 made-up pools" |
 | "Inside the middle 90%" and "the highest median" | Between the 5th and the 95th percentile of the 60 counts, ends included. H29's median must be above each of the other three, and a tie is not enough | A tie would say that the pools do not explain why H29 is worse |
 | How the grid is read if neither line is `alike` | Both questions are read on all four columns, and the report says beside each word that no number goes into the body | The plan only says that the grid stays in the report, marked so |
+
+## Second part, added after the result (2026-12-28, 15:36 PST, post hoc even for D67)
+
+A recount with its own program agreed with the first run. A critic then tried to break the reading, and two of the objections need new numbers. This part was written after both, committed alone and before its code.
+
+**What was wrong.** The gate chose 0 or 1 peel, and the grid has only 0 and 3. So the first word was read at a number of wasted places that the gate did not choose. And the report said that the cause "was not looked for", although `results/h29/rehearsal-check/report.md` (Cause 2) had measured it.
+
+**What is already known, so this part is not blind.** The critic's scratch tries (other seeds, 100 to 600 a cell, not committed) had lists that follow routes with 1 peel. With 7 types a winner came in 351 of 600 tries at size 1, about 39% at size 2, 35 of 600 at size 4 and 0 of 600 at size 8. With 2 types it came in 141 of 600, about 16%, 18 of 600 and 1 of 600.
+With both parts of the cause taken off, the rule named a winner in 0% to 1% of tries. I expect the same here.
+
+**The run.** The nine pools of the grid, with the same made-up pools, and four more: 5 types with 16, 32, 64 and 128 pairs behind them and 340, 680, 1360 and 2720 failing drives (sizes 1, 2, 4 and 8), which is H29's published shape. 600 tries for each cell.
+
+| Columns | Lists |
+|---|---|
+| Eight without a link | Both lists follow nothing, or both follow routes, each with 0, 1, 2 and 3 peels (0, 1, 3 and 4 wasted places). A, B, C and D are four of them. They keep their lists, so on the nine old pools their counts must come out as before, or the run stops |
+| Three with a link | E as before. F with 0 and with 1 peel, because the first part had F with 3 peels only |
+
+**Three counts for each cell,** each the tries in which the rule names the captions and in which it names the rival:
+
+1. the rule as it is;
+2. **without the shift:** the interval is moved so that the mean of its 2,000 draws lies on the lead itself. The **shift** is the mean of the draws minus the lead. It is not 0, because a best match gains from noise;
+3. **without the shift and the chance level:** the interval is moved down by the **chance level** too. That is the mean lead that the same two lists get from 199 main deals of the same pool. The main deal is used because the matched one can move hardly any pair in the small pools.
+
+The third count is not a new rule for the study. It says whether these two parts explain the false winners. Column E says whether a real link would still be found.
+
+**Reading, fixed now.** A cell is `fair enough`, `not fair` or `in between` as in the plan.
+
+| Question | Word | When |
+|---|---|---|
+| More routes, at each number of peels, for 7, 5 and 2 types | the plan's words for question 1 | read on the two columns with that number of peels, and also on each of the two alone |
+| More routes, in all | `it depends on the lists` | the words differ between the numbers of peels or between the two kinds of lists |
+| | the first part's word, without a condition | they are all the same |
+| The cause | `the two parts explain it` | with both taken off, no cell without a link is `not fair` |
+| | `the two parts do not explain it` | one or more is |
+
+The words of the first part stay printed as they were read. If the answer is `it depends on the lists`, the title, the answer and every clause for the paper must name the condition, and no single rate may stand alone.
+
+**Streams.** The pools keep [67, 3, row, try], with the new shapes as rows 9 to 12. A to E keep [67, 4, row, column, try]. New lists take [67, 5, row, column, try], and the deals [67, 6, row, try].
+
+**Cost.** `second.py` in the same folder writes `second.json`, one row of pools a step. Timed on single tries, showing seconds only: about 17 minutes on four processes, the longest step under 4 minutes. The first run took 18.
