@@ -663,7 +663,7 @@ judge(L1298, SA, s_1298, "both at chance on RightConstruction: a large share of 
       ["though on RightConstruction both are at chance"],
       f"conservative shares by size: caption {min(cap_sh)} to {max(cap_sh)}, behaviour {min(beh_sh)} to {max(beh_sh)}; "
       "report: 'caption ... is at chance on RightConstruction'",
-      f"{CF}:{rc_head + 3}-{rc_head + 14}; {tline(CF, 'is at chance on RightConstruction')}",
+      f"{CF}:{rc_head + 5}-{rc_head + 16}; {tline(CF, 'is at chance on RightConstruction')}",
       len(rc_rows) == 12 and min(cap_sh) > 0.05 and min(beh_sh) > 0.05, "read",
       f"Section 4.2 already prints caption's 53% to 62% there (main.tex:{R('which 53\\% to 62\\% of draws reach')})")
 
