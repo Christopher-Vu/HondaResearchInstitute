@@ -150,7 +150,7 @@ record the exact command, so whether it ran under `nice` and outside the sandbox
   as wide as D60's, so they are not D60's intervals; what this says about D60's own intervals is an inference.
 - A swap treats both rows alike, so an error that falls on one row only cannot show, and it breaks up B3-behaviour's one-route group on H27.
   The stored interval against B3-behaviour there (rank-averaged) is wider and further below its point than all 400 simulated ones; without that group it is inside their range
-  (code audit r55). On H21b, collapsed, the stored intervals against both rivals are wider than all 400 too.
+  (code audit r55). On H21b, collapsed and rank-averaged, the stored intervals against both rivals are wider than all 400 too.
 - The 100 pairs are held fixed and only each pair's side varies. Drawing fresh pairs is not simulated, so coverage is conditional
   on these pairs.
 - The null uses 500 inner draws per row, both rows share them, and the 2,000 outer draws are the same in every simulated pool.
