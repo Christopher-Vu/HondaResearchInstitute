@@ -1,8 +1,10 @@
 # D62: wasted places in the lists on the SimLingo pools (report)
 
 **Post hoc and descriptive.** By H29's rule, B3-behaviour wastes 1 to 4 of its ten counted places on the five SimLingo pools stored here, and m23
-and the captions waste none. When every row gives such places up, 1 of 18 leads over B3-behaviour changes word, and it is not a caption or m23 lead.
-On H28's primary pool the caption lead falls from +0.021 to +0.007, so about two thirds of that small lead goes. It already included 0.
+and the captions waste none. When every row gives such places up, 1 of 18 leads over B3-behaviour changes word in the locked 2,000 draws: B3-infraction's
+on seeds 30 and 31, `lost`. With more draws a second one would: m23's on seeds 27 to 29 gets smaller, but its lower end rises to just above 0
+(sections 2 and 6). None of the three caption leads changes word, but with the second set of descriptions the one on seeds 30 and 31 does (`lost`). On H28's
+primary pool the caption lead falls from +0.021 to +0.007, so about two thirds of that small lead goes. It already included 0.
 
 **No locked word changes:** H27 stays `no_conclusion`, H28 `not_shown`, H29 `replicates`. H21b chose m23, so nothing on it is evidence.
 
@@ -30,12 +32,14 @@ group that holds fewer than 2 routes, or whose overlap (Jaccard: shared routes o
 - **Cut-offs.** 0.96 drops the same groups as 0.95 in every row. 0.80 drops more of B3-behaviour's: 2, 3, 4, 4 and 5 in the table's order. No other
   row changes with the cut-off.
 - **Dropped is not the same as worthless.** Without its one-route groups B3-infraction scores 0.004 lower on seeds 27 and 28 and 0.002 lower on 27 to 29.
+  m40 scores 0.008 higher on H21b and 0.014 higher on 27 to 29. B3-behaviour's own changes are in section 2, and every other change is 0 at the point.
 - The second set of descriptions wastes none either.
 
 ## 2. How far do the leads over B3-behaviour move?
 
 One of 18 changes word: **B3-infraction on seeds 30 and 31**, from +0.035 [0.004, 0.072] to +0.031 [-0.001, 0.068], `lost`. That depends on the draws:
-with ten other random streams the lower end runs from -0.0022 to +0.0003, and 8 of the 10 include 0. Either half of the rule alone keeps it above 0.
+with ten other random streams the lower end runs from -0.0022 to +0.0003, and 8 of the 10 include 0. Five streams of 40,000 draws all include 0, with
+lower ends from -0.0012 to -0.0008 (`recount.txt`). Either half of the rule alone keeps it above 0.
 
 | Pool | Row | As stored | Under the rule | Shift | Shift's word | Cell | Cut-off 0.80 | Near copies only | One-route only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -60,12 +64,15 @@ with ten other random streams the lower end runs from -0.0022 to +0.0003, and 8 
 
 - **The shifts are small beside H29's.** Dropping its places raises B3-behaviour by 0.003, 0.003, 0.006, 0.004 and 0.014 (table's order), against 0.045
   on H29's pool. m23 and the captions give up nothing, so their leads fall by exactly that much.
-- **The one caption lead above 0 is fragile.** On seeds 30 and 31 it stays above 0 under the rule, but not with the cut-off 0.80, and not with the second
+- **The one caption lead above 0 on the locked metric is fragile.** On seeds 30 and 31 it stays above 0 under the rule, but not with the cut-off 0.80, and not with the second
   set of descriptions (next table). H28 already gave this pool no bearing on its result.
 - **Refilling would not help the leads.** No list stores a later group, so no refilled version is reported. But a group added at the end can only raise
   a row or leave it (tested). So for every row that gives up no place, the lead shown is the most it could keep over a refilled B3-behaviour.
 - **Two more cells depend on the draws.** m23 on seeds 27 to 29 under the rule: the lower end runs from -0.005 to +0.003, and only 4 of 10 other streams
-  include 0. m23 on seeds 27 to 31 as stored: 8 of 10 include 0. Neither says that m23 wins. Both leads get smaller at the point.
+  include 0. Five streams of 40,000 draws all put it above 0, by 0.0008 to 0.0016 (`recount.txt`). So `kept` here comes from the 2,000 draws of seed 0, and
+  with more draws the cell would be `gained`. That is not evidence for m23: its lead falls, and only the lower end rises, for the reason in section 6.
+  m23 on seeds 27 to 31 as stored: 8 of 10 include 0, and so do all five of 40,000. No other
+  word, as stored or under the main rule, changes with 40,000 draws.
 
 | Second set of descriptions | As stored | Under the rule | Shift | Cell | Cut-off 0.80 |
 |---|---|---|---|---|---|
@@ -131,8 +138,8 @@ m40 +0.018 [-0.047, 0.134], B3-infraction +0.012 [-0.026, 0.060], second descrip
 
 ## 6. Why some lower ends rise when the lead falls
 
-On seeds 27 and 28, and 27 to 29, the leads over B3-behaviour shrink at the point while their lower ends go up (captions on 27 to 29: -0.061 to -0.014). The one-route
-groups cause this. Units are small, and a draw of the pairs sometimes takes one of a unit's failing routes and none of the others. If a group holds
+On seeds 27 and 28, and 27 to 29, the lower ends of the leads over B3-behaviour go up, though every lead but m40's on 27 to 29 shrinks at the point
+(captions on 27 to 29: -0.061 to -0.014). The one-route groups cause this. Units are small, and a draw of the pairs sometimes takes one of a unit's failing routes and none of the others. If a group holds
 just that route, it matches the unit perfectly. That happens in 3.1% of draws on both pools, just over the 2.5% that set the lower end. There B3-behaviour
 loses 0.052 to 0.129 when the group goes. On the other three pools it never happens. So on these two pools the printed lower ends partly measure
 one-route groups, not a rival that finds the failure type.
@@ -147,13 +154,14 @@ one-route groups, not a rival that finds the failure type.
 | B3-behaviour's counts worked out by hand in the protocol, three pools at three cut-offs | all 9 agree |
 | The checker's three points | two agree, one explained in section 5 |
 | Two draws recounted from plain sets in the tests, all rows, all pools | within 1e-12 |
+| A second reader's program that imports nothing from the repository (`recount.py`, `recount.txt`) | every count and word equal; 3,696 values, largest difference 1.7e-16 |
 
 m23 and m40 minus B3-infraction have no committed lead on seeds 27 to 29, 30 and 31, and 27 to 31. Only their scores are checked there.
 
 ## Guesses against results
 
-- **Right:** B3-behaviour's 1, 1, 4 (worked out by hand) and 2 on seeds 30 and 31; m23 none; m40 one on H21b; B3-infraction 0, 1 and 3; no caption run wastes a
-  place; every m23 and caption lead falls by under 0.02 and none reverses; captions on seeds 30 and 31 stay above 0; no word over B3-infraction changes.
+- **Right:** B3-behaviour's 1, 1, 4 (worked out by hand) and 2 on seeds 30 and 31; m23 none; m40 one on H21b; B3-infraction 0, 1 and 3; captions 0 or 1 per run
+  (all 0); every m23 and caption lead falls by under 0.02 and none reverses; captions on seeds 30 and 31 stay above 0; no word over B3-infraction changes.
 - **Wrong:** "none of the 18 words changes" had 55%. One changed, which had 35%, and it is the cell named as likeliest. B3-behaviour wastes 2 places on seeds 27 to 29,
   not the 3 guessed.
 
@@ -161,7 +169,8 @@ m23 and m40 minus B3-infraction have no committed lead on seeds 27 to 29, 30 and
 
 Three things were added after the first run, when its numbers had been seen: the "0.95 or more" reading (section 5), the range of lower ends in the
 other streams, and the count of perfect one-route matches (section 6). None feeds an answer. A field-by-field comparison found every value of the first run
-unchanged, apart from the run time and the layout of the checker's comparison.
+unchanged, apart from the run time and the layout of the checker's comparison. The second reader ran 96e784fd's runner again and found the same.
+The recount and its 40,000-draw streams were added by the second reader.
 
 ## What this cannot show
 
@@ -179,8 +188,8 @@ unchanged, apart from the run time and the layout of the checker's comparison.
 **One line for `research/findings.md`** (Finding 1, after the H29 lines):
 
 > Post hoc (D62, protocol 7a91cbdc, measured, `results/h21/d62-wasted-list-places/report.md`): by the same rule B3-behaviour wastes 1 to 4 of its ten places on the
-> five SimLingo pools stored here, and m23 and captions none. Without them 1 of 18 leads over B3-behaviour changes word (B3-infraction on seeds 30 and 31, now
-> +0.031 [-0.001, 0.068]), and H28's caption lead goes from +0.021 to +0.007 [-0.029, 0.049]. No locked word changes, and the three test pools are still unchecked.
+> five SimLingo pools stored here, and m23 and captions none. Without them 1 of the 4 leads over B3-behaviour that were above 0 no longer is (B3-infraction on seeds 30
+> and 31, now +0.031 [-0.001, 0.068]), and H28's caption lead goes from +0.021 to +0.007 [-0.029, 0.049]. No locked word changes, and the three test pools are still unchecked.
 
 **Two sentences for the mock paper's appendix** (after the H29 paragraph on wasted places):
 
@@ -197,6 +206,7 @@ export OMP_NUM_THREADS=2 PYTHONPATH=src
 /opt/miniconda3/bin/python results/h21/d62-wasted-list-places/run.py            # gate, then results.json; 9 seconds
 /opt/miniconda3/bin/python results/h21/d62-wasted-list-places/run.py --tables   # every table, from results.json
 /opt/miniconda3/bin/python -m pytest -q tests/test_d62_wasted_list_places.py    # 24 tests
+/opt/miniconda3/bin/python results/h21/d62-wasted-list-places/recount.py        # the second reader's; prints recount.txt; 25 seconds
 /opt/miniconda3/bin/python scripts/check_sealed_imports.py
 ```
 
