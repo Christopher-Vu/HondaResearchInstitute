@@ -290,7 +290,7 @@ works on SimLingo, where the lead is shown on the test pool and not on the fresh
 TransFuser++'s test pool has no random floor. So only SimLingo's test pool shows a lead over a
 rival known to work.
 % measured: query-mean minus caption +0.001 [-0.082, 0.082] on UniAD; -0.055 [-0.096, -0.003] pooled primary (comparison-table.md, Final UniAD read, Reading)
-On UniAD alone it ties the two activation views: \code{query-mean} minus caption
+On UniAD alone the caption row ties the two activation views: \code{query-mean} minus caption
 is $+0.001$ $[-0.082, 0.082]$. Pooled, it ranks above every other row. The
 caption row reads camera frames through an outside model. It is a strong
 baseline that describes what is in view, and it says nothing about the driving
@@ -500,7 +500,7 @@ from chance.
 % fact check 2026-12-24: said the caption row "is the only method that ranks above behaviour on the blind model"; B3-infraction +0.015 [0.002, 0.042] does too (comparison-table.md, Final UniAD read); H28 as in Section 3 (results/h28/read-s27-31.json)
 The pre-registered caption row ranks above behaviour on the blind model, and of
 the other rows only the infraction log does, by small margins. Behaviour is at
-chance there, so that is a low bar. The caption row
+chance there (post hoc), so that is a low bar. The caption row
 reads camera frames through an outside model and not the driving model's
 activations, and on five fresh SimLingo seeds its lead is not shown again
 (H28), while on six fresh TransFuser++ seeds its interval lies above 0 (H29). No activation method is shown to rank above
