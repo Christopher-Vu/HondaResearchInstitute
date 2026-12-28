@@ -10,7 +10,7 @@ nothing is there. Earlier today we learned that the rule gives far too many: on 
   the false alarms on those pools, because the group files are in Chris's account. The abstract, the introduction, the rule itself, Figure 1, the discussion, the limits and the checklist now say it. "Finding 1 shows that" became "Finding 1
   says that, by the plan's rule".
 - **The other results use the rule too.** The paper now says so. There is one comforting fact, on the five SimLingo pools where the check could be run. All four leads over behaviour whose interval is above 0 are also larger than nearly all leads with made-up failure types. The infraction log's leads lean far
-  less than the captions' do.
+  less than the captions' do, but those of m23, the method that the search chose, can lean as much.
 - **One number was in the wrong place.** To test a lead, the failing routes are shuffled among the failure types, as one deals cards, and both lists are scored again. There are two ways to shuffle, and the first failed its own check. The paper set behaviour's score
   of 0.072 beside 0.069, the average of the first way, in a sentence about the second. The right number is 0.078, so behaviour scores a little below its own average with made-up types.
 - **What "4 in 10,000" means.** Random types reach H29's caption lead that rarely. But the captions alone have the same small chance as their lead does. So the number shows that captions follow the failure types. It does not show that they beat a rival that follows them too.
@@ -19,4 +19,4 @@ nothing is there. Earlier today we learned that the rule gives far too many: on 
   they are still there.
 
 Left open: running the shuffle check, the false-alarm count and the count of wasted list places on the three test pools, which needs Chris's files and a plan committed first. If captions' lead on SimLingo's test pool does not stand out there, the
-claim about "all three models" has to go. No second reader has checked this round. The paper builds with no errors, its body ends on page 9, and the references start on page 10.
+claim about "all three models" has to go. A second reader checked every changed sentence and put back four limits that the shortening had dropped or blurred (last section of the report). The paper builds with no errors, its body ends on page 9, and the references start on page 10.
