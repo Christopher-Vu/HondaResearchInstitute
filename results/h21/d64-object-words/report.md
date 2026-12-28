@@ -15,7 +15,7 @@
 **The smaller SimLingo pools are less clear.** On seeds 30 and 31 the rest follows the types in every read. On seeds 27 to 29 it is not shown to with the first descriptions (share 0.127) and it does with the second (0.033). On seeds 30 and 31, where the captions' lead is above 0, these word groups do not show it even
 with the full text, so the word there is `lead cannot be read`.
 
-A second reader recounted D64 with a program of their own (`second_read.py`) and corrected this report. The changes are listed under Departures. No word and no value in `results.json` changed.
+A second reader recounted the SimLingo part with a program of their own (`second_read.py`) and corrected this report. The changes are listed under Departures. No word and no value in `results.json` changed.
 
 **No locked word changes:** H28 stays `not_shown`, H29 stays `replicates`, and m23 stays frozen. Nothing is chosen. These groups are a tool to look at a fixed row and enter no comparison table. No correction is made for the number of values looked at.
 

@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 07:54 (code audit r56 landed: H29's share stays 0.0005 with every matched deal scored once; without behaviour's four wasted places it is 0.014, but that lead's interval includes 0)
+Last updated: 2026-12-28 PT 09:19 (D64 landed: the study may not say that captions win by understanding the failure rather than by naming the object; the word is `both` on SimLingo and `cannot tell` on TF++)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -49,15 +49,17 @@ lists and the failing pairs dealt at random among the failure types. So the size
 failing drives (D63, post hoc, `results/h21/d63-dealt-units-null/report.md`; the reading rule was public before each run on H29's drives): with every distinct deal scored once the share is 0.0005, with a mean lead of
 +0.039 (`results/h29/rehearsal-check/h29-exact-deal.txt`). It is below 0.01 when failing base twins are matched too. Without behaviour's four wasted places the lead of +0.048 has a share of 0.014, so the small share does not rest on them, but its interval still
 includes 0. A small share ties the lead to something that drives of one type have in common, which may be the road or the inserted object; it cannot say which. This share replaces "0 of 200", whose deal failed a planned calibration check on the SimLingo pools; the stricter deal was preferred only after that was seen. Two limits: on H29's drives B3-behaviour alone scores no better than on dealt types (0.072 against 0.078 with the stricter deal, 0.069 with the first), so
-the rival is weak there, and no check tests whether the describer only names the inserted object. On H28's primary pool 47% of deals reach the caption lead. Its locked word stays `not_shown`. The laptop workers are stopped by the command-line plan's weekly limit until
+the rival is weak there. Whether captions win there only because the describer names the inserted object is not settled (D64, below). On H28's primary pool 47% of deals reach the caption lead. Its locked word stays `not_shown`. The laptop workers are stopped by the command-line plan's weekly limit until
 2027-01-01 21:00 PT. D62 (`results/h21/d62-wasted-list-places/report.md`, post hoc, measured) ran the list check on the five stored SimLingo pools: behaviour
 wastes one to four of its ten places there, H28's caption lead without them is +0.007 [-0.029, 0.049], and no locked word changes. Review r68
 (`results/h21/review-20261228-r68.md`) put H29's limits in the mock paper's abstract and Finding 1; the body ends on page 9, and the paper now counts
-62 reported post hoc checks, eleven code audits and at least 30 looks at H28's pool (code audit r56 is the 30th). Code audit r56 (`results/h21/code-audit-20261228-r56.md`) keeps D63 and its stricter deal; what became of its ten proposals is at the end of its report. Code audit r55 (`results/h21/code-audit-20261228-r55.md`) keeps D61 and D62; its wording is in the paper and both reports.
-The side draft's PDF was rebuilt after that and again at the landing of code audit r56 (9 pages). D64's plan is public (`docs/research/experiments/d64-object-words/protocol.md`) and its run is under way: do the caption groups follow the failure types without the words for things and vehicles?
+63 reported post hoc checks, eleven code audits and at least 31 looks at H28's pool (D64 is the 31st). Code audit r56 (`results/h21/code-audit-20261228-r56.md`) keeps D63 and its stricter deal; what became of its ten proposals is at the end of its report. Code audit r55 (`results/h21/code-audit-20261228-r55.md`) keeps D61 and D62; its wording is in the paper and both reports.
+The side draft's PDF was rebuilt after that and again at the landing of code audit r56 (9 pages). **D64 is done** (`results/h21/d64-object-words/report.md`, post hoc, measured). It cuts the words for things and vehicles from the stored descriptions and sorts what is left into groups by counting words. On H28's SimLingo drives those groups still follow the failure types (`both`), perhaps through the road,
+but captions' lead is not shown there. On H29's TF++ drives, where captions do lead, the test cannot say (`cannot tell`): the word groups lead behaviour by +0.075 [0.030, 0.123] with the full text, and the lead is not shown without those words (+0.026 [0.001, 0.059], share 0.119, where the plan asks for 0.05 or less).
+Not shown is not absent, and no test compares the two models. The mock paper says so in Section 4.1 and Appendices E and G. No locked word changes.
 Review r69 (`results/h21/review-20261228-r69.md`): the paper now says that Finding 1 rests on the plan's rule, whose false alarms nobody has measured on the three test pools (Chris holds the group files). It has 35 pages,
 and r69 lists about five that could be cut, which is Jerry's decision. Cite audit r57 found its four uses supported.
-**Next:** the list check, the no-signal check and D63's matched deal on the three test pools. All need Chris's group files; D63's commands and its reading rule are at the end of its report. Chris's yes or no on a table by type. The control and the power check need Chris's files.
+**Next:** the list check, the no-signal check and D63's matched deal on the three test pools. All need Chris's group files, and D64's question there needs his descriptions; D63's commands and its reading rule are at the end of its report. Chris's yes or no on a table by type. The control and the power check need Chris's files.
 
 **2026-12-24 PT 02:00: H28 is read; the locked result is `not_shown`** (`results/h28/report.md`, measured). On five fresh SimLingo seeds the
 caption row leads B3-behaviour by +0.021 [-0.027, 0.062], and by +0.023 [-0.014, 0.067] with a second set of descriptions (post hoc,
@@ -93,7 +95,7 @@ from 53 to 54. It raised the count of looks at H28's pool to at least 20
 named what was in view when each look was chosen, applied code audit r47's lines that touch printed sentences, and marked a per-run
 note of the post hoc D48 as added beyond its plan. Review r62 (`results/h21/review-20261226-r62.md`, 1a35f84e) has landed: it
 put the post hoc D55 in Appendix E, so the mock paper then counted 55 reported post hoc checks and at least eight more that it did
-not report (62 and at least ten more on 2026-12-28), and gave the post hoc D54's sentence code audit r48's corrections ("just above the random floor", the answer scoped
+not report (63 and at least ten more on 2026-12-28), and gave the post hoc D54's sentence code audit r48's corrections ("just above the random floor", the answer scoped
 to the row's level). After ledger rows for code audit r48's second random stream (look 21) and the post hoc D55 (look 22), it
 raised the count of looks at H28's pool to at least 22, of which the 14 on the locked lead all include 0 and 16 put some other
 interval above 0. It settled that a null's "above every null draw" is not above 0, because it is not an interval on a contrast,

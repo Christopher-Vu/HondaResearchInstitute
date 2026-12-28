@@ -3,6 +3,46 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — D64: we may not say that captions win by understanding a failure rather than by naming the object in the picture
+
+Our best way to group a driving model's failures is to let a language model describe the camera pictures before each crash, and then sort the descriptions by cause. The groups match the test's failure types. But each type is defined by an
+object that the test puts on the road, for example an animal or a row of cones. So there is a simple doubt: maybe the describer only names that object. No check had tested it. This one does, on the stored
+descriptions of 315 failed SimLingo drives (H28, seeds 27 to 31) and of 340 failed TransFuser++ drives (H29). It was planned after all scores were known, it tests no new method, and no locked word changes
+([report](../results/h21/d64-object-words/report.md), [plan](research/experiments/d64-object-words/protocol.md)).
+
+**How it works.** A fixed list of words for things, animals, people and vehicles was cut out of every description, together with up to two words before each, such as "large brown". A simple program then sorted what was left into ten groups by the words that they share.
+To see what luck gives, the failing routes were handed out to the failure types again at random, 10,000 times. A group list "follows the types" if it scores better on the real types than on nearly all random ones.
+
+**What SimLingo says: the plan's word is `both`.**
+
+- **The object is not the only link (measured).** The groups made without those words score 0.137 on the real types and 0.102 on random ones. None of the 10,000 random tries reaches 0.137. A second set of descriptions of the same drives gives the same answer.
+- **Those words still matter most.** Without them, the distance to random types falls from 0.050 to 0.035. Taking out as much other text costs that much in only 3 of 1,000 tries. And the cut words alone, 14 of the 87 words in a description, do as well as the whole text.
+- **What is left may be the road.** Every route also has a twin without the object. The describer never saw an object there, and yet descriptions of twins that belong to one type are alike too. That read rests on 21 pairs of routes. A list built only from speeds and crash
+  logs, with no words at all, follows the types as well. So this does not show that the descriptions explain the failure.
+- **It is not just left-over hints of the object, as far as words can show.** A second reader also cut every word that is more frequent when the object is there, more than half of the left-over vocabulary. The groups still follow the types. This was added after the result was known.
+- **Smaller pools are less clear.** On seeds 27 to 29 alone the first set of descriptions does not show the link, and the second does.
+- **There is no win to explain on these drives.** The captions' lead over the behaviour method, which groups drives by speeds and crash logs, was not shown there in the first place.
+
+**What TransFuser++ says: the plan's word is `cannot tell`.** The main session ran one command on H29's private drives, once, from 09:07 to 09:11 PST, after everything above was public. It printed totals only ([output](../results/h21/d64-object-words/h29.txt), measured).
+
+- **The test cannot say if the link survives there.** The sorting program starts from random points, so it was run with two sets of starts, and the two sets disagree. This pool is small: 16 pairs of routes, against 40 on SimLingo.
+- **The lead is not shown without the object's words.** On these drives captions do beat the behaviour method. Simple groups made from the whole text beat it too, by +0.075 with a 95% interval of [0.030, 0.123]. Without the words for things and vehicles that becomes +0.026 [0.001, 0.059], and 12% of random tries
+  give as much, where the plan allows 5%. Groups made from the cut words alone lead by +0.083 [0.031, 0.139].
+- **Not shown is not the same as absent.** A link half as strong would be found in only about 6 of 10 tries on so few pairs.
+
+**What this means.** Where the link survives without the object's words, captions were not shown to win. Where captions win, the link is not settled and the lead is not shown without those words. So the study may not say that captions win by understanding the failure rather than by naming the object. The two answers differ, and
+no test compares the two models, so this is no claim about how they differ.
+
+**A critic changed the plan before the run.** The first draft would have called the result a clear yes without saying that a list without words follows the types too, and its cut also took words that it promised to keep. The final plan, the program and its tests were committed before any score.
+
+**A second reader recounted the SimLingo part** with a program of their own ([program](../results/h21/d64-object-words/second_read.py), [output](../results/h21/d64-object-words/second-read.txt)). All numbers come back but those of one text, and the answer is the same. That text is the
+shortest one, where whole parts of a sentence are cut. Its groups change when the numbers change in the 15th digit, so its result with the first descriptions cannot be read. The report had read it, and now says so. No answer used it.
+
+**What changed in the texts.** The mock paper says this in Section 4.1, in Appendix E with the numbers of both models, and in its limits (still 35 pages, body ending on page 9). It now counts 63 checks made after the results and at least 31 looks at H28's drives. H29's run is not one of those looks, because it scores other drives. The findings,
+the reports of H28 and H29 and the status page carry the same limit. The abstract, the poster and the research page say nothing about why captions win that is now wrong, so they did not change.
+
+**Left open.** The three test pools, which carry the main finding, were not checked, because their descriptions are with Chris. A firmer answer needs new descriptions of pictures without the object.
+
 ## 2026-12-28 — Audit of D63, and every matched deal on H29's drives: the small share holds, but it does not single out the failure type
 
 D63 asks how large a lead two fixed lists of failing drives get when the failing route pairs are dealt at random among the failure types, as one deals cards. A **list** is a method's ranked groups of failing drives. The **share** is the part of the deals that reach the real lead.
