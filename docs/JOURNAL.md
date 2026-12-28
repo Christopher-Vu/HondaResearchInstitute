@@ -15,12 +15,12 @@ earlier programs, used again. On H28's stored drives the command gives every sto
 A second reader then tried to break the plan and changed four things before any run:
 
 - **On UniAD the first check could hardly say yes.** That pool has two failure types with five routes each, so there are few ways to hand the failures out. Of the 800 ways in which the published failure counts can lie on the routes, 172 would have forced a "no" whatever the groups hold. Such a pool now gets "no reading". This spares Finding 1 a "no" that
-  would have meant nothing, and it gives it no support either. "No reading" is also the most likely answer there.
+  would have meant nothing, and it gives it no support either.
 - **The second check's main count was called a rate "with no signal", and it is not.** It keeps the real groups and shuffles the failure types. On made-up drives a real link between groups and types raised it from 0 to as many as 200 of 200 tries. The paper will now print it beside the count with random groups, which a link does not move.
 - **Some answers had no sentence yet,** for example if no pool passes the first check. They have one now.
 - **Groups that name routes from another pool were dropped without a word.** The command now stops and says so.
 
-**Left open.** Chris has to run the command or share twelve files, and to agree before the output goes into a report. Whether captions only name the inserted object (D64) is not part of D66.
+**Left open.** Chris has to run the command or share twelve files, and to agree before the output goes into a report. Whether captions only name the inserted object (D64) is not part of D66. While the command was being built, a failing test showed one count from H28's drives that is stored nowhere. The plan says so without the number, and whether it counts as one more look at those drives is not decided.
 
 ## 2026-12-28 — Consistency round 19: 39 sentences said something other than their source, and no score was wrong
 

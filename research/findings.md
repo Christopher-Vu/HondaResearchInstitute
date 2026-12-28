@@ -497,4 +497,4 @@ and the files tagged inline. This file only says what they mean together; every 
   takes the lead from +0.021 to +0.016 and changes no word (code audit r37, post hoc). This also needs the test pools' groups from Savio (D66, next item).
 - **D66 is a plan and one command for the five questions above that need Chris's group files** (`docs/research/experiments/d66-test-pool-checks/protocol.md`, `results/h21/d66-test-pool-checks/run.py`): random units, the rule's rate
   without a signal, the places that add almost nothing, ties, and the top-10 score. It has not been run on any test pool, and only Chris can run it or share the files. What each answer changes in the mock paper is written down before
-  any of them is known. On UniAD the random-unit check will most likely give no reading, because its two types have only five route pairs each. D66 needs no descriptions, so it says nothing about the inserted object's name (D64).
+  any of them is known. On UniAD the random-unit check may give no reading, because its two types have only five route pairs each. D66 needs no descriptions, so it says nothing about the inserted object's name (D64).
