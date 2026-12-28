@@ -1,22 +1,24 @@
-# D67: a bigger pool or a cleaner list does not make the lead rule fair, on made-up pools (report)
+# D67: on made-up pools, more routes or a cleaner list mend the lead rule for some lists and not for others (report)
 
-**Made-up data only.** Every failure and every group here was made by a program. No number below is a measurement on a real pool, and the words "not measured" stay in the paper. Run once on 2026-12-28, 14:38 to 14:56 PST, by the plan
-`docs/research/experiments/d67-rule-by-pool-size/protocol.md` (32361094). Its open building choices were fixed in ab194cba, before any code or run. The only data file opened is the test pools' route manifest, so this is no look at H28's pool.
+**Made-up data only.** Every failure and every group here was made by a program. No number below is a measurement on a real pool, and the words "not measured" stay in the paper. The plan is `docs/research/experiments/d67-rule-by-pool-size/protocol.md` (32361094). The only data
+file opened is the test pools' route manifest, so this is no look at H28's pool.
+
+**Two runs, both on 2026-12-28.** The first (14:38 to 14:56 PST) followed the plan. Then a second reader recounted it with a program of its own, and a third tried to break the reading. The second run (15:22 to 15:50 PST) was planned after both, so it is **post hoc**. The text on it is marked "second run". The section "What the recount and the attack
+changed" lists every repair.
 
 ## Answer
 
 | Question | Word fixed in the plan | In numbers |
 |---|---|---|
-| Does the gate let the numbers be used? | `alike` in both lines | Line 1: 3 of the 4 real counts lie in the made-up range, and H29's shape is the worst. Line 2: 4 of 4, but its ranges are very wide |
-| 1. Do more routes mend the rule? | `size does not mend it`, with 7 failure types and with 2 | With eight times the routes and no link in either list, the rule names a winner in 5% to 89% of tries (7 types) and in 0% to 18% (2 types). A fair rule does so in 5% |
-| 2. Does a rival's list without wasted places mend it? | `a clean list does not mend it` | It is fair enough in 7 of 9 pools. It is not in the largest pool with 7 types (89% in one column) and at UniAD's failure level (24% and 13%) |
-| 3. Does the matched deal give wrong yeses? | `holds` | 4.8% of 16,384 readable tries, where 5% are due. This is weak news, because the deal is right by construction in these pools |
+| 1. Do more routes mend the rule? | First run: `size does not mend it`, with 7 failure types and with 2. **Second run: `it depends on the lists`** | With eight times the routes and no link in either list, the rule names a winner in 0% to 99.5% of tries. A fair rule does so in 5%. Where it lands depends on the number of wasted places, on whether the lists follow routes, and on the number of types |
+| 2. Does a rival's list without wasted places mend it? | `a clean list does not mend it` | It helps in most cells. Without wasted places 18 of 26 are `fair enough`, with four 2 of 26. But at H29's shape a clean list still gives 18% and 33%, and at UniAD's failure level 13% and 24% |
+| 3. Does the matched deal give wrong yeses? | `holds` | 4.8% of 16,384 readable tries, where 5% are due. This is weak news, because the deal is right by construction in these pools, and they cannot show the weak point that code audit r56 found (lists that follow failing base twins) |
 | From what size does the matched deal find a 30% link? | 40 failing pairs behind the types, with 7 types and with 2 | With 2 types: 4% of tries at 10 pairs, 67% at 20, 99% at 40. With 7 types, 40 is the smallest size tried |
+| Why does the rule name a winner at all? (second run) | `the two parts explain it` | List shape gives the score a chance level that is not 0, and it moves the interval above the lead. With both taken off, at most 5 of 600 tries name a winner in any cell |
 
-So no size up to 320 failing pairs made the rule fair. More routes move the false winners from the captions' side to the rival's side, as the plan expected.
+**In one sentence:** a larger pool mends the rule for some lists and makes it worse for others, so its false-alarm rate has to be measured for the lists and the pool at hand.
 
-**The weakest point of this study.** The gate was passed with pools that have 0 or 1 wasted place, and the four real lists have 2 to 4. Columns B and D have 4 wasted places, and there the rule fails far more often than it does on a real list with 4: 62% of tries in column B at size 1,
-against 20 of 200 on H28's seeds 27 to 31, which also has 7 types and 40 pairs. So B and D show what wasted places can do in the worst case, and not what the stored lists' places do.
+**What not to quote.** No single rate from this report stands for "the rule". The rate is a property of the made-up lists.
 
 ## Words
 
@@ -25,31 +27,98 @@ against 20 of 200 on H28's seeds 27 to 31, which also has 7 types and 40 pairs. 
 - **The rule** names a winner if the 95% interval of the captions' score minus the rival's lies on one side of 0. A **false winner** is named when neither list has a link to the failure types. A fair rule names one in 5% of tries.
 - To **deal** is to hand the failing pairs out to the units again at random. In the **matched** deal only pairs with equally many failing drives trade places.
 - A cell is `fair enough` if the 95% interval of its false winners lies below 10%, `not fair` if it lies above 10%, else `in between`.
+- A **peel** is a first split of the rival's tree that takes off a single drive. 0, 1, 2 and 3 peels make 0, 1, 3 and 4 wasted places. The six stored lists have 1, 1, 2, 2, 4 and 4.
+- The **chance level** is the mean lead that two lists get when the failing pairs are dealt to the units again. The **shift** is how far the middle of the 2,000 draws lies above the lead itself.
 
-## False winners
+## Question 1: false winners by size
 
-Tries of 600 in which the rule names the captions, then the rival. No list here has a link to the types. Bold cells are `not fair`, and the one marked * is `in between`. All others are `fair enough`.
+Tries of 600 in which the rule names a winner, all without a link. "r" marks cells in which the winner is the rival, and in all others it is the captions. No cell has both. Bold cells are `not fair` (76 or more), and * marks `in between`. A fair rule gives 30. Columns with 0 and 4 wasted places for 7 and 2 types are the first run's (A, C, B, D). All others
+are the second run's.
 
-| Units | Pairs behind them | Failing drives | A: no routes, 0 wasted | B: no routes, 4 wasted | C: routes, 0 wasted | D: routes, 4 wasted |
+| Types | Pairs behind them | Failing drives | Follow nothing, wasted places: 0 | 1 | 3 | 4 | Follow routes, wasted places: 0 | 1 | 3 | 4 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 7 | 40 | 357 | 23 | **192** | **359** | **372** | 37 | **345** | **515** | **548** |
+| 7 | 80 | 714 | 0 | 32 | **223** | **366** | 3 | **258** | **556** | **590** |
+| 7 | 160 | 1,428 | 21 r | 4 r | 0 | 18 | 0 | 37 | **422** | **587** |
+| 7 | 320 | 2,856 | **535 r** | **545 r** | **411 r** | **327 r** | 28 r | 0 | 4 | **78** |
+| 5 | 16 | 340 | **200** | **428** | **436** | **423** | **110** | **406** | **480** | **511** |
+| 5 | 32 | 680 | **138** | **420** | **446** | **472** | **83** | **435** | **531** | **543** |
+| 5 | 64 | 1,360 | 45 | **341** | **512** | **505** | 47 * | **444** | **574** | **581** |
+| 5 | 128 | 2,720 | 0 | **115** | **438** | **547** | 9 | **341** | **586** | **597** |
+| 2 | 10 | 357 | 25 | **111** | **242** | **295** | 20 | **142** | **358** | **433** |
+| 2 | 20 | 714 | 0 | 28 | **154** | **222** | 5 | **96** | **312** | **464** |
+| 2 | 40 | 1,428 | 0 | 0 | 18 | 63 * | 0 | 14 | **187** | **391** |
+| 2 | 80 | 2,856 | 8 r | 5 r | 0 | 0 | 1 r | 2 | 16 | **107** |
+| 2 | 10 | 837 | **142** | **421** | **540** | **531** | **77** | **340** | **518** | **518** |
+
+The plan's words for question 1, read at each number of peels (second run):
+
+| Types | Wasted places | Both kinds of lists | Lists that follow nothing | Lists that follow routes |
+|---:|---:|---|---|---|
+| 7 | 0 | `size does not mend it` | `size does not mend it` | `nothing to mend` |
+| 7 | 1 | `size does not mend it` | `size does not mend it` | `size mends it` |
+| 7 | 3 | `size does not mend it` | `size does not mend it` | `cannot tell` |
+| 7 | 4 | `size does not mend it` | `size does not mend it` | `size does not mend it` |
+| 5 | 0 | `cannot tell` | `size mends it` | `cannot tell` |
+| 5 | 1, 3 and 4 | `size does not mend it` | `size does not mend it` | `size does not mend it` |
+| 2 | 0 | `nothing to mend` | `nothing to mend` | `nothing to mend` |
+| 2 | 1 | `size mends it` | `size mends it` | `size mends it` |
+| 2 | 3 | `cannot tell` | `size mends it` | `cannot tell` |
+| 2 | 4 | `size does not mend it` | `cannot tell` | `size does not mend it` |
+
+- **The first run's word needs only one bad cell.** With 2 types it came from column D alone (4 wasted places). At the one wasted place that the gate chose, the same rule says `size mends it`. With 7 types it came from lists that follow nothing, and real lists follow routes. There, at one wasted place, the word is `size mends it` too.
+- **H29's shape is the worst, also with more routes.** It has 5 types and few pairs behind them. With one wasted place and lists that follow routes, the false winners stay at 68%, 73%, 74% and 57% at one, two, four and eight times the routes. H29 is the pool on which the paper shows a caption lead.
+- **More routes can make a fair cell unfair.** With 7 types, no wasted place and lists that follow nothing, the rule goes from 4% to 89%, all for the rival.
+- **The side depends on the shape.** At eight times the routes nearly all false winners are the rival's with 7 types, all are the captions' with 5, and most are the captions' with 2.
+- **`fair enough` is often not fair.** Many cells have 0 of 600, where 30 are due. A pool near the point where the lead changes sides only looks fair.
+- **There is no rule of thumb for a fair size.** The plan allows one only with `size mends it`, and at no size are all lists `fair enough`.
+
+## Question 2: a clean list
+
+Of the 26 cells at each number of wasted places, 18 are `fair enough` with none, 9 with one, 5 with three and 2 with four. In large pools it can fail to help. With lists that follow nothing, a clean list gives about as many false winners as one with wasted places, or more, for 7 types at sizes 4 and 8 and for 2 types at size 8.
+
+At SimLingo's failure level and real size, a clean list gives 4% and 6% (7 types) or 4% and 3% (2 types). At H29's shape it gives 33% and 18%, and at UniAD's failure level 24% and 13%. The last number (77 of 600) is `not fair` by two tries, and the recount gives 12.5%. So a check for wasted places is worth having, and it does not replace a measured rate.
+
+## Why size does not settle it
+
+`results/h29/rehearsal-check/report.md` ("Cause 2: the rule") had measured two effects of list shape, each about +0.003 at H29's size. The first version of this report said that the cause was not looked for, which was wrong. The second run measures both in all 104 cells without a link.
+
+| Taken off the interval | Cells that are `not fair`, of 104 | False winners, of 62,400 tries |
+|---|---:|---:|
+| Nothing (the rule) | 68 | see the table above |
+| The shift | 56 | |
+| The shift and the chance level | 0 | 90 (at most 5 of 600 in a cell) |
+
+1. **The chance level is not 0.** The mean lead without a link lies between -0.0063 and +0.0261, and in every cell it equals the mean lead of dealt units to within 0.0007. Many small groups gain from lucky matches in a small pool, and few large groups gain in a large one. That is why the sign changes with size.
+2. **The interval lies too high.** The middle of the draws is +0.001 to +0.011 above the lead in every cell, because a best match gains from noise. With 7 types, 4 wasted places, lists that follow routes and size 8, the mean lead is -0.0023, and yet the rule names the captions 78 times and the rival never.
+
+**So part of question 1 is arithmetic.** An interval that narrows around a gap that is not 0 names a winner in the end. More routes help only where they also bring that gap near 0. This is not the known problem of too few groups to draw from, which more groups cure. Here the chance level differs between the two list shapes, and more pairs make the difference easier to see.
+
+**This is no new rule for the study.** With both parts taken off, the rule names a winner in 0.1% of tries where 5% are due, so it is far too careful. It then misses real links in small pools (table below). The matched deal finds 587 of 600 in the first row, where this rule finds 427.
+
+## Real links
+
+600 tries each. In column E only the captions have a link (30% of the failing drives with the object name their type), and the rival has 4 wasted places. In column F both lists have the same link. A cell of F gives tries that name the captions, then the rival.
+
+| Types | Pairs | Failing drives | E: the rule | E: both parts taken off | F: 0 wasted | F: 1 wasted |
 |---:|---:|---:|---:|---:|---:|---:|
-| 7 | 40 | 357 | 23, 0 | **372, 0** | 37, 0 | **548, 0** |
-| 7 | 80 | 714 | 0, 0 | **366, 0** | 3, 0 | **590, 0** |
-| 7 | 160 | 1,428 | 0, 21 | 18, 0 | 0, 0 | **587, 0** |
-| 7 | 320 | 2,856 | **0, 535** | **0, 327** | 0, 28 | **78, 0** |
-| 2 | 10 | 357 | 25, 0 | **295, 0** | 20, 0 | **433, 0** |
-| 2 | 20 | 714 | 0, 0 | **222, 0** | 5, 0 | **464, 0** |
-| 2 | 40 | 1,428 | 0, 0 | 63, 0 * | 0, 0 | **391, 0** |
-| 2 | 80 | 2,856 | 0, 8 | 0, 0 | 0, 1 | **107, 0** |
-| 2 | 10 | 837 | **142, 0** | **531, 0** | **77, 0** | **518, 0** |
+| 7 | 40 | 357 | 572 | 427 | 238, 0 | 508, 0 |
+| 7 | 80 | 714 | 600 | 600 | 305, 0 | 561, 0 |
+| 7 | 160 | 1,428 | 600 | 600 | 406, 0 | 596, 0 |
+| 7 | 320 | 2,856 | 600 | 600 | 500, 0 | 600, 0 |
+| 5 | 16 | 340 | 515 | 37 | 263, 0 | 483, 0 |
+| 5 | 32 | 680 | 565 | 328 | 294, 0 | 520, 0 |
+| 5 | 64 | 1,360 | 593 | 574 | 373, 0 | 579, 0 |
+| 5 | 128 | 2,720 | 600 | 600 | 462, 0 | 597, 0 |
+| 2 | 10 | 357 | 472 | 21 | 82, 0 | 273, 0 |
+| 2 | 20 | 714 | 573 | 118 | 113, 0 | 333, 0 |
+| 2 | 40 | 1,428 | 599 | 437 | 181, 2 | 396, 0 |
+| 2 | 80 | 2,856 | 600 | 572 | 230, 1 | 521, 0 |
+| 2 | 10 | 837 | 531 | 0 | 185, 0 | 426, 0 |
 
-- **Both sides change places with size.** In columns A and B with 7 types the winner is the captions at size 1 and the rival at size 8. The mean lead falls with size in each of these four columns, and with 7 types it is below 0 in all four at size 8.
-- **`fair enough` is often not fair.** In six cells the rule names a winner in 0 of 600 tries, where 30 are due, so it is too careful there. In column A with 7 types it goes from 0 of 600 at size 2 to 535 for the rival at size 8. A pool near this turning point only looks fair.
-- **The word for 2 types rests on column D alone at size 8** (18%). With clean lists (A and C) no pool with 2 types and 357 to 2,856 failing drives is `not fair`.
-- **The word for 7 types does not need the wasted places:** column A alone gives it (89%, for the rival).
-- **A clean list helps in most pools.** In all nine pools column C has fewer false winners than D. Column A has fewer than B in six pools, slightly more in two (21 and 18, 8 and 0), and many more in the largest pool with 7 types (535 and 327). The word says only that a clean list is not enough.
-- **Two rows with the same link (column F, 4 wasted places):** the rule names the captions in 83% to 100% of tries and never the rival. A lead under this rule can therefore come from the shape of the lists when both follow the types equally well.
+**Two rows that follow the types equally well do not tie under this rule.** With a clean list it names the captions in 14% to 83% of tries, with one wasted place in 46% to 100%, and with four (first run, 7 and 2 types) in 83% to 100%. It names the rival in at most 2 of 600. Here more routes raise the rate. So a lead under this rule can come from the shape of the lists also when both hold the same signal.
 
-## The matched deal
+## The matched deal (first run)
 
 | Units | Pairs | No reading, of 600 | Wrong yes in A, B, C, D, of the readable | Link found in E, of 600 |
 |---:|---:|---:|---|---:|
@@ -65,11 +134,12 @@ Tries of 600 in which the rule names the captions, then the rival. No list here 
 
 - `leaks` is read in the 28 cells with at least 100 readable tries. In none does the 99.9% interval lie above 5%. The highest rate is 6.3%.
 - With 2 types and 10 pairs, the most that UniAD's test pool can have, the deal gives no reading in 86% to 88% of tries.
-- **The main deal gives 4.8% wrong yeses too** (1,038 of 21,600). On the real SimLingo pools D63 found 3% to 20% for it. So these pools lack whatever made the main deal too generous there, and they cannot show that the matched deal is safe on real pools.
+- The main deal gives 4.8% wrong yeses too (1,038 of 21,600). On the real SimLingo pools D63 found 3% to 20% for it. So these pools lack whatever made the main deal too generous there, and they cannot show that the matched deal is safe on real pools.
+- A made-up twin fails without regard to its pair's failures or its type. So these pools cannot show what happens when lists follow failing base twins, which is where code audit r56 found small shares too often.
 
 ## The gate: made-up pools beside the printed numbers
 
-For each shape, 60 made-up pools with 200 tries each. The number of peels, which makes the wasted places, was set by the printed mean lead alone.
+For each shape, 60 made-up pools with 200 tries each. The number of peels was set by the printed mean lead alone.
 
 | Pool | Wasted places: made-up, real | Mean lead: made-up, printed | Line 1, no signal, of 200: middle 90%, median | Real | Line 2, units dealt, of 200: middle 90%, median | Real |
 |---|---|---|---|---:|---|---:|
@@ -78,51 +148,81 @@ For each shape, 60 made-up pools with 200 tries each. The number of peels, which
 | H28, seeds 30 and 31 | 1, 2 | +0.0054, +0.0073 | 25 to 99, 56 | 32 | 1 to 166, 52 | 18 |
 | H29 | 1, 4 | +0.0082, +0.0089 | 112 to 169, 149 | **96, outside** | 10 to 200, 177 | 160 |
 
-- **Both lines read `alike`** by the fixed rule: three of four real counts inside, and H29's shape with the highest median.
-- **H29's real count is outside on line 1.** The made-up pools with H29's totals are worse than H29's real drives. The totals and one wasted place are enough to make H29's shape the worst of the four. That does not show that they are the reason.
-- **Line 2 is a weak test.** Its ranges run from 0 to 200 over the 60 pools, so nearly any count would pass. The plan said so before the run.
-- **The dial did not find the real number of wasted places.** With about the real number, the made-up pools would lean more than the real ones on three of the four shapes. On the first shape 4 wasted places give a mean lead of +0.0091, where the printed one is +0.0020.
-- The plan lets line 1 speak for columns A and B, and line 2 for C and D. The gate never tried 3 peels against a real count, so for B and D it says less than the plan assumed. This was seen after the run and changes no word.
+Both lines read `alike` by the fixed rule. That is weaker than it sounds:
 
-## What the plan says this changes in the paper
+- **Line 1 is one pool passed and one failed.** The three counts inside the range are H28's, and those pools share drives (seeds 27 to 31 hold the other two). H29 is the only separate pool, and its count is outside.
+- **"Outside" is close to a coin flip.** The recount's 60 pools gave 85 to 168 for H29, with 96 inside, and in 360 of its pools 6.9% have 96 or fewer. When its 60 pools are drawn again, line 1 reads `alike` in 94% of cases. Both counts agree that the made-up pools are worse than H29's real drives at the median (144 to 149 against 96).
+- **Line 2 is a weak test.** Its ranges run from 0 to 200 over the 60 pools, so nearly any count would pass.
+- **The gate contradicts the lists with four wasted places.** With the real number of them, H28's seeds 27 to 31 would lean +0.0091 and not the printed +0.0020, and the rule would name a winner in 62% of tries (7 types, 40 pairs, lists that follow nothing), against 10% on the real drives. The gate chose 0 or 1 wasted place, and the real lists have 2 to 4. So read
+  the columns with 3 and 4 as a worst case. The columns with 0 and 1 are the ones that the gate speaks for.
 
-Every clause must say "on made-up pools". The main session chooses the wording and the cuts, and a second reader checks this report first. None has yet.
+## Beside earlier work
 
-| Plan's place | Clause, with its numbers | Caution |
+| Study | What it found | Beside D67 |
 |---|---|---|
-| Section 6, "A rule needs a measured false-alarm rate" | More routes alone would not mend it: with eight times the routes, made-up pools without any link still give a winner in up to 89% of tries, where 5% are due, and then mostly for the rival | "Up to" is needed. Of the eight cells at that size, three give 0% to 1% and one gives 5%. The 89% is column A with 7 types, which has no wasted place |
-| Section 6, "a check for wasted groups" | But on made-up pools that check does not make the rule fair | It did bring the false winners to `fair enough` in 7 of 9 pools, so the clause must not say that the check is useless |
-| Section 6, "One blind model with small units" | On made-up pools with two types, a stricter shuffle finds a 30% link in 4% of tries with 10 failing pairs, 67% with 20 and 99% with 40 | It holds for a 30% link of the captions and none of the rival |
-| The abstract, Finding 1, Figure 1's caption, Sections 3 and 4.1 | No change. "Not measured" stays | |
+| D65 (`power.txt`), H29's real lists, the pairs drawn one, two and three times over, captions without a link | False leads of captions that follow routes fall from 62% to 29% to 14%. For captions that follow nothing they fall from 14% to 1% | D67's lists at H29's shape do not fall like this with one wasted place or more. With none they fall from 18% to 1.5% at size 8. D65 kept the rival's real list, with its link, and D67's rival has no link. D65 is the only evidence here on real lists, and it is kinder to more routes than D67 |
+| D66's made-up pools (its plan), 200 tries | No link: 0 to 1 at SimLingo's size, 43 to 88 at UniAD's | D67 gives 4% to 91% and 13% to 90% for the same totals |
+| The rehearsal check | The rival in the captions' group sizes: 0 of 200 | The same cause: with equal shapes there is no chance level and no gap |
 
-There is no rule of thumb for a fair size, because the word is not `size mends it`.
+So two made-up models of the same published totals disagree widely. The rate depends on how the lists are made.
+
+## What this changes in the paper
+
+One sentence in Section 6, after "ours has none on the test pools", with its range and its condition, and one paragraph with a small table in Appendix E. "Not measured" stays in the abstract, Finding 1, Figure 1's caption and Sections 3 and 4.1. No pre-registered word, headline or number changes.
+
+**The paper's count of 63 post hoc checks stays.** It counts checks "of the dev pool and fresh seeds" that this paper reports. D67 opens no outcome, group or description of any pool, so it is not one of them, and it is no look at H28's pool.
+
+Not used in the paper: a rule of thumb for a fair size (there is none), and the 89% alone (it is one cell).
+
+## What the recount and the attack changed
+
+| Found | Repair |
+|---|---|
+| The first word hung on four wasted places (2 types) or on lists that follow nothing (7 types). The gate had chosen none or one wasted place, and the grid had no column with one | Second run at 0, 1, 3 and 4 wasted places. The answer is now `it depends on the lists`. The title, the answer and the paper's clause say so |
+| "No size up to 320 failing pairs made the rule fair" sounded general | Taken out. At no size are all lists `fair enough` |
+| "The cause was not looked for" | Wrong. The section "Why size does not settle it" names the earlier measurement and extends it |
+| The gate's three passes are one pool family, and H29's "outside" is chance-prone | Said in the gate section |
+| The real lists' four wasted places contradict columns B and D | Said in the gate section, and those columns are called a worst case |
+| D65, D66 and H29's own shape were missing | A section beside earlier work, and four pools of H29's shape in the second run |
+| Column F had four wasted places only | F with 0 and 1 wasted place |
+| "More routes move the false winners to the rival" held for 7 types only | Said by number of types |
+| The clause planned for "a check for wasted groups" would have misled | Dropped. The report gives the numbers for and against |
+| "Before any code or run" could not be proved for the plan's first amendment | The plan and its amendment were committed before any D67 code was **committed** and before any run. A scratch sketch came before the plan, and the program was on disk 83 seconds after the amendment |
+| The word `holds` left out the matched deal's known weak point | Said in the answer and in the deal's section |
+
+**What stood.** The recount used its own pools, lists, score, bootstrap, deals and seeds, with 3,000 tries a cell. Of 225 counts it compared, 6 differ at p < 0.05 and 1 at p < 0.01, where chance gives about 11 and 2. Every word of the first run came out the same. No threshold, cell or seed was found to have been chosen after a number.
 
 ## Limits
 
-- **It says nothing about the rate on any real pool.** Only D66 on the test pools' own files can.
-- **Sizes 2 to 8 go beyond every real pool,** and the gate cannot check them. A real method may make other lists in a larger pool. Here the captions still make 8 to 10 groups and the rival still ten places.
-- **The cause was not looked for.** That large groups win in large pools follows from the plan's formula and fits columns A and B. Why D stays on the captions' side longest was not tested.
-- **The columns share their pools and deals,** so the six counts of a row are not independent. Neither are the 28 cells of the matched deal.
-- **Choices:** a rate per pair from Beta(0.8, 0.9), clumps by route, Dirichlet sizes, splits between a quarter and three quarters, links of 30%, and 10% as the line for `fair enough`. Other choices were not tried.
+- **It says nothing about the rate on any real pool.** Only D66, on the test pools' own files, can.
+- **Sizes 2 to 8 go beyond every real pool,** and the gate cannot check them. A real method may make other lists in a larger pool. Here the captions still make 8 to 10 groups and the rival ten places.
+- **The second run was not blind.** Its plan prints the scratch counts that the critic had seen. They agree with it (345 against 351 of 600, and 37 against 35, for lists that follow routes with one wasted place and 7 types). The four pools of H29's shape had no such preview, and nobody has recounted them with a separate program.
+- **The rival's closeness matches no measured number.** Two failures of different pairs share its first group in 0.50 to 0.59 of cases. The nearest printed number, a shared logged infraction, is 0.34 to 0.39.
+- **The columns of a row share their pools and deals,** so their counts are not independent.
+- **Choices:** a rate per pair from Beta(0.8, 0.9), clumps by route, Dirichlet sizes, splits between a quarter and three quarters, links of 30%, and 10% as the line for `fair enough`. The recount took them over as written, so it shares any fault in them. The critic tried other group sizes, split ranges and group numbers on lists that follow nothing with 7 types at size 8, and the rival
+  still won 50% to 98% of 100 tries each.
 - Left out, as planned: the top-10 score, B3-infraction, other links, unequal types, and the rule on lists cut to their useful places.
 
 ## Checks
 
-`tests/test_d67_rule_by_pool_size.py`, 18 tests, on made-up data: the pools have the published totals, 0 to 3 peels give 0, 1, 3 and 4 wasted places, lists that follow routes are as close as the plan says, the manifest is the only data file that is opened (watched in a separate process), the rule has no
-favourite between two rows of the caption row's shape, and the words change at the plan's own limits. The same tries come out identical under two different hash seeds. Before the run, the test and a timing check computed a few single tries and showed only a hash, seconds and pass or fail.
+`tests/test_d67_rule_by_pool_size.py`, 22 tests on made-up data: the pools have the published totals, 0 to 3 peels give 0, 1, 3 and 4 wasted places, lists that follow routes are as close as the plan says, the manifest is the only data file that the first program opens (watched in a separate process), the rule has no favourite between two rows of the caption row's shape, the words
+change at the plan's own limits, and the second program keeps the first one's pools and lists. `second.py` also stops if columns A to E do not give the first run's counts again. They did, in all nine pools.
 
-## Commands
+The second run's lead, shift, interval ends and chance level were computed again in plain Python on six tries, with 2,000 draws and 199 deals each. All agree to the twelve printed decimals. That check shares the pools, the lists and the draws with the program, so it covers the scoring and not the pools.
 
-Each part adds its counts to `results.json`. On four processes of a laptop (M5 Pro, measured) the dial took 13 seconds, the two lines 3.3 and 3.2 minutes, and the nine rows 11 minutes together. The longest row took 3.5 minutes.
+## Commands and time
+
+On four processes of a laptop (M5 Pro, measured, on mains power) the first run took about 18 minutes and the second 27. The second was planned at 17. Together that is 5 minutes over the 40 that were set for D67, and its longest step took 5.5 minutes where about 5 were allowed.
 
 ```bash
-export OMP_NUM_THREADS=1 PYTHONPATH=src; P=results/h21/d67-rule-by-pool-size/run.py
-for part in dial line1 line2 0 1 2 3 4 5 6 7 8; do python $P $part; done
-python $P read     # the tables and the words
+export OMP_NUM_THREADS=1 PYTHONPATH=src; D=results/h21/d67-rule-by-pool-size
+for part in dial line1 line2 0 1 2 3 4 5 6 7 8; do python $D/run.py $part; done
+for row in 0 1 2 3 4 5 6 7 8 9 10 11 12; do python $D/second.py $row; done
+python $D/run.py read; python $D/second.py read     # the tables and the words
 python -m pytest -q tests/test_d67_rule_by_pool_size.py
 ```
 
-## Every cell
+## Every cell of the first run
 
 Counts of 600 tries with exact 95% intervals in percent. "Matched yes" and "main yes" are shares of 0.05 or less from 199 deals. In A to D they are wrong. In E they are found links.
 
