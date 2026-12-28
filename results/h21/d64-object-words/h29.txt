@@ -1,0 +1,48 @@
+H29, D64's private command (run.py --pool ...), run once by the main session on 2026-12-28 from 09:07 to 09:11 PST, after the plan, the runner and H28's results were public (1cdea787). Totals only, as printed.
+
+check line: equal
+a second process gives the same groups: yes
+deals as the truth: passes
+the caption row sorted these descriptions: yes
+new words: 0.8%
+word: cannot tell. This test cannot say.
+  failed: K-means seeds 6 to 11 give `cannot tell` and seeds 0 to 5 `vehicles or traffic`
+lead: lead not shown without them
+
+K-means seeds 0 to 5
+
+| Text | Score | Margin | Matched share | Minus full text | Lead over B3-behaviour | Lead's matched share | Top-10: score, margin, share |
+|---|---:|---:|---:|---|---|---:|---|
+| caption row | 0.165 | +0.047 | 0.001 or less |  | +0.093 [0.035, 0.146] | 0.001 or less | 0.264, +0.080, 0.001 or less |
+| B3-behaviour | 0.072 | -0.006 | 0.726 |  |  |  | 0.164, -0.002, 0.509 |
+| full | 0.147 | +0.033 | 0.001 or less |  | +0.075 [0.030, 0.123] | 0.001 | 0.290, +0.072, 0.001 or less |
+| object words | 0.155 | +0.039 | 0.001 or less | +0.008 [-0.030, 0.045] | +0.083 [0.031, 0.139] | 0.001 or less | 0.266, +0.056, 0.013 |
+| rest | 0.097 | +0.006 | 0.117 | -0.050 [-0.082, -0.013] | +0.026 [0.001, 0.059] | 0.119 | 0.181, +0.023, 0.063 |
+| rest with traffic | 0.097 | +0.009 | 0.048 | -0.050 [-0.080, -0.010] | +0.025 [-0.005, 0.065] | 0.068 | 0.200, +0.014, 0.200 |
+| rest by clause | 0.074 | +0.005 | 0.056 | -0.074 [-0.111, -0.031] | +0.002 [-0.030, 0.038] | 0.123 | 0.104, +0.007, 0.125 |
+
+word of these seeds: vehicles or traffic; anchor holds
+random cuts: mean margin +0.028, cut share 0.001
+full text minus caption row -0.018 [-0.062, 0.025]; lists alike 0.47, caption row with itself 0.93
+half strength: found in 64.7% of tries, mean margin +0.019
+road: same group 0.41, shuffled 0.12, passes
+rest likeness: share 0.030
+twin likeness: not read
+
+K-means seeds 6 to 11
+
+| Text | Score | Margin | Matched share | Minus full text | Lead over B3-behaviour | Lead's matched share | Top-10: score, margin, share |
+|---|---:|---:|---:|---|---|---:|---|
+| caption row | 0.165 | +0.047 | 0.001 or less |  | +0.093 [0.035, 0.146] | 0.001 or less | 0.264, +0.080, 0.001 or less |
+| B3-behaviour | 0.072 | -0.006 | 0.726 |  |  |  | 0.164, -0.002, 0.509 |
+| full | 0.134 | +0.023 | 0.001 or less |  | +0.062 [0.020, 0.116] | 0.003 | 0.261, +0.043, 0.028 |
+| object words | 0.145 | +0.034 | 0.001 or less | +0.011 [-0.014, 0.034] | +0.073 [0.028, 0.130] | 0.001 or less | 0.249, +0.044, 0.050 |
+| rest | 0.106 | +0.015 | 0.001 or less | -0.028 [-0.073, -0.000] | +0.034 [-0.000, 0.066] | 0.002 | 0.211, +0.029, 0.015 |
+| rest with traffic | 0.096 | +0.008 | 0.032 | -0.038 [-0.077, -0.010] | +0.024 [-0.009, 0.059] | 0.060 | 0.208, +0.029, 0.005 |
+| rest by clause | 0.070 | +0.003 | 0.204 | -0.065 [-0.109, -0.030] | -0.002 [-0.032, 0.030] | 0.157 | 0.094, -0.001, 0.546 |
+
+word of these seeds: cannot tell; anchor fails
+random cuts: mean margin +0.027, cut share 0.005
+full text minus caption row -0.031 [-0.072, 0.016]; lists alike 0.50, caption row with itself 0.93
+half strength: found in 59.1% of tries, mean margin +0.014
+road: same group 0.40, shuffled 0.11, passes
