@@ -3,6 +3,24 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — D67: would a bigger benchmark cure our false alarms? It depends on the lists, and our first answer was too simple
+
+Our papers call one method better than another when a range drawn around the difference of their scores (a 95% interval) lies above 0. We already knew that this rule gives **false alarms**: on H29's drives it named the language model's groups as the winner in 96 of 200 tries in which both lists of groups were random. An obvious question from a
+referee is whether more test routes would cure that. D67 asks it on **made-up data only**, so it opens no results of any real pool, and none of its numbers is a rate on real drives.
+
+**The first run said "size does not mend it".** One reader counted it again with a program of their own and got the same. Another tried to break the reading, and did. The study has a dial: how many places in the rival's list are wasted, because a group holds one drive or nearly repeats another. A check against real numbers had set that dial to none or one, but
+the main run used none or four. With one, the answer for some pools turned around. The reader also pointed out that an earlier check of ours had already found the cause, while our report said that nobody had looked.
+
+**So a second run was planned after the fact, committed, and then made.** It tried four settings of the dial and also pools shaped like H29's. The answer is now "it depends on the lists". With eight times the routes, the rule still named a winner in 0% to 99.5% of the tries, where 5% are due. Pools shaped like H29's stayed bad (57% with one wasted place and lists that follow routes).
+Taking the wasted places out of the rival's list helps in most cases and is not enough.
+
+**Why more routes do not settle it.** Lists of a different shape get different scores by luck alone, so the true gap between two random lists is not 0. And the interval sits a little above the score difference. More routes make the interval narrower around the wrong place. With both effects taken off, false alarms nearly vanish, but so do most real finds in a pool of H29's size,
+so we do not use that as a new rule.
+
+**In the paper.** One sentence in the discussion, with its range and its condition, and one paragraph with a table in Appendix E. Two half-sentences that Section 4.2 also has were cut to pay for it. The paper has 37 pages and its body still ends on page 9. No locked result changes, and the count of 63 post hoc checks stays, because D67 looks at no pool's results.
+
+**Left open.** Only D66, on Chris's files, can give the rate on the three test pools. Nobody has recounted the second run's new pools with a separate program. The two runs took 45 minutes of laptop time where 40 were planned. All repairs are listed in the [report](../results/h21/d67-rule-by-pool-size/report.md).
+
 ## 2026-12-28 — D66: one command would put the missing checks on our main result, and it waits for Chris
 
 Our main result says that grouping a driving model's failures by a language model's descriptions of the camera pictures (**captions**) finds the benchmark's failure types better than grouping them by speed and logged faults

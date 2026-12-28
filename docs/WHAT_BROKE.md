@@ -8,6 +8,13 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-28 — A simulation passed its gate at one setting and was read at another
+
+Expected: D67's gate shows that its made-up pools are like the real ones, so its grid can be read. What happened (`results/h21/d67-rule-by-pool-size/report.md`): the gate set a dial, the number of wasted places in the rival's list, to none or one, and the grid used none and four. The word for pools with two failure types came from four alone, and at one it turns around.
+The recount with a separate program could not see this, because it repeated the plan's own grid. A reader who asked what the gate had covered did. What we did: a second run at every setting, marked post hoc, and an answer that names its condition. Lesson: a grid must contain the setting that the gate chose, and a recount checks the numbers, not the plan.
+
+---
+
 ## 2026-12-28 — Shares with three decimals gave away the number that the same file withheld
 
 Expected: the totals of code audit r56's run on H29's drives say nothing about how the 16 failing pairs split over the units, because the file leaves out the number of distinct deals and rounds the shares. What happened: the
