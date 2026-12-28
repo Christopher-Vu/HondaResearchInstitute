@@ -92,6 +92,10 @@ The main deal is line 2 with more tries. A lead without an interval has none sto
 - **The lead over the infraction log is not a win.** The rule names only the first row. The word would differ between the deals (0.022 and 0.063), and the locked interval includes 0. The same holds for top-10 over
   B3-behaviour.
 
+**Counted a second time.** D63's second reader had written a program that imports nothing from the study's code. The main session pointed it at H29's drives after seeing the first count, with two new random
+streams of 50,000 tries (`matched_recount.py`, `h29-matched-recount.txt`). The matched share of captions over B3-behaviour is 0.0004 and 0.0007, and 0.0002 and 0.0003 with the second set of descriptions. In the matched
+deal behaviour alone has a share of 0.72 and 0.73, and captions alone 0.0004 and 0.0007.
+
 **What it cannot show.** It cannot separate a failure type from the object that defines it. No correction is made for the six leads and three deals looked at. It was planned after H29's result, holds the 16 pairs
 fixed, and did not use B3-behaviour's list without its four wasted places. It has not been run on the three test pools, whose group files are in Chris's account.
 

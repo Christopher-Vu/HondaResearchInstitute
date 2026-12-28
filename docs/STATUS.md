@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 05:28 (D63 landed and second-read: random failure types reach H29's lead in 4 of 10,000 tries of the stricter deal; H28's in 47%)
+Last updated: 2026-12-28 PT 05:29 (D63 landed and second-read: random failure types reach H29's lead in 4 of 10,000 tries of the stricter deal; H28's in 47%)
 
 ## Needs Chris (each ~8 h Savio window)
 

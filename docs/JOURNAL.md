@@ -31,6 +31,8 @@ known, so it is descriptive.
   rests. They need Chris's group files, and the report ends with the commands.
 - **What changed.** No locked word changes. The mock paper's abstract, first finding, limits and appendix, the reports of H29 and D63, the findings, the research page and the poster now quote the stricter share. The paper prints 62 checks made
   after a result was seen. D63 is the 29th analysis that looked at H28's drives after H28's result, and its row went into the [list of looks](../results/h21/review-20261228-r68.md) before the paper used it. The failed check is in `docs/WHAT_BROKE.md`.
+- **Counted a second time.** The second reader's own program, run on H29's drives with 100,000 new tries, gives shares of 0.0004 and 0.0007 for the caption lead, and 0.0002 and 0.0003 with the
+  second set of descriptions ([output](../results/h29/rehearsal-check/h29-matched-recount.txt)). The side draft now quotes the stricter check too.
 
 ## 2026-12-28 — H29's word "replicates" says little; the size of its lead still says something
 
