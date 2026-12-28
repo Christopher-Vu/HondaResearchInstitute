@@ -4,7 +4,8 @@
 
 1. **On SimLingo yes: the object's name is not the only link.** On H28's primary pool (seeds 27 to 31) groups made from the rest still follow the failure types: they score 0.137, against 0.102 on average with dealt types, and none of 10,000 deals reaches their score.
 2. **But the object's words matter more than other words.** Without them the margin over dealt types falls from 0.050 to 0.035. Only 3 of 1,000 random cuts that remove as much text cost that much. The plan's word is **`both`**, and a second set of descriptions gives the same word.
-3. **The object's words are also enough on their own.** They are 14 of 87 words per description, and groups made from them alone score as well as groups made from the whole text (margin 0.049 against 0.050).
+   The fall from 0.050 to 0.035 is one set of random starts. With 20 other sets of random starts the rest keeps about half of the full text's margin (code audit r57).
+3. **The listed words are also enough on their own.** They name any thing or vehicle, not only the unseen object. They are 14 of 87 words per description, and groups made from them alone score as well as groups made from the whole text (margin 0.049 against 0.050).
 4. **The rest need not be about the failure.** It may be the road, the traffic, or a trace of the object that the word list misses. A trace is not needed for the link, as far as words can show it: the second reader also cut every word that is more
    frequent when the object is there, and the groups still follow the types (section 3). A list that uses no words at all, B3-behaviour, has a margin of 0.047. Descriptions of the same routes *without* the object are also alike within a type (share 0.010, 21 pairs).
 5. **On TransFuser++ this test cannot say.** The plan's command read H29's drives once, after everything above was public. The plan's word there is **`cannot tell`**, because the two sets of K-means seeds disagree. The word for the lead is **`lead not shown without them`**: groups made from the full text lead
@@ -26,6 +27,7 @@ output (45a5c2ed, 08:16). All numbers are measured on 2026-12-28, from `results.
 
 **Words.** A **unit** is a failure type that counts. A **pair** is a route with the unseen object and the same route without it, its **base twin**. To **deal** is to hand the failing pairs out to the units again at random; only pairs with equally many failing drives trade
 places (D63's matched deal). A list's **margin** is its score minus its mean score over 10,000 deals, and its **share** is (deals that score at least as high, plus 1) over 10,001. A list **follows the types** if its share is 0.05 or less.
+**The object's words**, or object words, are in this report the listed words that the cut takes: the names of any thing or vehicle, with up to two words before each. They are not only the name of the unseen object.
 
 ## 1. The deciding pool
 
@@ -93,11 +95,13 @@ A read without groups: how alike are the rests of two failing pairs of one type 
 | 30 and 31 | second | 0.281, 0.252, 0.0002 | 0.296, 0.268, 0.086 | 13 |
 
 - **On the deciding pool,** in the plan's words: descriptions of the same routes without the object are also alike within a type. So the road, the traffic or what the car did there can make such a link without a trace of the object. This shows that they *can*, and not that they make all of the rest's link.
+- **Does the twins' likeness need a shared road? (code audit r57, post hoc; a couple is two failing pairs of one type.)** Without couples whose base routes name one scenario it is still there (share 0.027 and 0.0037, for the first and the second descriptions). Without couples whose routes with the object name
+  one it is not shown (0.45 and 0.22), but only two of the seven types then have couples left. The likeness of the drives with the object, over all 40 pairs, holds both times (0.0001), from all seven types in the first case and four in the second. "Road" means here what the route files name; two roads with other names can still look alike.
 - **Is a trace of the object needed? No sign of it (second reader, added after the result, seeds 27 to 31).** Some words that the list leaves in are far more frequent when the object is there. So the second reader cut those too, by one rule that knows no types: every stem that stands in
   a larger share of the drives with the object than of the base-twin drives, however small the difference. That takes 364 of the rest's 659 stems and 0.47 of its weight. The groups still follow the types with both sets of descriptions and both sets of K-means seeds: margins +0.012 to +0.032, shares 0.0001 to
   0.0120. With only the clearly more frequent stems cut, the shares are 0.0001 to 0.0005. **Two limits.** With the second descriptions the wide cut costs more than nearly all random cuts of equal weight (6 and 1 of 200 are as low), so there such words carry part of the link. And a trace in words
   that are as frequent without the object would stay (`second-read-attack.txt`).
-- **The road is a likely part of it.** Pairs of one type share the base scenario in 35% of cases, against 2% for other pairs (code audit r56, measured). That is not a leak. It belongs to the rest.
+- **The road is a likely part of it.** Pairs of one type share the base scenario in 35% of cases, against 2% for other pairs, over all 100 pairs (code audit r56, measured), and in 23% against 4% over the 40 failing pairs in units (code audit r57, measured). That is not a leak. It belongs to the rest.
 - **The twin read is thin.** It rests on 21 pairs, and on seeds 27 to 29 it shows nothing.
 - **On seeds 27 to 29** the rests are alike within a type (0.0008) although ten groups do not pick it up with the first descriptions. So finding nothing with groups there does not mean that nothing is there.
 - **A yes was half known,** as the plan says: what the car did follows the types with no words at all (B3-behaviour's margin, 0.047), and the rest's 0.035 is below that.
@@ -203,6 +207,7 @@ All were in the committed code before any score existed.
 - **Added after the output:** `recount.py`, and one change to the private command (3a428f2b). It printed the two likeness values beside their shares. The plan allows the shares only. No stored number changed.
 - **Added at the landing, after H29's run:** the section on H29, points 5 and 6 at the top, the last guess, and "Where this is written". The rule for reading H29 is the plan's and was not touched.
 - **Added after H29's word was known:** the recount's other K-means seeds, other deals and draws, and the word without the anchor's margin (`h29-second-read.txt`). They choose nothing, and the plan's words stand.
+- **Corrected after code audit r57** (`results/h21/code-audit-20261228-r57.md`): points 2 and 3 at the top, the meaning of "the object's words", two bullets of section 3, and the section on the test pools below. No word, stored number or program changed.
 
 ## What this cannot show
 
@@ -215,10 +220,20 @@ All were in the committed code before any score existed.
 - **Whether the link on H29 survives without the object's words, and whether the models differ.** The word there is `cannot tell`, and no test compares the two pools.
 - Anything about the three test pools, new routes or a locked word.
 
+## If this question is asked on the three test pools
+
+Nobody has run it there, because the descriptions are with Chris. Code audit r57 proposes that a plan for those pools fixes four things before its first number:
+
+1. The margin is a median over 20 sets of random starts, and not read from two sets.
+2. The groups are made once more with the description of each pair's base twin in the place of its own, for the pairs whose twin fails too. The describer never saw the object in those.
+3. The likeness of the rests is counted without couples whose base routes name one scenario, and the number of units that still have couples is printed beside it.
+4. A second deal lets pairs trade places only within one scenario. It is read only if at least 10 pairs can move.
+
 ## Where this is written
 
-This report proposed three texts before H29's run (a84cccd8). They were reworked to hold both pools and are now in the NeurIPS mock paper (Appendix E, one sentence in Section 4.1 and the limits in Appendix G), `research/findings.md` (open questions) and the limits of `results/h28/report.md` and
+This report proposed three texts before H29's run (a84cccd8). They were reworked to hold both pools and are now in the NeurIPS mock paper (Appendix E, one sentence in Section 4.1 and the limits in Appendix G), `research/findings.md` (item 1 and open questions) and the limits of `results/h28/report.md` and
 `results/h29/report.md`. In the ledger of looks at H28's pool D64 is look 31 (`results/h21/review-20261228-r68.md`, 43c8b262). H29's run is no look at that pool. The paper counts D64 as its 63rd reported post hoc check.
+Code audit r57 of this report is look 32 there (ecf8e28c). It keeps both words, and its corrections are in this report and in the texts named here.
 
 ## Commands
 
