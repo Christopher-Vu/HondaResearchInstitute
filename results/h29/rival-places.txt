@@ -1,0 +1,7 @@
+as locked: 10 rival groups, rival 0.072, captions 0.165, lead +0.093 [+0.034, +0.147]; captions 0.165, lead +0.093 [+0.032, +0.144]
+no near copies: 8 rival groups, rival 0.094, captions 0.165, lead +0.070 [+0.003, +0.135]; captions 0.165, lead +0.071 [+0.001, +0.131]
+no one-route groups: 8 rival groups, rival 0.094, captions 0.165, lead +0.070 [+0.002, +0.135]; captions 0.165, lead +0.071 [+0.001, +0.131]
+neither: 6 rival groups, rival 0.117, captions 0.165, lead +0.048 [-0.033, +0.126]; captions 0.165, lead +0.048 [-0.034, +0.121]
+neither, cut-off 0.80: 6 rival groups, rival 0.117, captions 0.165, lead +0.048 [-0.033, +0.126]; captions 0.165, lead +0.048 [-0.034, +0.121]
+neither, cut-off 0.96: 7 rival groups, rival 0.106, captions 0.165, lead +0.058 [-0.016, +0.129]; captions 0.165, lead +0.059 [-0.017, +0.125]
+neither, and no group of 5 or fewer: 5 rival groups, rival 0.063, captions 0.165, lead +0.101 [+0.039, +0.143]; captions 0.165, lead +0.102 [+0.037, +0.141]

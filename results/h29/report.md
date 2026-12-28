@@ -6,12 +6,16 @@
 fddd4684, input hashes 0ee1655c, raw result 92e779d8, read once on 2026-12-28 at 01:58 PST. All numbers here are measured unless marked.
 
 **H28 beside it:** on five fresh SimLingo seeds the same row's word is `not_shown`, +0.021 [-0.027, 0.062] (`results/h28/report.md`). So
-the lead held on fresh drives of one model and is not shown on the other. The two words do not show that the models differ.
+the lead is shown again on fresh drives of one model, on the same routes, and is not shown on the other. The two words do not show that the models differ.
 
 TF++'s test pool gave +0.103 [0.033, 0.143] (`docs/research/comparison-table.md`), so the fresh lead is 0.010 smaller.
 
 **The caption row is not shown to beat the infraction log.** Against B3-infraction, which groups failures by the logged infraction type,
 the lead is +0.050 [-0.006, 0.094]. On TF++'s test pool the two were also tied.
+
+**The size of the lead depends on how B3-behaviour's list is laid out (post hoc).** Four of its ten places add almost nothing. Without those four
+the lead is +0.048 [-0.033, 0.126], which includes 0 ("Places the rival wastes", below). The locked word stands, because the rules for the list and
+the score were fixed before any of these drives.
 
 ## Main read and planned secondaries
 
@@ -31,8 +35,8 @@ Only the first row decides the word.
 - **No single unit carries the lead.** None of the five leave-one-out intervals includes 0. In H28 the lead was gone without either of two units.
 - **The second set of descriptions gives the same word**, so the reading does not come from one lucky set.
 - **Three secondaries include 0:** the order-free score, the 73 pairs alone, and the lead over B3-infraction. The first two have leads as
-  large as the primary one but wider intervals. The 73 pairs leave out 27 pairs that hold 217 of the 340 failures, so only 9
-  failing pairs stand behind that read.
+  large as the primary one but wider intervals. The 73 pairs leave out the 27 where TF++'s test-pool failures fell in the caption row's own
+  three selected groups. Those 27 hold 217 of the 340 failures, so only 9 failing pairs stand behind that read.
 
 ## Coverage
 
@@ -57,6 +61,23 @@ went silent). None of the 1,186 outcomes from the first export changed in the fi
   descriptions, and the same differences for secondaries 1, 3, 5, 6 and 7. Its intervals for 3, 5 and 6 include 0 too.
 - **Random groups** (`random_groups.py`): groups of the real sizes filled with random failing routes were called `replicates` 0 times out of 40
   for each set of descriptions. Their mean lead is -0.015. So the group sizes alone do not produce this result.
+- **Places the rival wastes** (`rival_places.py`, `rival-places.txt`; post hoc, written after the read, no bearing on the word): a row counts its
+  first ten distinct groups. Two of B3-behaviour's ten nearly repeat an earlier group (overlap above 0.95) and two hold one route each.
+  Dropping them from every row gives the table below. It uses the second count's code and its 20,000 draws, so its first interval is that
+  count's and not the locked one. The caption row's score is 0.165 in every line: its groups do not overlap, and the only one with 5 routes or
+  fewer, in the second set, does not change the score. The last line shows that the change rests mostly on one group of 5 routes that moves
+  up the list. The cut-off for a near copy was chosen after the read: 0.80 drops the same groups, and 0.96 drops one copy fewer. The freed
+  places stay empty. Refilling them by the list rule could only raise B3-behaviour's score.
+
+  | Dropped from the list | Groups left | B3-behaviour | Lead | Lead, second descriptions |
+  |---|---:|---:|---|---|
+  | Nothing (as locked) | 10 | 0.072 | +0.093 [0.034, 0.147] | +0.093 [0.032, 0.144] |
+  | The two near copies | 8 | 0.094 | +0.070 [0.003, 0.135] | +0.071 [0.001, 0.131] |
+  | The two one-route groups | 8 | 0.094 | +0.070 [0.002, 0.135] | +0.071 [0.001, 0.131] |
+  | Both | 6 | 0.117 | +0.048 [-0.033, 0.126] | +0.048 [-0.034, 0.121] |
+  | Both, with a cut-off of 0.96 | 7 | 0.106 | +0.058 [-0.016, 0.129] | +0.059 [-0.017, 0.125] |
+  | Both, and the group of 5 | 5 | 0.063 | +0.101 [0.039, 0.143] | +0.102 [0.037, 0.141] |
+
 - **Emptied groups:** if a group that loses all its routes gives up its place, the primary number is still +0.093.
 - **Markers:** an agent looked at the last frame of 29 failing routes. None shows a route line, trigger box or debug text.
 - **Grey frames:** on flat grey frames the describer said that nothing could be identified.
