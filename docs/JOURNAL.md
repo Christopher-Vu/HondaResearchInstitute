@@ -30,7 +30,7 @@ In the stricter, **matched** deal two pairs trade places only if they have equal
 **What changed in the texts.** The audit made ten proposals. The mock paper (still 35 pages, body ending on page 9), the reports of H29 and D63, the findings, the research page and the poster now carry them; the end of the audit's report says what became of each. "Random failure types" became "failures dealt at random among the failure types", because the
 types are real and only the dealing is random. A second reader of these texts gave the base-twin shares more coarsely, because the finer ones gave away a number that the study withholds ([what broke](WHAT_BROKE.md)). The ledger counts the audit as look 30 at H28's drives, and the paper now counts eleven code audits. It still counts 62 checks made after the results, because an audit's rereading belongs to the check it rereads.
 
-**Left open.** The same check on the three test pools, which carry the main finding, needs Chris's group files. The side draft's text has two small changes, but its PDF was not rebuilt. The audit's count of how often two pairs of one type
+**Left open.** The same check on the three test pools, which carry the main finding, needs Chris's group files. The side draft's text has two small changes, and its PDF was rebuilt. The audit's count of how often two pairs of one type
 share a base scenario (97 of 275, against 86 of 4,675 for other pairs) was repeated by a second reader; the paper prints no number for it.
 
 ## 2026-12-28 — Review round 69: the mock paper now says that its first finding rests on a rule nobody has tested where it matters

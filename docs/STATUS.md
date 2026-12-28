@@ -6,7 +6,7 @@ Tick the matching done-conditions in `docs/steps/progress.yaml` at the same time
 and rewrite its `week` block each Friday; the status dashboard
 (https://failure-axis-status.vercel.app) reads it from GitHub.
 
-Last updated: 2026-12-28 PT 07:45 (code audit r56 landed: H29's share stays 0.0005 with every matched deal scored once; without behaviour's four wasted places it is 0.014, but that lead's interval includes 0)
+Last updated: 2026-12-28 PT 07:54 (code audit r56 landed: H29's share stays 0.0005 with every matched deal scored once; without behaviour's four wasted places it is 0.014, but that lead's interval includes 0)
 
 ## Needs Chris (each ~8 h Savio window)
 
@@ -54,7 +54,7 @@ the rival is weak there, and no check tests whether the describer only names the
 wastes one to four of its ten places there, H28's caption lead without them is +0.007 [-0.029, 0.049], and no locked word changes. Review r68
 (`results/h21/review-20261228-r68.md`) put H29's limits in the mock paper's abstract and Finding 1; the body ends on page 9, and the paper now counts
 62 reported post hoc checks, eleven code audits and at least 30 looks at H28's pool (code audit r56 is the 30th). Code audit r56 (`results/h21/code-audit-20261228-r56.md`) keeps D63 and its stricter deal; what became of its ten proposals is at the end of its report. Code audit r55 (`results/h21/code-audit-20261228-r55.md`) keeps D61 and D62; its wording is in the paper and both reports.
-The side draft's PDF was rebuilt after that (9 pages); two sentences of its text changed at the landing of code audit r56, and the PDF does not have them yet.
+The side draft's PDF was rebuilt after that and again at the landing of code audit r56 (9 pages). D64's plan is public (`docs/research/experiments/d64-object-words/protocol.md`) and its run is under way: do the caption groups follow the failure types without the words for things and vehicles?
 Review r69 (`results/h21/review-20261228-r69.md`): the paper now says that Finding 1 rests on the plan's rule, whose false alarms nobody has measured on the three test pools (Chris holds the group files). It has 35 pages,
 and r69 lists about five that could be cut, which is Jerry's decision. Cite audit r57 found its four uses supported.
 **Next:** the list check, the no-signal check and D63's matched deal on the three test pools. All need Chris's group files; D63's commands and its reading rule are at the end of its report. Chris's yes or no on a table by type. The control and the power check need Chris's files.
