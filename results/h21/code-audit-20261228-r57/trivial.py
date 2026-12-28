@@ -3,6 +3,7 @@
     export OMP_NUM_THREADS=2 PYTHONPATH=src; A=results/h21/code-audit-20261228-r57
     /opt/miniconda3/bin/python $A/trivial.py first  > $A/trivial-first.txt    # about 3 minutes
     /opt/miniconda3/bin/python $A/trivial.py second > $A/trivial-second.txt
+    for w in first second; do /opt/miniconda3/bin/python $A/trivial.py unnamed $w; done > $A/trivial-unnamed.txt
 """
 import json
 import sys
@@ -188,6 +189,40 @@ def likeness(src, use: np.ndarray, allowed: np.ndarray, weights, dealt) -> dict 
     return {"value": real[0], "mean": null[np.isfinite(null)].mean(), "share": base.share(null, real[0]), "couples": int(n[0]), "pairs": int(has.sum())}
 
 
+def unnamed(which: str) -> None:
+    """Added after the results: some twins name no scenario, and the list above puts them all in one group. Does its margin come from that group?"""
+    src = base.source("s27_31", which)
+    labels, units, table = src.table.labels, len(src.units), base.small_pair_table(src)
+    count, by_id = table.sum(axis=0).astype(int), {r["id"]: r for r in src.model.routes}
+    keys = [d64.views.pair_key(by_id[route]) for route in src.routes]
+    every = sorted(set(keys))
+    roads, of_text, card = Roads(every), np.array([every.index(k) for k in keys]), np.array([every.index(p) for p in src.table.pairs])
+    none = np.array([roads.twin[t] is None for t in range(len(every))])
+    print(f"\nAdded after the results, {which} descriptions: twins that name no scenario, {none[card[labels >= 0]].sum()} of the {np.sum(labels >= 0)} pairs in units")
+    print(f"  units in which either every twin names one or none does: {sum(len(set(none[card[labels == u]])) == 1 for u in range(units))} of {units}")
+    own = [roads.twin[t] or f"unnamed {t}" for t in of_text]
+    groups = ranked(np.array(own))
+    whole = base.one_hot([ranked(np.array([str(roads.twin[t]) for t in of_text]))])[0]
+    named = np.array([group for group in whole if not none[of_text[group]].any()])
+    for name, runs in {"scenario of the twin, unnamed ones in one group (above)": whole, "each unnamed pair its own group": base.one_hot([groups])[0], "unnamed ones in no group": named}.items():
+        print(line(name, base.read(base.Counts(table, [runs[:d64.GROUPS]]), labels, src.deals, units), f", {min(len(runs), d64.GROUPS)} groups"))
+    alone = np.array([sorted(set(own)).index(roads.twin[c] or f"unnamed {c}") for c in card])
+    rest = {name: base.Counts(table, base.one_hot(d64.ranked_groups(src.weights[d64.REST], seeds))) for name, seeds in SEED_SETS.items()}
+    for n, (how, more) in enumerate({"scenario only": alone, "scenario and number": count * 1000 + alone}.items()):
+        moves = base.can_move(labels, more)
+        if moves < 10:
+            print(f"  the rest, {how}, unnamed pairs stay in place: only {moves} pairs can change their unit, not read")
+            continue
+        strict = base.deal(labels, more, DEALS, base.rng(2, 7, n))
+        for name, cell in rest.items():
+            print(line(f"the rest, {how}, unnamed pairs stay in place, seeds {name}", base.read(cell, labels, strict, units), f", {moves} pairs can move"))
+    kept = ~(roads.any | (none[:, None] & none))[np.ix_(card, card)]
+    twin_fails = np.array([p >= 0 and np.any((src.pair == p) & ~src.unseen) for p in src.pair])
+    for who, use in (("drives with the object", src.unseen), ("those of the pairs whose twin fails too", src.unseen & twin_fails), ("base twins", ~src.unseen)):
+        found = likeness(src, use, kept, src.weights[d64.REST], src.deals)
+        print(f"  rest likeness without couples that share a road by any of the three, or whose two twins name no scenario, {who}: " + ("no couple left" if found is None else f"{found['value']:.3f}, dealt mean {found['mean']:.3f}, share {found['share']:.4f}, {found['couples']} couples of {found['pairs']} pairs"))
+
+
 def the_road(src, roads, card_road, table, count, rest, dealt, of_text) -> None:
     labels, units, inside = src.table.labels, len(src.units), src.table.labels >= 0
     print("\nThe road: rest likeness, counting only couples of pairs that do not share the thing named")
@@ -247,4 +282,4 @@ def the_road(src, roads, card_road, table, count, rest, dealt, of_text) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    unnamed(sys.argv[2]) if sys.argv[1] == "unnamed" else main(sys.argv[1])

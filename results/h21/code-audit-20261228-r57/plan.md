@@ -98,3 +98,5 @@ These follow-ups were written after the numbers they follow. They explain, and n
   unlisted words can reach at most, and a straight line of margin on it over the cuts, read at the listed words' value. That is an extrapolation and is called so.
 - **Part 1.** S0 on the main pool read 0.077 in its first 400 tries. It must give 0.05 by design, so 1,600 more tries were added, to tell a coding error from chance.
 - **Part 4, second.** Over ten other sets of K-means seeds the rest's mean margin was 0.026, where seeds 0 to 5 give 0.035. So the main pool is read with the 20 sets of seeds that H29's recount used (margins and shares; which word needs the cut share, which is not made for each set).
+- **Part 2, second.** The list from the twin's scenario had the rest's margin, so by this plan's rule the road is *enough*. But 12 of the 40 pairs in units have a twin that names no scenario, and that list puts them all in one group. Added (`trivial.py unnamed`): the same list with those twins apart or in no group,
+  the stricter deal with those pairs held in place, and the likeness without couples of two such twins.
