@@ -151,7 +151,7 @@ test's result. The outputs of the test pools go to a report only after Chris has
 ## Added after the program was written
 
 - **One number of H28's was shown against this plan** (2026-12-28, about 13:05 PST). A first version of the test compared the matched share of a single row with the second reader's stored count, which comes from another random stream. It failed on seeds 27 to 29, and the failure message showed
-  one count of deals for the caption row that is stored nowhere. It is not repeated here, no word of D63 depends on it, and nothing uses it. That comparison was taken out, and a failing test now shows names only. So the matched share of one row alone is
+  one count of deals for the caption row that is stored nowhere. It is not repeated here, no word of D63 depends on it, and nothing uses it. That comparison was taken out, and a failing test now shows names only. It is not a look at H28's pool by the ledger's rule, which counts committed analyses (`results/h21/m1-h28-posthoc-chain/ledger.md`). So the matched share of one row alone is
   checked on H28 for its scores and its deals (they are the lead's own) and not for its count.
 - **Each stop also covers** a failing pair in two units, which D63's code refuses.
 

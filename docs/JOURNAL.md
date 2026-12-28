@@ -20,7 +20,7 @@ A second reader then tried to break the plan and changed four things before any 
 - **Some answers had no sentence yet,** for example if no pool passes the first check. They have one now.
 - **Groups that name routes from another pool were dropped without a word.** The command now stops and says so.
 
-**Left open.** Chris has to run the command or share twelve files, and to agree before the output goes into a report. Whether captions only name the inserted object (D64) is not part of D66. While the command was being built, a failing test showed one count from H28's drives that is stored nowhere. The plan says so without the number, and whether it counts as one more look at those drives is not decided.
+**Left open.** Chris has to run the command or share twelve files, and to agree before the output goes into a report. Whether captions only name the inserted object (D64) is not part of D66. While the command was being built, a failing test showed one count from H28's drives that is stored nowhere. The plan says so without the number. It is not counted as a look at those drives: our ledger counts committed analyses only (`results/h21/m1-h28-posthoc-chain/ledger.md`), and this came from a test that was thrown away. So the count stays at 33 or more.
 
 ## 2026-12-28 — Consistency round 19: 39 sentences said something other than their source, and no score was wrong
 
