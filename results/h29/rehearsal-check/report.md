@@ -72,7 +72,7 @@ failure was seen, and its own calibration is thinly tested. Whether line 2 is to
 
 **The run.** Once, by the main session, on 2026-12-28 at 05:05 PST, 10,000 tries of each deal (`h29-matched-deal.txt`, cd4dfef6, totals only). The reading rule was public before it (b3cced71): the matched
 share of captions over B3-behaviour decides, 0.05 is the line, and more than a third of pairs that cannot be moved means no evidence either way. One of the 16 cannot. The **share** is
-(tries at or above the printed lead, plus 1) over (tries plus 1). In the **wide deal** the failing pairs whose type is no unit are shuffled in too.
+(tries at or above the printed lead, plus 1) over (tries plus 1), so 0.0005 is (4 + 1) over 10,001. In the **wide deal** the failing pairs whose type is no unit are shuffled in too.
 
 | Lead | Printed | Mean lead: main, matched, wide | Share, main | Share, matched | Share, wide |
 |---|---|---|---:|---:|---:|
@@ -86,8 +86,8 @@ share of captions over B3-behaviour decides, 0.05 is the line, and more than a t
 The main deal is line 2 with more tries. A lead without an interval has none stored.
 
 - **By the fixed rule,** lists with no link to failure types rarely give a lead of this size. All three deals agree.
-- **The rival alone.** B3-behaviour's 0.072 is no better than its own mean on dealt units, 0.069 (main deal, share 0.37). The captions' 0.165 is far above theirs, 0.107 (share 0.0001), and so is
-  B3-infraction's 0.115 above 0.085 (0.0004). So on these drives behaviour's list shows no link to failure types beyond the deal. That does not show that it has none. Where this report says that its
+- **The rival alone.** B3-behaviour's 0.072 is no better than its own mean on dealt units, 0.069 (main deal, share 0.37). The captions' 0.165 is far above theirs, 0.107 (share 0.0001), and
+  B3-infraction's 0.115 is above its 0.085 too (0.0004). So on these drives behaviour's list shows no link to failure types beyond the deal. That does not show that it has none. Where this report says that its
   list "holds signal", the signal shown is that it follows routes. On H28's three pools the same method's lists do score above dealt units (D63's report, section 3).
 - **The lead over the infraction log is not a win.** The rule names only the first row. The word would differ between the deals (0.022 and 0.063), and the locked interval includes 0. The same holds for top-10 over
   B3-behaviour.
