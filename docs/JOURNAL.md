@@ -3,6 +3,61 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — Review round 69: the mock paper now says that its first finding rests on a rule nobody has tested where it matters
+
+A round of hostile review read the mock NeurIPS paper from start to end ([report](../results/h21/review-20261228-r69.md)). It looked hardest at the checks added since the last round. Nothing new was computed. No locked
+word changes, and every number comes from a committed file.
+
+The study compares ways of grouping a driving model's failures. Its reading rule says that one way beats another when a 95% interval of the difference lies above 0. A **false alarm** is when the rule says so and
+nothing is there. Earlier today we learned that the rule gives far too many: on H29, the locked test on new TransFuser++ drives, it fires in 96 of 200 tries with no signal at all. A fair interval would give about 5.
+
+- **What was wrong in the paper.** The abstract told the reader that H29's word `replicates` says little. It did not say that the main result, captions over behaviour on the three test pools, was read with the same rule. Nobody has measured
+  the false alarms on those pools, because the group files are in Chris's account. The abstract, the introduction, the rule itself, Figure 1, the discussion, the limits and the checklist now say it. "Finding 1 shows that" became "Finding 1
+  says that, by the plan's rule".
+- **The other results use the rule too.** The paper now says so. There is one comforting fact, on the five SimLingo pools where the check could be run. All four leads over behaviour whose interval is above 0 are also larger than nearly all leads with made-up failure types. The infraction log's leads lean far
+  less than the captions' do, but those of m23, the method that the search chose, can lean as much.
+- **One number was in the wrong place.** To test a lead, the failing routes are shuffled among the failure types, as one deals cards, and both lists are scored again. There are two ways to shuffle, and the first failed its own check. The paper set behaviour's score
+  of 0.072 beside 0.069, the average of the first way, in a sentence about the second. The right number is 0.078, so behaviour scores a little below its own average with made-up types.
+- **What "4 in 10,000" means.** Random types reach H29's caption lead that rarely. But the captions alone have the same small chance as their lead does. So the number shows that captions follow the failure types. It does not show that they beat a rival that follows them too.
+- **Plain words.** The paper never explained its made-up types. It does now, and it also says that the stricter way was chosen late and has had little testing of its own.
+- **The paper is too crowded.** It has 35 pages and reports 62 checks made after the results were known. Section 4.2 lost about 100 words that the appendix already had, while the abstract grew by about 30. The report lists about five more pages that could go, with line numbers. That is Jerry's decision, so
+  they are still there.
+
+Left open: running the shuffle check, the false-alarm count and the count of wasted list places on the three test pools, which needs Chris's files and a plan committed first. If captions' lead on SimLingo's test pool does not stand out there, the
+claim about "all three models" has to go. A second reader checked every changed sentence and put back four limits that the shortening had dropped or blurred (last section of the report). The paper builds with no errors, its body ends on page 9, and the references start on page 10.
+
+## 2026-12-28 — Cite audit r57: InfEmbed, PlaneSpot, B2T and Dr. VLA, all four claims hold
+
+A cite audit round checks that each paper the NeurIPS mock paper cites says what our sentence claims it says. Each round
+takes the four uses whose sources were read longest ago. Round 56 named this round's four, all in the related work. Three are
+methods that find groups of inputs on which a model does badly: InfEmbed, PlaneSpot and B2T. The fourth is Dr. VLA, which
+looks inside robot policies with sparse autoencoders, small networks that split a model's inner signals into separate
+features ([report](../results/h21/cite-audit-20261228-r57.md)).
+
+- **All four claims are supported, and the paper needs no change.** So this round has no patch, and no PDF was rebuilt.
+- **"In some cases, steered" is the right strength for Dr. VLA.** Steering means turning one inner feature up or down and
+  watching what the robot does. Turning up one feature closes the gripper when the written command does not. Turning up
+  another changes almost nothing. The authors say themselves that many clear features steer weakly or unpredictably.
+- **InfEmbed's paper fits last round's correction.** It describes Domino's 1,235 test settings as models whose training data
+  was changed on purpose, with the weak group known in advance. It does not say whether the groups come from the data's own
+  labels, so that part still rests on Domino's paper.
+- **What was read.** The main text of all four. InfEmbed's was the published paper, for the first time. The publishers' sites
+  refused B2T and PlaneSpot, once each, so arXiv versions were read; PlaneSpot's carries the journal's heading. Dr. VLA has
+  no published proceedings yet.
+- **All four bib entries match** Crossref, OpenAlex, arXiv, the NeurIPS page or the conference's own list of accepted papers.
+- **One point for a review.** The paper says that scoring the recovery of known groups "is not new either" and names two
+  earlier studies. PlaneSpot's authors did it too, with a test bench called SpotCheck that builds models with known weak
+  spots. That is close to our design, and we cite the paper only for its method. The sentence is not wrong, and page 9 has no
+  free line, so nothing was changed.
+- **One slip.** A word search over `docs/` also ran over `docs/paper/`, which agents were told not to open in this round. It
+  printed one file name and no text.
+- **A second reader** fetched the four papers and the index records again. The quotes, pages, verdicts and bib entries hold.
+  Three loose statements in the report were corrected, among them that InfEmbed "confirms" round 56's correction.
+- **Round 58 takes** Event-SAE, Motzkus and Bernhard, Babu et al. and Panda et al., all in the paragraph on reading a
+  policy's internals.
+
+No citation was added or changed since round 56's base.
+
 ## 2026-12-28 — D63: random failure types reach H29's caption lead 4 times in 10,000, and H28's almost half the time
 
 A method hands in a ranked list of groups of failing drives, and the score asks how well those groups match the real failure types. The caption method groups

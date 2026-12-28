@@ -20,7 +20,8 @@ and the files tagged inline. This file only says what they mean together; every 
    failing drives. It was run once with 10,000 tries under a rule made public before (`results/h29/rehearsal-check/h29-matched-deal.txt`): 4 of them reach +0.093 (share 0.0005) and their mean is
    +0.039. So lists with no link to failure types rarely give such a lead. Read it beside +0.039 and not beside 0. That mean is not the part of the lead that routes cause. The check holds the 16 pairs fixed, and H29's
    interval starts at 0.035. The rival is weak there: B3-behaviour's 0.072 is no better than its own mean on dealt units, 0.069 (main deal, share 0.37), so its list shows no link to failure types beyond the
-   deal, which does not show that it has none. Captions score 0.165 against 0.107 (share 0.0001). H29's lead is not shown over the
+   deal, which does not show that it has none. Captions score 0.165 against 0.107 (share 0.0001). With the matched deal the two means are 0.078 and 0.117 (`h29-matched-recount.txt`). So the check shows that captions follow the
+   types there, and not that they beat a rival that follows them too (review r69). H29's lead is not shown over the
    infraction log (+0.050 [-0.006, 0.094]; matched share 0.022, but 0.063 in a wider deal), as on the test pool, and two planned secondaries include 0 (the order-free score and the 73
    pairs of closed-loop round 2 alone). Post hoc, the size of the lead depends on B3-behaviour's list: four of its ten
    places add almost nothing, and without them the lead is +0.048 [-0.033, 0.126] (`results/h29/rival_places.py`).
