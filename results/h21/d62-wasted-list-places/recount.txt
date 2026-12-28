@@ -1,0 +1,15 @@
+h21b: 892 values, counts and words equal, largest difference 1.4e-16
+s27_28: 446 values, counts and words equal, largest difference 1.0e-16
+s27_29: 786 values, counts and words equal, largest difference 1.1e-16
+s30_31: 786 values, counts and words equal, largest difference 1.7e-16
+s27_31: 786 values, counts and words equal, largest difference 1.4e-16
+
+Five streams (seeds 101 to 105) of 40,000 draws. Leads with another word than in the locked 2,000 draws, or marked `depends_on_the_draws`:
+same word: s27_29, primary, rank_averaged, m23 minus B3_behaviour, as stored: locked draws +0.085 [-0.0405, +0.1567]; lower ends -0.0401 -0.0380 -0.0344 -0.0393 -0.0392; upper ends +0.1611 +0.1592 +0.1599 +0.1603 +0.1599
+ANOTHER WORD: s27_29, primary, rank_averaged, m23 minus B3_behaviour, 0.95 and 2: locked draws +0.079 [-0.0007, +0.1524]; lower ends +0.0016 +0.0011 +0.0010 +0.0014 +0.0008; upper ends +0.1570 +0.1556 +0.1562 +0.1564 +0.1559
+same word: s30_31, primary, rank_averaged, B3_infraction minus B3_behaviour, as stored: locked draws +0.035 [+0.0036, +0.0721]; lower ends +0.0041 +0.0040 +0.0041 +0.0036 +0.0039; upper ends +0.0731 +0.0737 +0.0736 +0.0737 +0.0741
+same word: s30_31, primary, rank_averaged, B3_infraction minus B3_behaviour, 0.95 and 2: locked draws +0.031 [-0.0013, +0.0676]; lower ends -0.0009 -0.0008 -0.0008 -0.0012 -0.0009; upper ends +0.0685 +0.0692 +0.0691 +0.0693 +0.0695
+same word: s30_31, primary, rank_averaged, caption_round2 minus B3_behaviour, as stored: locked draws +0.046 [+0.0022, +0.1010]; lower ends +0.0041 +0.0047 +0.0041 +0.0045 +0.0047; upper ends +0.1002 +0.1012 +0.1003 +0.1006 +0.1013
+same word: s30_31, primary, rank_averaged, caption_round2 minus B3_behaviour, 0.95 and 2: locked draws +0.042 [-0.0040, +0.0980]; lower ends -0.0012 -0.0005 -0.0011 -0.0010 -0.0005; upper ends +0.0958 +0.0967 +0.0957 +0.0964 +0.0968
+same word: s27_31, primary, rank_averaged, m23 minus B3_behaviour, as stored: locked draws +0.069 [-0.0007, +0.1247]; lower ends -0.0013 -0.0013 -0.0010 -0.0016 -0.0028; upper ends +0.1229 +0.1221 +0.1217 +0.1221 +0.1220
+same word: s27_31, primary, rank_averaged, m23 minus B3_behaviour, 0.95 and 2: locked draws +0.055 [-0.0060, +0.1139]; lower ends -0.0075 -0.0071 -0.0071 -0.0067 -0.0077; upper ends +0.1115 +0.1115 +0.1108 +0.1110 +0.1107
