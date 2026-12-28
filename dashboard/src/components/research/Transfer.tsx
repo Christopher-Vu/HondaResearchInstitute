@@ -118,7 +118,7 @@ const MEANING = [
   },
   {
     term: "Captions on fresh TransFuser++ drives: a larger lead than random failure types give",
-    text: `On ${captionTfpp.routes.toLocaleString("en-US")} TransFuser++ drives of the same routes from six fresh seeds, under a plan locked before any of them ran, captions lead behaviour by ${leadText(captionTfpp.minusBehaviour)}, and by ${leadText(captionTfpp.secondRound)} with a second set of descriptions. A lead above zero says little here: with random failure types the same rule finds one in ${captionTfpp.randomTypes.replicates} of ${captionTfpp.randomTypes.tries} tries, a check added afterwards, but none is above ${signed(captionTfpp.randomTypes.highestLead)}. Captions are not shown to beat the infraction log (${leadText(captionTfpp.minusInfraction)}). Four of behaviour's ten groups add almost nothing; without those, a check added afterwards, the lead is no longer clear of zero.`,
+    text: `On ${captionTfpp.routes.toLocaleString("en-US")} TransFuser++ drives of the same routes from six fresh seeds, under a plan locked before any of them ran, captions lead behaviour by ${leadText(captionTfpp.minusBehaviour)}, and by ${leadText(captionTfpp.secondRound)} with a second set of descriptions. A lead above zero says little here: with random failure types the same rule finds one in ${captionTfpp.randomTypes.replicates} of ${captionTfpp.randomTypes.tries} tries, a check added afterwards, but the largest is ${signed(captionTfpp.randomTypes.highestLead)}. Captions are not shown to beat the infraction log (${leadText(captionTfpp.minusInfraction)}). Four of behaviour's ten groups add almost nothing; without those, a check added afterwards, the lead is no longer clear of zero.`,
   },
   {
     term: "Not on every model",

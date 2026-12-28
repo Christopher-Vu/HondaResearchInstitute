@@ -35,7 +35,7 @@ const TIMELINE = [
   { date: "2026-12-14", event: "Method search on the development pool stopped after 325 tries; the finalist stays frozen." },
   { date: "2026-12-23", event: "Two more fresh SimLingo seeds read once under a new locked rule: m23 reads high, resting on one failure type." },
   { date: "2026-12-24", event: "Captions scored once on 963 fresh SimLingo drives under a locked rule: the lead over behaviour is not shown (+0.021 [−0.027, 0.062])." },
-  { date: "2026-12-28", event: "Captions scored once on 1,194 fresh TransFuser++ drives of the same routes under a locked rule: a lead over behaviour of +0.093 [0.035, 0.146], larger than in any of 200 tries with random failure types." },
+  { date: "2026-12-28", event: "Captions scored once on 1,194 fresh TransFuser++ drives of the same routes under a locked rule: a lead over behaviour of +0.093 [0.035, 0.146]. In a check added afterwards, none of 200 tries with random failure types gave as much." },
 ];
 
 const OPEN = [
