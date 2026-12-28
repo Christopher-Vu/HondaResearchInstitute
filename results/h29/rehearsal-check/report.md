@@ -2,15 +2,19 @@
 
 **Post hoc.** Most of this was written and run on 2026-12-28, 03:39 to 03:56 PST, after H29's read and without opening H29's private drives. It also fixed how to read
 one more run, on those drives. That rule was public at 6e2c34c6 before the run at 04:27 PST (`h29-pool.txt`, totals only). Text marked **added after** was written after
-that run. A second run, at 05:05 PST, uses a stricter deal, and the text on it is marked **matched deal, added after**. The rest stands as it was at 6e2c34c6. Nothing here has a bearing on any word: H29 stays `replicates` and H28 stays `not_shown`. All numbers are measured on that
+that run. A second run, at 05:05 PST, uses a stricter deal, and the text on it is marked **matched deal, added after**. A third, at 07:26 PST, scored every distinct matched deal once, and the text on it is marked **exact deal, added after**. The rest stands as it was at 6e2c34c6. Nothing here has a bearing on any word: H29 stays `replicates` and H28 stays `not_shown`. All numbers are measured on that
 day unless marked.
 
 **Answer from H29's own drives (added after).** The word `replicates` says little there. H29's rule gives it in 96 of 200 tries when neither row holds a signal, and in 160 of
-200 when the failing pairs are dealt into random units, so that no link to a failure type is left. The size of the lead still carries the result: none of
+200 when the failing pairs are dealt into random units, so that no link to a failure type is left beyond chance. The size of the lead still carries the result: none of
 the 200 dealt pools reaches H29's +0.093. But the same two lists get +0.038 on average with random units, so read the lead beside that number and not beside 0.
 
 **The matched deal, added after.** The share to quote is now **0.0005**: 4 of 10,000 tries of a stricter deal reach +0.093, and their mean lead is +0.039. It replaces "0 of 200", because the
 deal behind the 200 tries was found too generous on the SimLingo pools. The stricter deal was preferred only after that was seen. On the same drives the rival's own list shows no link to failure types beyond the deal ("The matched deal on H29's drives", below).
+
+**The exact deal, added after.** Every distinct matched deal has now been scored once. The share is again **0.0005**, with no random error, and it stays the share to quote. It is below 0.01 when failing base twins are matched too. Without B3-behaviour's
+four wasted places the lead is +0.048, and 0.014 of the deals reach it, so the share does not rest on those places. But the interval of that shorter lead, [-0.033, 0.126], includes 0. A small share ties the lead to something that the drives of one failure type have in common. That can be the road or the
+inserted object, and not only the failure ("Every matched deal, scored once", below).
 
 **Short answer from before that run.**
 
@@ -60,7 +64,7 @@ Each line has 200 tries. The locked read is 0.1646 for the captions against 0.07
   captions that name the object pass this test.
 - **The 16 pairs are held fixed.** H29's interval draws the pairs again and starts at 0.035, just below +0.038. So the run does not show that the lead would stay above that mean with other
   pairs.
-- **The four wasted places are still in B3-behaviour's list.** Without them the lead is +0.048 [-0.033, 0.126] (`results/h29/report.md`). The pairs were not dealt again for that shorter list.
+- **The four wasted places are still in B3-behaviour's list.** Without them the lead is +0.048 [-0.033, 0.126] (`results/h29/report.md`). The pairs were not dealt again for that shorter list. **Exact deal, added after:** now they were, see "Every matched deal, scored once".
 - It is one run, with one random stream and the first set of descriptions.
 
 ## The matched deal on H29's drives (added after)
@@ -70,7 +74,7 @@ Each line has 200 tries. The locked read is 0.1646 for the captions against 0.07
 3% to 20%. In the **matched deal** two pairs change places only if they have equally many failing drives, so each unit keeps both numbers. That makes it the safer read. It was preferred only after that
 failure was seen, and its own calibration is thinly tested. Whether line 2 is too generous on H29's drives as well was not checked.
 
-**The run.** Once, by the main session, on 2026-12-28 at 05:05 PST, 10,000 tries of each deal (`h29-matched-deal.txt`, cd4dfef6, totals only). The reading rule was public before it (b3cced71): the matched
+**The run.** Once, by the main session, on 2026-12-28 at 05:05 PST, 10,000 tries of each deal (`h29-matched-deal.txt`, cd4dfef6, totals only). The reading rule was public before it (b3cced71). The main deal's 0 of 200 on the same drives was known then. The rule: the matched
 share of captions over B3-behaviour decides, 0.05 is the line, and more than a third of pairs that cannot be moved means no evidence either way. One of the 16 cannot. The **share** is
 (tries at or above the printed lead, plus 1) over (tries plus 1), so 0.0005 is (4 + 1) over 10,001. In the **wide deal** the failing pairs whose type is no unit are shuffled in too.
 
@@ -86,7 +90,7 @@ share of captions over B3-behaviour decides, 0.05 is the line, and more than a t
 The main deal is line 2 with more tries. A lead without an interval has none stored.
 
 - **By the fixed rule,** lists with no link to failure types rarely give a lead of this size. All three deals agree.
-- **The rival alone.** B3-behaviour's 0.072 is no better than its own mean on dealt units, 0.069 (main deal, share 0.37). The captions' 0.165 is far above theirs, 0.107 (share 0.0001), and
+- **The rival alone.** B3-behaviour's 0.072 is no better than its own mean on dealt units, 0.069 (main deal, share 0.37). The captions' 0.165 is far above theirs, 0.107 (share 0.0001). In the matched deal the two means are 0.078 and 0.117. And
   B3-infraction's 0.115 is above its 0.085 too (0.0004). So on these drives behaviour's list shows no link to failure types beyond the deal. That does not show that it has none. Where this report says that its
   list "holds signal", the signal shown is that it follows routes. On H28's three pools the same method's lists do score above dealt units (D63's report, section 3).
 - **The lead over the infraction log is not a win.** The rule names only the first row. The word would differ between the deals (0.022 and 0.063), and the locked interval includes 0. The same holds for top-10 over
@@ -97,7 +101,51 @@ streams of 50,000 tries (`matched_recount.py`, `h29-matched-recount.txt`). The m
 deal behaviour alone has a share of 0.72 and 0.73, and captions alone 0.0004 and 0.0007.
 
 **What it cannot show.** It cannot separate a failure type from the object that defines it. No correction is made for the six leads and three deals looked at. It was planned after H29's result, holds the 16 pairs
-fixed, and did not use B3-behaviour's list without its four wasted places. It has not been run on the three test pools, whose group files are in Chris's account.
+fixed, and did not use B3-behaviour's list without its four wasted places (the exact deal, below, does). It has not been run on the three test pools, whose group files are in Chris's account.
+
+## Every matched deal, scored once (exact deal, added after)
+
+Code audit r56 (`results/h21/code-audit-20261228-r56.md`) checked D63 and the matched deal with its own code, and left one command for these drives. The main session ran it once, on 2026-12-28 at 07:26 PST, after the rule for reading it
+was public (part 8 of the audit's report, a62ccd4a). The output has totals only (`h29-exact-deal.txt`, c34713f1). Shares are rounded. The number of distinct deals is withheld, because it says something about how the 16 pairs split over the units.
+
+**The two ways to deal in the table.** **Matched**: every distinct deal once, so its share has no random error. **Matched, wide**: matched, and the failing pairs whose type is no unit are shuffled in too (a million random deals). **Without its wasted places** means
+B3-behaviour's list without its two near copies and its two one-route groups.
+
+| Lead | Printed | Mean of the matched deals | Share, matched | Share, matched, wide |
+|---|---|---:|---:|---:|
+| **Captions over B3-behaviour** | +0.093 [0.035, 0.146] | +0.039 | **0.0005** | below 0.0001 |
+| The same, second descriptions | +0.093 [0.034, 0.143] | +0.038 | 0.0002 | below 0.0001 |
+| Captions over B3-behaviour without its wasted places | +0.048 [-0.033, 0.126] | -0.003 | 0.014 | 0.067 |
+| The same, second descriptions | +0.048 [-0.034, 0.121] | -0.003 | 0.008 | 0.062 |
+| Captions over B3-infraction | +0.050 [-0.006, 0.094] | +0.025 | 0.020 | 0.035 |
+| B3-infraction over B3-behaviour | +0.043 | +0.014 | 0.003 | 0.005 |
+| Captions over B3-behaviour, top-10 | +0.100 [-0.029, 0.234] | +0.019 | 0.025 | 0.098 |
+| Captions over B3-infraction, top-10 | +0.130 | +0.076 | 0.010 | 0.021 |
+
+| Row alone | Score | Mean of the matched deals | Share, matched |
+|---|---:|---:|---:|
+| Captions | 0.165 | 0.117 | 0.0005 |
+| B3-behaviour | 0.072 | 0.078 | 0.73 |
+| B3-behaviour without its wasted places | 0.117 | 0.120 | 0.56 |
+| B3-infraction | 0.115 | 0.092 | 0.011 |
+
+A third deal also asks that pairs that trade places have equally many failing base twins. It leaves few deals, so its shares are given here coarsely: below 0.01 for captions over B3-behaviour, 0.02 for captions over B3-infraction and 0.06 for B3-infraction over B3-behaviour.
+
+**The reading, by the rule fixed before the run:**
+
+- **The share to quote stays 0.0005.** The first run's 4 of 10,000 and the second count's 0.0004 and 0.0007 agree with it.
+- **Base twins.** The audit had found that the matched deal ignores failing base twins, and that small shares come too often when a list follows them strongly. With them matched the share is below 0.01. That is not above 0.05, so nothing has to be taken back. This deal is far too
+  cautious in pools this small: in the audit's test it gave 0.05 or less in 1.9% of tries, not 5%.
+- **The four wasted places.** The share without them is 0.014. That is not above 0.05, so by the rule the small share does not rest on them. The lead itself does shrink, from +0.093 to +0.048, but so does the deals' mean. The lead stands 0.054 above the deals' mean with them and 0.051 without.
+
+**What the rule did not ask:**
+
+- **The lead without those places is still not shown.** Its interval includes 0, and the share is 0.067 when pairs of no unit are shuffled in too. The interval draws the pairs again, and the share holds them fixed. Both belong beside +0.048.
+- **B3-behaviour without those places** scores higher, but no better than on dealt units.
+- **Captions over the infraction log is still not a win.** The share is 0.020, but the rule names only the first row, and the interval includes 0.
+- **The infraction log leads behaviour too,** with a share of 0.003 (0.06 with base twins matched). So a small share against this rival is not special to captions.
+
+**What a small share means here.** A deal breaks everything that the pairs of one type share. So the share ties the lead to something that drives of one type have in common, which may be the road or the inserted object. It does not say which.
 
 ## Question
 

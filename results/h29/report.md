@@ -10,25 +10,31 @@ the interval lies above 0 on fresh drives of one model, on the same routes, and 
 
 **The word alone says little, and the size of the lead carries the result (post hoc, added on 2026-12-28 at 04:32 PST).** On H29's own drives the
 same rule gives `replicates` in 96 of 200 tries when neither row holds a signal. It gives it in 160 of 200 when both real lists are kept and the failing pairs
-are dealt into random units, so that no link to a failure type is left. None of these 200 reaches +0.093: the mean lead is +0.038 and the
-highest +0.075. As a one-sided permutation test that is a share of at most 1 in 201. So the lead goes with the failure types, but it should be read beside +0.038 and not
+are dealt into random units, so that no link to a failure type is left beyond chance. None of these 200 reaches +0.093: the mean lead is +0.038 and the
+highest +0.075. As a one-sided permutation test that is a share of at most 1 in 201. So the lead goes with something that the drives of one failure type share, but it should be read beside +0.038 and not
 beside 0. The describer can still have earned it by naming the inserted object (`rehearsal-check/report.md`, where the rule for reading this run was public before it ran).
 
 **A stricter deal gives the same reading (post hoc, added on 2026-12-28 after a run at 05:05 PST).** The deal behind those 200 tries keeps each unit's number of failing pairs but not of failing
 drives, and D63 found it too generous on the SimLingo pools (`results/h21/d63-dealt-units-null/report.md`, section 4). The matched deal keeps both, so it is the safer read, but it was preferred only after that was seen. 4 of its 10,000 tries reach +0.093, a
 share of **0.0005**, and their mean lead is +0.039. By the rule that was public before the run, lists with no link to failure types rarely give such a lead. Quote this share in place of "0 of 200". The same run
-shows that B3-behaviour's own score, 0.072, is no better than its mean on units of the first deal, 0.069 (share 0.37), while the captions' 0.165 is far above theirs, 0.107 (0.0001). So on these drives the rival's list
+shows that B3-behaviour's own score, 0.072, is no better than its mean on units of the first deal, 0.069 (share 0.37), while the captions' 0.165 is far above theirs, 0.107 (0.0001). In the matched deal the two means are 0.078 and 0.117. So on these drives the rival's list
 shows no link to failure types beyond the deal, which does not show that it has none.
+
+**Every matched deal scored once: still 0.0005 (post hoc, added on 2026-12-28 after a run at 07:26 PST).** Code audit r56 (`results/h21/code-audit-20261228-r56.md`) kept D63 and its matched deal and left one command for these drives. Its reading rule was public before the run
+(a62ccd4a, output `rehearsal-check/h29-exact-deal.txt`). The share has no random error now, and the mean of the deals is +0.039. It is 0.0002 with the second set of descriptions, and below 0.01 when the deal also matches failing base twins, which was the audit's one weak point. A small share ties the lead to
+something that the drives of one failure type have in common. That may be the road or the inserted object, and the share cannot say which.
 
 TF++'s test pool gave +0.103 [0.033, 0.143] (`docs/research/comparison-table.md`), so the fresh lead is 0.010 smaller.
 
 **The caption row is not shown to beat the infraction log.** Against B3-infraction, which groups failures by the logged infraction type,
-the lead is +0.050 [-0.006, 0.094]. On TF++'s test pool the two were also tied. Dealing the pairs does not change this: the matched share is 0.022, but the wide deal gives 0.063, and
-the interval still includes 0 (added after, `rehearsal-check/report.md`).
+the lead is +0.050 [-0.006, 0.094]. On TF++'s test pool the two were also tied. Dealing the pairs does not change this: the matched share is 0.020 (about the same with base twins matched), but the wide deal gives 0.063,
+the interval still includes 0, and the reading rule names only the lead over B3-behaviour (added after, `rehearsal-check/report.md`). The infraction log leads B3-behaviour too, by +0.043, with a matched share of 0.003 (0.06 with base twins matched).
 
 **The size of the lead depends on how B3-behaviour's list is laid out (post hoc).** Four of its ten places add almost nothing. Without those four
 the lead is +0.048 [-0.033, 0.126], which includes 0 ("Places the rival wastes", below). The locked word stands, because the rules for the list and
-the score were fixed before any of these drives.
+the score were fixed before any of these drives. **Added after the 07:26 run:** the small share does not rest on those places. Without them the deals give -0.003 on average, and 0.014 of them reach +0.048
+(0.008 with the second descriptions, 0.067 when the failing pairs of no unit are shuffled in too). The lead is 0.054 above the deals' mean with the four places and 0.051 above it without. Both facts count: the share holds the 16 pairs fixed, and the interval, which draws them again, includes 0.
+Without those places B3-behaviour itself still scores no better than on dealt units (0.117 against 0.120, share 0.56).
 
 ## Main read and planned secondaries
 
@@ -118,8 +124,9 @@ was 2,300 SU.
 
 ## What this cannot show
 
-- The word `replicates` does not show a link to failure types, because the rule gives it in 96 and in 160 of 200 tries without one (top of this report). The lead's size does, for
-  these 16 pairs and these two lists (matched deal, share 0.0005). The same check has not been run on the three test pools. The failing pairs were not dealt again for the list without its four wasted places.
+- The word `replicates` does not show a link to failure types, because the rule gives it in 96 and in 160 of 200 tries without one (top of this report). The lead's size shows a link to something that drives of one type share, for
+  these 16 pairs and these two lists (matched deal, share 0.0005). That may be the road or the inserted object. The same check has not been run on the three test pools. For the list without its four wasted places the share is 0.014, but
+  that lead's interval includes 0.
 - The routes are the test pool's. Only the traffic is new, so this says nothing about new routes or other models.
 - The frames show the inserted object that defines each failure type, and about two thirds of the group names match a type word. The win can
   mean that the describer named the object. It says nothing about the driving model's insides.

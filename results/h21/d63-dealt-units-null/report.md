@@ -11,6 +11,8 @@
    share of 0.05 or less came in 3% to 20% of tries, not 5%. It is worst on seeds 27 to 31. A stricter deal that keeps the number of drives gives 11 of 18 and 1 of 8.
 4. **H29, added after this report.** The stricter deal was run once on H29's TF++ drives at 05:05 PST, under the rule at the end of this report. 4 of 10,000 tries reach its caption lead of +0.093 over B3-behaviour (share
    0.0005). By that rule, lists with no link to failure types rarely give such a lead ("The run on H29's drives", below). The stricter deal was preferred only after the failure in point 3 was seen.
+5. **Code audit r56, added after this report** (`results/h21/code-audit-20261228-r56.md`), keeps D63 and the matched deal. With a million deals for each lead every share of this report holds, and one word would change (`m23` over B3-behaviour on top-10, seeds 30 and 31, wide deal). Captions on seeds 30 and 31 read 0.3% in both
+   deals. For lists that follow routes and no type the matched share is calibrated (0.05 or less in 4.5% to 5.7% of tries). Its one weak point is failing base twins, which it does not match. On H29 every distinct matched deal has now been scored once: 0.0005 again.
 
 **No locked word changes:** H27 stays `no_conclusion`, H28 `not_shown`, H29 `replicates`. m23 stays frozen and nothing is chosen here. H21b chose m23, so
 nothing on it is evidence. No correction is made for the number of cells: with no link anywhere, about 1.3 of the 26 would read `above`.
@@ -113,12 +115,13 @@ Rate of shares at or below 0.05 when there is no link, for the locked score. `ab
   drives. When units keep those numbers, random units give higher leads (m23 over B3-behaviour: mean +0.033, against +0.021 in the main deal). Why the lists respond to this is not tested.
 - **C3 did not show it.** Made-up lists do not tell pairs that fail often from pairs that fail rarely. The stored lists may. The second reader made lists of another design, 400 list pairs a pool. When
   one list puts pairs that fail often together, the main deal reads 0.07 over the five pools (0.10 on seeds 27 to 31) and the matched deal 0.05. When neither does, both read 0.05.
-- **The matched deal is the safer read,** but its own calibration is thin. C1 tests a deal against itself, so it must come out right if the code is right. C3 is the one check
-  that could have failed, and its rate over the five pools is `about right`. I chose the matched deal as the safer one after seeing C2, not before.
+- **The matched deal is the safer read,** but its own calibration is thin. C1 tests a deal against itself, so it must come out right if the code is right. C3's rate over the five pools
+  is `about right`, but C3 treats pairs with equal counts alike, so for the matched deal only the failing base twins could make it fail (corrected after code audit r56). I chose the matched deal as the safer one after seeing C2, not before.
 - **It changes one word of 26:** m23 over B3-infraction on seeds 27 to 31 is then not above (0.165). For captions on H28's primary pool it gives 0.47 in place of 0.30.
 - **What this means for H29's line 2.** `real_pool.py` uses the main deal (0 of 200 tries reached H29's +0.093, with a dealt mean of +0.038, as given to me by the main session). Whether the main deal is
   too generous on H29 has not been checked. The matched deal should be run there before "0 of 200" is leaned on. The command is at the end. **Settled after this report:** it was run there, and its
-  share is 0.0005. So H29's reading no longer rests on the main deal. Still not checked: the rate of either deal on H29's drives when there is no link.
+  share is 0.0005. So H29's reading no longer rests on the main deal. Still not checked: the rate of either deal on H29's drives when there is no link. Code audit r56 measured it on SimLingo pools of H29's shape: 5.3% to 5.7% for lists that follow routes or also how often they fail, and 7.2% and 7.4%, in two
+  counts, when one list follows that strongly. In that last case a share of 0.001 or less came about twice as often as it should.
 - **C3 by pool,** which the protocol asked for. Each rate has 1,000 list pairs, so its 95% interval is about 0.013 to each side:
 
   | C3 rate | H21b (dev) | 27, 28 | 27 to 29 | 30, 31 | 27 to 31 | All five |
@@ -129,7 +132,7 @@ Rate of shares at or below 0.05 when there is no link, for the locked score. `ab
   | Top-10, matched deal | 0.045 | 0.039 | 0.052 | 0.053 | **0.073** | 0.052 |
 
 - **Top-10** gives nearly the same picture: C1 0.046 to 0.055, C2 0.029 to 0.153 with 15 `too many`, C3 0.043; matched 0.044 to 0.055 and 0.052. But on seeds 27 to 31 the matched deal reads
-  0.073 [0.058, 0.091] in C3, `too many`, so its top-10 shares there are a little too small.
+  0.073 [0.058, 0.091] in C3, `too many`, so its top-10 shares there may be a little too small. **Code audit r56** counted that cell again: 0.062 and then 0.052 (4,000 list pairs each), so whether there is an excess is not settled.
 
 ### The run on H29's drives (added after this report)
 
@@ -151,6 +154,18 @@ line gives the 1194 routes, 340 failing, 5 units and 16 failing pairs that the r
 - **Captions over B3-infraction is not a win.** The word differs between deals, and the interval includes 0.
 - **H29 and H28 read differently here too:** H28's primary pool stays `not above dealt units` (matched share 0.466). No test compares the two.
 - It was planned after H29's result, and it corrects for none of the leads looked at. It cannot separate a type from the object that defines it.
+
+**Every distinct matched deal, scored once (added after code audit r56).** The main session ran the audit's command on the same drives once, on 2026-12-28 at 07:26 PST, after its reading rule was public (a62ccd4a; `results/h29/rehearsal-check/h29-exact-deal.txt`, c34713f1, totals only). These shares have no random error.
+
+| Lead on H29 | Printed lead | Mean of the deals | Share |
+|---|---|---:|---:|
+| **Captions over B3-behaviour** | +0.093 [0.035, 0.146] | +0.039 | **0.0005** |
+| Captions over B3-behaviour without its four wasted places | +0.048 [-0.033, 0.126] | -0.003 | 0.014 |
+| Captions over B3-infraction | +0.050 [-0.006, 0.094] | +0.025 | 0.020 |
+| B3-infraction over B3-behaviour | +0.043 | +0.014 | 0.003 |
+
+The share to quote stays 0.0005, and by the audit's rule it does not rest on the wasted places. That shorter lead is still not shown, because its interval includes 0. When failing base twins are matched too the first row's share is below 0.01, and that deal is too cautious in pools this small. More rows and the reading are in
+`results/h29/rehearsal-check/report.md`, "Every matched deal, scored once".
 
 ## 5. Side reads
 
@@ -244,7 +259,7 @@ On H28's primary pool the two scores disagree, as they did before (D48): the cap
 - **That captions know a failure type rather than its object.** Pairs of one type show the same inserted object. A describer that only names the object follows types too.
 - **That one row matches types better than another** (section 3). The locked pair interval is the read for that.
 - **That a high share means the lead is made by routes.** A dealt mean is not a clean part of the lead: when units are dealt, both rows change.
-- **That pairs can stand in for each other.** Pairs of one type may share more than the type. Dealing breaks that too.
+- **That pairs can stand in for each other.** Pairs of one type may share more than the type, the road for one. Dealing breaks that too, so a small share ties a lead to something that drives of one type share, and cannot say that it is the failure type itself (code audit r56).
 - **Four separate results.** The four fresh pools share drives and the same 100 pairs. Two of them (27 to 29 and 30, 31) make up the third.
 - Anything about new routes, a locked word, or the three test pools.
 
@@ -252,7 +267,7 @@ On H28's primary pool the two scores disagree, as they did before (D48): the cap
 
 **Added after this report:** the landing put these into `research/findings.md` and Appendix E of the NeurIPS mock paper in shorter words, with H29's run beside them. The paper leads with the matched shares and
 the matched deal's mean leads, which `results.json` has and no table here shows (captions over B3-behaviour: +0.020 on seeds 27 to 31, +0.031 on 27 to 29, +0.019 on 30 and 31). The ledger row for look 29 is
-aa5a5dba.
+aa5a5dba. Later, code audit r56 corrected "0.2% (0.3%)" on seeds 30 and 31 to 0.3% for both deals (1,000,000 deals), and its wording is in the findings and the paper. Its row, look 30, is 3fd5b16f.
 
 **One line for `research/findings.md`** (Finding 1, after D62):
 
