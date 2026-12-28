@@ -380,8 +380,9 @@ data~\citep{jia2024bench2drive}.
 % measured: UniAD seed-24 dev screen, 200 routes, rule units FullyBlocked and Wall (5 failing each), used to test the read pipeline before the tag; no test outcome read (docs/JOURNAL.md, 2026-11-19 entry "The UniAD read is one command, tested on the dev screen only"; docs/prereg-views.md:76); review 2026-12-08 fix (a)
 The comparison plan was tagged \code{views-prereg-v1} on 2026-11-19, before any
 UniAD test-pool outcome was read. A one-seed UniAD dev screen (seed 24, never
-counted as evidence) had been driven to test the read pipeline, and its coverage
-and two rule units (FullyBlocked and Wall, 5 failing routes each) were seen.
+% consistency r19 (2026-12-28): "had been driven to test the read pipeline": the screen was queued on 2026-11-16 as UniAD's one-seed screen of every pair, like TF++'s (header of configs/rollout/f2d-screen-uniad.yaml, 56a42ed3 23:01 PT), three days before the pipeline was written (dac5035c, 2026-11-19 13:27:55 PT); testing the pipeline on it was a later use (docs/JOURNAL.md, "The UniAD read is one command, tested on the dev screen only"). When its coverage and units were first seen is not recorded: both commits are minutes after the tag (13:24:50 PT)
+counted as evidence) had been driven, and a test of the read pipeline on it showed its coverage
+and two rule units (FullyBlocked and Wall, 5 failing routes each).
 The plan fixed the rows, the unit rule, the score and the
 decision rule, named an interim and a final UniAD read, and made the final read
 the result of record. Methods see activations, logged signals or frames, and
@@ -399,8 +400,9 @@ own runs) was recorded after the interim read but before any pooled caption
 % review 2026-12-12 r21 fix (d), concern 142: a double-blind submission names no person; the rule is still unconfirmed (docs/STATUS.md:15, open box "confirm the pooled-caption reading recorded in the prereg"; docs/prereg-views.md:55-57, "for Chris to confirm"), worded as the abstract words it ("a pooling rule for the caption row that is not yet confirmed")
 score, and it is not yet confirmed.
 % design: "Nothing changes between the two reads: not the rows, units, metric or rules" (docs/prereg-views.md, UniAD reads); measured: interim 869 routes, final 1,198 on the full 6-seed pool (comparison-table.md:5, :64); review 2026-12-08 r3 fix (d)
+% consistency r19 (2026-12-28): 869 -> 872 routes read, 869 scored: "872 of 1,200 routes ... 552 failing routes" (docs/JOURNAL.md, 2026-11-22 interim entry; docs/STATUS.md, 2026-11-22; f2d-views-caption/protocol.md, UniAD section); 869 is the scored table's coverage (docs/research/comparison-table.md:64), also with 552 failing; no committed file says which 3 routes were not scored; same change in Appendix A and the Timeline
 The final read's full pool contains the routes whose outcomes the interim read
-had already seen (869 routes), so ``blind'' for the result of record
+had already seen (872 routes, 869 scored), so ``blind'' for the result of record
 means that the plan fixed the rows, units, metric and rules before any UniAD
 outcome and changed none of them between the reads; only the pooled caption rule
 % review 2026-12-19 r33 fix (a), concern 219: "the one detail recorded in between" left out the second sentence of the same 2026-11-22 ~05:45 entry, "'the best new view' re-selected per draw is reported beside each row's own interval, and a row is said to rank above the fleet only from its own interval" (docs/prereg-views.md:55-60); Section 4.1 applies it ("it makes no ranking claim from this"); it restates the tagged decision rule (docs/prereg-views.md:199, :202) and changes no number
@@ -444,9 +446,10 @@ log can time, or else at the route's end.
 % measured: running try count 250 after j47 ("247 + 3"), "H21b has now been read by 250 tries", no lead, nothing added to the comparison (results/h21/j45/report.md:4, Scores table, "methods tried"); review 2026-12-09 r5 fix (a)
 % measured: running count 258 after j55, "H21b has now been read by 258 tries", no lead (results/h21/j53/report.md:5; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1795, "255 + 3 = 258"; commit 9170eec, 2026-12-09); review 2026-12-09 r8 fix (a), concern 47
 % measured: running count 261 after j58, "H21b has now been read by 261 tries", no lead (results/h21/j56/report.md:5, :105; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1858, "258 + 3 = 261"; commit ca25307, 2026-12-09 09:20 PT); "at least" because tries run in parallel worktrees; review 2026-12-09 r9 fix (a), concern 47
-The finalists m23 and m40 came from a search on SimLingo. Counting the three
+% consistency r19 (2026-12-28): "219 configurations had been scored when it was tagged": 216 had been (docs/STATUS.md, 2026-11-19 ~12:30, "216 in total"; docs/prereg-views.md, Rows, "the running total goes from 216 to 219"); the caption row was first scored that evening (452adb9c, 20:52 PT, tag 13:24:50 PT)
+The finalists m23 and m40 came from a search on SimLingo. At this plan's tag
 % review 2026-12-20 r40 cut, paying for concern 247: "the project had scored 219 configurations when the plan was tagged. Exploratory tries on the dev pool continued after the tag, and the running count reached at least 325 by 2026-12-14, when the search was stopped; none of them entered this comparison" -> the text below; no fact lost
-rows this plan added, 219 configurations had been scored when it was tagged.
+the count was 219 configurations: 216 scored and the plan's three new rows.
 Exploratory dev-pool tries continued after the tag, reaching
 % measured: running count 264 after j61, "H21b has now been read by 264 tries", no lead (results/h21/j59/report.md:5; docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1918, "261 + 3 = 264"; commit 23ec23b, 2026-12-09 10:25 PT); recounted: the orchestrator's reconciled 230 (VARIANTS.md:1441) plus 34 try rows in the ten exploratory tables after it (VARIANTS.md:1477, :1506, :1545, :1576, :1625, :1675, :1728, :1780, :1842, :1901 hold 2, 10, 2, 3, 3, 3, 2, 3, 3, 3 rows, j26-j61) = 264; review 2026-12-09 r10 fix (a), concern 47
 % measured: running count 268 after j65, "267 + 1" (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:2030; j62-j64 "264 + 3 = 267", :1985, results/h21/j62/report.md:5; j65 has no report.md, its row and score are VARIANTS.md:2030 only, commit 6ecc57d, 2026-12-09 15:49 PT); recounted from the last reconciliation, "230 methods tried in total" (VARIANTS.md:1441), plus 38 try rows in the twelve exploratory tables after it (j26-j65; r10's ten tables hold 34, then :1968 holds 3 and :2028 holds 1) = 268; review 2026-12-09 r11 fix (a), concern 47
@@ -520,7 +523,8 @@ Row & What it reads & How it groups \\
   % review 2026-12-23 r47, concern 300: the score reads axis order, and the caption row's order was not given: "Axes are a run's modes, largest first, top 10" (docs/prereg-views.md, Captioner)
 % review 2026-12-10 r16 cut: "the score is the median over runs" dropped here; the Intervals paragraph says it (docs/prereg-views.md:129; r19 pointer fix, cite audit r13 open item 2)
 \code{query-mean} & The query tokens (SimLingo driving queries, TF++ decoder
-  tokens, UniAD track queries), averaged over the 50-frame (12.5\,s) approach window & m03 \\
+  tokens, UniAD track queries), averaged over the 12.5\,s approach window & m03 \\
+% consistency r19 (2026-12-28): "the 50-frame (12.5\,s) approach window" above and "the same way" here gave SimLingo's img-mean row 50 frames; it is the unpooled experiment's llm10-mean, "m03 on the 25-frame, 12.5 s approach window" (f2d-unpooled/uniad_read.sh, comment on the image sites; f2d-views-caption/score_simlingo.sh, IMG; unpooled_methods.py, WINDOW = 25); every other window row uses the 50-frame cache; the frame counts are in Appendix E now
 \code{img-mean} & The image tokens (a SimLingo language-model layer, the TF++
   fused backbone grid, UniAD's last bird's-eye-view grid), averaged the same
   way & m03 \\
@@ -587,10 +591,11 @@ on SimLingo. The \emph{floor} is the best mean over sizes; on SimLingo, the
 % review 2026-12-20 r40 fix (c), concern 247 (code audit r32 item 4): chance.json simlingo.null2 sizes run 1 to 35 (357 failing // 10; 48-128 skipped as undrawable) and best_size is 35, the largest; uniad.null2 sizes 1 to 83, best_size 32, an interior peak (read here); the mean rises with size over SimLingo's whole drawable range (r32 floor rerun); a post hoc overlapping-axes variant in r32 (scratch, no protocol, not printed) peaks at size 96, 0.0638 against 0.0625, so the cap is about 0.001
 largest that fits (35 routes).
 % measured: floors 0.06246 (s = 35, SimLingo) and 0.03064 (s = 32, UniAD) (results/h21/chance-floor/chance.json simlingo.null2 and uniad.null2 best_size_mean; report.md sections A and C)
-It is 0.062 on SimLingo's primary units and 0.031 on UniAD's. Within disjoint,
+% consistency r19 (2026-12-28): the pool named, because SimLingo's other pools have floors too: dev pool 0.0901, H27 0.0985, H28 0.0687 (results/h21/chance-floor/report.md, section B; results/h27/report.md; results/h28/read-s27-31.json)
+It is 0.062 on the primary units of SimLingo's test pool and 0.031 on UniAD's. Within disjoint,
 single-size draws, picking the best size after seeing the scores makes this
-floor generous to chance; nested groups are not modelled. Floors exist only for
-SimLingo's and UniAD's primary units; TF++ and pooled floors were not computed.
+floor generous to chance; nested groups are not modelled. TF++'s test pool and
+the pooled units have no floor.
 The UniAD
 floor uses the read's counts alone (837 failing routes, units of 16 and 11), so
 no UniAD data file was opened for it.
@@ -896,7 +901,8 @@ person had seen. Each reads m23's ratio to the floor: 1.7 or above
 means that it kept its level, 1.2 or below that it fell, and in between is no conclusion.
 H27 (seeds 27 and 28) read no conclusion: m23 scores 1.27, and both finalists
 fell below their dev-pool range (Table~\ref{tab:h27}), as did the unsearched infraction log.
-With a third seed, added before any outcome and read descriptively, m23 scores 2.78, against 2.11 on the three-seed dev pool; one interval method puts that gap above 0 and one does not (post hoc, Appendix~\ref{app:h27}).
+With a third seed, added before any outcome and read descriptively, m23 scores 2.78, against 2.11 on the three-seed dev pool; one of three interval methods puts that gap above 0 (post hoc, Appendix~\ref{app:h27}).
+% consistency r19 (2026-12-28): "one interval method puts that gap above 0 and one does not" left out the third: percentile and basic include 0, only BCa does not (results/h21/h27-three-seed-bca/report.md, R3); the basic interval is now in Appendix E too
 % second reader of r69, 2026-12-28: the body had lost every word on the gap's uncertainty, so 2.78 against 2.11 read as a rise; one clause restored (BCa [0.10, 1.68], percentile [-0.21, 1.38]). % review 2026-12-28 r69, pays for Sections 3 and 4.1: the gap's interval (+0.67 [-0.21, 1.38], post hoc, groups fixed), the second interval method and "both two-seed pools with seed 29 read high" are in Appendix E (Intervals inside the dev pools; the seed-pair check), no fact lost
 % review 2026-12-20 r43 fix (d), concern 260 (r42 cold C1): the infraction log's comparison trailed a 25-word parenthetical about m23's gap; it now sits beside m23's, and the gap gets its own sentence; same numbers and tags as above
 % review 2026-12-23 (after r46): "undecided at 100" -> "at 100 in one of two runs": D42 12 of 200 (not called), D43, its rerun with a new seed and independent streams, 15 of 200 (called; 13 is the bar); results/h21/d42-seed-streams/, protocol 911af721 2026-12-23 before run.py 8ad78c64
@@ -1082,8 +1088,9 @@ test (H1). No drive was lost in either lane.}
 \paragraph{Result.}
 % measured: A0 88.0%, A2 87.1%, H1 +0.98 points [-4.12, 8.04], p 0.428; 510 pairs, 0 dropped (results/closed-loop/score-P.json)
 H1 is not supported. A2 failed 87.1\% of its 510 drives and A0 88.0\%, a
-difference of \ci{+1.0}{-4.1}{8.0} points (one-sided $p = 0.43$). In the plan's
-wording for a tie, fine-tuning on the discovered modes did not measurably change
+% consistency r19 (2026-12-28): the plan's fixed sentence for a tie ends "on held-out Fail2Drive routes" (docs/prereg-closed-loop.md, section 8, H1), so "In the plan's wording for a tie" is cut here and Appendix F gives the change
+difference of \ci{+1.0}{-4.1}{8.0} points (one-sided $p = 0.43$). So
+fine-tuning on the discovered modes did not measurably change
 failures on the targeted routes.
 % review 2026-12-24 r50, pays for H28's lines: that these routes were not held out of discovery is said under Test, and that neither H2 is tested is said below
 % review 2026-12-23 r47, pays for lines: "No drive was lost." and "No TF++ drive was lost." are now one clause in Figure 3's caption, which has free height (0 dropped in score-P.json and score-T.json, tags here)
@@ -1343,7 +1350,8 @@ all-rule units they lead by \ci{+0.082}{0.038}{0.116} and
 \ci{+0.055}{0.002}{0.118}. Those units include Wall, and both models were used in
 development, so none of these is a blind result.
 % measured: SimLingo primary m23 +0.019 [-0.036, 0.089] (comparison-table.md, Primary units table; Table 4); review 2026-12-11 r20 (reviewer edit 4): moved here from Section 4.2 with the all-rule clause above
-That all-rule lead is m23's only lead on SimLingo; on SimLingo's primary units
+% consistency r19 (2026-12-28): scoped to the test pool: on other SimLingo pools m23's interval over behaviour is above 0 too: seeds 28 and 30, primary, +0.074 [0.012, 0.130] (results/h27b/read-s28-30a5k.json); dev pool, all rule, +0.084 [0.023, 0.157], named, +0.173 [0.033, 0.340] (results/h21/rescore-final/h21b-check/score-seed0.json)
+That all-rule lead is m23's only lead on SimLingo's test pool; on that pool's primary units
 the finalists have no resolved lead over behaviour (m23
 \ci{+0.019}{-0.036}{0.089}, Table~\ref{tab:dev}).
 
@@ -1383,7 +1391,7 @@ and its interval against behaviour lies above 0 (\ci{+0.049}{0.014}{0.165}); poo
 \paragraph{An interim lead that did not hold.}
 % measured: interim query-mean +0.169 [0.047, 0.206]; 869 routes, 552 failing (comparison-table.md, Primary units table, UniAD interim column) -- tag reused from ../main.tex
 % measured: PedestriansOnRoad 0.42 interim, 14 failing routes in one cluster; 0.07 final, 16 failing routes among 837 (comparison-table.md, Final UniAD read, Reading) -- tag reused from ../main.tex
-The interim UniAD read covered 869 routes, of which 552 failed. On it,
+The interim UniAD read covered 872 routes, of which 869 were scored and 552 failed. On it,
 \code{query-mean} led behaviour by \ci{+0.169}{0.047}{0.206}. That lead came mostly
 from one cluster holding exactly the 14 failing PedestriansOnRoad routes driven
 by then, on which the row scored 0.42. In the final read, with all 16 such
@@ -1484,8 +1492,9 @@ the data.
 % design: protocol committed before the run (results/h21/selection-inflation/protocol.md, commit 39b0b30)
 This check was planned and committed before it ran, after the results above. The
 pool is SimLingo's dev pool (traffic seeds 24, 25 and 26; 593 routes). The
+% consistency r19 (2026-12-28): the exclusion added: "excluding b3_* and the robust-h21b refits" (results/h21/selection-inflation/protocol.md, Data; inflation.py, candidates())
 candidates are every activation grouping on disk that covers failing routes of
-all three seeds, taken as they are: 53 files, 46 of them distinct. For each
+all three seeds, except the refits of a robustness check, taken as they are: 53 files, 46 of them distinct. For each
 % review 2026-12-20 r39, concern 244 (tag only): j18, j22, j23, j36, j38 and j39 are among these 53 files and did not run as their rows describe (docs/WHAT_BROKE.md, 2026-12-20 entries; results/h21/cite-audit-neurips-20261220-r29.md, -r30.md, -r31.md); stored axes as scored, so no number here changes
 held-out seed, the best candidate on the other two seeds is the winner. Its
 selection inflation is its drop from those seeds to the held-out one, minus the
@@ -1621,6 +1630,8 @@ H27 drove all 100 Fail2Drive pairs under fresh traffic seeds 27 (A40 GPUs; 199
 routes scored, 61 failing, 1 lost) and 28 (A5000 GPUs; 194 scored, 65 failing,
 6 lost). Every row was refit on the fresh pool with commands fixed in the protocol, and only
 m23's ratio decides. The best-size random floor on this pool is 0.0985.
+% consistency r19 (2026-12-28): the frame counts moved here from the table of rows: 50 frames 0.25 s apart (cache_pool.py --window 50, uniad_read.sh stage 2 and 3); SimLingo's img-mean is llm10-mean on 25 saved frames, "12.5 s, the same span as the w50 window" (f2d-unpooled/protocol.md, Aggregations)
+The window means use 50 frames, except SimLingo's \code{img-mean} on the test pool, which uses 25 saved frames over the same 12.5\,s.
 On 4--5\% of dev-pool and H27 routes, fewer than 50 frames precede the failure, so the approach window is shorter there.
 Table~\ref{tab:h27} gives every row, with H27b's beside it. The two window-mean rows were added before
 any route had an outcome, for description only; SimLingo's pre-registered
@@ -1634,7 +1645,8 @@ that the views plan reports beside \code{img-mean}; it does not stand in for it.
 A protocol amendment added seed 29 (A5000 GPUs) before any route had an outcome, for a
 descriptive read on the three seeds (589 routes, 188 failing, floor 0.0844);
 the locked reading (Section~\ref{sec:f2}) does not change. On that pool m23 scores 2.78 times
-the floor against its in-sample three-seed 2.11, m40 2.00 against 1.86, and the
+% consistency r19 (2026-12-28): "in-sample" -> "dev-pool": the finalists' selection used no score on seeds 25 and 26 (results/h21/freeze-provenance.md, Verdict); H27's locked sentence, quoted below, keeps its words
+the floor against its three-seed dev-pool 2.11, m40 2.00 against 1.86, and the
 infraction log 2.11 against 2.38, and m23's lead over behaviour,
 $+0.085$ $[-0.041, 0.157]$, includes 0. Its five primary units drop Animals and
 both Construction units, and RightConstruction returns.
@@ -1796,7 +1808,8 @@ fit once on all five seeds. Most points sit in the upper half of their intervals
 
 Table~\ref{tab:h27b} gives the other readings that the protocol named. Ratios can grow with pool size, so a two-seed pool compares only
 with another. m23 reads 1.51 on the A40 pair and 2.51 on the A5000 pair, but each GPU type has only two of these seeds, so the
-gap cannot be pinned on the GPU. Over the six two-seed pools read so far, m23 spans 1.27 to 2.79 and the infraction
+% consistency r19 (2026-12-28): "fresh" added: nine two-seed pools have been read, six of them fresh; on dev seeds 25 and 26 the infraction log reads 2.18 (results/h21/unit-reliance/results.json, pools.*.rows.B3_infraction.ratio)
+gap cannot be pinned on the GPU. Over the six fresh two-seed pools read so far, m23 spans 1.27 to 2.79 and the infraction
 log 1.61 to 2.08. With groups fit once on all five seeds, m23's 1.27 on seeds 27 and 28 becomes 2.11, so m23's low
 reading in H27 goes with the groups refit on that pool (m40 moves the other way, 1.38 to 0.98); that fit includes the
 scored routes, so 2.11 is not a held-out score. The paired gap between 1.27 and 2.18
@@ -1833,7 +1846,8 @@ frames.
 % review 2026-12-24 r51, concern 335: protocol.md, What runs ("The system prompt is one neutral line. The command line itself adds the account's email and the machine details of an empty folder. This is the one change from the caption row"); results/h28/report.md, What this cannot show
 % review 2026-12-24 r52, concern 340: "before any of these frames was exported" stated as fact what code audit r37 lists as unverified (the export job ran on Savio and its log is not in the repository; the local frame copies are dated 01:35:20 to 01:39:20 PT, after the lock at 01:34:46, stat here); the captions are verified: round 1 descriptions 01:40:32 to 01:45:48 (results/h21/code-audit-20261224-r37.md, File times), so "exported" -> "captioned", as in Section 4.1 and checklist item 1
 Its plan, committed on 2026-12-24 before any of these frames was captioned, fixed one primary number, caption minus behaviour on
-all five seeds, and three words for it: ``replicates'' if the interval lies above 0, ``reversed'' if below, and otherwise ``not shown''.
+% consistency r19 (2026-12-28): three -> four words; "untested" under 300 routes, under 2 units, or more than 20% of a unit's failing routes without frames (h28-fresh-captions/protocol.md, The reading, fixed now; read.py, decide()); 963 routes, 7 units and no missing frame, so it did not apply
+all five seeds, and four words for it: ``untested'' if routes, units or frames are too few (they were not), ``replicates'' if the interval lies above 0, ``reversed'' if below, and otherwise ``not shown''.
 The outcomes and the other rows' scores were already known.
 
 \begin{table}[h]
@@ -2192,7 +2206,7 @@ infraction log and their nulls' medians again, with the groups fixed. Post hoc a
 all 12 cells of m23 against behaviour (H21b and H27's two and three seeds, both metrics, with and without seed copies counted
 once), and it is 0.99 to 1.02 times as wide as the lead's: on H27, d is $+0.006$ $[-0.080, 0.035]$ against the lead's $+0.008$
 $[-0.075, 0.039]$, and on H21b, the dev pool that chose m23, $+0.053$ $[-0.012, 0.127]$. Against the infraction log, d is below 0
-only where the lead is too (H27, rank-averaged). A recount on two other random streams agrees (code audit, post hoc). So
+only where the lead is too (H27's two seeds, rank-averaged). A recount on two other random streams agrees (code audit, post hoc). So
 splitting a lead into margins does not narrow it, and the locked reading stays no conclusion.
 % review 2026-12-28 r68, concern 465 (decided: print D61, once, by r64's rule): measured, post hoc, descriptive (D61, protocol ad6b83a5 2026-12-27 20:40:55 PT committed alone, sha256 f3e25084... = results.json protocol_sha256, before run.py e7a7111c 20:42:52 PT; results f4171b47 2026-12-28 02:06 PT, report cad3675b). cells.{h21b,two_seed}.{B3_behaviour,B3_infraction}.{route,any}.{rank_averaged,top10}.coverage.count 391 to 400 of 400, all 16 "overcovers". It bears on "d's interval includes 0 in all 12 cells" above. Reads no H28 file, forms no caption number and leaves out the three-seed pool: not a look at H28's pool, and it does not move the routes-reading floor (31, or 32 with look 26). No code audit of D61 yet
 D61, planned after D60, asks whether that interval can be trusted where the true d is 0: it swaps the two rows' group memberships on randomly chosen pairs, 400 times
@@ -2269,7 +2283,8 @@ the intervals of m40, behaviour and the infraction log include 0. The m23
 result is weak,
 % measured (post hoc, descriptive; D27, protocol 40294856 committed before run.py, results and report 0d35cd8d): three-seed H27 minus full H21b for m23, paired by pair on the same 100 seed-stripped keys, axes fixed, floor recomputed per draw: +0.6706, median +0.5367, [-0.2124, +1.3848], "includes"; against this paragraph's two-seed -0.70 [-1.70, -0.16] the reading "differs"; the comparators differ (67-pair refit draws there, the full pool's own bootstrap with fixed axes here), and both ask whether H27 is outside H21b's noise at matched size (results/h21/h27-three-seed-robust/report.md, Answer and Part A, "Against H21b"; results.json A.rows.m23.three_minus_h21b, read here); review 2026-12-19 r33 fix (c), concern 216 (r32's open item 212)
 and on all three fresh seeds (post hoc, descriptive) its paired gap to the
-full dev pool includes 0 (\ci{+0.67}{-0.21}{1.38}), unlike its post hoc
+% consistency r19 (2026-12-28): the basic interval added: H21b minus three seeds [-1.5536, +0.0436], sign flipped (results/h21/h27-three-seed-bca/report.md, R3 table)
+full dev pool includes 0 (\ci{+0.67}{-0.21}{1.38}; basic $[-0.04, 1.55]$), unlike its post hoc
 % review 2026-12-23 (after r46): D43 printed beside D42 (post hoc, descriptive; protocol 911af721; results/h21/d42-seed-streams/results.json records, recounted here from each stored interval against the truth -0.6706). Refit arm m23, below/above: D42 percentile 30/4, basic 43/9, BCa 36/12 (case 3); D43 35/6, 57/13, 49/15 (case 1). Fixed arm, below/above: D42 8/2, 11/7, 9/10 (no end called); D43 12/0, 17/12, 13/8 (basic and BCa below called). "Below" is this sentence's upper end. The shared stream is not shown to cause the flip: D43's twin with the stream shared gives 16, also case 1. Code audit r36: D42's own 12 becomes 13 or more in 18 of 20 redraws of the outer floors (results/h21/code-audit-20261221-r36.md)
 % review 2026-12-23 r46 fix, concerns 278 and 279: D42 printed (post hoc, descriptive; protocol 201f1bad; results/h21/paired-gap-double-bootstrap/results.json summary.{refit,fixed}.raw.*.rows.m23 and reading.case, read here). Refit arm, 200 outer pools: BCa above 12 (0.060, Bonferroni [0.023, 0.122], 95% [0.031, 0.102]), percentile 4, basic 9; below 30 percentile, 43 basic, 36 BCa, against about 5; case 3. Its gap is H21b minus three seeds, so its "above" is this sentence's lower end and its "below" the upper end. Fixed arm: coverage 0.950, 0.910, 0.905, no end called. It resamples the 100 observed pairs (about 63 distinct per pool), so it is a bootstrap world, not new pools. Seed streams overlap, effect not measured (docs/WHAT_BROKE.md, 2026-12-21). "calibrated" -> "calibrated two-sided coverage": D39 and D41 judge two-sided coverage, D42 also asks both ends (consistency r8, item 3)
 % cite audit r53: Hall and Martin's abstract (OpenAlex W2063869058, fetched 2026-12-27): their approach targets "coverage error or length for confidence intervals" and "leads easily and directly to a very general form of bootstrap iteration"; the words "double bootstrap" are not in it; text closed (OpenAlex closed, no repository copy), academic.oup.com served a bot check (HTTP 403); D42 draws outer pools and builds each interval from inner draws of each (results/h21/paired-gap-double-bootstrap/protocol.md:23-26)
@@ -2581,6 +2596,8 @@ P's $p = 0.43$ fails any level.
 % design: the plan fixes the negative H4 sentence "Driving score on Bench2Drive dropped by more than the 2-point margin (lower bound L)" (docs/prereg-closed-loop.md:192, section 8); measured: Lane P H4 -0.19 [-2.80, 2.40], bound -2.35 (checks-P.json) and -1.39 [-3.81, 1.01], bound -3.42 (checks-P-fixed.json): both point estimates are drops smaller than 2 and both intervals include 0; review 2026-12-11 r18 fix (c), concern 111
 % moved here from Section 5, review 2026-12-24 r48; source tags stay with Section 5's H4 passage (cite audit r15)
 % review 2026-12-24 r52, cite audit r38 R4 (N, item 20): citation added. Re-read here in export.arxiv.org/pdf/2406.03877v3 (fetched 2026-12-24), Sec. 3.3: the speed check "is excluded from the driving score calculation"; App. F, Table 7, the penalties "designed by Leaderboard v2": "Too Slow 0.70"
+% consistency r19 (2026-12-28): the changed phrase of H1's tie sentence (docs/prereg-closed-loop.md, section 8)
+For Lane P's H1 we use the plan's fixed sentence for a tie, but with ``the targeted routes'' in place of its ``held-out Fail2Drive routes'', because they were not held out of discovery.
 In both lanes' H4 our runners keep CARLA Leaderboard~2.0's minimum-speed penalty, which Bench2Drive's own score drops~\citep{jia2024bench2drive}.
 For Lane P's H4 we write that non-inferiority is not shown, in place of the
 plan's fixed sentence that the score ``dropped by more than the 2-point
@@ -2685,7 +2702,7 @@ sample of PlanT's released training set, is a different kind of control.
         % landing of D64, 2026-12-28: 62 -> 63 (only "62" changes here): D64 (protocol 46c6a3e9 2026-12-28 07:38 PT and its correction 56bcea3d 07:50 PT, each committed alone before run.py and test e7c7796f 08:01 PT and results 45a5c2ed 08:16 PT; results/h21/d64-object-words/), printed in Appendix E after H29's dealt-unit checks; its run on H29's drives (h29.txt, 36bfdda1) is a part of the same check; no other protocol.md was added after D63's (git log --since 2026-12-28 04:00 --diff-filter=A, run here), so "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
         % landing of code audit r57, 2026-12-28: 63 stays. The audit rereads D64 and has no protocol.md, so it is named apart beside the rereadings of D46 to D49 and D63 and not counted, as code audit r56 was (tag in Section 4.2). D65's protocol.md (e2befa11) is a draft plan that was not run, so it is no check, reported or not, and "at least ten" stays
         % second reader of look 33, 2026-12-28: D65's power estimate (power.txt, e2befa11) is in neither the 63 nor the ten, but Appendix E counts it as a look and one of its intervals is above 0 for captions, so it is named apart here too
-        The 63 post hoc checks reported here, at least ten more of the dev pool and fresh seeds that are not, H27b's descriptive readings and its recount, H28's secondary, order-free and group-order readings, its recount and audits' rereadings of D46 to D49, D63 and D64, H29's planned secondaries, second count and post hoc list check, and the power estimate of Appendix~\ref{app:h27}, whose plan was not run, add more.
+        The 63 post hoc checks reported here, at least ten more of the dev pool and fresh seeds that are not, H27's intervals beside its ratio, H27b's descriptive readings and its recount, H28's secondary, order-free and group-order readings, its recount and audits' rereadings of D46 to D49, D63 and D64, H29's planned secondaries, second count and post hoc list check, and the power estimate of Appendix~\ref{app:h27}, whose plan was not run, add more.
   % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
   % measured (cite audit r37, Findings 1; recounted r47 from infractions == {outside_route_lanes} in the committed or linked SimLingo routes.jsonl files): test pool 3 of 357, dev pool 3 of 174, two-seed H27 4 of 126; three-seed H27 6 of 188. Fail2Drive's tools/f2d_result_parser.py:15, IGNORED_INFRACTIONS_FOR_SUCCESS = {"min_speed_infractions", "outside_route_lanes"} (read r47). Decision r47: print it, because the rule defines every failing set and a reader who rescores with the benchmark's own script would get slightly different ones
   % review 2026-12-24 r49: H27b 0 of 127, counted the same way from results/savio/f2d-h27/res-s30-31/routes.jsonl (infractions == {outside_route_lanes} among routes with success false); the same count gives 4 of 126, 3 of 357 and 3 of 174 on the other pools
@@ -2700,7 +2717,8 @@ sample of PlanT's released training set, is a different kind of control.
         and nothing was rescored under the parser's rule.
   \item \textbf{Rounding.} The UniAD scores used for the floors are recomputed
         from table values printed to three decimals. Behaviour's gap to the floor
-        ($-0.002$) is within that rounding; about half of the random draws reach
+        % consistency r19 (2026-12-28): "is within that rounding": 0.029 - 0.0306 = -0.0016, and rounding moves 0.029 by at most 0.0005, so the gap stays below 0; the shares are 0.543 (0.586 at the low end) and 0.509 (0.552) (results/h21/chance-floor/report.md, section C); the same line corrected there
+        ($-0.002$) is larger than that rounding but small beside the spread of the random draws: about half of them reach
         its score either way.
   \item \textbf{The caption row's outside model.} The caption row depends on one
         commercial language model, and its advantage may come from what that
@@ -2726,8 +2744,10 @@ sample of PlanT's released training set, is a different kind of control.
         % design: caption row is H25's method with its prompts unchanged (docs/prereg-views.md:26, :109); measured: H25 on H21's 200 SimLingo seed-24 routes, prompts locked before the read, first method above B3 (0.510 against 0.471) but not_ahead by its bar (docs/STATUS.md, 2026-11-13 entry "H24 and H25 are read"; docs/research/experiments/h24-error-aware-grouping/protocol.md:17; docs/research/experiments/h25-caption-cluster/protocol.md:3); review 2026-12-08 r3 fix (d)
         Nor was the caption row picked without any look at SimLingo. It is the
         method of an earlier dev experiment, H25, whose prompts were locked before it ran once
+        % consistency r19 (2026-12-28): H25's rival was the older B3 (src/baselines/behavioral.py), which also reads "the simulator's exact distances" (h24-error-aware-grouping/protocol.md, "A correction shapes the comparison"), not this paper's B3-behaviour; and H25 had a second planned pool, H1's, where it scored 0.161 against 0.184; not_ahead on both (h25-caption-cluster/protocol.md, Result)
         on 200 SimLingo routes of the dev pool (seed 24). There it was the first
-        method to score above behaviour but missed its own bar, and the plan then
+        method to score above an older behaviour baseline that also read the simulator's exact distances to nearby objects (0.510 against 0.471),
+        but it missed its own bar, and on its second planned pool, SimLingo drives with planted camera faults, it scored below that baseline (0.161 against 0.184). The plan then
         added it with its prompts unchanged.
   % measured: cache_pool.py kept ego_speed and step for the first 100 frames, so B3-behaviour's 6-frame window differed from the true one on 645 of 1,185 sprint-pool routes (mostly passes), ending a median of about 10 s early (docs/WHAT_BROKE.md, 2026-11-16 entry "B3-behaviour's approach window sits at frame 100"); fixed at the freeze as a post hoc rival fix, cache_pool.py keeps every frame by default since e5a1a7f (2026-11-16 23:00 PT, tag f2d-freeze-1 at 23:03), before views-prereg-v1 (2026-11-19) (docs/prereg-fail2drive.md:203-211; cache_pool.py:48); rescored on the search's score: B3-behaviour 0.219, "was 0.189 under A2", m23 0.372, delta +0.153 [-0.064, +0.463] (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:953-954; review 2026-12-20 r45, concern 280: was :942-943, re-read here), against +0.183 [-0.035, +0.513] with the old rival (VARIANTS.md:620, the batch-4 m23 row; its rival line, B3-behaviour 0.189, is :615; r45: was :615 alone, re-read here); fixed rival in use: score_simlingo.sh:20 and table.sh:26 read sprint/a3/b3_behaviour.json, transfer-spec.md:51-53 for TF++ and UniAD, the H21b cache keeps 1,492 frames (results/savio/f2d-h21b/pool/cache.npz ego_speed, read here), and no committed command sets --max-frames (git grep); review 2026-12-13 r23 fix (c), concern 150 (r22 open item)
   \item \textbf{The primary rival was fixed after the search.} B3-behaviour cut
@@ -2845,11 +2865,14 @@ sample of PlanT's released training set, is a different kind of control.
         trained but have not been evaluated.
         % measured: power check on SimLingo's test-pool outcomes for Lane P's 34 routes, failure rate 0.585, made 2026-12-04 before the tag because PlanT's outcomes could not be read (results/closed-loop/power/proxy-simlingo-P.json pool_failure_rate; results/closed-loop/README.md); A0 0.880 (score-P.json); review 2026-12-08 r4 fix (d)
         % measured: Lane T stand-in, 27 routes, pool failure rate 0.785 (124 of 158) (results/closed-loop/power/proxy-simlingo-T.json); TF++ A0 0.874 (score-T.json); review 2026-12-09 r11 fix (c): the item named Lane P's check only
-        The only power checks ran before the tag on a stand-in: SimLingo's
+        % consistency r19 (2026-12-28): "none was run on either planner's own outcomes" is out of date: after both lanes were read (caee3cc5 2026-12-06, c7a310c4 2026-12-09), power for a second round was simulated from base TF++'s discovery-pool outcomes on the same 27 routes, 143 of 162 failing (results/closed-loop/r2/power-early.md, 018fa880 2026-12-10)
+        The only power checks for these tests ran before the tag on a stand-in: SimLingo's
         outcomes on the same routes, which fail 58.5\% (Lane P's 34) and
         78.5\% (Lane T's 27) of the time. The released planners failed 88.0\%
         and 87.4\% of their drives, so those checks do not describe these
-        tests, and none was run on either planner's own outcomes.
+        tests. A later check used TF++'s own outcomes on its 27 routes, but it was made after both lanes were read, for a second round that this paper does not report.
+        % consistency r19 (2026-12-28): H5 (docs/prereg-closed-loop.md, section 1): "The H5 all routes step never ran" (docs/JOURNAL.md, 2026-12-10, closed loop round 2; docs/STATUS.md, 2026-12-10); no committed file holds a reproduction rate per target; A1 against A0 is in Tables 6 and 7
+        Of the plan's descriptive H5, only A1 against A0 is reported: the drives of every version on all other Fail2Drive routes never ran, and no reproduction rate per target is recorded.
         % measured: A2 87.1%, A1 83.7%; score-P.json has no A2 - A1 comparison (results/closed-loop/score-P.json)
         % review 2026-12-11 r20 fix (d), concern 125, reapplied 2026-12-12 after d567ae8: the sentence named no lane, and TF++'s arms point the other way: A2 0.7975, A1 0.8123 (results/closed-loop/score-T.json arms.*.failure_rate, read here); score-T.json descriptive holds A1_vs_A0 and A3_vs_A0 only, H2 is A2 vs A3; "Needs an A2-vs-A1 interval, which the plan does not compute" (research/findings.md:91)
         PlanT's caption-targeted arm (87.1\%) failed more often than its generic
@@ -2913,7 +2936,7 @@ Date & Event \\
 2026-11-19 & Planned experiment on single tokens (14 configurations, Appendix~\ref{app:dev}) scored on SimLingo's test pool \\
 2026-11-19 & Comparison plan \code{views-prereg-v1}: three new rows, two UniAD reads \\
 % date: 2026-11-22; 869 routes, 552 failing (docs/JOURNAL.md; comparison-table.md, interim column) -- tag reused from ../main.tex
-2026-11-22 & Interim UniAD read on 869 routes \\
+2026-11-22 & Interim UniAD read on 872 routes (869 scored) \\
 % date: 2026-11-25; job 41710304, 1,198 routes (docs/JOURNAL.md, 2026-11-25; comparison-table.md) -- tag reused from ../main.tex
 2026-11-25 & Final UniAD read on 1{,}198 routes, the result of record \\
 % date: 2026-11-29 first floor; 2026-11-30 refresh to 100,000 draws and one family of 16 (results/h21/chance-floor/report.md; docs/JOURNAL.md) -- tag reused from ../main.tex
@@ -3002,9 +3025,9 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   \code{results/h21/chance-floor/report.md}, \code{results/h27/report.md},
   \code{results/h27b/report.md}, \code{results/h28/}, \code{results/h29/},
   \code{results/closed-loop/score-P.json}, \code{score-T.json} and
-  \code{holm.json}, or, for the floor ratios and
-  retention, computed from the chance-floor files by
-  \code{docs/mock-paper/figures/make\_figures.py}; the post hoc checks and audits come from files under \code{results/h21}, \code{results/h27/fixed-units}, \code{results/h28} and \code{results/h29}. The pooled caption rule is marked as
+  % consistency r19 (2026-12-28): the script stores each row's two floor ratios and no retention (make_figures.py, transfer(); dashboard/src/data/transfer.json); retention is their quotient
+  \code{holm.json}, or, for the floor ratios, computed from the chance-floor files by
+  \code{docs/mock-paper/figures/make\_figures.py} (retention divides two of them); the post hoc checks and audits come from files under \code{results/h21}, \code{results/h27/fixed-units}, \code{results/h28} and \code{results/h29}. The pooled caption rule is marked as
   % fact check 2026-12-25 (F5): "from their own reports under results/h21/ (one, fixed-units, under results/h27/)" named one check outside results/h21/ and missed two H28 looks under results/h28/: its second round, one of the 49 since r50 (main.tex:2249 tag), which has no report of its own (plan docs/research/experiments/h28-fresh-captions/second-round.md; numbers results/h28/round2/read-*.json and results/h28/report.md), and its order-free check, post hoc with no plan (results/h28/check.md: "Every new number here is post hoc"; check.json, order-free-*.json)
   awaiting confirmation (\code{docs/prereg-views.md}, record after the tag).
 
@@ -3035,9 +3058,11 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   % measured: on SimLingo it matched coverage, 7 units and B3-infraction only; the other six SimLingo rows "Their axes are not here" (results/h21/rescore-final/report.md:52-61, :94); review 2026-12-09 r8 fix (b), concern 49
   \item[] Justification: The rows, units, score, intervals and decision rule are
   given in Section~\ref{sec:setup} and fixed in \code{docs/prereg-views.md} and
+  % consistency r19 (2026-12-28): "are only in those plans": prereg-views.md only points to H25's workflow.js and to transfer-spec.md, and prereg-closed-loop.md, section 3, gives the caption arm's specs as sha256 hashes ("kept off this public repo"); the hazard arm's are in results/closed-loop/hazard/
   \code{docs/prereg-closed-loop.md}. But the caption prompts, the sparse
-  dictionary's settings and the scenario specs are only in those plans, not in
-  the paper, and the independent rescore has checked only SimLingo's coverage,
+  dictionary's settings and the hazard arm's scenario specs are only in the repository (\code{f2d-views-caption/api.py},
+  \code{f2d-dev-simlingo/transfer-spec.md}, \code{results/closed-loop/hazard/}), not in
+  the paper; the caption arm's specs are not public, and the closed-loop plan gives only their hashes. The independent rescore has checked only SimLingo's coverage,
   units and infraction-log score; the other SimLingo rows' groups and the UniAD
   and pooled files have not reached it
   (\code{results/h21/rescore-final/report.md}, ``Not checked, and why'').
@@ -3113,7 +3138,8 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   % landing of D63, 2026-12-28: 61 -> 62 (only "61" changes here): D63 (protocol 27d75982, after D62's; results/h21/d63-dealt-units-null/), printed in Appendix E's H29 paragraphs; no other protocol.md was added after D62's (git log --since 2026-12-24 18:00 --diff-filter=A, run here), so "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
   % landing of the check of H29's rehearsal, 2026-12-28: 60 -> 61 (only "60" changes here): results/h29/rehearsal-check (post hoc, no protocol; 5d45aab2, 8481dac3 and 6e2c34c6 at 03:56 PT, the run on H29's drives dfdee511 04:28 PT), printed in Appendix E's H29 paragraph; no protocol.md was added after D62's (git log --since 2026-12-24 18:00 --diff-filter=A, run here), so the uncounted are still r54's eight plus D56 and D58 and "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
   % landing of D64, 2026-12-28: 62 -> 63 (only "62" changes here): D64 (protocol 46c6a3e9 2026-12-28 07:38 PT and its correction 56bcea3d 07:50 PT, each committed alone before run.py and test e7c7796f 08:01 PT and results 45a5c2ed 08:16 PT; results/h21/d64-object-words/), printed in Appendix E after H29's dealt-unit checks; its run on H29's drives (h29.txt, 36bfdda1) is a part of the same check; no other protocol.md was added after D63's (git log --since 2026-12-28 04:00 --diff-filter=A, run here), so "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
-  The 42 final intervals, those of the 63 reported post hoc checks and at least ten unreported ones, H27b's, H28's and H29's are not
+  % consistency r19 (2026-12-28): H27's added: its read has six row-minus-behaviour intervals (results/h27/read.json; Table tab:h27) and is not one of the 63; same change in Appendix G
+  The 42 final intervals, those of the 63 reported post hoc checks and at least ten unreported ones, H27's, H27b's, H28's and H29's are not
   corrected for each other (Section~\ref{sec:discussion}). The rule that reads Finding~1's intervals has no measured rate of false
   alarms on the three test pools; on H28's and H29's drives that rate was well above the nominal 2.5\% (post hoc, Appendix~\ref{app:limits}).
   % review 2026-12-28 r69, concern 469: the item named no false-alarm rate. measured, post hoc: 69 of 600 and 96 of 200 (results/h29/rehearsal-check/h28-pools.txt and h29-pool.txt, line 1)
@@ -3134,14 +3160,16 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   project's records give partial spend in Savio service units (SU), measured:
   4{,}227 SU for SimLingo's test pool and about 1{,}590 SU (54.1 GPU-hours) for
   TF++'s (\code{docs/JOURNAL.md}, 2026-11-09 and 2026-11-10); about 17{,}800 SU
-  for UniAD's first arrays by 2026-11-18 (\code{docs/JOURNAL.md}, 2026-11-18);
+  % consistency r19 (2026-12-28): "for UniAD's first arrays" -> all jobs: "607 GPU-h, about 17,800 SU (measured, all UniAD Savio jobs to date)" (docs/WHAT_BROKE.md, 2026-11-18)
+  (607 GPU-hours) for all UniAD jobs by 2026-11-18 (\code{docs/WHAT\_BROKE.md}, 2026-11-18);
   1{,}100 SU for the dev pool's seeds 25 and 26; and 7{,}307 SU on one account by
   2026-12-07, before H27 drove
   (\code{docs/research/experiments/h27-fresh-seeds/protocol.md}). The costs of H27
   and H27b are recorded only as estimates (about 1{,}650 and 800 SU). H29's drives used 446.5 core-hours, about 1{,}640 SU (estimate). H28's and H29's model calls have no recorded cost. Lane T's six fine-tunes
   took 6{,}187 to 6{,}396\,s of wall time each on A40 GPUs
-  (\code{results/closed-loop/freeze-T.md}). The UniAD caption job
-  cost \$1.93 in model calls (\code{docs/research/comparison-table.md}). No
+  (\code{results/closed-loop/freeze-T.md}). UniAD's captions
+  % consistency r19 (2026-12-28): $1.93 is the final read's 285 new descriptions only; the other 552 and the interim's grouping runs cost "about $6.30" (docs/JOURNAL.md, 2026-11-22 interim entry; docs/research/comparison-table.md:21-22)
+  cost about \$6.30 in model calls at the interim read (\code{docs/JOURNAL.md}, 2026-11-22) and \$1.93 more at the final one (\code{docs/research/comparison-table.md}). No
   committed record gives a total across accounts, the closed-loop lanes' total cost,
   memory or run times per experiment.
 
@@ -3191,8 +3219,10 @@ tags, \code{closed-loop-freeze-P} (15:16 PT that day) and
   and the language model by its announcement page; the paper states no asset's licence
   outside this item.
   % fact check 2026-12-25 (F5): "states no licence outside this item" was wrong: item 5 states the study repository's own MIT licence (main.tex, Open access item; LICENSE); no existing asset's licence is stated outside this item (grep of the non-comment lines), and item 13 says the repository is not offered as an asset
+  % consistency r19 (2026-12-28): the terms of use added: "Models must not use the routes, scenario definitions, or assets introduced in Fail2Drive for training or fine-tuning" (Fail2Drive, Sec. 3.2, quoted in docs/step0-trackA-findings.md, A2; LICENSE); audits: results/closed-loop/audit/P.json and T.json, both passed
   The project records Fail2Drive as MIT
-  (\code{docs/step0-trackA-findings.md}), SimLingo's code as Apache-2.0 and its
+  (\code{docs/step0-trackA-findings.md}), with the rule that its routes, scenario definitions and assets are not used for training,
+  which both lanes' training data were audited against (Appendix~\ref{app:limits}); SimLingo's code as Apache-2.0 and its
   dataset under a Wayve non-commercial licence
   (\code{upstream-99p/docs/MASTER\_HANDOFF.md}). The assets' own pages (read 2026-12-23) give
   CC~BY-NC-ND for Bench2Drive's code and assets, MIT for CARLA's code and CC~BY for its assets,
