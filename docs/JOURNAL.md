@@ -3,6 +3,86 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — D62: the rival's wasted places matter less on the SimLingo drives
+
+A method hands in a ranked list of groups of failures, and the score counts its first ten. H29 (below) found that four of the main rival's ten
+places add almost nothing, and that the caption method's lead there needs them. The rival, B3-behaviour, groups failures by the car's logged speed and
+infractions. D62 asks the same on the five SimLingo pools stored here, for every method compared there
+([report](../results/h21/d62-wasted-list-places/report.md), [plan](research/experiments/d62-wasted-list-places/protocol.md) committed first,
+measured, after the fact and descriptive). One rule for all rows drops a group that nearly copies an earlier one or holds a single route.
+
+- **Counts.** B3-behaviour wastes 1, 1, 2, 2 and 4 of its ten places. The infraction log wastes 0 to 3, the search method m40 0 or 1, and m23 and the captions none.
+- **Leads.** They move by -0.014 to +0.008, where H29's moved by -0.045. One of 18 leads over B3-behaviour changes word: the infraction log's on seeds 30 and 31,
+  now +0.031 [-0.001, 0.068]. A second reader's recount matches every number. It also found one word that needs more random draws than the planned 2,000:
+  m23's lead on seeds 27 to 29 falls from +0.085 to +0.079, but its lower end goes from -0.041 to about 0 (just above it in 40,000 draws). That is
+  not evidence for m23. H28's caption lead falls from +0.021 to +0.007 [-0.029, 0.049]. It already included 0. No lead over the infraction log
+  changes word, and no locked result changes.
+- **A fragile spot.** On the locked score, captions on seeds 30 and 31 are the only caption lead above 0 on H28's fresh SimLingo pools. It stays above 0 under the main rule, but not
+  with a looser meaning of "copy" (overlap above 0.80) or with the second set of descriptions.
+- **Two surprises.** An earlier checker had seen +0.037 on seeds 27 to 29, and this run gives +0.045. One overlap there is exactly 0.95, and "above 0.95" keeps the group
+  while "0.95 or more" drops it. Also, a group with one route can match a small failure type perfectly in some random draws, which had pulled the lower
+  ends down on two pools.
+- **Left open:** the three test pools, where captions lead. Their group files are with Chris.
+- **Where it went.** `research/findings.md` has one paragraph on it, and Appendix E of the mock paper has a few sentences. So the paper now prints 60 checks made
+  after a result was seen, and at least ten more are not reported. The landing added one fact to the proposed sentences: the second set of descriptions'
+  lead on seeds 30 and 31, which the paper prints as above 0, includes 0 under the rule (+0.042 [-0.004, 0.098]). D62 is also the 27th analysis that looked at H28's
+  drives after H28's result. Its row went into the list of such looks ([review r68](../results/h21/review-20261228-r68.md), section 3) before the paper printed any of its numbers.
+
+## 2026-12-28 — Review round 68: the mock paper now states the limits of the fresh TransFuser++ result
+
+An agent read the mock NeurIPS paper as a hostile reviewer. It was the first review since H29 entered the paper. H29 is the locked test in which
+the caption method (failures grouped by descriptions of the camera images) beat B3-behaviour (failures grouped by speed and logged
+infractions) again on fresh TransFuser++ (TF++) drives. The [report](../results/h21/review-20261228-r68.md) lists 13 new concerns, 455 to 467,
+and what was done about each. No analysis was run and no new number was computed.
+
+- **The abstract was not fair, and it is now.** It gave H29's lead, +0.093 [0.035, 0.146] (measured), without its two limits. First, the lead
+  includes 0, +0.048 [-0.033, 0.126] (measured, looked at after the result), when four groups that add almost nothing are taken out of B3-behaviour's
+  list of ten. Second, on the paper's score, the caption method is not shown to rank above the simulator's infraction log on any single driving model. The abstract
+  and Section 4.1 now give both limits, and the summary of Finding 1 gives the second.
+- **The largest open weakness is in the older results.** The same rule made B3-behaviour's list on the three test pools behind Finding 1.
+  Nobody has counted the wasted groups there, so nobody knows how much of that lead rests on them. The paper now says so. The count
+  needs group files that only Chris's account holds.
+- **One factual error is fixed.** The paper said that later tests repeat the lead on UniAD, the driving model that was kept unseen. They repeat the lead
+  on TF++, and no later test covers UniAD.
+- **D61 is printed.** It is the simulation of whether the interval for the margin difference can be trusted. With it the paper counted 59 checks made after
+  a result was seen, and at least ten more that it does not report. D62 (above) makes that 60.
+- **One more analysis of H28's drives is counted.** H28 is the earlier locked test on SimLingo, whose word is `not_shown`. A rehearsal for H29 had used
+  its drives, so the paper's count went from "at least 25" analyses to 26. D62 (above) makes that 27. H28's word does not change.
+- **A second reader found one gap.** On H28's drives two other cuts of the score put captions above the infraction log and one puts them below
+  (measured, looked at after the result). The paper named only one of the three. It now gives all three.
+- **The review scores do not move:** 4 of 10 overall, borderline reject (the agent's judgment). H29 is a real gain, but its own check raised a doubt about the main
+  rival's list.
+- **Build (measured).** 33 pages, no undefined reference and no overfull line. The main text still ends at the foot of page 9, and that page has no free line left.
+
+**Left open for round 69:** the count of wasted groups on the test pools, the three parts of H29 that need Chris's files, a code audit of D61, and
+one puzzle. On made-up drives with no signal, H29's random-group rehearsal said `replicates` 20 times out of 20, and no committed file
+says why. On real drives it never did.
+
+## 2026-12-28 — Cite audit r56: Domino, Spotlight, George and FACTS, one sentence corrected
+
+A cite audit round checks that each paper the NeurIPS mock paper cites says what our sentence claims it says. Each round
+takes the four uses whose sources were read longest ago. Round 55 named this round's four, all in the related-work paragraph
+on slice discovery (methods that find groups of inputs on which a model does badly): Domino, Spotlight, George and FACTS
+([report](../results/h21/cite-audit-20261228-r56.md)).
+
+- **One sentence about Domino was only partly right.** We said Domino was tested on "1,235 settings whose ground-truth slices were
+  generated by a program". The 1,235 settings were made by a program, but the slices (the known groups that the method must find
+  again) come from labels and metadata that the datasets already had. Rounds 13 and 42 had passed this sentence on quotes that
+  speak of generated settings, not generated slices.
+- **The fix is applied.** The new wording is "1,235 program-generated settings whose slices are known from labels"
+  ([patch](../results/h21/cite-audit-20261228-r56.patch)). It went into the paper when this round's branch was landed, and the PDF was rebuilt.
+  The wording changes page 2 only, and the main text still ends on page 9 (measured).
+- **The other claims hold:** Domino uses cross-modal embeddings (joint embeddings of images and text, for example), Spotlight is a general
+  method, George targets hidden subclasses, and FACTS looks for slices where a model underperforms.
+- **What was read.** George's published paper was read this time. Its abstract gives a gain of up to 14 points where the later arXiv
+  version gives 22; our paper prints neither. For the other three the publishers' sites refused the request, once each, so the
+  arXiv versions were read and the published texts are marked unverified.
+- **All four bib entries match** Crossref, OpenAlex, arXiv or the NeurIPS proceedings page.
+- **Round 57 takes** InfEmbed, PlaneSpot, B2T, and the sentence on inspecting and steering features that cites Dr. VLA. Round 55's list
+  had left that last one out.
+
+No citation was added or changed since round 55's base.
+
 ## 2026-12-28 — H29: the caption method beats behaviour again on fresh TransFuser++ drives
 
 The study's main finding is that failures group better by descriptions of the camera images (the caption row) than by the car's logged

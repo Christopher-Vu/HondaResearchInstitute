@@ -185,6 +185,9 @@ The recount and its 40,000-draw streams were added by the second reader.
 
 ## Proposed, not applied
 
+This was the state of D62's own branch. Both were applied when it landed on 2026-12-28: the findings line in 2d35e6c6, and the mock paper's sentences in
+ae04ebf6, reworded, with one fact added from section 2 (the second set of descriptions on seeds 30 and 31).
+
 **One line for `research/findings.md`** (Finding 1, after the H29 lines):
 
 > Post hoc (D62, protocol 7a91cbdc, measured, `results/h21/d62-wasted-list-places/report.md`): by the same rule B3-behaviour wastes 1 to 4 of its ten places on the
