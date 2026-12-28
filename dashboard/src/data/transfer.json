@@ -113,6 +113,7 @@
     "minusBehaviour": [0.093, 0.035, 0.146],
     "secondRound": [0.093, 0.034, 0.143],
     "minusInfraction": [0.050, -0.006, 0.094],
-    "randomTypes": { "source": "results/h29/rehearsal-check/h29-pool.txt", "tries": 200, "replicates": 160, "highestLead": 0.0751 }
+    "randomTypes": { "source": "results/h29/rehearsal-check/h29-pool.txt", "tries": 200, "replicates": 160 },
+    "matchedRandomTypes": { "source": "results/h29/rehearsal-check/h29-matched-deal.txt", "tries": 10000, "reachTheLead": 4 }
   }
 }

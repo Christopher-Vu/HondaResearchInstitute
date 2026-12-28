@@ -89,9 +89,19 @@ test("the caption read on fresh TransFuser++ seeds matches the H29 result file",
 });
 
 test("the random failure types on the fresh TransFuser++ drives match the check's output", () => {
-  const { source, tries, replicates, highestLead } = data.captionFreshTfpp.randomTypes;
+  const { source, tries, replicates } = data.captionFreshTfpp.randomTypes;
   const line = readFileSync(new URL(`../../${source}`, import.meta.url), "utf8").split("dealt again into units of the real sizes")[1];
-  const [, word, total, lead] = line.match(/`replicates` (\d+), .*? of (\d+);.*\(highest \+([\d.]+)\)/);
-  assert.deepEqual([replicates, tries, highestLead], [word, total, lead].map(Number));
-  assert.ok(highestLead < data.captionFreshTfpp.minusBehaviour[0]);
+  const [, word, total] = line.match(/`replicates` (\d+), .*? of (\d+);/);
+  assert.deepEqual([replicates, tries], [word, total].map(Number));
+});
+
+test("the stricter random failure types match the share in the matched deal's output", () => {
+  const { source, tries, reachTheLead } = data.captionFreshTfpp.matchedRandomTypes;
+  const output = readFileSync(new URL(`../../${source}`, import.meta.url), "utf8");
+  const locked = output.split("minus B3_behaviour, rank_averaged")[1];
+  const cells = locked.split("\n").find((line) => line.startsWith("| this pool | caption |")).split("|").map((cell) => cell.trim());
+  const [, share] = cells[11].split(", ");
+  assert.equal(Number(output.match(/(\d+) deals\./)[1]), tries);
+  assert.equal(cells[3], `+${data.captionFreshTfpp.minusBehaviour[0].toFixed(3)}`);
+  assert.equal(((reachTheLead + 1) / (tries + 1)).toFixed(4), share);
 });
