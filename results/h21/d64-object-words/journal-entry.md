@@ -12,10 +12,13 @@ To see what luck gives, the failing routes were handed out to the failure types 
 - **Those words still matter most.** Without them, the distance to random types falls from 0.050 to 0.035. Taking out as much other text costs that much in only 3 of 1,000 tries. And the cut words alone, 14 of the 87 words in a description, do as well as the whole text.
 - **What is left may be the road.** Every route also has a twin without the object. The describer never saw an object there, and yet descriptions of twins that belong to one type are alike too. That read rests on 21 pairs of routes. A list built only from speeds and crash
   logs, with no words at all, follows the types as well. So this does not show that the descriptions explain the failure.
+- **It is not just left-over hints of the object, as far as words can show.** A second reader also cut every word that is more frequent when the object is there, more than half of the left-over vocabulary. The groups still follow the types. This was added after the result was known.
 - **Smaller pools are less clear.** On seeds 27 to 29 alone the first set of descriptions does not show the link, and the second does.
 - **Why captions beat the older method stays open.** These simple word groups do not show that lead, even with every word in place.
 
 **A critic changed the plan before the run.** The first draft would have called the result a clear yes without saying that a list without words follows the types too, and its cut also took words that it promised to keep. The final plan, the program and its tests were committed before any score.
 
-**Left to do.** A second reader must recount the numbers with a program of their own, as the plan asks, before this is merged. Then the main session can run one command, once, on the private TransFuser++ drives of H29. It prints totals only and was tested on H28's files and on made-up drives. The report proposes text for the
-paper and the findings, and none of it is applied.
+**A second reader recounted it** with a program of their own ([program](../results/h21/d64-object-words/second_read.py), [output](../results/h21/d64-object-words/second-read.txt)). All numbers come back but those of one text, and the answer is the same. That text is the
+shortest one, where whole parts of a sentence are cut. Its groups change when the numbers change in the 15th digit, so its result with the first descriptions cannot be read. The report had read it, and now says so. No answer used it.
+
+**Left to do.** The main session can run one command, once, on the private TransFuser++ drives of H29. It prints totals only and was tested on H28's files and on made-up drives. The report proposes text for the paper and the findings, and none of it is applied.

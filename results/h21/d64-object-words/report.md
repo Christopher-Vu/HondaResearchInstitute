@@ -2,13 +2,16 @@
 
 **Post hoc and descriptive.** The words for things and vehicles were cut from H28's stored descriptions, the rest was sorted into ten groups by one fixed rule, and those groups were scored like the caption row.
 
-1. **No, it is not only the object's name.** On H28's primary pool (seeds 27 to 31) groups made from the rest still follow the failure types: they score 0.137, against 0.102 on average with dealt types, and none of 10,000 deals reaches their score.
+1. **Yes. The object's name is not the only link.** On H28's primary pool (seeds 27 to 31) groups made from the rest still follow the failure types: they score 0.137, against 0.102 on average with dealt types, and none of 10,000 deals reaches their score.
 2. **But the object's words matter more than other words.** Without them the margin over dealt types falls from 0.050 to 0.035. Only 3 of 1,000 random cuts that remove as much text cost that much. The plan's word is **`both`**, and a second set of descriptions gives the same word.
 3. **The object's words are also enough on their own.** They are 14 of 87 words per description, and groups made from them alone score as well as groups made from the whole text (margin 0.049 against 0.050).
-4. **The rest need not be about the failure.** It may be the road, the traffic, or a trace of the object that the word list misses. A list that uses no words at all, B3-behaviour, has a margin of 0.047. Descriptions of the same routes *without* the object are also alike within a type (share 0.010, 21 pairs).
+4. **The rest need not be about the failure.** It may be the road, the traffic, or a trace of the object that the word list misses. A trace is not needed for the link, as far as words can show it: the second reader also cut every word that is more
+   frequent when the object is there, and the groups still follow the types (section 3). A list that uses no words at all, B3-behaviour, has a margin of 0.047. Descriptions of the same routes *without* the object are also alike within a type (share 0.010, 21 pairs).
 5. **Why captions win stays open.** On H28's primary pool their lead is not shown in the first place. On seeds 30 and 31, where it is, these word groups do not show it even with the full text: `lead cannot be read`.
 
 **The smaller pools are less clear.** On seeds 30 and 31 the rest follows the types in every read. On seeds 27 to 29 it is not shown to with the first descriptions (share 0.127) and it does with the second (0.033). H29's private drives were not read here. The command for them is tested, below.
+
+A second reader recounted D64 with a program of their own (`second_read.py`) and corrected this report. The changes are listed under Departures. No word and no value in `results.json` changed.
 
 **No locked word changes:** H28 stays `not_shown`, H29 stays `replicates`, and m23 stays frozen. Nothing is chosen. These groups are a tool to look at a fixed row and enter no comparison table. No correction is made for the number of values looked at.
 
@@ -30,16 +33,19 @@ Seeds 27 to 31: 963 routes, 315 failing, 7 units, 40 failing pairs behind them. 
 | Object words alone | 14.0 | 0.155 | 0.106 | +0.049 | 0.0001 | -0.002 [-0.020, 0.016] | +0.055, 0.0001 | +0.015 [-0.014, 0.030] |
 | **Rest** | 73.3 | 0.137 | 0.102 | **+0.035** | **0.0001** | -0.021 [-0.052, -0.0001] | +0.026, 0.0002 | -0.022 [-0.046, -0.006] |
 | Rest with traffic (vehicles stay in) | 81.4 | 0.124 | 0.101 | +0.022 | 0.0007 | -0.034 [-0.052, -0.014] | +0.026, 0.0003 | -0.027 [-0.053, -0.014] |
-| Rest by clause (whole stretches go) | 23.2 | 0.091 | 0.087 | +0.005 | 0.106 | -0.067 [-0.097, -0.040] | +0.013, 0.0016 | -0.058 [-0.092, -0.042] |
+| Rest by clause (whole stretches go; hangs on rounding, see below) | 23.2 | 0.091 | 0.087 | +0.005 | 0.106 | -0.067 [-0.097, -0.040] | +0.013, 0.0016 | -0.058 [-0.092, -0.042] |
 
 - **The plan's sentence for `both`:** groups made without the words for things and vehicles show a link to the failure types, and losing those words costs more than losing as much other text.
 - **The tool is close enough to the caption row.** The full text follows the types, and its margin is more than half of the row's (the plan's anchor). Full text minus caption row is -0.010 [-0.027, 0.020]. The two sort the drives alike to 0.52 (adjusted Rand index, 1 is
   the same sorting), and the row's own six runs agree to 0.76.
 - **The cost of the cut.** Random cuts take words that are not listed until as much text weight is gone (0.248 of it, the real cut 0.247). Their mean margin is +0.054, and 3 of 1,000 are at or below the rest's (cut share 0.004). With the second descriptions none is.
 - **Whether the fall holds for other pairs is on the edge.** The stored interval of rest minus full text ends at -0.0001. In 3 of 4 other random streams it ends just above 0, at +0.0006 to +0.0015 (`recount.txt`). With K-means seeds 6 to 11
-  (-0.030 [-0.047, -0.005]) and with the second descriptions it stays below 0 in every stream. The word does not use this interval.
-- **Differences of about 0.01 say nothing.** Other K-means seeds alone move the full text's margin from 0.050 to 0.059. The rest *with* traffic holds more words than the rest and scores lower with seeds 0 to 5, but not with seeds 6 to 11 (0.031 against 0.030).
-- **The rest by clause** follows the types with the second descriptions and not with the first. By the plan this counts one way only: for the first descriptions nothing follows, because three quarters of the text are gone.
+  (-0.030 [-0.047, -0.005]) and with the second descriptions it stays below 0 in every stream. With 10,000 other draws in place of 2,000 it is [-0.053, 0.0005] (`second-read.txt`), so for the first descriptions and seeds 0 to 5 **the fall is not
+  safely shown for other pairs**. The word does not use this interval.
+- **Differences of about 0.01 say nothing.** Other K-means seeds alone move the full text's margin from 0.050 to 0.059. The rest *with* traffic holds more words than the rest, and its margin is smaller with seeds 0 to 5 (0.022 against 0.035) but not with seeds 6 to 11 (0.031 against 0.030).
+- **The rest by clause cannot be read with the first descriptions.** The stored share is 0.106. But a change of the weights by 1e-15 of their size, which is rounding error, gives other groups for this short text: over 20 such changes the share runs from 0.017 to 0.216
+  and is at 0.05 or less 5 times (with K-means seeds 6 to 11, 9 times). With the second descriptions it follows the types in 39 of 40. So there the link does not hang on words that stand beside the object. The cause was not pinned down; 9 of the 315 texts are empty, which makes
+  exact ties. The other four texts give the same groups in all 20, on every pool (`second-read-rounding.txt`). No word of the plan uses this text.
 
 ## 2. All pools
 
@@ -62,7 +68,9 @@ Margin and share for each text. The last two columns: the cut share, and how oft
 
 - **Words by the plan:** `both` on 27 to 31 with either set of descriptions. On 27 to 29 `cannot tell` with the first descriptions, because a half-strength link would often be missed there, and `both` with the second. On 30 and 31 `cannot tell` with the first,
   because the two sets of K-means seeds give different words, and `both` with the second.
+- **The fall from the full text to the rest is not shown for other pairs** (the plan's fixed addition) on seeds 27 to 29 with the second descriptions (-0.024 [-0.049, 0.005]) and on seeds 30 and 31 with either set (-0.013 [-0.045, 0.012] and -0.028 [-0.053, 0.010]), K-means seeds 0 to 5.
 - **The last two pools add up to the first.** They are not further results, and they decide nothing.
+- **The column "Rest by clause" hangs on rounding** in all 12 rows: from the same texts the lowest and the highest share of 20 differ by a factor of 3 to 280, and in 9 rows they lie on both sides of 0.05.
 - **Top-10,** the best match in any order, gives the same picture on seeds 27 to 31: margins +0.127 for the full text, +0.156 for the object words and +0.075 for the rest (share 0.0001 each).
 
 ## 3. Is it the road, or a trace of the object?
@@ -79,6 +87,10 @@ A read without groups: how alike are the rests of two failing pairs of one type 
 | 30 and 31 | second | 0.281, 0.252, 0.0002 | 0.296, 0.268, 0.086 | 13 |
 
 - **On the deciding pool,** in the plan's words: descriptions of the same routes without the object are also alike within a type. So the road, the traffic or what the car did there can make such a link without a trace of the object. This shows that they *can*, and not that they make all of the rest's link.
+- **Is a trace of the object needed? No sign of it (second reader, added after the result, seeds 27 to 31).** Some words that the list leaves in are far more frequent when the object is there. So the second reader cut those too, by one rule that knows no types: every stem that stands in
+  a larger share of the drives with the object than of the base-twin drives, however small the difference. That takes 364 of the rest's 659 stems and 0.47 of its weight. The groups still follow the types with both sets of descriptions and both sets of K-means seeds: margins +0.012 to +0.032, shares 0.0001 to
+  0.0120. With only the clearly more frequent stems cut, the shares are 0.0001 to 0.0005. **Two limits.** With the second descriptions the wide cut costs more than nearly all random cuts of equal weight (6 and 1 of 200 are as low), so there such words carry part of the link. And a trace in words
+  that are as frequent without the object would stay (`second-read-attack.txt`).
 - **The road is a likely part of it.** Pairs of one type share the base scenario in 35% of cases, against 2% for other pairs (code audit r56, measured). That is not a leak. It belongs to the rest.
 - **The twin read is thin.** It rests on 21 pairs, and on seeds 27 to 29 it shows nothing.
 - **On seeds 27 to 29** the rests are alike within a type (0.0008) although ten groups do not pick it up with the first descriptions. So finding nothing with groups there does not mean that nothing is there.
@@ -99,7 +111,7 @@ Lead with its interval, then its matched share. K-means seeds 0 to 5.
 
 - **By the plan the lead is read only if the full text's lead is shown,** by its interval and its share. It is not on any pool, so the word is `lead cannot be read`. On seeds 30 and 31 the word groups lose most of the caption row's lead even with every word in place.
 - **The object words alone lead behaviour once,** on seeds 30 and 31 with the second descriptions (+0.039 [0.012, 0.096]). With the first descriptions they do not (+0.006). It decides nothing.
-- **The rest never leads behaviour** (seeds 0 to 5: -0.024 to +0.004). This is no evidence that the captions' lead comes from the object, because the full text does not show the lead either.
+- **The rest is never shown to lead behaviour** (seeds 0 to 5: -0.024 to +0.004, every interval includes 0). Neither is the rest with traffic (-0.023 to +0.017), nor the rest by clause (-0.064 to -0.027). This is no evidence that the captions' lead comes from the object, because the full text does not show the lead either.
 
 ## Checks
 
@@ -118,13 +130,16 @@ Lead with its interval, then its matched share. K-means seeds 0 to 5.
 | K-means seeds 6 to 11 give the same word | yes, except on seeds 30 and 31 with the first descriptions |
 | The second descriptions give the same word | yes on the deciding pool |
 | `recount.py`: same author, nothing imported from the repository, own deals and draws | every score and likeness within 5.6e-17, every share on the same side of 0.05; 2 and 0 of 300 own random cuts at or below the rest's |
-| **A second reader's own program** | **Not done. The plan asks for it before anything is landed** |
+| **The second reader's own program** (`second_read.py`, nothing imported from the repository; own word rule, text weights, scorer, deals, draws, random cuts and likeness) | on the plan's random streams every score, margin, share, interval, cut share, likeness and word is equal within 1.7e-16, on all pools, apart from the rest by clause. With 100,000 other deals no share changes its side of 0.05; 5 of 1,000 other random cuts are at or below the rest's |
+| The same texts with weights changed by 1e-15 of their size, 20 times (second reader) | four texts: the same result every time. **The rest by clause fails:** other groups, and in 9 of 12 rows shares on both sides of 0.05 |
 
 ## H29's private drives: the command is ready and was not run there
 
 - **What was tested.** The plan's command ran on H28's pools of seeds 27 to 31 and of seeds 30 and 31, laid out like H29's folder (`pool/`, `a1/`, `a2/`). It gave the same scores and words as the main run, with other random streams, in 4 and 2 minutes. No H29 file was opened.
 - **What it prints:** totals only, all at the end. If the pool does not give H29's known line, or a second process gives other groups, it stops and says so without a D64 number. Tests run it on made-up drives with marked types, routes, group names and words, to the end and into
   four crashes, and look for the marks. On real H28 files three broken inputs gave only the kind of error.
+- **The second reader** ran it on H28's seeds 30 and 31 too: totals only, the main run's word, and with another pool's check line it stops without a number.
+- **The line "rest by clause" may hang on rounding there as well.** Its sentence is to be quoted only with that warning. No word uses it.
 - **How to read it** is fixed in the plan ("H29's private drives") and is not changed here. It is to be run **once**, by the main session, after this report is public:
 
 ```bash
@@ -136,7 +151,7 @@ export OMP_NUM_THREADS=2 PYTHONPATH=src; D=~/autoresearch-local/data/results/h29
 ## Guesses against results
 
 - **Right:** the anchor holds (70%); `both` was the likeliest word for the author (40%) and for the critic (35%); the second descriptions give the same word (65%); the twin likeness is at 0.05 or less (55%).
-- **The rest by clause follows the types** had 35%. It does not with the first descriptions, as guessed, and does with the second.
+- **The rest by clause follows the types** had 35%. With the first descriptions this cannot be read (rounding), and with the second it does.
 - **Open:** H29 gets the same word as H28 (45%).
 
 ## Choices that the plan left open
@@ -154,12 +169,14 @@ All were in the committed code before any score existed.
   description. The output is from the third start, on the committed code.
 - **Three processes and not two:** one that waits and two that work, for 573 seconds.
 - **The second process repeats** the groups of all five texts, both sets of K-means seeds and the first ten random cuts, and not all 1,000 cuts.
+- **Corrected by the second reader:** the first sentence answered another question than the title; "scores lower" stood beside margins; "never leads" stood beside +0.004; the plan's sentence on the fall was missing for the smaller pools; the clause text was read as if its groups could be
+  repeated; and the cut of the object's traces is new. No code and no stored number changed.
 - **Added after the output:** `recount.py`, and one change to the private command (3a428f2b). It printed the two likeness values beside their shares. The plan allows the shares only. No stored number changed.
 
 ## What this cannot show
 
 - **How the language model used the text.** It was told to group by cause. A link in the rest shows that the description carries it, and not that the caption row used it.
-- **That the link in the rest is about the failure.** It may be the road, the traffic, or a trace of the object such as "stuck". The describer saw the object when it wrote every word, except for the base twins.
+- **That the link in the rest is about the failure.** It may be the road, the traffic, or a trace of the object in words that are as frequent without it. The describer saw the object when it wrote every word, except for the base twins.
 - **How much each part adds.** The object words alone do as well as the full text, and the rest keeps half to two thirds of its margin on the deciding pool. The two overlap, so the margins do not add up.
 - **That the cut removes the unseen object alone.** The listed words name ordinary things too, and the cut takes most of the traffic (critic's counts in the plan).
 - **What a describer would write if the object were not in the picture.** That needs new descriptions.
@@ -173,7 +190,7 @@ All were in the committed code before any score existed.
 > Do captions win only because the describer names the inserted object that defines each failure type? For the match with the types: not only, on H28's primary pool (D64, post hoc, protocol 56bcea3d, measured, `results/h21/d64-object-words/report.md`). Word groups made
 > without the words for things and vehicles still follow the types (score 0.137, dealt mean 0.102, share 0.0001; with the full text 0.158 and 0.108). Losing those words costs more than losing as much other text (3 of 1,000 random cuts cost as much), and groups made from
 > them alone do as well as the full text. The rest may be the road: B3-behaviour, which uses no words, has a larger margin (0.047 against 0.035), and descriptions of the same routes without the object are alike within a type too (share 0.010, 21 pairs). Seeds 27 to 29
-> alone do not show it with the first descriptions. Why captions *win* stays open: these word groups do not show the lead even with the full text. H29 is not read yet.
+> alone do not show it with the first descriptions. The link also stays when every word that is more frequent with the object is cut (second reader, shares 0.0120 or less). Why captions *win* stays open: these word groups do not show the lead even with the full text. H29 is not read yet.
 
 **The mock paper, Appendix E,** after "so they do not show whether the describer only names that object":
 
@@ -195,6 +212,9 @@ export OMP_NUM_THREADS=2 PYTHONPATH=src; D64=results/h21/d64-object-words
 /opt/miniconda3/bin/python $D64/run.py > $D64/run.log            # checks, then results.json; 10 minutes
 /opt/miniconda3/bin/python $D64/run.py --tables                  # every table, from results.json
 /opt/miniconda3/bin/python $D64/recount.py > $D64/recount.txt    # 3 minutes
+/opt/miniconda3/bin/python $D64/second_read.py numbers > $D64/second-read.txt    # 10 minutes; the second reader's program
+/opt/miniconda3/bin/python $D64/second_read.py attack > $D64/second-read-attack.txt    # 3 minutes
+/opt/miniconda3/bin/python $D64/second_read.py rounding > $D64/second-read-rounding.txt    # 2 minutes
 /opt/miniconda3/bin/python -m pytest -q tests/test_d64_object_words.py    # 58 tests, 10 seconds
 /opt/miniconda3/bin/python scripts/check_sealed_imports.py
 ```
