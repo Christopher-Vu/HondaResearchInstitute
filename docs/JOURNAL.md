@@ -3,6 +3,24 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-27 — Fact check F11 of the mock paper: one scope word fixed, the look count holds
+
+A fact check reads each new or changed sentence of the NeurIPS mock paper and checks every number and word in it against the
+committed file it rests on, without rerunning anything. F11 covers the text added since F9 (reviews r64 to r66 and cite audits r49
+to r53), read at main fe082e93. The previous run of this check stopped at a usage limit before it committed; its files were
+restored and its rows checked again by hand before going on.
+
+It found 68 claims in 25 sentences: 67 supported, 1 wrong, 0 unsupported (measured; `results/h21/factcheck-mock-20261227-f11/report.md`).
+The wrong one is a scope word. Review r66 wrote that "D58 and the recounts put no new interval on any contrast", but the passage
+has just named recounts that do form intervals, H28's own among them. The sentence now says "their recounts", which is what r63
+had and what was meant. The look ledger (the list of analyses that saw H28's pool after its locked result) recounts row by row to
+25 looks, 14 locked intervals that all include 0 and 16 other intervals above 0, as printed. D58 and its code audit r52 are looks
+24 and 25; D57 and D59 read H27's pools, so review r66 did not count them, and that decision is recorded with its reason.
+
+The PDF was rebuilt (body 9 pages, 0 undefined references) and committed. D60 landed after r66 and is not printed; the report
+notes that it would be a 29th look only under a reading by routes alone, and that it changes no printed count. Review r67 edits the
+mock in parallel, so its new sentences are for a later check.
+
 ## 2026-12-27 — H29's first seed is driven, and the other five are submitted
 
 H29 repeats the captions-against-behaviour test on fresh drives of TransFuser++. Its plan sends one seed (one set of 200 drives)
