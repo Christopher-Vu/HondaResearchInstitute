@@ -27,7 +27,7 @@ and the files tagged inline. This file only says what they mean together; every 
    pairs of closed-loop round 2 alone). Post hoc, the size of the lead depends on B3-behaviour's list: four of its ten
    places add almost nothing, and without them the lead is +0.048 [-0.033, 0.126] (`results/h29/rival_places.py`). The small share does not rest on those places: without them the matched deals give -0.003 on average and 0.014 of them reach +0.048
    (0.067 when the failing pairs of no unit are shuffled in too). Say both, because the interval includes 0. Behaviour without those places still scores no better than on dealt units (0.117 against 0.120, share 0.56).
-   The routes are the test pool's, and the describer may name the inserted object. H28 and H29 read
+   The routes are the test pool's, and captions may win because the describer names the inserted object (D64, below). H28 and H29 read
    differently, which does not show that the models differ. The table by type is private until Chris agrees.
    Post hoc (D62, protocol 7a91cbdc, measured, `results/h21/d62-wasted-list-places/report.md`; it is in the NeurIPS mock paper): by the
    rule of H29's list check B3-behaviour wastes 1 to 4 of its ten places on the five SimLingo pools stored here, and m23 and captions
@@ -40,6 +40,10 @@ and the files tagged inline. This file only says what they mean together; every 
    or something that drives of one type share. The share does not compare the two. The main deal failed its planned calibration check: with matched deals standing for no link, 0.05 or less came in 3% to 20% of tries, the large rates on seeds 27 to 31. The matched deal was
    preferred only after that was seen. Code audit r56 (`results/h21/code-audit-20261228-r56.md`) keeps D63 and tested the matched deal on lists built from the drives' real features: 0.05 or less came in 4.5% to 5.7% of tries for lists that follow routes and no type. It came in 7.4%
    on small pools when one list strongly follows how often a pair fails, base twins included, which is more than captions do on SimLingo. That test did not find the main deal's fault again, so it is weak evidence. No correction is made for the 26 leads looked at.
+   Post hoc (D64, protocol 56bcea3d, measured, `results/h21/d64-object-words/report.md`; it is in the NeurIPS mock paper): the words for things and vehicles were cut from the stored descriptions, and what is left was sorted into ten groups by counting words. **On SimLingo (H28, seeds 27 to 31) the word is `both`:**
+   those groups still follow the failure types (0.137 against 0.102 on average with matched deals, share 0.0001), but losing those words costs more than losing as much other text, and what is left may be the road. The caption lead is not shown on that pool. **On TF++ (H29) the word is `cannot tell`,** because two sets of
+   random starts disagree. There groups from the full text lead B3-behaviour by +0.075 [0.030, 0.123] (matched share 0.001), and the lead is not shown without those words (+0.026 [0.001, 0.059], share 0.119, where the plan asks for 0.05 or less). So the study may not say that captions win by understanding the
+   failure rather than by naming the object. Not shown is not absent, the plan makes no general claim from two words that differ, and no test compares the models.
    On five fresh SimLingo seeds (27 to 31, H28, locked first) the lead is +0.021 [-0.027, 0.062], `not_shown`, and a second set of
    descriptions (post hoc, plan locked first) gives +0.023 [-0.014, 0.067]. H28 does not show that this lead differs from the
    test pool's +0.038 [0.006, 0.077], and it covers SimLingo only. Without PedestriansOnRoad, the unit that carries m23's fresh
@@ -119,7 +123,7 @@ and the files tagged inline. This file only says what they mean together; every 
    behaviour (point numbers). This says nothing on whether the lead is real: H28 stays `not_shown` (+0.021 [-0.027, 0.062]).
    Post hoc and descriptive (D55, protocol 83e6b9a6, measured, `results/h21/d55-h28-rival-size-null/report.md`; recounted by
    code audit r49, `results/h21/code-audit-20261226-r49.md`; not a significance test; review r62 put it in the NeurIPS mock
-   paper, which on 2026-12-28 counts 62 reported post hoc checks and at least ten more that it does not report): B3-behaviour and
+   paper, which on 2026-12-28 counts 63 reported post hoc checks and at least ten more that it does not report): B3-behaviour and
    B3-infraction also score above every one of 10,000 random relabellings that keep their own groups' places, sizes and
    overlaps on every seed, with the routes held fixed. Their nulls have medians 0.069 and 0.073 (the middle 95% of draws lie
    between 0.063 and 0.082, and between 0.065 and 0.084), against real rows of 0.147 and 0.168, and the caption row's null
@@ -471,8 +475,9 @@ and the files tagged inline. This file only says what they mean together; every 
 - How often do random units reach the caption lead on the three test pools? H28's primary pool and H29's drives are done (D63, post hoc): 47% of matched deals, and a share of 0.0005 over every one. The test pools, which carry Finding 1, are not. The commands, the
   files and the reading rule, fixed before any test pool is read, are at the end of `results/h21/d63-dealt-units-null/report.md`. It needs Chris's group files. It would also show whether B3-behaviour's list follows failure types
   there: on H28's pools it does, and on H29's drives no link shows.
-- Do captions win only because the describer names the inserted object that defines each failure type? No check here tests it. Dealing the pairs into random units does not, with either deal, because the pairs of one type hold
-  the same kind of object. About two thirds of H29's group names match a type word (`results/h29/report.md`).
+- Do captions win only because the describer names the inserted object that defines each failure type? Still open. D64 (post hoc, item 1) is the one check of it. On SimLingo the descriptions follow the types without the words for things and vehicles, but captions are not shown to win there. On TF++, where they do win, the
+  test cannot tell, and the lead of groups made from the words is not shown once those words are cut. Groups made from those words alone do about as well as the full text on both. A firmer answer needs new descriptions of frames without the object, or the same test on the three test pools, whose descriptions are with
+  Chris. Dealing the pairs into random units does not test it, because the pairs of one type hold the same kind of object. About two thirds of H29's group names match a type word (`results/h29/report.md`).
 - Is D60's interval for d, the gap between two methods' margins over random groups of their own shape, too narrow? Not on rows made by swapping the two methods' groups
   pair by pair, where the true d is 0 (D61, post hoc, `results/h21/d61-d-interval-coverage/report.md`; recounted by code audit r55): it holds 0 in 0.9775 to 1.0000 of 400
   simulated pools in all 16 cells. Coverage at another true d is not measured, and H27's stored interval against B3-behaviour is unlike the simulated ones,
