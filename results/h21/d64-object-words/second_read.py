@@ -4,10 +4,12 @@ Own here: the word rule, the tf-idf weights, the ranking of groups, the scorer, 
 Shared with run.py: scikit-learn's KMeans and its stop-word list, because the plan names them. "plan's stream" repeats the plan's random numbers, so those
 values must be equal and not only close. "fresh" uses other random numbers and more deals. It prints totals only, and no type, word, group or route.
 `numbers` takes 10 minutes in two processes. `attack` and `rounding` were added after its first run, and `attack` was fixed before its first number.
+`private` was added after H29's one run (36bfdda1). It recounts h29.txt from H29's private files and prints totals only, with shares from deals cut off at 0.001.
 
     OMP_NUM_THREADS=2 /opt/miniconda3/bin/python results/h21/d64-object-words/second_read.py numbers > results/h21/d64-object-words/second-read.txt
     OMP_NUM_THREADS=2 /opt/miniconda3/bin/python results/h21/d64-object-words/second_read.py attack > results/h21/d64-object-words/second-read-attack.txt
     OMP_NUM_THREADS=2 /opt/miniconda3/bin/python results/h21/d64-object-words/second_read.py rounding > results/h21/d64-object-words/second-read-rounding.txt
+    OMP_NUM_THREADS=2 /opt/miniconda3/bin/python results/h21/d64-object-words/second_read.py private > results/h21/d64-object-words/h29-second-read.txt
 """
 import contextlib
 import io
@@ -16,6 +18,7 @@ import re
 import subprocess
 import sys
 import warnings
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -32,6 +35,7 @@ POOLS = {  # stream number (D62's order), file letter, drives, behaviour list, n
     "s27_31": (4, "f", F2D / "res-s27-31all", F2D / "axes-s27-31all/b3_behaviour.json", "s27-31"),
     "s27_29": (2, "g", F2D / "res3", ROOT / "results/h27/axes3/b3_behaviour.json", "s27-29"),
     "s30_31": (3, "h", F2D / "res-s30-31", F2D / "axes-s30-31/b3_behaviour.json", "s30-31")}
+H29 = Path.home() / "autoresearch-local/data/results/h29"
 NAMES = ("full", "object words", "rest", "rest with traffic", "rest by clause")
 EPS = 1e-12
 
@@ -166,25 +170,33 @@ def group(weights, seeds, k=10):
 
 # ---- the pool
 
+def files(key, second):
+    """Stream number, then where a pool keeps its drives, descriptions, salted ids, caption row and behaviour list."""
+    if key == "h29":
+        return 5, H29 / "pool", H29 / "a1/h29/groups.json", H29 / "pool/mapping.json", H29 / "a1/axes.json", H29 / "pool/b3_behaviour.json"
+    (stream, letter, drives, rival, caption), turn = POOLS[key], "round2" if second else ""
+    return stream, drives, CAPTIONS / turn / f"groups-{letter}.json", CAPTIONS / "mapping.json", ROOT / "results/h28" / turn / f"axes-{caption}.json", rival
+
+
 def bare(pair):
     return re.sub(r"-s\d+$", "", pair)
 
 
 class Pool:
     def __init__(self, key, second=False):
-        self.stream, letter, drives, rival, caption = POOLS[key]
+        self.stream, drives, texts, mapping, caption, rival = files(key, second)
         outcome = {}
         for line in (drives / "routes.jsonl").read_text().splitlines():
             record = json.loads(line)
-            if "success" in record:
+            if record.get("success") is not None:
                 outcome[record["id"]] = not record["success"]
         plan = {e["id"]: e for e in json.loads((drives / "manifest.json").read_text()) if e["id"] in outcome}
         self.units = self.admitted(plan, outcome)
         self.scored = sorted(plan)
         self.pairs = sorted({bare(e["pair"]) for e in plan.values()})
-        folder = CAPTIONS / "round2" if second else CAPTIONS
-        salted = {name: m["route"] for name, m in json.loads((CAPTIONS / "mapping.json").read_text())["mapping"].items()}
-        items = sorted(json.loads((folder / f"groups-{letter}.json").read_text())[letter]["captions"], key=lambda c: c["id"])
+        salted = {name: m["route"] for name, m in json.loads(mapping.read_text())["mapping"].items()}
+        (stored,) = json.loads(texts.read_text()).values()
+        items = sorted(stored["captions"], key=lambda c: c["id"])
         self.routes = [salted[c["id"]] for c in items]
         assert sorted(self.routes) == sorted(i for i, failed in outcome.items() if failed)
         self.texts = [five(c) for c in items]
@@ -204,7 +216,8 @@ class Pool:
         self.all_of = self.one_hot(self.pair, len(self.pairs))
         self.unseen_all = self.all_of * self.unseen[:, None]
         self.size = self.unseen_of.sum(axis=0)
-        self.caption = [self.as_matrix(run["axes"]) for run in next(iter(json.loads((ROOT / "results/h28" / ("round2" if second else "") / f"axes-{caption}.json").read_text()).values()))]
+        self.caption = [self.as_matrix(run["axes"]) for run in next(iter(json.loads(caption.read_text()).values()))]
+        self.sorted_these = [self.as_matrix([[salted[m] for m in mode["members"]] for mode in run["modes"]]) for run in stored["runs"]]
         found = json.loads(rival.read_text())
         found = found.get("directive", found)["axes"]
         self.behaviour = [self.as_matrix([a["rollouts"] if "rollouts" in a else [e["episode_id"] for e in a["supporting_episodes"]] for a in found])]
@@ -350,10 +363,11 @@ def likeness(pool, weights, rows, dealt):
     return len(has), real, null[np.isfinite(null)].mean(), share(null, real)
 
 
-def half_strength(pool, runs, null, rng, tries=1000):
+def half_strength(pool, runs, null, rng, tries=1000, as_run=False):
+    """`as_run` asks the generator in run.py's order, so that the plan's stream gives run.py's tries."""
     trial = np.tile(pool.real, (tries, 1))
     for row in trial:
-        half = rng.permutation(len(pool.behind))[:len(pool.behind) // 2]
+        half = rng.choice(len(pool.behind), len(pool.behind) // 2, replace=False) if as_run else rng.permutation(len(pool.behind))[:len(pool.behind) // 2]
         for n in np.unique(pool.size[half]):
             cards = half[pool.size[half] == n]
             row[cards] = row[rng.permutation(cards)]
@@ -539,6 +553,18 @@ def attack():
 
 # ---- how much hangs on the last digit of the weights
 
+def shaken(pool, name, seeds, dealt, rng, tries=20):
+    """(score, margin, share) of a text's groups after each of `tries` changes of its weights, and how often all six runs keep their groups."""
+    weights, found, same = normed(raw_weights([t[name] for t in pool.texts])[0]), [], 0
+    before = group(weights, seeds)
+    for _ in range(tries):
+        runs = group(weights * (1 + 1e-15 * rng.choice([-1, 1], weights.shape)), seeds)
+        null, value = pool.score(runs, dealt), pool.score(runs, pool.real[None])[0]
+        found.append((value, value - null.mean(), share(null, value)))
+        same += all(np.array_equal(a, b) for a, b in zip(before, runs))
+    return found, same
+
+
 def rounding():
     """Added after `numbers` gave other groups for the clause text from equal texts: each weight times 1 +- 1e-15, 20 times."""
     print("Lowest and highest value of 20 groupings whose weights differ by 1e-15 of their size. No text, deal or seed changes.")
@@ -549,19 +575,216 @@ def rounding():
             for seeds in (range(6), range(6, 12)):
                 print(f"\n{key}, {'second' if second else 'first'} descriptions, seeds {seeds[0]} to {seeds[-1]}")
                 for name in NAMES:
-                    weights, found = normed(raw_weights([t[name] for t in pool.texts])[0]), []
-                    for _ in range(20):
-                        runs = group(weights * (1 + 1e-15 * rng.choice([-1, 1], weights.shape)), seeds)
-                        null, value = pool.score(runs, dealt), pool.score(runs, pool.real[None])[0]
-                        found.append((value, value - null.mean(), share(null, value)))
+                    found, _ = shaken(pool, name, seeds, dealt, rng)
                     low, high = np.min(found, axis=0), np.max(found, axis=0)
                     print(f"  {name:18s} score {low[0]:.4f} to {high[0]:.4f}, margin {low[1]:+.4f} to {high[1]:+.4f}, share {low[2]:.4f} to {high[2]:.4f}, "
                           f"at 0.05 or less in {sum(f[2] <= 0.05 for f in found)} of 20", flush=True)
 
 
+# ---- H29's private drives, a recount of h29.txt
+
+H29_LINE = "1194 routes, 340 failing, 5 units, 16 failing pairs; captions 0.165; lead +0.093 [0.035, 0.146]; matched share 0.0005"
+DEALS, DRAWS, CUTS, TRIES = 10_000, 2000, 1000, 1000     # the plan's
+MANY_DEALS, MANY_DRAWS, REPEATS = 100_000, 10_000, 20    # the second reader's
+PARTS = ("seeds 0", "seeds 6", "rounding", "other seeds")
+
+
+def cut_off(p):
+    return "0.001 or less" if p <= 0.001 else f"{p:.3f}"
+
+
+def marked(p):
+    """A share from deals. `told` cuts it off for the public text and leaves it whole for the owner of the drives."""
+    return f"<{p:.9f}>"
+
+
+def told(text, public):
+    """The public text drops every line that starts with "#"."""
+    lines = [line for line in text.splitlines() if not (public and line.startswith("#"))]
+    return "\n".join(re.sub(r"<([0-9.]+)>", lambda m: cut_off(float(m[1])) if public else f"{float(m[1]):.5f}", line) for line in lines)
+
+
+def shown(delta, interval):
+    return f"{delta:+.3f} [{interval[0]:.3f}, {interval[1]:.3f}]"
+
+
+class Look:
+    """Every list on the real units, on one set of deals and in one set of pair draws."""
+
+    def __init__(self, pool, lists, dealt, times):
+        self.null, self.boot = {n: pool.score(r, dealt) for n, r in lists.items()}, {n: pool.drawn(r, times) for n, r in lists.items()}
+        self.value = {n: float(pool.score(r, pool.real[None])[0]) for n, r in lists.items()}
+        self.rows = {n: (v, v - self.null[n].mean(), share(self.null[n], v)) for n, v in self.value.items()}
+
+    def minus(self, name, other):
+        return self.value[name] - self.value[other], ends(self.boot[name] - self.boot[other])
+
+    def lead_share(self, name):
+        return share(self.null[name] - self.null["B3-behaviour"], self.value[name] - self.value["B3-behaviour"])
+
+    def lead_word(self):
+        """The plan's: a lead is shown if its interval is above 0 and its matched share is 0.05 or less."""
+        full, rest = (self.minus(n, "B3-behaviour")[1][0] > 0 and self.lead_share(n) <= 0.05 for n in ("full", "rest"))
+        return "lead cannot be read" if not full else "lead without the object words" if rest else "lead not shown without them"
+
+
+def h29_lists(pool, seeds, names=NAMES):
+    return {"caption row": pool.caption, "B3-behaviour": pool.behaviour} | {n: group(normed(raw_weights([t[n] for t in pool.texts])[0]), seeds) for n in names}
+
+
+def table_row(pool, look, lists, dealt, name):
+    """One row of h29.txt's table, in its form."""
+    score, margin, p = look.rows[name]
+    best, against = pool.score(lists[name], pool.real[None], True)[0], pool.score(lists[name], dealt, True)
+    fall = shown(*look.minus(name, "full")) if name in NAMES[1:] else ""
+    lead, lead_p = (shown(*look.minus(name, "B3-behaviour")), marked(look.lead_share(name))) if name != "B3-behaviour" else ("", "")
+    return f"| {name} | {score:.3f} | {margin:+.3f} | {marked(p)} | {fall} | {lead} | {lead_p} | {best:.3f}, {best - against.mean():+.3f}, {marked(share(against, best))} |"
+
+
+def compared(lines, published):
+    """Each line with "=" before it if h29.txt has the same line in the same block, and "!" if not."""
+    return [f"{'=' if told(line, True) in published else '!'} {line}" for line in lines]
+
+
+def plan_streams(pool, lists, seeds):
+    """The lines of h29.txt for one set of K-means seeds, on the plan's random numbers, then what the plan's table needs."""
+    dealt = pool.deal(DEALS, np.random.default_rng([63, pool.stream, 1]))
+    stream = [np.random.default_rng([64, pool.stream, n]) for n in range(4)]
+    look = Look(pool, lists, dealt, pool.draws(np.random.default_rng(0), DRAWS))
+    margins, _ = cut_margins(pool, Cuts(pool), seeds, dealt, stream[0], CUTS)
+    cut_share = (np.sum(margins <= look.rows["rest"][1] + EPS) + 1) / (CUTS + 1)
+    as_truth = np.mean([share(look.null["rest"], v) <= 0.05 for v in pool.score(lists["rest"], pool.deal(TRIES, stream[1]))])
+    half, half_margin = half_strength(pool, lists["full"], look.null["full"], stream[2], TRIES, as_run=True)
+    together, shuffled, above = road(pool, lists["rest"], stream[3], TRIES)
+    word = word_of(look.rows, cut_share, half, above)
+    anchor = look.rows["full"][2] <= 0.05 and look.rows["full"][1] >= look.rows["caption row"][1] / 2
+    alike_ = np.mean([alike(a, b) for a in lists["full"] for b in pool.caption]), np.mean([alike(a, b) for n, a in enumerate(pool.caption) for b in pool.caption[:n]])
+    lines = [*(table_row(pool, look, lists, dealt, n) for n in lists), f"word of these seeds: {word}; anchor {'holds' if anchor else 'fails'}",
+             f"random cuts: mean margin {margins.mean():+.3f}, cut share {cut_share:.3f}",
+             f"full text minus caption row {shown(*look.minus('full', 'caption row'))}; lists alike {alike_[0]:.2f}, caption row with itself {alike_[1]:.2f}",
+             f"half strength: found in {half:.1%} of tries, mean margin {half_margin:+.3f}",
+             f"road: same group {together:.2f}, shuffled {shuffled:.2f}, {'passes' if above > 0.95 else 'fails'}"]
+    if seeds[0] == 0:
+        for label, rows in (("rest", pool.unseen), ("twin", ~pool.unseen)):
+            read = label == "rest" or len({p for p in pool.pair[rows] if p in pool.behind}) >= 10
+            weights = normed(raw_weights([t["rest"] for t in pool.texts])[0])
+            lines.append(f"{label} likeness: " + (f"share {marked(likeness(pool, weights, rows, dealt)[3])}" if read else "not read"))
+    return look, lines, (cut_share, half, above), word, float(as_truth)
+
+
+def limits(look):
+    """The distance from each limit that the two words use."""
+    margin, p = {n: r[1] for n, r in look.rows.items()}, {n: marked(r[2]) for n, r in look.rows.items()}
+    ends_ = {n: look.minus(n, "B3-behaviour")[1][0] for n in ("full", "rest")}
+    return [f"anchor: the full text's margin {margin['full']:.4f} against half of the caption row's {margin['caption row'] / 2:.4f}, "
+            f"so {margin['full'] / margin['caption row']:.3f} of the caption row's where 0.5 is needed ({margin['full'] - margin['caption row'] / 2:+.4f}); its share {p['full']}",
+            f"shares against 0.05: rest {p['rest']}, rest with traffic {p['rest with traffic']}, object words {p['object words']}",
+            *(f"lead of the {n} text: the interval starts at {ends_[n]:+.4f} (above 0 is needed), matched share {marked(look.lead_share(n))}" for n in ends_)]
+
+
+def tally(words):
+    return ", ".join(f"`{word}` {n}" for word, n in Counter(words).most_common())
+
+
+def seeds_part(pool, first):
+    """h29.txt's block again, then the same lists on other deals, draws and random cuts."""
+    seeds = list(range(first, first + 6))
+    blocks, lists = (HERE / "h29.txt").read_text().split("\nK-means seeds 6 to 11\n"), h29_lists(pool, seeds)
+    look, lines, needed, word, as_truth = plan_streams(pool, lists, seeds)
+    out = [f"\nK-means seeds {first} to {first + 5}, the plan's random streams", *compared(lines, blocks[first > 0].splitlines()),
+           f"deals as the truth: {'passes' if as_truth <= 0.07 else 'fails'}", f"lead's word with these seeds: {look.lead_word()}", *limits(look)]
+    own = np.random.default_rng([2026, 1228, 29, first])
+    dealt = pool.deal(MANY_DEALS, own)
+    fresh = Look(pool, lists, dealt, pool.draws(own, MANY_DRAWS))
+    margins, _ = cut_margins(pool, Cuts(pool), seeds, dealt[:DEALS], own, CUTS)
+    half, _ = half_strength(pool, lists["full"], fresh.null["full"], own, TRIES)
+    cut_share = (np.sum(margins <= fresh.rows["rest"][1] + EPS) + 1) / (CUTS + 1)
+    out += [f"\nK-means seeds {first} to {first + 5}, fresh streams: {MANY_DEALS:,} other deals, {MANY_DRAWS:,} other pair draws, {CUTS:,} other random cuts",
+            f"word of these seeds: {word_of(fresh.rows, cut_share, half, needed[2])}; lead's word: {fresh.lead_word()}; cut share {cut_share:.3f}, half strength found in {half:.1%}", *limits(fresh)]
+    sets = [Look(pool, lists, pool.deal(DEALS, own), pool.draws(own, DRAWS)) for _ in range(REPEATS)]
+    out += [f"{REPEATS} other sets of the plan's size ({DEALS:,} deals, {DRAWS:,} draws): word {tally(word_of(s.rows, *needed) for s in sets)}; lead's word {tally(s.lead_word() for s in sets)}"]
+    return out, word, look.lead_word()
+
+
+def rounding_part(pool):
+    out = [f"\nEach weight times 1 +- 1e-15, {REPEATS} times: lowest and highest value"]
+    dealt, rng = pool.deal(DEALS, np.random.default_rng([63, pool.stream, 1])), np.random.default_rng([2026, 1228, 15])
+    for seeds in (range(6), range(6, 12)):
+        for name in NAMES:
+            found, same = shaken(pool, name, seeds, dealt, rng, REPEATS)
+            low, high = np.min(found, axis=0), np.max(found, axis=0)
+            out.append(f"  seeds {seeds[0]} to {seeds[-1]}, {name}: all six runs keep their groups in {same} of {REPEATS}; score {low[0]:.3f} to {high[0]:.3f}, margin {low[1]:+.3f} to {high[1]:+.3f}, "
+                       f"share {marked(low[2])} to {marked(high[2])}, at 0.05 or less in {sum(f[2] <= 0.05 for f in found)}")
+    return out
+
+
+def other_seeds_part(pool):
+    """Added after the plan's word was known: is the word of the run usual for this pool, or does any six seeds give another? It chooses nothing."""
+    dealt, times, rng = pool.deal(DEALS, np.random.default_rng([63, pool.stream, 1])), pool.draws(np.random.default_rng(0), DRAWS), np.random.default_rng([2026, 1228, 30])
+    looks, words = [], []
+    for first in range(12, 12 + 6 * REPEATS, 6):
+        lists = h29_lists(pool, range(first, first + 6), NAMES[:4])
+        looks.append(Look(pool, lists, dealt, times))
+        half, _ = half_strength(pool, lists["full"], looks[-1].null["full"], rng, TRIES)
+        words.append(word_of(looks[-1].rows, 0.0, half, road(pool, lists["rest"], rng, TRIES)[2]))
+    margin = {n: np.array([k.rows[n][1] for k in looks]) for n in looks[0].rows}
+    ratio, follow = margin["full"] / margin["caption row"], {n: sum(k.rows[n][2] <= 0.05 for k in looks) for n in NAMES[:4]}
+    return [f"\n{REPEATS} other sets of six K-means seeds (12 to {11 + 6 * REPEATS}), the plan's deals and draws. No random cuts: their share is taken as 0.05 or less, as in both sets of the run",
+            f"word: {tally(words)}; lead's word: {tally(k.lead_word() for k in looks)}",
+            f"anchor: the full text's margin is {ratio.min():.2f} to {ratio.max():.2f} of the caption row's, median {np.median(ratio):.2f}, and at least 0.5 in {np.sum(ratio >= 0.5)} of {REPEATS}",
+            f"share of 0.05 or less in: {', '.join(f'{n} {k}' for n, k in follow.items())} of {REPEATS}",
+            f"margins, lowest to highest: {', '.join(f'{n} {margin[n].min():+.3f} to {margin[n].max():+.3f}' for n in NAMES[:4])}; the rest's is below the full text's in {np.sum(margin['rest'] < margin['full'])}"]
+
+
+def private_part(part):
+    pool = Pool("h29")
+    out, *words = seeds_part(pool, int(part[-1])) if part.startswith("seeds") else ((rounding_part if part == "rounding" else other_seeds_part)(pool),)
+    return json.dumps([out, words])
+
+
+def new_words(pool):
+    """The share of the content words whose stem is neither listed nor in H28's descriptions."""
+    known = {stem(w) for path in CAPTIONS.rglob("groups-*.json") for found in json.loads(path.read_text()).values() for c in found["captions"] for words in segments(c) for w in words}
+    return float(np.mean([stem(w) not in known | STRICT for text in pool.words for w in text if w not in FUNCTION]))
+
+
+def check_line(pool):
+    look = Look(pool, {"caption row": pool.caption, "B3-behaviour": pool.behaviour}, pool.deal(DEALS, np.random.default_rng([63, pool.stream, 1])), pool.draws(np.random.default_rng(0), DRAWS))
+    return (f"{len(pool.scored)} routes, {len(pool.routes)} failing, {len(pool.units)} units, {len(pool.behind)} failing pairs; captions {look.value['caption row']:.3f}; "
+            f"lead {shown(*look.minus('caption row', 'B3-behaviour'))}; matched share {look.lead_share('caption row'):.4f}")
+
+
+def private(expected=H29_LINE):
+    """Everything at the end. The public text goes to stdout, the owner's to H29's own folder."""
+    pool = Pool("h29")
+    if check_line(pool) != expected:
+        return print("check line: not equal. Stopped, no number was made.")
+    with ThreadPoolExecutor(len(PARTS)) as four:
+        done = list(four.map(lambda part: subprocess.run([sys.executable, __file__, "part", part], capture_output=True, text=True), PARTS))
+    for part in done:
+        if part.returncode:
+            sys.exit(part.stderr.strip().splitlines()[-1])
+    (first, (word, lead)), (other, (other_word, _)), (shaken_, _), (more, _) = (json.loads(part.stdout) for part in done)
+    published, fresh_words = [re.sub(r"^(word: [^.]+)[.].*", r"\1", line) for line in (HERE / "h29.txt").read_text().splitlines()], new_words(pool)
+    same = all({tuple(g) for g in a} == {tuple(g) for g in b} for a, b in zip(pool.sorted_these, pool.caption, strict=True))
+    top = compared([f"the caption row sorted these descriptions: {'yes' if same else 'no'}", f"new words: {fresh_words:.1%}",
+                    f"word: {word if word == other_word else 'cannot tell'}", f"lead: {lead}"], published)
+    text = "\n".join(["H29, a recount of D64's one private run by the second reader's own program, which imports nothing from the repository (second_read.py private). Totals only.",
+                      "\"=\": h29.txt has the same line, to the last printed digit. \"!\": it does not. Shares from deals are cut off at 0.001.", "", "check line: equal", *top, *first, *other, *shaken_, *more])
+    (H29 / "d64-second-read.txt").write_text(told(text, public=False) + "\n")
+    print(told(text, public=True))
+
+
+def quiet(kind, error, trace):
+    print(f"crashed: {kind.__name__} (message withheld, it could hold a name)", file=sys.stderr)
+
+
 if __name__ == "__main__":
     warnings.simplefilter("ignore")
-    if sys.argv[1] == "pool":
+    if sys.argv[1] in ("private", "part"):
+        sys.excepthook = quiet
+        private(*sys.argv[2:]) if sys.argv[1] == "private" else print(private_part(sys.argv[2]))
+    elif sys.argv[1] == "pool":
         print(one_pool(sys.argv[2], sys.argv[3] == "second"))
     else:
         {"numbers": numbers, "attack": attack, "rounding": rounding}[sys.argv[1]]()
