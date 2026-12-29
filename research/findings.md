@@ -50,6 +50,10 @@ and the files tagged inline. This file only says what they mean together; every 
    random starts disagree. There groups from the full text lead B3-behaviour by +0.075 [0.030, 0.123] (matched share 0.001), and the lead is not shown without those words (+0.026 [0.001, 0.059], share 0.119, where the plan asks for 0.05 or less). Neither word on TF++ is firm: 5 of 20 other sets of random starts do show that lead (a second reader's recount, `h29-second-read.txt`).
    On SimLingo pools cut to H29's shape, 5.0% [2.8%, 8.1%] of lists with no link to the types still get a share of 0.05 or less from at least 10 of 20 sets of random starts, as H29's groups without those words did, so `cannot tell` stands (code audit r57).
    So the study may not say that captions win by understanding the failure rather than by naming the object, nor that they win only by naming it. Not shown is not absent, the plan makes no general claim from two words that differ, and no test compares the models.
+   Post hoc (D72 and D74, plans locked first, measured, H28's drives, looks 34 and 35): **captions and behaviour also build their lists of groups by different rules.** With both lists built alike the lead on seeds 30 and 31 goes from +0.056 [0.013, 0.111]
+   to +0.031 [-0.025, 0.081] or to -0.008 [-0.044, 0.030], depending on whose rule both rows get; the word is `cannot tell` (`results/h21/d72-one-grouping-rule/report.md`). Without a signal in either list the interval rule names a winner in 89 to 460 of 1,000 tries with
+   the printed lists, in 0 to 29 with separate groups for both rows (`repairs the no-signal count`) and in 26 to 130 with nested groups for both (`does not`). A fair rule gives about 50. **Neither form makes the rule safe:** a true lead of 0.05 is found in only 395 to 896 (separate) or 506 to 956 (nested) of 1,000 tries if one row
+   knows something, and in fewer than half if both do (`results/h21/d74-false-winners-equal-lists/report.md`). The test pools are unchecked.
    On five fresh SimLingo seeds (27 to 31, H28, locked first) the lead is +0.021 [-0.027, 0.062], `not_shown`, and a second set of
    descriptions (post hoc, plan locked first) gives +0.023 [-0.014, 0.067]. H28 does not show that this lead differs from the
    test pool's +0.038 [0.006, 0.077], and it covers SimLingo only. Without PedestriansOnRoad, the unit that carries m23's fresh
@@ -300,6 +304,7 @@ and the files tagged inline. This file only says what they mean together; every 
    whether the search inflated m23.
 
 ## Lessons and constraints
+- **Print how often a test finds a true lead beside how often it names a false winner (D74).** With separate groups for both rows our rule names almost no false winner when no list knows anything, because its interval is then too wide. The same rule misses many true leads of 0.05. The first number alone would have looked like a repair.
 - Refit rows score higher against random groups on bigger pools (post hoc, measured, protocol 3f15a64,
   `results/h21/pool-size/report.md`: m23 median 1.51 on 10 draws at 34 pairs to 2.11 at 100; B3-infraction stays near 2). Compare ratios only at matched pool size.
 - At two seeds per pair the rise is not general (post hoc, protocol efb2b82, measured,
