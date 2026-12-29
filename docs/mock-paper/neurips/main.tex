@@ -1201,7 +1201,8 @@ We draw three lessons. A method chosen on one model's
 pool needs a blind model. A rival needs a chance floor and a check for wasted groups, because
 beating it can be a weak bar. A rule needs a measured false-alarm rate, and ours has none on the test pools.
 % made-up data (D67, protocol 32361094 committed alone before any D67 code; second part 33da29e3, post hoc, before second.py 12864844; report and counts 9109071d): eight times the routes, 24 cells without a link (7, 5 and 2 types; lists that follow nothing or routes; 0, 1, 3 and 4 wasted places), 0 to 597 of 600 (second.json rows 3, 7, 12); no rate on a real pool
-More routes alone may not cure false alarms: on made-up pools with eight times the routes and no link to the failure types, the rule named a winner in 0\% to 99.5\% of tries, depending on the lists and the number of types (Appendix~\ref{app:h27}).
+% second reader of D67, 2026-12-28: "0\% to 99.5\% of tries" quoted a range whose top is the worst-case column (four wasted places), so the sentence now gives the reason and the condition. measured on made-up pools: at eight times the routes 12 of the 24 cells are fair enough and 12 not fair, and with none or one wasted place both kinds occur too (second.json rows 3, 7, 12; words of the plan); reason: the mean lead without a link is not 0 and equals the chance level to within 0.0007 (report.md, "Why size does not settle it")
+More routes alone may not cure false alarms, because lists of different shape can score apart with no link to failure types: on made-up pools, eight times the routes cured them for some lists and numbers of types but not others (Appendix~\ref{app:h27}).
 % landing of D64, second reader: "rate of false alarms" -> "false-alarm rate", to pay for "lists all limits"
 % review 2026-12-28 r69, concerns 468 and 472: "post hoc" added to H29's size, and the lesson now says that this paper has not met it on the three test pools
 Appendix~\ref{app:limits} lists all limits.
@@ -2177,12 +2178,14 @@ chance of ``replicates'' at 0.82 to 0.93 for a true lead near $+0.10$, and at 0.
 table by unit are not published yet, only hashes of the inputs, so H29 cannot be recomputed from the repository. H28 and H29 read differently, which does not show that the two models differ.
 % review 2026-12-28 r68, concerns 462 and 466: results/h29/report.md, "Not run"; protocol.md:196-201, :218; the plan's chances are estimates, protocol.md:12-20
 
-\paragraph{Would more routes or a cleaner list mend the rule? (D67, made-up data)}
+\paragraph{Would more routes or a cleaner list mend the rule? (D67, post hoc, made-up data)}
 % made-up data, no real pool: results/h21/d67-rule-by-pool-size/report.md (9109071d); run.py results.json (first run, plan 32361094) and second.py second.json (second run, post hoc, 33da29e3); table = second.json "as it is", rows 0, 3, 9, 12, 4, 7, 8, columns with 0, 1 and 3 peels = 0, 1 and 4 wasted places; same link: columns F, 82 to 600 of 600 and rival at most 2; both effects off: at most 5 of 600 in 104 cells, column E at H29's shape 37 of 600 (515 as it is); matched deal 790 of 16,384, no reading and links found as in the report; gate line 1; D65: docs/research/experiments/d65-object-blind-captions/power.txt, pairs, link kept 0.00, --times 1, 2, 3
 % the 63 stays: it counts checks "of the dev pool and fresh seeds" (Appendix G, Timeline), and D67 opens no outcome, group or description of any pool, so it is no look at H28's pool either
-Would a larger benchmark mend a rule that fires in 96 of 200 tries without a signal? D67 asks this on made-up pools only, so it is none of the 63 checks; counting false alarms on simulated data like one's own is
-advised in econometrics~\citep{ferman2019assessing}. The pools have the test pools' route list, published totals, and two made-up lists laid out like the captions' six runs and behaviour's one list, with no link to the failure types.
-The columns with one wasted place (a group of one drive or a near copy) and the pools of H29's shape were added after a critic had read the first run, so they are post hoc.
+% second reader and second recount of D67, 2026-12-28: all of D67 is planned after H28 and H29 were read (protocol.md, first line); the change of answer and the known trial counts are in the plan's second part (33da29e3); pairs: H28 seeds 27 to 31 have 40 (D65's power.txt), H29 16, UniAD at most 10; H28's 10\% is line 1 of the gate, 20 of 200, and its behaviour list has four wasted places (D62); clean list at eight times the routes: 535, 28, 0, 9, 8 and 1 of 600; second recount (report.md): 216 counts in 36 cells, sizes 1 and 8, 4 differ at p < 0.05 and none at p < 0.01; made-up model of D66's plan: 0 to 1 and 43 to 88 of 200 (docs/research/experiments/d66-test-pool-checks/protocol.md, "Tried on made-up pools"); medians 149 and 144: report.md, the gate; Ferman, version 14, pages 2 and 31, read here
+Would a larger benchmark mend a rule that names the captions in 96 of 200 tries without a signal? D67, planned after the results above, asks this on made-up pools only. It puts no question to a real pool, so it is none of the 63 checks of Section~\ref{sec:discussion}. The pools have the test pools' route list, published totals, and two made-up lists laid out like the captions' six runs and behaviour's one list, with no link to the failure types.
+A place in the rival's list is wasted if its group holds one drive or nearly repeats an earlier group. The first run had lists with none or four such places, and its answer was ``size does not mend it''.
+An agent told to attack that answer then found, in trial counts, that it can turn around with one wasted place. Our own comparison with the real pools' printed mean leads had pointed to none or one.
+So we planned a second run with those trial counts known. It added lists with one and three wasted places and the pools of H29's shape, and it changed the answer.
 
 \begin{table}[h]
 \centering
@@ -2205,14 +2208,20 @@ UniAD's test pool & 2 & 10 & 1 & 23.7 & 70.2 & 88.5 & 12.8 & 56.7 & 86.3 \\
 \end{tabular}
 \vspace{4pt}
 \caption{D67, made-up data, no rate on a real pool: percent of 600 tries in which the rule names a winner although neither list has a link to the failure types. A fair rule gives 5. ``Pairs'' counts the failing pairs behind the
-types, and ``Routes'' is the pool's size as a multiple of the real one. The columns 0, 1 and 4 give the wasted places in the rival's list. The winner is the captions, or the rival where marked r.}
+types (40 is H28's number, 16 is H29's, and UniAD has at most 10). ``Routes'' is the pool's size as a multiple of the real one. The columns 0, 1 and 4 give the wasted places in the rival's list. Read 4 as a worst case: the first row has 62.0 there,
+but on H28's real drives, with as many types and pairs and four wasted places in behaviour's list, the rule names the captions in 10\%. The winner is the captions, or the rival where marked r.}
 \label{tab:d67}
 \end{table}
 
-The answer is ``it depends on the lists'', in the words fixed for the second run (Table~\ref{tab:d67}). A list without wasted places lowers the rate in most cells, but leaves 13\% to 33\% at H29's shape and at UniAD's failure level.
-Two effects of list shape explain the false winners: without a link the mean lead is not 0, and the interval lies above the lead, because a best match gains from noise. With both taken off, no cell has more than 5 of 600, but at H29's shape that rule finds a made-up link of 30\% in only 37 of 600 tries, so we do not use it.
-Even when both lists have the same link, the rule names the captions in 14\% to 100\% of tries and the rival in at most 2 of 600. These rates belong to the made-up lists. H29's real 96 lies below the middle 90\% of made-up pools of its shape (112 to 169), which look too harsh,
-and on its real lists, with its pairs drawn two and three times over, the false leads of captions that follow routes fell from 62\% to 29\% and 14\% (the power estimate named above). So the rate has to be measured for the lists and the pool at hand.
+The answer is now ``it depends on the lists'', in the words fixed for the second run (Table~\ref{tab:d67}). A recount of 36 cells of that run with separate code agrees. A list without wasted places lowers the rate in most cells, but at the real size it leaves 18\% and 33\% at H29's shape and 13\% and 24\% at UniAD's failure level.
+With eight times the routes as well, five of its six cells are below 5\%, and the sixth is 89\%, for the rival.
+Two effects of list shape explain the false winners: without a link the mean lead is not 0, and the interval lies above the lead, because a best match gains from noise. With both taken off, no cell has more than 5 of 600, where 30 are due. That rule is too careful to use: at H29's shape and real size it finds a made-up link, in which 30\% of the failing drives with the object name their type, in only 37 of 600 tries.
+Even when both lists have the same link, the rule names the captions in 14\% to 100\% of tries and the rival in at most 2 of 600.
+
+These rates belong to the made-up lists, and no real pool can check the larger sizes. H29's 96 of 200 on real drives lies below the middle 90\% of made-up pools of its shape (112 to 169). A recount's range, 85 to 168, holds it, but both medians (149 and 144) are far above it, so these pools look too harsh.
+Another made-up model of the same totals (trial programs, not committed) gave false leads in at most 1 of 200 tries at SimLingo's size and in 43 to 88 at UniAD's, against 4\% to 91\% and 13\% to 90\% here.
+On H29's real lists more routes did help: with its pairs drawn once, twice and three times over, captions that follow routes and no type led behaviour in 62\%, 29\% and 14\% of tries (the power estimate named above). So the rate has to be measured for the lists and the pool at hand.
+Econometrics gives like advice: simulate data like one's own with no effect in it, and count how often the method finds one~\citep{ferman2019assessing}.
 
 \paragraph{Reading against the dev pool.}
 % review 2026-12-09 r10 fix (d), concern 62: the locked sentence is now quoted verbatim, so its "in-sample" (the three-seed 2.11) reads as the protocol's word, not as this paper's label for the two-seed dev pools (docs/research/experiments/h27-fresh-seeds/protocol.md:41; results/h27/read.json:391)
