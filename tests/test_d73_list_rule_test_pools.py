@@ -352,6 +352,8 @@ def test_d66s_text_comes_first_and_nothing_names_a_drive(pools, monkeypatch, cap
     assert out.startswith(d66_text + "D73: ") and not re.search(f"{MARK}|F2D_|wet|dry|stopped\"|pair\\d", out, re.IGNORECASE)
     first, kept, table, crashed, few = out[len(d66_text):].strip().split("\n\n")[1:]
     assert first.startswith(f"first: {line}, as in the comparison table") and "version" not in first and "groups in a caption run: 8 to 10" in first
+    captions, behaviour = re.search(r"units, (\S+) vs (\S+),", line).groups()
+    assert f"captions {captions} (" in first and f"behaviour's list {behaviour} (" in first and first.count(f"    L0 {line.split(', ', 4)[4]}, L1 ") == 2
     assert "version a, same failures: L0" in kept and "version b, as stored: L0" in kept and "failed" not in first + kept + few
     assert all("nothing is printed. check 1" in text and "L0" not in text for text in (table, crashed))
     assert few.endswith("joint word: cannot tell") and few.count("size word: cannot tell") == 2
@@ -458,6 +460,26 @@ def test_a_lead_that_differs_from_d66s_stops_the_pool(pools):
     files, line, more = pools["one version"]
     with pytest.raises(run.Stop, match="check 1"):
         run.pool_text("made up", files | more, {"line": line, "as_read": {"delta": 0.5, "interval": [0.4, 0.6]}})
+
+
+def test_a_scorer_that_moves_by_itself_stops_the_pool(pools, monkeypatch):
+    row, calls = d72.Bench.row, itertools.count()
+    monkeypatch.setattr(d72.Bench, "row", lambda bench, runs, seed=0: {metric: values + 1e-6 * next(calls) for metric, values in row(bench, runs, seed).items()})
+    monkeypatch.setattr(run, "same_as_d66", lambda *_: None)
+    with pytest.raises(run.Stop, match="check 5"):
+        text_of(pools["one version"])
+
+
+def test_the_deals_are_d66s(pools, monkeypatch):
+    monkeypatch.setattr(d72, "TRIES", 10_000)
+    files, line, more = pools["two versions"]
+    theirs, (made, _) = d66.read_pool(files, line), run.read_made("made up", files | more)
+    rows, matched = (made.captions, made.bench.stored[RIVAL]), run.d63.MATCHED
+    with run.places_kept():
+        board = run.Board(made.bench)
+        (_, captions), (_, behaviour) = map(board.score, rows)
+        assert captions - behaviour == pytest.approx(theirs["dealt"]["lead"][matched]["dealt_mean"], abs=1e-12)
+        assert board.dealt_word(rows) == theirs["dealt"]["words"][matched] and board.unread == theirs["unread"]
 
 
 def test_the_deals_are_those_of_the_plan():
