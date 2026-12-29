@@ -100,10 +100,10 @@ def test_the_ceilings_equal_a_full_search_on_small_pools(types, failing):
     assert run.study_score(groups, types) == pytest.approx(tree, abs=1e-9)
 
 
-@pytest.mark.parametrize("types, failing", SMALL)
+@pytest.mark.parametrize("types, failing", SMALL + [((3, 2), 15), ((4, 1), 14)])
 def test_overlapping_lists_lie_between_what_is_found_and_the_limit(types, failing):
     best = full_search(types, failing, overlap=True)
-    assert run.overlapping_list(types, failing)[0] <= best + 1e-9 <= run.overlapping_limit(types, failing) + 2e-9
+    assert best - 0.03 <= run.overlapping_list(types, failing)[0] <= best + 1e-9 <= run.overlapping_limit(types, failing) + 2e-9
 
 
 def test_the_papers_two_examples():
@@ -147,7 +147,8 @@ def test_two_trees_are_merged_as_pool_axes_merges_them(tmp_path, monkeypatch):
         for i, groups in enumerate(ranked):
             paths.append(tmp_path / f"{i}.json")
             paths[-1].write_text(json.dumps({"method": str(i), "axes": [{"name": str(p), "rollouts": sorted(map(str, g))} for p, g in enumerate(groups)]}))
-        monkeypatch.setattr(sys, "argv", ["pool_axes.py", "--name", "m", "--output", str(tmp_path / "m.json"), "--source", str(paths[0]), "--source", str(paths[1])])
+        sources = [word for path in paths for word in ("--source", str(path))]
+        monkeypatch.setattr(sys, "argv", ["pool_axes.py", "--name", "m", "--output", str(tmp_path / "m.json"), *sources])
         pool_axes.main()
         kept = [frozenset(map(int, a["rollouts"])) for a in json.loads((tmp_path / "m.json").read_text())["axes"]]
         assert kept == run.in_turn(ranked, run.jaccard)

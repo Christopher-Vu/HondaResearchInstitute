@@ -123,13 +123,21 @@ def separate_list(types: tuple, failing: int) -> tuple[float, list]:
 # ---------------------------------------------------------------- overlapping groups that cover everything, largest first (infraction log)
 
 def overlapping_list(types: tuple, failing: int) -> tuple[float, list]:
-    """The first group holds every other drive and any types too. The types follow alone, largest first."""
-    others, best = failing - sum(types), (-1.0, [])
+    """The first group holds other drives and any types. Then each type alone. Other drives that are left fill the last places, in groups that are
+    no larger than the smallest type, so that they come last."""
+    others, least, best = failing - sum(types), min(types), (-1.0, [])
     alone = [((t,), 0, 0) for t in sorted(range(len(types)), key=lambda t: -types[t])]
+    last = PLACES - len(types) - 1
     for count in range(len(types) + 1):
         for held in combinations(range(len(types)), count):
-            groups = [(held, others, 0), *alone] if others or held else alone
-            best = max(best, (study_score(as_sets(groups, types, failing), types), groups))
+            inside = max(0, others - last * least, max(types) - sum(types[t] for t in held))
+            if inside <= others:
+                tail = [((), min(least, others - at), at) for at in range(inside, others, least)]
+                groups = [(held, inside, 0), *alone, *tail]
+                best = max(best, (study_score(as_sets(groups, types, failing), types), groups))
+    if others <= (last + 1) * least:
+        groups = [*alone, *(((), min(least, others - at), at) for at in range(0, others, least))]
+        best = max(best, (study_score(as_sets(groups, types, failing), types), groups))
     return best
 
 
@@ -339,7 +347,9 @@ def two_trees(types: tuple, failing: int, seed: int, restarts: int, steps: int) 
     """m23 and m40: the best pair of trees that a random search finds."""
     rng, best = np.random.default_rng([71, seed]), (-1.0, None)
     pieces = whole_pieces(types, failing, singles=max(2, 8 - len(types)))
-    merged = lambda pair: in_turn([pieces.tree_list(tree) for tree in pair], pieces.overlap)
+
+    def merged(pair):
+        return in_turn([pieces.tree_list(tree) for tree in pair], pieces.overlap)
 
     def change(pair):
         which = rng.integers(2)
@@ -380,7 +390,10 @@ def split_search(shape: str, types: tuple, failing: int, restarts: int, steps: i
     rng, best = np.random.default_rng([71, 2, len(shape)]), -1.0
     for _ in range(restarts):
         pieces = loose_pieces(types, failing, rng)
-        if shape == "tree":
+        if shape == "overlapping":
+            found = climb(rng.integers(1, pieces.full + 1, size=PLACES), lambda groups: flipped(groups, len(pieces.sizes), rng),
+                          lambda groups: pieces.score(covering(pieces, groups)), rng, steps)
+        elif shape == "tree":
             found = climb(pieces.tree(rng), lambda tree: pieces.tree(rng, tree), lambda tree: pieces.score(pieces.tree_list(tree)), rng, steps)
         else:
             found = climb(rng.integers(PLACES, size=len(pieces.sizes)), lambda at: moved(at, rng), lambda at: pieces.score(placed(pieces, at)), rng, steps)
@@ -392,6 +405,19 @@ def moved(places: np.ndarray, rng) -> np.ndarray:
     changed = places.copy()
     changed[rng.integers(len(changed), size=rng.integers(1, 3))] = rng.integers(PLACES)
     return changed
+
+
+def flipped(groups: np.ndarray, pieces: int, rng) -> np.ndarray:
+    changed = groups.copy()
+    changed[rng.integers(PLACES)] ^= sum(1 << int(b) for b in set(rng.integers(pieces, size=rng.integers(1, 4)).tolist()))
+    return changed
+
+
+def covering(pieces: Pieces, groups: np.ndarray) -> list[int]:
+    """Drives that no group holds go to the largest group."""
+    ranked = pieces.in_order([g for g in dict.fromkeys(groups.tolist()) if g] or [pieces.full])
+    ranked[0] |= pieces.full & ~int(np.bitwise_or.reduce(ranked))
+    return pieces.in_order(list(dict.fromkeys(ranked)))
 
 
 def placed(pieces: Pieces, places: np.ndarray) -> list[int]:
@@ -464,7 +490,7 @@ def overlapping_limit(types: tuple, failing: int) -> float:
 
 
 def part_ceilings() -> dict:
-    return {pool: ceilings_of(types, failing, 12, 12000) | {"separate, exact": separate_exact(types, failing)}
+    return {pool: ceilings_of(types, failing, 16, 25000) | {"separate, exact": separate_exact(types, failing)}
             for pool, (types, failing, _) in POOLS.items()}
 
 
@@ -486,7 +512,10 @@ def part_tfpp() -> dict:
              "tree": [Tree(s, TFPP_FAILING).best_list()[0] for s in sizes], "two trees": [two_trees(s, TFPP_FAILING, 0, 3, 4000)[0] for s in few]}
     soft = [one_group_each(s, ten_causes(s, TFPP_FAILING)) for s in sizes]
     trees = [softer_trees(s, TFPP_FAILING, TFPP_DRIVES, 60) for s in few]
-    return {"sizes tried": len(sizes), "sizes tried for two trees and softer trees": len(few), "free": any_order(TFPP_LIMITS),
+    lead = {"ceiling": span([a - b for a, b in zip(found["separate"], found["tree"])]),
+            "softer number": span([one_group_each(s, ten_causes(s, TFPP_FAILING)) - t["one tree"]["mean"] for s, t in zip(few, trees)])}
+    return {"one separate list minus one tree, same sizes": lead, "sizes tried": len(sizes), "sizes tried for two trees and softer trees": len(few),
+            "free": any_order(TFPP_LIMITS),
             **{shape: span(values) for shape, values in found.items()}, "softer": {"one group each": span(soft), "free": 0.55,
             **{name: span([t[name]["mean"] for t in trees]) for name in trees[0]}}}
 
@@ -503,7 +532,8 @@ def part_softer() -> dict:
 
 
 def part_split() -> dict:
-    return {pool: {shape: split_search(shape, types, failing, 40, 3000) for shape in ("tree", "separate")} for pool, (types, failing, _) in POOLS.items()}
+    shapes = ("tree", "separate", "overlapping")
+    return {pool: {shape: split_search(shape, types, failing, 40, 3000) for shape in shapes} for pool, (types, failing, _) in POOLS.items()}
 
 
 def part_d67() -> list[dict]:
@@ -525,8 +555,8 @@ PARTS = {"ceilings": part_ceilings, "tfpp": part_tfpp, "softer": part_softer, "s
 
 
 def far_apart(values: dict) -> dict:
-    word = lambda rows: "far apart" if max(rows) - min(rows) > 0.10 else "close"
-    return {"all eight": word(list(values.values())), "without B7-pool": word([v for row, v in values.items() if row != "B7-pool"])}
+    spread = {"all eight": np.ptp(list(values.values())), "without B7-pool": np.ptp([v for row, v in values.items() if row != "B7-pool"])}
+    return {rows: ["far apart" if gap > 0.10 else "close", float(gap)] for rows, gap in spread.items()}
 
 
 def part_read(found: dict) -> dict:
