@@ -3,6 +3,16 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-29 — Three new blind referees read the mock paper: all say no again (review r73)
+
+- **What it was.** Three new agents each read the NeurIPS mock paper alone, with only the PDF, by the rules fixed on 2026-12-28. This is the first full round on that scale. **It counts, and it is a miss:** 2 of 6 from all three, confidence 4 of 5, nobody would accept it. The rules ask for two rounds in a row where everybody says yes, so the count stays at 0.
+- **Why they say no.** They found the same three problems as the round before, without knowing of it. Nobody knows how often our rule names a false winner on the three test pools. The test on the model that nobody had tuned on is too small. And captions and behaviour build their lists of groups in different ways, so the lead may come from the list. New this time: a stranger cannot recompute our results, and the licence question has no written answer.
+- **What they like.** The paper checks its own rule and prints the damage. One referee says that this could carry a paper of its own, and another wants it to come first.
+- **What I checked.** Most of their facts are right. The largest slip is that all three read "cannot tell" as "no lead remains" on fresh SimLingo drives. One asked whether extra TransFuser++ drives were taken out of every row before scoring. The code says yes, and the paper should say so.
+- **What it means.** Since the last round the text got shorter and new checks came in, but none of them read the test pools. The scores did not move. So no new round starts before there is new evidence.
+- **Next without anybody's yes:** count how often the rule names a false winner on stored SimLingo drives when both lists are built alike. Nobody has done that. The plan comes first. The largest step needs Chris: one command on the test pools (D73), and Jerry must first allow the question.
+- Nothing was scored, driven or changed in the paper. The review, with concerns 529 to 547 and 15 steps in order, is `results/h21/review-20261229-r73.md`.
+
 ## 2026-12-29 — One command for Chris: does the caption lead on the test pools survive one list rule? (D73, not run yet)
 
 - **What it is.** D72 showed on fresh SimLingo drives that the captions' lead over behaviour cannot be told apart from the way the two lists of groups are built. The study's main finding sits on three other sets of drives, the test pools, and only Chris has their files. D73 is a locked plan and one command that he can run without a graphics card. It runs D66's checks first, so one run answers both requests. **No real test pool was read, and nothing was sent to Chris.**
