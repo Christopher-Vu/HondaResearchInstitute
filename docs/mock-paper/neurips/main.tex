@@ -1179,7 +1179,10 @@ lowered the false-alarm rate for some lists but not others (Appendix~\ref{app:h2
 % measured (post hoc, D65's power estimate: docs/research/experiments/d65-object-blind-captions/power.txt; results/h21/d67-rule-by-pool-size/report.md, "Beside earlier work"; Appendix E, end of the D67 paragraph); review 2026-12-28 r71, concern 492 (R-B)
 So the rate has to be measured on the pool at hand.
 % measured on made-up pools: 2 types, 10 pairs, 837 failing drives, no reading in 529 of 600 (results/h21/d67-rule-by-pool-size/report.md, The matched deal); review 2026-12-28 r71, concern 492
-The next blind model should also fail on more types and on more pairs, which the stricter shuffle needs.
+% measured on made-up pools (D69): six seeds, 2 to 10 types: 32 to 40 and 40 to 80 failing pairs (results/h21/d69-smallest-usable-test/report.md, "In one sentence"; Table tab:smallest); review 2026-12-28 r72, step 3
+The next blind model should also fail on more types and pairs: on made-up pools with six seeds, the stricter shuffle needs 32 to 40 failing pairs to find, in 80\% of tries, that 30\% of the failing drives have a description naming their type, and 40 to 80 if all drives of a pair do so together (Table~\ref{tab:smallest}).
+% design on made-up data, not run (D70): "This test would miss such a lead in about 63% to 91% of tries" (docs/research/experiments/d70-planted-causes/feasibility.md, Verdict; 120 roads, one seed, two programs); +0.050 [-0.006, 0.094] is H29's printed lead over the infraction log (results/h29/read.json); review 2026-12-28 r72, steps 4 and 5
+A test with planted causes on other roads, designed on made-up data, was not run; it would miss a lead as small as H29's $+0.050$ over the infraction log in about 63\% to 91\% of tries, so a tie there would not show equality.
 \paragraph{Limits.}
 The blind test rests on two UniAD units whose 27 failing routes, among 837 failures, come from at most 10 route pairs, and its ties still allow activation leads of up to 0.138 and 0.160.
 None of the final table's 42 intervals is corrected, two exclude 0 by only 0.002, and post hoc checks add more (63 reported, at least ten not). One outside language model describes the frames, may have seen Fail2Drive's paper in training and wrote both targeted
@@ -2002,6 +2005,55 @@ At UniAD's totals (two types, 10 pairs) the matched deal could not be read in 52
 These rates belong to the made-up lists, and beside H29's real drives too the pools look harsh.
 On H29's real drives more routes did help: with its pairs drawn once, twice and three times over, captions that follow routes and no type led behaviour's real list in 62\%, 29\% and 14\% of tries (the power estimate named above, \code{docs/research/experiments/d65-object-blind-captions/power.txt}). So the rate has to be measured for the lists and the pool at hand,
 as econometrics advises: simulate data like one's own with no effect in it, and count how often the method finds one~\citep{ferman2019assessing}.
+
+% measured on made-up pools only (D69, plan 3f515ac9 committed alone before its program; first program 800 pools a cell, second program and the link that goes with the pair 1,600): results/h21/d69-smallest-usable-test/report.md, "The table for an appendix", "If the link goes with the pair", "The pools that this study has" and "False alarms"; review 2026-12-28 r72, step 3
+% UniAD's size: no reading in 701 of 800; H29's printed totals: 424 of 800 = 53% and 31%, 93% and 66%; SimLingo's: 92% and 66%; false alarms 3,354 of 68,316 readable tries. No look at H28's pool and no drive of H29 opened, so the count of 63 stays, by the rule of the D67 paragraph above
+\paragraph{How many failing pairs does the matched deal need? (D69, post hoc, made-up data)}
+Like D67, D69 uses made-up pools only, so it is none of the 63 checks either. The captions there have a link to the failure types that we set, and the rival has none.
+A \emph{30\% link} means that 30\% of the failing drives have a description that names their type. It can come in two ways: each drive draws on its own, or all failing drives of 30\% of the pairs name their type and those of the other pairs never do.
+Which way is nearer to real captions was not measured, so Table~\ref{tab:smallest} gives both. With six traffic seeds a 30\% link needs 32 to 40 failing pairs in the first case and 40 to 80 in the second.
+
+Pools with the printed totals of our own tests are smaller. At UniAD's (two types, 10 pairs) the matched deal gives no reading in 88\% of tries, so a missing yes there means ``not read'' and not ``no link''. At H29's (five types, 16 pairs) it finds a 30\% link in 53\% of tries in the first case and
+31\% in the second, and at those of SimLingo's test pool (seven types, 32 pairs) in 92\% and 66\%. Without a link it says yes in 4.9\% of the tries that it can read, but it is right by construction in these pools, so this does not show that it is safe on a real one.
+A yes says that a lead goes with the types, not that captions are the better method. % measured: 43 of 45 smallest sizes the same, the other two one step lower (three seeds, 5 types, 30%: 32; six seeds, 2 types, 50%: 20); the writer had read the first program and the report (D69 report, Checks); the pair-linked table is from second.py alone (same report, "If the link goes with the pair")
+A second program, whose writer had read the first, finds 43 of the 45 smallest numbers for the first case again and the other two one step lower; the second case comes from that program alone (\code{results/h21/d69-smallest-usable-test/report.md}).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+% measured on made-up pools: left half and "Readable from", first table of the D69 report (results.json); right half, its second table (second.json, "sizes"); stars on the right: exact 95% intervals of the next smaller size from second.json's counts, by the plan's rule, worked out for this table on 2026-12-29: 1,253, 1,281, 1,249, 1,284 and 1,273 of 1,600
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Each drive on its own} & \multicolumn{3}{c}{All drives of a pair together} \\
+\cmidrule(lr){4-6}\cmidrule(l){7-9}
+Seeds & Types & Readable from & 50\% link & 30\% link & 20\% link & 50\% link & 30\% link & 20\% link \\
+\midrule
+1 & 2 & $\leq$10 & 20* & 40 & 80 & \multicolumn{3}{c}{as on the left} \\
+1 & 3 & $\leq$16 & 20* & 40 & 80 & & & \\
+1 & 5 & $\leq$32 & $\leq$32 & 80 & 160* & & & \\
+1 & 7 & $\leq$40 & $\leq$40 & 80 & 160 & & & \\
+1 & 10 & $\leq$80 & $\leq$80 & $\leq$80 & 160 & & & \\
+\addlinespace
+3 & 2 & 16 & 16 & 32 & 80 & 20 & 40 & 80 \\
+3 & 3 & $\leq$10 & 16 & 32 & 80 & 20* & 40 & 80 \\
+3 & 5 & $\leq$10 & 16 & 40* & 80 & 20 & 40 & 80 \\
+3 & 7 & $\leq$16 & $\leq$16 & 40* & 80 & 32* & 80* & 80 \\
+3 & 10 & $\leq$32 & $\leq$32 & 80* & 80 & $\leq$32 & 80 & 160 \\
+\addlinespace
+6 & 2 & 20 & 32* & 32 & 40 & 32 & 40 & 80 \\
+6 & 3 & 16 & 16 & 32 & 40 & 20 & 40 & 80 \\
+6 & 5 & 16 & 16 & 32 & 80* & 20 & 40 & 80 \\
+6 & 7 & $\leq$16 & $\leq$16 & 32 & 80 & 32 & 80* & 80 \\
+6 & 10 & $\leq$32 & $\leq$32 & 40* & 80 & $\leq$32 & 80 & 160* \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{\textbf{Made-up pools only:} no number here is a measurement on a real pool. The smallest number of failing pairs, over all types together, with which the matched deal finds a link in at least 80\% of tries (the 95\% interval must lie above 80\%; a try without a reading counts as not found).
+Seeds are traffic seeds. ``Readable from'': the smallest number with a reading in at least 80\% of tries. Only 10, 16, 20, 32, 40, 80 and 160 pairs were tried, so the true limit lies between the printed number and the next smaller one, whose interval already includes 80\% where a star stands.
+$\leq$ marks the smallest number that was run. In these pools 30\% of the drives fail and all types are equally easy to name. With one seed a failing pair has one failing drive, so both halves are the same; the matched deal then has nothing to match and is the main deal, which was too generous on real pools with more seeds.}
+\label{tab:smallest}
+\end{table}
 
 \paragraph{Reading against the dev pool.}
 % review 2026-12-09 r10 fix (d), concern 62: the locked sentence is now quoted verbatim, so its "in-sample" (the three-seed 2.11) reads as the protocol's word, not as this paper's label for the two-seed dev pools (docs/research/experiments/h27-fresh-seeds/protocol.md:41; results/h27/read.json:391)
