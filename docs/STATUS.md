@@ -49,7 +49,7 @@ Last updated: 2026-12-29 PT 08:25 (D75: the one command for Chris now also compa
   A3-llm short in one group; audit passed, 0 violations (`results/closed-loop/r2/arms-manifest.md`).
 - **A0 practice drives** (plan v2 3.6, dose-independent): 70 practice routes x seeds 601-610, 20 A40 jobs
   (44038833-918), `$S/r2/practice/A0/s60N` (VARIANTS row 13).
-  Dec 29 13:00: seeds 601, 603, 605-610 complete (70/70); s602 68, s604 49 (running). The 6 jobs for seeds 602-604 hung on nodes
+  Dec 29 15:00: DONE, all 10 seeds 70/70 (700 drives), not yet scored. The 6 jobs for seeds 602-604 hung on nodes
   n0210/n0274/n0275 (empty logs, no output) until their 8 h limit; resubmitted with those nodes excluded as
   44069608-613.
 - Open for Chris: the dose; whether A2 < A1 sits inside the Holm family (plan v2 §5 says "also", brief §8 put it
