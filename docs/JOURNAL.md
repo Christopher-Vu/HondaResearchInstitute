@@ -15,8 +15,11 @@ start from the simulator's own log of rule breaks, because on no single model do
 
 **What did not change.** No score, no locked word and no headline. No new analysis was run. The paper still has 37 pages, and its body ends on page 9.
 
-**Left open.** The referees guess that text alone is worth about one point. More needs data: the check of our rule on the three test pools (D66, which waits for Chris), a comparison with the log of rule breaks on the blind model, and a second blind model that fails in more ways. Jerry still decides on the five pages of cuts from review r69; this session agrees with them. Nobody has read the
-edited version yet, so we do not know whether it reads better. All 18 points, with what became of each, are in the [review](../results/h21/review-20261228-r71.md).
+**Left open.** The referees guess that text alone is worth about one point. More needs data: the check of our rule on the three test pools (D66, which waits for Chris), a comparison with the log of rule breaks on the blind model, and a second blind model that fails in more ways. Jerry still decides on the five pages of cuts from review r69; this session agrees with them. No fresh referee has read the
+edited version yet, so we do not know whether it scores better. All 18 points, with what became of each, are in the [review](../results/h21/review-20261228-r71.md).
+
+**A second reader checked the edits.** Another agent compared every changed sentence with its source. The numbers were right, but five sentences had bent a fact while getting shorter: for example, the text gave both retrained planners the same pool of drives to learn from, and it gave a wrong reason for leaving one easy failure type out. Those are repaired, four limits that the cuts had dropped are back,
+and the poster and the research page are listed as saying less than the paper now does. They were not edited.
 
 ## 2026-12-28 — D67: would a bigger benchmark cure our false alarms? It depends on the lists, and our first answer was too simple
 
