@@ -53,10 +53,10 @@ between stored cells (`:157-170`), not a new score of the caption lead, so by th
 
 ## Counts
 
-**These counts stop at D53 (look 18). In all there are at least 34 looks (2026-12-29, with D72).** All 16 that put an interval on the
-locked cell or on a direct variant of it include 0, and 20 of the 34 put some interval above 0 for captions. Code audit r47 lists the first
+**These counts stop at D53 (look 18). In all there are at least 35 looks (2026-12-29, with D74).** All 16 that put a new interval on the
+locked cell or on a direct variant of it include 0 (D74 puts none there), and 21 of the 35 put some interval above 0 for captions. Code audit r47 lists the first
 19 again (`results/h21/code-audit-20261226-r47/ledger.tsv`, with H28's own recount as a look of its own). Reviews r61 to r68 add the later rows, and
-looks 26 to 34 stand in `results/h21/review-20261228-r68.md`, section 3. D72 (`results/h21/d72-one-grouping-rule/report.md`) is the
+looks 26 to 35 stand in `results/h21/review-20261228-r68.md`, section 3. D74 (`results/h21/d74-false-winners-equal-lists/report.md`) is the
 newest one.
 
 **Note, 2026-12-29 at 03:28 PST.** For look 34 the sentence "all 16 include 0" holds for the variants that D72 planned. Its second reader tried 16 other ways to build

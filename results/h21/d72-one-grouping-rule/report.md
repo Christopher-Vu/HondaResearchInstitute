@@ -180,6 +180,7 @@ The full table is at the end. For each kind of chance, C is split into the part 
 - It says nothing about the leads that carry the study's finding (SimLingo's test pool, TransFuser++, UniAD and H29). Their lists are not here.
 - A rebuilt row is not the best separate list that its signal could give. These signals were tuned with several cuts or written for them, and nobody tuned them for one. This leans towards `most of the lead stays`.
 - The intervals keep the lists fixed, so they are too narrow for the question "would this happen again". The same interval names false winners too often for lists of unlike shape (D67), and whether equal shapes repair that was not checked.
+  - *Note, 2026-12-29 at 07:03 PST:* D74 has checked it since, post hoc and with one program so far (`results/h21/d74-false-winners-equal-lists/report.md`). If neither list knows anything, separate groups for both rows bring the false winners to 0 to 29 of 1,000 tries, and nested groups for both do not repair it (26 to 130). In both forms the rule misses many true leads of 0.05, and with separate groups it still names a winner in 30 to 103 tries when both rows know the types equally well. No number or word of D72 changes. *Later, at 07:47 PST:* a second program gives D74's counts and words again.
 - Nothing corrects for the number of cells, or for the 33 earlier looks at these drives.
 - No rebuilt row joins the comparison table, `VARIANTS.md` or the count of tries.
 
