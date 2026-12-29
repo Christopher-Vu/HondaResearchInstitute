@@ -2,7 +2,10 @@
 """Fail2Drive rule audit for one lane's arm data (chris-plans EXECUTION-PLAN §8, docs/prereg-closed-loop.md §4).
 Run from the hri-tfpp checkout on Savio, before the lane's fine-tunes; the output is committed with them.
 
-    python audit.py LANE ARM_DIR OUT.json      # ARM_DIR is assemble.py's OUT (holds manifest.json)
+    python audit.py LANE ARM_DIR OUT.json [ROUTE_LIST ...]   # ARM_DIR is assemble.py's OUT (holds manifest.json)
+
+ROUTE_LIST: more route lists (one XML path per line) whose stems the arms may use, beside the garage and targeted
+lists (round 2: closed-loop-r2's route list).
 
 Fails (exit 1) if any route in any arm:
   - is a Fail2Drive route file: under .runtime/fail2drive-src, or byte-identical to any XML in it;
@@ -72,7 +75,7 @@ def route_problems(path: Path, allowed: set[str], fail2drive_only: set[str], whi
 
 
 def main() -> None:
-    lane, arm_dir, out = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
+    lane, arm_dir, out, extra = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]), [Path(p) for p in sys.argv[4:]]
     manifest = json.loads((arm_dir / "manifest.json").read_text())
     assert manifest["lane"] == lane, f"{arm_dir} holds lane {manifest['lane']}"
     whitelist = set(WHITELIST.read_text().split())
@@ -81,8 +84,8 @@ def main() -> None:
     fail2drive_only = classes(F2D / "scenario_runner") - stock
     fail2drive_hashes = {sha(p) for p in F2D.rglob("*.xml")}
     route_of = {}
-    for name in ("garage-town12.txt", f"targeted-{lane}.txt"):
-        for line in (LISTS / name).read_text().split():
+    for path in [LISTS / "garage-town12.txt", LISTS / f"targeted-{lane}.txt", *extra]:
+        for line in path.read_text().split():
             route_of[Path(line).stem] = Path(line)
     violations: dict[str, list[str]] = {}
 
