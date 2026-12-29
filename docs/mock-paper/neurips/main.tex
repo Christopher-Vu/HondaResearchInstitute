@@ -2799,6 +2799,99 @@ had already seen (869 scored of 872 driven). So ``blind'' for the result of reco
 means that the plan fixed the rows, units, metric and rules before any UniAD
 outcome, and that between the two reads nothing but those two entries was added.
 
+\section{Settings, licences, computing and wider effects}
+\label{app:assets}
+
+% review 2026-12-28 r72, concern 528: this appendix is new. It prints what the checklist said was only in the repository or was not written at all. Nothing in it was run for it
+This appendix gives what the checklist asks for and the sections above leave out.
+
+% design (code): one dictionary per model on the driving query's token mean at every captured frame (src/discovery/sae.py, load_frame_means, normalise, train and SaeConfig; train_saes.py); expansion 1, k = 64 of 896 and round(64 x 256 / 896) = 18,
+% seed 0, layer fraction 10/23, TF++'s layer 2 (docs/research/experiments/f2d-dev-simlingo/transfer-spec.md, points 2 and 5; heldout.sh; f2d-unpooled/uniad_read.sh); ranking and merging: src/baselines/activation_stats.py, docstring points 1 to 7 and ActivationStatsConfig
+\paragraph{The sparse dictionary (B7-pool).}
+A sparse dictionary rewrites each activation vector as a sum of a few learned directions, called latents. Each model has its own, trained on the mean of its driving-query
+tokens at every captured frame of the pool, after each vector is centred and set to length 1. It has as many latents as the query has numbers, 896 on SimLingo and 256 on TF++ and UniAD, of which 64 and 18 may be active at once. It reads layer 10
+of SimLingo's 24 and the layer at the same relative depth on the others. The code trains it with the Adam optimiser at rate $10^{-4}$ for 100 epochs, in batches of 4{,}096 frames, with gradients clipped at 1 and seed 0, and keeps a tenth of the base routes aside to
+check the fit. A latent switches on when its activation passes 0.1 and off when it is 0. Latents that never switch on, or that are active in fewer than 3 drives or in more than half of them, are left out. The rest are ranked, without the
+outcomes, by how rare, how strong and how brief they are, and by how close to one their average number of starts per drive is. A latent joins a group when the drives it fires in overlap the group's with a Jaccard of at least 0.5, and otherwise starts a new one, up to ten groups. Each group keeps its failing drives.
+
+% design: results/closed-loop/hazard/hazard01.json, hazard04.json and hazard07.json, field spec.params; what each range means: docs/research/experiments/closed-loop-s2/spec.py and compile.py
+\paragraph{The hazard list's three scenarios.}
+Each training scene draws its values at random from these ranges. \emph{Crossing pedestrian}: a person steps out from behind one of 17 kinds of parked vehicle or roadside object, on either side, 10 to 30\,m ahead, at up to 30 degrees from straight across.
+\emph{Braking lead vehicle}: CARLA's own hard-brake scenario, which has no free value. \emph{Construction zone}: 3 to 8 objects of 12 kinds, 1 to 4\,m apart and 40 to 120\,m ahead, within 0.3 of a lane of its centre
+and turned by up to 20 degrees. The first two use 11 weather settings and the third 15.
+The caption groups' scenarios are not public; the plan prints a hash of each file.
+
+% design: docs/prereg-closed-loop.md, section 5
+\paragraph{Retraining.}
+Every version is trained from the released checkpoint with no part frozen, a new optimiser and 2 epochs, at a learning rate of $3 \times 10^{-5}$ for TF++ and $10^{-5}$ for PlanT. All else is the planner's own training code at its default settings, and the plan does not
+name the type of optimiser. Training seed 1 decides the tests, and seed 2 is descriptive.
+
+\paragraph{Licences.}
+Table~\ref{tab:licences} lists the assets of others that we use.
+
+\begin{table}[h]
+\centering
+\footnotesize
+% sources: checklist item 12's tags (docs/step0-trackA-findings.md; upstream-99p/docs/MASTER_HANDOFF.md:201, :216-219; results/h21/cite-audit-neurips-20261213-r19.md, Task 3; cite audit r37 P13, pages read again 2026-12-23)
+\caption{Assets, how each is used, and its licence as its own page or the project's record gives it.}
+\label{tab:licences}
+\begin{tabular}{@{}L{0.24\linewidth}L{0.33\linewidth}L{0.36\linewidth}@{}}
+\toprule
+Asset & Use here & Licence \\
+\midrule
+Fail2Drive & Main benchmark & MIT; its routes, scenario definitions and assets may not be used for training \\
+CARLA & Simulator & MIT for code, CC~BY for assets \\
+Bench2Drive & Second benchmark (H4) & CC~BY-NC-ND for code and assets \\
+SimLingo & Driving model & Apache-2.0 for code; its dataset has a non-commercial licence \\
+TF++ & Driving model, retrained & CC~BY for the released weights \\
+UniAD (Bench2Drive's version) & Driving model & Apache-2.0 for the weights, CC~BY-NC-ND for the code \\
+PlanT~2.0 & Planner, retrained & MIT for code, Apache-2.0 for weights \\
+Claude Opus~5.5 & Descriptions, groups and scenarios & Commercial service; its terms are not in our record \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Computing used.}
+Table~\ref{tab:compute} lists the costs that we found in the project's committed files for the pools and tests of this paper. An SU (service unit) is the cluster's unit of computing cost. A dash means that we found no record. We have no total over all accounts, no
+total for the retraining, and no table of memory use. One account had used 7{,}307 SU by 2026-12-07, before H27 drove.
+
+\begin{table}[h]
+\centering
+\footnotesize
+% sources: checklist item 8's tags; caption calls: docs/research/experiments/f2d-views-caption/protocol.md (SimLingo $2.56 and $1.30, TF++ $1.44 and $0.84, at batch prices), docs/JOURNAL.md 2026-11-22, docs/research/comparison-table.md:21-22; H27 and H27b GPUs: Appendix E; H29: docs/research/experiments/h29-fresh-tfpp-captions/protocol.md:311, docs/STATUS.md, H29 entry
+\caption{Computing that the project's files record. ``est.'' marks an estimate; the rest comes from the run records. Dollar costs are for model calls.}
+\label{tab:compute}
+\begin{tabular}{@{}L{0.42\linewidth}L{0.17\linewidth}L{0.34\linewidth}@{}}
+\toprule
+Work & GPU & Cost \\
+\midrule
+Drives, SimLingo's test pool & --- & 4{,}227 SU \\
+Drives, TF++'s test pool & --- & About 1{,}590 SU (54.1 GPU-hours) \\
+All UniAD jobs by 2026-11-18 & --- & About 17{,}800 SU (607 GPU-hours) \\
+Drives, dev pool, seeds 25 and 26 & --- & 1{,}100 SU \\
+Drives, H27 & A40 and A5000 & About 1{,}650 SU (est.) \\
+Drives, H27b & A40 and A5000 & About 800 SU (est.) \\
+Drives, H29 & A40 (as planned) & 446.5 core-hours, about 1{,}640 SU (est.) \\
+Retraining, TF++'s six runs & A40 & 6{,}187 to 6{,}396\,s each \\
+\midrule
+Captions, SimLingo's test pool & Outside service & About \$2.56 for descriptions, \$1.30 for groups \\
+Captions, TF++'s test pool & Outside service & About \$1.44 for descriptions, \$0.84 for groups \\
+Captions, UniAD & Outside service & About \$6.30 at the interim read (552 descriptions and the groups), \$1.93 for the final read's 285 new descriptions; its groups are not recorded \\
+Captions, H28 and H29 & Outside service & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% review 2026-12-28 r72, concern 528: checklist item 10 had no text to point at. These are arguments, not results; the two facts from this study (the low level on UniAD, the camera faults) have their tags in Section 4.1
+\paragraph{Wider effects.}
+If grouping without labels worked, a team could find a shared cause sooner, collect data for it and check the repair before a car meets the same situation on a road. A result that says ``not settled'' is of use too, because it can keep a team from trusting
+such groups too early.
+
+The same tools can do harm. The first risk is false confidence. A tidy list of groups looks complete, but a failure that fits no group is easy to miss, and the levels here are low. Nobody should read a list of groups as evidence that a car is safe.
+The second is blind spots. Descriptions of camera frames name what can be seen, so a team that relies on them may overlook faults in sensors or software; on drives with planted camera faults they were not shown to be better than behaviour. The third is privacy. Our frames are simulated, but
+frames from real cars show people, homes and number plates, and sending them to an outside service needs consent and care that this study did not have to give. The fourth is misuse: a list of situations in which a driving model fails could help somebody to cause such a situation.
+We release no new model, and the benchmark's scenarios were public before this study.
+
 % review 2026-12-09 r7 fix (d), concern 29: NeurIPS paper checklist. Questions follow the official
 % NeurIPS 2025 checklist; every answer cites a committed file. No new number was computed for it.
 \clearpage
@@ -2852,10 +2945,8 @@ outcome, and that between the two reads nothing but those two entries was added.
   \item[] Justification: The rows, units, score, intervals and decision rule are
   given in Section~\ref{sec:setup} and fixed in \code{docs/prereg-views.md} and
   % consistency r19 (2026-12-28): "are only in those plans": prereg-views.md only points to H25's workflow.js and to transfer-spec.md, and prereg-closed-loop.md, section 3, gives the caption arm's specs as sha256 hashes ("kept off this public repo"); the hazard arm's are in results/closed-loop/hazard/
-  \code{docs/prereg-closed-loop.md}. But the sparse
-  dictionary's settings and the hazard arm's scenario specs are only in the repository
-  (\code{f2d-dev-simlingo/transfer-spec.md}, \code{results/closed-loop/hazard/}), not in
-  the paper; the caption arm's specs are not public, and the closed-loop plan gives only their hashes. The independent rescore has checked only SimLingo's coverage,
+  \code{docs/prereg-closed-loop.md}. The two prompts of the caption row are in Appendix~\ref{app:full}, and the sparse
+  dictionary's settings, the hazard scenarios and the retraining settings in Appendix~\ref{app:assets}. The answer is still No, for three reasons. The caption arm's scenario specs are not public, and the closed-loop plan gives only their hashes. The planners' training code sets the optimiser, and this repository does not hold that code. The independent rescore has checked only SimLingo's coverage,
   units and infraction-log score; the other SimLingo rows' groups and the UniAD
   and pooled files have not reached it
   (\code{results/h21/rescore-final/report.md}, ``Not checked, and why'').
@@ -2881,9 +2972,9 @@ outcome, and that between the two reads nothing but those two entries was added.
   % review 2026-12-13 r22 fix (a), concern 146: Section 5 gives both lanes' learning rates, Lane P's 2 epochs, the 1:1 mix and the seeds (lines "All three were fine-tuned ..." and "Its learning rate is 3e-5"), not Lane T's epochs; the plan fixes 2 epochs for both lanes and "the trainers' default schedule otherwise" and names no optimiser (docs/prereg-closed-loop.md:127-133; its only mention is "fresh optimiser" at :127); resumed worker 20261213-054634-18546 dropped "default optimiser", which the plan does not say
   \item[] Justification: Pools, seeds, units and the m03 recipe are in
   Section~\ref{sec:setup}; the closed-loop learning rates, Lane P's epochs, the
-  mix and the seeds are in Section~\ref{sec:loop}, fixed without tuning. Lane T's
-  2 epochs and the trainers' default schedule are only in the plan
-  (\code{docs/prereg-closed-loop.md}), which says each arm
+  mix and the seeds are in Section~\ref{sec:loop}, fixed without tuning. The number of epochs for both planners, the
+  dictionary's settings and the hazard scenarios are in Appendix~\ref{app:assets}. The plan
+  (\code{docs/prereg-closed-loop.md}) says that each arm
   starts a fresh optimiser but does not name its type.
   % review 2026-12-13 r23 (r22's 146 follow-up): the type is set inside the planners' own trainers, which docs/research/experiments/closed-loop-s4/train_arm.sbatch:11-14 calls (Fail2Drive's team_code/train.py for TF++; PlanT's LitHFLM through closed-loop-s0/plant_finetune.py:5-7); neither trainer file is in this repository (git ls-files), so the type cannot be named from a committed source
   The planners' own training code sets it, and this repository does not hold that code.
@@ -2944,21 +3035,11 @@ outcome, and that between the two reads nothing but those two entries was added.
   % review 2026-12-09 r11 fix (a): item 1 listed score-P.json only, but the abstract now quotes Lane T from score-T.json and holm.json
   % measured: 7,307 of 10,000 SU, "measured 2026-12-07, sacct -u imhaohao -S 2026-10-31T22:30 CPU time x 3.67 / 3600" (docs/research/experiments/h27-fresh-seeds/protocol.md:55-56); H27 about 1,650 SU (estimate) (docs/STATUS.md, 2026-12-07 entry; docs/JOURNAL.md, 2026-12-07); no measured H27 cost and no cross-account or closed-loop total is committed; the only allocation-wide record is program-wide (60% of 200k, docs/STATUS.md, 2026-12-04), not the study's; review 2026-12-09 r8 fix (c), checklist follow-up
   % review 2026-12-12 r21 fix (a), concern 141: since r20's reviewer edit 1 shortened the H27 block (d567ae8), the body (pages 1-9) names no GPU type; A40 and A5000 appear only in Appendix E (H27 seeds 27 and 28), and A40 for Lane T only in this item (grep of main.tex outside comments, this review)
-  \item[] Justification: Apart from this item, the paper gives GPU types only for
-  H27 and H27b (A40 and A5000, Appendix~\ref{app:h27}). The
-  project's records give partial spend in Savio service units (SU), measured:
-  4{,}227 SU for SimLingo's test pool and about 1{,}590 SU (54.1 GPU-hours) for
-  TF++'s; about 17{,}800 SU
-  % consistency r19 (2026-12-28): "for UniAD's first arrays" -> all jobs: "607 GPU-h, about 17,800 SU (measured, all UniAD Savio jobs to date)" (docs/WHAT_BROKE.md, 2026-11-18)
-  (607 GPU-hours) for all UniAD jobs by 2026-11-18;
-  1{,}100 SU for the dev pool's seeds 25 and 26; and 7{,}307 SU on one account by
-  2026-12-07, before H27 drove. The costs of H27
-  and H27b are recorded only as estimates (about 1{,}650 and 800 SU). H29's drives used 446.5 core-hours, about 1{,}640 SU (estimate). H28's and H29's model calls have no recorded cost. Lane T's six fine-tunes
-  took 6{,}187 to 6{,}396\,s of wall time each on A40 GPUs. UniAD's captions
-  % consistency r19 (2026-12-28): $1.93 is the final read's 285 new descriptions only, not its six grouping runs, whose cost no file gives; the other 552 and the interim's grouping runs cost "about $6.30" (docs/JOURNAL.md, 2026-11-22 interim entry; docs/research/comparison-table.md:21-22)
-  cost about \$6.30 in model calls at the interim read, for 552 descriptions and the grouping runs, and \$1.93 for the final read's 285 new descriptions; the cost of the final read's grouping runs is not recorded. No
-  committed record gives a total across accounts, the closed-loop lanes' total cost,
+  \item[] Justification: Table~\ref{tab:compute} lists the costs that we found in the committed files: service units, GPU-hours or
+  core-hours for the drives, wall time for TF++'s fine-tunes, and dollars for the caption calls. The answer is still No, because the records have gaps. For the three test pools we found no record of the GPU type. The costs of H27 and H27b are estimates, and H28's and H29's model calls have no recorded cost. No committed record gives a total across accounts, the retraining's total cost,
   memory or run times per experiment.
+  % consistency r19 (2026-12-28): "for UniAD's first arrays" -> all jobs: "607 GPU-h, about 17,800 SU (measured, all UniAD Savio jobs to date)" (docs/WHAT_BROKE.md, 2026-11-18)
+  % consistency r19 (2026-12-28): $1.93 is the final read's 285 new descriptions only, not its six grouping runs, whose cost no file gives; the other 552 and the interim's grouping runs cost "about $6.30" (docs/JOURNAL.md, 2026-11-22 interim entry; docs/research/comparison-table.md:21-22)
 
 \checkitem{Code of ethics}
   \item[] Question: Does the research conducted in the paper conform, in every
@@ -2977,10 +3058,11 @@ outcome, and that between the two reads nothing but those two entries was added.
 \checkitem{Broader impacts}
   \item[] Question: Does the paper discuss both potential positive societal
   impacts and negative societal impacts of the work performed?
-  \item[] Answer: \answerNo{}
-  \item[] Justification: The paper has no such discussion. Its only related
-  statement is the scope sentence at the end of Section~\ref{sec:intro}: no claim
+  \item[] Answer: \answerYes{}
+  \item[] Justification: Appendix~\ref{app:assets} (``Wider effects'') names what the work could improve and four risks: false confidence,
+  blind spots, privacy and misuse. Section~\ref{sec:intro} makes no claim
   about real vehicles or other domains.
+  % review 2026-12-28 r72, concern 528: was No, "The paper has no such discussion"; the discussion is written now
 
 \checkitem{Safeguards}
   \item[] Question: Does the paper describe safeguards that have been put in
@@ -3004,19 +3086,15 @@ outcome, and that between the two reads nothing but those two entries was added.
   % cite audit r19 (2026-12-14), live sources agree with the records above: api.github.com license field MIT for autonomousvision/fail2drive, Apache-2.0 for RenzKa/simlingo, MIT for autonomousvision/plant2, NOASSERTION for Thinklab-SJTU/Bench2Drive, whose README says "All assets and code are under the [CC-BY-NC-ND](./LICENSE) unless specified otherwise" (wider than training data alone); huggingface.co/datasets/RenzKa/simlingo LICENSE: "SimLingo Dataset Licence Agreement for Non-Commercial Use (January 2025)", made available by Wayve Technologies Ltd; printed text unchanged because it reports the project's records (results/h21/cite-audit-neurips-20261213-r19.md, Task 3)
   % review 2026-12-24 r51, layout (page 28): the first sentence, the UniAD sentence (folded into the list of what the assets' own pages give) and the last clause are shorter; every licence, source and date is kept
   \item[] Justification: Every benchmark, simulator and driving model is cited,
-  and the language model by its announcement page; the paper states no asset's licence
-  outside this item.
+  and the language model by its announcement page. Table~\ref{tab:licences} gives each licence.
+  The answer is still No, because two points are open: the language model's terms of use are not in our record, and whether the
+  non-commercial terms of SimLingo's dataset fit the study's sponsorship awaits confirmation.
   % fact check 2026-12-25 (F5): "states no licence outside this item" was wrong: item 5 states the study repository's own MIT licence (main.tex, Open access item; LICENSE); no existing asset's licence is stated outside this item (grep of the non-comment lines), and item 13 says the repository is not offered as an asset
   % consistency r19 (2026-12-28): the terms of use added: "Models must not use the routes, scenario definitions, or assets introduced in Fail2Drive for training or fine-tuning" (Fail2Drive, Sec. 3.2, quoted in docs/step0-trackA-findings.md, A2; LICENSE); audits: results/closed-loop/audit/P.json and T.json, both passed
   % files: docs/step0-trackA-findings.md (Fail2Drive), upstream-99p/docs/MASTER_HANDOFF.md (SimLingo, sponsorship)
   The project records Fail2Drive as MIT, with the rule that its routes, scenario definitions and assets are not used for training,
   which both lanes' training data were audited against (Appendix~\ref{app:limits}); SimLingo's code as Apache-2.0 and its
-  dataset under a Wayve non-commercial licence. The assets' own pages (read 2026-12-23) give
-  CC~BY-NC-ND for Bench2Drive's code and assets, MIT for CARLA's code and CC~BY for its assets,
-  CC~BY for TF++'s released weights, MIT for PlanT~2.0's code and Apache-2.0 for its weights,
-  and Apache-2.0 for the UniAD weights that we drive, whose code repository is CC~BY-NC-ND.
-  The language model's terms of use are not recorded, and whether the
-  non-commercial terms fit the study's sponsorship awaits confirmation.
+  dataset under a Wayve non-commercial licence. The other licences in the table come from the assets' own pages (read 2026-12-23).
   % cite audit r37 P13, applied r47; each read again 2026-12-23: README "All assets and code are under the CC-BY-NC-ND unless specified otherwise" (Thinklab-SJTU/Bench2Drive); README "CARLA specific code is distributed under MIT License", "CARLA specific assets are distributed under CC-BY License"; carla_garage README "The models are licensed under CC BY 4.0"; LICENSE files MIT (plant2) and CC BY-NC-ND 4.0 (Bench2DriveZoo, branch uniad/vad); huggingface.co/api/models license fields: SimonGer/PlanT2 apache-2.0, SimonGer/TFv5 cc-by-4.0, rethinklab/Bench2DriveZoo apache-2.0
 
 \checkitem{New assets}
