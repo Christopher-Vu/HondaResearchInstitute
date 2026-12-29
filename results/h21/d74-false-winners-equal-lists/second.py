@@ -5,10 +5,15 @@ writer opened run.py, the test file, results.json or report.md. (The six word co
 Scorer, pair draws, cuts, shuffles and planting are written here. Imported: D72's second program for the features and the word weights,
 rehearsal-check for the old streams of the gate, and score_views.py only as something to compare with.
 
+Note, 2026-12-29 at 07:42 PST, after run.py was read. No count, dose, list or share changed since that first commit (e0f56a84). Added: `compare`.
+Repaired: the first version also gave a word to the printed lists (`does not`) and to one Ward tree (`repairs the no-signal count`). The plan gives
+these two forms no word, so they get none now. The six cells now go P5, P3, P2, each with own sizes and then H29's.
+
     export PYTHONPATH=src OMP_NUM_THREADS=1; D74B="/opt/miniconda3/bin/python results/h21/d74-false-winners-equal-lists/second.py --temp TEMP"
     $D74B lists; $D74B gate; $D74B dose
     $D74B count --streams plan --workers 2 --worker 0     # and --worker 1 side by side; then --streams own
     $D74B shares; $D74B write
+    $D74B compare --first TEMP_OF_RUN_PY     # written after run.py was read: both programs side by side
 
 `plan` are the plan's streams [74, ...] with pair draws from stream 0. `own` are [7474, ...] with pair draws from stream 1. TEMP is outside the
 repository and private. A block of 100 tries whose file exists is skipped. No failure type, drive, group name or description is printed or written.
@@ -29,7 +34,7 @@ from pathlib import Path
 import numpy as np
 import scipy
 from scipy.cluster.hierarchy import fcluster, linkage
-from scipy.stats import binomtest
+from scipy.stats import binomtest, fisher_exact
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -62,6 +67,7 @@ H29_SPLIT = (3, 3, 3, 3, 4)
 COUNTS = ("no signal", "one shuffle", "pairs kept", "shuffled types")
 SETTINGS = ("one knows +0.05", "one knows +0.10", "both know equally", "both know +0.05", "both know +0.10")
 BOTH_KNOW = {OWN: 0.07, H29: 0.02}
+NUMBERS_FROM = "second.py at e0f56a84, committed before run.py was opened; what later commits change stands in the dated note at its head"
 TEN, DRAWS, TRIES, BLOCK, DOSE_TRIES, DEALS, TOL = 10, 2000, 1000, 100, 200, 10_000, 1e-12
 STREAMS = {"plan": (74, 0), "own": (7474, 1)}
 DOSE_STREAM, TEST_STREAM = 7480, 7400
@@ -756,14 +762,17 @@ def read_streams(temp: Path, streams: str) -> dict:
 
 
 def words_of(found: dict) -> dict:
+    """The six cells go P5, P3, P2, each with its own sizes and then H29's. The plan gives a word to the separate and the nested form only."""
     out = {}
     for form in FORMS:
-        six = {row: [found["plain"][key, "no signal", sizes, form, row, "B3_behaviour"] for sizes in SIZES for key in WORD_POOLS] for row in ROWS[:2]}
-        finds = [found["planted"][key, sizes, form, setting] for setting in ("one knows +0.05", "both know +0.05") for sizes in SIZES for key in WORD_POOLS]
+        six = {row: [found["plain"][key, "no signal", sizes, form, row, "B3_behaviour"] for key in WORD_POOLS for sizes in SIZES] for row in ROWS[:2]}
+        finds = [found["planted"][key, sizes, form, setting] for setting in ("one knows +0.05", "both know +0.05") for key in WORD_POOLS for sizes in SIZES]
         out[form] = {"six counts": [c["both"] for c in six["caption"]], "word": word([c["both"] for c in six["caption"]]),
                      "captions alone": [c["first"] for c in six["caption"]], "word, captions alone": word([c["first"] for c in six["caption"]]),
                      "second set": [c["both"] for c in six["caption_round2"]], "word, second set": word([c["both"] for c in six["caption_round2"]]),
                      "finds at +0.05": [c and c["first"] for c in finds], "label": label([c and c["first"] for c in finds])}
+        if form not in (SEPARATE, NESTED):
+            out[form] = {name: value for name, value in out[form].items() if not name.startswith("word")}
     return out
 
 
@@ -776,7 +785,7 @@ def part_write(temp: Path) -> None:
     found = {streams: read_streams(temp, streams) for streams in STREAMS}
     save(temp, "read", found)
     out = {"protocol": "docs/research/experiments/d74-false-winners-equal-lists/protocol.md", "label": "post hoc, descriptive; changes no locked word",
-           "program_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), "numpy": np.__version__, "scipy": scipy.__version__,
+           "numbers_from": NUMBERS_FROM, "numpy": np.__version__, "scipy": scipy.__version__,
            "gate": load(temp, "gate"), "doses": load(temp, "dose"), "words": {streams: words_of(cells) for streams, cells in found.items()},
            "planted columns": ["pool", "sizes", "form", "setting", "captions named", "behaviour named", "both", "exact interval", "mean lead", "highest lead",
                                "half width", "width over spread", "yardstick"],
@@ -784,21 +793,158 @@ def part_write(temp: Path) -> None:
            "plain columns": ["pool", "count", "sizes", "form", "row", "rival", "row named", "rival named", "both", "exact interval", "mean lead", "highest lead",
                              "half width", "width over spread"],
            "plain": {"own": listed(found["own"]["plain"])}}
-    whole = json.loads((HERE / "second.json").read_text()) if (HERE / "second.json").exists() else {}
-    (HERE / "second.json").write_text(json.dumps(whole | out, separators=(",", ":")).replace('],["', '],\n["').replace(',"p', ',\n"p') + "\n")
+    write_result(out)
     print(json.dumps(out["words"], indent=1))
+
+
+def write_result(content: dict) -> None:
+    lines = [f"{json.dumps(name)}:{json.dumps(value, separators=(',', ':'))}" for name, value in content.items()]
+    (HERE / "second.json").write_text("{" + ",\n".join(lines).replace('],["', '],\n["') + "}\n")
+
+
+# ---------------------------------------------------------------- written after run.py was read: the two programs side by side
+
+FIRST_COUNTS = {"no signal": "no signal", "one shuffle": "no signal, one shuffle for six runs", "pairs kept": "no signal, pairs kept", "shuffled types": "shuffled types"}
+FIRST_FORMS = {"as printed": PRINTED, "separate": SEPARATE, "nested": NESTED, "one Ward tree": ONE_TREE}
+FIRST_SETTINGS = {name: name.replace("knows ", "knows, ").replace("know +", "know, +") for name in SETTINGS}
+
+
+def same_lists(first: Path, lists: dict) -> dict:
+    found = {}
+    for key, made in lists.items():
+        theirs, same = json.loads((first / f"hashes-{key}.json").read_text())["lists"], 0
+        for name, sha in theirs.items():
+            row, form, rival, run = name.split(" | ")
+            partner = ROWS.index(rival) if rival in ROWS else BEHAVIOUR
+            same += list_hash(runs_of(made["forms"], FIRST_FORMS[form], ROWS.index(row), partner)[int(run)]) == sha
+        found[key] = [same, len(theirs)]
+    return found
+
+
+def their_blocks(first: Path, sort: str, key: str, name: str) -> np.ndarray:
+    parts = []
+    for path in sorted(first.glob(f"{sort}-{key}-*.npz")):
+        with np.load(path) as found:
+            parts.append(found[name])
+    return np.concatenate(parts)
+
+
+def names_a_row(tries: np.ndarray) -> np.ndarray:
+    return np.where(tries[..., 1] > TOL, 1, np.where(tries[..., 2] < -TOL, -1, 0))
+
+
+def try_by_try(first: Path, temp: Path, lists: dict) -> dict:
+    """The plan's streams in both programs: every lead and both ends, and whom every try names."""
+    found = {"plain values": 0, "planted values": 0, "largest difference": 0.0, "tries that name another row": 0, "empty cells differ": 0, "ends within 1e-9 of 0": 0}
+
+    def hold(mine: np.ndarray, theirs: np.ndarray, kind: str) -> None:
+        there = ~np.isnan(mine)
+        found["empty cells differ"] += int(np.sum(there != ~np.isnan(theirs)))
+        if not there.any():
+            return
+        found[kind] += int(there.sum())
+        found["largest difference"] = max(found["largest difference"], float(np.nanmax(np.abs(mine - theirs))))
+        found["tries that name another row"] += int(np.sum(names_a_row(mine) != names_a_row(theirs)))
+        found["ends within 1e-9 of 0"] += int(np.sum(np.abs(mine[..., 1:]) < 1e-9))
+
+    for key, made in lists.items():
+        mine, pairs = joined(temp, "plan", "plain", key), row_pairs(made["forms"])
+        for c, count in enumerate(COUNTS):
+            theirs = their_blocks(first, "counts", key, FIRST_COUNTS[count])
+            hold(mine[:, c].transpose(0, 1, 3, 2, 4), theirs.reshape(TRIES, 2, len(pairs), len(FORMS), 3), "plain values")
+        if key in WORD_POOLS:
+            theirs = their_blocks(first, "plant", key, "leads").reshape(TRIES, len(FORMS), 2, len(SETTINGS), 3)
+            hold(joined(temp, "plan", "planted", key).transpose(0, 2, 1, 3, 4), theirs, "planted values")
+    return found
+
+
+def same_doses(theirs: dict, mine: dict) -> dict:
+    out = {"doses": 0, "different": 0}
+    for key, cells in theirs.items():
+        for cell in cells:
+            asked = mine[key][SIZES[cell["sizes"]]][FORMS[cell["form"]]]
+            pairs = [(cell["captions"][FIRST_SETTINGS[name]], asked[name]["captions"]) for name in SETTINGS] + [(cell["behaviour_dose"], asked["both know equally"]["behaviour"])]
+            out["doses"] += len(pairs)
+            out["different"] += sum((a is None) != (b is None) or (a is not None and round(100 * a) != b) for a, b in pairs)
+    return out
+
+
+def their_totals(result: dict) -> tuple[dict, dict]:
+    """results.json under the names of this program."""
+    plain, planted_ = {}, {}
+    back = {theirs: mine for mine, theirs in FIRST_COUNTS.items()}
+    for cell in result["comparisons"]:
+        for count, by_size in cell["counts"].items():
+            plain |= {(cell["pool"], back[count], sizes, FIRST_FORMS[cell["form"]], cell["first"], cell["second"]): found for sizes, found in by_size.items()}
+    settings = {theirs: mine for mine, theirs in FIRST_SETTINGS.items()}
+    for cell in result["planted"]:
+        found = None if isinstance(cell["found"], str) else cell["found"] | {"yardstick": cell.get("yardstick")}
+        planted_[cell["pool"], cell["sizes"], FIRST_FORMS[cell["form"]], settings[cell["setting"]]] = found
+    return plain, planted_
+
+
+def totals_gap(theirs: dict, mine: dict) -> dict:
+    """Every printed total of results.json against the same streams counted here."""
+    names = {"first": "first", "second": "second", "either": "both", "mean_lead": "mean", "highest_lead": "highest", "half_width": "half_width", "width_over_spread": "width_over_spread"}
+    gaps, wrong = [0.0], int(set(theirs) != set(mine))
+    for name in set(theirs) & set(mine):
+        a, b = theirs[name], mine[name]
+        if a is None or b is None:
+            wrong += a is not b
+            continue
+        gaps += [abs(a[x] - b[y]) for x, y in names.items()] + [abs(x - y) for x, y in zip(a["interval"], b["interval"])]
+        wrong += a.get("yardstick") is not None and a["yardstick"] != b["yardstick"]
+    return {"cells": len(theirs), "largest difference": max(gaps), "wrong cells": wrong}
+
+
+def chance_of_gap(theirs: dict, mine: dict, side: str, my_side: str) -> dict:
+    """Fisher's exact test for each count against the same count in this writer's own streams."""
+    p = {name: float(fisher_exact([[a[side], TRIES - a[side]], [mine[name][my_side], TRIES - mine[name][my_side]]]).pvalue)
+         for name, a in theirs.items() if a is not None and mine[name] is not None}
+    worst = min(p, key=p.get)
+    return {"counts": len(p), "p below 0.05": sum(x < 0.05 for x in p.values()), "p below 0.001": sum(x < 0.001 for x in p.values()), "smallest p": p[worst],
+            "where": list(worst), "counts there": [theirs[worst][side], mine[worst][my_side]]}
+
+
+def real_gap(result: dict, mine: list) -> dict:
+    here = {(c["pool"], c["form"], c["row"], c["rival"]): c for c in mine}
+    gaps, shares = [], []
+    for cell in result["comparisons"]:
+        found = here.pop((cell["pool"], FIRST_FORMS[cell["form"]], cell["first"], cell["second"]))
+        gaps += [abs(a - b) for a, b in zip((cell["lead"], *cell["interval"]), (found["lead"], found["low"], found["high"]))]
+        shares.append(abs(cell["matched_share"] - found["share"]))
+    return {"leads": len(shares), "left over": len(here), "largest difference of a lead or an end": max(gaps), "largest difference of a share": max(shares)}
+
+
+def part_compare(temp: Path, first: Path) -> None:
+    lists, read, result = load(temp, "lists"), load(temp, "read"), json.loads((HERE / "results.json").read_text())
+    plain, planted_ = their_totals(result)
+    word_cells = {name: cell for name, cell in plain.items() if name[1] == "no signal" and name[3] in (SEPARATE, NESTED) and name[4:] == ("caption", "B3_behaviour") and name[0] in WORD_POOLS}
+    out = {"lists with the same hash": same_lists(first, lists), "doses": same_doses(result["doses"], load(temp, "dose")), "plan's streams, try by try": try_by_try(first, temp, lists),
+           "plan's streams, results.json": {"plain": totals_gap(plain, read["plan"]["plain"]), "planted": totals_gap(planted_, read["plan"]["planted"])},
+           "real leads and matched shares": real_gap(result, load(temp, "shares")),
+           "own streams": {"the twelve word cells": chance_of_gap(word_cells, read["own"]["plain"], "either", "both"), "every plain count": chance_of_gap(plain, read["own"]["plain"], "either", "both"),
+                           "every planted count": chance_of_gap(planted_, read["own"]["planted"], "first", "first")},
+           "words": {form: {"first program": [found.get("word", "no word"), found["label"]], **{streams: [words_of(read[streams])[FIRST_FORMS[form]].get(x, "no word") for x in ("word", "label")] for streams in STREAMS}}
+                     for form, found in (result["words"] | result["without_a_word"]).items()}}
+    whole = json.loads((HERE / "second.json").read_text()) | {"comparison": out}
+    write_result(whole)
+    print(json.dumps(out, indent=1))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("part", choices=("lists", "gate", "dose", "count", "shares", "write"))
+    parser.add_argument("part", choices=("lists", "gate", "dose", "count", "shares", "write", "compare"))
     parser.add_argument("--temp", type=Path, required=True)
+    parser.add_argument("--first", type=Path, help="compare: the temporary folder of run.py")
     parser.add_argument("--streams", choices=tuple(STREAMS), default="plan")
     parser.add_argument("--worker", type=int, default=0)
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     if args.part == "count":
         part_count(args.temp, args.streams, args.worker, args.workers)
+    elif args.part == "compare":
+        part_compare(args.temp, args.first)
     else:
         globals()[f"part_{args.part}"](args.temp)
 
