@@ -3,6 +3,21 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — Three referees read the mock paper: 3, 4 and 4 of 10, and the paper now says that the question is open
+
+Three agents read the mock paper without seeing each other or our earlier reviews: one who does not know driving, one statistician, and one who builds driving systems. They gave it **3, 4 and 4 of 10**. A fourth agent, this session, checked every point against the files and then edited the text.
+
+**They agree on what is wrong.** The paper compares ways to sort a driving model's failures into groups. Its main test uses one **blind** model, whose results nobody had seen before the plan was fixed. That test looks at only 27 of the model's 837 failures, the method that we compare against does no better there than random groups, and our rule for naming a winner often names one when there is
+nothing to find. We had written all of this down, but in pieces, and no sentence gave the answer. One referee had to put it together alone: "we cannot tell yet, and here is why our own test was too weak". All three liked that the paper tests its own headline and prints the result.
+
+**What changed in the paper.** The abstract now says that the question is not settled. It also names a fact that we had left out there: on the blind model a plain average of the model's own signals scores as high as the language model's descriptions (0.078 and 0.077). A paragraph of dates became a small table. A worked example shows how the score is computed. A new paragraph says what a team can use today:
+start from the simulator's own log of rule breaks, because on no single model do we show that the descriptions do better. The retraining section now prints the sentence that our plan had fixed for its side test: the repair did not measurably change failures on our own practice scenarios. A close paper that we had missed, SERA, is cited. About 450 words left the main text; most of what they said is now in the appendix.
+
+**What did not change.** No score, no locked word and no headline. No new analysis was run. The paper still has 37 pages, and its body ends on page 9.
+
+**Left open.** The referees guess that text alone is worth about one point. More needs data: the check of our rule on the three test pools (D66, which waits for Chris), a comparison with the log of rule breaks on the blind model, and a second blind model that fails in more ways. Jerry still decides on the five pages of cuts from review r69; this session agrees with them. Nobody has read the
+edited version yet, so we do not know whether it reads better. All 18 points, with what became of each, are in the [review](../results/h21/review-20261228-r71.md).
+
 ## 2026-12-28 — D67: would a bigger benchmark cure our false alarms? It depends on the lists, and our first answer was too simple
 
 Our papers call one method better than another when a range drawn around the difference of their scores (a 95% interval) lies above 0. We already knew that this rule gives **false alarms**: on H29's drives it named the language model's groups as the winner in 96 of 200 tries in which both lists of groups were random. An obvious question from a
