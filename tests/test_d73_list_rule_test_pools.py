@@ -130,6 +130,8 @@ def few_deals(request, monkeypatch):
     if "stored_numbers" not in request.node.name:
         monkeypatch.setattr(d72, "TRIES", 200)
         monkeypatch.setattr(run, "JOINS", 20)
+        monkeypatch.setattr(d66, "TRIES", 20)
+        monkeypatch.setattr(run, "d75_part", lambda *_: None)  # D75 has its own test, with the whole command
 
 
 def test_a_lead_that_is_only_the_list_rule():
@@ -385,7 +387,9 @@ def test_a_crash_after_the_gate_shows_its_kind_only(pools, monkeypatch, capsys):
     monkeypatch.setattr(run, "read_made", lambda *_: {}[f"{MARK}001p"])
     run.main(REPO, REPO)
     first, second = capsys.readouterr().out.strip().split("\n\n")[1:]
-    assert first == "first: stopped, nothing is printed. KeyError, its message is withheld because it could hold a name" and "check 1" in second
+    start = "first: stopped, nothing is printed. KeyError, its message is withheld because it could hold a name. This pool's files: "
+    assert first.startswith(start) and "check 1" in second and "This pool's files" not in second
+    assert all(str(path) in first for path in [*files.values(), *more["features"], more["texts"], more["mapping"]])
 
 
 def test_the_stored_lists_of_two_versions_take_ten_groups_before_the_cut(pools):
@@ -432,15 +436,15 @@ def broken(pools) -> dict:
                           "other-ids": {"mapping": dict(list(mapping["mapping"].items())[1:])}, "no-route": {"mapping": {MARK: {}}}}.items():
         (odd / f"{name}.json").write_text(json.dumps(content))
     (odd / "not-json.json").write_text(MARK + "{")
-    shape, foreign = "is missing or does not have the shape", "do not belong to the scored caption groups and failing drives"
+    shape, foreign = "is missing or does not have the shape", f"placed by {folder}/mapping.json, do not belong to the scored caption groups and failing drives"
     return {("features", (odd / "nowhere.npz",)): f"check 2: {odd}/nowhere.npz {shape}", ("features", (odd / "half.npz",)): f"check 2: {odd}/half.npz {shape}",
             ("features", (odd / "no-speed.npz",)): f"check 2: {odd}/no-speed.npz {shape}",
             ("features", tuple(other["features"])): f"check 2: {other['features'][0]} does not give behaviour's stored list again",
             ("texts", odd / "nowhere.json"): f"check 3: {odd}/nowhere.json {shape}", ("texts", odd / "no-runs.json"): f"check 3: {odd}/no-runs.json {shape}",
-            ("texts", odd / "list.json"): f"check 3: {odd}/list.json {shape}", ("texts", odd / "swapped.json"): f"{odd}/swapped.json {foreign}",
-            ("texts", other["texts"]): f"{other['texts']} {foreign}", ("pool", "d"): f"check 3: {folder}/texts.json {shape}",
+            ("texts", odd / "list.json"): f"check 3: {odd}/list.json {shape}", ("texts", odd / "swapped.json"): f"{odd}/swapped.json, {foreign}",
+            ("texts", other["texts"]): f"{other['texts']}, {foreign}", ("pool", "d"): f"check 3: {folder}/texts.json {shape}",
             ("mapping", odd / "not-json.json"): f"check 3: {odd}/not-json.json {shape}", ("mapping", odd / "no-route.json"): f"check 3: {odd}/no-route.json {shape}",
-            ("mapping", odd / "other-ids.json"): f"check 3: the descriptions in {folder}/texts.json {foreign}"}
+            ("mapping", odd / "other-ids.json"): f"check 3: the descriptions in {folder}/texts.json, placed by {odd}/other-ids.json, do not belong"}
 
 
 def test_a_broken_file_is_named_and_the_rest_is_read(pools):
@@ -450,6 +454,8 @@ def test_a_broken_file_is_named_and_the_rest_is_read(pools):
         text = text_of(pools["one version"], **{name: list(value) if name == "features" else value})
         first, second = text.split("Way 1, ")[1].split("Way 2, ")
         assert message in text and not re.search(MARK, text), name
+        assert text.splitlines()[-1].startswith("  files of the failed checks: ") and all(str(path) in text for path in d66.paths_of(pools["one version"][0])
+                                                                                          if path.endswith(("captions.json", "behaviour.json"))), name
         if name == "features":
             assert "way 1 read with six groups" in text and "behaviour's six groups" in text and "L0" in first and "L0" in second.split("size word")[0]
             assert "without groups of one drive" not in text and second.split("size word")[0] == whole.split("Way 2, ")[1].split("size word")[0]

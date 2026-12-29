@@ -191,3 +191,27 @@ A pool that lacks a file or differs from the table is named and left out, and th
 
 **Time, measured on a laptop (M5 Pro) with the first version:** 6.6 seconds for H28's pool of seeds 27 to 31 (963 routes, 315 failing, 7 units). Made-up pools with the routes, failing routes and units of SimLingo, TF++ and UniAD took 7.3, 5.5 and 6.1 seconds. So the three test pools should take about
 20 seconds on such a machine. This is an estimate, and it has not been run on Savio. The final version took 11.3 seconds on the same H28 pool, with the test's comparisons and with other work on the laptop.
+
+## Note: 1,000 tries in place of 200 for check 2 (2026-12-29, 06:22 PST, before any run on a test pool)
+
+Review r73 asked for this (`results/h21/review-20261229-r73.md`, section 7). Nobody has run or been asked for the command yet. Every word, limit and score of the plan above stays.
+
+- **Why.** With 200 tries a true rate of 5%, twice the fair one, gets the word `more often than 2.5%` in 42% of runs. With 1,000 tries it gets it in 99%. So the other word says more now.
+- **The same exact interval, for 1,000.** The word is `more often than 2.5%` if the exact 95% interval of the count lies above 2.5%. For 1,000 tries that is 36 or more (its interval starts at 2.53%, and that of 35 at 2.45%). For 200 it was 11 or more. A fair rule gives about 25 of 1,000.
+
+| True rate | The first word with 200 tries | With 1,000 tries |
+|---:|---:|---:|
+| 2.5% | 1% | 2% |
+| 3% | 4% | 15% |
+| 4% | 18% | 76% |
+| 5% | 42% | 99% |
+| 10% | 99% | more than 99.9% |
+
+- **The first 200 tries are the ones of the plan.** Each try has its own random stream `[3, try]`, so tries 0 to 199 do not change. Their count is printed in the same line, "... of 1,000 tries (... of the first 200)". The word belongs to the 1,000 only. The mean lead and the highest lead are those of all 1,000.
+- Lines 1 and 2 both run 1,000 tries, because the paper gives the two counts side by side.
+- **H28's pools stay at 200 tries.** The test compares with the stored lines of 200, and 1,000 tries there would be a new look at H28's drives.
+- **Time.** On this laptop 200 tries took 8 to 10 seconds a pool on made-up folders of the three sizes, so 1,000 should take about 40 to 50 seconds a pool. The job's limit of 30 minutes stays.
+
+## Note: a stop names the pool's files (2026-12-29, 07:50 PST, before any run on a test pool)
+
+The second reader of D75 broke each file of made-up pools in 10 to 40 ways. No run crashed, but some stops named no file: a table line that differs, a pool without a type that counts, and errors that no reader of files expects (for them only the kind of error was printed). Such a stop now ends with the paths of the pool's files. A stop also names the pool's other files that are not there, so that one run finds them all. The text of a pool that passes the gate does not change, and nothing of a file's content is printed.

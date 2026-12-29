@@ -1,8 +1,9 @@
-"""D73 (post hoc for the test pools): does the captions' lead over behaviour stay when both lists are built by one rule? One command, D66 included.
+"""D73 (post hoc for the test pools): does the captions' lead over behaviour stay when both lists are built by one rule? One command, D66 and D75 included.
 
 Protocol docs/research/experiments/d73-list-rule-test-pools/protocol.md (6893eb3c), committed before this file. D66's own main runs first and prints
 its text. Then each pool that passed D66's gate is read again with D72's lists, scorer, deals and word rule. All imported. This file writes nothing
-and prints totals only: no route, description, group name or failure type. Unlike D66 it opens the descriptions.
+and prints totals only: no route, description, group name or failure type. Unlike D66 it opens the descriptions. After its last line it starts D75,
+captions against the infraction log on the same pools (docs/research/experiments/d75-log-rival-test-pools/protocol.md).
 
     OMP_NUM_THREADS=2 PYTHONPATH=src python results/h21/d73-list-rule-test-pools/run.py HRI_TFPP_CLONE HRI_DEV_CLONE
 """
@@ -11,12 +12,16 @@ from __future__ import annotations
 import importlib.util
 import json
 import sys
+import zlib
 from pathlib import Path
 from typing import NamedTuple
 from unittest.mock import patch
 from zipfile import BadZipFile
 
 import numpy as np
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True  # else Python would write its cache files into the clone, and the command writes no file
 
 REPO = Path(__file__).resolve().parents[3]
 _spec = importlib.util.spec_from_file_location("d73_d72_run", REPO / "results/h21/d72-one-grouping-rule/run.py")
@@ -57,7 +62,7 @@ def opened(path: Path, reader):
     def careful(file: Path):
         try:
             return reader(file)
-        except (BadZipFile, EOFError, LookupError):
+        except (BadZipFile, EOFError, LookupError, RecursionError, zlib.error):
             raise ValueError from None
     return d66.opened(path, careful)
 
@@ -85,6 +90,8 @@ def behaviour_tree(path: Path) -> tuple[np.ndarray, list[str]]:
         ids, meta = [str(route) for route in cache["route_id"]], [json.loads(str(m)) for m in cache["meta"]]
         features = recipe.standardise(recipe.kinematic_block({key: cache[key] for key in ("ego_speed", "step")}, meta))
     failing = [i for i, m in enumerate(meta) if not m["success"]]
+    if len(failing) < 2:
+        raise ValueError  # no tree can be made
     return features[failing], [ids[i] for i in failing]
 
 
@@ -121,8 +128,11 @@ def caption_points(files: dict, captions: list, ids: list[str]) -> tuple[list | 
     in_order = sorted(stems)
     routes, named = [route_of.get(key) for key in in_order], [[{route_of.get(m) for m in group} for group in run] for run in runs]
     if sorted(map(str, routes)) != sorted(ids) or named != [[set(group) for group in run] for run in captions]:
-        return None, [f"check 3: the descriptions in {files['texts']} do not belong to the scored caption groups and failing drives"]
-    weights, at = d64.weigher().fit_transform([stems[key] for key in in_order]), {route: i for i, route in enumerate(routes)}
+        return None, [f"check 3: the descriptions in {files['texts']}, placed by {files['mapping']}, do not belong to the scored caption groups and failing drives"]
+    try:
+        weights, at = d64.weigher().fit_transform([stems[key] for key in in_order]), {route: i for i, route in enumerate(routes)}
+    except ValueError:
+        return None, [f"check 3: the descriptions in {files['texts']} share no words"]
     return [np.asarray(weights[[at[drive] for drive in ids]].todense())] * len(captions), []
 
 
@@ -439,12 +449,14 @@ def same_as_d66(board: Board, as_read: dict) -> None:
 
 def pool_text(name: str, files: dict, found: dict | None) -> str:
     if found is None:
-        return f"{name}: stopped, nothing is printed. check 1: D66's part above did not finish on this pool"
+        return d66.with_gone(f"{name}: stopped, nothing is printed. check 1: D66's part above did not finish on this pool", files)
     made, failed = read_made(name, files)
     with places_kept():
         board = Board(made.bench)
         same_as_d66(board, found["as_read"])
-        return report(name, found["line"], board, made, failed)
+        text = report(name, found["line"], board, made, failed)
+    compared = d66.paths_of({key: files[key] for key in (ROW, RIVAL, "features", "texts", "mapping")})  # a check can fail because of any of them
+    return f"{text}\n  files of the failed checks: {', '.join(compared)}" if "\n  failed check" in text else text
 
 
 def d66_part(tfpp: Path, dev: Path) -> list[dict | None]:
@@ -460,6 +472,16 @@ def d66_part(tfpp: Path, dev: Path) -> list[dict | None]:
     return kept
 
 
+def d75_part(tfpp: Path, dev: Path, kept: list[dict | None]) -> None:
+    """A plan of its own, last, so that no fault in it can take anything from the text above."""
+    try:
+        more = more_files(tfpp, dev)
+        pools = {name: (files | more[name], found) for (name, (files, _)), found in zip(d66.test_pools(tfpp, dev).items(), kept, strict=True)}
+        d72.load_module("d73_d75_run", REPO / "results/h21/d75-log-rival-test-pools/run.py").main(tfpp, dev, pools)
+    except Exception as error:
+        print(f"D75: stopped. {type(error).__name__}, its message is withheld because it could hold a name", flush=True)
+
+
 def main(tfpp: Path, dev: Path) -> None:
     kept, more = d66_part(tfpp, dev), more_files(tfpp, dev)
     print("D73: the same three leads when both lists are built by one rule. L0 is the lead before, L1 the lead that is left, C what moves.\n", flush=True)
@@ -467,10 +489,12 @@ def main(tfpp: Path, dev: Path) -> None:
         try:
             text = pool_text(name, files | more[name], found)
         except Stop as reason:
-            text = f"{name}: stopped, nothing is printed. {reason}"
+            text = d66.with_files(f"{name}: stopped, nothing is printed. {reason}", files | more[name])
         except Exception as error:  # its message could hold a route or a name
-            text = f"{name}: stopped, nothing is printed. {type(error).__name__}, its message is withheld because it could hold a name"
+            text = d66.with_files(f"{name}: stopped, nothing is printed. {type(error).__name__}, its message is withheld because it could hold a name",
+                                  files | more[name])
         print(text, end="\n\n", flush=True)
+    d75_part(tfpp, dev, kept)
 
 
 if __name__ == "__main__":

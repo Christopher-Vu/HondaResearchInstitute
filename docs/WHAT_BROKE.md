@@ -8,6 +8,13 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-29 — One tidy constant would have stopped five other programs
+
+Expected: D66's program can take its old number of tries from the module that it imports, `real_pool.TRIES`, in place of a second 200. What happened: D67 loads D66's program with an empty stand-in for `real_pool`, because it needs none of that module. So the new line crashed while D66 was loading, and D67, D69, a part of D71, and the trials of D73 and D75 all load it in that way. D66's own tests passed.
+What we did: the 200 is written out (bf4afb77), and the tests of all these programs ran again. Lesson: a program that others import must run all of their tests after a change, not only its own.
+
+---
+
 ## 2026-12-29 — A shortcut that was exact on two pools was wrong on the third
 
 Expected: a list of separate groups scores highest if all uncounted failures go into one group, so D71's first program tried only that for TF++. What happened (`results/h21/d71-list-ceilings/report.md`): with few uncounted failures it is better to spread them, and the limit printed for TF++'s captions was 0.65 to 0.67 where 0.65 to 0.72 is right. The plan had asked for every way to share them, and the program's own exact search did that on the other two pools. A second program that works in another way found it.

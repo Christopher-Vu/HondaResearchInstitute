@@ -272,3 +272,22 @@ The plan above stays as it was. The check itself stands in `results/h21/d73-list
 - **A pool that stops has no line in the table.** The program prints `stopped, nothing is printed` if D66's gate or check 1 or 5 fails, or if it crashes on that pool. This is not `cannot tell`. No sentence about that pool changes, and the two sentences that say "is not measured" stay true for it. The report names the pool and the reason.
 - **Two sentences depend on an interval for which the program prints no word:** UniAD's two L1, and L0 of version a on TF++. Only the printed lower end tells whether it lies above 0. The program writes `-0.000` for an end just below 0 and `0.000` for one just above. An end of exactly 0 is not above 0 and would print as `0.000` too. In 240 made-up pools of UniAD's size, 34 of 720 lower ends of L0 and L1 printed as one of the two, and none was exactly 0.
 - **The time was too low for D66's part.** On this laptop it took 31 and 33 seconds for three made-up pools and not about 20, and D73's part added 5. The limit of 30 minutes stays.
+
+## Note: 1,000 tries in D66's part, and D75 after D73 (2026-12-29, 06:22 PST, before any test pool was read)
+
+Nobody has run or been asked for the command yet. Its path and its two arguments stay, so that Chris is asked once. No word, limit or score of this plan changes.
+
+- **D66's part runs 1,000 tries in its check 2** and prints the count of the first 200 beside it. The word there needs 36 of 1,000 in place of 11 of 200, by the same exact 95% interval (note at the end of D66's plan). "D66's own output, character for character" now means the output with 1,000 tries. D73's own numbers use no tries of this kind and do not change.
+- **After D73's last line the program starts D75** (`docs/research/experiments/d75-log-rival-test-pools/protocol.md`), captions against the infraction log on the same pools. It is a plan and a look of its own. Its text comes last, so a fault in D75 can take nothing from D66's and D73's text.
+- **D75 opens one file more for each pool,** the log's list of groups. If it is missing, D75 makes the list again from the feature files that D73 opens already. If that fails too, only D75's part of the pool is left out.
+- **"Left out" above** named this question as one that needs its own plan. D75 is that plan.
+- **Time, a guess:** three to five minutes on this laptop for everything. The job's limit of 30 minutes stays.
+
+## Note: stops that name their files, by D75's second reader (2026-12-29, 07:50 PST, before any test pool was read)
+
+No word, limit or score changes, and the text of pools without a fault is the same character for character.
+
+- A stop that names no file now lists the pool's files, as in D66. Where D66 did not finish, D73 and D75 name those of their own files that are not there.
+- **Two faults stopped a whole pool, although this plan wants less.** A feature file with fewer than two failing drives now fails check 2, so way 1 is read with the six groups. Descriptions that share no words fail check 3, so way 2 is `not read`.
+- Check 3 also names the file that says which drive a description belongs to. If any of checks 2 to 4 fails, a last line lists all files that these checks compare, because the damaged one can be any of them.
+- **"The program writes no file" is now true for Python's own cache files too.** Python would have written them into the clone of this repository, not into Chris's folders of results.
