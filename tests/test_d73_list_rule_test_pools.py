@@ -465,3 +465,65 @@ def test_the_deals_are_those_of_the_plan():
     with patch.object(d72.np.random, "default_rng", lambda seed: drawn.append(seed) or np.random.Generator(np.random.PCG64(0))):
         d72.Dealer(by_hand(SAME, SAME).bench)
     assert drawn == [[63, 5, 1]]
+
+
+# ---------------------------------------------------------------- the trial on made-up pools
+
+trial_spec = importlib.util.spec_from_file_location("d73_list_rule_test_pools_trial", REPO / "results/h21/d73-list-rule-test-pools/trial.py")
+trial = importlib.util.module_from_spec(trial_spec)
+sys.modules[trial_spec.name] = trial
+trial_spec.loader.exec_module(trial)
+
+
+def test_whole_pairs_of_one_traffic_seed_leave_until_the_number_is_left():
+    whole, scored, types = trial.drawn_pool(trial.SIZES[1], np.random.default_rng([73, 99]))
+    unit = {r["id"]: (r["pair"], r["id"].split()[-1]) for r in whole.routes}
+    stay = {r["id"] for r in scored.routes}
+    assert (sum(r["failed"] for r in whole.routes), sum(r["failed"] for r in scored.routes), len(types)) == (355, 230, 6)
+    assert not {unit[r] for r in stay} & {unit[r] for r in unit if r not in stay} and all(scored.failing_slice(t) for t in types)
+
+
+def test_made_up_rows_have_the_plans_shape():
+    size = trial.SIZES[1]
+    made = trial.made_up(size, trial.lines_of(size)[2], np.random.default_rng([73, 98]))
+    assert run.versions_of(made) == (run.A, run.B) and made.counts == [10] * 6 and made.tree[0].shape == (355, 9) and made.points[0].shape == (230, 9)
+    assert len(made.stored) == 10 and all(d72.list_faults(groups, 10, made.ids) == [] for groups in made.captions)
+    assert not np.allclose(made.points[0], made.points[1])  # the noise is drawn again for each run
+
+
+def test_the_lines_are_the_plans():
+    table = {size.name: [(line.world, line.p, line.q, line.noise) for line in trial.lines_of(size)] for size in trial.SIZES}
+    assert [len(lines) for lines in table.values()] == [10, 10, 10]
+    assert table["SimLingo"][3:8] == [("A", (0.6, 0.6), (0.6, 0.6), 0.3), ("A", (0.6, 0.6), (0.6, 0.6), 0.9), ("B", (0.3, 0), (0.6, 0.6), 0.5),
+                                      ("B", (0.4, 0), (0.6, 0.6), 0.5), ("B", (0.5, 0), (0.6, 0.6), 0.5)]
+    assert table["TF++"][8:] == table["UniAD"][8:] == [("C", (0, 0), (0.9, 0.3), 0.5), ("D", (0.3, 0.3), (0.9, 0.3), 0.5)]
+    assert [line[1] for line in table["UniAD"][5:8]] == [(0.3, 0), (0.7, 0), (0.8, 0)]
+
+
+def test_counts_of_the_trial_by_hand():
+    pool = {"picked": True, "joint": run.BOTH, "failing_way": [], "sizes": [d72.GOES, d72.STAYS], "first_word": True, "three_words": False, "L0": 0.1,
+            "L1": {"1": 0.0, "2": 0.2}, "random_joins": True, "six": False}
+    found = trial.tally([pool, {**pool, "joint": run.ONE_WAY, "failing_way": [1], "L0": 0.3, "six": True}])
+    assert (found["pools"], found["joint"], found["one_way_only"]) == (2, {run.BOTH: 1, run.ONE_WAY: 1}, {1: 0, 2: 1})
+    assert (found["both_ways_and_the_first_dealt_word"], found["both_ways_and_three_dealt_words"], found["first_dealt_word"]) == (1, 0, 2)
+    assert (found["way_1_above"], found["way_2_above"], found["six_groups_above"], found["six_groups_not_above_but_way_1_is"]) == (1, 2, 1, 1)
+    assert found["sizes"] == {1: {d72.GOES: 2}, 2: {d72.STAYS: 2}} and found["mean_L0"] == pytest.approx(0.2) and found["mean_L1"]["2"] == pytest.approx(0.2)
+
+
+def test_pools_counted_twice_stop_the_trial(tmp_path):
+    trial.state_file(tmp_path, 0, 0).write_text('{"pool": 0}\n{"pool": 1}\n')
+    assert len(trial.pools_of(tmp_path, 0, 0)) == 2 and trial.pools_of(tmp_path, 0, 1) == []
+    trial.state_file(tmp_path, 0, 0).write_text('{"pool": 0}\n{"pool": 1}\n{"pool": 1}\n')
+    with pytest.raises(SystemExit, match="not numbered in order"):
+        trial.pools_of(tmp_path, 0, 0)
+
+
+def test_no_limit_of_the_plan_was_passed():
+    """The plan holds words back above 20%: `both ways` in world A at a size that gets a word, and support in worlds C and D at any size."""
+    sizes = json.loads(trial.RESULTS.read_text())["sizes"]
+    rate = {(name, line["world"], i): (line["picked"]["joint"].get(run.BOTH, 0) / line["picked"]["pools"],
+                                       line["picked"]["both_ways_and_three_dealt_words"] / line["picked"]["pools"])
+            for name, lines in sizes.items() for i, line in enumerate(lines)}
+    assert all(line["picked"]["pools"] >= 200 or line["all"]["pools"] == 2000 for lines in sizes.values() for line in lines) and len(rate) == 30
+    assert [at for at, (both, _) in rate.items() if at[1] == "A" and at[0] != "UniAD" and both > trial.LIMIT] == []
+    assert [at for at, (_, support) in rate.items() if at[1] in "CD" and support > trial.LIMIT] == []
