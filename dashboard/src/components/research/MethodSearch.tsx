@@ -69,7 +69,7 @@ function Matrix() {
 const MEANING = [
   {
     term: "Changing the recipe did not help",
-    text: "Ten different ways of reading the same activations score between 0.149 and 0.327 overall, all below the finalist's 0.395. This is the development pool, so it does not say what the activation methods lacked on the blind model.",
+    text: "Ten different ways of reading the same activations score between 0.149 and 0.327 overall, all below the finalist's 0.395. These are development-pool scores, so they do not say what the activation methods lacked on the blind model.",
   },
   {
     term: "Pedestrians stay out of reach",

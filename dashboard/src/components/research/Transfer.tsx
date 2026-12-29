@@ -109,15 +109,15 @@ const MEANING = [
     text: `On ${transfer.freshSeeds.routes} SimLingo drives no one had seen, m23 scored ${ratio(transfer.freshSeeds.ratios.m23)} the random floor and the infraction log ${ratio(transfer.freshSeeds.ratios.B3_infraction)}. The test fixed in advance reads no conclusion, and that reading moves between fell and held with the scoring window and the number of groups scored. Adding a third fresh seed, read descriptively, puts m23 at 2.8×.`,
   },
   {
-    term: "Two more fresh seeds read high on one failure type",
-    text: `On ${second.routes} further SimLingo drives, under a rule locked before they ran, m23 scored ${ratio(second.m23.ratio)} the random floor (95% interval ${ratio(secondLow)} to ${ratio(secondHigh)}), which the rule reads as high. That rests on ${second.withoutCarrier.failingRoutes} failures with pedestrians on the road: without that type m23 scores ${ratio(second.withoutCarrier.ratio)}, a check added afterwards. Its lead over behaviour there is not shown (${signed(secondLead)} [${signed(secondLeadLow)}, ${signed(secondLeadHigh)}]). This says nothing about other models, or about whether the search inflated m23.`,
+    term: "Two more fresh seeds read high and much of that is one failure type",
+    text: `On ${second.routes} further SimLingo drives, under a rule locked before they ran, m23 scored ${ratio(second.m23.ratio)} the random floor (95% interval ${ratio(secondLow)} to ${ratio(secondHigh)}), which the rule reads as high. Much of that rests on ${second.withoutCarrier.failingRoutes} failures with pedestrians on the road: without that type m23 scores ${ratio(second.withoutCarrier.ratio)}, a check added afterwards. Its lead over behaviour there is not shown (${signed(secondLead)} [${signed(secondLeadLow)}, ${signed(secondLeadHigh)}]). This says nothing about other models, or about whether the search inflated m23.`,
   },
   {
     term: "Captions on fresh SimLingo drives: the lead is not shown again",
     text: `On ${captionFresh.routes} SimLingo drives from five fresh seeds, under a plan locked before any frame was described, captions lead behaviour by ${leadText(captionFresh.minusBehaviour)}. A second set of descriptions, added afterwards, gives ${leadText(captionFresh.secondRound)}. Both ranges include zero, which does not show that captions are no better.`,
   },
   {
-    term: "Captions on fresh TransFuser++ drives: a lead whose size random dealing rarely gives",
+    term: "Captions on fresh TransFuser++ drives: random dealing rarely gives a lead this large",
     text: `On ${captionTfpp.routes.toLocaleString("en-US")} TransFuser++ drives of the same routes from six fresh seeds, under a plan locked before any of them ran, captions lead behaviour by ${leadText(captionTfpp.minusBehaviour)}, and by ${leadText(captionTfpp.secondRound)} with a second set of descriptions. A lead above zero says little here: when the failing route pairs are dealt at random among the failure types, the same rule finds one in ${captionTfpp.randomTypes.replicates} of ${captionTfpp.randomTypes.tries} tries. A lead of this size is rarer: ${captionTfpp.matchedRandomTypes.reachTheLead} of ${captionTfpp.matchedRandomTypes.tries.toLocaleString("en-US")} tries reach it when each type also keeps its number of failing drives. Both checks were added afterwards, and the second was preferred only after the first had proved too generous on SimLingo drives. Neither has run on the three test pools. Captions are not shown to beat the infraction log (${leadText(captionTfpp.minusInfraction)}). Four of behaviour's ten groups add almost nothing; without those, a check added afterwards, the lead is no longer clear of zero.`,
   },
   {

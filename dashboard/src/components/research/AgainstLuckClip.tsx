@@ -87,7 +87,8 @@ export function AgainstLuckClip() {
           Added after the results were in, so this check is post hoc. Each strip is 1,000 random groupings of UniAD&apos;s failing
           routes (the share is from {draws.toLocaleString("en-US")} draws). Two scores sit at the bar: the caption method and the
           query-token view. On the pedestrians-on-road gap alone, only rounding decides for the caption method: {perThousand(captionPedestrians.shareAtScore)} in
-          1,000 reach its {captionPedestrians.score.toFixed(2)} and {perThousand(captionPedestrians.share)} reach {(captionPedestrians.score - captionPedestrians.rounding).toFixed(3)}.
+          1,000 reach its rounded score of {captionPedestrians.score.toFixed(2)}, and {perThousand(captionPedestrians.share)} reach {(captionPedestrians.score - captionPedestrians.rounding).toFixed(3)}, the lowest
+          value that rounds to it.
           None is clearly past the bar. Behaviour monitoring scores no better than random groups.
         </>
       }
