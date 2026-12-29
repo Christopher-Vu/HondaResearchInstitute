@@ -36,6 +36,18 @@ Last updated: 2026-12-28 PT 16:53 (review r71: three referees who read the mock 
 
 ## Current position
 
+**2026-12-29 night: closed loop round 2 (plan v2) resumed after the Dec 15 queue stall; dose needs Chris.**
+- All queued jobs had finished on Dec 16; Savio was unreachable Dec 28-29 (login expired).
+- **Dose (measured, 25 dev variants x seeds 503-506):** A0 81.6%; 6 epochs seed 1 50.5% (-31.1), seed 2 58.6% (-23.0);
+  8 epochs seed 1 54.6% (-27.0), seed 2 61.2% (-20.4). 8 epochs is no better; seed 2 misses the 25-pt bar at both
+  doses. Plan v2 names no next step, so **Chris decides the dose** (or the bar). No arm is trained.
+- **Collection** done: 1,632 of 1,632 route folders. Arm build + rule audit at F=45,000 running (CPU job 44038972,
+  `$S/r2/data/arms.sh` -> `$S/r2/arms`, `audit.json` there; first try failed because Savio had a stale assemble.py).
+- **A0 practice drives** (plan v2 3.6, dose-independent): 70 practice routes x seeds 601-610, 20 A40 jobs
+  (44038833-918), `$S/r2/practice/A0/s60N` (VARIANTS row 13).
+- Open for Chris: the dose; whether A2 < A1 sits inside the Holm family (plan v2 §5 says "also", brief §8 put it
+  in); whether round 2 continues at all given the schedule (Dec 31 test read is not reachable).
+
 **2026-12-28 PT 02:00: H29 is read; the locked result is `replicates`** (`results/h29/report.md`, measured). On six fresh TF++ seeds (113 to
 118, all 100 pairs, driven in Jerry's account) the caption row leads B3-behaviour by +0.093 [0.035, 0.146], beside +0.103 on TF++'s test
 pool. A second set of descriptions gives +0.093 [0.034, 0.143], a second program gives the same word, and no single unit carries the lead.
