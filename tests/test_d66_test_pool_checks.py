@@ -138,6 +138,7 @@ def test_the_output_names_nothing(pool, monkeypatch, capsys):
     reasons = ("the comparison table has", "odd-shape is missing or does not have the shape", "strangers names 1 routes that", "nowhere is missing", "TypeError")
     for text, reason in zip(stopped, reasons, strict=True):
         assert "stopped, no check is printed" in text and reason in text and "Dealt units" not in text
+    assert [f"This pool's files: {files['manifest'].parent}" in text for text in stopped] == [True, False, False, False, True]  # only where no file is named
 
 
 def dealt_table(*units_by_size: list[int]) -> SimpleNamespace:

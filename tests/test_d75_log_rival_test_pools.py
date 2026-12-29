@@ -185,6 +185,46 @@ def test_a_missing_or_broken_file_of_the_log_costs_nothing(copies, few, capsys):
     assert stopped[2].startswith("UniAD: stopped, D75 prints nothing for this pool. ") and "the record has 0.999" in stopped[2]
 
 
+def test_a_list_with_a_fault_that_the_gate_misses_does_not_serve():
+    """Second reader: with an empty group, a drive named twice, a route from elsewhere or a drive left out, the leads can still agree to three decimals."""
+    known, scored = set("123456789"), list("123456")
+    assert run.fault_of(KINDS, known, scored) is None  # 7 fails too and is not scored, as on TF++
+    faults = [run.fault_of([*KINDS, more], known, scored) for more in (("y", []), ("y", ["1", "1"]), ("y", ["0"]))] + [run.fault_of(KINDS, known, [*scored, "8"])]
+    assert ["empty" in faults[0], "twice" in faults[1], "does not have" in faults[2], "leaves out" in faults[3]] == [True] * 4
+    board = SimpleNamespace()
+    made, lists = SimpleNamespace(ids=scored), {"stored": KINDS[1:], "features": KINDS}
+    with pytest.MonkeyPatch.context() as patched:
+        patched.setattr(run, "gate_line", lambda *_: "a line")
+        patched.setattr(d73, "opened", lambda path, reader: lists[path])
+        kinds, how, reasons = run.log_kinds(board, made, [("stored", None, "as stored"), ("features", None, "made again")], "a line", known)
+    assert (kinds, how) == (KINDS, "made again") and reasons == ["stored leaves out scored failing drives"]
+
+
+def test_a_stop_names_a_file(copies, few, capsys):
+    """Second reader: errors that no reader catches, one in each part. Each part names the pool's files and gives nothing of the message."""
+    tfpp, dev, gates = copies
+    files, log = trial.every_file(tfpp, dev)["UniAD"], run.log_files(tfpp, dev)["UniAD"][0]
+    kept = {path: path.read_text() for path in (files["manifest"], files["texts"], log)}
+    try:
+        files["manifest"].write_text(kept[files["manifest"]].replace('"practice_gaps"', f'"{trial.MARK}"'))
+        trial.command(tfpp, dev, gates)
+        first = capsys.readouterr().out
+        files["manifest"].write_text(kept[files["manifest"]])
+        found = json.loads(kept[files["texts"]])
+        for description in found["e"]["captions"]:
+            description |= {"scene": "", "reason": "", "mode": ""}
+        files["texts"].write_text(json.dumps(found))
+        log.write_text("[" * 100_000)  # too deep for Python's reader
+        trial.command(tfpp, dev, gates)
+        second = capsys.readouterr().out
+    finally:
+        for path, text in kept.items():
+            path.write_text(text)
+    assert "UniAD: stopped, no check is printed. KeyError" in first and str(files["manifest"]) in first and str(files["routes"]) in first
+    assert f"check 3: the descriptions in {files['texts']} share no words" in second and f"did not serve: {log} is missing or does not have the shape" in second
+    assert "made again from a feature file" in second and trial.MARK not in first + second
+
+
 def test_a_fault_in_d75_takes_nothing_from_the_text_above(copies, few, capsys, monkeypatch):
     tfpp, dev, gates = copies
 
