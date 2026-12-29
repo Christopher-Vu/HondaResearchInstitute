@@ -40,7 +40,7 @@ def main() -> None:
     garage = collected("T", "garage", LISTS / "garage-town12.txt")
     generic, n_generic = take(garage, f)
     replay, n_replay = take(garage, int(args.replay * f))
-    manifest = {"F": f, "replay_share": args.replay, "arms": {}, "short": []}
+    manifest = {"lane": "T", "F": f, "replay_share": args.replay, "arms": {}, "short": []}
     if n_replay < int(args.replay * f):
         manifest["short"].append({"group": "replay", "frames": n_replay, "budget": int(args.replay * f)})
     for spec in args.arm:
