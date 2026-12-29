@@ -3,6 +3,16 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — The mock paper is two pages shorter, and Jerry approved it
+
+Jerry compared two versions of the mock paper and chose the shorter one: **35 pages instead of 37**. The text of pages 1 to 9 is the same. **No new analysis was run and no score changed.**
+
+**What changed.** A **post hoc check** is a check that we chose after we had seen the result. The appendix told these checks in long paragraphs. Most of them now stand in one table (Table 10) with a question, a short answer and the folder of the report. All 63 checks can still be counted, and the planned tests keep their own tables.
+
+**What it cost.** The first cut had 34 pages. A second reader compared each removed sentence with its report and found about a dozen places where a claim had lost a condition or a number. For example, the text said that our rule names false winners in up to 99.5% of tries, without saying that this needs a rival list with four wasted places. These are back, which costs one page. A reader of the PDF alone now sees fewer numbers behind each check and must open the reports for the rest.
+
+**What is next.** Jerry asks for more rounds of review, until a NeurIPS or IEEE conference would accept the paper. The last three referees gave 3, 4 and 4 of 10 and said that wording alone adds about one point, so the next round also asks which new evidence would change the answer.
+
 ## 2026-12-28 — The poster, the research page and the side draft now say what the mock paper says
 
 Review r71 changed the mock paper and listed the places where our other texts said less than it does. This session closed that list. **No new analysis was run and no score changed.** Every number comes from the mock paper or from a stored result file.
