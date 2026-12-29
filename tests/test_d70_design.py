@@ -90,3 +90,10 @@ def test_a_deal_moves_the_causes_and_not_the_failures():
     assert (moved.road == found.road).all() and ((moved.cause < 0) == (found.cause < 0)).all()
     planted = found.cause >= 0
     assert (moved.cause[planted] // 4 == found.cause[planted] // 4).all() and (moved.cause != found.cause).any()
+
+
+def test_the_third_condition_and_the_second_way_read_the_same_deals():
+    small = design.Cell(40, 1, 3)
+    clear = [design.guard_try(small, ((1, 1), (0, 0), False), 9, number) for number in range(3)]
+    for side, lead, fires, as_large, dealt_lead in clear:
+        assert side == 1 and lead > 0.2 and as_large == 0 and 0 <= fires <= design.DEALS and abs(dealt_lead) < lead / 2

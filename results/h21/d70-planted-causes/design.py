@@ -4,8 +4,8 @@ Plan: docs/research/experiments/d70-planted-causes/design-protocol.md (822b3e91)
 
     OMP_NUM_THREADS=1 PYTHONPATH=src python results/h21/d70-planted-causes/design.py PART
 
-PART is pilot, main CELL BLOCK (cells 0 to 15, blocks 0 to 3), extra CHECK BLOCK (checks 0 and 1), guard CELL CASE (0 to 2, 0 to 3; the plan's
-second part) or read. Each part adds its counts to design.json.
+PART is pilot, main CELL BLOCK (cells 0 to 15, blocks 0 to 3), extra CHECK BLOCK (checks 0 and 1), guard CELL CASE (0 to 3, 0 to 6; the plan's
+second and third part) or read. Each part adds its counts to design.json.
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ KINDS = np.array([0.38, 0.22, 0.15, 0.12, 0.08, 0.05])
 LEADS, HIDDEN_LINK, DIAL_POOLS, BLOCK, BLOCKS, WORKERS = (0.05, 0.09, 0.165), 0.3, 200, 250, 4, 2
 NO_LEAD, STRESS = {"no link": 0.0, "both 0.3": 0.3, "both 0.6": 0.6, "both 0.9": 0.9}, "log has six texts"
 HARD_TRIES, HARD_CHUNK = 20000, 2000
-GUARD_TRIES, DEALS, GUARD_DRAWS, MOST_FIRES = 100, 100, 200, 0.05
+GUARD_TRIES, DEALS, GUARD_DRAWS, MOST_FIRES, MOST_AS_LARGE = 200, 100, 200, 0.05, 0.02
 
 
 # ---------------------------------------------------------------- the pilot, worked out exactly
@@ -308,10 +308,12 @@ def block_counts(tries: list[dict]) -> dict:
     return out
 
 
-# ---------------------------------------------------------------- the third condition (second part of the plan)
+# ---------------------------------------------------------------- the third condition (second and third part of the plan)
 
-GUARD_CELLS = [Cell(120, 1, 4), Cell(200, 1, 4), Cell(200, 1, 3)]
-GUARD_CASES = [STRESS, "both 0.6", "lead 0.09, log has six texts", "lead 0.165, log has six texts"]
+GUARD_CELLS = [Cell(120, 1, 4), Cell(200, 1, 4), Cell(200, 1, 3), Cell(120, 1, 3)]
+GUARD_CASES = [STRESS, "both 0.6", "lead 0.09, log has six texts", "lead 0.165, log has six texts", "lead 0.09", "lead 0.165", "both 0.6, log has six texts"]
+GUARD_NO_LEAD = [case for case in GUARD_CASES if not case.startswith("lead")]
+GUARDS = {"plan's third condition": "not blocked", "beats the deals": "beats the deals"}
 
 
 def guard_links(cell: Cell, case: str, link_for: dict) -> tuple:
@@ -333,31 +335,31 @@ def named_side(rng, cell: Cell, models: list, places: list, weights: np.ndarray)
     return int(named(pooled[:1], leads[:, :1], pooled[1:].std(keepdims=True), LIMIT)[0]), float(pooled[0])
 
 
-def guard_try(cell: Cell, links: tuple, case: int, number: int) -> tuple[int, float, int]:
-    """The side named, the lead, and in how many deals of the causes the rule names anybody."""
+def guard_try(cell: Cell, links: tuple, case: int, number: int) -> tuple[int, float, int, int, float]:
+    """The side named, the lead, in how many deals of the causes the rule names anybody, how many give the named side a lead as large, and their mean."""
     rng = np.random.default_rng([70, 5, case, number])
     captions, log, few = links
     models = made_up_drives(rng, cell)
     places = [(grouped(rng, texts(rng, cell, found, captions)), grouped(rng, texts(rng, cell, found, log, few))) for found in models]
     weights = np.concatenate([np.ones((1, cell.roads)), rng.multinomial(cell.roads, np.full(cell.roads, 1 / cell.roads), GUARD_DRAWS)]).T.astype(np.float32)
     side, lead = named_side(rng, cell, models, places, weights)
-    fires = 0
-    for _ in range(DEALS):
+    sides, leads = np.zeros(DEALS), np.zeros(DEALS)
+    for n in range(DEALS):
         dealt = deal(rng, cell)
-        fires += named_side(rng, cell, [relabelled(found, dealt, cell.causes) for found in models], places, weights)[0] != 0
-    return side, lead, fires
+        sides[n], leads[n] = named_side(rng, cell, [relabelled(found, dealt, cell.causes) for found in models], places, weights)
+    return side, lead, int((sides != 0).sum()), int((side * leads >= abs(lead)).sum()), float(leads.mean())
 
 
 def run_guard(cell: Cell, case: int) -> None:
     found = stored()
     links = guard_links(cell, GUARD_CASES[case], found["dial"][cell.name]["link for"])
     with Pool(WORKERS) as pool:
-        side, lead, fires = map(np.array, zip(*pool.starmap(guard_try, [(cell, links, case, n) for n in range(GUARD_TRIES)], chunksize=2)))
-    blocked = fires > MOST_FIRES * DEALS
+        side, lead, fires, as_large, dealt_lead = map(np.array, zip(*pool.starmap(guard_try, [(cell, links, case, n) for n in range(GUARD_TRIES)], chunksize=2)))
+    let_through = {"not blocked": fires <= MOST_FIRES * DEALS, "beats the deals": as_large <= MOST_AS_LARGE * DEALS}
     found.setdefault("guard", {}).setdefault(cell.name, {})[GUARD_CASES[case]] = {
-        "tries": GUARD_TRIES, "lead": float(lead.mean()), "blocked": int(blocked.sum()), "deals that fire": float(fires.mean() / DEALS),
-        "captions": int((side > 0).sum()), "log": int((side < 0).sum()),
-        "captions, not blocked": int(((side > 0) & ~blocked).sum()), "log, not blocked": int(((side < 0) & ~blocked).sum())}
+        "tries": GUARD_TRIES, "lead": float(lead.mean()), "lead in the deals": float(dealt_lead.mean()), "blocked": int((~let_through["not blocked"]).sum()),
+        "deals that fire": float(fires.mean() / DEALS), "captions": int((side > 0).sum()), "log": int((side < 0).sum()),
+        **{f"{who}, {how}": int(((side == sign) & passes).sum()) for how, passes in let_through.items() for who, sign in (("captions", 1), ("log", -1))}}
     keep(found)
 
 
@@ -509,6 +511,26 @@ def print_main(found: dict) -> None:
                 f"{percent(m[w][k])} [{percent(m[w][k]['low'])}, {percent(m[w][k]['high'])}]" for k in ("false", "either half", "stress", *map(str, LEADS)))]), "|")
 
 
+def print_guards(found: dict) -> None:
+    guards = found.get("guard", {})
+    print("\n| Roads | Causes | Case | Lead | Lead in the deals | Captions named | Log named | Deals that fire |",
+          " | ".join(f"{g}: captions | log" for g in GUARDS), "|\n|" + "---|" * 12)
+    for cell, case in product(GUARD_CELLS, GUARD_CASES):
+        c = guards[cell.name][case]
+        counts = [c[f"{who}{how}"] for how in ("", *(f", {g}" for g in GUARDS.values())) for who in ("captions", "log")]
+        shares = [percent(n / c["tries"]) for n in counts]
+        print(f"| {cell.roads} | {cell.causes} | {case} | {c['lead']:+.3f} | {c['lead in the deals']:+.3f} |",
+              " | ".join([*shares[:2], percent(c["deals that fire"]), *shares[2:]]), "|")
+    for (guard, how), wanted in product(GUARDS.items(), GUARD_CASES):
+        rates = [guard_rate(guards[cell.name][wanted], how, wanted in GUARD_NO_LEAD) for cell in GUARD_CELLS]
+        print(f"{guard} | {wanted} | let through, lowest and highest of the cells: {percent(min(rates))} {percent(max(rates))}")
+
+
+def guard_rate(counts: dict, how: str, no_lead: bool) -> float:
+    """Share of tries in which a side is named and let through: any side without a lead, else the captions."""
+    return (counts[f"captions, {how}"] + no_lead * counts[f"log, {how}"]) / counts["tries"]
+
+
 def read() -> None:
     found = stored()
     print_pilots(found), print_cells(found), print_main(found)
@@ -519,9 +541,7 @@ def read() -> None:
               best["pilot"]["rule"], best["main"]["roads"], best["main"]["seeds"], best["drives"], round(best["SU"])))
     for lead, causes, width in product(LEADS[:2], (3, 4), ("made", "wide")):
         print(f"roads for {lead}, {causes} causes, {width}: {roads_for(found, lead, causes, width):.0f}")
-    for name, cases in found.get("guard", {}).items():
-        for case, counts in cases.items():
-            print(name, "|", case, "|", counts)
+    print_guards(found)
 
 
 def main(part: str, *rest: str) -> None:
