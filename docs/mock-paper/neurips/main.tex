@@ -259,7 +259,7 @@ FACTS~\citep{yenamandra2023facts}, InfEmbed~\citep{wang2023infembed} and
 PlaneSpot~\citep{plumb2023planespot} look for slices where a model
 underperforms, and B2T~\citep{kim2024b2t} takes keywords from captions of the
 images a model gets wrong. In SEAL~\citep{rajani2022seal} and HiBug~\citep{chen2023hibug} language models put the shared trait into words, and
-LADDER~\citep{ghosh2025ladder} first turns a classifier's activations into text for one.
+LADDER~\citep{ghosh2025ladder} first turns a classifier's activations into text that such a model reads.
 % review 2026-12-28 r72, concern 520: slice, repair and chance works added in this section; what each page says, its URL and the date read: docs/research/cite-audit-20261228-r73.md
 % measured: Domino's evaluation framework programmatically generates ground-truth slices, 1,235 settings; Domino identifies 36% (results/h21/cite-check.md:123-129, quoting the PDF section 4.1 and abstract; results/h21/cite-verify/ledger.md:85); review 2026-12-09 r5 fix (d)
 % cite audit r13: re-read in the arXiv PDF (arxiv.org/pdf/2203.14960v3, fetched 2026-12-11): p. 4, "we propose a framework for programmatically generating a large number of realistic slice discovery settings"; p. 5, "We instantiate our evaluation framework by generating 1,235 slice discovery settings"; supported (results/h21/cite-audit-neurips-20261211-r13.md)
@@ -1642,7 +1642,7 @@ H27's pool admits a different unit set from the dev pool's (7 units,
 including two Construction units and no RightConstruction), 7 of 400 routes
 % review 2026-12-19 r33 fix (d), concern 217: cut "seed 28 drove on A5000 GPUs and seed 27 on A40s"; the appendix's first sentence already gives both GPU types (27 A40, 28 A5000) beside each seed's counts, so no fact is lost; pays for concern 216 on this page
 were lost to startup crashes, and the pool is small.
-\paragraph{Two more new traffic seeds on the same roads (H27b).}
+\paragraph{Two further traffic seeds on the same roads (H27b).}
 % measured, post hoc: D44, protocol 35ebec0d before the run; m23 keeps 10 of 10 stored axes in all six PCA arms, 2.180 [1.140, 2.302]; m40 2.173 frozen, 1.900 exact (results/h21/h27b-pca-solver/report.md, results.json)
 % design: protocol locked by commit 1027a01a, 2026-12-23 15:24 PT, before any seed 30 or 31 route drove; bars, limits, rows and reading code are H27's; same GPU mix; no method added, tuned or chosen (docs/research/experiments/h27b-seeds-30-31/protocol.md)
 % measured: per seed scored, failing, lost: 30 192, 63, 8; 31 182, 64, 18 (results/h27b/results.json per_seed); "Eight of seed 31's were CARLA dying at startup; three tasks hung before driving" (results/h27b/report.md, Lost routes); floor 0.1009, R 2.1802, median 1.7833, [1.1405, 2.3017] (results.json pools.s30-31.primary); units and per-unit scores read-s30-31.json scores.rows.{m23,B3_behaviour}.per_unit; the four-unit means 0.125 and 0.168 are averages of those stored values, taken here (review 2026-12-24 r48), no interval
@@ -1701,7 +1701,7 @@ fit once on all five seeds. Most points sit in the upper half of their intervals
 \end{table}
 
 Table~\ref{tab:h27b} gives the other readings that the protocol named. Ratios can grow with pool size, so a two-seed pool compares only
-with another. m23 reads 1.51 on the A40 pair and 2.51 on the A5000 pair, but each GPU type has only two of these seeds, so the
+with another. m23 reads lower on the A40 pair than on the A5000 pair, but each GPU type has only two of these seeds, so the
 % consistency r19 (2026-12-28): "fresh" added: nine two-seed pools have been read, six of them fresh; on dev seeds 25 and 26 the infraction log reads 2.18 (results/h21/unit-reliance/results.json, pools.*.rows.B3_infraction.ratio)
 gap cannot be pinned on the GPU. Over the six fresh two-seed pools read so far, m23 spans 1.27 to 2.79 and the infraction
 log 1.61 to 2.08. With groups fit once on all five seeds, m23's 1.27 on seeds 27 and 28 becomes 2.11, so m23's low
@@ -1834,13 +1834,13 @@ $+0.048$ $[-0.009, 0.100]$, the infraction log $+0.021$ $[-0.010, 0.050]$).
 % review 2026-12-24 r52, task (3): measured, post hoc (code audit r37, item d and summary): to_axes.py:37 breaks ties in group size by name; 26 of the 36 grouping runs have a tie; reversed ties give +0.0156 [-0.0286, 0.0587] on seeds 27-31, +0.047 [-0.065, 0.117] on 27-29 and +0.045 [0.005, 0.097] on 30-31, same words as the locked +0.021, +0.051, +0.056 (results/h21/code-audit-20261224-r37/score.json h27.*.r1_ties_reversed and pipeline.json axes.*.size_ties, read r52: round 1 has 2 + 4 + 6 runs with a tie and round 2 5 + 4 + 5; results/h21/code-audit-20261224-r37.md); an audit without a protocol, so not one of the counted post hoc checks; Appendix G names it among H28's group-order readings
 H28's own files hold three looks made after the result (\code{results/h28/report.md}), besides a recount with other random draws that changes no word. The first, planned before it ran, made a second set of descriptions of the same frames in the same way. Every pool keeps its
 word (Table~\ref{tab:h28}), so the reading does not come from one unlucky set of descriptions. The second look had no plan. Under top-10 best match, the
-comparison plan's secondary metric, which takes the best match among a row's first ten groups in any order, captions lead behaviour on the primary pool by $+0.106$ $[0.033, 0.174]$,
+comparison plan's secondary metric, which takes the best match among a row's first ten groups in any order, captions lead behaviour on the primary pool (Table~\ref{tab:h28}),
 but the interval includes 0 without the Animals unit, with either set of descriptions, and captions are not told apart from m23
 ($+0.027$ $[-0.078, 0.126]$). The third look, also without a plan, rescored the same groups in other orders. It does not show that the order of caption groups, largest first, explains the small locked lead: in
 a random order they score 0.182 against 0.167, a difference of $-0.014$ $[-0.041, 0.011]$, though on seeds 27 to 29 the size order scores above a random one.
 Groups of equal size are ranked by name; in reverse name order the locked primary lead is $+0.016$ $[-0.029, 0.059]$ (code audit r37, post hoc).
 The test pools' groups were ranked by the same rule and were not rescored.
-The top-10 result is something to test on new drives, not a finding, because the measure was chosen after the locked score was read.
+The top-10 result is not a finding, because the measure was chosen after the locked score was read.
 H29 below read it on new TF++ drives, as a planned secondary, and there the interval includes 0.
 
 % measured (post hoc, no plan): random order = mean over all orders; every number from results/h28/check.md and check.json (check.py, 92ed9667); review 2026-12-24 r50, concern 334: the first draft of this paragraph repeated the H28 report's explanation, since withdrawn, that captions rank their groups badly
@@ -1983,15 +1983,15 @@ $[-0.080, 0.035]$, is about as wide as the lead's (D60).
 Five rows have a dev-pool reference: their ratios on the dev pool's three
 two-seed pools, which are close to the fresh pool in size (393 to 398 routes, 108 to
 122 failing). Table~\ref{tab:h27} sets each fresh ratio beside that range. The
-two finalists fell below theirs (m23 1.27 against 1.64 to 2.00; m40 1.38 against
+% review 2026-12-28 r72, concern 521: the ratios and ranges printed here a second time were cut; every one stands in Table tab:h27, columns Ratio and Dev pool
+two finalists fell below theirs,
 % review 2026-12-20 r40 cut, paying for concern 248: "which is never fitted or selected" -> "never fitted or selected"; no fact lost
-1.65 to 1.95), and so did the infraction log, never fitted or selected
+and so did the infraction log, never fitted or selected.
 % review 2026-12-20 r44 fix (a), fact check (appendices) W3: "within 0.02" -> "within about 0.02": unrounded, j09 sits 1.6152 - 1.5950 = 0.0202 above its lower end (results/h27/read.json ratios.j09; docs/research/experiments/h27-fresh-seeds/in-sample-reference.json pools.no24.ratios.j09, read here); behaviour's gap is 1.1861 - 1.1742 = 0.0119 (pools.no25.ratios.B3_behaviour); paragraph keeps its line count
 % review 2026-12-20 r40 cut, paying for concern 248: "j09, a searched configuration that was not selected," -> "j09, searched but not selected,"; no fact lost
-(1.89 against 2.00 to 2.18). j09, searched but not
-selected, and behaviour stayed within about 0.02 of their lower ends (1.62 against
-1.60 to 1.77; 1.19 against 1.17 to 1.51). \code{query-mean} has no two-seed
-reference and is at 1.70. A winner's curse would push the selected rows below
+j09, searched but not
+selected, and behaviour stayed within about 0.02 of their lower ends. \code{query-mean} has no two-seed
+reference. A winner's curse would push the selected rows below
 their range and spare the others. The finalists fit that in H27, though not in H27b, but the infraction
 % review 2026-12-11 r19 fix (c), concern 117: "does not" holds for route counts only; counted by distinct pairs (seed copies and slice/twin merged), the dev pool (all three seeds) to H27 gives m23 1.44 -> 1.07 at the point, B3-infraction 1.56 -> 1.63 and B3-behaviour 1.12 -> 1.22 (1.2247; r44: was 1.23), floors 0.134 and 0.137; m23's drop 0.376 [-0.162, 0.844], B3-infraction's -0.068, no interval on the difference between drops (results/h21/seed-repeat-inflation/report.md:30-34, :96-101, :121-128; seed-repeat.json pools.*.scoring.pair, drop_h21b_minus_h27.pair, read in this review; protocol edc3999 before run.py 5663c3f); paid for by the B3-infraction sentence in "Behaviour is a weak bar" below, same page
 log, counted by route, does not. Counted by distinct pairs, it rose from the
@@ -2825,8 +2825,8 @@ The caption groups' scenarios are not public; the plan prints a hash of each fil
 
 % design: docs/prereg-closed-loop.md, section 5
 \paragraph{Retraining.}
-Every version is trained from the released checkpoint with no part frozen, a new optimiser and 2 epochs, at a learning rate of $3 \times 10^{-5}$ for TF++ and $10^{-5}$ for PlanT. All else is the planner's own training code at its default settings, and the plan does not
-name the type of optimiser. Training seed 1 decides the tests, and seed 2 is descriptive.
+Every version is trained from the released checkpoint with no part frozen, a new optimiser and 2 epochs, at a learning rate of $3 \times 10^{-5}$ for TF++ and $10^{-5}$ for PlanT. The rest of the schedule is the trainer's default, and the plan does not
+name the type of optimiser. Training seed 1 decides the tests; the versions of seed 2 were trained but have not been evaluated.
 
 \paragraph{Licences.}
 Table~\ref{tab:licences} lists the assets of others that we use.
