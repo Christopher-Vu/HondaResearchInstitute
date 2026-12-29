@@ -201,45 +201,47 @@ def write(temp: Path) -> None:
 
 # ---------------------------------------------------------------- markdown
 
-def share(n: int, of: int) -> str:
-    return f"{n} ({100 * n / of:.0f}%)"
-
-
-def joint_cells(found: dict) -> str:
-    return " | ".join(share(found["joint"].get(word, 0), found["pools"]) for word in (run.BOTH, run.ONE_WAY, run.NEITHER))
-
-
-def rates(lines: list[dict], number) -> str:
-    """The two rates that stand beside a word: the highest of world A's lines, and the two last lines of world B."""
-    of = [number(line["picked"]) / line["picked"]["pools"] for line in lines]
-    world = [line["world"] for line in lines]
-    return f"{100 * max(x for x, w in zip(of, world) if w == 'A'):.0f}% | " + " and ".join(f"{100 * x:.0f}%" for x in [x for x, w in zip(of, world) if w == "B"][1:])
-
-
-WORDS = {**{word: (lambda found, word=word: found["joint"].get(word, 0)) for word in (run.BOTH, run.NEITHER)},
-         **{f"{run.ONE_WAY} (way {way})": (lambda found, way=str(way): found["one_way_only"][way]) for way in run.WAYS},
-         **{f"way {way}: {word}": (lambda found, way=str(way), word=word: found["sizes"][way].get(word, 0))
+WORDS = {**{f"`{word}`": (lambda found, word=word: found["joint"].get(word, 0)) for word in (run.BOTH, run.NEITHER)},
+         **{f"`{run.ONE_WAY}`, way {way}": (lambda found, way=str(way): found["one_way_only"][way]) for way in run.WAYS},
+         **{f"Size word of way {way}: `{word}`": (lambda found, way=str(way), word=word: found["sizes"][way].get(word, 0))
             for way in run.WAYS for word in (d72.GOES, d72.GOES_LEFT, d72.STAYS, d72.CANNOT)}}
 
 
-def line_name(line: dict) -> str:
-    return f"{line['world']}, p {line['p'][0]:g} and {line['p'][1]:g}, q {line['q'][0]:g} and {line['q'][1]:g}, noise {line['noise']:g}"
+def share(number: int, of: int) -> str:
+    return f"{100 * number / of:.0f}%"
+
+
+def rates(lines: list[dict], number) -> list[str]:
+    """The two rates that stand beside a word: the highest of world A's lines, and the two last lines of world B. All over the picked pools."""
+    of = {world: [share(number(line["picked"]), line["picked"]["pools"]) for line in lines if line["world"] == world] for world in "AB"}
+    return [max(of["A"], key=lambda text: int(text[:-1])), " and ".join(of["B"][1:])]
+
+
+def joint_counts(found: dict) -> str:
+    return ", ".join(str(found["joint"].get(word, 0)) for word in (run.BOTH, run.ONE_WAY, run.NEITHER))
+
+
+def means(found: dict) -> str:
+    return "; ".join(" and ".join(f"{value:+.3f}" for key, value in found["mean_L1"].items() if key.startswith(way)) for way in "12")
+
+
+def line_row(line: dict) -> str:
+    every, picked, p, q = line["all"], line["picked"], line["p"], line["q"]
+    return (f"| {line['world']}, p {p[0]:g} and {p[1]:g}, q {q[0]:g} and {q[1]:g}, noise {line['noise']:g} | {picked['pools']} of {every['pools']} | {joint_counts(picked)} | "
+            f"{joint_counts(every)} | {picked['both_ways_and_the_first_dealt_word']}, {picked['both_ways_and_three_dealt_words']} | {means(picked)} | {means(every)} | "
+            f"{', '.join(share(every[name], every['pools']) for name in ('way_1_above', 'way_2_above', 'way_2_joined_at_random'))} |")
 
 
 def tables() -> None:
     sizes = json.loads(RESULTS.read_text())["sizes"]
     for name, lines in sizes.items():
-        print(f"\n### {name}'s size\n\n| World | Pools, L0 above 0 | Both ways | One way only | Neither way | Both ways, first dealt word | Both ways, three dealt words |"
-              " Mean L1 way 1 | Mean L1 way 2 | Way 2 above 0 | Joined at random above 0 |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
-        for line in lines:
-            for which in ("picked", "all"):
-                found = line[which]
-                means = [", ".join(f"{found['mean_L1'][key]:+.3f}" for key in found["mean_L1"] if key.startswith(way)) for way in "12"]
-                print(f"| {line_name(line)}, {which} | {found['pools']} | {joint_cells(found)} | {found['both_ways_and_the_first_dealt_word']} | "
-                      f"{found['both_ways_and_three_dealt_words']} | {' | '.join(means)} | {found['way_2_above']} | {found['way_2_joined_at_random']} |")
-        print(f"\n| Word at {name}'s size | Equal signals, highest of five lines | A true lead of about the printed size, two lines |\n|---|---:|---:|")
-        for word, number in WORDS.items():
-            print(f"| `{word}` | {rates(lines, number)} |")
+        print(f"\n### {name}'s size\n\n| World | L0 above 0 | Of these: both ways, one way only, neither way | All pools: the same three | Both ways with the first dealt word, "
+              "with all three | Mean L1 of these: way 1; way 2 | Mean L1 of all: way 1; way 2 | L1 above 0 in all pools: way 1, way 2, joined at random |\n" + "|---|" + "---:|" * 7)
+        print("\n".join(map(line_row, lines)))
+    with_word = [name for name, lines in sizes.items() if name != "UniAD"]
+    print("\n| Word | " + " | ".join(f"{name}: equal signals, highest of five lines | {name}: a true lead, two lines" for name in with_word) + " |\n" + "|---|" + "---:|" * 4)
+    for word, number in WORDS.items():
+        print(f"| {word} | " + " | ".join(cell for name in with_word for cell in rates(sizes[name], number)) + " |")
 
 
 if __name__ == "__main__":
