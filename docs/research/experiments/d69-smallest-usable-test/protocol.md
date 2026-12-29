@@ -1,6 +1,6 @@
 # D69: how small may a test be before the matched deal can say nothing? On made-up pools only
 
-**Made-up data, planned after D67's result.** Written 2026-12-28 at 20:40 PST and committed alone, before any D69 code is committed. It is step 3 of `results/h21/review-20261228-r72.md`. No number that comes out of it is a measurement on a real pool. The only data file
+**Made-up data, planned after D67's result.** Written 2026-12-28 at 20:38 PST and committed alone, before any D69 code is committed. It is step 3 of `results/h21/review-20261228-r72.md`. No number that comes out of it is a measurement on a real pool. The only data file
 it opens is the test pools' route manifest, as D67 did. So it is no look at H28's pool, and H29's drives stay closed. It changes no pre-registered word and tunes no method.
 
 ## Words
