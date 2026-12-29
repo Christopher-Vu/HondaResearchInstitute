@@ -507,7 +507,7 @@ def part_main() -> None:
         assert gap < 1e-9, "a printed lead does not come back"
         own = [main_cells(Scored(pool, pool.weights(stream)), lists) for stream in OWN_STREAMS]
         words = {name: {m: dict(sorted(count_words([o[name][m]["word"] for o in own]).items())) for m in METRICS} for name in cells}
-        ends = {name: {m: {q: {e: [f(o[name][m][q][e] for o in own) for f in (min, np.mean, max)] for e in ("low", "high")} for q in ("L0", "L1", "C", "G")}
+        ends = {name: {m: {q: {e: [float(f([o[name][m][q][e] for o in own])) for f in (min, np.mean, max)] for e in ("low", "high")} for q in ("L0", "L1", "C", "G")}
                        for m in METRICS} for name in cells}
         scores = {row: {m: float(locked.row([lists["stored"][row]])[i][0]) for i, m in enumerate(METRICS)} for row in ROWS}
         alone = {row: {"stored": one_drive_matches(pool, locked.weights, pool.matrix(lists["stored"][row])),
