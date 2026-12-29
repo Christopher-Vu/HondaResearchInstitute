@@ -5,8 +5,8 @@ functions of design.py. It opens no data file but its own second.json.
 
     OMP_NUM_THREADS=1 PYTHONPATH=src python results/h21/d70-planted-causes/second.py PART
 
-PART is pilot, main ROADS CAUSES BLOCK (blocks 0 and 1, 500 tries each), third CAUSES (after main 120) or read, which adds the
-blocks up. At most two processes.
+PART is pilot, main ROADS CAUSES BLOCK (blocks 0 and 1, 500 tries each), third CAUSES and why (after main), or read, which adds
+the blocks up. At most two processes.
 
 Choices that the plan leaves open: a cause's strength is shared by the two models and its fit to a road is not; a signal's
 text is drawn apart for each model; the six texts are drawn for each drive; the order of the groups stays fixed when
@@ -101,19 +101,20 @@ class World:
         return chance(np.array(self.road_level) + 2.5 * (shared + own) / sqrt(2))
 
     def with_cause(self, rng: np.random.Generator, road: np.ndarray, strength: np.ndarray) -> np.ndarray:
-        """Chance of a failure with a cause. `strength` is the cause's own shift, one number a drive."""
+        """Chance of a failure with a cause. `strength` is the cause's own shift, for both models or for each one."""
         fit = 1.3 * rng.normal(size=road.shape)
-        return 1 - (1 - road) * (1 - chance(np.array(self.cause_level) + 0.6 * strength[..., None] + fit))
+        return 1 - (1 - road) * (1 - chance(np.array(self.cause_level) + 0.6 * strength + fit))
 
 
-def pilot_harder(rule: str, candidates: int, tries: int = 20000, drives: int = 12) -> float:
+def pilot_harder(rule: str, candidates: int, tries: int = 20000, drives: int = 12, shared: bool = True) -> float:
+    """`shared` says if a cause is equally strong on both models, or drawn apart for each."""
     rng, world = np.random.default_rng([72, candidates, len(rule)]), World()
     passed = 0
     for _ in range(tries // 1000):
         road = world.roads(rng, (1000, 1, drives))
         clean = (rng.random(road.shape) < road).sum(2)
-        strength = np.repeat(rng.normal(size=(1000, 2 * candidates, 1)), drives, axis=2)
-        risk = world.with_cause(rng, np.broadcast_to(road, strength.shape + (2,)), strength)
+        strength = np.repeat(rng.normal(size=(1000, 2 * candidates, 1, 1 if shared else 2)), drives, axis=2)
+        risk = world.with_cause(rng, np.broadcast_to(road, strength.shape[:3] + (2,)), strength)
         kept = stays(rule, (rng.random(risk.shape) < risk).sum(2), clean, drives)
         passed += int(((kept[:, :candidates].sum(1) >= 3) & (kept[:, candidates:].sum(1) >= 3)).sum())
     return passed / tries
@@ -133,7 +134,7 @@ class Failures:
         self.cause = np.stack([deal(rng, roads, causes), deal(rng, roads, causes)])
         road = world.roads(rng, (roads,))
         strength = rng.normal(size=(2, causes))
-        risk = np.stack([road] + [world.with_cause(rng, road, strength[half][self.cause[half]]) for half in (0, 1)])
+        risk = np.stack([road] + [world.with_cause(rng, road, strength[half][self.cause[half], None]) for half in (0, 1)])
         self.failed = rng.random(risk.shape) < risk  # kind, road, model
         self.luck = rng.random((2,) + risk.shape)  # signal, kind, road, model: is the cause named?
 
@@ -323,6 +324,18 @@ def third_try(job: tuple) -> list[int]:
     return [named(pool.cause[0]), sum(named(deal(rng, 120, causes)) != 0 for _ in range(100))]
 
 
+def mean_lead(roads: int, causes: int, captions: float, log: float, pools: int = 1000) -> list[float]:
+    """The mean lead on visible causes at two links, and its standard error."""
+    rng, whole, leads = np.random.default_rng([75, roads, causes]), np.ones((1, roads)), []
+    for _ in range(pools):
+        pool = Failures(rng, usual_world(), roads, causes)
+        member = one_hot(pool.cause[0], causes)
+        score = [np.mean([one.scores(whole, member).mean() for one in make_lists(rng, pool, signal, links, False)])
+                 for signal, links in ((0, (captions, HIDDEN)), (1, (log, HIDDEN)))]
+        leads.append(score[0] - score[1])
+    return [float(np.mean(leads)), float(np.std(leads) / sqrt(pools))]
+
+
 # ---------------------------------------------------------------- parts
 
 def run_pilot() -> dict:
@@ -364,7 +377,25 @@ def run_third(causes: int) -> dict:
             "named and let through": int(((rows[:, 0] == 1) & (rows[:, 1] <= 5)).sum())}
 
 
-PARTS = {"pilot": run_pilot, "main": run_main, "third": run_third}
+def run_why() -> dict:
+    """Written after the counts were seen: where do the two programs differ, and how large are the leads of the log?"""
+    found = {f"harder world, strength apart: {rule}, {candidates}": pilot_harder(rule, candidates, shared=False)
+             for rule in ("old", "added up") for candidates in (4, 6)}
+    found |= {f"added up, 4, {roads} roads": {
+        "drives": 2 * roads * 9, "at 60%": pilot_exact("added up", 4, (0.6, 0.6), roads),
+        "harder world": pilot_harder("added up", 4, drives=roads),
+        "at 50%": pilot_exact("added up", 4, (0.5, 0.5), roads)} for roads in (14, 16)}
+    stored = json.loads(RESULTS.read_text())
+    for roads in (120, 200):
+        found[f"mean lead at the link for 0.05, {roads} roads, 3 causes"] = mean_lead(
+            roads, 3, stored[f"main {roads} 3 0"]["dial"]["0.05"], LOG_VISIBLE)
+    for causes in (3, 4):
+        for captions in (0.5, 0.7):
+            found[f"mean lead, log 0.9, captions {captions}, 120 roads, {causes} causes"] = mean_lead(120, causes, captions, 0.9)
+    return found
+
+
+PARTS = {"why": run_why, "pilot": run_pilot, "main": run_main, "third": run_third}
 
 
 def joined(stored: dict) -> dict:

@@ -35,7 +35,7 @@ def test_the_world_fails_as_often_as_planned(world):
     rng = np.random.default_rng(2)
     road = world.roads(rng, (200000,))
     assert road.mean(0) == pytest.approx(second.CLEAN, abs=0.005)
-    assert world.with_cause(rng, road, rng.normal(size=200000)).mean(0) == pytest.approx([0.6, 0.6], abs=0.005)
+    assert world.with_cause(rng, road, rng.normal(size=(200000, 1))).mean(0) == pytest.approx([0.6, 0.6], abs=0.005)
 
 
 def slow_score(groups, wanted):
