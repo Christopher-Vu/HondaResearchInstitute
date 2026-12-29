@@ -3,6 +3,18 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — The mock paper takes in the wording points of review r72, and one example turns out weaker
+
+Review r72 listed twelve points that text alone can repair (concerns 517 to 528). One agent edited the mock paper and a second one compared every changed sentence with its source. **No score, interval or locked word changed. The paper has 37 pages (35 before), and its main text still ends on page 9.** The two new pages hold settings, licences, computing cost and wider effects.
+
+**What reads differently.** The abstract starts with the verdict: it is not settled which signal sorts a driving model's failures best. The caption result no longer reads as a win. Table 2 now shows how the compared methods differ: which part of a drive they look at, the shape of their groups, how many runs, and which failures they saw. Twelve earlier works on finding and scoring failure groups are cited, with evidence in `docs/research/cite-audit-20261228-r73.md`.
+
+**What the second reader caught.** The shorter abstract had lost some limits. It said that captions beat logged behaviour on all three models, which is true for the three test pools and was not shown on SimLingo's new traffic seeds. The limits are back. Three facts were wrong and are fixed: how far road objects stand from the middle of the lane, which graphics card UniAD ran on, and what one cited paper's table says.
+
+**A correction to the review.** The review said that taking chance off changes the order in one published comparison. Two readers checked the authors' code. The methods do start from very different chance levels, but no clear winner changes. The review now says so.
+
+**Left open.** The abstract has about 220 words and the goal was 180, because each further cut removed a limit. Five checklist answers still say No. The licence of SimLingo's released weights is not in our records. Jerry or Chris should read the text on wider effects. None of this is expected to change a referee's no.
+
 ## 2026-12-28 — Review r72: four blind referees say no, and what evidence could change that
 
 Four agents read the mock paper apart from each other, with a new scoring scale (`docs/research/referee-rubric.md`). **All four reject it: 2, 2 and 2 of 6 on the NeurIPS form and C- on the IEEE form, each with confidence 4 of 5.** So the honest answer today is that neither NeurIPS nor an IEEE conference would accept it. The full review is `results/h21/review-20261228-r72.md`. **The paper was not edited, no pool was scored and no drive was made.**
