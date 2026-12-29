@@ -3,6 +3,19 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-29 — A test with planted causes can be built, but it would miss a small lead (D70), and the paper audit is locked again (D68)
+
+**Planted causes (D70).** Review r72 suggests a cleaner test: put known causes into drives on other roads, some that a camera can see (an object) and some that no single picture shows (a late camera image, a wrong speed), and ask which signal sorts them best, captions or the simulator's rule-break log. One agent checked the code, one designed the test on made-up data, and a third checked both with a second program. No drive was made and nothing was spent.
+
+- **It can be built, as far as code shows.** There are enough roads, any object can be placed, all four hidden faults have one shared place in our code, and the log keeps the type of the object that was hit. Bench2Drive's roads are short, so an object must stand about 40 m ahead and not the usual 100 m. Nobody has driven the two proposed models here.
+- **It cannot see a lead as small as H29's** (+0.050 [-0.006, 0.094], captions over the log). It would miss such a lead in about 63% to 91% of tries. It finds +0.165 with 1,052 drives. It can also show that the log wins.
+- **The price is not known.** The whole test stays under 3,000 Savio units only if a drive of the second model, HiP-AD, costs at most 4.3 units.
+- **Two parts of the review's plan do not hold.** Its small pilot passes in only 46% of tries, and adding up both models' drives repairs that. Its third condition, a guard against false winners, also blocks a real winner in most tries. The replacement tried here leaves up to 9.6% false winners in one case, so it needs another test first.
+
+Our advice is to ask Jerry for a few setup drives at most (up to 300 units), and only if the paper is to be about captions against the log. The note is `docs/research/experiments/d70-planted-causes/feasibility.md`.
+
+**The audit of published comparisons (D68).** The question is how often the two best methods in published tables start from different chance levels. A second critic found eleven faults in the first locked plan, for example that one paper with missing data would have stopped the whole audit. All are repaired, and the plan was locked again at 23:56 PST on 2026-12-28, before any search. The search started after that. The words about chance levels will probably end as "too few papers", because papers rarely print what is needed. So the plan now also counts simple things: do the two best methods return equally many groups, and is that number printed at all? The plan is `docs/research/experiments/d68-chance-audit/protocol.md`.
+
 ## 2026-12-28 — How large a pool must be before the stricter shuffle test can say anything (D69)
 
 Review r72 asked for a table that tells other teams how many failures they need. D69 makes it, on made-up pools only. The test is the "matched deal": it hands the failing pairs of routes out to the failure types again at random, trades only pairs that failed equally often, and asks whether the real lead is larger than most of the dealt ones. The plan was committed before the program and the run.
