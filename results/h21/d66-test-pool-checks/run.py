@@ -28,6 +28,7 @@ read, first_distinct = real_pool.read, views.first_distinct
 r37 = d62.load_module("d66_r37", REPO / "results/h21/code-audit-20261224-r37/score_r37.py")
 
 FAIR = 0.025
+TRIES, FIRST = 1000, real_pool.TRIES  # note of 2026-12-29 in the protocol: 1,000 tries, and the count of the plan's first 200 beside it
 ROW, RIVAL = "caption", "B3_behaviour"
 LINES = ("random captions, the rival's list with its routes shuffled", "both real lists, dealt units")
 
@@ -87,7 +88,7 @@ def rule_fires(pool: tuple, captions: list, rival: list, units: list[str], route
     pair = {r["id"]: views.pair_key(r) for r in model.routes}
     counts = [len({pair[route] for route in model.failing_slice(unit)}) for unit in units]
     found: dict[str, list] = {line: [] for line in LINES}
-    for attempt in range(real_pool.TRIES):
+    for attempt in range(TRIES):
         rng = np.random.default_rng([3, attempt])
         by_chance = [real_pool.fill([len(group) for group in run], rng.permutation(sorted(model.ids))) for run in captions]
         rng.random(routes)  # real_pool.py draws one speed a route here, for a line that the plan leaves out
@@ -147,9 +148,11 @@ def dealt_lines(found: dict) -> list[str]:
 
 def fires_line(line: str, leads: list[dict]) -> str:
     """Only the first line has a word: a real link to the types raises the second count too."""
-    count, delta = sum(lead["interval"][0] > 0 for lead in leads), [lead["delta"] for lead in leads]
+    count, first = (sum(lead["interval"][0] > 0 for lead in some) for some in (leads, leads[:FIRST]))
+    delta = [lead["delta"] for lead in leads]
     word = ", more often than 2.5%" if d63.interval(count, len(leads))[0] > FAIR else ", not shown to be more often than 2.5%"
-    return f"   {line}: {count} of {len(leads)} tries{word if line == LINES[0] else ''}; mean lead {np.mean(delta):+.3f}, highest {max(delta):+.3f}"
+    return (f"   {line}: {count} of {len(leads):,} tries ({first} of the first {FIRST}){word if line == LINES[0] else ''}; "
+            f"mean lead {np.mean(delta):+.3f}, highest {max(delta):+.3f}")
 
 
 def report(name: str, found: dict) -> str:

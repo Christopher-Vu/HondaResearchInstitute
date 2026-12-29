@@ -39,7 +39,8 @@ def close(mine: dict, theirs: dict, tolerance: float = 1e-12) -> bool:
 
 @pytest.mark.parametrize("key", [pytest.param(key, marks=pytest.mark.skipif(not (d62.POOLS[key]["res"] / "routes.jsonl").exists(),
                                                                            reason="dev data not present")) for key in d63.REHEARSED])
-def test_h28_stored_numbers_come_out_again(key):
+def test_h28_stored_numbers_come_out_again(key, monkeypatch):
+    monkeypatch.setattr(run, "TRIES", real_pool.TRIES)  # the stored lines have 200 tries, and more would be a new look at H28's drives
     pool, stream = d62.POOLS[key], list(d62.POOLS).index(key)
     seeds, stem = d63.REHEARSED[key][0], pool["caption"]
     old = {c["metric"]: {rule: {"delta": v["point"], "interval": v["interval"]} for rule, v in c["leads"].items()}
@@ -161,10 +162,23 @@ def test_a_pool_without_a_reading_shows_no_matched_share():
 
 
 def test_words():
-    leads = [{"delta": 0.1, "interval": [0.01, 0.2]}] * 11 + [{"delta": -0.1, "interval": [0.0, 0.2]}] * 189
-    assert "11 of 200 tries, more often than 2.5%" in run.fires_line(run.LINES[0], leads)
-    assert "10 of 200 tries, not shown to be more often" in run.fires_line(run.LINES[0], leads[1:] + leads[-1:])
-    assert "11 of 200 tries; " in run.fires_line(run.LINES[1], leads)
+    """36 of 1,000 is the smallest count whose exact 95% interval lies above 2.5% (the protocol's note), and it was 11 of 200."""
+    on, off = {"delta": 0.1, "interval": [0.01, 0.2]}, {"delta": -0.1, "interval": [0.0, 0.2]}
+    leads = [on] * 5 + [off] * 964 + [on] * 31
+    assert (run.TRIES, run.FIRST) == (1000, 200) == (len(leads), real_pool.TRIES)
+    assert "36 of 1,000 tries (5 of the first 200), more often than 2.5%" in run.fires_line(run.LINES[0], leads)
+    assert "35 of 1,000 tries (5 of the first 200), not shown to be more often" in run.fires_line(run.LINES[0], leads[:-1] + [off])
+    assert "36 of 1,000 tries (5 of the first 200); " in run.fires_line(run.LINES[1], leads)
+    assert [d63.interval(count, 200)[0] > run.FAIR for count in (10, 11)] == [False, True]
+
+
+def test_the_first_200_tries_keep_their_random_streams(pool, monkeypatch):
+    files, line, _ = pool
+    found = {}
+    for tries in (20, 30):
+        monkeypatch.setattr(run, "TRIES", tries)
+        found[tries] = run.read_pool(files, line)["fires"]
+    assert all(found[30][name][:20] == leads for name, leads in found[20].items())
 
 
 def test_the_gate_lines_are_the_comparison_tables():
