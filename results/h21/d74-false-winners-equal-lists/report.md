@@ -1,12 +1,12 @@
 # D74: how often does the interval rule name a false winner when both lists have one form? (report)
 
-**Post hoc and descriptive. Look 35 at H28's drives after its locked result. Nothing here is a test, and no locked word changes:** H27 stays `no_conclusion`, H28 stays `not_shown`, H29 stays `replicates`. Written 2026-12-29 at 07:03 PST, from one program. The plan (`docs/research/experiments/d74-false-winners-equal-lists/protocol.md`, c4305b41, repaired in c8d03d7c, open spots read in 0b49dc48) was committed before the program (d0030750), and the ledger row (622c1537) before the first D74 number. **The second program that the plan asks for has not been written yet,** so nobody has recounted these numbers.
+**Post hoc and descriptive. Look 35 at H28's drives after its locked result. Nothing here is a test, and no locked word changes:** H27 stays `no_conclusion`, H28 stays `not_shown`, H29 stays `replicates`. Written 2026-12-29 at 07:03 PST from one program, checked and repaired by a second writer at 07:47 PST. The plan (`docs/research/experiments/d74-false-winners-equal-lists/protocol.md`, c4305b41, repaired in c8d03d7c, open spots read in 0b49dc48) was committed before the program (d0030750), and the ledger row (622c1537) before the first D74 number. **The second program that the plan asks for gives every count, lead, dose, share, word and label again** (section "The second program", which also lists what changed in this text).
 
 ## The words
 
 The question: two lists know nothing about the failure types. How often does the study's rule (the 95% interval lies fully above or below 0) still name a winner? A fair rule does it in about 50 of 1,000 tries. The six counts are three pools with two kinds of type sizes.
 
-- **Separate groups for both rows: `repairs the no-signal count`** (1, 29, 0, 4, 1 and 0 of 1,000 tries), **but when both rows know the types equally well, the rule names a winner in 30 to 103 tries, and that count starts above 5% in four of the six cells.** The label is **`misses a lead of 0.05`**. So by the plan this form may not be called a repair of the rule. The false names without a signal go, but a true lead of 0.05 is found in only 395 to 896 of 1,000 tries if one row knows something, and in 201 to 437 if both do.
+- **Separate groups for both rows: `repairs the no-signal count`** (1, 29, 0, 4, 1 and 0 of 1,000 tries), **but when both rows know the types equally well, the rule names a winner in 30 to 103 tries, and that count starts above 5% in four of the six cells** (three of six with the second writer's own random numbers). The label is **`misses a lead of 0.05`**. So by the plan this form may not be called a repair of the rule. Few false names are left without a signal (at most 29 of 1,000), but a true lead of 0.05 is found in only 395 to 896 of 1,000 tries if one row knows something, and in 201 to 437 if both do.
 - **Nested groups for both rows: `does not`** (118, 130, 46, 75, 26 and 62). Three of the six cells start above 5%. The label is also **`misses a lead of 0.05`**.
 
 Captions alone and the second set of descriptions give the same two words. For comparison, the lists as printed give 105, 460, 89, 381, 154 and 378. They get no word, and neither does the form "one Ward tree" (7, 21, 2, 9, 1 and 0). That is the plan's rule.
@@ -30,8 +30,9 @@ Captions alone and the second set of descriptions give the same two words. For c
 ## What the words mean, in plain terms
 
 - **`repairs` here comes from a rule that is too careful when nobody knows anything.** With separate lists and no signal the interval is about 1.3 times as wide as the leads scatter (1.28 to 1.36). The plan said before the run that a perfectly fair rule cannot earn this word.
-- **When the rows do know something, the interval becomes too narrow.** With separate lists that know the types equally well it is 0.71 to 0.85 times as wide as the scatter, and false winners come back. One reason is built in: each try draws the known pairs again, and the interval holds the lists fixed. Another part is not the interval's fault: in two of the four high cells (91 and 103 tries) the two rows did not come out quite equal, and behaviour led by 0.009 and 0.007 on average. In the other two (83 and 77) the mean lead is within 0.001 of 0.
-- **No list form lets the rule see a lead of 0.05 reliably.** The printed lists find it in 677 to 946 tries if only the captions know something and in 192 to 437 if both rows do. Separate lists find fewer in the first case (395 to 896) and as many in the second (201 to 437). A lead of 0.10 is found with separate lists in 849 to 997 and in 551 to 786 tries.
+- **When both rows know something, the interval of separate lists becomes too narrow.** If they know the types equally well, it is 0.71 to 0.85 times as wide as the scatter, and false winners come back. For nested lists it is 0.85 to 1.32 times. A likely reason, not tested here: each try draws the known pairs again, and the interval holds the lists fixed. Another part is not the interval's fault: in two of the four high cells (91 and 103 tries) the two rows did not come out quite equal, and behaviour led by 0.009 and 0.007 on average. In the other two (83 and 77) the mean lead is within 0.001 of 0.
+- **No list form lets the rule see a lead of 0.05 in every cell.** The best cell is P5 with its own sizes if only the captions know something (804 to 956 tries in the four forms). The printed lists find it in 677 to 946 tries if only the captions know something and in 192 to 437 if both rows do. Separate lists find fewer in the first case (395 to 896) and as many in the second (201 to 437). A lead of 0.10 is found with separate lists in 849 to 997 and in 551 to 786 tries.
+- **The finds of two list forms may not be compared as if one saw better.** The rule names the captions of the printed lists in 89 to 460 tries and those of the nested lists in 26 to 130 even when nobody knows anything. So a part of their finds is this lean and not the planted lead. The yardstick allows for it, the finds do not.
 
 ## Words used
 
@@ -87,7 +88,7 @@ Each cell: tries that name captions + tries that name behaviour, the exact 95% i
 | P2 | own | 154 + 0 [13.2%, 17.8%], lead +0.0076 | 0 + 1 [0.0%, 0.6%], lead -0.0015 | 26 + 0 [1.7%, 3.8%], lead +0.0049 | 0 + 1 [0.0%, 0.6%], lead -0.0006 |
 | P2 | H29's | 378 + 0 [34.8%, 40.9%], lead +0.0145 | 0 + 0 [0.0%, 0.4%], lead -0.0012 | 58 + 4 [4.8%, 7.9%], lead -0.0005 | 0 + 0 [0.0%, 0.4%], lead +0.0003 |
 
-The other counts for this pair of rows (pairs kept, one shuffle for six runs, shuffled types, the second set) and all planted cells with their doses stand in `results.json`, and `run.py --temp TEMP tables` prints them.
+The other counts for this pair of rows (pairs kept, one shuffle for six runs, shuffled types, the second set) and all planted cells with their doses stand in `results.json`, and `run.py --temp TEMP tables` prints them. `second.json` holds the second program's.
 
 With the types shuffled, separate lists give 2 to 48 winners. No cell starts above 5%, against both guesses. With the second set it is 0 to 43.
 
@@ -146,7 +147,38 @@ Yes. The gate gave every stored number that the plan names again before a new on
 | P2 | shuffled types | own | 18 | 100 | 0.795 |
 | P2 | shuffled types | H29's | 58 | 301 | 0.800 |
 
-In no try of any count did an interval end within 0.000000001 of 0. So a second program with the same streams should repeat every count exactly.
+In no try of any count did an interval end within 0.000000001 of 0. So a second program with the same streams should repeat every count exactly, and it did.
+
+## The second program
+
+**Note of the second writer, 2026-12-29 at 07:47 PST.** `second.py` was written from the plan alone, with its own scorer, lists, shuffles, planting and counter. Its first streams are the plan's, and its second streams are other random numbers with another set of 2,000 draws of the pairs. The numbers are in `second.json`.
+
+| Compared | Result |
+|---|---|
+| Lists, before any count was compared | all 520 have the same hash |
+| Doses of the planted leads | all 144 are the same |
+| Same streams, try by try | 8,337,000 leads and interval ends differ by less than 1e-15 (rounding), and no try names another row |
+| Totals in `results.json` | all 2,664 counts without a planted lead and all 120 planted cells are the same |
+| Real leads with intervals and matched shares | all 408 are the same |
+| Words and labels, same streams and own streams | all the same, also for captions alone and for the second set of descriptions |
+
+With the second writer's own streams (lowest and highest of the six cells, of 1,000 tries):
+
+| Own streams | separate | nested | as printed | one Ward tree |
+|---|---:|---:|---:|---:|
+| the six word counts | 2, 20, 0, 2, 0, 0 | 87, 124, 55, 79, 27, 47 | 102, 433, 117, 390, 158, 352 | 1, 15, 2, 8, 1, 1 |
+| both know equally | 31 to 90 | 26 to 100 | 34 to 126 | 21 to 82 |
+| shuffled types | 0 to 51 | 0 to 49 | 38 to 319 | 0 to 52 |
+| finds, one knows, +0.05 | 408 to 877 | 529 to 950 | 647 to 932 | 264 to 774 |
+| finds, both know, +0.05 | 208 to 418 | 159 to 417 | 177 to 427 | 200 to 379 |
+
+- **The twelve counts behind the words agree within chance.** The smallest p of Fisher's exact test is 0.027 (118 beside 87), and the plan's limit is 0.001. No streams are pooled, and the words are the first program's.
+- **Three of all 2,664 counts without a planted lead differ with p below 0.001,** the smallest at 0.0003 (50 beside 20). Two of the three are one number printed for two forms. Chance alone gives at most 2.7 on average in so many. A fault in one program is ruled out as the cause, because both programs give the same tries when they use the same streams. The planted counts have none below 0.001 (smallest 0.042, 115 counts).
+- **One sentence depends on the random numbers.** When both rows know the types equally well, separate lists start above 5% in four of six cells here and in three of six in the own streams (82, 64, 83, 31, 90 and 36). In both, the rule still names a winner too often in several cells.
+- **The own streams use the plan's doses.** They do not test how the doses were set. Both programs also follow one plan and take the rows' features from D72's programs, so a mistake there would not show in this comparison.
+- **What was wrong on the second side:** its first version gave a word to the printed lists and to one Ward tree. The plan gives them none, and this is repaired. No number changed.
+- **`run.py` was broken on purpose in 29 ways, one at a time.** Its own tests let three through: behaviour's planted knowledge swapped between the two kinds of sizes, the yardstick taken from the wrong leads, and one of the two random orders of planting left out. They caught two more only by luck, through a made-up drive number that looked like a count: whole pairs moved the wrong way round, and two random draws swapped. The numbers above were not touched by any of this, because the real program had none of these faults. `tests/test_d74_second_program.py` now runs both programs on a made-up pool, and the two test files together catch all 29.
+- **What changed in this text:** the head and departures 1 and 3; the reason for the narrow interval, which is now marked as not tested, and its size for nested lists; the warning that finds of two list forms may not be compared; how to read a matched share; and two limits (independent knowledge and one set of draws). No number of the first program changed.
 
 ## The guesses beside the results
 
@@ -167,7 +199,8 @@ In no try of any count did an interval end within 0.000000001 of 0. So a second 
 ## What this does not show
 
 - **Not that the rule is safe or calibrated with separate lists.** The word covers lists that know nothing. Real lists follow roads, and for that the matched share stays the test.
-- **Not how often the rule finds the leads of real captions.** Planted leads are a model: a row knows a pair fully or not at all.
+- **Not how often the rule finds the leads of real captions.** Planted leads are a model: a row knows a pair fully or not at all, and the two rows know pairs independently of each other. Real rows may both know the same easy pairs, and then their leads could scatter differently. Leads were planted only for the first set of descriptions against behaviour, with doses in steps of 0.01 that were set on 200 tries.
+- **Not what other draws of the pairs would give, beyond one more set.** All 1,000 tries of a cell share the same 2,000 draws. So the exact intervals of the counts hold for these draws only. The second writer's other set gives the same words, with counts that differ by up to 31 in the twelve word cells.
 - **Nothing about the three test pools,** TransFuser++, UniAD or H29. H29's sizes on SimLingo's drives are not H29.
 - **Not that captions carry a signal, or that they carry none,** not which list form is fairer, and not that the list form causes the printed lead.
 - Six cells are not six results: the pools share drives, and all cells of a pool share draws. Nothing is corrected for the number of counts or for the 34 earlier looks.
@@ -184,14 +217,15 @@ The main session changes the mock paper. Every sentence there says "post hoc" an
 
 ## Departures from the plan
 
-1. **This report is written before the second program.** The plan puts it after. The task for the first writer asked for the report, so the recount, the comparison of list hashes and the second streams are still open. If they disagree, this report changes under a dated note. The temporary folder with every try is kept for that.
+1. **This report was first written before the second program.** The plan puts it after. The task for the first writer asked for the report. The recount, the comparison of list hashes and the second streams have been done since, and they agree.
 2. **The plan and the ledger row called too much new.** Section 13 of the plan says that the real leads over behaviour are known from D72 for the separate and the one-tree form, and the ledger row called the nested ones new. They were known too: all 24 real leads of captions over behaviour below were already in D72's files. So D74 puts no new interval on the locked comparison. The ledger row is corrected.
+3. **The second writer was not fully blind.** The plan says that the second writer does not see the first program or its numbers. The text of the task held the six word counts, the words and the label of both forms. The second program was committed (e0f56a84) before its writer opened the first program, its tests, its numbers or this report, and no other D74 result was in the task.
 
 No rule, limit, cell, stream or number of tries was changed.
 
 ## Real leads with their matched shares
 
-First row minus second row. The share is the part of 10,000 matched deals (types dealt again between pairs with equally many failing drives) that reach the lead, and small means rare by chance. **None is corrected for the number of leads,** and 96 of all 408 were known from D72. Pairs without captions, behaviour or the log are in `results.json`.
+First row minus second row. The share is the part of 10,000 matched deals (types dealt again between pairs with equally many failing drives) that reach the lead in its own direction, and small means rare by chance. For a lead below 0 the count goes downwards, so a small share there speaks for the second row. The deals do not scatter around 0, so even a lead near 0 can have a small share: with P5's separate lists the captions' lead over behaviour is -0.003, the deals give +0.015 on average, and the share is 0.0389. No share can be below 0.0001. **None is corrected for the number of leads,** and 96 of all 408 were known from D72. Pairs without captions, behaviour or the log are in `results.json`.
 
 | Pool | Rows | as printed: lead, share | separate: lead, share | nested: lead, share | one Ward tree: lead, share |
 |---|---|---|---|---|---|
