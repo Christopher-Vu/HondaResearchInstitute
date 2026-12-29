@@ -53,7 +53,46 @@ Two language models of one family read all 437 papers, each alone.
 
 The three papers in the second row are added and none is taken away. **So 92 papers go on to the full text.**
 
-## Fingerprints
+## Full texts, turns 1 to 30 of 92 (settled 2026-12-29, written 03:50 PST)
+
+Reader A is a model of the first family and reader B a model of the second. Each read alone, in batches of ten in the shuffled order, and a third reader settled the papers on which the word or the reason differed. No score was written down and no chance level was computed.
+
+| Settled answer | Papers |
+|---|---:|
+| **in** | **3** |
+| out, reason 1 | 5 |
+| out, reason 2 | 7 |
+| out, reason 3 | 3 |
+| out, reason 4 | 1 |
+| out, reason 4c | 1 |
+| out, reason 6: no public full text was found | 3 |
+| out, reason 6b: a full text was found or is assumed only as a PDF, or behind a check against programs | 7 |
+
+- The readers gave the same word and reason for 24 of 30 papers, and the same word (in or out) for 29. The third reader settled the other 6.
+- **Ten of the 30 papers are out because their full text could not be read, and not because of what they contain.** Seven of them are out for reason 6b. By the plan a PDF is opened only after Jerry has said yes. After a yes, the papers with reason 6b are read again by both readers under the same rules, and this log says so.
+- One of the three papers that are in is a close call: its second method is a variant of its own first one, and the rule does not say if a variant counts. Both readers let it in.
+- One publisher's site answered with an error at every try. Papers that rest on this are looked at once more at the end of the round.
+
+## Full texts, turns 31 to 60 of 92 (settled 2026-12-29, written 04:29 PST)
+
+The same readers and the same rules.
+
+| Settled answer | Papers | With turns 1 to 30 |
+|---|---:|---:|
+| **in** | **5** | **8** |
+| out, reason 1 | 5 | 10 |
+| out, reason 2 | 7 | 14 |
+| out, reason 3 | 6 | 9 |
+| out, reason 4 | 0 | 1 |
+| out, reason 4c | 1 | 2 |
+| out, reason 6 | 1 | 4 |
+| out, reason 6b | 5 | 12 |
+| together | 30 | 60 |
+
+- The readers gave the same word for all 30 papers and the same word and reason for 24. The third reader settled the other 6.
+- **16 of the first 60 papers are out because their full text could not be read** (reasons 6 and 6b).
+- One of the five papers that are in is a close call like the one in turns 1 to 30: its methods share one grouping step and differ in what they feed into it. So 2 of the 8 papers that are in rest on counting variants as methods. The rule stays as it is, and the report will give the counts with and without such papers.
+
 
 SHA-256 of each private file followed by its own line of 32 random characters.
 
@@ -68,3 +107,5 @@ SHA-256 of each private file followed by its own line of 32 random characters.
 | third reader, first screening | `b9a4665819431cc4c3d1e6cbbcf2e68dc63ffc65f4e865cb2b5a0308ec544f8a` |
 | first screening, settled with three readers | `ad1e1a1d4231080cbc533c90050df8afbc81bf0f0e2cd1c379470334f05d993f` |
 | reading order of the 92 papers | `798d640deb90b8a8e83e1e3652a8c15c036f745d759952e4a9c2dfc08535287b` |
+| full texts, turns 1 to 30, settled | `77f0db09fe7537cef1804034e3caf024a22cab5dd13fbeaf820afbb1befa30a2` |
+| full texts, turns 31 to 60, settled | `4696eea037546e60ce712262eb9c1f9a5bb0c94d2d2632e55eb291a3406f839c` |

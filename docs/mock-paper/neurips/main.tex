@@ -80,12 +80,12 @@ activations, behaviour and frame captions with one blind model}
 \maketitle
 
 \begin{abstract}
-It is not settled which signal best sorts a driving model's simulated failures by shared cause: its activations, the car's logged behaviour, or a language model's descriptions of camera
-frames. We score how well each recovers Fail2Drive's known failure types, without labels, on SimLingo, TF++ and UniAD; only UniAD's test-pool outcomes stayed unseen until a pre-registered read. By the pre-registered rule,
+It is not settled which signal best sorts a driving model's simulated failures by shared cause: its activations, logged behaviour, or a language model's descriptions of camera
+frames. We score how well each recovers Fail2Drive's known failure types, without labels, on SimLingo, TF++ and UniAD; only UniAD's test-pool outcomes stayed unseen until a pre-registered read. By its rule,
 whose false-alarm rate on the three test pools is not measured, only the descriptions rank above behaviour on all three (on UniAD by $+0.048$ $[0.010, 0.114]$, from two types, 27 failing routes and at most 10 route pairs). But on UniAD
-a plain average of the model's own queries scores as high and, post hoc, behaviour scores no better than random groups and no method is clearly past chance. With new traffic seeds on the same roads, locked tests show the lead on TF++ but not on SimLingo; post hoc, the
-rule also finds a TF++ lead in 160 of 200 tries with shuffled failure types, though rarely one as large. On our score no single model shows the descriptions above the simulator's infraction log. Every scored type places an object in the
-scene, so naming it may be enough. Retraining on scenarios from the description groups passed a pre-registered closed-loop test on neither of two planners.
+a plain average of its queries scores as high and, post hoc, behaviour scores no better than random groups and no method is clearly past chance. With new traffic seeds on the same roads, locked tests show the lead on TF++, not on SimLingo; post hoc, the
+rule also finds a TF++ lead in 160 of 200 tries with shuffled failure types, though rarely one as large. On our score no single model shows the descriptions above the simulator's infraction log. Descriptions and behaviour list groups by different rules, and no test here tells a better signal from a better list. Every scored type places an object in the
+scene, so naming it may be enough. Retraining two planners on scenarios from description groups passed a pre-registered closed-loop test on neither.
 % second reader of the r72 edits, 2026-12-28: "all three models" -> the three test pools (on SimLingo's new seeds the lead is not shown); back in: at most 10 route pairs, "on our score", "post hoc" for the shuffles, and that
 % the rule's false-alarm rate on the test pools is not measured. Paid for by wording cuts in Sections 3, 4.1, 5 and 6 that drop no fact
 % review 2026-12-28 r72, concern 517: 340 words and 24 numbers before; the verdict comes first now. No number changed. What left the abstract stands in the body: 0.078 against 0.077 and 0.029 against 0.031 (Table 3), H29's
@@ -146,6 +146,9 @@ scene, so naming it may be enough. Retraining on scenarios from the description 
 % measured: A2 87.1%, A0 88.0%, +1.0 points [-4.1, 8.0], 34 routes (results/closed-loop/score-P.json)
 % measured: TF++ A2 79.8%, A0 87.4%, +7.7 points [0.0, 16.3], p 0.027, Holm level 0.025, not passed; 27 routes (results/closed-loop/score-T.json, holm.json)
 % review 2026-12-20 r41 (concern 250, layout): "did not pass on either of two planners" -> "passed on neither of two planners"; "PlanT 2.0 did not measurably improve (87.1% against 88.0% failing; +1.0 points [-4.1, 8.0])" -> "PlanT 2.0 failed 1.0 points less ([-4.1, 8.0]), no measurable change", the TF++ sentence's form, which also gives no failure rates (both lanes' rates are in Section 5); "which misses" -> "missing"; "improved by a similar amount" -> "improved about as much"
+% landing of D72, 2026-12-29 (post hoc): the abstract read the lead as the signal's and named no list rule. Section 4.1 (list rules) and Appendix C, "The captions' lead when both lists are built alike" (results/h21/d72-one-grouping-rule/report.md,
+% short answer: `cannot tell'; "What this does not show": "It does not say that one signal is better than another"). Concern 505 of review 2026-12-28 r72. Also cut, wording only: "the model's own queries", "but not on", "passed ... on neither of two planners". "But on UniAD" -> "But there" and "the pre-registered rule" -> "the plan's rule" pay for a part of it, no fact lost
+% second reader of the D72 edits, 2026-12-29: "By the plan's rule" -> "By its rule" (the pre-registered read's; no plan was named yet) and "But there" -> "But on UniAD" ("there" could be read as all three pools); "The methods also list groups by different rules" -> "Descriptions and behaviour": query-mean, img-mean and B3-behaviour share one list rule (Table tab:ceilings, "Nested, one tree")
 \end{abstract}
 
 \section{Introduction}
@@ -199,10 +202,11 @@ make four contributions.
         failure ranks above behaviour on all three test pools
         % review 2026-12-13 r23 fix (c), concern 149 (r22 open item): the bullet dropped the abstract's caveat on the pooled claim; the pooled caption rule is recorded after the interim read and awaits confirmation (docs/prereg-views.md:55-57; docs/STATUS.md:15; Section 3 of this paper); paid for on the same lines by "every type admitted as a unit is defined by an object placed in the scene" -> "every admitted type places an object in the scene" (contribution 1 above defines admission; Section 4.1 keeps the long form) and "not yet confirmed" -> "unconfirmed", so the bullet keeps its four lines
 % review 2026-12-23 r46 fix, concern 291: the abstract and Section 4.1 say that the blind lead comes mostly from one small unit and this bullet did not (docs/research/comparison-table.md:30, :37); paid for in the Finding 3 bullet, no fact lost
-        and, under an unconfirmed pooling rule, pooled. We do not count this as a win: behaviour is at chance on UniAD (post hoc), the blind lead comes mostly from
-        one small unit, and on our score no single model shows captions above the infraction log. With new traffic seeds on the same roads, locked tests read
-        ``not shown'' on SimLingo and ``replicates'' on TF++, a word that shuffled failure types earn in 160 of 200 tries, but rarely with that lead
+        and, under an unconfirmed pooling rule, pooled. No win is shown: behaviour is at chance on UniAD (post hoc), the blind lead comes mostly from
+        one small unit, captions and behaviour list groups by different rules (effect unchecked), and on our score no single model shows captions above the infraction log. With new traffic seeds on the same roads, locked tests read
+        ``not shown'' on SimLingo and ``replicates'' on TF++, which shuffled failure types earn in 160 of 200 tries, but rarely with that lead
         (post hoc).
+        % second reader of the D72 edits, 2026-12-29: not each signal: three rows share one list rule (Table tab:ceilings), so captions and behaviour are named; "unchecked" is for the three test pools (results/h21/d72-one-grouping-rule/report.md, "What this does not show")
         % review 2026-12-28 r72, concerns 518 and 525: the bullet read as a win, and "new seeds of these routes" did not say that the roads stay the same
         % review 2026-12-28 r70, concern 477 (iv): the bullet repeated the abstract's intervals and did not say that behaviour is at chance on UniAD (0.95 times the floor; 54% to 59% of random draws reach its score,
         % results/h21/chance-floor/report.md; Section 4.2). The intervals of H28 and H29 and the 4 of 10,000 stay in the abstract and in Section 4.1
@@ -218,13 +222,13 @@ make four contributions.
         % review 2026-12-28 r72, concern 527: "Finding 2" -> "Observation 2" here, in Section 4.2's heading and in the checklist: it was planned after the read, its ratios have no interval, and it names no cause
         % review 2026-12-20 r43 fix (c), concern 254: ", with no interval," added; retention and the test-pool and UniAD floor ratios have no interval (Appendix G, Post hoc analyses; checklist item 7); the bullet keeps its line count
         % review 2026-12-20 r44 fix (d), concern 265: "with no interval" -> "with no interval on the ratios", so it cannot be read as the floor having no interval; the bullet keeps its line count
-        Against a random-group floor, with no interval on these ratios, captions and two plain averages
+        Against a random-group floor (ratios without intervals), captions and two plain averages
         % review 2026-12-11 r20 fix (b), concern 116, reapplied after d567ae8: as in the abstract (transfer.json; research/findings.md:13-15)
 % review 2026-12-23 r46 fix, concern 284: as in the abstract (dashboard/src/data/transfer.json: 0.9287, 1.0123, 1.1626)
         of the activations kept 93\% to 116\% of their level from SimLingo to the blind model.
-        Both search finalists kept under half, but so did two unsearched baselines, so
-        we cannot tell whether the search caused the fall. Two locked tests of one finalist on new SimLingo traffic seeds
-        read no conclusion, then high, and do not settle it.
+        Both search finalists kept under half, but so did two unsearched baselines, and two locked tests of one finalist on new SimLingo traffic seeds
+        read no conclusion, then high. So whether the search caused the fall is open.
+        % cut 2026-12-29 to pay for D72: two sentences said that the cause is open ("we cannot tell", "do not settle it"); now one does
         % review 2026-12-28 r71, concern 494: the bullet named every row; behaviour 0.45, B7-pool 0.35, the finalists 0.36 and 0.27 and the infraction log 61\% are in Section 4.2, and "no row is clearly past chance" is there and in the abstract
         % review 2026-12-28 r68, layout: "(2.18 times the floor, [1.14, 2.30])" is in the abstract and Section 4.2; cut here to pay for Finding 1's infraction-log clause
         % review 2026-12-24 r48 (H27b): as in the abstract (results/h27b/results.json; results/h27b/report.md, Decision and "This says nothing about other models"); m23 on UniAD 0.65 times the floor (Table 2)
@@ -238,13 +242,14 @@ make four contributions.
 \end{enumerate}
 % review 2026-12-28 r71, concern 493 (R-A: move the lessons forward): the three lessons stood on page 9 only (Section 6); moved here, word for word but for "that sorts them"
 Three lessons follow for any such comparison. A method chosen on one model's
-pool needs a blind model. A rival needs a chance floor and a check for wasted groups, because
+pool needs a blind model. A rival needs a chance floor, the same list rule and a check for wasted groups, because
 a weak rival is easy to beat. A rule needs a measured false-alarm rate, and ours has none on the test pools.
+% landing of D72, 2026-12-29: "the same list rule" (results/h21/d72-one-grouping-rule/report.md, post hoc; Section 4.1 and Appendix C)
 % landing of D64, second reader: "rate of false alarms" -> "false-alarm rate", to pay for "lists all limits"
 % review 2026-12-28 r69, concerns 468 and 472: "post hoc" added to H29's size, and the lesson now says that this paper has not met it on the three test pools
 % review 2026-12-28 r68, concerns 449 and 455: "and a check for wasted groups", from the post hoc list check of H29 (results/h29/rival-places.txt; Section 4.1)
 % review 2026-12-20 r41 fix (d), concern 250 (paid for here, no fact lost): "The study makes no claim about real vehicles or about other domains. It tests the recovery of known groups, not the discovery of unknown ones." -> one sentence, "of unknown groups" ("failure" cut so it fits on one line, a line that pays for the Finding 2 bullet's new line); recovery of known groups as the proxy is stated in the second paragraph ("We therefore score the recovery of failure groups that a benchmark knows"); checklist item 10 quotes this sentence's first part, which is unchanged in content
-The study makes no claim about real vehicles, other domains or the discovery
+We make no claim about real vehicles, other domains or the discovery
 of unknown groups.
 
 \section{Related work}
@@ -269,29 +274,32 @@ LADDER~\citep{ghosh2025ladder} first turns a classifier's activations into text 
 % cite audit r40 (2026-12-25), published versions: ACM's abstract (Crossref 10.1145/3643671, also OpenAlex W4391614448) supports "99 variants of two clustering methods, among them HUDD" ("we proposed a white-box approach (HUDD) and a black-box approach (SAFE) ... They both identify clusters of similar images"; "an empirical evaluation of 99 different pipelines") and purity and coverage in substance ("clusters almost exclusively capturing images of the same failure scenario"; "distinct clusters for each root cause of failure"), but not "nine", "injected" or "automotive"; those rest on arXiv 2301.13506v3 (HTML read 2026-12-25: "In total, we considered nine different root causes to be injected in our test set images"; four DNNs "in the automotive domain" and two "to support autonomous driving"), posted 2024-01-17, two days after Crossref's accepted date 2024-01-15; ACM's full text is behind a bot check, so unread. HUDD's published abstract (OpenAlex W3164255502): "HUDD identifies root causes by applying a clustering algorithm to heatmaps" and "We evaluated HUDD with DNNs from the automotive domain"; supported (results/h21/cite-audit-neurips-20261224-r40.md)
 % review 2026-12-25 r55, concern 359 (judgment call for Jerry: kept, not trimmed): "nine failure causes injected into automotive images" is supported only by arXiv 2301.13506v3 (HTML re-read 2026-12-25: "In total, we considered nine different root causes to be injected in our test set images"; subjects "in the automotive domain" and two DNNs "to support autonomous driving"; arXiv API: v3 updated 2024-01-17), posted after Crossref's accepted date 2024-01-15, and not by the version of record: Crossref 10.1145/3643671 (re-fetched 2026-12-25) has an abstract with "99 different pipelines" and "clusters almost exclusively capturing images of the same failure scenario" but no "nine", "injected" or "automotive"; the published PDF is CC BY 4.0 (Crossref license; OpenAlex W4391614448 publishedVersion) but dl.acm.org answered 403 (Cloudflare) and the ORBilu accepted version failed TLS verification, so it is unread. Kept because v3 is the authors' text after acceptance and "injected" is what makes it a known-group test like ours; the trim would be "by cluster purity and coverage of failure-inducing images". v3 also scores "pre-existing failure scenarios" from simulator parameters, on which "we cannot perform an accurate assessment of our pipelines" (Sec. 4.3); the sentence names only the injected ones
 % cite audit r56 (2026-12-28), arXiv 2203.14960v3 re-read; corrects "generates ground-truth slices" in the first tag above: the program generates the settings (dataset and model), and the slices come from labels the base dataset already has: p. 4, Sec. 4.1, "programmatically generating a large number of realistic slice discovery settings"; p. 5, "derive target and slice labels ... directly from the dataset", "the slice S is defined in terms of meaningful annotations" (results/h21/cite-audit-20261228-r56.md)
-Scoring the recovery of known groups is not new either: Domino was evaluated on
+Scoring the recovery of known groups is not new: Domino was evaluated on
 1{,}235 program-generated settings whose slices are known from labels, GH-ESD~\citep{zhang2026ghesd} on slices that experts defined among detection and segmentation failures, and
 \citet{attaoui2024clustering} scored 99 variants of two clustering methods, among
 them HUDD~\citep{fahmy2021hudd}, by cluster purity and coverage on nine failure
 causes injected into automotive images. Close to our shuffles, Janus~\citep{repantis2026janus} shuffles properties of test questions, group sizes kept, to pick
-a language model's error patterns for a held-out check. Unlike all of these, our unit is a
-closed-loop route, not a single input, and the groups to recover are scenario
-types of a driving benchmark. Two works come closest. Dynasto~\citep{humeniuk2026dynasto} groups simulated driving failures by their sequence of events, with settings tuned
+a language model's error patterns for a held-out check.
+% cut 2026-12-29 to pay for D72: wording only, here and in the two sentences on Dynasto and Gupta et al.
+Unlike all of these, our unit is a
+closed-loop route, not a single input, and the groups to recover are a driving benchmark's scenario
+types. Two works come closest. Dynasto~\citep{humeniuk2026dynasto} groups simulated driving failures by their sequence of events, tuned
 on about 100 labelled scenarios.
 % review 2026-12-20 r38 fix (c), concern 238 (r26/r27 owner item): Gupta et al. also score their modes against known ones: "Recovery scored against RoboFail's expert-defined failure modes (similarity heatmaps against BERTopic baselines)" (docs/step0-trackA-findings.md:229, read from the arXiv HTML of 2506.06570v4; PRD.md:363 "Evaluated on RoboFail against expert-defined failure modes"); the v4 abstract (arXiv API, 2026-12-20) says only that the taxonomies are "consistent, interpretable, and useful in practice"; not re-read in full here; paid for in the paragraph, no fact lost: Domino's second \citep (cited by name two sentences earlier) is cut, "Our unit differs from all of these: it is" became "Unlike all of these, our unit is", "from the logs of failed trajectories" became "from failure logs" (abstract: "raw failure logs"), and "Their approach is the basis of our caption row" became "Our caption row follows their approach"; the reference list pays for do2026sphinx by moving four printed notes into refs.bib comments (see its header)
 % cite audit r34 (2026-12-20): both Gupta et al. claims re-read today in the arXiv HTML of 2506.06570v4 (fetched 2026-12-20): Sec. V-A, Fig. 4 "Heatmaps showing semantic similarity between the RoboFail expert-defined failure modes (columns) and the discovered clusters (rows)", scored by cluster precision against "RoboFail's taxonomy" (manipulation only, which the sentence does not deny), so "compare these with expert-defined ones" holds; for the search paragraph's "targeted data beat as much uniform data in indoor navigation": "For the indoor navigation system ... The policy is then fine-tuned on the dataset containing 40K additional samples. Consequently, failure rates in sampled trajectories reduce from 46% to 18% ... fine-tuning with an equal number of uniformly collected samples reduces the failure rate only to 34%"; both supported (results/h21/cite-audit-neurips-20261220-r34.md)
 % cite audit r50 (2026-12-27), full text (export.arxiv.org/pdf/2506.06570v4), text unchanged, supported: abstract, p. 1, "first infers structured failure explanations from multimodal inputs using vision-language reasoning, then clusters them in the resulting semantic reasoning space, discovering recurring failure modes"; Sec. V, p. 3, three domains, "(i) long-horizon robot manipulation in kitchen tasks, (ii) real-world dashcam videos of car crashes, and (iii) vision-based autonomous navigation"; Sec. V-A, pp. 4-5, RoboFail "provides an expert-defined taxonomy of eight distinct failure modes", scored by cluster precision and taxonomy coverage "against the RoboFail expert taxonomy" (Fig. 4, Table IV); Sec. V-B, pp. 5-6, 1,500 Nexar dashcam videos, "the taxonomy closely aligns with the U.S. DoT Volpe Center's pre-crash typology" (results/h21/cite-audit-20261227-r50.md)
 \citet{gupta2025caption} infer failure explanations from robot failure logs
-and dashcam crash videos with vision-language reasoning, cluster them into failure modes and compare
-these with expert-defined ones. Our caption row adapts their approach, with frames up to the failure only.
+and dashcam crash videos with vision-language reasoning, cluster them into modes and compare
+these with expert-defined ones. Our caption row adapts this, with frames up to the failure only.
 % review 2026-12-24 r52, cite audit r38 R1 (P, item 3): ", for robots," cut, being too broad (indoor navigation, a robot domain, has no expert comparison) and too narrow (crash clusters are compared). Re-read here in export.arxiv.org/pdf/2506.06570v4 (fetched 2026-12-24), Sec. V: "In the manipulation domain, where expert-defined taxonomies are available, we quantitatively evaluate ... taxonomy alignment ... In the driving and navigation domains, where large-scale expert annotations are unavailable, we assess qualitative coherence"; Sec. V-B: "the taxonomy closely aligns with the U.S. DoT Volpe Center's pre-crash typology [40]". So r47's tag below ("RoboFail only") is corrected: the manipulation comparison is scored, the crash one qualitative
 % cite audit r37 P14, applied r47 with "adapts": Gupta et al. pick frames before and after the failure by change points ("Each sequence contains frames preceding and following the failure time index"; "bidirectional, embedding-space change-point selection centered at the failure"); ours takes the last 4 frames at or before the failure step (docs/prereg-views.md, The caption row)
 % review 2026-12-23 r47, concern 299: "failure logs" hid that they also work on driving: Sec. V, "(ii) real-world dashcam videos of car crashes" (Nexar, 1,500 videos), V-B; the expert-defined comparison is RoboFail only (V-A) (arXiv 2506.06570v4 HTML, read r47)
 
 \paragraph{Chance in scores of groups.}
-Scores that compare two groupings are often corrected for the agreement that chance alone gives~\citep{hubert1985comparing,vinh2010information}, because an uncorrected
-score moves with the number and sizes of the groups~\citep{romano2016adjusting}. The correction depends on which random groups are drawn~\citep{gates2017impact}. Our score is
-not corrected; Section~\ref{sec:results} sets it beside random groups and shuffled types instead.
+% cut 2026-12-29 to pay for D72: wording only
+Scores that compare groupings are often corrected for chance~\citep{hubert1985comparing,vinh2010information}, because an uncorrected
+one moves with the number and sizes of groups~\citep{romano2016adjusting}. The correction depends on the random groups drawn~\citep{gates2017impact}. Section~\ref{sec:results} sets
+ours, uncorrected, beside random groups and shuffled types.
 % review 2026-12-28 r72, concern 520: that the shape of a list moves a score is known in that field, so the paper does not claim it as new
 
 \paragraph{Reading a policy's internals.}
@@ -489,8 +497,10 @@ each route's pass or fail outcome, never the scenario name or any field
 that encodes it. A route passes when it finishes with no
 infraction other than low speed, as in Bench2Drive~\citep{jia2024bench2drive}
 % cite audit r37 P2, applied r47 after reading the code: `success` in every routes.jsonl is sweep_local.py's route_outcome (adapters/simlingo/sweep_local.py:29-31, :128-147; called by score_routes.py:105 and closed-loop-s6/score.py:40-45): status "Completed" or "Perfect" and zero events in each of 11 infraction kinds (three collision kinds, red light, stop sign, outside route lanes, yield to emergency vehicle, scenario timeout, route deviation, vehicle blocked, route timeout), which is every kind that the leaderboard logs except min_speed_infractions (Fail2Drive leaderboard/utils/statistics_manager.py, PENALTY_NAME_DICT); measured r47: the rule reproduces `success` on all routes of the four SimLingo files (H21b 593, test pool 1,185, H27 393 and 589), 0 mismatches. Bench2Drive's tools/merge_route_json.py:20-24 applies the same rule
-(Appendix~\ref{app:limits}). Outcomes do not always repeat: TF++'s frames come
-from a re-drive that kept the 172 of 257 per-seed pairs whose failure reproduced, so its captions saw only failures that repeat.
+(Appendix~\ref{app:limits}). Outcomes do not always repeat: TF++'s captions saw frames
+of a re-drive, and only of the 172 of 257 per-seed pairs that failed again.
+% cut 2026-12-29 to pay for D72: "TF++'s frames come from a re-drive that kept the 172 of 257 per-seed pairs whose failure reproduced, so its captions saw only failures that repeat"; same facts
+% second reader of the D72 edits, 2026-12-29: that the frames are the re-drive's was lost and stood nowhere else in the paper; back in (docs/research/comparison-table.md, note 3)
 
 \paragraph{Rows.}
 Table~\ref{tab:methods} lists the eight \emph{rows}, one method each; B3 and B7 mark baselines, and m-numbers mark settings of the
@@ -569,7 +579,8 @@ Pooled scores are a fixed mean over all
 units, of which 13 of the 15 primary ones are not blind.
 
 \paragraph{Intervals and decision rule.}
-Routes in one Fail2Drive pair share a road, so they are not independent, and the
+% cut 2026-12-29 to pay for D72: "so they are not independent, and" (the shared road is the reason), and wording in the two sentences on the rule and on what is held fixed
+Routes in one Fail2Drive pair share a road, so the
 % review 2026-12-23 r47, concern 301: units weigh equally (view_score.py docstring, "Each unit (model, gap) weighs equally"), and SimLingo has 7, TF++ 6 and UniAD 2 primary units (docs/research/comparison-table.md:7-10, :64); check: (7 x 0.038 + 6 x 0.103 + 2 x 0.048) / 15 = 0.065, the printed pooled caption lead
 % design: 2,000 draws, 95% interval (docs/prereg-views.md, Units, metric and intervals)
 % cite audit r47 (2026-12-26), text unchanged: both full texts unverified (projecteuclid.org and academic.oup.com served bot checks; OpenAlex has no full text for either); the abstracts support both attributions: Efron (Crossref 10.1214/aos/1176344552, OpenAlex W2117897510) "A general method, called the 'bootstrap,' is introduced"; Field and Welsh (Crossref 10.1111/j.1467-9868.2007.00593.x, OpenAlex W2084007633) study "bootstrapping clustered data from one-way arrays" and find that "the cluster bootstrap gives consistent estimates under both the transformation and the random-effect model"; the code resamples pairs (view_score.py:13) (results/h21/cite-audit-20261226-r47.md)
@@ -579,13 +590,13 @@ pair bootstrap~\citep{efron1979bootstrap,field2007bootstrapping} resamples pairs
 % cite audit r37 P6, applied r47: view_score.py:53-55, np.percentile(delta, 2.5) and (97.5)
 \emph{ranks above} behaviour when that interval lies above 0, and row A ranks
 above row B only when the paired interval of A minus B does. Otherwise they tie.
-Two rows whose groups differ in size and overlap can score apart with no link to failure types, so this rule, which the plan fixed, can often give false
-alarms (post hoc, Section~\ref{sec:f1}); how often on the three test pools is not measured for any row, and neither is the coverage of these intervals (Appendix~\ref{app:limits}).
+Two rows whose groups differ in size and overlap can score apart with no link to failure types, so the plan's rule can often give false
+alarms (post hoc, Section~\ref{sec:f1}); how often on the three test pools is not measured for any row, nor is the coverage of these intervals (Appendix~\ref{app:limits}).
 % review 2026-12-28 r69, concerns 468 and 469: Section 3 defined "ranks above" with no word on the lean. measured, post hoc: results/h29/rehearsal-check/report.md ("Cause 2: the rule": the two lists have different shapes; line 1: 69 of 600 on H28's pools, 96 of 200 on H29's); dealt means of m23's, m40's and the infraction log's leads differ from 0 too (results/h21/d63-dealt-units-null/report.md, sections 1 and 2); not run on the test pools (Limits; "For whoever holds Chris's group files")
 % review 2026-12-10 r15 fix (c), concern 93: view_score.py reads each row's axes once from its file and in each draw only reweights routes by their pair's count (weighted Jaccard); no row is refit inside a draw (docs/research/experiments/f2d-unpooled/view_score.py:89-101, :137-141); the body said this only for the caption row (Appendix G) and for the H27 checks (Appendix E)
-Each row's groups and the units are held fixed, so the interval leaves out refitting and unit admission;
+Each row's groups and the units stay fixed, so the interval leaves out refitting and unit admission;
 % review 2026-12-23 r47, concern 302: view_score.py takes the units from --gaps and builds them once, before the draws; the unit rule reads the same outcomes (docs/prereg-views.md, "run inside each read")
-the caption row takes the median over its six grouping runs inside every draw.
+the caption row takes the median of its six grouping runs in every draw.
 
 \paragraph{Chance floors (post hoc).}
 The comparison with behaviour cannot say whether behaviour beats
@@ -611,10 +622,11 @@ But it draws routes one by one, so a row that only recognises a road, whose driv
 \includegraphics[width=\linewidth]{../figures/fig-forest.pdf}
 % measured: every interval (docs/research/comparison-table.md: SimLingo and TF++ from the Primary units table, UniAD and pooled from the Final UniAD read)
 % review 2026-12-19 r34 fix (a), concern 226: Section 3 says "Every SimLingo number names its pool", but this caption, Section 4.1 and Table 4 did not; the SimLingo column is the test pool, seeds 101-106, 1,185 routes, 357 failing (docs/research/comparison-table.md, Primary units table, Coverage row; Section 3, "Models and what was blind")
+% landing of D72, 2026-12-29: "Rows differ in list rule too", so that the figure is not read as signals alone (Table tab:methods, columns "How it groups" and "Shape"; Section 4.1)
 \caption{Each row's score minus B3-behaviour's on the primary units, with its
 95\% pair-bootstrap interval. A filled dot marks an interval that excludes 0. The triangle marks random groups (the best-size floor, post hoc; TF++ and the pooled score have none).
 Only UniAD is blind (Table~\ref{tab:models}); SimLingo is on its test pool. Only the caption row (top) lies above 0 in all four
-panels; with new traffic seeds on the same roads, not plotted, it does on TF++ but not on SimLingo (Section~\ref{sec:f1}). False-alarm rates here are not measured (Section~\ref{sec:setup}).}
+panels; with new traffic seeds on the same roads, not plotted, it does on TF++ but not on SimLingo (Section~\ref{sec:f1}). Rows differ in list rule too (Table~\ref{tab:methods}). False-alarm rates here are not measured (Section~\ref{sec:setup}).}
 % measured (post hoc): the triangles are floor minus B3-behaviour, 0.0625 - 0.131 = -0.069 on SimLingo and 0.0306 - 0.029 = +0.002 on UniAD (results/h21/chance-floor/chance.json null2 best_size_mean; scores as in tab:uniad and tab:dev); review 2026-12-28 r71, concern 499
 % review 2026-12-28 r69, concern 469: the figure is where a reader sees the pattern of Finding 1, so the unmeasured rate is named here too (sources at Section 3's rule)
 % review 2026-12-24 r50, concern 329: the figure plots SimLingo's test pool only; H28's interval is [-0.027, 0.062] (results/h28/read-s27-31.json)
@@ -651,12 +663,13 @@ pooled by smaller margins (UniAD \ci{+0.015}{0.002}{0.042}) and ties it on
 SimLingo.
 % measured: query-mean minus caption +0.001 [-0.082, 0.082] on UniAD; -0.055 [-0.096, -0.003] pooled primary (comparison-table.md, Final UniAD read, Reading)
 
-Against the other rows less is shown. On UniAD the caption row ties \code{query-mean} and \code{img-mean}
-(\code{query-mean} minus caption is \ci{+0.001}{-0.082}{0.082}). It is not shown above the infraction log on SimLingo or TF++, and on UniAD
+% cut 2026-12-29 to pay for D72: that the caption row is above behaviour pooled stands in the paragraph above
+On UniAD captions only tie \code{query-mean} and \code{img-mean}
+(\code{query-mean} minus caption \ci{+0.001}{-0.082}{0.082}). No lead over the infraction log is shown on SimLingo or TF++; on UniAD
 (0.077 against 0.044) no interval is recorded, so we claim no order.
 % review 2026-12-23 r46 fix, concern 289: the text named the ties with the window means but not the one with the simplest log rival: "TF++ alone: caption ranks above every row except B3-infraction (tie)" (docs/research/comparison-table.md:75, read here; the final read changed UniAD and pooled only); SimLingo's list (:76-77) does not name the pair, and no committed file holds it for UniAD alone, so neither is printed
-Pooled, its recorded intervals put it above behaviour and \code{query-mean}
-(\ci{-0.055}{-0.096}{-0.003} the other way); for other rows only a ranking is recorded (Appendix~\ref{app:full}).
+Pooled, they rank above \code{query-mean}
+(\ci{-0.055}{-0.096}{-0.003} the other way); the rest have no interval (Appendix~\ref{app:full}).
 % review 2026-12-28 r68, concern 456: SimLingo added; its recorded ranking lists behaviour, B7 and img-mean only (docs/research/comparison-table.md:76-77; Appendix A)
 % review 2026-12-23 r47, concern 289 (r46 remainder): docs/research/comparison-table.md names caption's UniAD ties only against query-mean and img-mean (:28-30) and gives no caption-minus-infraction interval for UniAD; the score files are on Savio and were not read
 
@@ -685,8 +698,9 @@ reaches it in 4 of 10{,}000 tries. So captions follow something one type's drive
 behaviour scores no better on real types there (0.072) than on made-up ones (0.078). Without four of behaviour's ten groups, which add almost nothing,
 the lead is still rare (1.4\% of the stricter shuffles reach it), but its interval includes 0 (\ci{+0.048}{-0.033}{0.126}).
 
-No such check ran on the test pools. SimLingo's lead ($+0.038$) is within the mean leads of stricter shuffles on four other pools ($+0.019$ to $+0.039$), but pools
-differ, so this is a reason to run the check, not a reading of that lead. Neither test covers UniAD or new routes, or shows that the models differ (Appendix~\ref{app:h27}).
+No such check ran on the test pools. SimLingo's $+0.038$ is within the mean leads of stricter shuffles on four other pools ($+0.019$ to $+0.039$). Pools
+differ, so this is a reason to check, not a reading of that lead. Neither test covers UniAD or new routes, or shows that the models differ (Appendix~\ref{app:h27}).
+% second reader of the D72 edits, 2026-12-29: "of that lead" is back in; "a reason to run the check" -> "a reason to check" pays for it
 % measured (post hoc): mean leads +0.019 to +0.031 on H28's three pools and +0.039 on H29's (results/h21/d63-dealt-units-null/results.json; results/h29/rehearsal-check/h29-matched-deal.txt; Appendix E and G); r69's concern 476 put this in Appendix G only; review 2026-12-28 r71, concern 486
 % landing of code audit r56 and the exact deal, 2026-12-28 (results/h21/code-audit-20261228-r56.md, part 7, proposals 1 and 3 by meaning; results/h29/rehearsal-check/h29-exact-deal.txt, c34713f1, run once 07:26 PST after its reading rule was public, a62ccd4a): "captions follow the types" -> "something one type's drives share, maybe the road or object", because a deal breaks everything that the pairs of one type share; "no link to a cause" -> "only by chance", because a deal leaves some pairs in place. measured, post hoc: every distinct matched deal scored once, share 0.0005 (so 4 of 10,000 stands), mean +0.0390; behaviour alone 0.0719 against 0.0781, share 0.73; without the four groups +0.0479, mean -0.0028, share 0.014, 0.05 or less, so by the fixed rule the share does not rest on those places; the interval is the list check's (results/h29/rival-places.txt). Paid for in the same paragraph, no limit lost: "which failure type" -> "which type", "``replicates''" -> "that word", "has been run on" -> "ran on", "In it ... the real types" -> "There ... real types"
 % review 2026-12-28 r69, concerns 470 and 471: "dealt into random units" was never explained; "(0.072 against 0.069)" stood beside the stricter deal but is the main deal's mean, the one that failed the check. measured, post hoc: 0.0719, matched deal mean 0.0780 and 0.0781, share 0.72 and 0.73; captions alone 0.1646 against 0.1173 and 0.1170, share 0.0004 and 0.0007 (results/h29/rehearsal-check/h29-matched-recount.txt, 78acbca2, two streams of 50,000)
@@ -704,23 +718,24 @@ object placed in the scene, which the described frames are likely to show (not c
 % measured: admitted units per model (docs/research/comparison-table.md:7, :100-102); review 2026-12-08 fix (b)
 The plan expected this and flags every mode name that matches a type's words
 % measured: 28 of 59 UniAD mode names flagged by the synonym list (comparison-table.md, Final UniAD read, caption job paragraph)
-(28 of 59 on UniAD). So Finding~1 says that, on the three test pools and by the plan's rule,
+(28 of 59 on UniAD). So by the plan's rule,
 % review 2026-12-28 r69, concern 468: "shows that" -> "says that ... by the plan's rule"; the rule's rate of false alarms on these pools is not measured (results/h29/rehearsal-check/report.md, Limits)
 % review 2026-12-23 r47, concern 303: the caption method's own protocol says it: "Claude may have seen Fail2Drive's paper. The agents get frames only, never a name, but the model's prior cannot be removed" (docs/research/experiments/h25-caption-cluster/protocol.md, What this cannot show); the paper did not. Printed in Section 6's bullet and Appendix G, not here, for space
 % review 2026-12-10 r16 fix (b): per unit on SimLingo the caption row scores below B3-behaviour on BadParking (0.11 vs 0.18), PedestrianCrowd (0.09 vs 0.13) and RightConstruction (0.09 vs 0.17), point values only; above it on all 6 TF++ units and both UniAD units (docs/research/comparison-table.md:30, :37, :100-103; the SimLingo means 0.169 and 0.131 agree within rounding with the table's row scores (B3-behaviour 0.133 against 0.131; r19, cite audit r13 open item 3))
-captions score higher than behaviour on Fail2Drive's visible types,
+captions score higher than behaviour on the three test pools' visible types,
 on average over types. The level is low: 0.077 on UniAD, and 0.169 on SimLingo's test pool, where groups made from the benchmark's own metadata score 0.312 (Appendix~\ref{app:full}).
 % review 2026-12-28 r70, concern 481. measured: 0.169 and 0.312 (B2 oracle, primary units, SimLingo's test pool; docs/research/comparison-table.md, Primary units table; results/h21/chance-floor/chance.json simlingo.oracle_ceiling);
 % 0.077 (results/h21/chance-floor/report.md, section C). B2 was not scored on TF++ or UniAD (Appendix A)
-Finding~1 does not show that captions win by understanding a failure rather than by naming its object, or that they would find groups whose cause is not visible or lead on another benchmark. On the caption method's second planned pool, SimLingo drives with planted camera faults, it was not shown to be better:
+% cut 2026-12-29 to pay for D72: wording only in this paragraph, no condition and no number lost
+Finding~1 does not show that captions win by understanding a failure and not by naming its object, or that they would find groups whose cause is not visible or lead on another benchmark. On the captions' second planned pool, SimLingo drives with planted camera faults, they were not shown to be better:
 \ci{-0.023}{-0.071}{0.013} against the behaviour baseline of that time, which also read exact distances to nearby objects (an earlier score, routes resampled; Appendix~\ref{app:limits}).
 % second reader of the r72 edits, 2026-12-28: "its second planned pool" read as Finding 1's; the per-type scores of the caption row come from one grouping run (results/h21/chance-floor/report.md, Caption does not), said again below
 % review 2026-12-28 r72, concern 524: this result stood in Appendix G only, without its interval. measured: H1's pool, 278 failures, three planted faults (camera occlusion, freeze, latency), median of 6 runs, mean best Jaccard, 95%
 % route bootstrap, against the higher of that baseline and random groups of the same sizes (the baseline, 0.184), outcome not_ahead: -0.0232 [-0.0710, 0.0133] (docs/research/data/h25_h1_report.json, caption cluster;
 % docs/research/experiments/h25-caption-cluster/protocol.md, Results). The score, the interval and the rival differ from this paper's, so it is no row of Figure 1
-Post hoc, on the new-seed drives of two models, word-count groups
-made from the words for things alone (14 of 87 on SimLingo) score about as well as those made from all words, so a list of the objects in view may be enough. On SimLingo's five new traffic seeds groups made
-from the other words follow the types too, so the question is open (Appendix~\ref{app:h27}).
+Post hoc, on new-seed drives of two models, word-count groups
+from the words for things alone (14 of 87 on SimLingo) score about as well as from all words, so a list of the objects in view may be enough. On SimLingo's five new seeds groups
+from the other words follow the types too, so this is open (Appendix~\ref{app:h27}).
 % review 2026-12-28 r70, concern 478: the text said only that a check "leaves that open". measured, post hoc: H28's primary pool, margin over dealt types +0.049 (object words) and +0.050 (all words), scores 0.155 and 0.158,
 % 14.0 of 87.3 words; the rest +0.035, share 0.0001 (results/h21/d64-object-words/report.md, points 1 and 3 and section 1); H29: object words +0.083 [0.031, 0.139] over behaviour, all words +0.075 [0.030, 0.123]
 % (point 5). On H28's two smaller pools the rest follows the types in some reads only (section 2), so the text names the five seeds; on H29 the plan's word for the rest is "cannot tell". The groups are TF-IDF and
@@ -734,10 +749,22 @@ On UniAD the lead comes
 % review 2026-12-23 r46 fix, concern 288: "comes from one" -> "comes mostly from one", as the abstract says: caption 0.11 / 0.03 against behaviour 0.04 / 0.02 (docs/research/comparison-table.md:30, :37, read here), so 0.07 of lead on one unit and 0.01 on the other
 mostly from one of the two units, PedestriansOnRoad (16 failing routes; captions 0.11 in one grouping run, behaviour 0.04); on
 RightConstruction (11; 0.03 against 0.02) the row scores like random groups
-(Section~\ref{sec:f2}). Nor is behaviour a strong rival everywhere. Post hoc, it is not shown to beat random groups on UniAD and shows no clear link to the types on H29's drives. It beats them on SimLingo, where a caption
-lead is shown on the test pool but not with five new traffic seeds; TF++'s test pool has no floor. So of these five pools only SimLingo's test pool shows a lead over a rival that beats its floor.
+(Section~\ref{sec:f2}). Nor is behaviour a strong rival everywhere. Post hoc, it beats random groups on SimLingo's test pool and new seeds but is not shown to on UniAD, shows no clear link to the types on H29's drives and has no floor on TF++'s test pool. So of these five pools only SimLingo's test pool shows a lead over a rival that beats its floor.
+% cut 2026-12-29 to pay for D72: "where a caption lead is shown on the test pool but not with five new traffic seeds" is said by the last sentence and by the paragraph on H28 above
+% second reader of the D72 edits, 2026-12-29: "these five pools" had only four named; SimLingo's test pool and new seeds are both named again (new seeds: results/h21/d55-h28-rival-size-null/report.md)
 % second reader of the D69 to D71 edits, 2026-12-29: the sentence above singled out SimLingo's lead while D71 says that the list rules alone favour captions there: 0.400 against 0.218 (results/h21/d71-list-ceilings/report.md, "The made-up world with ten causes")
-Even there a part of it can come from the list rules: on a made-up pool with the same type sizes, one perfect signal scores 0.40 by the captions' rules and 0.22 by behaviour's (post hoc, Appendix~\ref{app:chance}).
+
+Even there a part of the lead can come from the list rules: on a made-up pool with the same type sizes, one perfect signal scores 0.40 by the captions' rules and 0.22 by behaviour's.
+% landing of D72, 2026-12-29 (protocol 2f9b5f57 and its repair bde311b6, both alone before any program; results 0f4a8c1c; second program e20adff8 and 4820269a from the plan alone). measured, post hoc, look 34 at H28's drives: results/h21/d72-one-grouping-rule/report.md,
+% "The changes of the lead", rows P2, B3-behaviour, sets 1 and 2: L0 +0.056 [0.013, 0.111] and +0.046 [0.002, 0.101], L1 +0.031 [-0.025, 0.081] and +0.023 [-0.039, 0.075], headline `cannot tell'; "The second reader's check", table "The other way to equal shapes", locked, P2: -0.008 [-0.044, 0.030]
+% and +0.006 [-0.033, 0.045], `most of the lead goes' with both sets; the plan asked for these sizes and for no word (protocol.md, section 5), and the word was given after the numbers were known (note of the second reader, point 3). Answers in part concern 505 of review 2026-12-28 r72: signal and grouping method change together
+So signal and list rule change together. On H28's drives only, we gave both lists one shape (the grouping tools still differ). On our score only seeds 30 and 31 have a lead over behaviour (\ci{+0.056}{0.013}{0.111}); H28's plan gave them no weight, and a lead picked for its size is likely too large.
+With the captions' kind of list (separate groups) for behaviour, as planned, \ci{+0.031}{-0.025}{0.081} is left: ``cannot tell''.
+With behaviour's kind (nested) for captions, judged once the numbers were known, \ci{-0.008}{-0.044}{0.030} is left: ``most of the lead goes''. A second set of descriptions gives the same words.
+% order-free: same report, "The order-free score, over B3-behaviour only" (`most of the lead stays' on P5 and P2, both sets) and the second reader's table (`most of the lead goes' in three of the four, `cannot tell' in one)
+% what it does not show: same report, "What this does not show"
+% second reader of the D72 edits, 2026-12-29: every number read in results.json and second.json, not in the report. Added: only the shape was made equal, the grouping tools differ (protocol.md, section 2, "What this rule does not make equal"); the lead is picked for its size (section 6); the order-free score was chosen after H28's result (section 6); the test pools carry Finding 1 (section 1)
+So neither way shows a lead on our score; on one that ignores order, chosen after H28's result, they disagree. It does not follow that the list rule makes the lead or that captions carry no signal. The test pools, on which Finding~1 rests, and H29 were not checked (all post hoc, Appendix~\ref{app:chance}).
 % review 2026-12-28 r70, concern 477 (ii). measured, behaviour's own level, post hoc: UniAD 0.95 times the floor, 54% to 59% of random draws reach it (results/h21/chance-floor/report.md, section C); H29 0.0719 against 0.0781 over
 % all matched deals, share 0.73, and 0.0687 over the main deal, share 0.37 (results/h29/rehearsal-check/h29-exact-deal.txt); SimLingo's test pool 2.10 times the floor (dashboard/src/data/transfer.json); H28's primary pool 0.147
 % against 0.096, share 0.0001 (results/h21/d63-dealt-units-null/report.md, section 3). Leads: Section 4.1 above. Seeds 30 and 31 alone show a caption lead too (+0.056 [0.013, 0.111]), but they are part of H28's pool, not a
@@ -822,6 +849,7 @@ been seen, and the search had used SimLingo's pool.
 % landing of code audit r56 and the exact deal, 2026-12-28: 62 stays. By the rule of the tags above a check counts when it asks its own question of the dev pool or fresh seeds, and an audit's rereading of a check is named apart in Appendix G and not counted (r52 on audit r37, r54 on audit r41 of D47). Audit r56's calibration asks what D63's own section 4 left open (is the matched deal calibrated), and its program on H29's drives (results/h29/rehearsal-check/h29-exact-deal.txt) scores D63's own deal on the drives and the short list that D63's run and the list check had read; neither has a protocol.md. So both are parts of check 62, D63, and Appendix G now names audits' rereadings of D63 beside those of D46 to D49. No other protocol.md was added after D63's (git log --since 2026-12-28 04:33 --diff-filter=A, run here)
 % landing of the check of H29's rehearsal, 2026-12-28: 60 -> 61 (only "60" changes here): results/h29/rehearsal-check (post hoc, no protocol; 5d45aab2, 8481dac3 and 6e2c34c6 at 03:56 PT, the run on H29's drives dfdee511 04:28 PT), printed in Appendix E's H29 paragraph; no protocol.md was added after D62's (git log --since 2026-12-24 18:00 --diff-filter=A, run here), so the uncounted are still r54's eight plus D56 and D58 and "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
 % landing of D64, 2026-12-28: 62 -> 63 (only "62" changes here): D64 (protocol 46c6a3e9 2026-12-28 07:38 PT and its correction 56bcea3d 07:50 PT, each committed alone before run.py and test e7c7796f 08:01 PT and results 45a5c2ed 08:16 PT; results/h21/d64-object-words/), printed in Appendix E after H29's dealt-unit checks; its run on H29's drives (h29.txt, 36bfdda1) is a part of the same check; no other protocol.md was added after D63's (git log --since 2026-12-28 04:00 --diff-filter=A, run here), so "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
+% landing of D72, 2026-12-29: 63 -> 64 (only "63" changes here): D72 (protocol 2f9b5f57 2026-12-29 02:30 PT and its repair bde311b6, each committed alone before run.py a7fee11b and results 0f4a8c1c; results/h21/d72-one-grouping-rule/), printed in Section 4.1 and Appendix C; the protocols added after D64's are D65 (not run), D66 (test pools), D67 and D69 (made-up pools), D70 (not run), D71 (printed sizes) and D68 (a literature audit), none a check of the dev pool or fresh seeds, so "at least ten" stays; same count in Section 6, Appendix G, checklist item 7 and the Timeline
 A row's \emph{retention} is its floor ratio on UniAD over
 that on SimLingo. It has no interval, and all eight share two floors.
 % arithmetic: retention = (UniAD score / SimLingo score) x (0.0625 / 0.0306), so an error in either floor moves every retention by the same factor; review 2026-12-28 r71, concern 494
@@ -897,7 +925,7 @@ TF++ has no floor to check the pattern on, and the comparison with behaviour doe
 % review 2026-12-18 r32 fix (d), concern 209: "drove two fresh SimLingo seeds that no method or person had seen, with its reading locked before any route drove" -> "locked its reading before driving two fresh SimLingo seeds that no method or person had seen", same facts (docs/research/experiments/h27-fresh-seeds/protocol.md, locked before any route drove), to make room for the D27 interval below without a new line
 % review 2026-12-24 r48, concerns 294 and 295 closed with H27b's read: the paragraph is now two, one per locked test. 294: "puts m23's rise on seed 29" and "three seeds cannot tell" are now one sentence that hands over to H27b. 295: the BCa clause and its nested parenthesis, the paired seed-29 differences and the infraction log's three-seed ratios (2.11 against 2.38) leave the body; Appendix E prints every one of them. Every number kept is unchanged and keeps its tag here
 % review 2026-12-24 r48: "the same 100 pairs": both protocols drive all 100 Fail2Drive pairs (h27-fresh-seeds/protocol.md; h27b-seeds-30-31/protocol.md, What runs). The bars are H27's, reused by H27b on the point (same file, Primary reading); H27 calls the outcomes held and fell, H27b high and low
-Each drove the 100 pairs again and read m23's ratio to the floor: 1.7 or above
+Each redrove the 100 pairs and read m23's ratio to the floor: 1.7 or above
 means that it kept its level, 1.2 or below that it fell. H27 read no conclusion (1.27).
 % consistency r19 (2026-12-28): "one interval method puts that gap above 0 and one does not" left out the third: percentile and basic include 0, only BCa does not (results/h21/h27-three-seed-bca/report.md, R3); the basic interval is now in Appendix E too
 % second reader of r69, 2026-12-28: the body had lost every word on the gap's uncertainty, so 2.78 against 2.11 read as a rise; one clause restored (BCa [0.10, 1.68], percentile [-0.21, 1.38]). % review 2026-12-28 r69, pays for Sections 3 and 4.1: the gap's interval (+0.67 [-0.21, 1.38], post hoc, groups fixed), the second interval method and "both two-seed pools with seed 29 read high" are in Appendix E (Intervals inside the dev pools; the seed-pair check), no fact lost
@@ -937,7 +965,7 @@ The rule uses the point alone, the interval covers both bars, and m23 is not sho
 % review 2026-12-24 r50, pays for H28's lines: "Groups fit once on all five fresh seeds, the scored routes included, find it and read 2.11" is in Appendix E (text and Table 6)
 Without PedestriansOnRoad (at most 5 pairs), one of the types that chose the finalists, m23 falls to 1.20 on H27b but not on H27 (1.35; post hoc).
 % review 2026-12-28 r72, pays for concerns 520 and 522: the same reading on the test pool (2.40 to between 1.26 and 1.58, bounds) and on H27 (1.35) stands in Appendix E, "One unit carries"
-Both tests reuse the model and pairs that m23 was searched on, so neither settles whether the search inflated it, and neither changes its 0.65 on UniAD (Appendix~\ref{app:h27}).
+Both reuse the model and pairs of m23's search, so neither shows whether the search inflated it or changes its 0.65 on UniAD (Appendix~\ref{app:h27}).
 
 % review 2026-12-28 r70, concern 482: was "The freeze's score used it", which has no referent in this paragraph
 % review 2026-12-24 r49: PedestriansOnRoad is one of the three types of the freeze's top-10 score (Section 3, tag at "three types fixed before the search")
@@ -1062,20 +1090,21 @@ test (H1). No drive was lost for either planner.}
 
 \paragraph{Result.}
 % measured: A0 88.0%, A2 87.1%, H1 +0.98 points [-4.12, 8.04], p 0.428; 510 pairs, 0 dropped (results/closed-loop/score-P.json)
-H1 is not supported on either planner. PlanT's caption-targeted version failed 87.1\% of its 510 drives and the released one 88.0\%, a
+H1 is not supported on either planner. PlanT's caption-targeted version failed 87.1\% of its 510 drives and the released one 88.0\%
 % consistency r19 (2026-12-28): the plan's fixed sentence for a tie ends "on held-out Fail2Drive routes" (docs/prereg-closed-loop.md, section 8, H1), so "In the plan's wording for a tie" is cut here and Appendix F gives the change
 % review 2026-12-24 r50, pays for H28's lines: that these routes were not held out of discovery is said under Test, and that neither H2 is tested is said below
 % review 2026-12-23 r47, pays for lines: "No drive was lost." and "No TF++ drive was lost." are now one clause in Figure 3's caption, which has free height (0 dropped in score-P.json and score-T.json, tags here)
-difference of \ci{+1.0}{-4.1}{8.0} points (one-sided $p = 0.43$). So
+(\ci{+1.0}{-4.1}{8.0} points, one-sided $p = 0.43$). So
 fine-tuning on the discovered modes did not measurably change
-failures on the targeted routes.
+failures there.
+% cut 2026-12-29 to pay for D72: "on the targeted routes" -> "there" (Test, above, names the routes); "a difference of" cut twice; "So H2 is tested on neither" -> "so H2 is not tested", joined to its reason
 % measured: A0 87.4%, A2 79.8%, H1 +7.65 [0.0, 16.30], p 0.027; Holm level 0.025, H1_passes false; 405 pairs, 0 dropped (results/closed-loop/score-T.json, holm.json)
-TF++'s caption-targeted version failed 79.8\% of its 405 drives and the released one 87.4\%, a
-difference of \ci{+7.7}{0.0}{16.3} points (one-sided $p = 0.027$).
+TF++'s caption-targeted version failed 79.8\% of its 405 drives and the released one 87.4\%
+(\ci{+7.7}{0.0}{16.3} points, one-sided $p = 0.027$).
 % measured: Lane P H1 p 0.428, Lane T 0.027, so Lane T ranks first under Holm and is tested at 0.025 (results/closed-loop/holm.json); review 2026-12-09 r12 fix (d): "had already failed" read as if scoring order set the Holm order
 % review 2026-12-10 r17 fix (d), concern 102: "Lane P's H1 failed, so" read as if Lane P's result set Lane T's level; Lane T is tested first because its p is the smaller (holm.json T.H1_p 0.0270 < P.H1_p 0.428; Appendix F)
-Holm's first step tests the smaller $p$ at 0.025,
-which 0.027 misses. So H2 is tested on neither.
+Holm's rule tests the smaller $p$ at 0.025,
+which 0.027 misses, so H2 is not tested.
 
 % measured: A1 81.2%, A0-A1 +6.2 [1.0, 12.1]; A3 78.8%, A0-A3 +8.6 [0.5, 19.0]; H2 A3-A2 -1.0 [-10.9, 6.9] (score-T.json)
 TF++'s generic (81.2\%) and hazard-targeted (78.8\%) versions also
@@ -1097,10 +1126,11 @@ On PlanT, generic data (83.7\%) gave the largest drop,
 % measured: H3 A0 - A2 -0.35 points [-3.125, 2.431], 288 paired drives, 144 dev routes; A0 45.8%, A2 46.2% (results/closed-loop/checks-P.json)
 % measured: Lane T H3 A0 - A2 +2.78 [-4.17, 9.72], p 0.234, 288 pairs on 144 dev routes, none dropped; A0 60.4% (174/288), A2 57.6% (166/288); identical in checks-T.json and checks-T-fixed.json (results/closed-loop/checks-T-fixed.json H3); review 2026-12-10 r17 fix (a): Lane T H3/H4 were scored in 3a15710 and the body still called them pending
 % review 2026-12-28 r72, pays for Section 5's new lines: the 288 paired drives on 144 routes are in the captions of the two tables in Appendix F
-On held-out authored development routes (H3, descriptive), the released model's failure rate minus the caption-targeted version's is \ci{-0.35}{-3.1}{2.4} points for PlanT and
-\ci{+2.8}{-4.2}{9.7} for TF++. In the plan's words for both, the repair did not measurably change failures on our own held-out scenarios.
+% cut 2026-12-29 to pay for D72: wording only in this paragraph; "our" stands for "authored"
+On our held-out development routes (H3, descriptive), the released minus the caption-targeted failure rate is \ci{-0.35}{-3.1}{2.4} points for PlanT and
+\ci{+2.8}{-4.2}{9.7} for TF++. In the plan's words for both, the repair did not measurably change failures on our own held-out scenarios,
 % design: the plan's fixed sentence for a tie on H3 (docs/prereg-closed-loop.md, section 8): "The repair did not measurably change failures on our own held-out scenarios."; it stood nowhere in the paper; review 2026-12-28 r71, concern 496 (R-C)
-So for neither planner does H3 show that the retraining took hold.
+so H3 shows for neither that retraining took hold.
 % measured: H4 driving score A2 - A0 -0.19 [-2.80, 2.40], one-sided lower bound -2.35, margin -2, non_inferior false; 47 of 60 routes kept (results/closed-loop/checks-P.json)
 % measured: 13 of 60 routes dropped from both arms; rule left to Chris (results/closed-loop/checks-P.json, 26 dropped pairs; docs/JOURNAL.md, 2026-12-08, "Lane P's dev-set and Bench2Drive checks scored")
 % review 2026-12-09 r11 fix (a): 12 of the 13 dropped routes ran without their scenario because PlanT's scenario tree lacked five Bench2Drive class files; the 13th (InterurbanActorFlow) is a real setup failure in both lanes and stays dropped; the 12 are being rerun for A0 and A2 on seeds 301-302, checks-P.json stays the first read, and the rescore is a post hoc fix (docs/WHAT_BROKE.md, 2026-12-09 entry "PlanT's Bench2Drive check ran 12 routes without their scenario"; docs/JOURNAL.md, 2026-12-09 "Lane T scored"; commit a941558)
@@ -1109,15 +1139,15 @@ So for neither planner does H3 show that the retraining took hold.
 % cite audit r15 (r14 fix 3): Bench2Drive's own driving score has no minimum-speed factor; paper Sec. 3.3 (arxiv.org/html/2406.03877v3, r14) and its released scorer, "TrafficEventType.MIN_SPEED_INFRACTION: [0.7, 'unused']" with 'unused' skipped (github.com/Thinklab-SJTU/Bench2Drive tag 0.0.4 = 55831bf, leaderboard/leaderboard/utils/statistics_manager.py:37, :359-360; set in 087f74f, 2024-08-19; README: "we remove the penalty for minimum speed in calculating the Drive Score"); SimLingo's vendored copy is the same blob (c0ce5fb); both lanes score with statistics_manager_local.py, which keeps "[0.7, 'decreases']" as CARLA Leaderboard 2.0 does (fail2drive bceb18a :38; plant2 6269e5a leaderboard_autopilot :37; carla-simulator/leaderboard branch leaderboard-2.0 statistics_manager.py:36); H4's score_composed_lb2 keeps that penalty below traffic speed (closed-loop-s6/score.py:86-87; results/h21/cite-audit-neurips-20261211-r15.md, Task 1)
 % cite audit r52: Bench2Drive's evaluation set is 220 routes and its driving score is Eq. 1 (export.arxiv.org/pdf/2406.03877v3 and the NeurIPS 2024 proceedings PDF, Sec. 3.3, pp. 6-7, fetched 2026-12-27: "which result in a total of 220 routes", "This metric follows CARLA [28] official metric"); H4's 60 routes are drawn from bench2drive220.xml (docs/prereg-closed-loop.md:153-154), and the margin is ours (:29)
 On a Bench2Drive~\citep{jia2024bench2drive} subset (H4), non-inferiority needs a
-one-sided lower bound of $-2$ or above for caption-targeted~$-$~released in driving score.
+one-sided lower bound of at least $-2$ for caption-targeted~$-$~released in driving score.
 % review 2026-12-24 r48, pays for H27b's lines: the minimum-speed sentence moved to Appendix F
 % review 2026-12-24 r50, pays for H28's lines: both reads' estimates and intervals are in Table 7, and the route that fails setup is in Table 8's caption
 % review 2026-12-11 r19 fix (d), concern 114 closed: "its scenario runner" -> "its Bench2Drive runner", the runner named as in Table 7's caption (adapters/simlingo/sweep_local.py:113-125 docstring; docs/WHAT_BROKE.md, 2026-12-10, "Lane T runs Bench2Drive's scenario runner")
 % cite audit r15: "its Bench2Drive runner" put the fault on Bench2Drive, whose released scorer gives the minimum-speed event no factor and cannot exceed 100; Lane T runs SimLingo's copy of Bench2Drive's scenario runner, which logs the event at every checkpoint (atomic_criteria.py MinimumSpeedRouteTest._set_traffic_event, no "checkpoint_value >= self.success_value" branch, unlike scenario_runner leaderboard-2.0), under Fail2Drive's leaderboard, whose factor 1 - 0.3 x (1 - p/100) passes 1 (docs/research/experiments/closed-loop-s4/collect.sbatch:63-72, :76; fail2drive bceb18a statistics_manager_local.py:38, :342-343)
 % review 2026-12-24 r48, pays for H27b's lines: the runner and the leaderboard are named in Table 8's caption
 PlanT does not show it on 47 of 60 routes (bound $-2.35$), or on 59 after 12 were rerun with
-their scenario files restored (bound $-3.42$). TF++ does (\ci{+1.88}{-1.83}{5.30}, bound $-1.18$), after a first read with
-invalid scores above 100 was corrected. Both fixes came after H4 was read (Tables~\ref{tab:lanep} and~\ref{tab:lanet}).
+scenario files restored (bound $-3.42$). TF++ does (\ci{+1.88}{-1.83}{5.30}, bound $-1.18$), after
+a fix of invalid scores above 100. Both fixes came after H4 was read (Tables~\ref{tab:lanep} and~\ref{tab:lanet}).
 
 \paragraph{What this shows.}
 % measured: upper end 8.0 points (results/closed-loop/score-P.json)
@@ -1142,7 +1172,10 @@ are useless for repair, or that they help beyond generic data.
 \label{sec:discussion}
 
 The pre-registered result is narrow. On the blind model captions rank above behaviour and no activation method is
-shown to, but behaviour is not shown to beat random groups there (post hoc). With new traffic seeds on the same roads the caption lead is not shown on SimLingo (H28); on TF++ (H29) its size supports it post hoc, not the word ``replicates''.
+shown to, but behaviour is not shown to beat random groups there (post hoc). With new traffic seeds on the same roads the lead is not shown on SimLingo (H28); on TF++ (H29) its size supports it post hoc, not the word ``replicates''.
+% landing of D72, 2026-12-29: tag in Section 4.1; the referees' concern 505 (review 2026-12-28 r72)
+% second reader of the D72 edits, 2026-12-29: "each row groups and lists in its own way" is not so (three rows share one rule); "the only ones checked" -> the test pools were not checked
+Nor can a lead be credited to the descriptions alone: captions and behaviour list groups by different rules. With both lists in either shape, our score shows no lead on H28's drives; the test pools were not checked (post hoc, Section~\ref{sec:f1}).
 % landing of the check of H29's rehearsal, 2026-12-28: "shown again on TF++ (H29)" -> its size, not the word (results/h29/rehearsal-check/report.md, tag in Section 4.1); the last lesson's false-alarm sentence is from the same check
 % review 2026-12-24 r51, body space: the H28 sentence of the first bullet below ("The caption lead's only later test, H28, did not show it, and covers SimLingo only.") said this paragraph's sentence again; "only later test" moves here, and "covers SimLingo only" stays in Section 4.1 ("H28 covers SimLingo only, so the pre-registered reading on UniAD stands") and Appendix G ("TF++ and UniAD have had no such test"); H28 +0.021 [-0.027, 0.062], not_shown (results/h28/read-s27-31.json)
 % review 2026-12-11 r20 fix (b), concern 116, reapplied after d567ae8: as in the abstract (retention 0.93, 1.01, 1.16; transfer.json; research/findings.md:13-15)
@@ -1171,23 +1204,25 @@ This does not say that the log finds the types. On UniAD it is not clearly past 
 (\ci{-0.008}{-0.033}{0.012}; post hoc, Appendix~\ref{app:limits}). Whether captions add to it is untested.
 
 \paragraph{What a clearer test needs.}
-More routes alone may not mend the rule's false alarms: on made-up pools (post hoc), eight times the routes
+More routes may not mend the rule's false alarms: on made-up pools, eight times the routes
 % cut 2026-12-29 to pay for D69 and D70: "because lists of different shape can score apart with no link to failure types" stands in Section 3 (Intervals and decision rule) and in Appendix E (D67)
 % made-up data (D67, protocol 32361094 committed alone before any D67 code; second part 33da29e3, post hoc, before second.py 12864844; report and counts 9109071d): eight times the routes, 24 cells without a link (7, 5 and 2 types; lists that follow nothing or routes; 0, 1, 3 and 4 wasted places), 0 to 597 of 600 (second.json rows 3, 7, 12); no rate on a real pool
 % second reader of D67, 2026-12-28: "0\% to 99.5\% of tries" quoted a range whose top is the worst-case column (four wasted places), so the sentence now gives the reason and the condition. measured on made-up pools: at eight times the routes 12 of the 24 cells are fair enough and 12 not fair, and with none or one wasted place both kinds occur too (second.json rows 3, 7, 12; words of the plan); reason: the mean lead without a link is not 0 and equals the chance level to within 0.0007 (report.md, "Why size does not settle it")
-lowered their rate for some lists but not others (Appendix~\ref{app:h27}).
+lowered their rate for some lists only (post hoc, Appendix~\ref{app:h27}).
 % review 2026-12-28 r72, pays for the lines above: H29's drives drawn once, twice and three times over (62%, 29% and 14%) and the 529 of 600 tries without a reading are in Appendix E with their sources, in the paragraph on pool size
 % measured (post hoc, D65's power estimate: docs/research/experiments/d65-object-blind-captions/power.txt; results/h21/d67-rule-by-pool-size/report.md, "Beside earlier work"; Appendix E, end of the D67 paragraph); review 2026-12-28 r71, concern 492 (R-B)
-So measure that rate on the pool at hand.
+% landing of D72, 2026-12-29: results/h21/d72-one-grouping-rule/report.md, "What this does not show" (a language model still sorts the captions and a tree sorts the other rows); concern 505
+So measure that rate on the pool at hand, and group every signal by one method and list rule.
 % measured on made-up pools: 2 types, 10 pairs, 837 failing drives, no reading in 529 of 600 (results/h21/d67-rule-by-pool-size/report.md, The matched deal); review 2026-12-28 r71, concern 492
 % measured on made-up pools (D69): six seeds, 2 to 10 types: 32 to 40 and 40 to 80 failing pairs (results/h21/d69-smallest-usable-test/report.md, "In one sentence"; Table tab:smallest); review 2026-12-28 r72, step 3
 % second reader, 2026-12-29: more types do not help the shuffle by themselves (D69 report, "What a team can take from it", 3), they bring the pairs: without Wall two Fail2Drive types hold at most 20 pairs (same report; counted again in configs/rollout/f2d-test-simlingo.manifest.json)
-The next blind model should also fail on more types, because two Fail2Drive types hold at most 20 pairs. On made-up pools with six seeds and 2 to 10 types, the stricter shuffle needs 32 to 40 failing pairs to find, in at least 80\% of tries, that 30\% of the failing drives have a description naming their type, and 40 to 80 if all drives of a pair do so together (Table~\ref{tab:smallest}).
+The next blind model should fail on more types, as two Fail2Drive types hold at most 20 pairs. On made-up pools with six seeds and 2 to 10 types, the stricter shuffle needs 32 to 40 failing pairs to find in at least 80\% of tries that 30\% of failing drives have a description naming their type, and 40 to 80 if all drives of a pair do so together (Table~\ref{tab:smallest}).
 % design on made-up data, not run (D70): "This test would miss such a lead in about 63% to 91% of tries" (docs/research/experiments/d70-planted-causes/feasibility.md, Verdict; 120 roads, one seed, two programs); +0.050 [-0.006, 0.094] is H29's printed lead over the infraction log (results/h29/read.json); review 2026-12-28 r72, steps 4 and 5
-We designed but did not run a test with planted causes (objects or faults that make a drive fail) on 120 other roads. On made-up data it misses a lead as small as H29's over the infraction log ($+0.050$, itself not shown) in about 63\% to 91\% of tries, so a tie would not show equality.
+% cut 2026-12-29 to pay for D72: wording only, in this paragraph and in the one on m23's two locked tests (Section 4.2)
+A test with planted causes (objects or faults that cause failures) on 120 other roads is designed, not run. On made-up data it misses a lead like H29's over the infraction log ($+0.050$, itself not shown) in about 63\% to 91\% of tries, so a tie would not show equality.
 \paragraph{Limits.}
 The blind test rests on two UniAD units whose 27 failing routes, among 837 failures, come from at most 10 route pairs, and its ties still allow activation leads of up to 0.138 and 0.160.
-None of the final table's 42 intervals is corrected, two exclude 0 by only 0.002, and post hoc checks add more (63 reported, at least ten not). One outside language model describes the frames, may have seen Fail2Drive's paper in training and wrote both targeted
+None of the final table's 42 intervals is corrected, two exclude 0 by only 0.002, and post hoc checks add more (64 reported, at least ten not). One outside language model describes the frames, may have seen Fail2Drive's paper in training and wrote both targeted
 versions' scenarios. The pre-registered chance rival has not run, the secondary metric was not computed on UniAD, and an independent scorer has matched one row. Each planner was retrained with one training seed and untuned settings. Known types stand in for unknown ones, and all driving is simulated.
 Appendix~\ref{app:limits} lists all limits.
 % review 2026-12-28 r72, pays for concerns 520, 522, 524 and 526: a list of seven bullets before. What was cut stands in Appendix G: one unit can move a score, at least ten post hoc checks that are not reported, the caption method's one
@@ -1223,6 +1258,7 @@ Appendix~\ref{app:limits} lists all limits.
 % landing of D63, 2026-12-28: 61 -> 62 (only "61" changes here): D63 (protocol 27d75982, after D62's; results/h21/d63-dealt-units-null/), printed in Appendix E's H29 paragraphs; no other protocol.md was added after D62's (git log --since 2026-12-24 18:00 --diff-filter=A, run here), so "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
 % landing of the check of H29's rehearsal, 2026-12-28: 60 -> 61 (only "60" changes here): results/h29/rehearsal-check (post hoc, no protocol; 5d45aab2, 8481dac3 and 6e2c34c6 at 03:56 PT, the run on H29's drives dfdee511 04:28 PT), printed in Appendix E's H29 paragraph; no protocol.md was added after D62's (git log --since 2026-12-24 18:00 --diff-filter=A, run here), so the uncounted are still r54's eight plus D56 and D58 and "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
 % landing of D64, 2026-12-28: 62 -> 63 (only "62" changes here): D64 (protocol 46c6a3e9 2026-12-28 07:38 PT and its correction 56bcea3d 07:50 PT, each committed alone before run.py and test e7c7796f 08:01 PT and results 45a5c2ed 08:16 PT; results/h21/d64-object-words/), printed in Appendix E after H29's dealt-unit checks; its run on H29's drives (h29.txt, 36bfdda1) is a part of the same check; no other protocol.md was added after D63's (git log --since 2026-12-28 04:00 --diff-filter=A, run here), so "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
+% landing of D72, 2026-12-29: 63 -> 64 (only "63" changes here): D72 (protocol 2f9b5f57 2026-12-29 02:30 PT and its repair bde311b6, each committed alone before run.py a7fee11b and results 0f4a8c1c; results/h21/d72-one-grouping-rule/), printed in Section 4.1 and Appendix C; the protocols added after D64's are D65 (not run), D66 (test pools), D67 and D69 (made-up pools), D70 (not run), D71 (printed sizes) and D68 (a literature audit), none a check of the dev pool or fresh seeds, so "at least ten" stays; same count in Section 6, Appendix G, checklist item 7 and the Timeline
 % review 2026-12-28 r68, concern 465: 58 -> 59 and "at least 11" -> "at least ten": D61 is now printed in Appendix E; the uncounted are r54's eight plus D56 and D58 (measured: git log --since 2026-12-24 18:00 --diff-filter=A of protocol.md files finds D49 to D61 only); same change in Section 4.2, Appendix G, checklist item 7 and the Timeline
 % review 2026-12-24 r50, concern 330: 44 -> 45: H28's second round of descriptions (docs/research/experiments/h28-fresh-captions/second-round.md, committed be847861 2026-12-24 01:48 PT before its outputs, 1f275c3a), printed in Section 4.1 and Appendix E. H28's locked reading and the two secondary pools its protocol names are not post hoc and are not counted, as for H27b; its order-free look had no plan and is named apart in Appendix G, as H27b's recount is; same count in Section 4.2, Appendix G, checklist item 7 and the Timeline
 % review 2026-12-24 r49: 42 -> 44: h27b-pca-solver (D44, protocol 35ebec0d 2026-12-24 00:38 PT) and unit-reliance (D45, protocol 2f6f0760 2026-12-24 00:54 PT), both printed in Appendix E; h27b-check-20261224 is an audit without a protocol, named apart in Appendix G; D37 (h27-three-seed-unit-decomp) gave the dev and three-seed pairs first and D45 repeats them, so it stays uncounted; same count in Section 4.2, Appendix G, checklist item 7 and the Timeline
@@ -1419,7 +1455,7 @@ exclude 0.}
 
 % review 2026-12-28 r70, concern 479: three of the 219 configurations read a general image model and no page said so. Planned, not post hoc: question, grid and decision rule committed 2026-11-18 18:18 PT (0026fdda,
 % docs/research/experiments/f2d-unpooled/protocol.md, "before any score"; the unit rule's pool changed at d8939958, 18:25, also before any score), scores committed 2026-11-19 12:12 PT (6d776444), comparison plan tagged
-% 13:24 PT (69668f5e). So it is not one of the 63 post hoc checks, which are checks of the dev pool and fresh seeds since 2026-12-07, and that count stays. The pool is SimLingo's test pool, whose outcomes had been read.
+% 13:24 PT (69668f5e). So it is not one of the 64 post hoc checks (63 before D72), which are checks of the dev pool and fresh seeds since 2026-12-07, and that count stays. The pool is SimLingo's test pool, whose outcomes had been read.
 % measured: docs/research/experiments/f2d-dev-simlingo/VARIANTS.md, "Unpooled activations, SimLingo test pool": dino-max / topk / codebook 0.105 / 0.107 / 0.084 and B3-behaviour 0.131 on "rule without Wall", which are this
 % comparison's seven units; best of the three minus B3 -0.024 [-0.037, 0.068]; named units +0.012 [-0.013, 0.202]; rule units with Wall -0.030 [-0.041, 0.053]. Eight of the nine rows on SimLingo's own tokens score below
 % their mean row on each of the three unit sets (only llm10-topk is above). The score JSON files are on Savio and were not opened here. dino-mean was left out of the scoring by the driver (score_simlingo.sh, the loop over
@@ -1473,16 +1509,18 @@ of each run's unit mean. This was read in the code and is not yet confirmed on
 the data.
 
 % post hoc arithmetic on printed sizes (D71, plan 1a681c23 committed alone before any program; second program after its own plan 5af381a1): results/h21/d71-list-ceilings/report.md, "The ceilings, by kind of list", "The made-up world with ten causes", "Must a caption list place every drive?" and "How sure is this?"; answers concern 522 of review 2026-12-28 r72. Sizes: results/h21/rescore-final/simlingo/score.json; docs/research/comparison-table.md:5-8 and :64-65. TF++'s caption range is the corrected one (0.65 to 0.72)
-% count: no list of a real row was opened or scored, so it is none of the 63 (the rule of the D67 paragraph, Appendix E)
+% count: no list of a real row was opened or scored, so it is none of the 64 (the rule of the D67 paragraph, Appendix E)
 % the made-up world: 0.400 and 0.150 (captions), 0.299 and 0.210, 0.18 or 0.065 (query-mean, img-mean), 0.218 and 0.031 (B3-behaviour); B3-behaviour's 0.031 hangs on a scaling detail (report, "What the numbers show", 5)
 \paragraph{The highest score that each kind of list can reach (post hoc arithmetic).}
-The rows also differ in the rules for their lists, and these rules cap the score. Table~\ref{tab:ceilings} gives the caps for a perfect signal, one that knows the type of every failing drive. It uses printed sizes only and scores no real list, so it is none of the 63 post hoc checks of
+The rows also differ in the rules for their lists, and these rules cap the score. Table~\ref{tab:ceilings} gives the caps for a perfect signal, one that knows the type of every failing drive. It uses printed sizes only and scores no real list, so it is none of the 64 post hoc checks of
 Section~\ref{sec:discussion}, and it changes no locked word (\code{results/h21/d71-list-ceilings/report.md}). With seven types one tree has the lowest cap, because its first group holds at least half of all failing drives and its ten places run out.
 
 The way a list is built moves the score below the cap too. Take a made-up pool with ten causes (the types, and the other failures cut into equal parts) and a signal that knows all ten. The steps of the caption row and of the infraction log then score 0.40 on SimLingo and 0.15 on UniAD. Those of \code{query-mean} and \code{img-mean} score 0.29 to 0.33 and 0.065 to 0.21,
 depending on how merges of equal cost are ordered. With tiny noise to order them (1{,}000 draws) the means are 0.30 and 0.21, but on UniAD the middle 95\% of draws run from 0.05 to 0.53. Those of B3-behaviour score 0.22 and 0.03 (the 0.03 hangs on a small scaling detail), those of m23 and m40 0.26 and 0.14, and B7-pool's 0.55 on both.
 % ranges: report.md, "The made-up world with ten causes"; 224 mixes: 24 (results.json, tfpp, "softer number") and 200 (second.json, tfpp-softer, 0 with the tree ahead)
-On TF++, over the type sizes tried, the caption steps score 0.35 to 0.65, those of \code{query-mean} and \code{img-mean} 0.25 to 0.40 and those of B3-behaviour 0.12 to 0.50; the caption steps are ahead of \code{query-mean}'s and \code{img-mean}'s in all 224 mixes of sizes. So a lead between rows whose lists are built in different ways, the captions' lead over behaviour included, is not by itself a sign of a better signal. How much of any real lead comes from this is not measured, and no real pool looks like this.
+On TF++, over the type sizes tried, the caption steps score 0.35 to 0.65, those of \code{query-mean} and \code{img-mean} 0.25 to 0.40 and those of B3-behaviour 0.12 to 0.50; the caption steps are ahead of \code{query-mean}'s and \code{img-mean}'s in all 224 mixes of sizes. So a lead between rows whose lists are built in different ways, the captions' lead over behaviour included, is not by itself a sign of a better signal. No real pool looks like this made-up one, and how much of any real lead comes from the list rules is not measured.
+% landing of D72, 2026-12-29: D72 reads H28's drives. Second reader of the D72 edits, same day: "How much of any real lead comes from this is not measured" is still true, because D72 names no cause (report.md, "What this does not show"), so it is back in
+What is left of the captions' lead when both lists have one shape was checked on H28's drives only (D72, below).
 
 \begin{table}[h]
 \centering
@@ -1504,6 +1542,67 @@ May overlap, drives may stay out & B7-pool & Not by size & 0.700 & 0.750 & 0.950
 They do not say which row has the better signal. On SimLingo and UniAD two numbers mean that the limit lies between them. On TF++ they are the ends that a search over the possible sizes of its types found, because the real sizes are not public, and all rows but the captions grouped more failures there than are scored.
 Only the prompt asks the caption row to place every drive; leaving out up to 19 drives on SimLingo or 668 on UniAD would not change its limit. The limits for one tree assume that no two merges cost exactly the same; without that, SimLingo's is 0.547. They and the caption row's on TF++ also assume that no type is split between groups. For one tree a search that split types found nothing better, which is no proof. B7-pool's limits assume a learned direction for each type, which was not checked.}
 \label{tab:ceilings}
+\end{table}
+
+% landing of D72, 2026-12-29: protocol 2f9b5f57 and its repair bde311b6 (docs/research/experiments/d72-one-grouping-rule/protocol.md), both alone before any program; ledger row for look 34 d86fe912 before the first number; run.py a7fee11b, results 0f4a8c1c, report e5641587; second program from the plan
+% alone e20adff8 and 4820269a, its text 3759d80c; ledger note 4eb5f4d2. Every number below was read in results/h21/d72-one-grouping-rule/report.md at this edit: "The one rule"; "The changes of the lead" (rows B3-behaviour); "The order-free score, over B3-behaviour only"; "What this does not show"; "The second reader's check"
+% ("The other way to equal shapes"; "Choices that the plan left open"; "On seeds 27 to 31 no choice gives a locked word"). The words' rule and the caveat on seeds 30 and 31: protocol.md, sections 2, 5 and 6 and its list of weak places. Answers in part concern 505 of review 2026-12-28 r72
+\paragraph{The captions' lead when both lists have one shape (D72, post hoc, H28's drives only).}
+D72, one of this study's numbered post hoc checks, asks what is left of the captions' lead over behaviour when both lists have one shape. There are two ways to get there, and in each of them only one of the two lists is built again. In the first, behaviour gets the captions' kind of list: its tree is cut once for every caption run, into as many separate groups as that run has, with every failing drive in one group and the largest group first.
+In the second, captions get behaviour's kind of list: a program joins the caption row's groups step by step by the words of their descriptions, and the resulting tree is cut at several heights, as behaviour's is.
+
+% the rule of the words: protocol.md, section 6; no cell of D72 got the fifth word (report.md, tables)
+For the first way the plan fixed the words before any number of D72, with the printed leads known. ``Most of the lead goes'' needs a loss of at least half of the lead (at the point), with an interval above 0, and a rest whose interval is not above 0 (if the rest is above 0 too, the word adds that a lead is left, which happened nowhere). ``Most of the lead stays'' needs a smaller loss and a rest above 0. All else is ``cannot tell'', and where the printed lead is not above 0 there is ``no lead to read''. If the two sets of descriptions give different words, the word is ``cannot tell''.
+For the second way the plan asked for the sizes and for no word. A second reader, who had counted D72 again with a program of their own, gave it words by the same rule after the numbers were known.
+
+% 44% and 49%: report.md, "The changes of the lead", column C / L0; both ways on the locked score: Table tab:onerule; "likely too large": report.md, "Why this is a weak place for a headline"
+% second reader of the D72 edits, 2026-12-29: the plan asks for A3's and A4's words beside the headline (protocol.md, section 6), and they were missing: results.json, headline and cells A3 and A4 (0.442 and 0.544; 0.555 and no lead to read). "Stays" out of reach: protocol.md, section 7, and note 4 of the report's second reader. More than half: G of the second way is [0.035, 0.121] (set 1) and [-0.008, 0.089] (set 2), second.json. The four other nested lists: second.json, open, "captions nested, behaviour as stored", 8, 4 and 4 of 16 order-free words, counted here
+Table~\ref{tab:onerule} has both ways and both sets of descriptions. On the locked score, the rank-averaged one of this paper, only seeds 30 and 31 have a lead over behaviour. H28's plan gave them no weight, and D72 reads them because their lead is above 0, so that lead is likely too large. There the planned word is ``cannot tell'' with both sets: 44\% and 49\% of the lead goes (\ci{+0.025}{0.005}{0.065} and \ci{+0.023}{0.000}{0.067}), where ``goes'' needs 50\%. ``Stays'' was nearly out of reach: the interval of the rest runs 0.056 and 0.062 below its point, and the whole lead is only $+0.056$ and $+0.046$.
+Two planned variants also read ``cannot tell'', but because the sets differ: without groups of one drive, set 2 reads ``most of the lead goes'' (54\%), and with equally large groups in the opposite order set 1 does (56\%) while set 2 has no lead to read.
+In the second way the word is ``most of the lead goes'' with both sets, but that it is more than half is shown for other pairs (pairs drawn again) with set 1 only. Four other nested lists of the captions, tried later, give the same word with both sets.
+No lead was above 0 on all five seeds together, which are H28's primary pool, or on seeds 27 to 29. So neither way leaves a lead above 0 on the locked score, on any of these pools.
+
+% order-free: report.md, "The order-free score", first line ("looked at only after H28's result, so its words never replace the headline"), and the second reader's table
+The top-10 score is the best overlap with any of the first ten groups, whatever their order. It was looked at only after H28's result, so its words do not replace these. It has a lead on all five seeds and on seeds 30 and 31, and there the two ways disagree. In the first way the word is ``most of the lead stays'' in all four cases, although it is not shown for other pairs that at least half of it stays. In the second way the word is ``most of the lead goes'' in three cases and ``cannot tell'' in one. Here it hangs on how the captions' groups are nested: the four other nested lists give ``goes'' eight times, ``stays'' four times and ``cannot tell'' four times.
+
+% 14 of 16, nine groups, average linkage; twenty groups and average linkage on five seeds: report.md, "The second reader's check"
+% second reader of the D72 edits, 2026-12-29: ten of the 14 differ between the sets and set 2 alone reads "goes" in ten of 16 (second.json, open, P2, locked, counted here); behaviour's fall under average linkage 0.081 and 0.080
+The second reader also gave behaviour 16 other separate lists, with other numbers of groups or other ways to form them, after the numbers were known. On seeds 30 and 31 the word stays ``cannot tell'' for 14 of them, in ten of these because the two sets differ. With set 2 alone ten of the 16 read ``goes'', so the joint word hangs on set 1. Nine groups give ``goes'' with both sets, and joining drives by average distance gives ``stays'', where behaviour's own score falls by 0.08. On all five seeds two of the 16 leave a lead above 0 with both sets: twenty groups (\ci{+0.046}{0.003}{0.078} and \ci{+0.048}{0.007}{0.088}) and average distance (\ci{+0.059}{0.013}{0.103} and \ci{+0.061}{0.021}{0.110}).
+Both make behaviour's own score lower than its original list does there too, and we claim nothing from them.
+
+% report.md, "What this does not show"
+In two side reads a program sorts the descriptions too, so no language model groups either side, and both lists have separate groups. On the locked score neither shows a lead over behaviour's rebuilt list. On seeds 30 and 31, ten word-count groups of the whole descriptions (D64's, Appendix~\ref{app:h27}), which the plan asked for, give \ci{-0.008}{-0.054}{0.036} and \ci{-0.003}{-0.055}{0.035}. Ten groups from one cut of a tree, made as behaviour's is, were tried by the second reader once the numbers were known, and they give \ci{+0.018}{-0.042}{0.070} and \ci{+0.011}{-0.041}{0.066}. On the top-10 score the point is above 0 in all of these cases, and in most of them the interval is too. The groups differ from the captions' own, so this is no test of the captions' lead.
+% second reader of the D72 edits, 2026-12-29: the referees' concern 505 names the grouping method too, and D72's planned side read on it was not in the paper: results.json, side_reads, word_groups; second.json, open, "one Ward tool on both sides, one cut each" (not in the report). Top-10, P2: +0.067 [-0.003, 0.138], +0.079 [0.004, 0.165]; +0.145 [0.036, 0.264], +0.170 [0.044, 0.287]
+
+D72 names no cause. It does not show that the list rule makes the lead or a part of it, ``cannot tell'' is no sign that the rule does not matter, and nothing here says that captions carry no signal. In its two ways only the shape of the lists is equal: a language model still sorts the descriptions, and a tree still sorts behaviour. The intervals keep the lists fixed, and nothing corrects for the number of cells or for the 33 earlier looks at these drives.
+The lists of the three test pools and of H29 were not built again, so nothing here covers the leads of Finding~1 or H29's. No locked word changes (\code{results/h21/d72-one-grouping-rule/report.md}).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lccclcl@{}}
+\toprule
+ & & & \multicolumn{2}{l}{Behaviour gets the captions' kind} & \multicolumn{2}{l}{Captions get behaviour's kind} \\
+Seeds & Set & Printed lead & What is left & Planned word & What is left & Later word* \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Locked score}} \\
+30, 31 & 1 & \dci{+0.056}{0.013}{0.111} & \dci{+0.031}{-0.025}{0.081} & cannot tell & \dci{-0.008}{-0.044}{0.030} & goes \\
+30, 31 & 2 & \dci{+0.046}{0.002}{0.101} & \dci{+0.023}{-0.039}{0.075} & cannot tell & \dci{+0.006}{-0.033}{0.045} & goes \\
+27 to 31 & 1 & \dci{+0.021}{-0.027}{0.062} & \dci{-0.003}{-0.042}{0.038} & no lead & \dci{-0.016}{-0.060}{0.024} & no lead \\
+27 to 31 & 2 & \dci{+0.023}{-0.014}{0.067} & \dci{-0.001}{-0.034}{0.044} & no lead & \dci{-0.018}{-0.056}{0.026} & no lead \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Top-10 score, first looked at after H28's result}} \\
+30, 31 & 1 & \dci{+0.118}{0.047}{0.218} & \dci{+0.116}{0.024}{0.207} & stays & \dci{+0.020}{-0.024}{0.072} & goes \\
+30, 31 & 2 & \dci{+0.103}{0.031}{0.202} & \dci{+0.103}{0.008}{0.190} & stays & \dci{+0.072}{-0.003}{0.135} & cannot tell \\
+27 to 31 & 1 & \dci{+0.106}{0.033}{0.174} & \dci{+0.081}{0.010}{0.154} & stays, a part goes & \dci{+0.020}{-0.050}{0.058} & goes \\
+27 to 31 & 2 & \dci{+0.093}{0.033}{0.162} & \dci{+0.067}{0.004}{0.141} & stays, a part goes & \dci{+0.013}{-0.044}{0.057} & goes \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{The captions' lead over B3-behaviour on H28's drives before and after one list is built again (D72, post hoc). ``Goes'' and ``stays'' are short for ``most of the lead goes'' and ``most of the lead stays'', and ``no lead'' for ``no lead to read''. ``A part goes'' is added where the interval of the loss is above 0. The words marked * were given after the numbers were known.
+Sets 1 and 2 are two sets of descriptions of the same drives, and seeds 30 and 31 are part of all five, so no two lines are separate results. Intervals resample pairs and are not corrected.}
+\label{tab:onerule}
 \end{table}
 
 \section{Selection inside SimLingo (post hoc)}
@@ -1819,6 +1918,8 @@ On the primary pool the interval includes 0, so H28 reads ``not shown'' (Table~\
 ``replicates'', but they are part of the primary pool, so they are not separate evidence, and there too the interval includes 0 without
 CustomObstacles ($+0.012$ $[-0.031, 0.076]$) or without FullyBlocked ($+0.054$ $[-0.002, 0.119]$, whose lower end is above 0 in six of twelve bootstrap seeds, code audit, post hoc), and, post hoc, with the five-seed groups and units ($+0.003$ $[-0.033, 0.047]$),
 most of the fall coming with two added units that have 2 failing routes each on these seeds.
+% landing of D72, 2026-12-29: tags at Table tab:onerule, Appendix C
+It also includes 0 when both lists have one shape, in either of D72's two ways (post hoc, Appendix~\ref{app:chance}).
 % review 2026-12-24 r52, concern 342: the +0.003 mixed two steps; measured (D46 results.json q4_which_seeds.ladder["30 + 31"]): own groups and units +0.0563, five-seed groups +0.0429 (groups step -0.0134), five-seed units too +0.0029 (units step -0.0400); the units step adds PedestrianCrowd and RightConstruction, 1 + 1 failing routes each on seeds 30 and 31 (report.md, section 2 per-seed table and section 4), which the unit rule (at least 5 failing routes) would not admit on this pool
 % review 2026-12-24 r52, concern 338: measured, post hoc, descriptive (D46, protocol 5d733478 committed alone before run.py, result 23845874): seeds 30 and 31 scored with the five-seed pool's groups and units, +0.0029 [-0.033, 0.047]; with the five-seed groups and their own units +0.043 [-0.003, 0.091] (results/h21/d46-h28-seeds-units/results.json q4_which_seeds.ladder["30 + 31"]; report.md, section 4)
 No row that the plan compares
@@ -1851,11 +1952,15 @@ it).
 % landing of code audit r57, 2026-12-28 (ledger row for look 32 in results/h21/review-20261228-r68.md, committed first in ecf8e28c; supersedes 31, "eleven code audits" and "18 of 31" in the tag above): 3 + recount + D46 to D55, D58 and D62 to D64 (14) + twelve code audits + the rehearsal + its check = 32. The audit (results/h21/code-audit-20261228-r57.md; plan c9e27a10 09:56:43 PT committed alone; outputs 5fa81e44 to 2f8d68f7) scores D64's word groups under other deals, other random cuts and other routes' texts; its new intervals are on rates and on the value of a line fitted to random cuts (cuts.txt), none on a lead, so the 15 do not move and Eighteen stays, 18 of 32. Its second reader's checks (second-read.txt) are counted with it. D65, a draft plan that was not run, scored weakened caption lists of seeds 27 to 31 for its power estimate (docs/research/experiments/d65-object-blind-captions/power.txt, e2befa11); the ledger leaves open whether that is one look more, no D65 number is printed, and "at least 32" holds either way
 % D65's power estimate counted, 2026-12-28 (ledger row for look 33 in results/h21/review-20261228-r68.md, committed first in f8bdcc61; supersedes 32, "18 of 32" and "the ledger leaves open" in the tag above): 3 + recount + D46 to D55, D58 and D62 to D64 (14) + twelve code audits + the rehearsal + its check + the power estimate = 33. D65 (docs/research/experiments/d65-object-blind-captions/protocol.md) is a draft plan for captions that may not name any object; it was not run. Its power estimate (power.py, power.txt, e2befa11 2026-12-28 10:25:16 PT, before the ledger row) scored H28's stored caption lists on seeds 27 to 31 with a part of their link to the types taken away. The stored list with nothing taken away is the locked lead again on the stored draws, and the weakened lists are made up, so no new interval on the locked lead or a direct variant: the 15 do not move. The stored lists on this pool and H29's as one read, the mean over the 12 units of both, have an interval above 0 (power.txt, block "both", link kept 1.00), so 19 of 33; H29's 5 units give +0.039 of that +0.051 and this pool's 7 units +0.012. In view: both locked results and D64's words; the draft calls the joint read a choice made after seeing both results. No number of D65 is printed. It is no post hoc check of the 63 (tag in Appendix G)
 % second reader of look 33, 2026-12-28 (ea7d9f56): the 33 looks were listed again from code audit r47's table and the later rows: 15 with an interval on the locked cell, all include 0, and 19 with some interval above 0. What was in view for the estimate is now printed below, as for the other looks (docs/research/experiments/d65-object-blind-captions/protocol.md, "Which pool decides")
-At least 33 analyses looked at this pool after the result, each with the locked read known. The 15 that put
-an interval on the locked lead or on a direct variant of it all include 0, so H28 stays ``not shown''. Nineteen put some other
+% D72 counted, 2026-12-29 (ledger row for look 34 in results/h21/review-20261228-r68.md, section 3, committed in d86fe912 before D72's first number, its dated note 4eb5f4d2; supersedes 33, the 15 and Nineteen above and in the tags above): 3 + recount + D46 to D55, D58, D62 to D64 and D72 (15) + twelve code audits + the
+% rehearsal + its check + the power estimate = 34. Counted here from results/h21/code-audit-20261226-r47/ledger.tsv (looks 1 to 19) and the rows of reviews r61, r62, r63, r66 and r68 (20 to 34): an interval on the locked lead or a direct variant in rows 1, 3 to 8, 10 to 13, 16, 18, 19 (14), 27 (D62) and 34 (D72) = 16;
+% some other interval above 0 for captions in rows 1 to 13, 16, 18, 19 (16), 27, 31, 33 and 34 = 20. In D72 every planned interval on the locked lead over behaviour with a list built again includes 0; four of its second reader's, unplanned, do not (twenty groups and average linkage, both sets, seeds 27 to 31;
+% results/h21/d72-one-grouping-rule/report.md, "The second reader's check"). D66 to D71 opened no list of this pool
+At least 34 analyses looked at this pool after the result, each with the locked read known. Sixteen put
+an interval on the locked lead or on a direct variant of it. In 15 of them every such interval includes 0, and in D72 every planned one does, so H28 stays ``not shown''. Four unplanned ones of D72's second reader are above 0. They come from two of 16 other lists for behaviour, and both score lower than its original list (Appendix~\ref{app:chance}). Twenty put some other
 interval above 0 for captions: on another metric, a unit's term, one seed or run, one of the pool's two parts, an interval method
-that the plan rules out, another rival or list, or this pool taken together with H29's, where H29's lead carries it. The 33 are H28's own three
-looks and its recount (below), D46 to D55 and D62 to D64 (Table~\ref{tab:posthoc}, part 1), D58, which splits D54's and D55's margins by unit and is not reported here, twelve code audits that computed a new reading,
+that the plan rules out, another rival or list, or this pool taken together with H29's, where H29's lead carries it. The 34 are H28's own three
+looks and its recount (below), D46 to D55 and D62 to D64 (Table~\ref{tab:posthoc}, part 1), D72 (Appendix~\ref{app:chance}), D58, which splits D54's and D55's margins by unit and is not reported here, twelve code audits that computed a new reading,
 random stream or search, a rehearsal of H29's random-group check, the check of that rehearsal, and a power estimate for a plan that was not run.
 Some took their unit or question from earlier looks. What each was chosen after stands in \code{results/h21/code-audit-20261226-r47/ledger.tsv} and, from the twentieth on, in the reviews of rounds 61 to 68 in \code{results/h21/}. Every top-10 number of this pool cuts one of these looks again, H28's own top-10 score, a metric first used on this pool after the locked read, so none of them is
 a separate result.
@@ -1994,12 +2099,12 @@ table by unit are not published yet, only hashes of the inputs, so H29 cannot be
 % review 2026-12-28 r68, concerns 462 and 466: results/h29/report.md, "Not run"; protocol.md:196-201, :218; the plan's chances are estimates, protocol.md:12-20
 
 % made-up data, no real pool: results/h21/d67-rule-by-pool-size/report.md (9109071d); run.py results.json (first run, plan 32361094) and second.py second.json (second run, post hoc, 33da29e3); table = second.json "as it is", rows 0, 3, 9, 12, 4, 7, 8, columns with 0, 1 and 3 peels = 0, 1 and 4 wasted places; same link: columns F, 82 to 600 of 600 and rival at most 2; both effects off: at most 5 of 600 in 104 cells, column E at H29's shape 37 of 600 (515 as it is); matched deal 790 of 16,384, no reading and links found as in the report; gate line 1; D65: docs/research/experiments/d65-object-blind-captions/power.txt, pairs, link kept 0.00, --times 1, 2, 3
-% the 63 stays: it counts checks "of the dev pool and fresh seeds" (Appendix G, Timeline), and D67 opens no outcome, group or description of any pool, so it is no look at H28's pool either
+% the count (64 since D72) stays: it counts checks "of the dev pool and fresh seeds" (Appendix G, Timeline), and D67 opens no outcome, group or description of any pool, so it is no look at H28's pool either
 % second reader and second recount of D67, 2026-12-28: all of D67 is planned after H28 and H29 were read (protocol.md, first line); the change of answer and the known trial counts are in the plan's second part (33da29e3); pairs: H28 seeds 27 to 31 have 40 (D65's power.txt), H29 16, UniAD at most 10; H28's 10\% is line 1 of the gate, 20 of 200, and its behaviour list has four wasted places (D62); clean list at eight times the routes: 535, 28, 0, 9, 8 and 1 of 600; second recount (report.md): 216 counts in 36 cells, sizes 1 and 8, 4 differ at p < 0.05 and none at p < 0.01; made-up model of D66's plan: 0 to 1 and 43 to 88 of 200 (docs/research/experiments/d66-test-pool-checks/protocol.md, "Tried on made-up pools"); medians 149 and 144: report.md, the gate; Ferman, version 14, pages 2 and 31, read here
 % measured (made-up pools): results/h21/d67-rule-by-pool-size/report.md, the matched deal's readings; review 2026-12-28 r71, concern 492
 % draft cut 2026-12-28: "0% to 99.5%" is the first row of the report's Answer table (5e6b84b5's tab:d67 had both ends, 0.0 and 99.5); the 62%, 29% and 14% are power.txt's, as in the tags above
 \paragraph{Would more routes or a cleaner list mend the rule? (D67, post hoc, made-up data)}
-D67, planned after the results above, uses made-up pools only and puts no question to a real pool, so it is none of the 63 checks of Section~\ref{sec:discussion}. Its first run answered ``size does not mend it''.
+D67, planned after the results above, uses made-up pools only and puts no question to a real pool, so it is none of the 64 checks of Section~\ref{sec:discussion}. Its first run answered ``size does not mend it''.
 An agent told to attack that answer then found, in trial counts, that it can turn around. So we planned a second run with those counts known, and it changed the answer to ``it depends on the lists''.
 % second reader of the draft cut, 2026-12-28: "0% to 99.5%" stood here without its condition; the top is the column with four wasted places (597 of 600), and with none or one the most is 545 of 600 = 90.8% (report.md, Question 1, table); 62% is 372 of 600 there, 10% is 20 of 200 on H28's real pool (the gate, line 1)
 Where the rate lands depends on the number of failure types, on whether the lists follow routes, and on the wasted places in the rival's list, whose groups hold one drive or nearly repeat an earlier group.
@@ -2011,9 +2116,9 @@ On H29's real drives more routes did help: with its pairs drawn once, twice and 
 as econometrics advises: simulate data like one's own with no effect in it, and count how often the method finds one~\citep{ferman2019assessing}.
 
 % measured on made-up pools only (D69, plan 3f515ac9 committed alone before its program; first program 800 pools a cell, second program and the link that goes with the pair 1,600): results/h21/d69-smallest-usable-test/report.md, "The table for an appendix", "If the link goes with the pair", "The pools that this study has" and "False alarms"; review 2026-12-28 r72, step 3
-% UniAD's size: no reading in 701 of 800; H29's printed totals: 424 of 800 = 53% and 31%, 93% and 66%; SimLingo's: 92% and 66%; false alarms 3,354 of 68,316 readable tries. No look at H28's pool and no drive of H29 opened, so the count of 63 stays, by the rule of the D67 paragraph above
+% UniAD's size: no reading in 701 of 800; H29's printed totals: 424 of 800 = 53% and 31%, 93% and 66%; SimLingo's: 92% and 66%; false alarms 3,354 of 68,316 readable tries. No look at H28's pool and no drive of H29 opened, so the count (64 since D72) stays, by the rule of the D67 paragraph above
 \paragraph{How many failing pairs does the matched deal need? (D69, post hoc, made-up data)}
-Like D67, D69 uses made-up pools only, so it is none of the 63 checks either. A pair \emph{fails} if at least one of its generalisation drives fails. The matched deal \emph{says yes}, or finds a link, when the real lead is among the top 5\% of its deals. It gives \emph{no reading} when more than a third of the pairs
+Like D67, D69 uses made-up pools only, so it is none of the 64 checks either. A pair \emph{fails} if at least one of its generalisation drives fails. The matched deal \emph{says yes}, or finds a link, when the real lead is among the top 5\% of its deals. It gives \emph{no reading} when more than a third of the pairs
 have no pair of another type that fails equally often, or when too few different deals exist. The captions there have a link to the failure types that we set, and the rival has none.
 A \emph{30\% link} means that 30\% of the failing drives have a description that names their type. It can come in two ways: each drive draws on its own, or all failing drives of 30\% of the pairs name their type and those of the other pairs never do.
 Which way is nearer to real captions was not measured, so Table~\ref{tab:smallest} gives both. With six traffic seeds a 30\% link needs 32 to 40 failing pairs in the first case and 40 to 80 in the second.
@@ -2541,7 +2646,10 @@ sample of PlanT's released training set, is a different kind of control.
         lead. Both reuse the test pools' routes, and UniAD has had no such test.
   % D71 (tags at Table tab:ceilings, Appendix C); D70 not run: docs/research/experiments/d70-planted-causes/feasibility.md
   \item \textbf{Lists built by different rules.} The rows' rules for their lists set different upper limits on the score and, with the same perfect signal, give different scores on a made-up pool (Appendix~\ref{app:chance}, post hoc).
-        So a lead between rows of different kinds, Finding~1's included, is not by itself a sign of a better signal, and how much of it comes from the rules is not measured. A fair test would give every row the same number of groups, the same order, and one rule on whether a drive may stay out or be in two groups.
+        So a lead between rows of different kinds, Finding~1's included, is not by itself a sign of a better signal, and how much of it comes from the rules is not measured.
+        % landing of D72, 2026-12-29: tags at Table tab:onerule, Appendix C. second reader of the D72 edits, 2026-12-29: "how much of it comes from the rules is not measured" is back in, because D72 names no cause
+        With both lists in one shape, on H28's drives, neither way that was planned leaves a lead over behaviour above 0 on our score. On seeds 30 and 31 the planned word is ``cannot tell'' when behaviour's list is rebuilt, and ``most of the lead goes'', a word given once the numbers were known, when the captions' is. On all five seeds there was no lead to begin with, and on the top-10 score the two ways disagree. The grouping tools still differ, this names no cause, and the test pools' and H29's lists were not built again (D72, post hoc, Appendix~\ref{app:chance}).
+        A fair test would give every row the same number of groups, the same order, and one rule on whether a drive may stay out or be in two groups.
   \item \textbf{Many intervals, none corrected.} The final table holds 42
         intervals. Two cells exclude 0 by
         only 0.002 (B3-infraction's lower end and m23's upper end on UniAD's
@@ -2577,9 +2685,10 @@ sample of PlanT's released training set, is a different kind of control.
         % landing of D63, 2026-12-28: 61 -> 62 (only "61" changes here): D63 (protocol 27d75982, after D62's; results/h21/d63-dealt-units-null/), printed in Appendix E's H29 paragraphs; no other protocol.md was added after D62's (git log --since 2026-12-24 18:00 --diff-filter=A, run here), so "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
         % landing of the check of H29's rehearsal, 2026-12-28: 60 -> 61 (only "60" changes here): results/h29/rehearsal-check (post hoc, no protocol; 5d45aab2, 8481dac3 and 6e2c34c6 at 03:56 PT, the run on H29's drives dfdee511 04:28 PT), printed in Appendix E's H29 paragraph; no protocol.md was added after D62's (git log --since 2026-12-24 18:00 --diff-filter=A, run here), so the uncounted are still r54's eight plus D56 and D58 and "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
         % landing of D64, 2026-12-28: 62 -> 63 (only "62" changes here): D64 (protocol 46c6a3e9 2026-12-28 07:38 PT and its correction 56bcea3d 07:50 PT, each committed alone before run.py and test e7c7796f 08:01 PT and results 45a5c2ed 08:16 PT; results/h21/d64-object-words/), printed in Appendix E after H29's dealt-unit checks; its run on H29's drives (h29.txt, 36bfdda1) is a part of the same check; no other protocol.md was added after D63's (git log --since 2026-12-28 04:00 --diff-filter=A, run here), so "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
+        % landing of D72, 2026-12-29: 63 -> 64 (only "63" changes here): D72 (protocol 2f9b5f57 2026-12-29 02:30 PT and its repair bde311b6, each committed alone before run.py a7fee11b and results 0f4a8c1c; results/h21/d72-one-grouping-rule/), printed in Section 4.1 and Appendix C; the protocols added after D64's are D65 (not run), D66 (test pools), D67 and D69 (made-up pools), D70 (not run), D71 (printed sizes) and D68 (a literature audit), none a check of the dev pool or fresh seeds, so "at least ten" stays; same count in Section 6, Appendix G, checklist item 7 and the Timeline
         % landing of code audit r57, 2026-12-28: 63 stays. The audit rereads D64 and has no protocol.md, so it is named apart beside the rereadings of D46 to D49 and D63 and not counted, as code audit r56 was (tag in Section 4.2). D65's protocol.md (e2befa11) is a draft plan that was not run, so it is no check, reported or not, and "at least ten" stays
         % second reader of look 33, 2026-12-28: D65's power estimate (power.txt, e2befa11) is in neither the 63 nor the ten, but Appendix E counts it as a look and one of its intervals is above 0 for captions, so it is named apart here too
-        The 63 post hoc checks reported here, at least ten more of the dev pool and fresh seeds that are not, H27's intervals beside its ratio, H27b's descriptive readings and its recount, H28's secondary, order-free and group-order readings, its recount and audits' rereadings of D46 to D49, D63 and D64, H29's planned secondaries, second count and post hoc list check, and the power estimate of Appendix~\ref{app:h27}, whose plan was not run, add more.
+        The 64 post hoc checks reported here, at least ten more of the dev pool and fresh seeds that are not, H27's intervals beside its ratio, H27b's descriptive readings and its recount, H28's secondary, order-free and group-order readings, its recount and audits' rereadings of D46 to D49, D63 and D64, H29's planned secondaries, second count and post hoc list check, and the power estimate of Appendix~\ref{app:h27}, whose plan was not run, add more.
   % measured: B3-behaviour minus floor -0.002 (report.md, section C, Caveats)
   % measured (cite audit r37, Findings 1; recounted r47 from infractions == {outside_route_lanes} in the committed or linked SimLingo routes.jsonl files): test pool 3 of 357, dev pool 3 of 174, two-seed H27 4 of 126; three-seed H27 6 of 188. Fail2Drive's tools/f2d_result_parser.py:15, IGNORED_INFRACTIONS_FOR_SUCCESS = {"min_speed_infractions", "outside_route_lanes"} (read r47). Decision r47: print it, because the rule defines every failing set and a reader who rescores with the benchmark's own script would get slightly different ones
   % review 2026-12-24 r49: H27b 0 of 127, counted the same way from results/savio/f2d-h27/res-s30-31/routes.jsonl (infractions == {outside_route_lanes} among routes with success false); the same count gives 4 of 126, 3 of 357 and 3 of 174 on the other pools
@@ -2867,7 +2976,8 @@ Date & Event \\
 % landing of D63, 2026-12-28: 61 -> 62 (only "61" changes here): D63 (protocol 27d75982, after D62's; results/h21/d63-dealt-units-null/), printed in Appendix E's H29 paragraphs; no other protocol.md was added after D62's (git log --since 2026-12-24 18:00 --diff-filter=A, run here), so "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
 % landing of the check of H29's rehearsal, 2026-12-28: 60 -> 61 (only "60" changes here): results/h29/rehearsal-check (post hoc, no protocol; 5d45aab2, 8481dac3 and 6e2c34c6 at 03:56 PT, the run on H29's drives dfdee511 04:28 PT), printed in Appendix E's H29 paragraph; no protocol.md was added after D62's (git log --since 2026-12-24 18:00 --diff-filter=A, run here), so the uncounted are still r54's eight plus D56 and D58 and "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
 % landing of D64, 2026-12-28: 62 -> 63 (only "62" changes here): D64 (protocol 46c6a3e9 2026-12-28 07:38 PT and its correction 56bcea3d 07:50 PT, each committed alone before run.py and test e7c7796f 08:01 PT and results 45a5c2ed 08:16 PT; results/h21/d64-object-words/), printed in Appendix E after H29's dealt-unit checks; its run on H29's drives (h29.txt, 36bfdda1) is a part of the same check; no other protocol.md was added after D63's (git log --since 2026-12-28 04:00 --diff-filter=A, run here), so "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
-2026-12-28 & 63 reported post hoc checks of the dev pool and fresh seeds since 2026-12-07, and H27b's recount \\
+% landing of D72, 2026-12-29: 63 -> 64 (only "63" changes here): D72 (protocol 2f9b5f57 2026-12-29 02:30 PT and its repair bde311b6, each committed alone before run.py a7fee11b and results 0f4a8c1c; results/h21/d72-one-grouping-rule/), printed in Section 4.1 and Appendix C; the protocols added after D64's are D65 (not run), D66 (test pools), D67 and D69 (made-up pools), D70 (not run), D71 (printed sizes) and D68 (a literature audit), none a check of the dev pool or fresh seeds, so "at least ten" stays; same count in Section 6, Appendix G, checklist item 7 and the Timeline
+2026-12-29 & 64 reported post hoc checks of the dev pool and fresh seeds since 2026-12-07, and H27b's recount \\
 % review 2026-12-09 r11 fix (d): the open row moved below the last dated row
 Open & Independent rescore and the chance rival: wait for the rows' groups \\
 \bottomrule
@@ -3124,8 +3234,9 @@ We release no new model, and the benchmark's scenarios were public before this s
   % landing of D63, 2026-12-28: 61 -> 62 (only "61" changes here): D63 (protocol 27d75982, after D62's; results/h21/d63-dealt-units-null/), printed in Appendix E's H29 paragraphs; no other protocol.md was added after D62's (git log --since 2026-12-24 18:00 --diff-filter=A, run here), so "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
   % landing of the check of H29's rehearsal, 2026-12-28: 60 -> 61 (only "60" changes here): results/h29/rehearsal-check (post hoc, no protocol; 5d45aab2, 8481dac3 and 6e2c34c6 at 03:56 PT, the run on H29's drives dfdee511 04:28 PT), printed in Appendix E's H29 paragraph; no protocol.md was added after D62's (git log --since 2026-12-24 18:00 --diff-filter=A, run here), so the uncounted are still r54's eight plus D56 and D58 and "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
   % landing of D64, 2026-12-28: 62 -> 63 (only "62" changes here): D64 (protocol 46c6a3e9 2026-12-28 07:38 PT and its correction 56bcea3d 07:50 PT, each committed alone before run.py and test e7c7796f 08:01 PT and results 45a5c2ed 08:16 PT; results/h21/d64-object-words/), printed in Appendix E after H29's dealt-unit checks; its run on H29's drives (h29.txt, 36bfdda1) is a part of the same check; no other protocol.md was added after D63's (git log --since 2026-12-28 04:00 --diff-filter=A, run here), so "at least ten" stays; same count in Section 4.2, Section 6, Appendix G, checklist item 7 and the Timeline
-  % consistency r19 (2026-12-28): H27's added: its read has six row-minus-behaviour intervals (results/h27/read.json; Table tab:h27) and is not one of the 63; same change in Appendix G
-  The 42 final intervals, those of the 63 reported post hoc checks and at least ten unreported ones, H27's, H27b's, H28's and H29's are not
+  % landing of D72, 2026-12-29: 63 -> 64 (only "63" changes here): D72 (protocol 2f9b5f57 2026-12-29 02:30 PT and its repair bde311b6, each committed alone before run.py a7fee11b and results 0f4a8c1c; results/h21/d72-one-grouping-rule/), printed in Section 4.1 and Appendix C; the protocols added after D64's are D65 (not run), D66 (test pools), D67 and D69 (made-up pools), D70 (not run), D71 (printed sizes) and D68 (a literature audit), none a check of the dev pool or fresh seeds, so "at least ten" stays; same count in Section 6, Appendix G, checklist item 7 and the Timeline
+  % consistency r19 (2026-12-28): H27's added: its read has six row-minus-behaviour intervals (results/h27/read.json; Table tab:h27) and is not one of the 64; same change in Appendix G
+  The 42 final intervals, those of the 64 reported post hoc checks and at least ten unreported ones, H27's, H27b's, H28's and H29's are not
   corrected for each other (Section~\ref{sec:discussion}). The rule that reads Finding~1's intervals has no measured rate of false
   alarms on the three test pools; on H28's and H29's drives that rate was well above the nominal 2.5\% (post hoc, Appendix~\ref{app:limits}).
   % review 2026-12-28 r69, concern 469: the item named no false-alarm rate. measured, post hoc: 69 of 600 and 96 of 200 (results/h29/rehearsal-check/h28-pools.txt and h29-pool.txt, line 1)

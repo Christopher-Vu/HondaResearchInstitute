@@ -53,7 +53,17 @@ between stored cells (`:157-170`), not a new score of the caption lead, so by th
 
 ## Counts
 
-- **Looks: 18.** 9 have a plan committed first (looks 1, 5, 7, 9, 11, 13, 15, 17 and 18). 9 have no plan: H28's order-free
+**These counts stop at D53 (look 18). In all there are at least 34 looks (2026-12-29, with D72).** All 16 that put an interval on the
+locked cell or on a direct variant of it include 0, and 20 of the 34 put some interval above 0 for captions. Code audit r47 lists the first
+19 again (`results/h21/code-audit-20261226-r47/ledger.tsv`, with H28's own recount as a look of its own). Reviews r61 to r68 add the later rows, and
+looks 26 to 34 stand in `results/h21/review-20261228-r68.md`, section 3. D72 (`results/h21/d72-one-grouping-rule/report.md`) is the
+newest one.
+
+**Note, 2026-12-29 at 03:28 PST.** For look 34 the sentence "all 16 include 0" holds for the variants that D72 planned. Its second reader tried 16 other ways to build
+behaviour's separate list after the numbers were known, and two of them leave a lead above 0 on the locked cell with both sets of descriptions, because
+they make behaviour's list worse. The numbers stand in the same section 3, under look 34.
+
+- **Looks in this file: 18.** 9 have a plan committed first (looks 1, 5, 7, 9, 11, 13, 15, 17 and 18). 9 have no plan: H28's order-free
   score and its order check, and seven code audits that computed a new reading, stream or search. All 18 came after the
   locked read. 15 of them (looks 3 and 5 to 18) were planned after an earlier look in this ledger and name it as their
   reason, as the *Chosen after* column shows.
