@@ -133,7 +133,7 @@ and the files tagged inline. This file only says what they mean together; every 
    behaviour (point numbers). This says nothing on whether the lead is real: H28 stays `not_shown` (+0.021 [-0.027, 0.062]).
    Post hoc and descriptive (D55, protocol 83e6b9a6, measured, `results/h21/d55-h28-rival-size-null/report.md`; recounted by
    code audit r49, `results/h21/code-audit-20261226-r49.md`; not a significance test; review r62 put it in the NeurIPS mock
-   paper, which on 2026-12-29 counts 64 reported post hoc checks and at least ten more that it does not report): B3-behaviour and
+   paper, which on 2026-12-29 counts 65 reported post hoc checks and at least ten more that it does not report): B3-behaviour and
    B3-infraction also score above every one of 10,000 random relabellings that keep their own groups' places, sizes and
    overlaps on every seed, with the routes held fixed. Their nulls have medians 0.069 and 0.073 (the middle 95% of draws lie
    between 0.063 and 0.082, and between 0.065 and 0.084), against real rows of 0.147 and 0.168, and the caption row's null
