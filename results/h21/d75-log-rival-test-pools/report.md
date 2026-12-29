@@ -141,7 +141,7 @@ A second reader wrote a program from the plan alone (`second.py`, 6ce8bd06), bef
 - **A stored list of the log with an empty group, a missing drive or two groups of one name could pass the three decimals of the gate.** Now such a list does not serve, and the program tries the next source.
 - A faulty feature file or descriptions without words stopped D73's whole pool, although D73's plan wants to lose one check only. Now it does.
 
-**The words, in 14 more made-up lines of 200 pools, 7 at each size.** In 5 of the 7 one row keeps the two drives of a pair together. Both rows know the types equally well or not at all, so each word that names a row as better at types is false:
+**The words, in 14 more made-up lines of 200 pools, 7 at each size.** In 5 of the 7 one row keeps the two drives of a pair together. Both rows know the types equally well or not at all, so each word that names a row as better at types is false. **These counts were not in the plan.** I made them after the plan's own counts were known and before a note named them, so they are a check and not a planned test. `more_worlds.py` makes them; it was written down after the first count, and 6 of the 14 lines and one of the two counts of 1,000 came out the same again:
 
 | What came out falsely | SimLingo's size | TF++'s size | The plan's limit |
 |---|---:|---:|---|
