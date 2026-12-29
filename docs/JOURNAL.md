@@ -3,6 +3,14 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-29 — The mock paper now opens with the weakness of its own rule
+
+- **Why.** One of the three referees of review r73 said that our most useful finding is buried: the rule that we fixed beforehand to name a better signal also names winners where there is nothing to find. Another said that this finding could carry a paper of its own.
+- **What changed.** It is Finding 1 now, in the abstract, the contributions and Section 4.1. A new table has one row for each of the seven sets of drives. It says "not measured" for the three test pools, which are the ones behind the ranking of signals. That ranking is Finding 2, with its limits kept. The main text uses plain names in place of the codes H27 to H29, and the long appendix is sorted by question.
+- **What a second reader caught.** The first draft called the rule a source of false winners in general. We counted this on four sets of drives only, three of them overlapping, and only for captions against behaviour. The draft also said that nobody had seen any UniAD outcome before the read, but one other UniAD seed had been looked at. Both are corrected. One old error went too: a share in the appendix is 0.2% and not 0.3%.
+- **What did not change.** No score, interval or locked word, and no check left the paper. It has 43 pages (41 before), and its main text still ends on page 9. The title stays, because which paper to write is Jerry's choice.
+- The paper is `docs/mock-paper/neurips/mock-paper-neurips.pdf`.
+
 ## 2026-12-29 — Three new blind referees read the mock paper: all say no again (review r73)
 
 - **What it was.** Three new agents each read the NeurIPS mock paper alone, with only the PDF, by the rules fixed on 2026-12-28. This is the first full round on that scale. **It counts, and it is a miss:** 2 of 6 from all three, confidence 4 of 5, nobody would accept it. The rules ask for two rounds in a row where everybody says yes, so the count stays at 0.
