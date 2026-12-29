@@ -1,0 +1,1937 @@
+{
+ "protocol_commit": "e8930023",
+ "deals": 999,
+ "tries": 1000,
+ "sizes": {
+  "SimLingo": {
+   "lines": [
+    {
+     "world": "A",
+     "p": [
+      0,
+      0
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 194,
+       "captions above both ways": 2,
+       "captions above one way only (way 1)": 4
+      },
+      "with_both_deals": {
+       "captions above both ways": 2,
+       "neither above": 9
+      },
+      "L0_above": 10,
+      "L0_below": 0,
+      "mean_L0": 0.002821309831107895,
+      "mean_L1": [
+       0.002606946704616485,
+       0.0006945344012784258
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 190,
+      "joint": {
+       "neither above": 188,
+       "captions above one way only (way 1)": 2
+      },
+      "with_both_deals": {
+       "neither above": 8
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.002093706074094064,
+      "mean_L1": [
+       0.0019459333202525716,
+       0.0002758747205439899
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    },
+    {
+     "world": "A",
+     "p": [
+      0.3,
+      0.3
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 191,
+       "the log above one way only (way 2)": 3,
+       "captions above both ways": 3,
+       "captions above one way only (way 1)": 3
+      },
+      "with_both_deals": {
+       "neither above": 19,
+       "the log above one way only (way 2)": 2,
+       "captions above one way only (way 1)": 2,
+       "captions above both ways": 2
+      },
+      "L0_above": 8,
+      "L0_below": 0,
+      "mean_L0": 0.002936470622830214,
+      "mean_L1": [
+       0.002214919732574735,
+       0.00015168365615533585
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 192,
+      "joint": {
+       "neither above": 187,
+       "the log above one way only (way 2)": 3,
+       "captions above both ways": 1,
+       "captions above one way only (way 1)": 1
+      },
+      "with_both_deals": {
+       "neither above": 18,
+       "the log above one way only (way 2)": 2,
+       "captions above one way only (way 1)": 1
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.0020977322718369403,
+      "mean_L1": [
+       0.001344353743455027,
+       -0.0005273645972096341
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    },
+    {
+     "world": "A",
+     "p": [
+      0.6,
+      0.6
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 171,
+       "captions above one way only (way 1)": 16,
+       "captions above both ways": 8,
+       "the log above one way only (way 1)": 1,
+       "the log above one way only (way 2)": 3,
+       "the log above both ways": 1
+      },
+      "with_both_deals": {
+       "neither above": 22,
+       "captions above one way only (way 1)": 8,
+       "captions above both ways": 6,
+       "the log above one way only (way 2)": 3,
+       "the log above both ways": 1
+      },
+      "L0_above": 26,
+      "L0_below": 2,
+      "mean_L0": 0.00397193209669534,
+      "mean_L1": [
+       0.002844202386979732,
+       -2.1555303187111192e-05
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 172,
+      "joint": {
+       "neither above": 162,
+       "captions above one way only (way 1)": 4,
+       "captions above both ways": 2,
+       "the log above one way only (way 1)": 1,
+       "the log above one way only (way 2)": 3
+      },
+      "with_both_deals": {
+       "neither above": 19,
+       "captions above both ways": 2,
+       "the log above one way only (way 2)": 3,
+       "captions above one way only (way 1)": 2
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.0016160216365066705,
+      "mean_L1": [
+       0.0004119174782012312,
+       -0.0018142464163739137
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    },
+    {
+     "world": "B",
+     "p": [
+      0.3,
+      0.3
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 156,
+       "captions above one way only (way 1)": 33,
+       "captions above one way only (way 2)": 2,
+       "captions above both ways": 8,
+       "the log above one way only (way 2)": 1
+      },
+      "with_both_deals": {
+       "neither above": 23,
+       "captions above one way only (way 1)": 16,
+       "captions above both ways": 6,
+       "the log above one way only (way 2)": 1,
+       "captions above one way only (way 2)": 1
+      },
+      "L0_above": 54,
+      "L0_below": 1,
+      "mean_L0": 0.012305291021046081,
+      "mean_L1": [
+       0.011707900884936541,
+       0.0035722881031279357
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 145,
+      "joint": {
+       "neither above": 136,
+       "captions above one way only (way 1)": 7,
+       "captions above one way only (way 2)": 2
+      },
+      "with_both_deals": {
+       "neither above": 18,
+       "captions above one way only (way 1)": 2,
+       "captions above one way only (way 2)": 1
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.008431428979643467,
+      "mean_L1": [
+       0.007790553815597368,
+       0.0010844780362059961
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    },
+    {
+     "world": "B",
+     "p": [
+      0.4,
+      0.3
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 95,
+       "captions above both ways": 46,
+       "captions above one way only (way 1)": 56,
+       "captions above one way only (way 2)": 3
+      },
+      "with_both_deals": {
+       "neither above": 24,
+       "captions above both ways": 43,
+       "captions above one way only (way 1)": 38,
+       "captions above one way only (way 2)": 3
+      },
+      "L0_above": 117,
+      "L0_below": 0,
+      "mean_L0": 0.024698779023169522,
+      "mean_L1": [
+       0.024367543131496933,
+       0.013231574742496357
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 83,
+      "joint": {
+       "neither above": 72,
+       "captions above both ways": 2,
+       "captions above one way only (way 2)": 1,
+       "captions above one way only (way 1)": 8
+      },
+      "with_both_deals": {
+       "neither above": 17,
+       "captions above both ways": 1,
+       "captions above one way only (way 2)": 1,
+       "captions above one way only (way 1)": 5
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.013915458151948145,
+      "mean_L1": [
+       0.01422169581127319,
+       0.005749931744482108
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    },
+    {
+     "world": "C",
+     "p": [
+      0,
+      0.8
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "the log above both ways": 108,
+       "neither above": 41,
+       "the log above one way only (way 2)": 51
+      },
+      "with_both_deals": {
+       "the log above both ways": 108,
+       "neither above": 40,
+       "the log above one way only (way 2)": 51
+      },
+      "L0_above": 0,
+      "L0_below": 106,
+      "mean_L0": -0.0427274298897496,
+      "mean_L1": [
+       -0.045591494134346065,
+       -0.04489686961565421
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 94,
+      "joint": {
+       "neither above": 41,
+       "the log above one way only (way 2)": 42,
+       "the log above both ways": 11
+      },
+      "with_both_deals": {
+       "neither above": 40,
+       "the log above one way only (way 2)": 42,
+       "the log above both ways": 11
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": -0.02379531687473402,
+      "mean_L1": [
+       -0.027711169045255387,
+       -0.03126359078469656
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    },
+    {
+     "world": "D",
+     "p": [
+      0,
+      0
+     ],
+     "q": [
+      0.9,
+      0.3
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "captions above one way only (way 1)": 28,
+       "captions above both ways": 166,
+       "neither above": 4,
+       "captions above one way only (way 2)": 2
+      },
+      "with_both_deals": {
+       "captions above both ways": 9
+      },
+      "L0_above": 195,
+      "L0_below": 0,
+      "mean_L0": 0.032386046314644125,
+      "mean_L1": [
+       0.0317636513146803,
+       0.018206383842653856
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 5,
+      "joint": {
+       "captions above one way only (way 1)": 2,
+       "captions above both ways": 1,
+       "neither above": 1,
+       "captions above one way only (way 2)": 1
+      },
+      "with_both_deals": {},
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.015416516313821824,
+      "mean_L1": [
+       0.01610108548674933,
+       0.009522279991828317
+      ]
+     },
+     "groups_of_the_log": [
+      6,
+      9
+     ]
+    }
+   ],
+   "rows_named": [
+    {
+     "pool": 0,
+     "without a signal": {
+      "printed lists": [
+       38,
+       0
+      ],
+      "Way 1, both lists separate": [
+       19,
+       0
+      ],
+      "Way 2, both lists nested": [
+       1,
+       5
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       2,
+       0
+      ],
+      "Way 1, both lists separate": [
+       0,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 1,
+     "without a signal": {
+      "printed lists": [
+       45,
+       0
+      ],
+      "Way 1, both lists separate": [
+       26,
+       0
+      ],
+      "Way 2, both lists nested": [
+       3,
+       1
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       1,
+       0
+      ],
+      "Way 1, both lists separate": [
+       0,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 2,
+     "without a signal": {
+      "printed lists": [
+       26,
+       0
+      ],
+      "Way 1, both lists separate": [
+       20,
+       0
+      ],
+      "Way 2, both lists nested": [
+       3,
+       5
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       20,
+       0
+      ],
+      "Way 1, both lists separate": [
+       83,
+       0
+      ],
+      "Way 2, both lists nested": [
+       92,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 3,
+     "without a signal": {
+      "printed lists": [
+       40,
+       0
+      ],
+      "Way 1, both lists separate": [
+       26,
+       0
+      ],
+      "Way 2, both lists nested": [
+       4,
+       1
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       381,
+       0
+      ],
+      "Way 1, both lists separate": [
+       530,
+       0
+      ],
+      "Way 2, both lists nested": [
+       56,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 4,
+     "without a signal": {
+      "printed lists": [
+       34,
+       0
+      ],
+      "Way 1, both lists separate": [
+       13,
+       0
+      ],
+      "Way 2, both lists nested": [
+       3,
+       1
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       0,
+       0
+      ],
+      "Way 1, both lists separate": [
+       0,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 5,
+     "without a signal": {
+      "printed lists": [
+       79,
+       0
+      ],
+      "Way 1, both lists separate": [
+       47,
+       0
+      ],
+      "Way 2, both lists nested": [
+       5,
+       0
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       4,
+       0
+      ],
+      "Way 1, both lists separate": [
+       0,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 6,
+     "without a signal": {
+      "printed lists": [
+       14,
+       0
+      ],
+      "Way 1, both lists separate": [
+       8,
+       0
+      ],
+      "Way 2, both lists nested": [
+       5,
+       3
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       0,
+       0
+      ],
+      "Way 1, both lists separate": [
+       4,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 7,
+     "without a signal": {
+      "printed lists": [
+       142,
+       0
+      ],
+      "Way 1, both lists separate": [
+       26,
+       0
+      ],
+      "Way 2, both lists nested": [
+       2,
+       2
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       0,
+       0
+      ],
+      "Way 1, both lists separate": [
+       0,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "TF++": {
+   "lines": [
+    {
+     "world": "A",
+     "p": [
+      0,
+      0
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 188,
+       "captions above both ways": 1,
+       "captions above one way only (way 1)": 11
+      },
+      "with_both_deals": {
+       "neither above": 18,
+       "captions above one way only (way 1)": 2
+      },
+      "L0_above": 13,
+      "L0_below": 0,
+      "mean_L0": 0.004304648693074981,
+      "mean_L1": [
+       0.003715458476433984,
+       0.0006169376327508671
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 187,
+      "joint": {
+       "neither above": 181,
+       "captions above one way only (way 1)": 6
+      },
+      "with_both_deals": {
+       "neither above": 17,
+       "captions above one way only (way 1)": 2
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.0032217998695674493,
+      "mean_L1": [
+       0.002751980248464636,
+       -0.00010551078415877362
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    },
+    {
+     "world": "A",
+     "p": [
+      0.3,
+      0.3
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 185,
+       "captions above one way only (way 1)": 12,
+       "captions above both ways": 2,
+       "the log above one way only (way 2)": 1
+      },
+      "with_both_deals": {
+       "neither above": 18,
+       "captions above both ways": 1,
+       "captions above one way only (way 1)": 2,
+       "the log above one way only (way 2)": 1
+      },
+      "L0_above": 12,
+      "L0_below": 0,
+      "mean_L0": 0.005111916149186454,
+      "mean_L1": [
+       0.0037934843209502813,
+       -0.00041229291949530187
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 188,
+      "joint": {
+       "neither above": 178,
+       "captions above one way only (way 1)": 8,
+       "captions above both ways": 1,
+       "the log above one way only (way 2)": 1
+      },
+      "with_both_deals": {
+       "neither above": 18,
+       "captions above both ways": 1,
+       "captions above one way only (way 1)": 1,
+       "the log above one way only (way 2)": 1
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.004143714092911389,
+      "mean_L1": [
+       0.0030076289093883394,
+       -0.0009656376690194149
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    },
+    {
+     "world": "A",
+     "p": [
+      0.6,
+      0.6
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 188,
+       "captions above one way only (way 1)": 6,
+       "captions above one way only (way 2)": 2,
+       "the log above one way only (way 2)": 3,
+       "captions above both ways": 1
+      },
+      "with_both_deals": {
+       "neither above": 30,
+       "captions above one way only (way 1)": 3,
+       "the log above one way only (way 2)": 3,
+       "captions above both ways": 1
+      },
+      "L0_above": 16,
+      "L0_below": 0,
+      "mean_L0": 0.005168756683708444,
+      "mean_L1": [
+       0.00343061795677762,
+       -0.0007594995810818332
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 184,
+      "joint": {
+       "neither above": 176,
+       "captions above one way only (way 1)": 3,
+       "captions above one way only (way 2)": 2,
+       "the log above one way only (way 2)": 3
+      },
+      "with_both_deals": {
+       "neither above": 27,
+       "captions above one way only (way 1)": 2,
+       "the log above one way only (way 2)": 3
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.0033959617315579825,
+      "mean_L1": [
+       0.0018445434661919795,
+       -0.0017316911924110112
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    },
+    {
+     "world": "B",
+     "p": [
+      0.6,
+      0.3
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "captions above both ways": 117,
+       "captions above one way only (way 1)": 40,
+       "neither above": 36,
+       "captions above one way only (way 2)": 7
+      },
+      "with_both_deals": {
+       "captions above both ways": 113,
+       "captions above one way only (way 1)": 32,
+       "neither above": 25,
+       "captions above one way only (way 2)": 5
+      },
+      "L0_above": 166,
+      "L0_below": 0,
+      "mean_L0": 0.055915851934548656,
+      "mean_L1": [
+       0.055475086554666646,
+       0.038423494528075995
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 34,
+      "joint": {
+       "captions above both ways": 3,
+       "neither above": 22,
+       "captions above one way only (way 1)": 6,
+       "captions above one way only (way 2)": 3
+      },
+      "with_both_deals": {
+       "captions above both ways": 3,
+       "neither above": 14,
+       "captions above one way only (way 1)": 6,
+       "captions above one way only (way 2)": 1
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.029609676662571898,
+      "mean_L1": [
+       0.03199362889198718,
+       0.022154297762602637
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    },
+    {
+     "world": "B",
+     "p": [
+      0.7,
+      0.3
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 15,
+       "captions above both ways": 151,
+       "captions above one way only (way 1)": 29,
+       "captions above one way only (way 2)": 5
+      },
+      "with_both_deals": {
+       "neither above": 11,
+       "captions above both ways": 151,
+       "captions above one way only (way 1)": 25,
+       "captions above one way only (way 2)": 5
+      },
+      "L0_above": 191,
+      "L0_below": 0,
+      "mean_L0": 0.07647788571466403,
+      "mean_L1": [
+       0.07513600373110499,
+       0.05298993050914527
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 9,
+      "joint": {
+       "neither above": 7,
+       "captions above both ways": 1,
+       "captions above one way only (way 2)": 1
+      },
+      "with_both_deals": {
+       "neither above": 3,
+       "captions above both ways": 1,
+       "captions above one way only (way 2)": 1
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.0351756462247567,
+      "mean_L1": [
+       0.03276999014044029,
+       0.02834152442801056
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    },
+    {
+     "world": "C",
+     "p": [
+      0,
+      0.8
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "the log above both ways": 72,
+       "neither above": 68,
+       "the log above one way only (way 2)": 58,
+       "the log above one way only (way 1)": 1,
+       "captions above one way only (way 1)": 1
+      },
+      "with_both_deals": {
+       "the log above both ways": 72,
+       "neither above": 59,
+       "the log above one way only (way 2)": 58,
+       "the log above one way only (way 1)": 1
+      },
+      "L0_above": 1,
+      "L0_below": 65,
+      "mean_L0": -0.0384358660923393,
+      "mean_L1": [
+       -0.0400942598404958,
+       -0.04168460652248704
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 134,
+      "joint": {
+       "neither above": 65,
+       "the log above one way only (way 2)": 46,
+       "the log above both ways": 22,
+       "captions above one way only (way 1)": 1
+      },
+      "with_both_deals": {
+       "neither above": 57,
+       "the log above one way only (way 2)": 46,
+       "the log above both ways": 22
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": -0.026202344384349534,
+      "mean_L1": [
+       -0.030065155816553394,
+       -0.03394099460653698
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    },
+    {
+     "world": "D",
+     "p": [
+      0,
+      0
+     ],
+     "q": [
+      0.9,
+      0.3
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "captions above one way only (way 1)": 77,
+       "captions above both ways": 100,
+       "neither above": 23
+      },
+      "with_both_deals": {
+       "captions above both ways": 3
+      },
+      "L0_above": 180,
+      "L0_below": 0,
+      "mean_L0": 0.03165727506131871,
+      "mean_L1": [
+       0.03090834405917421,
+       0.017276123126392172
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 20,
+      "joint": {
+       "captions above one way only (way 1)": 7,
+       "neither above": 10,
+       "captions above both ways": 3
+      },
+      "with_both_deals": {},
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.020118796221914065,
+      "mean_L1": [
+       0.021729624546810468,
+       0.011352717226478787
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    }
+   ],
+   "rows_named": [
+    {
+     "pool": 0,
+     "without a signal": {
+      "printed lists": [
+       114,
+       0
+      ],
+      "Way 1, both lists separate": [
+       29,
+       0
+      ],
+      "Way 2, both lists nested": [
+       3,
+       7
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       2,
+       0
+      ],
+      "Way 1, both lists separate": [
+       60,
+       0
+      ],
+      "Way 2, both lists nested": [
+       2,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 1,
+     "without a signal": {
+      "printed lists": [
+       44,
+       0
+      ],
+      "Way 1, both lists separate": [
+       39,
+       0
+      ],
+      "Way 2, both lists nested": [
+       1,
+       15
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       12,
+       0
+      ],
+      "Way 1, both lists separate": [
+       151,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 2,
+     "without a signal": {
+      "printed lists": [
+       47,
+       0
+      ],
+      "Way 1, both lists separate": [
+       19,
+       0
+      ],
+      "Way 2, both lists nested": [
+       2,
+       0
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       0,
+       0
+      ],
+      "Way 1, both lists separate": [
+       0,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 3,
+     "without a signal": {
+      "printed lists": [
+       116,
+       0
+      ],
+      "Way 1, both lists separate": [
+       42,
+       0
+      ],
+      "Way 2, both lists nested": [
+       4,
+       1
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       0,
+       0
+      ],
+      "Way 1, both lists separate": [
+       0,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       6
+      ]
+     }
+    },
+    {
+     "pool": 4,
+     "without a signal": {
+      "printed lists": [
+       41,
+       0
+      ],
+      "Way 1, both lists separate": [
+       21,
+       0
+      ],
+      "Way 2, both lists nested": [
+       3,
+       3
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       22,
+       0
+      ],
+      "Way 1, both lists separate": [
+       48,
+       0
+      ],
+      "Way 2, both lists nested": [
+       2,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 5,
+     "without a signal": {
+      "printed lists": [
+       78,
+       0
+      ],
+      "Way 1, both lists separate": [
+       26,
+       0
+      ],
+      "Way 2, both lists nested": [
+       1,
+       1
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       120,
+       0
+      ],
+      "Way 1, both lists separate": [
+       4,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 6,
+     "without a signal": {
+      "printed lists": [
+       58,
+       0
+      ],
+      "Way 1, both lists separate": [
+       26,
+       0
+      ],
+      "Way 2, both lists nested": [
+       5,
+       6
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       0,
+       1
+      ],
+      "Way 1, both lists separate": [
+       0,
+       5
+      ],
+      "Way 2, both lists nested": [
+       0,
+       31
+      ]
+     }
+    },
+    {
+     "pool": 7,
+     "without a signal": {
+      "printed lists": [
+       41,
+       0
+      ],
+      "Way 1, both lists separate": [
+       14,
+       0
+      ],
+      "Way 2, both lists nested": [
+       2,
+       3
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       2,
+       0
+      ],
+      "Way 1, both lists separate": [
+       3,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "UniAD": {
+   "lines": [
+    {
+     "world": "A",
+     "p": [
+      0,
+      0
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 194,
+       "captions above one way only (way 1)": 3,
+       "the log above one way only (way 2)": 3
+      },
+      "with_both_deals": {},
+      "L0_above": 10,
+      "L0_below": 0,
+      "mean_L0": 0.0011581685808406122,
+      "mean_L1": [
+       0.0002568327157115065,
+       -0.0009374990325008815
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 190,
+      "joint": {
+       "neither above": 186,
+       "captions above one way only (way 1)": 1,
+       "the log above one way only (way 2)": 3
+      },
+      "with_both_deals": {},
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.0006437844537760065,
+      "mean_L1": [
+       -0.00011700643309175393,
+       -0.001168174176654964
+      ]
+     },
+     "groups_of_the_log": [
+      6,
+      9
+     ]
+    },
+    {
+     "world": "A",
+     "p": [
+      0.3,
+      0.3
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 182,
+       "captions above one way only (way 1)": 11,
+       "the log above one way only (way 2)": 5,
+       "captions above both ways": 1,
+       "the log above both ways": 1
+      },
+      "with_both_deals": {
+       "neither above": 4
+      },
+      "L0_above": 17,
+      "L0_below": 0,
+      "mean_L0": 0.0019306193810889733,
+      "mean_L1": [
+       0.00048598947436266936,
+       -0.0011229989490006691
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 183,
+      "joint": {
+       "neither above": 170,
+       "captions above one way only (way 1)": 6,
+       "the log above one way only (way 2)": 5,
+       "captions above both ways": 1,
+       "the log above both ways": 1
+      },
+      "with_both_deals": {
+       "neither above": 4
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.0007685787683550205,
+      "mean_L1": [
+       -0.0006670122300594869,
+       -0.0019394004001865176
+      ]
+     },
+     "groups_of_the_log": [
+      6,
+      9
+     ]
+    },
+    {
+     "world": "A",
+     "p": [
+      0.6,
+      0.6
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 170,
+       "captions above both ways": 12,
+       "captions above one way only (way 1)": 13,
+       "the log above one way only (way 2)": 3,
+       "the log above both ways": 1,
+       "captions above one way only (way 2)": 1
+      },
+      "with_both_deals": {
+       "captions above both ways": 2,
+       "captions above one way only (way 1)": 1
+      },
+      "L0_above": 30,
+      "L0_below": 0,
+      "mean_L0": 0.00498953691039876,
+      "mean_L1": [
+       0.0022823076314189747,
+       -0.0003735171089441147
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 170,
+      "joint": {
+       "neither above": 153,
+       "captions above both ways": 5,
+       "captions above one way only (way 1)": 7,
+       "the log above one way only (way 2)": 3,
+       "the log above both ways": 1,
+       "captions above one way only (way 2)": 1
+      },
+      "with_both_deals": {
+       "captions above both ways": 1
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.0028062509924263596,
+      "mean_L1": [
+       2.1509912796415442e-05,
+       -0.002049102700569295
+      ]
+     },
+     "groups_of_the_log": [
+      6,
+      9
+     ]
+    },
+    {
+     "world": "B",
+     "p": [
+      0.5,
+      0.3
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "the log above one way only (way 2)": 4,
+       "neither above": 125,
+       "captions above one way only (way 1)": 41,
+       "captions above both ways": 29,
+       "captions above one way only (way 2)": 1
+      },
+      "with_both_deals": {
+       "captions above one way only (way 1)": 2,
+       "neither above": 5,
+       "captions above both ways": 2
+      },
+      "L0_above": 91,
+      "L0_below": 0,
+      "mean_L0": 0.019603916787330936,
+      "mean_L1": [
+       0.018166953551534314,
+       0.007534364852720821
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 109,
+      "joint": {
+       "the log above one way only (way 2)": 4,
+       "neither above": 98,
+       "captions above both ways": 2,
+       "captions above one way only (way 1)": 5
+      },
+      "with_both_deals": {
+       "neither above": 4
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.01184779577335743,
+      "mean_L1": [
+       0.010645243320709857,
+       0.0020287364526758397
+      ]
+     },
+     "groups_of_the_log": [
+      5,
+      9
+     ]
+    },
+    {
+     "world": "B",
+     "p": [
+      0.6,
+      0.3
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 99,
+       "captions above both ways": 47,
+       "captions above one way only (way 1)": 51,
+       "the log above one way only (way 2)": 2,
+       "captions above one way only (way 2)": 1
+      },
+      "with_both_deals": {
+       "neither above": 3,
+       "captions above both ways": 3,
+       "captions above one way only (way 1)": 4
+      },
+      "L0_above": 112,
+      "L0_below": 0,
+      "mean_L0": 0.026957467762330874,
+      "mean_L1": [
+       0.02558400370004559,
+       0.011995209157871903
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 88,
+      "joint": {
+       "neither above": 73,
+       "captions above both ways": 5,
+       "captions above one way only (way 1)": 8,
+       "the log above one way only (way 2)": 2
+      },
+      "with_both_deals": {
+       "neither above": 2,
+       "captions above both ways": 1
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.016875509289418323,
+      "mean_L1": [
+       0.015694128364233485,
+       0.00441103266946096
+      ]
+     },
+     "groups_of_the_log": [
+      6,
+      9
+     ]
+    },
+    {
+     "world": "C",
+     "p": [
+      0,
+      0.8
+     ],
+     "q": [
+      0.6,
+      0.6
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "neither above": 108,
+       "the log above one way only (way 2)": 43,
+       "the log above both ways": 41,
+       "captions above one way only (way 1)": 7,
+       "captions above both ways": 1
+      },
+      "with_both_deals": {
+       "the log above both ways": 4,
+       "neither above": 5,
+       "the log above one way only (way 2)": 3
+      },
+      "L0_above": 5,
+      "L0_below": 33,
+      "mean_L0": -0.019501719641977208,
+      "mean_L1": [
+       -0.022951126587459555,
+       -0.023721883691232282
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 162,
+      "joint": {
+       "neither above": 107,
+       "the log above one way only (way 2)": 39,
+       "captions above one way only (way 1)": 4,
+       "the log above both ways": 12
+      },
+      "with_both_deals": {
+       "neither above": 5,
+       "the log above one way only (way 2)": 3,
+       "the log above both ways": 1
+      },
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": -0.012083235698460574,
+      "mean_L1": [
+       -0.015401306562663171,
+       -0.01822383019417467
+      ]
+     },
+     "groups_of_the_log": [
+      6,
+      9
+     ]
+    },
+    {
+     "world": "D",
+     "p": [
+      0,
+      0
+     ],
+     "q": [
+      0.9,
+      0.3
+     ],
+     "all": {
+      "pools": 200,
+      "joint": {
+       "captions above both ways": 32,
+       "captions above one way only (way 1)": 75,
+       "neither above": 93
+      },
+      "with_both_deals": {},
+      "L0_above": 131,
+      "L0_below": 0,
+      "mean_L0": 0.015555832052985314,
+      "mean_L1": [
+       0.014449105958497934,
+       0.006673415544197686
+      ]
+     },
+     "L0_includes_0": {
+      "pools": 69,
+      "joint": {
+       "neither above": 51,
+       "captions above one way only (way 1)": 15,
+       "captions above both ways": 3
+      },
+      "with_both_deals": {},
+      "L0_above": 0,
+      "L0_below": 0,
+      "mean_L0": 0.010501693858570372,
+      "mean_L1": [
+       0.010788601270339773,
+       0.004964376663290101
+      ]
+     },
+     "groups_of_the_log": [
+      6,
+      9
+     ]
+    }
+   ],
+   "rows_named": [
+    {
+     "pool": 0,
+     "without a signal": {
+      "printed lists": [
+       53,
+       0
+      ],
+      "Way 1, both lists separate": [
+       37,
+       0
+      ],
+      "Way 2, both lists nested": [
+       3,
+       10
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       0,
+       0
+      ],
+      "Way 1, both lists separate": [
+       0,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 1,
+     "without a signal": {
+      "printed lists": [
+       109,
+       0
+      ],
+      "Way 1, both lists separate": [
+       64,
+       0
+      ],
+      "Way 2, both lists nested": [
+       8,
+       8
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       0,
+       0
+      ],
+      "Way 1, both lists separate": [
+       0,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       111
+      ]
+     }
+    },
+    {
+     "pool": 2,
+     "without a signal": {
+      "printed lists": [
+       43,
+       1
+      ],
+      "Way 1, both lists separate": [
+       30,
+       0
+      ],
+      "Way 2, both lists nested": [
+       2,
+       5
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       0,
+       0
+      ],
+      "Way 1, both lists separate": [
+       0,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       547
+      ]
+     }
+    },
+    {
+     "pool": 3,
+     "without a signal": {
+      "printed lists": [
+       146,
+       0
+      ],
+      "Way 1, both lists separate": [
+       79,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       13
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       0,
+       0
+      ],
+      "Way 1, both lists separate": [
+       0,
+       29
+      ],
+      "Way 2, both lists nested": [
+       0,
+       346
+      ]
+     }
+    },
+    {
+     "pool": 4,
+     "without a signal": {
+      "printed lists": [
+       46,
+       0
+      ],
+      "Way 1, both lists separate": [
+       19,
+       1
+      ],
+      "Way 2, both lists nested": [
+       0,
+       3
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       0,
+       0
+      ],
+      "Way 1, both lists separate": [
+       62,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 5,
+     "without a signal": {
+      "printed lists": [
+       33,
+       0
+      ],
+      "Way 1, both lists separate": [
+       18,
+       0
+      ],
+      "Way 2, both lists nested": [
+       2,
+       5
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       13,
+       0
+      ],
+      "Way 1, both lists separate": [
+       110,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 6,
+     "without a signal": {
+      "printed lists": [
+       86,
+       0
+      ],
+      "Way 1, both lists separate": [
+       59,
+       0
+      ],
+      "Way 2, both lists nested": [
+       7,
+       3
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       183,
+       0
+      ],
+      "Way 1, both lists separate": [
+       293,
+       0
+      ],
+      "Way 2, both lists nested": [
+       53,
+       0
+      ]
+     }
+    },
+    {
+     "pool": 7,
+     "without a signal": {
+      "printed lists": [
+       41,
+       0
+      ],
+      "Way 1, both lists separate": [
+       31,
+       0
+      ],
+      "Way 2, both lists nested": [
+       4,
+       5
+      ]
+     },
+     "shuffled types": {
+      "printed lists": [
+       245,
+       0
+      ],
+      "Way 1, both lists separate": [
+       196,
+       0
+      ],
+      "Way 2, both lists nested": [
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

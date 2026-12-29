@@ -158,6 +158,8 @@ D66 has a plan and a program for the same leads. I found no committed output of 
 
 ## Command for Chris
 
+**Updated 2026-12-29, 07:10 PST, before anybody was asked to run it.** The command below stays the same. It now also runs D75 (captions against the infraction log), and D66's check 2 has 1,000 tries. It takes about 3 to 5 minutes on a laptop, not the 24 to 39 seconds measured below. What Chris must be told stands in `results/h21/d75-log-rival-test-pools/report.md`.
+
 From the root of any clone of this repository that has `results/h21/d73-list-rule-test-pools/run.py`, with Python 3.10 or later, numpy, scipy, scikit-learn and PyYAML, and no graphics card:
 
 ```bash
