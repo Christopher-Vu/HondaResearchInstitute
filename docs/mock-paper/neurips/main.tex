@@ -80,12 +80,12 @@ activations, behaviour and frame captions with one blind model}
 \maketitle
 
 \begin{abstract}
-It is not settled which signal best sorts a driving model's simulated failures into groups with a shared cause: the model's activations, the car's logged behaviour, or a language model's descriptions of camera
+It is not settled which signal best sorts a driving model's simulated failures by shared cause: its activations, the car's logged behaviour, or a language model's descriptions of camera
 frames. We score how well each recovers Fail2Drive's known failure types, without labels, on SimLingo, TF++ and UniAD; only UniAD's test-pool outcomes stayed unseen until a pre-registered read. By the pre-registered rule
-only the descriptions rank above behaviour on all three models ($+0.048$ $[0.010, 0.114]$ on UniAD, over two types with 27 failing routes). But post hoc, behaviour scores no better than random groups on UniAD, a plain
-average of the model's own queries scores as high as the descriptions there, and no method is clearly past chance. With new traffic seeds on the same roads, locked tests show the lead on TF++ but not on SimLingo, and the
+only the descriptions rank above behaviour on all three models ($+0.048$ $[0.010, 0.114]$ on UniAD, from 27 failing routes of two types). But on UniAD, post hoc, behaviour scores no better than random groups, a plain
+average of the model's own queries scores as high as the descriptions, and no method is clearly past chance. With new traffic seeds on the same roads, locked tests show the lead on TF++ but not on SimLingo, and the
 rule also finds a TF++ lead in 160 of 200 tries with shuffled failure types, though rarely one as large. No single model shows the descriptions above the simulator's infraction log. Every scored type places an object in the
-scene, so naming the object may be enough. Retraining two planners on scenarios from the description groups passed a pre-registered closed-loop test on neither.
+scene, so naming it may be enough. Retraining on scenarios from the description groups passed a pre-registered closed-loop test on neither planner.
 % review 2026-12-28 r72, concern 517: 340 words and 24 numbers before; the verdict comes first now. No number changed. What left the abstract stands in the body: 0.078 against 0.077 and 0.029 against 0.031 (Table 3), H29's
 % and H28's intervals (Section 4.1), the 10 route pairs and the unrecorded UniAD interval against the log (Sections 3, 4.1 and 6), the finalists' fall (Section 4.2 and its bullet in Section 1), the two planners' points (Section 5).
 % The tags below were written for the longer abstract and keep its sources
