@@ -561,7 +561,7 @@ method's score is the mean over units.
 For example, a group of 40 failing routes that holds 6 of a type's 16 overlaps it by $6/50 = 0.12$. A list that opens with exactly the types, one group each, would score
 0.95 on two types and 0.70 on seven.
 % post hoc arithmetic on printed sizes (D71): 0.600 and 0.850, 0.448 and 0.820 (results/h21/d71-list-ceilings/report.md, "The ceilings, by kind of list"; corrected and checked by a second program, edbdcdd5); review 2026-12-28 r72, concern 522
-Most rows' rules cap even a perfect signal lower: at 0.60 on SimLingo and 0.85 on UniAD for separate groups, largest first, and at 0.45 and 0.82 for one tree's groups (post hoc, Table~\ref{tab:ceilings}). No score is a share of its cap, and no cap says which row has the better signal.
+Most rows' rules cap even a perfect signal lower: at 0.60 on SimLingo and 0.85 on UniAD for separate groups, largest first, and at 0.45 and 0.82 for one tree's groups (post hoc, Table~\ref{tab:ceilings}). No score may be read as a share of its cap, and no cap says which row has the better signal.
 Only the units' failing routes count, on UniAD 27 of 837, so a good group of the other 810 earns nothing, and one that cuts across types earns little.
 % second reader of r71, 2026-12-28: "earns nothing" was false for a group that cuts across types: it overlaps each of them in part, as the worked example does
 % review 2026-12-12 r21, concern 133 cost: "over the units of all three models" -> "over all three models' units", same meaning, wins back the line the moved sentence took (page 4 ends as before)
@@ -685,8 +685,8 @@ reaches it in 4 of 10{,}000 tries. So captions follow something one type's drive
 behaviour scores no better on real types there (0.072) than on made-up ones (0.078). Without four of behaviour's ten groups, which add almost nothing,
 the lead is still rare (1.4\% of the stricter shuffles reach it), but its interval includes 0 (\ci{+0.048}{-0.033}{0.126}).
 
-No such check ran on the test pools. SimLingo's lead there ($+0.038$) is within the mean leads that stricter shuffles give on four other pools ($+0.019$ to $+0.039$), but pools
-differ, so this is a reason to run the check there, not a reading of that lead. Neither test covers UniAD or new routes, or shows that the models differ (Appendix~\ref{app:h27}).
+No such check ran on the test pools. SimLingo's lead ($+0.038$) is within the mean leads of stricter shuffles on four other pools ($+0.019$ to $+0.039$), but pools
+differ, so this is a reason to run the check, not a reading of that lead. Neither test covers UniAD or new routes, or shows that the models differ (Appendix~\ref{app:h27}).
 % measured (post hoc): mean leads +0.019 to +0.031 on H28's three pools and +0.039 on H29's (results/h21/d63-dealt-units-null/results.json; results/h29/rehearsal-check/h29-matched-deal.txt; Appendix E and G); r69's concern 476 put this in Appendix G only; review 2026-12-28 r71, concern 486
 % landing of code audit r56 and the exact deal, 2026-12-28 (results/h21/code-audit-20261228-r56.md, part 7, proposals 1 and 3 by meaning; results/h29/rehearsal-check/h29-exact-deal.txt, c34713f1, run once 07:26 PST after its reading rule was public, a62ccd4a): "captions follow the types" -> "something one type's drives share, maybe the road or object", because a deal breaks everything that the pairs of one type share; "no link to a cause" -> "only by chance", because a deal leaves some pairs in place. measured, post hoc: every distinct matched deal scored once, share 0.0005 (so 4 of 10,000 stands), mean +0.0390; behaviour alone 0.0719 against 0.0781, share 0.73; without the four groups +0.0479, mean -0.0028, share 0.014, 0.05 or less, so by the fixed rule the share does not rest on those places; the interval is the list check's (results/h29/rival-places.txt). Paid for in the same paragraph, no limit lost: "which failure type" -> "which type", "``replicates''" -> "that word", "has been run on" -> "ran on", "In it ... the real types" -> "There ... real types"
 % review 2026-12-28 r69, concerns 470 and 471: "dealt into random units" was never explained; "(0.072 against 0.069)" stood beside the stricter deal but is the main deal's mean, the one that failed the check. measured, post hoc: 0.0719, matched deal mean 0.0780 and 0.0781, share 0.72 and 0.73; captions alone 0.1646 against 0.1173 and 0.1170, share 0.0004 and 0.0007 (results/h29/rehearsal-check/h29-matched-recount.txt, 78acbca2, two streams of 50,000)
@@ -736,6 +736,8 @@ mostly from one of the two units, PedestriansOnRoad (16 failing routes; captions
 RightConstruction (11; 0.03 against 0.02) the row scores like random groups
 (Section~\ref{sec:f2}). Nor is behaviour a strong rival everywhere. Post hoc, it is not shown to beat random groups on UniAD and shows no clear link to the types on H29's drives. It beats them on SimLingo, where a caption
 lead is shown on the test pool but not with five new traffic seeds; TF++'s test pool has no floor. So of these five pools only SimLingo's test pool shows a lead over a rival that beats its floor.
+% second reader of the D69 to D71 edits, 2026-12-29: the sentence above singled out SimLingo's lead while D71 says that the list rules alone favour captions there: 0.400 against 0.218 (results/h21/d71-list-ceilings/report.md, "The made-up world with ten causes")
+Even there a part of it can come from the list rules: on a made-up pool with the same type sizes, one perfect signal scores 0.40 by the captions' rules and 0.22 by behaviour's (post hoc, Appendix~\ref{app:chance}).
 % review 2026-12-28 r70, concern 477 (ii). measured, behaviour's own level, post hoc: UniAD 0.95 times the floor, 54% to 59% of random draws reach it (results/h21/chance-floor/report.md, section C); H29 0.0719 against 0.0781 over
 % all matched deals, share 0.73, and 0.0687 over the main deal, share 0.37 (results/h29/rehearsal-check/h29-exact-deal.txt); SimLingo's test pool 2.10 times the floor (dashboard/src/data/transfer.json); H28's primary pool 0.147
 % against 0.096, share 0.0001 (results/h21/d63-dealt-units-null/report.md, section 3). Leads: Section 4.1 above. Seeds 30 and 31 alone show a caption lead too (+0.056 [0.013, 0.111]), but they are part of H28's pool, not a
@@ -1084,8 +1086,7 @@ and no interval compares it with the generic one.
 So the gain is not shown to come from the caption groups.
 % measured: A1 83.7%, A0 - A1 +4.3 [-2.2, 12.7], p 0.13; A3 87.6% (results/closed-loop/score-P.json)
 On PlanT, generic data (83.7\%) gave the largest drop,
-\ci{+4.3}{-2.2}{12.7} points, but its interval includes 0 (descriptive;
-Figure~\ref{fig:loop}).
+\ci{+4.3}{-2.2}{12.7} points (descriptive; includes 0; Figure~\ref{fig:loop}).
 % measured: A0 infractions, collisions_layout 581 of 821 (results/closed-loop/score-P.json) -- tag reused from ../main.tex
 % review 2026-12-24 r50, pays for H28's lines: the paragraph on collisions with the static layout (581 of 821) moved to Appendix F, beside the per-arm counts
 % cite audit r37 P9, applied r47: arXiv 2511.07292v1 App. B, "Static objects are only included from construction scenarios, as these are the only static obstacles currently relevant in CARLA"; which objects were hit here was not checked
@@ -1174,15 +1175,16 @@ More routes alone may not mend the rule's false alarms: on made-up pools (post h
 % cut 2026-12-29 to pay for D69 and D70: "because lists of different shape can score apart with no link to failure types" stands in Section 3 (Intervals and decision rule) and in Appendix E (D67)
 % made-up data (D67, protocol 32361094 committed alone before any D67 code; second part 33da29e3, post hoc, before second.py 12864844; report and counts 9109071d): eight times the routes, 24 cells without a link (7, 5 and 2 types; lists that follow nothing or routes; 0, 1, 3 and 4 wasted places), 0 to 597 of 600 (second.json rows 3, 7, 12); no rate on a real pool
 % second reader of D67, 2026-12-28: "0\% to 99.5\% of tries" quoted a range whose top is the worst-case column (four wasted places), so the sentence now gives the reason and the condition. measured on made-up pools: at eight times the routes 12 of the 24 cells are fair enough and 12 not fair, and with none or one wasted place both kinds occur too (second.json rows 3, 7, 12; words of the plan); reason: the mean lead without a link is not 0 and equals the chance level to within 0.0007 (report.md, "Why size does not settle it")
-lowered the false-alarm rate for some lists but not others (Appendix~\ref{app:h27}).
+lowered their rate for some lists but not others (Appendix~\ref{app:h27}).
 % review 2026-12-28 r72, pays for the lines above: H29's drives drawn once, twice and three times over (62%, 29% and 14%) and the 529 of 600 tries without a reading are in Appendix E with their sources, in the paragraph on pool size
 % measured (post hoc, D65's power estimate: docs/research/experiments/d65-object-blind-captions/power.txt; results/h21/d67-rule-by-pool-size/report.md, "Beside earlier work"; Appendix E, end of the D67 paragraph); review 2026-12-28 r71, concern 492 (R-B)
-So the rate has to be measured on the pool at hand.
+So measure that rate on the pool at hand.
 % measured on made-up pools: 2 types, 10 pairs, 837 failing drives, no reading in 529 of 600 (results/h21/d67-rule-by-pool-size/report.md, The matched deal); review 2026-12-28 r71, concern 492
 % measured on made-up pools (D69): six seeds, 2 to 10 types: 32 to 40 and 40 to 80 failing pairs (results/h21/d69-smallest-usable-test/report.md, "In one sentence"; Table tab:smallest); review 2026-12-28 r72, step 3
-The next blind model should also fail on more types and pairs: on made-up pools with six seeds, the stricter shuffle needs 32 to 40 failing pairs to find, in 80\% of tries, that 30\% of the failing drives have a description naming their type, and 40 to 80 if all drives of a pair do so together (Table~\ref{tab:smallest}).
+% second reader, 2026-12-29: more types do not help the shuffle by themselves (D69 report, "What a team can take from it", 3), they bring the pairs: without Wall two Fail2Drive types hold at most 20 pairs (same report; counted again in configs/rollout/f2d-test-simlingo.manifest.json)
+The next blind model should also fail on more types, because two Fail2Drive types hold at most 20 pairs. On made-up pools with six seeds and 2 to 10 types, the stricter shuffle needs 32 to 40 failing pairs to find, in at least 80\% of tries, that 30\% of the failing drives have a description naming their type, and 40 to 80 if all drives of a pair do so together (Table~\ref{tab:smallest}).
 % design on made-up data, not run (D70): "This test would miss such a lead in about 63% to 91% of tries" (docs/research/experiments/d70-planted-causes/feasibility.md, Verdict; 120 roads, one seed, two programs); +0.050 [-0.006, 0.094] is H29's printed lead over the infraction log (results/h29/read.json); review 2026-12-28 r72, steps 4 and 5
-A test with planted causes on other roads, designed on made-up data, was not run; it would miss a lead as small as H29's $+0.050$ over the infraction log in about 63\% to 91\% of tries, so a tie there would not show equality.
+We designed but did not run a test with planted causes (objects or faults that make a drive fail) on 120 other roads. On made-up data it misses a lead as small as H29's over the infraction log ($+0.050$, itself not shown) in about 63\% to 91\% of tries, so a tie would not show equality.
 \paragraph{Limits.}
 The blind test rests on two UniAD units whose 27 failing routes, among 837 failures, come from at most 10 route pairs, and its ties still allow activation leads of up to 0.138 and 0.160.
 None of the final table's 42 intervals is corrected, two exclude 0 by only 0.002, and post hoc checks add more (63 reported, at least ten not). One outside language model describes the frames, may have seen Fail2Drive's paper in training and wrote both targeted
@@ -1477,8 +1479,10 @@ the data.
 The rows also differ in the rules for their lists, and these rules cap the score. Table~\ref{tab:ceilings} gives the caps for a perfect signal, one that knows the type of every failing drive. It uses printed sizes only and scores no real list, so it is none of the 63 post hoc checks of
 Section~\ref{sec:discussion}, and it changes no locked word (\code{results/h21/d71-list-ceilings/report.md}). With seven types one tree has the lowest cap, because its first group holds at least half of all failing drives and its ten places run out.
 
-The way a list is built moves the score below the cap too. Take a made-up pool with ten causes, the types among them, and a signal that knows all ten. The steps of the caption row and of the infraction log then score 0.40 on SimLingo and 0.15 on UniAD. Those of \code{query-mean} and \code{img-mean} score 0.29 to 0.33 and 0.065 to 0.21,
-depending on how equal merges are ordered, and those of B3-behaviour 0.22 and 0.03, the last because of a small scaling detail. So a lead between rows whose lists are built in different ways, the captions' lead over behaviour included, is not by itself a sign of a better signal. How much of any real lead comes from this is not measured, and no real pool looks like this one.
+The way a list is built moves the score below the cap too. Take a made-up pool with ten causes (the types, and the other failures cut into equal parts) and a signal that knows all ten. The steps of the caption row and of the infraction log then score 0.40 on SimLingo and 0.15 on UniAD. Those of \code{query-mean} and \code{img-mean} score 0.29 to 0.33 and 0.065 to 0.21,
+depending on how merges of equal cost are ordered. With tiny noise to order them (1{,}000 draws) the means are 0.30 and 0.21, but on UniAD the middle 95\% of draws run from 0.05 to 0.53. Those of B3-behaviour score 0.22 and 0.03 (the 0.03 hangs on a small scaling detail), those of m23 and m40 0.26 and 0.14, and B7-pool's 0.55 on both.
+% ranges: report.md, "The made-up world with ten causes"; 224 mixes: 24 (results.json, tfpp, "softer number") and 200 (second.json, tfpp-softer, 0 with the tree ahead)
+On TF++, over the type sizes tried, the caption steps score 0.35 to 0.65, those of \code{query-mean} and \code{img-mean} 0.25 to 0.40 and those of B3-behaviour 0.12 to 0.50; the caption steps are ahead of \code{query-mean}'s and \code{img-mean}'s in all 224 mixes of sizes. So a lead between rows whose lists are built in different ways, the captions' lead over behaviour included, is not by itself a sign of a better signal. How much of any real lead comes from this is not measured, and no real pool looks like this.
 
 \begin{table}[h]
 \centering
@@ -1498,7 +1502,7 @@ May overlap, drives may stay out & B7-pool & Not by size & 0.700 & 0.750 & 0.950
 \vspace{4pt}
 \caption{The highest primary-unit score that a list of each kind could reach with a perfect signal. \textbf{These are limits of list rules, not goals, and no score may be read as a share of them:} a list gets there only by keeping the counted types apart and throwing all other failures together, and no row is told which types count.
 They do not say which row has the better signal. On SimLingo and UniAD two numbers mean that the limit lies between them. On TF++ they are the ends that a search over the possible sizes of its types found, because the real sizes are not public, and all rows but the captions grouped more failures there than are scored.
-Only the prompt asks the caption row to place every drive; leaving out up to 19 drives on SimLingo or 668 on UniAD would not change its limit. The limits for one tree assume that no two merges cost exactly the same; without that, SimLingo's is 0.547.}
+Only the prompt asks the caption row to place every drive; leaving out up to 19 drives on SimLingo or 668 on UniAD would not change its limit. The limits for one tree assume that no two merges cost exactly the same; without that, SimLingo's is 0.547. They and the caption row's on TF++ also assume that no type is split between groups. For one tree a search that split types found nothing better, which is no proof. B7-pool's limits assume a learned direction for each type, which was not checked.}
 \label{tab:ceilings}
 \end{table}
 
@@ -2009,13 +2013,17 @@ as econometrics advises: simulate data like one's own with no effect in it, and 
 % measured on made-up pools only (D69, plan 3f515ac9 committed alone before its program; first program 800 pools a cell, second program and the link that goes with the pair 1,600): results/h21/d69-smallest-usable-test/report.md, "The table for an appendix", "If the link goes with the pair", "The pools that this study has" and "False alarms"; review 2026-12-28 r72, step 3
 % UniAD's size: no reading in 701 of 800; H29's printed totals: 424 of 800 = 53% and 31%, 93% and 66%; SimLingo's: 92% and 66%; false alarms 3,354 of 68,316 readable tries. No look at H28's pool and no drive of H29 opened, so the count of 63 stays, by the rule of the D67 paragraph above
 \paragraph{How many failing pairs does the matched deal need? (D69, post hoc, made-up data)}
-Like D67, D69 uses made-up pools only, so it is none of the 63 checks either. The captions there have a link to the failure types that we set, and the rival has none.
+Like D67, D69 uses made-up pools only, so it is none of the 63 checks either. A pair \emph{fails} if at least one of its generalisation drives fails. The matched deal \emph{says yes}, or finds a link, when the real lead is among the top 5\% of its deals. It gives \emph{no reading} when more than a third of the pairs
+have no pair of another type that fails equally often, or when too few different deals exist. The captions there have a link to the failure types that we set, and the rival has none.
 A \emph{30\% link} means that 30\% of the failing drives have a description that names their type. It can come in two ways: each drive draws on its own, or all failing drives of 30\% of the pairs name their type and those of the other pairs never do.
 Which way is nearer to real captions was not measured, so Table~\ref{tab:smallest} gives both. With six traffic seeds a 30\% link needs 32 to 40 failing pairs in the first case and 40 to 80 in the second.
 
-Pools with the printed totals of our own tests are smaller. At UniAD's (two types, 10 pairs) the matched deal gives no reading in 88\% of tries, so a missing yes there means ``not read'' and not ``no link''. At H29's (five types, 16 pairs) it finds a 30\% link in 53\% of tries in the first case and
-31\% in the second, and at those of SimLingo's test pool (seven types, 32 pairs) in 92\% and 66\%. Without a link it says yes in 4.9\% of the tries that it can read, but it is right by construction in these pools, so this does not show that it is safe on a real one.
-A yes says that a lead goes with the types, not that captions are the better method. % measured: 43 of 45 smallest sizes the same, the other two one step lower (three seeds, 5 types, 30%: 32; six seeds, 2 types, 50%: 20); the writer had read the first program and the report (D69 report, Checks); the pair-linked table is from second.py alone (same report, "If the link goes with the pair")
+Pools with the printed totals of our own tests have 10 to 32 failing pairs. At UniAD's (two types, at most 10 pairs, made up with 10) the matched deal gives no reading in 88\% of tries, so a missing yes there mostly means ``not read'' and not ``no link''. At H29's (five types, 16 pairs) it finds a 30\% link in 53\% of tries in the first case and
+31\% in the second, and at those of SimLingo's test pool (seven types, 32 pairs) in 92\% and 66\%. So at H29's size a missing yes would show little, and none of this says how strong the link in H29's real captions is. Without a link it says yes in 4.9\% of the tries that it can read, but it is right by construction in these pools, so this does not show that it is safe on a real one.
+A yes says that a lead goes with the types, not that captions are the better method.
+% counted: three types with 10 pairs, thirteen others with 5 (D69 report, "What a team can take from it"; counted again on 2026-12-29 in configs/rollout/f2d-test-simlingo.manifest.json)
+Fail2Drive itself holds few pairs: without Wall, its two largest types have 20, its five largest 40 and its ten largest 65.
+% measured: 43 of 45 smallest sizes the same, the other two one step lower (three seeds, 5 types, 30%: 32; six seeds, 2 types, 50%: 20); the writer had read the first program and the report (D69 report, Checks); the pair-linked table is from second.py alone (same report, "If the link goes with the pair")
 A second program, whose writer had read the first, finds 43 of the 45 smallest numbers for the first case again and the other two one step lower; the second case comes from that program alone (\code{results/h21/d69-smallest-usable-test/report.md}).
 
 \begin{table}[h]
@@ -2532,8 +2540,8 @@ sample of PlanT's released training set, is a different kind of control.
         H28's interval still allows a lead of 0.06, so it is not evidence of no
         lead. Both reuse the test pools' routes, and UniAD has had no such test.
   % D71 (tags at Table tab:ceilings, Appendix C); D70 not run: docs/research/experiments/d70-planted-causes/feasibility.md
-  \item \textbf{Lists built by different rules.} The rows' rules for their lists cap the score at different heights and, with the same perfect signal, give different scores on a made-up pool (Appendix~\ref{app:chance}, post hoc).
-        So a lead between rows of different kinds, Finding~1's included, is not by itself a sign of a better signal, and how much of it comes from the rules is not measured. A fair test would give every row the same number of groups, order and cover rule.
+  \item \textbf{Lists built by different rules.} The rows' rules for their lists set different upper limits on the score and, with the same perfect signal, give different scores on a made-up pool (Appendix~\ref{app:chance}, post hoc).
+        So a lead between rows of different kinds, Finding~1's included, is not by itself a sign of a better signal, and how much of it comes from the rules is not measured. A fair test would give every row the same number of groups, the same order, and one rule on whether a drive may stay out or be in two groups.
   \item \textbf{Many intervals, none corrected.} The final table holds 42
         intervals. Two cells exclude 0 by
         only 0.002 (B3-infraction's lower end and m23's upper end on UniAD's
