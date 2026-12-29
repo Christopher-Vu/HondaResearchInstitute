@@ -559,7 +559,10 @@ two sets is the size of their intersection over the size of their union. A
 method's score is the mean over units.
 % review 2026-12-28 r71, concern 490 (R-A): worked example and the best possible list, arithmetic only: 6 / (40 + 16 - 6) = 0.12; disjoint types found one after another give (11 - r) / 10 at rank r, so 19/20 = 0.95 for two and 49/70 = 0.70 for seven
 For example, a group of 40 failing routes that holds 6 of a type's 16 overlaps it by $6/50 = 0.12$. A list that opens with exactly the types, one group each, would score
-0.95 on two types and 0.70 on seven. Only the units' failing routes count, on UniAD 27 of 837, so a good group of the other 810 earns nothing, and one that cuts across types earns little.
+0.95 on two types and 0.70 on seven.
+% post hoc arithmetic on printed sizes (D71): 0.600 and 0.850, 0.448 and 0.820 (results/h21/d71-list-ceilings/report.md, "The ceilings, by kind of list"; corrected and checked by a second program, edbdcdd5); review 2026-12-28 r72, concern 522
+Most rows' rules cap even a perfect signal lower: at 0.60 on SimLingo and 0.85 on UniAD for separate groups, largest first, and at 0.45 and 0.82 for one tree's groups (post hoc, Table~\ref{tab:ceilings}). No score is a share of its cap, and no cap says which row has the better signal.
+Only the units' failing routes count, on UniAD 27 of 837, so a good group of the other 810 earns nothing, and one that cuts across types earns little.
 % second reader of r71, 2026-12-28: "earns nothing" was false for a group that cuts across types: it overlaps each of them in part, as the worked example does
 % review 2026-12-12 r21, concern 133 cost: "over the units of all three models" -> "over all three models' units", same meaning, wins back the line the moved sentence took (page 4 ends as before)
 Pooled scores are a fixed mean over all
@@ -1463,6 +1466,38 @@ The caption row's per-unit scores on UniAD, 0.11 and 0.03, average to at most
 numbers come from one grouping run, while the row's score is the median over runs
 of each run's unit mean. This was read in the code and is not yet confirmed on
 the data.
+
+% post hoc arithmetic on printed sizes (D71, plan 1a681c23 committed alone before any program; second program after its own plan 5af381a1): results/h21/d71-list-ceilings/report.md, "The ceilings, by kind of list", "The made-up world with ten causes", "Must a caption list place every drive?" and "How sure is this?"; answers concern 522 of review 2026-12-28 r72. Sizes: results/h21/rescore-final/simlingo/score.json; docs/research/comparison-table.md:5-8 and :64-65. TF++'s caption range is the corrected one (0.65 to 0.72)
+% count: no list of a real row was opened or scored, so it is none of the 63 (the rule of the D67 paragraph, Appendix E)
+% the made-up world: 0.400 and 0.150 (captions), 0.299 and 0.210, 0.18 or 0.065 (query-mean, img-mean), 0.218 and 0.031 (B3-behaviour); B3-behaviour's 0.031 hangs on a scaling detail (report, "What the numbers show", 5)
+\paragraph{The highest score that each kind of list can reach (post hoc arithmetic).}
+The rows also differ in the rules for their lists, and these rules cap the score. Table~\ref{tab:ceilings} gives the caps for a perfect signal, one that knows the type of every failing drive. It uses printed sizes only and scores no real list, so it is none of the 63 post hoc checks of
+Section~\ref{sec:discussion}, and it changes no locked word (\code{results/h21/d71-list-ceilings/report.md}). With seven types one tree has the lowest cap, because its first group holds at least half of all failing drives and its ten places run out.
+
+The way a list is built moves the score below the cap too. Take a made-up pool with ten causes, the types among them, and a signal that knows all ten. The steps of the caption row and of the infraction log then score 0.40 on SimLingo and 0.15 on UniAD. Those of \code{query-mean} and \code{img-mean} score 0.29 to 0.33 and 0.065 to 0.21,
+depending on how equal merges are ordered, and those of B3-behaviour 0.22 and 0.03, the last because of a small scaling detail. So a lead between rows whose lists are built in different ways, the captions' lead over behaviour included, is not by itself a sign of a better signal. How much of any real lead comes from this is not measured, and no real pool looks like this one.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{0.26\linewidth}L{0.18\linewidth}L{0.135\linewidth}lll@{}}
+\toprule
+Kind of list & Rows & Order & SimLingo & TF++ & UniAD \\
+\midrule
+Separate, at most 10 groups, every drive in one & \code{caption} & Largest first & 0.600 & 0.65--0.72 & 0.850 \\
+Nested, one tree & \code{query-mean}, \mbox{\code{img-mean}}, B3-behaviour & Cut order & 0.448 & 0.49--0.58 & 0.820 \\
+Nested, two trees in turn & m23, m40 & Both cut orders & 0.626--0.675 & 0.65--0.68 & 0.852--0.856 \\
+One group per type of infraction, may overlap & B3-infraction & Largest first & 0.616--0.700 & 0.65--0.72 & 0.852--0.854 \\
+May overlap, drives may stay out & B7-pool & Not by size & 0.700 & 0.750 & 0.950 \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{The highest primary-unit score that a list of each kind could reach with a perfect signal. \textbf{These are limits of list rules, not goals, and no score may be read as a share of them:} a list gets there only by keeping the counted types apart and throwing all other failures together, and no row is told which types count.
+They do not say which row has the better signal. On SimLingo and UniAD two numbers mean that the limit lies between them. On TF++ they are the ends that a search over the possible sizes of its types found, because the real sizes are not public, and all rows but the captions grouped more failures there than are scored.
+Only the prompt asks the caption row to place every drive; leaving out up to 19 drives on SimLingo or 668 on UniAD would not change its limit. The limits for one tree assume that no two merges cost exactly the same; without that, SimLingo's is 0.547.}
+\label{tab:ceilings}
+\end{table}
 
 \section{Selection inside SimLingo (post hoc)}
 \label{app:inflation}
@@ -2444,6 +2479,9 @@ sample of PlanT's released training set, is a different kind of control.
         % review 2026-12-28 r68, concerns 455, 456 and 464: results/h29/rival-places.txt; docs/research/comparison-table.md:72-77; results/h29/read.json; results/h28/read-s27-31.json; top-10: results/h21/d48-h28-metric-interval/report.md:79, results/h21/d53-h28-run-count/report.md:191 (looks 9 and 18, no new look)
         H28's interval still allows a lead of 0.06, so it is not evidence of no
         lead. Both reuse the test pools' routes, and UniAD has had no such test.
+  % D71 (tags at Table tab:ceilings, Appendix C); D70 not run: docs/research/experiments/d70-planted-causes/feasibility.md
+  \item \textbf{Lists built by different rules.} The rows' rules for their lists cap the score at different heights and, with the same perfect signal, give different scores on a made-up pool (Appendix~\ref{app:chance}, post hoc).
+        So a lead between rows of different kinds, Finding~1's included, is not by itself a sign of a better signal, and how much of it comes from the rules is not measured. A fair test would give every row the same number of groups, order and cover rule.
   \item \textbf{Many intervals, none corrected.} The final table holds 42
         intervals. Two cells exclude 0 by
         only 0.002 (B3-infraction's lower end and m23's upper end on UniAD's
