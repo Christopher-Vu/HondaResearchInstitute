@@ -27,7 +27,9 @@ All counts and fetches ran on 2026-12-29 between 00:00 and 01:17 PST. The counts
 
 ## First screening, by title and abstract
 
-Two language models of one family read all 437 papers, each alone. The plan prefers two families, but only one was at hand.
+Two language models of one family read all 437 papers, each alone.
+
+**Correction, 2026-12-29 01:29 PST.** An earlier version of this log said that only one model family was at hand. That was not checked, and it was wrong: a model of a second family can be used. The plan asks for readers of two families if that is possible. So a third reader of the second family now screens all 437 papers in the same way, and a paper goes on to the full text if **any** of the three does not say out. This can only add papers. The full-text round had been started and was stopped after a few minutes, before any answer was settled. From here on, reader B is the model of the second family. The numbers below are those of the first two readers and will be extended.
 
 | Reader A | Reader B | Papers |
 |---|---|---:|
