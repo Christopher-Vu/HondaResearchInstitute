@@ -49,8 +49,8 @@ Last updated: 2026-12-29 PT 08:25 (D75: the one command for Chris now also compa
   A3-llm short in one group; audit passed, 0 violations (`results/closed-loop/r2/arms-manifest.md`).
 - **A0 practice drives** (plan v2 3.6, dose-independent): 70 practice routes x seeds 601-610, 20 A40 jobs
   (44038833-918), `$S/r2/practice/A0/s60N` (VARIANTS row 13).
-  Dec 29 ~07:00: seeds 601, 605, 606, 607 complete (70/70); s608 66, s609 68, s610 23 (running; 610-2 queued). The 6 jobs for
-  seeds 602-604 (44038835/37/38/39/42/43) hung on nodes n0210/n0274/n0275 with empty logs (still at 4 h); cancel and
+  Dec 29 ~09:00: seeds 601 and 605-610 complete (70/70). The 6 jobs for
+  seeds 602-604 (44038835/37/38/39/42/43) hung on nodes n0210/n0274/n0275 with empty logs (still at 6 h); cancel and
   resubmit with `--exclude` of those nodes awaits Chris (auto mode blocked the scancel).
 - Open for Chris: the dose; whether A2 < A1 sits inside the Holm family (plan v2 §5 says "also", brief §8 put it
   in); whether round 2 continues at all given the schedule (Dec 31 test read is not reachable).
