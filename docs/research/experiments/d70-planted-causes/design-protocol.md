@@ -116,3 +116,17 @@ Limits are rounded up to whole drives. With 12 roads and one seed the old rule i
 This plan, then `results/h21/d70-planted-causes/design.py` with `tests/test_d70_design.py`, then the runs, then `design.json` and `design-report.md`. The test checks the review's numbers for the pilot (93%, 47%, 46%, 11%, 70%), the drives of the old plan, the exact pilot against random draws, the score against the study's own scorer, and the failure rates of the made-up world. At most two processes, in parts of about two minutes. Time (guess): 40 minutes.
 
 The review asks for two programs by two writers. This is one. A second writer still has to rebuild it before anything is locked.
+
+## Second part, written after the first part's numbers were seen (2026-12-28, 21:05 PST)
+
+Everything above stays as it was. The first part ran once, from 20:41 to 21:04 PST. Three things in its numbers need a check that the plan did not have. All three are **post hoc** and change none of the readings fixed above.
+
+1. **The third condition.** In the stress case (the log has only six texts, and neither signal knows the causes) the rule names the log in 5.5% of tries at 120 roads with 3 causes, and in 76% at 240 roads. So a larger test makes this error worse. The plan's third condition is meant to catch it, and point 9 left it out. Now it is simulated in a small form: 100 deals in place of 1,000, 200 draws for each standard error, 100 tries a case, width as made up. A **deal** hands the visible and the hidden causes out to the roads again at random, the same for both models, while the lists stay. A try is **blocked** if the rule names a side on the visible half in more than 5 of the 100 deals.
+   - Cells: 120 roads with 4 causes, 200 roads with 4 causes, 200 roads with 3 causes, one seed each.
+   - Cases: the stress case. Both signals with link 0.6 and lists of the same shape. The captions' links for +0.09 and +0.165 from the first part against a log that knows 0.5 and 0.3 of the causes and has the six texts for the rest.
+   - Printed: tries blocked, the mean share of deals in which the rule fires, tries in which the captions are named and not blocked, and tries in which the log is. No word is attached. With 100 tries, a rate near 50% is known to about 10 points.
+   - **Expected (guess):** the third condition blocks nearly every stress try where the rule fires often. Then it also blocks the test if the log has few texts, though the captions really lead.
+2. **A cause that works on one model only.** The rule "added up" adds the drives of both models, so such a cause can stay. Printed for each pilot: the exact chance that a cause stays if it fails 60% of drives on one model and does nothing on the other, the larger of the two ways round.
+3. **Four causes a half in place of three.** With 4 causes the main test finds +0.09 far more often than with 3. So the report also gives the cheapest design if the pilot has to keep 4 causes a half (at least 80% of tries, in both worlds) and the main test is read with 4 causes only. This choice was made after the power with 3 and with 4 causes was seen.
+
+The program gets these parts added. The first part's functions and random numbers stay the same, and its counts in `design.json` are not run again, but for the pilot table, which takes five seconds and gets two new columns.
