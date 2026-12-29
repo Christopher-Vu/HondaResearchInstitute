@@ -153,3 +153,23 @@ The first seven cases of the second part ran on 2026-12-28 until 21:10 PST. Then
 If neither way does both for +0.165, the report says that the plan's rule has to be repaired before any drive is asked for. With 200 tries, 80% is known to about 6 points and 5% to about 3.
 
 **Expected (guess):** the third condition also blocks most real leads of +0.165 over an ordinary log, because a list that follows the causes has another shape than one that does so less, and the deals show that shape. The second way lets them through. It stops the case where neither signal knows anything, but it may miss the one where both know equally much.
+
+## Fourth part: a second program by a second writer (planned 2026-12-28, 23:45 PST)
+
+The review asks for two programs by two writers. A third agent, who did neither the design nor the paper check, writes `results/h21/d70-planted-causes/second.py` from the text of this plan. It has read the plan, the report and the list of constants at the top of `design.py`, and none of that file's functions. So the code is blind and the expected numbers are not. Where the plan leaves a choice open, the second program makes its own and names it.
+
+**What is counted again** (one traffic seed, made-up data only):
+
+1. **Pilot, 12 roads.** The old rule and "added up", with 4 and 6 candidates a half: exact at 60% and 50%, and 20,000 tries in the harder world. Also the chance that a useless cause stays, and one that works on one model only.
+2. **Main test, 120 and 200 roads, 3 and 4 causes a half,** 1,000 tries a cell, both widths: the four cases without a lead, the six-text log, and leads of +0.05, +0.09 and +0.165.
+3. **The third condition,** 100 tries with 100 deals: a real lead of +0.165 over an ordinary log on 120 roads with 3 and with 4 causes.
+4. **"Beats the deals",** in every try of point 2, now with 1,000 deals and at both widths. The report left both open. At the wide width the measured lead carries the extra luck and the deals do not, because on real data nobody could add it to them. The case where both signals know 60% and the log has six texts for the rest is added.
+
+**Two things that nobody has counted yet, both chosen before their numbers are seen:**
+
+5. **The log knows the object.** CARLA's message names the type of the object that was hit. So the log may name a visible cause far more often than the guessed 50%. Two cases: the log at 0.9 against captions at 0.5 and at 0.7. Printed: how often the log is named.
+6. **Causes that work less well.** The Fail2Drive paper and TFv6's own page print how often the two models succeed on new scenarios: 56.7% and 70.7%. So on average they fail in 43.3% and 29.3%, and not in 60%. Printed: the exact chance that each pilot of point 1 passes at those two rates, and at 60% on HiP-AD with 45% on TFv6.
+
+**How to read it, fixed now.** A rate **agrees** if the two programs differ by at most 4 points, or if the 95% interval of the difference contains 0. A **decision holds** if both programs put the rate on the same side of the plan's line (80% for passing and finding, 5% for false calls). If a rate does not agree, the report says so and names the open choice that explains it, if one does. The design that is recommended must meet the lines of "How to read it" above in both programs. For "beats the deals" the lines are those of the third part.
+
+**Expected (guess):** the pilot's exact numbers agree to a tenth of a point. The main test agrees within 4 points. With the log at 0.9 the log is named nearly always against captions at 0.5 and often against 0.7. At the published average rates no pilot passes.
