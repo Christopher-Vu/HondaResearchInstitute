@@ -151,3 +151,10 @@ I chose world B's p from one scratch program that printed only the mean L0 of 30
 3. SimLingo: `neither above` 75%. TF++: `neither above` 55%, a word for captions 40%.
 4. False winners in the printed form: more than 25 of 1,000 for one of the two rows on at least one pool, 70%.
 5. The log scores higher in way 1 than as printed on SimLingo and TF++: 75%.
+
+## Note: noise in world A of the trial (2026-12-29, 06:30 PST, before any count of the trial and before any test pool was read)
+
+Found while the trial program was written. No made-up pool of the trial had been counted. One made-up folder had gone through the program, to see that it runs.
+
+- **World A's noise is 0.1 and not 0.5.** In world A the captions see the kinds as zeros and ones. Two kinds then lie 1.4 apart, and noise of 0.5 in nine numbers moves two drives apart by about 2.1. The captions would lose most of what the log knows, and world A asks what happens when both rows know the same. Noise of 0.1 moves them by about 0.4. The other worlds keep 0.5, because names lie about 4.2 apart there.
+- Nothing else changes: the lines, the counts and the two limits stay.
