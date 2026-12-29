@@ -60,6 +60,8 @@
 \newcommand{\dci}[3]{\begin{tabular}[t]{@{}c@{}}$#1$\\[-1pt]{\scriptsize$[#2, #3]$}\end{tabular}}
 % \dcib: the same, bold, for an interval that excludes 0
 \newcommand{\dcib}[3]{\begin{tabular}[t]{@{}c@{}}$\boldsymbol{#1}$\\[-1pt]{\scriptsize$\boldsymbol{[#2, #3]}$}\end{tabular}}
+% the same, with the mark for a cell on other TF++ routes (Table tab:final)
+\newcommand{\dcia}[3]{\begin{tabular}[t]{@{}c@{}}$\boldsymbol{#1}$\rlap{\textsuperscript{a}}\\[-1pt]{\scriptsize$\boldsymbol{[#2, #3]}$}\end{tabular}}
 % \checkitem{heading}: a checklist item heading that cannot end a page (review 2026-12-24 r51: item 11's
 % heading stood alone at the foot of page 27). After the heading, \nobreak and \@nobreaktrue remove the
 % break before the question, as LaTeX does after a section heading; the question's \item resets the flag and
@@ -1259,7 +1261,7 @@ Row & Primary & All rule & Named & Primary & All rule & Named \\
 \midrule
 \code{caption}
   & \dcib{+0.048}{0.010}{0.114} & \dcib{+0.059}{0.026}{0.114} & \dcib{+0.083}{0.031}{0.163}
-  & \dcib{+0.065}{0.030}{0.095}\textsuperscript{a} & \dcib{+0.066}{0.033}{0.100}\textsuperscript{a} & \dcib{+0.108}{0.040}{0.177}\textsuperscript{a} \\
+  & \dcia{+0.065}{0.030}{0.095} & \dcia{+0.066}{0.033}{0.100} & \dcia{+0.108}{0.040}{0.177} \\
 \code{query-mean}
   & \dci{+0.049}{-0.006}{0.138} & \dci{+0.025}{-0.011}{0.089} & \dci{+0.006}{-0.012}{0.049}
   & \dci{+0.010}{-0.019}{0.039} & \dci{-0.000}{-0.025}{0.025} & \dci{+0.029}{-0.026}{0.090} \\
@@ -1290,7 +1292,7 @@ score. Pooled columns include SimLingo and TF++, whose outcomes had been read.
 % review 2026-12-28 r72, concern 523: the caption said so, but the cells carried no mark
 they come from scoring files that use TF++'s reproduced-pair
 routes, and the source notes that activation numbers in those files differ
-slightly from the other pooled columns, so the routes differ. The B3-behaviour
+slightly from the other pooled columns. The B3-behaviour
 score in the last line belongs to the other pooled cells; the caption cells'
 own baseline is not printed, and how much the two route sets change any pooled
 cell has not been measured.}
