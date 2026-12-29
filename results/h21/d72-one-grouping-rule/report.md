@@ -115,7 +115,7 @@ The full table is at the end. Each alternative changes one choice of the main ru
 - **A3, no groups of one drive:** the headline is `cannot tell` with set 1. With set 2 alone it reads `most of the lead goes`, with the clause that more than half is not shown for other pairs, because C is 54% of the lead there and 49% in the main rule. The two sets differ, so the word is `cannot tell`. The plan guessed that groups of one drive cost behaviour places, so that A3 would help it. On P5 the opposite holds at the point: behaviour's rebuilt list scores 0.157 without them and 0.171 with them. A3 leaves out 4, 3 and 1 of behaviour's drives on P5, P3 and P2, 1 of m40's on each pool, and none of the other rows'.
 - **A4, the opposite order of equally large groups:** the headline reads `most of the lead goes` with set 1 (56%, not shown for other pairs) and `no lead to read` with set 2, whose lead is then +0.040 [-0.002, 0.094]. The two sets differ, so the word is `cannot tell`.
 
-So the share of the headline lead that goes lies between 44% and 56% in every version that has a lead to read. The middle draw of the change is also higher than its point (+0.030 with both sets, beside +0.025 and +0.023). That is why a small choice can change the word of one set, and why no version settles it.
+So the share of the headline lead that goes lies between 44% and 56% in every version that has a lead to read. That is why a small choice can change the word of one set, and why no version settles it. The middle draw of the change is also higher than its point (+0.030 with both sets, beside +0.025 and +0.023).
 
 ## The order-free score, over B3-behaviour only
 
