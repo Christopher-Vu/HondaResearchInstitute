@@ -264,3 +264,11 @@ The second reader left the seven guesses as they were. The seventh is not blind 
 | Names of pools and fields, ids as text, the public number of groups and descriptions | They were not in the plan. All files, folders and line numbers of the first version agree with the scripts | Neither |
 
 **Looked at and left as it was.** UniAD gets `cannot tell` in every case, and its numbers go into the paper all the same. With six groups an L1 that is not above 0 counts and one above 0 does not (down, and wrong in at most 16% of the tries with 40 such pools or more at the sizes of SimLingo and TF++). TF++ must pass four intervals and SimLingo two (down for TF++). No bad word is held back (down). The totals that UniAD still prints do not give its two parts, because each new list brings two new unknown numbers and one mean of them. The dealt words depend on how the failing pairs lie, so they are not printed for it.
+
+## Note after the check of the program (2026-12-29, 05:46 PST, before any test pool was read)
+
+The plan above stays as it was. The check itself stands in `results/h21/d73-list-rule-test-pools/report.md`, section "The second reader's check". I compared the table "What each word changes in the paper" with every word that the program can print. All its sentences stand in the paper today. Three things were not said:
+
+- **A pool that stops has no line in the table.** The program prints `stopped, nothing is printed` if D66's gate or check 1 or 5 fails, or if it crashes on that pool. This is not `cannot tell`. No sentence about that pool changes, and the two sentences that say "is not measured" stay true for it. The report names the pool and the reason.
+- **Two sentences depend on an interval for which the program prints no word:** UniAD's two L1, and L0 of version a on TF++. Only the printed lower end tells whether it lies above 0. The program writes `-0.000` for an end just below 0 and `0.000` for one just above. An end of exactly 0 is not above 0 and would print as `0.000` too. In 240 made-up pools of UniAD's size, 34 of 720 lower ends of L0 and L1 printed as one of the two, and none was exactly 0.
+- **The time was too low for D66's part.** On this laptop it took 31 and 33 seconds for three made-up pools and not about 20, and D73's part added 5. The limit of 30 minutes stays.
