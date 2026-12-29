@@ -130,3 +130,26 @@ Everything above stays as it was. The first part ran once, from 20:41 to 21:04 P
 3. **Four causes a half in place of three.** With 4 causes the main test finds +0.09 far more often than with 3. So the report also gives the cheapest design if the pilot has to keep 4 causes a half (at least 80% of tries, in both worlds) and the main test is read with 4 causes only. This choice was made after the power with 3 and with 4 causes was seen.
 
 The program gets these parts added. The first part's functions and random numbers stay the same, and its counts in `design.json` are not run again, but for the pilot table, which takes five seconds and gets two new columns.
+
+## Third part, written after the second part's numbers were seen (2026-12-28, 22:58 PST)
+
+The first seven cases of the second part ran on 2026-12-28 until 21:10 PST. Then the work stopped, and another agent ran the last five from 22:54 to 22:57 PST with the same program. Everything above stays as it was. This part is **post hoc** too.
+
+**What was seen.** If the log has only six texts for the drives whose cause it does not name, the third condition blocks 96 to 100 of 100 tries with a real lead of +0.165. So the condition that should stop a false winner stops the real one. The second part did not ask what happens with a real lead over a log with ordinary texts. Without that number nobody can say if the plan's full rule ever names a winner.
+
+**What is added.** The same simulation, with 200 tries a case in place of 100 (the first 100 are the same tries), 100 deals, and the width as made up.
+
+1. **Cells:** the three of the second part, and 120 roads with 3 causes. One seed each.
+2. **Cases:** the four of the second part, and three more. A real lead of +0.09 and of +0.165 over a log with ordinary texts. And both signals with link 0.6, while the log has the six texts for the rest. There both signals know equally much, so each name is a false call.
+3. **A second way to read the same deals,** taken from D63, where the study used it on real lists. It asks if the lead is larger than what the deals give, and not if the rule fires in the deals. A named side **beats the deals** if at most 2 of the 100 deals give that side a lead as large as the real one. This is a candidate to take the place of the third condition. It is not chosen here for a real test.
+
+**How to read it, fixed now.** For each of the two ways:
+
+| Reading | Holds if |
+|---|---|
+| **Stops false names** | in each cell and each of the three cases without a lead, a side is named and let through in at most 5% of tries |
+| **Lets a real lead through** | in each cell, the captions are named and let through in at least 80% of tries. Given apart for +0.09 and +0.165, and for the ordinary log and the log with six texts |
+
+If neither way does both for +0.165, the report says that the plan's rule has to be repaired before any drive is asked for. With 200 tries, 80% is known to about 6 points and 5% to about 3.
+
+**Expected (guess):** the third condition also blocks most real leads of +0.165 over an ordinary log, because a list that follows the causes has another shape than one that does so less, and the deals show that shape. The second way lets them through. It stops the case where neither signal knows anything, but it may miss the one where both know equally much.
