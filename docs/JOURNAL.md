@@ -3,6 +3,15 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-29 — One command for Chris: does the caption lead on the test pools survive one list rule? (D73, not run yet)
+
+- **What it is.** D72 showed on fresh SimLingo drives that the captions' lead over behaviour cannot be told apart from the way the two lists of groups are built. The study's main finding sits on three other sets of drives, the test pools, and only Chris has their files. D73 is a locked plan and one command that he can run without a graphics card. It runs D66's checks first, so one run answers both requests. **No real test pool was read, and nothing was sent to Chris.**
+- **What was found on made-up drives** (12,039 made-up pools, measured). A critic found that lists which only keep the two drives of one road together, and know no failure type, still kept their lead under both list rules in 184 of 200 pools of SimLingo's size. So a kept lead counts as support only with a second check, which cuts this to 5 of 200.
+- **A bad word would say little on SimLingo.** Captions that truly lead by about the printed size still lost their lead under both rules in 138 and 53 of 200 pools of that size, and in 17 and 2 of 200 at TF++'s size. UniAD is too small for any word.
+- **Checked twice.** A second agent wrote a second program from the plan alone, and every word agreed. It broke made-up files in 544 ways, and nothing private was ever printed. It repaired one fault in the trial: UniAD's lines could never give one of the words.
+- **Chris must know before he runs it:** the program opens the descriptions of the failing drives, which D66 does not. It prints none of them.
+- The report is `results/h21/d73-list-rule-test-pools/report.md`.
+
 ## 2026-12-29 — The mock paper says that signal and list rule cannot be told apart on H28's drives
 
 - **D72 is in the mock paper.** The abstract, Section 4.1 and the discussion now say that captions and behaviour list their groups by different rules, and that no test tells a better signal from a better list. Appendix C has both ways of making the lists alike, with a table. The paper has 41 pages, and the main text still ends on page 9.
