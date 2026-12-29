@@ -449,7 +449,7 @@ def same_as_d66(board: Board, as_read: dict) -> None:
 
 def pool_text(name: str, files: dict, found: dict | None) -> str:
     if found is None:
-        return f"{name}: stopped, nothing is printed. check 1: D66's part above did not finish on this pool"
+        return d66.with_gone(f"{name}: stopped, nothing is printed. check 1: D66's part above did not finish on this pool", files)
     made, failed = read_made(name, files)
     with places_kept():
         board = Board(made.bench)

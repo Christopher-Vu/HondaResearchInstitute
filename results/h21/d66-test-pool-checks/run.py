@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import sys
 from collections import Counter
 from math import factorial, prod
@@ -164,10 +165,20 @@ def report(name: str, found: dict) -> str:
         *(f"{label}: {shown(found[key])}, {d62.lead_word(found[key]['interval'])}" for label, key in leads.items())])
 
 
+def paths_of(files: dict) -> list[str]:
+    return [str(path) for entry in files.values() for path in (entry if isinstance(entry, list) else [entry]) if isinstance(path, Path)]
+
+
+def with_gone(text: str, files: dict) -> str:
+    """A stop names the first file that fails. The pool's other files that are not there follow, so that one run finds them all."""
+    gone = [path for path in paths_of(files) if path not in text and not os.path.exists(path)]
+    return f"{text}. Also not there: {', '.join(gone)}" if gone else text
+
+
 def with_files(text: str, files: dict) -> str:
     """A stop that names none of the pool's files gets all of them, so that nobody has to ask where to look."""
-    paths = [str(path) for entry in files.values() for path in (entry if isinstance(entry, list) else [entry]) if isinstance(path, Path)]
-    return text if any(path in text for path in paths) else f"{text}. This pool's files: {', '.join(paths)}"
+    paths = paths_of(files)
+    return with_gone(text if any(path in text for path in paths) else f"{text}. This pool's files: {', '.join(paths)}", files)
 
 
 def main(tfpp: Path, dev: Path) -> None:

@@ -369,7 +369,7 @@ def report(name: str, line: str, how: str, notes: list[str], board, made, lists:
 
 def pool_text(name: str, files: dict, found: dict | None, stored: Path, line: str) -> str:
     if found is None:
-        return f"{name}: D75 prints nothing, because D66's part did not finish on this pool"
+        return d66.with_gone(f"{name}: D75 prints nothing, because D66's part did not finish on this pool", {"log": stored})
     made, failed = d73.read_made(name, files)
     sources = [(stored, stored_kinds, "the log's list as stored"),
                *((path, kinds_again, "the log's list made again from a feature file") for path in files["features"])]
