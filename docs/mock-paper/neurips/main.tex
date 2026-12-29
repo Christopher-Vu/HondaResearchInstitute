@@ -1035,8 +1035,7 @@ route-cluster bootstrap of 10{,}000 draws at $\alpha = 0.05$; the two planners' 
 tests are Holm-corrected~\citep{holm1979simple}, and each H2 is tested at its H1's level
 (Appendix~\ref{app:loop}).
 % review 2026-12-10 r17 fix (b): "Each lane was scored once" no longer held for the Bench2Drive check, which both lanes rescored after a post hoc fix; the plan's read-once rule is for Fail2Drive (docs/prereg-closed-loop.md, section 6, "Fail2Drive is read once per lane"; results/closed-loop/checks-P-fixed.json, checks-T-fixed.json)
-Each planner's Fail2Drive drives were scored once.
-% review 2026-12-28 r72, pays for concern 526: "after its freeze" is under the Timeline (closed-loop-freeze-P 2026-12-04, closed-loop-freeze-T 2026-12-06)
+Each planner's Fail2Drive drives were scored once, after its freeze.
 
 % review 2026-12-08 r3 fix (d): wrapfigure -> top float, plot and caption side by side; the wrap overran the page
 \begin{figure}[b]
@@ -1260,7 +1259,7 @@ Row & Primary & All rule & Named & Primary & All rule & Named \\
 \midrule
 \code{caption}
   & \dcib{+0.048}{0.010}{0.114} & \dcib{+0.059}{0.026}{0.114} & \dcib{+0.083}{0.031}{0.163}
-  & \dcib{+0.065}{0.030}{0.095} & \dcib{+0.066}{0.033}{0.100} & \dcib{+0.108}{0.040}{0.177} \\
+  & \dcib{+0.065}{0.030}{0.095}\textsuperscript{a} & \dcib{+0.066}{0.033}{0.100}\textsuperscript{a} & \dcib{+0.108}{0.040}{0.177}\textsuperscript{a} \\
 \code{query-mean}
   & \dci{+0.049}{-0.006}{0.138} & \dci{+0.025}{-0.011}{0.089} & \dci{+0.006}{-0.012}{0.049}
   & \dci{+0.010}{-0.019}{0.039} & \dci{-0.000}{-0.025}{0.025} & \dci{+0.029}{-0.026}{0.090} \\
@@ -1287,10 +1286,11 @@ B3-behaviour & 0.029 & 0.042 & 0.052 & 0.092 & 0.100 & 0.088 \\
 B3-behaviour's, over its 95\% pair-bootstrap interval. Bold marks an interval
 that excludes 0, whether above or below. The last line is B3-behaviour's own
 score. Pooled columns include SimLingo and TF++, whose outcomes had been read.
-The pooled caption cells come from scoring files that use TF++'s reproduced-pair
+\textsuperscript{a}These cells are not on the same TF++ routes as the cells below them:
+% review 2026-12-28 r72, concern 523: the caption said so, but the cells carried no mark
+they come from scoring files that use TF++'s reproduced-pair
 routes, and the source notes that activation numbers in those files differ
-slightly from the other pooled columns, so the pooled caption cells and the
-other pooled cells are not on exactly the same TF++ routes. The B3-behaviour
+slightly from the other pooled columns, so the routes differ. The B3-behaviour
 score in the last line belongs to the other pooled cells; the caption cells'
 own baseline is not printed, and how much the two route sets change any pooled
 cell has not been measured.}
