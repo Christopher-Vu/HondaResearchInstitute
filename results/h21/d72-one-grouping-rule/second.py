@@ -1,12 +1,14 @@
 """D72, second program by a second reader: the one-rule lists, their scores and both kinds of chance again, from the plan alone.
 
-Plan: docs/research/experiments/d72-one-grouping-rule/protocol.md (bde311b6). This file was written before its writer opened run.py, results.json
-or report.md. It imports neither run.py nor the study's scorer: units, score, bootstrap, features, trees and shuffles are written again here.
+Plan: docs/research/experiments/d72-one-grouping-rule/protocol.md (bde311b6). The parts lists, main, chance and side were written, committed and
+run before their writer opened run.py, results.json or report.md. They import neither run.py nor the study's scorer: units, score, bootstrap,
+features, trees and shuffles are written again here. The parts compare and open came after the reading.
 
     OMP_NUM_THREADS=2 PYTHONPATH=src python results/h21/d72-one-grouping-rule/second.py PART
 
-PART is lists (needed first, kept outside the clone), main, chance or side. Each part adds its numbers to second.json. Nothing by failure
-type, no drive, no group name and no word of a description is printed or stored.
+PART is lists (needed first, kept outside the clone), main, chance, side, compare or open. Each part adds its numbers to second.json. Nothing by
+failure type, no drive, no group name and no word of a description is printed or stored. compare holds results.json against second.json. open
+tries choices that the plan left open or decided one way, over B3-behaviour only. Its words are the plan's rule used outside the plan.
 """
 from __future__ import annotations
 
@@ -304,7 +306,11 @@ def word(l0: dict, l1: dict, c: dict) -> str:
 def four(caption: np.ndarray, stored: np.ndarray, rebuilt: np.ndarray, caption_after: np.ndarray | None = None) -> dict:
     """L0, L1, C and G. A4 changes the captions' own list too, and then L0 is read with the changed one, as L1 is."""
     caption = caption if caption_after is None else caption_after
-    out = {"L0": cell(caption - stored), "L1": cell(caption - rebuilt), "C": cell(rebuilt - stored), "G": cell(2 * rebuilt - stored - caption)}
+    return before_and_after(caption - stored, caption - rebuilt)
+
+
+def before_and_after(l0: np.ndarray, l1: np.ndarray) -> dict:
+    out = {"L0": cell(l0), "L1": cell(l1), "C": cell(l0 - l1), "G": cell(l0 - 2 * l1)}
     return out | {"word": word(out["L0"], out["L1"], out["C"])}
 
 
@@ -560,7 +566,191 @@ def part_side() -> None:
     add("side", out)
 
 
-PARTS = {"lists": part_lists, "main": part_main, "chance": part_chance, "side": part_side}
+# ---------------------------------------------------------------- after the reading: run.py's numbers beside these
+
+THEIR_ROWS = {"B3_behaviour": "B3-behaviour", "B3_infraction": "B3-infraction"}
+THEIR_METRICS = {"rank_averaged": "locked", "top10": "order-free"}
+
+
+def three(theirs: dict, mine: dict) -> list[float]:
+    return [abs(theirs["point"] - mine["point"]), abs(theirs["interval"][0] - mine["low"]), abs(theirs["interval"][1] - mine["high"])]
+
+
+def side_gaps(theirs: dict, mine: dict) -> list[float]:
+    gaps = []
+    for at, by_metric in theirs["nested_captions"].items():
+        for m, found in by_metric.items():
+            own = mine[at.replace(" ", " | ")][THEIR_METRICS[m]]
+            gaps += three(found["minus_captions"], own["nested minus stored captions"])
+            for key, theirs_ in found.items():
+                if key.startswith("minus_stored_"):
+                    row = key.removeprefix("minus_stored_")
+                    gaps += three(theirs_, own["nested captions minus stored row"][THEIR_ROWS.get(row, row)])
+    for at, by_metric in theirs["word_groups"].items():
+        for m, found in by_metric.items():
+            own = mine[at.replace(" ", " | ")][THEIR_METRICS[m]]["program captions minus rebuilt row"]
+            for key, theirs_ in found.items():
+                if key.startswith("minus_rebuilt_"):
+                    row = key.removeprefix("minus_rebuilt_")
+                    gaps += three(theirs_, own[THEIR_ROWS.get(row, row)])
+    return gaps
+
+
+def chance_gaps(cells: list, mine: dict) -> dict:
+    gaps: dict = {"pairs kept": [], "drives shuffled": []}
+    for c in cells:
+        row, which, level = THEIR_ROWS.get(c["row"], c["row"]), c["descriptions"], mine[c["pool"]]["levels"]
+        names = {"captions": f"captions {which}", "stored": f"{row} stored", "rebuilt": f"{row} rebuilt for {which}"}
+        for kind, found in c.get("chance", {}).items():
+            kind = kind.replace("_", " ")
+            gaps[kind] += [abs(found[key] - level[name][THEIR_METRICS[c["metric"]]][kind]) for key, name in names.items()]
+    return {kind: {"numbers": len(found), "largest gap": max(found)} for kind, found in gaps.items()}
+
+
+def part_compare() -> None:
+    theirs, mine = (json.loads((HERE / name).read_text()) for name in ("results.json", "second.json"))
+    gaps, other_words = [], 0
+    for c in theirs["cells"]:
+        own = mine["main"][c["pool"]]["stream 0"][" | ".join((c["descriptions"], THEIR_ROWS.get(c["row"], c["row"]), c["rule"]))][THEIR_METRICS[c["metric"]]]
+        for q in ("L0", "L1", "C", "G"):
+            gaps += [*three(c[q], own[q]), abs(c[q]["middle_of_draws"] - own[q]["middle"])]
+        other_words += "word" in c and c["word"] != own["word"]
+    sides = side_gaps(theirs["side_reads"], mine["side"])
+    add("compare", {"cells": len(theirs["cells"]), "cells with a word": sum("word" in c for c in theirs["cells"]), "words that differ": other_words,
+                    "numbers in the same stream": len(gaps), "largest gap": max(gaps), "numbers in the side reads": len(sides), "largest gap in the side reads": max(sides),
+                    "chance, other random streams": chance_gaps(theirs["cells"], mine["chance"])})
+
+
+# ---------------------------------------------------------------- open choices, over B3-behaviour
+
+def joined_small(x: np.ndarray, ids: list, tree: np.ndarray, k: int, least: int) -> list[list[str]] | None:
+    """Cut until k groups hold `least` drives. Every other drive joins the group with the nearest mean, so no drive is lost."""
+    for n in range(k, len(ids) + 1):
+        labels = fcluster(tree, t=n, criterion="maxclust")
+        big = [c for c in np.unique(labels) if (labels == c).sum() >= least]
+        if len(big) == k:
+            means = np.stack([x[labels == c].mean(axis=0) for c in big])
+            for i in np.flatnonzero(~np.isin(labels, big)):
+                labels[i] = big[int(((means - x[i]) ** 2).sum(axis=1).argmin())]
+            return ranked(labels, ids)
+    return None
+
+
+def k_means_runs(x: np.ndarray, ids: list, counts: list[int]) -> list[list[list[str]]]:
+    """One run for each caption run, with its number of groups and its own seed, so that both sides have a median over six."""
+    return [ranked(KMeans(k, n_init=10, random_state=seed).fit_predict(x), ids) for seed, k in enumerate(counts)]
+
+
+def other_rebuilt(x: np.ndarray, ids: list, captions: list) -> dict[str, list]:
+    """Other ways to put behaviour's failing drives into one separate list. The captions stay as they are."""
+    ward, counts = linkage(x, method="ward"), [len(run) for run in captions]
+    out = {f"one cut into {k} groups": [one_cut(ward, ids, k)] for k in (6, 7, 8, 9, 10, 11, 12, 15, 20)}
+    out |= {f"groups under {least} drives join the nearest one": [joined_small(x, ids, ward, k, least) for k in counts] for least in (2, 3, 4)}
+    out |= {f"{kind} linkage": [one_cut(linkage(x, method=kind), ids, k) for k in counts] for kind in ("average", "complete")}
+    again = linkage(scaled(x), method="ward")
+    out |= {"scaled on the failing drives only": [one_cut(again, ids, k) for k in counts], "K-means, six seeds": k_means_runs(x, ids, counts)}
+    return {name: runs for name, runs in out.items() if all(run is not None for run in runs)}
+
+
+def tie_orders(run: list, rng: np.random.Generator) -> list:
+    return sorted((run[i] for i in rng.permutation(len(run))), key=len, reverse=True)
+
+
+def joined_captions(run: list, routes: list, weights, how: str) -> list[list[str]]:
+    """5a with another way to measure how near two caption groups are."""
+    dense, at = weights.toarray(), {r: i for i, r in enumerate(routes)}
+    means = np.stack([dense[[at[r] for r in group]].mean(axis=0) for group in run])
+    return nested_union(run, linkage(means, method=how))
+
+
+def nested_union(run: list, tree: np.ndarray) -> list[list[str]]:
+    """The recipe's cuts of a tree whose leaves are whole groups. A deeper cut than the number of groups adds nothing."""
+    names = [str(i) for i in range(len(run))]
+    kept: list = []
+    for n in (2, 3, 5, *range(6, len(run) + 1)):
+        if n > 5 and len(kept) >= TEN:
+            break
+        found = sorted(([r for i in part for r in run[int(i)]] for part in one_cut(tree, names, n)), key=len, reverse=True)
+        kept += [g for g in found if not any(set(g) == set(o) for o in kept)]
+    return kept[:TEN]
+
+
+def random_tree(leaves: int, rng: np.random.Generator) -> np.ndarray:
+    """A linkage table that joins two parts at random in every step."""
+    alive, size, rows = list(range(leaves)), dict.fromkeys(range(leaves), 1), []
+    for step in range(leaves - 1):
+        a, b = sorted(rng.choice(len(alive), 2, replace=False), reverse=True)
+        one, two = alive.pop(a), alive.pop(b)
+        size[leaves + step] = size[one] + size[two]
+        rows.append([min(one, two), max(one, two), step + 1.0, size[leaves + step]])
+        alive.append(leaves + step)
+    return np.array(rows, float)
+
+
+def reflected(draws: np.ndarray) -> dict:
+    """The basic bootstrap interval: the percentile ends mirrored at the point."""
+    c = cell(draws)
+    return c | {"low": 2 * c["point"] - c["high"], "high": 2 * c["point"] - c["low"]}
+
+
+def both(found: np.ndarray, l1: np.ndarray) -> dict:
+    return {m: before_and_after(found[i], l1[i]) for i, m in enumerate(METRICS)}
+
+
+def random_joins(pool: Pool, captions: list, stored: np.ndarray, tries: int = 300) -> dict:
+    """The captions' own groups joined at random into a nested list: the lead over stored behaviour at the point."""
+    rng, once = np.random.default_rng([7275, len(pool.ids)]), np.ones((1, len(pool.pairs)))
+    leads = np.array([drawn_scores(pool, once, [pool.matrix(nested_union(run, random_tree(len(run), rng))) for run in captions])[:, 0]
+                      for _ in range(tries)]) - stored[:, 0]
+    return {m: {"tries": tries, "5th": float(np.percentile(leads[:, i], 5)), "middle": float(np.median(leads[:, i])), "95th": float(np.percentile(leads[:, i], 95)),
+                "highest": float(leads[:, i].max())} for i, m in enumerate(METRICS)}
+
+
+def open_cells(key: str, lists: dict, which: str) -> dict:
+    pool = Pool(key)
+    scored, captions, row = Scored(pool, pool.weights(0, locked=True)), lists["captions"][which], "B3-behaviour"
+    caption, stored, x = scored.row(captions), scored.row([lists["stored"][row]]), lists["features"][row]
+    l0, main_runs = caption - stored, matched(captions, lists["rebuilt"][row])
+    rebuilt = scored.row(main_runs)
+    others = other_rebuilt(x, lists["ids"], captions)
+    out = {"captions separate as they are": {name: both(l0, caption - scored.row(runs)) for name, runs in others.items()},
+           "shape of behaviour's other lists": {name: {"largest group": max(len(run[0]) for run in runs),
+                                                       "failing drives outside the first ten groups": max(len(lists["ids"]) - sum(len(g) for g in run[:TEN]) for run in runs)}
+                                                for name, runs in others.items()}}
+    rng = np.random.default_rng([7276, len(pool.ids)])
+    turned = [[np.mean([scored.row([tie_orders(run, rng) for run in runs]) for _ in range(40)], axis=0)] for runs in (captions, main_runs)]
+    out["captions separate as they are"]["equal sizes in 40 random orders, averaged"] = both(turned[0][0] - stored, turned[0][0] - turned[1][0])
+    out["each caption run alone"] = [both(scored.row([run]) - stored, scored.row([run]) - scored.row([made])) for run, made in zip(captions, main_runs)]
+    routes, weights = described(key, which)
+    ways = {"by the plan's 5a": [nested_captions(run, routes, weights) for run in captions]}
+    ways |= {f"group means, {how} linkage": [joined_captions(run, routes, weights, how) for run in captions] for how in ("ward", "average", "complete")}
+    dense = weights.toarray()
+    ways["no language model: one Ward tree of the descriptions"] = [nested(linkage(dense, method="ward"), routes)]
+    out["captions nested, behaviour as stored"] = {name: both(l0, scored.row(runs) - stored) for name, runs in ways.items()}
+    out["captions joined at random, minus stored behaviour"] = random_joins(pool, captions, stored)
+    one = scored.row([one_cut(linkage(dense, method="ward"), routes, TEN)])
+    out["one Ward tool on both sides, one cut each"] = both(l0, one - scored.row([lists["rebuilt"][row][TEN]]))
+    out["mirrored interval"] = {}
+    for i, m in enumerate(METRICS):
+        found = {"L0": reflected(l0[i]), "L1": reflected(caption[i] - rebuilt[i]), "C": reflected(rebuilt[i] - stored[i])}
+        out["mirrored interval"][m] = found | {"word": word(found["L0"], found["L1"], found["C"])}
+    return out
+
+
+def part_open() -> None:
+    found = kept_lists()
+    out = {f"{key} | {which}": open_cells(key, lists, which) for key, lists in found.items() for which in SETS}
+    for key, lists in found.items():
+        pool = Pool(key)
+        scored = Scored(pool, pool.weights(0, locked=True))
+        stored, rebuilt = scored.row([lists["stored"]["B3-behaviour"]]), lists["rebuilt"]["B3-behaviour"]
+        runs = [run for captions in lists["captions"].values() for run in captions]
+        caption = scored.row(runs)
+        out[f"{key} | both sets as twelve runs"] = both(caption - stored, caption - scored.row(matched(runs, rebuilt)))
+    add("open", out)
+
+
+PARTS = {"lists": part_lists, "main": part_main, "chance": part_chance, "side": part_side, "compare": part_compare, "open": part_open}
 
 if __name__ == "__main__":
     PARTS[sys.argv[1]]()
