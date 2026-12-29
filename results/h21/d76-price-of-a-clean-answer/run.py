@@ -471,7 +471,8 @@ def require_check(folder: Path) -> dict:
 NEAR, ENOUGH, HONEST, LINE, SLACK = 0.03, 800, 930, 80, 1e-12
 AT_LINE, AT_COVERAGE_LINE, OFF_GOAL, HALF_LEVEL = (775, 824), (914, 945), 0.002, 0.025
 RULES = {"review": ("clean", "found"), "looser reading": ("looser", "found"), "honest interval": ("yardstick", "yardstick"),
-         "lead at exactly 0.05": ("clean", "found_at_goal"), "matched shuffle": (None, "yes")}
+         "lead at exactly 0.05": ("clean", "found_at_goal"), "matched shuffle": (None, "yes"),
+         "part 1 alone": ("clean", None), "part 2 alone": (None, "found")}  # the last two were added after the run, for the table
 ABOVE, MIXED, BELOW = "above 80 at every strength", "above 80, but not at every strength", "80 or fewer"
 KEEPS, MORE_PAIRS, NONE_HONEST, NO_SIZE = ("the interval keeps its promise there", "an honest answer needs more pairs", "no size that was run is honest",
                                            "no size to read")
@@ -500,9 +501,10 @@ def coverage(low: np.ndarray, high: np.ndarray, truth: float) -> dict[str, int]:
 
 
 def both_kinds(lead: np.ndarray, low: np.ndarray, high: np.ndarray, share: np.ndarray, readable: np.ndarray, truth: float) -> dict:
-    """What parts 1 and 2 have in common."""
+    """What parts 1 and 2 have in common. The middle of the interval was added after the run, to see why it misses a lead."""
     spread, half = float(lead.std()), float((high - low).mean() / 2)
     return {"mean_lead": float(lead.mean()), "spread": spread, "half_width": half, "half_width_over_spread": half / (1.96 * spread),
+            "middle_minus_lead": float(((low + high) / 2 - lead).mean()),
             **coverage(low, high, truth), "yardstick_covered": coverage(lead - 1.96 * spread, lead + 1.96 * spread, truth)["covered"],
             "yes": int(((share <= d63.LEVEL) & readable).sum()), "yes_half": int(((share <= HALF_LEVEL) & readable).sum())}
 
@@ -544,7 +546,7 @@ def cell_counts(tries: dict, planted: list) -> dict:
 
 def successes(cell: dict, rule: str, strengths=range(3)) -> list[int]:
     first, second = RULES[rule]
-    return [*(cell["no_lead"][n][first] for n in strengths if first), *(cell["lead"][n][second] for n in strengths)]
+    return [*(cell["no_lead"][n][first] for n in strengths if first), *(cell["lead"][n][second] for n in strengths if second)]
 
 
 def sizes(table: dict, rule: str, strengths=range(3)) -> dict:
@@ -736,14 +738,23 @@ def markdown(head: list[str], rows: list[list]) -> str:
     return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head), *("| " + " | ".join(map(str, row)) + " |" for row in rows)])
 
 
+def with_marks(pairs: int | None, cells: dict, marked: bool = False) -> str:
+    return shown(pairs) + " (smallest run)" * (pairs == min(cells)) + "*" * marked
+
+
 def design_table(result: dict) -> str:
+    """For the designer of a new test. A star: a count on which the number hangs is at the line."""
+    table, _ = as_table(result["cells"])
     rows = []
-    for design, found in zip(DESIGNS, result["answers"]["by_design"].values()):
-        rows.append([*design, shown(found["review"]) + "*" * bool(found["at_the_line"]), ", ".join(map(shown, found["each_strength_alone"])), shown(found["with_coverage"]),
-                     shown(found["honest interval"]), shown(found["looser reading"]), shown(found["matched shuffle"]),
-                     f"{result['answers']['margins']['kept_at_400'][str(design)]:.3f}", found["drives"] or f"more than {d69.drives(design[0], 400):,}"])
-    return markdown(["Seeds", "Types", "Pairs for both parts", "None, weak, strong alone", "With coverage", "Honest interval", "Looser reading",
-                     "Matched shuffle finds 0.05", "Margin kept at 400 pairs", "Drives"], rows)
+    for design, cells in sorted(table.items(), key=lambda item: item[0][::-1]):
+        found = result["answers"]["by_design"][str(design)]
+        margins = (max(part["kept_margin"] for part in cells[pairs]["no_lead"]) for pairs in (80, 400))
+        alone = ", ".join(with_marks(pairs, cells) for pairs in found["each_strength_alone"])
+        rows.append([design[1], design[0], with_marks(found["review"], cells, bool(found["at_the_line"])), alone,
+                     *(with_marks(found[rule], cells) for rule in ("part 2 alone", "looser reading", "honest interval", "matched shuffle")),
+                     *(f"{margin:.3f}" for margin in margins), f"{found['drives']:,}" if found["drives"] else f"more than {d69.drives(design[0], 400):,}"])
+    return markdown(["Types", "Seeds", "Pairs for a clean answer", "The same at none, weak, strong alone", "Pairs to find a lead of 0.05", "Looser reading",
+                     "Honest interval", "Matched shuffle finds 0.05", "Margin kept at 80 pairs", "At 400 pairs", "Drives by arithmetic"], rows)
 
 
 def cell_table(cells: dict) -> str:

@@ -163,6 +163,7 @@ def test_a_cell_is_counted_as_the_plan_says():
     part = cell["no_lead"][0]
     assert part["clean"] == (np.abs(leads) <= 0.015).sum() and part["looser"] == 1000 and part["covered"] == (np.abs(leads) <= 0.015).sum()
     assert part["kept_margin"] == pytest.approx(np.sort(np.abs(leads))[799] + 0.015) and part["spread"] == pytest.approx(leads.std())
+    assert part["middle_minus_lead"] == pytest.approx(0, abs=1e-12)
     assert part["luck_reach"] == pytest.approx(3.24 * 0.01 / 2 ** 0.5) and part["luck_share"] == pytest.approx(0.00005 / leads.var())
     assert (part["yes"], part["yes_half"]) == (990, 0) and part["interval_above_truth"] == part["interval_below_truth"] == (leads > 0.015).sum()
     lead = cell["lead"][0]
@@ -196,6 +197,7 @@ def test_every_larger_size_must_do_it_too():
     cells = {20: cell_of(), 40: cell_of(), 60: cell_of(found=(1000, 799, 1000)), 80: cell_of(), 100: cell_of()}
     table = {(6, 5): cells}
     assert run.sizes(table, "review") == {(6, 5): 80} and run.sizes(table, "review", (0,)) == {(6, 5): 20}
+    assert run.sizes(table, "part 1 alone") == {(6, 5): 20} and run.sizes(table, "part 2 alone") == {(6, 5): 80}
     cells[100] = cell_of((0, 1000, 1000))
     assert run.sizes(table, "review") == {(6, 5): None}
 
