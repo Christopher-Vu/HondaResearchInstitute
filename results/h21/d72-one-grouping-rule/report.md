@@ -8,7 +8,7 @@ On seeds 30 and 31 behaviour scores higher with the rebuilt list, by +0.025 [0.0
 
 **Why this is a weak place for a headline.** H28's plan gave seeds 30 and 31 no bearing on its result. They are read here because their lead lies above 0, and a lead that is picked for its size is likely too large. With the opposite order of equally large caption groups it is +0.045 [0.005, 0.097] in place of +0.056 (known since code audit r37). With the second descriptions it stops lying above 0 when D62 takes behaviour's wasted places away.
 
-**Note of the second reader, 2026-12-29 at 03:28 PST.** Every number and word above came out the same in a second program that was written from the plan alone (section "The second reader's check"). Four things belong beside the short answer:
+**Note of the second reader, 2026-12-29 at 03:28 PST.** Every number and word of D72 above came out the same in a second program that was written from the plan alone (section "The second reader's check"). Four things belong beside the short answer:
 
 1. **Of the three versions, the two sets agree in the main rule only.** Without groups of one drive (A3), set 1 reads `cannot tell` and set 2 reads `most of the lead goes`. So that version is `cannot tell` for the same reason as the one with the opposite order.
 2. **"The only cell with a lead to read" holds for the locked score.** On the order-free score the captions' lead over behaviour lies above 0 on seeds 27 to 31 as well, and there and on seeds 30 and 31 the word is `most of the lead stays`.
