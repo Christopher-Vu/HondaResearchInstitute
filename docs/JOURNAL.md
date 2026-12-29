@@ -3,6 +3,12 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-29 — The mock paper says that signal and list rule cannot be told apart on H28's drives
+
+- **D72 is in the mock paper.** The abstract, Section 4.1 and the discussion now say that captions and behaviour list their groups by different rules, and that no test tells a better signal from a better list. Appendix C has both ways of making the lists alike, with a table. The paper has 41 pages, and the main text still ends on page 9.
+- **A second reader found no wrong number, but one false sentence:** the draft said that every row has its own list rule, while three rows share one. It also put back limits that shortening had removed, such as that the lead on seeds 30 and 31 was picked for its size and is likely too large.
+- **D68, the audit of published papers:** 60 of 92 full texts are read and 8 papers are in. 16 are out because their full text could not be read, 12 of them because it seems to exist only as a PDF or stands behind a check against programs. Opening PDFs needs Jerry's yes. The counts are in `docs/research/experiments/d68-chance-audit/search-log.md`.
+
 ## 2026-12-29 — With lists built alike, the caption lead on fresh SimLingo drives is no longer above 0 (D72)
 
 **The question.** All four referees of review r72 said that nobody can tell whether captions score well because of what they see or because of how their groups are built (concern 505). Captions come as at most ten separate groups, largest first. The behaviour row comes as groups inside groups, cut from one tree. D72 builds the lists alike on stored drives and asks how much of the captions' lead over behaviour is left. It is post hoc: H28's fresh SimLingo drives were looked at 33 times before. The plan was committed first, a critic repaired it before any program, and a second agent wrote a second program from the plan alone. All 2,592 main numbers of the two programs agree. Nothing was spent.

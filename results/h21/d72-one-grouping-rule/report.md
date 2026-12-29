@@ -252,6 +252,16 @@ Added 2026-12-29 at 03:28 PST by a second reader who wrote neither `run.py` nor 
 - On the order-free score the word does hang on it. Over the four cells with a lead (P5 and P2, both sets) and the five ways, 11 words are `most of the lead goes`, 4 are `most of the lead stays` and 5 are `cannot tell`.
 - This does not say which way is the right one. A separate list cannot hold a group and its parts at once, and a nested list spends places on unions of the captions' groups. **Taken together: with one shape on both sides by the plan's rules, the captions' locked lead over behaviour on seeds 30 and 31 is between -0.008 and +0.031, in place of +0.056 and +0.046. In neither way does it lie above 0, on any pool.**
 
+**One tree method on both sides** (added 2026-12-29 at 04:29 PST, because the mock paper now prints it; the numbers were in `second.json` since b2c060cb, under "one Ward tool on both sides, one cut each"). Here no language model sorts the captions: their descriptions go into a Ward tree as behaviour's features do, and both trees are cut once into ten separate groups. This was tried after the numbers above were known. On the locked score the captions' lead over behaviour's rebuilt list is then:
+
+| Pool | Set 1 | Set 2 |
+|---|---:|---:|
+| P5 | +0.007 [-0.035, 0.059] | +0.013 [-0.022, 0.059] |
+| P3 | +0.025 [-0.037, 0.091] | +0.048 [-0.011, 0.115] |
+| P2 | +0.018 [-0.042, 0.070] | +0.011 [-0.041, 0.066] |
+
+No interval lies above 0.
+
 **Choices that the plan left open or decided one way,** tried on the headline cell. The captions' groups stay as they are, and behaviour's rebuilt list changes. The share is C / L0.
 
 | Behaviour's rebuilt list | Share, set 1 | Share, set 2 | Word, set 1 | Word, set 2 |

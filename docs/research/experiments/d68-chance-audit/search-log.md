@@ -73,7 +73,26 @@ Reader A is a model of the first family and reader B a model of the second. Each
 - One of the three papers that are in is a close call: its second method is a variant of its own first one, and the rule does not say if a variant counts. Both readers let it in.
 - One publisher's site answered with an error at every try. Papers that rest on this are looked at once more at the end of the round.
 
-## Fingerprints
+## Full texts, turns 31 to 60 of 92 (settled 2026-12-29, written 04:29 PST)
+
+The same readers and the same rules.
+
+| Settled answer | Papers | With turns 1 to 30 |
+|---|---:|---:|
+| **in** | **5** | **8** |
+| out, reason 1 | 5 | 10 |
+| out, reason 2 | 7 | 14 |
+| out, reason 3 | 6 | 9 |
+| out, reason 4 | 0 | 1 |
+| out, reason 4c | 1 | 2 |
+| out, reason 6 | 1 | 4 |
+| out, reason 6b | 5 | 12 |
+| together | 30 | 60 |
+
+- The readers gave the same word for all 30 papers and the same word and reason for 24. The third reader settled the other 6.
+- **16 of the first 60 papers are out because their full text could not be read** (reasons 6 and 6b).
+- One of the five papers that are in is a close call like the one in turns 1 to 30: its methods share one grouping step and differ in what they feed into it. So 2 of the 8 papers that are in rest on counting variants as methods. The rule stays as it is, and the report will give the counts with and without such papers.
+
 
 SHA-256 of each private file followed by its own line of 32 random characters.
 
@@ -89,3 +108,4 @@ SHA-256 of each private file followed by its own line of 32 random characters.
 | first screening, settled with three readers | `ad1e1a1d4231080cbc533c90050df8afbc81bf0f0e2cd1c379470334f05d993f` |
 | reading order of the 92 papers | `798d640deb90b8a8e83e1e3652a8c15c036f745d759952e4a9c2dfc08535287b` |
 | full texts, turns 1 to 30, settled | `77f0db09fe7537cef1804034e3caf024a22cab5dd13fbeaf820afbb1befa30a2` |
+| full texts, turns 31 to 60, settled | `4696eea037546e60ce712262eb9c1f9a5bb0c94d2d2632e55eb291a3406f839c` |
