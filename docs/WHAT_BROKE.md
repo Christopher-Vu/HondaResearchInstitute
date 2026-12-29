@@ -8,6 +8,15 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-29 — Six GPU jobs sat on three nodes for 8 hours and did nothing
+
+Round 2's base-model practice drives for seeds 602-604 (6 A40 jobs) landed on Savio nodes n0210, n0274 and n0275
+and showed RUNNING for their full 8 h wall with a zero-byte log: the batch script never reached its first echo or
+made its output folder, and an `srun --overlap` into one of them hung too. Jobs on other nodes ran normally.
+Cancelling needed Chris (auto mode blocks scancel), so 48 A40-hours went to nothing. Fix: resubmitted with
+`--exclude` of those nodes. Lesson: a running job with an empty log after ~15 min is dead; check log size, not
+just squeue state, and ask for a cancel early.
+
 ## 2026-12-29 — One tidy constant would have stopped five other programs
 
 Expected: D66's program can take its old number of tries from the module that it imports, `real_pool.TRIES`, in place of a second 200. What happened: D67 loads D66's program with an empty stand-in for `real_pool`, because it needs none of that module. So the new line crashed while D66 was loading, and D67, D69, a part of D71, and the trials of D73 and D75 all load it in that way. D66's own tests passed.
