@@ -3,6 +3,26 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-29 — With lists built alike, the caption lead on fresh SimLingo drives is no longer above 0 (D72)
+
+**The question.** All four referees of review r72 said that nobody can tell whether captions score well because of what they see or because of how their groups are built (concern 505). Captions come as at most ten separate groups, largest first. The behaviour row comes as groups inside groups, cut from one tree. D72 builds the lists alike on stored drives and asks how much of the captions' lead over behaviour is left. It is post hoc: H28's fresh SimLingo drives were looked at 33 times before. The plan was committed first, a critic repaired it before any program, and a second agent wrote a second program from the plan alone. All 2,592 main numbers of the two programs agree. Nothing was spent.
+
+**The answer, on seeds 30 and 31,** the only part of these drives where captions had a lead over behaviour on our score:
+
+| How the lists are made alike | First set of descriptions | Second set |
+|---|---:|---:|
+| Printed lead, lists as they are | +0.056 [0.013, 0.111] | +0.046 [0.002, 0.101] |
+| Behaviour gets the captions' kind of list (the plan's way) | +0.031 [-0.025, 0.081] | +0.023 [-0.039, 0.075] |
+| Captions get behaviour's kind of list | -0.008 [-0.044, 0.030] | +0.006 [-0.033, 0.045] |
+
+**The word that the plan fixed is `cannot tell`.** The plan's way takes 44% and 49% of the lead, and the line for "most of the lead goes" was 50%. In the other direction almost nothing is left, and the plan's rule would say "most of the lead goes". That reading was given after the numbers were known, so it does not replace the word. In neither direction is what is left above 0. On all five fresh seeds together there was no lead to begin with.
+
+**What does not fit a simple story.** On a second score that ignores the order of the groups, most of the lead stays when behaviour gets the captions' kind of list, but not when captions get behaviour's. The rule does not lift every row either: behaviour and the infraction log go up, and m23 and query-mean go down.
+
+**What it means.** For these drives, the way the list is built is as good an explanation of the captions' lead as a better signal. It is not shown to be the cause. Nothing is said about the three test pools and H29, which carry the study's main finding, because their lists are not here. The same check there needs Chris's files. No locked word changes.
+
+**Left open.** Which direction is the fair one is not settled, so any text that uses D72 must give both. The mock paper does not mention D72 yet. The report is `results/h21/d72-one-grouping-rule/report.md`.
+
 ## 2026-12-29 — The rows of our comparison cannot all reach the same score (D71), and the new evidence is in the mock paper
 
 **Why this was asked.** Review r72 (concern 522) said that each signal in our comparison comes with its own way of building a list of failure groups. Captions give up to ten separate groups, largest first. The activation averages and the behaviour row cut one tree of groups at several heights, so their groups lie inside each other. D71 asks what these rules alone do to the score. It uses printed group sizes and made-up pools, opens no real list, and spent nothing. The plan was committed before the program, and a second agent checked it with a second program that works in another way.
