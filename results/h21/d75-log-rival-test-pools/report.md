@@ -2,7 +2,7 @@
 
 **TL;DR.** The one command for Chris now answers three questions: D66's checks with 1,000 tries, D73's question, and whether the captions rank above the simulator's infraction log. Its path and its two arguments are the same as before. **No test pool has been read, so there is no result about the three models here.** On made-up pools the program gives few false words, but on SimLingo's size it also misses most true leads of the size that was printed.
 
-**Post hoc.** The scores of all three pools were known before the plan (`docs/research/experiments/d75-log-rival-test-pools/protocol.md`, e8930023, with one dated note 7bbc28b0). Both were committed before any count.
+**Post hoc.** The scores of all three pools were known before the plan (`docs/research/experiments/d75-log-rival-test-pools/protocol.md`, e8930023, with one dated note 7bbc28b0). Both were committed before any count. A second reader added a second dated note on December 29, before any test pool was read; see "Second reader" below.
 
 ## Command for Chris
 
@@ -20,7 +20,7 @@ The job form in `results/h21/d73-list-rule-test-pools/report.md` stays the same 
 
 1. **It opens the descriptions of the test drives, and it prints nothing of them.** It prints totals only: no route, no description, no group name, no kind of rule break, no failure type and no number for one type.
 2. **It writes no file.** All text goes to the screen or to the job's log.
-3. **It opens one new file for each pool, the log's list of groups** (`b3_infraction.json`). If that file is missing or does not give the printed numbers, the program makes the list again from the feature files. If this fails too, only the log's part of that pool is left out, and the text names the file.
+3. **It opens one new file for each pool, the log's list of groups** (`b3_infraction.json`). If that file is missing or does not give the printed numbers, the program makes the list again from the feature files. If this fails too, only the log's part of that pool is left out, and the text names the file. One run names every file that is not there.
 4. **It takes longer than D73's report says:** about 3 minutes on a laptop, and up to 5 if the laptop is busy. Its time on Savio is not known.
 5. **Every number is post hoc.** It cannot turn a tie into a win.
 6. **The output becomes public only if he agrees.** The program prints full paths of his folders if a file is missing. These paths are already in this repository.
@@ -124,6 +124,38 @@ All three sizes, written with the study's own scripts, two threads, on a laptop:
 - **No file in the folders was written or changed.**
 - With `view_score.py`, the script behind the comparison table, the printed lead against the log and its interval come out the same on made-up files of TF++'s and UniAD's sizes (`tests/test_d75_log_rival_test_pools.py`).
 
+## Second reader (2026-12-29)
+
+A second reader wrote a program from the plan alone (`second.py`, 6ce8bd06), before opening `run.py`, and then tried to break the command.
+
+**The numbers agree.**
+
+- **Made-up folders of all three sizes, three worlds:** the printed leads, both ways, the support numbers and the counts with shuffled types are equal. Counts without a signal differ only because the two programs shuffle in another order (316 to 383 of 1,000 over several orders in one pool). One side number, `kinds in one tree, cut once`, differs by up to 0.007, because equal points can be joined in any order. No word rests on it.
+- **The three stored development pools for which D72 has numbers:** the printed lead, way 1 and the smallest-group rule equal D72's to 15 decimals, and the log's list made again from the feature file equals the stored list. This is a check of the arithmetic. No new number of those pools is reported.
+- **Old text:** D66's and D73's parts print the same as the old command, apart from the 6 lines of each set that count tries.
+- **The author's trial:** three lines of the table and all counts of random winners at TF++'s size came out again.
+
+**What was repaired** (no word, limit or score changed, and the text of pools without a fault is the same character for character):
+
+- 655 damaged files were tried on the three sizes: missing, empty, cut off, locked, swapped columns, wrong shapes, empty groups. A pair with two types and a gate off by 0.001 were tried too, and both stop the pool. The command never crashed, never printed a marked name, and never wrote a file. But **before the repair 114 of 416 stops at two of the sizes did not name the damaged file, and 95 of these named no file at all.** Now every stop names its files. If routes are missing from the list of drives (the manifest), the text names the file that asks for them and says that the manifest does not have them.
+- **A stored list of the log with an empty group, a missing drive or two groups of one name could pass the three decimals of the gate.** Now such a list does not serve, and the program tries the next source.
+- A faulty feature file or descriptions without words stopped D73's whole pool, although D73's plan wants to lose one check only. Now it does.
+
+**The words, in 14 more made-up lines of 200 pools, 7 at each size.** In 5 of the 7 one row keeps the two drives of a pair together. Both rows know the types equally well or not at all, so each word that names a row as better at types is false:
+
+| What came out falsely | SimLingo's size | TF++'s size | The plan's limit |
+|---|---:|---:|---|
+| One row above both ways, and no row keeps pairs | 1 to 7 of 200 | 0 to 6 | 40 |
+| One row above both ways, and one row keeps pairs | 6 to 51 | 2 to 9 | none |
+| The same with both deals, so the word could count as support | 1 to 9 | 0 to 5 | 40 |
+
+So no word that has a limit breaks it. **But two words without a limit are wrong more often than they sound:**
+
+- **`above 0` for L0.** With equal knowledge it came out falsely in 4% to 15% of pools. If the captions also keep pairs together, it came out in 15% to 37%. **UniAD's `above 0` is the only word that changes the abstract, so its sentence needs these rates beside it:** with equal knowledge 5% to 15% at UniAD's size, and 131 of 200 in world D, where no row knows a type.
+- **`above dealt units` for an L1** is wrong in 90 to 95 of 1,000 pools without knowledge of types, and not in 50, because it is asked for whichever row is ahead.
+
+**Fresh clone:** the command ran in a new clone without private links. It read the three made-up folders in 181 to 225 seconds with one thread, with a second run beside it most of the time. On empty folders it stops at once and names every missing file of the three pools.
+
 ## Departures from the plan
 
 - **Noise in world A is 0.1 and not 0.5** (dated note 7bbc28b0, written before any count). With 0.5 the captions would have lost most of what the log knows.
@@ -135,4 +167,4 @@ All three sizes, written with the study's own scripts, two threads, on a laptop:
 - Whether the files still lie in Chris's folders, and whether they give the printed numbers. Nobody has opened them for this.
 - The time on Savio, and whether the program runs there with its version of Python. Here it ran with 3.12, and it only compiles with 3.10 and 3.11.
 - How well made-up points stand for real descriptions. The rates hold for these made-up worlds only.
-- Nobody but the author has read this program and this report.
+- The second reader works for the same project and uses the same kind of model as the author. Nobody from outside has read this program.
