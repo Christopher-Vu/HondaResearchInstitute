@@ -225,6 +225,14 @@ def test_a_stop_names_a_file(copies, few, capsys):
     assert "made again from a feature file" in second and trial.MARK not in first + second
 
 
+def test_one_run_names_every_file_that_is_not_there(tmp_path, capsys):
+    d73.main(tmp_path / "tfpp", tmp_path / "dev")
+    out = capsys.readouterr().out
+    files = trial.every_file(tmp_path / "tfpp", tmp_path / "dev").values(), run.log_files(tmp_path / "tfpp", tmp_path / "dev").values()
+    wanted = {path for pool in files[0] for path in d66.paths_of(pool) if path.startswith(str(tmp_path))} | {str(path) for path, _ in files[1]}
+    assert len(wanted) == 8 + 8 + 9 and [path for path in wanted if path not in out] == []
+
+
 def test_a_fault_in_d75_takes_nothing_from_the_text_above(copies, few, capsys, monkeypatch):
     tfpp, dev, gates = copies
 
