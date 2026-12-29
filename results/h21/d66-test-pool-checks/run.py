@@ -28,7 +28,7 @@ read, first_distinct = real_pool.read, views.first_distinct
 r37 = d62.load_module("d66_r37", REPO / "results/h21/code-audit-20261224-r37/score_r37.py")
 
 FAIR = 0.025
-TRIES, FIRST = 1000, real_pool.TRIES  # note of 2026-12-29 in the protocol: 1,000 tries, and the count of the plan's first 200 beside it
+TRIES, FIRST = 1000, 200  # note of 2026-12-29 in the protocol: 1,000 tries, and the count of the plan's first 200 beside it
 ROW, RIVAL = "caption", "B3_behaviour"
 LINES = ("random captions, the rival's list with its routes shuffled", "both real lists, dealt units")
 
