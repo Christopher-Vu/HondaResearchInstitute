@@ -8,6 +8,13 @@ On seeds 30 and 31 behaviour scores higher with the rebuilt list, by +0.025 [0.0
 
 **Why this is a weak place for a headline.** H28's plan gave seeds 30 and 31 no bearing on its result. They are read here because their lead lies above 0, and a lead that is picked for its size is likely too large. With the opposite order of equally large caption groups it is +0.045 [0.005, 0.097] in place of +0.056 (known since code audit r37). With the second descriptions it stops lying above 0 when D62 takes behaviour's wasted places away.
 
+**Note of the second reader, 2026-12-29 at 03:28 PST.** Every number and word above came out the same in a second program that was written from the plan alone (section "The second reader's check"). Four things belong beside the short answer:
+
+1. **Of the three versions, the two sets agree in the main rule only.** Without groups of one drive (A3), set 1 reads `cannot tell` and set 2 reads `most of the lead goes`. So that version is `cannot tell` for the same reason as the one with the opposite order.
+2. **"The only cell with a lead to read" holds for the locked score.** On the order-free score the captions' lead over behaviour lies above 0 on seeds 27 to 31 as well, and there and on seeds 30 and 31 the word is `most of the lead stays`.
+3. **The shapes can also be made equal the other way, and then the locked word is another one.** If the captions' groups are put into behaviour's kind of nested list, nothing of the lead on seeds 30 and 31 is left at the point with set 1 (-0.008 [-0.044, 0.030]) and almost nothing with set 2 (+0.006 [-0.033, 0.045]). By the plan's word rule that is `most of the lead goes` with both sets. The plan asked for these sizes and for no word, and this word was given after the numbers were known, so it does not replace the headline.
+4. **`most of the lead stays` was nearly out of reach for the headline.** The plan says so in its section 7, and this report did not repeat it. What is left has an interval that reaches 0.056 (set 1) and 0.062 (set 2) below its point, and the whole printed lead is 0.056 and 0.046. So with these widths the word is possible only if the rebuilding does not raise behaviour's score.
+
 ## Words
 
 - A **row** is one compared method. It returns a ranked **list** of **groups** of failing drives. A position in the list is a **place**, and only the first ten different groups count.
@@ -204,9 +211,84 @@ All five passed on all three pools, and no row was left out.
 
 **Not done yet:** the plan asks a second reader to recount the main table with a program of their own.
 
+**Done, 2026-12-29 at 03:28 PST:** see the next section.
+
+## The second reader's check
+
+Added 2026-12-29 at 03:28 PST by a second reader who wrote neither `run.py` nor the report above. `second.py` was written from the plan alone and committed with its numbers (e20adff8, 4820269a) before `run.py`, `results.json` and this report were opened. It has its own reading of the pools, features, trees, score, bootstrap and random groups. Its parts `compare` and `open` came after the reading.
+
+**The recount.** All printed leads and all seven stored source lists come back.
+
+| What | Numbers compared | Largest difference |
+|---|---:|---:|
+| L0, L1, C and G of all 162 cells, with the study's random stream | 2,592 | 0.0000000000000002 |
+| Words | 132 | none differs |
+| The two side reads on the captions | 360 | 0.0000000000000001 |
+| Chance, types dealt to pairs, with other random numbers | 216 | 0.0008 |
+| Chance, drives shuffled, with other random numbers | 216 | 0.0005 |
+
+`run.py` was also run again from its first part to its last, and it wrote the same `results.json`, byte for byte. Every row of this report's tables was compared with that file, and none differs. No fault was found in `run.py`, and no number of the report was changed.
+
+**Twenty random streams of the second program's own** give `cannot tell` for the headline with both sets, 20 of 20 times. On the order-free score over behaviour they give `most of the lead stays` on P5 and P2, 20 of 20 times with both sets. They also close the point above about the clause "but a part of it goes" on P5: the lower end of the change lies between 0.0028 and 0.0040 in the 20 streams, so the clause does not rest on one stream.
+
+**The other way to equal shapes.** Here behaviour's list stays as it is and the captions' groups go into a nested list (side read 5a). L1 is now nested captions minus stored behaviour, and C is what the captions lose. The words are the plan's rule, used outside the plan.
+
+| Score | Pool | Set | L0, before | L1, what is left | C, what moves | Word by the plan's rule |
+|---|---|---|---:|---:|---:|---|
+| locked | P5 | 1 | +0.021 [-0.027, 0.062] | -0.016 [-0.060, 0.024] | +0.037 [0.015, 0.056] | `no lead to read` |
+| locked | P5 | 2 | +0.023 [-0.014, 0.067] | -0.018 [-0.056, 0.026] | +0.041 [0.021, 0.063] | `no lead to read` |
+| locked | P3 | 1 | +0.051 [-0.061, 0.121] | -0.011 [-0.126, 0.040] | +0.062 [0.033, 0.099] | `no lead to read` |
+| locked | P3 | 2 | +0.045 [-0.067, 0.112] | -0.002 [-0.115, 0.056] | +0.047 [0.023, 0.073] | `no lead to read` |
+| locked | P2 | 1 | +0.056 [0.013, 0.111] | -0.008 [-0.044, 0.030] | +0.065 [0.043, 0.099] | `most of the lead goes` |
+| locked | P2 | 2 | +0.046 [0.002, 0.101] | +0.006 [-0.033, 0.045] | +0.039 [0.017, 0.077] | `most of the lead goes` |
+| order-free | P5 | 1 | +0.106 [0.033, 0.174] | +0.020 [-0.050, 0.058] | +0.086 [0.046, 0.150] | `most of the lead goes` |
+| order-free | P5 | 2 | +0.093 [0.033, 0.162] | +0.013 [-0.044, 0.057] | +0.080 [0.033, 0.143] | `most of the lead goes` |
+| order-free | P3 | 1 | +0.053 [-0.102, 0.141] | +0.015 [-0.147, 0.096] | +0.038 [0.016, 0.073] | `no lead to read` |
+| order-free | P3 | 2 | +0.049 [-0.073, 0.143] | +0.011 [-0.141, 0.096] | +0.038 [0.014, 0.082] | `no lead to read` |
+| order-free | P2 | 1 | +0.118 [0.047, 0.218] | +0.020 [-0.024, 0.072] | +0.098 [0.046, 0.172] | `most of the lead goes` |
+| order-free | P2 | 2 | +0.103 [0.031, 0.202] | +0.072 [-0.003, 0.135] | +0.032 [-0.010, 0.123] | `cannot tell` |
+
+- On the locked score on P2 the word does not hang on how the groups are joined. Five ways give `most of the lead goes` with both sets: the plan's way, three ways that join the middle points of whole groups (Ward, average and complete linkage), and one Ward tree of the descriptions without the language model's groups. What is left lies between -0.017 and +0.006, and every interval holds 0. In 300 lists whose groups were joined at random, what is left is +0.001 (set 1) and -0.004 (set 2) in the middle, and +0.041 at most.
+- On the order-free score the word does hang on it. Over the four cells with a lead (P5 and P2, both sets) and the five ways, 11 words are `most of the lead goes`, 4 are `most of the lead stays` and 5 are `cannot tell`.
+- This does not say which way is the right one. A separate list cannot hold a group and its parts at once, and a nested list spends places on unions of the captions' groups. **Taken together: with one shape on both sides by the plan's rules, the captions' locked lead over behaviour on seeds 30 and 31 is between -0.008 and +0.031, in place of +0.056 and +0.046. In neither way does it lie above 0, on any pool.**
+
+**Choices that the plan left open or decided one way,** tried on the headline cell. The captions' groups stay as they are, and behaviour's rebuilt list changes. The share is C / L0.
+
+| Behaviour's rebuilt list | Share, set 1 | Share, set 2 | Word, set 1 | Word, set 2 |
+|---|---:|---:|---|---|
+| the main rule: each run's own number of groups | 44% | 49% | `cannot tell` | `cannot tell` |
+| one cut into 6 groups | 41% | 51% | `cannot tell` | `most of the lead goes` |
+| one cut into 7 groups | 43% | 53% | `cannot tell` | `most of the lead goes` |
+| one cut into 8 groups | 48% | 60% | `cannot tell` | `most of the lead goes` |
+| one cut into 9 groups | 53% | 65% | `most of the lead goes` | `most of the lead goes` |
+| one cut into 10 groups | 40% | 49% | `cannot tell` | `cannot tell` |
+| one cut into 11 groups | 44% | 54% | `cannot tell` | `most of the lead goes` |
+| one cut into 12 groups | 46% | 56% | `cannot tell` | `most of the lead goes` |
+| one cut into 15 groups | 46% | 56% | `cannot tell` | `most of the lead goes` |
+| one cut into 20 groups | 34% | 42% | `cannot tell` | `cannot tell` |
+| groups under 2 drives join the nearest group | 44% | 54% | `cannot tell` | `most of the lead goes` |
+| groups under 3 drives join the nearest group | 43% | 53% | `cannot tell` | `most of the lead goes` |
+| groups under 4 drives join the nearest group | 43% | 53% | `cannot tell` | `most of the lead goes` |
+| average linkage | -144% | -175% | `most of the lead stays` | `most of the lead stays` |
+| complete linkage | 19% | 39% | `cannot tell` | `cannot tell` |
+| scaled on the failing drives only | -10% | -13% | `most of the lead stays` | `cannot tell` |
+| K-means with six random starts | 33% | 30% | `cannot tell` | `cannot tell` |
+
+- **One of these turns the headline to `most of the lead goes`:** nine groups for every run in place of the run's own number.
+- **One turns it to `most of the lead stays`:** average linkage. It puts 109 (set 1) and 103 (set 2) of the 127 failing drives into one group, and behaviour's score then falls by 0.08. So the lead grows there because behaviour's list gets worse. Every `most of the lead stays` in this table comes from a list that scores lower than behaviour's original one.
+- All the others leave it at `cannot tell`, because the sets differ or because both read that. With set 2 alone 10 of the 16 other lists read `most of the lead goes`, with set 1 alone one does. **So the headline word holds, but it hangs on set 1, whose share is 44% where the line is 50%.**
+- Averaged over 40 random orders of equally large groups, set 1 reads `most of the lead goes` (51%) and set 2 `no lead to read`. If all twelve caption runs are one row, the word is `cannot tell` (44%). If the interval's ends are mirrored at the point, which is another common bootstrap interval, set 1 stays `cannot tell` and set 2 becomes `no lead to read`.
+- On the order-free score 15 of the 16 lists give `most of the lead stays` with set 1 and 13 of the 16 with set 2. The others read `cannot tell`.
+
+**On seeds 27 to 31 no choice gives a locked word,** because the lead before is not above 0. What is left lies above 0 in two of the 16 lists, with both sets: twenty groups in place of ten (+0.046 [0.003, 0.078] and +0.048 [0.007, 0.088]), where 49 of the 315 failing drives fall outside the ten groups that count, and average linkage (+0.059 [0.013, 0.103] and +0.061 [0.021, 0.110]), where 275 of the 315 are in one group. Both make behaviour's list score lower than its original. Nothing is claimed from them, and the ledger names them.
+
+**One more thing that the tables show and the text did not say.** With one rule for all rows, the captions score below the log at the point on all three pools and with both sets (from -0.034 to -0.002, every interval holds 0). Before the rebuilding they were level with it or above it (from 0.000 to +0.023, every interval holds 0). The log then has the highest score of all rows on P5 and P2, and stands just under `query-mean` on P3 (0.203 beside 0.204). The log has only 4 or 5 groups, and no order of the rows is shown by this.
+
 ## Files
 
 `run.py` makes the lists, runs the checks, and only then makes numbers. Its header gives the commands, and `run.py tables` prints every cell again. `results.json` holds all numbers, the sizes of all groups, the word of every cell and the sha256 of every input. `tests/test_d72_one_grouping_rule.py` checks the rules on made-up pools with answers worked out by hand, and searches the two committed files for type names, drive ids and group names.
+
+Added 2026-12-29 at 03:28 PST: `second.py` and `second.json` are the second reader's program and its numbers. `tests/test_d72_second.py` holds the two programs against each other on made-up drives, and searches `second.json` for the same names.
 
 ## Full tables
 
