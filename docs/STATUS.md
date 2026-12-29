@@ -38,6 +38,18 @@ Last updated: 2026-12-29 PT 03:36 (D72, post hoc: with lists built alike, the ca
 
 ## Current position
 
+**2026-12-29 night: closed loop round 2 (plan v2) resumed after the Dec 15 queue stall; dose needs Chris.**
+- All queued jobs had finished on Dec 16; Savio was unreachable Dec 28-29 (login expired).
+- **Dose (measured, 25 dev variants x seeds 503-506):** A0 81.6%; 6 epochs seed 1 50.5% (-31.1), seed 2 58.6% (-23.0);
+  8 epochs seed 1 54.6% (-27.0), seed 2 61.2% (-20.4). 8 epochs is no better; seed 2 misses the 25-pt bar at both
+  doses. Plan v2 names no next step, so **Chris decides the dose** (or the bar). No arm is trained.
+- **Collection** done (1,632 routes). **Arms built and audited** (job 44039253, `$S/r2/arms`): main arms meet F=45,000;
+  A3-llm short in one group; audit passed, 0 violations (`results/closed-loop/r2/arms-manifest.md`).
+- **A0 practice drives** (plan v2 3.6, dose-independent): 70 practice routes x seeds 601-610, 20 A40 jobs
+  (44038833-918), `$S/r2/practice/A0/s60N` (VARIANTS row 13).
+- Open for Chris: the dose; whether A2 < A1 sits inside the Holm family (plan v2 §5 says "also", brief §8 put it
+  in); whether round 2 continues at all given the schedule (Dec 31 test read is not reachable).
+
 **2026-12-28 PT 20:26: review r72, four blind referees, all say no** (`results/h21/review-20261228-r72.md`; new scale `docs/research/referee-rubric.md`, 5d4a66b1). NeurIPS form: 2, 2 and 2 of 6. IEEE form: C-. Confidence 4 of 5 each. Neither NeurIPS nor an IEEE conference would accept the mock paper today.
 It is a first reading and not a full round: the referees could search the web, and there was one for each form in place of three. The paper was not edited, no pool was scored, and no locked word changes. Concerns 503 to 516 need evidence, and 517 to 528 need wording only.
 Update 22:52: 517 to 528 are applied as far as text can (step 6). Steps 1 to 5 run on local branches: D68 (audit plan, second critic before any search), D69 (smallest usable test) and D70 (can planted causes be built). Step 2 is done. Update 23:53: step 3 (D69) is done and on main; its table is not in the paper yet. Update 00:07: steps 4 and 5 (D70) are done and on main. Step 15 must not be locked as the review words it: its third condition blocks real winners. Step 13 (setup drives, up to 300 SU) needs Jerry's yes. Step 1 (D68) is searching.
