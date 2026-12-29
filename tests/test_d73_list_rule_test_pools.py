@@ -454,6 +454,8 @@ def test_a_broken_file_is_named_and_the_rest_is_read(pools):
         text = text_of(pools["one version"], **{name: list(value) if name == "features" else value})
         first, second = text.split("Way 1, ")[1].split("Way 2, ")
         assert message in text and not re.search(MARK, text), name
+        assert text.splitlines()[-1].startswith("  files of the failed checks: ") and all(str(path) in text for path in d66.paths_of(pools["one version"][0])
+                                                                                          if path.endswith(("captions.json", "behaviour.json"))), name
         if name == "features":
             assert "way 1 read with six groups" in text and "behaviour's six groups" in text and "L0" in first and "L0" in second.split("size word")[0]
             assert "without groups of one drive" not in text and second.split("size word")[0] == whole.split("Way 2, ")[1].split("size word")[0]
