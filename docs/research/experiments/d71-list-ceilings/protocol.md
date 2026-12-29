@@ -87,3 +87,28 @@ I worked out the first two lines by hand while writing this plan. The rest is no
 - A random search on the real sizes that also splits types and moves single drives. If it beats a ceiling, that ceiling is wrong and the report says so.
 
 Files: `results/h21/d71-list-ceilings/run.py`, `results.json`, `report.md`. Cost: a laptop, minutes, 0 SU, no paid call.
+
+## Second check by a second writer (added 2026-12-29 at 00:51 PST, after the report, before its program exists)
+
+I did not write D71. I have read `run.py`, its numbers and the report. `results/h21/d71-list-ceilings/second.py` does not import `run.py`. The decision words above stay as they were locked. If another fair reading of a row's rule gives another word, the report prints that word too.
+
+**What I found by reading, before any count:**
+
+1. **The caption program forces three things and not the fourth.** An id that is named twice stays in its first group (`agents.py:69-76`), so the groups are separate. Only the first ten groups are read (`agents.py:67`). `to_axes.py:37` sorts by size, and the prompt says nothing about order. That every drive has a group is asked by the prompt only.
+2. **Public files print how many drives the real caption lists left out on the test pools, and the report does not use them.** `f2d-views-caption/protocol.md`: SimLingo 1 of 357 in one of six runs (line 103), TF++ none of 230 in six runs (line 154), UniAD's interim read none of 552 in the four runs that are listed (line 125). For UniAD's final read no number is printed. The 15 of 315 in the report is H28's second round (`results/h28/report.md:75-76`).
+3. **The infraction log can hold 13 groups**, one for each of the simulator's 12 kinds of rule break and one for failures without any. The limit in the report was argued for ten groups that cover everything.
+4. **The tree's ceiling assumes that no two merges cost the same.** With equal costs the recipe's cut (`fcluster`, "at most k clusters") skips a cut, and a later cut can show many new groups at once.
+
+**What the second program counts:**
+
+- **Small pools:** real sets of drives instead of counts. Every way to put 7 or 8 drives into groups, with and without drives that stay out. Every order of merging 6 or 7 drives, cut by the recipe's own `axes_from_partitions`. Every pair of such trees on 6 drives, merged by m23's rule. Every overlapping list that covers 5 or 6 drives.
+- **Real sizes, separate lists:** a limit that holds for every list, split types included. Each group is paid for the drives that it holds, and each other drive that is covered earns a price. The best price gives the lowest limit (a Lagrange bound).
+- **Real sizes, one tree:** if types stay whole, the best overlap of a type is always the one with the newest group that holds it. So the score depends only on how the blocks lie after each cut, and all partitions of the blocks can be walked through. The same is done with equal merge costs allowed.
+- **Captions with drives left out:** the ceiling for each number of drives that stay out, and the smallest number at which it starts to rise.
+- **Infraction log on UniAD:** a new limit for 13 groups.
+- **Softer numbers:** an own Ward tree on ten points with weights, and trees whose merges are drawn at random. Also the recipe with exactly equal costs. TF++ gets 200 new mixes of sizes.
+- **D67:** the nine gaps again with my two ceiling functions.
+
+**Reading rule:** exact ceilings must agree to 1e-9, softer means to 0.02. A larger difference is explained in the report or the number is corrected. A limit that does not hold is replaced.
+
+**Guesses:** the exact ceilings agree. The caption ceiling does not move until most of the other drives stay out, so the real lists' 0 or 1 left-out drives change nothing. With equal merge costs one tree gets about 0.5 on SimLingo. The new limit for the infraction log on UniAD lies between 0.853 and 0.860.
