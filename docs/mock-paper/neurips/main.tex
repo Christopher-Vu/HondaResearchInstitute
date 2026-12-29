@@ -77,16 +77,15 @@ activations, behaviour and frame captions with one blind model}
 \maketitle
 
 \begin{abstract}
-Teams that test a driving model in simulation need its failures sorted into groups with a shared cause, without labels. We ask which signal groups them best: the model's activations, the car's logged
-behaviour, or a language model's descriptions of camera frames. We score how well each recovers Fail2Drive's known failure types on three driving models, SimLingo, TF++ and UniAD. Only UniAD's test-pool
-outcomes stayed unseen until a pre-registered read. The question is not settled. First, by the pre-registered rule only the descriptions rank above behaviour on all three test pools (on UniAD by $+0.048$
-$[0.010, 0.114]$, over two types with 27 failing routes from at most 10 route pairs). But on UniAD a plain average of the model's own queries scores as high (0.078 against 0.077). Post hoc,
-behaviour scores no better there than random groups (0.029 against 0.031), and no method is clearly past chance. Later locked tests on fresh seeds of the same routes show the lead on TF++ ($+0.093$ $[0.035, 0.146]$) but not on SimLingo
-($+0.021$ $[-0.027, 0.062]$). Post hoc, the same rule also finds a TF++ lead in 160 of 200 tries with shuffled failure types, though rarely one that large, and its false-alarm rate on the test pools is not
-measured. On our score no single model shows the descriptions above the simulator's infraction log; on UniAD that interval is not recorded. Every scored type places an object in the
-scene, so naming the object may be enough. Second, post hoc and without intervals, two activation methods chosen by a search on SimLingo fall from 2.4 and 2.5 times the score of random groups there to
-0.65 and 0.88 times on UniAD. Two plain averages did not fall but unsearched baselines did, so the search is not shown to be the cause. Third, in a pre-registered closed-loop test, retraining on scenarios from the description groups passed on neither of two planners. TF++ failed 7.7
-points less, missing the corrected level, and 6.2 points less with generic data (no interval compares them).
+It is not settled which signal best sorts a driving model's simulated failures into groups with a shared cause: the model's activations, the car's logged behaviour, or a language model's descriptions of camera
+frames. We score how well each recovers Fail2Drive's known failure types, without labels, on SimLingo, TF++ and UniAD; only UniAD's test-pool outcomes stayed unseen until a pre-registered read. By the pre-registered rule
+only the descriptions rank above behaviour on all three models ($+0.048$ $[0.010, 0.114]$ on UniAD, over two types with 27 failing routes). But post hoc, behaviour scores no better than random groups on UniAD, a plain
+average of the model's own queries scores as high as the descriptions there, and no method is clearly past chance. With new traffic seeds on the same roads, locked tests show the lead on TF++ but not on SimLingo, and the
+rule also finds a TF++ lead in 160 of 200 tries with shuffled failure types, though rarely one as large. No single model shows the descriptions above the simulator's infraction log. Every scored type places an object in the
+scene, so naming the object may be enough. Retraining two planners on scenarios from the description groups passed a pre-registered closed-loop test on neither.
+% review 2026-12-28 r72, concern 517: 340 words and 24 numbers before; the verdict comes first now. No number changed. What left the abstract stands in the body: 0.078 against 0.077 and 0.029 against 0.031 (Table 3), H29's
+% and H28's intervals (Section 4.1), the 10 route pairs and the unrecorded UniAD interval against the log (Sections 3, 4.1 and 6), the finalists' fall (Section 4.2 and its bullet in Section 1), the two planners' points (Section 5).
+% The tags below were written for the longer abstract and keep its sources
 % second reader of r71, 2026-12-28: back in: "Only" UniAD's outcomes were unseen (SimLingo's and TF++'s had been read); "of the same routes"; that two plain averages kept their level (retention 1.01 and 1.16) and what the falls do not show, which
 % r70's second reader had put back for a reason that still holds: without it "two activation methods ... fall" reads as a finding on activations
 % review 2026-12-28 r71, concerns 485 to 488 (all three referees): the abstract had no answer, left out query-mean's equal score, and read "a lead is shown" where the rule's rate of false alarms is the point.
@@ -191,15 +190,15 @@ make four contributions.
         % review 2026-12-13 r22 fix (b), concern 143: "One model, UniAD, stays blind" -> "UniAD's test pool stays blind", same length; the seed-24 dev screen's outcomes were seen before the tag (Section 3; docs/prereg-views.md:74-76)
         its pre-registered interim read; a pre-registered final read is the result of record.
   \item \textbf{Finding~1} (pre-registered; blind on UniAD only; Section~\ref{sec:f1}).
-        Only grouping language-model descriptions of the frames before each
+        By the plan's rule, only grouping language-model descriptions of the frames before each
         failure ranks above behaviour on all three test pools
         % review 2026-12-13 r23 fix (c), concern 149 (r22 open item): the bullet dropped the abstract's caveat on the pooled claim; the pooled caption rule is recorded after the interim read and awaits confirmation (docs/prereg-views.md:55-57; docs/STATUS.md:15; Section 3 of this paper); paid for on the same lines by "every type admitted as a unit is defined by an object placed in the scene" -> "every admitted type places an object in the scene" (contribution 1 above defines admission; Section 4.1 keeps the long form) and "not yet confirmed" -> "unconfirmed", so the bullet keeps its four lines
 % review 2026-12-23 r46 fix, concern 291: the abstract and Section 4.1 say that the blind lead comes mostly from one small unit and this bullet did not (docs/research/comparison-table.md:30, :37); paid for in the Finding 3 bullet, no fact lost
-        and, under an unconfirmed pooling rule, pooled. The blind lead comes mostly from
-        one small unit, and behaviour is at chance on UniAD (post hoc). On new seeds of these routes locked tests read
-        ``not shown'' on SimLingo and ``replicates'' on TF++. Shuffled failure types earn that word in 160 of 200 tries, but rarely with that lead
-        (post hoc). On our score no single model shows captions
-        above the infraction log.
+        and, under an unconfirmed pooling rule, pooled. We do not count this as a win: behaviour is at chance on UniAD (post hoc), the blind lead comes mostly from
+        one small unit, and on our score no single model shows captions above the infraction log. With new traffic seeds on the same roads, locked tests read
+        ``not shown'' on SimLingo and ``replicates'' on TF++, a word that shuffled failure types earn in 160 of 200 tries, but rarely with that lead
+        (post hoc).
+        % review 2026-12-28 r72, concerns 518 and 525: the bullet read as a win, and "new seeds of these routes" did not say that the roads stay the same
         % review 2026-12-28 r70, concern 477 (iv): the bullet repeated the abstract's intervals and did not say that behaviour is at chance on UniAD (0.95 times the floor; 54% to 59% of random draws reach its score,
         % results/h21/chance-floor/report.md; Section 4.2). The intervals of H28 and H29 and the 4 of 10,000 stay in the abstract and in Section 4.1
         % second reader, same day: without "but rarely with that lead" the bullet gave only the half that speaks against H29 (4 of 10,000 in the stricter shuffle; Section 4.1)
@@ -210,7 +209,8 @@ make four contributions.
         % measured: H28 (results/h28/read-s27-31.json); review 2026-12-24 r50, concern 328, as in the abstract
         % measured: admitted units per model (docs/research/comparison-table.md:7, :100-102; results/h27/report.md:23-24); review 2026-12-08 fix (b)
         % review 2026-12-08 r4 fix (b): "placed in view" -> "placed in the scene", to match Section 4.1 (r3 fix 28: in view is likely, not checked frame by frame)
-  \item \textbf{Finding~2} (post hoc, descriptive; Section~\ref{sec:f2}).
+  \item \textbf{Observation~2} (post hoc, descriptive; Section~\ref{sec:f2}).
+        % review 2026-12-28 r72, concern 527: "Finding 2" -> "Observation 2" here, in Section 4.2's heading and in the checklist: it was planned after the read, its ratios have no interval, and it names no cause
         % review 2026-12-20 r43 fix (c), concern 254: ", with no interval," added; retention and the test-pool and UniAD floor ratios have no interval (Appendix G, Post hoc analyses; checklist item 7); the bullet keeps its line count
         % review 2026-12-20 r44 fix (d), concern 265: "with no interval" -> "with no interval on the ratios", so it cannot be read as the floor having no interval; the bullet keeps its line count
         Against a random-group floor, with no interval on these ratios, captions and two plain averages
@@ -218,7 +218,7 @@ make four contributions.
 % review 2026-12-23 r46 fix, concern 284: as in the abstract (dashboard/src/data/transfer.json: 0.9287, 1.0123, 1.1626)
         of the activations kept 93\% to 116\% of their level from SimLingo to the blind model.
         Both search finalists kept under half, but so did two unsearched baselines, so
-        we cannot tell whether the search caused the fall. Two locked tests of one finalist on fresh SimLingo seeds
+        we cannot tell whether the search caused the fall. Two locked tests of one finalist on new SimLingo traffic seeds
         read no conclusion, then high, and do not settle it.
         % review 2026-12-28 r71, concern 494: the bullet named every row; behaviour 0.45, B7-pool 0.35, the finalists 0.36 and 0.27 and the infraction log 61\% are in Section 4.2, and "no row is clearly past chance" is there and in the abstract
         % review 2026-12-28 r68, layout: "(2.18 times the floor, [1.14, 2.30])" is in the abstract and Section 4.2; cut here to pay for Finding 1's infraction-log clause
@@ -603,7 +603,8 @@ panels; on fresh seeds, not plotted, it does on TF++ but not on SimLingo (Sectio
 % review 2026-12-20 r43 fix (d), concern 255 (r41 cold C5): "on every model" was the ranking rule's words for an uncorrected pattern over four panels with one blind model; the heading now names the pre-registered result of record, as Section 4.2's names its label ("Finding 2 (post hoc)"); the first paragraph still gives all four panels and says that only UniAD is blind; no other text quotes the heading (grep of docs/mock-paper/, research/findings.md, dashboard/src)
 % review 2026-12-28 r70, concern 477 (i): "on the blind model" named the pool on which the rival has nothing (behaviour 0.95 times the floor, post hoc; Section 4.2) and did not say so;
 % second reader, same day: "(post hoc: chance on UniAD)" could be read as a lead by chance, so the words now stand on behaviour
-\subsection{Finding 1 (pre-registered): captions outrank behaviour (at chance on UniAD, post hoc)}
+% review 2026-12-28 r72, concern 518: "outrank" read as a win. The review's words, "highest score, not a shown lead", are not used, because on UniAD query-mean scores 0.078 and the caption row 0.077 (Table tab:uniad)
+\subsection{Finding 1 (pre-registered): captions pass the rule against behaviour, but no win is shown}
 \label{sec:f1}
 
 % measured: caption SimLingo +0.038 [0.006, 0.077], TF++ +0.103 [0.033, 0.143] (comparison-table.md, Primary units table); UniAD +0.048 [0.010, 0.114], pooled +0.065 [0.030, 0.095] (Final UniAD read)
@@ -748,7 +749,7 @@ B3-behaviour  & 0.029 & 0.95 & --- & 0.586 \\
 \end{table}
 
 % review 2026-12-20 r41 fix (b), concern 252: "what held" claimed that something held on UniAD, where no row is clearly past chance (results/h21/chance-floor/report.md:21-27; this section's last paragraph), retention has no interval (Section 6 and Appendix G, Post hoc analyses), and "held" is H27's locked bar word (1.7 or above; results/h27/report.md:12-13), which the locked reading did not reach (m23 1.27); the heading now names what the section measures
-\subsection{Finding 2 (post hoc): levels against chance on the blind model}
+\subsection{Observation 2 (post hoc): levels against chance on the blind model}
 \label{sec:f2}
 
 % review 2026-12-08 r3 fix (d): wrapfigure -> top float, plot and caption side by side; the wrap overran the page and the bottom table
@@ -2893,8 +2894,8 @@ outcome, and that between the two reads nothing but those two entries was added.
   \item[] Justification: Findings~1 and~3 carry 95\% intervals: pair
   bootstraps over 2{,}000 draws for the comparison and a 10{,}000-draw
   route-cluster bootstrap for the closed-loop tests.
-  Finding~2 does not: retention, and the test-pool and UniAD floor ratios, some of which
-  the abstract reports, have no interval; ratio intervals exist only for
+  Observation~2 does not: retention, and the test-pool and UniAD floor ratios have no
+  interval; ratio intervals exist only for
   SimLingo's dev pool, its subsets, H27 and H27b.
   % files: results/h27b/, results/h21/floor-ratio-ci/, two-seed-floor/, per-seed-floor/ and bca-floor/
   % review 2026-12-18 r31 fix (c), concern 202: Section 6 and Appendix G give the 33 post hoc checks since r30 (concern 193), but this item named only the 42 final intervals; no correction across the checks is computed anywhere (the Section 6 tag lists the 33 folders)
