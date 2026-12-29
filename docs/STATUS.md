@@ -43,8 +43,8 @@ Last updated: 2026-12-29 PT 02:08 (D71, post hoc arithmetic: the rows of our com
 - **Dose (measured, 25 dev variants x seeds 503-506):** A0 81.6%; 6 epochs seed 1 50.5% (-31.1), seed 2 58.6% (-23.0);
   8 epochs seed 1 54.6% (-27.0), seed 2 61.2% (-20.4). 8 epochs is no better; seed 2 misses the 25-pt bar at both
   doses. Plan v2 names no next step, so **Chris decides the dose** (or the bar). No arm is trained.
-- **Collection** done: 1,632 of 1,632 route folders. Arm build + rule audit at F=45,000 running (CPU job 44038972,
-  `$S/r2/data/arms.sh` -> `$S/r2/arms`, `audit.json` there; first try failed because Savio had a stale assemble.py).
+- **Collection** done (1,632 routes). **Arms built and audited** (job 44039253, `$S/r2/arms`): main arms meet F=45,000;
+  A3-llm short in one group; audit passed, 0 violations (`results/closed-loop/r2/arms-manifest.md`).
 - **A0 practice drives** (plan v2 3.6, dose-independent): 70 practice routes x seeds 601-610, 20 A40 jobs
   (44038833-918), `$S/r2/practice/A0/s60N` (VARIANTS row 13).
 - Open for Chris: the dose; whether A2 < A1 sits inside the Holm family (plan v2 §5 says "also", brief §8 put it
