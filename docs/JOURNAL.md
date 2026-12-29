@@ -3,6 +3,30 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-29 — The rows of our comparison cannot all reach the same score (D71), and the new evidence is in the mock paper
+
+**Why this was asked.** Review r72 (concern 522) said that each signal in our comparison comes with its own way of building a list of failure groups. Captions give up to ten separate groups, largest first. The activation averages and the behaviour row cut one tree of groups at several heights, so their groups lie inside each other. D71 asks what these rules alone do to the score. It uses printed group sizes and made-up pools, opens no real list, and spent nothing. The plan was committed before the program, and a second agent checked it with a second program that works in another way.
+
+**The highest score that a list can reach** if its signal knows every failure type:
+
+| Test pool | Captions' kind of list | One tree |
+|---|---:|---:|
+| SimLingo | 0.60 | 0.45 |
+| UniAD | 0.85 | 0.82 |
+| TF++ (a range, since its sizes are not public) | 0.65 to 0.72 | 0.49 to 0.58 |
+
+**These are limits and no goals.** A list gets there only by throwing all uncounted failures together, and no method is told which failures count. So no printed score may be read as a share of its limit.
+
+**The more useful number.** On a made-up pool with SimLingo's sizes and ten causes, one perfect signal scores 0.40 by the captions' rules and 0.22 by behaviour's. So part of a lead between two rows can come from how the lists are built. How much of our real leads comes from that is not measured. On UniAD it is open which kind of list is favoured, because the tree's number hangs on how ties are broken. No locked word changes and no row wins by this.
+
+**What the second reader found.** The limits for SimLingo and UniAD hold. TF++'s caption limit was too low (0.65 to 0.67), because the first program took a shortcut that fails when few other failures exist (`docs/WHAT_BROKE.md`). The first report also put limit and score into one cell, which invited the wrong reading. They are apart now.
+
+**The mock paper takes in D69, D70 and D71.** It has 39 pages (37 before), and its main text still ends on page 9. Table 6 holds the limits and Table 11 the number of failing pairs that a test needs. Section 6 says that the test with planted causes was designed and not run, and that a tie there would not show equality. A second reader compared every changed sentence with its source and found no wrong number, but two places where the new evidence clashed with older text. One praised SimLingo's caption lead without saying that the list rules favour captions there. Both are repaired. No score, interval or locked word changed. The abstract does not mention list rules yet, and a strict referee may ask for that.
+
+**The audit of published comparisons (D68) has its list.** The search found 437 papers. Three readers screened titles and abstracts, two of one model family and one of another, and 92 papers go on to the full text. That reading runs now. Its log is `docs/research/experiments/d68-chance-audit/search-log.md`, with counts and fingerprints and no titles. It also tells of a mistake: the log first said that no second model family was at hand, which nobody had checked and which was wrong.
+
+The reports are `results/h21/d71-list-ceilings/report.md` and, for the paper, `docs/mock-paper/neurips/mock-paper-neurips.pdf`.
+
 ## 2026-12-29 — A test with planted causes can be built, but it would miss a small lead (D70), and the paper audit is locked again (D68)
 
 **Planted causes (D70).** Review r72 suggests a cleaner test: put known causes into drives on other roads, some that a camera can see (an object) and some that no single picture shows (a late camera image, a wrong speed), and ask which signal sorts them best, captions or the simulator's rule-break log. One agent checked the code, one designed the test on made-up data, and a third checked both with a second program. No drive was made and nothing was spent.

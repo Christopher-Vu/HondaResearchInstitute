@@ -8,6 +8,13 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-29 — A shortcut that was exact on two pools was wrong on the third
+
+Expected: a list of separate groups scores highest if all uncounted failures go into one group, so D71's first program tried only that for TF++. What happened (`results/h21/d71-list-ceilings/report.md`): with few uncounted failures it is better to spread them, and the limit printed for TF++'s captions was 0.65 to 0.67 where 0.65 to 0.72 is right. The plan had asked for every way to share them, and the program's own exact search did that on the other two pools. A second program that works in another way found it.
+What we did: the exact search now runs for all 200 mixes of sizes. Lesson: a shortcut needs its condition written beside it, and a check on the pools where it holds says nothing about the pool where it does not.
+
+---
+
 ## 2026-12-28 — A simulation passed its gate at one setting and was read at another
 
 Expected: D67's gate shows that its made-up pools are like the real ones, so its grid can be read. What happened (`results/h21/d67-rule-by-pool-size/report.md`): the gate set a dial, the number of wasted places in the rival's list, to none or one, and the grid used none and four. The word for pools with two failure types came from four alone, and at one it turns around.
