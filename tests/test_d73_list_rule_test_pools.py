@@ -173,6 +173,7 @@ def test_two_versions_where_the_captions_saw_fewer_failures():
     points = {(way, version, name): round(read["cells"][name]["point"], 12) for (way, version), read in found["reads"].items() for name in ("L0", "L1")}
     assert points[1, run.A, "L0"] == points[2, run.A, "L0"] == 0.1875 and points[1, run.A, "L1"] == 0 and points[1, run.B, "L1"] == 0.0375
     assert points[1, run.B, "L0"] == points[2, run.B, "L0"] != 0.1875 and found["failed"] == []
+    assert points[2, run.A, "L1"] == 0 and points[2, run.B, "L1"] == pytest.approx(points[2, run.B, "L0"] - (0.65 - SAME_NESTED), abs=1e-9)  # each version has its own rival
 
 
 def test_a_nested_list_that_cuts_through_a_caption_group_is_not_read():
@@ -189,6 +190,22 @@ def test_a_tree_without_a_scored_drive_is_not_read():
     found = read_by_hand(fewer)
     assert run.versions_of(fewer) == (run.A, run.B) and found["reads"][1, run.A] is found["reads"][2, run.A] is found["reads"][1, run.B] is None
     assert len(found["failed"]) == 3 and found["joint"] == run.CANNOT
+
+
+def test_fewer_groups_than_the_captions_have_are_allowed_after_drives_left_only():
+    made = by_hand(SAME, SAME)
+    seven = [[PERFECT[0] + PERFECT[1], *PERFECT[2:]]]
+    assert not run.cut_is_right(made, run.ONE, seven, [8]) and not run.cut_is_right(made, run.A, seven, [8]) and run.cut_is_right(made, run.B, seven, [8])
+    assert run.cut_is_right(made, run.ONE, [PERFECT], [8]) and not run.cut_is_right(made, run.B, [PERFECT[1:]], [8])
+
+
+def test_three_types_get_no_word_no_streams_and_no_dealt_word(monkeypatch):
+    made = by_hand(SAME, SAME)
+    made.bench.units = TYPES[:3]
+    monkeypatch.setattr(d72, "NEAR", 1.0)  # everything is close to the line
+    found = read_by_hand(made)
+    assert [(read["streams"], read["dealt"]) for read in found["reads"].values()] == [(None, None)] * 2
+    assert found["joint"] == run.CANNOT and found["sizes"] == {1: run.CANNOT, 2: run.CANNOT}
 
 
 def test_drives_leave_and_the_rest_is_sorted_again():
