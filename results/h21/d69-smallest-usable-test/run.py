@@ -145,16 +145,22 @@ def beside_d67(cells: dict) -> list[tuple]:
 def drives(seeds: int, pairs: int) -> int:
     """Drives with their twins that give this many failing pairs, if a pair fails as often as D67 guesses (Beta(0.8, 0.9) a drive)."""
     fails = 1 - prod((0.9 + i) / (1.7 + i) for i in range(seeds))
-    return round(2 * seeds * pairs / fails, -1)
+    return int(round(2 * seeds * pairs / fails, -1))
 
 
-def size_cell(cells: dict, seeds: int, types: int, link: int) -> str:
-    words = {pairs: word(cells[f"{seeds} seeds, {types} types, {pairs} pairs"], link) for pairs in PAIRS if not left_out(seeds, types, pairs)}
+def size_cell(cells: dict, seeds: int, types: int, link: int, cost: bool = False) -> str:
+    """The smallest usable size, and how often the next smaller size run finds the link. Or the drives that the smallest size costs."""
+    names = {pairs: f"{seeds} seeds, {types} types, {pairs} pairs" for pairs in PAIRS if not left_out(seeds, types, pairs)}
+    words = {pairs: word(cells[name], link) for pairs, name in names.items()}
     found = smallest(words, lambda w: w == ENOUGH)
     if found is None:
         return f"more than {max(words)}"
+    if cost:
+        return f"{drives(seeds, found):,}"
     below = max((pairs for pairs in words if pairs < found), default=None)
-    return f"{found}, {drives(seeds, found)} ({f'{below} {words[below]}' if below else 'smallest run'})"
+    if below is None:
+        return f"{found} (smallest run)"
+    return f"{found} ({below}: {cells[names[below]]['yes'][link] / TRIES:.0%}{ {AT_LINE: '*', NOT_READ: ' not read'}.get(words[below], '')})"
 
 
 def readable_from(cells: dict, seeds: int, types: int) -> str:
@@ -163,9 +169,9 @@ def readable_from(cells: dict, seeds: int, types: int) -> str:
 
 
 def summary(cells: dict) -> list[str]:
-    head = ["| Seeds | Types | Can be read from | 50% link | 30% link | 20% link |", "|---:|---:|---:|---|---|---|"]
-    return head + [f"| {s} | {t} | {readable_from(cells, s, t)} | " + " | ".join(size_cell(cells, s, t, n) for n in (3, 2, 1)) + " |"
-                   for s in SEEDS for t in TYPES]
+    head = ["| Seeds | Types | Can be read from | 50% link | 30% link | 20% link | Drives for 50%, 30%, 20% |", "|---:|---:|---:|---|---|---|---|"]
+    return head + [f"| {s} | {t} | {readable_from(cells, s, t)} | " + " | ".join(size_cell(cells, s, t, n) for n in (3, 2, 1)) + " | "
+                   + ", ".join(size_cell(cells, s, t, n, cost=True) for n in (3, 2, 1)) + " |" for s in SEEDS for t in TYPES]
 
 
 def percent(yes: int, tries: int) -> str:
