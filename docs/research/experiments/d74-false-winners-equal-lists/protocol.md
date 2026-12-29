@@ -316,3 +316,18 @@ The decision rule of review r73, the six cells, the limits 36 and 65, the 1,000 
 **Tried and found in order:** the exact limits and the table of chances; the numbers of groups and of left-out drives in all 36 caption runs; the log's one cut into ten and its nested list with the drives turned round, and with another program's Ward tree for the cut; the captions' one tree in two orders of the drives; that all random streams tried differ; and that the no-signal shuffle for the word knows nothing. It moves single drives over all pairs, seeds and types with equal chance. What stays are the groups' sizes and overlaps. A method's group sizes can hold a trace of what it knew, and that belongs to the form that is tested.
 
 **What the critic saw.** A throwaway program (not kept) with made-up pools of the three sizes, made-up lists and made-up types, 200 tries a cell, one pool for each of six cells and a second one for two of them (there, behaviour knew more at H29's sizes). No stored list or type was scored. *No signal, one form:* a winner in 0 to 3 of 200 tries, where a fair rule gives 10. *A planted lead of 0.05, separate lists:* found in 34% to 84% of tries if only captions know something, and in 26% to 50% if both do. *Nested lists:* 56% to 100% and 32% to 90%, and in some cells a lead was not reachable. *Both know equally:* a winner in 1.5% to 14%. The settings of section 4 were chosen with this in view, their sizes come from the printed numbers named there, and **none of these numbers is a result of D74.**
+
+### 2026-12-29, 06:39 PST: the first writer's readings of open spots, before any program and any D74 number
+
+Nothing above is changed. Where a sentence can be read in two ways, two programs would draw other random numbers, so the reading is fixed here for both writers.
+
+1. **A failing pair** is a pair with at least one failing drive, with the object or without. Section 4 uses this set twice: `u = rng.random(number of failing pairs)`, and the classes of "pairs kept". Pairs without a failing drive are in no class and draw nothing. A class is the two numbers (failing with the object, failing without), and classes go in the order of these two numbers.
+2. **While a type is being filled it counts as having had its turn.** So a drive of the type that already sits in the target is at home, also if its pair is not known, and is not pushed out.
+3. **Equal values in the choice of targets** are compared as exact fractions, so that rounding decides nothing.
+4. **"In the order of `first`"** means: go through `first` as a list of places in `failing`. The same for `then` and seats.
+5. **The goals of the doses** are fixed numbers: behaviour's mean no-signal score in the 200 tries plus 0.05, 0.10 and so on. For "both know", the captions' goal is behaviour's goal plus 0, 0.05 or 0.10, and not the mean that behaviour's dose really reached. Dose 0 is never the answer, because the search takes the upper end.
+6. **"One shuffle for six runs"** changes the captions only. The rival keeps the shuffle that it has in the plain count.
+7. **Spread** is the standard deviation with division by the number of tries (`numpy.std`).
+8. **The hash of a list** is the SHA-256 of `json.dumps([sorted(group) for group in list])`, encoded as UTF-8.
+9. **The gate is run pool by pool** and writes one file for each pool. Later parts ask for all five.
+10. **The nine comparisons with the old counts** use the tries that name captions, because the old counts are of those.
