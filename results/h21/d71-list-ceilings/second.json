@@ -1,0 +1,298 @@
+{
+ "separate": {
+  "SimLingo": {
+   "all placed, types whole": 0.6,
+   "all placed, limit for every list": 0.6,
+   "1 left out, limit": 0.6,
+   "15 left out, limit": 0.6,
+   "most drives left out with the same limit": 19,
+   "fewest left out for a higher score, types whole": 97,
+   "all other drives out": 0.7000000000000001
+  },
+  "UniAD": {
+   "all placed, types whole": 0.85,
+   "all placed, limit for every list": 0.85,
+   "1 left out, limit": 0.85,
+   "15 left out, limit": 0.85,
+   "most drives left out with the same limit": 668,
+   "fewest left out for a higher score, types whole": 695,
+   "all other drives out": 0.95
+  }
+ },
+ "infraction": {
+  "UniAD": {
+   "10 groups": {
+    "list found": 0.8524999999999999,
+    "limit": 0.8536834924965893
+   },
+   "13 groups": {
+    "list found": 0.8526134800550207,
+    "limit": 0.8538571428571429
+   }
+  },
+  "SimLingo": {
+   "10 groups": {
+    "list found": 0.6156107660455487
+   },
+   "13 groups": {
+    "list found": 0.6164700742682394
+   }
+  }
+ },
+ "equal": {
+  "SimLingo": {
+   "other drives whole": 0.5466268177571214
+  },
+  "UniAD": {
+   "other drives whole": 0.8203703703703704
+  }
+ },
+ "softer": {
+  "SimLingo": {
+   "one group each": 0.39999999999999997,
+   "one tree": 0.29873301245714323,
+   "two trees": 0.2553226010001369,
+   "B3-behaviour": 0.21848922114740116,
+   "merges drawn at random": 0.29125444926671773,
+   "costs exactly equal, so the cuts 2 to 9 show one group": 0.3312925170068027,
+   "first merge costs, largest over smallest minus 1": 3.1086244689504383e-15
+  },
+  "UniAD": {
+   "one group each": 0.15,
+   "one tree": 0.21464392279686323,
+   "two trees": 0.14167849082468434,
+   "B3-behaviour": 0.031412638659864614,
+   "merges drawn at random": 0.17719426223626553,
+   "costs exactly equal, so the cuts 2 to 9 show one group": 0.06517323775388292,
+   "first merge costs, largest over smallest minus 1": 3.9968028886505635e-15
+  }
+ },
+ "small": {
+  "separate, ten places": {
+   "((3,), 8)": 1.0,
+   "((2, 1), 8)": 0.95,
+   "((3, 2), 8)": 0.95,
+   "((2, 2, 1), 7)": 0.9
+  },
+  "separate, few places": {
+   "(3,), 8, 3 places": {
+    "all placed": 1.0,
+    "drives may stay out": 1.0,
+    "types whole, all placed": 1.0,
+    "types whole, may stay out": 1.0,
+    "limit, all placed": 1.0
+   },
+   "(2, 1), 8, 3 places": {
+    "all placed": 0.5,
+    "drives may stay out": 0.8333333333333334,
+    "types whole, all placed": 0.5,
+    "types whole, may stay out": 0.8333333333333334,
+    "limit, all placed": 0.5416666666666666
+   },
+   "(3, 2), 8, 3 places": {
+    "all placed": 0.7222222222222222,
+    "drives may stay out": 0.8333333333333334,
+    "types whole, all placed": 0.7222222222222222,
+    "types whole, may stay out": 0.8333333333333334,
+    "limit, all placed": 0.8333333333333334
+   },
+   "(2, 2, 1), 7, 3 places": {
+    "all placed": 0.5555555555555556,
+    "drives may stay out": 0.6666666666666666,
+    "types whole, all placed": 0.5555555555555556,
+    "types whole, may stay out": 0.6666666666666666,
+    "limit, all placed": 0.5925925925925927
+   },
+   "(3,), 8, 4 places": {
+    "all placed": 1.0,
+    "drives may stay out": 1.0,
+    "types whole, all placed": 1.0,
+    "types whole, may stay out": 1.0,
+    "limit, all placed": 1.0
+   },
+   "(2, 1), 8, 4 places": {
+    "all placed": 0.6875,
+    "drives may stay out": 0.875,
+    "types whole, all placed": 0.6875,
+    "types whole, may stay out": 0.875,
+    "limit, all placed": 0.6875
+   },
+   "(3, 2), 8, 4 places": {
+    "all placed": 0.875,
+    "drives may stay out": 0.875,
+    "types whole, all placed": 0.875,
+    "types whole, may stay out": 0.875,
+    "limit, all placed": 0.875
+   },
+   "(2, 2, 1), 7, 4 places": {
+    "all placed": 0.6666666666666666,
+    "drives may stay out": 0.75,
+    "types whole, all placed": 0.6666666666666666,
+    "types whole, may stay out": 0.75,
+    "limit, all placed": 0.75
+   }
+  },
+  "overlapping": {
+   "((2,), 5)": 1.0,
+   "((2, 1), 5)": 0.95,
+   "((1, 1), 5)": 0.95,
+   "((2, 2), 5)": 0.95
+  }
+ },
+ "small-trees": {
+  "one tree": {
+   "((2,), 6)": 0.9333333333333332,
+   "((2, 1), 6)": 0.8666666666666666,
+   "((3,), 7)": 0.95,
+   "((2, 1), 7)": 0.85,
+   "((3, 2), 7)": 0.9099999999999999,
+   "((2, 2, 1), 7)": 0.8222222222222221
+  },
+  "two trees": {
+   "((2,), 5)": 0.9333333333333332,
+   "((2, 1), 5)": 0.9,
+   "((1, 1), 5)": 0.8375,
+   "((2, 2), 5)": 0.9166666666666666,
+   "((3,), 6)": 1.0
+  }
+ },
+ "tree": {
+  "UniAD": {
+   "other drives whole": 0.8203703703703704,
+   "other drives in two, every cut": 0.8203703703703704,
+   "types in two pieces, others in two": 0.8203703703703704,
+   "one type in two pieces, others in three": 0.8203703703703704
+  },
+  "SimLingo": {
+   "other drives whole": 0.4473822362853919,
+   "other drives in two, 37 cuts": 0.4477709006507987,
+   "a type in two pieces, others whole": 0.4473822362853919
+  }
+ },
+ "d67": [
+  {
+   "shape": [
+    7,
+    40,
+    357
+   ],
+   "gap, first made-up pool, others whole": 0.16042049228011102,
+   "D67's mean lead": 0.0006802098403154958
+  },
+  {
+   "shape": [
+    7,
+    80,
+    714
+   ],
+   "gap, first made-up pool, others whole": 0.15468146473410377,
+   "D67's mean lead": -0.0021813396621886074
+  },
+  {
+   "shape": [
+    7,
+    160,
+    1428
+   ],
+   "gap, first made-up pool, others whole": 0.15550597086406792,
+   "D67's mean lead": -0.004431321666772172
+  },
+  {
+   "shape": [
+    7,
+    320,
+    2856
+   ],
+   "gap, first made-up pool, others whole": 0.1534491734549135,
+   "D67's mean lead": -0.0059480925429409625
+  },
+  {
+   "shape": [
+    2,
+    10,
+    357
+   ],
+   "gap, first made-up pool, others whole": 0.03387096774193554,
+   "D67's mean lead": 0.0025901144242153795
+  },
+  {
+   "shape": [
+    2,
+    20,
+    714
+   ],
+   "gap, first made-up pool, others whole": 0.02651515151515149,
+   "D67's mean lead": -0.0006667625601214705
+  },
+  {
+   "shape": [
+    2,
+    40,
+    1428
+   ],
+   "gap, first made-up pool, others whole": 0.027380952380952395,
+   "D67's mean lead": -0.002331084337670549
+  },
+  {
+   "shape": [
+    2,
+    80,
+    2856
+   ],
+   "gap, first made-up pool, others whole": 0.025523012552301272,
+   "D67's mean lead": -0.003966180198088297
+  },
+  {
+   "shape": [
+    2,
+    10,
+    837
+   ],
+   "gap, first made-up pool, others whole": 0.02692307692307694,
+   "D67's mean lead": 0.003465328774176609
+  },
+  {
+   "signs that agree": 3
+  }
+ ],
+ "tfpp-softer": {
+  "captions minus one tree": [
+   0.013947324720366583,
+   0.24649418892423458
+  ],
+  "mixes where one tree is ahead, of 200": 0,
+  "captions minus one tree with equal costs": [
+   0.04507246376811602,
+   0.08500000000000008
+  ],
+  "one group each": [
+   0.35000000000000003,
+   0.6166666666666667
+  ],
+  "one tree": [
+   0.2622514381124751,
+   0.3762187255930599
+  ],
+  "two trees": [
+   0.22312893757515645,
+   0.3196659196080148
+  ],
+  "B3-behaviour": [
+   0.13694872706066732,
+   0.4805662875265035
+  ]
+ },
+ "tfpp": {
+  "captions, ceiling": [
+   0.65,
+   0.7222222222222223
+  ],
+  "captions, ceiling if all types have their limit": 0.7222222222222223,
+  "the same, limit for every list": 0.75,
+  "one tree, ceiling with other drives whole": [
+   0.4888888888888889,
+   0.5693028480511352
+  ],
+  "one tree, all types at their limit, best cut of the other drives in two": 0.5774995693626105
+ }
+}

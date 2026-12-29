@@ -48,5 +48,8 @@ test("chance shares are the conservative null-2 shares in chance.json", () => {
     assert.equal(row.score, source.score, row.id);
   }
   const pedestrians = chance.cells.find((candidate) => candidate.row === "caption" && candidate.unit === "F2D_PedestriansOnRoad");
+  assert.equal(data.chance.captionPedestrians.score, pedestrians.score);
+  assert.equal(data.chance.captionPedestrians.rounding, pedestrians.rounding);
+  assert.equal(data.chance.captionPedestrians.shareAtScore, pedestrians.null2_max_share);
   assert.equal(data.chance.captionPedestrians.share, pedestrians.null2_max_share_rounding_low);
 });

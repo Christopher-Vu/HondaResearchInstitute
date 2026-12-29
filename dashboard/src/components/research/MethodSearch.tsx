@@ -69,7 +69,7 @@ function Matrix() {
 const MEANING = [
   {
     term: "Changing the recipe did not help",
-    text: "Ten different ways of reading the same activations score between 0.149 and 0.327 overall, all below the finalist's 0.395. A better clustering recipe is not what the activation methods were missing on the blind model.",
+    text: "Ten different ways of reading the same activations score between 0.149 and 0.327 overall, all below the finalist's 0.395. These are development-pool scores, so they do not say what the activation methods lacked on the blind model.",
   },
   {
     term: "Pedestrians stay out of reach",
@@ -81,7 +81,7 @@ const MEANING = [
   },
   {
     term: "Why none of this counts yet",
-    text: `This pool had been read by ${search.pool.triesAfter} methods after this batch and by 325 when the search was stopped on 2026-12-14, so a winner here would only be a candidate. A claim needs a method frozen in advance and scored on routes that no method was tuned on, and none exist yet.`,
+    text: `This pool had been read by ${search.pool.triesAfter} methods after this batch and by at least 325 when the search was stopped on 2026-12-14, so a winner here would only be a candidate. A claim needs a method frozen in advance and scored on routes that no method was tuned on, and none exist yet.`,
   },
 ];
 

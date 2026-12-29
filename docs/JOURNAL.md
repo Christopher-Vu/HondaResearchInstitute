@@ -3,6 +3,107 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-29 — The rows of our comparison cannot all reach the same score (D71), and the new evidence is in the mock paper
+
+**Why this was asked.** Review r72 (concern 522) said that each signal in our comparison comes with its own way of building a list of failure groups. Captions give up to ten separate groups, largest first. The activation averages and the behaviour row cut one tree of groups at several heights, so their groups lie inside each other. D71 asks what these rules alone do to the score. It uses printed group sizes and made-up pools, opens no real list, and spent nothing. The plan was committed before the program, and a second agent checked it with a second program that works in another way.
+
+**The highest score that a list can reach** if its signal knows every failure type:
+
+| Test pool | Captions' kind of list | One tree |
+|---|---:|---:|
+| SimLingo | 0.60 | 0.45 |
+| UniAD | 0.85 | 0.82 |
+| TF++ (a range, since its sizes are not public) | 0.65 to 0.72 | 0.49 to 0.58 |
+
+**These are limits and no goals.** A list gets there only by throwing all uncounted failures together, and no method is told which failures count. So no printed score may be read as a share of its limit.
+
+**The more useful number.** On a made-up pool with SimLingo's sizes and ten causes, one perfect signal scores 0.40 by the captions' rules and 0.22 by behaviour's. So part of a lead between two rows can come from how the lists are built. How much of our real leads comes from that is not measured. On UniAD it is open which kind of list is favoured, because the tree's number hangs on how ties are broken. No locked word changes and no row wins by this.
+
+**What the second reader found.** The limits for SimLingo and UniAD hold. TF++'s caption limit was too low (0.65 to 0.67), because the first program took a shortcut that fails when few other failures exist (`docs/WHAT_BROKE.md`). The first report also put limit and score into one cell, which invited the wrong reading. They are apart now.
+
+**The mock paper takes in D69, D70 and D71.** It has 39 pages (37 before), and its main text still ends on page 9. Table 6 holds the limits and Table 11 the number of failing pairs that a test needs. Section 6 says that the test with planted causes was designed and not run, and that a tie there would not show equality. A second reader compared every changed sentence with its source and found no wrong number, but two places where the new evidence clashed with older text. One praised SimLingo's caption lead without saying that the list rules favour captions there. Both are repaired. No score, interval or locked word changed. The abstract does not mention list rules yet, and a strict referee may ask for that.
+
+**The audit of published comparisons (D68) has its list.** The search found 437 papers. Three readers screened titles and abstracts, two of one model family and one of another, and 92 papers go on to the full text. That reading runs now. Its log is `docs/research/experiments/d68-chance-audit/search-log.md`, with counts and fingerprints and no titles. It also tells of a mistake: the log first said that no second model family was at hand, which nobody had checked and which was wrong.
+
+The reports are `results/h21/d71-list-ceilings/report.md` and, for the paper, `docs/mock-paper/neurips/mock-paper-neurips.pdf`.
+
+## 2026-12-29 — A test with planted causes can be built, but it would miss a small lead (D70), and the paper audit is locked again (D68)
+
+**Planted causes (D70).** Review r72 suggests a cleaner test: put known causes into drives on other roads, some that a camera can see (an object) and some that no single picture shows (a late camera image, a wrong speed), and ask which signal sorts them best, captions or the simulator's rule-break log. One agent checked the code, one designed the test on made-up data, and a third checked both with a second program. No drive was made and nothing was spent.
+
+- **It can be built, as far as code shows.** There are enough roads, any object can be placed, all four hidden faults have one shared place in our code, and the log keeps the type of the object that was hit. Bench2Drive's roads are short, so an object must stand about 40 m ahead and not the usual 100 m. Nobody has driven the two proposed models here.
+- **It cannot see a lead as small as H29's** (+0.050 [-0.006, 0.094], captions over the log). It would miss such a lead in about 63% to 91% of tries. It finds +0.165 with 1,052 drives. It can also show that the log wins.
+- **The price is not known.** The whole test stays under 3,000 Savio units only if a drive of the second model, HiP-AD, costs at most 4.3 units.
+- **Two parts of the review's plan do not hold.** Its small pilot passes in only 46% of tries, and adding up both models' drives repairs that. Its third condition, a guard against false winners, also blocks a real winner in most tries. The replacement tried here leaves up to 9.6% false winners in one case, so it needs another test first.
+
+Our advice is to ask Jerry for a few setup drives at most (up to 300 units), and only if the paper is to be about captions against the log. The note is `docs/research/experiments/d70-planted-causes/feasibility.md`.
+
+**The audit of published comparisons (D68).** The question is how often the two best methods in published tables start from different chance levels. A second critic found eleven faults in the first locked plan, for example that one paper with missing data would have stopped the whole audit. All are repaired, and the plan was locked again at 23:56 PST on 2026-12-28, before any search. The search started after that. The words about chance levels will probably end as "too few papers", because papers rarely print what is needed. So the plan now also counts simple things: do the two best methods return equally many groups, and is that number printed at all? The plan is `docs/research/experiments/d68-chance-audit/protocol.md`.
+
+## 2026-12-28 — How large a pool must be before the stricter shuffle test can say anything (D69)
+
+Review r72 asked for a table that tells other teams how many failures they need. D69 makes it, on made-up pools only. The test is the "matched deal": it hands the failing pairs of routes out to the failure types again at random, trades only pairs that failed equally often, and asks whether the real lead is larger than most of the dealt ones. The plan was committed before the program and the run.
+
+**The answer.** Call it a 30% link when 30% of the failing drives have a description that names their failure type. With six traffic seeds the test needs 32 to 40 failing pairs to find such a link in 80% of tries. A pool of UniAD's size gives no reading at all in 88% of tries. A pool of H29's shape finds a 30% link in 53% of tries, so a missing yes there would show little. Both predictions of the plan hold, but the one about UniAD was nearly known from D67.
+
+**What the second reader found.** The counts agree with a second program on all 88 shapes. But the first report did not say that each drive's description names the type on its own. The six drives of one pair show the same road and object, so their descriptions may agree. If they name the type all together or not at all, a 30% link needs 40 to 80 pairs, and more traffic seeds help little. Nobody has measured which case is nearer to real captions, so the report prints both tables. D67's report now carries the same warning.
+
+**What it means.** Fail2Drive has at most 20 pairs for two failure types, so a stronger test needs new roads. The table is not in the mock paper yet. It goes in together with the other new evidence, before the next round of referees. The report is `results/h21/d69-smallest-usable-test/report.md`.
+
+## 2026-12-28 — The mock paper takes in the wording points of review r72, and one example turns out weaker
+
+Review r72 listed twelve points that text alone can repair (concerns 517 to 528). One agent edited the mock paper and a second one compared every changed sentence with its source. **No score, interval or locked word changed. The paper has 37 pages (35 before), and its main text still ends on page 9.** The two new pages hold settings, licences, computing cost and wider effects.
+
+**What reads differently.** The abstract starts with the verdict: it is not settled which signal sorts a driving model's failures best. The caption result no longer reads as a win. Table 2 now shows how the compared methods differ: which part of a drive they look at, the shape of their groups, how many runs, and which failures they saw. Twelve earlier works on finding and scoring failure groups are cited, with evidence in `docs/research/cite-audit-20261228-r73.md`.
+
+**What the second reader caught.** The shorter abstract had lost some limits. It said that captions beat logged behaviour on all three models, which is true for the three test pools and was not shown on SimLingo's new traffic seeds. The limits are back. Three facts were wrong and are fixed: how far road objects stand from the middle of the lane, which graphics card UniAD ran on, and what one cited paper's table says.
+
+**A correction to the review.** The review said that taking chance off changes the order in one published comparison. Two readers checked the authors' code. The methods do start from very different chance levels, but no clear winner changes. The review now says so.
+
+**Left open.** The abstract has about 220 words and the goal was 180, because each further cut removed a limit. Five checklist answers still say No. The licence of SimLingo's released weights is not in our records. Jerry or Chris should read the text on wider effects. None of this is expected to change a referee's no.
+
+## 2026-12-28 — Review r72: four blind referees say no, and what evidence could change that
+
+Four agents read the mock paper apart from each other, with a new scoring scale (`docs/research/referee-rubric.md`). **All four reject it: 2, 2 and 2 of 6 on the NeurIPS form and C- on the IEEE form, each with confidence 4 of 5.** So the honest answer today is that neither NeurIPS nor an IEEE conference would accept it. The full review is `results/h21/review-20261228-r72.md`. **The paper was not edited, no pool was scored and no drive was made.**
+
+**Why they reject.** Our rule for calling a lead real often names a winner when there is nothing to find, and nobody has measured how often on the three test pools. The one blind test has two failure types. Each signal comes with its own way of grouping, so nobody can say which of the two matters. The retraining test shows no use. New wording repairs none of this.
+
+**What was checked.** The deciding points were compared with the paper and the stored files. Most are right. Seven are wrong or loose; for example, captions did not clearly lose on planted camera faults, because that interval includes 0. Two plans were checked too. One plan's price for new drives was too hopeful: the nearest measured case cost about 28.5 units of Savio's computing cost (SU) a drive, and the plan assumed 3 to 4. Its odds for the first small trial were too high as well (46% and not 93%).
+
+**What was decided.** Nothing is locked. The review proposes 16 steps in order. The first is an audit of published comparisons, which costs nothing: do other papers also compare methods that start from different chance levels? If they do, the paper to write is about that fault, and driving becomes its example. The best fit is the Evaluations and Datasets track of NeurIPS 2027 (no date yet, early May is a guess). The IEEE choice is ISSRE 2027, a conference on software reliability, on 16 April 2027.
+
+**What is weak about this round.** It is a first reading and not a full round. The referees could search the web, which the scale forbids, and there was one referee for each form where the scale asks for three. The scale was saved before any score, lost when the laptop restarted, and restored word for word from a log.
+
+**Left open.** Six questions for Jerry are at the end of section 6 of the review. Chris's command for the test pools (D66) is still waiting.
+
+## 2026-12-28 — The mock paper is two pages shorter, and Jerry approved it
+
+Jerry compared two versions of the mock paper and chose the shorter one: **35 pages instead of 37**. The text of pages 1 to 9 is the same. **No new analysis was run and no score changed.**
+
+**What changed.** A **post hoc check** is a check that we chose after we had seen the result. The appendix told these checks in long paragraphs. Most of them now stand in one table (Table 10) with a question, a short answer and the folder of the report. All 63 checks can still be counted, and the planned tests keep their own tables.
+
+**What it cost.** The first cut had 34 pages. A second reader compared each removed sentence with its report and found about a dozen places where a claim had lost a condition or a number. For example, the text said that our rule names false winners in up to 99.5% of tries, without saying that this needs a rival list with four wasted places. These are back, which costs one page. A reader of the PDF alone now sees fewer numbers behind each check and must open the reports for the rest.
+
+**What is next.** Jerry asks for more rounds of review, until a NeurIPS or IEEE conference would accept the paper. The last three referees gave 3, 4 and 4 of 10 and said that wording alone adds about one point, so the next round also asks which new evidence would change the answer.
+
+## 2026-12-28 — The poster, the research page and the side draft now say what the mock paper says
+
+Review r71 changed the mock paper and listed the places where our other texts said less than it does. This session closed that list. **No new analysis was run and no score changed.** Every number comes from the mock paper or from a stored result file.
+
+**What the three texts now say.**
+
+- **The question is not settled.** On UniAD, the blind model, a plain average of the model's own signals scores as high as the language model's descriptions of the camera pictures (0.078 and 0.077).
+- **Retraining passed its test on neither planner.** TransFuser++ failed 7.7 points less after training on scenarios from the description groups, and 6.2 points less after training on ordinary data. Nobody has computed a range for the difference between those two, so we no longer write "about as much".
+- **Behaviour is not shown to beat random groups on UniAD.** It does beat them on SimLingo. We no longer call it "a rival that works".
+- **Only rounding decides one chance check,** the one for the descriptions on pedestrians in the road. The page used to say that they just miss the bar.
+- The poster's first figure marks the score of random groups, as the paper's does.
+
+**A second reader checked every changed sentence** and found no wrong number. It shortened the page's headline, put "added afterwards" back where a cut had dropped it, and corrected "rests on one failure type" to "much of that is one failure type" for the second fresh-seed test of the search finalist m23. In the side draft's abstract it added that TransFuser++ was retrained too.
+
+**Checked.** The poster is one page and no text leaves its box. The page was viewed at desktop and phone width, with no sideways scrolling and no console errors. The side draft has 9 pages.
+
+**Left open.** The research page is changed on main and not deployed. The poster still does not say that on no single model do we show the descriptions above the simulator's own log of rule breaks. The paper says it, but the poster has no room unless something else goes.
+
 ## 2026-12-28 — Three referees read the mock paper: 3, 4 and 4 of 10, and the paper now says that the question is open
 
 Three agents read the mock paper without seeing each other or our earlier reviews: one who does not know driving, one statistician, and one who builds driving systems. They gave it **3, 4 and 4 of 10**. A fourth agent, this session, checked every point against the files and then edited the text.

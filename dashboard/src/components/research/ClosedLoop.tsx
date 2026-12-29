@@ -84,6 +84,7 @@ function LaneResult({ lane }: { lane: Lane }) {
 
 const plantH1 = comparison(PLANT, "H1");
 const tfppH1 = comparison(TFPP, "H1");
+const pointsLess = (id: string) => comparison(TFPP, id).estimate.toFixed(1);
 
 const MEANING = [
   {
@@ -92,7 +93,7 @@ const MEANING = [
   },
   {
     term: `On ${TFPP.model}, every fine-tuned version did better (descriptive)`,
-    text: `Its generic and hazard-targeted versions failed ${armRate(TFPP, "A1").toFixed(1)}% and ${armRate(TFPP, "A3").toFixed(1)}% of drives, about as much below the released model as the caption-targeted one, at the same planned frame budget, so the caption groups are not shown to add anything over generic fine-tuning. Those two comparisons are descriptive and uncorrected.`,
+    text: `Its generic and hazard-targeted versions failed ${armRate(TFPP, "A1").toFixed(1)}% and ${armRate(TFPP, "A3").toFixed(1)}% of drives, ${pointsLess("A1_vs_A0")} and ${pointsLess("A3_vs_A0")} points less than the released model, at the same planned frame budget. The caption-targeted one failed ${pointsLess("H1")} points less. No interval compares it with the generic one, so the caption groups are not shown to add anything over generic fine-tuning. The first two comparisons are descriptive and uncorrected.`,
   },
   {
     term: `${PLANT.model} mostly crashes into the layout`,
@@ -100,7 +101,7 @@ const MEANING = [
   },
   {
     term: "Read once, as planned",
-    text: `Each lane was scored once after its freeze, ${PLANT.model} on ${PLANT.scored} and ${TFPP.model} on ${TFPP.scored}. The secondary checks for ${TFPP.model} are scored too: on authored development routes the caption-targeted version failed +2.8 points [−4.2, +9.7] less often (descriptive; the interval includes 0), and on the Bench2Drive routes its driving score was +1.9 [−1.8, +5.3], within the planned margin, on a post hoc corrected rescore after the first read was invalid.`,
+    text: `Each lane was scored once after its freeze, ${PLANT.model} on ${PLANT.scored} and ${TFPP.model} on ${TFPP.scored}. The secondary checks for ${TFPP.model} are scored too: on authored development routes the caption-targeted version failed +2.8 points [−4.2, +9.7] less often (descriptive; the interval includes 0), and on the Bench2Drive routes its driving score was +1.9 [−1.8, +5.3], within the planned margin, on a post hoc corrected rescore after the first read was invalid. On ${PLANT.model} the same check does not show that the driving score stays within the margin.`,
   },
 ];
 

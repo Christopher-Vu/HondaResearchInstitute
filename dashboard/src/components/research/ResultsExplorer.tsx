@@ -133,7 +133,7 @@ export function ResultsExplorer() {
         {current.model} ({MODEL_NOTE[current.model as (typeof MODELS)[number]]}), {current.units.toLowerCase()}.
       </p>
       {view === "chart" ? (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
           <div className="space-y-3">
             <VerdictLegend />
             <IntervalChart

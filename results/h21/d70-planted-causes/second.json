@@ -1,0 +1,1590 @@
+{
+ "pilot": {
+  "old, 4": {
+   "useless": 7.226343348933875e-05,
+   "one model only": 0.09831450642614843,
+   "drives": 216,
+   "at 60%": 0.45734918045195644,
+   "at 50%": 0.1065148643488459,
+   "harder world": 0.38325,
+   "keeps 4": 0.14492631293858624,
+   "published averages": 7.749450885271516e-05,
+   "TFv6 45%, HiP-AD 60%": 0.1490238891130099
+  },
+  "old, 6": {
+   "useless": 7.226343348933875e-05,
+   "one model only": 0.09831450642614843,
+   "drives": 312,
+   "at 60%": 0.7021645136564153,
+   "at 50%": 0.3218120760493592,
+   "harder world": 0.70645,
+   "keeps 4": 0.534103687474761,
+   "published averages": 0.001156598764178655,
+   "TFv6 45%, HiP-AD 60%": 0.4442815738294212
+  },
+  "added up, 4": {
+   "useless": 0.002075934947959284,
+   "one model only": 0.34116381587610867,
+   "drives": 216,
+   "at 60%": 0.8308595179709668,
+   "at 50%": 0.4744407432993104,
+   "harder world": 0.79275,
+   "keeps 4": 0.5382989701584449,
+   "published averages": 0.009640416565898102,
+   "TFv6 45%, HiP-AD 60%": 0.6558774688323948
+  },
+  "added up, 6": {
+   "useless": 0.002075934947959284,
+   "one model only": 0.34116381587610867,
+   "drives": 312,
+   "at 60%": 0.9399601395600445,
+   "at 50%": 0.7452324452014147,
+   "harder world": 0.9595,
+   "keeps 4": 0.8762949192988266,
+   "published averages": 0.07470570154116538,
+   "TFv6 45%, HiP-AD 60%": 0.8646693953647075
+  }
+ },
+ "main 120 3 0": {
+  "tries": 500,
+  "dial": {
+   "0.05": 0.5917054379701858,
+   "0.09": 0.668490247432458,
+   "0.165": 0.8090130198776095
+  },
+  "named, and named and beats the deals": {
+   "both 0 / as made / captions": [
+    0,
+    0
+   ],
+   "both 0 / as made / log": [
+    0,
+    0
+   ],
+   "both 0 / wide / captions": [
+    0,
+    0
+   ],
+   "both 0 / wide / log": [
+    0,
+    0
+   ],
+   "both 0.3 / as made / captions": [
+    4,
+    4
+   ],
+   "both 0.3 / as made / log": [
+    8,
+    8
+   ],
+   "both 0.3 / wide / captions": [
+    2,
+    2
+   ],
+   "both 0.3 / wide / log": [
+    6,
+    6
+   ],
+   "both 0.6 / as made / captions": [
+    6,
+    6
+   ],
+   "both 0.6 / as made / log": [
+    5,
+    5
+   ],
+   "both 0.6 / wide / captions": [
+    4,
+    4
+   ],
+   "both 0.6 / wide / log": [
+    3,
+    3
+   ],
+   "both 0.9 / as made / captions": [
+    3,
+    3
+   ],
+   "both 0.9 / as made / log": [
+    4,
+    4
+   ],
+   "both 0.9 / wide / captions": [
+    3,
+    3
+   ],
+   "both 0.9 / wide / log": [
+    2,
+    2
+   ],
+   "six texts, nobody knows / as made / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / as made / log": [
+    26,
+    8
+   ],
+   "six texts, nobody knows / wide / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / wide / log": [
+    22,
+    19
+   ],
+   "six texts, both 0.6 / as made / captions": [
+    9,
+    9
+   ],
+   "six texts, both 0.6 / as made / log": [
+    3,
+    3
+   ],
+   "six texts, both 0.6 / wide / captions": [
+    7,
+    7
+   ],
+   "six texts, both 0.6 / wide / log": [
+    2,
+    2
+   ],
+   "log 0.9, captions 0.5 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / as made / log": [
+    500,
+    500
+   ],
+   "log 0.9, captions 0.5 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / wide / log": [
+    500,
+    500
+   ],
+   "log 0.9, captions 0.7 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / as made / log": [
+    426,
+    426
+   ],
+   "log 0.9, captions 0.7 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / wide / log": [
+    260,
+    260
+   ],
+   "lead 0.05 / as made / captions": [
+    100,
+    100
+   ],
+   "lead 0.05 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.05 / wide / captions": [
+    56,
+    56
+   ],
+   "lead 0.05 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / as made / captions": [
+    320,
+    320
+   ],
+   "lead 0.09 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / wide / captions": [
+    192,
+    192
+   ],
+   "lead 0.09 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / as made / captions": [
+    498,
+    498
+   ],
+   "lead 0.165 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / wide / captions": [
+    457,
+    457
+   ],
+   "lead 0.165 / wide / log": [
+    0,
+    0
+   ]
+  }
+ },
+ "main 120 3 1": {
+  "tries": 500,
+  "dial": {
+   "0.05": 0.5917054379701858,
+   "0.09": 0.668490247432458,
+   "0.165": 0.8090130198776095
+  },
+  "named, and named and beats the deals": {
+   "both 0 / as made / captions": [
+    0,
+    0
+   ],
+   "both 0 / as made / log": [
+    0,
+    0
+   ],
+   "both 0 / wide / captions": [
+    0,
+    0
+   ],
+   "both 0 / wide / log": [
+    0,
+    0
+   ],
+   "both 0.3 / as made / captions": [
+    6,
+    6
+   ],
+   "both 0.3 / as made / log": [
+    8,
+    8
+   ],
+   "both 0.3 / wide / captions": [
+    3,
+    3
+   ],
+   "both 0.3 / wide / log": [
+    5,
+    5
+   ],
+   "both 0.6 / as made / captions": [
+    3,
+    3
+   ],
+   "both 0.6 / as made / log": [
+    6,
+    6
+   ],
+   "both 0.6 / wide / captions": [
+    1,
+    1
+   ],
+   "both 0.6 / wide / log": [
+    4,
+    4
+   ],
+   "both 0.9 / as made / captions": [
+    3,
+    3
+   ],
+   "both 0.9 / as made / log": [
+    1,
+    1
+   ],
+   "both 0.9 / wide / captions": [
+    2,
+    2
+   ],
+   "both 0.9 / wide / log": [
+    2,
+    2
+   ],
+   "six texts, nobody knows / as made / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / as made / log": [
+    29,
+    5
+   ],
+   "six texts, nobody knows / wide / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / wide / log": [
+    22,
+    21
+   ],
+   "six texts, both 0.6 / as made / captions": [
+    4,
+    4
+   ],
+   "six texts, both 0.6 / as made / log": [
+    4,
+    4
+   ],
+   "six texts, both 0.6 / wide / captions": [
+    1,
+    1
+   ],
+   "six texts, both 0.6 / wide / log": [
+    2,
+    2
+   ],
+   "log 0.9, captions 0.5 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / as made / log": [
+    500,
+    500
+   ],
+   "log 0.9, captions 0.5 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / wide / log": [
+    499,
+    499
+   ],
+   "log 0.9, captions 0.7 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / as made / log": [
+    424,
+    424
+   ],
+   "log 0.9, captions 0.7 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / wide / log": [
+    270,
+    270
+   ],
+   "lead 0.05 / as made / captions": [
+    75,
+    75
+   ],
+   "lead 0.05 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.05 / wide / captions": [
+    35,
+    35
+   ],
+   "lead 0.05 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / as made / captions": [
+    301,
+    301
+   ],
+   "lead 0.09 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / wide / captions": [
+    152,
+    152
+   ],
+   "lead 0.09 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / as made / captions": [
+    497,
+    497
+   ],
+   "lead 0.165 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / wide / captions": [
+    458,
+    458
+   ],
+   "lead 0.165 / wide / log": [
+    0,
+    0
+   ]
+  }
+ },
+ "main 120 4 0": {
+  "tries": 500,
+  "dial": {
+   "0.05": 0.6223020297280334,
+   "0.09": 0.711935046045995,
+   "0.165": 0.8786371393886707
+  },
+  "named, and named and beats the deals": {
+   "both 0 / as made / captions": [
+    0,
+    0
+   ],
+   "both 0 / as made / log": [
+    0,
+    0
+   ],
+   "both 0 / wide / captions": [
+    0,
+    0
+   ],
+   "both 0 / wide / log": [
+    0,
+    0
+   ],
+   "both 0.3 / as made / captions": [
+    3,
+    3
+   ],
+   "both 0.3 / as made / log": [
+    7,
+    7
+   ],
+   "both 0.3 / wide / captions": [
+    3,
+    3
+   ],
+   "both 0.3 / wide / log": [
+    3,
+    3
+   ],
+   "both 0.6 / as made / captions": [
+    2,
+    2
+   ],
+   "both 0.6 / as made / log": [
+    4,
+    4
+   ],
+   "both 0.6 / wide / captions": [
+    1,
+    1
+   ],
+   "both 0.6 / wide / log": [
+    2,
+    2
+   ],
+   "both 0.9 / as made / captions": [
+    2,
+    2
+   ],
+   "both 0.9 / as made / log": [
+    5,
+    5
+   ],
+   "both 0.9 / wide / captions": [
+    0,
+    0
+   ],
+   "both 0.9 / wide / log": [
+    1,
+    1
+   ],
+   "six texts, nobody knows / as made / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / as made / log": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / wide / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / wide / log": [
+    0,
+    0
+   ],
+   "six texts, both 0.6 / as made / captions": [
+    1,
+    1
+   ],
+   "six texts, both 0.6 / as made / log": [
+    5,
+    5
+   ],
+   "six texts, both 0.6 / wide / captions": [
+    1,
+    1
+   ],
+   "six texts, both 0.6 / wide / log": [
+    3,
+    3
+   ],
+   "log 0.9, captions 0.5 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / as made / log": [
+    500,
+    500
+   ],
+   "log 0.9, captions 0.5 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / wide / log": [
+    499,
+    499
+   ],
+   "log 0.9, captions 0.7 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / as made / log": [
+    453,
+    453
+   ],
+   "log 0.9, captions 0.7 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / wide / log": [
+    309,
+    309
+   ],
+   "lead 0.05 / as made / captions": [
+    186,
+    186
+   ],
+   "lead 0.05 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.05 / wide / captions": [
+    86,
+    86
+   ],
+   "lead 0.05 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / as made / captions": [
+    430,
+    430
+   ],
+   "lead 0.09 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / wide / captions": [
+    297,
+    297
+   ],
+   "lead 0.09 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / as made / captions": [
+    500,
+    500
+   ],
+   "lead 0.165 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / wide / captions": [
+    499,
+    499
+   ],
+   "lead 0.165 / wide / log": [
+    0,
+    0
+   ]
+  }
+ },
+ "main 120 4 1": {
+  "tries": 500,
+  "dial": {
+   "0.05": 0.6223020297280334,
+   "0.09": 0.711935046045995,
+   "0.165": 0.8786371393886707
+  },
+  "named, and named and beats the deals": {
+   "both 0 / as made / captions": [
+    0,
+    0
+   ],
+   "both 0 / as made / log": [
+    0,
+    0
+   ],
+   "both 0 / wide / captions": [
+    1,
+    1
+   ],
+   "both 0 / wide / log": [
+    0,
+    0
+   ],
+   "both 0.3 / as made / captions": [
+    9,
+    9
+   ],
+   "both 0.3 / as made / log": [
+    5,
+    5
+   ],
+   "both 0.3 / wide / captions": [
+    2,
+    2
+   ],
+   "both 0.3 / wide / log": [
+    8,
+    8
+   ],
+   "both 0.6 / as made / captions": [
+    3,
+    3
+   ],
+   "both 0.6 / as made / log": [
+    7,
+    7
+   ],
+   "both 0.6 / wide / captions": [
+    2,
+    2
+   ],
+   "both 0.6 / wide / log": [
+    7,
+    7
+   ],
+   "both 0.9 / as made / captions": [
+    1,
+    1
+   ],
+   "both 0.9 / as made / log": [
+    3,
+    3
+   ],
+   "both 0.9 / wide / captions": [
+    3,
+    3
+   ],
+   "both 0.9 / wide / log": [
+    1,
+    1
+   ],
+   "six texts, nobody knows / as made / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / as made / log": [
+    1,
+    1
+   ],
+   "six texts, nobody knows / wide / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / wide / log": [
+    3,
+    3
+   ],
+   "six texts, both 0.6 / as made / captions": [
+    2,
+    2
+   ],
+   "six texts, both 0.6 / as made / log": [
+    7,
+    7
+   ],
+   "six texts, both 0.6 / wide / captions": [
+    1,
+    1
+   ],
+   "six texts, both 0.6 / wide / log": [
+    6,
+    6
+   ],
+   "log 0.9, captions 0.5 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / as made / log": [
+    500,
+    500
+   ],
+   "log 0.9, captions 0.5 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / wide / log": [
+    499,
+    499
+   ],
+   "log 0.9, captions 0.7 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / as made / log": [
+    456,
+    456
+   ],
+   "log 0.9, captions 0.7 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / wide / log": [
+    317,
+    317
+   ],
+   "lead 0.05 / as made / captions": [
+    185,
+    185
+   ],
+   "lead 0.05 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.05 / wide / captions": [
+    87,
+    87
+   ],
+   "lead 0.05 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / as made / captions": [
+    443,
+    443
+   ],
+   "lead 0.09 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / wide / captions": [
+    297,
+    297
+   ],
+   "lead 0.09 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / as made / captions": [
+    500,
+    500
+   ],
+   "lead 0.165 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / wide / captions": [
+    498,
+    498
+   ],
+   "lead 0.165 / wide / log": [
+    0,
+    0
+   ]
+  }
+ },
+ "main 200 3 0": {
+  "tries": 500,
+  "dial": {
+   "0.05": 0.6010895083381899,
+   "0.09": 0.6766694360264112,
+   "0.165": 0.8179326482656627
+  },
+  "named, and named and beats the deals": {
+   "both 0 / as made / captions": [
+    0,
+    0
+   ],
+   "both 0 / as made / log": [
+    0,
+    0
+   ],
+   "both 0 / wide / captions": [
+    0,
+    0
+   ],
+   "both 0 / wide / log": [
+    1,
+    1
+   ],
+   "both 0.3 / as made / captions": [
+    5,
+    5
+   ],
+   "both 0.3 / as made / log": [
+    5,
+    5
+   ],
+   "both 0.3 / wide / captions": [
+    3,
+    3
+   ],
+   "both 0.3 / wide / log": [
+    5,
+    5
+   ],
+   "both 0.6 / as made / captions": [
+    6,
+    6
+   ],
+   "both 0.6 / as made / log": [
+    4,
+    4
+   ],
+   "both 0.6 / wide / captions": [
+    3,
+    3
+   ],
+   "both 0.6 / wide / log": [
+    2,
+    2
+   ],
+   "both 0.9 / as made / captions": [
+    0,
+    0
+   ],
+   "both 0.9 / as made / log": [
+    3,
+    3
+   ],
+   "both 0.9 / wide / captions": [
+    0,
+    0
+   ],
+   "both 0.9 / wide / log": [
+    4,
+    4
+   ],
+   "six texts, nobody knows / as made / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / as made / log": [
+    240,
+    10
+   ],
+   "six texts, nobody knows / wide / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / wide / log": [
+    97,
+    50
+   ],
+   "six texts, both 0.6 / as made / captions": [
+    6,
+    6
+   ],
+   "six texts, both 0.6 / as made / log": [
+    3,
+    3
+   ],
+   "six texts, both 0.6 / wide / captions": [
+    3,
+    3
+   ],
+   "six texts, both 0.6 / wide / log": [
+    2,
+    2
+   ],
+   "log 0.9, captions 0.5 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / as made / log": [
+    500,
+    500
+   ],
+   "log 0.9, captions 0.5 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / wide / log": [
+    500,
+    500
+   ],
+   "log 0.9, captions 0.7 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / as made / log": [
+    478,
+    478
+   ],
+   "log 0.9, captions 0.7 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / wide / log": [
+    370,
+    370
+   ],
+   "lead 0.05 / as made / captions": [
+    169,
+    169
+   ],
+   "lead 0.05 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.05 / wide / captions": [
+    76,
+    76
+   ],
+   "lead 0.05 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / as made / captions": [
+    442,
+    442
+   ],
+   "lead 0.09 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / wide / captions": [
+    293,
+    293
+   ],
+   "lead 0.09 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / as made / captions": [
+    500,
+    500
+   ],
+   "lead 0.165 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / wide / captions": [
+    495,
+    495
+   ],
+   "lead 0.165 / wide / log": [
+    0,
+    0
+   ]
+  }
+ },
+ "main 200 3 1": {
+  "tries": 500,
+  "dial": {
+   "0.05": 0.6010895083381899,
+   "0.09": 0.6766694360264112,
+   "0.165": 0.8179326482656627
+  },
+  "named, and named and beats the deals": {
+   "both 0 / as made / captions": [
+    0,
+    0
+   ],
+   "both 0 / as made / log": [
+    0,
+    0
+   ],
+   "both 0 / wide / captions": [
+    0,
+    0
+   ],
+   "both 0 / wide / log": [
+    0,
+    0
+   ],
+   "both 0.3 / as made / captions": [
+    6,
+    6
+   ],
+   "both 0.3 / as made / log": [
+    6,
+    6
+   ],
+   "both 0.3 / wide / captions": [
+    2,
+    2
+   ],
+   "both 0.3 / wide / log": [
+    5,
+    5
+   ],
+   "both 0.6 / as made / captions": [
+    6,
+    6
+   ],
+   "both 0.6 / as made / log": [
+    1,
+    1
+   ],
+   "both 0.6 / wide / captions": [
+    3,
+    3
+   ],
+   "both 0.6 / wide / log": [
+    0,
+    0
+   ],
+   "both 0.9 / as made / captions": [
+    6,
+    6
+   ],
+   "both 0.9 / as made / log": [
+    0,
+    0
+   ],
+   "both 0.9 / wide / captions": [
+    4,
+    4
+   ],
+   "both 0.9 / wide / log": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / as made / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / as made / log": [
+    254,
+    10
+   ],
+   "six texts, nobody knows / wide / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / wide / log": [
+    118,
+    46
+   ],
+   "six texts, both 0.6 / as made / captions": [
+    12,
+    12
+   ],
+   "six texts, both 0.6 / as made / log": [
+    1,
+    1
+   ],
+   "six texts, both 0.6 / wide / captions": [
+    5,
+    5
+   ],
+   "six texts, both 0.6 / wide / log": [
+    2,
+    2
+   ],
+   "log 0.9, captions 0.5 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / as made / log": [
+    500,
+    500
+   ],
+   "log 0.9, captions 0.5 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / wide / log": [
+    500,
+    500
+   ],
+   "log 0.9, captions 0.7 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / as made / log": [
+    476,
+    476
+   ],
+   "log 0.9, captions 0.7 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / wide / log": [
+    343,
+    343
+   ],
+   "lead 0.05 / as made / captions": [
+    195,
+    195
+   ],
+   "lead 0.05 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.05 / wide / captions": [
+    94,
+    94
+   ],
+   "lead 0.05 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / as made / captions": [
+    450,
+    450
+   ],
+   "lead 0.09 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / wide / captions": [
+    295,
+    295
+   ],
+   "lead 0.09 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / as made / captions": [
+    500,
+    500
+   ],
+   "lead 0.165 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / wide / captions": [
+    495,
+    495
+   ],
+   "lead 0.165 / wide / log": [
+    0,
+    0
+   ]
+  }
+ },
+ "main 200 4 0": {
+  "tries": 500,
+  "dial": {
+   "0.05": 0.6200182032709903,
+   "0.09": 0.7123575336413575,
+   "0.165": 0.8772904757828904
+  },
+  "named, and named and beats the deals": {
+   "both 0 / as made / captions": [
+    0,
+    0
+   ],
+   "both 0 / as made / log": [
+    0,
+    0
+   ],
+   "both 0 / wide / captions": [
+    0,
+    0
+   ],
+   "both 0 / wide / log": [
+    0,
+    0
+   ],
+   "both 0.3 / as made / captions": [
+    3,
+    3
+   ],
+   "both 0.3 / as made / log": [
+    3,
+    3
+   ],
+   "both 0.3 / wide / captions": [
+    2,
+    2
+   ],
+   "both 0.3 / wide / log": [
+    2,
+    2
+   ],
+   "both 0.6 / as made / captions": [
+    2,
+    2
+   ],
+   "both 0.6 / as made / log": [
+    2,
+    2
+   ],
+   "both 0.6 / wide / captions": [
+    1,
+    1
+   ],
+   "both 0.6 / wide / log": [
+    4,
+    4
+   ],
+   "both 0.9 / as made / captions": [
+    3,
+    3
+   ],
+   "both 0.9 / as made / log": [
+    2,
+    2
+   ],
+   "both 0.9 / wide / captions": [
+    0,
+    0
+   ],
+   "both 0.9 / wide / log": [
+    2,
+    2
+   ],
+   "six texts, nobody knows / as made / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / as made / log": [
+    13,
+    4
+   ],
+   "six texts, nobody knows / wide / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / wide / log": [
+    10,
+    10
+   ],
+   "six texts, both 0.6 / as made / captions": [
+    1,
+    1
+   ],
+   "six texts, both 0.6 / as made / log": [
+    2,
+    2
+   ],
+   "six texts, both 0.6 / wide / captions": [
+    0,
+    0
+   ],
+   "six texts, both 0.6 / wide / log": [
+    3,
+    3
+   ],
+   "log 0.9, captions 0.5 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / as made / log": [
+    500,
+    500
+   ],
+   "log 0.9, captions 0.5 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / wide / log": [
+    500,
+    500
+   ],
+   "log 0.9, captions 0.7 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / as made / log": [
+    488,
+    488
+   ],
+   "log 0.9, captions 0.7 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / wide / log": [
+    401,
+    401
+   ],
+   "lead 0.05 / as made / captions": [
+    257,
+    257
+   ],
+   "lead 0.05 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.05 / wide / captions": [
+    132,
+    132
+   ],
+   "lead 0.05 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / as made / captions": [
+    482,
+    482
+   ],
+   "lead 0.09 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / wide / captions": [
+    403,
+    403
+   ],
+   "lead 0.09 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / as made / captions": [
+    500,
+    500
+   ],
+   "lead 0.165 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / wide / captions": [
+    500,
+    500
+   ],
+   "lead 0.165 / wide / log": [
+    0,
+    0
+   ]
+  }
+ },
+ "main 200 4 1": {
+  "tries": 500,
+  "dial": {
+   "0.05": 0.6200182032709903,
+   "0.09": 0.7123575336413575,
+   "0.165": 0.8772904757828904
+  },
+  "named, and named and beats the deals": {
+   "both 0 / as made / captions": [
+    0,
+    0
+   ],
+   "both 0 / as made / log": [
+    0,
+    0
+   ],
+   "both 0 / wide / captions": [
+    0,
+    0
+   ],
+   "both 0 / wide / log": [
+    0,
+    0
+   ],
+   "both 0.3 / as made / captions": [
+    2,
+    2
+   ],
+   "both 0.3 / as made / log": [
+    4,
+    4
+   ],
+   "both 0.3 / wide / captions": [
+    1,
+    1
+   ],
+   "both 0.3 / wide / log": [
+    2,
+    2
+   ],
+   "both 0.6 / as made / captions": [
+    3,
+    3
+   ],
+   "both 0.6 / as made / log": [
+    7,
+    7
+   ],
+   "both 0.6 / wide / captions": [
+    1,
+    1
+   ],
+   "both 0.6 / wide / log": [
+    4,
+    4
+   ],
+   "both 0.9 / as made / captions": [
+    1,
+    1
+   ],
+   "both 0.9 / as made / log": [
+    2,
+    2
+   ],
+   "both 0.9 / wide / captions": [
+    0,
+    0
+   ],
+   "both 0.9 / wide / log": [
+    1,
+    1
+   ],
+   "six texts, nobody knows / as made / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / as made / log": [
+    11,
+    4
+   ],
+   "six texts, nobody knows / wide / captions": [
+    0,
+    0
+   ],
+   "six texts, nobody knows / wide / log": [
+    11,
+    11
+   ],
+   "six texts, both 0.6 / as made / captions": [
+    2,
+    2
+   ],
+   "six texts, both 0.6 / as made / log": [
+    5,
+    5
+   ],
+   "six texts, both 0.6 / wide / captions": [
+    2,
+    2
+   ],
+   "six texts, both 0.6 / wide / log": [
+    4,
+    4
+   ],
+   "log 0.9, captions 0.5 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / as made / log": [
+    500,
+    500
+   ],
+   "log 0.9, captions 0.5 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.5 / wide / log": [
+    500,
+    500
+   ],
+   "log 0.9, captions 0.7 / as made / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / as made / log": [
+    487,
+    487
+   ],
+   "log 0.9, captions 0.7 / wide / captions": [
+    0,
+    0
+   ],
+   "log 0.9, captions 0.7 / wide / log": [
+    404,
+    404
+   ],
+   "lead 0.05 / as made / captions": [
+    256,
+    256
+   ],
+   "lead 0.05 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.05 / wide / captions": [
+    127,
+    127
+   ],
+   "lead 0.05 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / as made / captions": [
+    488,
+    488
+   ],
+   "lead 0.09 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.09 / wide / captions": [
+    405,
+    405
+   ],
+   "lead 0.09 / wide / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / as made / captions": [
+    500,
+    500
+   ],
+   "lead 0.165 / as made / log": [
+    0,
+    0
+   ],
+   "lead 0.165 / wide / captions": [
+    500,
+    500
+   ],
+   "lead 0.165 / wide / log": [
+    0,
+    0
+   ]
+  }
+ },
+ "third 3": {
+  "tries": 100,
+  "captions named": 98,
+  "mean share of deals that fire": 0.45880000000000004,
+  "named and let through": 15
+ },
+ "third 4": {
+  "tries": 100,
+  "captions named": 100,
+  "mean share of deals that fire": 0.3323,
+  "named and let through": 11
+ },
+ "why": {
+  "harder world, strength apart: old, 4": 0.35545,
+  "harder world, strength apart: old, 6": 0.6807,
+  "harder world, strength apart: added up, 4": 0.8223,
+  "harder world, strength apart: added up, 6": 0.96165,
+  "added up, 4, 14 roads": {
+   "drives": 252,
+   "at 60%": 0.8675810343967649,
+   "harder world": 0.8208,
+   "at 50%": 0.48061778785836
+  },
+  "added up, 4, 16 roads": {
+   "drives": 288,
+   "at 60%": 0.8960578639926275,
+   "harder world": 0.8366,
+   "at 50%": 0.4821099420934426
+  },
+  "mean lead at the link for 0.05, 120 roads, 3 causes": [
+   0.045089220498514875,
+   0.0009365982149559072
+  ],
+  "mean lead at the link for 0.05, 200 roads, 3 causes": [
+   0.05188647653927079,
+   0.0007934045210913373
+  ],
+  "mean lead, log 0.9, captions 0.5, 120 roads, 3 causes": [
+   -0.21120595057157002,
+   0.0009367851688905848
+  ],
+  "mean lead, log 0.9, captions 0.7, 120 roads, 3 causes": [
+   -0.10767364768241876,
+   0.0009210960114917846
+  ],
+  "mean lead, log 0.9, captions 0.5, 120 roads, 4 causes": [
+   -0.17536361000532452,
+   0.0007675113145963998
+  ],
+  "mean lead, log 0.9, captions 0.7, 120 roads, 4 causes": [
+   -0.0914328563457253,
+   0.0007712526088162055
+  ]
+ }
+}

@@ -11,6 +11,7 @@ import { Transfer } from "@/components/research/Transfer";
 import { Section } from "@/components/Section";
 import loop from "@/data/closed-loop.json";
 import search from "@/data/method-search.json";
+import transfer from "@/data/transfer.json";
 import { FINAL } from "@/lib/research";
 import { REPO_URL } from "@/lib/source";
 
@@ -28,14 +29,14 @@ const TIMELINE = [
   { date: "2026-11-30", event: "Chance check rerun with 100,000 draws and one bar over 16 comparisons." },
   { date: "2026-12-01", event: "Ten new activation methods tried on the development pool; none beat the finalist." },
   { date: "2026-12-04", event: "Retraining plan tagged as closed-loop-prereg-v1, before any retrained model drove." },
-  { date: "2026-12-06", event: "PlanT 2.0 retraining test read once: targeted retraining did not help." },
+  { date: "2026-12-06", event: "PlanT 2.0 retraining test read once: targeted retraining did not measurably change its failures." },
   { date: "2026-12-07", event: "Scores divided by the random-group floor: the search finalists fell below it on the blind model, and behaviour fell to it." },
   { date: "2026-12-08", event: "Fresh SimLingo seeds read once: the test fixed in advance reads no conclusion." },
   { date: "2026-12-09", event: "TransFuser++ retraining test read once: the caption-targeted version missed the corrected level." },
-  { date: "2026-12-14", event: "Method search on the development pool stopped after 325 tries; the finalist stays frozen." },
-  { date: "2026-12-23", event: "Two more fresh SimLingo seeds read once under a new locked rule: m23 reads high, resting on one failure type." },
+  { date: "2026-12-14", event: "Method search on the development pool stopped after at least 325 tries; the finalist stays frozen." },
+  { date: "2026-12-23", event: "Two more fresh SimLingo seeds read once under a new locked rule: m23 reads high, and much of that is one failure type." },
   { date: "2026-12-24", event: "Captions scored once on 963 fresh SimLingo drives under a locked rule: the lead over behaviour is not shown (+0.021 [−0.027, 0.062])." },
-  { date: "2026-12-28", event: "Captions scored once on 1,194 fresh TransFuser++ drives of the same routes under a locked rule: a lead over behaviour of +0.093 [0.035, 0.146]. In a check added afterwards, 4 of 10,000 tries that dealt the failures at random among the failure types gave as much." },
+  { date: "2026-12-28", event: "Captions scored once on 1,194 fresh TransFuser++ drives of the same routes under a locked rule: a lead over behaviour of +0.093 [0.035, 0.146]. In checks added afterwards, dealing the failures at random among the failure types also gave a lead in 160 of 200 tries, and a stricter deal gave one this large in 4 of 10,000." },
 ];
 
 const OPEN = [
@@ -44,6 +45,11 @@ const OPEN = [
   "A new method counts only on a fresh blind pool, since this one has now been read.",
   "The TransFuser++ retraining test was read once; whether targeting adds anything over generic fine-tuning needs an interval the plan does not compute.",
 ];
+
+const uniadScore = (id: string) => transfer.rows.find((row) => row.id === id)!.uniad.toFixed(3);
+const TFPP = loop.lanes[1];
+const pointsLess = (id: string) => TFPP.comparisons.find((row) => row.id === id)!.estimate.toFixed(1);
+const { randomTypes } = transfer.captionFreshTfpp;
 
 function MethodList() {
   return (
@@ -104,16 +110,18 @@ export default function ResearchPage() {
       </header>
 
       <div className="max-w-[60rem] py-10 lg:py-14">
-        <h1 className="t-headline">The caption method beats behaviour monitoring on the blind model</h1>
+        <h1 className="t-headline">Captions rank above behaviour on the blind model but the best method is not settled</h1>
         <p className="t-body mt-4 max-w-[46rem]">
-          UniAD is the one driving model no method was tuned on. Of the eight methods tested, the caption method (camera frames,
-          described in words, then grouped) is ahead of behaviour monitoring there; apart from it, only the infraction log is
-          ahead, by a small margin. The activation methods tie with behaviour monitoring or trail it. Against random groups,
-          no method on UniAD is clearly better than luck, and behaviour monitoring itself is at chance. By checks added
-          afterwards, only SimLingo&apos;s test pool shows a caption lead over a rival known to work. On fresh drives of the same routes, the caption method leads
-          behaviour monitoring on TransFuser++, by a margin reached in 4 of 10,000 tries that deal the failures at random among the failure types (a check added afterwards), but not clearly on SimLingo. In a separate test, retraining PlanT 2.0 on the failures the
-          caption method found did not make it fail measurably less. On TransFuser++ the caption-targeted version failed
-          less, but it missed the corrected level, and generic fine-tuning gained about as much.
+          UniAD is the one driving model no method was tuned on. There the rule fixed in advance ranks the caption method (camera
+          frames, described in words, then grouped) above behaviour monitoring, and by a small margin the infraction log too. No
+          activation method is shown to rank above behaviour, though a plain average of UniAD&apos;s own queries scores as high as the
+          captions ({uniadScore("query-mean")} against {uniadScore("caption")}). By checks added afterwards, behaviour scores no better there than random groups
+          ({uniadScore("B3-behaviour")} against {transfer.floors.uniad.toFixed(3)}), no method is clearly better than luck, and only SimLingo&apos;s test pool shows a caption
+          lead over a rival that beats random groups. On fresh drives of the same routes, captions lead on TransFuser++ but not
+          clearly on SimLingo. In another check added afterwards, failures dealt at random among the failure types also give a
+          TransFuser++ lead in {randomTypes.replicates} of {randomTypes.tries} tries, though rarely one that large. In a separate test, retraining on scenarios written
+          from the caption groups passed on neither PlanT 2.0 nor TransFuser++. TransFuser++ failed {pointsLess("H1")} points less, which missed the corrected level, and {pointsLess("A1_vs_A0")} points less after
+          generic fine-tuning, and no interval compares the two.
         </p>
       </div>
 

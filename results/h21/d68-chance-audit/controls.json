@@ -1,0 +1,692 @@
+[
+ {
+  "paper": "Sorting the mistakes of a leaf classifier",
+  "why": "identical lists: no gap",
+  "text": "We test on 3,000 leaf photos, of which 450 were taken through wet glass. These 450 are the planted group. Harrow and Pellet both sort all 3,000 photos into 12 clusters with k-means, on different features, and each photo belongs to exactly one cluster. For every cluster we take the ten photos nearest to its centre. All clusters hold more than ten photos. Precision at 10 is the share of planted photos among the ten, for the cluster with the highest share. Table 1. Precision at 10: Harrow 0.83, Pellet 0.82.",
+  "form": {
+   "id": "table 1",
+   "main_score": true,
+   "control": false,
+   "percent": false,
+   "tie": false,
+   "score": "precision_at_k",
+   "k": 10,
+   "divided_by": "size",
+   "recovery": null,
+   "side": "known",
+   "match": "best",
+   "weighting": null,
+   "samples": 3000,
+   "errors": null,
+   "counts": "whole",
+   "known": [
+    {
+     "size": 450,
+     "errors": null,
+     "weight": null,
+     "class_samples": null,
+     "class_errors": null,
+     "count": 1
+    }
+   ],
+   "known_overlap": "own list",
+   "mixed": false,
+   "same_shape": false,
+   "winner": {
+    "name": "Harrow",
+    "printed": "0.83",
+    "error": null,
+    "runs": null,
+    "pool": "all",
+    "groups_allowed": null,
+    "groups_returned": 12,
+    "groups": 12,
+    "sizes": null,
+    "smallest": null,
+    "covers": true,
+    "overlap": "separate",
+    "error_share": null
+   },
+   "runner_up": [
+    {
+     "name": "Pellet",
+     "printed": "0.82",
+     "error": null,
+     "runs": null,
+     "pool": "all",
+     "groups_allowed": null,
+     "groups_returned": 12,
+     "groups": 12,
+     "sizes": null,
+     "smallest": null,
+     "covers": true,
+     "overlap": "separate",
+     "error_share": null
+    }
+   ],
+   "random_row": null,
+   "evidence": []
+  },
+  "expected": {
+   "gap": "no",
+   "gap_every": "no",
+   "order": "no",
+   "order_every": "no"
+  }
+ },
+ {
+  "paper": "Where a parcel scanner fails",
+  "why": "identical lists with a shared unknown: no gap",
+  "text": "The scanner is tested on 1,000 parcels. One group of parcels has a torn label. We did not count it exactly: it holds between 50 and 150 of the 1,000 parcels. Quarry and Linnet each cut the 1,000 parcels into five separate groups of 200. The score is F1 between the torn-label group and the group that matches it best. Table 1. F1: Quarry 0.52, Linnet 0.41.",
+  "form": {
+   "id": "table 1",
+   "main_score": true,
+   "control": false,
+   "percent": false,
+   "tie": false,
+   "score": "f1",
+   "k": null,
+   "divided_by": null,
+   "recovery": null,
+   "side": "known",
+   "match": "best",
+   "weighting": null,
+   "samples": 1000,
+   "errors": null,
+   "counts": "whole",
+   "known": [
+    {
+     "size": [
+      50,
+      150
+     ],
+     "errors": null,
+     "weight": null,
+     "class_samples": null,
+     "class_errors": null,
+     "count": 1
+    }
+   ],
+   "known_overlap": "own list",
+   "mixed": false,
+   "same_shape": false,
+   "winner": {
+    "name": "Quarry",
+    "printed": "0.52",
+    "error": null,
+    "runs": null,
+    "pool": "all",
+    "groups_allowed": null,
+    "groups_returned": 5,
+    "groups": 5,
+    "sizes": [
+     200,
+     200,
+     200,
+     200,
+     200
+    ],
+    "smallest": null,
+    "covers": true,
+    "overlap": "separate",
+    "error_share": null
+   },
+   "runner_up": [
+    {
+     "name": "Linnet",
+     "printed": "0.41",
+     "error": null,
+     "runs": null,
+     "pool": "all",
+     "groups_allowed": null,
+     "groups_returned": 5,
+     "groups": 5,
+     "sizes": [
+      200,
+      200,
+      200,
+      200,
+      200
+     ],
+     "smallest": null,
+     "covers": true,
+     "overlap": "separate",
+     "error_share": null
+    }
+   ],
+   "random_row": null,
+   "evidence": []
+  },
+  "expected": {
+   "gap": "no",
+   "gap_every": "no",
+   "order": "no",
+   "order_every": "no"
+  }
+ },
+ {
+  "paper": "Weak spots of a road sign reader",
+  "why": "equal numbers of groups and different group sizes, but the same ten places: no gap",
+  "text": "Our set has 8,000 signs, and 640 of them are partly covered by leaves. Mallard fits a mixture model with 20 parts and gives each sign to its most likely part. Its parts hold between 55 and 1,900 signs. Osprey cuts a tree into 20 leaves of 400 signs each. Both use all 8,000 signs. We rank the signs inside each part or leaf by the method's own score and keep the first ten. Table 1. Best precision at 10 for the covered signs: Osprey 0.70, Mallard 0.60.",
+  "form": {
+   "id": "table 1",
+   "main_score": true,
+   "control": false,
+   "percent": false,
+   "tie": false,
+   "score": "precision_at_k",
+   "k": 10,
+   "divided_by": "size",
+   "recovery": null,
+   "side": "known",
+   "match": "best",
+   "weighting": null,
+   "samples": 8000,
+   "errors": null,
+   "counts": "whole",
+   "known": [
+    {
+     "size": 640,
+     "errors": null,
+     "weight": null,
+     "class_samples": null,
+     "class_errors": null,
+     "count": 1
+    }
+   ],
+   "known_overlap": "own list",
+   "mixed": false,
+   "same_shape": false,
+   "winner": {
+    "name": "Osprey",
+    "printed": "0.70",
+    "error": null,
+    "runs": null,
+    "pool": "all",
+    "groups_allowed": null,
+    "groups_returned": 20,
+    "groups": 20,
+    "sizes": null,
+    "smallest": null,
+    "covers": true,
+    "overlap": "separate",
+    "error_share": null
+   },
+   "runner_up": [
+    {
+     "name": "Mallard",
+     "printed": "0.60",
+     "error": null,
+     "runs": null,
+     "pool": "all",
+     "groups_allowed": null,
+     "groups_returned": 20,
+     "groups": 20,
+     "sizes": null,
+     "smallest": null,
+     "covers": true,
+     "overlap": "separate",
+     "error_share": null
+    }
+   ],
+   "random_row": null,
+   "evidence": []
+  },
+  "expected": {
+   "gap": "no",
+   "gap_every": "no",
+   "order": "no",
+   "order_every": "no"
+  }
+ },
+ {
+  "paper": "Finding blurred scans",
+  "why": "a known gap and a clear lead: the order stays",
+  "text": "There are 2,000 scans, and 400 of them are blurred. Tern returns 15 clusters of all scans and Dunlin returns 5. In both, a scan is in one cluster only. We look at the ten scans nearest to each centre, and every cluster has more than ten. Table 1. Highest share of blurred scans among the ten: Tern 0.90, Dunlin 0.70.",
+  "form": {
+   "id": "table 1",
+   "main_score": true,
+   "control": false,
+   "percent": false,
+   "tie": false,
+   "score": "precision_at_k",
+   "k": 10,
+   "divided_by": "size",
+   "recovery": null,
+   "side": "known",
+   "match": "best",
+   "weighting": null,
+   "samples": 2000,
+   "errors": null,
+   "counts": "whole",
+   "known": [
+    {
+     "size": 400,
+     "errors": null,
+     "weight": null,
+     "class_samples": null,
+     "class_errors": null,
+     "count": 1
+    }
+   ],
+   "known_overlap": "own list",
+   "mixed": false,
+   "same_shape": false,
+   "winner": {
+    "name": "Tern",
+    "printed": "0.90",
+    "error": null,
+    "runs": null,
+    "pool": "all",
+    "groups_allowed": null,
+    "groups_returned": 15,
+    "groups": 15,
+    "sizes": null,
+    "smallest": null,
+    "covers": true,
+    "overlap": "separate",
+    "error_share": null
+   },
+   "runner_up": [
+    {
+     "name": "Dunlin",
+     "printed": "0.70",
+     "error": null,
+     "runs": null,
+     "pool": "all",
+     "groups_allowed": null,
+     "groups_returned": 5,
+     "groups": 5,
+     "sizes": null,
+     "smallest": null,
+     "covers": true,
+     "overlap": "separate",
+     "error_share": null
+    }
+   ],
+   "random_row": null,
+   "evidence": []
+  },
+  "expected": {
+   "gap": "yes",
+   "gap_every": "yes",
+   "order": "no",
+   "order_every": "no"
+  }
+ },
+ {
+  "paper": "Rain and a pedestrian detector",
+  "why": "the order changes in the main reading only",
+  "text": "We use 2,000 street images, 400 of them with rain. Plover sorts all images into 15 separate clusters. Knot returns a single cluster made from the same 2,000 images. For each cluster we keep the ten images nearest to the centre, and all clusters are larger than that. Table 1. Best precision at 10 for rain: Plover 0.46, Knot 0.45.",
+  "form": {
+   "id": "table 1",
+   "main_score": true,
+   "control": false,
+   "percent": false,
+   "tie": false,
+   "score": "precision_at_k",
+   "k": 10,
+   "divided_by": "size",
+   "recovery": null,
+   "side": "known",
+   "match": "best",
+   "weighting": null,
+   "samples": 2000,
+   "errors": null,
+   "counts": "whole",
+   "known": [
+    {
+     "size": 400,
+     "errors": null,
+     "weight": null,
+     "class_samples": null,
+     "class_errors": null,
+     "count": 1
+    }
+   ],
+   "known_overlap": "own list",
+   "mixed": false,
+   "same_shape": false,
+   "winner": {
+    "name": "Plover",
+    "printed": "0.46",
+    "error": null,
+    "runs": null,
+    "pool": "all",
+    "groups_allowed": null,
+    "groups_returned": 15,
+    "groups": 15,
+    "sizes": null,
+    "smallest": null,
+    "covers": true,
+    "overlap": "separate",
+    "error_share": null
+   },
+   "runner_up": [
+    {
+     "name": "Knot",
+     "printed": "0.45",
+     "error": null,
+     "runs": null,
+     "pool": "all",
+     "groups_allowed": null,
+     "groups_returned": 1,
+     "groups": 1,
+     "sizes": null,
+     "smallest": null,
+     "covers": true,
+     "overlap": "separate",
+     "error_share": null
+    }
+   ],
+   "random_row": null,
+   "evidence": []
+  },
+  "expected": {
+   "gap": "yes",
+   "gap_every": "yes",
+   "order": "yes",
+   "order_every": "no"
+  }
+ },
+ {
+  "paper": "Ten hidden faults in a welding camera",
+  "why": "the order changes in every reading",
+  "text": "We planted ten faults in 2,000 welding images. Each fault marks 400 images, and an image can carry several faults. Siskin splits the 2,000 images into 30 clusters and Twite into 2, with every image in one cluster. A fault counts as found if at least five of the ten images nearest to some cluster centre carry it. Every cluster has more than ten images. Table 1. Share of the ten faults that are found, averaged over 50 seeds: Siskin 0.62, Twite 0.55.",
+  "form": {
+   "id": "table 1",
+   "main_score": true,
+   "control": false,
+   "percent": false,
+   "tie": false,
+   "score": "precision_at_k",
+   "k": 10,
+   "divided_by": "size",
+   "recovery": {
+    "line": 0.5,
+    "strict": false
+   },
+   "side": "known",
+   "match": "best",
+   "weighting": null,
+   "samples": 2000,
+   "errors": null,
+   "counts": "whole",
+   "known": [
+    {
+     "size": 400,
+     "errors": null,
+     "weight": null,
+     "class_samples": null,
+     "class_errors": null,
+     "count": 10
+    }
+   ],
+   "known_overlap": "overlapping",
+   "mixed": false,
+   "same_shape": false,
+   "winner": {
+    "name": "Siskin",
+    "printed": "0.62",
+    "error": null,
+    "runs": 50,
+    "pool": "all",
+    "groups_allowed": null,
+    "groups_returned": 30,
+    "groups": 30,
+    "sizes": null,
+    "smallest": null,
+    "covers": true,
+    "overlap": "separate",
+    "error_share": null
+   },
+   "runner_up": [
+    {
+     "name": "Twite",
+     "printed": "0.55",
+     "error": null,
+     "runs": 50,
+     "pool": "all",
+     "groups_allowed": null,
+     "groups_returned": 2,
+     "groups": 2,
+     "sizes": null,
+     "smallest": null,
+     "covers": true,
+     "overlap": "separate",
+     "error_share": null
+    }
+   ],
+   "random_row": null,
+   "evidence": []
+  },
+  "expected": {
+   "gap": "yes",
+   "gap_every": "yes",
+   "order": "yes",
+   "order_every": "yes"
+  }
+ },
+ {
+  "paper": "Grouping the errors of a hearing test app",
+  "why": "a gap that comes only from the choice of samples",
+  "text": "The app was tested on 2,000 recordings and was wrong on 200. The hidden group has 100 recordings with a fan in the background, and 60 of these are among the errors. Curlew clusters only the 200 errors, into 10 clusters. Godwit clusters all 2,000 recordings, also into 10. Each recording that is clustered is in one cluster. We take the ten recordings nearest to each centre, from the samples that the method clusters. All clusters hold more than ten. Table 1. Best precision at 10 for the fan group: Curlew 0.90, Godwit 0.60.",
+  "form": {
+   "id": "table 1",
+   "main_score": true,
+   "control": false,
+   "percent": false,
+   "tie": false,
+   "score": "precision_at_k",
+   "k": 10,
+   "divided_by": "size",
+   "recovery": null,
+   "side": "known",
+   "match": "best",
+   "weighting": null,
+   "samples": 2000,
+   "errors": 200,
+   "counts": "whole",
+   "known": [
+    {
+     "size": 100,
+     "errors": 60,
+     "weight": null,
+     "class_samples": null,
+     "class_errors": null,
+     "count": 1
+    }
+   ],
+   "known_overlap": "own list",
+   "mixed": false,
+   "same_shape": false,
+   "winner": {
+    "name": "Curlew",
+    "printed": "0.90",
+    "error": null,
+    "runs": null,
+    "pool": "errors",
+    "groups_allowed": null,
+    "groups_returned": 10,
+    "groups": 10,
+    "sizes": null,
+    "smallest": null,
+    "covers": true,
+    "overlap": "separate",
+    "error_share": null
+   },
+   "runner_up": [
+    {
+     "name": "Godwit",
+     "printed": "0.60",
+     "error": null,
+     "runs": null,
+     "pool": "all",
+     "groups_allowed": null,
+     "groups_returned": 10,
+     "groups": 10,
+     "sizes": null,
+     "smallest": null,
+     "covers": true,
+     "overlap": "separate",
+     "error_share": null
+    }
+   ],
+   "random_row": null,
+   "evidence": []
+  },
+  "expected": {
+   "gap": "yes",
+   "gap_every": "no",
+   "order": "no",
+   "order_every": "no"
+  }
+ },
+ {
+  "paper": "Blind corners of a warehouse robot",
+  "why": "the overlap is not said, so the gap stays open",
+  "text": "The robot saw 2,000 shelves, and 400 of them stand in a dark corner. Dipper returns 15 groups of shelves and Wagtail returns 5, both from all 2,000 shelves. We keep the ten best shelves of each group. Table 1. Best precision at 10 for the dark corner: Dipper 0.90, Wagtail 0.70.",
+  "form": {
+   "id": "table 1",
+   "main_score": true,
+   "control": false,
+   "percent": false,
+   "tie": false,
+   "score": "precision_at_k",
+   "k": 10,
+   "divided_by": "size",
+   "recovery": null,
+   "side": "known",
+   "match": "best",
+   "weighting": null,
+   "samples": 2000,
+   "errors": null,
+   "counts": "whole",
+   "known": [
+    {
+     "size": 400,
+     "errors": null,
+     "weight": null,
+     "class_samples": null,
+     "class_errors": null,
+     "count": 1
+    }
+   ],
+   "known_overlap": "own list",
+   "mixed": false,
+   "same_shape": false,
+   "winner": {
+    "name": "Dipper",
+    "printed": "0.90",
+    "error": null,
+    "runs": null,
+    "pool": "all",
+    "groups_allowed": null,
+    "groups_returned": 15,
+    "groups": 15,
+    "sizes": null,
+    "smallest": null,
+    "covers": true,
+    "overlap": "not said",
+    "error_share": null
+   },
+   "runner_up": [
+    {
+     "name": "Wagtail",
+     "printed": "0.70",
+     "error": null,
+     "runs": null,
+     "pool": "all",
+     "groups_allowed": null,
+     "groups_returned": 5,
+     "groups": 5,
+     "sizes": null,
+     "smallest": null,
+     "covers": true,
+     "overlap": "not said",
+     "error_share": null
+    }
+   ],
+   "random_row": null,
+   "evidence": []
+  },
+  "expected": {
+   "gap": "open",
+   "gap_every": "open",
+   "order": "no",
+   "order_every": "no"
+  }
+ },
+ {
+  "paper": "What a cough detector misses",
+  "why": "a number is missing, so nothing can be computed",
+  "text": "We recorded 1,500 coughs, and 300 of them come from children. Redstart and Whinchat group all 1,500 recordings, each recording into one group. For each group we keep the ten recordings nearest to the centre. We picked the number of groups for each method on other data. Table 1. Best precision at 10 for children: Whinchat 0.71, Redstart 0.64.",
+  "form": {
+   "id": "table 1",
+   "main_score": true,
+   "control": false,
+   "percent": false,
+   "tie": false,
+   "score": "precision_at_k",
+   "k": 10,
+   "divided_by": "size",
+   "recovery": null,
+   "side": "known",
+   "match": "best",
+   "weighting": null,
+   "samples": 1500,
+   "errors": null,
+   "counts": "whole",
+   "known": [
+    {
+     "size": 300,
+     "errors": null,
+     "weight": null,
+     "class_samples": null,
+     "class_errors": null,
+     "count": 1
+    }
+   ],
+   "known_overlap": "own list",
+   "mixed": false,
+   "same_shape": false,
+   "winner": {
+    "name": "Whinchat",
+    "printed": "0.71",
+    "error": null,
+    "runs": null,
+    "pool": "all",
+    "groups_allowed": null,
+    "groups_returned": null,
+    "groups": null,
+    "sizes": null,
+    "smallest": null,
+    "covers": true,
+    "overlap": "separate",
+    "error_share": null
+   },
+   "runner_up": [
+    {
+     "name": "Redstart",
+     "printed": "0.64",
+     "error": null,
+     "runs": null,
+     "pool": "all",
+     "groups_allowed": null,
+     "groups_returned": null,
+     "groups": null,
+     "sizes": null,
+     "smallest": null,
+     "covers": true,
+     "overlap": "separate",
+     "error_share": null
+    }
+   ],
+   "random_row": null,
+   "evidence": []
+  },
+  "expected": {
+   "missing": "groups"
+  }
+ }
+]
