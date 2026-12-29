@@ -93,6 +93,30 @@ The same readers and the same rules.
 - **16 of the first 60 papers are out because their full text could not be read** (reasons 6 and 6b).
 - One of the five papers that are in is a close call like the one in turns 1 to 30: its methods share one grouping step and differ in what they feed into it. So 2 of the 8 papers that are in rest on counting variants as methods. The rule stays as it is, and the report will give the counts with and without such papers.
 
+## Full texts, turns 61 to 90 of 92 (settled 2026-12-29, written 09:03 PST)
+
+The same readers and the same rules.
+
+| Settled answer | Papers | With turns 1 to 60 |
+|---|---:|---:|
+| **in** | **4** | **12** |
+| out, reason 1 | 2 | 12 |
+| out, reason 2 | 8 | 22 |
+| out, reason 3 | 6 | 15 |
+| out, reason 4 | 0 | 1 |
+| out, reason 4c | 0 | 2 |
+| out, reason 5 | 2 | 2 |
+| out, reason 6 | 6 | 10 |
+| out, reason 6b | 2 | 14 |
+| together | 30 | 90 |
+
+- The readers gave the same word for all 30 papers and the same word and reason for 29. The third reader settled the other one.
+- **24 of the first 90 papers are out because their full text could not be read** (reasons 6 and 6b).
+- **Two of the 12 papers that are in were seen before the plan was locked.** By the plan they do not count toward the main words. So the main words can rest on 10 papers so far, and they need at least 10 with a yes or a no. A paper that does not print what the arithmetic needs gives neither.
+- One paper is out for reason 5 because its newest version shows the scores as bars, while older versions print them as numbers. The plan reads the newest version, so the answer stays. It is also one of the papers seen before the plan.
+- One paper that is in rests on a table of the appendix that does not name its data set, and one rests on scores that are printed in running text.
+- **Still to do in this step:** turns 91 and 92, one more try at the papers whose publisher's site answered with an error, and the one round of reference lists.
+
 
 SHA-256 of each private file followed by its own line of 32 random characters.
 
@@ -109,3 +133,4 @@ SHA-256 of each private file followed by its own line of 32 random characters.
 | reading order of the 92 papers | `798d640deb90b8a8e83e1e3652a8c15c036f745d759952e4a9c2dfc08535287b` |
 | full texts, turns 1 to 30, settled | `77f0db09fe7537cef1804034e3caf024a22cab5dd13fbeaf820afbb1befa30a2` |
 | full texts, turns 31 to 60, settled | `4696eea037546e60ce712262eb9c1f9a5bb0c94d2d2632e55eb291a3406f839c` |
+| full texts, turns 61 to 90, settled | `013e80791eaca57ae33e67dcd007f680cde0888b380ac944c1f06c62bc5ae12f` |
