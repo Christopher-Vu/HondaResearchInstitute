@@ -117,9 +117,9 @@ def above_in_every_version(board, rivals: list, row) -> bool:
 
 
 def one_pool(size: Size, line: Line, rng) -> dict:
-    """The words before the limit of four types, so that UniAD's size can be counted too."""
+    """The words before the limit of four types, so that UniAD's size gets its streams, its dealt words and its counts like the other two."""
     made = made_up(size, line, rng)
-    with run.places_kept(), patch.object(d72, "TRIES", DEALS):
+    with run.places_kept(), patch.object(d72, "TRIES", DEALS), patch.object(run, "LEAST_TYPES", 0):
         board = run.Board(made.bench)
         found = run.read_ways(board, made)
         cases, reads, printed = found["cases"], found["reads"], run.versions_of(made)[-1]

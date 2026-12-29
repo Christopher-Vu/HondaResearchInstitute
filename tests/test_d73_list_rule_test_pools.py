@@ -539,6 +539,13 @@ def test_the_lines_are_the_plans():
     assert [line[1] for line in table["UniAD"][5:8]] == [(0.3, 0), (0.7, 0), (0.8, 0)]
 
 
+def test_uniads_size_gets_its_dealt_words_in_the_trial():
+    """Without them its count of `both ways` with three dealt words would be 0 whatever the lists hold."""
+    size = trial.SIZES[2]
+    found = trial.one_pool(size, trial.lines_of(size)[7], np.random.default_rng([73, 2, 7, 57]))
+    assert found["three_words"] and found["joint"] == run.BOTH and run.LEAST_TYPES == 4
+
+
 def test_counts_of_the_trial_by_hand():
     pool = {"picked": True, "joint": run.BOTH, "failing_way": [], "sizes": [d72.GOES, d72.STAYS], "first_word": True, "three_words": False, "L0": 0.1,
             "L1": {"1": 0.0, "2": 0.2}, "random_joins": True, "six": False}
