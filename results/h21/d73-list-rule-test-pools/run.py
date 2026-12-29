@@ -1,8 +1,9 @@
-"""D73 (post hoc for the test pools): does the captions' lead over behaviour stay when both lists are built by one rule? One command, D66 included.
+"""D73 (post hoc for the test pools): does the captions' lead over behaviour stay when both lists are built by one rule? One command, D66 and D75 included.
 
 Protocol docs/research/experiments/d73-list-rule-test-pools/protocol.md (6893eb3c), committed before this file. D66's own main runs first and prints
 its text. Then each pool that passed D66's gate is read again with D72's lists, scorer, deals and word rule. All imported. This file writes nothing
-and prints totals only: no route, description, group name or failure type. Unlike D66 it opens the descriptions.
+and prints totals only: no route, description, group name or failure type. Unlike D66 it opens the descriptions. After its last line it starts D75,
+captions against the infraction log on the same pools (docs/research/experiments/d75-log-rival-test-pools/protocol.md).
 
     OMP_NUM_THREADS=2 PYTHONPATH=src python results/h21/d73-list-rule-test-pools/run.py HRI_TFPP_CLONE HRI_DEV_CLONE
 """
@@ -460,6 +461,14 @@ def d66_part(tfpp: Path, dev: Path) -> list[dict | None]:
     return kept
 
 
+def d75_part(tfpp: Path, dev: Path, pools: dict[str, tuple[dict, dict | None]]) -> None:
+    """A plan of its own, last, so that no fault in it can take anything from the text above."""
+    try:
+        d72.load_module("d73_d75_run", REPO / "results/h21/d75-log-rival-test-pools/run.py").main(tfpp, dev, pools)
+    except Exception as error:
+        print(f"D75: stopped. {type(error).__name__}, its message is withheld because it could hold a name", flush=True)
+
+
 def main(tfpp: Path, dev: Path) -> None:
     kept, more = d66_part(tfpp, dev), more_files(tfpp, dev)
     print("D73: the same three leads when both lists are built by one rule. L0 is the lead before, L1 the lead that is left, C what moves.\n", flush=True)
@@ -471,6 +480,8 @@ def main(tfpp: Path, dev: Path) -> None:
         except Exception as error:  # its message could hold a route or a name
             text = f"{name}: stopped, nothing is printed. {type(error).__name__}, its message is withheld because it could hold a name"
         print(text, end="\n\n", flush=True)
+    d75_part(tfpp, dev, {name: (files | more[name], found and found["as_read"])
+                         for (name, (files, _)), found in zip(d66.test_pools(tfpp, dev).items(), kept, strict=True)})
 
 
 if __name__ == "__main__":
