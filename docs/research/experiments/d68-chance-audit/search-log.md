@@ -29,7 +29,7 @@ All counts and fetches ran on 2026-12-29 between 00:00 and 01:17 PST. The counts
 
 Two language models of one family read all 437 papers, each alone.
 
-**Correction, 2026-12-29 01:29 PST.** An earlier version of this log said that only one model family was at hand. That was not checked, and it was wrong: a model of a second family can be used. The plan asks for readers of two families if that is possible. So a third reader of the second family now screens all 437 papers in the same way, and a paper goes on to the full text if **any** of the three does not say out. This can only add papers. The full-text round had been started and was stopped after a few minutes, before any answer was settled. From here on, reader B is the model of the second family. The numbers below are those of the first two readers and will be extended.
+**Correction, 2026-12-29 01:29 PST.** An earlier version of this log said that only one model family was at hand. That was not checked, and it was wrong: a model of a second family can be used. The plan asks for readers of two families if that is possible. So a third reader of the second family now screens all 437 papers in the same way, and a paper goes on to the full text if **any** of the three does not say out. This can only add papers. The full-text round had been started and was stopped after a few minutes, before any answer was settled. From here on, reader B is the model of the second family. The first table holds the first two readers, the second table adds the third.
 
 | Reader A | Reader B | Papers |
 |---|---|---:|
@@ -38,8 +38,20 @@ Two language models of one family read all 437 papers, each alone.
 | one says out, the other does not | | 6 |
 
 - They agree on 431 of 437 (99%). By the plan, a paper on which they differ goes on to the full text. So 90 papers were left.
-- One of the 90 is the example paper (reason 7). The readers were not given its name, so it was taken out when the screening was settled. **89 papers go on to the full text.**
+- One of the 90 is the example paper (reason 7). The readers were not given its name, so it was taken out when the screening was settled. 89 papers were left with two readers.
 - All 347 are out for reason 1 or 2. For 9 of them the two readers gave a different one of these two reasons.
+
+**Third reader, second model family** (done 2026-12-29 01:35 PST, all 437 papers, without seeing the other answers):
+
+| First two readers | Third reader | Papers |
+|---|---|---:|
+| both out | out | 344 |
+| both out | not sure | 3 |
+| left for the full text | in or not sure | 79 |
+| left for the full text | out | 10 |
+| the example paper | in | 1 |
+
+The three papers in the second row are added and none is taken away. **So 92 papers go on to the full text.**
 
 ## Fingerprints
 
@@ -51,5 +63,8 @@ SHA-256 of each private file followed by its own line of 32 random characters.
 | list of 437 papers, shuffled | `d2308a7df60ab1ae62364c9b5742379a962b79cf15e1f851a531fb7f410278ae` |
 | reader A, first screening | `d934cb3b791467a05e7411e046f04131e68dc7b5203bc4bd552afc8b2def5920` |
 | reader B, first screening | `7926dc6eb2c98e7797f74b56998c32c3e464d9774b43cf4ab6b15114ff4128a3` |
-| first screening, settled | `ebca5d5c971a269f920956d60164e2ee323420d091ba5c61c0b507b1555cccf4` |
-| reading order of the 89 papers | `be6c15126001c0f351df9c0b7ea0cf7344804f6375b1156c922272a102666532` |
+| first screening, settled with two readers (replaced) | `ebca5d5c971a269f920956d60164e2ee323420d091ba5c61c0b507b1555cccf4` |
+| reading order of the 89 papers (replaced) | `be6c15126001c0f351df9c0b7ea0cf7344804f6375b1156c922272a102666532` |
+| third reader, first screening | `b9a4665819431cc4c3d1e6cbbcf2e68dc63ffc65f4e865cb2b5a0308ec544f8a` |
+| first screening, settled with three readers | `ad1e1a1d4231080cbc533c90050df8afbc81bf0f0e2cd1c379470334f05d993f` |
+| reading order of the 92 papers | `798d640deb90b8a8e83e1e3652a8c15c036f745d759952e4a9c2dfc08535287b` |
