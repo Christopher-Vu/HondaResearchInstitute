@@ -454,7 +454,9 @@ def pool_text(name: str, files: dict, found: dict | None) -> str:
     with places_kept():
         board = Board(made.bench)
         same_as_d66(board, found["as_read"])
-        return report(name, found["line"], board, made, failed)
+        text = report(name, found["line"], board, made, failed)
+    compared = d66.paths_of({key: files[key] for key in (ROW, RIVAL, "features", "texts", "mapping")})  # a check can fail because of any of them
+    return f"{text}\n  files of the failed checks: {', '.join(compared)}" if "\n  failed check" in text else text
 
 
 def d66_part(tfpp: Path, dev: Path) -> list[dict | None]:
