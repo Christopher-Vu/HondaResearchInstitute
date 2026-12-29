@@ -69,7 +69,7 @@ Reader A is a model of the first family and reader B a model of the second. Each
 | out, reason 6b: a full text was found or is assumed only as a PDF, or behind a check against programs | 7 |
 
 - The readers gave the same word and reason for 24 of 30 papers, and the same word (in or out) for 29. The third reader settled the other 6.
-- **Ten of the 30 papers are out because their full text could not be read, and not because of what they contain.** Seven of them are out for reason 6b. By the plan a PDF is opened only after Jerry has said yes, and he has not been asked with this count before. If he says yes, the papers with reason 6b are read again by both readers under the same rules, and this log says so.
+- **Ten of the 30 papers are out because their full text could not be read, and not because of what they contain.** Seven of them are out for reason 6b. By the plan a PDF is opened only after Jerry has said yes. After a yes, the papers with reason 6b are read again by both readers under the same rules, and this log says so.
 - One of the three papers that are in is a close call: its second method is a variant of its own first one, and the rule does not say if a variant counts. Both readers let it in.
 - One publisher's site answered with an error at every try. Papers that rest on this are looked at once more at the end of the round.
 
