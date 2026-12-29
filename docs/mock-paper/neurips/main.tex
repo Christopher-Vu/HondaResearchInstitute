@@ -87,7 +87,7 @@ scene, so naming the object may be enough. Second, post hoc and without interval
 0.65 and 0.88 times on UniAD, but unsearched baselines fell too. Third, in a pre-registered closed-loop test, retraining on scenarios from the description groups passed on neither of two planners. TF++ failed 7.7
 points less, missing the corrected level, and 6.2 points less with generic data (no interval compares the two).
 % review 2026-12-28 r71, concerns 485 to 488 (all three referees): the abstract had no answer, left out query-mean's equal score, and read "a lead is shown" where the rule's rate of false alarms is the point.
-% New here, each with its source: 0.078, 0.077 and 0.029 (Table 2; docs/research/comparison-table.md, Final UniAD read), 0.031 (results/h21/chance-floor/chance.json uniad.null2.best_size_mean 0.0306, post hoc),
+% New here, each with its source: 0.078, 0.077 and 0.029 (tab:uniad; docs/research/comparison-table.md, Final UniAD read), 0.031 (results/h21/chance-floor/chance.json uniad.null2.best_size_mean 0.0306, post hoc),
 % "at most 10 route pairs" (Appendix G, first item: two types, 5 pairs each), the log's missing interval on UniAD (Appendix A), the object in the scene (Section 4.1), +6.2 [1.0, 12.1] (results/closed-loop/score-T.json, descriptive.A1_vs_A0).
 % What left, and where the body says it: "mostly on one of them" (Finding 1 bullet; Section 4.1, last paragraph); 4 of 10,000 tries of a stricter shuffle, chosen later, and the four groups that add almost nothing (Section 4.1,
 % fresh seeds; the clause "though rarely one that large" stays); the two window-mean views that kept their level (Finding 2 bullet; Section 4.2; one of the two is now named by its score); "so the search is not shown to be the cause" (Finding 2 bullet; Section 4.2).
@@ -589,7 +589,7 @@ It draws routes one by one, though, so a row that only recognises a road, whose 
 SimLingo, on its test pool, is the development model and TF++ the finalists' first held-out
 model; both outcomes had been read. UniAD is the blind model. Only the caption row (top) lies above 0 in all four
 panels; on fresh seeds, not plotted, it does on TF++ but not on SimLingo (Section~\ref{sec:f1}). False-alarm rates here are not measured (Section~\ref{sec:setup}).}
-% measured (post hoc): the triangles are floor minus B3-behaviour, 0.0625 - 0.131 = -0.069 on SimLingo and 0.0306 - 0.029 = +0.002 on UniAD (results/h21/chance-floor/chance.json null2 best_size_mean; scores as in Table 2 and Table 4); review 2026-12-28 r71, concern 499
+% measured (post hoc): the triangles are floor minus B3-behaviour, 0.0625 - 0.131 = -0.069 on SimLingo and 0.0306 - 0.029 = +0.002 on UniAD (results/h21/chance-floor/chance.json null2 best_size_mean; scores as in tab:uniad and tab:dev); review 2026-12-28 r71, concern 499
 % review 2026-12-28 r69, concern 469: the figure is where a reader sees the pattern of Finding 1, so the unmeasured rate is named here too (sources at Section 3's rule)
 % review 2026-12-24 r50, concern 329: the figure plots SimLingo's test pool only; H28's interval is [-0.027, 0.062] (results/h28/read-s27-31.json)
 \label{fig:forest}
@@ -659,7 +659,7 @@ the lead left is still rare (share 0.014), but its interval includes 0 (\ci{+0.0
 No such check ran on the test pools. Stricter shuffles give captions a mean lead of $+0.019$ to $+0.039$ on the four pools where they ran, and SimLingo's test-pool lead is $+0.038$. Pools differ, so this is a reason to
 run the check there, not a reading of that lead. Neither test covers UniAD or new routes, or
 shows that the models differ (Appendix~\ref{app:h27}).
-% measured (post hoc): mean leads +0.019 to +0.031 on H28's three pools and +0.039 on H29's (results/h21/d63-dealt-units-null/results.json; results/h29/recount-matched text output; Appendix E and G); r69's concern 476 put this in Appendix G only; review 2026-12-28 r71, concern 486
+% measured (post hoc): mean leads +0.019 to +0.031 on H28's three pools and +0.039 on H29's (results/h21/d63-dealt-units-null/results.json; results/h29/rehearsal-check/h29-matched-deal.txt; Appendix E and G); r69's concern 476 put this in Appendix G only; review 2026-12-28 r71, concern 486
 % landing of code audit r56 and the exact deal, 2026-12-28 (results/h21/code-audit-20261228-r56.md, part 7, proposals 1 and 3 by meaning; results/h29/rehearsal-check/h29-exact-deal.txt, c34713f1, run once 07:26 PST after its reading rule was public, a62ccd4a): "captions follow the types" -> "something one type's drives share, maybe the road or object", because a deal breaks everything that the pairs of one type share; "no link to a cause" -> "only by chance", because a deal leaves some pairs in place. measured, post hoc: every distinct matched deal scored once, share 0.0005 (so 4 of 10,000 stands), mean +0.0390; behaviour alone 0.0719 against 0.0781, share 0.73; without the four groups +0.0479, mean -0.0028, share 0.014, 0.05 or less, so by the fixed rule the share does not rest on those places; the interval is the list check's (results/h29/rival-places.txt). Paid for in the same paragraph, no limit lost: "which failure type" -> "which type", "``replicates''" -> "that word", "has been run on" -> "ran on", "In it ... the real types" -> "There ... real types"
 % review 2026-12-28 r69, concerns 470 and 471: "dealt into random units" was never explained; "(0.072 against 0.069)" stood beside the stricter deal but is the main deal's mean, the one that failed the check. measured, post hoc: 0.0719, matched deal mean 0.0780 and 0.0781, share 0.72 and 0.73; captions alone 0.1646 against 0.1173 and 0.1170, share 0.0004 and 0.0007 (results/h29/rehearsal-check/h29-matched-recount.txt, 78acbca2, two streams of 50,000)
 % landing of the check of H29's rehearsal, 2026-12-28. measured, post hoc: results/h29/rehearsal-check/report.md, h29-pool.txt (dfdee511, run 2026-12-28 04:27 PST; its reading rule public at 6e2c34c6 before); line 2: 160 of 200, mean +0.0380, highest +0.0751, 0 at or above +0.0927, so (0 + 1) / (200 + 1). "Neither check" is this one and the list check of results/h29/rival-places.txt; both need the test pools' group files. Cut here to pay: 315 and 340 failing routes and what the four groups are, all in Appendix E. The heading gives the locked words; "shown again" is gone because the word does not carry it
@@ -2653,7 +2653,9 @@ is more expert driving collected for this test from the generic data's Town12
 route list, the same in every arm. A dry run before training left it below the frame budget in every arm (30{,}535 of
 34{,}000 frames) and A2's third target at 1{,}931 of 2{,}266 frames. So each TF++ fine-tune
 adds about 64{,}500 newly collected frames (an estimate from the dry run), and
-A1, A2 and A3 differ only in the targeted tenth of them. Lane P's replay, a
+A1, A2 and A3 differ only in the targeted tenth of them, where each target gave 7 to 16 expert routes.
+% measured: "each target contributed 7-16 expert routes (1,931-2,756 frames) to its arm" (results/closed-loop/r2/expert-audit.md, Dose); review 2026-12-28 r71, concern 496
+Lane P's replay, a
 sample of PlanT's released training set, is a different kind of control.
 % review 2026-12-20 r39 (concern 245, layout): "from the same Town12 route list as the generic data" -> "from the generic data's Town12 route list" and "Lane P's replay is a sample ..., so the two lanes' replay is not the same kind of control" -> "Lane P's replay, a sample ..., is a different kind of control", same facts, to pay for D34's line in Appendix E without moving the Timeline's page
 
