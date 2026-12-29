@@ -3,6 +3,16 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-29 — Building both lists alike removes most false winners, but then real leads are missed (D74, post hoc)
+
+- **The question.** Our rule names a better signal when the 95% interval of its lead lies above or below 0. It names winners even when neither list knows anything about the failure types. Review r73 asked whether that stops if both lists of groups are built in the same way. All of this is on the fresh SimLingo drives (seeds 27 to 31), post hoc, and it is the 35th look at them. Captions are compared with behaviour in six cells of 1,000 tries. A fair rule names a winner in about 50.
+- **As the paper builds the lists: 89 to 460 false winners** (measured).
+- **Both lists as separate groups: 0 to 29.** The word fixed beforehand is `repairs the no-signal count`. **But it is no repair of the rule.** A real lead of 0.05 is found in only 395 to 896 of 1,000 tries if only the captions know something, and in 201 to 437 if both rows do. When both rows know the types equally well, 30 to 103 false winners come back.
+- **Both lists as nested groups: 26 to 130.** The word is `does not`. Real leads of 0.05 are missed there too.
+- **What it means.** Unlike lists explain a large part of the false winners when nobody knows anything. Building the lists alike is needed, but it does not make the interval rule safe. The number of tries that miss a real lead must stand beside the number of false winners, or a rule that never says anything looks good.
+- **Checked twice.** A second agent wrote a second program from the plan alone. On the same random numbers 8.3 million stored values agree, and on its own random numbers every word is the same. It broke the first program in 29 ways and repaired the tests until they caught all of them.
+- **What it does not show:** anything about the three test pools, TransFuser++ or UniAD. The report is `results/h21/d74-false-winners-equal-lists/report.md`.
+
 ## 2026-12-29 — The mock paper now opens with the weakness of its own rule
 
 - **Why.** One of the three referees of review r73 said that our most useful finding is buried: the rule that we fixed beforehand to name a better signal also names winners where there is nothing to find. Another said that this finding could carry a paper of its own.
