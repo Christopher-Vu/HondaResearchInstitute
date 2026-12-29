@@ -8,7 +8,8 @@ The parts run one after the other. TEMP is a folder outside the clone. It holds 
 
     export PYTHONPATH=src OMP_NUM_THREADS=2; D72="/opt/miniconda3/bin/python results/h21/d72-one-grouping-rule/run.py --temp TEMP"
     $D72 lists; $D72 check                       # check prints names and counts only, and writes the file that every later part asks for
-    $D72 scores; $D72 chance P5; $D72 chance P3; $D72 chance P2; $D72 sides; $D72 streams
+    $D72 scores; $D72 sides; $D72 streams
+    $D72 chance P5; $D72 chance P3; $D72 chance P2     # about three minutes each, and they can run side by side
     $D72 write                                   # results.json
     $D72 tables                                  # markdown from results.json
 
@@ -22,9 +23,7 @@ import importlib.util
 import json
 import re
 import sys
-from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
-from multiprocessing import get_context
 from pathlib import Path
 
 import numpy as np
@@ -607,22 +606,13 @@ def chance_runs(bench: Bench, lists: dict, left_out: list[str]) -> dict[str, lis
     return runs | {f"nested captions {which}": lists["nested"][which] for which in SETS}
 
 
-def chance_of(job: tuple[str, str, str]) -> tuple[str, dict]:
-    temp, pool, name = Path(job[0]), job[1], job[2]
-    checks = passed_checks(temp)["pools"][pool]
-    bench = open_bench(pool)
-    runs = chance_runs(bench, read_lists(temp, pool), checks["rows_left_out"])[name]
-    out = {"drives_shuffled": shuffled_medians(bench, runs)}
-    if not checks["no_pair_chance"]:
-        out["pairs_kept"] = {m: float(values.mean()) for m, values in Dealer(bench).row(runs).items()}
-    return name, out
-
-
 def chance(temp: Path, pool: str) -> None:
-    left_out = passed_checks(temp)["pools"][pool]["rows_left_out"]
-    names = list(chance_runs(open_bench(pool), read_lists(temp, pool), left_out))
-    with ProcessPoolExecutor(3, mp_context=get_context("spawn"), initializer=quiet) as workers:
-        found = dict(workers.map(chance_of, [(str(temp), pool, name) for name in names]))
+    checks, bench, found = passed_checks(temp)["pools"][pool], open_bench(pool), {}
+    dealer = None if checks["no_pair_chance"] else Dealer(bench)
+    for name, runs in chance_runs(bench, read_lists(temp, pool), checks["rows_left_out"]).items():
+        found[name] = {"drives_shuffled": shuffled_medians(bench, runs)}
+        if dealer:
+            found[name]["pairs_kept"] = {m: float(values.mean()) for m, values in dealer.row(runs).items()}
     saved(temp, f"chance-{pool}", found)
     print(f"{pool}: chance levels of {len(found)} rows", flush=True)
 

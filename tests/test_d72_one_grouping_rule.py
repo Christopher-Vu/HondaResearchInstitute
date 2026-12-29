@@ -396,10 +396,7 @@ def made(tmp_path_factory):
         run.check(temp)
         run.score(temp)
         for pool in pools:
-            bench = run.open_bench(pool)
-            left_out = run.passed_checks(temp)["pools"][pool]["rows_left_out"]
-            names = run.chance_runs(bench, run.read_lists(temp, pool), left_out)
-            run.saved(temp, f"chance-{pool}", dict(run.chance_of((str(temp), pool, name)) for name in names))
+            run.chance(temp, pool)
         run.sides(temp)
         run.streams(temp)
         run.write(temp)
