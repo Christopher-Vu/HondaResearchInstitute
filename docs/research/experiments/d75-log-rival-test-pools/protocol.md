@@ -166,7 +166,7 @@ I wrote a second program from the plan above before I opened `run.py` (6ce8bd06)
 **Two places where the plan could be read in two ways:**
 
 - **The last cut of the log's nested list is always the number of its groups.** The plan says that the cuts are 2, 3, 5, 6 and so on, and that they stop at the number of groups. With four groups one can read that as 2 and 3 only, and then two groups never stand alone. `run.py` cuts into 2, 3 and 4. This follows the plan's sentence that ten places show all of the log's groups, so it is the right one, and it leans towards the log.
-- **A stored list of the log must pass gate 3 too, before the program takes it.** The first version checked the three decimals of gate 2 and then stopped both ways if gate 3 failed. Now a list with an empty group, a drive named twice in a group, a route that the manifest does not have, or a scored failing drive in no group does not serve, and the next source is tried. `b3_infractions.py` writes none of these.
+- **A stored list of the log must pass gate 3 too, before the program takes it.** The first version checked the three decimals of gate 2 and then stopped both ways if gate 3 failed. Now a list with an empty group, a drive named twice in a group, two groups with one name, a route that the manifest does not have, or a scored failing drive in no group does not serve, and the next source is tried. `b3_infractions.py` writes none of these.
 
 **Two words that are wrong more often than a reader would think.** The plan set no limit for them, so none is broken. Their rates stand beside them, in the report and in the paper.
 
