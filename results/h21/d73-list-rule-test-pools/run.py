@@ -461,9 +461,11 @@ def d66_part(tfpp: Path, dev: Path) -> list[dict | None]:
     return kept
 
 
-def d75_part(tfpp: Path, dev: Path, pools: dict[str, tuple[dict, dict | None]]) -> None:
+def d75_part(tfpp: Path, dev: Path, kept: list[dict | None]) -> None:
     """A plan of its own, last, so that no fault in it can take anything from the text above."""
     try:
+        more = more_files(tfpp, dev)
+        pools = {name: (files | more[name], found) for (name, (files, _)), found in zip(d66.test_pools(tfpp, dev).items(), kept, strict=True)}
         d72.load_module("d73_d75_run", REPO / "results/h21/d75-log-rival-test-pools/run.py").main(tfpp, dev, pools)
     except Exception as error:
         print(f"D75: stopped. {type(error).__name__}, its message is withheld because it could hold a name", flush=True)
@@ -480,8 +482,7 @@ def main(tfpp: Path, dev: Path) -> None:
         except Exception as error:  # its message could hold a route or a name
             text = f"{name}: stopped, nothing is printed. {type(error).__name__}, its message is withheld because it could hold a name"
         print(text, end="\n\n", flush=True)
-    d75_part(tfpp, dev, {name: (files | more[name], found and found["as_read"])
-                         for (name, (files, _)), found in zip(d66.test_pools(tfpp, dev).items(), kept, strict=True)})
+    d75_part(tfpp, dev, kept)
 
 
 if __name__ == "__main__":

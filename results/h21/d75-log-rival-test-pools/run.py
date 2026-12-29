@@ -357,21 +357,21 @@ def report(name: str, line: str, how: str, notes: list[str], board, made, lists:
     return "\n".join([f"{name}: the log {line} over behaviour, as in the record", *(f"  {text}" for text in lines)])
 
 
-def pool_text(name: str, files: dict, as_read: dict | None, stored: Path, line: str) -> str:
-    if as_read is None:
+def pool_text(name: str, files: dict, found: dict | None, stored: Path, line: str) -> str:
+    if found is None:
         return f"{name}: D75 prints nothing, because D66's part did not finish on this pool"
     made, failed = d73.read_made(name, files)
     sources = [(stored, stored_kinds, "the log's list as stored"),
                *((path, kinds_again, "the log's list made again from a feature file") for path in files["features"])]
     with d73.places_kept():
         board = d73.Board(made.bench)
-        d73.same_as_d66(board, as_read)
+        d73.same_as_d66(board, found["as_read"])
         kinds, how, notes = log_kinds(board, made, sources, line)
         return report(name, line, how, notes + [reason for reason in failed if reason.startswith("check 3")], board, made, lists_of(made, kinds))
 
 
 def main(tfpp: Path, dev: Path, pools: dict[str, tuple[dict, dict | None]]) -> None:
-    """`pools` holds each pool's files and the printed lead that passed D66's gate, None where D66 stopped."""
+    """`pools` holds each pool's files and what D66's reader found there, None where D66 stopped."""
     print("D75: captions against the infraction log, which groups failures by the kind of rule break and needs no model. L0 is the printed lead, L1 the lead "
           "when both lists have one form.\n", flush=True)
     for name, (stored, line) in log_files(tfpp, dev).items():

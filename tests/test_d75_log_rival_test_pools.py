@@ -1,6 +1,7 @@
 """D75 (results/h21/d75-log-rival-test-pools): lists and words worked out by hand, the fast scorer against the study's own, and the whole command on
 made-up copies of Chris's folders whose files the study's own scripts write. No test pool is read, and no drive of H28 or H29 is opened for a number."""
 import importlib.util
+import json
 import re
 import sys
 from pathlib import Path
@@ -124,6 +125,22 @@ def test_lists_without_a_signal_keep_their_form(few):
 def copies(tmp_path_factory):
     tfpp, dev = trial.folders(tmp_path_factory.mktemp("d75"), 4)
     return tfpp, dev, trial.lines_for(tfpp, dev)
+
+
+@pytest.mark.parametrize("name", ["TF++", "UniAD"])
+def test_the_printed_lead_is_the_comparison_tables_own(copies, name, tmp_path):
+    """view_score.py wrote the comparison table. On TF++ the captions saw fewer failures, so the log's list is cut to them there."""
+    files, log = trial.every_file(*copies[:2])[name], run.log_files(*copies[:2])[name][0]
+    made, _ = d73.read_made(name, files)
+    trial.script(REPO / "docs/research/experiments/f2d-unpooled/view_score.py", "--manifest", files["manifest"], "--model", "toy", files["routes"],
+                 "--restrict", f"toy={files['keep']}", "--gaps", *(f"toy:{unit}" for unit in made.bench.units), "--row", run.ROW, f"toy=runs:{files[run.ROW]}",
+                 "--row", run.RIVAL, f"toy={files[run.RIVAL]}", "--row", "B3_infraction", f"toy={log}", "--primary-rival", "B3_infraction", "--label", "toy",
+                 "--output", tmp_path / "score.json")
+    theirs = json.loads((tmp_path / "score.json").read_text())["rows"][run.ROW]["vs_primary"]["rabm"]
+    with d73.places_kept():
+        form = run.lists_of(made, run.stored_kinds(log)).forms[run.PRINTED]
+        mine = d72.summary(d73.Board(made.bench).lead(form))
+    assert [mine["point"], *mine["interval"]] == pytest.approx([theirs["delta"], *theirs["interval"]], abs=1e-12)
 
 
 def parts(text: str) -> tuple[str, list[str]]:

@@ -130,6 +130,8 @@ def few_deals(request, monkeypatch):
     if "stored_numbers" not in request.node.name:
         monkeypatch.setattr(d72, "TRIES", 200)
         monkeypatch.setattr(run, "JOINS", 20)
+        monkeypatch.setattr(d66, "TRIES", 20)
+        monkeypatch.setattr(run, "d75_part", lambda *_: None)  # D75 has its own test, with the whole command
 
 
 def test_a_lead_that_is_only_the_list_rule():

@@ -55,7 +55,7 @@ def lines_of(size) -> list[Line]:
 # ---------------------------------------------------------------- one made-up pool
 
 class Signals(NamedTuple):
-    names: dict  # failing drive -> the name by which the captions know it
+    names: dict  # failing drive -> what its made-up description names
     log: np.ndarray  # failing drives by kinds, zeros and ones
     points: np.ndarray  # where the captions see each failing drive, before noise
     noise: float
@@ -76,7 +76,8 @@ def signals(whole, line: Line, rng) -> Signals:
     kind_of = dict(zip(every, rng.choice(WIDTH, len(every), p=KINDS)))
     log = broken(logged, kind_of, rng)
     if line.world == "A":
-        return Signals(seen, log, broken(seen, kind_of, rng), 0.1)  # the plan's note: noise of 0.5 would hide zeros and ones
+        table = broken(seen, kind_of, rng)
+        return Signals(dict(zip(seen, map(str, table.tolist()))), log, table, 0.1)  # the plan's note: noise of 0.5 would hide zeros and ones
     place = dict(zip(every, rng.normal(size=(len(every), WIDTH))))
     return Signals(seen, log, np.array([place[name] for name in seen.values()]), 0.5)
 
