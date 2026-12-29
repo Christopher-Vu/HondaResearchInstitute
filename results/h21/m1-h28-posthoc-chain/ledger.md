@@ -59,6 +59,10 @@ locked cell or on a direct variant of it include 0, and 20 of the 34 put some in
 looks 26 to 34 stand in `results/h21/review-20261228-r68.md`, section 3. D72 (`results/h21/d72-one-grouping-rule/report.md`) is the
 newest one.
 
+**Note, 2026-12-29 at 03:28 PST.** For look 34 the sentence "all 16 include 0" holds for the variants that D72 planned. Its second reader tried 16 other ways to build
+behaviour's separate list after the numbers were known, and two of them leave a lead above 0 on the locked cell with both sets of descriptions, because
+they make behaviour's list worse. The numbers stand in the same section 3, under look 34.
+
 - **Looks in this file: 18.** 9 have a plan committed first (looks 1, 5, 7, 9, 11, 13, 15, 17 and 18). 9 have no plan: H28's order-free
   score and its order check, and seven code audits that computed a new reading, stream or search. All 18 came after the
   locked read. 15 of them (looks 3 and 5 to 18) were planned after an earlier look in this ledger and name it as their
