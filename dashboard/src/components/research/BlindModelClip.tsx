@@ -13,13 +13,14 @@ export function BlindModelClip() {
   return (
     <Clip
       id="clip-blind"
-      title="Activation methods tie behaviour monitoring on the blind model"
+      title="No activation method is shown ahead on the blind model"
       duration={rows.length * STEP_MS}
       legend={<VerdictLegend />}
       caption={
         <>
           Lead over behaviour monitoring on UniAD, primary units, with 95% intervals. No method was tuned on UniAD.
-          The infraction log is also ahead, by a small margin; the activation views tie, and the activation finalist trails.
+          The infraction log is also ahead, by a small margin. The query-token view scores as high as the caption method, but its
+          interval includes zero. The activation finalist trails.
         </>
       }
     >

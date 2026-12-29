@@ -96,6 +96,6 @@
       { "id": "caption", "score": 0.077, "share": 0.00325, "ci": [0.0029067126930896817, 0.0036225783116236553] },
       { "id": "query-mean", "score": 0.078, "share": 0.00304, "ci": [0.0027082730185762818, 0.0034010483732940682] }
     ],
-    "captionPedestrians": { "score": 0.11, "share": 0.00371 }
+    "captionPedestrians": { "score": 0.11, "rounding": 0.005, "shareAtScore": 0.00153, "share": 0.00371 }
   }
 }
