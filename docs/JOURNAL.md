@@ -2511,6 +2511,14 @@ The paper is still 28 pages. Most open items need files that are only on Savio, 
 
 ---
 
+## 2026-12-29 — Closed loop round 2 resumes: the 8-epoch dose also misses on seed 2, practice drives start
+
+- Savio's queue stall of Dec 15 cleared on Dec 16, and every job then finished. Nobody looked until tonight, because the shared login had expired.
+- **Dose check, measured:** fine-tuning on 45,000 targeted frames for 8 epochs instead of 6 does not help. The failure rate on the 25 development variants (4 seeds) is 54.6% for training seed 1 (27.0 points below the base model's 81.6%) and 61.2% for seed 2 (20.4 points below). The plan's bar is a 25-point cut for each seed. Seed 2 misses it at both doses, and the plan names no next step, so Chris decides. No arm is trained.
+- **Data and arms:** expert collection finished (1,632 routes). The arm datasets are being built and audited on Savio. The first try failed because Savio held an older copy of `assemble.py`.
+- **Practice drives:** the base model (A0) is being driven on the 70 practice-half routes at fresh seeds 601-610. This is needed for the practice comparison at any dose (VARIANTS row 13). The first route list was built from a file with Windows line endings and named the wrong base routes. It was fixed before any job started.
+- Open for Chris: the dose; whether "A2 better than generic" sits inside the multiple-testing correction; and whether round 2 continues, since the Dec 31 test read is out of reach.
+
 ## 2026-12-24 — Code audit r37: H28's caption read checks out line by line, with two rounding fixes and one hidden choice
 
 H28 tested the caption row on five fresh SimLingo seeds. The caption row groups a language model's descriptions of the
