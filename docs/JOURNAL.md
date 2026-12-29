@@ -3,6 +3,20 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — Review r72: four blind referees say no, and what evidence could change that
+
+Four agents read the mock paper apart from each other, with a new scoring scale (`docs/research/referee-rubric.md`). **All four reject it: 2, 2 and 2 of 6 on the NeurIPS form and C- on the IEEE form, each with confidence 4 of 5.** So the honest answer today is that neither NeurIPS nor an IEEE conference would accept it. The full review is `results/h21/review-20261228-r72.md`. **The paper was not edited, no pool was scored and no drive was made.**
+
+**Why they reject.** Our rule for calling a lead real often names a winner when there is nothing to find, and nobody has measured how often on the three test pools. The one blind test has two failure types. Each signal comes with its own way of grouping, so nobody can say which of the two matters. The retraining test shows no use. New wording repairs none of this.
+
+**What was checked.** The deciding points were compared with the paper and the stored files. Most are right. Seven are wrong or loose; for example, captions did not clearly lose on planted camera faults, because that interval includes 0. Two plans were checked too. One plan's price for new drives was too hopeful: the nearest measured case cost about 28 units of Savio's computing cost (SU) a drive, and the plan assumed 3 to 4. Its odds for the first small trial were too high as well (46% and not 93%).
+
+**What was decided.** Nothing is locked. The review proposes 16 steps in order. The first is an audit of published comparisons, which costs nothing: do other papers also compare methods that start from different chance levels? If they do, the paper to write is about that fault, and driving becomes its example. The best fit is the Evaluations and Datasets track of NeurIPS 2027 (no date yet, early May is a guess). The IEEE choice is ISSRE 2027, a conference on software reliability, on 16 April 2027.
+
+**What is weak about this round.** It is a first reading and not a full round. The referees could search the web, which the scale forbids, and there was one referee for each form where the scale asks for three. The scale was saved before any score, lost when the laptop restarted, and restored word for word from a log.
+
+**Left open.** Six questions for Jerry are at the end of section 6 of the review. Chris's command for the test pools (D66) is still waiting.
+
 ## 2026-12-28 — The mock paper is two pages shorter, and Jerry approved it
 
 Jerry compared two versions of the mock paper and chose the shorter one: **35 pages instead of 37**. The text of pages 1 to 9 is the same. **No new analysis was run and no score changed.**
