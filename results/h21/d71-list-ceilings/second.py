@@ -177,10 +177,6 @@ def on_pools(search, pools: list, *more) -> dict:
     return {str(pool): search(*pool, *more) for pool in pools}
 
 
-def on_pools(search, pools: list, *more) -> dict:
-    return {str(pool): search(*pool, *more) for pool in pools}
-
-
 def part_small() -> dict:
     """Ten places are more than so few drives can fill, so the separate lists are also tried with three and four places."""
     pools, tight = [((3,), 8), ((2, 1), 8), ((3, 2), 8), ((2, 2, 1), 7)], {}
@@ -344,19 +340,20 @@ def tree_ceiling(types: tuple, failing: int, pieces: list[int] = (), split: dict
 
 def part_tree() -> dict:
     """UniAD: every cut of the other drives in two, and types in two pieces beside a coarse cut. SimLingo: cuts of the other drives in two."""
-    types, failing, _ = UNIAD
-    uniad = {"other drives whole": tree_ceiling(types, failing), "other drives in two, every cut": max(tree_ceiling(types, failing, [x]) for x in range(1, 406)),
-             "types in two pieces, others in two": max(tree_ceiling(types, failing, [x], {0: a, 1: b}) for a in (1, 5, 8) for b in (1, 5) for x in (1, 11, 16, 27, 200, 405)),
-             "one type in two pieces, others in three": max(tree_ceiling(types, failing, [x, y], {t: a}) for t in (0, 1) for a in (1, 5) for x, y in ((1, 1), (11, 16), (27, 270), (270, 270)))}
-    types, failing, _ = SIMLINGO
-    cuts = range(1, 112, 3)
-    return {"UniAD": uniad, "SimLingo": {"other drives whole": tree_ceiling(types, failing), "other drives in two, 37 cuts": max(tree_ceiling(types, failing, [x]) for x in cuts),
-                                        "a type in two pieces, others whole": max(tree_ceiling(types, failing, [], {t: types[t] // 2}) for t in range(len(types)))}}
+    pool, big = UNIAD[:2], SIMLINGO[:2]
+    three = ((1, 1), (11, 16), (27, 270), (270, 270))
+    uniad = {"other drives whole": [tree_ceiling(*pool)],
+             "other drives in two, every cut": [tree_ceiling(*pool, [x]) for x in range(1, 406)],
+             "types in two pieces, others in two": [tree_ceiling(*pool, [x], {0: a, 1: b}) for a in (1, 5, 8) for b in (1, 5) for x in (1, 11, 16, 27, 200, 405)],
+             "one type in two pieces, others in three": [tree_ceiling(*pool, [x, y], {t: a}) for t in (0, 1) for a in (1, 5) for x, y in three]}
+    simlingo = {"other drives whole": [tree_ceiling(*big)], "other drives in two, 37 cuts": [tree_ceiling(*big, [x]) for x in range(1, 112, 3)],
+                "a type in two pieces, others whole": [tree_ceiling(*big, [], {t: size // 2}) for t, size in enumerate(big[0])]}
+    return {name: {way: max(scores) for way, scores in found.items()} for name, found in (("UniAD", uniad), ("SimLingo", simlingo))}
 
 
 def part_equal() -> dict:
     """The tree's ceiling if merges may cost exactly the same, so that a cut may skip a step."""
-    return {pool: {"other drives whole": tree_ceiling(types, failing, equal_costs=True)} for pool, (types, failing, _) in {"SimLingo": SIMLINGO, "UniAD": UNIAD}.items()}
+    return {name: {"other drives whole": tree_ceiling(*pool[:2], equal_costs=True)} for name, pool in (("SimLingo", SIMLINGO), ("UniAD", UNIAD))}
 
 
 # ---------------------------------------------------------------- infraction log on UniAD: a limit for up to 13 groups
@@ -533,7 +530,8 @@ def part_d67() -> list[dict]:
     return rows + [{"signs that agree": sum((r["gap, first made-up pool, others whole"] > 0) == (r["D67's mean lead"] > 0) for r in rows)}]
 
 
-PARTS = {"small": part_small, "small-trees": part_small_trees, "separate": part_separate, "tree": part_tree, "equal": part_equal, "infraction": part_infraction, "softer": part_softer,
+PARTS = {"small": part_small, "small-trees": part_small_trees, "separate": part_separate, "tree": part_tree, "equal": part_equal,
+         "infraction": part_infraction, "softer": part_softer,
          "tfpp": part_tfpp, "tfpp-softer": part_tfpp_softer, "d67": part_d67}
 
 
