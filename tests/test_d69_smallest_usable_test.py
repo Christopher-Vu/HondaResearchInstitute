@@ -91,3 +91,38 @@ def test_drives_follow_from_d67s_failure_rates():
     for seeds in run.SEEDS:
         share = np.mean([(rng.random(seeds) < rng.beta(0.8, 0.9)).any() for _ in range(20_000)])
         assert run.drives(seeds, 1000) == pytest.approx(2 * seeds * 1000 / share, rel=0.03)
+
+
+def test_the_second_program_scores_deals_and_reads_as_the_first():
+    """The same pools, lists and deals through both programs. second.py shares no code with run.py, so this covers what a count can only suggest."""
+    second_spec = importlib.util.spec_from_file_location("d69_second", RUN.with_name("second.py"))
+    second = importlib.util.module_from_spec(second_spec)
+    sys.modules[second_spec.name] = second
+    second_spec.loader.exec_module(second)
+    assert all(second.CELLS[name] == run.SHAPES[name] for name in second.CELLS)
+    assert second.TYPE_PAIRS[:-1].tolist() == sorted((len(p) for t, p in run.d67.TYPES.items() if t != run.views.CEILING_CONTROL), reverse=True)
+    reasons = set()
+    for number, name in enumerate(["UniAD's size", "H29's shape", "3 seeds, 2 types, 10 pairs", "1 seeds, 3 types, 16 pairs"] * 5):
+        rng = np.random.default_rng([69, 9, number])
+        model, units = run.made_up_pool(rng, run.SHAPES[name])
+        captions, rival = run.d67.both_lists(model, rng, (0.3, 0, run.ROUTES, run.PEELS))
+        failing = run.d67.read.subset(model, lambda route: route["failed"])
+        table = run.d63.Table(failing, {"captions": captions, "rival": [rival]}, units)
+        behind = np.flatnonzero(table.labels != run.d63.NO_UNIT)
+        place = np.full(len(table.pairs) + 1, -1)
+        place[behind] = np.arange(len(behind))
+        card = place[table.card]
+        label, hits = table.labels[behind], np.bincount(card[card >= 0])
+        dealt = np.vstack([table.labels[None], table.deal(run.d63.MATCHED, 20, rng)])
+        theirs, one_hot = table.scores(dealt), np.eye(len(units))[dealt[:, behind]]
+        for row, matrices in table.lists.items():
+            mine = np.median([second.scores(groups, card, hits, one_hot) for groups in matrices], axis=0)
+            np.testing.assert_allclose(mine, theirs[run.d63.LOCKED, row], atol=1e-12)
+        reason = run.d66.unread(table)
+        assert second.no_reading(label, hits) == (reason and ("cannot trade" if "move" in reason else "too few deals"))
+        own = second.deals(rng, label, hits, 50)
+        assert (own[0].argmax(axis=1) == label).all()
+        for size in np.unique(hits):
+            assert (own[:, hits == size].sum(axis=1) == own[0, hits == size].sum(axis=0)).all()
+        reasons.add(reason)
+    assert len(reasons) == 3
