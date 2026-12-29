@@ -5,7 +5,11 @@ scored. The score, the recipe's scaling, its tree and its cuts are the study's o
 
     OMP_NUM_THREADS=1 PYTHONPATH=src python results/h21/d71-list-ceilings/run.py PART
 
-PART is ceilings, tfpp, softer, split or d67. Each adds its numbers to results.json. PART read prints the tables and the decision words.
+PART is ceilings, tfpp-separate, tfpp, softer, split or d67, in this order. Each adds its numbers to results.json. PART read prints the tables and
+the decision words.
+
+Corrected in the second check (2026-12-29): TF++'s caption ceilings come from separate_exact. The first version used separate_list there, which
+keeps the other drives in one part and misses better lists when they are few. The infraction log's limit now holds for 13 groups.
 """
 from __future__ import annotations
 
@@ -14,6 +18,7 @@ import json
 import sys
 from functools import lru_cache
 from itertools import combinations
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -22,7 +27,7 @@ from scipy.stats import spearmanr
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 RESULTS = HERE / "results.json"
-PLACES, COPY = 10, 0.8
+PLACES, COPY, LOG_GROUPS = 10, 0.8, 13  # the simulator logs 12 kinds of rule break, and failures without any are a group too
 
 
 def load(name: str, path: str):
@@ -109,7 +114,7 @@ def partitions(items: list):
 
 
 def separate_list(types: tuple, failing: int) -> tuple[float, list]:
-    """The same, with the other drives in one part. Also gives the list."""
+    """The same, with the other drives in one part. Also gives the list. Too low if the other drives are not many more than the largest type."""
     blocks, best = [*types, failing - sum(types)], (-1.0, [])
     for parts in partitions([b for b, size in enumerate(blocks) if size]):
         ranked = sorted(parts, key=lambda part: -sum(blocks[b] for b in part))
@@ -484,8 +489,8 @@ def ceilings_of(types: tuple, failing: int, restarts: int, steps: int) -> dict:
 
 
 def overlapping_limit(types: tuple, failing: int) -> float:
-    """Ten groups that cover everything: the largest holds at least a tenth of the drives, and it comes first."""
-    first = min(1.0, sum(types) / -(-failing // PLACES))
+    """Thirteen groups that cover everything: the largest holds at least a thirteenth of the drives, and it comes first."""
+    first = min(1.0, sum(types) / -(-failing // LOG_GROUPS))
     return sum(min(len(types), first + k) for k in range(PLACES)) / PLACES / len(types)
 
 
@@ -505,10 +510,19 @@ def span(values: list[float]) -> list[float]:
     return [min(values), max(values)]
 
 
+def tfpp_separate(types: tuple) -> float:
+    return separate_exact(types, TFPP_FAILING)
+
+
+def part_tfpp_separate() -> list[float]:
+    with Pool(2) as pool:
+        return pool.map(tfpp_separate, allowed_sizes(136), chunksize=5)
+
+
 def part_tfpp() -> dict:
-    sizes = allowed_sizes(136)
+    sizes, separate = allowed_sizes(136), json.loads(RESULTS.read_text())["tfpp-separate"]
     few = sizes[:64:9] + sizes[64:80]
-    found = {"separate": [separate_list(s, TFPP_FAILING)[0] for s in sizes], "overlapping": [overlapping_list(s, TFPP_FAILING)[0] for s in sizes],
+    found = {"separate": separate, "overlapping": [max(overlapping_list(s, TFPP_FAILING)[0], one) for s, one in zip(sizes, separate)],
              "tree": [Tree(s, TFPP_FAILING).best_list()[0] for s in sizes], "two trees": [two_trees(s, TFPP_FAILING, 0, 3, 4000)[0] for s in few]}
     soft = [one_group_each(s, ten_causes(s, TFPP_FAILING)) for s in sizes]
     trees = [softer_trees(s, TFPP_FAILING, TFPP_DRIVES, 60) for s in few]
@@ -551,7 +565,7 @@ def part_d67() -> list[dict]:
     return rows
 
 
-PARTS = {"ceilings": part_ceilings, "tfpp": part_tfpp, "softer": part_softer, "split": part_split, "d67": part_d67}
+PARTS = {"ceilings": part_ceilings, "tfpp-separate": part_tfpp_separate, "tfpp": part_tfpp, "softer": part_softer, "split": part_split, "d67": part_d67}
 
 
 def far_apart(values: dict) -> dict:
