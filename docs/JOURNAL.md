@@ -19,7 +19,7 @@ Review r71 changed the mock paper and listed the places where our other texts sa
 
 **Checked.** The poster is one page and no text leaves its box. The page was viewed at desktop and phone width, with no sideways scrolling and no console errors. The side draft has 9 pages.
 
-**Left open.** The work is on branch `app/align71`; it is not pushed or deployed. The poster still does not say that on no single model do we show the descriptions above the simulator's own log of rule breaks. The paper says it, but the poster has no room unless something else goes.
+**Left open.** The research page is changed on main and not deployed. The poster still does not say that on no single model do we show the descriptions above the simulator's own log of rule breaks. The paper says it, but the poster has no room unless something else goes.
 
 ## 2026-12-28 — Three referees read the mock paper: 3, 4 and 4 of 10, and the paper now says that the question is open
 
