@@ -27,7 +27,7 @@ D67's own functions make every pool and every list, imported and not copied: `ma
 1. **How many roads.** The test manifest has 17 types with 5 or 10 pairs, about 6 each. A pool of size c has c new pairs in the place of each one. c is the smallest whole number with 6 x types x c at or above the number of failing pairs. This gives D67's own sizes, except at 2 types and 80 pairs (7 in place of 8).
    With one seed only about half of the pairs fail (D67's failure rates have a mean of 0.47), so c is taken for twice the number of failing pairs.
 2. **How many failures.** 357 of every 1,200 drives, SimLingo's published total on its test pool. The drives that are not behind the counted types add noise to the lists, as in D67.
-3. **One seed.** Then a failing pair has exactly one failing drive, so a type needs 5 failing pairs to count. D67's function asks for 2 pairs a type and would search for ever. So it is told to ask for no number of failing drives, and the whole pool is drawn again until every type has its 5.
+3. **One seed.** Then a failing pair has exactly one failing drive, so a type needs 5 failing pairs to count. D67's function asks for 2 pairs a type and would search for ever. So it is told to ask for one failing drive a type, and the whole pool is drawn again until every type has its 5.
 
 ## The grid, and what was cut
 
