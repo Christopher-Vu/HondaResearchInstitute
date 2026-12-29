@@ -31,7 +31,7 @@ def made_model(pairs=32, seeds=(1, 2, 3), seed=0):
         kind = KINDS[p % 4] if p < pairs - 8 else "F2D_Other"
         for s in seeds:
             for unseen in (True, False):
-                routes.append({"id": f"{s}{p:02d}{int(unseen)}777", "pair": f"road{p:02d}-s{s}", "role": "pilot_slice" if unseen else "pilot_neighbourhood", "scenario": kind,
+                routes.append({"id": f"d{s}{p:02d}{int(unseen)}777", "pair": f"road{p:02d}-s{s}", "role": "pilot_slice" if unseen else "pilot_neighbourhood", "scenario": kind,
                                "practice_gaps": [kind] if unseen else [], "neighbourhood_of": [] if unseen else [kind], "failed": bool(rng.random() < (0.7 if unseen else 0.25))})
     return views.Model("made up", routes)
 
