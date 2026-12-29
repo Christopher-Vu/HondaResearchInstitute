@@ -165,7 +165,8 @@ def size_cell(cells: dict, seeds: int, types: int, link: int, cost: bool = False
 
 def readable_from(cells: dict, seeds: int, types: int) -> str:
     words = {pairs: word(cells[f"{seeds} seeds, {types} types, {pairs} pairs"], 0) for pairs in PAIRS if not left_out(seeds, types, pairs)}
-    return str(smallest(words, lambda w: w != NOT_READ) or f"more than {max(words)}")
+    found = smallest(words, lambda w: w != NOT_READ)
+    return f"more than {max(words)}" if found is None else f"{found} (smallest run)" if found == min(words) else str(found)
 
 
 def summary(cells: dict) -> list[str]:

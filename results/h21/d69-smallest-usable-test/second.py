@@ -15,7 +15,7 @@ Fixed before the run, and committed before it:
       that the pool has too few deals, and the report must say so.
 
 Second part, planned after the first 23 shapes were read (commit d9b725b3), and committed before its run. No word of D69 fell. But (a) power fell by up
-to 32 points, and (b) the perfect list was found in 79% to 93% of the readable tries at three shapes with 10 pairs. So the other 65 shapes of the grid
+to 31 points, and (b) the perfect list was found in 79% to 93% of the readable tries at three shapes with 10 pairs. So the other 65 shapes of the grid
 are counted too, with the same program and tries:
 - (a) `sizes` prints the smallest size for a link that goes with the pair, by D69's rule: the 95% interval of the found links lies above 80%, there and at
   every larger size. With 1,600 tries this needs 1,312 found links. The same table for D69's own link stands beside it.
@@ -251,12 +251,13 @@ def smallest(now: dict, seeds: int, types: int, kind: int) -> str:
 
 
 def sizes(now: dict) -> str:
-    lines = ["| Seeds | Types | Each drive draws: 50%, 30%, 20% link | The link goes with the pair: 50%, 30%, 20% link |", "|---:|---:|---|---|"]
-    lines += [f"| {s} | {t} | " + " | ".join(", ".join(smallest(now, s, t, kind) for kind in kinds) for kinds in ((3, 2, 1), (6, 5, 4))) + " |"
-              for s, t in product(SEEDS, COUNTED)]
+    lines = []
+    for title, kinds in (("Each drive draws for itself, as in D69", (3, 2, 1)), ("The link goes with the pair", (6, 5, 4))):
+        lines += [title, "| Seeds | Types | 50% link | 30% link | 20% link |", "|---:|---:|---|---|---|"]
+        lines += [f"| {s} | {t} | " + " | ".join(smallest(now, s, t, kind) for kind in kinds) + " |" for s, t in product(SEEDS, COUNTED)]
     lines += ["", "Readable by D69's rule, but a perfect list gets a yes in fewer than 80% of all tries:"]
     lines += [f"{name}: no reading {unread / TRIES:.1%}, perfect list {cell['yes'][7] / TRIES:.1%}" for name, cell in now.items()
-              if (unread := sum(cell["no_reading"].values())) <= 0.2 * TRIES and cell["yes"][7] < 0.8 * TRIES]
+              if (unread := sum(cell["no_reading"].values())) <= 0.2 * TRIES and cell["yes"][7] < 0.8 * TRIES] or ["none"]
     return "\n".join(lines)
 
 
