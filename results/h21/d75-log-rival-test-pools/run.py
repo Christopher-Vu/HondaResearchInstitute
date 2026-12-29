@@ -70,7 +70,17 @@ def gate_line(board, log: list) -> str:
     return f"{board.bench.row(log)[LOCKED][0]:.3f}, {d62.show(lead)}"
 
 
-def log_kinds(board, made, sources: list[tuple], line: str) -> tuple[list, str, list[str]]:
+def fault_of(kinds: list, known: set[str], scored: list[str]) -> str | None:
+    """What b3_infractions.py never writes. The gate's three decimals can miss it (protocol, gate 3, and D66's rule for unknown routes)."""
+    groups = [group for _, group in kinds]
+    if any(len(set(group)) < max(len(group), 1) for group in groups):
+        return "has a group that is empty or holds a drive twice"
+    if d73.drives_of(groups) - known:
+        return "names routes that the pool's manifest does not have"
+    return "leaves out scored failing drives" if set(scored) - d73.drives_of(groups) else None
+
+
+def log_kinds(board, made, sources: list[tuple], line: str, known: set[str]) -> tuple[list, str, list[str]]:
     """The first list that gives the log's printed numbers: the stored one, else one made again from a feature file. Also why the others did not serve."""
     reasons = []
     for path, reader, how in sources:
@@ -79,10 +89,10 @@ def log_kinds(board, made, sources: list[tuple], line: str) -> tuple[list, str, 
         except Stop as reason:
             reasons.append(str(reason))
             continue
-        mine = gate_line(board, as_printed(kinds, made.ids))
-        if mine == line:
+        mine, fault = gate_line(board, as_printed(kinds, made.ids)), fault_of(kinds, known, made.ids)
+        if mine == line and not fault:
             return kinds, how, reasons
-        reasons.append(f"{path} gives the log {mine}, and the record has {line}")
+        reasons.append(f"{path} {fault}" if fault else f"{path} gives the log {mine}, and the record has {line}")
     raise Stop("; ".join(reasons))
 
 
@@ -363,10 +373,11 @@ def pool_text(name: str, files: dict, found: dict | None, stored: Path, line: st
     made, failed = d73.read_made(name, files)
     sources = [(stored, stored_kinds, "the log's list as stored"),
                *((path, kinds_again, "the log's list made again from a feature file") for path in files["features"])]
+    known = d73.opened(files["manifest"], lambda path: {str(route["id"]) for route in json.loads(path.read_text())})
     with d73.places_kept():
         board = d73.Board(made.bench)
         d73.same_as_d66(board, found["as_read"])
-        kinds, how, notes = log_kinds(board, made, sources, line)
+        kinds, how, notes = log_kinds(board, made, sources, line, known)
         return report(name, line, how, notes + [reason for reason in failed if reason.startswith("check 3")], board, made, lists_of(made, kinds))
 
 
@@ -378,7 +389,8 @@ def main(tfpp: Path, dev: Path, pools: dict[str, tuple[dict, dict | None]]) -> N
         try:
             text = pool_text(name, *pools[name], stored, line)
         except Stop as reason:
-            text = f"{name}: stopped, D75 prints nothing for this pool. {reason}"
+            text = d66.with_files(f"{name}: stopped, D75 prints nothing for this pool. {reason}", pools[name][0] | {"log": stored})
         except Exception as error:  # its message could hold a route or a name
-            text = f"{name}: stopped, D75 prints nothing for this pool. {type(error).__name__}, its message is withheld because it could hold a name"
+            text = d66.with_files(f"{name}: stopped, D75 prints nothing for this pool. {type(error).__name__}, its message is withheld because it could hold a name",
+                                  pools[name][0] | {"log": stored})
         print(text, end="\n\n", flush=True)

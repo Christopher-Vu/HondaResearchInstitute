@@ -12,12 +12,16 @@ from __future__ import annotations
 import importlib.util
 import json
 import sys
+import zlib
 from pathlib import Path
 from typing import NamedTuple
 from unittest.mock import patch
 from zipfile import BadZipFile
 
 import numpy as np
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True  # else Python would write its cache files into the clone, and the command writes no file
 
 REPO = Path(__file__).resolve().parents[3]
 _spec = importlib.util.spec_from_file_location("d73_d72_run", REPO / "results/h21/d72-one-grouping-rule/run.py")
@@ -58,7 +62,7 @@ def opened(path: Path, reader):
     def careful(file: Path):
         try:
             return reader(file)
-        except (BadZipFile, EOFError, LookupError):
+        except (BadZipFile, EOFError, LookupError, RecursionError, zlib.error):
             raise ValueError from None
     return d66.opened(path, careful)
 
@@ -86,6 +90,8 @@ def behaviour_tree(path: Path) -> tuple[np.ndarray, list[str]]:
         ids, meta = [str(route) for route in cache["route_id"]], [json.loads(str(m)) for m in cache["meta"]]
         features = recipe.standardise(recipe.kinematic_block({key: cache[key] for key in ("ego_speed", "step")}, meta))
     failing = [i for i, m in enumerate(meta) if not m["success"]]
+    if len(failing) < 2:
+        raise ValueError  # no tree can be made
     return features[failing], [ids[i] for i in failing]
 
 
@@ -122,8 +128,11 @@ def caption_points(files: dict, captions: list, ids: list[str]) -> tuple[list | 
     in_order = sorted(stems)
     routes, named = [route_of.get(key) for key in in_order], [[{route_of.get(m) for m in group} for group in run] for run in runs]
     if sorted(map(str, routes)) != sorted(ids) or named != [[set(group) for group in run] for run in captions]:
-        return None, [f"check 3: the descriptions in {files['texts']} do not belong to the scored caption groups and failing drives"]
-    weights, at = d64.weigher().fit_transform([stems[key] for key in in_order]), {route: i for i, route in enumerate(routes)}
+        return None, [f"check 3: the descriptions in {files['texts']}, placed by {files['mapping']}, do not belong to the scored caption groups and failing drives"]
+    try:
+        weights, at = d64.weigher().fit_transform([stems[key] for key in in_order]), {route: i for i, route in enumerate(routes)}
+    except ValueError:
+        return None, [f"check 3: the descriptions in {files['texts']} share no words"]
     return [np.asarray(weights[[at[drive] for drive in ids]].todense())] * len(captions), []
 
 
@@ -478,9 +487,10 @@ def main(tfpp: Path, dev: Path) -> None:
         try:
             text = pool_text(name, files | more[name], found)
         except Stop as reason:
-            text = f"{name}: stopped, nothing is printed. {reason}"
+            text = d66.with_files(f"{name}: stopped, nothing is printed. {reason}", files | more[name])
         except Exception as error:  # its message could hold a route or a name
-            text = f"{name}: stopped, nothing is printed. {type(error).__name__}, its message is withheld because it could hold a name"
+            text = d66.with_files(f"{name}: stopped, nothing is printed. {type(error).__name__}, its message is withheld because it could hold a name",
+                                  files | more[name])
         print(text, end="\n\n", flush=True)
     d75_part(tfpp, dev, kept)
 

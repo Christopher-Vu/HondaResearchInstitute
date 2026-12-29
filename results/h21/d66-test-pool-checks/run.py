@@ -164,14 +164,20 @@ def report(name: str, found: dict) -> str:
         *(f"{label}: {shown(found[key])}, {d62.lead_word(found[key]['interval'])}" for label, key in leads.items())])
 
 
+def with_files(text: str, files: dict) -> str:
+    """A stop that names none of the pool's files gets all of them, so that nobody has to ask where to look."""
+    paths = [str(path) for entry in files.values() for path in (entry if isinstance(entry, list) else [entry]) if isinstance(path, Path)]
+    return text if any(path in text for path in paths) else f"{text}. This pool's files: {', '.join(paths)}"
+
+
 def main(tfpp: Path, dev: Path) -> None:
     for name, (files, table_line) in test_pools(tfpp, dev).items():
         try:
             text = report(name, read_pool(files, table_line))
         except Stop as reason:
-            text = f"{name}: stopped, no check is printed. {reason}"
+            text = with_files(f"{name}: stopped, no check is printed. {reason}", files)
         except Exception as error:  # its message could hold a route or a name
-            text = f"{name}: stopped, no check is printed. {type(error).__name__}, its message is withheld because it could hold a name"
+            text = with_files(f"{name}: stopped, no check is printed. {type(error).__name__}, its message is withheld because it could hold a name", files)
         print(text, end="\n\n", flush=True)
 
 

@@ -183,15 +183,16 @@ def by_size(labels: np.ndarray, ids: list[str]) -> list[list[str]]:
     return sorted(([ids[i] for i in np.flatnonzero(labels == n)] for n in sorted(set(labels))), key=len, reverse=True)
 
 
-def nested(run: list, points: np.ndarray, ids: list[str]) -> list[tuple[int, ...]]:
-    """Whole groups joined step by step (Ward, each group at the middle of its drives). The list as numbers of the groups that are joined."""
+def nested(run: list, points: np.ndarray, ids: list[str], to_the_end: bool = False) -> list[tuple[int, ...]]:
+    """Whole groups joined step by step (Ward, each group at the middle of its drives). The list as numbers of the groups that are joined.
+    `to_the_end` is the log's rule: its last cut is the number of its groups, also if that is 4 (the plan's note on 4 groups)."""
     where = {drive: i for i, drive in enumerate(ids)}
     home = {drive: g for g, group in enumerate(run) for drive in group}
     placed = [drive for drive in ids if drive in home]
     middle = np.array([points[[where[d] for d in group]].mean(axis=0) for group in run])
     tree = linkage(np.array([middle[home[drive]] for drive in placed]), "ward")
-    found = []
-    for cut in [k for k in (2, 3, 5) if k <= len(run)] + list(range(6, len(run) + 1)):
+    found, cuts = [], [k for k in (2, 3, 5) if k <= len(run)] + list(range(6, len(run) + 1))
+    for cut in sorted({*cuts, len(run)}) if to_the_end else cuts:
         if cut > 5 and len(found) >= PLACES:
             break
         for group in by_size(fcluster(tree, cut, "maxclust"), placed):
@@ -249,7 +250,7 @@ class Read:
         self.same = head([group for _, group in self.named], scored)
         self.two = {drive for axis in axes for drive in axis["rollouts"]} != scored
         self.way1, kinds = separate(self.named), kind_points(self.named, self.ids)
-        self.parts_log = nested(self.way1, kinds, self.ids)
+        self.parts_log = nested(self.way1, kinds, self.ids, to_the_end=True)
         words = text_points(files, self.ids)
         self.parts = [nested(run, words, self.ids) for run in self.captions]
         self.other = {"smallest": [separate(self.named, smallest=True)],
