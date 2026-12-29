@@ -287,7 +287,7 @@ Nobody has run or been asked for the command yet. Its path and its two arguments
 
 No word, limit or score changes, and the text of pools without a fault is the same character for character.
 
-- A stop that names no file now lists the pool's files, as in D66.
+- A stop that names no file now lists the pool's files, as in D66. Where D66 did not finish, D73 and D75 name those of their own files that are not there.
 - **Two faults stopped a whole pool, although this plan wants less.** A feature file with fewer than two failing drives now fails check 2, so way 1 is read with the six groups. Descriptions that share no words fail check 3, so way 2 is `not read`.
 - Check 3 also names the file that says which drive a description belongs to.
 - **"The program writes no file" is now true for Python's own cache files too.** Python would have written them into the clone of this repository, not into Chris's folders of results.

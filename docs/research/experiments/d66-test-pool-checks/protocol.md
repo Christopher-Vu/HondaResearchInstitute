@@ -214,4 +214,4 @@ Review r73 asked for this (`results/h21/review-20261229-r73.md`, section 7). Nob
 
 ## Note: a stop names the pool's files (2026-12-29, 07:50 PST, before any run on a test pool)
 
-The second reader of D75 broke each file of made-up pools in 10 to 40 ways. No run crashed, but some stops named no file: a table line that differs, a pool without a type that counts, and errors that no reader of files expects (for them only the kind of error was printed). Such a stop now ends with the paths of the pool's files. The text of a pool that passes the gate does not change, and nothing of a file's content is printed.
+The second reader of D75 broke each file of made-up pools in 10 to 40 ways. No run crashed, but some stops named no file: a table line that differs, a pool without a type that counts, and errors that no reader of files expects (for them only the kind of error was printed). Such a stop now ends with the paths of the pool's files. A stop also names the pool's other files that are not there, so that one run finds them all. The text of a pool that passes the gate does not change, and nothing of a file's content is printed.
