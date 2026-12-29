@@ -75,6 +75,8 @@ def fault_of(kinds: list, known: set[str], scored: list[str]) -> str | None:
     groups = [group for _, group in kinds]
     if any(len(set(group)) < max(len(group), 1) for group in groups):
         return "has a group that is empty or holds a drive twice"
+    if len({name for name, _ in kinds}) < len(kinds):
+        return "has two groups with one name"
     if d73.drives_of(groups) - known:
         return "names routes that the pool's manifest does not have"
     return "leaves out scored failing drives" if set(scored) - d73.drives_of(groups) else None
