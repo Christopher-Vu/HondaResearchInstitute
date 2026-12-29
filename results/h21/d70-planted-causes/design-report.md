@@ -16,6 +16,15 @@
 
 **What this means for the plan.** H29's printed lead of captions over the log was +0.050 [-0.006, 0.094]. With 120 roads a lead of that size would be missed in 62% to 90% of tries. So "no winner" in such a test would not mean that there is no lead.
 
+## Checked by a second program (added 2026-12-29)
+
+A third agent counted the deciding numbers again with `second.py`, written before it read the functions of `design.py`. 126 of 128 rates of the main test agree. **Two results below do not stand as written:**
+
+- **The recommended pilot (216 drives) is on the 80% line and not over it.** It passes in 79.3% of tries in the harder world if a cause is equally strong on both models. This report's 82.2% needs a strength drawn apart for each model.
+- **"Beats the deals" is not safe everywhere.** At the wide width it leaves 9.6% false calls on 200 roads with 3 causes a half and a six-text log. On 120 roads with 3 causes it leaves 4.0%, and with 4 causes at most 2.1%.
+
+So the recommended design is now the one with 6 candidate causes a half (1,052 drives). The joined answer is `docs/research/experiments/d70-planted-causes/feasibility.md`.
+
 ## Words
 
 - A **planted cause** is something that we put into a drive so that it fails. A **visible** cause can be seen in a camera picture and a **hidden** one cannot. These are the two **halves**. A **clean** drive has no planted cause.
