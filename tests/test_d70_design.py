@@ -79,3 +79,14 @@ def test_the_rule_needs_the_lead_and_the_same_sign_on_both_models():
     assert design.named(lead, np.array([[0.15, 0.1], [0.05, 0.1]]), error, 2.8).tolist() == [1, 0]
     assert design.named(lead, np.array([[0.25, 0.1], [-0.05, 0.1]]), error, 2.8).tolist() == [0, 0]
     assert design.named(-lead, np.array([[-0.1, 0], [-0.1, 0]]), error, 2.8).tolist() == [-1, 0]
+
+
+def test_a_deal_moves_the_causes_and_not_the_failures():
+    rng, cell = np.random.default_rng(4), design.GUARD_CELLS[0]
+    found = design.made_up_drives(rng, cell)[1]
+    dealt = design.deal(rng, cell)
+    moved = design.relabelled(found, dealt, cell.causes)
+    assert (np.bincount(dealt[:, 0]) == 30).all() and set(dealt[:, 1]) == {4, 5, 6, 7}
+    assert (moved.road == found.road).all() and ((moved.cause < 0) == (found.cause < 0)).all()
+    planted = found.cause >= 0
+    assert (moved.cause[planted] // 4 == found.cause[planted] // 4).all() and (moved.cause != found.cause).any()

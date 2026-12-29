@@ -4,7 +4,8 @@ Plan: docs/research/experiments/d70-planted-causes/design-protocol.md (822b3e91)
 
     OMP_NUM_THREADS=1 PYTHONPATH=src python results/h21/d70-planted-causes/design.py PART
 
-PART is pilot, main CELL BLOCK (cells 0 to 15, blocks 0 to 3), extra CHECK BLOCK (checks 0 and 1) or read. Each part adds its counts to design.json.
+PART is pilot, main CELL BLOCK (cells 0 to 15, blocks 0 to 3), extra CHECK BLOCK (checks 0 and 1), guard CELL CASE (0 to 2, 0 to 3; the plan's
+second part) or read. Each part adds its counts to design.json.
 """
 from __future__ import annotations
 
@@ -12,6 +13,7 @@ import json
 import sys
 from dataclasses import dataclass
 from functools import lru_cache
+from itertools import product
 from math import ceil
 from multiprocessing import Pool
 from pathlib import Path
@@ -31,6 +33,7 @@ KINDS = np.array([0.38, 0.22, 0.15, 0.12, 0.08, 0.05])
 LEADS, HIDDEN_LINK, DIAL_POOLS, BLOCK, BLOCKS, WORKERS = (0.05, 0.09, 0.165), 0.3, 200, 250, 4, 2
 NO_LEAD, STRESS = {"no link": 0.0, "both 0.3": 0.3, "both 0.6": 0.6, "both 0.9": 0.9}, "log has six texts"
 HARD_TRIES, HARD_CHUNK = 20000, 2000
+GUARD_TRIES, DEALS, GUARD_DRAWS, MOST_FIRES = 100, 100, 200, 0.05
 
 
 # ---------------------------------------------------------------- the pilot, worked out exactly
@@ -125,14 +128,17 @@ def causes_that_stay(rule: Rule, drives: int, clean: np.ndarray, failing: np.nda
     return alone if rule.how == "own" else alone.all(1, keepdims=True)
 
 
-def hard_passes(row: int) -> dict[str, int]:
+def hard_passes(row: int) -> dict[tuple[str, int], int]:
+    """Tries in which at least 3, and at least 4, causes stay in both halves."""
     roads, half, seeds = PILOTS[row]
-    counts = dict.fromkeys(RULES, 0)
+    counts = {(name, wanted): 0 for name in RULES for wanted in (WANTED, 4)}
     for chunk in range(HARD_TRIES // HARD_CHUNK):
         clean, failing = hard_pilot(np.random.default_rng([70, 0, row, chunk]), HARD_CHUNK, roads, half, seeds)
         for name, rule in RULES.items():
             stay = causes_that_stay(rule, roads * seeds, clean, failing)
-            counts[name] += int(((stay[..., :half].sum(-1) >= WANTED) & (stay[..., half:].sum(-1) >= WANTED)).all(1).sum())
+            fewer = np.minimum(stay[..., :half].sum(-1), stay[..., half:].sum(-1)).min(1)
+            for wanted in (WANTED, 4):
+                counts[name, wanted] += int((fewer >= wanted).sum())
     return counts
 
 
@@ -165,8 +171,13 @@ class Failures:
     cause: np.ndarray
 
 
+def deal(rng, cell: Cell) -> np.ndarray:
+    """(road, half): one visible and one hidden cause for each road, in counts that differ by at most one."""
+    return np.stack([half * cell.causes + rng.permutation(cell.roads) % cell.causes for half in (0, 1)], 1)
+
+
 def made_up_drives(rng, cell: Cell) -> list[Failures]:
-    dealt = np.stack([half * cell.causes + rng.permutation(cell.roads) % cell.causes for half in (0, 1)], 1)
+    dealt = deal(rng, cell)
     road = clean_chance(rng, (2, cell.roads))
     by_cause = cause_levels(cell.fails)[:, None] + CAUSE_SPREAD * rng.normal(size=(2, 2 * cell.causes))
     own = expit(by_cause[:, dealt] + PATCH_SPREAD * rng.normal(size=(2, cell.roads, 2)))
@@ -297,6 +308,59 @@ def block_counts(tries: list[dict]) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- the third condition (second part of the plan)
+
+GUARD_CELLS = [Cell(120, 1, 4), Cell(200, 1, 4), Cell(200, 1, 3)]
+GUARD_CASES = [STRESS, "both 0.6", "lead 0.09, log has six texts", "lead 0.165, log has six texts"]
+
+
+def guard_links(cell: Cell, case: str, link_for: dict) -> tuple:
+    cases = cases_of(cell, link_for)
+    if case in cases:
+        return cases[case]
+    captions, log, _ = cases[case.split(",")[0]]
+    return captions, log, True
+
+
+def relabelled(found: Failures, dealt: np.ndarray, causes: int) -> Failures:
+    return Failures(found.road, np.where(found.cause < 0, -1, dealt[found.road, np.maximum(found.cause, 0) // causes]))
+
+
+def named_side(rng, cell: Cell, models: list, places: list, weights: np.ndarray) -> tuple[int, float]:
+    """The side that the rule names on the visible half (1 captions, -1 log, 0 nobody) and the lead, for lists that are already made."""
+    leads = np.stack([np.subtract(*(mean_over_drawn_runs(rng, scores(cell, found, place, weights)) for place in pair))[0] for found, pair in zip(models, places)])
+    pooled = leads.mean(0)
+    return int(named(pooled[:1], leads[:, :1], pooled[1:].std(keepdims=True), LIMIT)[0]), float(pooled[0])
+
+
+def guard_try(cell: Cell, links: tuple, case: int, number: int) -> tuple[int, float, int]:
+    """The side named, the lead, and in how many deals of the causes the rule names anybody."""
+    rng = np.random.default_rng([70, 5, case, number])
+    captions, log, few = links
+    models = made_up_drives(rng, cell)
+    places = [(grouped(rng, texts(rng, cell, found, captions)), grouped(rng, texts(rng, cell, found, log, few))) for found in models]
+    weights = np.concatenate([np.ones((1, cell.roads)), rng.multinomial(cell.roads, np.full(cell.roads, 1 / cell.roads), GUARD_DRAWS)]).T.astype(np.float32)
+    side, lead = named_side(rng, cell, models, places, weights)
+    fires = 0
+    for _ in range(DEALS):
+        dealt = deal(rng, cell)
+        fires += named_side(rng, cell, [relabelled(found, dealt, cell.causes) for found in models], places, weights)[0] != 0
+    return side, lead, fires
+
+
+def run_guard(cell: Cell, case: int) -> None:
+    found = stored()
+    links = guard_links(cell, GUARD_CASES[case], found["dial"][cell.name]["link for"])
+    with Pool(WORKERS) as pool:
+        side, lead, fires = map(np.array, zip(*pool.starmap(guard_try, [(cell, links, case, n) for n in range(GUARD_TRIES)], chunksize=2)))
+    blocked = fires > MOST_FIRES * DEALS
+    found.setdefault("guard", {}).setdefault(cell.name, {})[GUARD_CASES[case]] = {
+        "tries": GUARD_TRIES, "lead": float(lead.mean()), "blocked": int(blocked.sum()), "deals that fire": float(fires.mean() / DEALS),
+        "captions": int((side > 0).sum()), "log": int((side < 0).sum()),
+        "captions, not blocked": int(((side > 0) & ~blocked).sum()), "log, not blocked": int(((side < 0) & ~blocked).sum())}
+    keep(found)
+
+
 # ---------------------------------------------------------------- parts, prices and the reading
 
 def stored() -> dict:
@@ -316,7 +380,9 @@ def run_pilots() -> None:
             n = roads * seeds
             rows.append({"roads": roads, "half": half, "seeds": seeds, "rule": name, "drives": pilot_drives(roads, half, seeds),
                          **{f"passes at {r}": pilot_passes(rule, n, half, (r, r)) for r in (0.5, FAILS, 0.75)},
-                         "four stay": pilot_passes(rule, n, half, (FAILS, FAILS), 4), "harder": passed[name] / HARD_TRIES,
+                         "four stay": pilot_passes(rule, n, half, (FAILS, FAILS), 4),
+                         "harder": passed[name, WANTED] / HARD_TRIES, "four stay, harder": passed[name, 4] / HARD_TRIES,
+                         "one model only stays": max(cause_stays(rule, n, rates) for rates in ((FAILS, CLEAN[1]), (CLEAN[0], FAILS))),
                          "does nothing stays": cause_stays(rule, n, CLEAN), "weak stays": cause_stays(rule, n, tuple(c + 0.1 for c in CLEAN))})
     keep(stored() | {"pilot": rows})
 
@@ -354,9 +420,9 @@ def false_calls(case: dict, width: str, half: int = 0) -> dict:
     return rate(case[width]["captions"][half] + case[width]["log"][half], case["tries"])
 
 
-def main_reading(found: dict, roads: int, seeds: int, width: str) -> dict:
-    """Worst case over 3 and 4 causes: the most false calls and the least power for each lead."""
-    cells = [added_up(found["main"][c.name]) for c in CELLS if (c.roads, c.seeds) == (roads, seeds)]
+def main_reading(found: dict, roads: int, seeds: int, width: str, causes: tuple = (3, 4)) -> dict:
+    """Worst case over the numbers of causes: the most false calls and the least power for each lead."""
+    cells = [added_up(found["main"][c.name]) for c in CELLS if (c.roads, c.seeds) == (roads, seeds) and c.causes in causes]
     worst = lambda rates, most: (max if most else min)(rates, key=lambda r: r["rate"])
     return {"false": worst([false_calls(c[name], width) for c in cells for name in NO_LEAD], True),
             "either half": worst([rate(c[name][width]["either half"], c[name]["tries"]) for c in cells for name in NO_LEAD], True),
@@ -364,8 +430,9 @@ def main_reading(found: dict, roads: int, seeds: int, width: str) -> dict:
             **{str(lead): worst([rate(c[f"lead {lead}"][width]["captions"][0], c[f"lead {lead}"]["tries"]) for c in cells], False) for lead in LEADS}}
 
 
-def pilot_works(row: dict, harder: bool) -> bool:
-    return row[f"passes at {FAILS}"] >= 0.8 and row["does nothing stays"] <= 0.05 and (not harder or row["harder"] >= 0.8)
+def pilot_works(row: dict, harder: bool, four: bool = False) -> bool:
+    passes, in_harder = (row["four stay"], row["four stay, harder"]) if four else (row[f"passes at {FAILS}"], row["harder"])
+    return passes >= 0.8 and row["does nothing stays"] <= 0.05 and (not harder or in_harder >= 0.8)
 
 
 def recommended_pilot(found: dict) -> dict:
@@ -373,25 +440,35 @@ def recommended_pilot(found: dict) -> dict:
     return min(works, key=lambda row: (row["drives"], -row["harder"])) if works else {}
 
 
-def main_tests(found: dict) -> list[dict]:
+def main_tests(found: dict, causes: tuple = (3, 4)) -> list[dict]:
     """The eight main tests with their readings, the cheapest first."""
-    rows = [{"roads": c.roads, "seeds": c.seeds, "drives": c.drives, **{w: main_reading(found, c.roads, c.seeds, w) for w in ("made", "wide")}}
+    rows = [{"roads": c.roads, "seeds": c.seeds, "drives": c.drives, **{w: main_reading(found, c.roads, c.seeds, w, causes) for w in ("made", "wide")}}
             for c in CELLS if c.causes == 4]
     for row in rows:
         row["fair"] = all(row[w]["false"]["rate"] <= 0.05 for w in ("made", "wide"))
     return sorted(rows, key=lambda row: (row["drives"], row["roads"]))
 
 
-def cheapest(found: dict, lead: float, price: float, width: str = "wide") -> dict | None:
-    """The cheapest design that does it for a lead under the cap, or nothing."""
-    pilots = [p for p in found["pilot"] if pilot_works(p, False)]
-    for main in main_tests(found):
+def cheapest(found: dict, lead: float, price: float, width: str = "wide", four: bool = False) -> dict | None:
+    """The cheapest design that does it for a lead under the cap, or nothing. four: the pilot must keep 4 causes a half, in both worlds."""
+    pilots = [p for p in found["pilot"] if pilot_works(p, four, four)]
+    for main in main_tests(found, (4,) if four else (3, 4)):
         if not pilots or not main["fair"] or main[width][str(lead)]["rate"] < 0.8:
             continue
         pilot = min(pilots, key=lambda p: p["drives"])
         drives = SETUP_DRIVES + pilot["drives"] + main["drives"]
         return {"pilot": pilot, "main": main, "drives": drives, "SU": drives * price} if drives * price <= CAP else None
     return None
+
+
+def roads_for(found: dict, lead: float, causes: int, width: str) -> float:
+    """A formula and not a run: roads for 80% power if luck and standard error shrink with the root of the roads. Starts at 240 roads, one seed."""
+    case = added_up(found["main"][Cell(240, 1, causes).name])[f"lead {lead}"]
+    error, middle = case["error"][0] / case["tries"], case["lead"][0] / case["tries"]
+    luck = np.sqrt(case["lead squared"][0] / case["tries"] - middle**2)
+    if width == "wide":
+        error, luck = WIDER * error, np.sqrt(luck**2 + (WIDER**2 - 1) * error**2)
+    return float(240 * ((LIMIT * error + 0.8416 * luck) / lead) ** 2)
 
 
 def extra_cells(found: dict) -> list[Cell]:
@@ -405,10 +482,11 @@ def percent(r: dict | float) -> str:
 
 
 def print_pilots(found: dict) -> None:
-    print("| Roads | Causes a half | Seeds | Rule | Drives | Passes at 60% | Harder world | At 50% | At 75% | Four stay | Does nothing stays | Weak stays | Works |\n|" + "---|" * 13)
+    print("| Roads | Causes a half | Seeds | Rule | Drives | Passes at 60% | Harder world | At 50% | At 75% | Four stay | Does nothing stays | Weak stays | One model only stays | Four stay, harder | Works |\n|" + "---|" * 15)
     for r in found["pilot"]:
         word = "both worlds" if pilot_works(r, True) else "main reading" if pilot_works(r, False) else "no"
-        shares = [r[k] for k in ("passes at 0.6", "harder", "passes at 0.5", "passes at 0.75", "four stay", "does nothing stays", "weak stays")]
+        shares = [r[k] for k in ("passes at 0.6", "harder", "passes at 0.5", "passes at 0.75", "four stay", "does nothing stays", "weak stays",
+                                     "one model only stays", "four stay, harder")]
         print("|", " | ".join([str(r["roads"]), str(r["half"]), str(r["seeds"]), r["rule"], str(r["drives"]), *map(percent, shares), word]), "|")
 
 
@@ -435,12 +513,15 @@ def read() -> None:
     found = stored()
     print_pilots(found), print_cells(found), print_main(found)
     print("\nrecommended pilot:", recommended_pilot(found))
-    for width in ("wide", "made"):
-        for lead in LEADS:
-            for price in PRICES:
-                best = cheapest(found, lead, price, width)
-                print(f"{width} lead {lead} at {price} SU:", best and (best["pilot"]["roads"], best["pilot"]["half"], best["pilot"]["seeds"], best["pilot"]["rule"],
-                      best["main"]["roads"], best["main"]["seeds"], best["drives"], round(best["SU"])))
+    for four, width, lead, price in product((False, True), ("wide", "made"), LEADS, PRICES):
+        best = cheapest(found, lead, price, width, four)
+        print(f"{'four causes, ' * four}{width} lead {lead} at {price} SU:", best and (best["pilot"]["roads"], best["pilot"]["half"], best["pilot"]["seeds"],
+              best["pilot"]["rule"], best["main"]["roads"], best["main"]["seeds"], best["drives"], round(best["SU"])))
+    for lead, causes, width in product(LEADS[:2], (3, 4), ("made", "wide")):
+        print(f"roads for {lead}, {causes} causes, {width}: {roads_for(found, lead, causes, width):.0f}")
+    for name, cases in found.get("guard", {}).items():
+        for case, counts in cases.items():
+            print(name, "|", case, "|", counts)
 
 
 def main(part: str, *rest: str) -> None:
@@ -450,6 +531,8 @@ def main(part: str, *rest: str) -> None:
         run_block(CELLS[int(rest[0])], int(rest[1]))
     elif part == "extra":
         run_block(extra_cells(stored())[int(rest[0])], int(rest[1]))
+    elif part == "guard":
+        run_guard(GUARD_CELLS[int(rest[0])], int(rest[1]))
     elif part == "read":
         read()
 
