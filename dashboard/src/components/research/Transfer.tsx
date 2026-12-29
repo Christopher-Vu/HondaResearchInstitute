@@ -101,8 +101,8 @@ const MEANING = [
     text: `${search.map((row) => row.id).join(" and ")} kept ${kept(search)} of theirs, ending below random groups. Behaviour, which was never searched, also fell (it kept ${kept([behaviour])}), so selection on one pool cannot be told apart from the change of model.`,
   },
   {
-    term: "Behaviour sat at chance on the blind model",
-    text: `Behaviour scored ${ratio(behaviour.uniadRatio)} the random floor on UniAD, so beating it there is a low bar. It shows no clear link to the failure types on the fresh TransFuser++ drives either. It does work on SimLingo, where captions lead it on the test pool but not clearly on fresh seeds.`,
+    term: "Behaviour is not shown to beat random groups on the blind model",
+    text: `Behaviour scored ${ratio(behaviour.uniadRatio)} the random floor on UniAD, so beating it there is a low bar. It shows no clear link to the failure types on the fresh TransFuser++ drives either. It does beat random groups on SimLingo, where captions lead it on the test pool but not clearly on fresh seeds.`,
   },
   {
     term: "Fresh seeds, same model",
@@ -117,12 +117,12 @@ const MEANING = [
     text: `On ${captionFresh.routes} SimLingo drives from five fresh seeds, under a plan locked before any frame was described, captions lead behaviour by ${leadText(captionFresh.minusBehaviour)}. A second set of descriptions, added afterwards, gives ${leadText(captionFresh.secondRound)}. Both ranges include zero, which does not show that captions are no better.`,
   },
   {
-    term: "Captions on fresh TransFuser++ drives: a lead that random dealing rarely gives",
-    text: `On ${captionTfpp.routes.toLocaleString("en-US")} TransFuser++ drives of the same routes from six fresh seeds, under a plan locked before any of them ran, captions lead behaviour by ${leadText(captionTfpp.minusBehaviour)}, and by ${leadText(captionTfpp.secondRound)} with a second set of descriptions. A lead above zero says little here: when the failing route pairs are dealt at random among the failure types, the same rule finds one in ${captionTfpp.randomTypes.replicates} of ${captionTfpp.randomTypes.tries} tries. A lead of this size is rarer: ${captionTfpp.matchedRandomTypes.reachTheLead} of ${captionTfpp.matchedRandomTypes.tries.toLocaleString("en-US")} tries reach it when each type also keeps its number of failing drives. Both checks were added afterwards, and the second was preferred only after the first had proved too generous on SimLingo drives. Captions are not shown to beat the infraction log (${leadText(captionTfpp.minusInfraction)}). Four of behaviour's ten groups add almost nothing; without those, a check added afterwards, the lead is no longer clear of zero.`,
+    term: "Captions on fresh TransFuser++ drives: a lead whose size random dealing rarely gives",
+    text: `On ${captionTfpp.routes.toLocaleString("en-US")} TransFuser++ drives of the same routes from six fresh seeds, under a plan locked before any of them ran, captions lead behaviour by ${leadText(captionTfpp.minusBehaviour)}, and by ${leadText(captionTfpp.secondRound)} with a second set of descriptions. A lead above zero says little here: when the failing route pairs are dealt at random among the failure types, the same rule finds one in ${captionTfpp.randomTypes.replicates} of ${captionTfpp.randomTypes.tries} tries. A lead of this size is rarer: ${captionTfpp.matchedRandomTypes.reachTheLead} of ${captionTfpp.matchedRandomTypes.tries.toLocaleString("en-US")} tries reach it when each type also keeps its number of failing drives. Both checks were added afterwards, and the second was preferred only after the first had proved too generous on SimLingo drives. Neither has run on the three test pools. Captions are not shown to beat the infraction log (${leadText(captionTfpp.minusInfraction)}). Four of behaviour's ten groups add almost nothing; without those, a check added afterwards, the lead is no longer clear of zero.`,
   },
   {
-    term: "Not on every model",
-    text: "On TransFuser++, the finalists' first held-out model, query-mean ranked below behaviour, so the pattern is not general.",
+    term: "Not checked on TransFuser++",
+    text: "TransFuser++, the finalists' first held-out model, has no random floor to check this pattern on. The comparison with behaviour does not support it, because query-mean ranks below behaviour there.",
   },
 ];
 
