@@ -1,6 +1,6 @@
 # D74: how often does the study's interval rule name a false winner when both lists have one form?
 
-**Post hoc plan.** Written 2026-12-29 at 06:22 PST and committed alone, before any D74 program exists and before any D74 number. It is the plan for section 7 of review r73 (`results/h21/review-20261229-r73.md`), whose decision rule stands here unchanged. All drives, lists and printed leads used here were read long ago, so nothing in D74 is a test of captions. This is **look 35** at H28's drives (section 13). No locked word changes: H27 stays `no_conclusion`, H28 `not_shown`, H29 `replicates`.
+**Post hoc plan.** Written 2026-12-29 at 06:22 PST and committed alone, before any D74 program exists and before any D74 number. **A critic repaired it on the same day, still before any program** (list at the end). It is the plan for section 7 of review r73 (`results/h21/review-20261229-r73.md`), whose decision rule stands here unchanged. All drives, lists and printed leads used here were read long ago, so nothing in D74 is a test of captions. This is **look 35** at H28's drives (section 13). No locked word changes: H27 stays `no_conclusion`, H28 `not_shown`, H29 `replicates`.
 
 ## Words
 
@@ -14,6 +14,7 @@
 - A **false winner** is a winner that the rule names although neither list was made with any knowledge of the types it is scored on.
 - A **Ward tree** joins the two groups that lie closest together, again and again, until one is left. A **cut** into k gives k separate groups.
 - An **exact interval** (Clopper-Pearson) says which true rates fit a count.
+- A **planted lead** is a true lead that the program makes itself: some pairs are put into the right group on purpose. The rule **finds** it if it names captions. How often it does is the rule's **power**.
 
 ## 1. Question
 
@@ -21,7 +22,17 @@ With the lists as printed and no signal in either, the rule names captions over 
 
 **Was this answered before? No.** D72 built such lists and read the leads, and its report says "whether equal shapes repair that was not checked". The rehearsal check counted false winners for the printed lists only, and only for captions against behaviour. D67 used made-up pools.
 
-**What was known when this was written.** D72 printed chance levels. With single drives shuffled, captions minus behaviour is about -0.001, -0.001 and 0.000 with separate lists (seeds 27 to 31, 27 to 29, and 30 and 31), and +0.004, +0.005 and +0.006 with nested lists. With the printed lists the rehearsal check gave +0.002, +0.005 and +0.007. The guesses in section 12 lean on these numbers, so they are not blind.
+**What was known when this was written.** D72 printed chance levels. With single drives shuffled, captions minus behaviour is about -0.001, -0.001 and 0.000 with separate lists (seeds 27 to 31, 27 to 29, and 30 and 31), and +0.004, +0.005 and +0.006 with nested lists. With the printed lists the rehearsal check gave +0.002, +0.005 and +0.007. The guesses in section 12 lean on these numbers, so they are not blind. (D72 shuffled within a seed. D74 shuffles over all seeds.)
+
+**More was known, and the first version of this plan did not say so.** With lists of one form and no signal the rule named almost nobody on made-up pools:
+
+| Where | False winners with one form for both rows | A fair rule at 5% |
+|---|---:|---:|
+| D73's trial, lists that follow roads and know no type, separate, captions named (`trial.json`) | 2 of 684, 1 of 738, 2 of 851 | 17, 18, 21 on that side |
+| The same, nested | 1 of 684, 1 of 738, 4 of 851 | 17, 18, 21 on that side |
+| Rehearsal check, behaviour in the captions' group sizes (`made-up.txt`, lines D and G; its captions side) | 0 of 100, 0 of 200 | 2.5, 5 on that side |
+
+**So a low count is likely, and it can have a bad reason: an interval that is too wide.** Such a rule names nobody, also when captions truly lead. In D73's trial, captions that truly led by +0.038 with separate lists were named in only 114 of 205 pools. That is why section 4 now plants true leads and section 7 puts the finds beside the word.
 
 ## 2. Pools and rows
 
@@ -86,7 +97,7 @@ The way of building is D72's wherever D72 has one (`results/h21/d72-one-grouping
 
 ### Two kinds of type sizes
 
-- **Own sizes.** For *no signal*: the pool's real types. For *shuffled types*: made-up types with as many pairs as the real ones, in the order of the pool's list of types. `rng = default_rng([74, pool number, 1, try, 0])`.
+- **Own sizes.** For *no signal*, for *one shuffle for six runs* and for the planted leads: the pool's real types. For *shuffled types* and *no signal, pairs kept*: made-up types with as many pairs as the real ones, in the order of the pool's list of types. `rng = default_rng([74, pool number, 1, try, 0])`.
 - **H29's sizes.** 5 made-up types with 16 failing pairs, dealt anew in every try by `dealt(..., [3, 3, 3, 3, 4], rng)` with `rng = default_rng([74, pool number, 2, try, 0])`. The same deal serves every count of that try. Only "5 types, 16 pairs" is H29's printed size. **The split 3, 3, 3, 3, 4 is made up,** as in `real_pool.py`. No H29 drive, list or type is opened.
 
 ### What a shuffle does that ignores pairs
@@ -99,8 +110,29 @@ The *no signal* shuffle moves single drives. It ignores that two drives of one p
 
 **So the word below speaks only of lists that know nothing at all.** Two more counts stand beside it and give no word:
 
-- **No signal, pairs kept.** Whole pairs change places. Pairs are sorted into classes with equally many failing drives with the object and equally many without. Classes go in sorted order, pairs within a class in sorted order. For each class in turn, `order = rng.permutation(class size)`, and pair i takes the place of pair `order[i]`. Its failing drives with the object go to that pair's in sorted order, and so do its twin's. `rng = default_rng([74, pool number, 3, try, row number])`. Each row gets **one** shuffle for all its lists, also captions. A pair alone in its class cannot move. That is 9 of 65 failing pairs on P5 (3 of them behind a type), 2 of 60 on P3, 1 of 63 on P2, 2 of 58 on H27's pool and 3 of 59 on the dev pool. On P5 this lets a little of the real link through.
+- **No signal, pairs kept.** Whole pairs change places, **and the types are dealt anew in every try,** by the deals of "two kinds of type sizes" (`own sizes` for *shuffled types*, and H29's sizes). Pairs are sorted into classes with equally many failing drives with the object and equally many without. Classes go in sorted order, pairs within a class in sorted order. For each class in turn, `order = rng.permutation(class size)`, and pair i takes the place of pair `order[i]`. Its failing drives with the object go to that pair's in sorted order, and so do its twin's. `rng = default_rng([74, pool number, 3, try, row number])`. Each row gets **one** shuffle for all its lists, also captions. *Why the types are dealt:* many classes hold one pair or two, so many pairs stay where they are. On average that is about a third of the failing pairs on P5 and between a tenth and a quarter on the other pools. With the real types those pairs would keep their real link, and the count would not be free of signal. With dealt types the link is gone, and only a part of what the two rows have in common stays.
 - **No signal, one shuffle for all six caption runs.** The first of the six is used for all. Real runs sort the same descriptions and agree with each other, and six separate shuffles make their median steadier than a real one. Only pairs with captions, forms 1 to 3.
+
+### Planted leads: can the rule still see a true one?
+
+A count of false winners alone cannot tell a fair rule from a blunt one. So for **captions (first set) against behaviour, on P5, P3 and P2, with both kinds of type sizes and in all four forms,** true leads are planted on top of the no-signal shuffle:
+
+| Setting | Behaviour's mean score | Captions' mean score |
+|---|---|---|
+| **One knows, +0.05 and +0.10** | no signal (its own shuffle) | behaviour's plus 0.05, plus 0.10 |
+| **Both know equally** | its no-signal mean plus 0.07 at own sizes, plus 0.02 at H29's sizes | the same as behaviour's, so the true lead is 0 |
+| **Both know, +0.05 and +0.10** | the same | behaviour's plus 0.05, plus 0.10 |
+
+- *Why these numbers:* 0.05 found in 80% of tries is the bar of referee a (review r73, section 4). 0.10 is about the size of the printed leads on H29 (+0.093) and TF++ (+0.103). Behaviour's printed list lies 0.076, 0.065 and 0.073 above its own shuffles on the three pools, and 0.024 on H29 (`h28-pools.txt`, `h29-pool.txt`).
+- **What "to know" means.** A row knows a failing pair or it does not. If it knows the pair, all its failing drives with the object go to one group, the target of their type. The share of pairs that a row knows is its **dose**. Real rows may know single drives instead. For the matched deal D69 found that a link by whole pairs is harder to see, so this case is used.
+
+**How a list is planted.** Seat *i* of a list is where `failing[i]` stands in the stored list. After the no-signal shuffle it holds drive `failing[order[i]]`. All of the following only swaps drives between seats, so sizes, overlaps and gaps stay.
+
+1. `rng = default_rng([74, pool number, 4, try, row number])` draws, in this order: `u = rng.random(number of failing pairs)` for the failing pairs in the sorted order of `views.pair_key`, `first = rng.permutation(len(failing))` for drives and `then = rng.permutation(len(failing))` for seats. A pair is known if its u is below the dose. All lists of a row use the same three draws. The two rows draw apart.
+2. **Targets.** The types go from the most failing drives to the fewest, equal ones in the order of the list of types. Each takes, among the groups that are still free, the one with the largest (11 - place) / 10 x smaller size / larger size, where the two sizes are those of the group and of the type. Equal values: the earlier place.
+3. **Filling.** The types go from the smallest target group to the largest, equal ones by place. A drive is at home if its type has had its turn and it sits in its type's target. Known drives of the type that are not in the target, in the order of `first`, change seats with drives in the target that are not at home, in the order of the seats in `then`, one by one until one side runs out.
+
+**How the dose is set.** The part `dose` runs after the gate and before any count. It looks at point scores only, never at an interval. It uses 200 tries with streams `[7480, ...]` in place of `[74, ...]`. For each form, cell and row the goal is made from the mean no-signal score of behaviour in the same form and the same 200 tries, plus the numbers of the table. Then it finds the smallest dose in hundredths whose mean score reaches the goal: if dose 1.00 is too low, the word is `not reachable`; else halve between 0 and 100 (middle rounded down) until the ends are next to each other, and take the upper one. No dose is changed after a count is read. The report prints the dose and the mean lead that the 1,000 tries really had. If that is more than 0.005 away from the goal, the line is marked.
 
 ## 5. The interval
 
@@ -119,8 +151,11 @@ The *no signal* shuffle moves single drives. It ignores that two drives of one p
 | No signal, pairs kept | whole pairs, for each row | own and H29's | no |
 | No signal, one shuffle for six runs | drives, once for captions | own and H29's | no |
 | Shuffled types | pairs dealt to types | own and H29's | no |
+| Planted leads, five settings | drives, with known pairs in the right group | own and H29's | no word, but a **label** beside the word (section 7) |
 
-Printed for each: tries that name the first row, tries that name the second, their sum with its exact interval, and the mean and highest lead. The real lead with its interval and its matched share stand beside them (section 8).
+Planted leads are counted for captions (first set) against behaviour only, on P5, P3 and P2. The other lines are counted for every pair of rows, unless section 4 says otherwise.
+
+Printed for each: tries that name the first row, tries that name the second, their sum with its exact interval, the mean and highest lead, and two numbers about width: the mean half width of the intervals, and that number divided by 1.96 times the spread (standard deviation) of the leads over the tries. Above 1 the interval is wider than the leads scatter. The half width of the real lead's interval stands beside it, because lists that know nothing give narrower intervals than real ones. The real lead with its interval and its matched share stand beside them (section 8).
 
 ## 7. The decision rule (review r73, section 7, unchanged)
 
@@ -135,7 +170,29 @@ The words in the files are `repairs the no-signal count`, `does not` and `cannot
 1. **"Names a winner" counts both sides.** A try counts if the rule names captions **or** behaviour. The review asks how often the rule names a winner, and a 95% interval has 2.5% on each side, so 5% belongs to both sides together. The review also says that a fair rule names *captions* in about 2.5%. So the count for captions alone is printed too. **If captions alone would give another word, the report says so in the same sentence as the word.** Counting both sides makes `repairs` harder to get and `does not` easier. With the printed lists the two readings agreed, because behaviour was never named.
 2. **Captions means the first set** of descriptions, the one in H28's locked read. The second set is printed beside it. If it would give another word, the report says so in the same sentence.
 3. **A form whose cells cannot all be read gets no word** but `not measured` (section 9).
-4. **If the word is `repairs` and "no signal, pairs kept" starts above 5% in any of the same six cells,** the report says in the same sentence that the count comes back when pairs stay together.
+4. **`repairs` can come only from a rule that is too careful.** A perfectly fair rule names a winner in 5% of tries, and then `repairs` never comes (table below). The rule stays as fixed, but the word alone is no praise.
+
+**What stands beside each word, fixed now.** The word may not be printed in a report or in the paper without this line. Each entry is the lowest and highest count over the six cells:
+
+| Beside the word | What it guards against |
+|---|---|
+| Captions alone | a rule that still leans to one side |
+| No signal, one shuffle for six runs | a count that is low only because six separate shuffles make the captions steady |
+| No signal, pairs kept | false winners that come back when lists follow roads |
+| **Both know equally** | false winners between two rows that know the types equally well. D67 found many of them with unlike lists |
+| **Finds at +0.05, one knows and both know,** with the yardstick below | an interval so wide that a true lead is missed too |
+
+If the word is `repairs` and the count of the second, third or fourth line starts above 5% in any of the six cells (65 or more), the same sentence says so.
+
+**The label.** It is read from the finds at +0.05, in the twelve cells of both settings:
+
+| Label | When |
+|---|---|
+| `sees a lead of 0.05` | the exact interval lies at or above 80% in all twelve cells (825 or more of 1,000) |
+| `misses a lead of 0.05` | it lies below 80% in any of them (774 or fewer), or the lead is not reachable there |
+| `at the line` | anything between |
+
+**The yardstick: is the rule blunt, or is the pool too small?** In the same tries, count how often the planted lead itself lies above the 97.5th percentile (`numpy.percentile`) of the 1,000 leads without a true lead, in the same form and cell: *no signal* for "one knows", and *both know equally* for "both know". A real study cannot do this, because it does not know those leads. It shows what a test with the right limit would find. If the rule finds at least 100 of 1,000 tries fewer than the yardstick, the report says that the rule's interval loses them. Else it says that the pool is too small for that lead.
 
 **How often each word comes** (worked out from the binomial distribution, as if the cells were independent, which they are not):
 
@@ -150,7 +207,7 @@ The words in the files are `repairs the no-signal count`, `does not` and `cannot
 | 6.0% | 0% | 85% |
 | 7.0% | 0% | 100% |
 
-So `cannot tell` is the usual word if the true rate is about 3.5% to 5.5%. More tries are not added after a look.
+So `cannot tell` is the usual word if the true rate is about 3.5% to 5.5%, and that includes a perfectly fair rule. More tries are not added after a look.
 
 ## 8. The matched share beside each lead
 
@@ -171,8 +228,9 @@ The program's part `check` runs first. It opens no D74 stream. Every line must h
 | e | D62's `gate` on the dev pool and on H27's pool | that pool is left out |
 | f | The features give each row's stored tree lists back, ten places of ten | on that pool the row is left out of every form that is built from its features: forms 2 and 4, for m23 and m40 also 3. If it is behaviour on P5, P3 or P2: form 2 gets no word |
 | g | Every list is right: form 2 and form 4 lists are separate, hold every failing drive (captions in form 2: every drive that the run placed) and, but for the log in form 2, have K groups. Form 3 lists hold no two groups that cross. Sizes fall in forms 2 and 4 | the row is left out of that form on that pool. If it is captions or behaviour on P5, P3 or P2: no word for that form |
-| h | **Nothing moves by itself.** With every shuffle replaced by "no change", each count gives the real lead and interval to 1e-12. A list against itself, with the same shuffle, names no winner in any of 20 tries | stop |
+| h | **Nothing moves by itself.** With every shuffle and every deal replaced by "no change" (so real types, own sizes), each count gives the real lead and interval to 1e-12. A list against itself, with the same shuffle, names no winner in any of 20 tries | stop |
 | i | The fast scorer equals `views.model_row_scores` to 1e-12 in all 2,001 columns, for every row and form, on the real lists and on 5 shuffles from a test stream (`[7400, ...]`) | stop |
+| j | **Planting.** With dose 0 the planted lists are the no-signal lists, and with any dose every group keeps its size, every two groups keep their overlap and every drive stands in one seat (20 tries from `[7400, ...]`). With dose 1.00 every known drive is at home, or its target holds no drive that is not at home | stop |
 
 "Stop" means: nothing further is run, the cause is searched, and a dated note says what it was. A gate number is an old number, not a D74 number.
 
@@ -181,12 +239,13 @@ The program's part `check` runs first. It opens no D74 stream. Every line must h
 ## 10. Two writers
 
 - Both get this plan and the stored files. The second does not see the first program or its numbers, and writes lists, shuffles, scorer and counter again. Both may call the stored modules that this plan names. The second writer uses their own scorer and their own list code at least for forms 2 to 4.
-- **With the same streams every count must be the same, try by try,** and mean leads must agree to 1e-9. Only a try whose interval ends within 1e-9 of 0 may differ, and such tries are counted and printed.
-- The second writer also runs the six word cells of forms 2 and 3 with streams of their own, `[7474, ...]` in place of `[74, ...]`. Fisher's exact test below p = 0.001 in a cell starts a search for the cause.
+- **Lists first.** Before any count is compared, the two programs compare a SHA-256 of every list (groups in list order, drives sorted). Trees come from `scipy.cluster.hierarchy.linkage(..., method="ward")` and cuts from `fcluster(..., criterion="maxclust")`, and "lowest cluster number" means fcluster's own numbers. The caption trees of forms 3 and 4 may take the drives in the order of `order_key` or in that of D72's `second.py`. For form 4 both orders gave the same list on all three pools with both sets (checked by the critic without a score). A different hash is searched and repaired before counts are read.
+- **With the same streams every count must be the same, try by try,** planted leads and doses too, and mean leads must agree to 1e-9. Only a try whose interval ends within 1e-9 of 0 may differ, and such tries are counted and printed.
+- The second writer also runs the six word cells of forms 2 and 3 with streams of their own, `[7474, ...]` in place of `[74, ...]`, and with other draws of the pairs, `views.build_pool(..., 2000, 1)`. So the word is also tried on a second set of 2,000 draws. Fisher's exact test below p = 0.001 in a cell starts a search for the cause.
 - **The word is the first program's.** If the own streams give another word, it is printed in the same sentence. No streams are pooled.
 - If the two programs differ, the cause is found from the plan, not from the numbers. The wrong program is repaired under a dated note, and both numbers are printed.
 
-**Tests** (`tests/test_d74_false_winners_equal_lists.py`, made-up pools, no private file): each list form on a small example worked out by hand; a shuffle keeps sizes, overlaps and gaps; the pair shuffle keeps every pair whole and moves it only within its class; the same row gets the same shuffle in all forms; the word at 36, 37, 64 and 65, and with one bad cell of six; both-sides and captions-only counts on made-up intervals; parts refuse to run without the gate; no private name in any output.
+**Tests** (`tests/test_d74_false_winners_equal_lists.py`, made-up pools, no private file): each list form on a small example worked out by hand; a shuffle keeps sizes, overlaps and gaps; the pair shuffle keeps every pair whole and moves it only within its class; the same row gets the same shuffle in all forms; the word at 36, 37, 64 and 65, and with one bad cell of six; both-sides and captions-only counts on made-up intervals; planting on a small list worked out by hand, separate and nested; the label at 774, 775, 824 and 825 and with a lead that is not reachable; the yardstick on made-up leads; parts refuse to run without the gate; no private name in any output.
 
 ## 11. What each word changes in the paper
 
@@ -194,7 +253,7 @@ The mock paper is changed by the main session, not by this experiment. Every sen
 
 | Result | What the paper may say |
 |---|---|
-| A form `repairs the no-signal count` | In Section 4.1 or the limit "Lists built by different rules": with that form for both rows and no signal in either, the rule names a winner in *a* to *b* of 1,000 tries, where the printed lists give *c* to *d*. **The same sentence gives the shuffled-types count,** and the next one says that the rule is not made safe by this |
+| A form `repairs the no-signal count` | In Section 4.1 or the limit "Lists built by different rules": with that form for both rows and no signal in either, the rule names a winner in *a* to *b* of 1,000 tries, where the printed lists give *c* to *d*. **The same sentence gives the finds at +0.05 (both settings) and the shuffled-types count,** and the next one says that the rule is not made safe by this. With the label `misses a lead of 0.05` the paper may not call the form a repair of the rule. It says: false names go, and a true lead of 0.05 is found in only *e* to *f* of 1,000 tries |
 | `does not` | One list form alone does not bring false winners to 5%. The limit's sentence "A fair test would give every row the same number of groups, the same order, and one rule ..." gets the addition that this was tried on H28's drives and is not enough |
 | `cannot tell` | One sentence in the appendix with the six counts. No claim |
 | The two forms get different words | Both words, side by side. Neither form is called the fairer one |
@@ -209,16 +268,18 @@ The mock paper is changed by the main session, not by this experiment. Every sen
 These are guesses, written before any D74 number.
 
 - *The review's:* one list form brings the no-signal count to 5% or less. The shuffled-types count stays above that on at least one pool.
-- *Mine, separate lists:* `repairs` 55%, `cannot tell` 25%, `does not` 20%. The chance levels are almost equal there. The danger is H29's size, where few pairs make the interval uneven, and behaviour may be named in some tries.
-- *Mine, nested lists:* `does not` 65%, `cannot tell` 20%, `repairs` 15%. With nested lists shuffled captions lead by about as much as with the printed ones (section 1), so equal cuts do not make the chance levels equal.
+- *The writer's, separate lists:* `repairs` 55%, `cannot tell` 25%, `does not` 20%. The chance levels are almost equal there. The danger is H29's size, where few pairs make the interval uneven, and behaviour may be named in some tries.
+- *The writer's, nested lists:* `does not` 65%, `cannot tell` 20%, `repairs` 15%. With nested lists shuffled captions lead by about as much as with the printed ones (section 1), so equal cuts do not make the chance levels equal.
 - *One Ward tree:* close to the separate form.
 - *No signal, pairs kept:* above the plain count at own sizes in most cells (70%).
 - *Shuffled types with separate lists:* above 5% on at least one of the three pools (85%), because captions keep pairs together better than behaviour does.
 - *With the log in place of behaviour:* the printed form gives many false winners, because the log has fewer groups and they overlap (60%).
+- *The critic's, after the made-up bench at the end:* separate lists `repairs` 85%, with the label `misses a lead of 0.05` 95%. Nested lists `does not` 55%, `cannot tell` 20%, `repairs` 25%, and the same label 90%. *Both know equally* starts above 5% in at least one cell for either form (65%). With separate lists and "one knows", the yardstick finds at least 100 tries more than the rule in at least one cell (85%).
 
 ## 13. What cannot be concluded
 
-- **Not that the rule is safe or calibrated.** `repairs` covers lists that know nothing. Real lists follow roads, and the shuffled-types count and the matched share are there for that. A count far below 5% is no praise either: it means that the interval is too wide and misses real leads.
+- **Not that the rule is safe or calibrated.** `repairs` covers lists that know nothing. Real lists follow roads, and the shuffled-types count and the matched share are there for that. A count far below 5% is no praise either: it means that the interval is wider than it has to be. Whether it misses real leads is read from the finds.
+- **Not how often the rule finds the leads of real captions.** Planted leads are a model: a row knows a pair fully or not at all, and the two rows know pairs independently of each other. Real rows may both know the easy pairs.
 - **Nothing about the three test pools,** TransFuser++, UniAD or H29. H29's sizes with a made-up split on SimLingo's drives are not H29. So reasons a1 and b1 of r73 are touched, not answered.
 - **Not that captions carry a signal, or that they carry none.** The real leads of forms 2 and 4 against behaviour are known from D72. The others are new, uncorrected and without a word.
 - **Not which form is fairer,** and not that list form causes the printed lead.
@@ -232,9 +293,26 @@ These are guesses, written before any D74 number.
 
 - **Order:** this plan alone, then a critic's repairs to it (alone, with a dated list), the program and its tests, the ledger row, the gate, the counts, the second program, the report. Results are committed apart from docs.
 - **Files:** `results/h21/d74-false-winners-equal-lists/run.py`, `results.json`, `second.py`, `second.json`, `report.md`, and the test file.
-- **Parts:** `lists`, `check`, then one part for each pool and each block of 100 tries, then `shares`, then `write`. Each part writes one file to a temporary folder outside the repository, under another name first and then renamed. A part whose file exists and carries the program's SHA-256 is skipped, so a stopped run goes on where it was. Each part keeps every try's lead and interval ends there, so that the two programs can be compared try by try once both have run. A part prints that it is done and no count. The counts are first read by `write`, when all parts are there.
+- **Parts:** `lists`, `check`, `dose`, then one part for each pool and each block of 100 tries (planted leads are parts of their own), then `shares`, then `write`. Each part writes one file to a temporary folder outside the repository, under another name first and then renamed. A part whose file exists and carries the program's SHA-256 is skipped, so a stopped run goes on where it was. Each part keeps every try's lead and interval ends there, in binary files (`.npz`, some tens of MB in all), so that the two programs can be compared try by try once both have run. A part prints that it is done and no count. The counts are first read by `write`, when all parts are there.
 - **What is public:** totals only. No type name, drive id, group name, group kind, text of a description or number for a single type, and not how many different matched deals there are. `write` searches its outputs for private names (D72's `forbidden` and `leaks`) and refuses if it finds one. Lists stay in the temporary folder, which is deleted after the comparison.
 - **Settings:** `/opt/miniconda3/bin/python`, `PYTHONPATH=src`, `OMP_NUM_THREADS=1`, at most two processes. Versions of numpy and scipy and the SHA-256 of all inputs go into the results file, because random streams can change with the version.
-- **Cost:** 0 SU, no paid calls, no download, no GPU. On random arrays one list takes 1.0 ms to score in 2,001 columns (measured 2026-12-29). About 1.6 million list scores make an **estimated** half hour of one process for the counts. The gate comes on top, mostly D72's chance levels, which took four minutes with three processes. If the first part shows that the whole would take more than three hours, the writer stops and adds a dated note. Tries are not cut.
+- **Cost:** 0 SU, no paid calls, no download, no GPU. **Measured by the critic on made-up pools, lists and types:** one list takes 0.5 to 0.7 ms to score in 2,001 columns, and 1,000 tries of a pool with all 27 pairs of rows, four forms and six plain counts take 3.4 to 4.4 minutes on one process (scaled up from 40 tries). A cell of planted leads takes 2 to 3 minutes (scaled up from 200 tries and three forms). **Estimated** from this, on one process: 20 minutes for the plain counts of all five pools and 20 minutes for the planted leads. The gate and the shares come on top and were not timed. With two processes I expect less than an hour for everything. If the first part shows that the whole would take more than three hours, the writer stops and adds a dated note. Tries are not cut.
 
 **Changes to this plan** are dated notes below this line. The decision rule, the six cells, the number of tries and the streams are not changed after the first count is read.
+
+### 2026-12-29, 06:35 PST: the critic's repairs, before any D74 program
+
+The decision rule of review r73, the six cells, the limits 36 and 65, the 1,000 tries, the four forms and the no-signal shuffle are untouched. Changed or added:
+
+1. **Power.** Planted true leads of 0.05 and 0.10, the label, and the yardstick (sections 4, 6 and 7). Without them a form could earn `repairs` only because its intervals are wide.
+2. **Both know equally.** The word's cells test one case only, two lists that know nothing. A rule must also be right when both know the same.
+3. **"No signal, pairs kept" was not free of signal.** At own sizes the real types stayed, and on average about a third of the failing pairs on P5 stayed in place, not only those that cannot move. Now the types are dealt.
+4. **What was already known** (section 1): D73's trial and the rehearsal check had found almost no false winners with one form on made-up pools. The first version left this out, so its guesses looked more open than they are.
+5. **A fixed line beside each word** in place of single conditions, and the plain statement that a perfectly fair rule cannot earn `repairs`.
+6. **Same lists for two writers.** Hashes are compared before counts, and the source of the cluster numbers is named. The second writer's own streams also use other draws of the pairs.
+7. **Width** is printed for each count, beside that of the real lead.
+8. **Cost** measured on one block with all pairs of rows, and the paper's sentences and guesses changed to match.
+
+**Tried and found in order:** the exact limits and the table of chances; the numbers of groups and of left-out drives in all 36 caption runs; the log's one cut into ten and its nested list with the drives turned round, and with another program's Ward tree for the cut; the captions' one tree in two orders of the drives; that all random streams tried differ; and that the no-signal shuffle for the word knows nothing. It moves single drives over all pairs, seeds and types with equal chance. What stays are the groups' sizes and overlaps. A method's group sizes can hold a trace of what it knew, and that belongs to the form that is tested.
+
+**What the critic saw.** A throwaway program (not kept) with made-up pools of the three sizes, made-up lists and made-up types, 200 tries a cell, one pool for each of six cells and a second one for two of them (there, behaviour knew more at H29's sizes). No stored list or type was scored. *No signal, one form:* a winner in 0 to 3 of 200 tries, where a fair rule gives 10. *A planted lead of 0.05, separate lists:* found in 34% to 84% of tries if only captions know something, and in 26% to 50% if both do. *Nested lists:* 56% to 100% and 32% to 90%, and in some cells a lead was not reachable. *Both know equally:* a winner in 1.5% to 14%. The settings of section 4 were chosen with this in view, their sizes come from the printed numbers named there, and **none of these numbers is a result of D74.**
