@@ -1841,32 +1841,32 @@
       "above 0 one way only": 6
      },
      "one_way_only": {
-      "1": 3,
-      "2": 3
+      "1": 2,
+      "2": 4
      },
      "sizes": {
       "1": {
-       "cannot tell": 113,
+       "cannot tell": 114,
        "no lead to read": 651,
        "most of the lead goes": 85,
-       "most of the lead stays": 2
+       "most of the lead stays": 1
       },
       "2": {
        "cannot tell": 52,
        "no lead to read": 651,
-       "most of the lead goes": 145,
-       "most of the lead stays": 1,
-       "most of the lead goes, and a lead is left": 2
+       "most of the lead goes": 144,
+       "most of the lead goes, and a lead is left": 3,
+       "most of the lead stays": 1
       }
      },
      "first_dealt_word": 3,
      "both_ways_and_the_first_dealt_word": 0,
      "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 3,
-     "way_2_above": 3,
+     "way_1_above": 2,
+     "way_2_above": 4,
      "way_2_joined_at_random": 4,
      "six_groups_above": 27,
-     "six_groups_not_above_but_way_1_is": 2,
+     "six_groups_not_above_but_way_1_is": 1,
      "mean_L0": 0.007049330292401308,
      "mean_L1": {
       "1": -0.00015553806909745049,
@@ -1880,30 +1880,30 @@
       "above 0 one way only": 5
      },
      "one_way_only": {
-      "1": 2,
-      "2": 3
+      "1": 1,
+      "2": 4
      },
      "sizes": {
       "1": {
-       "cannot tell": 113,
+       "cannot tell": 114,
        "most of the lead goes": 85,
-       "most of the lead stays": 2
+       "most of the lead stays": 1
       },
       "2": {
        "cannot tell": 52,
-       "most of the lead goes": 145,
-       "most of the lead stays": 1,
-       "most of the lead goes, and a lead is left": 2
+       "most of the lead goes": 144,
+       "most of the lead goes, and a lead is left": 3,
+       "most of the lead stays": 1
       }
      },
      "first_dealt_word": 1,
      "both_ways_and_the_first_dealt_word": 0,
      "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 2,
-     "way_2_above": 3,
+     "way_1_above": 1,
+     "way_2_above": 4,
      "way_2_joined_at_random": 4,
      "six_groups_above": 24,
-     "six_groups_not_above_but_way_1_is": 1,
+     "six_groups_not_above_but_way_1_is": 0,
      "mean_L0": 0.012671034978325583,
      "mean_L1": {
       "1": 0.005287709145624078,
@@ -2013,35 +2013,35 @@
     "all": {
      "pools": 383,
      "joint": {
-      "above 0 neither way": 335,
-      "above 0 both ways": 9,
-      "above 0 one way only": 39
+      "above 0 neither way": 336,
+      "above 0 one way only": 40,
+      "above 0 both ways": 7
      },
      "one_way_only": {
       "1": 10,
-      "2": 29
+      "2": 30
      },
      "sizes": {
       "1": {
        "most of the lead goes": 149,
        "no lead to read": 183,
-       "cannot tell": 35,
-       "most of the lead stays": 14,
-       "most of the lead goes, and a lead is left": 2
+       "cannot tell": 37,
+       "most of the lead goes, and a lead is left": 2,
+       "most of the lead stays": 12
       },
       "2": {
        "most of the lead goes": 153,
        "no lead to read": 183,
        "most of the lead goes, and a lead is left": 17,
-       "most of the lead stays": 18,
-       "cannot tell": 12
+       "most of the lead stays": 17,
+       "cannot tell": 13
       }
      },
      "first_dealt_word": 18,
      "both_ways_and_the_first_dealt_word": 1,
      "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 19,
-     "way_2_above": 38,
+     "way_1_above": 17,
+     "way_2_above": 37,
      "way_2_joined_at_random": 36,
      "six_groups_above": 90,
      "six_groups_not_above_but_way_1_is": 3,
@@ -2054,33 +2054,33 @@
     "picked": {
      "pools": 200,
      "joint": {
-      "above 0 neither way": 158,
-      "above 0 both ways": 9,
-      "above 0 one way only": 33
+      "above 0 neither way": 159,
+      "above 0 one way only": 34,
+      "above 0 both ways": 7
      },
      "one_way_only": {
       "1": 7,
-      "2": 26
+      "2": 27
      },
      "sizes": {
       "1": {
        "most of the lead goes": 149,
-       "cannot tell": 35,
-       "most of the lead stays": 14,
-       "most of the lead goes, and a lead is left": 2
+       "cannot tell": 37,
+       "most of the lead goes, and a lead is left": 2,
+       "most of the lead stays": 12
       },
       "2": {
        "most of the lead goes": 153,
        "most of the lead goes, and a lead is left": 17,
-       "most of the lead stays": 18,
-       "cannot tell": 12
+       "most of the lead stays": 17,
+       "cannot tell": 13
       }
      },
      "first_dealt_word": 14,
      "both_ways_and_the_first_dealt_word": 1,
      "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 16,
-     "way_2_above": 35,
+     "way_1_above": 14,
+     "way_2_above": 34,
      "way_2_joined_at_random": 34,
      "six_groups_above": 87,
      "six_groups_not_above_but_way_1_is": 1,
@@ -2110,29 +2110,29 @@
       "above 0 both ways": 1
      },
      "one_way_only": {
-      "1": 6,
-      "2": 35
+      "1": 5,
+      "2": 36
      },
      "sizes": {
       "1": {
        "most of the lead goes": 168,
        "no lead to read": 172,
-       "most of the lead stays": 5,
-       "cannot tell": 27
+       "cannot tell": 28,
+       "most of the lead stays": 4
       },
       "2": {
        "most of the lead goes, and a lead is left": 12,
        "no lead to read": 172,
        "most of the lead goes": 152,
-       "cannot tell": 17,
-       "most of the lead stays": 19
+       "cannot tell": 16,
+       "most of the lead stays": 20
       }
      },
      "first_dealt_word": 11,
      "both_ways_and_the_first_dealt_word": 0,
      "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 7,
-     "way_2_above": 36,
+     "way_1_above": 6,
+     "way_2_above": 37,
      "way_2_joined_at_random": 27,
      "six_groups_above": 81,
      "six_groups_not_above_but_way_1_is": 3,
@@ -2150,27 +2150,27 @@
       "above 0 both ways": 1
      },
      "one_way_only": {
-      "1": 4,
-      "2": 31
+      "1": 3,
+      "2": 32
      },
      "sizes": {
       "1": {
        "most of the lead goes": 168,
-       "most of the lead stays": 5,
-       "cannot tell": 27
+       "cannot tell": 28,
+       "most of the lead stays": 4
       },
       "2": {
        "most of the lead goes, and a lead is left": 12,
        "most of the lead goes": 152,
-       "cannot tell": 17,
-       "most of the lead stays": 19
+       "cannot tell": 16,
+       "most of the lead stays": 20
       }
      },
      "first_dealt_word": 7,
      "both_ways_and_the_first_dealt_word": 0,
      "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 5,
-     "way_2_above": 32,
+     "way_1_above": 4,
+     "way_2_above": 33,
      "way_2_joined_at_random": 27,
      "six_groups_above": 78,
      "six_groups_not_above_but_way_1_is": 1,
@@ -2195,37 +2195,37 @@
     "all": {
      "pools": 503,
      "joint": {
-      "above 0 neither way": 452,
+      "above 0 neither way": 456,
       "above 0 both ways": 12,
-      "above 0 one way only": 39
+      "above 0 one way only": 35
      },
      "one_way_only": {
-      "1": 17,
-      "2": 22
+      "1": 14,
+      "2": 21
      },
      "sizes": {
       "1": {
        "most of the lead goes": 95,
        "no lead to read": 303,
-       "cannot tell": 80,
-       "most of the lead stays": 25
+       "cannot tell": 83,
+       "most of the lead stays": 22
       },
       "2": {
-       "most of the lead goes": 127,
+       "most of the lead goes": 125,
        "no lead to read": 303,
-       "cannot tell": 39,
-       "most of the lead goes, and a lead is left": 9,
-       "most of the lead stays": 25
+       "cannot tell": 42,
+       "most of the lead goes, and a lead is left": 11,
+       "most of the lead stays": 22
       }
      },
      "first_dealt_word": 11,
      "both_ways_and_the_first_dealt_word": 0,
      "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 29,
-     "way_2_above": 34,
+     "way_1_above": 26,
+     "way_2_above": 33,
      "way_2_joined_at_random": 23,
      "six_groups_above": 73,
-     "six_groups_not_above_but_way_1_is": 11,
+     "six_groups_not_above_but_way_1_is": 10,
      "mean_L0": 0.009672530197590151,
      "mean_L1": {
       "1": -0.0012005653826808547,
@@ -2235,35 +2235,35 @@
     "picked": {
      "pools": 200,
      "joint": {
-      "above 0 neither way": 153,
+      "above 0 neither way": 157,
       "above 0 both ways": 12,
-      "above 0 one way only": 35
+      "above 0 one way only": 31
      },
      "one_way_only": {
-      "1": 13,
-      "2": 22
+      "1": 10,
+      "2": 21
      },
      "sizes": {
       "1": {
        "most of the lead goes": 95,
-       "cannot tell": 80,
-       "most of the lead stays": 25
+       "cannot tell": 83,
+       "most of the lead stays": 22
       },
       "2": {
-       "most of the lead goes": 127,
-       "cannot tell": 39,
-       "most of the lead goes, and a lead is left": 9,
-       "most of the lead stays": 25
+       "most of the lead goes": 125,
+       "cannot tell": 42,
+       "most of the lead goes, and a lead is left": 11,
+       "most of the lead stays": 22
       }
      },
      "first_dealt_word": 8,
      "both_ways_and_the_first_dealt_word": 0,
      "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 25,
-     "way_2_above": 34,
+     "way_1_above": 22,
+     "way_2_above": 33,
      "way_2_joined_at_random": 22,
      "six_groups_above": 73,
-     "six_groups_not_above_but_way_1_is": 7,
+     "six_groups_not_above_but_way_1_is": 6,
      "mean_L0": 0.020153764508429067,
      "mean_L1": {
       "1": 0.00916929070142108,
@@ -2285,13 +2285,13 @@
     "all": {
      "pools": 525,
      "joint": {
-      "above 0 neither way": 509,
-      "above 0 one way only": 14,
+      "above 0 neither way": 510,
+      "above 0 one way only": 13,
       "above 0 both ways": 2
      },
      "one_way_only": {
       "1": 7,
-      "2": 7
+      "2": 6
      },
      "sizes": {
       "1": {
@@ -2303,8 +2303,8 @@
       "2": {
        "most of the lead goes": 138,
        "no lead to read": 325,
-       "cannot tell": 53,
-       "most of the lead stays": 8,
+       "cannot tell": 54,
+       "most of the lead stays": 7,
        "most of the lead goes, and a lead is left": 1
       }
      },
@@ -2312,7 +2312,7 @@
      "both_ways_and_the_first_dealt_word": 0,
      "both_ways_and_three_dealt_words": 0,
      "way_1_above": 9,
-     "way_2_above": 9,
+     "way_2_above": 8,
      "way_2_joined_at_random": 8,
      "six_groups_above": 65,
      "six_groups_not_above_but_way_1_is": 0,
@@ -2325,13 +2325,13 @@
     "picked": {
      "pools": 200,
      "joint": {
-      "above 0 neither way": 184,
-      "above 0 one way only": 14,
+      "above 0 neither way": 185,
+      "above 0 one way only": 13,
       "above 0 both ways": 2
      },
      "one_way_only": {
       "1": 7,
-      "2": 7
+      "2": 6
      },
      "sizes": {
       "1": {
@@ -2341,8 +2341,8 @@
       },
       "2": {
        "most of the lead goes": 138,
-       "cannot tell": 53,
-       "most of the lead stays": 8,
+       "cannot tell": 54,
+       "most of the lead stays": 7,
        "most of the lead goes, and a lead is left": 1
       }
      },
@@ -2350,7 +2350,7 @@
      "both_ways_and_the_first_dealt_word": 0,
      "both_ways_and_three_dealt_words": 0,
      "way_1_above": 9,
-     "way_2_above": 9,
+     "way_2_above": 8,
      "way_2_joined_at_random": 8,
      "six_groups_above": 65,
      "six_groups_not_above_but_way_1_is": 0,
@@ -2375,19 +2375,19 @@
     "all": {
      "pools": 208,
      "joint": {
-      "above 0 neither way": 61,
-      "above 0 both ways": 84,
-      "above 0 one way only": 63
+      "above 0 neither way": 62,
+      "above 0 both ways": 80,
+      "above 0 one way only": 66
      },
      "one_way_only": {
-      "1": 51,
-      "2": 12
+      "1": 50,
+      "2": 16
      },
      "sizes": {
       "1": {
        "no lead to read": 8,
-       "most of the lead stays": 134,
-       "cannot tell": 63,
+       "most of the lead stays": 129,
+       "cannot tell": 68,
        "most of the lead goes": 3
       },
       "2": {
@@ -2400,8 +2400,8 @@
      },
      "first_dealt_word": 31,
      "both_ways_and_the_first_dealt_word": 13,
-     "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 135,
+     "both_ways_and_three_dealt_words": 10,
+     "way_1_above": 130,
      "way_2_above": 96,
      "way_2_joined_at_random": 81,
      "six_groups_above": 184,
@@ -2415,18 +2415,18 @@
     "picked": {
      "pools": 200,
      "joint": {
-      "above 0 both ways": 84,
-      "above 0 neither way": 54,
-      "above 0 one way only": 62
+      "above 0 both ways": 80,
+      "above 0 neither way": 55,
+      "above 0 one way only": 65
      },
      "one_way_only": {
-      "1": 50,
-      "2": 12
+      "1": 49,
+      "2": 16
      },
      "sizes": {
       "1": {
-       "most of the lead stays": 134,
-       "cannot tell": 63,
+       "most of the lead stays": 129,
+       "cannot tell": 68,
        "most of the lead goes": 3
       },
       "2": {
@@ -2438,8 +2438,8 @@
      },
      "first_dealt_word": 31,
      "both_ways_and_the_first_dealt_word": 13,
-     "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 134,
+     "both_ways_and_three_dealt_words": 10,
+     "way_1_above": 129,
      "way_2_above": 96,
      "way_2_joined_at_random": 81,
      "six_groups_above": 183,
@@ -2465,34 +2465,34 @@
     "all": {
      "pools": 201,
      "joint": {
-      "above 0 both ways": 111,
+      "above 0 both ways": 113,
       "above 0 neither way": 30,
-      "above 0 one way only": 60
+      "above 0 one way only": 58
      },
      "one_way_only": {
-      "1": 46,
-      "2": 14
+      "1": 45,
+      "2": 13
      },
      "sizes": {
       "1": {
-       "most of the lead stays": 157,
+       "most of the lead stays": 158,
        "most of the lead goes": 1,
-       "cannot tell": 42,
+       "cannot tell": 41,
        "no lead to read": 1
       },
       "2": {
-       "most of the lead goes, and a lead is left": 40,
-       "most of the lead stays": 85,
-       "most of the lead goes": 65,
-       "cannot tell": 10,
+       "most of the lead goes, and a lead is left": 42,
+       "most of the lead stays": 84,
+       "most of the lead goes": 63,
+       "cannot tell": 11,
        "no lead to read": 1
       }
      },
      "first_dealt_word": 22,
      "both_ways_and_the_first_dealt_word": 11,
-     "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 157,
-     "way_2_above": 125,
+     "both_ways_and_three_dealt_words": 9,
+     "way_1_above": 158,
+     "way_2_above": 126,
      "way_2_joined_at_random": 104,
      "six_groups_above": 189,
      "six_groups_not_above_but_way_1_is": 6,
@@ -2505,32 +2505,32 @@
     "picked": {
      "pools": 200,
      "joint": {
-      "above 0 both ways": 111,
+      "above 0 both ways": 113,
       "above 0 neither way": 29,
-      "above 0 one way only": 60
+      "above 0 one way only": 58
      },
      "one_way_only": {
-      "1": 46,
-      "2": 14
+      "1": 45,
+      "2": 13
      },
      "sizes": {
       "1": {
-       "most of the lead stays": 157,
+       "most of the lead stays": 158,
        "most of the lead goes": 1,
-       "cannot tell": 42
+       "cannot tell": 41
       },
       "2": {
-       "most of the lead goes, and a lead is left": 40,
-       "most of the lead stays": 85,
-       "most of the lead goes": 65,
-       "cannot tell": 10
+       "most of the lead goes, and a lead is left": 42,
+       "most of the lead stays": 84,
+       "most of the lead goes": 63,
+       "cannot tell": 11
       }
      },
      "first_dealt_word": 22,
      "both_ways_and_the_first_dealt_word": 11,
-     "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 157,
-     "way_2_above": 125,
+     "both_ways_and_three_dealt_words": 9,
+     "way_1_above": 158,
+     "way_2_above": 126,
      "way_2_joined_at_random": 104,
      "six_groups_above": 189,
      "six_groups_not_above_but_way_1_is": 6,
@@ -2556,34 +2556,34 @@
      "pools": 209,
      "joint": {
       "above 0 neither way": 80,
-      "above 0 one way only": 71,
-      "above 0 both ways": 58
+      "above 0 one way only": 73,
+      "above 0 both ways": 56
      },
      "one_way_only": {
-      "1": 55,
-      "2": 16
+      "1": 54,
+      "2": 19
      },
      "sizes": {
       "1": {
-       "cannot tell": 60,
-       "most of the lead goes": 27,
-       "most of the lead stays": 111,
-       "most of the lead goes, and a lead is left": 2,
+       "cannot tell": 62,
+       "most of the lead goes": 28,
+       "most of the lead stays": 109,
+       "most of the lead goes, and a lead is left": 1,
        "no lead to read": 9
       },
       "2": {
-       "cannot tell": 30,
-       "most of the lead goes": 97,
-       "most of the lead goes, and a lead is left": 36,
-       "most of the lead stays": 37,
+       "cannot tell": 31,
+       "most of the lead goes": 96,
+       "most of the lead goes, and a lead is left": 37,
+       "most of the lead stays": 36,
        "no lead to read": 9
       }
      },
      "first_dealt_word": 1,
      "both_ways_and_the_first_dealt_word": 0,
      "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 113,
-     "way_2_above": 74,
+     "way_1_above": 110,
+     "way_2_above": 75,
      "way_2_joined_at_random": 60,
      "six_groups_above": 175,
      "six_groups_not_above_but_way_1_is": 5,
@@ -2597,32 +2597,32 @@
      "pools": 200,
      "joint": {
       "above 0 neither way": 71,
-      "above 0 one way only": 71,
-      "above 0 both ways": 58
+      "above 0 one way only": 73,
+      "above 0 both ways": 56
      },
      "one_way_only": {
-      "1": 55,
-      "2": 16
+      "1": 54,
+      "2": 19
      },
      "sizes": {
       "1": {
-       "cannot tell": 60,
-       "most of the lead goes": 27,
-       "most of the lead stays": 111,
-       "most of the lead goes, and a lead is left": 2
+       "cannot tell": 62,
+       "most of the lead goes": 28,
+       "most of the lead stays": 109,
+       "most of the lead goes, and a lead is left": 1
       },
       "2": {
-       "cannot tell": 30,
-       "most of the lead goes": 97,
-       "most of the lead goes, and a lead is left": 36,
-       "most of the lead stays": 37
+       "cannot tell": 31,
+       "most of the lead goes": 96,
+       "most of the lead goes, and a lead is left": 37,
+       "most of the lead stays": 36
       }
      },
      "first_dealt_word": 1,
      "both_ways_and_the_first_dealt_word": 0,
      "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 113,
-     "way_2_above": 74,
+     "way_1_above": 110,
+     "way_2_above": 75,
      "way_2_joined_at_random": 60,
      "six_groups_above": 175,
      "six_groups_not_above_but_way_1_is": 5,
@@ -2647,25 +2647,25 @@
     "all": {
      "pools": 288,
      "joint": {
-      "above 0 neither way": 228,
-      "above 0 one way only": 47,
-      "above 0 both ways": 13
+      "above 0 neither way": 224,
+      "above 0 one way only": 53,
+      "above 0 both ways": 11
      },
      "one_way_only": {
-      "1": 31,
-      "2": 16
+      "1": 36,
+      "2": 17
      },
      "sizes": {
       "1": {
-       "most of the lead goes": 85,
-       "most of the lead stays": 41,
+       "most of the lead goes": 84,
+       "most of the lead stays": 43,
        "no lead to read": 88,
-       "cannot tell": 73,
-       "most of the lead goes, and a lead is left": 1
+       "cannot tell": 71,
+       "most of the lead goes, and a lead is left": 2
       },
       "2": {
-       "most of the lead goes": 149,
-       "most of the lead goes, and a lead is left": 14,
+       "most of the lead goes": 150,
+       "most of the lead goes, and a lead is left": 13,
        "no lead to read": 88,
        "cannot tell": 22,
        "most of the lead stays": 15
@@ -2674,11 +2674,11 @@
      "first_dealt_word": 2,
      "both_ways_and_the_first_dealt_word": 0,
      "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 44,
-     "way_2_above": 29,
+     "way_1_above": 47,
+     "way_2_above": 28,
      "way_2_joined_at_random": 31,
      "six_groups_above": 115,
-     "six_groups_not_above_but_way_1_is": 7,
+     "six_groups_not_above_but_way_1_is": 8,
      "mean_L0": 0.013509691428512716,
      "mean_L1": {
       "1": 0.004613138003831553,
@@ -2688,24 +2688,24 @@
     "picked": {
      "pools": 200,
      "joint": {
-      "above 0 neither way": 142,
-      "above 0 one way only": 45,
-      "above 0 both ways": 13
+      "above 0 neither way": 138,
+      "above 0 one way only": 51,
+      "above 0 both ways": 11
      },
      "one_way_only": {
-      "1": 29,
-      "2": 16
+      "1": 34,
+      "2": 17
      },
      "sizes": {
       "1": {
-       "most of the lead goes": 85,
-       "most of the lead stays": 41,
-       "cannot tell": 73,
-       "most of the lead goes, and a lead is left": 1
+       "most of the lead goes": 84,
+       "most of the lead stays": 43,
+       "cannot tell": 71,
+       "most of the lead goes, and a lead is left": 2
       },
       "2": {
-       "most of the lead goes": 149,
-       "most of the lead goes, and a lead is left": 14,
+       "most of the lead goes": 150,
+       "most of the lead goes, and a lead is left": 13,
        "cannot tell": 22,
        "most of the lead stays": 15
       }
@@ -2713,11 +2713,11 @@
      "first_dealt_word": 1,
      "both_ways_and_the_first_dealt_word": 0,
      "both_ways_and_three_dealt_words": 0,
-     "way_1_above": 42,
-     "way_2_above": 29,
+     "way_1_above": 45,
+     "way_2_above": 28,
      "way_2_joined_at_random": 31,
      "six_groups_above": 114,
-     "six_groups_not_above_but_way_1_is": 5,
+     "six_groups_not_above_but_way_1_is": 6,
      "mean_L0": 0.017181179335240323,
      "mean_L1": {
       "1": 0.008116450526196372,
