@@ -3,6 +3,16 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — How large a pool must be before the stricter shuffle test can say anything (D69)
+
+Review r72 asked for a table that tells other teams how many failures they need. D69 makes it, on made-up pools only. The test is the "matched deal": it hands the failing pairs of routes out to the failure types again at random, trades only pairs that failed equally often, and asks whether the real lead is larger than most of the dealt ones. The plan was committed before the program and the run.
+
+**The answer.** Call it a 30% link when 30% of the failing drives have a description that names their failure type. With six traffic seeds the test needs 32 to 40 failing pairs to find such a link in 80% of tries. A pool of UniAD's size gives no reading at all in 88% of tries. A pool of H29's shape finds a 30% link in 53% of tries, so a missing yes there would show little. Both predictions of the plan hold, but the one about UniAD was nearly known from D67.
+
+**What the second reader found.** The counts agree with a second program on all 88 shapes. But the first report did not say that each drive's description names the type on its own. The six drives of one pair show the same road and object, so their descriptions may agree. If they name the type all together or not at all, a 30% link needs 40 to 80 pairs, and more traffic seeds help little. Nobody has measured which case is nearer to real captions, so the report prints both tables. D67's report now carries the same warning.
+
+**What it means.** Fail2Drive has at most 20 pairs for two failure types, so a stronger test needs new roads. The table is not in the mock paper yet. It goes in together with the other new evidence, before the next round of referees. The report is `results/h21/d69-smallest-usable-test/report.md`.
+
 ## 2026-12-28 — The mock paper takes in the wording points of review r72, and one example turns out weaker
 
 Review r72 listed twelve points that text alone can repair (concerns 517 to 528). One agent edited the mock paper and a second one compared every changed sentence with its source. **No score, interval or locked word changed. The paper has 37 pages (35 before), and its main text still ends on page 9.** The two new pages hold settings, licences, computing cost and wider effects.

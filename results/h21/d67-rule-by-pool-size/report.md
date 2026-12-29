@@ -98,6 +98,8 @@ At SimLingo's failure level and real size, a clean list gives 4% and 6% (7 types
 
 ## Real links
 
+**Added 2026-12-28 23:53 PST, from D69's check.** In these pools each failing drive has its own 30% chance to name its type, also among the six drives of one pair. If all drives of a pair name it together or not at all, the matched deal finds a 30% link less often: 66% of tries instead of about 90% at SimLingo's test-pool size, and 31% instead of 53% at H29's. Which case is nearer to real captions was not measured. See `results/h21/d69-smallest-usable-test/report.md`. No number below changes.
+
 600 tries each. In column E only the captions have a link (30% of the failing drives with the object name their type), and the rival has 4 wasted places. In column F both lists have the same link. A cell of F gives tries that name the captions, then the rival.
 
 | Types | Pairs | Failing drives | E: the rule | E: both parts taken off | F: 0 wasted | F: 1 wasted |
