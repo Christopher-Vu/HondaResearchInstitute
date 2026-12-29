@@ -185,12 +185,40 @@ def test_a_missing_or_broken_file_of_the_log_costs_nothing(copies, few, capsys):
     assert stopped[2].startswith("UniAD: stopped, D75 prints nothing for this pool. ") and "the record has 0.999" in stopped[2]
 
 
+@pytest.mark.parametrize("name", ["TF++", "UniAD"])
+def test_the_second_program_gives_the_same_leads(copies, name):
+    """second.py was written from the plan before run.py was opened, and shares no code with it."""
+    spec = importlib.util.spec_from_file_location("d75_second", REPO / "results/h21/d75-log-rival-test-pools/second.py")
+    second = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(second)
+    files, log = trial.every_file(*copies[:2])[name], run.log_files(*copies[:2])[name][0]
+    mine = second.Read({"manifest": files["manifest"], "routes": files["routes"], "keep": files["keep"], "caption": files[run.ROW], "log": log,
+                        "texts": files["texts"], "pool": files["pool"], "mapping": files["mapping"]}).leads()
+    made, _ = d73.read_made(name, files)
+    lists = run.lists_of(made, run.stored_kinds(log))
+    with d73.places_kept():
+        board = d73.Board(made.bench)
+        theirs = {key: d72.summary(board.lead(form)) for key, form in lists.forms.items()}
+    pairs = {"printed": run.PRINTED, "way 1": WAY_1, "way 2": WAY_2} | ({"same failures": run.SAME_FAILURES} if name == "TF++" else {})
+    assert set(theirs) == set(pairs.values()) and ("same failures" in mine) == (name == "TF++")
+    for key, their in pairs.items():
+        assert np.allclose(mine[key], (theirs[their]["point"], *theirs[their]["interval"]), rtol=0, atol=1e-9), key
+
+
+def test_the_logs_last_cut_shows_each_of_its_groups_also_with_four():
+    """The second reader's note: behaviour's recipe has no cut into four, and without it two of the four groups would never stand alone."""
+    ids, separate = list("12345678"), [["1", "2"], ["3", "4"], ["5", "6"], ["7", "8"]]
+    table = np.repeat(np.array([[1, 0, 0, 0], [1, 1, 0, 0], [0, 0, 1, 0], [0, 0, 1, 1]], float), 2, axis=0)
+    nested = [sorted(group) for group in run.nested_log(separate, table, ids)]
+    assert all(group in nested for group in separate) and ["1", "2", "3", "4"] in nested and len(nested) == 6
+
+
 def test_a_list_with_a_fault_that_the_gate_misses_does_not_serve():
     """Second reader: with an empty group, a drive named twice, a route from elsewhere or a drive left out, the leads can still agree to three decimals."""
     known, scored = set("123456789"), list("123456")
     assert run.fault_of(KINDS, known, scored) is None  # 7 fails too and is not scored, as on TF++
-    faults = [run.fault_of([*KINDS, more], known, scored) for more in (("y", []), ("y", ["1", "1"]), ("y", ["0"]))] + [run.fault_of(KINDS, known, [*scored, "8"])]
-    assert ["empty" in faults[0], "twice" in faults[1], "does not have" in faults[2], "leaves out" in faults[3]] == [True] * 4
+    faults = [run.fault_of([*KINDS, more], known, scored) for more in (("y", []), ("y", ["1", "1"]), ("y", ["0"]), ("x", ["1"]))] + [run.fault_of(KINDS, known, [*scored, "8"])]
+    assert ["empty" in faults[0], "twice" in faults[1], "does not have" in faults[2], "one name" in faults[3], "leaves out" in faults[4]] == [True] * 5
     board = SimpleNamespace()
     made, lists = SimpleNamespace(ids=scored), {"stored": KINDS[1:], "features": KINDS}
     with pytest.MonkeyPatch.context() as patched:
