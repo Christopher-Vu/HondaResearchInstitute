@@ -32,6 +32,7 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{graphicx}
 \usepackage{wrapfig}
 \usepackage{needspace}
@@ -386,6 +387,62 @@ UniAD & The blind model & 1{,}198 & 837 & 2 & No (one other seed screened) \\
 \end{tabular}
 \end{table}
 
+% review 2026-12-28 r72, layout: Table 2 stands here in the source so that it lands on the page where Section 3 names the rows
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The eight rows, which differ in more than the signal they read. Shape: \emph{separate} groups share no drive, \emph{nested} ones lie inside each
+other because one tree is cut several times, and \emph{overlapping} ones can share drives. Runs: how often the grouping ran. Seen: the failures grouped; \textsuperscript{a}on TF++ only those that repeat. The finalists were frozen on SimLingo before either
+held-out model (TF++, then UniAD) was read. B3-behaviour is the pre-registered primary rival;
+% review 2026-12-23 r46 fix, concern 292: "uses no information a deployed car lacks" was too strong: the row counts CARLA's infractions (b3_behaviour.py:7, :11, :58-60), which the abstract calls the simulator's log; that a fleet logs them is the plan's assumption (docs/prd-discovery-sprint.md, 3.1, "signals a real fleet logs ... and the infraction types it incurred"; docs/prereg-fail2drive.md:131-135)
+its infraction counts are the simulator's. On TF++ and UniAD, m23, m40 and B7-pool
+read the query the controller acts on (on UniAD the ego query, not
+\code{query-mean}'s track queries), at SimLingo's relative depth.}
+% review 2026-12-10 r16 fix (d), concern 96 follow-up: on UniAD m23 reads the planning head's ego query (transfer-spec.md:19-22, :29-30) while query-mean reads the track queries (docs/prereg-views.md:101); "query" named different tokens in the two rows
+% design: transfer mapping fixed before TF++ was read: site driving_queries on every model (TF++ the decoder's checkpoint query, last join call; UniAD the planning head's ego query), layer by relative depth f = L/23, every step fit on the held-out model's own pool; B7-pool's dictionary at fraction 10/23 (docs/research/experiments/f2d-dev-simlingo/transfer-spec.md:19-22, :29-34, :46-48, :56; uniad_read.sh:13, :130-134, :139-140 run it so on UniAD); review 2026-12-10 r15 fix (c), concern 96: Table 1 named only SimLingo's layer, and no line said how the finalists run on the other two models
+\label{tab:methods}
+% design: every entry (docs/paper/methods.tex, Rivals, The two finalists; docs/prereg-views.md, Rows, The caption row) -- tag reused from ../main.tex
+% design: 4 frames, 1 s apart, 6 runs, at most 10 modes, 12.5 s window (docs/prereg-views.md, The caption row; Rows)
+% review 2026-12-28 r72, concern 522: the four columns Window, Shape, Runs and Seen are new. design: caption, 4 frames, 6 independent runs, each drive once (docs/prereg-views.md, The caption row; f2d-views-caption/protocol.md,
+% "0 repeats"); window rows and finalists, cuts 2, 3, 5, 6, ... of one Ward tree, one seeded run (cache_methods.py, axes_from; f2d-unpooled/uniad_read.sh; pool_axes.py joins m23's and m40's two trees);
+% B3-behaviour, the last 6 captured frames, about 1.5 s, and the whole drive (b3_behaviour.py, docstring and Audit note); B3-infraction, one group per infraction type seen, so a drive with two types is in two groups
+% (b3_infractions.py); B7-pool, every captured frame of a drive, one dictionary (seed 0), and a group is each failing drive in which its latents fire (src/discovery/dev_eval.py, read_frames and sae_methods;
+% src/baselines/activation_stats.py, points 6 and 7; transfer-spec.md, B7-pool); Seen: on TF++ the caption row grouped the 230 failures of the pairs that repeated (f2d-views-caption/protocol.md, TF++), and every other row's
+% groups were fit on the full pool and only scored on the same routes (f2d-views-caption/score_tfpp.sh, --restrict; heldout.sh)
+\begin{tabular}{@{}L{0.12\linewidth}L{0.335\linewidth}L{0.108\linewidth}L{0.172\linewidth}L{0.08\linewidth}L{0.047\linewidth}L{0.044\linewidth}@{}}
+\toprule
+Row & What it reads & Window & How it groups & Shape & Runs & Seen \\
+\midrule
+% cite audit r53: www.anthropic.com/news/claude-opus-5-5 (one redirect to /claude-opus-5-5, HTTP 200, fetched 2026-12-27): "Introducing Claude Opus 5.5", "Published Sep 22, 2026", "developers can get started with claude-opus-5-5"; its benchmark table gives Opus 5.5 89.0% on "Visual chart recognition" (Chartography); the H28 runs send the frames as images (docs/research/experiments/h28-fresh-captions/caption.py:78) to claude-opus-5-5 (results/h28/records/describe.json and round2/records/describe.json, "model")
+\code{caption} & Front-camera frames, described by an outside vision-language model (Claude
+  Opus~5.5~\citep{anthropic2026opus55}) & Last 4 frames, 1\,s apart &
+  At most 10 modes, by the same model, largest first & Separate & 6 & All\textsuperscript{a} \\
+  % review 2026-12-23 r47, concern 300: the score reads axis order, and the caption row's order was not given: "Axes are a run's modes, largest first, top 10" (docs/prereg-views.md, Captioner)
+% review 2026-12-10 r16 cut: "the score is the median over runs" dropped here; the Intervals paragraph says it (docs/prereg-views.md:129; r19 pointer fix, cite audit r13 open item 2)
+\code{query-mean} & Mean of the query tokens (SimLingo driving queries, TF++ decoder
+  tokens, UniAD track queries) & Last 12.5\,s & m03 & Nested & 1 & All \\
+% consistency r19 (2026-12-28): "the 50-frame (12.5\,s) approach window" above and "the same way" here gave SimLingo's img-mean row 50 frames; it is the unpooled experiment's llm10-mean, "m03 on the 25-frame, 12.5 s approach window" (f2d-unpooled/uniad_read.sh, comment on the image sites; f2d-views-caption/score_simlingo.sh, IMG; unpooled_methods.py, WINDOW = 25); every other window row uses the 50-frame cache; the frame counts are in Appendix E now
+\code{img-mean} & Mean of the image tokens (a SimLingo language-model layer, the TF++
+  fused backbone grid, UniAD's last bird's-eye-view grid) & Last 12.5\,s & m03 & Nested & 1 & All \\
+% design: m23 = m03 on the 50-frame window at L8 plus the whole-route summary at L8; m40 = the window at L8 with PCA 64 plus the whole-route summary at L20 (docs/paper/methods.tex:114-124, from docs/prereg-fail2drive.md section 9); SimLingo has 24 layers (docs/JOURNAL.md, discovery sprint cache pass, "all 24 layers"); review 2026-12-09 r8 fix (d), concern 48
+% review 2026-12-20 r40 fix (c), concern 247 (code audit r32 item 2): pool_axes.py takes the two lists in turn (window first for m23 and m40) and skips an axis whose Jaccard with one already kept is 0.8 or more, stopping at 10; on H21b m23 skips 4 near-copies of its first axis (166, 159, 154, 139 routes) and m40 skips 5 (results/h21/code-audit-20261220-r32.md, Method claims, m23 row); "the two ranked lists merged" did not say how
+m23, finalist & SimLingo driving queries at layer 8 of 24, averaged over each window & Last 12.5\,s; whole drive & m03 on each window & Nested, 2 trees & 1 & All \\
+m40, finalist & As m23, but 64 components for the last 12.5\,s and layer 20 for
+  the whole drive & As m23 & As m23 & Nested, 2 trees & 1 & All \\
+% review 2026-12-10 r16 fix (d), concern 98: whole-route features are mean speed, share of frames below 0.5 m/s and log step count; acceleration only in the last 6 frames (b3_behaviour.py:7-10, :38-41); B3-infraction adds an axis for failing routes with no recorded infraction and ranks axes by size (b3_infractions.py:6-7)
+% consistency r19 (2026-12-28), second reader: duration (log of the frame count) added, the third whole-route feature (b3_behaviour.py, kinematics())
+B3-behaviour & Logged speed and acceleration near the end, route
+  speed and duration, and infraction counts & Last 1.5\,s; whole drive & Ward tree cut as in m03 & Nested & 1 & All \\
+% review 2026-12-20 r40 fix (c), concern 247 (code audit r32 item 3): the "none" axis rule is right, but on H21b, both H27 pools and the stored SimLingo test-pool file every failing route has at least one infraction, so that axis is never formed (results/h21/code-audit-20261220-r32.md, Method claims, B3-infraction row); TF++ and UniAD not checked
+% review 2026-12-20 r42, concern 259 (tag only; D40 decision): D40 (results/h21/test-pool-local-checks/, post hoc, descriptive; protocol f9993b4b 2026-12-20 10:52 PT before run.py d4748a59) reran the frozen b3_infractions.py on the SimLingo test pool's routes.jsonl and rebuilt the stored rescore-final/simlingo/b3_infraction.json axis lists exactly; its none axis has 0 of 357 failing routes (results/h21/test-pool-local-checks/report.md, Answer and Numbers; results.json); so "(empty on SimLingo)" now rests on a check of the test pool, not only the stored file; D40 is a source tag here, not a printed post hoc check: it scores nothing, changes no printed value or reading, and reproduces a stored file, like rescore-final, which is not counted either (Section 6's tag); the count stays as it is for D40
+B3-infraction & The infraction log (on SimLingo every failure has an entry) & Whole drive & One per type, one for none, largest first & Overlap & 1 & All \\
+B7-pool & Statistics of a sparse dictionary's latents on the queries, after
+  Dr.~VLA~\citep{swann2026sparse} & Whole drive & Latents ranked as a failure signal & Overlap & 1 & All \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{Models and what was blind.}
 % cite audit r49 (2026-12-26), full text (export.arxiv.org/pdf/2503.09594v1), text unchanged, supported: Fig. 1 caption, p. 1, "SimLingo is a vision-language-action model unifying the tasks of autonomous driving, vision-language understanding and language-action alignment"; Sec. 1, p. 1, "Our model SimLingo is based on a vision language model (VLM)"; Fig. 2 caption, p. 3, an LLM "which we finetune with LoRA to predict language and actions" (results/h21/cite-audit-20261226-r49.md)
 Table~\ref{tab:models} lists the models. SimLingo~\citep{Renz2025cvpr} is a vision-language-action model,
@@ -484,59 +541,6 @@ at least 325 when it stopped; none added later entered this
 comparison. Appendix~\ref{app:inflation} says how they were chosen.
 % measured: $6.30 at the interim read for 552 descriptions and its grouping runs (docs/JOURNAL.md, 2026-11-22), $1.93 for the final read's 285 descriptions (docs/research/comparison-table.md:21-22); 552 + 285 = 837; the final grouping runs' cost is not recorded (checklist, compute); review 2026-12-28 r71, concern 498
 Describing UniAD's 837 failures, with the interim read's grouping, cost about \$8 in model calls (checklist, item~8).
-
-\begin{table}[t]
-\centering
-\small
-\caption{The eight rows. The finalists were frozen on SimLingo before either
-held-out model (TF++, then UniAD) was read. B3-behaviour is the pre-registered primary rival;
-% review 2026-12-23 r46 fix, concern 292: "uses no information a deployed car lacks" was too strong: the row counts CARLA's infractions (b3_behaviour.py:7, :11, :58-60), which the abstract calls the simulator's log; that a fleet logs them is the plan's assumption (docs/prd-discovery-sprint.md, 3.1, "signals a real fleet logs ... and the infraction types it incurred"; docs/prereg-fail2drive.md:131-135)
-its infraction counts are the simulator's. On TF++ and UniAD, m23, m40 and B7-pool
-read the query the controller acts on (on UniAD the ego query, not
-\code{query-mean}'s track queries), at SimLingo's relative depth.}
-% review 2026-12-10 r16 fix (d), concern 96 follow-up: on UniAD m23 reads the planning head's ego query (transfer-spec.md:19-22, :29-30) while query-mean reads the track queries (docs/prereg-views.md:101); "query" named different tokens in the two rows
-% design: transfer mapping fixed before TF++ was read: site driving_queries on every model (TF++ the decoder's checkpoint query, last join call; UniAD the planning head's ego query), layer by relative depth f = L/23, every step fit on the held-out model's own pool; B7-pool's dictionary at fraction 10/23 (docs/research/experiments/f2d-dev-simlingo/transfer-spec.md:19-22, :29-34, :46-48, :56; uniad_read.sh:13, :130-134, :139-140 run it so on UniAD); review 2026-12-10 r15 fix (c), concern 96: Table 1 named only SimLingo's layer, and no line said how the finalists run on the other two models
-\label{tab:methods}
-% design: every entry (docs/paper/methods.tex, Rivals, The two finalists; docs/prereg-views.md, Rows, The caption row) -- tag reused from ../main.tex
-% design: 4 frames, 1 s apart, 6 runs, at most 10 modes, 12.5 s window (docs/prereg-views.md, The caption row; Rows)
-\begin{tabular}{@{}p{0.15\linewidth}p{0.46\linewidth}p{0.33\linewidth}@{}}
-\toprule
-Row & What it reads & How it groups \\
-\midrule
-% cite audit r53: www.anthropic.com/news/claude-opus-5-5 (one redirect to /claude-opus-5-5, HTTP 200, fetched 2026-12-27): "Introducing Claude Opus 5.5", "Published Sep 22, 2026", "developers can get started with claude-opus-5-5"; its benchmark table gives Opus 5.5 89.0% on "Visual chart recognition" (Chartography); the H28 runs send the frames as images (docs/research/experiments/h28-fresh-captions/caption.py:78) to claude-opus-5-5 (results/h28/records/describe.json and round2/records/describe.json, "model")
-\code{caption} & The last 4 front-camera frames before each failure, 1\,s
-  apart, described by an outside vision-language model (Claude
-  Opus~5.5~\citep{anthropic2026opus55}) &
-  6 independent runs of the same model sort the descriptions into at most 10
-  modes, ranked largest first \\
-  % review 2026-12-23 r47, concern 300: the score reads axis order, and the caption row's order was not given: "Axes are a run's modes, largest first, top 10" (docs/prereg-views.md, Captioner)
-% review 2026-12-10 r16 cut: "the score is the median over runs" dropped here; the Intervals paragraph says it (docs/prereg-views.md:129; r19 pointer fix, cite audit r13 open item 2)
-\code{query-mean} & The query tokens (SimLingo driving queries, TF++ decoder
-  tokens, UniAD track queries), averaged over the 12.5\,s approach window & m03 \\
-% consistency r19 (2026-12-28): "the 50-frame (12.5\,s) approach window" above and "the same way" here gave SimLingo's img-mean row 50 frames; it is the unpooled experiment's llm10-mean, "m03 on the 25-frame, 12.5 s approach window" (f2d-unpooled/uniad_read.sh, comment on the image sites; f2d-views-caption/score_simlingo.sh, IMG; unpooled_methods.py, WINDOW = 25); every other window row uses the 50-frame cache; the frame counts are in Appendix E now
-\code{img-mean} & The image tokens (a SimLingo language-model layer, the TF++
-  fused backbone grid, UniAD's last bird's-eye-view grid), averaged the same
-  way & m03 \\
-% design: m23 = m03 on the 50-frame window at L8 plus the whole-route summary at L8; m40 = the window at L8 with PCA 64 plus the whole-route summary at L20 (docs/paper/methods.tex:114-124, from docs/prereg-fail2drive.md section 9); SimLingo has 24 layers (docs/JOURNAL.md, discovery sprint cache pass, "all 24 layers"); review 2026-12-09 r8 fix (d), concern 48
-% review 2026-12-20 r40 fix (c), concern 247 (code audit r32 item 2): pool_axes.py takes the two lists in turn (window first for m23 and m40) and skips an axis whose Jaccard with one already kept is 0.8 or more, stopping at 10; on H21b m23 skips 4 near-copies of its first axis (166, 159, 154, 139 routes) and m40 skips 5 (results/h21/code-audit-20261220-r32.md, Method claims, m23 row); "the two ranked lists merged" did not say how
-m23 (finalist) & SimLingo driving queries at layer 8 of 24, over the approach
-  window and over the whole route & m03 on each, alternated, skipping
-  near-copies (Jaccard $\geq 0.8$) \\
-m40 (finalist) & As m23, with 64 components for the window and layer 20 for
-  the whole-route mean & As m23 \\
-% review 2026-12-10 r16 fix (d), concern 98: whole-route features are mean speed, share of frames below 0.5 m/s and log step count; acceleration only in the last 6 frames (b3_behaviour.py:7-10, :38-41); B3-infraction adds an axis for failing routes with no recorded infraction and ranks axes by size (b3_infractions.py:6-7)
-% consistency r19 (2026-12-28), second reader: duration (log of the frame count) added, the third whole-route feature (b3_behaviour.py, kinematics())
-B3-behaviour & Logged speed and acceleration near the end, route
-  speed and duration, and infraction counts & Ward tree cut as in m03 \\
-% review 2026-12-20 r40 fix (c), concern 247 (code audit r32 item 3): the "none" axis rule is right, but on H21b, both H27 pools and the stored SimLingo test-pool file every failing route has at least one infraction, so that axis is never formed (results/h21/code-audit-20261220-r32.md, Method claims, B3-infraction row); TF++ and UniAD not checked
-% review 2026-12-20 r42, concern 259 (tag only; D40 decision): D40 (results/h21/test-pool-local-checks/, post hoc, descriptive; protocol f9993b4b 2026-12-20 10:52 PT before run.py d4748a59) reran the frozen b3_infractions.py on the SimLingo test pool's routes.jsonl and rebuilt the stored rescore-final/simlingo/b3_infraction.json axis lists exactly; its none axis has 0 of 357 failing routes (results/h21/test-pool-local-checks/report.md, Answer and Numbers; results.json); so "(empty on SimLingo)" now rests on a check of the test pool, not only the stored file; D40 is a source tag here, not a printed post hoc check: it scores nothing, changes no printed value or reading, and reproduces a stored file, like rescore-final, which is not counted either (Section 6's tag); the count stays as it is for D40
-B3-infraction & The infraction log & One group per type and one for none
-  (empty on SimLingo), largest first \\
-B7-pool & Statistics of a sparse dictionary's latents on the queries, after
-  Dr.~VLA~\citep{swann2026sparse} & Latents ranked as a failure signal \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \paragraph{Score.}
 % design: k = 1..10 (docs/paper/methods.tex, Rank-averaged best match) -- tag reused from ../main.tex
