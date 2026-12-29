@@ -3,6 +3,24 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-28 — The poster, the research page and the side draft now say what the mock paper says
+
+Review r71 changed the mock paper and listed the places where our other texts said less than it does. This session closed that list. **No new analysis was run and no score changed.** Every number comes from the mock paper or from a stored result file.
+
+**What the three texts now say.**
+
+- **The question is not settled.** On UniAD, the blind model, a plain average of the model's own signals scores as high as the language model's descriptions of the camera pictures (0.078 and 0.077).
+- **Retraining passed its test on neither planner.** TransFuser++ failed 7.7 points less after training on scenarios from the description groups, and 6.2 points less after training on ordinary data. Nobody has computed a range for the difference between those two, so we no longer write "about as much".
+- **Behaviour is not shown to beat random groups on UniAD.** It does beat them on SimLingo. We no longer call it "a rival that works".
+- **Only rounding decides one chance check,** the one for the descriptions on pedestrians in the road. The page used to say that they just miss the bar.
+- The poster's first figure marks the score of random groups, as the paper's does.
+
+**A second reader checked every changed sentence** and found no wrong number. It shortened the page's headline, put "added afterwards" back where a cut had dropped it, and corrected "rests on one failure type" to "much of that is one failure type" for the second fresh-seed test of the search finalist m23. In the side draft's abstract it added that TransFuser++ was retrained too.
+
+**Checked.** The poster is one page and no text leaves its box. The page was viewed at desktop and phone width, with no sideways scrolling and no console errors. The side draft has 9 pages.
+
+**Left open.** The work is on branch `app/align71`; it is not pushed or deployed. The poster still does not say that on no single model do we show the descriptions above the simulator's own log of rule breaks. The paper says it, but the poster has no room unless something else goes.
+
 ## 2026-12-28 — Three referees read the mock paper: 3, 4 and 4 of 10, and the paper now says that the question is open
 
 Three agents read the mock paper without seeing each other or our earlier reviews: one who does not know driving, one statistician, and one who builds driving systems. They gave it **3, 4 and 4 of 10**. A fourth agent, this session, checked every point against the files and then edited the text.
