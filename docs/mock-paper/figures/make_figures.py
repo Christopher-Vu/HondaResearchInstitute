@@ -116,8 +116,15 @@ def row_color(row: str) -> str:
     return ACCENT if row == "caption" else INK
 
 
+def random_floors() -> dict[str, float]:
+    floors = json.loads(CHANCE.read_text())
+    return {"SimLingo": floors["simlingo"]["null2"]["best_size_mean"],
+            "UniAD": floors["uniad"]["null2"]["best_size_mean"]}
+
+
 def forest() -> None:
-    fig, axes = plt.subplots(1, 4, figsize=(6.75, 2.15), sharey=True)
+    floor = random_floors()  # TF++ and the pooled score have none
+    fig, axes = plt.subplots(1, 4, figsize=(6.75, 2.35), sharey=True)
     for ax, (model, cells) in zip(axes, FOREST.items()):
         ax.axvline(0, color=MUTED, lw=0.6, zorder=0)
         for y, (row, cell) in enumerate(zip(ROWS, cells)):
@@ -126,11 +133,14 @@ def forest() -> None:
             color = row_color(row)
             ax.plot([low, high], [y, y], color=color, lw=1.1, solid_capstyle="butt")
             ax.plot(estimate, y, "o", ms=3.6, color=color, mfc=color if excludes_zero else "white", mew=1.0)
+        name = model.removesuffix(" (blind)")
+        if name in floor:
+            ax.plot(floor[name] - as_float(ABSOLUTE[name]["B3-behaviour"]), len(ROWS), "^", ms=4, color=INK, mew=0)
         ax.set_title(model, fontsize=9, color=INK)
         ax.set_xlim(-0.12, 0.17)
         ax.set_xticks([-0.1, 0, 0.1])
         ax.tick_params(length=2.5)
-    axes[0].set_yticks(range(len(ROWS)), ROWS)
+    axes[0].set_yticks(range(len(ROWS) + 1), ROWS + ["random groups"])
     axes[0].invert_yaxis()
     for ax in axes:
         ax.spines["left"].set_visible(ax is axes[0])
@@ -151,9 +161,7 @@ def spread_labels(ends: dict[str, float], gap: float) -> dict[str, float]:
 
 
 def transfer() -> dict[str, tuple[float, float]]:
-    floors = json.loads(CHANCE.read_text())
-    floor = {"SimLingo": floors["simlingo"]["null2"]["best_size_mean"],
-             "UniAD": floors["uniad"]["null2"]["best_size_mean"]}
+    floor = random_floors()
     fig, ax = plt.subplots(figsize=(3.25, 2.6))
     ax.plot([-0.08, 1], [1, 1], color=MUTED, lw=0.6, ls=(0, (3, 2)), zorder=0)
     tuned = {"m23", "m40"}
