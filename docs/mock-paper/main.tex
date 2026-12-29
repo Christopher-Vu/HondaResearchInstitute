@@ -71,11 +71,14 @@ routes and three driving models. Two were used to develop methods, and the test
 pool of the third, UniAD, stayed blind until a pre-registered read.
 % measured: 1,198 routes, 837 failing, caption +0.048 [0.010, 0.114] on UniAD primary (docs/research/comparison-table.md, Final UniAD read)
 % fact check 2026-12-24: B3-infraction +0.015 [0.002, 0.042] also ranks above behaviour on UniAD primary (comparison-table.md, Final UniAD read, row B3-infraction); "the only row" was wrong
+The question is not settled.
 On UniAD (1{,}198 routes, 837 failing) a pre-registered caption row ranks above
 behaviour, at $+0.048$ $[0.010, 0.114]$, and of the other rows only the
 infraction log does, by a small margin. The caption row groups
 descriptions of camera frames, not activations. No activation method is shown
-to rank above behaviour, though the ties allow sizeable leads. A check added
+% review r71, concern 485, measured: query-mean 0.078, caption 0.077 (results/h21/chance-floor/report.md, section C)
+to rank above behaviour, though a plain average of UniAD's own queries scores as
+high as the caption row (0.078 against 0.077). A check added
 after the read finds that, on UniAD, behaviour scores no better than random
 groups, no row clearly beats them, and
 % fact check 2026-12-24: "because" cut; results/h21/chance-floor/report.md states no cause
@@ -84,8 +87,10 @@ independent rescore. In a separate pre-registered test, PlanT~2.0 was retrained
 on scenarios written from the caption row's failure groups.
 % measured: 88.0% vs 87.1%, +1.0 points [-4.1, 8.0], p 0.43 (results/closed-loop/score-P.json)
 On its 34 targeted routes it failed 87.1\% of drives against the released
-model's 88.0\%, a difference of $+1.0$ points $[-4.1, 8.0]$. Retraining on the
-found failures did not measurably help.
+model's 88.0\%, a difference of $+1.0$ points $[-4.1, 8.0]$.
+% review r71, concern 496, measured: A0 - A2 +7.65, p 0.027 against 0.025; A0 - A1 +6.17 (results/closed-loop/score-T.json, holm.json)
+TransFuser++ failed 7.7 points less, missing the corrected level, and 6.2 points
+less with generic data (no interval compares them).
 \end{abstract}
 
 \section{Question and design}
@@ -111,8 +116,10 @@ counts as a known failure type when the pre-registered rule admits it.
 % design: 1.5x ratio, at least 5 failing generalisation routes (docs/prereg-views.md, Units, metric and intervals)
 The rule admits a type when its generalisation routes fail at least 1.5 times as
 often as their base twins, with at least 5 failing generalisation routes. The
-\emph{primary units} are the admitted types without Wall. Wall is reported
-beside them because on development data the finalists gained mostly through it.
+% review r71, second reader: "because" cut; Wall is out by name, as a ceiling control (docs/prereg-views.md, Primary units)
+\emph{primary units} leave out Wall by name, not by a rule that reads outcomes,
+and Wall is reported beside them. On development data the finalists gained mostly
+through it.
 
 \paragraph{Three models.}
 SimLingo~\cite{Renz2025cvpr} and TransFuser++~\cite{jaeger2023hidden,zimmerlin2024hidden}
@@ -285,7 +292,7 @@ shown again there.
 A second one on six fresh TransFuser++ seeds (H29), locked before any drive, puts
 it at $+0.093$ $[0.035, 0.146]$, on the same routes. Its locked word, ``replicates'',
 says little: post hoc, the same rule gives it in 160 of 200 tries in which the failing
-pairs are dealt at random among the failure types. Its size carries the result: a stricter deal,
+pairs are dealt at random among the failure types. No such check has run on the three test pools. Its size carries the result: a stricter deal,
 chosen after the first proved too generous, reaches it in 4 of 10{,}000 tries. That ties the lead
 to something that drives of one type share, which may be the road or the inserted object. The row
 is not shown to beat the infraction log ($+0.050$ $[-0.006, 0.094]$). Post hoc, the size of its
@@ -293,14 +300,17 @@ lead over behaviour depends on four places in behaviour's list that add almost
 nothing (two near copies and two groups of one route): without them it is $+0.048$ $[-0.033, 0.126]$.
 % review 2026-12-28 r70, concern 477, post hoc: behaviour 0.95 times the floor on UniAD (results/h21/chance-floor/report.md, section C) and 2.10 on SimLingo's test pool (dashboard/src/data/transfer.json);
 % H29 0.0719 against 0.0781 on average over matched deals and 0.0687 over the main deal (results/h29/rehearsal-check/h29-exact-deal.txt); H28 0.147 against 0.096 (results/h21/d63-dealt-units-null/report.md, section 3); TF++'s test pool has no floor
-Post hoc, behaviour is a weak rival on two of these five pools: it is at chance on UniAD
+% review r71, concern 495: "is at chance", "works" and "known to work" say more than the floor shows
+Post hoc, behaviour is a weak rival on two of these five pools: it is not shown to beat random groups on UniAD
 (Section~\ref{sec:chance}) and shows no clear link to the failure types on H29's drives. It
-works on SimLingo, where the lead is shown on the test pool and not on the fresh seeds, and
+beats them on SimLingo, where the lead is shown on the test pool and not on the fresh seeds, and
 TransFuser++'s test pool has no random floor. So only SimLingo's test pool shows a lead over a
-rival known to work.
+rival that beats its floor.
 % measured: query-mean minus caption +0.001 [-0.082, 0.082] on UniAD; -0.055 [-0.096, -0.003] pooled primary (comparison-table.md, Final UniAD read, Reading)
 On UniAD alone the caption row ties the two activation views: \code{query-mean} minus caption
-is $+0.001$ $[-0.082, 0.082]$. Pooled, it ranks above every other row. The
+is $+0.001$ $[-0.082, 0.082]$. Pooled, its recorded intervals put it above
+% review r71, concern 488: the other pooled intervals are not recorded (comparison-table.md, Final UniAD read, Reading)
+behaviour and \code{query-mean}; for the other rows only a ranking is recorded. The
 caption row reads camera frames through an outside model. It is a strong
 baseline that describes what is in view, and it says nothing about the driving
 model's internals.
@@ -364,7 +374,7 @@ The \emph{floor} is the best mean over sizes, and on UniAD's primary units it is
 0.031. It uses the read's counts alone (837 failing routes, units of 16 and 11),
 so no UniAD file was opened. Figure~\ref{fig:chance} shows every row against it.
 
-\paragraph{Behaviour sits at chance.}
+\paragraph{Behaviour is not shown to beat random groups.}
 % measured: B3-behaviour 0.029, share 0.543 at the score and 0.586 conservative (report.md, section C)
 B3-behaviour scores 0.029, and 54\% to 59\% of random draws reach that score.
 % measured: B3-infraction 0.044, share 0.124 and 0.138 (report.md, section C)
@@ -383,8 +393,10 @@ that favours chance most.
 Two comparisons sit at that bar. On the two-unit mean \code{query-mean}
 (0.078) is reached by 0.30\% of draws and the caption row (0.077) by 0.33\%.
 The sampling interval of each share contains the bar, so neither is clearly on
-one side. On PedestriansOnRoad the caption row (0.11) is reached by 0.37\%,
-and that share's interval lies just above the bar.
+one side.
+% review r71, concern 495, measured: null2_max_share 0.00153 at 0.11, 0.00371 at 0.105, the low end of its rounding (results/h21/chance-floor/chance.json)
+On PedestriansOnRoad only rounding decides for the caption row: 0.15\% of draws
+reach 0.11 and 0.37\% reach 0.105.
 % measured: bar 0.05/8 = 0.00625; all three shares below it (report.md, section C)
 If the comparisons were corrected as two sets of eight, the bar would be
 0.63\% and all three would pass. That choice was not fixed in advance, so these
@@ -394,7 +406,9 @@ three are candidates and not results.
 
 \paragraph{The floor does not match a row's shape.}
 The random axes are disjoint and of one size. A row's axes are nested and of
-mixed sizes, because m03 lists clusters of one tree cut at several levels. The tests
+mixed sizes, because m03 lists clusters of one tree cut at several levels. The floor
+% review r71, concern 487 (results/h21/chance-floor/report.md, Nulls)
+also draws routes one by one, so a row that only recognises a road can beat it. The tests
 that match each row's shape are still owed. One is B1, the pre-registered
 chance rival, which draws random axes with the row's own sizes. The other
 shuffles route labels under the row's own axes. Both need the rows' groups,
@@ -432,8 +446,10 @@ Fail2Drive route. This section reports its first lane, Lane P.
 The second lane, on TransFuser++, was read once on 2026-12-09. Its
 caption-targeted version failed 79.8\% of drives against the released model's
 87.4\%, a difference of $+7.7$ points $[0.0, 16.3]$ with one-sided $p = 0.027$.
-That misses 0.025, the level the plan's correction over the two lanes sets, and
-its generic and hazard-targeted versions gained about as much (descriptive).
+That misses 0.025, the level the plan's correction over the two lanes sets.
+% review r71, concern 496: "about as much" was a claim without an interval
+Its generic and hazard-targeted versions failed 6.2 and 8.6 points less
+(descriptive), and no interval compares the generic with the caption-targeted one.
 
 \paragraph{Design.}
 % fact check 2026-12-24: said "No citation for it has been checked yet"; cite audit r3 checked arXiv 2511.07292 (results/h21/cite-audit-neurips-20261209-r3.md; docs/mock-paper/neurips/refs.bib, gerstenecker2025plant2)
@@ -460,7 +476,7 @@ version. These routes were held out of training but not out of discovery;
 only the seeds are new. H1 says that A2 fails less than A0. H2 says that A2 fails less than A3,
 and it is tested only if H1 passes. Both use a one-sided paired test with a
 route-cluster bootstrap of 10{,}000 draws at $\alpha = 0.05$. The scorer read the
-lane once, after the lane's freeze.
+lane once, after its freeze.
 
 \begin{table}[htb]
 \centering
@@ -514,29 +530,31 @@ from chance.
 
 % fact check 2026-12-24: said the caption row "is the only method that ranks above behaviour on the blind model"; B3-infraction +0.015 [0.002, 0.042] does too (comparison-table.md, Final UniAD read); H28 as in Section 3 (results/h28/read-s27-31.json)
 The pre-registered caption row ranks above behaviour on the blind model, and of
-the other rows only the infraction log does, by small margins. Behaviour is at
-chance there (post hoc), so that is a low bar. The caption row
+the other rows only the infraction log does, by small margins. Behaviour is not
+shown to beat random groups there (post hoc), so that is a low bar. The caption row
 reads camera frames through an outside model and not the driving model's
 activations, and on five fresh SimLingo seeds its lead is not shown again
 (H28), while on six fresh TransFuser++ seeds its interval lies above 0 (H29). No activation method is shown to rank above
-behaviour on that model. The two new activation views tie it with wide
-intervals, one frozen finalist ties it and the other sits slightly below it.
+behaviour on that model (Section~\ref{sec:results}).
 On the blind model no row clearly beats random groups. The test sits at the
-bottom of the metric's range there. Behaviour itself scores at the chance floor,
+bottom of the metric's range there:
 % measured: best UniAD primary absolute 0.078 (query-mean); floor 0.031 (results/h21/chance-floor/report.md, section C)
-and the best row scores 0.078 on a scale whose top is 1 and whose floor is 0.031.
+% review r71, concern 490: two units cannot both reach 1; 0.95 = (1 + 0.9) / 2 (neurips/main.tex, Section 3)
+random groups score 0.031, the best row 0.078, and a list that opens with exactly
+the two types would score 0.95.
 Retraining PlanT~2.0 on scenarios written from the caption row's groups did
 not measurably reduce its failures (Section~\ref{sec:closedloop}). So the study
-does not yet show that the groups it finds are useful for repair.
+does not yet show that its groups are useful for repair.
 
 The study does not show that activations carry no information about failure
 types.
 % measured: img-mean upper end 0.160 on UniAD primary (comparison-table.md, Final UniAD read)
 A tie leaves room for a lead of up to 0.16 on UniAD. The development
 models show finalist leads, but those models shaped the finalists. The study
-also does not show that captioning finds unknown failures. Pedestrians on the
-road are visible in the frames that row describes, and Fail2Drive's types are
-defined by what is placed in view.
+also does not show that captioning finds unknown failures. Every admitted type
+% review r71, concern 488: "are visible" was not checked frame by frame (neurips/main.tex, Section 4.1)
+places an object in the scene, which the described frames are likely to show, so
+naming the object may be enough.
 
 % measured: 42 intervals, none corrected; B3-infraction lower end 0.002, m23 upper end -0.002 (comparison-table.md, Final UniAD read)
 Table~\ref{tab:final} holds 42 intervals, and none is corrected for the
