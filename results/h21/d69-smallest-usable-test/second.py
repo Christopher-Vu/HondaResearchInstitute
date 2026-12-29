@@ -14,8 +14,16 @@ Fixed before the run, and committed before it:
   (b) A perfect list, whose groups are the true types. If the deal finds it in fewer than 95% of the readable tries, a `no` there can also mean
       that the pool has too few deals, and the report must say so.
 
-    PYTHONPATH=src python results/h21/d69-smallest-usable-test/second.py 80     # counts missing shapes, starts none after 80 seconds
-    PYTHONPATH=src python results/h21/d69-smallest-usable-test/second.py read   # beside results.json
+Second part, planned after the first 23 shapes were read (commit d9b725b3), and committed before its run. No word of D69 fell. But (a) power fell by up
+to 32 points, and (b) the perfect list was found in 79% to 93% of the readable tries at three shapes with 10 pairs. So the other 65 shapes of the grid
+are counted too, with the same program and tries:
+- (a) `sizes` prints the smallest size for a link that goes with the pair, by D69's rule: the 95% interval of the found links lies above 80%, there and at
+  every larger size. With 1,600 tries this needs 1,312 found links. The same table for D69's own link stands beside it.
+- (b) `sizes` lists the shapes that D69 calls readable and where the perfect list gets a yes in fewer than 80% of all tries.
+
+    PYTHONPATH=src python results/h21/d69-smallest-usable-test/second.py 80      # counts missing shapes, starts none after 80 seconds
+    PYTHONPATH=src python results/h21/d69-smallest-usable-test/second.py read    # beside results.json
+    PYTHONPATH=src python results/h21/d69-smallest-usable-test/second.py sizes   # the second part
 """
 from __future__ import annotations
 
@@ -23,12 +31,13 @@ import json
 import sys
 import time
 from dataclasses import dataclass
+from itertools import product
 from math import ceil, factorial, prod
 from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import fisher_exact
+from scipy.stats import binomtest, fisher_exact
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "second.json"
@@ -39,8 +48,17 @@ LINKS = (0, 0.2, 0.3, 0.5)
 KINDS = [(link, False) for link in LINKS] + [(link, True) for link in LINKS[1:]]  # the link, and whether it goes with the pair
 NAMED = {"UniAD's size": (2, 10, 837, 6, 1), "H29's shape": (5, 16, 340, 6, 1), "SimLingo's test pool": (7, 32, 357, 6, 1),
          "many failures, 2 types": (2, 40, 3348, 6, 4)}  # types, pairs, failing drives, seeds, copies of every road
-GRID = [(1, 2, 16), (1, 3, 16), (1, 2, 40), (1, 3, 40), (1, 5, 80), (3, 2, 10), (3, 5, 32), (3, 7, 32), (3, 10, 40), (3, 10, 80), (6, 2, 16),
-        (6, 2, 20), (6, 2, 32), (6, 2, 40), (6, 3, 20), (6, 3, 40), (6, 5, 10), (6, 5, 40), (6, 10, 32)]
+FIRST = [(1, 2, 16), (1, 3, 16), (1, 2, 40), (1, 3, 40), (1, 5, 80), (3, 2, 10), (3, 5, 32), (3, 7, 32), (3, 10, 40), (3, 10, 80), (6, 2, 16),
+         (6, 2, 20), (6, 2, 32), (6, 2, 40), (6, 3, 20), (6, 3, 40), (6, 5, 10), (6, 5, 40), (6, 10, 32)]
+SEEDS, COUNTED, SIZES = (1, 3, 6), (2, 3, 5, 7, 10), (10, 16, 20, 32, 40, 80, 160)
+
+
+def is_run(seeds: int, types: int, pairs: int) -> bool:
+    """D69's grid: five failing drives a type, two pairs a type, and one shape cut for time."""
+    return pairs >= 5 * types if seeds == 1 else pairs >= 2 * types and (types, pairs) != (10, 20)
+
+
+GRID = FIRST + [cell for cell in product(SEEDS, COUNTED, SIZES) if is_run(*cell) and cell not in FIRST]
 
 
 def grid_shape(seeds: int, types: int, pairs: int) -> tuple:
@@ -222,10 +240,33 @@ def beside(before: dict, now: dict) -> str:
     return "\n".join([*lines, "", f"{len(ps)} comparisons, p below: {below}, smallest {min(ps)}", f"words that do not hold: {wrong or 'none'}"])
 
 
+def smallest(now: dict, seeds: int, types: int, kind: int) -> str:
+    """D69's rule for the smallest usable size, with the tries of this program, and how often the next smaller size finds the link."""
+    found = {p: now[f"{seeds} seeds, {types} types, {p} pairs"]["yes"][kind] for p in SIZES if is_run(seeds, types, p)}
+    enough = [p for p in found if all(binomtest(n, TRIES).proportion_ci(0.95, method="exact").low > 0.8 for q, n in found.items() if q >= p)]
+    if not enough:
+        return "more than 160"
+    below = [n for p, n in found.items() if p < enough[0]]
+    return f"{enough[0]} ({f'{below[-1] / TRIES:.0%}' if below else 'smallest run'})"
+
+
+def sizes(now: dict) -> str:
+    lines = ["| Seeds | Types | Each drive draws: 50%, 30%, 20% link | The link goes with the pair: 50%, 30%, 20% link |", "|---:|---:|---|---|"]
+    lines += [f"| {s} | {t} | " + " | ".join(", ".join(smallest(now, s, t, kind) for kind in kinds) for kinds in ((3, 2, 1), (6, 5, 4))) + " |"
+              for s, t in product(SEEDS, COUNTED)]
+    lines += ["", "Readable by D69's rule, but a perfect list gets a yes in fewer than 80% of all tries:"]
+    lines += [f"{name}: no reading {unread / TRIES:.1%}, perfect list {cell['yes'][7] / TRIES:.1%}" for name, cell in now.items()
+              if (unread := sum(cell["no_reading"].values())) <= 0.2 * TRIES and cell["yes"][7] < 0.8 * TRIES]
+    return "\n".join(lines)
+
+
 def main(part: str) -> None:
     now, start = json.loads(OUT.read_text()) if OUT.exists() else {}, time.monotonic()
     if part == "read":
         print(beside(json.loads((HERE / "results.json").read_text()), now))
+        return
+    if part == "sizes":
+        print(sizes(now))
         return
     for cell, name in enumerate(CELLS):
         if name not in now and time.monotonic() - start < float(part):
