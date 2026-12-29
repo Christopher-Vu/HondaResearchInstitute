@@ -1,6 +1,6 @@
 # D71: how high can each kind of list score? (report)
 
-**Arithmetic on printed sizes, post hoc. No list of a real method was opened or scored, and no locked word changes.** Written 2026-12-29 at 00:45 PST. The plan (`docs/research/experiments/d71-list-ceilings/protocol.md`, 1a681c23) was committed before any program. It answers concern 522 of `results/h21/review-20261228-r72.md`.
+**Arithmetic on printed sizes, post hoc. No list of a real method was opened or scored, and no locked word changes.** Written 2026-12-29 at 00:43 PST. The plan (`docs/research/experiments/d71-list-ceilings/protocol.md`, 1a681c23) was committed before any program. It answers concern 522 of `results/h21/review-20261228-r72.md`.
 
 **Short answer.** The rows of Table 2 can reach different highest scores, so the comparison was unequal in one more way. On SimLingo a perfect caption list can reach 0.60, and a perfect list from one tree only 0.45. On UniAD the two are close, 0.85 and 0.82. The largest differences come from something else: how a row orders its groups when the pool holds many other causes. With the same perfect signal, a caption list would score 0.15 on UniAD, and the rows range from 0.03 to 0.55. **None of this is a win for any row, and none of it says which row has the better signal.**
 
@@ -97,7 +97,7 @@ None of this was run here.
 - **Exact:** the ceilings of separate lists and of one tree. They equal a full search over all lists of that shape, splits of types included, on 15 small pools of 6 to 14 drives. On the real sizes this rests on that agreement and on the convexity argument in the plan. A random search that also cuts types into pieces and moves single drives never beat them (SimLingo 0.439 and 0.600, UniAD 0.820 and 0.850).
 - **Between two numbers:** m23, m40 and B3-infraction. The lower one is a list that was found. No list can pass the upper one.
 - **B7-pool's ceiling** assumes that some learned direction switches on for exactly one type. Whether its dictionary holds such directions was not looked at.
-- **If a model breaks the prompt** and leaves all other drives out, a caption list can reach 0.70 and 0.95. The code would let it pass and only count those drives. The largest number left out in H28 was 15 of 315.
+- **If a model breaks the prompt** and leaves all other drives out, a caption list can reach 0.70 and 0.95. The code would let it pass and only count those drives. One H28 run left out 15 of 315 drives.
 - **TF++ is a range.** The sizes of its types on the 230 scored drives are not public. The range covers 200 mixes of sizes between 1 and the printed limits (24 mixes for m23, m40 and the tree rows' softer numbers), so its ends are what was found. All rows but the captions built their groups from more failing drives than the 230, and that number is not printed, so for them this is an approximation.
 - **H29 is left out,** because its sizes by type are not public.
 - **The softer number is one made-up world.** Ten equal causes are a choice, and no real pool looks like that. Drives that did not fail got no cause, which the plan did not spell out. The recipe's 32 directions were cut to ten, one for each cause, so noisy directions are not covered. With noise ten times larger (200 runs) the means move by at most 0.014.
