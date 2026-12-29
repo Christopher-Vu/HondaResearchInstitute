@@ -3,13 +3,23 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
-## 2026-12-29 — Building both lists alike removes most false winners, but then real leads are missed (D74, post hoc)
+## 2026-12-29 — The command for Chris now asks three questions and has been attacked (D75), and D74 is in the mock paper
+
+- **Why.** Only Chris has the files of our three test pools, so he should be asked once. Review r73 wanted two more things from the same run: 1,000 tries in place of 200 in the check for false winners, and a comparison of captions with the simulator's infraction log. The log groups failures by the kind of rule that was broken and needs no model.
+- **What was built.** The path and the two arguments of the command are the same as for D73. It now runs D66 with 1,000 tries, then D73, then the new part D75. It prints totals only, opens the descriptions without printing them, and writes no file.
+- **No test pool has been read.** There is no result about the three models. The command has never run on Savio.
+- **How it was checked.** A second agent wrote its own program from the plan before it opened the first one, and the numbers agree on made-up folders of all three sizes and on the three stored development pools. Then it damaged the input files in 655 ways. The command never crashed and never printed a description, a group name or a route. But 114 of the 416 stops did not name the damaged file, so that was repaired.
+- **What to be careful with when the output comes** (measured on made-up pools). At SimLingo's size, `neither above` came out in 95 of 200 pools with a true lead of about the printed size, so it does not mean that there is no lead. The simple word `above 0` for the printed lead over the log was wrong in 4% to 15% of pools where both rows know the same. That rate must stand beside it.
+- **The mock paper has D74** (45 pages, main text still ends on page 9): Section 4.1, one limit, the discussion, and a new Table 9 in Appendix E. A second reader removed two sentences that named a cause and a table line that invited a wrong comparison. The paper now counts 65 post hoc checks and 35 looks.
+- **Open.** Asking Chris needs Jerry's yes. The report is `results/h21/d75-log-rival-test-pools/report.md`.
+
+## 2026-12-29 — One way of building both lists alike removes most false winners, but then real leads are missed (D74, post hoc)
 
 - **The question.** Our rule names a better signal when the 95% interval of its lead lies above or below 0. It names winners even when neither list knows anything about the failure types. Review r73 asked whether that stops if both lists of groups are built in the same way. All of this is on the fresh SimLingo drives (seeds 27 to 31), post hoc, and it is the 35th look at them. Captions are compared with behaviour in six cells of 1,000 tries. A fair rule names a winner in about 50.
 - **As the paper builds the lists: 89 to 460 false winners** (measured).
 - **Both lists as separate groups: 0 to 29.** The word fixed beforehand is `repairs the no-signal count`. **But it is no repair of the rule.** A real lead of 0.05 is found in only 395 to 896 of 1,000 tries if only the captions know something, and in 201 to 437 if both rows do. When both rows know the types equally well, 30 to 103 false winners come back.
 - **Both lists as nested groups: 26 to 130.** The word is `does not`. Real leads of 0.05 are missed there too.
-- **What it means.** Unlike lists explain a large part of the false winners when nobody knows anything. Building the lists alike is needed, but it does not make the interval rule safe. The number of tries that miss a real lead must stand beside the number of false winners, or a rule that never says anything looks good.
+- **What it means.** How the lists are built changes the number of false winners a lot. Neither way of building them alike makes the interval rule safe. The number of tries that miss a real lead must stand beside the number of false winners, or a rule that never says anything looks good. (Corrected later the same day: this point first said that unlike lists explain a large part of the false winners and that lists built alike are needed. D74 tested no cause, and nested groups gave more false winners than our own lists in one of the six cells, 118 against 105.)
 - **Checked twice.** A second agent wrote a second program from the plan alone. On the same random numbers 8.3 million stored values agree, and on its own random numbers every word is the same. It broke the first program in 29 ways and repaired the tests until they caught all of them.
 - **What it does not show:** anything about the three test pools, TransFuser++ or UniAD. The report is `results/h21/d74-false-winners-equal-lists/report.md`.
 
