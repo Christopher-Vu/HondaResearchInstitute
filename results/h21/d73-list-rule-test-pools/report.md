@@ -184,4 +184,27 @@ CMD='python results/h21/d73-list-rule-test-pools/run.py /global/scratch/users/ch
 - Whether the files of the plan still lie in Chris's folders, and whether they pass the checks. The program has never opened them.
 - How well made-up points stand for real descriptions and real speeds. The rates hold for these made-up worlds only.
 - Whether the program runs with Python 3.10 on Savio. It compiles with 3.10 here, and it ran with a later version.
-- Nobody but the author has read the program and this report. The plan asks for a second reader before Chris is asked.
+- Nobody but the author had read the program and this report when it was written. The next section is the second reader's.
+
+## The second reader's check (2026-12-29, 05:46 PST)
+
+I checked the program without trusting it. **I found no fault in `run.py`, and I changed nothing in it.** I found one fault in the trial and repaired it. No test pool was read, and nothing has run on Savio.
+
+**One fault in the trial: UniAD's size had no dealt words.** `trial.py` gave each L1 a dealt word only if a pool has at least four types. So "0 of 200 at UniAD's" in the table of the two limits was 0 by construction, whatever the lists held. The ten lines of UniAD's size were counted again with the same pools, now with dealt words and with the 11 streams (0a53821e, f3e5010c). The limit is still not passed: worlds C and D give 0 of 200 each. In the last two lines of world B the count is now 10 and 9 and not 0 and 0. The other counts of that size moved by at most 6 pools, because of the streams. The tables above hold the new counts. The real program gives UniAD `cannot tell`, before and after. I also counted one whole line again at each of the other two sizes (SimLingo's world C, and TF++'s world B with p of 0.7), and every number came out the same.
+
+| Check | Result |
+|---|---|
+| A second program, `second.py`, written from the plan before I opened `run.py` (be4767f8) | It shares no code with `run.py`. On H28's three pools with both sets of descriptions it gives D72's stored L0, L1 and C on both scores to within 0.0000000000000001, and the same size words |
+| Both programs on three made-up copies of Chris's folders | The same scores, L0, L1, C and words, apart from ties in way 2 (below). Chance levels from two independent sets of deals lie within 0.0003 |
+| Both programs on 503 pools from the trial's worlds (160, 183 and 160 at the sizes of SimLingo, TF++ and UniAD) | Every joint word and size word is equal, and so is every number apart from ties. 92 answers lay within 0.003 of 0, and the counts of the 11 streams are equal too, ties again left out |
+| Ties in way 2 | My nested lists put equally large groups in another order in some pools, and in three runs another one of two equally large groups took the tenth place. This moved the numbers of 28 readings of way 2 in the 503 pools (one reading is one version in one pool). The plan names D72's function, and `run.py` uses it. On the made-up folders this moved a number by at most 0.0007, and no word changed |
+| The one command in a fresh clone without the private folders | With no files, and with made-up files, every pool stops at D66's gate, as it should. With only the three table lines put to the made-up folders' own, all is printed, and no file is written |
+| 544 broken files, one at a time: missing, empty, cut, other text, a folder in its place, not readable, fields taken away, doubled, swapped or replaced, drives in another order or with other names | No crash, and no warning or error text from Python. No route, description word, group name or type in any output. I searched for marks in every private field, for the shapes of the ids and for the names of all types. These runs used 99 deals to save time |
+| A changed file that no check can see | A description whose own text is another one still belongs to its drive, so it moves way 2 without a message. Group names are read only to order equally large groups |
+| Time | 24 to 39 seconds for the whole command on a busy laptop with two threads. D66's part took 31 and 33 seconds in two of these runs, and D73's 5. The command used 0.65 GB of memory. Opening a feature file of 0.75 GB took less than a second, because the activations in it are not read |
+| Python 3.10 | All 29 files that the command loads compile with it. It needs numpy, scipy, scikit-learn and PyYAML only. It ran here with 3.12 and not with 3.10 |
+| The tables of this report | Every row comes out of `trial.json` again |
+
+**Not checked by a second program:** way 1 without single drives, the opposite order, the six groups and the random joins. For these there is the author's comparison with D72's stored numbers. None of them gives a word, except that the six groups can give a "no" if behaviour's features are missing.
+
+**One thing to look at if D66's gate stops a pool.** D66 admits a type by whole numbers, and `units_rule.py`, the older script for this rule, uses decimals. If a type fails exactly 1.5 times as often as its twins, the older script can leave it out and D66 takes it in. One type of a made-up pool did this (9 of 30 against 6 of 30), and the gate then stopped that pool because it had one type more. On SimLingo no type lies on that line (`results/h21/rescore-final/report.md`). For TF++ and UniAD I found no public count that tells. The gate's message would show it as one type too many.
