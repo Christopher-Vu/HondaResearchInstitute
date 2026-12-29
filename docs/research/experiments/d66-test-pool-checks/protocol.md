@@ -211,3 +211,7 @@ Review r73 asked for this (`results/h21/review-20261229-r73.md`, section 7). Nob
 - Lines 1 and 2 both run 1,000 tries, because the paper gives the two counts side by side.
 - **H28's pools stay at 200 tries.** The test compares with the stored lines of 200, and 1,000 tries there would be a new look at H28's drives.
 - **Time.** On this laptop 200 tries took 8 to 10 seconds a pool on made-up folders of the three sizes, so 1,000 should take about 40 to 50 seconds a pool. The job's limit of 30 minutes stays.
+
+## Note: a stop names the pool's files (2026-12-29, 07:50 PST, before any run on a test pool)
+
+The second reader of D75 broke each file of made-up pools in 10 to 40 ways. No run crashed, but some stops named no file: a table line that differs, a pool without a type that counts, and errors that no reader of files expects (for them only the kind of error was printed). Such a stop now ends with the paths of the pool's files. The text of a pool that passes the gate does not change, and nothing of a file's content is printed.

@@ -282,3 +282,12 @@ Nobody has run or been asked for the command yet. Its path and its two arguments
 - **D75 opens one file more for each pool,** the log's list of groups. If it is missing, D75 makes the list again from the feature files that D73 opens already. If that fails too, only D75's part of the pool is left out.
 - **"Left out" above** named this question as one that needs its own plan. D75 is that plan.
 - **Time, a guess:** three to five minutes on this laptop for everything. The job's limit of 30 minutes stays.
+
+## Note: stops that name their files, by D75's second reader (2026-12-29, 07:50 PST, before any test pool was read)
+
+No word, limit or score changes, and the text of pools without a fault is the same character for character.
+
+- A stop that names no file now lists the pool's files, as in D66.
+- **Two faults stopped a whole pool, although this plan wants less.** A feature file with fewer than two failing drives now fails check 2, so way 1 is read with the six groups. Descriptions that share no words fail check 3, so way 2 is `not read`.
+- Check 3 also names the file that says which drive a description belongs to.
+- **"The program writes no file" is now true for Python's own cache files too.** Python would have written them into the clone of this repository, not into Chris's folders of results.

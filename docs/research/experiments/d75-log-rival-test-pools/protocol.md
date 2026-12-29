@@ -158,3 +158,20 @@ Found while the trial program was written. No made-up pool of the trial had been
 
 - **World A's noise is 0.1 and not 0.5.** In world A the captions see the kinds as zeros and ones. Two kinds then lie 1.4 apart, and noise of 0.5 in nine numbers moves two drives apart by about 2.1. The captions would lose most of what the log knows, and world A asks what happens when both rows know the same. Noise of 0.1 moves them by about 0.4. The other worlds keep 0.5, because names lie about 4.2 apart there.
 - Nothing else changes: the lines, the counts and the two limits stay.
+
+## Note by the second reader (2026-12-29, 07:50 PST, before any test pool was read)
+
+I wrote a second program from the plan above before I opened `run.py` (6ce8bd06). No word, limit or score of the plan changes. The checks behind this note stand in `results/h21/d75-log-rival-test-pools/report.md`.
+
+**Two places where the plan could be read in two ways:**
+
+- **The last cut of the log's nested list is always the number of its groups.** The plan says that the cuts are 2, 3, 5, 6 and so on, and that they stop at the number of groups. With four groups one can read that as 2 and 3 only, and then two groups never stand alone. `run.py` cuts into 2, 3 and 4. This follows the plan's sentence that ten places show all of the log's groups, so it is the right one, and it leans towards the log.
+- **A stored list of the log must pass gate 3 too, before the program takes it.** The first version checked the three decimals of gate 2 and then stopped both ways if gate 3 failed. Now a list with an empty group, a drive named twice in a group, a route that the manifest does not have, or a scored failing drive in no group does not serve, and the next source is tried. `b3_infractions.py` writes none of these.
+
+**Two words that are wrong more often than a reader would think.** The plan set no limit for them, so none is broken. Their rates stand beside them, in the report and in the paper.
+
+- **`above 0` or `below 0` for L0.** A fair interval names each row in 2.5% of pools. In the trial's world A, where both rows know the same, it named one of them in 4% to 14% of pools at SimLingo's size, 6% to 8% at TF++'s and 5% to 15% at UniAD's. So the plan's "up to 14% of cases" for at least one of the three L0 holds for fair intervals only. With the trial's rates it is about 16% to 33% (my arithmetic, as if the pools were independent).
+  In world D, where captions only keep the two drives of a pair together, L0 lay above 0 in 131 of 200 pools at UniAD's size. **UniAD's `above 0` is the only word here that changes the abstract, so its sentence gets these two rates beside the two counts of false winners.**
+- **`above dealt units` for an L1.** The word is asked for the row that is ahead, whichever that is. Each row gets it wrongly in about 5% of pools, so together it is wrong in up to about 10%: in 90 to 95 of 1,000 made-up pools where the rows are alike and no row knows a type. It is used for `support` only, together with two intervals.
+
+**A stop names the files.** If an error comes up that no reader of files expects, the text now lists the pool's files. Before, it gave only the kind of error.
