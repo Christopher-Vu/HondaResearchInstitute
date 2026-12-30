@@ -117,6 +117,36 @@ The same readers and the same rules.
 - One paper that is in rests on a table of the appendix that does not name its data set, and one rests on scores that are printed in running text.
 - **Still to do in this step:** turns 91 and 92, one more try at the papers whose publisher's site answered with an error, and the one round of reference lists.
 
+## Full texts, turns 91 and 92, and a second try (settled 2026-12-30, written 04:08 PST)
+
+Turns 91 and 92 were read like the others. The seven papers whose publisher's site had answered with an error were tried once more by both readers, and the third reader settled two of them. No paper that was out is now in.
+
+| Settled answer | All 92 papers |
+|---|---:|
+| **in** | **12** |
+| out, reason 1 | 14 |
+| out, reason 2 | 23 |
+| out, reason 3 | 16 |
+| out, reason 4 | 1 |
+| out, reason 4c | 2 |
+| out, reason 5 | 2 |
+| out, reason 6 | 9 |
+| out, reason 6b | 13 |
+
+- The second try changed the reason of three papers: two from 6b to 1 and to 2, and one from 6 to 1.
+- **22 of the 92 papers are out because their full text could not be read** (reasons 6 and 6b). For one of them a newer open version stands behind a check against programs, and the older version was read in its place.
+- **One thing that went wrong.** During the second try, the publisher's site sent reader A the full text of all seven papers for a short time, although it marks them as closed. Reader A noticed this, deleted the pages and decided from the public abstracts. For one paper it had read the beginning of the text by then. Reader B did not get these pages.
+- The search round stops here, at the end of the list, with 12 papers in. Two of them were seen before the plan.
+
+## Reference lists of the 12 papers (closed 2026-12-30, written 04:08 PST)
+
+- The 12 lists hold 586 entries. 114 of them have one of the plan's eight words in the title. Two programs by two agents gave the same entries for every paper.
+- The 114 entries are 71 different papers. 20 of them are already on the list of 437. **So 51 new papers are left,** shuffled with the plan's seed [68, 2], at places 438 to 488.
+- 20 of the 51 were first public before 2019, so they will be out for reason 6. The plan names no date for this step, but its rule for papers that are in has the date limit. Five have no abstract.
+- The eight words are matched as they are written. "Blindspot" in one word and "slicing" are not matched, and nothing was added for them after they were seen.
+
+**How the 51 are screened (written before any of them was screened).** Reader A is a model of the first family and reader B a model of the second. Each reads all titles and abstracts alone. A paper goes on to the full text unless both say out. The first screening had two readers of the first family beside the one of the second. The full texts are read in the shuffled order, in batches of ten, each settled before the next is opened, by the same rules and words as before. The round stops when 10 more papers are in, when 40 more full texts are read, or at the end of the list.
+
 
 SHA-256 of each private file followed by its own line of 32 random characters.
 
@@ -134,3 +164,6 @@ SHA-256 of each private file followed by its own line of 32 random characters.
 | full texts, turns 1 to 30, settled | `77f0db09fe7537cef1804034e3caf024a22cab5dd13fbeaf820afbb1befa30a2` |
 | full texts, turns 31 to 60, settled | `4696eea037546e60ce712262eb9c1f9a5bb0c94d2d2632e55eb291a3406f839c` |
 | full texts, turns 61 to 90, settled | `013e80791eaca57ae33e67dcd007f680cde0888b380ac944c1f06c62bc5ae12f` |
+| full texts, turns 91 and 92, settled | `4e4f1a863ad7840cd81257eaf9ae16d9634453eac613a8ccc598ff66c3f75625` |
+| second try, seven papers, settled | `3673b4a491db73638a3a1c062d0ca560d527ced98927f26cbcea8593f186c695` |
+| 51 new papers from the reference lists, shuffled | `dcadc52849c87418a31b33c4cd25cc6d2c7e95abe7bc2343484267552525c908` |
