@@ -496,6 +496,7 @@ def test_the_words_of_the_same_knowledge(a, b, word):
 def test_a_word_of_the_same_knowledge_is_at_the_line_if_a_count_moved_by_its_root_changes_it():
     assert run.knowledge_at_the_line(36, 0, 1000) and not run.knowledge_at_the_line(60, 0, 1000) and run.knowledge_at_the_line(33, 0, 1000) and not run.knowledge_at_the_line(10, 10, 1000)
     assert run.knowledge_at_the_line(60, 38, 1000) and run.knowledge_at_the_line(38, 60, 1000) and run.knowledge_at_the_line(0, 36, 1000)
+    assert not any(run.knowledge_at_the_line(*pair, 1000) for pair in ((990, 0), (0, 990), (979, 0), (12, 985))), "no more than 1,000 of 1,000 tries"
     assert run.knowledge({"as_is": {"captions": 60, "tree": 10}, "moved": {"captions": 0, "tree": 0}, "tries": 1000})["word"] == "the form alone names the captions"
 
 

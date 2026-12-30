@@ -575,8 +575,8 @@ def knowledge_word(a: int, b: int, tries: int) -> str:
 
 
 def knowledge_at_the_line(a: int, b: int, tries: int) -> bool:
-    """If moving one of the two counts by its own square root changes the word."""
-    near = [(a + side * round(a ** 0.5), b) for side in (-1, 1)] + [(a, b + side * round(b ** 0.5)) for side in (-1, 1)]
+    """If moving one of the two counts by its own square root changes the word. The two can never be more than all tries."""
+    near = [(min(a + side * round(a ** 0.5), tries - b), b) for side in (-1, 1)] + [(a, min(b + side * round(b ** 0.5), tries - a)) for side in (-1, 1)]
     return any(knowledge_word(*pair, tries) != knowledge_word(a, b, tries) for pair in near)
 
 
