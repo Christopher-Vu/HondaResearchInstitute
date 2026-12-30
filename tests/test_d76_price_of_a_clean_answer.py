@@ -1,6 +1,6 @@
 """D76 (results/h21/d76-price-of-a-clean-answer): the grid and pools are the plan's, the scorer is the study's, both parts, the coverage and every
 word are read at the plan's own limits, a planted link is read off a curve made by hand, only the manifest and two stored files of totals are opened,
-and no part runs without the check."""
+and no part runs without the check. The second program (second.py) gives the same scores, shares, links, numbers and words from the same input."""
 import importlib.util
 import json
 import subprocess
@@ -12,10 +12,17 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 RUN = REPO / "results/h21/d76-price-of-a-clean-answer/run.py"
-spec = importlib.util.spec_from_file_location("d76_price_run", RUN)
-run = importlib.util.module_from_spec(spec)
-sys.modules[spec.name] = run
-spec.loader.exec_module(run)
+
+
+def loaded(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+run, second = loaded("d76_price_run", RUN), loaded("d76_price_second", RUN.with_name("second.py"))
 HALF_LINKS = [0.9] * 3
 
 
@@ -99,6 +106,45 @@ def test_same_pairs_means_the_same_pairs_and_some_more():
     assert knows[0] == knows[1] < knows[2]
 
 
+def known_pairs(model, texts: dict) -> set:
+    return {pair for pair, said in run.names_a_type(model, texts).items() if True in said}
+
+
+def test_the_nine_rows_are_the_plans(monkeypatch):
+    """Rows 0 to 2 and 3 to 5 have the links of part 1, rows 6 to 8 the planted ones over rows 3 to 5. Each row draws from its own stream."""
+    assert run.AGAINST == [(0, 3), (1, 4), (2, 5), (6, 3), (7, 4), (8, 5)]
+    drawn = []
+    monkeypatch.setattr(run, "lists_of", lambda model, names, rng, line: drawn.append(rng.random()) or names)
+    knows = {}
+    for line in (run.MAIN, run.SAME_PAIRS):
+        cell = run.Cell(line, 6, 5, 80)
+        pool, _ = cell.pool(0, 7660)
+        texts = run.made_rows(cell, pool.model, [0.5, 0.7, 0.9], 0, 7660)
+        knows[line] = [known_pairs(pool.model, one) for one in texts]
+        shares = [len(known) / len(run.names_a_type(pool.model, texts[0])) for known in knows[line]]
+        assert shares == pytest.approx([0, 0.3, 0.6, 0, 0.3, 0.6, 0.5, 0.7, 0.9], abs=0.12) and shares[0] == shares[3] == 0
+        assert all(one != other for n, one in enumerate(texts) for other in texts[:n])
+    own, same = knows[run.MAIN], knows[run.SAME_PAIRS]
+    assert own[1] != own[4] and not own[4] <= own[7]
+    assert same[1] == same[4] < same[7] and same[2] == same[5] < same[8]
+    first, texts = drawn[:9], run.made_rows(run.Cell(0, 6, 5, 80), pool.model, [0.5, 0.7, 0.9], 0, 7660, again=True)
+    assert drawn[18:] == [np.random.default_rng([7660, 5, 6, 5, 80, 0, row]).random() for row in range(6)] and not set(first) & set(drawn[18:])
+    assert [known_pairs(pool.model, one) for one in texts] == own[:6], "second groups keep the texts"
+
+
+def test_nested_lists_hold_one_another_and_waste_no_place():
+    pool, _ = run.Cell(0, 6, 5, 80).pool(0, 7661)
+    texts = run.whole_pairs(pool.model, np.random.default_rng(1), 0.3)
+    separate, nested = (run.lists_of(pool.model, texts, np.random.default_rng(2), line) for line in (run.MAIN, run.NESTED))
+    assert len(separate) == len(nested) == 6
+    for groups in ([set(group) for group in one] for one in separate):
+        assert sum(map(len, groups)) == len(set().union(*groups)) == len(texts)
+    for groups in ([set(group) for group in one] for one in nested):
+        assert len(groups) == 10 and len(groups[0] | groups[1]) == len(texts) == len(groups[0]) + len(groups[1])
+        assert min(len(groups[0]), len(groups[1])) > 0.2 * len(texts), "a wasted place would hold one drive"
+        assert all(not one & other or one <= other or other <= one for one in groups for other in groups)
+
+
 def test_one_grouping_is_the_first_list_and_second_groups_keep_the_texts():
     main, one = run.Cell(0, 6, 5, 40), run.Cell(run.ONE, 6, 5, 40)
     pool, _ = main.pool(0, 7656)
@@ -118,6 +164,8 @@ def test_a_link_is_read_off_a_rising_curve():
     curve = np.array([0.10, 0.12, 0.11, 0.14, 0.18, 0.22, 0.26, 0.30, 0.34, 0.38, 0.42])
     links = run.planted_links(curve)
     assert links == pytest.approx([0.3 + 0.1 * 0.01 / 0.04, 0.4 + 0.1 * 0.01 / 0.04, 0.6 + 0.1 * 0.05 / 0.04])
+    dip = np.array([0.10, 0.12, 0.14, 0.11, 0.16, 0.20, 0.24, 0.28, 0.32, 0.36, 0.40])
+    assert run.planted_links(dip)[1] == pytest.approx(0.4 + 0.1 * 0.03 / 0.04), "at 30% the curve must not lie below its value at 20%"
     short = np.linspace(0.1, 0.18, 11)
     assert run.planted_links(short)[0] == pytest.approx(0.05 / 0.08) and run.planted_links(short)[2] is None
 
@@ -152,7 +200,7 @@ def handmade(leads: np.ndarray, half: float) -> dict:
     """1,000 tries in which all six leads are alike and every interval has the same half width."""
     lead = np.repeat(leads[:, None], 6, 1)
     return {"leads": np.stack([lead, lead - half, lead + half], 2), "shares": np.full((1000, 6), 0.05), "readable": np.arange(1000) >= 10,
-            "scores": np.tile([0.1, 0.13, 0.17] * 3, (1000, 1)), "again": np.where(np.arange(1000)[:, None] < 250, lead[:, :3] + 0.01, np.nan),
+            "scores": np.tile([0.1, 0.12, 0.16, 0.1, 0.14, 0.18, 0, 0, 0], (1000, 1)), "again": np.where(np.arange(1000)[:, None] < 250, lead[:, :3] + 0.01, np.nan),
             "counted": np.full(1000, 40.0), "failing": np.full(1000, 100)}
 
 
@@ -162,12 +210,17 @@ def test_a_cell_is_counted_as_the_plan_says():
     assert cell["readable"] == 990 and cell["lift"] == pytest.approx([0, 0.03, 0.07]) and cell["share_of_counted_types"] == pytest.approx(0.4)
     part = cell["no_lead"][0]
     assert part["clean"] == (np.abs(leads) <= 0.015).sum() and part["looser"] == 1000 and part["covered"] == (np.abs(leads) <= 0.015).sum()
+    reach = 1.96 * leads.std()
+    assert part["yardstick"] == (np.abs(leads) <= 0.03 - reach).sum() and part["yardstick_covered"] == 1000
     assert part["kept_margin"] == pytest.approx(np.sort(np.abs(leads))[799] + 0.015) and part["spread"] == pytest.approx(leads.std())
     assert part["middle_minus_lead"] == pytest.approx(0, abs=1e-12)
     assert part["luck_reach"] == pytest.approx(3.24 * 0.01 / 2 ** 0.5) and part["luck_share"] == pytest.approx(0.00005 / leads.var())
     assert (part["yes"], part["yes_half"]) == (990, 0) and part["interval_above_truth"] == part["interval_below_truth"] == (leads > 0.015).sum()
     lead = cell["lead"][0]
     assert lead["found"] == (leads > 0.015).sum() and lead["found_at_goal"] == 1000 and lead["off_goal"] and lead["link"] == 0.2
+    assert lead["yardstick"] == 0, "1.96 times the scatter is 0.0226, and no lead is above 0.02"
+    further = run.cell_counts(handmade(leads + 0.01, 0.015), [0.2, 0.5, None])["lead"][0]
+    assert further["yardstick"] == (leads + 0.01 > reach).sum() and further["yardstick_covered"] == 1000
     assert [cell["lead"][2][key] for key in ("found", "found_at_goal", "yardstick", "yes")] == [0] * 4
 
 
@@ -250,6 +303,7 @@ def test_likeness_and_the_label():
     assert run.like_pool(tries, real | {"lift": 0.09})["half_width_at_real_lift"] == pytest.approx(0.06)
     assert pool["narrower_made_up_intervals"][0] == [1000, 1000, 0] and pool["share"] == pytest.approx(0.4)
     kind = {"width_ratio": 0.9, "spread_ratio": 1.0, "lift": [0, 0.03, 0.062]}
+    assert run.likeness({"one": kind | {"width_ratio": 1.1, "spread_ratio": 0.9}})["lower_bound"], "one ratio above 1 is enough"
     assert not run.likeness({"one": kind})["lower_bound"] and run.likeness({"one": kind | {"spread_ratio": 1.1}})["factor"] == pytest.approx(1.21)
     assert run.likeness({"one": kind})["nearest_strength"] == "strong" and run.likeness({"one": kind | {"lift": [0, 0.03, 0.1]}})["strong_outside_the_real_rows"] == ["one"]
 
@@ -264,7 +318,8 @@ def test_faults_are_named():
 
 # ---------------------------------------------------------------- parts, files and the whole reading
 
-def test_no_part_runs_without_the_check(tmp_path):
+def test_no_part_runs_without_the_check(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "run_part", lambda *_: pytest.fail("a part ran without the check"))
     for part in ("work", "write"):
         with pytest.raises(SystemExit, match="check has not been run"):
             run.main(part, str(tmp_path))
@@ -333,3 +388,85 @@ def test_d67s_and_d69s_tries_come_out_one_by_one():
             assert run.d67.d62.lead_word(mine["leads"][n, 1:].tolist()) == before[column]["word"]
         reason, yes = run.d69.one_try(list(run.d69.SHAPES).index(run.D69_CELL), attempt)
         assert (run.d69_try(attempt)["shares"] <= 0.05).tolist() == yes and reason is None
+
+
+# ---------------------------------------------------------------- the two programs against each other
+
+@pytest.mark.parametrize("line", range(6))
+def test_both_programs_score_one_pool_alike(line, monkeypatch):
+    """The first program's pool, lists and shuffles through the second one's scorer, interval, share and rule for unreadable pools."""
+    monkeypatch.setattr(second, "PAIR_SEED", 0)
+    second.pair_draws.cache_clear()
+    cell = run.Cell(line, 6, 5, 40)
+    pool, rng = cell.pool(1, 7670)
+    rows = run.made_rows(cell, pool.model, HALF_LINKS, 1, 7670)
+    mine, (can_read, dealt) = run.measured(pool, rows, run.AGAINST, rng), run.MadeUpPool.deals(*cell.pool(1, 7670))  # the same shuffles once more
+    place = {pair: n for n, pair in enumerate(sorted(run.pair_draws(pool.copies)[0]))}
+    same = second.Failures(None, pool.pair, None, np.where(pool.counted, pool.pair, -1), np.array([place[pair] for pair in pool.pairs]),
+                           np.arange(len(pool.labels)), pool.labels, pool.hits.astype(int))
+    members = [[(10 * run_ + rank, pool.index[route]) for run_, groups in enumerate(row) for rank, group in enumerate(groups) for route in group] for row in rows]
+    lists = second.Lists(same, [tuple(np.array(one).T) for one in members], len(rows[0]))
+    score, shuffled = second.middle(lists.drawn(second.pair_draws(pool.copies)[same.weight_row])), second.middle(lists.dealt(dealt.T))
+    second.pair_draws.cache_clear()
+    for (a, b), lead, share in zip(run.AGAINST, mine["leads"], mine["shares"]):
+        theirs, null = score[a] - score[b], shuffled[a] - shuffled[b]
+        assert lead == pytest.approx([theirs[0], *np.percentile(theirs[1:], (2.5, 97.5))], abs=1e-12)
+        assert share == pytest.approx(((null[1:] >= null[0] - 1e-9).sum() + 1) / 200)
+    assert mine["readable"] == can_read == second.readable(same)
+
+
+def test_both_programs_plan_the_same_cells_and_links():
+    names = [*run.LINES.values()]
+    assert {(names[c.line - 1] if c.line else "main", *c.size, *c.shape) for c in [*run.GRID, *run.SIDES]} == {(*c, *second.shape(c)) for c in second.GRID + second.SIDE}
+    rng = np.random.default_rng(7671)
+    for _ in range(200):
+        curve = np.sort(rng.uniform(0.1, 0.4, 11)) + rng.normal(0, 0.01, 11)
+        mine, theirs = run.planted_links(curve), [second.planted_link(curve, link) for link in run.KNOWN]
+        assert [link is None for link in mine] == [link is None for link in theirs]
+        assert [link for link in mine if link is not None] == pytest.approx([link for link in theirs if link is not None], abs=1e-12)
+
+
+def both_shapes(rng) -> tuple[dict, dict]:
+    """One table of random counts near the limits of 800 and 930, as each program stores it. Counts grow with the pairs, from another start in each table."""
+    table, cells, start, held = {design: {} for design in run.DESIGNS}, {}, rng.uniform(640, 860), rng.uniform(915, 965)
+    for cell in run.GRID:
+        first = table[cell.seeds, cell.types][cell.pairs] = {"readable": 1000, "no_lead": [], "lead": []}
+        other = cells[second.slug(second.Cell("main", *cell.size))] = {}
+        for part, theirs in (("no_lead", "equal"), ("lead", "led")):
+            for strength in run.STRENGTHS:
+                middle = start + 0.55 * cell.pairs - 60 * (strength == "strong")
+                success, honest, loose = np.clip(rng.normal(middle, 40, 3), 0, 1000).astype(int).tolist()
+                covered = int(min(rng.normal(held, 9), 1000))
+                first[part].append({"clean": success, "found": success, "found_at_goal": success, "covered": covered, "yardstick": honest, "looser": loose,
+                                    "yes": honest, "kept_margin": 0.02, "luck_reach": 0.01, "luck_share": 0.5, "off_goal": False})
+                other[f"{theirs} {strength}"] = {"inside": success, "found": success, "covered": covered, "short": loose, "yes": honest,
+                                                "honest_inside": honest, "honest_found": honest}
+    return table, cells
+
+
+def test_both_programs_read_the_same_numbers_and_words():
+    seen = set()
+    for number in range(60):
+        table, cells = both_shapes(np.random.default_rng([7672, number]))
+        mine, theirs = run.answers(table), second.answer(cells)
+        numbers = theirs["numbers"]
+        beside = {"review": mine["review"], "coverage": mine["with_coverage"], "yardstick": mine["other_rules"]["honest interval"],
+                  "looser": mine["other_rules"]["looser reading"], "shuffle": mine["other_rules"]["matched shuffle"], "five or ten types": mine["with_5_or_10_types"],
+                  **{f"{name} alone": mine["each_strength_alone"][name] for name in run.STRENGTHS}}
+        for name, found in beside.items():
+            size, designs = numbers[name] or (None, [])
+            assert (found["pairs"], sorted(found["designs"])) == (size, sorted(designs)), name
+        assert (mine["first_word"], mine["second_word"]) == (theirs["first word"], theirs["second word"])
+        seen.add((mine["first_word"], mine["second_word"]))
+    assert {first for first, _ in seen} == {run.ABOVE, run.MIXED, run.BELOW} and {word for _, word in seen} == {run.KEEPS, run.MORE_PAIRS, run.NONE_HONEST, run.NO_SIZE}
+
+
+def test_the_stored_counts_of_both_programs_give_the_same_answer():
+    first, other = (json.loads(RUN.with_name(name).read_text()) for name in ("results.json", "second.json"))
+    words = second.answer(other["cells"])
+    assert (first["answers"]["first_word"], first["answers"]["second_word"]) == (words["first word"], words["second word"]) == (run.MIXED, run.NONE_HONEST)
+    assert first["answers"]["review"] == {"pairs": 200, "designs": [[1, 10]]} and words["numbers"]["review"] == (200, [(1, 10)])
+    sides = second.side_numbers(other["cells"])
+    assert {name: line["review"] for name, line in first["side_lines"].items() if name != "main line"} == {name: size for name, size in sides.items() if name != "main"}
+    plain = [row for row in second.pairs_of_counts(first, other) if row[3] not in second.HANGS_ON_SPREAD]
+    assert plain[0][0] > 0.001 / len(plain) and min(second.spreads(first, other)) >= 0 and max(second.spreads(first, other)) < 4

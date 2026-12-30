@@ -19,6 +19,7 @@ Fixed before the run:
     OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python second.py run FOLDER     # one file for each part, a part that is there is skipped
     python second.py write FOLDER                                              # counts, once every part is there
     python second.py read                                                      # tables, numbers and words
+    python second.py compare                                                   # beside results.json. Written after the counts of both programs were read
 """
 from __future__ import annotations
 
@@ -34,6 +35,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.special import beta
+from scipy.stats import fisher_exact
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "second.json"
@@ -541,8 +543,68 @@ def read() -> None:
     print(f"r {found['r']:.3f}, q {found['q']:.3f}, label {label}, nearest strength {found['nearest']}, lifts {found['mean_lifts']}")
 
 
+# ---------------------------------------------------------------- beside the first program
+
+# this program's name of a count -> the first one's. "honest_*" hangs on the measured scatter of the 1,000 leads and is no plain count of 1,000
+SAME = {"covered": "covered", "too_high": "interval_above_truth", "yes": "yes", "yes_strict": "yes_half", "honest_covered": "yardstick_covered"}
+PARTS = {"equal": ("no_lead", SAME | {"inside": "clean", "short": "looser", "honest_inside": "yardstick"}),
+         "led": ("lead", SAME | {"found": "found", "found_at_goal": "found_at_goal", "honest_found": "yardstick"})}
+HANGS_ON_SPREAD = ("honest_inside", "honest_found", "honest_covered")
+ASKED = [Cell(MAIN, 1, 10, 200), Cell(MAIN, 1, 10, 160), Cell(MAIN, 6, 10, 40), Cell(MAIN, 1, 10, 80)]  # the answer, the next smaller, the shuffle's, the best at 80
+
+
+def first_name(cell: Cell) -> str:
+    return f"{'' if cell.line == MAIN else cell.line + ': '}{cell.seeds} seeds, {cell.types} types, {cell.pairs} pairs"
+
+
+def pairs_of_counts(first: dict, second: dict) -> list[tuple]:
+    """(p of Fisher's test, cell, part and strength, count, first program, second program), without counts that are 0 or 1,000 in both."""
+    out = []
+    for cell in GRID + SIDE:
+        old, new = first["cells"][first_name(cell)], second["cells"][slug(cell)]
+        beside = [("", "unread", TRIES - old["readable"], new["unread"])]
+        for part, (section, keys) in PARTS.items():
+            for n, strength in enumerate(STRENGTHS):
+                beside += [(f"{part} {strength}", mine, old[section][n][theirs], new[f"{part} {strength}"][mine]) for mine, theirs in keys.items()]
+        out += [(float(fisher_exact([[a, TRIES - a], [b, TRIES - b]]).pvalue), slug(cell), where, key, a, b) for where, key, a, b in beside
+                if not a == b or a not in (0, TRIES)]
+    return sorted(out)
+
+
+def spreads(first: dict, second: dict) -> list[float]:
+    """How far the scatter of the leads differs, in standard errors of bell-shaped leads (2.2% for 1,000 tries)."""
+    out = []
+    for cell in GRID + SIDE:
+        for part, (section, _) in PARTS.items():
+            for n, strength in enumerate(STRENGTHS):
+                old, new = first["cells"][first_name(cell)][section][n]["spread"], second["cells"][slug(cell)][f"{part} {strength}"]["spread"]
+                out.append(abs(np.log(new / old)) * TRIES ** 0.5)
+    return out
+
+
+def compare() -> None:
+    first, second = (json.loads((HERE / name).read_text()) for name in ("results.json", "second.json"))
+    found, words, theirs = pairs_of_counts(first, second), answer(second["cells"]), first["answers"]
+    print("first word:", theirs["first_word"], "|", words["first word"], "\nsecond word:", theirs["second_word"], "|", words["second word"])
+    print("side lines:", {name: line["review"] for name, line in first["side_lines"].items()}, "|", side_numbers(second["cells"]))
+    print(f"r {first['like']['width_ratio']:.3f} | {second['r']:.3f}, q {first['like']['spread_ratio']:.3f} | {second['q']:.3f}, "
+          f"nearest {first['like']['nearest_strength']} | {second['nearest']}")
+    print("| Count | Compared | p below 0.05 | 0.01 | 0.001 | Smallest p |", "|---|---:|---:|---:|---:|---:|", sep="\n")
+    for key in sorted({row[3] for row in found}):
+        ps = [row[0] for row in found if row[3] == key]
+        print(f"| {key} | {len(ps)} | {' | '.join(str(sum(p < line for p in ps)) for line in (0.05, 0.01, 0.001))} | {min(ps):.2g} |")
+    plain = [row for row in found if row[3] not in HANGS_ON_SPREAD]
+    asked = [row for row in plain if row[1] in {slug(cell) for cell in ASKED}]
+    print(f"cells that the plan asks for: {len(asked)} counts, p below 0.001: {[row for row in asked if row[0] < 0.001]}, smallest: {asked[0]}")
+    print(f"all cells: {len(plain)} counts, p below 0.001 / {len(plain)}: {[row for row in plain if row[0] < 0.001 / len(plain)]}, smallest: {plain[0]}")
+    hangs = [row for row in found if row[3] in HANGS_ON_SPREAD and row[0] < 0.001 / len(plain)]
+    print(f"counts that hang on the scatter, below the same line: {len(hangs)}: {hangs}")
+    gaps = spreads(first, second)
+    print(f"scatter of the leads: {len(gaps)} compared, root mean square {np.mean(np.square(gaps)) ** 0.5:.2f} standard errors, largest {max(gaps):.1f}")
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "read":
-        read()
+    if sys.argv[1] in ("read", "compare"):
+        {"read": read, "compare": compare}[sys.argv[1]]()
     else:
         {"run": run, "write": write}[sys.argv[1]](Path(sys.argv[2]))
