@@ -3,16 +3,25 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-30 — The audit of other papers has read its whole list and now waits (D68)
+
+- **What it is.** The audit asks how often published comparisons of methods that find failure groups give one method a higher chance of a good score than the other. It has given no answer yet, and no chance level has been computed.
+- **Done.** All 92 full texts are settled. 12 papers are in, and two of them were seen before the plan, so 10 count toward the main words. 22 papers are out because we could not read them; 13 of those have only a PDF or stand behind a check against programs, and opening PDFs needs Jerry's yes.
+- **Reference lists.** The 12 papers cite 51 papers that are new to the list and have one of the plan's words in the title. The rule for screening them was committed before anybody screened one.
+- **Why it waits.** The plan asks for two readers from different model families. The second one, Gemini, has no quota left until 2027-01-03 at about 01:00 PST. The first reader has read the 51 titles alone, and its answers stay private until then.
+- Counts and fingerprints: `docs/research/experiments/d68-chance-audit/search-log.md`.
+
 ## 2026-12-30 — What a clean answer would cost: at least 200 failing pairs on made-up drives (D76, post hoc)
 
 - **The question.** Two of the three referees of review r73 want a test that can say "no lead" cleanly. Our tests had 10 to 40 *failing pairs*. A failing pair is a road with an unseen object, together with the same road without it, where a drive with the object fails. How many would be enough?
 - **How it was counted.** A program made up all drives, failures and groups, 1,000 pools for each of 73 designs. A *clean answer* needs two things, each in 80% of tries: if there is no lead, the whole 95% interval lies within 0.03 of 0, and if there is a lead of 0.05, the interval lies above 0. The plan was locked before the program, and the program before the counts.
-- **What came out, on made-up pools only.** At least 200 failing pairs if both methods know the failure types well (ten types, one traffic seed), 60 if they know little, and 40 if they know nothing. With two or five types 400 pairs were not enough. The clean "no lead" is the expensive half. The planned word is `above 80, but not at every strength`.
+- **What came out, on made-up pools only.** At least 200 failing pairs if both methods know the failure types well (ten types, one traffic seed), at least 60 if they know little, and at least 40 if they know nothing. With two or five types 400 pairs were not enough if the methods know little or much; if they know nothing, 60 to 160 were. The clean "no lead" is the expensive half. The planned word is `above 80, but not at every strength`.
 - **Real drives are harder.** Leads on our real SimLingo drives scatter about 2.2 times as widely as the made-up ones. By arithmetic, and not by a run, the 200 becomes about 1,000. Fail2Drive's ten largest types hold only 65 pairs, so such a test would need new roads.
 - **Our usual interval is not good enough for this.** At 200 pairs it holds the true lead between two *methods* in 890 of 1,000 tries for two equal strong methods, and in 669 in the worst case, where 950 are promised. Most of what it misses for equal methods is luck in how the groups fall, which it never promised to cover. The second planned word is `no size that was run is honest`.
 - **Checked twice.** A second agent wrote its own program from the plan alone. It knew the first answer beforehand, but it uses its own pools and random numbers. Both words and the 200 are the same. The bar of 800 tries is passed only narrowly in the second program (784 at 160 pairs, 824 at 200), so the true limit lies somewhere from 160 to 200.
 - **Two of our main guesses were wrong:** we expected more than 80 pairs at every strength, and we expected the number of types to matter less than the number of pairs.
-- **Open.** The result is not in the mock paper yet. Why real leads scatter so much more was not tested. The report is `results/h21/d76-price-of-a-clean-answer/report.md`.
+- **In the mock paper since 06:46 on the same day** (46 pages, main text still ends on page 9): Section 6, a new Table 11 in Appendix E.3 and one limit in Appendix G. A second reader checked every number and repaired sentences that said too much, among them one that made the stricter shuffle look cheaper than it is. (Corrected then: this entry first left out when 400 pairs are not enough.)
+- **Open.** Why real leads scatter so much more was not tested; that is the next check, D77. The report is `results/h21/d76-price-of-a-clean-answer/report.md`.
 
 ## 2026-12-29 — The command for Chris now asks three questions and has been attacked (D75), and D74 is in the mock paper
 
