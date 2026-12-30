@@ -117,7 +117,7 @@ The same readers and the same rules.
 - One paper that is in rests on a table of the appendix that does not name its data set, and one rests on scores that are printed in running text.
 - **Still to do in this step:** turns 91 and 92, one more try at the papers whose publisher's site answered with an error, and the one round of reference lists.
 
-## Full texts, turns 91 and 92, and a second try (settled 2026-12-30, written 04:09 PST)
+## Full texts, turns 91 and 92, and a second try (settled 2026-12-30, written 04:08 PST)
 
 Turns 91 and 92 were read like the others. The seven papers whose publisher's site had answered with an error were tried once more by both readers, and the third reader settled two of them. No paper that was out is now in.
 
@@ -138,7 +138,7 @@ Turns 91 and 92 were read like the others. The seven papers whose publisher's si
 - **One thing that went wrong.** During the second try, the publisher's site sent reader A the full text of all seven papers for a short time, although it marks them as closed. Reader A noticed this, deleted the pages and decided from the public abstracts. For one paper it had read the beginning of the text by then. Reader B did not get these pages.
 - The search round stops here, at the end of the list, with 12 papers in. Two of them were seen before the plan.
 
-## Reference lists of the 12 papers (closed 2026-12-30, written 04:09 PST)
+## Reference lists of the 12 papers (closed 2026-12-30, written 04:08 PST)
 
 - The 12 lists hold 586 entries. 114 of them have one of the plan's eight words in the title. Two programs by two agents gave the same entries for every paper.
 - The 114 entries are 71 different papers. 20 of them are already on the list of 437. **So 51 new papers are left,** shuffled with the plan's seed [68, 2], at places 438 to 488.
