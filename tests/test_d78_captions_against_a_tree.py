@@ -70,6 +70,8 @@ def test_links_for_a_wanted_lead():
     assert (raised.first, raised.second, raised.raised, raised.reachable) == (0, pytest.approx(0.1), True, True), "captions without a link already lead by 0.01"
     behind = run.with_lead(SLOPES, 1, 1, -0.05, 22)
     assert (behind.first, behind.second, behind.raised) == (0, pytest.approx(0.6), True)
+    little = run.with_lead(SLOPES, 0, 1, -0.025, 22)
+    assert (little.first, little.second, little.raised) == (pytest.approx(0.005 / 0.12), 0.3, False), "a goal just above the captions' lowest score needs no raised tree"
     assert run.with_lead(SLOPES, 0, 2, 0.05, 14).reachable and not run.with_lead(SLOPES, 0, 2, 0.0601, 14).reachable and not run.with_lead(SLOPES, 1, 2, -0.12, 14).reachable
     bumpy = SLOPES.copy()
     bumpy[0, 8] = bumpy[1, 6] = 0.0
@@ -168,13 +170,14 @@ def test_a_try_scores_captions_minus_tree():
 
 
 def test_the_curves_are_captions_then_one_cut_then_nested():
+    """Pool 5 has the caption sizes of turn 1 and the tree of turn 2."""
     place = run.price_place(1, 80)._replace(roots=TEST_ROOTS)
-    curves = run.one_planting(place, 2)["scores"]
-    pool = d77.made_up(np.random.default_rng([7812, 2, 1, 10, 80, 2]), place.plan)
+    curves = run.one_planting(place, 5)["scores"]
+    pool = d77.made_up(np.random.default_rng([7812, 2, 1, 10, 80, 5]), place.plan)
     assert curves.shape == (3, 11)
     for link in (0, 7):
-        captions, tree = (np.random.default_rng([7812, 3, form, 1, 10, 80, 2]) for form in range(2))
-        rows = [d77.row_lists(captions, d77.texts(pool, captions, run.LINKS[link], 0.6), place.first, 2), *run.listings(pool, tree, d77.texts(pool, tree, run.LINKS[link], 0.6), place.second, 2)]
+        captions, tree = (np.random.default_rng([7812, 3, form, 1, 10, 80, 5]) for form in range(2))
+        rows = [d77.row_lists(captions, d77.texts(pool, captions, run.LINKS[link], 0.6), place.first, 5), *run.listings(pool, tree, d77.texts(pool, tree, run.LINKS[link], 0.6), place.second, 5)]
         assert curves[:, link] == pytest.approx(d76.point_scores(pool, rows)[0], abs=1e-12)
 
 
@@ -285,6 +288,30 @@ def test_question_1_reads_every_number_from_its_own_cell(small_sizes):
     assert not found["faults"] and not found["off_goal"]
 
 
+def rows_of_table(table: str) -> list[list[str]]:
+    return [[part.strip() for part in line.strip("|").split("|")] for line in table.splitlines()[2:]]
+
+
+def test_the_printed_tables_have_the_captions_first(small_sizes):
+    result = {"question_1": run.question_1(small_sizes)}
+    own = lambda strength, goal: number_1(6, 320, run.price_cells(SLOPES)[run.name_of(1, strength, goal)])
+    both = lambda strength, goal, first="captions", second="tree": f"{own(strength, goal)[first]}/{own(strength, goal)[second]}"
+    where = "6 seeds, 10 types, 320 pairs"
+    price, = (row for row in rows_of_table(run.price_table(result, 1)) if row[0] == where)
+    assert price[-1] == ", ".join(both(strength, 0) for strength in range(3)) and price[1] == ", ".join(str(1000 - own(strength, 0)["wide"]) for strength in range(3))
+    knowledge, = (row for row in rows_of_table(run.knowledge_table(result)) if row[:3] == ["nested list", "30%", where])
+    assert knowledge[4:6] == [both(1, None), both(1, 0)]
+    shuffle, = (row for row in rows_of_table(run.shuffle_table(result)) if row[:2] == ["nested list", f"{where}, 30%"])
+    assert shuffle[3:] == ["1000", str(own(1, 0)["yes_captions"]), str(own(1, 0)["yes_tree"]), f"{own(1, None)['yes_captions']}, {own(1, None)['yes_tree']}"]
+
+
+def test_the_shuffle_and_the_leans_are_read_at_the_price_too(small_sizes):
+    found = {(seeds, 10): {pairs: run.size_reading(small_sizes, seeds, pairs) for own, pairs in SIZE_LIST if own == seeds} for seeds in (1, 6)}
+    at_240 = ["1 seeds, 10 types, 240 pairs", "1 seeds, 10 types, 320 pairs", "1 seeds, 10 types, 560 pairs", "6 seeds, 10 types, 320 pairs", "6 seeds, 10 types, 560 pairs"]
+    assert list(run.shuffle_reading(found, 1, 240)) == [f"{where}, {known}" for where in at_240 for known in ("0%", "30%", "60%")]
+    assert len(run.leaning_cells(found, 1, 240)) == 15 and len(run.shuffle_reading(found, 1, None)) == 12
+
+
 def test_a_size_is_also_counted_moved(small_sizes):
     keep(small_sizes, run.count_parts(1, 240), made_tries(run.price_cells(SLOPES), 1000, lambda cell: {"captions": 100, "tree": 0}, lambda cell: (cell.goal or 0) + 0.0015 * (1 + cell.form)))
     found = run.size_reading(small_sizes, 1, 240)
@@ -345,6 +372,13 @@ def test_question_2_reads_every_number_from_its_own_cell(pools, monkeypatch):
     assert (cell["yes_captions"], cell["yes_tree"], cell["fewer_than_ten_groups"]) == (944, 1344, 144) and not found["faults"]
 
 
+def test_the_printed_table_of_a_pool_has_the_captions_first(pools):
+    cells = run.pool_counts(pools, 4)
+    rows = {row[1]: row for row in rows_of_table(run.pool_table({"question_2": {"cells": {"pool": cells}}}))}
+    own, row = number_2(4, run.Cell(1, 2, 0.05, 0, 0, 0)), rows[run.name_of(1, 2, 0.05)]
+    assert row[2] == row[3] == f"{own['captions']}/{own['tree']}" and row[11] == f"{own['yes_captions']}/{own['yes_tree']} of 2000" and row[12] == str(own["short"])
+
+
 def pool_with(cells_of_interest: dict, own: int) -> dict:
     """A pool's counted cells, 2,000 tries each: `cells_of_interest` maps (strength, goal) to (captions, tree), moved and as they are."""
     cells = {}
@@ -394,6 +428,7 @@ def test_words_come_from_the_moved_counts_and_the_others_can_only_take_them_away
 
 def test_how_many_times_as_often():
     assert run.times_as_often(pool_with({(2, 0): (9, 0)}, 2), 1, 2) == "few tries" and run.times_as_often(pool_with({(2, 0): ((10, 0), (5, 0))}, 2), 1, 2) == 90
+    assert run.times_as_often(pool_with({(2, 0.05): ((900, 0), (700, 0))}, 2), 1, 2) == 18, "both counts are moved ones"
 
 
 # ---------------------------------------------------------------- the counts of one cell
@@ -415,6 +450,13 @@ def test_moving_a_cell_sets_its_true_lead_to_the_goal():
         assert more["standard_error"] == pytest.approx(right.std(ddof=1) / len(right) ** 0.5 / 0.05)
     assert (first["middle_minus_lead"], first["half_width"], first["covered"]) == (pytest.approx(-0.0075), pytest.approx(0.0375), 1000) and first["off_goal"] and first["yes_captions"] == 100
     assert first["standard_errors_from_the_goal"] == pytest.approx(-0.01 / (lead.std() / 1000 ** 0.5)) and first["half_width_middle_95"] == pytest.approx([0.0375, 0.0375])
+    assert first["spread"] == pytest.approx(lead.std())
+
+
+def test_the_middle_95_percent_of_the_half_widths():
+    half = np.linspace(0.01, 0.05, 1001)
+    tries = {"leads": np.stack([np.zeros(1001), -half, half], 1)[:, None], "shares": np.ones((1001, 1, 2)), "readable": np.ones(1001, bool), "groups": np.full((1001, 1), 10), "scores": np.zeros((1001, 1, 2))}
+    assert run.counted(tries, {"one": run.Cell(0, 0, None, 3, 0.0, 0.0)}, "one", flat_planting(4), 1)["half_width_middle_95"] == pytest.approx([0.011, 0.049])
 
 
 def test_the_interval_is_held_against_the_true_lead_of_the_tries():
@@ -429,6 +471,8 @@ def test_few_tries_have_no_exaggeration_and_a_lead_that_cannot_be_reached_has_no
     lead = np.full(100, 0.05)
     assert run.exaggeration(0.05, lead, np.r_[np.ones(49), -np.ones(51)], lead) == {"tries": 49, "word": "few tries"}
     assert run.exaggeration(0.05, lead, np.r_[np.ones(50), -np.ones(50)], lead)["factor"] == pytest.approx(1)
+    low, high = np.r_[np.full(60, 0.01), np.full(40, -0.2)], np.r_[np.full(60, 0.1), np.full(40, -0.1)]
+    assert run.exaggeration(0.05, np.r_[lead[:60], np.full(40, -0.15)], low, high) == {"tries": 60, "factor": pytest.approx(1), "standard_error": pytest.approx(0), "mean_excess": pytest.approx(0)}, "a wrong row is left out"
     tries = made_tries({"one": run.Cell(1, 2, 0.12, 20, 1.0, 0.6)}, 100, lambda _: {"captions": 3, "tree": 0})
     assert run.counted(tries, {"one": run.Cell(1, 2, 0.12, 20, 1.0, 0.6, False, False)}, "one", flat_planting(4), 2) == {"links": [1.0, 0.6], "tree_raised": False, "reachable": False, "tries": 100}
 
@@ -503,6 +547,9 @@ def test_a_word_of_the_same_knowledge_is_at_the_line_if_a_count_moved_by_its_roo
 def test_the_interval_leans():
     assert not run.leans({"captions": 0, "tree": 0}) and not run.leans({"captions": 5, "tree": 0}) and run.leans({"captions": 6, "tree": 0}) and run.leans({"captions": 0, "tree": 6})
     assert not run.leans({"captions": 60, "tree": 41}) and run.leans({"captions": 61, "tree": 40})
+    cell = lambda as_is, moved: {"as_is": {"captions": as_is, "tree": 40}, "moved": {"captions": moved, "tree": 40}}
+    sizes = {(1, 10): {320: {"cells": {run.name_of(1, strength, 0): cell(*((90, 40) if strength == 1 else (40, 90))) for strength in range(3)}}}}
+    assert run.leaning_cells(sizes, 1, None) == ["1 seeds, 10 types, 320 pairs, 30%"], "question 1 reads the counts as they are"
 
 
 @pytest.mark.parametrize("count, word", [(1636, "finds it"), (1635, "at the line"), (1565, "at the line"), (1564, "in between"), (1045, "in between"), (1044, "at the line"), (956, "at the line"),
@@ -642,6 +689,37 @@ def test_the_checks_can_fail(monkeypatch):
     monkeypatch.setattr(run, "PRINTED_TOTALS", {8: (2, 8, 837, 6)})
     monkeypatch.setattr(run, "DRIVES_A_PAIR", {8: 1.05 * 27 / 8})
     assert not run.line_e()["holds"], "too few failing drives of a pair"
+
+
+def test_line_a_wants_every_stored_number(monkeypatch):
+    stored = {form: json.loads(json.dumps(run.stored_d77()["price"]["cells"][form][run.OLD_CELL])) for form in d77.FORMS}
+    monkeypatch.setattr(d77, "price_try", lambda *_: {"nothing": 0})
+    monkeypatch.setattr(d77, "price_counts", lambda tries, form, links: stored[d77.FORMS[form]])
+    assert run.line_a()["holds"]
+    stored[d77.FORMS[1]]["no_lead"][2]["covered"] += 1
+    assert not run.line_a()["holds"], "a count that is not among the six clean ones"
+
+
+@pytest.mark.parametrize("apart, holds", [(4, True), (4.01, False)])
+def test_line_b_allows_four_standard_errors(monkeypatch, apart, holds):
+    monkeypatch.setattr(run, "TRIES", 2)
+    monkeypatch.setattr(d76, "ENOUGH", 2)
+    monkeypatch.setattr(run, "planting_pools", lambda pairs: 2)
+    monkeypatch.setattr(run, "standard_errors_apart", lambda mine, old: apart)
+    assert run.line_b()["holds"] is holds
+
+
+def test_line_c_fails_with_other_joins(monkeypatch):
+    assert run.line_c()["holds"]
+    right = run.cuts_by_sizes()
+    monkeypatch.setattr(run, "cuts_by_sizes", lambda: {sizes: cuts[:-1] for sizes, cuts in right.items()})
+    assert not run.line_c()["holds"]
+
+
+def test_line_d_fails_at_a_small_gap(monkeypatch):
+    reader = run.d67.read.lead
+    monkeypatch.setattr(run.d67.read, "lead", lambda *given: (found := reader(*given)) | {"delta": found["delta"] + 1e-9})
+    assert not run.line_d()["holds"]
 
 
 def test_the_streams_of_all_parts_are_apart():
