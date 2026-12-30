@@ -3,6 +3,18 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2026-12-30 — What our own comparison would cost, and how our rule behaves at our own sizes (D78, post hoc)
+
+- **The question.** The check before this one (D77, below) priced a clean answer for two methods with the same kind of group list. Our own comparison is captions against behaviour. Captions have six lists that nearly agree, and behaviour has one *tree*, a program that splits the failures step by step. So how many *failing pairs* (a road with an unseen object plus the same road without it, where a drive with the object fails) does that comparison need? And what could tests of our own sizes, 10 to 40 failing pairs, have found?
+- **How it was counted.** On made-up drives and stored totals only, by two programs written apart. No real drive was opened.
+- **The price** (measured on made-up drives, ten failure types). If the tree is cut once into ten groups: 560 to 800 failing pairs. The two programs differ because 560 lies on the limit. If the tree is cut at several heights, which gives *nested* groups as in our paper: about 400.
+- **The warning.** Our made-up nested list is not like the real one. When nobody knows anything, captions beat it 2.5 to 2.8 times as often as they beat the real list. So the price of the comparison that we print is still open.
+- **Our own sizes.** With the made-up nested list our rule names captions as the winner in 20% to 42% of tries although both methods score the same on average. 2.5% would be right. With the tree cut once it is 1% to 8%. So how the lists are made decides how much a "yes" of our rule is worth. This is a statement about made-up lists and not about our real tests.
+- **Same score is not same knowledge.** If both methods know the types of 60% of the pairs, captions still score more (0.055 against the nested list, 0.015 against the tree cut once), only because their lists have another form.
+- **Checked.** The second program agrees by the plan's rule, and the gaps that looked large closed with new tries. The second writer broke the first program in 75 ways; the tests missed 15 at first and notice all of them now.
+- **One change before publishing.** The first plan held one sentence about a number that we do not publish. The commits were written again without it, before anything was pushed. The report says so.
+- **In the mock paper** in short: one sentence on page 9 and one part in Appendix E.3. The full text waits for D79, which tries to build made-up nested lists that keep as much signal as the real ones. The report is `results/h21/d78-captions-against-a-tree/report.md`.
+
 ## 2026-12-30 — Why real leads scatter more, and a better price for a clean answer (D77, post hoc)
 
 - **The question.** The check before this one (D76, below) said that a test needs at least 200 failing pairs on made-up drives. Leads on our real SimLingo drives scattered about 2.2 times as widely, so by arithmetic we wrote "about 1,000" for real drives. Is that right, and what makes the real leads scatter more?
