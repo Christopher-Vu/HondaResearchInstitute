@@ -4,6 +4,8 @@
 
 The plan is `docs/research/experiments/d76-price-of-a-clean-answer/protocol.md` (a050160c, repaired in 7ea147d2). It was committed before the program (f4b89b5e), and the program before the counts (faf8fd9d). The data files opened are the test pools' route manifest and the stored totals of D67 and D69.
 
+**Note, 2026-12-30: the 2.19 compares partly unlike lists.** This was found by reading the programs of D74 and D76 while D77 was planned. On H28's side the six groupings of a row nearly agree, and they come from lists that know something about the failure types. On the made-up side a row is the middle of six independent groupings that know nothing. So the 962 and 1,007, and all other numbers multiplied by the same factor, are a rough guide only. D77 counts how much of the ratio is left if both sides are built alike. No count and no planned word of this report changes.
+
 ## Answer
 
 **On these made-up pools a clean answer needs at least 200 failing pairs (ten failure types, one traffic seed) if both methods may know the types well.** By arithmetic from the wider scatter of leads on H28's real drives it is 962 (1,007 with the second program's ratio). If both methods know little, 60 made-up pairs are enough (288 by the same arithmetic), and if they know nothing, 40 (192). By the looser reading of "within 0.03" it is 60 as well. At none of these sizes does the usual interval hold the true lead as often as the plan asks. An interval as wide as the leads really scatter would need 320 pairs.
