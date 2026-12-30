@@ -11,13 +11,19 @@ Open spots of the plan, as read here before the run:
 - Both rows of a try take the same stored group sizes, "in turn by try". D67's and D69's cells take the captions' two sets in turn by try too.
 - D67's and D69's cells and the price use the mean over the three pools of the m of all five features.
 - The second target's lists have the links and the m of their setting.
-Added by this writer, without a word: the line `held as stored`. All five features, but the first row's chance to name its pair is set so that two
+Added by this writer before the run, without a word: the line `held as stored`. All five features, but the first row's chance to name its pair is set so that two
 failing drives of a pair share a group in 0.425 of cases (the middle of the stored 36% to 49%), or is 0 if that is still too often.
+Added after the counts of both programs were read, without a word either (stage `added`):
+- The line `one name a pair`: the base, but every drive of a pair has the same name, the twins of a known pair too. In the plan's bound line a known
+  pair's twins keep a name of their own, so there two failing drives of a pair still share a group in 72% to 81% of cases only.
+- 1,000 more tries for the four price cells on which the word hangs, and for the cell in which two equal rows differ the most.
+- The matched deal in four price cells, because the first program's report prints it.
 
     export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
     python second.py run FOLDER [STAGE ...]    # one file for each part. A part that is there is skipped
     python second.py write FOLDER              # second.json
     python second.py read                      # tables and words
+    python second.py compare                   # beside results.json. Written after the counts of both programs were read
 """
 from __future__ import annotations
 
@@ -31,7 +37,7 @@ from multiprocessing import Pool as Workers
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import binomtest
+from scipy.stats import binomtest, fisher_exact
 
 HERE = Path(__file__).resolve().parent
 H21 = HERE.parent
@@ -215,7 +221,8 @@ class Row:
 
     def places(self, link: float, m: float = 0.0, each_drive: bool = False) -> np.ndarray:
         """(lists, drives): the place of every drive's group in each list, 0 for the largest group."""
-        known = self.pool.has_object & ((self.drive_draw if each_drive else self.pair_draw[self.pool.pair]) < link)
+        knowing = self.pool.has_object | (self.making.own_pair == ONE_NAME)
+        known = knowing & ((self.drive_draw if each_drive else self.pair_draw[self.pool.pair]) < link)
         name = np.where(known, self.kind, self.own_name)
         group = self.group[:, name]
         if self.moved:
@@ -223,6 +230,9 @@ class Row:
         for g, (drives, own_group) in enumerate(self.alone):
             group[g, drives] = own_group
         return by_size(group)
+
+
+ONE_NAME = 2.0  # as a chance to name the pair: every drive does so, and the twins of a known pair name its type too
 
 
 def draw_groups(rng, chances: np.ndarray, names: int) -> np.ndarray:
@@ -423,7 +433,8 @@ def makings(shape: str, features: frozenset, own_pair: tuple = (0.6, 0.6)) -> tu
 SETTINGS = {"base": (frozenset(), 0.6), **{f"only {f}": (frozenset({f}), 0.6) for f in sorted(ALL)}, "all": (ALL, 0.6),
             **{f"without {f}": (ALL - {f}, 0.6) for f in sorted(ALL)}, "bound": (frozenset(), 1.0), "all, bound": (ALL, 1.0)}
 OTHER_KNOWLEDGE = {f"{setting}, {kind}": setting for setting in ("base", "all") for kind in ("knows nothing", "each drive")}
-HELD = "held as stored"
+HELD, WHOLE = "held as stored", "one name a pair"
+ADDED = {WHOLE: (frozenset(), ONE_NAME)}
 POOLS, SETTING_POOLS, TRIES_A_POOL, WIDE = 200, 200, 100, 5
 STORED_TOGETHER = 0.425
 
@@ -662,14 +673,28 @@ def planted_links(curve: np.ndarray) -> list[float | None]:
     return [None if goal > rising[-1] else float(np.interp(goal, rising, STEPS)) for goal in goals]
 
 
+def price_rows(cell: Cell, m: float, planted: list, attempt: int) -> tuple[Failures, list[Counts]]:
+    pool = draw_pool(price_pool(cell.seeds, cell.types, cell.pairs), [SEED, 4, *cell.key[1:], attempt])
+    links = [*STRENGTHS, *STRENGTHS, *(1.0 if link is None else link for link in planted)]
+    rows = (Row(np.random.default_rng([SEED, 5, *cell.key, attempt, r]), pool, FORMS[cell.form], attempt) for r in range(len(links)))
+    return pool, [count_lists(pool, row.places(link, m)) for row, link in zip(rows, links)]
+
+
 def price_try(cell: Cell, m: float, planted: list, attempt: int) -> np.ndarray:
     """(6, 3): three leads between equal rows, then three planted ones, each with both ends."""
-    pool = draw_pool(price_pool(cell.seeds, cell.types, cell.pairs), [SEED, 4, *cell.key[1:], attempt])
-    weights, score = pair_draws(price_pool(cell.seeds, cell.types, cell.pairs).copies)[pool.column], []
-    for r, link in enumerate([*STRENGTHS, *STRENGTHS, *(1.0 if link is None else link for link in planted)]):
-        row = Row(np.random.default_rng([SEED, 5, *cell.key, attempt, r]), pool, FORMS[cell.form], attempt)
-        score.append(score_draws(count_lists(pool, row.places(link, m)), pool.hits, pool.label, pool.types, weights))
+    pool, rows = price_rows(cell, m, planted, attempt)
+    weights = pair_draws(price_pool(cell.seeds, cell.types, cell.pairs).copies)[pool.column]
+    score = [score_draws(counts, pool.hits, pool.label, pool.types, weights) for counts in rows]
     return np.array([ends(score[a] - score[b]) for a, b in zip(FIRST, SECOND)])
+
+
+def price_deal(cell: Cell, m: float, planted: list, attempt: int) -> list[bool]:
+    """If the matched deal calls each of the six leads real."""
+    pool, rows = price_rows(cell, m, planted, attempt)
+    labels = np.vstack([pool.label, matched_deals(np.random.default_rng([SEED, 17, *cell.key, attempt]), pool, 199)])
+    score, readable = [score_labels(counts, pool.hits, labels, pool.types) for counts in rows], not no_reading(pool)
+    leads = [score[a] - score[b] for a, b in zip(FIRST, SECOND)]
+    return [readable and bool((lead[1:] >= lead[0] - 1e-12).sum() + 1 <= 10) for lead in leads]
 
 
 def price_counts(tries: np.ndarray, planted: list) -> dict:
@@ -754,7 +779,7 @@ def stacked(tries: list[dict]) -> dict:
 
 
 def m_of(folder: Path, shape: str, setting: str) -> float:
-    if setting not in ("only 1", HELD) and AGREE not in SETTINGS[setting][0]:
+    if setting not in ("only 1", HELD) and AGREE not in (SETTINGS | ADDED)[setting][0]:
         return 0.0
     return float(load(folder, f"m {shape} {setting if setting in ('only 1', HELD) else 'all'}")["m"])
 
@@ -766,7 +791,7 @@ def mean_m(folder: Path) -> float:
 def ready(folder: Path, shape: str, setting: str) -> dict:
     """Everything that the lists of a setting need."""
     base = OTHER_KNOWLEDGE.get(setting, "all" if setting == HELD else setting)
-    features, own = SETTINGS[base]
+    features, own = (SETTINGS | ADDED)[base]
     out = {"features": features, "own_pair": (own, own), "m": m_of(folder, shape, HELD if setting == HELD else base), "each_drive": setting.endswith("each drive")}
     if setting == HELD:
         out["own_pair"] = (float(load(folder, f"m {shape} {HELD}")["own_pair"]), own)
@@ -835,10 +860,19 @@ def plant_part(folder: Path, name: str) -> None:
 
 
 def price_part(folder: Path, name: str, block: str) -> None:
+    """Blocks 0 to 3 are the run, and 4 to 7 the tries that were added."""
     cell, m = cell_of(name), mean_m(folder)
-    planted = [None if np.isnan(link) else float(link) for link in load(folder, f"plant {name}")["links"]]
     numbers = range(int(block) * BLOCK, (int(block) + 1) * BLOCK)
-    save(folder / f"price {name} {block}.npz", tries=np.array([price_try(cell, m, planted, number) for number in numbers]))
+    save(folder / f"price {name} {block}.npz", tries=np.array([price_try(cell, m, planted_in(folder, name), number) for number in numbers]))
+
+
+def planted_in(folder: Path, name: str) -> list[float | None]:
+    return [None if np.isnan(link) else float(link) for link in load(folder, f"plant {name}")["links"]]
+
+
+def yes_part(folder: Path, name: str) -> None:
+    cell, m, planted = cell_of(name), mean_m(folder), planted_in(folder, name)
+    save(folder / f"yes {name}.npz", tries=np.array([price_deal(cell, m, planted, number) for number in range(PRICE_TRIES)]))
 
 
 def deal_part(folder: Path, name: str) -> None:
@@ -866,10 +900,15 @@ def stages() -> dict[str, list[tuple]]:
             "pools": pools + [("way", shape, setting, block) for setting in ("base", "all") for shape in SHAPES for block in "01"],
             "k": [("k", shape, setting) for setting in ("base", "all") for shape in SHAPES],
             "plant": [("plant", name) for name in price], "price": [("price", name, block) for name in price for block in "0123"],
+            "added links": [("links", shape, WHOLE) for shape in SHAPES],
+            "added": [("pools", shape, WHOLE, block) for shape in SHAPES for block in "01"] + [("price", name, block) for name in HINGES for block in "4567"]
+            + [("yes", name) for name in DEALT],
             "old": [("deal", name) for name in [*NAMED, *(f"{t}|{p}" for t, p in D69_GRID)]] + [("rule", name) for name in ("small", "7", "5", "2")]}
 
 
-PARTS = {"links": links_part, "m": m_part, "held": held_part, "pools": pools_part, "way": way_part, "k": k_part, "plant": plant_part,
+HINGES = (f"{CAPTIONS}|1|320", f"{CAPTIONS}|6|320", f"{TREE}|1|560", f"{TREE}|6|560", f"{TREE}|1|800")
+DEALT = (f"{CAPTIONS}|6|80", f"{TREE}|6|80", f"{CAPTIONS}|1|320", f"{TREE}|1|560")
+PARTS = {"yes": yes_part, "links": links_part, "m": m_part, "held": held_part, "pools": pools_part, "way": way_part, "k": k_part, "plant": plant_part,
          "price": price_part, "deal": deal_part, "rule": rule_part}
 
 
@@ -970,8 +1009,7 @@ def price_table(folder: Path) -> dict:
                 name = f"{form}|{seeds}|{pairs}"
                 if all((folder / f"price {name} {block}.npz").exists() for block in "0123"):
                     tries = np.concatenate([load(folder, f"price {name} {block}")["tries"] for block in "0123"])
-                    links = [None if np.isnan(link) else float(link) for link in load(folder, f"plant {name}")["links"]]
-                    out[name] = price_counts(tries, links)
+                    out[name] = price_counts(tries, planted_in(folder, name))
     return out
 
 
@@ -990,10 +1028,17 @@ def old_cells(folder: Path) -> dict:
     return out
 
 
+def added(folder: Path) -> dict:
+    more = {name: np.concatenate([load(folder, f"price {name} {block}")["tries"] for block in "4567"]) for name in HINGES}
+    return {"one name a pair": setting_counts(folder, WHOLE) | {"links": [load(folder, f"links {shape} {WHOLE}")["links"].tolist() for shape in SHAPES]},
+            "more tries": {name: price_counts(tries, planted_in(folder, name)) for name, tries in more.items()},
+            "matched deal": {name: load(folder, f"yes {name}")["tries"].sum(axis=0).tolist() for name in DEALT}}
+
+
 def write(folder: Path) -> None:
     found = {"stored": stored(), "question 1": question_1(folder), "D76's way": {s: d76_way(folder, s) for s in ("base", "all")},
              "second target": {s: second_target(folder, s) for s in ("base", "all")}, "mean m": mean_m(folder), "price": price_table(folder),
-             **old_cells(folder)}
+             **old_cells(folder), "added": added(folder)}
     OUT.write_text(json.dumps(found, indent=1) + "\n")
 
 
@@ -1085,9 +1130,101 @@ def read() -> None:
         print("D67,", name, {column: (sum(two), fair(sum(two))) for column, two in cell.items()})
 
 
+# ---------------------------------------------------------------- beside the first program
+
+FIRST_NAME = {"base": "base", "all": "all five", "bound": "pairs kept whole", "all, bound": "all five, pairs kept whole",
+              **{f"only {f}": f"feature {f} alone" for f in sorted(ALL)}, **{f"without {f}": f"all but feature {f}" for f in sorted(ALL)}}
+FIRST_KIND = {"knows nothing": "nothing", "each drive": "each drive"}
+
+
+def first_settings(first: dict) -> dict:
+    q1 = first["question_1"]
+    return {**{mine: q1["settings"][theirs] for mine, theirs in FIRST_NAME.items()},
+            **{f"{setting}, {mine}": q1["other_kinds_of_lists"][FIRST_NAME[setting]][theirs] for setting in ("base", "all") for mine, theirs in FIRST_KIND.items()}}
+
+
+def pairs_of_counts(first: dict, second: dict) -> list[tuple]:
+    """(p, where, which count, first count, second count, tries of both) for every count that both programs have."""
+    rows = []
+    for name, cell in second["price"].items():
+        form, seeds, pairs = name.split("|")
+        theirs = first["price"]["cells"][form][f"{seeds} seeds, 10 types, {pairs} pairs"]
+        both = theirs["no_lead"] + theirs["lead"]
+        for mine, key, parts in (("clean", "clean", theirs["no_lead"]), ("looser", "looser", theirs["no_lead"]), ("found", "found", theirs["lead"]),
+                                 ("covered", "covered", both), ("honest clean", "yardstick", theirs["no_lead"]), ("honest found", "yardstick", theirs["lead"])):
+            rows += [(name, f"{mine} {n}", part[key], count, 1000, 1000) for n, (part, count) in enumerate(zip(parts, cell[mine]))]
+    named = {"H29's printed totals": "H29's shape"}
+    for name, cell in second["deal"].items():
+        theirs = first["d69"]["cells"][named.get(name, name) if "|" not in name else "6 seeds, {} types, {} pairs".format(*name.split("|"))]
+        rows += [(name, key, theirs["yes"][n], cell[key][0], tries, cell[key][1])
+                 for n, (key, tries) in enumerate(zip(("nothing", "each drive", "whole pairs"), theirs["tries"]))]
+        rows.append((name, "no reading", theirs["unread"][2], cell["no reading"][0], theirs["tries"][2], cell["no reading"][1]))
+    shape = {"7": "7 types, 320 pairs", "5": "5 types, 128 pairs", "2": "2 types, 80 pairs", "small": "7 types, 40 pairs"}
+    for name, cell in second["rule"].items():
+        for column, (won, lost) in cell.items():
+            theirs = first["d67"]["cells"][f"{shape[name]}, follow {column}"]
+            rows += [(f"D67 {name}, {column}", "captions", theirs["captions"], won, 600, 600), (f"D67 {name}, {column}", "rival", theirs["rival"], lost, 600, 600)]
+    return sorted((float(fisher_exact([[a, m - a], [b, n - b]])[1]), *rest) for rest in rows for _, _, a, b, m, n in [rest])
+
+
+def overlap(a: int, b: int, m: int, n: int) -> bool:
+    (low, high), (other_low, other_high) = (binomtest(count, tries).proportion_ci(0.95, method="exact") for count, tries in ((a, m), (b, n)))
+    return low <= other_high and other_low <= high
+
+
+def full_price_word(found: dict, larger: int | None) -> str:
+    """The plan's three rules in their order."""
+    base, every, word = found["question 1"]["base"], found["question 1"]["all"], first_word(found["question 1"])
+    fits = {setting: inside(found["second target"][setting]["K"], LIMIT) for setting in ("base", "all")}
+    if word[0] == "the comparison was unlike" and "but not with all five" not in word[1] and inside(base["Q half"], LIMIT) and fits["base"]:
+        return "D76's price stands"
+    interval = inside(every["Q half"], LIMIT) and all(inside(r, SHAPE_LIMIT) for r in every["half ratios"])
+    return price_word(larger) if every["matches"] and interval and fits["all"] else "price open"
+
+
+def compare() -> None:
+    first, second = json.loads((HERE / "results.json").read_text()), json.loads(OUT.read_text())
+    q1, theirs = second["question 1"], first_settings(first)
+    kinds = [{q1[setting]["matches"], *(q1[f"{setting}, {kind}"]["matches"] for kind in FIRST_KIND)} for setting in ("base", "all")]
+    print("question 1:", first["question_1"]["word"], first["question_1"]["marks"], "|", *first_word(q1), "hangs on the lists' knowledge:", any(len(kind) > 1 for kind in kinds))
+    sizes = {form: number_of_pairs(second["price"], form) for form in FORMS}
+    numbers = [min((n for n in sizes[form].values() if n), default=None) for form in FORMS]
+    print("price:", first["price"]["word"], first["price"]["N"], "|", full_price_word(second, None if None in numbers else max(numbers)), numbers, sizes)
+    print("D69:", first["d69"]["ranges"], "|", [d69_word(second["deal"], *half)[0] for half in (("each drive", 40, 20), ("whole pairs", 80, 32))])
+    print("| Setting | Q first, second | half width first, second |", "|---|---|---|", sep="\n")
+    for name, one in theirs.items():
+        print(f"| {name} | {one['Q']:.3f}, {q1[name]['Q']:.3f} | {one['half_Q']:.3f}, {q1[name]['Q half']:.3f} |")
+    gaps = {name: abs(q1[name][mine] / one[key] - 1) for name, one in theirs.items() for mine, key in (("Q", "Q"), ("Q half", "half_Q"))}
+    print("largest difference of a Q or a half width:", max(gaps.items(), key=lambda gap: gap[1]), "| a setting that matches in one program only:",
+          [name for name, one in theirs.items() if one["matches"] != q1[name]["matches"]])
+    for setting in ("base", "all"):
+        print(f"K, {setting}:", round(first["second_target"][FIRST_NAME[setting]]["Q"], 3), "|", round(second["second target"][setting]["K"], 3),
+              "D76's way:", round(first["question_1"]["d76s_way"][FIRST_NAME[setting]]["Q"], 3), "|", round(second["D76's way"][setting]["Q"], 3))
+    rows = pairs_of_counts(first, second)
+    print("| Count | Compared | p below 0.05 | 0.01 | 0.001 | Smallest p | Intervals that do not overlap |", "|---|---:|---:|---:|---:|---:|---:|", sep="\n")
+    for key in sorted({row[2] for row in rows}):
+        mine = [row for row in rows if row[2] == key]
+        print(f"| {key} | {len(mine)} | {' | '.join(str(sum(row[0] < line for row in mine)) for line in (0.05, 0.01, 0.001))} | {mine[0][0]:.2g} | "
+              f"{sum(not overlap(*row[3:]) for row in mine)} |")
+    print(len(rows), "counts; those whose intervals do not overlap:", *(row for row in rows if not overlap(*row[3:])), sep="\n")
+
+
+    print("added:", {name: second["added"]["one name a pair"][name] for name in ("Q", "Q half", "level", "together", "pools below the real one")})
+    for name, cell in second["added"]["more tries"].items():
+        form, seeds, pairs = name.split("|")
+        theirs = first["price"]["cells"][form][f"{seeds} seeds, 10 types, {pairs} pairs"]["no_lead"][2]["clean"]
+        counts = [theirs, second["price"][name]["clean"][2], cell["clean"][2]]
+        print(name, counts, *(round(end, 3) for end in binomtest(sum(counts), 3000).proportion_ci(0.95, method="exact")), "found", cell["found"],
+              "off in standard errors", [round(off, 1) for off in cell["off in standard errors"]])
+    for name, yes in second["added"]["matched deal"].items():
+        form, seeds, pairs = name.split("|")
+        theirs = first["price"]["cells"][form][f"{seeds} seeds, 10 types, {pairs} pairs"]
+        print("matched deal,", name, [part["yes"] for part in theirs["no_lead"] + theirs["lead"]], yes)
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "read":
-        read()
+    if sys.argv[1] in ("read", "compare"):
+        {"read": read, "compare": compare}[sys.argv[1]]()
     elif sys.argv[1] == "write":
         write(Path(sys.argv[2]))
     else:
