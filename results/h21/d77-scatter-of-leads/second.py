@@ -1194,7 +1194,7 @@ def compare() -> None:
     print("| Setting | Q first, second | half width first, second |", "|---|---|---|", sep="\n")
     for name, one in theirs.items():
         print(f"| {name} | {one['Q']:.3f}, {q1[name]['Q']:.3f} | {one['half_Q']:.3f}, {q1[name]['Q half']:.3f} |")
-    gaps = {name: abs(q1[name][mine] / one[key] - 1) for name, one in theirs.items() for mine, key in (("Q", "Q"), ("Q half", "half_Q"))}
+    gaps = {(name, mine): abs(q1[name][mine] / one[key] - 1) for name, one in theirs.items() for mine, key in (("Q", "Q"), ("Q half", "half_Q"))}
     print("largest difference of a Q or a half width:", max(gaps.items(), key=lambda gap: gap[1]), "| a setting that matches in one program only:",
           [name for name, one in theirs.items() if one["matches"] != q1[name]["matches"]])
     for setting in ("base", "all"):
@@ -1207,8 +1207,6 @@ def compare() -> None:
         print(f"| {key} | {len(mine)} | {' | '.join(str(sum(row[0] < line for row in mine)) for line in (0.05, 0.01, 0.001))} | {mine[0][0]:.2g} | "
               f"{sum(not overlap(*row[3:]) for row in mine)} |")
     print(len(rows), "counts; those whose intervals do not overlap:", *(row for row in rows if not overlap(*row[3:])), sep="\n")
-
-
     print("added:", {name: second["added"]["one name a pair"][name] for name in ("Q", "Q half", "level", "together", "pools below the real one")})
     for name, cell in second["added"]["more tries"].items():
         form, seeds, pairs = name.split("|")
