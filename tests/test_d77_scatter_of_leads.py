@@ -477,6 +477,16 @@ def test_every_counted_type_of_a_pool_with_one_seed_has_five_failing_drives():
     assert min(pool.fails[run.routes_of(plan.copies, t), 0].sum() for pool in pools for t in pool.types) == run.views.MIN_FAILING
 
 
+def test_a_pool_whose_type_misses_its_five_drives_is_drawn_again(monkeypatch):
+    plan = run.price_plan(1, 10, 80)
+    types, fails = run.drawn_failures(stream(30), plan)
+    short = fails.copy()
+    short[run.routes_of(plan.copies, types[-1]), 0] = False
+    offers = iter([(types, short), (types, fails)])
+    monkeypatch.setattr(run, "drawn_failures", lambda *_: next(offers))
+    assert np.array_equal(run.made_up(None, plan).fails, fails) and next(offers, None) is None
+
+
 def test_price_pools_have_room_for_their_other_failing_pairs():
     for (seeds, types), sizes in run.DESIGNS.items():
         for pairs in sizes:
