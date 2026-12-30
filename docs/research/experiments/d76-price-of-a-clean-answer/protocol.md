@@ -276,3 +276,12 @@ No D76 number was seen. The critic read printed numbers of D53, D63, D67, D69, D
 7. **The price in drives left out the drives of all other types.** What real pools paid stands beside it.
 8. **Rows with one list** are a side line, because a real tree has one.
 9. **Open spots closed for a second writer:** which pairs draw a number, the names in nested lists, the margin's percentile, the spread's formula, the second row's mean in the planting, and the streams of the new parts.
+
+### Note of the second writer, 2026-12-30, 03:46 PST, after both programs had run
+
+No limit, word, cell, number of tries or random number is changed.
+
+1. **The second program counted more than this plan asks for:** the whole grid and the five side lines too, 1,000 tries a cell. Its header said so before its run, because the second word is a claim about every size. The comparison that this plan asks for stands apart from the rest in the report.
+2. **Fisher's test is too strict for the yardstick's counts.** They hang on the measured spread of the 1,000 leads and are no plain counts of 1,000 tries. They were compared with that error counted in.
+3. **An open spot in the line *same pairs*:** the plan does not say if a row still draws its own numbers for the pairs and drops them. The first program does not draw them. The rates do not hang on it.
+4. **A limit that the report has to name with the second word:** the true lead of this plan also averages over new texts and new groups, and the interval holds the lists fixed ("The interval aims at another lead"). So a low coverage is a finding about a sentence on two methods. For two given lists it was not measured.
