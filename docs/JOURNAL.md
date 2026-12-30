@@ -12,7 +12,8 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 - **What it does not show.** It shows what is enough in a made-up world, and no cause on real drives. The match also needs lists in which all drives of a known pair name the failure type together. If each drive does so for itself, real leads still scatter 1.2 times as widely, and nobody has measured which kind is nearer to our real lists.
 - **Two older results.** D67's sentence on false winners holds on these new drives. D69's shares get smaller: a test with H29's size would find a link in 41% of tries and not in 53%.
 - **Checked twice.** A second agent wrote a second program from the plan and got the same words and the same 320 and 560. It knew the first answers beforehand. The 560 is close to the limit: with one traffic seed 80.2% of 3,000 tries succeed, where 80% are asked for. It also broke the first program on purpose: the first tests noticed 32 of 84 breaks, and after 41 new tests all of 104 are noticed. And it repaired a sentence in the report that was upside down.
-- **Open.** The text for the mock paper is being written. The report is `results/h21/d77-scatter-of-leads/report.md`.
+- **In the mock paper since 11:21 on the same day** (47 pages, main text still ends on page 9): Section 6 has the run in place of the arithmetic, and Appendix E.3 has a new part with one table and its limits. A second reader recounted the numbers and found none wrong, but the text on page 9 did not say that captions against a tree was never run. It does now.
+- **Open.** The price of that comparison, captions against behaviour's tree, is not known. The report is `results/h21/d77-scatter-of-leads/report.md`.
 
 ## 2026-12-30 — The audit of other papers has read its whole list and now waits (D68)
 
