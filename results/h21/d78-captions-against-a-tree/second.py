@@ -17,6 +17,7 @@ Open spots of the plan, as read here before the run:
     python second.py run FOLDER [STAGE ...]    # one file for each part. A part that is there is skipped
     python second.py write FOLDER              # second.json
     python second.py read                      # tables and words
+    python second.py compare                   # beside results.json. Written after the counts of both programs were read
 """
 from __future__ import annotations
 
@@ -464,8 +465,8 @@ def knowledge_word(captions: float, tree: float, tries: int) -> str:
 
 def knowledge_at_the_line(captions: int, tree: int, tries: int) -> bool:
     word = knowledge_word(captions, tree, tries)
-    near = [(max(captions + a * captions ** 0.5, 0), max(tree + b * tree ** 0.5, 0)) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]
-    return any(knowledge_word(*moved, tries) != word for moved in near)
+    near = [(captions + a * captions ** 0.5, tree + b * tree ** 0.5) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    return any(knowledge_word(max(min(a, tries - b), 0), max(b, 0), tries) != word for a, b in near)
 
 
 def find_word(count: int, tries: int) -> str:
@@ -487,6 +488,12 @@ def same_score_words(cell: dict, way: str = "moved") -> tuple[str, str, str]:
     captions, tree, order = cell[way]["captions"], cell[way]["tree"], ("not fair", "in between", "fair enough")
     both = fair(captions + tree, cell["tries"], 0.10), fair(captions, cell["tries"], 0.05)
     return min(both, key=order.index), *both
+
+
+def same_score_word(cell: dict) -> str:
+    """The worse word from the moved counts. If the counts as they are say another one, it is at the line."""
+    moved, plain = (same_score_words(cell, way)[0] for way in ("moved", "as it is"))
+    return moved if moved == plain else "at the line"
 
 
 def leans(cell: dict, way: str) -> bool:
@@ -519,7 +526,7 @@ def test_words(found: dict, pool: str, form: str = NESTED) -> dict:
         ("hangs on what behaviour knows", len(set(by_strength.values())) > 1), ("unlike the printed interval", not low <= half <= high),
         ("false winners unlike the real drives'", real is not None and unlike_real(made_up["as it is"]["captions"], made_up["tries"], real)),
         ("the interval leans", leans(same, "moved"))) if holds]
-    worse, *both = same_score_words(same)
+    worse, both = same_score_word(same), same_score_words(same)[1:]
     if "false winners unlike the real drives'" in marks and worse == "fair enough":
         worse = "not known, unlike the real drives"
     a, b = alone["as it is"]["captions"], alone["as it is"]["tree"]
@@ -646,9 +653,124 @@ def as_model(views, pool, wanted) -> tuple:
     return views.Model("made up", records), counted
 
 
+# ---------------------------------------------------------------- beside the first program. Written after the counts of both programs were read
+
+FIRST_FORM = {ONE_CUT: "one cut", NESTED: "nested list"}
+FIRST_POOL = {"P5": "H28, all five seeds", "P3": "H28, seeds 27 to 29", "P2": "H28, seeds 30 and 31", "H29": "H29", "SimLingo's test pool": "SimLingo's test pool",
+              "UniAD": "UniAD", "H29, dealt evenly": "H29, pairs dealt evenly", "SimLingo's test pool, dealt evenly": "SimLingo's test pool, pairs dealt evenly",
+              "UniAD, 8 pairs": "UniAD, 4 and 4 pairs"}
+
+
+def first_cells(first: dict, name: str) -> dict:
+    if "|" in name:
+        seeds, pairs = name.split("|")
+        return first["question_1"]["sizes"][f"{seeds} seeds, 10 types, {pairs} pairs"]["cells"]
+    return first["question_2"]["cells"][FIRST_POOL[name]]
+
+
+def first_column(form: str, strength: float, goal) -> str:
+    what = SAME_KNOWLEDGE if goal == SAME_KNOWLEDGE else "same score" if goal == 0 else f"lead {goal:+.2f}"
+    return f"{FIRST_FORM[form]}, {strength:.0%}, {what}"
+
+
+def both_programs(first: dict, second: dict) -> list[tuple[str, str, dict, dict]]:
+    """(size or pool, column, the first program's cell, this one's), wherever both have the cell."""
+    out = []
+    for name, mine in second["cells"].items():
+        theirs = first_cells(first, name)
+        out += [(name, column(*lead), theirs[first_column(*lead)], mine["leads"][column(*lead)]) for lead in cells()[name].leads if first_column(*lead) in theirs]
+    return out
+
+
+COUNTED = {"named captions": (("as_is", "captions"), ("as it is", "captions")), "named the tree": (("as_is", "tree"), ("as it is", "tree")),
+           "named captions, moved": (("moved", "captions"), ("moved", "captions")), "named the tree, moved": (("moved", "tree"), ("moved", "tree")),
+           "clean": (("clean",), ("as it is", "clean")), "held": (("covered",), ("covered",)), "too high": (("interval_above_truth",), ("interval too high",)),
+           "yes for captions": (("yes_captions",), ("yes for captions",)), "yes for the tree": (("yes_tree",), ("yes for the tree",))}
+
+
+def at_path(cell: dict, path: tuple):
+    for key in path:
+        cell = cell[key]
+    return cell
+
+
+def paired_counts(both: list) -> list[tuple]:
+    """(p of an exact test, place, column, what was counted, the first program's count, this one's, tries of the first, tries of this one)."""
+    out = []
+    for name, lead, a, b in both:
+        for what, (theirs, mine) in COUNTED.items() if a["reachable"] else ():
+            of = "readable" if what.startswith("yes") else "tries"
+            x, y = at_path(a, theirs), at_path(b, mine)
+            out.append((float(d77.fisher_exact([[x, a[of] - x], [y, b[of] - y]])[1]), name, lead, what, x, y, a[of], b[of]))
+    return sorted(out)
+
+
+def paired_exaggerations(both: list) -> list[tuple]:
+    """(common standard errors apart, place, column, the first program's, this one's), if both have 50 tries for it."""
+    out = []
+    for name, lead, a, b in both:
+        theirs, mine = a.get("exaggeration", {}), b.get("exaggeration", [0, 0, 0])
+        if "factor" in theirs and mine[2] >= 50:
+            out.append((abs(theirs["factor"] - mine[0]) / float(np.hypot(theirs["standard_error"], mine[1])), name, lead, theirs["factor"], mine[0]))
+    return sorted(out, reverse=True)
+
+
+def paired_words(first: dict, second: dict) -> list[tuple]:
+    """(place, form, strength, what the word is about, the first program's word, this one's)."""
+    out, found = [], second["cells"]
+    for form in FORMS:
+        theirs = first["question_1"]["forms"][FIRST_FORM[form]]
+        prices = [n for n in (price_of(found, form, seeds) for seeds in GRID) if n]
+        out.append(("price", form, "", "price", theirs["word"], price_word(min(prices, default=None))))
+        for strength, (seeds, pairs) in ((s, size) for s in STRENGTHS for size in ((1, 320), (1, 560), (6, 320), (6, 560))):
+            where, leads = f"{seeds} seeds, 10 types, {pairs} pairs", found[f"{seeds}|{pairs}"]["leads"]
+            same, alone = leads[column(form, strength, 0.0)], leads[column(form, strength, SAME_KNOWLEDGE)]
+            out.append((where, form, strength, "same knowledge", theirs["same_knowledge"][f"{strength:.0%}"]["cells"][where]["word"],
+                        knowledge_word(alone["as it is"]["captions"], alone["as it is"]["tree"], alone["tries"])))
+            out.append((where, form, strength, "matched shuffle", theirs["matched_shuffle"][f"{where}, {strength:.0%}"]["word"], fair(same["yes for captions"], same["readable"], 0.10)))
+    for pool, own in WORD_STRENGTH.items():
+        theirs = first["question_2"]["pools"][FIRST_POOL[pool]]
+        parts = [(pool, NESTED, s, theirs["words_by_strength"][f"{s:.0%}"]) for s in STRENGTHS] + [(pool, ONE_CUT, own, theirs["lines"]["the one cut in place of the nested list"])]
+        parts += [(name, NESTED, own, theirs["lines"][FIRST_POOL[name]]) for name, (turned, *_) in TURNED.items() if turned == pool]
+        for place, form, strength, told in parts:
+            leads = found[place]["leads"]
+            same, alone = leads[column(form, strength, 0.0)], leads[column(form, strength, SAME_KNOWLEDGE)]
+            out += [(place, form, strength, f"lead {goal}", word, lead_word(leads[column(form, strength, float(goal))], float(goal))) for goal, word in told["leads"].items()]
+            out.append((place, form, strength, "same score", told["same_score"], same_score_word(same)))
+            out.append((place, form, strength, "leans", told["leans"], leans(same, "moved")))
+            out.append((place, form, strength, "same knowledge", told["same_knowledge"]["word"], knowledge_word(alone["as it is"]["captions"], alone["as it is"]["tree"], alone["tries"])))
+        mine = test_words(second, pool)
+        out.append((pool, NESTED, own, "smallest lead found", theirs["smallest_lead_found"], mine["smallest lead that it finds"] or "none up to 0.12"))
+        out.append((pool, NESTED, own, "marks", sorted(theirs["marks"]), sorted(mine["marks"])))
+    out.append(("D74's way", NESTED, "", "nested list unlike H28's", bool(first["d74s_way"]["unlike"]), nested_unlike(second)["unlike"]))
+    return out
+
+
+def compare() -> None:
+    first, second = json.loads((HERE / "results.json").read_text()), json.loads(OUT.read_text())
+    both = both_programs(first, second)
+    print(len(both), "cells in both programs. Reachable in one of them only:", [(name, lead) for name, lead, a, b in both if a["reachable"] != ("links" in b)])
+    rows = paired_counts(both)
+    print("| Count | Compared | p below 0.05 | 0.01 | 0.001 | Smallest p | Intervals that do not overlap |", "|---|---:|---:|---:|---:|---:|---:|", sep="\n")
+    for what in COUNTED:
+        mine = [row for row in rows if row[3] == what]
+        print(f"| {what} | {len(mine)} | {' | '.join(str(sum(row[0] < line for row in mine)) for line in (0.05, 0.01, 0.001))} | {mine[0][0]:.2g} | "
+              f"{sum(not d77.overlap(*row[4:]) for row in mine)} |")
+    print("Counts whose exact 95% intervals do not overlap:", *(row for row in rows if not d77.overlap(*row[4:])), sep="\n")
+    exaggerations, words = paired_exaggerations(both), paired_words(first, second)
+    print(len(exaggerations), "exaggerations, the largest gaps in common standard errors:", *exaggerations[:4], sep="\n")
+    print(len(words), "words, different ones:", *(row for row in words if row[4] != row[5]), sep="\n")
+    for form in FORMS:
+        told = first["question_1"]["forms"][FIRST_FORM[form]]
+        print("price,", form, "| first:", told["N"], "at the line:", told["at_the_line"], "| this program, by traffic seeds:", {seeds: price_of(second["cells"], form, seeds) for seeds in GRID},
+              "moved:", {seeds: price_of(second["cells"], form, seeds, moved=True) for seeds in GRID})
+    print("D74's way:", {key: first["d74s_way"][key] for key in ("spread", "half_width", "captions_named_in_1000", "mean_lead")}, "|", second["D74's way"][NESTED], nested_unlike(second))
+    print("lifts:", {shape: one["made_up"] for shape, one in first["lifts"].items()}, "|", {form: second["D74's way"][form]["lift"] for form in FORMS})
+
+
 if __name__ == "__main__":
-    if sys.argv[1] in ("read", "check"):
-        {"read": read, "check": check}[sys.argv[1]]()
+    if sys.argv[1] in ("read", "check", "compare"):
+        {"read": read, "check": check, "compare": compare}[sys.argv[1]]()
     elif sys.argv[1] == "write":
         write(Path(sys.argv[2]))
     else:
