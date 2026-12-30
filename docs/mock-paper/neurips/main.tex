@@ -685,13 +685,14 @@ TF++ repeat & 5 & 16 & \ci{+0.093}{0.035}{0.146} & 96 & 160 & $+0.039$ & 0.0005 
 \end{tabular}
 \end{table}
 
-The rule names captions the winner too often when there is nothing to find. We counted this on four pools, for captions against behaviour only (Table~\ref{tab:false}). In the first count random failing drives fill the groups of both rows, which keep their sizes and overlaps, so neither list holds a signal. A fair rule names captions in about 5 of 200 such tries.
+% wording only, 2026-12-30, to pay for D76 in Section 6: this paragraph and the last sentence of the one on lists built alike; no number or limit changes
+With nothing to find, the rule names captions the winner too often. We counted this on four pools, for captions against behaviour only (Table~\ref{tab:false}). In the first count neither list holds a signal: random failing drives fill both rows' groups, sizes and overlaps kept. A fair rule names captions in about 5 of 200 tries,
 % second reader of the r73 edits, 2026-12-29: the limits of the count: one pair of rows, the pool's own drives (results/h29/rehearsal-check/report.md, Limits: "the tries reuse them")
-Ours does in 96 on the TF++ repeat and in 17 to 32 on the SimLingo repeat, and it never names behaviour.
+ours in 96 on the TF++ repeat and 17 to 32 on the SimLingo repeat, and never behaviour.
 % moved 2026-12-29 to pay for D74: "Sizes and overlaps differ between the rows, so they can score apart with no link to failure types" is now, reworded, the first sentence of D74's paragraph in Appendix E, which measures it
 
-In the second count both real lists stay, and we shuffle which failing pairs belong to which type, so made-up types share a cause only by luck. The rule names captions in 160 of 200 tries on the TF++ repeat and in 4 to 18 on the SimLingo repeat.
-Captions can also win here if they follow roads more closely than behaviour does, so this is not a clean false-alarm rate.
+In the second, both real lists stay, and we shuffle which failing pairs belong to which type. Captions win in 160 of 200 tries on the TF++ repeat and in 4 to 18 on the SimLingo repeat.
+They can also win by following roads more closely than behaviour does, so this is no clean false-alarm rate.
 
 % landing of D74, 2026-12-29 (post hoc, look 35, H28's drives): results/h21/d74-false-winners-equal-lists/report.md, "The words" and "Finds of a true lead of 0.05"; results.json words.separate, words.nested, without_a_word.
 % What each word may say: protocol.md, section 11 (c4305b41, before any program): the finds in both settings and the shuffled-types count in the sentence that has the separate count, the next one says that the rule is not made safe, and no form is called a repair or the fairer one.
@@ -700,7 +701,7 @@ Captions can also win here if they follow roads more closely than behaviour does
 % second reader of the D74 edits, 2026-12-29: "Unlike lists cause a large part of these false winners" is gone. D74 names no cause, "these" took in the TF++ repeat, which D74 did not read, and lists of one form are not always better: nested groups give 118 where our lists give 105 (report.md, "Counts for captions against behaviour")
 How the lists are built moves the first count (post hoc, on the SimLingo repeat's drives): in 1{,}000 tries without a signal, where a fair rule names either row in about 50, our lists give 89 to 460 winners in six overlapping cases, and nested groups for both rows 26 to 130, in one case more than ours.
 Separate groups for both give 0 to 29, but the rule then finds a planted true lead of 0.05 in only 395 to 896 tries if one row knows something and 201 to 437 if both do, and names a winner in 2 to 48 with shuffled types and 30 to 103 if both know equally much (post hoc, same drives; Table~\ref{tab:alike}).
-So lists built alike do not make the rule safe there, and a count of false winners misleads without one of missed true leads.
+So lists built alike do not make the rule safe there, and a count of false winners alone misleads.
 
 On the TF++ repeat the size of the lead says more than the rule's word: a stricter shuffle, chosen after the plain one had failed a calibration check, reaches it in 4 of 10{,}000 tries. On the SimLingo repeat it reaches the lead in 47\%.
 None of this has run on data outside driving or on the three test pools behind Finding~2. % shortened 2026-12-29 to pay for D74: "Both counts move a lot between pools, so this is a reason to check and not a reading of that lead" stands in Appendix G ("Pools differ, so this is a reason to run the check, not a reading of that lead")
@@ -868,13 +869,13 @@ B3-behaviour  & 0.029 & 0.95 & --- & 0.586 \\
 \subsection{Observation 3 (post hoc): levels against chance on the blind model}
 \label{sec:levels}
 
-Captions and the two activation averages kept their level over random groups from SimLingo to the blind UniAD, but the two finalists did not (Figure~\ref{fig:transfer}, Appendix~\ref{app:chance}).
+Captions and the two activation averages kept their level over random groups from SimLingo to the blind UniAD, but the finalists did not (Figure~\ref{fig:transfer}, Appendix~\ref{app:chance}).
 A row's \emph{retention} is its floor ratio, the score over its model's random floor, on UniAD over
 that on SimLingo. It has no interval, all eight share two floors, and it was added after all scores were
 seen, on a SimLingo pool that the search had used.
-Retention is 1.16 for \code{img-mean}, 1.01 for \code{query-mean} and 0.93 for captions. Behaviour (0.45), the sparse
+It is 1.16 for \code{img-mean}, 1.01 for \code{query-mean} and 0.93 for captions. Behaviour (0.45), the sparse
 dictionary (0.35), m40 (0.36) and m23 (0.27) kept under half, and the infraction log 61\%.
-The finalists fell from 2.40 (m23) and 2.47 (m40) times the floor to 0.65 and 0.88.
+% moved 2026-12-30 to pay for D76 in Section 6: "The finalists fell from 2.40 (m23) and 2.47 (m40) times the floor to 0.65 and 0.88" stands in Appendix C; Table 4 has 0.65 and 0.88 too
 % review 2026-12-23 r47, pays for lines: cut "The comparison with behaviour does not say how far any row is from chance."; Section 3, Chance floors, opens with the same point
 % design: SimLingo test pool was the dev pool for rounds 1-2 (docs/prereg-views.md, Data); no third round (docs/STATUS.md, 2026-11-18 ~19:30 entry "Round 2 closed (A4)"); review 2026-12-08 r3 fix (b)
 % review 2026-12-24 r51, body space: "This analysis was not planned, was done after all scores had been seen, and is descriptive" -> "This post hoc analysis was added after all scores had been seen and is descriptive"; "We call a row's floor ratio on UniAD divided by its floor ratio on SimLingo its retention" -> "A row's retention is its floor ratio on UniAD over its floor ratio on SimLingo"; same facts, one line saved
@@ -1138,12 +1139,13 @@ On held-out development routes neither planner changes measurably (H3, Appendix~
 \paragraph{What this shows.}
 % measured: upper end 8.0 points (results/closed-loop/score-P.json)
 % measured: 8.04 / 88.04 = 9.1% of A0's failure rate (results/closed-loop/score-P.json, H1.ci95 and A0.failure_rate); review 2026-12-08 r4 fix (d)
+% moved 2026-12-30 to pay for D76 in Section 6: "about 9\% of the released model's failures" and "from these intervals, normal approximation, level 0.025" stand in Appendix G, in the item on the two lanes
 For PlanT, the 95\% interval excludes a reduction larger than 8.0 points on
 % review 2026-12-14 r25 fix (a), concern 163: "the targeted version's gain is as large as the untargeted ones'" called A3 untargeted, but A3 is hazard-targeted (Section 5, Design; Appendix F, tab:lanet), and A2's gain lies between the other two: A0 - A2 +7.65, A0 - A1 +6.17, A0 - A3 +8.64 points (results/closed-loop/score-T.json H1.estimate, descriptive.A1_vs_A0.estimate, descriptive.A3_vs_A0.estimate, read here)
 % review 2026-12-24 r48, pays for H27b's lines: cut "For TF++, the caption-targeted version's gain is about that of A1 and A3"; Result says that every fine-tuned TF++ version failed less by a similar amount
-these routes, about 9\% of the released model's failures.
-The test is also coarse. With targeted scenarios in about a tenth of each batch, a true drop has to be about 12 points on TF++, or 9 on PlanT, to pass in 80\% of tries
-(post hoc, from these intervals, normal approximation, level 0.025).
+these routes.
+The test is also coarse: with targeted scenarios in about a tenth of each batch, a true drop has to be about 12 points on TF++, or 9 on PlanT, to pass in 80\% of tries
+(post hoc, Appendix~\ref{app:limits}).
 % review 2026-12-28 r72, concern 526. derived, post hoc, from the two printed H1 intervals only: standard error = width / 3.92, 16.30 / 3.92 = 4.16 and 12.16 / 3.92 = 3.10 points (score-T.json and score-P.json, ci95); times 1.96 + 0.84
 % gives 11.6 and 8.7 at Holm's first level, 0.025 one-sided (10.3 and 7.7 at 0.05). The true percentile bootstrap is not normal, so the figures are rough. The checks made before the tag used SimLingo as a stand-in (Appendix G)
 So neither planner shows that the groups
@@ -1184,13 +1186,14 @@ Nor can a lead be credited to the descriptions alone: captions and behaviour lis
 % review 2026-12-28 r71, concern 491 (R-C): what a team can take from this. Sources: no single model shows captions above the log (Section 4.1); pooled ranking without a printed interval and the unconfirmed rule (Appendix A; docs/prereg-views.md:55-60);
 % measured (post hoc, SimLingo dev pool): the log's lead over behaviour +0.081 [0.036, 0.121] falls to -0.008 [-0.033, 0.012] against chance groups of the same crash type (Appendix G, last item, tags there)
 % cut 2026-12-29 to pay for D69 and D70: "no single model shows captions above it" said "only pooled" twice; Section 4.1 and Appendix G have both
-Start from the simulator's infraction log, the cheap baseline: it needs no model, and on our score captions rank above it only pooled, under a rule that is not yet confirmed.
+Start from the simulator's infraction log: it needs no model, and on our score captions rank above it only pooled, under a rule that is not yet confirmed.
 % second reader of r71, 2026-12-28: the paragraph recommends the log, so it must also say that the log is not past chance on UniAD (12% to 14% of random draws reach its score, Section 4.2); "when the chance groups share the crash type" could not be read alone
-This does not say that the log finds the types. On UniAD it is not clearly past chance either (Section~\ref{sec:levels}), and it sorts mostly by crash type: on SimLingo's dev pool its lead over behaviour (\ci{+0.081}{0.036}{0.121}) is gone when each row is measured from random groups with the same crash types
-(\ci{-0.008}{-0.033}{0.012}; post hoc, Appendix~\ref{app:limits}). Whether captions add to it is untested.
+% moved 2026-12-30 to pay for D76: the reason (on the dev pool the log's lead over behaviour is gone when each row is measured from random groups with the same crash types) and both intervals stand in Appendix G, last item
+This does not say that the log finds the types. On UniAD it is not clearly past chance either (Section~\ref{sec:levels}), and it sorts mostly by crash type
+(post hoc, on the dev pool, Appendix~\ref{app:limits}). Whether captions add to it is untested.
 
 \paragraph{What a clearer test needs.}
-More routes may not mend the rule's false alarms: on made-up pools, eight times the routes
+More routes may not mend the rule's false alarms: on made-up pools, eight times as many
 % cut 2026-12-29 to pay for D69 and D70: "because lists of different shape can score apart with no link to failure types" stands in Section 3 (Intervals and decision rule) and in Appendix E (D67)
 % made-up data (D67, protocol 32361094 committed alone before any D67 code; second part 33da29e3, post hoc, before second.py 12864844; report and counts 9109071d): eight times the routes, 24 cells without a link (7, 5 and 2 types; lists that follow nothing or routes; 0, 1, 3 and 4 wasted places), 0 to 597 of 600 (second.json rows 3, 7, 12); no rate on a real pool
 % second reader of D67, 2026-12-28: "0\% to 99.5\% of tries" quoted a range whose top is the worst-case column (four wasted places), so the sentence now gives the reason and the condition. measured on made-up pools: at eight times the routes 12 of the 24 cells are fair enough and 12 not fair, and with none or one wasted place both kinds occur too (second.json rows 3, 7, 12; words of the plan); reason: the mean lead without a link is not 0 and equals the chance level to within 0.0007 (report.md, "Why size does not settle it")
@@ -1204,11 +1207,21 @@ So measure false winners and missed leads on the pool at hand, and group every s
 % measured on made-up pools: 2 types, 10 pairs, 837 failing drives, no reading in 529 of 600 (results/h21/d67-rule-by-pool-size/report.md, The matched deal); review 2026-12-28 r71, concern 492
 % measured on made-up pools (D69): six seeds, 2 to 10 types: 32 to 40 and 40 to 80 failing pairs (results/h21/d69-smallest-usable-test/report.md, "In one sentence"; Table tab:smallest); review 2026-12-28 r72, step 3
 % second reader, 2026-12-29: more types do not help the shuffle by themselves (D69 report, "What a team can take from it", 3), they bring the pairs: without Wall two Fail2Drive types hold at most 20 pairs (same report; counted again in configs/rollout/f2d-test-simlingo.manifest.json)
-The next blind model should fail on more types, as two of Fail2Drive's hold at most 20 pairs. On made-up six-seed pools the stricter shuffle needs 32 to 80 failing pairs to find in 80\% of tries that descriptions name the type of 30\% of failing drives (Table~\ref{tab:smallest}).
-% moved 2026-12-29 to pay for D74: 32 to 40 pairs if each drive draws on its own, 40 to 80 if all drives of a pair do so together, 2 to 10 types: Appendix E.3 has the sentence
+% moved 2026-12-29 to pay for D74, and 2026-12-30 to pay for D76: the stricter shuffle's 32 to 80 pairs for a 30% link (32 to 40 pairs if each drive draws on its own, 40 to 80 if all drives of a pair do so together, 2 to 10 types): Appendix E.3 has the sentence, Table tab:smallest the numbers
+% landing of D76, 2026-12-30, post hoc, made-up pools only (plan a050160c, repaired 7ea147d2; results/h21/d76-price-of-a-clean-answer/report.md, "What each word changes in the paper, by the plan"): first word "above 80, but not at every strength", second "no size that was run is honest", label "lower bound", so "at least"
+% measured on made-up pools: 200 pairs (ten types, one seed; much known 842 of 1,000 tries, 763 at 160 pairs; second program 824 and 784, both "at the line", so 160 to 200); looser reading 60; little known 60, nothing 40 (report.md, "Answer", "The counts behind the answer")
+% arithmetic, not a run: 2.19 squared = 4.81, and 2.24 squared = 5.03 in the second program: 200 -> 962 and 1,007, 60 -> 288 and 302, 40 -> 192 and 201 (report.md, "Are the made-up pools kinder than real ones?")
+On made-up pools with ten types (post hoc), an interval above 0 if the true lead is 0.05, and within 0.03 of 0 on both sides if it is 0, each in 80\% of tries, takes at least 200 failing pairs if both rows know the types well (the limit lies somewhere from 160 to 200; at least 60 if only the interval's length counts), and at least 60 or 40 if they know little or nothing.
+By arithmetic from the wider scatter of leads on the SimLingo repeat's drives, each is about five times as many (about 1{,}000 for the 200).
+% counted: without Wall ten Fail2Drive types hold at most 65 pairs (D69 report; counted again in configs/rollout/f2d-test-simlingo.manifest.json; tag in Appendix E.3)
+% "no design" stands only with its condition, as D76's plan asks
+The next blind model should fail on more types. Fail2Drive's ten largest hold only 65 pairs, so for rows that know the types well no design that we have priced is enough.
+% measured on made-up pools: none of 73 cells (20 to 400 pairs) reaches 930 of 1,000 tries in all six coverage counts; at 200 pairs 890 for two equal rows that know much and 669 at worst (Appendix E.3, with the second program's counts)
+And at no size up to 400 made-up pairs can that interval give a clean ``no lead'' between two methods: it holds the true lead, which also averages over new texts and groupings, too seldom.
+% a shuffle's "no" does not show that there is no lead (D76's plan, "The matched shuffle"); on made-up pools with ten types it finds a lead of 0.05 from 40 (six seeds) and 60 pairs (one seed) on, the smallest sizes run (report.md)
 % design on made-up data, not run (D70): "This test would miss such a lead in about 63% to 91% of tries" (docs/research/experiments/d70-planted-causes/feasibility.md, Verdict; 120 roads, one seed, two programs); +0.050 [-0.006, 0.094] is H29's printed lead over the infraction log (results/h29/read.json); review 2026-12-28 r72, steps 4 and 5
 % cut 2026-12-29 to pay for D72: wording only, in this paragraph and in the one on m23's two locked tests (Section 4.2)
-A test with planted causes is designed, not run (Appendix~\ref{app:pairs}).
+The stricter shuffle finds a lead with fewer pairs there, but cannot show ``no lead'' either. A test with planted causes is designed, not run (Appendix~\ref{app:pairs}).
 % review 2026-12-29 r73, to make room: the rest of this sentence moved to Appendix E
 \paragraph{Limits.}
 The blind test rests on two UniAD units whose 27 failing routes, among 837 failures, come from at most 10 route pairs, and its ties still allow activation leads of up to 0.138 and 0.160.
@@ -1516,6 +1529,9 @@ On RightConstruction it scores 0.03, which 53\% to 62\% of draws reach. \code{im
 scores through RightConstruction (0.11 against 0.03), \code{query-mean} through both (0.09 and 0.07).
 The less generous null with mixed sizes passes four of the 16 comparisons (above), which we do
 not claim.
+
+% moved here from Section 4.3 on 2026-12-30, to pay for D76; measured (post hoc): dashboard/src/data/transfer.json, tag in Section 4.3
+From SimLingo's test pool to UniAD the finalists fell from 2.40 (m23) and 2.47 (m40) times the floor to 0.65 and 0.88 (Figure~\ref{fig:transfer}).
 
 
 % review 2026-12-08 r3 fix (d): wrapfigure -> top float, plot and caption side by side; the wrap overran the page and the bottom table
@@ -1833,7 +1849,7 @@ The pairs of one type hold the same kind of object and tend to have like roads, 
 well two rows follow the types. The 16 failing pairs of H29 are held fixed, while its interval draws pairs again and starts at 0.035, just below the dealt means.
 And none of this has been run on the three test pools, on which Finding~2 rests.
 
-\subsection{How many failing pairs does the stricter shuffle need?}
+\subsection{How many failing pairs does a clear test need?}
 \label{app:pairs}
 % measured on made-up pools only (D69, plan 3f515ac9 committed alone before its program; first program 800 pools a cell, second program and the link that goes with the pair 1,600): results/h21/d69-smallest-usable-test/report.md, "The table for an appendix", "If the link goes with the pair", "The pools that this study has" and "False alarms"; review 2026-12-28 r72, step 3
 % UniAD's size: no reading in 701 of 800; H29's printed totals: 424 of 800 = 53% and 31%, 93% and 66%; SimLingo's: 92% and 66%; false alarms 3,354 of 68,316 readable tries. No look at H28's pool and no drive of H29 opened, so the count (64 since D72) stays, by the rule of the D67 paragraph above
@@ -1888,6 +1904,62 @@ Seeds & Types & Readable from & 50\% link & 30\% link & 20\% link & 50\% link & 
 Seeds are traffic seeds. ``Readable from'': the smallest number with a reading in at least 80\% of tries. Only 10, 16, 20, 32, 40, 80 and 160 pairs were tried, so the true limit lies between the printed number and the next smaller one, whose interval already includes 80\% where a star stands.
 $\leq$ marks the smallest number that was run. In these pools 30\% of the drives fail and all types are equally easy to name. With one seed a failing pair has one failing drive, so both halves are the same; the matched deal then has nothing to match and is the main deal, which was too generous on real pools with more seeds.}
 \label{tab:smallest}
+\end{table}
+
+% landing of D76, 2026-12-30. measured on made-up pools only (plan a050160c, repaired 7ea147d2, committed alone before run.py f4b89b5e and the counts faf8fd9d; second program 31a8600c, written from the plan alone): results/h21/d76-price-of-a-clean-answer/report.md, "Answer", "The table for whoever designs a new test", "The counts behind the answer"
+% No drive of H28 or H29 was opened (the program reads the route manifest and the stored totals of D67 and D69; the real numbers beside it are printed ones of D74), so the 65 checks and the 35 looks at H28's drives stay, by the rule of the D67 paragraph above
+\paragraph{What a clean answer costs (D76, post hoc, made-up data).}
+D69 asks when the matched deal finds a link. D76 asks for both answers from the interval that this paper uses. A \emph{clean answer} means that the 95\% interval lies above 0 if one row truly leads by 0.05, and that all of it lies within 0.03 of 0 on both sides if no row leads, each in at least 80\% of 1{,}000 tries.
+D76 uses made-up pools only, so it is none of the 65 checks, and it opens no drive of H28. The true lead in D76 is an average over new pools, new texts and new groupings, so it is about two methods and not about two given lists.
+A row knows \emph{nothing}, \emph{little} or \emph{much} if its texts name the type of 0, 30\% or 60\% of the failing pairs. Table~\ref{tab:clean} has the smallest sizes.
+
+% measured on made-up pools (report.md, "The counts behind the answer", "The second program"; results.json and second.json, ten types, one seed): much known, no lead: 842 at 200 pairs and 763 at 160, second program 824 and 784, both "at the line" there (775 to 824); a lead of 0.05 found: 997, 1,000 and 1,000 of 1,000 at 160 pairs or more, second program 998 to 1,000; looser reading 60, the smallest size run with one seed
+The price comes from the ``no lead'' half. With ten types, one seed and rows that know much, the interval stays within 0.03 in 842 of 1{,}000 tries at 200 pairs and in 763 at 160. A second program, written from the plan alone, counts 824 and 784. Those two are within chance of 800, so the limit lies somewhere from 160 to 200 pairs.
+A lead of 0.05 is found in at least 997 tries at both sizes. If the interval only has to be short enough, at most 0.03 to each side of its own middle, 60 pairs do.
+
+% measured on made-up pools (report.md, "Why no size is honest", "With an honest interval the price goes up"): 73 cells; best lowest count 910, second program 905; at 200 pairs 890 (888) and 669 (678); interval as wide as the true scatter: 320 pairs with one seed and with six, second program 320 and 400; 320 x 4.81 = 1,539, 320 x 5.03 = 1,611
+At none of these sizes does the interval hold the true lead as often as the plan asks, which is 930 of 1{,}000 tries (950 are promised) with and without a lead and whatever the rows know. Of the 73 combinations of size and design that were run, from 20 to 400 pairs, the best one has 910 in its worst count (905 in the second program).
+At 200 pairs the interval holds the true lead in 890 tries (888) for two equal rows that know much, and in 669 (678) in the worst of the six counts, a lead over a row that knows nothing. An interval as wide as the leads truly scatter, which a real study cannot compute, would need at least 320 pairs. How often the usual interval is right about two given lists was not measured.
+
+% measured (report.md, "Are the made-up pools kinder than real ones?"): r 1.131 in both programs, q 2.193 and 2.244; the real numbers are D74's printed ones on H28's three pools of 40, 27 and 33 failing pairs, the last two being parts of the first. arithmetic, not a run: 2.193 squared = 4.81, 2.244 squared = 5.03; 200 x 1.131 squared = 256
+Every number of pairs is a lower bound, because by the plan's two ratios these pools are kinder than H28's drives. At the sizes of H28's three pools (40, 27 and 33 failing pairs) the real intervals are 1.13 times as wide as the made-up ones in both programs, and the leads of rows that know nothing scatter 2.19 times as much (2.24 in the second program).
+The plan takes the square of the larger ratio, 4.81 (5.03), as the factor: 200 pairs become 962 (1{,}007), 60 become 288 (302), 40 become 192 (201), and the 320 above become 1{,}539 (1{,}611). This is arithmetic and not a run. The larger ratio comes from rows that know nothing, while the 200 comes from rows that know much, and the width ratio alone turns the 200 into 256.
+
+% measured on made-up pools (report.md, "The matched shuffle"; results.json, 6 seeds, 10 types, 40 pairs: yes 48, 206 and 248 of 1,000 for equal rows that know nothing, little, much; second program 51, 214, 276)
+The matched deal finds a lead of 0.05 from at least 40 pairs on (ten types, six seeds; 192 by the same arithmetic). It cannot show that there is no lead, and at that size it calls the first of two equal rows that know much the better one in 248 of 1{,}000 tries (276), where 50 are due.
+
+% limits: report.md, "What a designer can take from it" (2: the groups' luck alone 0.036 to 0.039 with five types and 0.081 to 0.083 with two at 400 pairs, 0.015 with ten; 3: 850 and 3,530 drives by arithmetic at D67's guessed failure rate, real pools 1.8 to 2.6 times as many, about 425 pairs of routes; 4: 0.30 and 0.08), "Five choices turned round" (one grouping 0.075, main line 0.056), "What this does not show"
+These numbers have limits that matter for a design. Failures, texts and groups are all made up. Each known type falls by chance into one of 8 to 10 groups, so two types can share a group. With two or five types and rows that know much, this luck alone asks for more than 0.03 on each side, even with 400 pairs, and a real grouping does not work by chance.
+Each row has six groupings. One grouping a row, which is what a tree on speeds or activations has, was run only with five types and six seeds. With 240 pairs its interval reaches 0.075 from 0 and not 0.056, so the numbers are probably too small for captions against such a row. Naming 60\% of the pairs lifts a score by about 0.30 with two types and by 0.08 with ten, so the types are not compared on equal terms. A lead is spread evenly over all types, and an interval within 0.03 leaves every smaller lead open.
+At a guessed failure rate 200 failing pairs take about 425 pairs of routes, or 850 drives with one seed, and our real pools took 1.8 to 2.6 times as many. The second writer knew the first program's two verdicts and its 200, and both programs share one plan, so a fault in the plan would be in both
+(\code{results/h21/d76-price-of-a-clean-answer/report.md}).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+% measured on made-up pools: the first program's table (report.md, "The table for whoever designs a new test"; run.py read). The second program gives the same sizes but for three: five types and nothing known 80 (one seed) and 60 (three seeds), and ten types with six seeds find a lead of 0.05 from 40 pairs on (first program 60; this column is not printed here)
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{If both rows know} & \multicolumn{2}{c}{Reach from 0} \\
+\cmidrule(lr){4-6}\cmidrule(l){7-8}
+Types & Seeds & Clean answer & nothing & little & much & 80 pairs & 400 pairs \\
+\midrule
+10 & 1 & 200 & $\leq$60 & $\leq$60 & 200 & 0.038 & 0.022 \\
+10 & 6 & 240 & $\leq$40 & 100 & 240 & 0.043 & 0.024 \\
+\addlinespace
+5 & 1 & $>$400 & 60 & $>$400 & $>$400 & 0.081 & 0.044 \\
+5 & 3 & $>$400 & 80 & $>$400 & $>$400 & 0.085 & 0.046 \\
+5 & 6 & $>$400 & 60 & $>$400 & $>$400 & 0.089 & 0.046 \\
+\addlinespace
+2 & 1 & $>$400 & 160 & $>$400 & $>$400 & 0.172 & 0.085 \\
+2 & 6 & $>$400 & 160 & $>$400 & $>$400 & 0.180 & 0.094 \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{\textbf{Made-up pools only (D76, post hoc):} no number here is a measurement on a real pool, and every number of pairs is a lower bound. ``Clean answer'': the smallest number of failing pairs, over all types together, that gives a clean answer whatever the rows know; the next three columns ask for one of the three cases alone.
+``Reach from 0'': if no row leads, both ends of the interval lie at most this far from 0 in 80\% of tries, whatever the rows know, so a reader can put another bar in place of 0.03. $\leq$ marks the smallest size that was run. The second program gives the same sizes but for two, both with nothing known and five types: 80 pairs with one seed and 60 with three.}
+\label{tab:clean}
 \end{table}
 
 \subsection{Is the captions' lead shown with new traffic seeds?}
@@ -2824,6 +2896,8 @@ sample of PlanT's released training set, is a different kind of control.
         intervals on score differences that decide Finding~2, whose UniAD units
         rest on at most 10 pairs, and none uses H27b's pool. The same gap covers every other statement here that such an interval lies above or below 0 on a test pool, for the infraction log, the window-mean views and the finalists as for the captions. For H28 and H29 only the rate of false alarms is measured, and on H28's drives how often the rule finds a planted lead (post hoc, Appendix~\ref{app:h27}). With no signal in either row the interval
         lies above 0 in 96 of 200 tries on H29's drives and in 69 of 600 on H28's, where a calibrated one would in about 2.5\%.
+        % landing of D76, 2026-12-30: results/h21/d76-price-of-a-clean-answer/report.md, second word "no size that was run is honest"; numbers in Appendix E.3
+        On made-up pools (post hoc, Appendix~\ref{app:pairs}) this kind of interval holds the true lead between two methods too seldom at every size that was run, up to 400 failing pairs, so we do not recommend it for a ``no lead''. That says nothing about its coverage on a test pool.
         % review 2026-12-28 r69, concern 469: the item named Finding 1's intervals only; no row's intervals have been checked on the three test pools (results/h29/rehearsal-check/report.md, Limits)
   % review 2026-12-24 r50, concern 328: a limit of its own in the full list (results/h28/report.md, What this cannot show)
         % landing of D64, 2026-12-28: "may earn it by naming that object" now has the one check of it; tag in Appendix E
@@ -3057,7 +3131,7 @@ sample of PlanT's released training set, is a different kind of control.
         outcomes on the same routes, which fail 58.5\% (Lane P's 34) and
         78.5\% (Lane T's 27) of the time. The released planners failed 88.0\%
         and 87.4\% of their drives, so those checks do not describe these
-        tests. The smallest changes in Section~\ref{sec:loop} (about 12 points on TF++, 9 on PlanT) are post hoc: they come from the widths of the final intervals, not from a power check.
+        tests. The smallest changes in Section~\ref{sec:loop} (about 12 points on TF++, 9 on PlanT) are post hoc: they come from the widths of the final intervals, by a normal approximation at level 0.025, not from a power check. PlanT's interval ends at 8.0 points, about 9\% of the released model's failures.
         Two later checks used TF++'s own outcomes, on its 27 routes and on 40 others, but both were made after both lanes were read, for a second round on TF++. In its last record (2026-12-15) that round is paused with development results only: no version was trained for its comparison and no fine-tuned model drove its test routes, so this paper does not report it.
         % consistency r19 (2026-12-28): H5 (docs/prereg-closed-loop.md, section 1): "The H5 all routes step never ran" (docs/JOURNAL.md, 2026-12-10, closed loop round 2; docs/STATUS.md, 2026-12-10); A1 against A0 is in the two lanes' tables. Section 4 of the plan defines the reproduction rate as A0's failure rate on the development set against the same roads without the hazard. Committed: the rate over all targets together (results/closed-loop/checks-P-fixed.json and checks-T-fixed.json, H3) and for TF++'s caption target 2 (82%, docs/research/experiments/closed-loop-r2/VARIANTS.md, row 6; docs/JOURNAL.md, 2026-12-11); no committed file gives another target's rate or a drive without the hazard
         Of the plan's descriptive H5, only A1 against A0 is reported. The drives of every version on all other Fail2Drive routes never ran. The plan's reproduction rate per target, the released model's failure rate on the development scenarios against the same roads without the hazard, is not recorded: the records give a failure rate for all targets together (Tables~\ref{tab:lanep} and~\ref{tab:lanet}) and for one TF++ target (82\%), and hold no drives without the hazard.
