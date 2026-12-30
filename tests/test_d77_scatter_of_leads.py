@@ -283,6 +283,7 @@ def test_the_marks_of_question_1():
     assert run.marks_of(readings(2.0, 1.0, f1=1.05) | {"all but feature 1": reading(1.0)}, none) == ["enough, but not needed"]
     assert run.marks_of(readings(1.25, 1.0), none) == ["the real side cannot tell"]
     assert run.marks_of(readings(2.0, 1.0), {"base": {"nothing": reading(1.0)}, "all five": {}}) == ["hangs on the lists' knowledge"]
+    assert run.marks_of(readings(2.0, 1.0), {"base": {}, "all five": {"nothing": reading(1.3)}}) == ["hangs on the lists' knowledge"]
     assert run.marks_of(readings(2.0, 1.145), none) == ["at the line"] and run.hangs_on_the_line(readings(2.0, 1.145)) == ["all five"]
     assert run.marks_of(readings(2.0, 1.4) | {"feature 2 alone": reading(1.17)}, none) == [], "not at the line, so no mark"
     lucky = reading(1.4) | {"pools_middle_95": [[0.0, 1.0]] * 3}
@@ -305,6 +306,329 @@ def test_a_ratio_and_its_errors():
 def test_every_word_of_the_price(word, marks, five, K, larger, price):
     q1 = {"word": word, "marks": marks, "settings": {"base": reading(1.0), "all five": five}}
     assert run.price_word(q1, {"base": {"Q": 1.0}, "all five": {"Q": K}}, larger) == price
+
+
+# ---------------------------------------------------------------- from the dials to the words. Added by the second writer, because breaking these places went unnoticed
+
+def keep(folder, part: str, **arrays) -> None:
+    np.savez(run.file_of(folder, part), program=run.program_sha(), **arrays)
+
+
+@pytest.mark.parametrize("name", run.SETTINGS)
+def test_a_setting_switches_its_own_features_and_no_other(name):
+    on = run.SETTINGS[name].features
+    trees = ((137, 60, 46, 42, 20, 6, 1, 1, 1, 1), (60, 40, 27, 27, 14, 13, 4, 1, 1, 1), (36, 21, 19, 13, 11, 10, 10, 4, 2, 1))
+    for shape, tree in enumerate(trees):
+        plan, (captions, behaviour) = run.plan_of(run.SETTINGS[name], shape), run.makings_of(run.SETTINGS[name], shape, 0.05)
+        assert plan[:5] == tuple(run.SHAPES[shape]) and plan.per_type == (run.TYPE_PAIRS[shape] if 3 in on else ()) and plan.rate == (run.RATES[shape] if 4 in on else 0.8)
+        assert (plan.others, plan.other_pairs) == ((run.OTHERS[shape], run.OTHER_PAIRS[shape]) if 5 in on else ((), None))
+        assert captions == (False, run.CAPTION_SIZES if 2 in on else (), 0.05 if 1 in on else None)
+        assert behaviour == (True, (tree,) if 2 in on else (), 0.0 if 1 in on else None)
+
+
+def test_feature_4_gives_the_stored_number_of_failing_drives():
+    for shape, wanted in enumerate((135 / 40, 66 / 27, 50 / 33)):
+        plan, rng = run.plan_of(run.SETTINGS["all five"], shape), stream(16, shape)
+        assert np.mean([run.failing_pair(rng, plan).sum() for _ in range(5000)]) == pytest.approx(wanted, rel=0.03)
+
+
+def test_groups_of_one_hold_any_drive_and_the_sizes_go_in_turn():
+    names, (captions, tree) = np.arange(300), run.price_makings(0.02)
+    lists = [run.row_lists(stream(17, n), names, tree, 0)[0] for n in range(20)]
+    alone = np.concatenate([np.flatnonzero(np.bincount(one)[one] == 1) for one in lists])
+    assert len(alone) >= 80 and abs(alone.mean() - 149.5) < 45
+    for making in (captions, tree):
+        for turn in range(4):
+            only = making._replace(sizes=(making.sizes[turn % len(making.sizes)],))
+            assert all(map(np.array_equal, run.row_lists(stream(18), names, making, turn), run.row_lists(stream(18), names, only, 0)))
+
+
+def test_every_try_deals_the_types_anew_and_shuffles_both_rows():
+    pool, rows = pool_and_rows("all five", 0, 8)
+    assert not (run.shuffles(stream(19), pool, 2, 10)[1] == pool.labels).all(1).any()
+    captions, behaviour = run.Planting(pool, rows, stream(19)).lists
+    assert not np.array_equal(captions[0][4][0], behaviour[0][4][0]) and (behaviour[0][3] != np.arange(len(pool.pair))).any()
+
+
+def test_lists_with_too_few_groups_are_drawn_again(monkeypatch):
+    pool = run.made_up(stream(20), run.plan_of(run.SETTINGS["base"], 0))
+    offers = iter([[[np.arange(6)], [np.arange(9)]], [[np.arange(7)], [np.arange(7)]]])
+    monkeypatch.setattr(run, "made_rows", lambda *_: next(offers))
+    assert len(pool.units) == 7 and run.rows_with_enough_groups(pool, None, None, 0.6, [0], 0)[0][0].size == 7
+
+
+def test_the_two_forms_of_a_price_try_share_the_pool_and_nothing_else():
+    plan, (captions, tree) = run.price_plan(1, 10, 80), run.price_makings(0.02)
+    streams = tuple([7711, 24 + n] for n in range(4))
+    twice = run.price_try(plan, [captions, captions], 0.6, [[0.9] * 3] * 2, 1, streams)["leads"]
+    assert not np.isclose(twice[0], twice[1]).all(1).any()
+    curve = lambda *makings: run.price_planting(plan, makings, 0.6, 0, streams)
+    assert np.array_equal(curve(captions, tree)[1], curve(tree, tree)[1]) and not np.array_equal(curve(captions, tree)[1], curve(captions, captions)[1])
+
+
+def test_only_the_columns_of_single_drives_know_drive_by_drive(monkeypatch):
+    asked, texts = [], run.texts
+    monkeypatch.setattr(run, "texts", lambda pool, rng, link, own, each_drive=False: asked.append((link, each_drive)) or texts(pool, rng, link, own, each_drive))
+    run.d69_try(run.paper_plan((5, 40, 357, 6, 2)), run.price_makings(0.02)[0], dict(enumerate(run.D69_COLUMNS)), [7711, 21, 0], [7711, 22])
+    assert asked == [(0, True), (0.3, True), (0.3, False)]
+
+
+def test_links_agreement_and_doses_are_read_from_their_own_parts(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "POOLS", 50)
+    rows, wanted = np.stack([np.linspace(0, 0.2, 11), np.linspace(0, 0.08, 11)]), run.stored()["P3"]["lift"]
+    keep(tmp_path, run.link_parts("base", 1, run.WHOLE)[0], lifts=np.stack([rows * 0.5, rows * 1.5]))
+    assert run.links_of(tmp_path, "base", 1, run.WHOLE) == (pytest.approx([wanted[0] / 0.2, wanted[1] / 0.08]), [True, True])
+    keep(tmp_path, run.link_parts("base", 2, run.WHOLE)[0], lifts=rows[None])
+    assert run.links_of(tmp_path, "base", 2, run.WHOLE) == (pytest.approx([run.stored()["P2"]["lift"][0] / 0.2, run.stored()["P2"]["lift"][1] / 0.08]), [True, True])
+    keep(tmp_path, run.link_parts("base", 0, run.WHOLE)[0], lifts=rows[None] / 10)
+    assert run.links_of(tmp_path, "base", 0, run.WHOLE) == ([1, 1], [False, False]) and run.links_of(tmp_path, "base", 0, run.NOTHING)[0] == [0, 0]
+    for which in range(2):
+        for shape in range(3):
+            keep(tmp_path, run.part_name("agree", which, shape), leaves=np.array([0.1 * which + 0.01 * shape]))
+    assert [run.leaves_of(tmp_path, name, 1) for name in ("base", "all but feature 1", "feature 1 alone", "all five", "all but feature 2")] == [None, None, 0.01, 0.11, 0.11]
+    assert run.price_leaves(tmp_path) == pytest.approx(0.11)
+    keep(tmp_path, run.dose_parts("base", 0)[0], scores=np.stack([np.linspace(0.1, 0.3, 11), np.linspace(0.05, 0.25, 11)])[None])
+    assert run.doses_of(tmp_path, "base", 0)[0] == pytest.approx([0.1, 0.35])
+
+
+def test_a_part_of_another_program_is_not_read(tmp_path):
+    np.savez(run.file_of(tmp_path, "way 0"), program="another", leads=np.zeros(3))
+    with pytest.raises(SystemExit, match="another version"):
+        run.loaded(tmp_path, "way 0")
+
+
+def test_every_part_makes_its_lists_with_its_own_setting(tmp_path, monkeypatch):
+    calls, made_rows, link = [], run.made_rows, {run.WHOLE: 0.3, run.NOTHING: 0.0, run.EACH: 0.6}
+    leaves = lambda folder, name, shape: 0.05 if 1 in run.SETTINGS[name].features else None
+    making = lambda name, shape: run.makings_of(run.SETTINGS[name], shape, leaves(None, name, shape))
+    monkeypatch.setattr(run, "leaves_of", leaves)
+    monkeypatch.setattr(run, "links_of", lambda folder, name, shape, kind: ([link[kind], link[kind] / 2], [True, True]))
+    monkeypatch.setattr(run, "made_rows", lambda pool, makings, links, own, stream, turn, each_drive=False:
+                        calls.append((makings, tuple(links), own, each_drive)) or made_rows(pool, makings, links, own, stream, turn, each_drive))
+    for name, value in {"BLOCK": 1, "PRICE_BLOCK": 1, "KNOWING_POOLS": 1, "KNOWING_TRIES": 2}.items():
+        monkeypatch.setattr(run, name, value)
+    number = run.NAMES.index
+    for name, kind in ((run.BASE, run.WHOLE), (run.ALL, run.NOTHING), (run.ALL, run.EACH), (run.BOUND_ON_ALL, run.WHOLE)):
+        calls.clear()
+        run.way_part(tmp_path, number(name), 2, run.KINDS.index(kind), 0)
+        assert calls == [(making(name, 2), (link[kind], link[kind] / 2), run.SETTINGS[name].own, kind == run.EACH)]
+    calls.clear()
+    run.fresh_part(tmp_path, number(run.ALL), 1, 0)
+    assert calls == [(making(run.ALL, 1), (0, 0), 0.6, False)]
+    planted, at = [], run.Planting.at
+    monkeypatch.setattr(run, "doses_of", lambda folder, name, shape: ([0.2 + number(name) / 100, 0.4], [True, True]))
+    monkeypatch.setattr(run.Planting, "at", lambda self, doses: planted.append(list(doses)) or at(self, doses))
+    calls.clear()
+    run.knows_part(tmp_path, number(run.ALL), 1)
+    assert {call[1] for call in calls} == {(0.3, 0.15)} and calls[0][0] == making(run.ALL, 1) and planted == [[0.2 + number(run.ALL) / 100, 0.4]] * 2
+    for kind in (run.WHOLE, run.EACH):
+        asked = []
+        monkeypatch.setattr(run, "lifts", lambda pool, makings, own, each_drive, *_: asked.append((makings, own, each_drive)) or np.zeros((2, 11)))
+        run.links_part(tmp_path, number(run.ALL), 1, run.KINDS.index(kind), 0)
+        assert asked == [(making(run.ALL, 1), 0.6, kind == run.EACH)]
+
+
+def test_doses_are_kept_row_by_row(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "leaves_of", lambda *_: 0.05)
+    monkeypatch.setattr(run, "links_of", lambda *_: ([0.3, 0.6], [True, True]))
+    monkeypatch.setattr(run, "BLOCK", 1)
+    kept = run.doses_part(tmp_path, run.NAMES.index(run.ALL), 0, 0)[0]["scores"]
+    pool, rows = run.knowing_pool(tmp_path, run.ALL, 0, 0, True)
+    assert kept.shape == (2, len(run.LINKS)) and kept[:, 0] == pytest.approx(run.d76.point_scores(pool, run.Planting(pool, rows, np.random.default_rng([77, 8, 1, 0, 0, 2])).at((0, 0)))[0])
+
+
+def test_agreement_is_set_with_the_links_of_the_setting_without_feature_1(tmp_path, monkeypatch):
+    asked = []
+    monkeypatch.setattr(run, "POOLS", 1)
+    monkeypatch.setattr(run, "links_of", lambda folder, name, shape, kind: asked.append((name, shape, kind)) or ([0.3, 0.3], [True, True]))
+    for which in range(2):
+        run.agree_part(tmp_path, which, 2)
+    assert asked == [("base", 2, run.WHOLE), ("all but feature 1", 2, run.WHOLE)]
+
+
+def test_counting_parts_hand_on_their_pair_chance_and_their_columns(tmp_path, monkeypatch):
+    chances, columns = [], []
+    monkeypatch.setattr(run, "price_leaves", lambda _: 0.02)
+    monkeypatch.setattr(run, "planted_of", lambda *_: [[0.9] * 3] * 2)
+    monkeypatch.setattr(run, "price_try", lambda plan, makings, own, planted, attempt: chances.append(own) or {})
+    run.count_part(tmp_path, 1, 10, 80, 60, 0)
+    run.count_part(tmp_path, 1, 10, 80, 45, 0)
+    assert set(chances) == {0.6, 0.45}
+    monkeypatch.setattr(run, "d69_try", lambda plan, making, asked, *_: columns.append(tuple(asked)) or {"readable": True, "shares": [0.5] * len(asked)})
+    for block in range(8):
+        run.d69_part(tmp_path, 0, block)
+    assert columns == [(0, 1, 2)] * 800 + [(2,)] * 800
+
+
+def test_no_two_random_streams_of_the_price_are_the_same():
+    streams = [tuple(one) for one in (*run.STREAMS, *run.D76_STREAMS)]
+    assert len(set(streams)) == len(streams) == 8
+
+
+def test_the_pair_chance_reaches_the_lists_of_both_rows():
+    pool, making = run.made_up(stream(26), run.plan_of(run.SETTINGS["base"], 0)), run.makings_of(run.SETTINGS["base"], 0, None)
+    all_pairs, usual = (run.made_rows(pool, making, (0, 0), own, [7711, 27], 0) for own in (1.0, 0.6))
+    assert all(run.together(pool, wide)[0] > run.together(pool, narrow)[0] for wide, narrow in zip(all_pairs, usual))
+
+
+def test_every_counted_type_of_a_pool_with_one_seed_has_five_failing_drives():
+    plan = run.price_plan(1, 10, 80)
+    pools = [run.made_up(stream(28, n), plan) for n in range(40)]
+    assert min(pool.fails[run.routes_of(plan.copies, t), 0].sum() for pool in pools for t in pool.types) == run.views.MIN_FAILING
+
+
+def test_price_pools_have_room_for_their_other_failing_pairs():
+    for (seeds, types), sizes in run.DESIGNS.items():
+        for pairs in sizes:
+            plan = run.price_plan(seeds, types, pairs)
+            assert plan.other_pairs is None or plan.other_pairs <= 30 * plan.copies
+    assert run.price_plan(6, 10, 560).copies == 13
+
+
+def way_files(folder, name: str, scale: float) -> dict:
+    """Two blocks for each shape, with leads whose level differs from pool to pool."""
+    made = {}
+    for shape in range(3):
+        rng = stream(23, shape)
+        tries = {"leads": scale * (rng.normal(size=(100, 20)) + 3 * rng.normal(size=(100, 1))), "own": rng.random((100, 2)), "dealt": 0.1 + 0.01 * rng.random((100, 2)),
+                 "ends": np.stack([-rng.random((100, 5)), rng.random((100, 5))], -1), "loose": scale * (rng.normal(size=(100, 2, 20)) + 3 * rng.normal(size=(100, 2, 1)))}
+        for block, part in enumerate(run.way_parts(name, shape, run.WHOLE)):
+            keep(folder, part, **{key: value[50 * block:50 * (block + 1)] for key, value in tries.items()})
+        made[run.LABELS[shape]] = tries
+    return made
+
+
+def test_a_setting_is_read_as_the_plan_says(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "POOLS", 100)
+    monkeypatch.setattr(run, "links_of", lambda *_: ([0.3, 0.3], [True, True]))
+    made, real = way_files(tmp_path, run.BASE, 0.01), run.stored()
+    found, inside = run.way_reading(tmp_path, run.BASE, run.WHOLE), lambda values: (((values - values.mean(-1, keepdims=True)) ** 2).sum(-1) / 19).mean() ** 0.5
+    assert found["ratios"] == pytest.approx([real[label]["spread"] / inside(made[label]["leads"]) for label in run.LABELS])
+    assert found["half_width"] == pytest.approx([(one["ends"][..., 1] - one["ends"][..., 0]).mean() / 2 for one in made.values()])
+    assert found["level"] == pytest.approx(np.mean([made[label]["dealt"].mean(0) / real[label]["level"] for label in run.LABELS], 0))
+    for n, key in enumerate(("single_drives", "one_shuffle")):
+        assert found["held_out"]["ratios"][key] == pytest.approx([real[label][key] / inside(made[label]["loose"][:, n]) for label in run.LABELS])
+    assert not found["at_the_line"]
+    way_files(tmp_path, run.BASE, 0.01 * found["Q"] / 1.15)
+    at_line = run.way_reading(tmp_path, run.BASE, run.WHOLE)
+    assert at_line["Q"] == pytest.approx(1.15) and at_line["at_the_line"]
+
+
+def test_the_second_target_counts_the_spread_within_a_pool(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "doses_of", lambda *_: ([0.3, 0.3], [True, True]))
+    leads, real = stream(24).normal(size=(3, 50, 20, 3)) + 5 * stream(25).normal(size=(3, 50, 1, 1)), run.stored()
+    for shape in range(3):
+        keep(tmp_path, run.part_name("knows", 0, shape), leads=leads[shape])
+    found = run.knowing_reading(tmp_path, run.BASE)
+    assert found["ratios"] == pytest.approx([real[label]["knowing_spread"] / leads[n, ..., 0].var(1, ddof=1).mean() ** 0.5 for n, label in enumerate(run.LABELS)])
+    assert found["half_width"] == pytest.approx([(one[..., 2] - one[..., 1]).mean() / 2 for one in leads])
+    assert found["half_ratios"] == pytest.approx([real[label]["knowing_half_width"] / half for label, half in zip(run.LABELS, found["half_width"])])
+
+
+def test_d76s_way_is_read_as_a_spread_and_a_half_width(tmp_path):
+    leads, real = stream(29).normal(size=(3, 1000, 1, 3)), [run.stored()[label] for label in run.LABELS]
+    for shape in range(3):
+        for part, block in zip(run.fresh_parts(run.BASE, shape), np.split(leads[shape], len(run.fresh_parts(run.BASE, shape)))):
+            keep(tmp_path, part, leads=block)
+    found = run.fresh_reading(tmp_path, run.BASE)
+    assert found["Q"] == pytest.approx(np.mean([one["spread"] / leads[n, :, 0, 0].std() for n, one in enumerate(real)]))
+    assert found["half_Q"] == pytest.approx(np.mean([one["half_width"] / ((leads[n, :, 0, 2] - leads[n, :, 0, 1]).mean() / 2) for n, one in enumerate(real)]))
+
+
+def test_what_stands_beside_the_word_of_question_1(monkeypatch):
+    Q = {run.BASE: 1.6, run.ALL: 1.0, run.BOUND: 1.5, run.BOUND_ON_ALL: 0.9, "feature 1 alone": 1.05}
+    monkeypatch.setattr(run, "way_reading", lambda folder, name, kind: reading(Q.get(name, 1.6)) | {"spread": [0.01 / Q.get(name, 1.6)] * 3})
+    monkeypatch.setattr(run, "fresh_reading", lambda folder, name: {"Q": 2.0})
+    found = run.question_1(None)
+    assert found["arithmetic_with_the_new_ratio"] == pytest.approx(200 * 1.6 ** 2) and found["change_of_Q_by_the_way_of_counting"] == pytest.approx(-0.2)
+    assert found["bound"].endswith("not enough even at its bound") and found["largest_when_left_out"] == 1
+    assert found["factor_by_which_a_feature_alone_widens_the_spread"][1] == pytest.approx(1.6 / 1.05)
+    Q[run.BOUND], Q[run.BOUND_ON_ALL] = 1.1, 1.3
+    assert run.question_1(None)["bound"].endswith("is enough at its bound")
+
+
+def price_cell(clean, covered: int = 940) -> dict:
+    return {"no_lead": [{"clean": n, "looser": 900, "yardstick": 900, "covered": covered, "yes": 50, "mean_lead": 0.0, "spread": 0.01} for n in clean], "readable": 1000,
+            "lead": [{"found": 900, "found_at_goal": 900, "yardstick": 900, "covered": covered, "yes": 900}] * 3}
+
+
+def test_the_price_is_the_larger_form_and_each_strength_has_its_own_number(monkeypatch):
+    table = lambda *cells: {design: dict(zip((80, 120, 160), cells)) for design in ((1, 10), (6, 10))}
+    captions = table(price_cell((900, 700, 600), 800), price_cell((900, 900, 700), 900), price_cell((900, 900, 900)))
+    tree = table(price_cell((900, 900, 900), 900), price_cell((900, 900, 900)), price_cell((900, 900, 900)))
+    monkeypatch.setattr(run, "price_cells", lambda *_: [captions, tree])
+    five, K = reading(1.0), {"base": {"Q": 1.0}, "all five": {"Q": 1.0}}
+    q1 = {"word": "explained only together", "marks": [], "settings": {"base": reading(1.6), "all five": five}}
+    found = run.price(None, q1, K)
+    assert (found["N"], found["larger_N"], found["lower_bound"], found["word"]) == ([160, 80], 160, False, "the arithmetic was too high")
+    assert found["forms"]["captions' form"]["each_strength_alone"] == [80, 120, 160] and [form["with_coverage"] for form in found["forms"].values()] == [160, 120]
+    assert run.price(None, q1, K | {"all five": {"Q": 1.06}})["lower_bound"] and "by_arithmetic" not in found
+    wide = q1 | {"settings": {"base": reading(1.6), "all five": reading(1.2)}}
+    assert run.price(None, wide, K | {"all five": {"Q": 1.3}})["by_arithmetic"] == pytest.approx(160 * 1.3 ** 2)
+
+
+def test_each_form_is_counted_from_its_own_tries():
+    leads = np.zeros((1000, 2, 6, 3))
+    leads[::2, ..., 0], leads[..., 1], leads[..., 2] = 0.001, -0.01, 0.01
+    leads[:300, 1, :, 2] = 0.05
+    tries = {"leads": leads, "shares": np.ones((1000, 2, 6)), "scores": np.zeros((1000, 2, 9)), "readable": np.ones(1000, bool), "counted": np.ones(1000), "failing": np.ones(1000)}
+    assert [run.price_counts(tries, form, [0.5] * 3)["no_lead"][0]["clean"] for form in (0, 1)] == [1000, 700]
+
+
+def test_d69s_shares_come_from_readable_tries_and_their_own_column(tmp_path, monkeypatch):
+    readable, shares = np.ones(200, bool), np.full((200, 3), 0.01)
+    readable[:20], shares[20:60, 1] = False, 0.5
+    for part in run.d69_parts(0):
+        keep(tmp_path, part, readable=readable, shares=shares)
+    found = run.d69_cell(tmp_path, 0)
+    assert (found["yes"], found["unread"], found["words"]) == ([720, 560, 1440], [80, 80, 160], ["enough", "too few", "enough"])
+    word = {20: ["", "too few", "too few"], 32: ["", "enough", "too few"], 40: ["", "enough", "too few"], 80: ["", "enough", "enough"], 160: ["", "enough", "enough"]}
+    size = lambda cell: int(name.split()[-2]) if (name := list(run.D69_CELLS)[cell]).endswith("pairs") else 20
+    monkeypatch.setattr(run, "d69_cell", lambda folder, cell: {"words": word[size(cell)], "yes": [0, 0, 0], "unread": [0, 0, 0]})
+    found = run.d69_reading(None)
+    assert (found["ranges"], found["word"]) == ({"each drive on its own, 32 to 40": "holds", "a pair together, 40 to 80": "holds"}, "holds")
+    assert found["smallest"]["each drive"][5] == 32 and found["smallest"]["whole pairs"][5] == 80
+    word[80][2] = "too few"
+    assert run.d69_reading(None)["ranges"] == {"each drive on its own, 32 to 40": "holds", "a pair together, 40 to 80": "moves"}
+
+
+def test_the_named_pools_stand_beside_the_papers_shares():
+    cell = lambda each, whole, unread: {"yes": [0, each * 8, whole * 16], "unread": [0, 0, unread * 16]}
+    near = {"H29's shape": cell(47, 25, 0), "SimLingo's test pool": cell(98, 60, 0), "UniAD's size": cell(0, 0, 94)}
+    found = run.named_pools(near)
+    assert [old for old, _ in found["shares"].values()] == [0.53, 0.3125, 0.9225, 0.6575, 0.87625] and found["word"] == "holds"
+    assert [new for _, new in found["shares"].values()] == [0.47, 0.25, 0.98, 0.6, 0.94]
+    assert run.named_pools(near | {"H29's shape": cell(44, 25, 0)})["word"] == "moves"
+
+
+def test_d67s_range_counts_both_winners_and_keeps_four_wasted_places_apart(tmp_path):
+    for n, tries in enumerate((60, 90, 0, 150)):  # so many of 600 tries name the rival when four places are wasted, and 12 the captions in every column
+        leads = np.zeros((600, 8 if n < 3 else 1, 3))
+        leads[:12, :, 1:] = 1
+        leads[12:12 + tries, slice(3, None, 4) if n < 3 else slice(None), 1:] = -1
+        for part, block in zip(run.d67_parts(n), np.split(leads, 3)):
+            keep(tmp_path, part, leads=block)
+    found = run.d67_reading(tmp_path)
+    assert found["range_by_wasted_places"] == {"at most one": [0.02, 0.02], "four": [0.02, 0.17]} and found["at_h28s_size"] == pytest.approx(162 / 600)
+    assert found["cells"]["5 types, 128 pairs, follow routes, 4 wasted"] == {"captions": 12, "rival": 90, "word": "not fair", "mean_lead": 0} and found["word"] == "moves"
+
+
+def test_the_checks_can_fail(tmp_path, monkeypatch):
+    monkeypatch.setattr(run.d76, "TRIES", 2)
+    assert not run.line_a(tmp_path)["holds"], "two tries cannot give the stored numbers"
+    monkeypatch.setattr(run, "POOLS", 2)
+    monkeypatch.setattr(run, "leaves_of", lambda *_: 0.05)
+    monkeypatch.setattr(run, "links_of", lambda *_: ([0.3, 0.3], [True, True]))
+    lift, agreement = np.array(run.stored()["P3"]["lift"]), run.stored()["P3"]["agreement"]
+    for lift_off, agreement_off, holds in ((0, 0, True), (0.02, 0, False), (0, 0.03, False)):
+        monkeypatch.setattr(run, "level", lambda *_: (lift + lift_off, 0))
+        monkeypatch.setattr(run, "mean_agreement", lambda *_: agreement + agreement_off)
+        assert run.dial_check(tmp_path, "all five", 1)["holds"] == holds
+    monkeypatch.setattr(run, "price_leaves", lambda _: 0.05)
+    monkeypatch.setattr(run, "DESIGNS", {(1, 10): (80,)})
+    assert run.line_g(tmp_path)["holds"]
+    monkeypatch.setattr(run, "other_lines_fault", lambda *_: True)
+    assert run.line_g(tmp_path)["faults"] == [[1, 10, 80]]
 
 
 # ---------------------------------------------------------------- parts, files and the gate
