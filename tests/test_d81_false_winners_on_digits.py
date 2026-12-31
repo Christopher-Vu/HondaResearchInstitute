@@ -363,3 +363,19 @@ def test_the_words_follow_from_the_committed_counts():
         for score in run.SCORES:
             for rate in cell[score]["rates"].values():
                 assert rate["tries"] == 2000 and rate["winners"] == rate["names_first"] + rate["names_second"] and rate["exact_95_interval"] == list(run.exact(rate["winners"]))
+
+
+# ---------------------------------------------------------------- the look after the counts (after.py, not planned)
+
+def test_a_held_group_stays_the_best_one_of_the_full_pool():
+    spec = importlib.util.spec_from_file_location("d81_after", RUN.with_name("after.py"))
+    after = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(after)
+    drawn = np.array([[1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 2, 1, 0, 0, 0, 0]], float).T  # only image 2, twice, and image 3
+    bench = run.Bench(0, LABELS, [S], drawn)
+    free, held = after.free_and_held(bench.held, bench.size, LABELS, bench.types, drawn)[:, 0]
+    assert free.tolist() == pytest.approx(bench.score(LABELS)[0, 0].tolist()) and held[0] == free[0]
+    assert free[1] == pytest.approx((0.9 + 1) / 2) and held[1] == pytest.approx((0 + 0.1) / 2)
+    stored = json.loads(RUN.with_name("after.json").read_text())["pools"]
+    for new, cell in zip(stored, json.loads(run.RESULTS.read_text())["pools"]):
+        assert new["pairs"]["as it is"] == {name: rate["winners"] for name, rate in cell[run.SCORES[0]]["rates"].items()}
