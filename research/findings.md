@@ -3,6 +3,7 @@
 Goal set 2026-12-07 by Jerry: findings presentable at a NeurIPS-level venue. Sources of record are
 `docs/research/comparison-table.md`, `results/h21/chance-floor/`, `results/closed-loop/score-P.json`, `score-T.json`, `holm.json`
 and the files tagged inline. This file only says what they mean together; every number below is copied from one of them.
+The comparison table is a Markdown text. For 60 main numbers of the mock paper no better public source than this table was found, and the score files that public scripts name for at least 45 of them are not committed (D80, item 9).
 
 ## Current understanding
 
@@ -326,8 +327,14 @@ and the files tagged inline. This file only says what they mean together; every 
    stays `no_conclusion` (`results/h27b/report.md`). 26 of the 400 routes were lost and none was rerun. H27b covers SimLingo
    only, on the search's own model and 100 route pairs, so it says nothing about other models (item 2 stands) or about
    whether the search inflated m23.
+9. **A reader with only the paper and this repository can recompute 32 of the 193 numbers that the main part of the mock paper prints about our own measurements** (D80, plan 97ed9dfc and its repair edae62c8 committed before any class, counted,
+   `results/h21/d80-what-a-stranger-can-recompute/report.md`). Of the 169 on real drives it is 18, or 12 by a strict count. Another 77 of the 193 can be looked up in a committed output file, and 61 stand only in prose, 60 of them in the comparison table.
+   In a random sample of 80 numbers from the appendices 43 can be recomputed. Scores on SimLingo's dev pool and on seeds 27 to 29 can be checked from the committed groups on, and so can most counts on made-up pools. No caption lead on a test pool or on H29's drives can, and no score on UniAD (item 1).
+   So a referee who says that the paper cannot be checked from outside is right about most of it. This does not say that a number is wrong. The readers were models of one family, so the counts lean to the kind side.
+   Two sentences of the paper did not fit the public files: m23's ratio on one dev seed is 1.0 to 1.1 and not "about 1.0", and that every generalisation route of Wall fails has no public count for UniAD.
 
 ## Lessons and constraints
+- **Commit the score file together with the table that quotes it (D80).** 61 of the 193 main numbers of the mock paper stand only in prose, and for at least 45 of them the public scripts name a stored score file that is not committed. Commit the names of drives without a result too: 34 missing names alone keep five main numbers from being recomputed.
 - **Print how often a test finds a true lead beside how often it names a false winner (D74).** With separate groups for both rows our rule names a false winner in at most 29 of 1,000 tries when no list knows anything, where a fair rule does in about 50: its interval is then about 1.3 times as wide as the leads scatter. The same rule misses many planted true leads of 0.05, and it names a winner in up to 103 tries when both rows know the types equally well. The first number alone would have looked like a repair (post hoc, H28's drives).
 - **Test the signal of a made-up rival before use, and give its answers from two versions (D78, D79).** D78's made-up list for behaviour had the stored group sizes, and its intervals were nearly as wide as the real ones, but it scored only about half as far above chance as the real list. A second list with the real signal passed seven tests that had not set it. The two give a price of about 400 failing pairs and none up to 800, and they find a true lead of 0.05 in 50% to 80% and in 32% to 46% of tries. The counts cannot say which one is nearer to a real list, because luck could have made the gap in signal between them (post hoc, made-up pools).
 - Refit rows score higher against random groups on bigger pools (post hoc, measured, protocol 3f15a64,
@@ -490,6 +497,7 @@ and the files tagged inline. This file only says what they mean together; every 
 - This side cannot read Chris's scratch. Per-rollout closed-loop data arrive only through him.
 
 ## Open questions
+- Which files may be released? Jerry and Chris decide (D80, item 9; the list is in `docs/STATUS.md`). UniAD's outcomes and groups would let a reader recompute 53 more main numbers, SimLingo's test pool 20 more after that and TF++'s 19 more. This is a judgement, because nobody had the files.
 - Why did targeted retraining not help: no effect on the targeted modes, or an effect hidden by layout collisions?
   Needs per-rollout Lane P records (asked on issue 9, 2026-12-07, comment 7503305962).
 - Does Finding 1 hold on a fourth model (PlanT 2.0 discovery pool)? PlanT cannot be blind (Lane P read every
