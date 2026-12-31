@@ -1249,9 +1249,13 @@ Nor can the stricter shuffle, which finds a false lead there in a quarter of tri
 % moved 2026-12-30 to pay for D79 in Sections 4.1 and 6: that a true lead here also averages over new texts and groupings, and that a test with planted causes is designed and not run, stand in Appendix E.3 (D76's second paragraph; the paragraph before Table tab:smallest)
 % review 2026-12-29 r73, to make room: the rest of this sentence moved to Appendix E
 \paragraph{Limits.}
-The blind test rests on two UniAD units whose 27 failing routes, among 837 failures, come from at most 10 route pairs, and its ties still allow activation leads of up to 0.138 and 0.160.
-None of the final table's 42 intervals is corrected, two exclude 0 by only 0.002, and post hoc checks add more (65 reported, at least ten not). One outside language model describes the frames, may have seen Fail2Drive's paper in training and wrote both targeted
-versions' scenarios. The pre-registered chance rival has not run, the secondary metric was not computed on UniAD, and an independent scorer has matched one row. Each planner was retrained with one training seed and untuned settings. Known types stand in for unknown ones, and all driving is simulated.
+The blind test rests on two UniAD units whose 27 failing routes, among 837 failures, come from at most 10 route pairs, and its ties still allow activation leads of up to 0.160.
+% moved 2026-12-31 to pay for D80's sentence below: query-mean's tie, which allows a lead of up to 0.138 (Table tab:uniad prints it too), that two of the 42 intervals exclude 0 by only 0.002, that the secondary metric was not computed on UniAD, that an independent scorer has matched one row, and that the retraining settings were not tuned stand in Appendix G
+None of the final table's 42 intervals is corrected, and post hoc checks add more (65 reported, at least ten not). One outside language model describes the frames, may have seen Fail2Drive's paper in training and wrote both targeted
+versions' scenarios. The pre-registered chance rival has not run.
+% D80, 2026-12-31: 32 of 193 and 18 of 169 in class A (results/h21/d80-what-a-stranger-can-recompute/report.md, "The main part"; printed again by count.py beside it)
+From the public files a reader can recompute 32 of our 193 numbers on pages 1 to 9 (17\%), and 18 of the 169 that rest on drives (Appendix~\ref{app:recompute}).
+Each planner was retrained with one training seed. Known types stand in for unknown ones, and all driving is simulated.
 Appendix~\ref{app:limits} lists all limits.
 % review 2026-12-28 r72, pays for concerns 520, 522, 524 and 526: a list of seven bullets before. What was cut stands in Appendix G: one unit can move a score, at least ten post hoc checks that are not reported, the caption method's one
 % earlier run on 200 dev routes, the family of 16 comparisons, the secondary metric, and in Section 5 that both Bench2Drive fixes came after the read. The sources of the old bullets follow
@@ -1325,16 +1329,16 @@ before the search and two named TF++ types (PedestriansOnRoad and FullyBlocked).
 % moved from Section 4.2 on 2026-12-30
 The captions' lead lies above 0 in all six columns.
 
-\begin{table}[h]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
 % D80 (M192), 2026-12-31. design: ceiling control = at least 95% of the generalisation routes and at most 20% of the base twins fail (docs/prereg-fail2drive.md:33, "Ceiling"; the same bars in docs/research/experiments/f2d-unpooled/uniad_read.sh, variable "ceiling"). measured: 30 of 30 twice (tag in Section 3)
 % UniAD: Wall in the named class (docs/research/comparison-table.md:5-8); no count of its Wall routes in any public file (results/h21/d80-what-a-stranger-can-recompute/report.md, "Every F and the E"). 7 to 15: that script's rule run on made-up counts with 30 of 30 generalisation routes failing (same report; run again here with harness.efficacy.efficacy and got 7 to 15). Neither route without a valid drive is Wall's (10301059 and 10501067 are pairs 59 and 67, Wall is pairs 95 to 99)
 \paragraph{Wall on UniAD.} The plan of the search calls a type a \emph{ceiling control} if at least 95\% of its generalisation routes and at most 20\% of their base twins fail. On SimLingo's test pool and in the first drives of TF++'s, all 30 of Wall's generalisation routes fail.
 For UniAD's test pool the public files give no count of Wall, and they leave a doubt. Wall is among UniAD's named types above, and the public script for that list leaves every ceiling control out. If the final read used this script, which no public file shows, then on UniAD some of Wall's 30 generalisation routes passed, or 7 to 15 of their 30 base twins failed.
 The primary units leave Wall out on every model, so no score or lead on them depends on this.
 
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 % measured: every cell (docs/research/comparison-table.md, Final UniAD read, table "Row minus B3-behaviour") -- tag reused from ../main.tex
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}l*{6}{c}@{}}
@@ -3301,7 +3305,7 @@ sample of PlanT's released training set, is a different kind of control.
   \item \textbf{Pending independent rescore.} An independent scorer has
         matched SimLingo's coverage, its units and one row, the infraction log.
         Every other number in the comparison is one scorer's output; the rest
-        of the rescore waits for the rows' groups.
+        of the rescore waits for the rows' groups. Appendix~\ref{app:recompute} counts what a reader can recompute from the public files.
   % design: training seeds 1 and 2, primary tests on seed 1 (docs/prereg-closed-loop.md, section 5); seed 2 trained (docs/STATUS.md, 2026-12-03), only seed-1 evaluations listed (docs/STATUS.md, 2026-12-04 and 2026-12-06)
   \item \textbf{Two closed-loop lanes.} The repair test has two planners, one
         training seed and settings fixed without tuning. Seed-2 checkpoints were
@@ -3361,6 +3365,52 @@ sample of PlanT's released training set, is a different kind of control.
         Both are descriptive, dev-pool only and without caption groups, so
         they say nothing directly about Finding~2 or UniAD.
 \end{itemize}
+
+\subsection{How many of our numbers a stranger can recompute}
+\label{app:recompute}
+
+% D80 (plan 97ed9dfc, repaired in edae62c8, both before any class; classes, counts and report in results/h21/d80-what-a-stranger-can-recompute/, corrected in c5a58398 after a second attack). Every number of this part and of Table tab:recompute: results/h21/d80-what-a-stranger-can-recompute/report.md and count.py beside it, run again 2026-12-31. It answers concerns 535 and 536 of review 2026-12-29 r73
+% design: the list and its rules (docs/research/experiments/d80-what-a-stranger-can-recompute/protocol.md, sections 2 to 4; numbers.jsonl, 273 entries = 193 + 80). It scores no drives, so the count of 65 post hoc checks stays
+A \emph{stranger} is a reader who has this PDF and the public repository, and nothing else. We asked what a stranger can do with the numbers that this paper prints as our own measurements, in its version of 2026-12-30 (commit \code{106703f9}). We listed all 193 on pages 1 to 9, and drew 80 at random from those that only the appendices print.
+The count scores no drives, so it is none of the 65 post hoc checks.
+
+\begin{table}[h]
+\centering
+\footnotesize
+% measured: results/h21/d80-what-a-stranger-can-recompute/report.md, "The main part" and "The appendix sample"; classes A, A-not-run, B, C, D, E, F in this order; 17% = 32/193, 11% = 18/169, 54% = 43/80
+\caption{What a stranger can do with our numbers. Each number counts once, in the first row that was shown to hold. The other 24 numbers on pages 1 to 9 rest on made-up pools, set sizes or our own records.}
+\label{tab:recompute}
+\begin{tabular}{@{}L{0.47\linewidth}rrr@{}}
+\toprule
+ & Pages 1 to 9 & Of these, on drives & Appendix sample \\
+\midrule
+Recompute it, from single drives, committed lists or data that a public program makes & 32 (17\%) & 18 (11\%) & 43 (54\%) \\
+Not settled: all inputs are public, but the program is slow and was not run in full & 7 & 0 & 2 \\
+Work it out from stored totals, because the single drives are not public & 14 & 14 & 1 \\
+Look it up in a stored output file & 77 & 75 & 24 \\
+Look it up only in our reports and notes, which no output file backs & 61 & 60 & 10 \\
+Not find it & 1 & 1 & 0 \\
+Find another value & 1 & 1 & 0 \\
+\midrule
+All & 193 & 169 & 80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% measured (same report): "Counted strictly, 8 of the 32 would be B", 6 of them on drives, 12 of 169 = 7%; groups given 9 of the 18; sample 43 of 80, exact interval 42.2% to 65.0%; 60 of the 61 from docs/research/comparison-table.md; 30 of the 77 start from a value in Markdown, then 92 of 193 (48%) against 62 (32%)
+So a stranger can recompute 32 of the 193 numbers, and only 18 of the 169 that rest on drives. Nine of these 18 start from a stored list of groups, which nobody outside can make again. Six take the list of scored types from stored totals or from the route plan, and without these six 12 are left (7\%). In the appendix sample the exact 95\% interval of the share is 42\% to 65\%.
+Of the 77 in output files, 30 start from a value that stands only in a report. If these counted as reports, 92 of the 193 (48\%) and not 62 (32\%) would stand in reports and notes only or nowhere. Of the 61, 60 come from one table file (\code{docs/research/comparison-table.md}).
+The two numbers in the last two rows are corrected in this version: Section~\ref{sec:setup} no longer says how often Wall fails on UniAD (Appendix~\ref{app:full}), and Section~\ref{sec:levels} gives m23's ratio on a single dev seed as 1.0 to 1.1 and not as about 1.0.
+
+% measured (same report): "How firm the classes are" (35 of 40; five disagreements) and "Second attack, 2026-12-31" (three critics, 18 of 273 classes changed, not in the plan)
+\emph{How it was counted.} The plan and the list were committed before any number was looked up. Four language models shared the numbers. A fifth read 40 of them again, drawn at random, without seeing the first answer, and agreed on 35. The reasons behind the five differences were then applied to all numbers. Three more language models tried to break the result, which the plan did not ask for, and 18 of the 273 answers changed.
+All these readers are of one model family, which also wrote much of the repository and knows where its files lie, so the counts lean to the kind side.
+
+\emph{What it does not mean.} A number that can be recomputed can still be wrong. The public files give it again, but a file and a program can share a mistake, and nobody drove the routes again. Nor is a number wrong because it can only be looked up.
+
+% measured, by a reader's judgement (same report, "Which missing files stand in the way"): 153 lack a file (193 less 32, 7 and M147); UniAD named by 70, alone 53; SimLingo's test pool 28, TF++'s 20; the first three sets open 92, all ten 151
+\emph{Which missing files block most numbers.} Of the 193 numbers, 153 lack a file. Most of all it is UniAD's test pool, the outcomes by route and the rows' groups: 70 numbers need them, and 53 of these lack nothing else. SimLingo's test pool (the names of the drives without a result and the rows' groups) is needed by 28, and TF++'s (the outcomes by route, the list of kept drives and the rows' groups) by 20.
+If the files of these three pools were public, 92 more of the 193 could be recomputed, and with seven further sets 151. This is a judgement and not a test, because none of the readers had the files. The report names all ten sets with the reasons given for each, and the commands that a stranger can run today (\code{results/h21/d80-what-a-stranger-can-recompute/report.md}).
 
 \section{Timeline}
 \label{app:timeline}
@@ -3623,7 +3673,9 @@ We release no new model, and the benchmark's scenarios were public before this s
   given in Section~\ref{sec:setup} and fixed in \code{docs/prereg-views.md} and
   % consistency r19 (2026-12-28): "are only in those plans": prereg-views.md only points to H25's workflow.js and to transfer-spec.md, and prereg-closed-loop.md, section 3, gives the caption arm's specs as sha256 hashes ("kept off this public repo"); the hazard arm's are in results/closed-loop/hazard/
   \code{docs/prereg-closed-loop.md}. The two prompts of the caption row are in Appendix~\ref{app:full}, and the sparse
-  dictionary's settings, the hazard scenarios and the retraining settings in Appendix~\ref{app:assets}. The answer is still No, for three reasons. The caption arm's scenario specs are not public, and the closed-loop plan gives only their hashes. The planners' training code sets the optimiser, and this repository does not hold that code. The independent rescore has checked only SimLingo's coverage,
+  dictionary's settings, the hazard scenarios and the retraining settings in Appendix~\ref{app:assets}. The answer is still No, for four reasons.
+% D80, 2026-12-31: a fourth reason, with its count (results/h21/d80-what-a-stranger-can-recompute/report.md, "The main part")
+Files behind most of our numbers are not public: a reader can recompute 32 of the 193 on pages 1 to 9, and 18 of the 169 that rest on drives (Appendix~\ref{app:recompute}). The caption arm's scenario specs are not public, and the closed-loop plan gives only their hashes. The planners' training code sets the optimiser, and this repository does not hold that code. The independent rescore has checked only SimLingo's coverage,
   units and infraction-log score; the other SimLingo rows' groups and the UniAD
   and pooled files have not reached it
   (\code{results/h21/rescore-final/report.md}, ``Not checked, and why'').
@@ -3638,8 +3690,10 @@ We release no new model, and the benchmark's scenarios were public before this s
   \item[] Justification: The study repository is public under an MIT licence, but nothing is packaged as a release with
   instructions to reproduce the main results. Driving outputs are left out by
   default; only selected reports and some
-  per-route outcome files are committed. H29's captions, groups and single-route outcomes are not published yet (Appendix~\ref{app:h27}), UniAD per-route data is not in
-  this copy, and per-rollout closed-loop records stay with one author.
+  per-route outcome files are committed.
+% D80, 2026-12-31: the count and the missing sets of the three test pools (results/h21/d80-what-a-stranger-can-recompute/report.md, "The main part" and "Which missing files stand in the way"); of SimLingo's test pool only the infraction log's groups are committed (git ls-files results/h21/rescore-final/simlingo)
+  With them a reader can recompute 32 of the 193 numbers on pages 1 to 9 (Appendix~\ref{app:recompute}). H29's captions, groups and single-route outcomes are not published yet (Appendix~\ref{app:h27}), UniAD per-route data is not in
+  this copy, per-rollout closed-loop records stay with one author, and TF++'s single-route outcomes and most rows' groups on the test pools are not committed.
 
 \checkitem{Experimental setting/details}
   \item[] Question: Does the paper specify all the training and test details
