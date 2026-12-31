@@ -42,7 +42,7 @@ cells d76_last_size d76
 cells d76_second d76second
 cells d77_deal d77deal
 cells d77_second d77second
-cells d77_cells d77 '1|320' '1|560' '6|560'
+cells d77_cells d77 '1|80' '1|320' '1|560' '6|560'
 cells d78_cells d78 '1|320;nested list, 60%, same knowledge' '1|560;nested list, 60%, same knowledge' '6|320;nested list, 60%, same knowledge' '6|560;one cut, 60%, same score;nested list, 60%, same knowledge;extra'
 cells d78_second d78second '1|320;nested, 60%, same knowledge' '1|560;nested, 60%, same knowledge' '6|320;nested, 60%, same knowledge' '6|560;one cut, 60%, 0.0;nested, 60%, same knowledge'
 cells d78_pools d78pool 'H28, all five seeds;nested list, 0%, same knowledge' 'H28, seeds 27 to 29;nested list, 0%, same knowledge' 'H29;nested list, 0%, same score;nested list, 60%, same score'

@@ -1,4 +1,4 @@
-"""D80, SimLingo's test pool from committed lists of failing drives: M005, M006, M007, M024. Run from the root of an export."""
+"""D80, SimLingo's test pool from committed lists of failing drives: M005, M006, M007, M024, M044. Run from the root of an export."""
 import json,sys
 from pathlib import Path
 import numpy as np
@@ -17,6 +17,7 @@ print('failing by type agree with score.json:', all(tc[g][0]==c['fail_slice'] an
 adm=[g for g,c in cnt.items() if V.admits(c['fail_slice'],c['slice'],c['fail_twin'],c['twin'])]
 prim=sorted(g for g in adm if g!='F2D_Wall'); print('M007 units from committed totals', len(prim),'printed 7; with 1,200 routes as base:',len([g for g in V.units_rule(full)['admitted'] if g!='F2D_Wall']))
 sizes=sorted((tc[g][0] for g in prim),reverse=True); print('sizes counted from drives', sizes, 'used by d71: 46 24 22 17 13 7 6')
+pairs={V.pair_key(r) for r in full.routes if r['failed'] and r['role']=='pilot_slice' and set(r['practice_gaps'])&set(prim)}; print('M044 failing pairs behind the units', len(pairs), 'printed 32')
 print('Wall test pool', tc['F2D_Wall'], cnt['F2D_Wall'])
 idx={r['id']:i for i,r in enumerate([r for r in full.routes if r['failed']])}
 gaps=V.membership([full.failing_slice(g) for g in prim], idx)
