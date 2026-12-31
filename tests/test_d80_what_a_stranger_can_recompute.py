@@ -2,6 +2,7 @@
 recomputed here from committed files."""
 import importlib.util
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -148,3 +149,19 @@ def test_wall_fails_on_every_route_of_tfpps_test_pool():
 def test_the_one_f_differs_in_the_public_files_too():
     stored = [read("docs/research/experiments/h27-fresh-seeds/in-sample-reference.json")["pools"][seed]["ratios"]["m23"] for seed in ("s24", "s25", "s26")]
     assert BY_ID["M147"]["class"] == "F" and [f"{one:.2f}" for one in stored] == ["1.09", "1.01", "1.04"]
+
+
+PLACES = {"sec:setup": "Section 3", "tab:models": "Table 1", "fig:forest": "Figure 1", "tab:false": "Table 3", "sec:captions": "Section 4.2", "tab:uniad": "Table 4", "sec:discussion": "Section 6"}
+
+
+def test_the_papers_table_of_marked_numbers_counts_as_the_classes_do():
+    table = (REPO / "docs/mock-paper/neurips/main.tex").read_text().split(r"\label{tab:marked}")[1].split(r"\end{tabular}")[0]
+    rows = re.findall(r"^% ((?:M\d{3} ?)+).*\n\w+~\\ref\{([\w:]+)\}[^&]*&[^&]*& (\d+) &", table, re.M)
+    counts = Counter()
+    for names, label, printed in rows:
+        assert len(names.split()) == int(printed) and all(BY_ID[name]["place"].startswith(PLACES[label]) for name in names.split())
+        counts[PLACES[label]] += int(printed)
+    marked = [name for names, _, _ in rows for name in names.split()]
+    in_prose = [one for one in ENTRIES if one["part"] == "main" and one["class"] == "D"]
+    assert len(marked) == 61 and set(marked) == {one["id"] for one in in_prose}
+    assert counts == Counter(next(place for place in PLACES.values() if one["place"].startswith(place)) for one in in_prose)
