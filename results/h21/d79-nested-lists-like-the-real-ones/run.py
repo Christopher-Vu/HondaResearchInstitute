@@ -1056,8 +1056,22 @@ PRINTED_SCORES = {3: 0.072, 4: 0.131, 5: 0.029}  # behaviour's, from the paper a
 NO_WORD, HURT = "no word, the tree knows more", 0.005
 
 
-def two_shares(new: int, old: int, tries: int) -> dict:
-    """A count of D79 and of D78 of the same number of tries, and if their exact 95% intervals lie apart."""
+def pool_counts(folder: Path, number: int) -> dict[str, dict]:
+    """D78's counts. Where no captions lead by the goal nearest to the printed lead, the width of the interval is read from the captions that name all pairs, as they were run."""
+    cells = d78_pool_counts(folder, number)
+    if number < len(d78.TESTS) and not cells[name := lean_names(number)[2]]["reachable"]:
+        lead, low, high = gathered(folder, d78.pool_count_parts(number))["leads"][:, list(cells).index(name)].T
+        cells[name] |= {"mean_lead": float(lead.mean()), "half_width_middle_95": np.percentile((high - low) / 2, (2.5, 97.5)).tolist()}
+    return cells
+
+
+d78_pool_counts, d78.pool_counts = d78.pool_counts, pool_counts
+
+
+def two_shares(new: int | None, old: int | None, tries: int) -> dict:
+    """A count of D79 and of D78 of the same number of tries, and if their exact 95% intervals lie apart. None: a lead that cannot be reached."""
+    if None in (new, old):
+        return {"new": new, "d78": old, "tries": tries, "differ": False}
     (low, high), (old_low, old_high) = d63.interval(new, tries), d63.interval(old, tries)
     return {"new": new, "d78": old, "tries": tries, "differ": bool(high < old_low or old_high < low)}
 
@@ -1071,14 +1085,11 @@ def word_where_the_tree_knows_more(word: str, tree_score: float, old_score: floa
 
 def beside_d78(cells: dict[str, dict], old: dict[str, dict]) -> dict[str, dict]:
     """Every cell that both have: who is named, with D78's count beside it, and the exaggeration."""
-    out = {}
+    out, share = {}, lambda one, way: one[way]["captions"] if one["reachable"] else None
     for name, cell in cells.items():
-        theirs = old[name]
-        out[name] = {"reachable": [cell["reachable"], theirs["reachable"]]}
-        if cell["reachable"] and theirs["reachable"]:
-            out[name] |= {way: two_shares(cell[way]["captions"], theirs[way]["captions"], cell["tries"]) for way in ("moved", "as_is")}
-            out[name]["exaggeration"] = [one.get("exaggeration", {}).get("factor") for one in (cell, theirs)]
-            out[name]["tree_score"] = [one["scores"][1] for one in (cell, theirs)]
+        both = cell, old[name]
+        out[name] = {way: two_shares(*(share(one, way) for one in both), cell["tries"]) for way in ("moved", "as_is")}
+        out[name] |= {"exaggeration": [one.get("exaggeration", {}).get("factor") for one in both], "tree_score": [one["scores"][1] if one["reachable"] else None for one in both]}
     return out
 
 
@@ -1291,17 +1302,15 @@ def six_pools_table(second: dict) -> str:
     for number, pool in enumerate(d78.TESTS):
         cells, own, read = second["beside_d78"]["pools"][pool], d78.STRENGTH[number], second["pools"]["pools"][pool]
         both = lambda goal, form=NESTED, way="moved": as_shares(cells[d78.name_of(form, own, goal)], way)
-        factors = [cells[d78.name_of(NESTED, own, goal)].get("exaggeration", []) for goal in d78.FINDABLE]
+        factors = [cells[d78.name_of(NESTED, own, goal)]["exaggeration"] for goal in d78.FINDABLE]
         rows.append([pool, both(0), *(both(goal) for goal in d78.FINDABLE), both(None, way="as_is"), both(0, ONE_CUT), "; ".join(shown(pair, 2) for pair in factors),
                      f"{read['word_at_the_same_score']}, {read['word_at_0.05']}" if words else "", ", ".join([*read["marks"], *second["added_to_the_pools"][pool]["marks"]])])
     return d76.markdown(["Pool", "Same score", "0.03", "0.05", "0.08", "0.12", "Same knowledge", "One cut, same score", "Exaggeration at 0.03, 0.05, 0.08, 0.12", "Words", "Marks"], rows)
 
 
 def as_shares(cell: dict, way: str) -> str:
-    if way not in cell:
-        return d78.NOT_REACHABLE
     one = cell[way]
-    return f"{one['new'] / one['tries']:.1%} / {one['d78'] / one['tries']:.1%}" + "*" * one["differ"]
+    return " / ".join(d78.NOT_REACHABLE if one[who] is None else f"{one[who] / one['tries']:.1%}" for who in ("new", "d78")) + "*" * one["differ"]
 
 
 def shift_table(third: dict) -> str:

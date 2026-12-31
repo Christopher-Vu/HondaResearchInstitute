@@ -694,6 +694,25 @@ def test_the_printed_score_against_the_middle_of_the_made_up_ones(second_parts):
         assert ("behaviour scores unlike the printed score" in found["marks"]) == mark and found["scores_middle_95"] == pytest.approx([low + 0.0205 * 0.025, low + 0.0205 * 0.975], abs=1e-5)
 
 
+def test_a_printed_lead_that_no_captions_reach(second_parts):
+    """On UniAD's pool the captions lead by 0.04 at most, and the printed lead is nearest to 0.05."""
+    flat = np.stack([np.linspace(0.04, 0.08, 11), np.linspace(0.04, 0.07, 11), np.linspace(0.04, 0.07, 11)])
+    keep(second_parts, d78.pool_plant_parts(5), {"scores": np.repeat(flat[None], 200, 0)})
+    tries, name = made_tries(d78.pool_cells(5, flat), 2000, lambda cell: count_of(5, cell)), d78.name_of(1, 0, 0.05)
+    column = list(d78.pool_cells(5, flat)).index(name)
+    tries["leads"][:, column, 0], tries["leads"][:, column, 1:] = 0.04, 0.04 + np.linspace(0.05, 0.07, 2000)[:, None] * [-1, 1]
+    keep(second_parts, d78.pool_count_parts(5), tries)
+    second = run.part_2(second_parts, FIRST)
+    cell, reading = second["pools"]["cells"]["UniAD"][name], second["pools"]["pools"]["UniAD"]
+    assert not cell["reachable"] and cell["mean_lead"] == pytest.approx(0.04) and "as_is" not in cell and reading["printed"]["middle_95_there"] == pytest.approx([0.0505, 0.0695], abs=1e-5)
+    assert reading["word_at_0.05"] == "not reachable" and "unlike the printed interval" not in reading["marks"]
+    old = run.stored_d78()["question_2"]["cells"]["UniAD"][name]
+    assert second["beside_d78"]["pools"]["UniAD"][name]["moved"] == {"new": None, "d78": old["moved"]["captions"], "tries": 2000, "differ": False}
+    row = next(line for line in run.six_pools_table(second).splitlines() if line.startswith("| UniAD"))
+    assert row.split("|")[4].strip() == f"not reachable / {old['moved']['captions'] / 2000:.1%}" and row.split("|")[5].strip() == "not reachable / not reachable"
+    assert run.pool_counts(second_parts, 3) == run.d78_pool_counts(second_parts, 3), "the other pools are as D78 reads them"
+
+
 def test_the_words_under_the_mark_the_tree_knows_more():
     word, captions = run.word_where_the_tree_knows_more, "the form alone names the captions"
     assert word(captions, 0.1, 0.1049, True) == captions and word(captions, 0.1, 0.1051, True) == run.NO_WORD and word(captions, 0.1, 0.2, False) == captions
