@@ -1,18 +1,18 @@
 # D80: how many of the paper's numbers can a stranger recompute? (report)
 
-Reading and counting only, 0 SU. No drive was analysed anew, no new interval is reported, and the ledger of looks at H28's drives stays at 35. The plan is `docs/research/experiments/d80-what-a-stranger-can-recompute/protocol.md` (97ed9dfc, repaired in edae62c8, both before any class). It covers commit 106703f9 and the mock paper in it. Written 2026-12-30.
+Reading and counting only, 0 SU. No drive was analysed anew, no new interval is reported, and the ledger of looks at H28's drives stays at 35. The plan is `docs/research/experiments/d80-what-a-stranger-can-recompute/protocol.md` (97ed9dfc, repaired in edae62c8, both before any class). It covers commit 106703f9 and the mock paper in it. Written 2026-12-30, and corrected on 2026-12-31 after a second attack on the classes (its own section below).
 
 A *stranger* has the paper's PDF and the public repository and nothing else. The *main part* is the abstract, the text of pages 1 to 9, Tables 1 to 4 and Figure 1; it prints 193 numbers of our own. The *sample* is 80 numbers drawn at random from those that only the appendices print. Four readers gave each number one class. A fifth read 40 again without seeing the first class.
 
 ## Answer
 
-**A stranger can recompute 33 of the 193 numbers of the main part (17%).** For the 169 that rest on real drives it is 18 (11%). Half of those 18 start from a committed list of groups, and nobody outside can make these groups again. In the appendix sample it is 43 of 80 (54%).
+**A stranger can recompute 32 of the 193 numbers of the main part (17%).** For the 169 that rest on real drives it is 18 (11%), and 12 (7%) if we count strictly (next section). Half of those 18 start from a committed list of groups, and nobody outside can make these groups again. In the appendix sample it is 43 of 80 (54%).
 
-**Most numbers can only be looked up.** 60 stand in a committed output file, and 78 only in prose. Of these 78, 77 come from one file, `docs/research/comparison-table.md`. One number was not found (E) and one differs from the public files (F).
+**Most numbers can only be looked up.** 77 stand in a committed output file, and 61 only in prose. Of these 61, 60 come from one file, `docs/research/comparison-table.md`. 30 of the 77 also start from a score or a total that stands only in that file. One number was not found (E) and one differs from the public files (F).
 
-**One pool blocks the most.** 70 of the 193 need UniAD's test drives, and 52 of them need nothing else that is missing.
+**One pool blocks the most.** 70 of the 193 need UniAD's test drives, and 53 of them need nothing else that is missing.
 
-**So the referees' reason is not too strong by the plan's bar.** The plan fixed three readings before the count. "At least half of the drive numbers are A" does not hold (11%). "Fewer than half, but nine tenths can be traced" does not hold either (A, A-not-run, B and C hold 113 of 193, 59%). The third holds: 79 of 193 (41%) are D or E, and the plan calls more than a tenth "a gap of our own".
+**So the referees' reason is not too strong by the plan's bar.** The plan fixed three readings before the count. "At least half of the drive numbers are A" does not hold (11%). "Fewer than half, but nine tenths can be traced" does not hold either (A, A-not-run, B and C hold 130 of 193, 67%). The third holds: 62 of 193 (32%) are D or E, and the plan calls more than a tenth "a gap of our own".
 
 **The classes.** A: recomputed from single drives, and the program was run; for made-up data the program makes the data, and for sizes and records the things themselves were counted. A-not-run: all that A needs is public, but the program takes more than about 5 minutes; it is never added to A. B: worked out from committed totals. C: found as stored in an output file. D: only in Markdown, in a source comment, or typed by hand. E: not found. F: differs from the public files.
 
@@ -20,18 +20,20 @@ A *stranger* has the paper's PDF and the public repository and nothing else. The
 
 | | entries | A | A-not-run | B | C | D | E | F |
 |---|---|---|---|---|---|---|---|---|
-| main part | 193 | 33 | 6 | 14 | 60 | 78 | 1 | 1 |
-| of these, resting on drives | 169 | 18 | 0 | 14 | 58 | 77 | 1 | 1 |
+| main part | 193 | 32 | 7 | 14 | 77 | 61 | 1 | 1 |
+| of these, resting on drives | 169 | 18 | 0 | 14 | 75 | 60 | 1 | 1 |
 
-Of the 33 in A, 9 have the mark "groups given": the program takes a row's groups from a committed list. The other 24 need no groups, or the program makes them. Counted strictly, 8 of the 33 would be B, because their list of scored failure types comes from stored totals or from the route plan; the drives without a result are not named.
+Of the 32 in A, 9 have the mark "groups given": the program takes a row's groups from a committed list. The other 23 need no groups, or the program makes them.
+
+**Counted strictly, 8 of the 32 would be B.** Their list of scored failure types comes from stored totals or from the route plan, because not every drive without a result is named. 6 of these 8 are among the 18 on real drives, which leaves 12 of 169 (7%). Only 5 of the 18 (M003, M004, M006, M056, M057) need neither a given list of groups nor stored totals by type. In the sample the strict count would move 4 of the 43 to B.
 
 | By finding | entries | A | A-not-run | B | C | D | E | F |
 |---|---|---|---|---|---|---|---|---|
 | setup and Figure 1 | 46 | 6 | 0 | 3 | 3 | 33 | 1 | 0 |
 | Finding 1 | 42 | 10 | 0 | 2 | 26 | 4 | 0 | 0 |
-| made-up pools | 15 | 9 | 6 | 0 | 0 | 0 | 0 | 0 |
+| made-up pools | 15 | 8 | 7 | 0 | 0 | 0 | 0 | 0 |
 | Finding 2 | 19 | 0 | 0 | 0 | 10 | 9 | 0 | 0 |
-| Observation 3 | 47 | 4 | 0 | 0 | 11 | 31 | 0 | 1 |
+| Observation 3 | 47 | 4 | 0 | 0 | 28 | 14 | 0 | 1 |
 | closed loop | 19 | 0 | 0 | 9 | 10 | 0 | 0 | 0 |
 | discussion | 5 | 4 | 0 | 0 | 0 | 1 | 0 | 0 |
 
@@ -42,9 +44,9 @@ A table weighs as much as it has cells, so here are the same entries by place. F
 | Table 1 | 11 | 3 | 0 | 2 | 0 | 6 | 0 | 0 |
 | Table 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Table 3 | 33 | 10 | 0 | 2 | 17 | 4 | 0 | 0 |
-| Table 4 | 30 | 0 | 0 | 0 | 8 | 22 | 0 | 0 |
+| Table 4 | 30 | 0 | 0 | 0 | 16 | 14 | 0 | 0 |
 | Figure 1 | 18 | 0 | 0 | 0 | 0 | 18 | 0 | 0 |
-| Section | 100 | 20 | 6 | 9 | 35 | 28 | 1 | 1 |
+| Section | 100 | 19 | 7 | 9 | 44 | 19 | 1 | 1 |
 
 **The seven numbers of the abstract.** One is A: 17 of 200 tries without a signal in which the rule names captions, first three fresh seeds (M059, groups given). Two are C: the same count for the last two seeds, 32 (M066), and for the TF++ repeat, 96 (M073). Four are D, all about UniAD: its two units (M013), their 27 failing routes (M015), "at most 10" failing pairs (M047) and the lead of +0.048 [0.010, 0.114] (M048).
 
@@ -61,7 +63,7 @@ A plus B: 44 of 80, 55.0%, exact 95% interval 43.5% to 66.2%. A alone: 43 of 80,
 
 **F, M147** (`main.tex` line 940, Section 4.3). Printed: on the dev pool "m23's is about 1.0 on a single seed". Found from the public drives and groups, by the reader and again by the settling agent: 1.0868, 1.0107 and 1.0417 for seeds 24, 25 and 26. `docs/research/experiments/h27-fresh-seeds/in-sample-reference.json` stores the same three values, and the paper's own source comment lists 1.09, 1.01 and 1.04. Only seed 24 lies outside the plan's rounding rule (0.95 to 1.05). The public files agree with each other, so the stored values are right and the words are loose. "1.0 to 1.1" would fit. The other half of the sentence, 2.11 on all three seeds, was recomputed and fits.
 
-**E, M192** (Section 3). Printed: Wall "fails on every generalisation route". It holds in every public count for SimLingo (30 of 30 on the test pool, 14 of 14 on the dev pool, 25 of 25 on the fresh seeds) and for TF++'s test pool (30 of 30, in `docs/STATUS.md` only). No public file gives UniAD's count, and **the public files leave a doubt.** `docs/research/comparison-table.md` (line 8) puts Wall among UniAD's *named gaps*. The public script `docs/research/experiments/f2d-unpooled/uniad_read.sh` keeps a type out of that list if at least 95% of its generalisation routes and at most 20% of its base twins fail. If the final read used this script, as an earlier audit says (`results/h21/verify-final-20261128-002948/report.md`, line b7), then on UniAD either Wall did not fail on every route, or more than 20% of its base twins failed; the public files cannot say which. Somebody with the UniAD folder can settle it with one count.
+**E, M192** (Section 3). Printed: Wall "fails on every generalisation route". It holds in every public count for SimLingo (30 of 30 on the test pool, 14 of 14 on the dev pool, 25 of 25 on the fresh seeds) and for TF++'s test pool (30 of 30, added up from `results/closed-loop/r2/power-early-30.json` and `power-test-failing.json`). No public file gives UniAD's count on the test pool. Its dev screen had 5 failing Wall routes of 5 (`docs/JOURNAL.md` line 7750 and the route plan `configs/rollout/f2d-tfpp-screen.manifest.json`), which does not settle the test pool. **The public files leave a doubt.** `docs/research/comparison-table.md` (line 8) puts Wall among UniAD's *named gaps*. The public script `docs/research/experiments/f2d-unpooled/uniad_read.sh` keeps a type out of that list if at least 95% of its generalisation routes and at most 20% of its base twins fail. The folder's name and the written recipe (`docs/research/experiments/f2d-views-caption/protocol.md` line 163) suggest that the final read used this script; no public file shows that it did. If it did, then on UniAD either Wall did not fail on every route, or 7 to 15 of its 30 base twins failed. We ran the script's rule on all these counts: with 30 of 30 failing, Wall is a named gap only in that range. The public files cannot say which. Somebody with the UniAD folder can settle it with one count.
 
 ## Which missing files stand in the way
 
@@ -69,10 +71,10 @@ This order goes by the main part. "Named by" counts the entries that lack the se
 
 | Files | Named by: main, sample | Alone: main | Opens: main | Who holds them, by the public text | Reason given |
 |---|---|---|---|---|---|
-| UniAD test pool: outcomes by route and the rows' groups | 70, 4 | 52 | 52 | [1], [2] | "not in this copy" |
+| UniAD test pool: outcomes by route and the rows' groups | 70, 4 | 53 | 53 | [1], [2] | "not in this copy" |
 | SimLingo test pool: names of the drives without a result, the rows' groups | 28, 3 | 12 | 20 | [2] | none but the default |
-| TF++ test pool: outcomes by route and the rows' groups | 21, 3 | 10 | 20 | [2], [3] | none but the default |
-| SimLingo repeat (seeds 27 to 31): names of the drives without a result, the rows' groups | 25, 17 | 15 | 15 | [4], no person named | none but the default |
+| TF++ test pool: outcomes by route, the list of kept drives and the rows' groups | 20, 3 | 10 | 19 | [2], [3], [8] | none but the default |
+| SimLingo repeat (seeds 27 to 31): names of the drives without a result, the rows' groups that are not public | 25, 17 | 15 | 15 | [4], no person named | none but the default |
 | TF++ repeat (H29): outcomes by route and the rows' groups | 15, 7 | 14 | 15 | not said | "not published yet" |
 | Closed loop, TF++: result of each test drive | 10, 0 | 10 | 10 | one author, Chris [5] | "stay with one author" |
 | SimLingo repeat (seeds 27 to 31): activations and the captions' descriptions | 10, 4 | 1 | 10 | [4]; descriptions on a laptop [6] | none but the default |
@@ -80,12 +82,14 @@ This order goes by the main part. "Named by" counts the entries that lack the se
 | Closed loop: discovery drives and their groups | 2, 0 | 2 | 2 | on the cluster [7] | they "quote unpublished captions" |
 | TF++ repeat (H29): the captions' descriptions | 0, 2 | 0 | 0 | not said | "not published yet" |
 
-"The default" is the checklist's sentence "Driving outputs are left out by default". Sources: [1] `docs/research/comparison-table.md` line 5, folder `hri-dev/results/savio/f2d-views/uniad-test-final-20261122-1744/`. [2] `docs/STATUS.md` line 103: Chris holds the group files of the three test pools; the outcomes of SimLingo's are named as `results/savio/f2d-test-simlingo/routes.jsonl`. [3] `docs/STATUS.md` line 1084, folder `hri-tfpp/results/savio/f2d-test-tfpp/`. [4] Folder `results/savio/f2d-h27/`. [5] `research/findings.md` line 490 and the checklist. [6] `results/h28/report.md`, "Files". [7] `docs/prereg-closed-loop.md`, section 3. The other reasons stand in the checklist ("Open access to data and code") and in Appendix E.4.
+"The default" is the checklist's sentence "Driving outputs are left out by default". Sources: [1] `docs/research/comparison-table.md` line 5, folder `hri-dev/results/savio/f2d-views/uniad-test-final-20261122-1744/`. [2] `docs/STATUS.md` line 103: Chris holds the group files of the three test pools; the outcomes of SimLingo's are named as `results/savio/f2d-test-simlingo/routes.jsonl`. [3] `docs/STATUS.md` line 1084, folder `hri-tfpp/results/savio/f2d-test-tfpp/`. [4] Folder `results/savio/f2d-h27/`. [5] `research/findings.md` line 490 and the checklist. [6] `results/h28/report.md`, "Files". [7] `docs/prereg-closed-loop.md`, section 3. [8] The list of kept drives is `hri-tfpp/results/savio/f2d-views/caption-d/routes.txt`, by `docs/research/experiments/f2d-views-caption/score_tfpp.sh`. The other reasons stand in the checklist ("Open access to data and code") and in Appendix E.4.
 
 - **All ten sets together** would open 151 of the 153 main numbers that lack a file, and all but 5 in both parts. The five lack something else: the outcomes of the TF++ re-drive (M016), a list of the 219 configurations tried (M017), the program behind one made-up table of H29's plan (A027), and two records (A033, A063).
-- **The smallest gap is two lists of names.** Which drives failed is public for SimLingo's test pool and all fresh seeds. Not public are the names of 15 test drives and of 26 drives of seeds 30 and 31 that gave no result. These 41 names alone would open seven numbers (M005, M007, M049, M063, M100, M193, A005).
+- **TF++'s test pool needs three files at once.** TF++ was driven a second time to get its camera pictures. Its rows were then scored on the drives that had passed and on the pairs whose failure came back. The folder of outcomes holds all 1,200 first drives and not that choice. 11 main numbers and 2 of the sample need the list of kept drives. Without it the set would open 1 number alone and not 10, and all ten sets together 140 and not 151. For 157 of the 200 routes the number of failures in 6 first drives is public already (`results/closed-loop/r2/power-early.md` and the two files beside it), but in the mixed cases not which drives failed.
+- **The smallest gap is two lists of names.** Which drives failed is public for SimLingo's test pool and SimLingo's fresh seeds. 15 test drives and 26 drives of seeds 30 and 31 gave no result. Of the 15, 3 are named in `results/h21/rescore-final/report.md`, 4 more follow from committed counts by route, and 8 cannot be named. None of the 26 is named. These 34 names alone would open six numbers (M005, M007, M049, M063, M100, A005).
+- **Some groups of the SimLingo repeat are public:** those of the captions on every pool, those of behaviour, the infraction log and the activation rows on seeds 27 to 29, and those of m23, m40 and m15-source on seeds 30 and 31 (`results/h28/`, `results/h27/`, `results/h21/h27b-pca-solver/axes/`). M193 lacks the infraction log's groups on seeds 30 and 31.
 - **No set is "public elsewhere".** No number waits for a file that only another site has.
-- For 44 of the 78 in D the readers name a stored score file, which exists by the public text and is not committed.
+- For at least 45 of the 61 in D the public scripts name a folder with stored score files, which exist by the public text and are not committed. Most of the others are counts of drives.
 
 ## What a stranger can do today
 
@@ -95,37 +99,65 @@ From the root of a clone, with the packages of `requirements.txt`:
 S=results/h21/d80-what-a-stranger-can-recompute
 python $S/count.py                       # the tables of this report, from classes.jsonl
 bash $S/runs/run_all.sh OUT quick        # 23 programs, 31 minutes on our laptop
-bash $S/runs/run_all.sh OUT made-up      # 23 programs, 2.5 hours
+bash $S/runs/run_all.sh OUT made-up      # 23 programs, a little over 2.5 hours
 ```
 
-These are the commands that were run, with `PYTHON` set to this laptop's Python 3.12 and a folder of its own for each part. `run_all.sh` makes its own export of commit 106703f9 without `gaps/sealed`, sets the home folder to an empty one, and writes one log for each step into `OUT/log`. In `classes.jsonl` the field `how` names the step behind each number of class A, and `source` the file behind every other one. The clone and the installation of the packages were not tried.
+These are the commands that were run, with `PYTHON` set to this laptop's Python 3.12 and a folder of its own for each part. `run_all.sh` makes its own export of commit 106703f9 without `gaps/sealed`, sets the home folder to an empty one, and writes one log for each step into `OUT/log`. In `classes.jsonl` the field `how` names the step or steps behind each number of class A, and `source` the file behind every other one. The clone and the installation of the packages were not tried. Two things changed on 2026-12-31 and were run alone: `test_pool` now prints M044, and `d77_cells` has one more cell (80 pairs, about 2 minutes).
 
-**Every one of the 76 numbers in A came out as printed a second time:** 71 from these steps, and 5 counted again from committed lists (M180, M188, M189, M194, A008). Every made-up cell of these runs equals the stored one digit for digit. The eight numbers in A-not-run got no second run of their own.
+**Every one of the 75 numbers in A came out as printed a second time:** 70 from these steps, and 5 counted again from committed lists (M180, M188, M189, M194, A008). Every made-up cell of these runs equals the stored one digit for digit. The nine numbers in A-not-run got no second run of their own.
 
-With these files a stranger can check SimLingo's dev pool and the first three fresh seeds from the drives on, the chance floors there, the best scores that lists of each form can reach on SimLingo's test pool, and nearly everything about made-up pools. A stranger cannot check any lead of captions on a test pool or on the TF++ repeat, any score on UniAD, or any result of the closed loop beyond a division of two totals.
+**What the made-up programs start from.** They make their data themselves, but some take a setting from a stored result file and do not work it out again, for example how much a list knows about the pairs. The plan allows that. The pools shaped like UniAD and H29 start from totals typed into the programs, and UniAD's stand only in Markdown (for example in M086 and M089).
+
+With these files a stranger can check SimLingo's dev pool and the first three fresh seeds from the drives and the committed groups on, the chance floors there, the best scores that lists of each form can reach on SimLingo's test pool, and nearly everything about made-up pools. A stranger cannot check any lead of captions on a test pool or on the TF++ repeat, any score on UniAD, or any result of the closed loop beyond a division of two totals.
 
 ## The plan's guesses beside the result
 
 | Share of entries | A | A-not-run | B | C | D | E | F |
 |---|---|---|---|---|---|---|---|
 | Main part, guess (189 entries) | 5% | 6% | 10% | 47% | 28% | 3% | 1% |
-| Main part, found (193) | 17% | 3% | 7% | 31% | 40% | 1% | 1% |
+| Main part, found (193) | 17% | 4% | 7% | 40% | 32% | 1% | 1% |
 | Drives only, guess (165) | 2% | 1% | 9% | 53% | 31% | 3% | 1% |
-| Drives only, found (169) | 11% | 0% | 8% | 34% | 46% | 1% | 1% |
+| Drives only, found (169) | 11% | 0% | 8% | 44% | 36% | 1% | 1% |
 | Sample, guess (80) | 6% | 18% | 6% | 46% | 20% | 3% | 1% |
 | Sample, found (80) | 54% | 3% | 1% | 30% | 13% | 0% | 0% |
 
-The guess was too low for A everywhere, and far too low for the appendices. It was also too low for D in the main part. It said that outcomes and groups of the three test pools would block about 80 numbers; the count is 93. It said that a third of the numbers would need the source comments; it was 2 of 273 (M188, A063). 138 were found by the PDF's own way, 106 in the files named there, 28 by a search and 1 in the source comments. So the paper does lead a reader to the right file, and the file is the weak point.
+The guess was too low for A everywhere, and far too low for the appendices. In the main part it was somewhat too high for C and too low for D. It said that outcomes and groups of the three test pools would block about 80 numbers; the count is 93. It said that a third of the numbers would need the source comments; it was 2 of 273 (M188, A063). 138 were found by the PDF's own way, 106 in the files named there, 28 by a search and 1 in the source comments. So the paper does lead a reader to the right file, and the file is the weak point.
 
 ## How firm the classes are
 
-**35 of 40 classes agree** between the first reader and the blind fifth one, and 32 of 40 name the same kinds and pools of missing files. The plan asks for a new reading only below 32 agreeing classes. The five disagreements have three reasons, and each reason was applied to every number that it touches:
+**35 of 40 classes agree** between the first reader and the blind fifth one, and 32 of 40 name the same kinds and pools of missing files. The plan asks for a new reading only below 32 agreeing classes. The five disagreements have three reasons, and each reason was applied to every number that the settling agent saw it touch. The second attack corrected 18 classes (next section), 17 for the first reason and one for the third:
 
-1. *An output file that only copies or adds up cells of a Markdown table is no stored output, and totals typed from Markdown are no committed totals.* M112, M125 and M128 stay D. M019, M021, M025 and A070 go from B to C, and M047 from A to D.
+1. *An output file that only copies or adds up cells of a Markdown table is no stored output, and totals typed from Markdown are no committed totals.* M112 and M128 stay D. M019, M021, M025 and A070 go from B to C, and M047 from A to D. M125 stayed D by this rule too, which was wrong (next section).
 2. *All scored drives of seeds 27 to 29 are public after all*, in a file of another study (`results/h21/h27-three-seed-rank-transfer/h27x3-axes/j42-source.json`). M056 goes from B to A.
-3. *A smallest size, or a best cell, needs all sizes or cells.* The readers ran only those next to it. M175 to M178, M181, M182, A002 and A049 go from A to A-not-run.
+3. *A smallest size, a smallest share or a best cell needs all sizes or cells.* The readers ran only those next to it. M175 to M178, M181, M182, A002 and A049 go from A to A-not-run. M185 was missed and followed in the second attack.
 
 Before settling the main part had A 39, A-not-run 0, B 18, C 57, D 77, E 1, F 1, and the sample A 45, B 2, C 23, D 10.
+
+## Second attack, 2026-12-31
+
+Three critics tried to break the settled classes, each with one part: A, A-not-run and B; then C and the missing files; then D, E and F. The agent that writes this checked every proposed change against the committed files before taking it. 18 of the 273 classes changed. The counts before are those of commit 8d2f4719.
+
+| | entries | A | A-not-run | B | C | D | E | F |
+|---|---|---|---|---|---|---|---|---|
+| before: main part | 193 | 33 | 6 | 14 | 60 | 78 | 1 | 1 |
+| main part | 193 | 32 | 7 | 14 | 77 | 61 | 1 | 1 |
+| before: resting on drives | 169 | 18 | 0 | 14 | 58 | 77 | 1 | 1 |
+| of these, resting on drives | 169 | 18 | 0 | 14 | 75 | 60 | 1 | 1 |
+| before: appendix sample | 80 | 43 | 2 | 1 | 24 | 10 | 0 | 0 |
+| appendix sample | 80 | 43 | 2 | 1 | 24 | 10 | 0 | 0 |
+
+**What changed**
+
+1. **17 ratios go from D to C** (M110, M113, M117, M121, M125, M129, M133, M137, M139 to M146, M153). They say how many times the random floor a score is, or compare two such ratios. The floor is the score that random groups get, and a program simulates it. A second program divided the scores by it and stored the results in `dashboard/src/data/transfer.json`. The plan's C asks for a committed output file that holds the number itself, and this file does. 13 main numbers with the same kind of source, such as M111, were in C already, so the rule had not been applied evenly.
+2. **M185 goes from A to A-not-run.** It is the smallest of 40 cells, and only six of the 40 had been run. The smallest cell, 253 of 1,000 at 80 pairs, was run now and came out as stored.
+3. **The list of missing files was wrong in three places.** Nobody had named the list of kept TF++ drives (13 numbers). M193 lacks groups and not names. M192 no longer waits for TF++, whose Wall drives can be counted from two committed files. 7 of the 15 lost test drives can be named, where this report had said none.
+4. **Records:** M044 named the wrong step, four numbers of class C named a program and a table where an output file holds the number, and A047 lacked the mark of the strict count. Seven numbers come from an H29 output file whose header says that its shares are rounded, while the program prints five digits; their records now say so.
+
+**Item 1 makes the picture kinder, so here is the other reading.** All 30 main numbers of this kind start from a score or a total that stands only in Markdown. If they were all D, the main part would have C 47 and D 91, and 92 of 193 (48%) would be D or E. The plan's third reading holds both ways. Copies and plain sums of Markdown cells stay D, also where an output file repeats them.
+
+**What did not change.** No other class. One critic ran or counted again 50 of the then 76 numbers in A, among them all 39 that rest on real drives, and all came out as printed. The other 26, all on made-up data, that critic compared with their stored values only. A second critic compared all 84 numbers in C with their output file and found no difference at the paper's rounding. A third searched 4,137 committed files for the numbers in D and found no other output that holds them. M147 stays F and M192 stays E. The appendix sample and the seven numbers of the abstract kept their classes.
+
+**What the attack did not check.** It was not in the plan. The critics are language models of the same family as the readers. None of them had the missing files, so what a release would open is still a judgement. That the list of kept drives gives the printed TF++ numbers is read from the scripts. Nobody ran the programs of the nine numbers in A-not-run in full.
 
 ## Departures from the plan
 
@@ -148,10 +180,10 @@ Before settling the main part had A 39, A-not-run 0, B 18, C 57, D 77, E 1, F 1,
 
 Facts only. What may be released is not judged here.
 
-1. **The 41 names** of drives without a result (15 and 26, above). Which drives failed in these pools is public already.
+1. **The 34 names** of drives without a result (8 and 26, above). Which drives failed in these pools is public already.
 2. **UniAD's outcomes and groups**, which 70 main numbers need, among them four of the abstract's seven. The public text says that the data is not in this copy and gives no reason. The table of licences gives Apache-2.0 for UniAD's weights and CC BY-NC-ND for its code.
-3. **The stored score files** behind `docs/research/comparison-table.md`. The file names their folders under "Sources". 44 main numbers in D name one. They hold scores and no drives, and would lift numbers to C and not to A.
-4. **The groups of the three test pools**, which Chris holds. For H28 the same kind of file, with group names and members, is public (`results/h28/axes-*.json`).
+3. **The stored score files** behind `docs/research/comparison-table.md`. The file names their folders under "Sources", and that of the final UniAD read in line 5. At least 45 main numbers in D have one. They hold scores and no drives, and would lift numbers to C and not to A.
+4. **The groups of the three test pools**, which Chris holds. For TF++ its outcomes and the list of kept drives are needed too; without that list 11 main numbers would stay closed. For H28 the same kind of file, with group names and members, is public (`results/h28/axes-*.json`).
 5. **H29's outcomes and groups.** The reports keep captions, group names, single-route files and the table by type off git, and the appendix says "not published yet". The route plans are public and name each route's type, so outcomes by route would also make the table by type public.
 6. **The closed-loop records**, which stay with Chris. The files of the discovery drives quote captions.
 7. **Licences that the public text leaves open:** SimLingo's released weights, the terms of the language model that wrote the captions, and whether the non-commercial terms of SimLingo's dataset fit the study's sponsorship. Fail2Drive is listed as MIT, with the rule that its routes may not be used for training. The public text does not say what any of these mean for files of outcomes, groups or descriptions.

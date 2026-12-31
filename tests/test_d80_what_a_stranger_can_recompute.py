@@ -37,7 +37,20 @@ def test_the_tables_of_the_report_follow_from_the_classes(capsys):
     printed = set(capsys.readouterr().out.splitlines())
     lines = (STUDY / "report.md").read_text().splitlines()
     rows = [line for line in lines if line.startswith("| ") and line.count("|") == len(count.CLASSES) + 3 and line.split("|")[2].strip().isdigit()]
-    assert len(rows) == 17 and [row for row in rows if row not in printed] == []
+    assert len(rows) == 23 and [row for row in rows if row not in printed] == []
+
+
+def test_the_shares_beside_the_guesses_follow_from_the_classes(capsys):
+    count.main()
+    printed = capsys.readouterr().out.splitlines()
+    found = [line for line in (STUDY / "report.md").read_text().splitlines() if ", found (" in line]
+    assert len(found) == 3 and all(line in printed for line in found)
+
+
+def test_the_second_attack_changed_only_what_the_report_lists():
+    moved = {one["id"]: (one["class_before_attack"], one["class"]) for one in ENTRIES if "class_before_attack" in one}
+    ratios = {f"M{n}" for n in (110, 113, 117, 121, 125, 129, 133, 137, *range(139, 147), 153)}
+    assert moved == {name: ("D", "C") for name in ratios} | {"M185": ("A", "A-not-run")}
 
 
 def test_the_table_of_missing_files_follows_from_the_classes():
@@ -71,6 +84,14 @@ def failing_dev():
     return len(scored), len(set().union(*groups("results/h21/j103/axes/b3_infraction.json").values()) & scored)
 
 
+def failing_pairs_of_the_test_pool():
+    admits = lambda c: c["fail_slice"] >= 5 and c["fail_slice"] / c["slice"] >= 1.5 * c["fail_twin"] / c["twin"]
+    units = {gap for gap, c in read("results/h21/rescore-final/simlingo/score.json")["units_rule"]["simlingo"]["counts"].items() if gap != "F2D_Wall" and admits(c)}
+    failing = set().union(*groups("results/h21/rescore-final/simlingo/b3_infraction.json").values())
+    routes = [route for route in read("configs/rollout/f2d-test-simlingo.manifest.json") if route["id"] in failing and units & set(route["practice_gaps"])]
+    return len({route["base_id"].split("-s")[0] for route in routes})
+
+
 def largest_ten_types():
     pairs = defaultdict(set)
     for route in read("configs/rollout/f2d-test-simlingo.manifest.json"):
@@ -92,6 +113,7 @@ totals = lambda by_type: [(by_type["fail_slice"], by_type["slice"]), (by_type["f
     ("A", "M003", lambda: failing_dev()[0]),
     ("A", "M004", lambda: failing_dev()[1]),
     ("A", "M006", lambda: len(set().union(*groups("results/h21/rescore-final/simlingo/b3_infraction.json").values()))),
+    ("A", "M044", failing_pairs_of_the_test_pool),
     ("A", "M180", largest_ten_types),
     ("A", "A008", lambda: len({json.loads(line)["id"] for line in (REPO / "results/h27/routes.jsonl").read_text().splitlines()})),
     ("B", "M005", lambda: f"{scored_routes():,}"),
@@ -101,6 +123,26 @@ totals = lambda by_type: [(by_type["fail_slice"], by_type["slice"]), (by_type["f
 ])
 def test_an_entry_is_recomputed_from_committed_files(wanted, name, recompute):
     assert BY_ID[name]["class"] == wanted and str(recompute()) == BY_ID[name]["values"][0]
+
+
+def test_the_ratios_moved_to_c_stand_in_an_output_file():
+    rows = {row["id"]: row for row in read("dashboard/src/data/transfer.json")["rows"]}
+    names = {"M110": "caption", "M113": "query-mean", "M117": "img-mean", "M121": "m23", "M125": "m40", "M129": "B3-infraction", "M133": "B7-pool", "M137": "B3-behaviour"}
+    fits = lambda value, name, unit=1: abs(value * unit - float(BY_ID[name]["values"][0].strip("%"))) <= (0.5 if unit == 100 else 0.005) + 1e-9
+    assert [name for name, row in names.items() if not fits(rows[row]["uniadRatio"], name)] == [] and fits(rows["B3-behaviour"]["simlingoRatio"], "M153")
+    kept = ("img-mean", "query-mean", "caption", "B3-behaviour", "B7-pool", "m40", "m23", "B3-infraction")
+    assert [f"M{n}" for n, row in enumerate(kept, 139) if not fits(rows[row]["uniadRatio"] / rows[row]["simlingoRatio"], f"M{n}", 100 if n == 146 else 1)] == []
+
+
+def test_the_smallest_share_of_m185_needs_all_forty_cells():
+    cells = [cell["no_lead"][2]["yes"] for form in read("results/h21/d77-scatter-of-leads/results.json")["price"]["cells"].values() for cell in form.values()]
+    assert len(cells) == 40 and min(cells) == 253
+
+
+def test_wall_fails_on_every_route_of_tfpps_test_pool():
+    wall = {route["id"][3:].lstrip("0") for route in read("configs/rollout/f2d-test-simlingo.manifest.json") if "F2D_Wall" in route["practice_gaps"]}
+    counts = [part[name] for part in (read(f"results/closed-loop/r2/{file}.json")["per_route"] for file in ("power-early-30", "power-test-failing")) for name in wall & set(part)]
+    assert len(wall) == len(counts) and (sum(one["failed"] for one in counts), sum(one["scored"] for one in counts)) == (30, 30)
 
 
 def test_the_one_f_differs_in_the_public_files_too():
