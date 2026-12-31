@@ -150,6 +150,21 @@ def test_the_cutting_goes_on_with_the_leaves_that_are_missing():
     assert [len(one) for one in full] == [288, 27, 26, 1, 240, 46, 2, 1, 1, 137]
 
 
+def test_equal_leaves_go_on_by_their_first_drive():
+    longer = run.nested_groups(np.array([9, 2, 9, 3, 9, 2, 6, 7, 0, 7]), P5, True)
+    assert [one.tolist() for one in longer[-2:]] == [[3], [6]]
+    longer = run.nested_groups(np.array([6, 7, 6, 3, 1, 7, 6, 8, 3, 0]), P2, True)
+    assert [one.tolist() for one in longer[-4:]] == [[1, 5], [3, 8], [4], [9]], "larger ones first"
+
+
+def test_a_chance_that_is_just_used_up_is_not_cut():
+    """P5's leaf of 6 drives has the chance 1/4 for a counted name at apart 1. Of 311 drives 24 counted ones use its 6 up."""
+    _, others, cut = run.leaf_chances(P5, 1.0, 311, 24)
+    assert not cut and others[5] == pytest.approx(0, abs=1e-12)
+    _, others, cut = run.leaf_chances(P5, 1.0, 311, 25)
+    assert cut and others[5] == 0
+
+
 def test_every_tree_keeps_its_own_strengths():
     place = run.with_strengths(d78.price_place(6, 80), {P5: Strengths(0.1), P3: Strengths(0.7), P2: run.AS_D78}, (1, 2, 3, 4))
     assert place.roots == (1, 2, 3, 4) and place.first == d78.price_place(6, 80).first and place.second[:3] == d78.price_place(6, 80).second
@@ -218,6 +233,8 @@ def test_the_link_is_read_from_the_one_cut_and_the_nested_lift_at_this_link():
     bumpy[4], falling[5] = bumpy[6], 0.0
     found = run.read_at_the_link(0, curves(bumpy, falling), leaves / 1.4)
     assert found["link"] == pytest.approx(0.3 + 0.1 * 0.4 / 0.6) and found["nested lift"] == pytest.approx(0.004 * found["link"] * 10)
+    bent = np.arange(11)[:, None] ** 2 * np.ones(10)
+    assert run.read_at_the_link(0, curves(rising * 2.5, falling), bent)["sizes"] == pytest.approx(run.size_ratios(0, 4 * np.ones(10))), "the sizes are the ones at the link, which is 0.2 here"
     early, dip = rising.copy(), np.linspace(0, 0.04, 11)
     early[2], dip[2] = one_cut_goal * 1.2, 0.0
     found = run.read_at_the_link(0, curves(early, dip), leaves)
@@ -387,7 +404,7 @@ def test_d74s_way_on_one_pool(some_dials, monkeypatch):
 
 def test_a_dose_is_found_by_halving():
     asked = []
-    assert run.smallest_dose(lambda at: asked.append(at) or at / 1000, 0.0375) == 0.38 and len(asked) < 9
+    assert run.smallest_dose(lambda at: asked.append(at) or at / 1000, 0.0375) == 0.38 and asked == [100, 50, 25, 37, 43, 40, 38]
     assert run.smallest_dose(lambda at: at / 1000, 0.038) == 0.38 and np.isnan(run.smallest_dose(lambda at: at / 1000, 0.1001)) and run.smallest_dose(lambda at: at / 1000, 0.1) == 1
 
 
@@ -401,6 +418,20 @@ def test_planting_keeps_sizes_and_overlaps_and_is_d77s_for_separate_groups():
     before, after = (d76.point_scores(pool, [planting.row(0, dose), planting.row(1, dose)])[0] for dose in (0, 1))
     assert (after > before + 0.1).all() and len(planting.row(0, 0.5)) == 6 and len(planting.row(1, 0.5)) == 1
     assert [len(group) for group in planting.row(1, 0.7)[0]] == [len(group) for group in nested] and run.table_of(pool, one_cut).sum() == 315
+
+
+def test_lists_with_as_many_groups_as_types_are_enough(some_dials, monkeypatch):
+    types = len(d77.made_up(stream(20), run.plan_of(0)).units)
+    for groups, enough in ((types, True), (types - 1, False)):
+        rows = [[f"d{place}"] for place in range(groups)]
+        monkeypatch.setattr(run, "captions_row", lambda *_: [rows])
+        monkeypatch.setattr(run, "tree_row", lambda *_: [None, [rows]])
+        monkeypatch.setattr(run, "table_of", lambda pool, one: one)
+        if enough:
+            assert run.knowing_pool(0, NEW, 3, False)[1] == [[rows], [rows]]
+        else:
+            with pytest.raises(d77.Stop):
+                run.knowing_pool(0, NEW, 3, False)
 
 
 def test_doses_and_planted_tries(tmp_path, some_dials, monkeypatch):
@@ -543,6 +574,11 @@ def test_how_far_luck_reaches():
     assert spread.values(spread.pools) == pytest.approx([10 ** 0.5 / 2] * 3) and spread.scatter(0) == pytest.approx(2 ** 0.5 / 2)
     found = run.luck_range(0.45, [0.1, 0.2, 0.3])
     assert found["range"] == pytest.approx([0.45 - 1.96 * 0.2, 0.45 + 1.96 * 0.2]) and found["range_for_three_pools"][1] == pytest.approx(0.45 + 1.96 * 0.14 ** 0.5 / 3)
+
+
+def test_the_luck_of_a_pools_own_tries_is_counted_from_their_number(tmp_path):
+    lines = run.measures(test_folder(tmp_path), NEW)
+    assert [lines[line][0].tries for line in (1, 5, 6)] == [25, 20, 20]
 
 
 def test_a_line_that_fails_can_be_luck_and_can_be_at_the_line():
@@ -727,6 +763,10 @@ def test_the_price_keeps_a_word_only_if_all_four_cells_may():
     cells = lambda bad: {where: {"cells": {d78.name_of(form, strength, None): {"scores": [0.2, 0.09 if (where, form, strength) == bad else 0.1]} for form in range(2) for strength in range(3)}} for where in sizes}
     found = run.same_knowledge_of_the_price({"forms": reading, "sizes": cells((sizes[3], 1, 2))}, {"sizes": cells(None)}, True)
     assert name == "nested list, 60%, same knowledge" and [key for key, word in found.items() if word == run.NO_WORD] == ["nested list, 60%"]
+    unlike = iter("abcd" * 6)
+    with pytest.MonkeyPatch.context() as patched:
+        patched.setattr(run, "word_where_the_tree_knows_more", lambda *_: next(unlike))
+        assert set(run.same_knowledge_of_the_price({"forms": reading, "sizes": cells(None)}, {"sizes": cells(None)}, True).values()) == {run.NO_WORD}
 
 
 def test_two_shares_differ_if_their_intervals_lie_apart():
@@ -742,6 +782,15 @@ def test_the_held_choice_is_the_one_of_the_pool_as_it_stands():
     free, held = run.free_and_held([both], groups, [np.array([4.0, 4.0, 4.0], np.float32)])
     assert free[0] == pytest.approx([(0.5 + 0.5 + 8 * 0.6) / 10, (0 + 9 * 1.0) / 10, 1.0]) and held[0] == pytest.approx([free[0, 0], (0 + 0 + 8 * 0.6) / 10, (1 + 1 + 0) / 10])
     assert np.array_equal(free, d76.ranked_match([both], groups, [np.array([4.0, 4.0, 4.0], np.float32)]))
+
+
+def test_every_list_holds_its_own_choice():
+    rng = stream(21)
+    groups, gap = rng.integers(5, 30, size=(30, 1)) * np.ones((1, 8)), np.full(8, 12.0)
+    both = np.minimum(rng.integers(0, 12, size=(30, 8)), groups)
+    together = run.free_and_held([both], groups, [gap])
+    apart = [run.free_and_held([both[n:n + 10]], groups[n:n + 10], [gap]) for n in (0, 10, 20)]
+    assert together == pytest.approx(np.concatenate(apart, axis=1)) and np.abs(together[0] - together[1]).max() > 0.01
 
 
 def test_a_try_of_part_3_by_hand(some_dials):
@@ -814,6 +863,8 @@ def test_who_is_named_as_it_is_centred_and_held():
         assert found[way]["as_is"] == count(above, 0) and found[way]["moved"] == count(above, 0.004)
         assert found[way]["word"] == d78.settled(d78.fairness_of_both(found[way]["moved"], 2000), d78.fairness_of_both(found[way]["as_is"], 2000))
     assert [found[way]["leans to the captions"] for way in found] == [True, False, False]
+    far = run.named_three_ways(lean_tries(2000, lambda cell: 0, lambda cell: 0, half=0.05, off=0.1), 0)["centred"]
+    assert far["as_is"]["captions"] == 2000 and far["moved"]["captions"] == 0 and far["word"] == "at the line", "the counts as they stand have a say too"
 
 
 def test_part_3_from_the_kept_tries_to_the_words(tmp_path, monkeypatch):
@@ -883,6 +934,60 @@ def test_line_a_needs_every_number(monkeypatch):
     assert not found["holds"] and not found["five seeds"]["links"] and not any(found["320 pairs"]["cells"].values()) and len(found["five seeds"]["cells"]) == 3 and len(found["320 pairs"]["cells"]) == 4
     monkeypatch.setattr(d78, "same_numbers", lambda mine, old: True)
     assert run.line_a()["holds"]
+
+
+def test_line_a_fails_with_one_wrong_cell_or_wrong_links(monkeypatch):
+    for name, small in (("TRIES", 2), ("POOL_TRIES", 2), ("POOL_PLANTING", 2), ("planting_pools", lambda pairs: 2)):
+        monkeypatch.setattr(d78, name, small)
+    wrong = iter([False] + [True] * 99)
+    monkeypatch.setattr(d78, "same_numbers", lambda mine, old: next(wrong) if isinstance(mine, dict) else True)
+    assert not run.line_a()["holds"]
+    monkeypatch.setattr(d78, "same_numbers", lambda mine, old: isinstance(mine, dict))
+    assert not run.line_a()["holds"]
+
+
+def test_line_b_fails_with_wrong_sizes_or_sums(monkeypatch):
+    share = lambda sizes: run.larger_sizes(sizes) / run.larger_sizes(sizes).sum()
+    with monkeypatch.context() as patched:
+        patched.setattr(run, "leaf_chances", lambda sizes, apart, *_: (run.counted_chances(sizes, apart), share(sizes), False))
+        found = run.line_b()
+        assert found["as the plan says"] and found["largest gap of a sum"] < 1e-12 and not found["holds"]
+    right = run.counted_chances
+    monkeypatch.setattr(run, "counted_chances", lambda sizes, apart: right(sizes, apart) * (1 + 1e-6 * (apart == 0.7)))
+    found = run.line_b()
+    assert found["as the plan says"] and found["largest gap of a size"] < 1e-9 and not found["holds"]
+
+
+def test_lines_c_to_f_fail_with_one_fault(monkeypatch):
+    with monkeypatch.context() as patched:
+        patched.setattr(run, "types_on_two_sides", lambda *_: 1)
+        assert not run.line_c()["holds"]
+    with monkeypatch.context() as patched:
+        lead = run.d67.read.lead
+        patched.setattr(run.d67.read, "lead", lambda *given: (found := lead(*given)) | {"interval": [end + 1e-6 for end in found["interval"]]})
+        assert not run.line_d()["holds"]
+    for pools, holds in ((19, False), (20, True)):
+        with monkeypatch.context() as patched:
+            patched.setattr(run, "planting_faults", lambda number: {"dose 0": 0} if number < pools else {})
+            assert run.line_e()["holds"] is holds
+    both_ways = run.scores_both_ways
+
+    def held_above_free(pool, rows, only_real=False):
+        free, held = both_ways(pool, rows, only_real)
+        if not only_real:
+            held[:, 100] = free[:, 100] + 1e-6
+        return free, held
+
+    monkeypatch.setattr(run, "scores_both_ways", held_above_free)
+    assert not run.line_f()["holds"]
+
+
+def test_the_stored_checks_held_with_room_to_spare():
+    checks = json.loads(run.RESULTS.read_text())["checks"]
+    gaps = [checks[letter][name] for letter, names in {"b": ("largest gap of a sum", "largest gap at apart 0", "largest gap of a size"), "d": ("largest gap",),
+                                                       "f": ("largest gap with every pair once", "largest held minus free", "largest gap from the scorer", "largest gap from the slow way")}.items() for name in names]
+    assert max(gaps) < 1e-12 and checks["c"]["faults"] == checks["c"]["types on two sides"] == 0 and checks["e"]["pools"] == 30
+    assert all(checks["a"][cell]["links"] and all(checks["a"][cell]["cells"].values()) for cell in ("five seeds", "320 pairs"))
 
 
 def test_the_slow_score_by_hand():
@@ -959,8 +1064,10 @@ def test_close_is_run_only_for_trees_that_need_it(tmp_path, monkeypatch):
 
 
 def test_a_folder_in_the_repository_is_refused_and_unmade_checks_too(tmp_path):
-    with pytest.raises(SystemExit):
+    with pytest.raises(SystemExit, match="outside the repository"):
         run.main("work", str(REPO / "results"))
+    with pytest.raises(SystemExit):
+        run.require_check(tmp_path)
     with pytest.raises(SystemExit):
         run.main("dials", str(tmp_path))
     with pytest.raises(SystemExit):
