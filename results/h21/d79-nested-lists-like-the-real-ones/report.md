@@ -1,6 +1,6 @@
 # D79: made-up nested lists with the real ones' signal, and what becomes of D78's answers (report)
 
-Post hoc, made-up data and stored totals only. No drive of H28, H29, UniAD or the test pools was opened, no new number below is a measurement on a real pool, and no locked word changes. Numbers called real, stored or printed were counted by earlier studies. Written 2026-12-30, first with one program, and repaired by the writer of the second program on the same evening. **Two programs counted everything that a word hangs on. Where two numbers stand side by side, the first one is from the first program.**
+Post hoc, made-up data and stored totals only. No drive of H28, H29, UniAD or the test pools was opened, no new number below is a measurement on a real pool, and no locked word changes. Numbers called real, stored or printed were counted by earlier studies. Written 2026-12-30, first with one program, and repaired by the writer of the second program on the same evening. **Two programs counted everything that a word hangs on. A correction of three sentences stands before section 10. Where two numbers stand side by side, the first one is from the first program.**
 
 The plan is `docs/research/experiments/d79-nested-lists-like-the-real-ones/protocol.md` (4c59c984, repaired by a critic in 30ee543d). After it came the program and its tests (f11939d5), the strengths (27a517a6), the counts of part 1 (8532646f), one repair of the reading (a735bbd4, section 7), the counts of parts 2 and 3 (dcbfd690) and a provisional report (84a36fe2). The second program was committed (7b64edcc) before its writer opened any of these but the strengths. Its counts are 345af431, the comparison is fcea1d02, and the tests added after it are 36adbaf9 and 9af4612d.
 
@@ -281,6 +281,16 @@ No sentence about "not shown" may become "no lead", and none about a "yes" may b
 - **What else makes the rule name rows too often.** The new choice makes the shift. What is left after centring has no tested reason here, and against the new lists it is most of the false names on four pools.
 - **What a real behaviour row names on a test pool.** With the new lists the word at the same score hangs on it.
 - **Nothing about a true lead on a real pool.** No printed lead is corrected.
+
+## Correction, added when the paper was read a second time (2026-12-30, evening)
+
+No count changes. Three sentences above are too short or wrong:
+
+- **"D78's lists at strength 0" at the same score.** With D78's lists, captions that name nothing already score more than a nested list that names nothing. So behaviour's list had to be raised until both scored the same. It then named 73% of the pairs on H29's pool, 59% to 64% on UniAD's and 31% to 50% on the other four, also in the cells called 30%. D78's report says this in its section 4, and this report left it out. So the condition "none on the second" in the first row of section 8 holds for the new lists only. The statement in the answer that D78's word is `not fair` at every strength compares lists that name more than the strength says.
+- **If both versions name 60% or more,** the captions are named at the same score in 29% to 30% (D78's lists) and 19% to 21% (new lists) on H29's pool, and in 41% to 44% and 32% to 34% on UniAD's.
+- **"76\% to 97\%" in section 8** leaves out D78's second program, which has 98.1% on H29's totals. The range over both studies is 76% to 98%.
+
+The mock paper has the corrected wording.
 
 ## 10. Commands
 
