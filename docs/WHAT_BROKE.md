@@ -8,6 +8,13 @@ did. Dead ends count. "Turned out to be my typo" counts.
 
 ---
 
+## 2026-12-31 — Most of the paper's tables of record are one file that was typed by hand
+
+Expected: the source comment behind each number leads a stranger to an output file of a program. What happened (D80, `results/h21/d80-what-a-stranger-can-recompute/report.md`): 61 of the 193 numbers of our own on pages 1 to 9 stand only in reports and notes, and 60 of them in one table, `docs/research/comparison-table.md`. For at least 45 of the 61 a script names a stored score file, but that file was never committed. The same count found one sentence with no public source (Wall on UniAD) and one that was too loose (m23 on a single seed).
+What we did: both sentences are repaired and the paper prints the count. The score files are still missing here. Lesson: commit the score file in the same commit as the table that quotes it.
+
+---
+
 ## 2026-12-29 — Six GPU jobs sat on three nodes for 8 hours and did nothing
 
 Round 2's base-model practice drives for seeds 602-604 (6 A40 jobs) landed on Savio nodes n0210, n0274 and n0275
