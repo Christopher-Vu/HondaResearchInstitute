@@ -1,10 +1,10 @@
 # D81: does the interval rule name false winners on public data outside driving? A first look at handwritten digits (report)
 
-**The word is `not shown`. This is not the answer that would have helped the paper.** The plan asked that the rule names false winners clearly more often than a fair rule for at least four of eight pairs of lists, on every one of three pools. Pool 0 has six such pairs, pool 1 has four, and **pool 2, the smallest, has only two.** So the bar failed on pool 2. The simpler score gives the same word (5, 0 and 3 pairs).
+**The word is `not shown`. This is not the answer that would have helped the paper.** The plan asked that the rule names false winners clearly more often than a fair rule for at least four of eight pairs of lists, on every one of three pools. Pool 0 has six such pairs, pool 1 has four, and **pool 2, the smallest, has only two.** So the bar failed on pool 2. The simpler score gives the same word (5, 0 and 3 pairs). By that score the bar fails on two pools, and worst on pool 1, where no pair is above 5% and all eight end at or below it.
 
 **Three limits that go with every number here:**
 
-1. **One small data set.** It can show that the problem is not special to driving. It cannot show how common the problem is.
+1. **One small data set.** It can show that the problem is not special to driving. By the bar that we had set, it did not show this. It cannot show how common the problem is.
 2. **The group makers are written by us,** in the manner of common families. They are not the published programs, and no result here is a result about a published method.
 3. **Step 10 of review r73 stays open.** It asks for at least three published methods on several data sets. That needs a download and another machine, and so it needs Jerry. Concern 538 now reads "a first look on one small data set, still open".
 
@@ -17,7 +17,7 @@
 - Two lists of the same form: 0, 7, 11, 11, 14 and 209 of 2,000 tries. One of the six counts starts above 5%.
 - Two lists of the same form and the same sizes: 0 to 2 of 2,000 tries in all 18 counts.
 
-**Two programs by two writers agree on every single decision** (section 5). Post hoc: the study was planned after the counts on driving data were known. Written on 2026-12-31 at 02:32 PST. The plan is `docs/research/experiments/d81-false-winners-on-digits/protocol.md` (1372c35d, repaired in 93a79507, both before any program). No driving data was opened, and no locked word changes.
+**Two programs by two writers agree on every single decision** (section 5). Post hoc: the study was planned after the counts on driving data were known. Written on 2026-12-31 at 02:32 PST. The plan is `docs/research/experiments/d81-false-winners-on-digits/protocol.md` (1372c35d, repaired in 93a79507, both before any program). No driving data was opened, and no locked word changes. **Repaired on the same day after a critic read it:** section 11 has the dated list. No count of the study and no word changed.
 
 ## 1. What was asked, in plain words
 
@@ -26,6 +26,7 @@ The paper compares two methods that sort a model's failures into groups. It give
 So we took scikit-learn's handwritten digits: 1,797 small images of the digits 0 to 9.
 
 - A **failure** is an image that a simple classifier names wrongly. The failures of one classifier are a **pool**. Pool 0 is Gaussian naive Bayes with 268 failures, pool 1 multinomial naive Bayes with 174, and pool 2 linear discriminant analysis with 88.
+- **How the three pools were chosen.** The planner ran six simple classifiers once, before the plan, and saw how many images of each digit each of them got wrong. A rule then took the pool with the most failures, the one with the fewest, and the one nearest to the middle of these two. The rule took two kinds of naive Bayes. That the rule is older than the look rests on the planner's own record. No list, score or rate was seen (plan, section 2).
 - The **type** of a failure is its true digit. A type counts if it has at least 5 failures (7, 7 and 8 digits).
 - A **maker** is a method that sorts the failures into a ranked list of up to ten **groups**.
 - The **score** of a list: for each type, how well the best group among the first k matches it (the shared images over all images of both), averaged over k from 1 to 10 and then over the types. The **simpler score** takes the best of the first ten groups only. A **lead** is the first maker's score minus the second's.
@@ -40,7 +41,7 @@ So we took scikit-learn's handwritten digits: 1,797 small images of the digits 0
 | 5 | Conditions | overlapping | one or two simple conditions, such as "this block of pixels is dark" |
 | 6, 7 | Slices by ink, slices by sureness | separate | ten equal slices, for the check in section 4 only |
 
-**The test.** The real lists stay as they are, and the digits are dealt to the failures at random. After that no maker knows anything about the types, so every winner is a **false winner**. This is one **try**. Each pool and pair gets 2,000 tries, and the **rate** is the share of tries with a winner in either direction. A fair rule has a rate of about 5%, so 100 of 2,000. "Starts above 5%" means that the exact 95% interval of the rate lies above 5% (121 tries or more). "Ends at or below 5%" means 80 tries or fewer.
+**The test.** The real lists stay as they are, and the digits are dealt to the failures at random. After that no maker knows anything about the types, so every winner is a **false winner**, if a winner is read as "finds the types better". The two scores themselves can truly differ, because lists of different form reach different scores by chance alone. For pair 1-2 on pool 0 the cluster tree scores higher in all 10,000 further shuffles. Even a perfect test of "these two scores differ" would then name somebody in more than 5% of tries. The fault that we count is that the rule's word "winner" hides this. This is one **try**. Each pool and pair gets 2,000 tries, and the **rate** is the share of tries with a winner in either direction. A fair rule has a rate of about 5%, so 100 of 2,000. "Starts above 5%" means that the exact 95% interval of the rate lies above 5% (121 tries or more). "Ends at or below 5%" means 80 tries or fewer. This interval covers the luck of the shuffles and nothing else. All tries of a pool share one set of failures, lists and draws, so other images, other lists or other draws could give another rate.
 
 ## 2. The rates
 
@@ -61,7 +62,8 @@ Winners of 2,000 tries, the rate, and its exact 95% interval. **Bold: starts abo
 | Lowest and highest of the eight | 0.65% and 98.95% | 0.05% and 45.35% | 0.00% and 8.55% |
 
 - **The bar failed on pool 2.** Pool 1 just reaches the four pairs that it needs.
-- **All three pools have to be read together.** On pools 0 and 1 the rule often names a winner where there is none. On pool 2 five of the eight pairs lie at or below 5%, and one pair has no winner at all.
+- **All three pools have to be read together.** On pools 0 and 1 the rule often names a winner where there is none, but on pool 2 five of the eight pairs lie at or below 5%, and one pair has no winner at all.
+- **A count at or below 5% does not mean that the rule is fair for that pair.** With lists of equal form and sizes this rule names somebody in 0 to 2 of 2,000 tries (section 4), so 5% is a hard line here.
 - The pairs above 5% are not only separate against nested lists: 2-5, 4-5 and 3-5 are among them.
 - In every pair that starts above 5%, all winners point the same way.
 - **What could be foreseen.** The plan said before the run that lists of different form can score apart by chance alone, and that more failures make the rate higher. So a high rate on the largest pool is partly arithmetic. It is still a fault, because the rule's word "winner" hides it.
@@ -76,7 +78,7 @@ Winners of 2,000 tries, the rate, and its exact 95% interval. **Bold: starts abo
 
 So two lists of one form can also go above 5%. On pool 0 the largest group has 35 images for clusters and 81 for tree leaves. Whether the sizes are the reason was not tested.
 
-**The simpler score, the same tries.** It gives `not shown` too. No pair starts above 5% on all three pools, and on pool 1 none does.
+**The simpler score, the same tries.** It gives `not shown` too. No pair starts above 5% on all three pools, and on pool 1 none does. So "it failed on the smallest pool" holds for the paper's score only.
 
 | Pair | Pool 0 | Pool 1 | Pool 2 |
 |---|---:|---:|---:|
@@ -90,6 +92,10 @@ So two lists of one form can also go above 5%. On pool 0 the largest group has 3
 | 4-5 | **266 = 13.30% (11.84 to 14.87)** | 10 = 0.50% (0.24 to 0.92) | 4 = 0.20% (0.05 to 0.51) |
 | 1-3 | 0 = 0.00% (0.00 to 0.18) | 0 = 0.00% (0.00 to 0.18) | 0 = 0.00% (0.00 to 0.18) |
 | 2-4 | 4 = 0.20% (0.05 to 0.51) | 2 = 0.10% (0.01 to 0.36) | 5 = 0.25% (0.08 to 0.58) |
+| **Pairs of the eight that start above 5%** (the bar: four) | 5 | 0 | 3 |
+| Pairs of the eight that end at or below 5% | 3 | 8 | 4 |
+| Lowest and highest of the eight, of 2,000 | 0 and 473 | 0 and 52 | 4 and 443 |
+| `Nearly always` | none | none | none |
 
 ## 3. The real comparison: the digits as they are
 
@@ -137,17 +143,28 @@ The order of the pairs fits well enough on pool 0 only, and on pool 2 it runs we
 
 Near 5% would be 50 to 150 of 2,000. The interval is 1.29 to 1.58 times as wide as the leads scatter in these 18 counts.
 
-**What may be said, by the plan's table:** what moves the rate from pair to pair was not found. The rates stand without a reason. So the paper may not say that the false winners come from chance levels, and not that the interval is too wide.
+**What may be said, by the plan's table:** by the planned check, what moves the rate from pair to pair was not found, and the rates stand without a reason. So the paper may not say that the false winners come from chance levels, and not that the interval is too wide.
 
-**A look that was not planned and has no weight.** Both writers saw it, and it was measured again for this report. In the shuffled tries of unlike lists the middle of the interval does not lie on the lead. The largest mean shift is 0.0124, 0.0146 and 0.0208 on pools 0, 1 and 2. For equal lists it is at most 0.0004. On pool 2 this is as large as many leads:
+**A look that was not planned. It changes no word** (`after.py` and `after.json`, 2,000 tries for each count, run on 2026-12-31 after the counts were known). In the shuffled tries of unlike lists the middle of the interval does not lie on the lead. This repository had seen the same on made-up driving pools: D78 saw the **shift**, and D79 tested one reason and found it (`yes, the new choice makes the shift`; Appendix E.3 of the mock paper). The reason is that the score takes the best group of each type anew in every draw. Here is the same test on the digits:
 
-| Pool 2, mean over 2,000 tries | Lead | Middle of the interval | Half width |
-|---|---:|---:|---:|
-| 1-2, clusters against cluster tree | -0.0128 | 0.0012 | 0.0323 |
-| 1-5, clusters against conditions | -0.0013 | 0.0196 | 0.0339 |
-| 3-5, tree leaves against conditions | 0.0020 | 0.0220 | 0.0341 |
+- **The same reason holds here.** The largest mean shift is 0.0124, 0.0146 and 0.0208 on pools 0, 1 and 2. If the best group of each type and each k stays the one of the full pool, it is at most 0.0012 on every pool. For lists of equal form and sizes the shift is at most 0.0004 as it is.
+- **The direction.** In all 18 counts with exactly one separate list the shift goes toward the separate list. D78 saw it go toward captions, whose list is separate too.
+- **What it does to the counts.** In the second number of each cell both ends of every interval are moved by the same amount, so that the middle lies on the lead. Then 7, 7 and 0 of the eight pairs start above 5%. So the shift hides false winners on pools 0 and 1, and without it no pair of pool 2 is above 5%. The word would still be `not shown`.
+- **Part A with such intervals** has a rank correlation of 0.89, 0.92 and 0.92. So the rate goes with the difference in chance level once the shift is out. This was read after the plan's check had failed, and it is again a correlation over ten pairs.
+- **Even without the shift** equal lists give only 6 to 17 winners of 2,000, where 100 are due.
 
-Why the middle moves was not tested, and nobody tested whether this is why part A fails on pool 2. So it may not be printed as a reason.
+| Mean shift (first maker minus second), and winners of 2,000 as they are and with the middle on the lead | Pool 0: shift | Winners | Pool 1: shift | Winners | Pool 2: shift | Winners |
+|---|---:|---:|---:|---:|---:|---:|
+| 1-2, clusters against cluster tree | +0.0075 | 1,979 and 1,986 | +0.0104 | 857 and 1,740 | +0.0140 | 0 and 110 |
+| 1-4, clusters against tree nodes | +0.0124 | 1,832 and 1,990 | +0.0146 | 175 and 1,503 | +0.0188 | 5 and 67 |
+| 2-3, cluster tree against tree leaves | -0.0042 | 491 and 1,048 | -0.0063 | 64 and 446 | -0.0134 | 1 and 62 |
+| 3-4, tree leaves against tree nodes | +0.0091 | 887 and 1,879 | +0.0109 | 11 and 1,084 | +0.0175 | 20 and 27 |
+| 1-5, clusters against conditions | +0.0106 | 41 and 1,057 | +0.0135 | 1 and 392 | +0.0208 | 85 and 19 |
+| 3-5, tree leaves against conditions | +0.0072 | 13 and 12 | +0.0098 | 12 and 16 | +0.0200 | 157 and 13 |
+| 2-5, cluster tree against conditions | +0.0031 | 1,745 and 1,314 | +0.0038 | 907 and 487 | +0.0064 | 171 and 107 |
+| 4-5, tree nodes against conditions | -0.0018 | 1,620 and 1,757 | -0.0009 | 475 and 685 | +0.0020 | 28 and 68 |
+
+**No new interval follows from this.** Neither the held group nor the moved interval is proposed as a method, and no lead may be read with them. The critic of this report ran the same two tests first, with a program of their own. Their counts that are named in section 11 are the same as ours.
 
 ## 5. The two programs
 
@@ -212,32 +229,44 @@ Written before anybody looked. Rates in percent.
 - **The order of the work.** The plan puts the second program after the first one's counts. The two writers worked side by side, and the second program's counts were committed first (02:21, the first program at 02:23 and its counts at 02:26). The word still comes from the first program, as planned.
 - **No other rule was changed.** No pair, pool, maker, try or stream was added or taken out after a look.
 - **Tests.** After the first program's commit six holes in its tests were closed. The program itself did not change. All 36 tests pass.
+- **After the critic** (section 11): the look at the shift with its reason, and three other starts of the clusters (section 8). Both have their own program, `after.py`, and use the streams of the plan.
 - **The dated note on the readings** stands in section 5 of this report and not in the plan, because it changes no rule and no number.
-- **Added:** the look at the middle of the interval and the direction over all ten pairs (both in section 4), the full second run of both programs (section 5), and by the writers a slow scorer with sets, a scorer with fractions and tests on made-up fair and unfair cases.
+- **Added in the first version:** the look at the middle of the interval and the direction over all ten pairs (both in section 4), the full second run of both programs (section 5), and by the writers a slow scorer with sets, a scorer with fractions and tests on made-up fair and unfair cases.
 - **The gate** (checks that must hold before any count is read) passed on the first run, by the first writer's record, and again in the run for this report. Maker 5's list is overlapping on all three pools.
 
 ## 8. What goes into the paper, and what this does not show
 
-The mock paper is changed by the main session and not here. The plan's row for this outcome is "`not shown`, and one or two pools meet the bar". It asks for all three pools and the reason, and no sentence may name only the pools that meet the bar. It gives the abstract no clause. The limit that ties the abstract to driving data is not triggered (it needs four pairs at or below 5% on every pool, and there are 2, 4 and 5). A sentence that keeps to the plan:
+The mock paper was changed on 2026-12-31, after the critic had read this report. The plan's row for this outcome is "`not shown`, and one or two pools meet the bar". It asks for all three pools and the reason, and no sentence may name only the pools that meet the bar. It gives the abstract no clause. The limit that ties the abstract to driving data is not triggered (it needs four pairs at or below 5% on every pool, and there are 2, 4 and 5). Section 4.1 of the paper now says:
 
-> On one public data set outside driving, scikit-learn's handwritten digits, with the digits shuffled and group makers that we wrote (post hoc), the rule names a winner in 0.00 to 98.95 percent of 2,000 tries for eight pairs of lists of different form, where a fair rule would in 5. The 95% interval of the rate starts above 5% for 6, 4 and 2 of the eight pairs on three classifiers with 268, 174 and 88 failures, and ends at or below 5% for 2, 4 and 5. By the bar that we had set, four pairs on every classifier, this was not shown, because it failed on the one with the fewest failures. One small data set cannot say how common such winners are.
+> Outside driving we tried one small public data set, scikit-learn's handwritten digits, with group makers we wrote (post hoc, Appendix E.1). With shuffled digits the rule names a winner in 0% to 99% of 2,000 tries for eight pairs of unlike lists (a fair rule: 5%). On three classifiers the rate's 95% interval lies above 5% for 6, 4 and 2 pairs and at or below for 2, 4 and 5. Linear discriminant analysis missed our bar, four on each, so too many false winners are not shown there.
 
-In Appendix E, beside it: we picked the eight pairs where we expected the fault, the six counts for lists of one form (0 to 209, one starts above 5%), the 18 counts for lists of equal form and sizes (0 to 2), the one `nearly always` count, that lists of different form can be expected to score apart by chance, the one of 30 real leads that is "named, but inside", the sentence of section 4, and that the sizes of these rates may not be compared with the rates on driving data. In Section 4.1 only the words "outside driving or" leave the sentence "None of this has run outside driving or on Finding 2's three test pools".
+**Words of the paper that these counts made too wide.** The paper said in six places that the rule names false winners "where we checked it", or words like it. It has now been checked on the digits too, and there 11 of 24 counts lie at or below 5%. So the abstract, the introduction (twice), the heading of Section 4.1, Section 6 and the first lines of Appendix E.1 now speak of the driving pools. In Section 4.1 the words "outside driving or" leave the sentence "None of this has run outside driving or on Finding 2's three test pools".
+
+**Appendix E.1** has a new part with one table. It holds the counts of all ten pairs, the bar, the simpler score, that we picked the eight pairs where we expected the fault, the counts for lists of one form and for equal lists, that lists of different form can be expected to score apart by chance, how the classifiers were chosen, the one of 30 real leads that is "named, but inside", the planned check of section 4 that found nothing, the look at the shift, the three other starts of the clusters, and that the sizes of these rates may not be compared with the rates on driving data. Appendix G, the table of licences and the checklist name the digits too. The paper's count of 65 post hoc checks stays, because it counts looks at drives and this study opens none.
 
 **This does not show:**
 
 - **How common false winners are,** or anything about a published method, table or paper.
 - **That the problem is absent outside driving.** `not shown` means that our bar was missed, and not that the rule is fair there.
 - **That the rule is wrong for every pair.** The rates belong to these lists and these pools.
-- **Why pool 2 failed.** It is the smallest pool, and the plan named it as the danger. But no pool of another size was tried, so size is a guess and not a finding.
-- **Why the rate moves from pair to pair** (section 4).
+- **Why pool 2 failed.** It is the smallest pool, and the plan named it as the danger. But no pool of another size was counted for this report, so size is a guess and not a finding. The critic cut the two larger pools to 88 failures once and found that size can explain a part and not all. That one try has no second count, so no number of it stands here.
+- **Why the rate moves from pair to pair,** by the check that we had planned (section 4). The look at the shift came after the counts.
 - **That one maker is better than another.**
 - **How often a winner in a real table is false.** That also depends on how often there is something to find.
 - **That digits are worse or better than driving.** Here 88 to 268 failures are drawn one by one. The four driving pools have 16 to 40 failing pairs of routes.
 - **Three independent results.** The pools share images: 116 are in pools 0 and 1, 59 in 0 and 2, 63 in 1 and 2, and 49 in all three. Two of the three classifiers are kinds of naive Bayes.
 - **Anything about our driving results.** They are neither stronger nor weaker.
 
-**Not checked:** other versions of the libraries or another kind of machine (random numbers and clusters can change with them), other seeds for the clusters, other data sets, and the full test suite of the repository, because other tests may open private data. Only D81's tests and the guard for sealed files were run.
+**Not checked:** other versions of the libraries or another kind of machine (random numbers and clusters can change with them), other starts of the clusters than those below, other data sets, and the full test suite of the repository, because other tests may open private data. Only the tests of D80 and D81 and the two guards for sealed files and settings were run.
+
+**Other starts of the clusters** (not planned, `after.py`). K-means starts from random points, and the study used one start. Three other starts (random seeds 1, 2 and 3) change the four pairs with clusters as below. The other pairs do not use them. Each time 6, 4 and 3 of the eight pairs start above 5%, where the study had 6, 4 and 2. The new one is pair 1-5 on pool 2. The word is `not shown` for every start.
+
+| Winners of 2,000 with the study's start, then with seeds 1, 2 and 3 | Pool 0 | Pool 1 | Pool 2 |
+|---|---|---|---|
+| 1-2, clusters against cluster tree | 1,979; 1,983, 1,929, 1,983 | 857; 852, 1,243, 727 | 0; 1, 1, 0 |
+| 1-4, clusters against tree nodes | 1,832; 1,769, 1,625, 1,857 | 175; 192, 360, 186 | 5; 10, 10, 8 |
+| 1-5, clusters against conditions | 41; 13, 11, 53 | 1; 0, 1, 0 | 85; 128, 133, 126 |
+| 1-3, clusters against tree leaves (not one of the eight) | 209; 126, 65, 249 | 11; 6, 35, 12 | 0; 1, 1, 1 |
 
 ## 9. All other numbers that the plan asks for
 
@@ -374,6 +403,25 @@ In Appendix E, beside it: we picked the eight pairs where we expected the fault,
 ## 10. Files, data and cost
 
 - `run.py` and `results.json` (d48e234d, 68f19891), `second.py` and `second.json` (7714f279, 04d23eda), and `tests/test_d81_false_winners_on_digits.py`. The head of each program says how to run it. The part `write` puts the counts into the results file.
+- `after.py` and `after.json` (d3a5f133): the look at the shift and the other starts of the clusters. The program stops if the study's own counts do not come back. They came back.
 - **Data:** only `load_digits` of the installed scikit-learn 1.9.0. Its description file calls it a copy of the test set of the UCI hand-written digits and states no licence. No image is in the repository.
 - **Settings:** Python 3.12.1, numpy 2.4.6, scipy 1.18.0, one laptop with an arm64 processor.
-- **Cost:** 0 SU, no download, no paid call. All parts of both programs, with the second set of random numbers, took about 70 seconds on four laptop processes when they were run again for this report (without the last step, which writes the files).
+- **Cost:** 0 SU, no download, no paid call. All parts of both programs, with the second set of random numbers, took about 70 seconds on four laptop processes when they were run again for this report (without the last step, which writes the files). The program `after.py` took about 50 seconds.
+
+## 11. Repairs after the critic, 2026-12-31
+
+One critic, a language model of the same family as the writer, read this report and wrote a program of their own from the plan's text. It gave the same winner in all 192,000 tries, both scores together. That program is not in the repository, so this rests on the critic's word. They found no wrong count. Each point was checked before it was taken over. None was rejected, and two were taken over with a change.
+
+| What the critic said | What was done |
+|---|---|
+| The paper says "where we checked it" in several places, and that is no longer true with the digits | Right. Six places and one more sentence of the paper changed (section 8) |
+| "What moves the rate was not found" is too bare, because D78 and D79 had tested one reason and it can be tested here | Right. Tested again with our own program: 7, 7 and 0 pairs above 5%, a held shift of at most 0.0012, and 13, 107 and 1,057 winners for three single counts, as the critic had. The plan's sentence stays, with the words "by the planned check". One change: the critic gave 0.92, 0.92 and 0.90 for the rank correlation and used the mean lead of the tries. With the plan's own measure, the difference in chance level, it is 0.89, 0.92 and 0.92, and these are printed (section 4) |
+| "False" needs its meaning, because the two scores can truly differ | Right. Added in section 1 |
+| The simpler score fails on two pools, and the report hid that | Right. Added in the opening and twice in section 2 |
+| How the three classifiers were picked is missing | Right. Added in section 1, with the planner's one look at the failures |
+| The interval of a rate covers the shuffles only, and one start of the clusters was used | Right. The sentence is in section 1, the other starts are in section 8 |
+| Limit 1 did not say that our bar was missed, and one line named two pools before the third | Right. Both changed |
+| At or below 5% was close to being read as fair | Right. Added in section 2 |
+| Size of the pool may explain a part | Taken over in words only. The critic's one try has no second count, so its numbers are not printed (section 8) |
+
+**Printed words that changed:** the reason in section 4, limit 1 and the section on the paper. **Printed numbers that changed:** none. New are the numbers of `after.json` and the three summary rows of the simpler score.
