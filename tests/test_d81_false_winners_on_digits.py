@@ -46,6 +46,11 @@ def test_only_the_paper_score_asks_for_the_order_of_the_list():
     assert turned[0, 1, 0] == pytest.approx(((0 + 9) / 10 + (0 + 0 + 8 / 3) / 10) / 2)  # {6, 7} meets nobody, then {0, 1, 2}, then the six
 
 
+def test_one_shared_image_and_nothing_else_is_a_full_match():
+    paper, simpler = run.Bench(0, np.array([0, -1]), [[[0]]], np.ones((2, 1))).score(np.array([0, -1]))
+    assert paper[0, 0] == pytest.approx(1) and simpler[0, 0] == 1
+
+
 def test_the_fast_scorer_is_the_locked_one_on_made_up_lists():
     rng = np.random.default_rng(1)
     n, types = 60, 4
@@ -121,6 +126,8 @@ def test_clusters_largest_first_then_dictionary_order():
 def test_the_cluster_tree_goes_cut_by_cut():
     # one line with 0, 1 and 10, 12. Two groups, then {10, 12} breaks, then {0, 1}
     assert run.cluster_tree(pixels(4, p0=[0, 1, 10, 12])) == [[0, 1], [2, 3], [2], [3], [0], [1]]
+    # {3, 4} is a cluster only when the tree is cut into 4, and the plan does not cut there
+    assert run.cluster_tree(pixels(5, p0=[0, 100, 1000, 1010, 1012])) == [[2, 3, 4], [0, 1], [0], [1], [2], [3], [4]]
     many = run.cluster_tree(pixels(16, p0=np.arange(16) ** 2.0))
     assert len(many) == 10 and run.fits_a_tree([set(group) for group in many])
 
@@ -153,6 +160,11 @@ def test_two_conditions_at_once():
     # strengths: 1 x root(4.2) = 2.05, then 0.75 x root(4.8) = 1.64 twice, -0.6 x root(5) = -1.34 for both light, -1.64 twice for one light block
     six, rest = list(range(6)), list(range(10, 20))
     assert run.conditions(x, c) == [six, six + [6, 7], six + [8, 9], rest, [6, 7] + rest, [8, 9] + rest]
+
+
+def test_a_group_of_five_stays_and_a_group_of_four_goes():
+    assert run.conditions(pixels(20, p0=[1] * 5 + [0] * 15), np.arange(20) / 20) == [list(range(5, 20)), list(range(5))]
+    assert run.conditions(pixels(20, p0=[1] * 4 + [0] * 16), np.arange(20) / 20) == [list(range(4, 20))]
 
 
 def test_slices_keep_the_order_of_the_cut():
@@ -272,6 +284,8 @@ def test_where_a_real_lead_stands():
     assert run.stands(0.475, shuffled)["inside"] and not run.stands(0.48, shuffled)["inside"]
     assert run.stands(0.48, shuffled)["share_at_or_above"] == run.stands(-0.48, shuffled)["share_at_or_above"] == pytest.approx(4 / 102)
     assert run.stands(0.9, shuffled)["share_at_or_above"] == pytest.approx(1 / 102)
+    lopsided = np.arange(-50, 101) / 100  # three leads at or below -0.48
+    assert run.stands(-0.48, lopsided)["share_at_or_above"] == pytest.approx(4 / 152)
 
 
 def test_the_habit_of_naming_the_higher_score():
@@ -289,7 +303,7 @@ def test_later_parts_refuse_to_run_without_the_gate(tmp_path):
     with pytest.raises(run.Stop, match="gate line"):
         run.main(["--temp", str(tmp_path), "real", "2"])
     (tmp_path / "check.json").write_text(json.dumps({"failed": [], "program": "another version"}))
-    with pytest.raises(run.Stop, match="another version"):
+    with pytest.raises(run.Stop, match="check.json is missing, or another version"):
         run.main(["--temp", str(tmp_path), "write"])
     with pytest.raises(run.Stop, match="outside"):
         run.main(["--temp", str(REPO / "results"), "lists"])
@@ -306,6 +320,12 @@ def made_up_images(n=1797, seed=0):
     answers = rng.permutation(np.arange(n) % 10)
     middle = rng.random((10, 64)) * 0.25 + 0.3
     return np.clip(middle[answers] + rng.normal(0, 0.2, (n, 64)), 0, 1), answers
+
+
+def the_ranges_follow(found):
+    for score in run.SCORES:
+        eight, beside = run.counts_of(found["pools"], score, run.EIGHT), found["beside_the_word"][score]
+        assert [min(pool) for pool in eight] == beside["lowest_of_the_eight_by_pool"] and [max(pool) for pool in eight] == beside["highest_of_the_eight_by_pool"]
 
 
 def test_the_whole_program_on_made_up_images(tmp_path, monkeypatch, capsys):
@@ -326,6 +346,7 @@ def test_the_whole_program_on_made_up_images(tmp_path, monkeypatch, capsys):
         assert cell["failures_by_digit"] == list(by_digit) and len(cell[run.SCORES[0]]["rates"]) == 16 and len(cell[run.SCORES[1]]["real_comparison"]) == 10
         assert all(rate["tries"] == 8 for rate in cell[run.SCORES[0]]["rates"].values())
     assert sum(found["beside_the_word"][run.SCORES[0]]["real_readings"].values()) == 30
+    the_ranges_follow(found)
 
 
 # ---------------------------------------------------------------- the committed results
@@ -336,6 +357,7 @@ def test_the_words_follow_from_the_committed_counts():
     assert found["program_sha256"] == run.program_sha() and all(found["gate"]["lines"].values())
     again = run.words(found["pools"])
     assert {key: found[key] for key in again} == again
+    the_ranges_follow(found)
     for cell, wrong in zip(found["pools"], run.WRONG):
         assert cell["failures_by_digit"] == list(wrong)
         for score in run.SCORES:
