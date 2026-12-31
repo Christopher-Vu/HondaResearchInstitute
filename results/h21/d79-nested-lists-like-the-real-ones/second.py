@@ -19,6 +19,8 @@ Open spots of the plan, as read here before the run:
     python second.py run FOLDER [STAGE ...]    # one file for each part. A part that is there is skipped
     python second.py write FOLDER              # second.json
     python second.py read                      # tables and words
+    python second.py compare                   # beside results.json. This and the next were written after its results and report were read
+    python second.py again FOLDER CELL ...     # a third count of these cells, with random numbers that start with 7978, into second.json
 """
 from __future__ import annotations
 
@@ -690,16 +692,20 @@ def named_by(lead: np.ndarray, low: np.ndarray, high: np.ndarray) -> dict:
     return {"captions": a, "tree": b, "word": min(both, key=("not fair", "in between", "fair enough").index), "leans to the captions": lower > 0.5}
 
 
+def three_ways(t: dict[str, np.ndarray]) -> dict[str, dict]:
+    half = (t["high"] - t["low"]) / 2
+    return {"as it stands": named_by(t["lead"], t["low"], t["high"]), "centred": named_by(t["lead"], t["lead"] - half, t["lead"] + half), "held": named_by(t["lead"], t["held low"], t["held high"])}
+
+
 def part_3(folder: Path, leads: dict, prefix: str, form: str) -> dict:
     out, shifts = {}, []
     for pool in POOLS:
         t = tries_of(folder, prefix + pool, form, 0.0)
-        half, free = (t["high"] - t["low"]) / 2, (t["low"] + t["high"]) / 2 - t["lead"]
+        free = (t["low"] + t["high"]) / 2 - t["lead"]
         held = (t["held low"] + t["held high"]) / 2 - t["lead"]
         shifts.append((free, held))
         out[pool] = {"shift": float(free.mean()), "shift, choice held": float(held.mean()), "standard errors": [float(x.std(ddof=1) / len(x) ** 0.5) for x in (free, held)],
-                     **{key: float(t[key].mean()) for key in FIELDS[-4:]}, "as it stands": named_by(t["lead"], t["low"], t["high"]),
-                     "centred": named_by(t["lead"], t["lead"] - half, t["lead"] + half), "held": named_by(t["lead"], t["held low"], t["held high"])}
+                     **{key: float(t[key].mean()) for key in FIELDS[-4:]}, **three_ways(t)}
     rng = np.random.default_rng([SEED, 9, 3])
     redrawn = np.array([np.mean([[x[pick].mean() for x in two] for two in shifts for pick in [rng.integers(len(two[0]), size=len(two[0]))]], axis=0) for _ in range(2000)])
     s, h = np.mean([[one["shift"], one["shift, choice held"]] for one in out.values()], axis=0)
@@ -870,6 +876,171 @@ def read() -> None:
            if lead.endswith(" 0.0") and "links" in c and abs(c["mean"]) > 4 * (c["spread"] ** 2 / c["tries"] + 2 * cell["largest error of a curve"] ** 2) ** 0.5])
 
 
+# ---------------------------------------------------------------- beside the first program. Written after its results and report were read
+
+LINE_NAMES = {"1 captions named, no signal": ("1", "captions named, no signal"), "2 spread": ("2", "spread, nested list"), "3 half width": ("3", "half width, nested list"),
+              "4 one cut, spread": ("4", "spread, one cut"), "4 one cut, half width": ("4", "half width, one cut"), "5 lead of 0.05, one knows": ("5", "one knows, +0.05"),
+              "6 lead of 0.05, both know": ("6", "both know, +0.05"), "7 chance level, nested list": ("7", "chance level, nested list"), "7 chance level, one cut": ("7", "chance level, one cut")}
+FIRST_KINDS = {NEW: "the new lists", OLD: "D78's lists"}
+
+
+def error_of(line: dict, pools: int) -> np.ndarray:
+    """The standard error of each tree's number, from the scatter between pools and, for a share, the luck of a pool's few tries."""
+    made, tries = np.array(line["made up"]), line.get("tries", 0)
+    return np.sqrt((np.square(line["s"]) + (made * (1 - made) / tries if tries else 0)) / pools)
+
+
+def paired_lines(first: dict, second: dict, kind: str) -> list[tuple]:
+    """(line, this program's, the first one's, how many common standard errors the numbers of the three trees lie apart)."""
+    out = []
+    for name, line in second[kind]["lines"].items():
+        number, measure = LINE_NAMES[name]
+        told, pools = first["lines"][FIRST_KINDS[kind]][number]["measures"][measure], PROOF_POOLS if number == "7" else PLANT_POOLS if number in "56" else WAY_POOLS
+        error = error_of(line | {"tries": {"1": WAY_WIDE, "5": PLANT_TRIES, "6": PLANT_TRIES}.get(number, 0)}, pools)
+        out.append((name, line, told, np.abs(np.array(told["against_the_limits"]) - line["made up"]) / (2 ** 0.5 * error)))
+    return out
+
+
+def paired_lifts(first: dict, second: dict, kind: str) -> dict[str, tuple]:
+    """tree -> both lifts, one cut and nested, in each program, and how many common standard errors they lie apart."""
+    out, trees = {}, json.loads((HERE / "dials.json").read_text())["trees"]
+    for n, (shape, mine) in enumerate(second[kind]["proof"]["trees"].items()):
+        off = trees[shape]["proof"][FIRST_KINDS[kind]]["off the stored lift"]
+        told, own = [off[d78.FIRST_FORM[form]] + real()["lift"][form][n] for form in FORMS], [mine["lifts"][form] for form in FORMS]
+        out[shape] = told, own, [abs(a - b) / 2 ** 0.5 / error for a, b, error in zip(told, own, mine["standard errors"])]
+    return out
+
+
+def compare_part_1(first: dict, second: dict) -> None:
+    word, figures = word_of_part_1(second), lambda numbers: ", ".join(f"{x:.4f}" for x in numbers)
+    print("## Part 1\n\nwords:", first["word"], "|", word["word"], "\nmarks:", first["marks"], "|", word["marks"])
+    print("\n| Lists | Line | First, P5, P3, P2 | Second | Common standard errors apart | Passes | At the line | Luck could do it |\n" + "|---" * 8 + "|")
+    for kind in KINDS_OF_LISTS:
+        for name, line, told, apart in paired_lines(first, second, kind):
+            print(f"| {kind} | {name} | {figures(told['against_the_limits'])} | {figures(line['made up'])} | " + ", ".join(f"{x:.1f}" for x in apart) + f" | {told['passes']}, {line['passes']} | "
+                  f"{told['at the line']}, {line['at the line']} | {told['luck could do it']}, {line['luck could do it']} |")
+        for shape, (told, own, apart) in paired_lifts(first, second, kind).items():
+            print(kind, shape, "lifts, one cut and nested:", figures(told), "|", figures(own), "| common standard errors apart:", figures(apart))
+    for shape, groups in first["size_scatter"].items():
+        print(shape, "largest spread of a size over D78's:", max(one["times"] for one in groups.values()), "|", word["largest spread of a size over D78's"][shape])
+
+
+def paired_shifts(told: dict, mine: dict) -> dict[str, list[float]]:
+    """pool -> how many common standard errors the shift lies apart, free and with the choice held."""
+    return {pool: [abs(told["by_pool"][d78.FIRST_POOL[pool]][way] - one[key]) / 2 ** 0.5 / error for way, key, error in zip(("free", "held"), ("shift", "shift, choice held"), one["standard errors"])]
+            for pool, one in mine["pools"].items()}
+
+
+def compare_part_3(first: dict, second: dict) -> None:
+    print("\n## Part 3\n")
+    for kind, theirs in FIRST_KINDS.items():
+        for form in FORMS:
+            told, mine = first[theirs]["nested" if form == NESTED else form], second[kind][form]
+            print(f"\n{kind}, {form}: S {told['S']:.4f}, {mine['S']:.4f}; H {told['H']:.4f}, {mine['H']:.4f};", told["word"], "|", mine["word"], "| at the line", told["at the line"], mine["at the line"],
+                  "|", told["lean"], "|", mine["lean"])
+            for pool, apart in paired_shifts(told, mine).items():
+                ways = [(way, told["named"][d78.FIRST_POOL[pool]][way], mine["pools"][pool][key]) for way, key in (("as it is", "as it stands"), ("centred", "centred"), ("held", "held"))]
+                print("  ", pool, "standard errors apart:", [round(x, 1) for x in apart], *(
+                    f"{way}: {a['moved']['captions']}, {a['moved']['tree']} {a['word']}, {a['leans to the captions']} | {b['captions']}, {b['tree']} {b['word']}, {b['leans to the captions']};" for way, a, b in ways))
+        print(kind, "printed intervals:", first[theirs]["printed"], "|", second[kind][NESTED]["printed intervals"])
+
+
+def paired_price_words(first: dict, second: dict) -> list[tuple]:
+    out, found = [], second["cells"]
+    for form in FORMS:
+        theirs, sizes = first["price"]["forms"][d78.FIRST_FORM[form]], [(seeds, pairs) for seeds in PRICE_SIZES for pairs in PRICE_SIZES[seeds]]
+        prices = {f"{seeds} seeds, 10 types": price_of(found, form, seeds) for seeds in PRICE_SIZES}
+        out += [("price", form, design, "N", theirs["readings"]["by_design"][design]["N"], own) for design, own in prices.items()]
+        out.append(("price", form, "", "price", theirs["word"], d78.price_word(min((n for n in prices.values() if n), default=None))))
+        lowest = min(found[f"{seeds}|800"]["leads"][d78.column(form, s, goal)]["covered" if goal else "covered as it is"] for seeds in PRICE_SIZES for s in STRENGTHS for goal in (0.0, 0.05))
+        out.append(("price", form, "", "interval", theirs["coverage"]["word"], "keeps it at N" if lowest >= 940 else "does not keep it at N"))
+        for strength in STRENGTHS:
+            cells = {f"{seeds} seeds, 10 types, {pairs} pairs": found[f"{seeds}|{pairs}"]["leads"] for seeds, pairs in sizes}
+            same, alone = ({where: leads[d78.column(form, strength, goal)] for where, leads in cells.items()} for goal in (0.0, SAME_KNOWLEDGE))
+            for where, told in theirs["same_knowledge"][f"{strength:.0%}"]["cells"].items():
+                out.append((where, form, strength, "same knowledge", told["word"], d78.knowledge_word(alone[where]["as it is"]["captions"], alone[where]["as it is"]["tree"], alone[where]["tries"])))
+            for where in (one for one in cells if f"{one}, {strength:.0%}" in theirs["matched_shuffle"]):
+                out.append((where, form, strength, "matched shuffle", theirs["matched_shuffle"][f"{where}, {strength:.0%}"]["word"], d78.fair(same[where]["yes for captions"], same[where]["readable"], 0.10)))
+                out.append((where, form, strength, "leans", f"{where}, {strength:.0%}" in theirs["the interval leans"], d78.leans(same[where], "as it is")))
+    return out
+
+
+def paired_words(first: dict, second: dict) -> list[tuple]:
+    """(place, form, strength, what the word is about, the first program's word, this one's) for the price, the six pools and the turn-round lines."""
+    out, found = paired_price_words(first, second), second["cells"]
+    for pool, own in d78.WORD_STRENGTH.items():
+        told = first["pools"]["pools"][d78.FIRST_POOL[pool]]
+        parts = [(pool, NESTED, s, told["words_by_strength"][f"{s:.0%}"]) for s in STRENGTHS] + [(pool, ONE_CUT, own, told["lines"]["the one cut in place of the nested list"])]
+        parts += [(name, NESTED, own, told["lines"][d78.FIRST_POOL[name]]) for name, (turned, *_) in d78.TURNED.items() if turned == pool]
+        for place, form, strength, theirs in parts:
+            leads = found[place]["leads"]
+            same = leads[d78.column(form, strength, 0.0)]
+            out += [(place, form, strength, f"lead {goal}", word, d78.lead_word(leads[d78.column(form, strength, float(goal))], float(goal))) for goal, word in theirs["leads"].items()]
+            out += [(place, form, strength, "same score", theirs["same_score"], d78.same_score_word(same)), (place, form, strength, "leans", theirs["leans"], d78.leans(same, "moved"))]
+        mine, added = words_of_pool(second, pool, NESTED), first["added_to_the_pools"][d78.FIRST_POOL[pool]]
+        captions = mine["same knowledge"] == "the form alone names the captions" and "the tree is hurt" not in mine["marks"]
+        out.append((pool, NESTED, own, "same knowledge", added["same_knowledge"], mine["same knowledge"] if captions else "no word, the tree knows more"))
+        out.append((pool, NESTED, own, "marks", sorted([*told["marks"], *added["marks"]]), sorted(mark for mark in mine["marks"] if mark != "the tree is hurt")))
+        out.append((pool, NESTED, own, "smallest lead found", told["smallest_lead_found"], mine["smallest lead that it finds"] or "none up to 0.12"))
+    return out
+
+
+def paired_cells(first: dict, second: dict) -> list[tuple]:
+    """(place, column, the first program's cell, this one's) for all cells of part 2."""
+    here = {name: cell for name, cell in second["cells"].items() if not name.startswith("old ")}
+    return d78.both_programs({"question_1": first["price"], "question_2": first["pools"]}, {"cells": here})
+
+
+def compare_part_2(first: dict, second: dict) -> None:
+    both, here = paired_cells(first, second), second
+    rows = d78.paired_counts([one for one in both if "links" in one[3]])
+    print("\n## Part 2\n\n", len(both), "cells in both programs. Reachable in one of them only:", [(name, lead) for name, lead, a, b in both if a["reachable"] != ("links" in b)])
+    print("| Count | Compared | p below 0.05 | 0.01 | 0.001 | Smallest p | Intervals that do not overlap |", "|---|---:|---:|---:|---:|---:|---:|", sep="\n")
+    for what in d78.COUNTED:
+        mine = [row for row in rows if row[3] == what]
+        print(f"| {what} | {len(mine)} | {' | '.join(str(sum(row[0] < line for row in mine)) for line in (0.05, 0.01, 0.001))} | {mine[0][0]:.2g} | "
+              f"{sum(not d77.overlap(*row[4:]) for row in mine)} |")
+    print("Counts whose exact 95% intervals do not overlap, then the third count and the three mean leads:")
+    for p, name, lead, what, x, y, *_ in (row for row in rows if not d77.overlap(*row[4:])):
+        third, told = second["counted again"][name]["leads"][lead], next(a for place, column, a, _ in both if (place, column) == (name, lead))
+        print(f"{p:.5f}", name, lead, what, x, y, d78.at_path(third, d78.COUNTED[what][1]), [round(mean, 5) for mean in (told["mean_lead"], here["cells"][name]["leads"][lead]["mean"], third["mean"])])
+    print("The lean on seeds 30 and 31, counted a third time:", second["counted again"]["P2"]["who is named"])
+    exaggerations, words = d78.paired_exaggerations(both), paired_words(first, second)
+    print(len(exaggerations), "exaggerations, the largest gaps in common standard errors:", *exaggerations[:4], sep="\n")
+    print(len(words), "words, different ones:", *(row for row in words if row[4] != row[5]), sep="\n")
+    for form in FORMS:
+        told = first["price"]["forms"][d78.FIRST_FORM[form]]
+        print("price,", form, "| first:", told["N"], told["word"], "at the line:", told["at_the_line"], "| this program, by traffic seeds:",
+              {seeds: price_of(here["cells"], form, seeds) for seeds in PRICE_SIZES}, "moved:", {seeds: price_of(here["cells"], form, seeds, way="moved") for seeds in PRICE_SIZES})
+
+
+def compare() -> None:
+    first, second = json.loads((HERE / "results.json").read_text()), json.loads(OUT.read_text())
+    compare_part_1(first["part_1"], second["part 1"])
+    compare_part_2(first["part_2"], second)
+    compare_part_3(first["part_3"], second["part 3"])
+
+
+def with_other_numbers() -> None:
+    global SEED
+    SEED = 7978
+
+
+def count_again(folder: Path, names: list[str]) -> None:
+    """A third count of whole cells, where the first two differ by more than their exact 95% intervals allow or a word hangs on one of them."""
+    folder.mkdir(parents=True, exist_ok=True)
+    with Workers(2, with_other_numbers) as workers:
+        for stage in ("curves of the tests", "curves of the price", "tests", "price"):
+            missing = [(folder, part) for part in stages()[stage] if part[1] in names and not (folder / (" ".join(part) + ".npz")).exists()]
+            for done in workers.imap_unordered(work, missing):
+                print(done, flush=True)
+    found = json.loads(OUT.read_text())
+    found["counted again"] = {name: cell_counts(folder, name) for name in names}
+    for pool in (name for name in names if name in POOLS):
+        found["counted again"][pool]["who is named"] = three_ways(tries_of(folder, pool, NESTED, 0.0))
+    OUT.write_text(json.dumps(found, indent=1, default=lambda number: number.item()) + "\n")
+
+
 # ---------------------------------------------------------------- checks before the run
 
 BY_HAND = {"P5": (0.2866, 0.1346, 0.2342, 0.1126, 0.1499, 0.0821), "P3": (0.1540, 0.1257, 0.2297, 0.1718, 0.1611, 0.0717, 0.0861),
@@ -978,8 +1149,10 @@ def check() -> None:
 
 
 if __name__ == "__main__":
-    if sys.argv[1] in ("read", "check"):
-        {"read": read, "check": check}[sys.argv[1]]()
+    if sys.argv[1] in ("read", "check", "compare"):
+        {"read": read, "check": check, "compare": compare}[sys.argv[1]]()
+    elif sys.argv[1] == "again":
+        count_again(Path(sys.argv[2]), sys.argv[3:])
     elif sys.argv[1] == "write":
         write(Path(sys.argv[2]))
     else:
