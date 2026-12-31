@@ -90,11 +90,12 @@ activations, behaviour and frame captions with one blind model}
 \begin{abstract}
 It is not settled which signal best sorts a driving model's simulated failures by shared cause: its activations, logged behaviour, or a language model's descriptions of camera
 frames. We score how well each recovers Fail2Drive's known failure types, without labels, on SimLingo, TF++ and UniAD. By our pre-registered rule a signal ranks above behaviour when the 95\% bootstrap interval of its lead lies above 0.
-Our first finding, post hoc, is that this rule names false winners where we checked it. With no signal in either list, it puts the descriptions above behaviour in 96 of 200 tries on TF++ drives with new traffic seeds and in 17 to 32 on three overlapping sets of such SimLingo drives, where a fair rule would in about 5.
+Our first finding, post hoc, is that this rule names false winners on the driving pools where we checked it. With no signal in either list, it puts the descriptions above behaviour in 96 of 200 tries on TF++ drives with new traffic seeds and in 17 to 32 on three overlapping sets of such SimLingo drives, where a fair rule would in about 5.
 The rate moves with the pool, and on the three test pools it is not measured. Our second finding rests on those pools, so it shows no win: by the rule only the descriptions rank above behaviour on all three
 (on UniAD, whose test-pool outcomes alone stayed unseen until the read, by $+0.048$ $[0.010, 0.114]$, from two types, 27 failing routes and at most 10 route pairs). But on UniAD a plain average of the model's queries scores as high and, post hoc, behaviour scores no better than random groups and no method is clearly past chance.
 With new traffic seeds on the same roads, locked tests show the lead on TF++, where shuffled failure types rarely reach its size (post hoc), but not on SimLingo. On our score no single model shows the descriptions above the simulator's infraction log. Descriptions and behaviour list groups by different rules, and no test here tells a better signal from a better list.
 Every scored type places an object in the scene, so naming it may be enough. Retraining two planners on scenarios from description groups passed a pre-registered closed-loop test on neither.
+% landing of D81, 2026-12-31: "where we checked it" -> "on the driving pools where we checked it" here, in Section 1 (twice), in the heading of Section 4.1, in Section 6 and in Appendix E.1, because the rule has now been checked on handwritten digits too, where 11 of 24 counts end at or below 5% (results/h21/d81-false-winners-on-digits/report.md, sections 1 and 8; the plan gives the abstract no clause on the digits)
 % second reader of the r73 edits, 2026-12-29: "whose outcomes alone stayed unseen" -> test-pool outcomes (one other UniAD seed was screened before the plan, Table tab:models); "there" -> on UniAD; "post hoc" back at the shuffles; the 160 and the 4 to 18 with shuffled types stand in Section 1, Table tab:false and Section 4.1 with their limit (captions that follow roads raise them too) and not here, where they read as a second false-winner rate; "The rate moves with the pool": 20, 17, 32 and 96 of 200
 % review 2026-12-29 r73, point 542: the rule's false winners stand first. measured (post hoc): 96 and 160 of 200 (results/h29/rehearsal-check/h29-pool.txt, lines 1 and 2); 20, 17 and 32, and 4, 11 and 18 of 200 (results/h29/rehearsal-check/h28-pools.txt, lines 1 and 2 of each pool); 5 = 2.5% of 200; few shuffles = 4 of 10,000 matched deals (results/h29/rehearsal-check/h29-matched-deal.txt)
 % second reader of the r72 edits, 2026-12-28: "all three models" -> the three test pools (on SimLingo's new seeds the lead is not shown); back in: at most 10 route pairs, "on our score", "post hoc" for the shuffles, and that
@@ -198,7 +199,7 @@ A fair test needs a held-out model whose test outcomes no person
 or method has seen, a plan fixed before the read, a reference for what random groups
 would score, and a rule that rarely names a winner when there is none.
 % review 2026-12-10 r14 fix (b), concern 88: the test as reported has the first two parts by plan; its chance floors were added after the read and the pre-registered chance rival has not run (contribution 1 below; Appendix G, Post hoc analyses)
-Our test has the first two by plan. Its chance reference and the check of its rule came after the read, and with no signal to find the rule named a winner too often on all four pools, three of them overlapping, on which we checked it. We
+Our test has the first two by plan. Its chance reference and the check of its rule came after the read, and with no signal to find the rule named a winner too often on all four driving pools, three overlapping, on which we checked it. We
 make five contributions.
 % second reader of the r73 edits, 2026-12-29: "We report such a test" claimed the fourth part, which our rule fails; "too often on every pool" holds for the count without a signal only (with shuffled types one SimLingo set has 4 of 200, results/h29/rehearsal-check/h28-pools.txt)
 \begin{enumerate}
@@ -209,7 +210,7 @@ make five contributions.
         % review 2026-12-13 r22 fix (b), concern 143: "One model, UniAD, stays blind" -> "UniAD's test pool stays blind", same length; the seed-24 dev screen's outcomes were seen before the tag (Section 3; docs/prereg-views.md:74-76)
         its pre-registered reads.
   \item \textbf{Finding~1} (post hoc; Section~\ref{sec:rule}).
-        The rule that decides our comparison, an interval above 0, names false winners where we checked it, for captions against behaviour only. With no signal in either list it names captions in 96 of 200 tries
+        The rule that decides our comparison, an interval above 0, names false winners on the driving pools we checked, for captions against behaviour only. With no signal in either list it names captions in 96 of 200 tries
         on TF++ drives with new traffic seeds and in 17 to 32 on three overlapping sets of such SimLingo drives; a fair rule would in about 5. With shuffled failure types, where following roads helps too, it does so in 160 and in 4 to 18
         (Table~\ref{tab:false}). The three test pools behind Finding~2 are not measured.
         % second reader of the r73 edits, 2026-12-29: which rows were counted (real_pool.py takes captions and B3-behaviour only) and why the shuffled count is no clean rate
@@ -660,7 +661,7 @@ Every dot and interval here has the sign \dag{} of Table~\ref{tab:models}.}
 \label{fig:forest}
 \end{figure}
 
-\subsection{Finding 1 (post hoc): the rule names false winners where we checked it}
+\subsection{Finding 1 (post hoc): the rule names false winners on the driving pools we checked}
 \label{sec:rule}
 % review 2026-12-29 r73, point 542: the rule's false winners become Finding 1, from the committed files only.
 % measured (post hoc), Table tab:false, cell by cell. Types, printed leads of the test pools: docs/research/comparison-table.md (Primary units: SimLingo 7 units, TF++ 6; Final UniAD read: 2 units). Failing pairs: SimLingo 32 (results/h21/d63-dealt-units-null/report.md, "SimLingo's first line was run here"), TF++ not public (docs/research/experiments/d73-list-rule-test-pools/protocol.md, Sizes), UniAD at most 10 (two types with 5 pairs each).
@@ -710,18 +711,23 @@ They can also win by following roads more closely than behaviour does, so this i
 % 1,000 tries and both directions here, 200 tries and captions only in Table tab:false: about 50 and about 5 for a fair rule
 % second reader of the D74 edits, 2026-12-29: "Unlike lists cause a large part of these false winners" is gone. D74 names no cause, "these" took in the TF++ repeat, which D74 did not read, and lists of one form are not always better: nested groups give 118 where our lists give 105 (report.md, "Counts for captions against behaviour")
 How the lists are built moves the first count (post hoc, on the SimLingo repeat's drives): in 1{,}000 tries without a signal, where a fair rule names either row in about 50, our lists give 89 to 460 winners in six overlapping cases, and nested groups for both rows 26 to 130, in one case more than ours.
-Separate groups for both give 0 to 29, but the rule then finds a planted true lead of 0.05 in only 395 to 896 tries if one row knows some pairs' types and 201 to 437 if both do, and names a winner in 2 to 48 with shuffled types and 30 to 103 if both know equally much (post hoc, same drives; Table~\ref{tab:alike}).
+Separate groups for both give 0 to 29, but the rule then finds a planted true lead of 0.05 in only 395 to 896 tries if one row knows some pairs' types and 201 to 437 if both do, and names a winner in 2 to 48 with shuffled types and 30 to 103 if both know equally much (Table~\ref{tab:alike}).
 So lists built alike do not make the rule safe there, and a count of false winners alone misleads.
 
-On the TF++ repeat the size of the lead says more than the rule's word: a stricter shuffle, chosen after the plain one failed a calibration check, reaches it in 4 of 10{,}000 tries, and on the SimLingo repeat in 47\%.
-None of this has run outside driving or on Finding~2's three test pools. % shortened 2026-12-29 to pay for D74: "Both counts move a lot between pools, so this is a reason to check and not a reading of that lead" stands in Appendix G ("Pools differ, so this is a reason to run the check, not a reading of that lead")
-SimLingo's $+0.038$\notesonly{} there is within the stricter shuffles' mean leads on the four pools above ($+0.019$ to $+0.039$), a reason to check and not a reading of that lead (Appendix~\ref{app:h27}).
+On the TF++ repeat the size of the lead says more than the rule's word: a stricter shuffle, chosen after the plain one failed a calibration check, reaches it in 4 of 10{,}000 tries, and in 47\% on the SimLingo repeat.
+None of this has run on Finding~2's test pools. % shortened 2026-12-29 to pay for D74: "Both counts move a lot between pools, so this is a reason to check and not a reading of that lead" stands in Appendix G ("Pools differ, so this is a reason to run the check, not a reading of that lead")
+% moved 2026-12-31 to pay for D81 below: that SimLingo's +0.038 lies within the stricter shuffles' mean leads on the four pools above (+0.019 to +0.039), a reason to check and not a reading of that lead, stands in Appendix G (item on the caption lead with new traffic seeds, "For scale, matched deals give captions ...")
 % landing of D79, 2026-12-30 (post hoc, made-up pools and stored totals only, so no look at H28's drives and none of the 65 checks): results/h21/d79-nested-lists-like-the-real-ones/report.md, sections 3 and 8; both programs of D78 and D79.
 % measured: captions named at the same score, 2,000 tries a count: SimLingo's test pool, behaviour names 60%: 28.3 and 27.65% (first version, D78), 14.9 and 15.35% (second version, D79), one cut 7.65, 7.8, 6.2 and 6.5%; UniAD, behaviour names none: 42.25 and 41.3, 7.55 and 7.5, one cut 1.55, 1.25, 0.9 and 1.3%. A fair 95% interval lies above 0 in 2.5%
 % the condition on what behaviour names must stay (D79 report, section 8): if it names none on SimLingo's pool the second version gives 2.95% to 4.05%. The 1.4 and 2.5 to 2.8 times as many wins without a signal, the first version's low signal and that luck could explain it stand in Appendix E.3
 % second reader of the D78 and D79 edits, 2026-12-30: "of none on the second" was false for the first version. Captions that name nothing already score more than its list does, so for the same score behaviour's list had to name 63.6% (second program 59.0%) of the pairs on UniAD's pool while captions name none (D78 report, section 4; results.json and second.json, "links"). In the second version captions name 23% there and behaviour none
-On pools that a program makes up (post hoc), with as many types and failing pairs as SimLingo's and UniAD's test pools, our rule names captions in 15\% to 28\% and 8\% to 42\% of tries though both rows score the same on average; a fair rule would in 2.5\%. The ranges span two made-up versions of behaviour's list, which names about 60\% of the pairs' types, but none on UniAD's pool in the second; if none on SimLingo's either, that gives 3\% to 4\%. Behaviour's tree cut once gives 6\% to 8\% and 1\% to 2\%.
-The real lists' shares are unknown, but these two leads may be weaker evidence than their intervals say (Appendix~\ref{app:pairs}).
+On pools made up by a program (post hoc), with as many types and failing pairs as SimLingo's and UniAD's test pools, our rule names captions in 15\% to 28\% and 8\% to 42\% of tries though both rows score the same on average (a fair rule: 2.5\%). The ranges span two made-up versions of behaviour's list, which names about 60\% of the pairs' types, but none on UniAD's pool in the second; if none on SimLingo's either, that gives 3\% to 4\%.
+% moved 2026-12-31 to pay for D81 below: "Behaviour's tree cut once gives 6\% to 8\% and 1\% to 2\%" stands in Table tab:versions (Appendix E.3), column ``cut once''
+The real shares are unknown, but both leads may be weaker evidence than their intervals say (Appendix~\ref{app:pairs}).
+% landing of D81, 2026-12-31 (post hoc; no drive opened, so no look at H28's drives and none of the 65 checks): results/h21/d81-false-winners-on-digits/report.md, sections 1, 2 and 8; results.json beside it, two programs that agree on all 192,000 decisions. Plan 1372c35d, repaired 93a79507, both alone and before any program; its section 9 fixes what this passage must hold: the data set, that we wrote the makers, one small data set, post hoc, all three pools, the bar and the pool that missed it, and no sentence that names only the pools that meet it
+% measured: lowest and highest of the 24 counts 0 and 1,979 of 2,000; interval of the rate starts above 5% (121 tries or more) for 6, 4 and 2 pairs, ends at or below 5% (80 or fewer) for 2, 4 and 5; by the simpler score 5, 0, 3 and 3, 8, 4, the same word (Appendix E.1)
+Outside driving we tried one small public data set, scikit-learn's handwritten digits, with group makers we wrote (post hoc, Appendix~\ref{app:rule}). With shuffled digits the rule names a winner in 0\% to 99\% of 2{,}000 tries for eight pairs of unlike lists (a fair rule: 5\%).
+On three classifiers the rate's 95\% interval lies above 5\% for 6, 4 and 2 pairs and at or below for 2, 4 and 5. Linear discriminant analysis missed our bar, four on each, so too many false winners are not shown there.
 % review 2026-12-20 r43 fix (d), concern 255 (r41 cold C5): "on every model" was the ranking rule's words for an uncorrected pattern over four panels with one blind model; the heading now names the pre-registered result of record, as Section 4.2's names its label ("Finding 2 (post hoc)"); the first paragraph still gives all four panels and says that only UniAD is blind; no other text quotes the heading (grep of docs/mock-paper/, research/findings.md, dashboard/src)
 % review 2026-12-28 r70, concern 477 (i): "on the blind model" named the pool on which the rival has nothing (behaviour 0.95 times the floor, post hoc; Section 4.2) and did not say so;
 % second reader, same day: "(post hoc: chance on UniAD)" could be read as a lead by chance, so the words now stand on behaviour
@@ -1182,11 +1188,12 @@ are useless for repair, or that they help beyond generic data.
 \section{Discussion and limitations}
 \label{sec:discussion}
 
-Our own rule names false winners where we checked it, so a lead that passes it is not yet a win (Section~\ref{sec:rule}). The pre-registered ranking is also narrow. On the blind model captions rank above behaviour and no activation method is
+Our own rule names false winners on the driving pools we checked, so a lead that passes it is not yet a win (Section~\ref{sec:rule}). The pre-registered ranking is also narrow. On the blind model captions rank above behaviour and no activation method is
 shown to, but behaviour is not shown to beat random groups there (post hoc). With new traffic seeds on the same roads the lead is not shown on SimLingo; on TF++ its size supports it post hoc, not the word ``replicates''.
 % landing of D72, 2026-12-29: tag in Section 4.1; the referees' concern 505 (review 2026-12-28 r72)
 % second reader of the D72 edits, 2026-12-29: "each row groups and lists in its own way" is not so (three rows share one rule); "the only ones checked" -> the test pools were not checked
-Nor can a lead be credited to the descriptions alone: captions and behaviour list groups by different rules. With both in either shape, our score shows no lead on the SimLingo repeat's drives (post hoc); the test pools are unchecked.
+Nor can a lead be credited to the descriptions alone: captions and behaviour list groups by different rules (Section~\ref{sec:captions}).
+% moved 2026-12-31 to pay for D81 in Section 4.1: "With both in either shape, our score shows no lead on the SimLingo repeat's drives (post hoc); the test pools are unchecked" stands in Appendix C (D72), in Appendix E.4 and in Appendix G; Section 4.2 has the case in full too
 % landing of the check of H29's rehearsal, 2026-12-28: "shown again on TF++ (H29)" -> its size, not the word (results/h29/rehearsal-check/report.md, tag in Section 4.1); the last lesson's false-alarm sentence is from the same check
 % review 2026-12-24 r51, body space: the H28 sentence of the first bullet below ("The caption lead's only later test, H28, did not show it, and covers SimLingo only.") said this paragraph's sentence again; "only later test" moves here, and "covers SimLingo only" stays in Section 4.1 ("H28 covers SimLingo only, so the pre-registered reading on UniAD stands") and Appendix G ("TF++ and UniAD have had no such test"); H28 +0.021 [-0.027, 0.062], not_shown (results/h28/read-s27-31.json)
 % review 2026-12-11 r20 fix (b), concern 116, reapplied after d567ae8: as in the abstract (retention 0.93, 1.01, 1.16; transfer.json; research/findings.md:13-15)
@@ -1237,19 +1244,21 @@ So measure false winners and missed leads on the pool at hand, and group every s
 % second reader of the D77 edits, 2026-12-30: "as widely as there" was measured at the repeat's three sizes only (40, 27 and 33 failing pairs; real over made-up 1.00 on average) and was unlimited here; the price of captions against a tree was not run (D77 report, section 3) and was said in Appendix E.3 only, although it is the paper's own comparison; "about", because only some sizes were run (240 and 400 are the next smaller ones) and the 560 lies on the bar with one seed
 \par On made-up pools (post hoc) we counted the failing pairs for a \emph{clean answer}: in 80\% of tries our 95\% interval lies above 0 with a true lead of 0.05, and within 0.03 of 0 without one.
 % landing of D78, 2026-12-30, post hoc, made-up pools and stored totals only (plan aa314dbe, repaired f014474e; two programs; results/h21/d78-captions-against-a-tree/report.md, section 1): captions against a tree cut once, tree names 60% of the pairs, both rows with the same mean score: `at the line', 560 or 800 (560 pairs: 3,198 and 3,184 of 4,000 tries clean, 3,200 asked). D78's nested list has less signal than H28's, which luck could explain, so D79 made a second version (next comment); Appendix E.3
-With ten types and leads that scatter as on the SimLingo repeat's 27 to 40 pairs, it takes about 320 if both lists name 60\% of the pairs' types and are built like captions', and 560 if like behaviour's tree cut once. Captions need 560 to 800 against that tree, if ``no lead'' means equal mean scores. Against nested groups like behaviour's they need about 400 with one made-up version; with another even 800 were too few.
+With ten types and leads that scatter as on the SimLingo repeat's 27 to 40 pairs, it takes about 320 to 560 for two methods grouped alike, if both lists name 60\% of the pairs' types. Captions need 560 to 800 against a tree like behaviour's cut once, if ``no lead'' means equal mean scores. Against nested groups like behaviour's they need about 400 with one made-up version and over 800 with another.
 % landing of D79, 2026-12-30: results/h21/d79-nested-lists-like-the-real-ones/report.md, section 4: second version at 800 pairs 743, 756 (one seed) and 741, 783 (six) of 1,000 tries clean, 800 asked, larger sizes not run; one cut 800 in both programs. D78 (report.md, section 1): first version 400 in both programs from six seeds, the second program 560 with one; one cut 560 or 800
 % counted: without Wall ten Fail2Drive types hold at most 65 pairs (D69 report; counted again in configs/rollout/f2d-test-simlingo.manifest.json; tag in Appendix E.3)
 % "no test" stands only with its condition, as D76's plan asks; planned and priced are a new blind model on Fail2Drive (65 pairs at most) and D70's planted test, which misses a lead of 0.050 in 63% to 91% of tries
 % second reader of the D78 and D79 edits, 2026-12-30: the 65 are route pairs, failing or not; `no lead' for captions against a tree is `the same score' (the 0.03 needs a reference); 560 at 30% or none covers both nested versions, designs and programs (first at most 160; second 400 and 560 at 30%, at most 200 and 240 at none) and one cut (240 to 320 at 30%, D79 report, section 4)
-Fail2Drive's ten largest types hold 65 pairs in all, so no planned test suffices at 60\%. At 30\% or none 160 do for two methods grouped alike and 560 for captions against nested groups.
+Fail2Drive's ten largest types hold 65 pairs in all, so no planned test suffices at 60\%. Lists that name fewer types need fewer pairs.
+% moved 2026-12-31 to pay for D81 in Section 4.1: "At 30\% or none 160 do for two methods grouped alike and 560 for captions against nested groups" stands in Appendix E.3 (Table tab:wider, lower part, and the paragraph "The price of a clean answer was run with ten types"); the two forms of the 320 (captions') and the 560 (tree cut once) stand in Table tab:wider
 % condition added 2026-12-30: captions against the second version take 400 (six seeds) to 560 (one) at 30%, in both programs (D79 report, section 4); against the first 160 at most (D78 report, section 1); Appendix E.3
 % measured on D76's made-up pools, whose leads scatter less: 200 pairs with ten types; with two and five types no size up to 400 reaches both parts if both rows know little or much; with nothing known 60 to 160 pairs do (Table tab:clean). D77 ran ten types only, so "on simpler pools"
 % moved 2026-12-30 to pay for D79 in Sections 4.1 and 6: "Fewer types took more on simpler pools, so the next model should fail on more" stands in Appendix E.3, in D76's paragraph before Table tab:clean
 % measured on made-up pools (D77, ten types, 80 to 1,600 pairs, both forms): no size reaches 930 of 1,000 tries in all six coverage counts; one seed, two equal rows that know much: 801 and 799 (captions' form, 320 pairs), 521 and 524 (tree form, 560 pairs), at worst 704 and 687, 344 and 327; six seeds 812 and 828, 520 and 525 (results.json, second.json, price). D76: none of 73 cells from 20 to 400 pairs
 % the price of an interval as wide as the leads scatter (captions' form 800 and 1,200 in the two programs, tree form more than 1,600; D77 report, section 3) is in Appendix E.3
 % second reader, 2026-12-30: "800 at 320 pairs and 520 at 560" read as if more pairs alone did this; the two numbers belong to the two forms. In each form the count falls with the size: 801 to 602 of 1,000 from 320 to 1,600 pairs (captions' form), 521 to 320 from 560 to 1,600 (tree form), one seed, first program; from 80 pairs on the best is 925 (second program 926) (results.json, second.json, price)
-\par Even then our interval cannot back a ``no lead'' between two methods. At every size of these pools, up to 1{,}600 pairs, it holds the true lead too seldom: for two equal methods at 60\%, in about 800 of 1{,}000 tries at 320 pairs (captions' groups) and 520 at 560 (trees), where 950 are promised.
+Even then our interval cannot back a ``no lead'' between two methods. At every size of these pools, up to 1{,}600 pairs, it holds the true lead too seldom.
+% moved 2026-12-31 to pay for D81 in Section 4.1: "for two equal methods at 60\%, in about 800 of 1{,}000 tries at 320 pairs (captions' groups) and 520 at 560 (trees), where 950 are promised" stands in Appendix E.3 (D77, "More pairs do not make the usual interval safe": 801 and 799, 521 and 524)
 % a shuffle's "no" does not show that there is no lead (D76's plan, "The matched shuffle"); its false yes on made-up pools with ten types, two equal rows that know much: D77 253 to 493 of 1,000 over all sizes and both forms (339 and 360 at 320 pairs in the captions' form, 438 and 413 at 560 in the tree's), D76 248 to 373, second program 276 to 367
 % design on made-up data, not run (D70): "This test would miss such a lead in about 63% to 91% of tries" (docs/research/experiments/d70-planted-causes/feasibility.md, Verdict; 120 roads, one seed, two programs); +0.050 [-0.006, 0.094] is H29's printed lead over the infraction log (results/h29/read.json); review 2026-12-28 r72, steps 4 and 5
 % cut 2026-12-29 to pay for D72: wording only, in this paragraph and in the one on m23's two locked tests (Section 4.2)
@@ -1773,7 +1782,8 @@ stay and the groups are random.
 \subsection{How often does the rule name a false winner?}
 \label{app:rule}
 
-With no signal in either list, and the lists as we use them, too often on every pool that we could check; the three test pools were not checked. Table~\ref{tab:false} has the counts by pool. D74 (end of this section) counts again with both lists built alike.
+With no signal in either list, and the lists as we use them, too often on every driving pool that we could check; the three test pools were not checked. Table~\ref{tab:false} has the counts by pool. D74 (below) counts again with both lists built alike.
+Outside driving we have one small data set, handwritten digits, and there the answer hangs on the two lists and on the pool (D81, end of this section).
 Made-up pools with the totals of two test pools, SimLingo's and UniAD's, are in Table~\ref{tab:versions} (end of Appendix~\ref{app:pairs}).
 % landing of the check of H29's rehearsal, 2026-12-28 (answers concern 461's "why is not recorded"). measured, post hoc, no protocol: results/h29/rehearsal-check/report.md, h29-pool.txt (dfdee511, run 2026-12-28 04:27 PST; its reading rule public at 6e2c34c6 before); cause and lean: made-up.txt lines A to G; H28: h28-pools.txt, lines 1 and 2, 20 + 17 + 32 = 69 and 4 + 11 + 18 = 33 of 600 (look 28, ledger row b5b548e1). The permutation share of line 2, (0 + 1) / (200 + 1), is no longer printed: D63's matched share replaces it
 What H29's word is worth was checked after its read (post hoc, \code{results/h29/rehearsal-check/report.md}). In a rehearsal on made-up drives without a signal, random groups had read ``replicates'' 20 times out
@@ -1884,6 +1894,62 @@ If both rows know something, D74 finds a planted lead of 0.05 with the lists as 
 Counted in D74's way, where the lists of one pool stay and the knowledge is planted into them, both versions give 20\% to 35\%, which is near D74's own numbers. So the two kinds of share may not be set side by side as if one were wrong, and D74's counts stand.
 
 Such pools also show how large a found lead looks. If the true lead is 0.05 and the rule finds it, the lead that it finds is on average 1.3 to 1.8 times as large with the totals of SimLingo's test pool, 1.3 to 2.4 times with those of H28's three pools, and 1.1 to 1.4 times with H29's. No printed lead is corrected with these numbers. The end of Appendix~\ref{app:pairs} asks what the interval itself adds to the wrong names.
+
+% landing of D81, 2026-12-31 (post hoc; protocol 1372c35d, repaired 93a79507, both committed alone before any program; run.py d48e234d, counts 68f19891, second program 7714f279 and 04d23eda). Every number of this part and of Table tab:digits: results/h21/d81-false-winners-on-digits/report.md, sections 1 to 5 and 9, and results.json; the shift, the moved intervals and the other starts of the clusters: after.py and after.json (d3a5f133, not planned)
+% design: the data and its source: the description file of the installed package (sklearn/datasets/descr/digits.rst), quoted in the plan, section 13; it states no licence. No reference is added, because the draft cites only what has been read and checked
+\paragraph{Does the rule name false winners outside driving? (D81, post hoc, handwritten digits)}
+D81 takes a first look at one small public data set: the 1{,}797 images of handwritten digits that come with scikit-learn, a copy of the test set of the UCI hand-written digits (E.~Alpaydin, 1998). It was planned after the counts on driving pools were known. It opens no drive, so it is none of the 65 checks. Clustering and searches over simple conditions are common ways to look for failure groups~\citep{sohoni2020george,sagadeeva2021sliceline}, but we wrote the makers of the groups ourselves and copied no program. So no count here is about a published method.
+
+A \emph{failure} is an image that a simple classifier names wrongly, and its type is the true digit. A type is scored if it has at least five failures. The failures of one classifier are a pool, and there are three. We ran six classifiers once and saw how many images of each digit each got wrong. A rule then took the pools with the most, a middle number and the fewest failures. That the rule is older than the look rests on our own record. The pools come from the same images, and 49 images are in all three, so they are not three data sets.
+Five makers sort the failures without being given the digit: clusters of like pixels, a tree of such clusters cut at several heights, the end groups (leaves) of a decision tree that asks which pixels go with a sure wrong answer, all groups of the same tree, and simple conditions such as ``this part of the image is dark''. The score and the rule are the paper's, but single images are drawn, because digits have no route pairs.
+
+In each of 2{,}000 tries for each pool the digits are dealt to the failures at random. After that no list knows anything about them, so every winner is false if it is read as ``finds the types better''. The scores themselves can truly differ, because lists of different form reach different scores by chance alone. Even a perfect test of the scores would then name somebody in more than 5\% of tries, and the rule's word hides that. The plan picked eight pairs of lists of different form, where we expected the fault. Its bar for ``shown'': on each pool the exact 95\% interval of the rate starts above 5\% for at least four of the eight.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+ & & Gaussian & Multinomial & Linear discrimi- \\[-1pt]
+Two lists & Their groups & naive Bayes & naive Bayes & nant analysis \\
+\midrule
+Clusters, cluster tree & separate, nested & \textbf{1{,}979} & \textbf{857} & 0 \\
+Clusters, all tree groups & separate, nested & \textbf{1{,}832} & \textbf{175} & 5 \\
+Cluster tree, tree leaves & nested, separate & \textbf{491} & 64 & 1 \\
+Tree leaves, all tree groups & separate, nested & \textbf{887} & 11 & 20 \\
+Clusters, conditions & separate, overlapping & 41 & 1 & 85 \\
+Tree leaves, conditions & separate, overlapping & 13 & 12 & \textbf{157} \\
+Cluster tree, conditions & nested, overlapping & \textbf{1{,}745} & \textbf{907} & \textbf{171} \\
+All tree groups, conditions & nested, overlapping & \textbf{1{,}620} & \textbf{475} & 28 \\
+\addlinespace
+\multicolumn{2}{@{}l}{Of these eight, start above 5\% (the bar: four)} & 6 & 4 & 2 \\
+\multicolumn{2}{@{}l}{Of these eight, end at or below 5\%} & 2 & 4 & 5 \\
+\multicolumn{2}{@{}l}{The same two rows by the simpler score} & 5, 3 & 0, 8 & 3, 4 \\
+\midrule
+Clusters, tree leaves & both separate & \textbf{209} & 11 & 0 \\
+Cluster tree, all tree groups & both nested & 14 & 11 & 7 \\
+Six pairs of equal lists & same form and sizes & 0 to 2 & 0 to 1 & 0 to 2 \\
+\midrule
+\multicolumn{2}{@{}l}{Failures, and types that are scored} & 268, 7 & 174, 7 & 88, 8 \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{\textbf{One small public data set outside driving, with group makers that we wrote (D81, post hoc).} In how many of 2{,}000 tries the rule names a winner, in either direction, though the digits are dealt at random. A fair rule gives about 100. Bold: the exact 95\% interval of the rate starts above 5\% (121 tries or more); it ends at or below 5\% with 80 or fewer. The interval covers the luck of the shuffles only, because all tries of a pool share one set of failures, lists and draws. The simpler score takes the best overlap among the first ten groups. Equal lists: a list against itself with every image replaced by another one at random, for the five makers, and two ways to cut the failures into ten equal slices.}
+\label{tab:digits}
+\end{table}
+
+The word is ``not shown'' (Table~\ref{tab:digits}). The bar is missed on linear discriminant analysis, where two of the eight pairs start above 5\%, and met on the other two pools, where six and four do. The simpler score gives the same word, but there the bar is missed on two pools. ``Not shown'' does not say that the rule is fair on digits. With equal lists it names somebody in at most 2 of 2{,}000 tries, so a count at or below 5\% is no sign of a fair rule.
+The highest count, 1{,}979, is partly arithmetic: lists of different form score apart by chance alone, and more failures make the interval narrower.
+% measured: clusters started from three other seeds, the plan's shuffles and draws: 6, 4 and 3 pairs start above 5% with each of the three (after.json, "k-means seeds"); clusters against conditions on pool 2 126 to 133 of 2,000
+With three other starts of the clusters the numbers of pairs above 5\% are 6, 4 and 3 each time, and the word stays.
+
+% measured: part A, results.json: 0.75, 0.56, -0.28 where 0.6 on every pool was asked; after.json: mean shift at most 0.0124, 0.0146, 0.0208, held at most 0.0012; moved intervals 7, 7, 0 pairs, 0.89, 0.92, 0.92; equal lists 6 to 17 of 2,000 with moved intervals
+By the planned check, what moves the rate from pair to pair was not found: it does not rise with the difference between the two lists' chance scores on every pool (rank correlation 0.75, 0.56 and $-0.28$). A look after the counts, which was not planned and changes no word, finds the shift of Appendix~\ref{app:pairs} on the digits too. The middle of the interval lies off the lead, by up to 0.021 on average, and toward the separate list in all 18 counts with exactly one such list. If the best group of each type stays the one of the pool, at most 0.0012 is left.
+With every interval moved so that its middle lies on the lead, 7, 7 and 0 of the eight pairs start above 5\%, and the rank correlation is 0.89, 0.92 and 0.92. So on digits the shift hides false winners on two pools and adds those of the third. No new interval follows from this.
+
+With the digits as they are, the rule names a winner in 20 of 30 comparisons of two makers. One of these leads, $+0.020$ $[0.001, 0.035]$ for all tree groups over conditions, is no larger than what shuffled digits give (95\% of those leads lie between 0.010 and 0.027). We call no maker better than another.
+These rates may not be set beside those on driving pools: here 88 to 268 failures are drawn one by one, there 16 to 40 failing pairs. One small data set of clean images cannot say how common such winners are, and published methods on several data sets remain to be tried. A second program, written from the plan alone, gives the same winner in every try (\code{results/h21/d81-false-winners-on-digits/report.md}).
 
 
 \subsection{Do shuffled failure types reach the printed leads?}
@@ -3088,6 +3154,8 @@ sample of PlanT's released training set, is a different kind of control.
         intervals on score differences that decide Finding~2, whose UniAD units
         rest on at most 10 pairs, and none uses H27b's pool. The same gap covers every other statement here that such an interval lies above or below 0 on a test pool, for the infraction log, the window-mean views and the finalists as for the captions. For H28 and H29 only the rate of false alarms is measured, and on H28's drives how often the rule finds a planted lead (post hoc, Appendix~\ref{app:h27}). With no signal in either row the interval
         lies above 0 in 96 of 200 tries on H29's drives and in 69 of 600 on H28's, where a calibrated one would in about 2.5\%.
+        % landing of D81, 2026-12-31: tag in Section 4.1
+        Outside driving this was counted on one small data set only, handwritten digits, with group makers that we wrote, and by our bar too many false winners are not shown there (D81, post hoc, end of Appendix~\ref{app:rule}).
         % landing of D76 and D77, 2026-12-30: results/h21/d76-price-of-a-clean-answer/report.md, second word "no size that was run is honest"; results/h21/d77-scatter-of-leads/report.md, section 3 (no size from 80 to 1,600 reaches 930 of 1,000 in all six counts, both forms, both programs); numbers in Appendix E.3
         On made-up pools (post hoc, Appendix~\ref{app:pairs}) this kind of interval holds the true lead between two methods too seldom in at least one of six cases at every size that was run, up to 400 failing pairs and, on pools with five features of H28's drives, up to 1{,}600, so we do not recommend it for a ``no lead'' at any size. That says nothing about its coverage on a test pool.
         % landing of D78 and D79, 2026-12-30: worst of six counts 384 to 439 of 1,000 at 400 to 800 pairs (Appendix E.3); six pools, both versions and programs: same score 55.05 to 94.9%, lead of 0.05 75.9 to 98.1% (the report's "76% to 97%" leaves out the second program of D78, 98.1% on H29's totals)
@@ -3474,7 +3542,7 @@ Section~\ref{sec:discussion}, now Appendix~\ref{app:limits} & UniAD & 1 & two in
 
 The two numbers in the last two rows of Table~\ref{tab:recompute} are corrected in this version: Section~\ref{sec:setup} no longer says how often Wall fails, because UniAD has no public count (Appendix~\ref{app:full}), and Section~\ref{sec:levels} gives m23's ratio on a single dev seed as 1.0 to 1.1 and not as about 1.0.
 % M187; the other numbers of the 193 that left the Limits of Section 6 (0.138) or moved inside it still stand on pages 1 to 9
-One more of the 193 moved from Section~\ref{sec:discussion} to Appendix~\ref{app:limits}: two intervals of the final table exclude 0 by only 0.002. Numbers that are new in this version, such as the counts of this part, are not among the 193 and have no sign.
+One more of the 193 moved from Section~\ref{sec:discussion} to Appendix~\ref{app:limits}: two intervals of the final table exclude 0 by only 0.002. A few on made-up pools moved from Sections~\ref{sec:rule} and~\ref{sec:discussion} to Appendix~\ref{app:pairs}, to make room for the handwritten digits. Numbers that are new in this version, such as the counts of this part, are not among the 193 and have no sign.
 
 % measured (same report): "How firm the classes are" (35 of 40; five disagreements; 17 of the 18 for the first reason, one for the third), "Second attack, 2026-12-31" (three critics, 18 of 273 classes changed, not in the plan) and "What a stranger can do today" (one laptop; the clone and the installation of the packages were not tried)
 \emph{How it was counted.} The plan and the list were committed before any number was looked up. Four language models shared the numbers. A fifth model read 40 of them again, drawn at random, without seeing the first answer, and agreed on 35. The reasons behind the five differences were then applied to the other numbers that they were seen to touch. Three more models tried to break the result, which the plan did not ask for. They found that the reasons had not been applied evenly, and 18 of the 273 answers changed: 17 moved from our reports to a stored output file, which is the kinder side, and one from recomputed to not settled.
@@ -3648,6 +3716,8 @@ TF++ & Driving model, retrained & CC~BY for the released weights \\
 UniAD (Bench2Drive's version) & Driving model & Apache-2.0 for the weights, CC~BY-NC-ND for the code \\
 PlanT~2.0 & Planner, retrained & MIT for code, Apache-2.0 for weights \\
 Claude Opus~5.5 & Descriptions, groups and scenarios & Commercial service; its terms are not in our record \\
+% measured, 2026-12-31: METADATA of the installed scikit-learn 1.9.0 (License-Expression: BSD-3-Clause); sklearn/datasets/descr/digits.rst names no licence (D81's plan, section 13)
+Handwritten digits of scikit-learn & False winners outside driving (D81) & BSD-3-Clause for the package; the description of the images states no licence \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -3792,7 +3862,7 @@ Files behind most of our numbers are not public: a reader can recompute 32 of th
   % review 2026-12-09 r8 fix (b), concern 51: Yes -> No. The official guidance asks for intervals "at least for the experiments that support the main claims"; Finding 2's retention (abstract, Section 4.2) has none (results/h21/floor-ratio-ci/report.md covers the dev pool and H27 only)
   \item[] Answer: \answerNo{}
   % design: 2,000-draw pair bootstrap (docs/prereg-views.md, Units, metric and intervals); 10,000-draw route-cluster bootstrap (docs/prereg-closed-loop.md, section 7)
-  \item[] Justification: Finding~1 gives counts out of 200 tries, without intervals. Findings~2 and~4 carry 95\% intervals: pair
+  \item[] Justification: Finding~1 gives counts out of 200 tries, without intervals; for the handwritten digits (D81) we say of each rate whether its exact 95\% interval lies above, at or below 5\%. Findings~2 and~4 carry 95\% intervals: pair
   bootstraps over 2{,}000 draws for the comparison and a 10{,}000-draw
   route-cluster bootstrap for the closed-loop tests.
   Observation~3 does not: retention, and the test-pool and UniAD floor ratios have no
@@ -3855,7 +3925,7 @@ Files behind most of our numbers are not public: a reader can recompute 32 of th
   (\url{https://neurips.cc/public/EthicsGuidelines})?
   \item[] Answer: \answerYes{}
   \item[] Justification: All driving is simulated on public benchmark routes,
-  and no person's data is used (Section~\ref{sec:setup}).
+  and no person's data is used there (Section~\ref{sec:setup}). The handwritten digits of Appendix~\ref{app:rule} are a public data set that does not say who wrote which image.
   % file: docs/STATUS.md, 2026-11-11 entry, "These are public routes"
   This Yes is not fully backed
   by the record: whether the SimLingo dataset's non-commercial terms fit the
@@ -3895,14 +3965,15 @@ Files behind most of our numbers are not public: a reader can recompute 32 of th
   % review 2026-12-24 r51, layout (page 28): the first sentence, the UniAD sentence (folded into the list of what the assets' own pages give) and the last clause are shorter; every licence, source and date is kept
   \item[] Justification: Every benchmark, simulator and driving model is cited,
   and the language model by its announcement page. Table~\ref{tab:licences} gives each licence.
-  The answer is still No, because three points are open: the licence of SimLingo's released weights and the language model's terms of use are not in our record, and whether the
+  The handwritten digits of D81 are credited in words in Appendix~\ref{app:rule} and have no entry in the reference list.
+  The answer is still No, because four points are open: the licence of SimLingo's released weights, that of the digit images and the language model's terms of use are not in our record, and whether the
   non-commercial terms of SimLingo's dataset fit the study's sponsorship awaits confirmation.
   % fact check 2026-12-25 (F5): "states no licence outside this item" was wrong: item 5 states the study repository's own MIT licence (main.tex, Open access item; LICENSE); no existing asset's licence is stated outside this item (grep of the non-comment lines), and item 13 says the repository is not offered as an asset
   % consistency r19 (2026-12-28): the terms of use added: "Models must not use the routes, scenario definitions, or assets introduced in Fail2Drive for training or fine-tuning" (Fail2Drive, Sec. 3.2, quoted in docs/step0-trackA-findings.md, A2; LICENSE); audits: results/closed-loop/audit/P.json and T.json, both passed
   % files: docs/step0-trackA-findings.md (Fail2Drive), upstream-99p/docs/MASTER_HANDOFF.md (SimLingo, sponsorship)
   The project records Fail2Drive as MIT, with the rule that its routes, scenario definitions and assets are not used for training,
   which both lanes' training data were audited against (Appendix~\ref{app:limits}); SimLingo's code as Apache-2.0 and its
-  dataset under a Wayve non-commercial licence. The other licences in the table come from the assets' own pages (read 2026-12-23).
+  dataset under a Wayve non-commercial licence. The licence of scikit-learn comes from the files of the installed package. The other licences in the table come from the assets' own pages (read 2026-12-23).
   % cite audit r37 P13, applied r47; each read again 2026-12-23: README "All assets and code are under the CC-BY-NC-ND unless specified otherwise" (Thinklab-SJTU/Bench2Drive); README "CARLA specific code is distributed under MIT License", "CARLA specific assets are distributed under CC-BY License"; carla_garage README "The models are licensed under CC BY 4.0"; LICENSE files MIT (plant2) and CC BY-NC-ND 4.0 (Bench2DriveZoo, branch uniad/vad); huggingface.co/api/models license fields: SimonGer/PlanT2 apache-2.0, SimonGer/TFv5 cc-by-4.0, rethinklab/Bench2DriveZoo apache-2.0
 
 \checkitem{New assets}
