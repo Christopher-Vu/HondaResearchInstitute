@@ -512,7 +512,7 @@ read m23, a finalist of the search, each on a part of the SimLingo repeat's driv
 % review 2026-12-29 r73, point 544: plain names in place of H28, H29, H27 and H27b; Appendix A maps them to the codes of the log. design: H28 exported the frames of seeds 27 to 31, which H27 (27, 28 and, by amendment, 29) and H27b (30, 31) drove (docs/research/experiments/h28-fresh-captions/protocol.md)
 
 % review 2026-12-28 r71, concern 489 (R-C): published, Fail2Drive Table 1 (docs/source/papers/fail2drive_2604.08535.pdf), success rate in-distribution / generalisation, three seeds: UniAD 36.3 / 27.6, SimLingo 79.3 / 55.0; its failure analysis (Sec. 4.2) covers the four models whose in-distribution harmonic mean is above 70
-UniAD is also a weak driver: it fails 837 of 1{,}198\notesonly{} drives, base twins included (Appendix~\ref{app:limits}). On UniAD the unit rule
+UniAD is also a weak driver: it fails 837\notesonly{} of 1{,}198\notesonly{} drives, base twins included (Appendix~\ref{app:limits}). On UniAD the unit rule
 % review 2026-12-29 r73, to make room: the success rates that Fail2Drive's authors publish for it moved to Appendix G, unchanged
 admits PedestriansOnRoad (16\notesonly{} of 30 generalisation routes fail, none\notesonly{} of their
 twins), RightConstruction and Wall, so two
@@ -598,7 +598,7 @@ For example, a group of 40 failing routes that holds 6 of a type's 16 overlaps i
 0.95 on two types and 0.70 on seven.
 % post hoc arithmetic on printed sizes (D71): 0.600 and 0.850, 0.448 and 0.820 (results/h21/d71-list-ceilings/report.md, "The ceilings, by kind of list"; corrected and checked by a second program, edbdcdd5); review 2026-12-28 r72, concern 522
 Most rows' rules cap even a perfect signal lower: at 0.60 on SimLingo and 0.85 on UniAD for separate groups, largest first, and at 0.45 and 0.82 for one tree's groups (post hoc, Table~\ref{tab:ceilings}). No score may be read as a share of its cap, and no cap says which row has the better signal.
-Only the units' failing routes count, on UniAD 27 of 837\notesonly, so a good group of the other 810\notesonly{} earns nothing, and one that cuts across types earns little.
+Only the units' failing routes count, on UniAD 27\notesonly{} of 837\notesonly, so a good group of the other 810\notesonly{} earns nothing, and one that cuts across types earns little.
 % second reader of r71, 2026-12-28: "earns nothing" was false for a group that cuts across types: it overlaps each of them in part, as the worked example does
 % review 2026-12-12 r21, concern 133 cost: "over the units of all three models" -> "over all three models' units", same meaning, wins back the line the moved sentence took (page 4 ends as before)
 Pooled scores are a fixed mean over all
@@ -653,7 +653,7 @@ But it draws routes one by one, so a row that only recognises a road, whose driv
 Only the caption row lies above 0 in all four
 panels; with new traffic seeds (not plotted) it does on TF++ but not on SimLingo (Section~\ref{sec:captions}). Rows differ in list rule too (Table~\ref{tab:methods}). The rule's error rate here is not measured (Section~\ref{sec:rule}).
 % D80, 2026-12-31: 18 of the 28 intervals are counted at this figure, seven at Table tab:uniad or tab:false (UniAD), two at tab:false and one in Section 4.2; all are in class D
-Every interval here has the mark \dag{} of Table~\ref{tab:models}.}
+Every dot and interval here has the sign \dag{} of Table~\ref{tab:models}.}
 % measured (post hoc): the triangles are floor minus B3-behaviour, 0.0625 - 0.131 = -0.069 on SimLingo and 0.0306 - 0.029 = +0.002 on UniAD (results/h21/chance-floor/chance.json null2 best_size_mean; scores as in tab:uniad and tab:dev); review 2026-12-28 r71, concern 499
 % review 2026-12-28 r69, concern 469: the figure is where a reader sees the pattern of Finding 1, so the unmeasured rate is named here too (sources at Section 3's rule)
 % review 2026-12-24 r50, concern 329: the figure plots SimLingo's test pool only; H28's interval is [-0.027, 0.062] (results/h28/read-s27-31.json)
@@ -673,8 +673,9 @@ Every interval here has the mark \dag{} of Table~\ref{tab:models}.}
 \caption{How often the rule names captions over behaviour in 200 tries (post hoc). A pair fails if any of its drives with the object fails. \emph{No signal} and \emph{Shuffled} are the two counts of Section~\ref{sec:rule}.
 % second reader of the D78 and D79 edits, 2026-12-30: "Failing pairs" was a column head without its meaning. What the two counts deal stands in the first two paragraphs of Section 4.1, right below the table, so the caption points there
 The stricter shuffle also keeps each type's number of failing drives; \emph{share} is the part of its tries, the real lead counted in, that reach the printed lead.
-Every try reuses the pool's own drives, so a count holds for that pool only. The two indented rows are parts of the row above, so these are not seven tests.}
+Every try reuses the pool's own drives, so a count holds only there. The indented rows are parts of the row above, so these are not seven tests. \dag: see Table~\ref{tab:models}.}
 \label{tab:false}
+% wording only, 2026-12-31, to pay for the pointer to the sign \dag: "for that pool only" is now "only there", and "two" left "The two indented rows"
 % cut 2026-12-30 to pay for D79 in Section 4.1: "this count also rises when captions follow roads more closely than behaviour does" stands in the text of Section 4.1 ("They can also win by following roads ...")
 \begin{tabular}{@{}lrrlrrrr@{}}
 \toprule
@@ -3409,11 +3410,13 @@ All & 193 & 169 & 80 \\
 So a stranger can recompute 32 of the 193 numbers, and only 18 of the 169 that rest on drives. Nine of these 18 start from a stored list of groups, which nobody outside can make again. Six take the list of scored types from stored totals or from the route plan, because not every drive without a result is named, and without these six, 12 are left (7\%). Two numbers do both, so five of the 18 need neither. In the appendix sample the exact 95\% interval of the share is 42\% to 65\%.
 Of the 77 in output files, 30 start from a value that stands only in a report. If these counted as reports, 92 of the 193 (48\%) and not 62 (32\%) would stand in reports and notes only or nowhere. Of the 61, 60 come from one table file (\code{docs/research/comparison-table.md}). For at least 45 of the 61 our public scripts name a stored score file, which is not public.
 % design: the plan, section 9, third reading ("More than a tenth of the main part are D or E")
-Our plan had called it a gap of our own if more than a tenth of the numbers on pages 1 to 9 stood in reports and notes only or nowhere. It is 32\%. The plan then asks us to commit the stored outputs where they exist, and to mark or drop the sentences that rest on reports alone. The numbers are now marked: all 61 carry the sign \dag, and no sentence was dropped. The score files are still not committed, because they are not among the public files. So the gap is marked and not closed.
+Our plan had called it a gap of our own if more than a tenth of the numbers on pages 1 to 9 stood in reports and notes only or nowhere. It is 32\%. The plan then asks us to commit the stored outputs where they exist, and to mark or drop the sentences that rest on reports alone. The numbers are now marked: all 61 carry the sign \dag, and no sentence was dropped. The score files are still not committed. Our public files name their folders (note under Table~\ref{tab:marked}), but we did not have the files when we set the signs, and we did not check that they still lie there. So the gap is marked and not closed.
 
 % D80's marks, 2026-12-31. measured: the 61 entries of class D and part main in results/h21/d80-what-a-stranger-can-recompute/classes.jsonl; places, pools and folders from its fields place and missing_input; each number looked up again on the lines named here and in the text above
 % the abstract's four: M013, M015, M047 and M048 (same report, "The seven numbers of the abstract")
-\emph{What the sign means.} The \dag{} stands at the 61 numbers of the fifth row of Table~\ref{tab:recompute}, also where pages 3 to 9 print one of them again in digits. One sign after ``172 of 257'' covers both numbers. In Table~\ref{tab:uniad} it stands at the head of two columns, because every number in them is of this kind, and in Figure~\ref{fig:forest} the caption gives it to every interval. Table~\ref{tab:marked} says for each number which lines state it and which file is missing. The sign does not say that a number is wrong. It says that a reader has only our word for it.
+\emph{What the sign means.} The \dag{} stands at the 61 numbers of the fifth row of Table~\ref{tab:recompute}, also where pages 3 to 9 print one of them again in digits. One sign covers both numbers in ``172 of 257'' and in ``13 of the 15'', because both stand in one entry of our list. In Table~\ref{tab:uniad} it stands at the head of two columns, because every number in them is of this kind, and in Figure~\ref{fig:forest} the caption gives it to every dot and interval. Table~\ref{tab:marked} says for each number which lines state it and which file is missing. The sign does not say that a number is wrong. It says that a reader has only our word for it.
+% measured: the 30 entries of class C and part main with the mark "starts from a score or a total that stands only in Markdown" in classes.jsonl; M110 to M138 are the 16 of Table tab:uniad (eight ratios, eight shares), M139 to M146 the eight retentions
+Nor does a missing sign say that a reader can check the number. Of the 77 numbers that stand in an output file, 30 start from a value that stands only in a report. Among them are all floor ratios and shares in Table~\ref{tab:uniad} and all retentions in Section~\ref{sec:levels}.
 The abstract has no signs. Four of its numbers are among the 61, all on UniAD: its two types, their 27 failing routes, the at most 10 route pairs, and the lead of $+0.048$ $[0.010, 0.114]$.
 The appendices have no signs either, except at one number that moved there (last row of Table~\ref{tab:marked}). They hold more numbers of this kind, 10 of the 80 in the sample, and Tables~\ref{tab:final} and~\ref{tab:dev} print the digits behind Figure~\ref{fig:forest}.
 
@@ -3421,8 +3424,8 @@ The appendices have no signs either, except at one number that moved there (last
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-% each row's numbers by their names in classes.jsonl stand in the comment above it; tests/test_d80_what_a_stranger_can_recompute.py compares them and the counts with that file
-\caption{The 61 numbers with the sign \dag. Each counts once, at the place where our list has it. Lines: of \code{docs/research/comparison-table.md}, if no other file is named. Missing: the file behind the number that is not public, and its folder. With a score file a reader could look the number up. To recompute it takes the outcomes by route and, for a score or a lead, the rows' groups too.}
+% each row's numbers by their names in classes.jsonl stand in the comment above it; tests/test_d80_what_a_stranger_can_recompute.py compares them and the counts with that file, and looks for the numbers on the named lines
+\caption{The 61 numbers with the sign \dag. Each counts once, at the place where our list has it. Lines: in commit \code{106703f9}, of \code{docs/research/comparison-table.md} if no other file is named. Missing: the file behind the number that is not public, and its folder. With a score file a reader could look the number up. To recompute it takes the outcomes by route and, for a score or a lead, the rows' groups too.}
 \label{tab:marked}
 \begin{tabular}{@{}L{0.115\linewidth}L{0.095\linewidth}rL{0.295\linewidth}L{0.135\linewidth}L{0.2\linewidth}@{}}
 \toprule
@@ -3450,8 +3453,8 @@ Figure~\ref{fig:forest} & Pooled & 6 & the same rows & 13 to 18 & scores, U \\
 Table~\ref{tab:false} & SimLingo & 1 & $+0.038$ & 55 & scores, S \\
 % M046
 Table~\ref{tab:false} & TF++ & 1 & $+0.103$ & 55 & scores, T \\
-% M047 M048; the 5 pairs of each type are in the route plan, configs/rollout/f2d-test-simlingo.manifest.json
-Table~\ref{tab:false} & UniAD & 2 & $+0.048$; at most 10 pairs & 12; 7 and the route plan & scores and outcomes, U \\
+% M047 M048; counted 2026-12-31: P plans 5 pairs of PedestriansOnRoad and 5 of RightConstruction
+Table~\ref{tab:false} & UniAD & 2 & $+0.048$; at most 10 pairs & 12; 7 and P & scores and outcomes, U \\
 % M090 M092
 Section~\ref{sec:captions} & Pooled & 2 & $+0.065$ and $-0.055$ & 12, 29 & scores, S, T and U \\
 % M091 M102 M103 M104 M105
@@ -3464,14 +3467,14 @@ Table~\ref{tab:uniad} & UniAD & 14 & eight scores (lead plus behaviour's score) 
 Section~\ref{sec:discussion}, now Appendix~\ref{app:limits} & UniAD & 1 & two intervals end only 0.002 from 0 & 15, 17 & scores, U \\
 \midrule
 % U: comparison-table.md:5; S and T: its section Sources; D: docs/STATUS.md, "Current position", the table of files. No model of D80 had any of them
-\multicolumn{6}{@{}L{\linewidth}@{}}{Folders, as our public files name them. U: \code{hri-dev/results/savio/f2d-views/uniad-test-final-20261122-1744/}. S: \code{hri-tfpp/results/savio/f2d-views/caption-c/}. T: \code{hri-tfpp/results/savio/f2d-views/caption-d/}. D: \code{hri-tfpp/results/savio/f2d-test-tfpp/}.} \\
+\multicolumn{6}{@{}L{\linewidth}@{}}{Folders, as our public files name them. U: \code{hri-dev/results/savio/f2d-views/uniad-test-final-20261122-1744/}. S: \code{hri-tfpp/results/savio/f2d-views/caption-c/}. T: \code{hri-tfpp/results/savio/f2d-views/caption-d/}. D: \code{hri-tfpp/results/savio/f2d-test-tfpp/}. P is the public route plan, \code{configs/rollout/f2d-test-simlingo.manifest.json}, with 5 pairs of each of the two types.} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The two numbers in the last two rows of Table~\ref{tab:recompute} are corrected in this version: Section~\ref{sec:setup} no longer says how often Wall fails, because UniAD has no public count (Appendix~\ref{app:full}), and Section~\ref{sec:levels} gives m23's ratio on a single dev seed as 1.0 to 1.1 and not as about 1.0.
 % M187; the other numbers of the 193 that left the Limits of Section 6 (0.138) or moved inside it still stand on pages 1 to 9
-One more of the 193 moved from Section~\ref{sec:discussion} to Appendix~\ref{app:limits}: two intervals of the final table exclude 0 by only 0.002. Numbers that are new in this version, such as the counts of this part, are not among the 193.
+One more of the 193 moved from Section~\ref{sec:discussion} to Appendix~\ref{app:limits}: two intervals of the final table exclude 0 by only 0.002. Numbers that are new in this version, such as the counts of this part, are not among the 193 and have no sign.
 
 % measured (same report): "How firm the classes are" (35 of 40; five disagreements; 17 of the 18 for the first reason, one for the third), "Second attack, 2026-12-31" (three critics, 18 of 273 classes changed, not in the plan) and "What a stranger can do today" (one laptop; the clone and the installation of the packages were not tried)
 \emph{How it was counted.} The plan and the list were committed before any number was looked up. Four language models shared the numbers. A fifth model read 40 of them again, drawn at random, without seeing the first answer, and agreed on 35. The reasons behind the five differences were then applied to the other numbers that they were seen to touch. Three more models tried to break the result, which the plan did not ask for. They found that the reasons had not been applied evenly, and 18 of the 273 answers changed: 17 moved from our reports to a stored output file, which is the kinder side, and one from recomputed to not settled.
