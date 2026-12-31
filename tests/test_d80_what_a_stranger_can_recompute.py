@@ -3,6 +3,7 @@ recomputed here from committed files."""
 import importlib.util
 import json
 import re
+import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -152,16 +153,44 @@ def test_the_one_f_differs_in_the_public_files_too():
 
 
 PLACES = {"sec:setup": "Section 3", "tab:models": "Table 1", "fig:forest": "Figure 1", "tab:false": "Table 3", "sec:captions": "Section 4.2", "tab:uniad": "Table 4", "sec:discussion": "Section 6"}
+MARKED = (REPO / "docs/mock-paper/neurips/main.tex").read_text().split(r"\label{app:recompute}")[1].split(r"\label{tab:marked}")
+MARKED_ROWS = re.findall(r"^% ((?:M\d{3} ?)+).*\n\w+~\\ref\{([\w:]+)\}[^&]*&[^&]*& (\d+) &[^&]*& ([^&]*) &", MARKED[1].split(r"\end{tabular}")[0], re.M)
+numbers_in = lambda text: {one.lstrip("+") for one in re.findall(r"(?<![\w.-])[+-]?\d+(?:\.\d+)?(?![\w-])", re.sub(r"(?<=\d),(?=\d{3})", "", text.replace("−", "-")))}
 
 
 def test_the_papers_table_of_marked_numbers_counts_as_the_classes_do():
-    table = (REPO / "docs/mock-paper/neurips/main.tex").read_text().split(r"\label{tab:marked}")[1].split(r"\end{tabular}")[0]
-    rows = re.findall(r"^% ((?:M\d{3} ?)+).*\n\w+~\\ref\{([\w:]+)\}[^&]*&[^&]*& (\d+) &", table, re.M)
     counts = Counter()
-    for names, label, printed in rows:
+    for names, label, printed, _ in MARKED_ROWS:
         assert len(names.split()) == int(printed) and all(BY_ID[name]["place"].startswith(PLACES[label]) for name in names.split())
         counts[PLACES[label]] += int(printed)
-    marked = [name for names, _, _ in rows for name in names.split()]
+    marked = [name for names, *_ in MARKED_ROWS for name in names.split()]
     in_prose = [one for one in ENTRIES if one["part"] == "main" and one["class"] == "D"]
     assert len(marked) == 61 and set(marked) == {one["id"] for one in in_prose}
     assert counts == Counter(next(place for place in PLACES.values() if one["place"].startswith(place)) for one in in_prose)
+
+
+def lines_named(cell, commit):
+    """The text of the lines that a cell of the paper's table names, as they stood in that commit."""
+    lines, _, other = cell.partition(r" of \code{")
+    file = other.rstrip("}") or "docs/research/comparison-table.md"
+    text = subprocess.run(["git", "-C", REPO, "show", f"{commit}:{file}"], check=True, capture_output=True, text=True).stdout.splitlines()
+    spans = [(int(first), int(last or first)) for first, last in re.findall(r"(\d+)(?: to (\d+))?", lines)]
+    return "\n".join(text[number - 1] for first, last in spans for number in range(first, last + 1))
+
+
+def test_the_lines_named_in_the_papers_table_state_the_marked_numbers():
+    """A number that is a sum has its terms there, by the entry's field `how`; `none` and `two` are words and are not looked for."""
+    commit = re.search(r"Lines: in commit \\code\{(\w+)\}", MARKED[0]).group(1)
+    if subprocess.run(["git", "-C", REPO, "cat-file", "-e", f"{commit}^{{commit}}"], capture_output=True).returncode:
+        pytest.skip("this clone does not hold the commit that the table names")
+    types = {"F2D_PedestriansOnRoad", "F2D_RightConstruction"}
+    planned = {route["pair"] for route in read("configs/rollout/f2d-test-simlingo.manifest.json") if types & set(route["practice_gaps"])}
+    is_sum = lambda one: re.search(r"\d.*( \+ | - | plus )", one["how"])
+    printed = lambda some: numbers_in(" ".join(value for one in some for value in one["values"]))
+    for names, _, _, cell in MARKED_ROWS:
+        entries = [BY_ID[name] for name in names.split()]
+        stated = numbers_in(lines_named(cell, commit)) | ({str(len(planned))} if cell.endswith("P") else set())
+        worked_out = printed(filter(is_sum, entries))
+        for one in entries:
+            wanted = numbers_in(one["how"]) - worked_out if is_sum(one) else printed([one])
+            assert wanted <= stated and (wanted or one["values"] == ["none"]), (one["id"], wanted - stated)
