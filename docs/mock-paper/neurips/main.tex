@@ -383,7 +383,9 @@ often as their base twins, and at least 5 of them fail. This rule runs in each \
 % design: Wall excluded by name, set aside as a ceiling control before the sprint, fails on every slice (docs/prereg-views.md, Decisions)
 % review 2026-12-19 r33 fix (a), concern 218: "Wall was excluded by name before the method-search sprint as a ceiling control" put the by-name exclusion before the sprint; before the sprint Wall was set aside as a ceiling control ("Wall stays a ceiling control", docs/prd-discovery-sprint.md:43, commit 60e5533e 2026-11-14; ceiling = slice fails at least 95% and neighbourhood at most 20%, docs/prereg-fail2drive.md:33), and the by-name exclusion from the primary units is the views plan's, tagged 2026-11-19 ("Wall is excluded by name, not by a rule that reads outcomes. Wall was set aside as a ceiling control before the sprint", docs/prereg-views.md:12-14)
 % second reader of r71, 2026-12-28: "because it fails on every generalisation route" made the exclusion depend on an outcome; the plan says "Wall is excluded by name, not by a rule that reads outcomes" (docs/prereg-views.md:12)
-Wall by name, not by a rule that reads outcomes: it was set aside as a ceiling control before the search, and it fails on every generalisation route. On
+% D80 (M192), 2026-12-31: "and it fails on every generalisation route" has no public count for UniAD's test pool, and the public files leave a doubt there (results/h21/d80-what-a-stranger-can-recompute/report.md, "Every F and the E"); limited to the two test pools with a count, the rest is in Appendix A
+% measured: 30 of 30 on SimLingo's test pool (results/h21/rescore-final/simlingo/score.json, units_rule.simlingo.counts.F2D_Wall) and 30 of 30 in TF++'s first drives (per_route of 1095 to 1099 in results/closed-loop/r2/power-early-30.json and power-test-failing.json, 6 of 6 each; added up here)
+Wall by name, not by a rule that reads outcomes: it was set aside as a ceiling control before the search. All its generalisation routes fail on SimLingo's and TF++'s test pools (UniAD: no public count, Appendix~\ref{app:full}). On
 % measured (review 2026-12-14 r27, concern 171, tag only): "The gain is on Wall. m23 scores 0.57 on Wall against 0.12 for m15 alone" on the dev pool's seed 24 (docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:729); "m23/m40 again lead only when Wall is in (pooled all-rule), as on dev and TF++" (docs/research/comparison-table.md:39); SimLingo test pool m23 +0.055 [0.002, 0.118] all rule against +0.019 [-0.036, 0.089] primary (Appendix A, Table 4)
 development data the finalists gained mostly through it.
 % review 2026-12-28 r71, concern 490: a unit was easy to read as a cause. Fail2Drive, App. (docs/source/papers/fail2drive_2604.08535.pdf), RightConstruction: the obstacle is "outside the road to the right side, requiring no reaction of the ego vehicle"; measured: 11/30 against 6/30 (tag below)
@@ -937,7 +939,8 @@ fell too, UniAD has 2 units against SimLingo's 7, and
 % review 2026-12-14 r26 fix (d), concern 170: H27 is defined only in the next paragraph but one; "(below)" and the same pointer at the pool-size sentence
 % review 2026-12-24 r48, pays for H27b's lines: the 9 groupings and the three values ($+0.012$, $-0.025$, $+0.006$) stay in Appendix D
 % review 2026-12-24 r49, density: "On H27's three fresh seeds the same check again gave mixed signs" is in Appendix D with its three values
-these ratios change with the pool: on the dev pool m23's is about 1.0 on a single seed and 2.11 on all
+% D80 (M147), 2026-12-31: "about 1.0 on a single seed" -> "1.0 to 1.1"; measured: 1.0868, 1.0107 and 1.0417 on seeds 24, 25 and 26 (docs/research/experiments/h27-fresh-seeds/in-sample-reference.json, pools.s24, s25 and s26, ratios.m23)
+these ratios change with the pool: on the dev pool m23's is 1.0 to 1.1 on a single seed and 2.11 on all
 three (Appendix~\ref{app:h27}). Nor are the two averages a clean control:
 % design: views fixed after the unpooled experiment was read; m03 discovery step; each new view counts as a try (docs/prereg-views.md, header and Rows)
 % measured: TF++ query-mean -0.019 [-0.052, -0.004], m23 -0.003 [-0.042, 0.032] (comparison-table.md, Primary units table); review 2026-12-11 r20 (reviewer edit 4): paragraph moved here, after the retention and selection discussion, from after the H27 paragraph; the SimLingo primary (m23 +0.019 [-0.036, 0.089]) and all-rule (m23 +0.055 [0.002, 0.118]) intervals moved to Appendix A with their tags
@@ -1326,6 +1329,12 @@ The captions' lead lies above 0 in all six columns.
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
+% D80 (M192), 2026-12-31. design: ceiling control = at least 95% of the generalisation routes and at most 20% of the base twins fail (docs/prereg-fail2drive.md:33, "Ceiling"; the same bars in docs/research/experiments/f2d-unpooled/uniad_read.sh, variable "ceiling"). measured: 30 of 30 twice (tag in Section 3)
+% UniAD: Wall in the named class (docs/research/comparison-table.md:5-8); no count of its Wall routes in any public file (results/h21/d80-what-a-stranger-can-recompute/report.md, "Every F and the E"). 7 to 15: that script's rule run on made-up counts with 30 of 30 generalisation routes failing (same report; run again here with harness.efficacy.efficacy and got 7 to 15). Neither route without a valid drive is Wall's (10301059 and 10501067 are pairs 59 and 67, Wall is pairs 95 to 99)
+\paragraph{Wall on UniAD.} The plan of the search calls a type a \emph{ceiling control} if at least 95\% of its generalisation routes and at most 20\% of their base twins fail. On SimLingo's test pool and in the first drives of TF++'s, all 30 of Wall's generalisation routes fail.
+For UniAD's test pool the public files give no count of Wall, and they leave a doubt. Wall is among UniAD's named types above, and the public script for that list leaves every ceiling control out. If the final read used this script, which no public file shows, then on UniAD some of Wall's 30 generalisation routes passed, or 7 to 15 of their 30 base twins failed.
+The primary units leave Wall out on every model, so no score or lead on them depends on this.
+
 % measured: every cell (docs/research/comparison-table.md, Final UniAD read, table "Row minus B3-behaviour") -- tag reused from ../main.tex
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}l*{6}{c}@{}}
