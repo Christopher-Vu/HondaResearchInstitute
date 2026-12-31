@@ -71,6 +71,8 @@ def main() -> None:
     table("Before settling", [("main part", main_part), ("appendix sample", sample)], "class_first")
     for name, some in (("main part", main_part), ("resting on drives", drives), ("sample", sample)):
         print(f"class A in the {name}: groups given {groups(some, True)}, no groups or made by the program {groups(some, False)}")
+    typed = [sum(one["class"] == "A" and any("scored types from" in mark for mark in one.get("marks", [])) for one in some) for some in (main_part, sample)]
+    print(f"class A whose list of scored types comes from stored totals or the route plan: main part {typed[0]}, sample {typed[1]}")
     a_or_b = [sum(by_class(some)[n] for n in (0, 2)) for some in (main_part, sample)]
     print(f"A plus B: main part {a_or_b[0]} of {len(main_part)}; sample {share(a_or_b[1], len(sample))}; A alone in the sample {share(by_class(sample)[0], len(sample))}")
     table("Main part by finding", [(name, [one for one in main_part if one["finding"] == name]) for name in dict.fromkeys(one["finding"] for one in main_part)])
@@ -89,6 +91,8 @@ def main() -> None:
     items = Counter(item for one in every for item in lacks(one))
     for item, _ in items.most_common():
         print(f"| {item[0]} | {item[1]} | " + " | ".join(str(sum(item in lacks(one) for one in some)) for some in (main_part, sample)) + f" | {sum(lacks(one) == {item} for one in every)} |")
+    test_pools = {item for item in items if "test pool" in item[1]}
+    print(f"name routes or groups of one of the three test pools: main part {sum(bool(lacks(one) & test_pools) for one in main_part)}, sample {sum(bool(lacks(one) & test_pools) for one in sample)}")
     for name, some in (("main part", main_part), ("both parts", every)):
         print(f"\nOrder of release, {name}: set, entries that it opens given the sets before, entries open in all")
         for n, (what, more, all_) in enumerate(release_order(some), 1):

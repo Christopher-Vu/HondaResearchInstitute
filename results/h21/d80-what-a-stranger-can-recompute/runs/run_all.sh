@@ -1,6 +1,6 @@
 #!/bin/bash
 # Every run behind the entries of class A. From the root of a clone: bash results/h21/d80-what-a-stranger-can-recompute/runs/run_all.sh OUT [quick|made-up]
-# It makes a new export of the public commit 106703f9 in OUT and works with an empty home folder. "made-up" runs the made-up pools alone, which take about an hour, and "quick" runs the rest.
+# It makes a new export of the public commit 106703f9 in OUT and works with an empty home folder. "made-up" runs the made-up pools alone, 2.5 hours on our laptop, and "quick" runs the rest, 31 minutes.
 set -euo pipefail
 R=$(cd "$(dirname "$0")" && pwd); mkdir -p "$1"; O=$(cd "$1" && pwd); P=${PYTHON:-python}
 rm -rf "$O/export" "$O/clean"; mkdir -p "$O/export" "$O/clean" "$O/home" "$O/log"
