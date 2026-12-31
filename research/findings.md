@@ -3,7 +3,7 @@
 Goal set 2026-12-07 by Jerry: findings presentable at a NeurIPS-level venue. Sources of record are
 `docs/research/comparison-table.md`, `results/h21/chance-floor/`, `results/closed-loop/score-P.json`, `score-T.json`, `holm.json`
 and the files tagged inline. This file only says what they mean together; every number below is copied from one of them.
-The comparison table is a Markdown text. For 60 main numbers of the mock paper no better public source than this table was found, and the score files that public scripts name for at least 45 of them are not committed (D80, item 9).
+The comparison table is a Markdown text. For 60 main numbers of the mock paper no better public source than this table was found, and the score files that public scripts name for at least 45 of them are not committed (D80, item 9). Since 2026-12-31 the mock paper marks these numbers with a sign (†, Appendix G.1); the files are still missing.
 
 ## Current understanding
 
