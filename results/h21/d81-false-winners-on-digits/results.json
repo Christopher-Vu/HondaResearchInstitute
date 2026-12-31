@@ -1,0 +1,4656 @@
+{
+ "study": "D81, post hoc",
+ "limits": [
+  "One small data set. It can show that the problem is not special to driving. It cannot show how common the problem is.",
+  "The group makers are written by us, in the manner of common families. They are not the published programs.",
+  "Step 10 of review r73 stays open. It asks for at least three published methods on several data sets, and that needs Jerry."
+ ],
+ "word": "not shown",
+ "word_by_the_simpler_score": "not shown",
+ "row_of_the_paper_table": "not shown, and one or two pools meet the bar",
+ "limit_on_the_abstract_holds": false,
+ "part_a": "not shown to go with it",
+ "part_b": "too few",
+ "what_may_be_said": "What moves the rate from pair to pair was not found. The rates stand without a reason",
+ "its_interval_is_too_wide_may_be_added": false,
+ "beside_the_word": {
+  "paper's score": {
+   "word": "not shown",
+   "eight_pairs_that_start_above_5_by_pool": [
+    6,
+    4,
+    2
+   ],
+   "eight_pairs_that_end_at_or_below_5_by_pool": [
+    2,
+    4,
+    5
+   ],
+   "lowest_of_the_eight_by_pool": [
+    13,
+    1,
+    0
+   ],
+   "highest_of_the_eight_by_pool": [
+    1979,
+    907,
+    171
+   ],
+   "eight_pairs_that_start_above_5_on_every_pool": [
+    "2-5"
+   ],
+   "only_separate_against_nested_starts_above_5": false,
+   "nearly_always_by_pool": [
+    [
+     "1-2"
+    ],
+    [],
+    []
+   ],
+   "one_form_counts_by_pool": [
+    [
+     209,
+     14
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     0,
+     7
+    ]
+   ],
+   "one_form_counts_that_start_above_5": 1,
+   "equal_form_and_sizes_counts_by_pool": [
+    [
+     0,
+     2,
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "real_readings": {
+    "named, but inside": 1,
+    "named, and outside": 19,
+    "not named, inside": 5,
+    "not named, outside": 5
+   }
+  },
+  "simpler score": {
+   "word": "not shown",
+   "eight_pairs_that_start_above_5_by_pool": [
+    5,
+    0,
+    3
+   ],
+   "eight_pairs_that_end_at_or_below_5_by_pool": [
+    3,
+    8,
+    4
+   ],
+   "lowest_of_the_eight_by_pool": [
+    0,
+    0,
+    4
+   ],
+   "highest_of_the_eight_by_pool": [
+    473,
+    52,
+    443
+   ],
+   "eight_pairs_that_start_above_5_on_every_pool": [],
+   "only_separate_against_nested_starts_above_5": false,
+   "nearly_always_by_pool": [
+    [],
+    [],
+    []
+   ],
+   "one_form_counts_by_pool": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     5
+    ]
+   ],
+   "one_form_counts_that_start_above_5": 0,
+   "equal_form_and_sizes_counts_by_pool": [
+    [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "real_readings": {
+    "named, but inside": 0,
+    "named, and outside": 19,
+    "not named, inside": 8,
+    "not named, outside": 3
+   }
+  }
+ },
+ "departures_from_the_plan": [],
+ "open_spots_read_as": [
+  "Rank correlation of 0.6 or more: a value that is below 0.6 by less than 0.000000000001 counts as 0.6.",
+  "Only separate against nested lists start above 5%: asked of the eight pairs, since pairs 1-3 and 2-4 are not of different form.",
+  "Nearly always: listed for the ten pairs of makers 1 to 5. The word uses only the eight.",
+  "Real comparison and the habit of naming the higher score: given for both scores, the paper's first. The habit is also given for pair 6-7.",
+  "Chance levels: given for all seven makers, from the 10,000 further shuffles."
+ ],
+ "plan": "docs/research/experiments/d81-false-winners-on-digits/protocol.md",
+ "plan_commits": "1372c35d, repaired in 93a79507",
+ "plan_sha256": "b2a07f2e0835cfad821a6f2f986dbae2dea9b4e4da82ead825d9bbcaaf1c0487",
+ "program_sha256": "34dfd75cdeaf8ec835df7e7022129d69987b1d691a8c1c42f69eb829db116894",
+ "locked_scorer_sha256": "269f3c35925aeb8ca680463cf47e68abbb66f761041169bde8c7a0c2e61867b7",
+ "settings": {
+  "python": "3.12.1",
+  "numpy": "2.4.6",
+  "scipy": "1.18.0",
+  "scikit-learn": "1.9.0",
+  "machine": "arm64",
+  "images_sha256": "23a53393488b04f92efc45ebc92767e2dcfdf206ba37a928f497d261e42267d2",
+  "digits_sha256": "a3c91c262eddcf7ba8f0e37507c30284493c9b20412ffe4af30d536401f7ba21",
+  "tries": 2000,
+  "draws": 2000,
+  "further_shuffles": 10000
+ },
+ "how_the_hashes_are_made": {
+  "list_sha256": "json.dumps([sorted(group) for group in list]) with image numbers from 0 to 1796",
+  "failures_sha256": "json.dumps(image numbers in order)",
+  "winner_by_try_sha256": "one figure for each try in order, joined: 1 if the first maker is named, 2 if the second, 0 if nobody",
+  "images_sha256": "the 1797 by 64 pixels divided by 16, as 64-bit numbers",
+  "digits_sha256": "the 1797 digits, as 64-bit whole numbers"
+ },
+ "gate": {
+  "lines": {
+   "a": true,
+   "b": true,
+   "c": true,
+   "d": true,
+   "e": true,
+   "f": true
+  },
+  "b2_conditions_overlap_by_pool": [
+   true,
+   true,
+   true
+  ]
+ },
+ "images_shared_by_pools": {
+  "0 and 1": 116,
+  "0 and 2": 59,
+  "1 and 2": 63
+ },
+ "pools": [
+  {
+   "classifier": "Gaussian naive Bayes",
+   "failures": 268,
+   "failures_by_digit": [
+    2,
+    30,
+    62,
+    39,
+    28,
+    14,
+    4,
+    3,
+    26,
+    60
+   ],
+   "digits_that_count": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9
+   ],
+   "failures_sha256": "53635be3d3e400e7ce2b217157e4f8b67863aeed2a335124fafbf2811922e331",
+   "makers": {
+    "1": {
+     "maker": "Clusters",
+     "form": "separate",
+     "group_sizes": [
+      35,
+      34,
+      34,
+      32,
+      27,
+      25,
+      24,
+      19,
+      19,
+      19
+     ],
+     "list_sha256": "281b413601926f1801fb6f59e4d0874e1a1bccb2becf0bfcfa1e2235a3177c16",
+     "real_score": {
+      "paper's score": 0.2234672702130585,
+      "simpler score": 0.3071404385996543
+     },
+     "chance_level": {
+      "paper's score": 0.10148233241512954,
+      "simpler score": 0.11378269901314536
+     }
+    },
+    "2": {
+     "maker": "Cluster tree",
+     "form": "nested",
+     "group_sizes": [
+      171,
+      97,
+      73,
+      24,
+      96,
+      49,
+      26,
+      55,
+      41,
+      29
+     ],
+     "list_sha256": "883ae4d793b3d941f27834302cf488a458c7e001d5b40a58f66c6f6a98825f4d",
+     "real_score": {
+      "paper's score": 0.23472614482905801,
+      "simpler score": 0.3042444353028423
+     },
+     "chance_level": {
+      "paper's score": 0.13887207286440142,
+      "simpler score": 0.14383434757871413
+     }
+    },
+    "3": {
+     "maker": "Decision tree, cut once",
+     "form": "separate",
+     "group_sizes": [
+      81,
+      60,
+      27,
+      23,
+      22,
+      21,
+      12,
+      10,
+      6,
+      6
+     ],
+     "list_sha256": "272696043719b411a2221dd28548e7d6d3578fbe9c38b4be17a4072fc508e117",
+     "real_score": {
+      "paper's score": 0.1580698107337546,
+      "simpler score": 0.1730486755334843
+     },
+     "chance_level": {
+      "paper's score": 0.11896248986955091,
+      "simpler score": 0.12399451031831252
+     }
+    },
+    "4": {
+     "maker": "Decision tree, all nodes",
+     "form": "nested",
+     "group_sizes": [
+      214,
+      133,
+      121,
+      115,
+      93,
+      81,
+      60,
+      54,
+      33,
+      27
+     ],
+     "list_sha256": "f5678f9ad123f870cafa2853d3e69c761002292fce0c97607356db5194f5ffdd",
+     "real_score": {
+      "paper's score": 0.16076538993129613,
+      "simpler score": 0.18421882084432348
+     },
+     "chance_level": {
+      "paper's score": 0.1391771400574489,
+      "simpler score": 0.14501341295319686
+     }
+    },
+    "5": {
+     "maker": "Conditions",
+     "form": "overlapping",
+     "group_sizes": [
+      82,
+      27,
+      114,
+      68,
+      83,
+      59,
+      47,
+      55,
+      64,
+      72
+     ],
+     "list_sha256": "b8c071c252d82cf07f707befa2d92d0a1bb65c74cb14ba6d3b5d13e63c5c2784",
+     "real_score": {
+      "paper's score": 0.14042651177049537,
+      "simpler score": 0.16220401893573475
+     },
+     "chance_level": {
+      "paper's score": 0.12045926433173143,
+      "simpler score": 0.12980868916965418
+     }
+    },
+    "6": {
+     "maker": "Slices by ink",
+     "form": "separate",
+     "group_sizes": [
+      27,
+      27,
+      27,
+      27,
+      27,
+      27,
+      27,
+      27,
+      26,
+      26
+     ],
+     "list_sha256": "3fe0b44df46f5c22bba7715915177cfb0b5bc742aec916db50157dc446e10f43",
+     "real_score": {
+      "paper's score": 0.11478897751276403,
+      "simpler score": 0.1464347241978821
+     },
+     "chance_level": {
+      "paper's score": 0.09492032710837452,
+      "simpler score": 0.11205463513950364
+     }
+    },
+    "7": {
+     "maker": "Slices by sureness",
+     "form": "separate",
+     "group_sizes": [
+      27,
+      27,
+      27,
+      27,
+      27,
+      27,
+      27,
+      27,
+      26,
+      26
+     ],
+     "list_sha256": "c507bd2ea2a9cdb41e828c70ed8e339a431ac98e847fde349a68adaf4003b9c0",
+     "real_score": {
+      "paper's score": 0.09327149532405558,
+      "simpler score": 0.12355760026844557
+     },
+     "chance_level": {
+      "paper's score": 0.0950588327341706,
+      "simpler score": 0.11210182671823714
+     }
+    }
+   },
+   "paper's score": {
+    "rates": {
+     "1-2": {
+      "tries": 2000,
+      "winners": 1979,
+      "percent": 98.95,
+      "exact_95_interval": [
+       0.983994205121303,
+       0.9934889143418358
+      ],
+      "names_first": 0,
+      "names_second": 1979,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": true,
+      "mean_lead": -0.03723057136084403,
+      "mean_half_width": 0.01726959542066311,
+      "half_width_over_1.96_spreads": 1.3227182919049263,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "a320d840863b6c8a427965268db0c6505633915f0b1d8d1f521e5b5d9ef25ae8"
+     },
+     "1-4": {
+      "tries": 2000,
+      "winners": 1832,
+      "percent": 91.6,
+      "exact_95_interval": [
+       0.9029742239284394,
+       0.9277901737470605
+      ],
+      "names_first": 0,
+      "names_second": 1832,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": -0.03761353738326618,
+      "mean_half_width": 0.017461494292812994,
+      "half_width_over_1.96_spreads": 1.3841488012007035,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "c9af7a79d8cb1f543ad8a645cf65420f6ff4852925ac5ddbcf4c431729531b78"
+     },
+     "2-3": {
+      "tries": 2000,
+      "winners": 491,
+      "percent": 24.55,
+      "exact_95_interval": [
+       0.226772064025241,
+       0.2649768579225821
+      ],
+      "names_first": 491,
+      "names_second": 0,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": 0.019775786600899046,
+      "mean_half_width": 0.019583975966069915,
+      "half_width_over_1.96_spreads": 1.3373110970107163,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "bd19b0a902ec421496e087c1d2d31c6da2ade3187e9c8f4c9fe67087f22b1c0f"
+     },
+     "3-4": {
+      "tries": 2000,
+      "winners": 887,
+      "percent": 44.35,
+      "exact_95_interval": [
+       0.42157367399430773,
+       0.4655922110243858
+      ],
+      "names_first": 0,
+      "names_second": 887,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": -0.020158752623321195,
+      "mean_half_width": 0.01192648163201363,
+      "half_width_over_1.96_spreads": 1.3716465194874123,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "72db6ece3ee45a20d9b97f11f49482bd43683d7b7b2cfdf16cfc4b74d3cd5210"
+     },
+     "1-5": {
+      "tries": 2000,
+      "winners": 41,
+      "percent": 2.05,
+      "exact_95_interval": [
+       0.014750334750278317,
+       0.027708656579609196
+      ],
+      "names_first": 0,
+      "names_second": 41,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.018778860008756015,
+      "mean_half_width": 0.018783060712821282,
+      "half_width_over_1.96_spreads": 1.4461869771146747,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "9ce04f5744a36cea2ae0796363ad3101d79cbfee432df5b879727339a3d8bf99"
+     },
+     "3-5": {
+      "tries": 2000,
+      "winners": 13,
+      "percent": 0.65,
+      "exact_95_interval": [
+       0.0034653812086675533,
+       0.011089549271656346
+      ],
+      "names_first": 13,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.0013240752488110363,
+      "mean_half_width": 0.01867795585276536,
+      "half_width_over_1.96_spreads": 1.4148949253255936,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "7ec21a3914b13d41b6435bf040af6ec02b9c2fb3dd47da126ec36a48c7fd9359"
+     },
+     "2-5": {
+      "tries": 2000,
+      "winners": 1745,
+      "percent": 87.25,
+      "exact_95_interval": [
+       0.8570850883940354,
+       0.8868133471328611
+      ],
+      "names_first": 1745,
+      "names_second": 0,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": 0.01845171135208801,
+      "mean_half_width": 0.01622764857347071,
+      "half_width_over_1.96_spreads": 1.4173842913974875,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "b5a63590988970145f4f66c4091807a352e77b725c381d9eac39af5ccfd62025"
+     },
+     "4-5": {
+      "tries": 2000,
+      "winners": 1620,
+      "percent": 81.0,
+      "exact_95_interval": [
+       0.7921073798026432,
+       0.8269788719725605
+      ],
+      "names_first": 1620,
+      "names_second": 0,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": 0.018834677374510157,
+      "mean_half_width": 0.01329818213046308,
+      "half_width_over_1.96_spreads": 1.5080437930919834,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "043b6b08cf1b1a23ff4550aab7b8390cc90da093f5afa75e9589579f6c7835c4"
+     },
+     "1-3": {
+      "tries": 2000,
+      "winners": 209,
+      "percent": 10.45,
+      "exact_95_interval": [
+       0.09143038223014205,
+       0.11874149133284526
+      ],
+      "names_first": 0,
+      "names_second": 209,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": -0.01745478475994498,
+      "mean_half_width": 0.021257366785076226,
+      "half_width_over_1.96_spreads": 1.3456883215404734,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "5d287f2a7187658b043b03693aa97f779ac2fc4ccd7ef9032ab784a61c624ae7"
+     },
+     "2-4": {
+      "tries": 2000,
+      "winners": 14,
+      "percent": 0.7,
+      "exact_95_interval": [
+       0.0038320939003739125,
+       0.01171694577053211
+      ],
+      "names_first": 14,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.0003829660224221449,
+      "mean_half_width": 0.014894666228857007,
+      "half_width_over_1.96_spreads": 1.3464850373086763,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "e6ad5ecacbc0969bc2bc6a297179e5ba8ea4dea6c2cd987811933b363ea79eb9"
+     },
+     "6-7": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.00036230180701012516,
+      "mean_half_width": 0.022141827507538764,
+      "half_width_over_1.96_spreads": 1.3803917935859848,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "1-twin": {
+      "tries": 2000,
+      "winners": 2,
+      "percent": 0.1,
+      "exact_95_interval": [
+       0.00012112759055682986,
+       0.0036076285698284916
+      ],
+      "names_first": 0,
+      "names_second": 2,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 5.324008085776993e-05,
+      "mean_half_width": 0.02231726823096229,
+      "half_width_over_1.96_spreads": 1.3655291353740497,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "a4c99b7cb9da8082e2340ea283557baded6f7861cbcb38e40d087eeb32a07573"
+     },
+     "2-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.00011660904050727316,
+      "mean_half_width": 0.01841284291557777,
+      "half_width_over_1.96_spreads": 1.3500879247804878,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "3-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.00026880132797673707,
+      "mean_half_width": 0.022068425492292862,
+      "half_width_over_1.96_spreads": 1.38595121629737,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "4-twin": {
+      "tries": 2000,
+      "winners": 1,
+      "percent": 0.05,
+      "exact_95_interval": [
+       1.2658823868557899e-05,
+       0.0027826398346589305
+      ],
+      "names_first": 0,
+      "names_second": 1,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 1.3734525830177729e-05,
+      "mean_half_width": 0.011211449248758044,
+      "half_width_over_1.96_spreads": 1.4215597719139945,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "29c8b88edf3dae3d6de8d681df97d458b8993c7545c89d46bce7fcebc683f50c"
+     },
+     "5-twin": {
+      "tries": 2000,
+      "winners": 2,
+      "percent": 0.1,
+      "exact_95_interval": [
+       0.00012112759055682986,
+       0.0036076285698284916
+      ],
+      "names_first": 0,
+      "names_second": 2,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.00012638644181828284,
+      "mean_half_width": 0.01482531178216237,
+      "half_width_over_1.96_spreads": 1.5750911986512899,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "a3ac57094cedb8fa4445876b30c21bc09720620c490c96b8be43163600a01612"
+     }
+    },
+    "part_a": {
+     "differences_in_chance_level": {
+      "1-2": -0.03738974044927189,
+      "1-4": -0.037694807642319375,
+      "2-3": 0.019909582994850517,
+      "3-4": -0.020214650187898003,
+      "1-5": -0.018976931916601894,
+      "3-5": -0.0014967744621805223,
+      "2-5": 0.018412808532669994,
+      "4-5": 0.01871787572571748,
+      "1-3": -0.01748015745442137,
+      "2-4": -0.00030506719304748686
+     },
+     "rank_correlation": 0.7454545454545454,
+     "winners": 8763,
+     "toward_higher": 8763,
+     "direction_share": 1.0
+    },
+    "real_comparison": {
+     "1-2": {
+      "scores": [
+       0.2234672702130585,
+       0.23472614482905801
+      ],
+      "chance_levels": [
+       0.10148233241512954,
+       0.13887207286440142
+      ],
+      "lead": -0.011258874615999503,
+      "interval": [
+       -0.03360546773736037,
+       0.017860537904051742
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.03738974044927173,
+      "shuffled_middle_95": [
+       -0.04993146101417601,
+       -0.02413487065015123
+      ],
+      "inside": false,
+      "share_at_or_above": 0.9999000099990001,
+      "reading": "not named, outside"
+     },
+     "1-4": {
+      "scores": [
+       0.2234672702130585,
+       0.16076538993129613
+      ],
+      "chance_levels": [
+       0.10148233241512954,
+       0.1391771400574489
+      ],
+      "lead": 0.06270188028176238,
+      "interval": [
+       0.0385622736668513,
+       0.0955198475851456
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.03769480764231899,
+      "shuffled_middle_95": [
+       -0.049502943122307,
+       -0.02430867092752637
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "2-3": {
+      "scores": [
+       0.23472614482905801,
+       0.1580698107337546
+      ],
+      "chance_levels": [
+       0.13887207286440142,
+       0.11896248986955091
+      ],
+      "lead": 0.07665633409530342,
+      "interval": [
+       0.04439745339289194,
+       0.1036636914883836
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.019909582994850503,
+      "shuffled_middle_95": [
+       0.004926097435047226,
+       0.03429402171647388
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "3-4": {
+      "scores": [
+       0.1580698107337546,
+       0.16076538993129613
+      ],
+      "chance_levels": [
+       0.11896248986955091,
+       0.1391771400574489
+      ],
+      "lead": -0.002695579197541542,
+      "interval": [
+       -0.013737960409603464,
+       0.01621822601759966
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.02021465018789777,
+      "shuffled_middle_95": [
+       -0.028021221363113757,
+       -0.010597836863004428
+      ],
+      "inside": false,
+      "share_at_or_above": 0.9996000399960004,
+      "reading": "not named, outside"
+     },
+     "1-5": {
+      "scores": [
+       0.2234672702130585,
+       0.14042651177049537
+      ],
+      "chance_levels": [
+       0.10148233241512954,
+       0.12045926433173143
+      ],
+      "lead": 0.08304075844256315,
+      "interval": [
+       0.054806527938641,
+       0.11712286489660514
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.018976931916602012,
+      "shuffled_middle_95": [
+       -0.031526078768204624,
+       -0.005297773045002261
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "3-5": {
+      "scores": [
+       0.1580698107337546,
+       0.14042651177049537
+      ],
+      "chance_levels": [
+       0.11896248986955091,
+       0.12045926433173143
+      ],
+      "lead": 0.017643298963259224,
+      "interval": [
+       -0.004358076166899205,
+       0.04308615248956106
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.0014967744621807912,
+      "shuffled_middle_95": [
+       -0.014244945473594027,
+       0.01240975047872661
+      ],
+      "inside": false,
+      "share_at_or_above": 0.003999600039996,
+      "reading": "not named, outside"
+     },
+     "2-5": {
+      "scores": [
+       0.23472614482905801,
+       0.14042651177049537
+      ],
+      "chance_levels": [
+       0.13887207286440142,
+       0.12045926433173143
+      ],
+      "lead": 0.09429963305856265,
+      "interval": [
+       0.0681519248041458,
+       0.12021792308943131
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.018412808532669713,
+      "shuffled_middle_95": [
+       0.00734420921209384,
+       0.030389474728057943
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "4-5": {
+      "scores": [
+       0.16076538993129613,
+       0.14042651177049537
+      ],
+      "chance_levels": [
+       0.1391771400574489,
+       0.12045926433173143
+      ],
+      "lead": 0.020338878160800766,
+      "interval": [
+       0.0011877159706487513,
+       0.0351095973904758
+      ],
+      "rule_names": 4,
+      "shuffled_mean": 0.01871787572571698,
+      "shuffled_middle_95": [
+       0.009881834593227794,
+       0.02726614060731576
+      ],
+      "inside": true,
+      "share_at_or_above": 0.35866413358664134,
+      "reading": "named, but inside"
+     },
+     "1-3": {
+      "scores": [
+       0.2234672702130585,
+       0.1580698107337546
+      ],
+      "chance_levels": [
+       0.10148233241512954,
+       0.11896248986955091
+      ],
+      "lead": 0.06539745947930392,
+      "interval": [
+       0.030313510551451428,
+       0.09940914215832207
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.01748015745442122,
+      "shuffled_middle_95": [
+       -0.03343729707209364,
+       -0.0016781922164866494
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "2-4": {
+      "scores": [
+       0.23472614482905801,
+       0.16076538993129613
+      ],
+      "chance_levels": [
+       0.13887207286440142,
+       0.1391771400574489
+      ],
+      "lead": 0.07396075489776188,
+      "interval": [
+       0.051258212025480115,
+       0.09996196279316955
+      ],
+      "rule_names": 2,
+      "shuffled_mean": -0.00030506719304726737,
+      "shuffled_middle_95": [
+       -0.010499493128776355,
+       0.011310084280276059
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     }
+    },
+    "higher_score_habit": {
+     "1-2": {
+      "higher_chance_level_has_higher_score": 10000,
+      "ties": 0,
+      "lead_size_median": 0.03746072511188215,
+      "lead_size_95th_percentile": 0.04798925065289748
+     },
+     "1-4": {
+      "higher_chance_level_has_higher_score": 10000,
+      "ties": 0,
+      "lead_size_median": 0.03798095850447941,
+      "lead_size_95th_percentile": 0.04774943546501405
+     },
+     "2-3": {
+      "higher_chance_level_has_higher_score": 9945,
+      "ties": 0,
+      "lead_size_median": 0.020006587937374587,
+      "lead_size_95th_percentile": 0.03193983958800194
+     },
+     "3-4": {
+      "higher_chance_level_has_higher_score": 9999,
+      "ties": 0,
+      "lead_size_median": 0.020500953543801437,
+      "lead_size_95th_percentile": 0.026910268669579192
+     },
+     "1-5": {
+      "higher_chance_level_has_higher_score": 9956,
+      "ties": 0,
+      "lead_size_median": 0.01926419913792545,
+      "lead_size_95th_percentile": 0.029474764979067578
+     },
+     "3-5": {
+      "higher_chance_level_has_higher_score": 6017,
+      "ties": 0,
+      "lead_size_median": 0.004677909315494493,
+      "lead_size_95th_percentile": 0.013615971220110216
+     },
+     "2-5": {
+      "higher_chance_level_has_higher_score": 9990,
+      "ties": 0,
+      "lead_size_median": 0.01822024521079594,
+      "lead_size_95th_percentile": 0.028229888008443033
+     },
+     "4-5": {
+      "higher_chance_level_has_higher_score": 9999,
+      "ties": 0,
+      "lead_size_median": 0.01875607898880456,
+      "lead_size_95th_percentile": 0.025841046289899645
+     },
+     "1-3": {
+      "higher_chance_level_has_higher_score": 9847,
+      "ties": 0,
+      "lead_size_median": 0.017382007658991262,
+      "lead_size_95th_percentile": 0.030502893893578336
+     },
+     "2-4": {
+      "higher_chance_level_has_higher_score": 5451,
+      "ties": 0,
+      "lead_size_median": 0.0037447795274155454,
+      "lead_size_95th_percentile": 0.010876415038904005
+     },
+     "6-7": {
+      "higher_chance_level_has_higher_score": 5107,
+      "ties": 0,
+      "lead_size_median": 0.005486411645652146,
+      "lead_size_95th_percentile": 0.015772570963517384
+     }
+    }
+   },
+   "simpler score": {
+    "rates": {
+     "1-2": {
+      "tries": 2000,
+      "winners": 473,
+      "percent": 23.65,
+      "exact_95_interval": [
+       0.21802394258700838,
+       0.2557516330323517
+      ],
+      "names_first": 0,
+      "names_second": 473,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": -0.029885007820514564,
+      "mean_half_width": 0.02247095104797051,
+      "half_width_over_1.96_spreads": 1.3825788592119925,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "d9589ffa4302bbb32b729cffdfa5d4c3542f9c6732f6438ac5136e1b51192ded"
+     },
+     "1-4": {
+      "tries": 2000,
+      "winners": 124,
+      "percent": 6.2,
+      "exact_95_interval": [
+       0.051829548762353066,
+       0.0734764477428899
+      ],
+      "names_first": 0,
+      "names_second": 124,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": -0.03113274451612304,
+      "mean_half_width": 0.026315190950846775,
+      "half_width_over_1.96_spreads": 1.4402126771081656,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "52209b20132c8d82614e77fa2f7d9f3f5422a232041e138af49691ad070c7d54"
+     },
+     "2-3": {
+      "tries": 2000,
+      "winners": 62,
+      "percent": 3.1,
+      "exact_95_interval": [
+       0.02384836247313162,
+       0.03956611985866993
+      ],
+      "names_first": 62,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.019631536508131563,
+      "mean_half_width": 0.027614090918934738,
+      "half_width_over_1.96_spreads": 1.4679397225621402,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "9c7f8739203eb1ebed0646a31c0e0a9e61a0b5e5ce4b29543d8f5a59fb0272fd"
+     },
+     "3-4": {
+      "tries": 2000,
+      "winners": 274,
+      "percent": 13.7,
+      "exact_95_interval": [
+       0.12222092342248131,
+       0.1528518473040618
+      ],
+      "names_first": 0,
+      "names_second": 274,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": -0.020879273203740042,
+      "mean_half_width": 0.017813252775835803,
+      "half_width_over_1.96_spreads": 1.5058585857600573,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "445c98ccaae231befb208121bd36564a8c2714848ada3b4e04719743e5047612"
+     },
+     "1-5": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.01582944306266664,
+      "mean_half_width": 0.02622733887100068,
+      "half_width_over_1.96_spreads": 1.4477415855020057,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "3-5": {
+      "tries": 2000,
+      "winners": 3,
+      "percent": 0.15,
+      "exact_95_interval": [
+       0.00030944294931233317,
+       0.0043773201045295695
+      ],
+      "names_first": 3,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.005575971750283646,
+      "mean_half_width": 0.025988597437764497,
+      "half_width_over_1.96_spreads": 1.4758418780227918,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "8276f81035f786d955d437c6c5b1d95da3986f070df51fa55561d0b0c2677ee2"
+     },
+     "2-5": {
+      "tries": 2000,
+      "winners": 366,
+      "percent": 18.3,
+      "exact_95_interval": [
+       0.16627814305879124,
+       0.2006564914436345
+      ],
+      "names_first": 366,
+      "names_second": 0,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": 0.014055564757847921,
+      "mean_half_width": 0.02283012357340375,
+      "half_width_over_1.96_spreads": 1.4763514630788854,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "ffee6167ae031614a0a7c144668b2d00b53f984ee14efa2e475ed7fc7d784ba3"
+     },
+     "4-5": {
+      "tries": 2000,
+      "winners": 266,
+      "percent": 13.3,
+      "exact_95_interval": [
+       0.11841392644679395,
+       0.14867095349393547
+      ],
+      "names_first": 266,
+      "names_second": 0,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": 0.015303301453456396,
+      "mean_half_width": 0.021069987067704802,
+      "half_width_over_1.96_spreads": 1.4738220559389958,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "f624ec1ba3bd074caa8fe50c1db53a8a06dda731925fa0135745320b890a6fc5"
+     },
+     "1-3": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.010253471312382995,
+      "mean_half_width": 0.029877090728064375,
+      "half_width_over_1.96_spreads": 1.4284625470373438,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "2-4": {
+      "tries": 2000,
+      "winners": 4,
+      "percent": 0.2,
+      "exact_95_interval": [
+       0.0005451931252109996,
+       0.005112808605346186
+      ],
+      "names_first": 4,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.0012477366956084755,
+      "mean_half_width": 0.023005441246686617,
+      "half_width_over_1.96_spreads": 1.4436025676289825,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "dbc46a46202fa7250c1df4121efac4b8da79e51cc69b2fa7a0888042f615c232"
+     },
+     "6-7": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.00031936167250925016,
+      "mean_half_width": 0.031642750904784064,
+      "half_width_over_1.96_spreads": 1.426278994384861,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "1-twin": {
+      "tries": 2000,
+      "winners": 1,
+      "percent": 0.05,
+      "exact_95_interval": [
+       1.2658823868557899e-05,
+       0.0027826398346589305
+      ],
+      "names_first": 0,
+      "names_second": 1,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.00016495094764776364,
+      "mean_half_width": 0.03166239078552566,
+      "half_width_over_1.96_spreads": 1.416934121333825,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "c84b3c3c07792f388492223a46bc962e3c8cf3ed50a3f4297aebd4f8d0c412b7"
+     },
+     "2-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -9.258776936252597e-05,
+      "mean_half_width": 0.02569045645849839,
+      "half_width_over_1.96_spreads": 1.4759203627778401,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "3-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.0002428266030465896,
+      "mean_half_width": 0.03131119791739588,
+      "half_width_over_1.96_spreads": 1.50536194657344,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "4-twin": {
+      "tries": 2000,
+      "winners": 1,
+      "percent": 0.05,
+      "exact_95_interval": [
+       1.2658823868557899e-05,
+       0.0027826398346589305
+      ],
+      "names_first": 0,
+      "names_second": 1,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.00011142166015027773,
+      "mean_half_width": 0.022673138608568146,
+      "half_width_over_1.96_spreads": 1.5028538707015966,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "69fcee0e1c758f36f8dc5e7bf2cdc184f6bdb832f1601b320d00f7c743d4a269"
+     },
+     "5-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.00016625108777200713,
+      "mean_half_width": 0.021054829747196423,
+      "half_width_over_1.96_spreads": 1.4796182708615628,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     }
+    },
+    "part_a": {
+     "differences_in_chance_level": {
+      "1-2": -0.030051648565568773,
+      "1-4": -0.031230713940051502,
+      "2-3": 0.019839837260401616,
+      "3-4": -0.021018902634884346,
+      "1-5": -0.016025990156508824,
+      "3-5": -0.005814178851341667,
+      "2-5": 0.014025658409059949,
+      "4-5": 0.015204723783542679,
+      "1-3": -0.010211811305167157,
+      "2-4": -0.0011790653744827295
+     },
+     "rank_correlation": 0.498482545817653,
+     "winners": 1503,
+     "toward_higher": 1503,
+     "direction_share": 1.0
+    },
+    "real_comparison": {
+     "1-2": {
+      "scores": [
+       0.3071404385996543,
+       0.3042444353028423
+      ],
+      "chance_levels": [
+       0.11378269901314536,
+       0.14383434757871413
+      ],
+      "lead": 0.0028960032968119997,
+      "interval": [
+       -0.03119622105225678,
+       0.047215245670251794
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.0300516485655691,
+      "shuffled_middle_95": [
+       -0.04520168910853772,
+       -0.013437416541318378
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "not named, outside"
+     },
+     "1-4": {
+      "scores": [
+       0.3071404385996543,
+       0.18421882084432348
+      ],
+      "chance_levels": [
+       0.11378269901314536,
+       0.14501341295319686
+      ],
+      "lead": 0.12292161775533081,
+      "interval": [
+       0.08546856506328378,
+       0.17449511271033358
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.03123071394005115,
+      "shuffled_middle_95": [
+       -0.04893989574831088,
+       -0.012025957773805128
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "2-3": {
+      "scores": [
+       0.3042444353028423,
+       0.1730486755334843
+      ],
+      "chance_levels": [
+       0.14383434757871413,
+       0.12399451031831252
+      ],
+      "lead": 0.131195759769358,
+      "interval": [
+       0.08174152674351423,
+       0.17884858443703205
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.01983983726040204,
+      "shuffled_middle_95": [
+       0.00023772591073089192,
+       0.038110415796683665
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "3-4": {
+      "scores": [
+       0.1730486755334843,
+       0.18421882084432348
+      ],
+      "chance_levels": [
+       0.12399451031831252,
+       0.14501341295319686
+      ],
+      "lead": -0.01117014531083918,
+      "interval": [
+       -0.028962461697648458,
+       0.013514116118964858
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.021018902634884092,
+      "shuffled_middle_95": [
+       -0.031621295073191724,
+       -0.007844558219450242
+      ],
+      "inside": true,
+      "share_at_or_above": 0.9386061393860614,
+      "reading": "not named, inside"
+     },
+     "1-5": {
+      "scores": [
+       0.3071404385996543,
+       0.16220401893573475
+      ],
+      "chance_levels": [
+       0.11378269901314536,
+       0.12980868916965418
+      ],
+      "lead": 0.14493641966391954,
+      "interval": [
+       0.10453805023070724,
+       0.20025368011210815
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.01602599015650892,
+      "shuffled_middle_95": [
+       -0.033160858296917006,
+       0.0027318375389128453
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "3-5": {
+      "scores": [
+       0.1730486755334843,
+       0.16220401893573475
+      ],
+      "chance_levels": [
+       0.12399451031831252,
+       0.12980868916965418
+      ],
+      "lead": 0.010844656597749552,
+      "interval": [
+       -0.019277021899475583,
+       0.04690796746582745
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.005814178851341862,
+      "shuffled_middle_95": [
+       -0.02292962116716125,
+       0.012731983952845681
+      ],
+      "inside": true,
+      "share_at_or_above": 0.0400959904009599,
+      "reading": "not named, inside"
+     },
+     "2-5": {
+      "scores": [
+       0.3042444353028423,
+       0.16220401893573475
+      ],
+      "chance_levels": [
+       0.14383434757871413,
+       0.12980868916965418
+      ],
+      "lead": 0.14204041636710754,
+      "interval": [
+       0.09994939511546501,
+       0.18971869259256913
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.014025658409060173,
+      "shuffled_middle_95": [
+       -0.0013056500576259697,
+       0.030268148552599863
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "4-5": {
+      "scores": [
+       0.18421882084432348,
+       0.16220401893573475
+      ],
+      "chance_levels": [
+       0.14501341295319686,
+       0.12980868916965418
+      ],
+      "lead": 0.022014801908588733,
+      "interval": [
+       -0.006160356882762564,
+       0.05171748891296335
+      ],
+      "rule_names": null,
+      "shuffled_mean": 0.015204723783542233,
+      "shuffled_middle_95": [
+       0.0007696423984225932,
+       0.029878535765284923
+      ],
+      "inside": true,
+      "share_at_or_above": 0.1725827417258274,
+      "reading": "not named, inside"
+     },
+     "1-3": {
+      "scores": [
+       0.3071404385996543,
+       0.1730486755334843
+      ],
+      "chance_levels": [
+       0.11378269901314536,
+       0.12399451031831252
+      ],
+      "lead": 0.13409176306617,
+      "interval": [
+       0.08898875437129129,
+       0.18641557645805865
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.010211811305167061,
+      "shuffled_middle_95": [
+       -0.03145270624620648,
+       0.01108923270862598
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "2-4": {
+      "scores": [
+       0.3042444353028423,
+       0.18421882084432348
+      ],
+      "chance_levels": [
+       0.14383434757871413,
+       0.14501341295319686
+      ],
+      "lead": 0.12002561445851881,
+      "interval": [
+       0.075971304432906,
+       0.16986984291979104
+      ],
+      "rule_names": 2,
+      "shuffled_mean": -0.0011790653744820554,
+      "shuffled_middle_95": [
+       -0.01676015811200292,
+       0.014724991323731307
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     }
+    },
+    "higher_score_habit": {
+     "1-2": {
+      "higher_chance_level_has_higher_score": 9997,
+      "ties": 0,
+      "lead_size_median": 0.030236139550861033,
+      "lead_size_95th_percentile": 0.04292730975131971
+     },
+     "1-4": {
+      "higher_chance_level_has_higher_score": 9988,
+      "ties": 0,
+      "lead_size_median": 0.031462413928793585,
+      "lead_size_95th_percentile": 0.0460678981954048
+     },
+     "2-3": {
+      "higher_chance_level_has_higher_score": 9765,
+      "ties": 0,
+      "lead_size_median": 0.01993771460538364,
+      "lead_size_95th_percentile": 0.035201401693839056
+     },
+     "3-4": {
+      "higher_chance_level_has_higher_score": 9980,
+      "ties": 0,
+      "lead_size_median": 0.0214815032197819,
+      "lead_size_95th_percentile": 0.029932616953096076
+     },
+     "1-5": {
+      "higher_chance_level_has_higher_score": 9564,
+      "ties": 0,
+      "lead_size_median": 0.016406101350637782,
+      "lead_size_95th_percentile": 0.030569039906354498
+     },
+     "3-5": {
+      "higher_chance_level_has_higher_score": 7495,
+      "ties": 0,
+      "lead_size_median": 0.007713958522924953,
+      "lead_size_95th_percentile": 0.02039078523074024
+     },
+     "2-5": {
+      "higher_chance_level_has_higher_score": 9630,
+      "ties": 0,
+      "lead_size_median": 0.013857291042724984,
+      "lead_size_95th_percentile": 0.0272381957404544
+     },
+     "4-5": {
+      "higher_chance_level_has_higher_score": 9802,
+      "ties": 0,
+      "lead_size_median": 0.015124987812745821,
+      "lead_size_95th_percentile": 0.02746520754919541
+     },
+     "1-3": {
+      "higher_chance_level_has_higher_score": 8389,
+      "ties": 0,
+      "lead_size_median": 0.010748401088149333,
+      "lead_size_95th_percentile": 0.027419478203062644
+     },
+     "2-4": {
+      "higher_chance_level_has_higher_score": 5641,
+      "ties": 0,
+      "lead_size_median": 0.005322176520985086,
+      "lead_size_95th_percentile": 0.015962766200918986
+     },
+     "6-7": {
+      "higher_chance_level_has_higher_score": 5025,
+      "ties": 0,
+      "lead_size_median": 0.0076619513859043364,
+      "lead_size_95th_percentile": 0.022221474737777677
+     }
+    }
+   }
+  },
+  {
+   "classifier": "Multinomial naive Bayes",
+   "failures": 174,
+   "failures_by_digit": [
+    3,
+    43,
+    19,
+    23,
+    8,
+    26,
+    4,
+    2,
+    24,
+    22
+   ],
+   "digits_that_count": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9
+   ],
+   "failures_sha256": "6e893d6857b150aadcd30eefceea1422fc68d068e58d3c28f4676e41c9b84a8c",
+   "makers": {
+    "1": {
+     "maker": "Clusters",
+     "form": "separate",
+     "group_sizes": [
+      27,
+      23,
+      22,
+      22,
+      17,
+      16,
+      13,
+      13,
+      11,
+      10
+     ],
+     "list_sha256": "c69fb749b4613acf84516946bbb42271b392fee388b5b5d88e94dfa722ff2905",
+     "real_score": {
+      "paper's score": 0.32257210687960514,
+      "simpler score": 0.41186445208240835
+     },
+     "chance_level": {
+      "paper's score": 0.1142756313461416,
+      "simpler score": 0.12951618667661638
+     }
+    },
+    "2": {
+     "maker": "Cluster tree",
+     "form": "nested",
+     "group_sizes": [
+      134,
+      40,
+      117,
+      17,
+      74,
+      43,
+      24,
+      16,
+      49,
+      25
+     ],
+     "list_sha256": "d0958c459aaeb101c0147efe5e6a45d44bda1748684655cc4d93cde61b6b4d3b",
+     "real_score": {
+      "paper's score": 0.24693100801200868,
+      "simpler score": 0.3642937181157649
+     },
+     "chance_level": {
+      "paper's score": 0.14383009394936222,
+      "simpler score": 0.15136572404006832
+     }
+    },
+    "3": {
+     "maker": "Decision tree, cut once",
+     "form": "separate",
+     "group_sizes": [
+      68,
+      19,
+      18,
+      15,
+      13,
+      9,
+      9,
+      8,
+      8,
+      7
+     ],
+     "list_sha256": "773c5cb86f56afe082a7395c8693665f1b01f05036aae232f28199ed5cd520d7",
+     "real_score": {
+      "paper's score": 0.1658832216509449,
+      "simpler score": 0.19722514859792858
+     },
+     "chance_level": {
+      "paper's score": 0.1263317262097524,
+      "simpler score": 0.13401313200969084
+     }
+    },
+    "4": {
+     "maker": "Decision tree, all nodes",
+     "form": "nested",
+     "group_sizes": [
+      150,
+      137,
+      69,
+      68,
+      42,
+      35,
+      27,
+      26,
+      24,
+      19
+     ],
+     "list_sha256": "a0b9d2cb6bd37242873c994278d2dece55bb724de8e5d78d3fbd9cd34fa3c20c",
+     "real_score": {
+      "paper's score": 0.17243232588475316,
+      "simpler score": 0.2017870350904481
+     },
+     "chance_level": {
+      "paper's score": 0.14260335822870096,
+      "simpler score": 0.1501260863544729
+     }
+    },
+    "5": {
+     "maker": "Conditions",
+     "form": "overlapping",
+     "group_sizes": [
+      41,
+      84,
+      54,
+      34,
+      50,
+      45,
+      44,
+      50,
+      42,
+      57
+     ],
+     "list_sha256": "befcc9d7cd0de449d41778f456582aa2aede8c3d881d4b754e0569fad3e46e4a",
+     "real_score": {
+      "paper's score": 0.16483246299823187,
+      "simpler score": 0.19969668768496354
+     },
+     "chance_level": {
+      "paper's score": 0.1282916278643613,
+      "simpler score": 0.14227947811138053
+     }
+    },
+    "6": {
+     "maker": "Slices by ink",
+     "form": "separate",
+     "group_sizes": [
+      18,
+      18,
+      18,
+      18,
+      17,
+      17,
+      17,
+      17,
+      17,
+      17
+     ],
+     "list_sha256": "e00a807f86a074f184215d97e9384f73682c160634728d89adf31c973d4137e8",
+     "real_score": {
+      "paper's score": 0.1089695761084527,
+      "simpler score": 0.13271248874964042
+     },
+     "chance_level": {
+      "paper's score": 0.10551030711203596,
+      "simpler score": 0.1272515581817447
+     }
+    },
+    "7": {
+     "maker": "Slices by sureness",
+     "form": "separate",
+     "group_sizes": [
+      18,
+      18,
+      18,
+      18,
+      17,
+      17,
+      17,
+      17,
+      17,
+      17
+     ],
+     "list_sha256": "55bdfe279202b2666cf83ed42b7b0694c2df776188ff1a5179a4454c6cb5bd0e",
+     "real_score": {
+      "paper's score": 0.12030008901710672,
+      "simpler score": 0.14012102213078254
+     },
+     "chance_level": {
+      "paper's score": 0.1056431508383188,
+      "simpler score": 0.12735451485208774
+     }
+    }
+   },
+   "paper's score": {
+    "rates": {
+     "1-2": {
+      "tries": 2000,
+      "winners": 857,
+      "percent": 42.85,
+      "exact_95_interval": [
+       0.40668044735177294,
+       0.45052949009829046
+      ],
+      "names_first": 0,
+      "names_second": 857,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": -0.029707703897634084,
+      "mean_half_width": 0.02049793091058253,
+      "half_width_over_1.96_spreads": 1.3978846667216436,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "fd0ea67009989612ecfa893f51c6d0ca691a01f96764afc93790097221c7e6b2"
+     },
+     "1-4": {
+      "tries": 2000,
+      "winners": 175,
+      "percent": 8.75,
+      "exact_95_interval": [
+       0.07547782693716965,
+       0.10074679812457844
+      ],
+      "names_first": 0,
+      "names_second": 175,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": -0.028471014213374758,
+      "mean_half_width": 0.02263598323314612,
+      "half_width_over_1.96_spreads": 1.4362569038104611,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "f579da72c276c320586e2febc1bc994fff005187ab5deacb0536f89eb1502274"
+     },
+     "2-3": {
+      "tries": 2000,
+      "winners": 64,
+      "percent": 3.2,
+      "exact_95_interval": [
+       0.024729285378135478,
+       0.040681319158607475
+      ],
+      "names_first": 64,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.017578211783514916,
+      "mean_half_width": 0.024946658358921837,
+      "half_width_over_1.96_spreads": 1.4114820670055401,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "b2ed72f84822f9fe72884c8d495fa7b973240faad650cb14cff10ac258f59313"
+     },
+     "3-4": {
+      "tries": 2000,
+      "winners": 11,
+      "percent": 0.55,
+      "exact_95_interval": [
+       0.0027486818146324915,
+       0.009819662989899385
+      ],
+      "names_first": 0,
+      "names_second": 11,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.016341522099255587,
+      "mean_half_width": 0.016215409644870917,
+      "half_width_over_1.96_spreads": 1.4565063992426281,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "377d57dda527b78174e86ffd73b193a598035952f9e1a9a2aafca7b839668c64"
+     },
+     "1-5": {
+      "tries": 2000,
+      "winners": 1,
+      "percent": 0.05,
+      "exact_95_interval": [
+       1.2658823868557899e-05,
+       0.0027826398346589305
+      ],
+      "names_first": 1,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.014187342557274251,
+      "mean_half_width": 0.021944863408871994,
+      "half_width_over_1.96_spreads": 1.40585401031376,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "34443c97c93d5f03f2211aa3ef4e490e501fb2379fcbb8189bf75b1c4b3a4df1"
+     },
+     "3-5": {
+      "tries": 2000,
+      "winners": 12,
+      "percent": 0.6,
+      "exact_95_interval": [
+       0.003104016282377326,
+       0.010457313821794989
+      ],
+      "names_first": 12,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.0020578504431550807,
+      "mean_half_width": 0.023031901088760676,
+      "half_width_over_1.96_spreads": 1.423886374517901,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "97f4b87b5928ecea75957cdb0e7ce9ebe6d12cacc9fadc1815085933a6c70616"
+     },
+     "2-5": {
+      "tries": 2000,
+      "winners": 907,
+      "percent": 45.35,
+      "exact_95_interval": [
+       0.43151366423514376,
+       0.4756228563982232
+      ],
+      "names_first": 907,
+      "names_second": 0,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": 0.015520361340359834,
+      "mean_half_width": 0.019731769353206603,
+      "half_width_over_1.96_spreads": 1.4289078931545383,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "34b18181b199ae22a888b8e9745c7dc4b6ac6ed6b66851b4dde1a5fa57032e63"
+     },
+     "4-5": {
+      "tries": 2000,
+      "winners": 475,
+      "percent": 23.75,
+      "exact_95_interval": [
+       0.21899539334740092,
+       0.2567772195695388
+      ],
+      "names_first": 475,
+      "names_second": 0,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": 0.014283671656100505,
+      "mean_half_width": 0.0169713200484211,
+      "half_width_over_1.96_spreads": 1.38824786288698,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "8c956a72426289fe242270505b88501ec6a774fa177cb9f1d13de06c2b8a6771"
+     },
+     "1-3": {
+      "tries": 2000,
+      "winners": 11,
+      "percent": 0.55,
+      "exact_95_interval": [
+       0.0027486818146324915,
+       0.009819662989899385
+      ],
+      "names_first": 0,
+      "names_second": 11,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.01212949211411917,
+      "mean_half_width": 0.026753026857796063,
+      "half_width_over_1.96_spreads": 1.4025896581380364,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "09afd10fbea6f39ce1b430852784879897819362d17e6f00fb1e0766ef53c72e"
+     },
+     "2-4": {
+      "tries": 2000,
+      "winners": 11,
+      "percent": 0.55,
+      "exact_95_interval": [
+       0.0027486818146324915,
+       0.009819662989899385
+      ],
+      "names_first": 11,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.0012366896842593276,
+      "mean_half_width": 0.019867756338524233,
+      "half_width_over_1.96_spreads": 1.4046887722464216,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "131f129dabfb50e9169dbfce15f5d1017ba8ea116f43f9d0a7a79c5a06aeb159"
+     },
+     "6-7": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.0002761387711049336,
+      "mean_half_width": 0.02924044617203677,
+      "half_width_over_1.96_spreads": 1.3816771222399233,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "1-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.00017894221057753552,
+      "mean_half_width": 0.028796009560326474,
+      "half_width_over_1.96_spreads": 1.3584243416712665,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "2-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 7.427816949560029e-05,
+      "mean_half_width": 0.023773932616420638,
+      "half_width_over_1.96_spreads": 1.415325493200985,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "3-twin": {
+      "tries": 2000,
+      "winners": 1,
+      "percent": 0.05,
+      "exact_95_interval": [
+       1.2658823868557899e-05,
+       0.0027826398346589305
+      ],
+      "names_first": 1,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.0001963467458115879,
+      "mean_half_width": 0.028250266950691473,
+      "half_width_over_1.96_spreads": 1.3735612568305315,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "13f9aa57296afa7c0aaac64156e1ee78f69f28a52ef49ea3bf89b4a2145bd792"
+     },
+     "4-twin": {
+      "tries": 2000,
+      "winners": 1,
+      "percent": 0.05,
+      "exact_95_interval": [
+       1.2658823868557899e-05,
+       0.0027826398346589305
+      ],
+      "names_first": 1,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -4.666865157183514e-05,
+      "mean_half_width": 0.01628843642703584,
+      "half_width_over_1.96_spreads": 1.3968761602984756,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "e48da21140cad5f4097d00b3d1f80fde410b3c19658031fb7d56ad2f915ebbac"
+     },
+     "5-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.00011534596439161274,
+      "mean_half_width": 0.017758105889600192,
+      "half_width_over_1.96_spreads": 1.4102861811587164,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     }
+    },
+    "part_a": {
+     "differences_in_chance_level": {
+      "1-2": -0.029554462603220616,
+      "1-4": -0.028327726882559356,
+      "2-3": 0.017498367739609832,
+      "3-4": -0.016271632018948573,
+      "1-5": -0.014015996518219692,
+      "3-5": -0.0019599016546089087,
+      "2-5": 0.015538466085000924,
+      "4-5": 0.014311730364339664,
+      "1-3": -0.012056094863610783,
+      "2-4": 0.0012267357206612595
+     },
+     "rank_correlation": 0.5583242384172624,
+     "winners": 2414,
+     "toward_higher": 2414,
+     "direction_share": 1.0
+    },
+    "real_comparison": {
+     "1-2": {
+      "scores": [
+       0.32257210687960514,
+       0.24693100801200868
+      ],
+      "chance_levels": [
+       0.1142756313461416,
+       0.14383009394936222
+      ],
+      "lead": 0.07564109886759646,
+      "interval": [
+       0.04508004037193322,
+       0.10714497210927024
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.02955446260322027,
+      "shuffled_middle_95": [
+       -0.043878213731709345,
+       -0.01388385014894034
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "1-4": {
+      "scores": [
+       0.32257210687960514,
+       0.17243232588475316
+      ],
+      "chance_levels": [
+       0.1142756313461416,
+       0.14260335822870096
+      ],
+      "lead": 0.15013978099485198,
+      "interval": [
+       0.10984294654661729,
+       0.18775805503274937
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.028327726882559665,
+      "shuffled_middle_95": [
+       -0.04319282637647244,
+       -0.011680071980111761
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "2-3": {
+      "scores": [
+       0.24693100801200868,
+       0.1658832216509449
+      ],
+      "chance_levels": [
+       0.14383009394936222,
+       0.1263317262097524
+      ],
+      "lead": 0.08104778636106377,
+      "interval": [
+       0.03268847250012001,
+       0.10575400065771204
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.017498367739609107,
+      "shuffled_middle_95": [
+       -0.000729963656554229,
+       0.035303097875709184
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "3-4": {
+      "scores": [
+       0.1658832216509449,
+       0.17243232588475316
+      ],
+      "chance_levels": [
+       0.1263317262097524,
+       0.14260335822870096
+      ],
+      "lead": -0.006549104233808251,
+      "interval": [
+       -0.01575620112088552,
+       0.023396851372343232
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.016271632018948507,
+      "shuffled_middle_95": [
+       -0.02623558602760103,
+       -0.004027982549176629
+      ],
+      "inside": true,
+      "share_at_or_above": 0.9433056694330567,
+      "reading": "not named, inside"
+     },
+     "1-5": {
+      "scores": [
+       0.32257210687960514,
+       0.16483246299823187
+      ],
+      "chance_levels": [
+       0.1142756313461416,
+       0.1282916278643613
+      ],
+      "lead": 0.15773964388137326,
+      "interval": [
+       0.11861746284144542,
+       0.19680082242192767
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.01401599651821976,
+      "shuffled_middle_95": [
+       -0.029175693408829903,
+       0.002691037879908594
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "3-5": {
+      "scores": [
+       0.1658832216509449,
+       0.16483246299823187
+      ],
+      "chance_levels": [
+       0.1263317262097524,
+       0.1282916278643613
+      ],
+      "lead": 0.0010507586527130353,
+      "interval": [
+       -0.01702822938279838,
+       0.04208629600446123
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.0019599016546086,
+      "shuffled_middle_95": [
+       -0.01766762044565149,
+       0.015734186235959555
+      ],
+      "inside": true,
+      "share_at_or_above": 0.3447655234476552,
+      "reading": "not named, inside"
+     },
+     "2-5": {
+      "scores": [
+       0.24693100801200868,
+       0.16483246299823187
+      ],
+      "chance_levels": [
+       0.14383009394936222,
+       0.1282916278643613
+      ],
+      "lead": 0.08209854501377681,
+      "interval": [
+       0.05216912253251582,
+       0.11089724804741166
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.015538466085000507,
+      "shuffled_middle_95": [
+       0.002436946409093332,
+       0.030615644462633033
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "4-5": {
+      "scores": [
+       0.17243232588475316,
+       0.16483246299823187
+      ],
+      "chance_levels": [
+       0.14260335822870096,
+       0.1282916278643613
+      ],
+      "lead": 0.007599862886521286,
+      "interval": [
+       -0.011208689819667196,
+       0.030279870395290846
+      ],
+      "rule_names": null,
+      "shuffled_mean": 0.014311730364339905,
+      "shuffled_middle_95": [
+       0.0022738626716796414,
+       0.02623801234466196
+      ],
+      "inside": true,
+      "share_at_or_above": 0.8684131586841316,
+      "reading": "not named, inside"
+     },
+     "1-3": {
+      "scores": [
+       0.32257210687960514,
+       0.1658832216509449
+      ],
+      "chance_levels": [
+       0.1142756313461416,
+       0.1263317262097524
+      ],
+      "lead": 0.15668888522866023,
+      "interval": [
+       0.10090400918045736,
+       0.18839288132520912
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.012056094863611158,
+      "shuffled_middle_95": [
+       -0.0317610810894482,
+       0.007274763613443914
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "2-4": {
+      "scores": [
+       0.24693100801200868,
+       0.17243232588475316
+      ],
+      "chance_levels": [
+       0.14383009394936222,
+       0.14260335822870096
+      ],
+      "lead": 0.07449868212725552,
+      "interval": [
+       0.04182268914469269,
+       0.10281508014261259
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.0012267357206606024,
+      "shuffled_middle_95": [
+       -0.011465515187450852,
+       0.016051120555493473
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     }
+    },
+    "higher_score_habit": {
+     "1-2": {
+      "higher_chance_level_has_higher_score": 9996,
+      "ties": 0,
+      "lead_size_median": 0.029746142656046352,
+      "lead_size_95th_percentile": 0.04171389102921996
+     },
+     "1-4": {
+      "higher_chance_level_has_higher_score": 9988,
+      "ties": 0,
+      "lead_size_median": 0.028675999289800108,
+      "lead_size_95th_percentile": 0.04101063656533402
+     },
+     "2-3": {
+      "higher_chance_level_has_higher_score": 9707,
+      "ties": 0,
+      "lead_size_median": 0.017601829298028913,
+      "lead_size_95th_percentile": 0.03227109128116241
+     },
+     "3-4": {
+      "higher_chance_level_has_higher_score": 9940,
+      "ties": 0,
+      "lead_size_median": 0.01666275561419408,
+      "lead_size_95th_percentile": 0.024956495169279874
+     },
+     "1-5": {
+      "higher_chance_level_has_higher_score": 9514,
+      "ties": 0,
+      "lead_size_median": 0.014277093114002826,
+      "lead_size_95th_percentile": 0.02682454148614172
+     },
+     "3-5": {
+      "higher_chance_level_has_higher_score": 6106,
+      "ties": 0,
+      "lead_size_median": 0.005985481609975925,
+      "lead_size_95th_percentile": 0.016958309514624903
+     },
+     "2-5": {
+      "higher_chance_level_has_higher_score": 9898,
+      "ties": 0,
+      "lead_size_median": 0.01520773148518327,
+      "lead_size_95th_percentile": 0.027996051333210113
+     },
+     "4-5": {
+      "higher_chance_level_has_higher_score": 9903,
+      "ties": 0,
+      "lead_size_median": 0.014328947971805867,
+      "lead_size_95th_percentile": 0.024269442923610714
+     },
+     "1-3": {
+      "higher_chance_level_has_higher_score": 8912,
+      "ties": 0,
+      "lead_size_median": 0.012354915845151901,
+      "lead_size_95th_percentile": 0.028452228019913706
+     },
+     "2-4": {
+      "higher_chance_level_has_higher_score": 5472,
+      "ties": 0,
+      "lead_size_median": 0.004579815177542398,
+      "lead_size_95th_percentile": 0.014426724709155025
+     },
+     "6-7": {
+      "higher_chance_level_has_higher_score": 5103,
+      "ties": 0,
+      "lead_size_median": 0.0069856349799156045,
+      "lead_size_95th_percentile": 0.02108330761304387
+     }
+    }
+   },
+   "simpler score": {
+    "rates": {
+     "1-2": {
+      "tries": 2000,
+      "winners": 4,
+      "percent": 0.2,
+      "exact_95_interval": [
+       0.0005451931252109996,
+       0.005112808605346186
+      ],
+      "names_first": 0,
+      "names_second": 4,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.022067738369684526,
+      "mean_half_width": 0.029181871588185637,
+      "half_width_over_1.96_spreads": 1.473476699287496,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "3eb26ae7b7d9bfa3fb62b04c74cc9932fc553e6e1156293b9636f9689231538f"
+     },
+     "1-4": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.020802661476395756,
+      "mean_half_width": 0.035594341146870975,
+      "half_width_over_1.96_spreads": 1.512314926775409,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "2-3": {
+      "tries": 2000,
+      "winners": 2,
+      "percent": 0.1,
+      "exact_95_interval": [
+       0.00012112759055682986,
+       0.0036076285698284916
+      ],
+      "names_first": 2,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.01739179559733018,
+      "mean_half_width": 0.03626998830347867,
+      "half_width_over_1.96_spreads": 1.5147643651296396,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "3e9962f8fafdcc4b66d3a794ec8e1f6e963b121a3bcc6f93063a73ee11c35452"
+     },
+     "3-4": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.016126718704041414,
+      "mean_half_width": 0.024565787779646808,
+      "half_width_over_1.96_spreads": 1.5862859702348495,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "1-5": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.01307449169130879,
+      "mean_half_width": 0.03365897381482621,
+      "half_width_over_1.96_spreads": 1.4903992474626366,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "3-5": {
+      "tries": 2000,
+      "winners": 1,
+      "percent": 0.05,
+      "exact_95_interval": [
+       1.2658823868557899e-05,
+       0.0027826398346589305
+      ],
+      "names_first": 1,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.008398548918954443,
+      "mean_half_width": 0.034209926839272965,
+      "half_width_over_1.96_spreads": 1.5398999971931093,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6de7c047ec1d0e610aa87a2717908d2e4c242aa31307ee1007c90f4573ef5333"
+     },
+     "2-5": {
+      "tries": 2000,
+      "winners": 52,
+      "percent": 2.6,
+      "exact_95_interval": [
+       0.019477617245196976,
+       0.033957034721606806
+      ],
+      "names_first": 52,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.008993246678375737,
+      "mean_half_width": 0.028363227537982504,
+      "half_width_over_1.96_spreads": 1.4654185030824824,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "de97708c01ada15886597334979bec9763af22f4d0ac80ad266944ca196448c6"
+     },
+     "4-5": {
+      "tries": 2000,
+      "winners": 10,
+      "percent": 0.5,
+      "exact_95_interval": [
+       0.0024002197556657716,
+       0.009175895070019759
+      ],
+      "names_first": 10,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.007728169785086967,
+      "mean_half_width": 0.027790033601387324,
+      "half_width_over_1.96_spreads": 1.4663133924496983,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "1c1b15c7887bd4c705eeb241cb1a3c31da5044bf0651b9ef81626541b420e1c6"
+     },
+     "1-3": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.004675942772354345,
+      "mean_half_width": 0.04076348459284078,
+      "half_width_over_1.96_spreads": 1.529515593159542,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "2-4": {
+      "tries": 2000,
+      "winners": 2,
+      "percent": 0.1,
+      "exact_95_interval": [
+       0.00012112759055682986,
+       0.0036076285698284916
+      ],
+      "names_first": 2,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.0012650768932887702,
+      "mean_half_width": 0.030653096112824844,
+      "half_width_over_1.96_spreads": 1.479016895936815,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "34b9251d14bce3a7741296a1f5a432cb3e54a0933e38a41d3de4799aa4d1851e"
+     },
+     "6-7": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.0005010198425658035,
+      "mean_half_width": 0.04153356436070929,
+      "half_width_over_1.96_spreads": 1.4017188291537963,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "1-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.0002856667652422975,
+      "mean_half_width": 0.04208172131230789,
+      "half_width_over_1.96_spreads": 1.4287745023879428,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "2-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -9.552164967414461e-05,
+      "mean_half_width": 0.03439112713639176,
+      "half_width_over_1.96_spreads": 1.4984259256055663,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "3-twin": {
+      "tries": 2000,
+      "winners": 1,
+      "percent": 0.05,
+      "exact_95_interval": [
+       1.2658823868557899e-05,
+       0.0027826398346589305
+      ],
+      "names_first": 1,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.00048381963221025016,
+      "mean_half_width": 0.042519091365401766,
+      "half_width_over_1.96_spreads": 1.50854094097161,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "13f9aa57296afa7c0aaac64156e1ee78f69f28a52ef49ea3bf89b4a2145bd792"
+     },
+     "4-twin": {
+      "tries": 2000,
+      "winners": 1,
+      "percent": 0.05,
+      "exact_95_interval": [
+       1.2658823868557899e-05,
+       0.0027826398346589305
+      ],
+      "names_first": 1,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -9.106548697739928e-05,
+      "mean_half_width": 0.030891338913585344,
+      "half_width_over_1.96_spreads": 1.5193924999500006,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "e48da21140cad5f4097d00b3d1f80fde410b3c19658031fb7d56ad2f915ebbac"
+     },
+     "5-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.00012762351821336585,
+      "mean_half_width": 0.025939002887517795,
+      "half_width_over_1.96_spreads": 1.382025882885198,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     }
+    },
+    "part_a": {
+     "differences_in_chance_level": {
+      "1-2": -0.021849537363451937,
+      "1-4": -0.020609899677856508,
+      "2-3": 0.01735259203037748,
+      "3-4": -0.01611295434478205,
+      "1-5": -0.012763291434764151,
+      "3-5": -0.008266346101689692,
+      "2-5": 0.009086245928687786,
+      "4-5": 0.007846608243092357,
+      "1-3": -0.004496945333074459,
+      "2-4": 0.0012396376855954294
+     },
+     "rank_correlation": -0.08782652573448144,
+     "winners": 0,
+     "toward_higher": 0,
+     "direction_share": null
+    },
+    "real_comparison": {
+     "1-2": {
+      "scores": [
+       0.41186445208240835,
+       0.3642937181157649
+      ],
+      "chance_levels": [
+       0.12951618667661638,
+       0.15136572404006832
+      ],
+      "lead": 0.047570733966643464,
+      "interval": [
+       0.0011134962295889356,
+       0.10030030600453266
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.021849537363451303,
+      "shuffled_middle_95": [
+       -0.04047644176426918,
+       -0.0007692300017404759
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "1-4": {
+      "scores": [
+       0.41186445208240835,
+       0.2017870350904481
+      ],
+      "chance_levels": [
+       0.12951618667661638,
+       0.1501260863544729
+      ],
+      "lead": 0.21007741699196025,
+      "interval": [
+       0.14648680933275685,
+       0.2745630812252762
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.020609899677856452,
+      "shuffled_middle_95": [
+       -0.043430360954022085,
+       0.0039622650664102544
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "2-3": {
+      "scores": [
+       0.3642937181157649,
+       0.19722514859792858
+      ],
+      "chance_levels": [
+       0.15136572404006832,
+       0.13401313200969084
+      ],
+      "lead": 0.1670685695178363,
+      "interval": [
+       0.08885369660443941,
+       0.20318888418413464
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.017352592030377447,
+      "shuffled_middle_95": [
+       -0.0071650380018704616,
+       0.04078850546850939
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "3-4": {
+      "scores": [
+       0.19722514859792858,
+       0.2017870350904481
+      ],
+      "chance_levels": [
+       0.13401313200969084,
+       0.1501260863544729
+      ],
+      "lead": -0.004561886492519512,
+      "interval": [
+       -0.021719817109883823,
+       0.049819354220872955
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.016112954344782597,
+      "shuffled_middle_95": [
+       -0.030204482352811455,
+       0.0010277308634665827
+      ],
+      "inside": true,
+      "share_at_or_above": 0.9149085091490851,
+      "reading": "not named, inside"
+     },
+     "1-5": {
+      "scores": [
+       0.41186445208240835,
+       0.19969668768496354
+      ],
+      "chance_levels": [
+       0.12951618667661638,
+       0.14227947811138053
+      ],
+      "lead": 0.2121677643974448,
+      "interval": [
+       0.15742284572322393,
+       0.2781186567767505
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.012763291434762977,
+      "shuffled_middle_95": [
+       -0.034626325532608256,
+       0.011406964956895716
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "3-5": {
+      "scores": [
+       0.19722514859792858,
+       0.19969668768496354
+      ],
+      "chance_levels": [
+       0.13401313200969084,
+       0.14227947811138053
+      ],
+      "lead": -0.0024715390870349574,
+      "interval": [
+       -0.029221249624154153,
+       0.067739269905959
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.00826634610168912,
+      "shuffled_middle_95": [
+       -0.029906796350808208,
+       0.015727490316320217
+      ],
+      "inside": true,
+      "share_at_or_above": 0.7056294370562943,
+      "reading": "not named, inside"
+     },
+     "2-5": {
+      "scores": [
+       0.3642937181157649,
+       0.19969668768496354
+      ],
+      "chance_levels": [
+       0.15136572404006832,
+       0.14227947811138053
+      ],
+      "lead": 0.16459703043080134,
+      "interval": [
+       0.11458400732665917,
+       0.21684929018879648
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.009086245928688326,
+      "shuffled_middle_95": [
+       -0.009403427680211168,
+       0.029355892157247935
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "4-5": {
+      "scores": [
+       0.2017870350904481,
+       0.19969668768496354
+      ],
+      "chance_levels": [
+       0.1501260863544729,
+       0.14227947811138053
+      ],
+      "lead": 0.002090347405484555,
+      "interval": [
+       -0.030711536510513247,
+       0.04469469795226323
+      ],
+      "rule_names": null,
+      "shuffled_mean": 0.007846608243093476,
+      "shuffled_middle_95": [
+       -0.01073891180380428,
+       0.027097363298115577
+      ],
+      "inside": true,
+      "share_at_or_above": 0.7295270472952705,
+      "reading": "not named, inside"
+     },
+     "1-3": {
+      "scores": [
+       0.41186445208240835,
+       0.19722514859792858
+      ],
+      "chance_levels": [
+       0.12951618667661638,
+       0.13401313200969084
+      ],
+      "lead": 0.21463930348447977,
+      "interval": [
+       0.12821288771784772,
+       0.2642693188435465
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.004496945333073855,
+      "shuffled_middle_95": [
+       -0.03186718315834152,
+       0.022950836949304786
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "2-4": {
+      "scores": [
+       0.3642937181157649,
+       0.2017870350904481
+      ],
+      "chance_levels": [
+       0.15136572404006832,
+       0.1501260863544729
+      ],
+      "lead": 0.1625066830253168,
+      "interval": [
+       0.10541091367556257,
+       0.21205108317614516
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.00123963768559485,
+      "shuffled_middle_95": [
+       -0.018462084903092577,
+       0.021736756295564635
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     }
+    },
+    "higher_score_habit": {
+     "1-2": {
+      "higher_chance_level_has_higher_score": 9782,
+      "ties": 0,
+      "lead_size_median": 0.022309569091647496,
+      "lead_size_95th_percentile": 0.03774507221468305
+     },
+     "1-4": {
+      "higher_chance_level_has_higher_score": 9532,
+      "ties": 0,
+      "lead_size_median": 0.020970426728698158,
+      "lead_size_95th_percentile": 0.039522037634290734
+     },
+     "2-3": {
+      "higher_chance_level_has_higher_score": 9212,
+      "ties": 0,
+      "lead_size_median": 0.017704988742796635,
+      "lead_size_95th_percentile": 0.037102027940628696
+     },
+     "3-4": {
+      "higher_chance_level_has_higher_score": 9678,
+      "ties": 0,
+      "lead_size_median": 0.016747295493860018,
+      "lead_size_95th_percentile": 0.028124177093481043
+     },
+     "1-5": {
+      "higher_chance_level_has_higher_score": 8698,
+      "ties": 0,
+      "lead_size_median": 0.013553944420224763,
+      "lead_size_95th_percentile": 0.03124132428645504
+     },
+     "3-5": {
+      "higher_chance_level_has_higher_score": 7721,
+      "ties": 0,
+      "lead_size_median": 0.010431453684813977,
+      "lead_size_95th_percentile": 0.026847679952277857
+     },
+     "2-5": {
+      "higher_chance_level_has_higher_score": 8273,
+      "ties": 0,
+      "lead_size_median": 0.00941974857208179,
+      "lead_size_95th_percentile": 0.025762805465059536
+     },
+     "4-5": {
+      "higher_chance_level_has_higher_score": 7996,
+      "ties": 0,
+      "lead_size_median": 0.008573165929099416,
+      "lead_size_95th_percentile": 0.023780238583171742
+     },
+     "1-3": {
+      "higher_chance_level_has_higher_score": 6260,
+      "ties": 0,
+      "lead_size_median": 0.009790014744123873,
+      "lead_size_95th_percentile": 0.02871028412572455
+     },
+     "2-4": {
+      "higher_chance_level_has_higher_score": 5393,
+      "ties": 0,
+      "lead_size_median": 0.006780535777087357,
+      "lead_size_95th_percentile": 0.02010787956148509
+     },
+     "6-7": {
+      "higher_chance_level_has_higher_score": 5038,
+      "ties": 1,
+      "lead_size_median": 0.009956461413829241,
+      "lead_size_95th_percentile": 0.02945933172177841
+     }
+    }
+   }
+  },
+  {
+   "classifier": "Linear discriminant analysis",
+   "failures": 88,
+   "failures_by_digit": [
+    1,
+    13,
+    7,
+    12,
+    8,
+    8,
+    3,
+    5,
+    17,
+    14
+   ],
+   "digits_that_count": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "failures_sha256": "ab50f380cb41941f690093f7c6c37fb3e85a605b0af12520d54e13e6862490c5",
+   "makers": {
+    "1": {
+     "maker": "Clusters",
+     "form": "separate",
+     "group_sizes": [
+      12,
+      12,
+      11,
+      11,
+      10,
+      10,
+      7,
+      7,
+      5,
+      3
+     ],
+     "list_sha256": "d8a6335e537910270c162d0da9d0f209f9e30e889354cbe93342556a5b99d9ae",
+     "real_score": {
+      "paper's score": 0.22209215165639312,
+      "simpler score": 0.3014679356591121
+     },
+     "chance_level": {
+      "paper's score": 0.133406113246311,
+      "simpler score": 0.16277850732656143
+     }
+    },
+    "2": {
+     "maker": "Cluster tree",
+     "form": "nested",
+     "group_sizes": [
+      46,
+      42,
+      32,
+      14,
+      23,
+      22,
+      19,
+      10,
+      8,
+      6
+     ],
+     "list_sha256": "7a09e8fba8729c8772764e5f941d9a40def5737eb8cc54fe064a78ac08374c10",
+     "real_score": {
+      "paper's score": 0.22894816849463343,
+      "simpler score": 0.2857219985896457
+     },
+     "chance_level": {
+      "paper's score": 0.14621698229992908,
+      "simpler score": 0.16351569481495093
+     }
+    },
+    "3": {
+     "maker": "Decision tree, cut once",
+     "form": "separate",
+     "group_sizes": [
+      16,
+      15,
+      12,
+      11,
+      7,
+      6,
+      6,
+      5,
+      5,
+      5
+     ],
+     "list_sha256": "f7ea145a16229e6e04090d595ab7591ca15adb808fab8180ee35e52f9a7366a5",
+     "real_score": {
+      "paper's score": 0.17738177637993813,
+      "simpler score": 0.21575854700854702
+     },
+     "chance_level": {
+      "paper's score": 0.1366179602289938,
+      "simpler score": 0.1618054603444043
+     }
+    },
+    "4": {
+     "maker": "Decision tree, all nodes",
+     "form": "nested",
+     "group_sizes": [
+      56,
+      39,
+      32,
+      28,
+      21,
+      21,
+      17,
+      16,
+      15,
+      12
+     ],
+     "list_sha256": "5252a933603dab85f108ebd7a74e5fc43741de7f98a988cbbd509a70ef708824",
+     "real_score": {
+      "paper's score": 0.18065792161735883,
+      "simpler score": 0.2056426082730838
+     },
+     "chance_level": {
+      "paper's score": 0.1429048494313387,
+      "simpler score": 0.15981525997532486
+     }
+    },
+    "5": {
+     "maker": "Conditions",
+     "form": "overlapping",
+     "group_sizes": [
+      34,
+      20,
+      21,
+      33,
+      22,
+      22,
+      20,
+      23,
+      24,
+      23
+     ],
+     "list_sha256": "7bf886ba692d8caff9a1abccdecd3a501d9c04e967eefb488e540abf0ecadac2",
+     "real_score": {
+      "paper's score": 0.13505677123622617,
+      "simpler score": 0.1573273618138636
+     },
+     "chance_level": {
+      "paper's score": 0.13454843439035705,
+      "simpler score": 0.15498811071361465
+     }
+    },
+    "6": {
+     "maker": "Slices by ink",
+     "form": "separate",
+     "group_sizes": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8,
+      8
+     ],
+     "list_sha256": "0ff3450c874072d8c182b234dfa73de5bb53be5553dc254caa9ff19dd9ca71c5",
+     "real_score": {
+      "paper's score": 0.14157531448814342,
+      "simpler score": 0.19868125295756875
+     },
+     "chance_level": {
+      "paper's score": 0.12633503573166316,
+      "simpler score": 0.1617796892148104
+     }
+    },
+    "7": {
+     "maker": "Slices by sureness",
+     "form": "separate",
+     "group_sizes": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8,
+      8
+     ],
+     "list_sha256": "8d4bb210df04850cd8d77f3c72e79f08caa85d75497842a70167f671bc287d72",
+     "real_score": {
+      "paper's score": 0.12176793436826332,
+      "simpler score": 0.1556119684409158
+     },
+     "chance_level": {
+      "paper's score": 0.12600119277886887,
+      "simpler score": 0.16155911935322115
+     }
+    }
+   },
+   "paper's score": {
+    "rates": {
+     "1-2": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.012808700708873669,
+      "mean_half_width": 0.03233299814027299,
+      "half_width_over_1.96_spreads": 1.354790915371618,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "1-4": {
+      "tries": 2000,
+      "winners": 5,
+      "percent": 0.25,
+      "exact_95_interval": [
+       0.0008122259751939099,
+       0.005824445334518481
+      ],
+      "names_first": 5,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.009625838916291382,
+      "mean_half_width": 0.034335006112216016,
+      "half_width_over_1.96_spreads": 1.3349257572146114,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "dc5269d7e93a7e988e9c3dec2cdc9002abb246a66ee59ab8441f0d611a3c5771"
+     },
+     "2-3": {
+      "tries": 2000,
+      "winners": 1,
+      "percent": 0.05,
+      "exact_95_interval": [
+       1.2658823868557899e-05,
+       0.0027826398346589305
+      ],
+      "names_first": 0,
+      "names_second": 1,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.009505939940998477,
+      "mean_half_width": 0.03533110371584283,
+      "half_width_over_1.96_spreads": 1.3381121671410003,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "94243dd7d1a4fc01ac18948d76effac9f93a57bd808fdd634e8bb7331771ef0c"
+     },
+     "3-4": {
+      "tries": 2000,
+      "winners": 20,
+      "percent": 1.0,
+      "exact_95_interval": [
+       0.006118657542743467,
+       0.01540212578355999
+      ],
+      "names_first": 20,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.00632307814841619,
+      "mean_half_width": 0.0245014498404053,
+      "half_width_over_1.96_spreads": 1.4226236697013324,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "0043e94a017a3640d2dcab9f70a041afcd50db1fb44dc25dff1d1d3abb23befc"
+     },
+     "1-5": {
+      "tries": 2000,
+      "winners": 85,
+      "percent": 4.25,
+      "exact_95_interval": [
+       0.034086074593150856,
+       0.052285913242374187
+      ],
+      "names_first": 85,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": -0.00125589313548661,
+      "mean_half_width": 0.033913408216972155,
+      "half_width_over_1.96_spreads": 1.3728099108878038,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "9b4dcad8c9f8d76892e00b310c62c2133db057c1d817a01f81121461aca5575c"
+     },
+     "3-5": {
+      "tries": 2000,
+      "winners": 157,
+      "percent": 7.85,
+      "exact_95_interval": [
+       0.06708725791425982,
+       0.0911656962076317
+      ],
+      "names_first": 157,
+      "names_second": 0,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": 0.0020468676323885816,
+      "mean_half_width": 0.034105339468899765,
+      "half_width_over_1.96_spreads": 1.3121464773548062,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "ed868bf1e16513b79b7220a2186df6f7bbfc1d492d2c368bb041df5d145d1722"
+     },
+     "2-5": {
+      "tries": 2000,
+      "winners": 171,
+      "percent": 8.55,
+      "exact_95_interval": [
+       0.0736096478366675,
+       0.09862124419071042
+      ],
+      "names_first": 171,
+      "names_second": 0,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": 0.01155280757338706,
+      "mean_half_width": 0.02843661624327007,
+      "half_width_over_1.96_spreads": 1.3542634495987547,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "88cdedb4639bec324ae5be7e4ab937676baf7832729284ca927e2a2371638ef4"
+     },
+     "4-5": {
+      "tries": 2000,
+      "winners": 28,
+      "percent": 1.4,
+      "exact_95_interval": [
+       0.009322520088783644,
+       0.02017075123179484
+      ],
+      "names_first": 28,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.008369945780804773,
+      "mean_half_width": 0.027164652602378537,
+      "half_width_over_1.96_spreads": 1.304891173289055,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "caa76c1a8de88e4856435b96d829d066cb4bd9ee941a044ec90404a478f7d7ef"
+     },
+     "1-3": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.0033027607678751915,
+      "mean_half_width": 0.03930494981087073,
+      "half_width_over_1.96_spreads": 1.3246245618775012,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "2-4": {
+      "tries": 2000,
+      "winners": 7,
+      "percent": 0.35,
+      "exact_95_interval": [
+       0.0014083038325025403,
+       0.007197961714657974
+      ],
+      "names_first": 7,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.003182861792582287,
+      "mean_half_width": 0.029091792862531156,
+      "half_width_over_1.96_spreads": 1.304766220105078,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "30a72e5283e69523803148513d0d604416c0a3f0eefefccbaa9203a3b685ea4c"
+     },
+     "6-7": {
+      "tries": 2000,
+      "winners": 2,
+      "percent": 0.1,
+      "exact_95_interval": [
+       0.00012112759055682986,
+       0.0036076285698284916
+      ],
+      "names_first": 1,
+      "names_second": 1,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.0003861731166057284,
+      "mean_half_width": 0.042782417501293635,
+      "half_width_over_1.96_spreads": 1.3873735614829281,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "d00c3249238a4526f757c8288751b2e0f503316264d4d988e3aff04ced7e0017"
+     },
+     "1-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.0004912467489576981,
+      "mean_half_width": 0.04073461090133262,
+      "half_width_over_1.96_spreads": 1.330368078129298,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "2-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.0003017325204150204,
+      "mean_half_width": 0.03338796464313563,
+      "half_width_over_1.96_spreads": 1.2983201496119832,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "3-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.00013588123132878682,
+      "mean_half_width": 0.04022101848136296,
+      "half_width_over_1.96_spreads": 1.3191282163643088,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "4-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.0003493634921067535,
+      "mean_half_width": 0.028626020586467307,
+      "half_width_over_1.96_spreads": 1.2855042380359398,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "5-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 1.0943370120295032e-05,
+      "mean_half_width": 0.025712391117876543,
+      "half_width_over_1.96_spreads": 1.353017113534937,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     }
+    },
+    "part_a": {
+     "differences_in_chance_level": {
+      "1-2": -0.012810869053618085,
+      "1-4": -0.009498736185027695,
+      "2-3": 0.00959902207093527,
+      "3-4": -0.006286889202344881,
+      "1-5": -0.0011423211440460546,
+      "3-5": 0.00206952583863676,
+      "2-5": 0.01166854790957203,
+      "4-5": 0.00835641504098164,
+      "1-3": -0.0032118469826828144,
+      "2-4": 0.0033121328685903895
+     },
+     "rank_correlation": -0.2796365500928297,
+     "winners": 328,
+     "toward_higher": 328,
+     "direction_share": 1.0
+    },
+    "real_comparison": {
+     "1-2": {
+      "scores": [
+       0.22209215165639312,
+       0.22894816849463343
+      ],
+      "chance_levels": [
+       0.133406113246311,
+       0.14621698229992908
+      ],
+      "lead": -0.006856016838240303,
+      "interval": [
+       -0.04180231427910265,
+       0.05616871085138005
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.012810869053618222,
+      "shuffled_middle_95": [
+       -0.03583373019426547,
+       0.011236169543717613
+      ],
+      "inside": true,
+      "share_at_or_above": 0.6985301469853015,
+      "reading": "not named, inside"
+     },
+     "1-4": {
+      "scores": [
+       0.22209215165639312,
+       0.18065792161735883
+      ],
+      "chance_levels": [
+       0.133406113246311,
+       0.1429048494313387
+      ],
+      "lead": 0.04143423003903429,
+      "interval": [
+       0.005029246402127969,
+       0.09945228371679894
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.009498736185028174,
+      "shuffled_middle_95": [
+       -0.033923342526389656,
+       0.017109486042549655
+      ],
+      "inside": false,
+      "share_at_or_above": 0.00019998000199980003,
+      "reading": "named, and outside"
+     },
+     "2-3": {
+      "scores": [
+       0.22894816849463343,
+       0.17738177637993813
+      ],
+      "chance_levels": [
+       0.14621698229992908,
+       0.1366179602289938
+      ],
+      "lead": 0.0515663921146953,
+      "interval": [
+       -0.013584734444499435,
+       0.08215080123944758
+      ],
+      "rule_names": null,
+      "shuffled_mean": 0.00959902207093468,
+      "shuffled_middle_95": [
+       -0.01718110997713236,
+       0.036098843246095705
+      ],
+      "inside": false,
+      "share_at_or_above": 0.0004999500049995,
+      "reading": "not named, outside"
+     },
+     "3-4": {
+      "scores": [
+       0.17738177637993813,
+       0.18065792161735883
+      ],
+      "chance_levels": [
+       0.1366179602289938,
+       0.1429048494313387
+      ],
+      "lead": -0.0032761452374207023,
+      "interval": [
+       -0.022356786313423967,
+       0.041382473917736716
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.006286889202344632,
+      "shuffled_middle_95": [
+       -0.02275090717728574,
+       0.01165970104877445
+      ],
+      "inside": true,
+      "share_at_or_above": 0.6475352464753524,
+      "reading": "not named, inside"
+     },
+     "1-5": {
+      "scores": [
+       0.22209215165639312,
+       0.13505677123622617
+      ],
+      "chance_levels": [
+       0.133406113246311,
+       0.13454843439035705
+      ],
+      "lead": 0.08703538042016695,
+      "interval": [
+       0.05171170665160281,
+       0.13874549313888995
+      ],
+      "rule_names": 1,
+      "shuffled_mean": -0.001142321144046308,
+      "shuffled_middle_95": [
+       -0.024675293319911647,
+       0.024679319538455265
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "3-5": {
+      "scores": [
+       0.17738177637993813,
+       0.13505677123622617
+      ],
+      "chance_levels": [
+       0.1366179602289938,
+       0.13454843439035705
+      ],
+      "lead": 0.04232500514371196,
+      "interval": [
+       0.010522274684757773,
+       0.09330462346487356
+      ],
+      "rule_names": 3,
+      "shuffled_mean": 0.0020695258386372343,
+      "shuffled_middle_95": [
+       -0.0218506502370732,
+       0.028828278621669194
+      ],
+      "inside": false,
+      "share_at_or_above": 0.0025997400259974,
+      "reading": "named, and outside"
+     },
+     "2-5": {
+      "scores": [
+       0.22894816849463343,
+       0.13505677123622617
+      ],
+      "chance_levels": [
+       0.14621698229992908,
+       0.13454843439035705
+      ],
+      "lead": 0.09389139725840726,
+      "interval": [
+       0.04966998358149747,
+       0.1254460154095042
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.011668547909571914,
+      "shuffled_middle_95": [
+       -0.009095521591250731,
+       0.03353213031105871
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "4-5": {
+      "scores": [
+       0.18065792161735883,
+       0.13505677123622617
+      ],
+      "chance_levels": [
+       0.1429048494313387,
+       0.13454843439035705
+      ],
+      "lead": 0.04560115038113266,
+      "interval": [
+       0.011883832848884302,
+       0.06945797365323325
+      ],
+      "rule_names": 4,
+      "shuffled_mean": 0.008356415040981866,
+      "shuffled_middle_95": [
+       -0.012355268483663702,
+       0.029874820636621145
+      ],
+      "inside": false,
+      "share_at_or_above": 0.00039996000399960006,
+      "reading": "named, and outside"
+     },
+     "1-3": {
+      "scores": [
+       0.22209215165639312,
+       0.17738177637993813
+      ],
+      "chance_levels": [
+       0.133406113246311,
+       0.1366179602289938
+      ],
+      "lead": 0.044710375276454994,
+      "interval": [
+       -0.011512409768087352,
+       0.09568595462952084
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.003211846982683542,
+      "shuffled_middle_95": [
+       -0.03238348094824024,
+       0.02662002548636612
+      ],
+      "inside": false,
+      "share_at_or_above": 0.0011998800119988001,
+      "reading": "not named, outside"
+     },
+     "2-4": {
+      "scores": [
+       0.22894816849463343,
+       0.18065792161735883
+      ],
+      "chance_levels": [
+       0.14621698229992908,
+       0.1429048494313387
+      ],
+      "lead": 0.048290246877274595,
+      "interval": [
+       0.005863507744875809,
+       0.08869651882356656
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.003312132868590048,
+      "shuffled_middle_95": [
+       -0.018527559744550528,
+       0.026442542860470236
+      ],
+      "inside": false,
+      "share_at_or_above": 0.00019998000199980003,
+      "reading": "named, and outside"
+     }
+    },
+    "higher_score_habit": {
+     "1-2": {
+      "higher_chance_level_has_higher_score": 8597,
+      "ties": 0,
+      "lead_size_median": 0.01352919234798619,
+      "lead_size_95th_percentile": 0.03197190239339354
+     },
+     "1-4": {
+      "higher_chance_level_has_higher_score": 7747,
+      "ties": 0,
+      "lead_size_median": 0.011406968888158023,
+      "lead_size_95th_percentile": 0.030610259080048347
+     },
+     "2-3": {
+      "higher_chance_level_has_higher_score": 7674,
+      "ties": 0,
+      "lead_size_median": 0.011477764856166674,
+      "lead_size_95th_percentile": 0.03211215606525233
+     },
+     "3-4": {
+      "higher_chance_level_has_higher_score": 7737,
+      "ties": 0,
+      "lead_size_median": 0.007824518263746985,
+      "lead_size_95th_percentile": 0.020372031184343855
+     },
+     "1-5": {
+      "higher_chance_level_has_higher_score": 5494,
+      "ties": 0,
+      "lead_size_median": 0.0085973089655361,
+      "lead_size_95th_percentile": 0.024679496635550177
+     },
+     "3-5": {
+      "higher_chance_level_has_higher_score": 5511,
+      "ties": 0,
+      "lead_size_median": 0.008626360036300865,
+      "lead_size_95th_percentile": 0.02554366115524271
+     },
+     "2-5": {
+      "higher_chance_level_has_higher_score": 8638,
+      "ties": 0,
+      "lead_size_median": 0.011779641482301234,
+      "lead_size_95th_percentile": 0.030179807388389032
+     },
+     "4-5": {
+      "higher_chance_level_has_higher_score": 7874,
+      "ties": 0,
+      "lead_size_median": 0.00936968998328426,
+      "lead_size_95th_percentile": 0.02613833204986495
+     },
+     "1-3": {
+      "higher_chance_level_has_higher_score": 5859,
+      "ties": 0,
+      "lead_size_median": 0.010307747367171952,
+      "lead_size_95th_percentile": 0.02989543815785221
+     },
+     "2-4": {
+      "higher_chance_level_has_higher_score": 6105,
+      "ties": 0,
+      "lead_size_median": 0.007819114927923351,
+      "lead_size_95th_percentile": 0.0234781975260395
+     },
+     "6-7": {
+      "higher_chance_level_has_higher_score": 5085,
+      "ties": 0,
+      "lead_size_median": 0.010592103969320796,
+      "lead_size_95th_percentile": 0.031483669089665454
+     }
+    }
+   },
+   "simpler score": {
+    "rates": {
+     "1-2": {
+      "tries": 2000,
+      "winners": 40,
+      "percent": 2.0,
+      "exact_95_interval": [
+       0.014325786914066906,
+       0.027135577268658343
+      ],
+      "names_first": 40,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.0007493286883963426,
+      "mean_half_width": 0.04430600220155513,
+      "half_width_over_1.96_spreads": 1.4148475276516135,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "8c97bbd444d5846693c94b88042c5b9d8654d0d17a85bf3a1add9567add1dbb7"
+     },
+     "1-4": {
+      "tries": 2000,
+      "winners": 108,
+      "percent": 5.4,
+      "exact_95_interval": [
+       0.044504623138673746,
+       0.06482785476884047
+      ],
+      "names_first": 108,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": 0.002838001219851623,
+      "mean_half_width": 0.05457452854317971,
+      "half_width_over_1.96_spreads": 1.442550087007241,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6789de26499344d41119156e63e7f70067e067fa2406bfbbc01c53569ca5cd10"
+     },
+     "2-3": {
+      "tries": 2000,
+      "winners": 11,
+      "percent": 0.55,
+      "exact_95_interval": [
+       0.0027486818146324915,
+       0.009819662989899385
+      ],
+      "names_first": 0,
+      "names_second": 11,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.0016209622940632396,
+      "mean_half_width": 0.05916697883146126,
+      "half_width_over_1.96_spreads": 1.4701884716527673,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "92ed37c919579675933523b194dfa70680b00d203b48830c74673e53ffc6478c"
+     },
+     "3-4": {
+      "tries": 2000,
+      "winners": 349,
+      "percent": 17.45,
+      "exact_95_interval": [
+       0.15810275866602727,
+       0.19185727692778337
+      ],
+      "names_first": 349,
+      "names_second": 0,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": 0.0019663676141847266,
+      "mean_half_width": 0.04223902060340154,
+      "half_width_over_1.96_spreads": 1.5414013764688301,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "cb13d08d49429b75d1e664f6169c4355b719af8343883717aba19f5079cdeba7"
+     },
+     "1-5": {
+      "tries": 2000,
+      "winners": 443,
+      "percent": 22.15,
+      "exact_95_interval": [
+       0.20346967254335563,
+       0.2403503824328569
+      ],
+      "names_first": 443,
+      "names_second": 0,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": 0.007511643622988071,
+      "mean_half_width": 0.05269713441280976,
+      "half_width_over_1.96_spreads": 1.5167262785134674,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "2a8dd624f08b29fef8a539609a4532240272f1d53e19a75b173554d1c65f93a6"
+     },
+     "3-5": {
+      "tries": 2000,
+      "winners": 357,
+      "percent": 17.85,
+      "exact_95_interval": [
+       0.1619482445453294,
+       0.1959998319534167
+      ],
+      "names_first": 357,
+      "names_second": 0,
+      "starts_above_5": true,
+      "ends_at_or_below_5": false,
+      "nearly_always": false,
+      "mean_lead": 0.006640010017321174,
+      "mean_half_width": 0.05491775870717722,
+      "half_width_over_1.96_spreads": 1.4421849068376251,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "4d0e400c6fb0cb9229c9ad0c21dce39c6700461942215b01397077b2b6b4d7ab"
+     },
+     "2-5": {
+      "tries": 2000,
+      "winners": 34,
+      "percent": 1.7,
+      "exact_95_interval": [
+       0.011800987897346257,
+       0.023675406227340035
+      ],
+      "names_first": 34,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.008260972311384413,
+      "mean_half_width": 0.04330178062454153,
+      "half_width_over_1.96_spreads": 1.4717315640216893,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "1a61ff634919cbfdd78c10fe713c68e6107f2e12458e038e7beb7e0195c9b940"
+     },
+     "4-5": {
+      "tries": 2000,
+      "winners": 4,
+      "percent": 0.2,
+      "exact_95_interval": [
+       0.0005451931252109996,
+       0.005112808605346186
+      ],
+      "names_first": 4,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.004673642403136448,
+      "mean_half_width": 0.041402465414852305,
+      "half_width_over_1.96_spreads": 1.3532851115124567,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "466893832fd85d35896898c07ec70f6e1f4b7b2dd0f1437638b7dd4771dd20aa"
+     },
+     "1-3": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.0008716336056668968,
+      "mean_half_width": 0.06430311399375023,
+      "half_width_over_1.96_spreads": 1.4526227642039953,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "2-4": {
+      "tries": 2000,
+      "winners": 5,
+      "percent": 0.25,
+      "exact_95_interval": [
+       0.0008122259751939099,
+       0.005824445334518481
+      ],
+      "names_first": 5,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.003587329908247966,
+      "mean_half_width": 0.04641978009076776,
+      "half_width_over_1.96_spreads": 1.4081417281324875,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "b36188848a497f7fa7305d9402a8c787056f2f0243b5c68b7e5d913f2081e28b"
+     },
+     "6-7": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.0007255368267194817,
+      "mean_half_width": 0.06267295245442392,
+      "half_width_over_1.96_spreads": 1.3762960336094097,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "1-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.000794469842723645,
+      "mean_half_width": 0.06479127296917375,
+      "half_width_over_1.96_spreads": 1.4535110216808282,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "2-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.00011518044348602457,
+      "mean_half_width": 0.053798888149150736,
+      "half_width_over_1.96_spreads": 1.4293332641356093,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "3-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": 0.000328566904225556,
+      "mean_half_width": 0.06552586349938941,
+      "half_width_over_1.96_spreads": 1.4442929083147553,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "4-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.0004979001114863948,
+      "mean_half_width": 0.04556397493055425,
+      "half_width_over_1.96_spreads": 1.3573644810102807,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     },
+     "5-twin": {
+      "tries": 2000,
+      "winners": 0,
+      "percent": 0.0,
+      "exact_95_interval": [
+       0.0,
+       0.0018427397934059364
+      ],
+      "names_first": 0,
+      "names_second": 0,
+      "starts_above_5": false,
+      "ends_at_or_below_5": true,
+      "nearly_always": false,
+      "mean_lead": -0.00017683663584884692,
+      "mean_half_width": 0.037242844042481425,
+      "half_width_over_1.96_spreads": 1.3769653921790463,
+      "tries_with_an_end_near_0": 0,
+      "winner_by_try_sha256": "6fcba785e4c4ad7ae1d9298a8d53532de352bd110bc1ce0dace4c99671f5ef05"
+     }
+    },
+    "part_a": {
+     "differences_in_chance_level": {
+      "1-2": -0.0007371874883894958,
+      "1-4": 0.00296324735123657,
+      "2-3": 0.0017102344705466344,
+      "3-4": 0.001990200369079431,
+      "1-5": 0.007790396612946782,
+      "3-5": 0.006817349630789643,
+      "2-5": 0.008527584101336277,
+      "4-5": 0.004827149261710212,
+      "1-3": 0.0009730469821571386,
+      "2-4": 0.0037004348396260656
+     },
+     "rank_correlation": 0.34545454545454546,
+     "winners": 1149,
+     "toward_higher": 1149,
+     "direction_share": 1.0
+    },
+    "real_comparison": {
+     "1-2": {
+      "scores": [
+       0.3014679356591121,
+       0.2857219985896457
+      ],
+      "chance_levels": [
+       0.16277850732656143,
+       0.16351569481495093
+      ],
+      "lead": 0.01574593706946642,
+      "interval": [
+       -0.016913896676051397,
+       0.11017378173708076
+      ],
+      "rule_names": null,
+      "shuffled_mean": -0.0007371874883889834,
+      "shuffled_middle_95": [
+       -0.029786031882237864,
+       0.0312761500979083
+      ],
+      "inside": true,
+      "share_at_or_above": 0.13938606139386062,
+      "reading": "not named, inside"
+     },
+     "1-4": {
+      "scores": [
+       0.3014679356591121,
+       0.2056426082730838
+      ],
+      "chance_levels": [
+       0.16277850732656143,
+       0.15981525997532486
+      ],
+      "lead": 0.09582532738602831,
+      "interval": [
+       0.049842549879124814,
+       0.20828475981061972
+      ],
+      "rule_names": 1,
+      "shuffled_mean": 0.0029632473512371453,
+      "shuffled_middle_95": [
+       -0.033640295893754626,
+       0.04209506335448708
+      ],
+      "inside": false,
+      "share_at_or_above": 0.00019998000199980003,
+      "reading": "named, and outside"
+     },
+     "2-3": {
+      "scores": [
+       0.2857219985896457,
+       0.21575854700854702
+      ],
+      "chance_levels": [
+       0.16351569481495093,
+       0.1618054603444043
+      ],
+      "lead": 0.06996345158109868,
+      "interval": [
+       -0.02898935604992037,
+       0.13130959701131906
+      ],
+      "rule_names": null,
+      "shuffled_mean": 0.00171023447054707,
+      "shuffled_middle_95": [
+       -0.03880292326523962,
+       0.04099930798751199
+      ],
+      "inside": false,
+      "share_at_or_above": 0.00029997000299970003,
+      "reading": "not named, outside"
+     },
+     "3-4": {
+      "scores": [
+       0.21575854700854702,
+       0.2056426082730838
+      ],
+      "chance_levels": [
+       0.1618054603444043,
+       0.15981525997532486
+      ],
+      "lead": 0.010115938735463209,
+      "interval": [
+       -0.015062428239463148,
+       0.08294688524743495
+      ],
+      "rule_names": null,
+      "shuffled_mean": 0.0019902003690790595,
+      "shuffled_middle_95": [
+       -0.02189719186117771,
+       0.031432984491004
+      ],
+      "inside": true,
+      "share_at_or_above": 0.2588741125887411,
+      "reading": "not named, inside"
+     },
+     "1-5": {
+      "scores": [
+       0.3014679356591121,
+       0.1573273618138636
+      ],
+      "chance_levels": [
+       0.16277850732656143,
+       0.15498811071361465
+      ],
+      "lead": 0.14414057384524853,
+      "interval": [
+       0.09757829304206664,
+       0.245835788045275
+      ],
+      "rule_names": 1,
+      "shuffled_mean": 0.007790396612947015,
+      "shuffled_middle_95": [
+       -0.02532930132422707,
+       0.044472580589410594
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "3-5": {
+      "scores": [
+       0.21575854700854702,
+       0.1573273618138636
+      ],
+      "chance_levels": [
+       0.1618054603444043,
+       0.15498811071361465
+      ],
+      "lead": 0.05843118519468343,
+      "interval": [
+       0.01213348830448699,
+       0.1382192938877815
+      ],
+      "rule_names": 3,
+      "shuffled_mean": 0.006817349630788929,
+      "shuffled_middle_95": [
+       -0.028630604714569078,
+       0.0462351535061113
+      ],
+      "inside": false,
+      "share_at_or_above": 0.005499450054994501,
+      "reading": "named, and outside"
+     },
+     "2-5": {
+      "scores": [
+       0.2857219985896457,
+       0.1573273618138636
+      ],
+      "chance_levels": [
+       0.16351569481495093,
+       0.15498811071361465
+      ],
+      "lead": 0.1283946367757821,
+      "interval": [
+       0.064336577117108,
+       0.18950932361796527
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.008527584101335998,
+      "shuffled_middle_95": [
+       -0.020462890066022917,
+       0.040370314259156305
+      ],
+      "inside": false,
+      "share_at_or_above": 9.999000099990002e-05,
+      "reading": "named, and outside"
+     },
+     "4-5": {
+      "scores": [
+       0.2056426082730838,
+       0.1573273618138636
+      ],
+      "chance_levels": [
+       0.15981525997532486,
+       0.15498811071361465
+      ],
+      "lead": 0.048315246459220224,
+      "interval": [
+       -0.005196256705032985,
+       0.08407508891070951
+      ],
+      "rule_names": null,
+      "shuffled_mean": 0.00482714926170987,
+      "shuffled_middle_95": [
+       -0.025126400286734313,
+       0.03637602727789307
+      ],
+      "inside": false,
+      "share_at_or_above": 0.003999600039996,
+      "reading": "not named, outside"
+     },
+     "1-3": {
+      "scores": [
+       0.3014679356591121,
+       0.21575854700854702
+      ],
+      "chance_levels": [
+       0.16277850732656143,
+       0.1618054603444043
+      ],
+      "lead": 0.0857093886505651,
+      "interval": [
+       0.010322599165225394,
+       0.1864293457238545
+      ],
+      "rule_names": 1,
+      "shuffled_mean": 0.0009730469821580862,
+      "shuffled_middle_95": [
+       -0.04245593154699991,
+       0.044611694259043315
+      ],
+      "inside": false,
+      "share_at_or_above": 0.00029997000299970003,
+      "reading": "named, and outside"
+     },
+     "2-4": {
+      "scores": [
+       0.2857219985896457,
+       0.2056426082730838
+      ],
+      "chance_levels": [
+       0.16351569481495093,
+       0.15981525997532486
+      ],
+      "lead": 0.08007939031656189,
+      "interval": [
+       0.016538157677728246,
+       0.15583570756543969
+      ],
+      "rule_names": 2,
+      "shuffled_mean": 0.0037004348396261293,
+      "shuffled_middle_95": [
+       -0.028903609680421858,
+       0.037512557554599944
+      ],
+      "inside": false,
+      "share_at_or_above": 0.00019998000199980003,
+      "reading": "named, and outside"
+     }
+    },
+    "higher_score_habit": {
+     "1-2": {
+      "higher_chance_level_has_higher_score": 5282,
+      "ties": 0,
+      "lead_size_median": 0.010321033431748866,
+      "lead_size_95th_percentile": 0.030356186770721
+     },
+     "1-4": {
+      "higher_chance_level_has_higher_score": 5556,
+      "ties": 0,
+      "lead_size_median": 0.012813226865643332,
+      "lead_size_95th_percentile": 0.038209417972190275
+     },
+     "2-3": {
+      "higher_chance_level_has_higher_score": 5423,
+      "ties": 0,
+      "lead_size_median": 0.013372195509355034,
+      "lead_size_95th_percentile": 0.03997180961755226
+     },
+     "3-4": {
+      "higher_chance_level_has_higher_score": 5305,
+      "ties": 0,
+      "lead_size_median": 0.00894625232134337,
+      "lead_size_95th_percentile": 0.0270449180392419
+     },
+     "1-5": {
+      "higher_chance_level_has_higher_score": 6589,
+      "ties": 0,
+      "lead_size_median": 0.012793796625979806,
+      "lead_size_95th_percentile": 0.03853970973857475
+     },
+     "3-5": {
+      "higher_chance_level_has_higher_score": 6318,
+      "ties": 0,
+      "lead_size_median": 0.013181245399270916,
+      "lead_size_95th_percentile": 0.04055333549890036
+     },
+     "2-5": {
+      "higher_chance_level_has_higher_score": 7076,
+      "ties": 0,
+      "lead_size_median": 0.011503781482707878,
+      "lead_size_95th_percentile": 0.03516904361550385
+     },
+     "4-5": {
+      "higher_chance_level_has_higher_score": 6213,
+      "ties": 0,
+      "lead_size_median": 0.010555631626686629,
+      "lead_size_95th_percentile": 0.032071338633556566
+     },
+     "1-3": {
+      "higher_chance_level_has_higher_score": 5191,
+      "ties": 0,
+      "lead_size_median": 0.014752326315225939,
+      "lead_size_95th_percentile": 0.04343091291233705
+     },
+     "2-4": {
+      "higher_chance_level_has_higher_score": 5866,
+      "ties": 0,
+      "lead_size_median": 0.011385621232867793,
+      "lead_size_95th_percentile": 0.03402001186927982
+     },
+     "6-7": {
+      "higher_chance_level_has_higher_score": 5032,
+      "ties": 1,
+      "lead_size_median": 0.015652237255498122,
+      "lead_size_95th_percentile": 0.04663320124540511
+     }
+    }
+   }
+  }
+ ]
+}
