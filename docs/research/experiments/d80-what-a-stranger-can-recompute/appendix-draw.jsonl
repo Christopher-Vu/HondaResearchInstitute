@@ -1,0 +1,147 @@
+{"turn": 1, "index": 577, "line": 1925, "values": ["30%"], "verdict": "setting"}
+{"turn": 2, "index": 129, "line": 1495, "values": ["14"], "verdict": "setting"}
+{"turn": 3, "index": 1448, "line": 2487, "values": ["2.47"], "verdict": "repeat"}
+{"turn": 4, "index": 843, "line": 2030, "values": ["1.05"], "verdict": "in", "id": "A001"}
+{"turn": 5, "index": 490, "line": 1853, "values": ["50"], "verdict": "due by chance"}
+{"turn": 6, "index": 1026, "line": 2115, "values": ["160"], "verdict": "in", "id": "A002"}
+{"turn": 7, "index": 114, "line": 1472, "values": ["0.154"], "verdict": "in", "id": "A003"}
+{"turn": 8, "index": 434, "line": 1829, "values": ["21"], "verdict": "in", "id": "A004"}
+{"turn": 9, "index": 1369, "line": 2447, "values": ["5"], "verdict": "in", "id": "A005"}
+{"turn": 10, "index": 544, "line": 1900, "values": ["32", "40"], "verdict": "repeat"}
+{"turn": 11, "index": 1000, "line": 2109, "values": ["0.074"], "verdict": "in", "id": "A006"}
+{"turn": 12, "index": 1200, "line": 2282, "values": ["0.119"], "verdict": "in", "id": "A007"}
+{"turn": 13, "index": 1829, "line": 2895, "values": ["15"], "verdict": "setting"}
+{"turn": 14, "index": 1300, "line": 2383, "values": ["393"], "verdict": "in", "id": "A008"}
+{"turn": 15, "index": 1094, "line": 2175, "values": ["0"], "verdict": "bar"}
+{"turn": 16, "index": 1784, "line": 2842, "values": ["+4.3", "-2.2", "+12.7"], "verdict": "repeat"}
+{"turn": 17, "index": 299, "line": 1665, "values": ["+0.020", "-0.024", "0.072"], "verdict": "in", "id": "A009"}
+{"turn": 18, "index": 1644, "line": 2797, "values": ["98%"], "verdict": "in", "id": "A010"}
+{"turn": 19, "index": 1569, "line": 2782, "values": ["0.352"], "verdict": "in", "id": "A011"}
+{"turn": 20, "index": 251, "line": 1638, "values": ["16"], "verdict": "setting"}
+{"turn": 21, "index": 1796, "line": 2854, "values": ["34"], "verdict": "repeat"}
+{"turn": 22, "index": 757, "line": 1980, "values": ["400"], "verdict": "setting"}
+{"turn": 23, "index": 62, "line": 1398, "values": ["0.17"], "verdict": "in", "id": "A012"}
+{"turn": 24, "index": 1602, "line": 2790, "values": ["+0.007", "-0.029", "0.049"], "verdict": "in", "id": "A013"}
+{"turn": 25, "index": 9, "line": 1341, "values": ["+0.006", "-0.012", "0.049"], "verdict": "in", "id": "A014"}
+{"turn": 26, "index": 313, "line": 1668, "values": ["+0.093", "0.033", "0.162"], "verdict": "in", "id": "A015"}
+{"turn": 27, "index": 112, "line": 1471, "values": ["0.062"], "verdict": "in", "id": "A016"}
+{"turn": 28, "index": 876, "line": 2054, "values": ["81.4%"], "verdict": "in", "id": "A017"}
+{"turn": 29, "index": 1209, "line": 2292, "values": ["2"], "verdict": "name"}
+{"turn": 30, "index": 1708, "line": 2808, "values": ["3"], "verdict": "in", "id": "A018"}
+{"turn": 31, "index": 1523, "line": 2774, "values": ["0.025"], "verdict": "in", "id": "A019"}
+{"turn": 32, "index": 351, "line": 1762, "values": ["0"], "verdict": "bar"}
+{"turn": 33, "index": 619, "line": 1934, "values": ["80"], "verdict": "in", "id": "A020"}
+{"turn": 34, "index": 1975, "line": 3223, "values": ["1"], "verdict": "bar"}
+{"turn": 35, "index": 1377, "line": 2448, "values": ["31"], "verdict": "name"}
+{"turn": 36, "index": 500, "line": 1863, "values": ["20%", "35%"], "verdict": "in", "id": "A021"}
+{"turn": 37, "index": 1679, "line": 2805, "values": ["-0.012", "0.056"], "verdict": "in", "id": "A022"}
+{"turn": 38, "index": 322, "line": 1701, "values": ["219"], "verdict": "repeat"}
+{"turn": 39, "index": 597, "line": 1930, "values": ["7"], "verdict": "setting"}
+{"turn": 40, "index": 1373, "line": 2447, "values": ["1.77", "1.09", "1.99"], "verdict": "in", "id": "A023"}
+{"turn": 41, "index": 1040, "line": 2118, "values": ["0.054", "0.056"], "verdict": "in", "id": "A024"}
+{"turn": 42, "index": 1217, "line": 2303, "values": ["6"], "verdict": "in", "id": "A025"}
+{"turn": 43, "index": 438, "line": 1830, "values": ["2"], "verdict": "in", "id": "A026"}
+{"turn": 44, "index": 1182, "line": 2251, "values": ["0.82", "0.93"], "verdict": "in", "id": "A027"}
+{"turn": 45, "index": 1344, "line": 2444, "values": ["127", "374"], "verdict": "repeat"}
+{"turn": 46, "index": 993, "line": 2108, "values": ["19%", "21%"], "verdict": "in", "id": "A028"}
+{"turn": 47, "index": 892, "line": 2057, "values": ["560"], "verdict": "setting"}
+{"turn": 48, "index": 1462, "line": 2530, "values": ["1.95"], "verdict": "repeat"}
+{"turn": 49, "index": 1253, "line": 2349, "values": ["0.098", "0.101"], "verdict": "in", "id": "A029"}
+{"turn": 50, "index": 272, "line": 1659, "values": ["30"], "verdict": "name"}
+{"turn": 51, "index": 1442, "line": 2485, "values": ["1.86", "1.90"], "verdict": "in", "id": "A030"}
+{"turn": 52, "index": 1663, "line": 2804, "values": ["1.2"], "verdict": "bar"}
+{"turn": 53, "index": 1642, "line": 2797, "values": ["6"], "verdict": "in", "id": "A031"}
+{"turn": 54, "index": 1998, "line": 3272, "values": ["94%"], "verdict": "in", "id": "A032"}
+{"turn": 55, "index": 2083, "line": 3537, "values": ["54.1"], "verdict": "in", "id": "A033"}
+{"turn": 56, "index": 1431, "line": 2482, "values": ["2.79", "1.89"], "verdict": "in", "id": "A034"}
+{"turn": 57, "index": 1412, "line": 2470, "values": ["1.38", "0.98"], "verdict": "in", "id": "A035"}
+{"turn": 58, "index": 1527, "line": 2774, "values": ["0.035"], "verdict": "in", "id": "A036"}
+{"turn": 59, "index": 1992, "line": 3261, "values": ["0"], "verdict": "bar"}
+{"turn": 60, "index": 564, "line": 1907, "values": ["24%"], "verdict": "in", "id": "A037"}
+{"turn": 61, "index": 1139, "line": 2223, "values": ["+0.082", "0.034", "0.125"], "verdict": "in", "id": "A038"}
+{"turn": 62, "index": 216, "line": 1604, "values": ["0.616", "0.700"], "verdict": "in", "id": "A039"}
+{"turn": 63, "index": 1809, "line": 2876, "values": ["405"], "verdict": "repeat"}
+{"turn": 64, "index": 709, "line": 1961, "values": ["824"], "verdict": "in", "id": "A040"}
+{"turn": 65, "index": 1660, "line": 2804, "values": ["5"], "verdict": "setting"}
+{"turn": 66, "index": 505, "line": 1879, "values": ["10,000"], "verdict": "setting"}
+{"turn": 67, "index": 806, "line": 2001, "values": ["6"], "verdict": "setting"}
+{"turn": 68, "index": 1519, "line": 2771, "values": ["0.168"], "verdict": "in", "id": "A041"}
+{"turn": 69, "index": 832, "line": 2009, "values": ["0.03"], "verdict": "bar"}
+{"turn": 70, "index": 1020, "line": 2114, "values": ["3,184"], "verdict": "in", "id": "A042"}
+{"turn": 71, "index": 2024, "line": 3308, "values": ["40"], "verdict": "setting"}
+{"turn": 72, "index": 810, "line": 2001, "values": ["400"], "verdict": "in", "id": "A043"}
+{"turn": 73, "index": 1742, "line": 2815, "values": ["200"], "verdict": "setting"}
+{"turn": 74, "index": 1218, "line": 2304, "values": ["0.0985"], "verdict": "in", "id": "A044"}
+{"turn": 75, "index": 1307, "line": 2388, "values": ["0"], "verdict": "bar"}
+{"turn": 76, "index": 108, "line": 1470, "values": ["0.063"], "verdict": "in", "id": "A045"}
+{"turn": 77, "index": 1049, "line": 2122, "values": ["0.006"], "verdict": "in", "id": "A046"}
+{"turn": 78, "index": 343, "line": 1760, "values": ["200"], "verdict": "setting"}
+{"turn": 79, "index": 196, "line": 1587, "values": ["0.22"], "verdict": "in", "id": "A047"}
+{"turn": 80, "index": 1942, "line": 3149, "values": ["3"], "verdict": "in", "id": "A048"}
+{"turn": 81, "index": 415, "line": 1813, "values": ["50"], "verdict": "due by chance"}
+{"turn": 82, "index": 721, "line": 1965, "values": ["910"], "verdict": "in", "id": "A049"}
+{"turn": 83, "index": 50, "line": 1364, "values": ["0"], "verdict": "bar"}
+{"turn": 84, "index": 992, "line": 2108, "values": ["29%", "30%"], "verdict": "in", "id": "A050"}
+{"turn": 85, "index": 376, "line": 1790, "values": ["62%"], "verdict": "in", "id": "A051"}
+{"turn": 86, "index": 69, "line": 1407, "values": ["0.312"], "verdict": "repeat"}
+{"turn": 87, "index": 534, "line": 1886, "values": ["0.06"], "verdict": "in", "id": "A052"}
+{"turn": 88, "index": 585, "line": 1927, "values": ["40"], "verdict": "in", "id": "A053"}
+{"turn": 89, "index": 1875, "line": 3020, "values": ["-1.39"], "verdict": "repeat"}
+{"turn": 90, "index": 185, "line": 1572, "values": ["6"], "verdict": "in", "id": "A054"}
+{"turn": 91, "index": 1287, "line": 2376, "values": ["+0.047", "-0.038", "0.103"], "verdict": "in", "id": "A055"}
+{"turn": 92, "index": 1061, "line": 2128, "values": ["49%", "52%"], "verdict": "in", "id": "A056"}
+{"turn": 93, "index": 861, "line": 2049, "values": ["1.61"], "verdict": "repeat"}
+{"turn": 94, "index": 49, "line": 1363, "values": ["95%"], "verdict": "setting"}
+{"turn": 95, "index": 504, "line": 1865, "values": ["1.1", "1.4"], "verdict": "in", "id": "A057"}
+{"turn": 96, "index": 1380, "line": 2448, "values": ["2.84", "1.69", "3.03"], "verdict": "in", "id": "A058"}
+{"turn": 97, "index": 1685, "line": 2806, "values": ["2.09"], "verdict": "in", "id": "A059"}
+{"turn": 98, "index": 1661, "line": 2804, "values": ["1.14"], "verdict": "in", "id": "A060"}
+{"turn": 99, "index": 1408, "line": 2468, "values": ["1.27", "2.79"], "verdict": "repeat"}
+{"turn": 100, "index": 22, "line": 1348, "values": ["+0.002", "-0.030", "0.036"], "verdict": "repeat"}
+{"turn": 101, "index": 400, "line": 1808, "values": ["105"], "verdict": "repeat"}
+{"turn": 102, "index": 1908, "line": 3069, "values": ["2.5%"], "verdict": "due by chance"}
+{"turn": 103, "index": 1266, "line": 2372, "values": ["2.18"], "verdict": "repeat"}
+{"turn": 104, "index": 103, "line": 1469, "values": ["+0.026", "-0.023", "0.089"], "verdict": "repeat"}
+{"turn": 105, "index": 1986, "line": 3237, "values": ["1"], "verdict": "bar"}
+{"turn": 106, "index": 1419, "line": 2475, "values": ["0.81", "1.63"], "verdict": "in", "id": "A061"}
+{"turn": 107, "index": 576, "line": 1925, "values": ["50%"], "verdict": "setting"}
+{"turn": 108, "index": 699, "line": 1956, "values": ["80%", "1,000"], "verdict": "bar"}
+{"turn": 109, "index": 658, "line": 1940, "values": ["80"], "verdict": "in", "id": "A062"}
+{"turn": 110, "index": 1879, "line": 3029, "values": ["64,500"], "verdict": "in", "id": "A063"}
+{"turn": 111, "index": 952, "line": 2093, "values": ["7"], "verdict": "repeat"}
+{"turn": 112, "index": 1385, "line": 2449, "values": ["315", "963"], "verdict": "repeat"}
+{"turn": 113, "index": 1404, "line": 2452, "values": ["1.10"], "verdict": "in", "id": "A064"}
+{"turn": 114, "index": 879, "line": 2054, "values": ["560"], "verdict": "setting"}
+{"turn": 115, "index": 580, "line": 1925, "values": ["30%"], "verdict": "setting"}
+{"turn": 116, "index": 651, "line": 1940, "values": ["3"], "verdict": "setting"}
+{"turn": 117, "index": 371, "line": 1787, "values": ["62%"], "verdict": "repeat"}
+{"turn": 118, "index": 11, "line": 1342, "values": ["-0.000", "-0.025", "0.025"], "verdict": "in", "id": "A065"}
+{"turn": 119, "index": 711, "line": 1961, "values": ["800"], "verdict": "bar"}
+{"turn": 120, "index": 1702, "line": 2807, "values": ["1.56", "1.63"], "verdict": "in", "id": "A066"}
+{"turn": 121, "index": 1544, "line": 2776, "values": ["5%"], "verdict": "bar"}
+{"turn": 122, "index": 1198, "line": 2282, "values": ["+0.075", "0.030", "0.123"], "verdict": "in", "id": "A067"}
+{"turn": 123, "index": 2015, "line": 3305, "values": ["27"], "verdict": "repeat"}
+{"turn": 124, "index": 1062, "line": 2128, "values": ["29%", "30%"], "verdict": "in", "id": "A068"}
+{"turn": 125, "index": 557, "line": 1904, "values": ["53%"], "verdict": "in", "id": "A069"}
+{"turn": 126, "index": 168, "line": 1549, "values": ["0.15%"], "verdict": "in", "id": "A070"}
+{"turn": 127, "index": 0, "line": 1323, "values": ["0"], "verdict": "bar"}
+{"turn": 128, "index": 164, "line": 1541, "values": ["0.03"], "verdict": "repeat"}
+{"turn": 129, "index": 1294, "line": 2377, "values": ["2.05"], "verdict": "in", "id": "A071"}
+{"turn": 130, "index": 755, "line": 1980, "values": ["8", "10"], "verdict": "setting"}
+{"turn": 131, "index": 1018, "line": 2114, "values": ["560"], "verdict": "setting"}
+{"turn": 132, "index": 2008, "line": 3285, "values": ["+0.059", "-0.044", "0.153"], "verdict": "in", "id": "A072"}
+{"turn": 133, "index": 936, "line": 2091, "values": ["60%"], "verdict": "setting"}
+{"turn": 134, "index": 2, "line": 1338, "values": ["+0.059", "0.026", "0.114"], "verdict": "in", "id": "A073"}
+{"turn": 135, "index": 777, "line": 1996, "values": ["1"], "verdict": "setting"}
+{"turn": 136, "index": 412, "line": 1813, "values": ["1.27", "1.55"], "verdict": "in", "id": "A074"}
+{"turn": 137, "index": 946, "line": 2092, "values": ["31"], "verdict": "in", "id": "A075"}
+{"turn": 138, "index": 140, "line": 1497, "values": ["0.131"], "verdict": "repeat"}
+{"turn": 139, "index": 1714, "line": 2810, "values": ["0.002"], "verdict": "in", "id": "A076"}
+{"turn": 140, "index": 625, "line": 1935, "values": ["20"], "verdict": "in", "id": "A077"}
+{"turn": 141, "index": 1511, "line": 2770, "values": ["0.073"], "verdict": "in", "id": "A078"}
+{"turn": 142, "index": 2053, "line": 3478, "values": ["256"], "verdict": "setting"}
+{"turn": 143, "index": 1225, "line": 2318, "values": ["589"], "verdict": "repeat"}
+{"turn": 144, "index": 1264, "line": 2372, "values": ["+0.008", "-0.075", "0.039"], "verdict": "in", "id": "A079"}
+{"turn": 145, "index": 2063, "line": 3481, "values": ["0.5"], "verdict": "setting"}
+{"turn": 146, "index": 1410, "line": 2469, "values": ["1.27"], "verdict": "repeat"}
+{"turn": 147, "index": 1101, "line": 2183, "values": ["0.000", "-0.038", "0.036"], "verdict": "in", "id": "A080"}
