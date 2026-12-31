@@ -148,6 +148,23 @@ def test_the_counts_of_part_2_agree_as_well_as_luck_allows():
     assert all(gap < 4 for gap, *_ in second.d78.paired_exaggerations(both))
 
 
+def test_neither_program_counts_more_than_the_other_and_the_third_count_lies_as_far_from_both():
+    def gap(x, y, tries):
+        both = (x + y) / 2 / tries
+        return (y - x) / tries / max(2 * both * (1 - both) / tries, 1e-12) ** 0.5
+
+    again, kinds, far = STORED["second"]["counted again"], {}, {"first and second": [], "first and third": [], "second and third": []}
+    both = second.paired_cells(STORED["results"]["part_2"], STORED["second"])
+    for _, name, lead, what, x, y, tries, _ in second.d78.paired_counts([one for one in both if "links" in one[3]]):
+        kinds.setdefault((what, lead.startswith(second.ONE_CUT)), []).append(gap(x, y, tries))
+        if name in again:
+            third = second.d78.at_path(again[name]["leads"][lead], second.d78.COUNTED[what][1])
+            for pair, two in zip(far, ((x, y), (x, third), (y, third))):
+                far[pair].append(gap(*two, tries))
+    assert len(kinds) == 18 and all(abs(np.mean(gaps)) < 0.1 and np.std(gaps) < 1.1 for gaps in kinds.values())
+    assert [len(gaps) for gaps in far.values()] == [1413] * 3 and all(0.8 < np.mean(np.square(gaps)) < 0.86 for gaps in far.values())
+
+
 def test_a_word_that_only_one_program_reads_is_at_the_line():
     differ = [row for row in second.paired_words(STORED["results"]["part_2"], STORED["second"]) if row[4] != row[5]]
     leans = [row for row in differ if row[3] == "leans"]
