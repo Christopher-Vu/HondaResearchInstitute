@@ -3,6 +3,13 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2027-01-01: four requests to Chris are posted, and the test of published methods waits
+
+- **What was done.** With Jerry's yes, a message with four requests went to Chris on issue 9 at 12:41 PST ([post](https://github.com/Christopher-Vu/HondaResearchInstitute/issues/9#issuecomment-8290472100)). The group files of the three *test pools* (the larger sets of drives on which the methods were compared) and some score files lie only in Chris's folders, so these steps need Chris.
+- **What it asks.** (1) One command on Savio, the university cluster. It checks the three test pool results again (D66, D73 and D75) and prints totals only. It replaces the command in the message of December 28, and it has never run on Savio. (2) The score files of three folders, because 45 numbers of the mock paper stand only in a table that was written by hand. (3) Two counts on UniAD's test pool: how many of the 30 changed routes of the type Wall failed, and how many of their 30 unchanged twins. (4) Whether the names of 34 SimLingo drives that gave no result may be made public, which would make five more numbers recomputable.
+- **What was decided.** Jerry answered "not yet" to the test of published methods on public data (step 10 of review r73). Nothing was downloaded, installed or run for it, and concern 538 stays answered in part only.
+- **Left open.** Chris has not answered yet. Nothing that the requests concern becomes public unless Jerry and Chris both agree. No number of the study changed today.
+
 ## 2026-12-31: does our rule also name false winners on handwritten digits? By our bar this is not shown (D81)
 
 - **Why.** The mock paper's first finding is that our rule for naming a winner errs. The rule compares two methods that sort failures into groups. It names a winner if the *interval* of their score difference (the range that holds 95% of the results when the data is drawn again 2,000 times) lies wholly above or below 0. On driving data it named winners far too often when there was nothing to find. The referees of review r73 said that nobody had shown this outside driving (concern 538). D81 is a first look.
