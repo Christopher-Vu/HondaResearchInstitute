@@ -264,7 +264,7 @@ dashboard/src/components/research/ClosedLoop.tsx	104	Each lane scored once: 12-0
 dashboard/src/components/research/ClosedLoop.tsx	104	TF++ dev routes +2.8 [-4.2, 9.7] descriptive	main.tex:3045	agrees	
 dashboard/src/components/research/ClosedLoop.tsx	104	Bench2Drive +1.9 [-1.8, 5.3], post hoc corrected, within margin	main.tex:3063	agrees	
 dashboard/src/components/research/ClosedLoop.tsx	104	PlanT not shown within driving-score margin	main.tex:3062	agrees	
-dashboard/src/app/research/page.tsx	12	Eight methods compared on a model none tuned on	main.tex:538	says more	behaviour is one of the eight, so seven are compared with it (critic)
+dashboard/src/app/research/page.tsx	20	Eight methods compared on a model none tuned on	main.tex:538	says more	behaviour is one of the eight, so seven are compared with it (critic)
 dashboard/src/app/research/page.tsx	113	Captions rank above behaviour on blind model	main.tex:95	agrees	
 dashboard/src/app/research/page.tsx	113	Best method is not settled	main.tex:91	agrees	
 dashboard/src/app/research/page.tsx	115	UniAD is the only model no method tuned on	main.tex:95	agrees	
@@ -927,7 +927,7 @@ research/findings.md	526	H29 real lists: 62%, 29%, 14%	docs/mock-paper/neurips/m
 research/findings.md	527	interval holds true lead too seldom at 20 to 400 pairs	docs/mock-paper/neurips/main.tex:2067	agrees	
 research/findings.md	527	scatter-wide interval needs at least 320; not computable	docs/mock-paper/neurips/main.tex:2067	agrees	
 research/findings.md	527	repair and two given lists not run	docs/mock-paper/neurips/main.tex:2067	agrees	
-research/findings.md	528	price 320 / 560 / 560-800 pairs; nested open (about 400; none to 800)	docs/mock-paper/neurips/main.tex:1256-1261,2215	says more	Paper: with ten types and both lists naming 60% of pairs' types (at 30% or none 160 to 560 do). Fix: add 'with ten types, both lists naming 60% of the pairs' types'
+research/findings.md	528	price 320 / 560 / 560-800 pairs; nested open (about 400; none to 800)	docs/mock-paper/neurips/main.tex:1256-1261,2215	says more	Paper: with ten types and both lists naming 60% of pairs' types (at 30% or none 160 to 560 do). Fix: add 'with ten types, both lists naming 60% of the pairs' types' (critic: for 560 to 800 only the tree names 60%, at equal mean scores)
 research/findings.md	529	part of false names from re-choosing best groups; rest open	docs/mock-paper/neurips/main.tex:2224	agrees	
 research/findings.md	530	D63: 47% on H28 primary, 0.0005 on H29	docs/mock-paper/neurips/main.tex:2876	agrees	
 research/findings.md	530	test pools not done; commands need Chris	docs/mock-paper/neurips/main.tex:2876	agrees	
@@ -982,7 +982,7 @@ research/research-state.yaml	15	D64 cannot tell; +0.075, +0.026 share 0.119	resu
 research/research-state.yaml	15	D65 not run, advised against	results/h29/report.md	agrees	
 research/research-state.yaml	15	about 1,640 SU estimate	results/h29/report.md	agrees	
 research/research-state.yaml	17	D74: 1,29,0,4,1,0 of 1,000; 30-103 equal knowledge; nested no repair	docs/mock-paper/neurips/main.tex:720	agrees	
-research/research-state.yaml	18	price 320, 560, 560-800 failing pairs; nested open	docs/mock-paper/neurips/main.tex:1256-1261,2215	says more	Same missing condition as findings.md:528. Fix: add 'ten types, both lists naming 60% of the pairs' types'
+research/research-state.yaml	18	price 320, 560, 560-800 failing pairs; nested open	docs/mock-paper/neurips/main.tex:1256-1261,2215	says more	Same missing condition as findings.md:528. Fix: add 'ten types, both lists naming 60% of the pairs' types' (critic: for 560 to 800 only the tree names 60%, at equal mean scores)
 research/research-state.yaml	19	D81 not_shown 6, 4, 2 of eight; bar four on each	results/h21/d81-false-winners-on-digits/report.md	agrees	
 research/research-state.yaml	20	32 of 193 (24 strict), 18 of 169 (12 strict)	results/h21/d80-what-a-stranger-can-recompute/report.md	agrees	
 research/research-state.yaml	21	no design under 3,000 SU; no drive made	results/h21/d70-planted-causes/design-report.md:1	agrees	
@@ -1200,7 +1200,7 @@ docs/STATUS.md	9	77 looked up, 61 in prose only with a sign	docs/mock-paper/neur
 docs/STATUS.md	9	two wrong or unsourced sentences repaired; count in Appendix G.1	docs/mock-paper/neurips/main.tex:3495	agrees	
 docs/STATUS.md	9	release of files waits for Jerry and Chris	docs/mock-paper/neurips/main.tex:3495	agrees	
 docs/STATUS.md	9	D78/D79: against tree cut once clean answer takes 560 to 800 pairs	docs/mock-paper/neurips/main.tex:2216	agrees	
-docs/STATUS.md	9	clean-answer prices of D78 and D76 given for made-up pools, no naming share	docs/mock-paper/neurips/main.tex:1256	says more	low: paper gives these prices "if both lists name 60% of the pairs' types"; at 30% much fewer (main.tex:2217)
+docs/STATUS.md	9	clean-answer prices of D78 and D76 given for made-up pools, no naming share	docs/mock-paper/neurips/main.tex:1256	says more	low: paper gives these prices "if both lists name 60% of the pairs' types"; at 30% much fewer (main.tex:2217) (critic: for 560 to 800 only the tree names 60%, at equal mean scores)
 docs/STATUS.md	9	against nested groups: about 400 pairs with D78 version, none to 800 with D79	docs/mock-paper/neurips/main.tex:2215	agrees	
 docs/STATUS.md	9	D79 version has real signal, not better; luck could make the gap	results/h21/d79-nested-lists-like-the-real-ones/report.md:19	agrees	
 docs/STATUS.md	9	rule names captions 20-42% (D78) and 5-20% (D79), 2.5% due	results/h21/d79-nested-lists-like-the-real-ones/report.md:19	agrees	

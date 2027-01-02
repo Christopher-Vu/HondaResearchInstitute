@@ -31,7 +31,7 @@ Line numbers are those at 9d78d1af. "Paper" is `docs/mock-paper/neurips/main.tex
 | Place | Before | After | Source |
 |---|---|---|---|
 | Poster, headline of the large chart | "Only frame captions beat behaviour on every test pool" | "... rank above behaviour ..." | Paper 93-95, 742 |
-| Poster, caption of that chart | shuffled types give a TF++ lead in 160 of 200 tries, but rarely one this large | with no signal the rule puts captions ahead in 96 (TF++) and 17 to 32 (SimLingo) of 200 tries on the fresh drives, 5 would be fair | Paper 93, 706-708 |
+| Poster, caption of that chart | shuffled types give a TF++ lead in 160 of 200 tries, but rarely one this large | with no signal the rule puts captions ahead in 96 (TF++) and 20 (SimLingo, all five seeds) of 200 tries on the fresh drives, 5 would be fair | Paper 697, 700, 706 |
 | Poster, text beside the lower chart | behaviour no better than random groups on UniAD | adds that SimLingo's is the one test pool where it is shown to beat them, and that a stricter shuffle reaches the TF++ lead in 4 of 10,000 tries | Paper 723, 844 |
 | Poster, first closing point | behaviour beats random groups only on SimLingo's pool | "by a rule that names false winners on fresh drives (post hoc)" | Paper 94, 1200 |
 | Research page, opening | no word on a rule that fires without a signal | 96 of 200 tries on fresh TF++ drives and 17 to 32 on three overlapping sets of SimLingo's, about 5 for a fair rule; "not checked on the test pools, so no lead here is a win yet" | Paper 93-94, 708 |
@@ -44,11 +44,11 @@ Line numbers are those at 9d78d1af. "Paper" is `docs/mock-paper/neurips/main.tex
 | Side draft: date, rescore | dated 2026-12-24; "every cell is one scorer's output" | dated 2027-01-02; one row, the units and the coverage are matched | Paper 3398-3401 |
 | Findings 10, 12 | "Captions beat behaviour on all three test pools" | they pass the rule, "but no win is shown"; two types, 27 failing routes, pooling rule not confirmed | Paper 94, 221-222, 511 |
 | Findings 32 | "Two planned secondaries include 0" (wrong: three do, and the third stood in the sentence before) | "Two more ..." | `results/h29/report.md:56` |
-| Findings 40, 65, 333, 505, 528 | D62's second lead, the conditions of the price, the date of D80's count and "did not help" | added or corrected | Paper 1256, 1285, 1189-1190, 2893; D78's report, line 11 |
+| Findings 40, 65, 333, 505, 528 | D62's second lead, the conditions of the price, the date of D80's count and "did not help" | added or corrected | Paper 1256, 1285, 1189-1190, 2893; D78's report, line 9 |
 | State file, F1 and D76 to D79 | "supported"; prices without conditions | "supported by the plan's rule; no win is shown"; conditions added | Paper 221-223, 1256 |
 | Status 9, 24, 31, 37, 118, 150 | two prices without conditions, a request that a newer one replaces, one count in place of two, two sentences out of date, the old number of a finding | corrected | Paper 1256; `docs/JOURNAL.md`, entry of 2027-01-01 |
 
-Five more changes are not among the 33 lines. The poster's caption and its first closing point were right but left out the rule. The open question on a fourth model now says that it was dropped on 2026-12-07. "Finding 1" in `findings.md` now reads
+Nine more changes are not among the 33 lines. Three places on the poster (the caption of the large chart, the text beside the lower chart and the first closing point) were right but left out the rule or a limit. The status page's line 121 got the new number of a finding, the state file names this round, and the poster's README has a new date. The open question on a fourth model now says that it was dropped on 2026-12-07. "Finding 1" in `findings.md` now reads
 "item 1", because the paper's Finding 1 is another one today. The status page's note on spent credit got its date, since nothing else records that amount.
 
 ## Left for Jerry and Chris: four lines of the comparison table
@@ -77,7 +77,7 @@ Five more changes are not among the 33 lines. The poster's caption and its first
 
 ## The critic
 
-A critic (a language model of another size, same family) read every changed sentence, its surroundings and 40 rows marked "agrees", drawn with a fixed random seed. It found twelve problems, and all twelve
+A first critic (a language model of another size, same family) read every changed sentence, its surroundings and 40 rows marked "agrees", drawn with a fixed random seed. It found twelve problems, and all twelve
 were repaired. The worst were mistakes that this round itself had made:
 
 - The price of 560 to 800 pairs had got the condition "both lists name 60% of the types" in three files. It holds if the *tree* names 60% and both rows have the same mean score, and the two conditions exclude each other (D78's report, line 31).
@@ -86,6 +86,10 @@ were repaired. The worst were mistakes that this round itself had made:
 - The poster's new caption did not say which TF++ drives the 96 belongs to, and it had lost the one fact that supports the TF++ lead.
 
 Of the 40 rows 36 were right, two were wrong and two had weak support. So about one "agrees" in twenty may be too kind. Three of these four rows are corrected in `claims.tsv`, with one more that the critic met outside its sample.
+
+A second, fresh critic read the repairs, this report and the new journal and status entries. It recounted `claims.tsv` and found the same totals. It found eight problems, all repaired. Most were in the two entries, which
+claimed that the poster says "no win is shown" (it says that the rule names false winners). Two were on the poster: "Here" could be read as the wrong pool, and a count of three pools stood beside the lead of one.
+The small repairs after it were read by the writer only.
 
 ## Not verified
 
