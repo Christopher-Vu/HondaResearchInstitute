@@ -25,8 +25,8 @@ clean "no lead" for captions against the nested list. D78's word for the price s
   the same side of 800, so the mark `hangs on the random numbers` does not stand.
 - **Against one cut, `N = 800` stays** in both programs. The counts rise to 849 to 875 at 1,600 pairs.
 
-**So the gap is not closed at any size that this project could reach.** The real pools have 10 to 40 failing pairs (section 4). A clean answer
-against the nested list would need more than 1,600: more than 40 times the largest real pool. Whether any larger size gives one is not known.
+**So the gap is not closed at any size that this project could reach.** The six tests whose failing pairs are public have 10 to 40 (section 4). A clean answer
+against the nested list would need more than 1,600: more than 40 times the largest of them. Whether any larger size gives one is not known.
 
 **Words.** Copied from D79. A *pair* is one route with an unseen object and the same route without it. It *fails* if a drive with the object fails.
 A *type* is a kind of failure. A *lead* is the captions' score minus the tree's. The *rule* names the captions if the 95% interval of the lead lies
@@ -116,9 +116,9 @@ Made before any count, in the plan. The guesses named 2,400 pairs, which was dro
 
 The real pools have **40, 27 and 33 failing pairs on H28's three pools, 16 on H29's, 32 on SimLingo's test pool and 10 on UniAD's**, with 2 to 7
 types. These are the printed totals that D78's plan lists (`docs/research/experiments/d78-captions-against-a-tree/protocol.md`, the table of the six
-tests) and that D79's section 3 uses for its six pools. D79's report does not print them itself. No drive file was opened for them.
+tests) and that D79's section 3 uses for its six pools. D79's report does not print them itself. TF++'s test pool is not among them, because its number of failing pairs is not public. No drive file was opened for them.
 
-The price pools of D79 and D82 have ten types. At 1,600 failing pairs, where no clean answer was found, a pool is 40 times the largest real pool and
+The price pools of D79 and D82 have ten types. At 1,600 failing pairs, where no clean answer was found, a pool is 40 times the largest of these and
 160 times UniAD's. All price pools above 100 pairs are made of copied routes (D77's report: Fail2Drive has 100 pairs), so at these sizes nearly every
 pair is a copy.
 
@@ -165,7 +165,7 @@ restart 75 minutes; the break test 15 minutes with its failed start. **About 3.0
 
 The app session decides. D79's report (section 8) proposes for Section 6 and Appendix E.3 "on another, which has the real signal, no number up to 800
 was enough". With D82 this can become: "on another, which has the real signal, no number up to 1,600 failing pairs was enough (post hoc, made-up pools;
-40 times our largest pool)." "So the price is not settled" stays.
+40 times the largest of our tests whose failing pairs are public)." "So the price is not settled" stays.
 
 ## 8. Commands
 
