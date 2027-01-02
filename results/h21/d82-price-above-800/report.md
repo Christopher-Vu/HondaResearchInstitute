@@ -12,7 +12,8 @@ counts (869045b3). Every number below is in `results.json` unless it is called D
 ## Answer
 
 **`no N up to 1,600`, in both programs, with the mark `at the line`.** At no size from 800 to 1,600 failing pairs do 800 of 1,000 tries give a
-clean "no lead" for captions against D79's made-up nested list. D78's word for the price stays `dearer than two one-cut trees`.
+clean "no lead" for captions against D79's made-up nested list. In D78's set of words the price against
+D79's list stays `dearer than two one-cut trees`.
 With D78's own made-up list, which has less signal, the price is about 400, and the counts cannot say which list is nearer to the real one (D79).
 So the price against behaviour's printed list stays open.
 
@@ -28,7 +29,7 @@ So the price against behaviour's printed list stays open.
 - **Against one cut, `N = 800` stays** in both programs, near the bar: 800 to 812, which are D79's own counts given back. The counts rise to 849 to 875 at 1,600 pairs.
 
 **So the gap is not closed at any size that was run.** By the rule no size up to 1,600 was enough, and each single count at 1,200 and 1,600 is within
-chance of 800. The six tests whose number of failing pairs is public have 10 to 40 (section 4), so 1,600 is 40 times the largest of them. Whether any larger size
+chance of 800. Added over both programs, the one-seed count at 1,600 pairs (1,562 of 2,000) is not: its interval is 76.2% to 79.9%. The six tests whose number of failing pairs is public have 10 to 40 (section 4), so 1,600 is 40 times the largest of them. Whether any larger size
 gives a clean answer is not known.
 
 **Words.** Copied from D79. A *pair* is one route with an unseen object and the same route without it. It *fails* if a drive with the object fails.
