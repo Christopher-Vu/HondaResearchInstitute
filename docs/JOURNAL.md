@@ -3,6 +3,11 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2027-01-02: the findings and the state file catch up with the newest studies
+
+- **Why.** An agent that starts cold reads `research/findings.md` and `research/research-state.yaml` first. The state file stopped on 2026-12-28. It named an old referee score and none of the studies D69 to D81. The findings had D80 and D81, but not what code audit 58 corrected in them.
+- **What changed.** The state file now lists the studies on false winners with their words and reports, the last two referee rounds (no yes), and what waits for Chris and for Jerry. The findings now give both ways to take the shift out of the intervals in D81, which disagree on the third pool, and the strict counts of D80 (24 of 193 and 12 of 169). Every number is copied from a report, and nothing was counted again.
+
 ## 2027-01-02: a check of 21 cited sentences finds four that said a little more than their source
 
 - **Why.** The mock paper had gained or changed 21 sentences that cite other work since the last check of its citations on 2026-12-28. A referee who knows one of those works would notice a loose sentence at once.
