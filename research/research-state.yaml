@@ -1,6 +1,6 @@
 goal: "Findings presentable at a NeurIPS-level venue (Jerry, 2026-12-07)"
 deliverables:
-  neurips_mock_paper: docs/mock-paper/neurips/  # 55 pages, main text ends on page 9; latest review: r73 (2026-12-29), three blind referees, overall 2 of 6 each and no yes, results/h21/review-20261229-r73.md; r72 (2026-12-28), four blind referees, also no; stop rule in docs/research/referee-rubric.md stands at 0 of 2 rounds; r74 waits for new evidence; last checks: consistency r20, code audit r58, cite audit r58
+  neurips_mock_paper: docs/mock-paper/neurips/  # 55 pages, main text ends on page 9; latest review: r73 (2026-12-29), three blind referees, overall 2 of 6 each and no yes, results/h21/review-20261229-r73.md; r72 (2026-12-28), four blind referees, also no; stop rule in docs/research/referee-rubric.md stands at 0 of 2 rounds; r74 waits for new evidence; last checks: consistency r20, code audit r58, cite audits r58 and r59
   figures: docs/mock-paper/figures/make_figures.py  # forest, transfer, closed-loop; self-checked against sources
 hypotheses:
   F1_caption_beats_behaviour: {status: supported, kind: pre-registered, source: docs/research/comparison-table.md}
