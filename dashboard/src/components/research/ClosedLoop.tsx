@@ -97,7 +97,7 @@ const MEANING = [
   },
   {
     term: `${PLANT.model} mostly crashes into the layout`,
-    text: `${PLANT.layoutCollisions} of its released model's ${PLANT.infractions} infractions are collisions with the layout. PlanT sees no camera image: it drives from a list of objects, a coarse road map and the route. One possible reason, not checked on these drives: its list holds static objects from construction scenarios only, and new data may be unable to teach it about an obstacle the list leaves out.`,
+    text: `${PLANT.layoutCollisions} of its released model's ${PLANT.infractions} infractions are collisions with the layout. PlanT sees no camera image: it drives from a list of objects, a coarse road map and the route. One possible reason, not checked on these drives: its list takes its static objects, parked cars aside, from construction scenarios only, and new data may be unable to teach it about an obstacle the list leaves out.`,
   },
   {
     term: "Read once, as planned",

@@ -328,9 +328,9 @@ interpretability work has examined end-to-end models~\citep{motzkus2026driving},
 probed the planning token of a driving vision-language-action model and
 pruned its decoder~\citep{babu2026depthwise}, measured which objects move such a
 model's plan~\citep{panda2026whatdotheysee}, and extracted control vectors from motion
-transformers~\citep{tas2025words}. SRP~\citep{liang2026srp} probes frozen policies such as UniAD, with recorded failures as labels, for failures in the next 2\,s.
-% cite audit r59 (2027-01-02): SRP (arXiv 2610.37299v1) Sec. 4.1 has a window of 2 s and Table S3 also scores 3 s, so "up to 2 s" was wrong; its Table S4 scores one head per type of failure on the labels it was trained on, so the next sentence says "without their labels"; Panda et al. (2607.16938v1) remove one object at a time from 210 nuScenes images and measure the change in one model's path (results/h21/cite-audit-20270102-r59.md)
-We found none of these recovering known failure groups without their labels.
+transformers~\citep{tas2025words}. SRP~\citep{liang2026srp} probes frozen policies such as UniAD, with recorded failures as labels, to predict failures within 2\,s.
+% cite audit r59 (2027-01-02): SRP (arXiv 2610.37299v2) Sec. 4.1 has a window of 2 s and Table S3 also scores 3 s, so "up to 2 s" was wrong; its Table S4 scores one head per type of failure on test routes, against the type of label it was trained with, so the next sentence says "without group labels"; Panda et al. (2607.16938v1) remove one object at a time from 210 nuScenes images and measure the change in one model's path (results/h21/cite-audit-20270102-r59.md)
+We found none of these recovering known failure groups without group labels.
 % review 2026-12-28 r70, concern 483. The paper reader read SRP (arXiv 2610.37299v2) and Janus (2606.09046v2) in full, and the second reader checked each claim again in the arXiv HTML (2026-12-28). SRP: "reads actor, ego, and map
 % representations from a frozen policy", "a separate linear risk direction for each source" (abstract); its labels are collisions, red light, stop sign and route deviation, in windows of 2 seconds (Sec. 4.1); from UniAD it reads the
 % actor and ego tracking queries and the lane queries (App. C); its three event kinds are fixed beforehand and nothing is clustered. Janus, in the paragraph above: "we randomly shuffle a descriptor's yes/no values across discovery
@@ -3034,7 +3034,7 @@ tests use training seed 1.
 % review 2026-12-10 r13 fix (d), concern 77: "The lane" read as if Section 5 had one lane; this paragraph describes Lane P (docs/prereg-closed-loop.md, section 2)
 % cite audit r37 P8, applied r47: arXiv 2511.07292v1 Sec. 3, "we add information about the road layout by inputting a simple BEV rendering of the surrounding 64m of road network"; the released config sets input_bev: True (github.com/autonomousvision/plant2, PlanT/config/model/PlanT.yaml, read r47; the setting stored in the checkpoint was not read)
 PlanT sees no camera image: it drives from the route, a coarse road map and a list of
-objects, with static ones from construction scenarios only, so data about another obstacle may not teach it (not checked).
+objects, with static ones, parked cars aside, from construction scenarios only, so data about another obstacle may not teach it (not checked).
 
 \paragraph{Secondary checks (H3 and H4, both planned).}
 % measured: H3 A0 - A2 -0.35 points [-3.125, 2.431], 288 paired drives, 144 dev routes; A0 45.8%, A2 46.2% (results/closed-loop/checks-P.json)
@@ -3080,8 +3080,8 @@ test (H1). No drive was lost for either planner.}
 
 On PlanT's targeted routes, most of the released model's infractions are collisions with the
 % cite audit r53: PlanT 2.0, export.arxiv.org/pdf/2511.07292v1 (fetched 2026-12-27; the arXiv API and OpenAlex W7104934165 list only this preprint), Supplementary Material Sec. B, PDF p. 11: "(2) Static Objects: Static objects are only included from construction scenarios, as these are the only static obstacles currently relevant in CARLA."; Sec. 3, p. 2, names static objects among the five object classes added to PlanT's input
-static layout, 581 of 821. One possible reason, unchecked on these drives: apart from vehicles, PlanT's
-list holds static objects from construction scenarios only~\citep{gerstenecker2025plant2}, and an
+static layout, 581 of 821. One possible reason, unchecked on these drives: PlanT's
+list takes its static objects, parked cars aside, from construction scenarios only~\citep{gerstenecker2025plant2}, and an
 obstacle that it leaves out may not be learnable from new data.
 These collisions were more frequent in the targeted arms: 581 (A0),
 579 (A1), 627 (A2) and 664 (A3). This is descriptive.
