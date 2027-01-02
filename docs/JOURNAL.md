@@ -3,6 +3,18 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2027-01-01: two checks of the mock paper and its two newest studies find wrong words and no wrong score
+
+- **Why.** Since the last full check the mock paper had gained many numbers, and two studies had never been attacked by somebody who did not write them: D80 (how many of our numbers can a stranger with the public files work out again?) and D81 (does our rule for naming a winner err on handwritten digits too?).
+- **What was done.** Six readers followed every new or changed number of the paper, and all of pages 1 to 9, back to a file (consistency round 20). D81 was run again in full by both of its programs, its word was counted with a third one, and the numbers of both reports were rebuilt from their data (code audit 58). Then four critics tried to break all of this. All are language models of one family.
+- **What was found** (counted). 1,332 claims match their source. D81's two programs gave the same files byte for byte and the same winner in all 192,000 decisions, and its word stays `not shown`. D80's 32 of 193 and 18 of 169 stay. No score, interval or locked word was wrong.
+- **What was wrong is what some numbers were said to count.** The paper tied 219 tries to the search that gave the two finalists; that search had made 188 when they were frozen, and 219 is the count of the whole project at a later date. It said that 54% to 59% of random draws reach behaviour's score on UniAD; 54% do, and 59% reach a score 0.001 lower. It said that five of the 18 drive numbers need no stored groups; it is three. In D81 it said that a shift of the interval adds the false winners of the third pool; it only spreads them differently. All are fixed, with some smaller sentences.
+- **Two departures from D80's plan are now written down.** Eight numbers count as recomputed by a kinder reading than the plan's words, so a strict count gives 24 of 193, and 12 of 169 on real drives. The paper now prints the 12 beside the 18. And one reason was used for more numbers than the plan allows, which made the count lower, not higher.
+- **How good are the tests?** 29 errors were planted in a copy. The tests caught 19, three of them only through a file's fingerprint, and missed 10. Six of the 10 are numbers in texts, and the audit's own two check programs find them. We list the holes and add no test.
+- **One thing went wrong on the way.** The agent that wrote the audit's programs was stopped by a usage limit, and a clean-up then deleted its folder, because git ignores files under `results/` and so showed nothing unsaved. The programs were rebuilt from the record of that run. The clean-up rule of the laptop's workers now asks for a look at ignored files first.
+
+Reports: `results/h21/consistency-20270101-r20/report.md` and `results/h21/code-audit-20270101-r58.md`. Cost: 0 SU (cluster units), a few minutes of laptop time, no download. The paper has 55 pages, and its main text still ends on page 9.
+
 ## 2027-01-01: four requests to Chris are posted, and the test of published methods waits
 
 - **What was done.** With Jerry's yes, a message with four requests went to Chris on issue 9 at 12:41 PST ([post](https://github.com/Christopher-Vu/HondaResearchInstitute/issues/9#issuecomment-8290472100)). The group files of the three *test pools* (the larger sets of drives on which the methods were compared) and some score files lie only in Chris's folders, so these steps need Chris.

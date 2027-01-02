@@ -76,14 +76,14 @@ def main() -> None:
     every = entries()
     main_part, sample = ([one for one in every if one["part"] == part] for part in ("main", "appendix sample"))
     drives = [one for one in main_part if one["rests_on"] == "drives"]
-    groups = lambda some, given: sum(one["class"] == "A" and ("groups given" in one.get("marks", [])) == given for one in some)
     table("Settled", [("main part", main_part), ("of these, resting on drives", drives), ("appendix sample", sample), ("sample, resting on drives", [one for one in sample if one["rests_on"] == "drives"])])
     table("Before settling", [("main part", main_part), ("appendix sample", sample)], "class_first")
     table("Before the second attack", [("before: main part", main_part), ("before: resting on drives", drives), ("before: appendix sample", sample)], "class_before_attack")
     print("moved by the second attack:", ", ".join(f"{one['id']} {one['class_before_attack']} to {one['class']}" for one in every if "class_before_attack" in one))
     print(f"\n| Main part, found ({len(main_part)}) | {shares(main_part)} |\n| Drives only, found ({len(drives)}) | {shares(drives)} |\n| Sample, found ({len(sample)}) | {shares(sample)} |")
     for name, some in (("main part", main_part), ("resting on drives", drives), ("sample", sample)):
-        print(f"class A in the {name}: groups given {groups(some, True)}, no groups or made by the program {groups(some, False)}")
+        given, read = len(marked(some, "A", "groups given")), len(marked(some, "A", "failing drives read"))
+        print(f"class A in the {name}: groups given {given}, failing drives read from stored groups {read}, neither {by_class(some)[0] - given - read}")
     typed = [len(marked(some, "A", "scored types from")) for some in (main_part, drives, sample)]
     print(f"class A whose list of scored types comes from stored totals or the route plan: main part {typed[0]}, resting on drives {typed[1]} (without them {by_class(drives)[0] - typed[1]}), sample {typed[2]}")
     print("class A on drives without any mark:", [one["id"] for one in drives if one["class"] == "A" and not one.get("marks")])

@@ -6,7 +6,7 @@
 
 1. **One small data set.** It can show that the problem is not special to driving. By the bar that we had set, it did not show this. It cannot show how common the problem is.
 2. **The group makers are written by us,** in the manner of common families. They are not the published programs, and no result here is a result about a published method.
-3. **Step 10 of review r73 stays open.** It asks for at least three published methods on several data sets. That needs a download and another machine, and so it needs Jerry. Concern 538 now reads "a first look on one small data set, still open".
+3. **Step 10 of review r73 stays open.** It asks for at least three published methods on several data sets. That needs a download and another machine, and so it needs Jerry. Concern 538 is answered in part only: a first look on one small data set (`docs/STATUS.md`).
 
 **The numbers that stand beside the word** (paper's score):
 
@@ -27,7 +27,7 @@ So we took scikit-learn's handwritten digits: 1,797 small images of the digits 0
 
 - A **failure** is an image that a simple classifier names wrongly. The failures of one classifier are a **pool**. Pool 0 is Gaussian naive Bayes with 268 failures, pool 1 multinomial naive Bayes with 174, and pool 2 linear discriminant analysis with 88.
 - **How the three pools were chosen.** The planner ran six simple classifiers once, before the plan, and saw how many images of each digit each of them got wrong. A rule then left out logistic regression, which had 55 failures where at least 60 were asked. Of the other five it took the pool with the most failures, the one with the fewest, and the one nearest to the middle of these two. The rule took two kinds of naive Bayes. That the rule is older than the look rests on the planner's own record. No list, score or rate was seen (plan, section 2).
-- The **type** of a failure is its true digit. A type counts if it has at least 5 failures (7, 7 and 8 digits).
+- The **type** of a failure is its true digit. A type counts if it has at least 5 failures (7, 7 and 8 digits). The paper's second condition, 1.5 times as many failures as the base twins, falls away, because digits have no twins (plan, section 2).
 - A **maker** is a method that sorts the failures into a ranked list of up to ten **groups**.
 - The **score** of a list: for each type, how well the best group among the first k matches it (the shared images over all images of both), averaged over k from 1 to 10 and then over the types. The **simpler score** takes the best of the first ten groups only. A **lead** is the first maker's score minus the second's.
 - The **form** of a list: **separate** (no image is in two groups), **nested** (a group can lie inside another one) or **overlapping** (two groups can share a part).
@@ -149,8 +149,9 @@ Near 5% would be 50 to 150 of 2,000. The interval is 1.29 to 1.58 times as wide 
 
 - **The same reason holds here.** The largest mean shift is 0.0124, 0.0146 and 0.0208 on pools 0, 1 and 2. If the best group of each type and each k stays the one of the full pool, it is at most 0.0012 on every pool. For lists of equal form and sizes the shift is at most 0.0004 as it is.
 - **The direction.** In all 18 counts with exactly one separate list the shift goes toward the separate list. D78 saw it go toward captions, whose list is separate too.
-- **What it does to the counts.** In the second number of each cell both ends of every interval are moved by the same amount, so that the middle lies on the lead. Then 7, 7 and 0 of the eight pairs start above 5%. So the shift hides false winners on pools 0 and 1, and without it no pair of pool 2 is above 5%. The word would still be `not shown`.
-- **Part A with such intervals** has a rank correlation of 0.89, 0.92 and 0.92. So the rate goes with the difference in chance level once the shift is out. This was read after the plan's check had failed, and it is again a correlation over ten pairs.
+- **What it does to the counts.** In the second number of each cell both ends of every interval are moved by the same amount, so that the middle lies on the lead. Then 7, 7 and 0 of the eight pairs start above 5%. So the shift hides false winners on pools 0 and 1, and without it no pair of pool 2 is above 5%. The word would still be `not shown`. Over the eight pairs the winners go from 8,608 to 11,043, from 2,502 to 6,353 and from 467 to 473. So on pool 2 the moved intervals have as many winners as before, spread over more pairs.
+- **The other way to take the shift out** (added 2027-01-01 by code audit r58; it stood in `after.json` only). If the best groups are held as in the first point above, 7, 6 and 0 pairs start above 5%, the eight pairs have 8,870, 3,507 and 103 winners, and part A has a rank correlation of 0.85, 0.90 and 0.65. On pool 2 that is a weaker link than the 0.92 below.
+- **Part A with moved intervals** has a rank correlation of 0.89, 0.92 and 0.92. So the rate goes with the difference in chance level once the shift is out. This was read after the plan's check had failed, and it is again a correlation over ten pairs.
 - **Even without the shift** equal lists give only 6 to 17 winners of 2,000, where 100 are due.
 
 | Mean shift (first maker minus second), and winners of 2,000 as they are and with the middle on the lead | Pool 0: shift | Winners | Pool 1: shift | Winners | Pool 2: shift | Winners |
@@ -228,7 +229,8 @@ Written before anybody looked. Rates in percent.
 
 - **The order of the work.** The plan puts the second program after the first one's counts. The two writers worked side by side, and the second program's counts were committed first (02:21, the first program at 02:23 and its counts at 02:26). The word still comes from the first program, as planned.
 - **No other rule was changed.** No pair, pool, maker, try or stream was added or taken out after a look.
-- **Tests.** After the first program's commit six holes in its tests were closed. The program itself did not change. All 36 tests pass.
+- **Tests.** After the first program's commit six holes in its tests were closed. The program itself did not change. All 37 tests pass (36 before `after.py` and its test were added).
+- **The paper prints more on parts A and B than the plan allows** (found by code audit r58, 2027-01-01). Section 9 of the plan allows one sentence for them, that the reason was not found and the rates stand without one. The paper adds the look that was not planned, and says that it was not planned.
 - **After the critic** (section 11): the look at the shift with its reason, and three other starts of the clusters (section 8). Both have their own program, `after.py`, and use the streams of the plan.
 - **The dated note on the readings** stands in section 5 of this report and not in the plan, because it changes no rule and no number.
 - **Added in the first version:** the look at the middle of the interval and the direction over all ten pairs (both in section 4), the full second run of both programs (section 5), and by the writers a slow scorer with sets, a scorer with fractions and tests on made-up fair and unfair cases.
@@ -427,3 +429,5 @@ One critic, a language model of the same family as the writer, read this report 
 **A last reader, on the same day** (also a language model of the same family), had read this report, wrote the study once more from the plan and got the same lists and the same winner in the first 400 tries of each pool for all ten pairs, 12,000 of 12,000 (paper's score; this program is not in the repository). No number of this report changed. Two passages did: the pool with the fewest failures was the fewest of five classifiers and not of six (section 1), and the passage of the paper ended with "too many false winners are not shown there", which could be read in two wrong ways (section 8). In Section 6 of the paper, a cut made to win space for this study had lost the words "at 60%" from a sentence on D77's pools and made it false. The words are back.
 
 **Printed words that changed after the critic:** the reason in section 4, limit 1 and the section on the paper. **Printed numbers that changed:** none. New are the numbers of `after.json` and the three summary rows of the simpler score.
+
+**Code audit r58, 2027-01-01** (`results/h21/code-audit-20270101-r58.md`): both programs were run again in full and gave the same files byte for byte. Words changed in limit 3 and in sections 1, 4 and 7. Numbers new in print: the second way to take the shift out and the sums over the eight pairs (section 4). The count of tests was old. The word stays.

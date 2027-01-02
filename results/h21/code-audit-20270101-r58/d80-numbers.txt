@@ -1,0 +1,5 @@
+release order, main part: [('UniAD test pool', 53), ('SimLingo test pool', 20), ('TF++ test pool', 19), ('SimLingo repeat (seeds 27 to 31)', 15), ('TF++ repeat (H29)', 15), ('Closed loop, TF++', 10), ('SimLingo repeat (seeds 27 to 31)', 10), ('Closed loop, PlanT', 7), ('Closed loop', 2), ('TF++ repeat (H29)', 0)]
+places in the order of release that tie with the one before (names decide): [5, 7]
+order of release: the first three sets are ['UniAD test pool', 'SimLingo test pool', 'TF++ test pool']
+misses: 0
+exit 0

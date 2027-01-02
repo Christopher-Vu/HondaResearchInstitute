@@ -1,0 +1,23 @@
+paper's score readings {'named, but inside': 1, 'named, and outside': 19, 'not named, inside': 5, 'not named, outside': 5}
+simpler score readings {'named, but inside': 0, 'named, and outside': 19, 'not named, inside': 8, 'not named, outside': 3}
+pool 0 part A: rank 0.75, share 8763 of 8763
+pool 0: pairs whose winners name the lower chance level: {'3-5': 13, '2-4': 14}
+pool 1 part A: rank 0.56, share 2414 of 2414
+pool 1: pairs whose winners name the lower chance level: {'1-5': 1, '3-5': 12}
+pool 2 part A: rank -0.28, share 328 of 328
+pool 2: pairs whose winners name the lower chance level: {'1-4': 5, '2-3': 1, '3-4': 20, '1-5': 85}
+largest mean shift of the ten pairs [0.0124, 0.0146, 0.0208] of all 16 [0.0124, 0.0146, 0.0208] held at most 0.0012 (ten pairs 0.0012 ) equal lists 0.0004
+shift toward the separate list: 18 of 18
+pool 0 k-means seeds: above 5% [6, 6, 6]
+pool 1 k-means seeds: above 5% [4, 4, 4]
+pool 2 k-means seeds: above 5% [3, 3, 3]
+ties in the habit: 0
+winner strings with equal hashes: 96 of 96 (each 2,000 tries, so 192,000 decisions)
+list hashes equal 21 of 21, failure hashes equal 3 of 3
+lowest Fisher p, paper and simpler: 0.031 0.134 of 96
+own streams, paper above 5%: [6, 4, 2] simpler: [4, 0, 3] part B: too few [0, 6]
+images shared: {'0 and 1': 116, '0 and 2': 59, '1 and 2': 63} in all three: 49
+rerun, the two programs: largest difference of leads and ends 1.4e-16; ends within 1e-9 of 0: 0
+
+misses: 0
+exit 0

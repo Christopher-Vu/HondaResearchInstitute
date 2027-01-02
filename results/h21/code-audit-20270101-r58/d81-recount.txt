@@ -1,0 +1,5 @@
+pool 0: {'1-2': 1979, '1-4': 1832, '2-3': 491, '3-4': 887, '1-5': 41, '3-5': 13, '2-5': 1745, '4-5': 1620}; equal to results.json: True; winner strings equal to second.json: 8 of 8; start above 5%: 6
+pool 1: {'1-2': 857, '1-4': 175, '2-3': 64, '3-4': 11, '1-5': 1, '3-5': 12, '2-5': 907, '4-5': 475}; equal to results.json: True; winner strings equal to second.json: 8 of 8; start above 5%: 4
+pool 2: {'1-2': 0, '1-4': 5, '2-3': 1, '3-4': 20, '1-5': 85, '3-5': 157, '2-5': 171, '4-5': 28}; equal to results.json: True; winner strings equal to second.json: 8 of 8; start above 5%: 2
+word: not shown
+exit 0

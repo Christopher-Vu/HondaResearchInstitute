@@ -6,7 +6,7 @@ A *stranger* has the paper's PDF and the public repository and nothing else. The
 
 ## Answer
 
-**A stranger can recompute 32 of the 193 numbers of the main part (17%).** For the 169 that rest on real drives it is 18 (11%), and 12 (7%) if we count strictly (next section). Half of those 18 start from a committed list of groups, and nobody outside can make these groups again. In the appendix sample it is 43 of 80 (54%).
+**A stranger can recompute 32 of the 193 numbers of the main part (17%).** For the 169 that rest on real drives it is 18 (11%), and 12 (7%) if we count strictly (next section). Half of those 18 score a committed list of groups, and nobody outside can make these groups again. Four more read from such a list which drives failed. In the appendix sample it is 43 of 80 (54%).
 
 **Most numbers can only be looked up.** 77 stand in a committed output file, and 61 only in prose. Of these 61, 60 come from one file, `docs/research/comparison-table.md`. 30 of the 77 also start from a score or a total that stands only in that file. One number was not found (E) and one differs from the public files (F).
 
@@ -23,9 +23,9 @@ A *stranger* has the paper's PDF and the public repository and nothing else. The
 | main part | 193 | 32 | 7 | 14 | 77 | 61 | 1 | 1 |
 | of these, resting on drives | 169 | 18 | 0 | 14 | 75 | 60 | 1 | 1 |
 
-Of the 32 in A, 9 have the mark "groups given": the program takes a row's groups from a committed list. The other 23 need no groups, or the program makes them.
+Of the 32 in A, 9 have the mark "groups given": the program takes a row's groups from a committed list. Six more (M004, M006, M018, M020, M024, M044) score no given list but read from one which drives failed: the infraction log's groups are the only committed list of the failing drives of SimLingo's dev pool and test pool. The other 17 need no groups, or the program makes them. In the sample it is 15, 4 and 24 of 43.
 
-**Counted strictly, 8 of the 32 would be B.** Their list of scored failure types comes from stored totals or from the route plan, because not every drive without a result is named. 6 of these 8 are among the 18 on real drives, which leaves 12 of 169 (7%). Only 5 of the 18 (M003, M004, M006, M056, M057) need neither a given list of groups nor stored totals by type. In the sample the strict count would move 4 of the 43 to B.
+**Counted strictly, 8 of the 32 would be B.** Their list of scored failure types comes from stored totals or from the route plan, because not every drive without a result is named. 6 of these 8 are among the 18 on real drives, which leaves 12 of 169 (7%). Only 3 of the 18 (M003, M056, M057) need neither a stored list of groups nor stored totals by type. In the sample the strict count would move 4 of the 43 to B.
 
 | By finding | entries | A | A-not-run | B | C | D | E | F |
 |---|---|---|---|---|---|---|---|---|
@@ -165,6 +165,9 @@ Three critics tried to break the settled classes, each with one part: A, A-not-r
 - The readers' own lines are not committed as `classes-reader-N.jsonl`, because they hold paths of this computer and file names that no public file gives. `classes.jsonl` keeps each first class (`class_first`), the fifth reader's class (`class_recheck`) and the reason of each change (`settled`).
 - The second run of each A was done by the agent that settled the classes, partly with scripts that the readers wrote. A mistake inside such a script would show only where the result is also stored.
 - One reader's script took all 600 planned dev drives where 593 have a result. The committed version takes the 593. The three steps that use it (dev_pairs, pool_sizes, bca_bar) were run with both versions. The printed numbers are the same, and one side value of bca_bar equals the stored one only with the 593.
+- **Eight numbers stay in A by a kinder reading than the plan's words** (found by code audit r58, 2027-01-01). The plan asks for A that the outcomes are committed, and it gives a number made of other entries the class of the weakest of them. The eight that are B "counted strictly" take their scored types from stored totals. By the plan's words the main part has 24 in A, and 12 of 169 on real drives.
+- **One reason was spread further than the plan allows** (code audit r58). The plan spreads a reason beyond the 40 rechecked entries only if it explains two or more disagreements. "A smallest size needs all sizes" explains one (M175), and it still moved M176, M177, M178, M181, M182, A002 and A049, and later M185, from A to A-not-run. By the plan's rule these would be in A, and the main part would have 38 there and not 32. We keep 32, because nobody ran those programs in full.
+- **The mark "groups given" was not set on ten entries** (code audit r58). The plan asks for it whenever a program takes a row's groups from a committed list. These ten (M004, M006, M018, M020, M024, M044, A029, A039, A047, A054) take only the failing drives from such a list. They now have a mark of their own, "failing drives read from stored groups". No class changed. Before, this report said that the other 23 need no groups, and that 5 of the 18 need neither.
 - The plan wants the second check of an F from an agent who sees only the entry and the file's name. M147 was not in the draw of the fifth reader, and the settling agent had seen the reader's values.
 - Second runs took longer than the readers' runs, for example 511 against 147 seconds for one made-up pool; the cause was not checked. 12 of the 46 steps took more than 5 minutes this time, most of them for several cells. The longest for one number took 18 (the second program's half of M087; 5 minutes 14 seconds for the reader). Their numbers stay in A, because they were run.
 - To settle M056 a program searched all public files for lists of scored drives. H29's files were left out of this search on purpose.
