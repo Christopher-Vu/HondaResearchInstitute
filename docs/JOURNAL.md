@@ -3,6 +3,16 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2027-01-02: no size up to 1,600 failing pairs gives a clean "no lead" against behaviour's printed list (D82)
+
+- **Why.** Our paper compares captions (written descriptions of camera frames) with behaviour (what a fleet already logs), and behaviour's groups are printed as a nested list: the same tree cut into 2, 3, 5 and more groups. D79 asked how many failing pairs a study needs before our rule says "no lead" cleanly when there is none, and found no size up to 800 that was enough. A *clean answer* means that in 800 of 1,000 made-up tries the whole 95% interval lies within 0.03 of 0 when the true lead is 0, and above 0 when it is 0.05. D79 did not run larger sizes.
+- **What was done.** A plan was committed first (`docs/research/experiments/d82-price-above-800/protocol.md`). Both of D79's programs, unchanged, counted 1,000, 1,200 and 1,600 failing pairs with one traffic seed and with six. Before that, both gave back D79's stored 800-pair counts exactly. 2,400 pairs were dropped before counting, because the laptop was shared and the full grid would have cost about 3.9 hours of process time where the budget was 3. One cell was counted a third time with other random numbers.
+- **What was found** (measured, made-up pools only). No size up to 1,600 is enough, in either program. The deciding count rose from 741 to 783 at 800 pairs to 776 to 794 at 1,200, and then not further (775 to 791 at 1,600). At 1,600 all four counts lie close enough to 800 that the word carries `at the line`. The third count gave 790. The reason seems to be that the made-up leads scatter as far from 0 at 1,600 pairs as at 200 (spread about 0.021), while only the interval gets shorter. The interval also holds the true lead less and less often: in the worst of six cells it does so in 284 to 318 of 1,000 tries at 1,600 pairs, where 950 are promised. Against the tree cut into ten separate groups, 800 pairs stay enough.
+- **What it means.** The price of our own comparison against behaviour's printed list is not settled, and no size that we could reach settles it: our largest real pool has 40 failing pairs, and 1,600 is 40 times that. The state file and the status page say so now. The mock paper was not touched; the report proposes one sentence for it.
+- **Left open.** Whether any size above 1,600 gives a clean answer, and why the made-up leads do not come nearer to 0 with more pairs.
+
+Report: `results/h21/d82-price-above-800/report.md`. Cost: 0 SU (cluster units), about 3.0 hours of laptop process time.
+
 ## 2027-01-02: the texts around the paper now say that the ranking rule can name false winners
 
 - **Why.** Since the last comparison on 2026-12-28 the mock paper opens with a new point: our own ranking rule can name a winner where there is none. A reader of the poster or the research page could not know that. The findings said it only further down and still opened with "Captions beat behaviour on all three test pools". *Captions* are written descriptions of the camera frames, and *behaviour* is what a car fleet already logs.

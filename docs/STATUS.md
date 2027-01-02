@@ -41,6 +41,8 @@ Last updated: 2027-01-02 PT 04:10 (consistency round 21 is done: the side draft,
 
 ## Current position
 
+**2027-01-02 PT 09:50: D82 is done. On made-up pools the rule gives no clean "no lead" for captions against behaviour's printed (nested) list up to 1,600 failing pairs** (`results/h21/d82-price-above-800/report.md`; post hoc, made-up pools only, D79's two programs unchanged, 0 SU; no drive file opened). The best count is 794 of 1,000 where 800 are asked, it stopped rising at 1,200 pairs, and the word carries `at the line`. So this price is still not settled, and no size that the project could reach settles it: our largest real pool has 40 failing pairs. 2,400 pairs were dropped for the budget before counting.
+
 **2026-12-31 PT 02:52: D81 is done. Whether our rule names false winners outside driving is `not shown` by our own bar** (`results/h21/d81-false-winners-on-digits/report.md`; post hoc, scikit-learn's 1,797 handwritten digits, group makers written by us, 0 SU; no drives, so the 65 post hoc checks and the 35 looks at H28's drives stay).
 - **Counted, two programs that agree in every try:** with shuffled digits the rule names a winner in 0% to 99% of 2,000 tries (a fair rule: 5%). The rate is shown to be above 5% for 6, 4 and 2 of eight pairs of unlike lists on three pools, and at or below 5% for 2, 4 and 5. The bar was four above on each pool. The pool of linear discriminant analysis (88 failures) missed it. With the simpler score it is 5, 0 and 3.
 - **What it allows us to say:** the rule can err outside driving too, and it does not on every pool. Neither "general" nor "driving only" is shown. Lists of equal form and sizes give at most 2 winners of 2,000, so a low count is no sign of a fair rule.
