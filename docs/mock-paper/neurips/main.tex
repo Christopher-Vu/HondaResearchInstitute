@@ -320,16 +320,17 @@ ours, uncorrected, beside random groups and shuffled types.
 
 \paragraph{Reading a policy's internals.}
 Sparse autoencoders on vision-language-action policies give features to
-inspect and, in some cases, steer~\citep{swann2026sparse,jin2026eventsae}.
+inspect and sometimes steer~\citep{swann2026sparse,jin2026eventsae}.
 Our B7 rival builds on the per-feature statistics of Dr.~VLA~\citep{swann2026sparse}; using them to
 signal failure groups is our construction. On driving models,
 interpretability work has examined end-to-end models~\citep{motzkus2026driving},
 % cite audit r18: "probed and pruned the planning token" followed the paper's title ("Depth-Wise Probing and Pruning of the Planning Token ...") but, read literally, said the token was pruned; the paper prunes decoder layers, ranked by what each does to the token: arXiv 2608.07361 abstract (through OpenAlex, 2026-12-13) "we decode the planning token from every one of the 32 decoder layers" and "Ranking decoder layers by the angular deviation they induce in the planning token permits removal of 8 of 32 layers"; "pruned its decoder" keeps the paragraph's line count (results/h21/cite-audit-neurips-20261213-r18.md, Task 3)
 probed the planning token of a driving vision-language-action model and
-pruned its decoder~\citep{babu2026depthwise}, interpreted road scenes through such
-models~\citep{panda2026whatdotheysee}, and extracted control vectors from motion
-transformers~\citep{tas2025words}. SRP~\citep{liang2026srp} probes queries of frozen policies such as UniAD, with recorded failures as labels, to warn up to 2\,s ahead.
-We found none of these scoring the recovery of known failure groups.
+pruned its decoder~\citep{babu2026depthwise}, measured which objects move such a
+model's plan~\citep{panda2026whatdotheysee}, and extracted control vectors from motion
+transformers~\citep{tas2025words}. SRP~\citep{liang2026srp} probes frozen policies such as UniAD, with recorded failures as labels, for failures in the next 2\,s.
+% cite audit r59 (2027-01-02): SRP (arXiv 2610.37299v1) Sec. 4.1 has a window of 2 s and Table S3 also scores 3 s, so "up to 2 s" was wrong; its Table S4 scores one head per type of failure on the labels it was trained on, so the next sentence says "without their labels"; Panda et al. (2607.16938v1) remove one object at a time from 210 nuScenes images and measure the change in one model's path (results/h21/cite-audit-20270102-r59.md)
+We found none of these recovering known failure groups without their labels.
 % review 2026-12-28 r70, concern 483. The paper reader read SRP (arXiv 2610.37299v2) and Janus (2606.09046v2) in full, and the second reader checked each claim again in the arXiv HTML (2026-12-28). SRP: "reads actor, ego, and map
 % representations from a frozen policy", "a separate linear risk direction for each source" (abstract); its labels are collisions, red light, stop sign and route deviation, in windows of 2 seconds (Sec. 4.1); from UniAD it reads the
 % actor and ego tracking queries and the lane queries (App. C); its three event kinds are fixed beforehand and nothing is clustered. Janus, in the paragraph above: "we randomly shuffle a descriptor's yes/no values across discovery
@@ -342,7 +343,8 @@ We found none of these scoring the recovery of known failure groups.
 % cite audit r46 (2026-12-26), full texts (export.arxiv.org PDFs), text unchanged, all supported: KING (arXiv 2204.13683v1) searches for scenario perturbations that cause collisions and fine-tunes on a mix of expert solutions to them and the original data (Sec. 3, p. 6, Eq. 6; Sec. 4.4 and Table 3, p. 11); it also clusters the scenarios it generated "using k-means (similar to [47]) to obtain 6 clusters of failure modes" (Sec. 4.3, p. 9; Fig. 4, p. 10), which groups its own new finds to describe them, not known failures, and scores no grouping. AdvSim (2101.06549v4) seeks "the perturbation that maximizes the SDV's planned trajectory cost" (Sec. 3.4, p. 5), has no clustering step and retrains with its scenarios (Sec. 4.2, p. 7; Table 3, p. 8; App. A.4, p. 13). ChatScene (2405.14062v1) generates scenes inside eight base scenarios fixed in advance (Sec. 4.2, p. 7) and fine-tunes a SAC ego vehicle on them (Sec. 4.3, p. 8; App. C.3, p. 12). Corso et al. (2005.02979v3, JAIR 72:377-428): falsification "is useful for discovering previously unknown failure modes" (Sec. 1, p. 379); a survey with no experiment or training of its own (results/h21/cite-audit-20261226-r46.md)
 Red-teaming and scenario generation look for new failures rather than group
 known ones~\citep{roboart2025,hanselmann2022king,wang2021advsim,zhang2024chatscene,corso2021survey}.
-All but the survey also train on what they find, as do
+% cite audit r59 (2027-01-02): "train on what they find" was too narrow: RoboART (Sec. 5.2) and Gupta et al. (Sec. VI-B) train on new data collected where the failures point (results/h21/cite-audit-20270102-r59.md)
+All but the survey also use what they find for training, as do
 % cite audit r47 (2026-12-26), full texts (export.arxiv.org PDFs), text unchanged, both supported: CAT (arXiv 2310.12432v1; the PMLR 229 PDF has the same text) generates adversarial traffic against the current policy's own rollouts and trains on it, "iterative optimization of policy learning and adversarial environment generation synchronously in a closed loop" (Sec. 3.3, p. 5; Algorithm 1, p. 6; Sec. 4.3 (D) "on-the-fly", p. 8; crash rate down 6.46% on log-replay and 15.18% on safety-critical scenes, p. 9); SPHINX (arXiv 2606.17482v2) has a VLM critic give "a structured account of how the failure arises" (Sec. IV-B, p. 6), conditions an LLM planner's scenarios on that account (Sec. IV-C, p. 6) and retrains on the original data plus the generated scenes (Sec. IV-D, Eq. 17, p. 7; post-training success rates, Table I, p. 8) (results/h21/cite-audit-20261226-r47.md)
 CAT~\citep{zhang2023cat} in closed loop, SPHINX~\citep{do2026sphinx} from a
 vision-language model's account of a driving policy's failures, and
@@ -356,7 +358,8 @@ indoor navigation. Closest to Section~\ref{sec:loop}, SERA~\citep{xia2025sera} l
 fine-tunes on matching scenarios.
 CorrectAD~\citep{ma2026correctad} names each failure's cause and generates training video to match (their reported gains: Appendix~\ref{app:loop}).
 % review 2026-12-29 r73, to make room: the two works' numbers moved to Appendix F, unchanged
-Off the road, AdaVision~\citep{gao2023adavision} and HiBug2~\citep{chen2025hibug2} repair image models on the groups they find. Failure detectors such as SAFE~\citep{safe2025} predict
+% cite audit r59 (2027-01-02): "Off the road" cut: one of HiBug2's repairs is a car and pedestrian detector on KITTI street images (arXiv 2501.16751v3, App. A.5)
+AdaVision~\citep{gao2023adavision} and HiBug2~\citep{chen2025hibug2} repair image models on the groups they find. Failure detectors such as SAFE~\citep{safe2025} predict
 failure, not its cause, and REFLECT~\citep{liu2023reflect} explains one robot
 failure at a time in language.
 
@@ -1830,7 +1833,7 @@ On made-up pools with four features of H28's drives (D77, end of Appendix~\ref{a
 At UniAD's totals (two types, 10 pairs) the matched deal could not be read in 529 of 600 tries.
 These rates belong to the made-up lists, and beside H29's real drives too the pools look harsh.
 On H29's real drives more routes did help: with its pairs drawn once, twice and three times over, captions that follow routes and no type led behaviour's real list in 62\%, 29\% and 14\% of tries (the power estimate named in Appendix~\ref{app:record}, \code{docs/research/experiments/d65-object-blind-captions/power.txt}). So the rate has to be measured for the lists and the pool at hand,
-as econometrics advises: simulate data like one's own with no effect in it, and count how often the method finds one~\citep{ferman2019assessing}.
+as one econometrics paper advises: simulate data like one's own with no effect in it, and count how often the method finds one~\citep{ferman2019assessing}.
 
 % D74 (post hoc, look 35 at H28's drives): plan c4305b41 (2026-12-29 06:22 PST, alone, before any program; repaired c8d03d7c, open spots 0b49dc48), ledger row 622c1537 before the first number, program d0030750, results 23738732, second program e0f56a84 and 95956dd7.
 % Every number of this paragraph and of Table tab:alike: results/h21/d74-false-winners-equal-lists/results.json (words, without_a_word) and report.md; 20 of 200 beside 105 of 1,000: "Did the known counts come back?" (p 0.900); widths and the two unequal cases: "What the words mean, in plain terms";
@@ -3077,7 +3080,7 @@ test (H1). No drive was lost for either planner.}
 
 On PlanT's targeted routes, most of the released model's infractions are collisions with the
 % cite audit r53: PlanT 2.0, export.arxiv.org/pdf/2511.07292v1 (fetched 2026-12-27; the arXiv API and OpenAlex W7104934165 list only this preprint), Supplementary Material Sec. B, PDF p. 11: "(2) Static Objects: Static objects are only included from construction scenarios, as these are the only static obstacles currently relevant in CARLA."; Sec. 3, p. 2, names static objects among the five object classes added to PlanT's input
-static layout, 581 of 821. One possible reason, unchecked on these drives: PlanT's
+static layout, 581 of 821. One possible reason, unchecked on these drives: apart from vehicles, PlanT's
 list holds static objects from construction scenarios only~\citep{gerstenecker2025plant2}, and an
 obstacle that it leaves out may not be learnable from new data.
 These collisions were more frequent in the targeted arms: 581 (A0),

@@ -3,6 +3,15 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2027-01-02: the other 30 cited sentences are checked too, and seven get closer to their sources
+
+- **Why.** The check earlier today covered only the cited sentences that were new or changed. The other 30 had not been read against their sources since December, and a referee can know any of those works.
+- **What was done.** Three readers, all language models of one family, compared 85 claims with the cited works (citation audit 59). They read web pages only and opened no PDF. The app session opened the passages behind the changes again, except the released code of the planner PlanT.
+- **What was found** (counted). 76 claims are supported, 8 partly, none is wrong, and one rests on a paper from 1912 that is open nowhere. Ten of the 76 could be read only in an abstract, a list of contents or a record.
+- **What changed.** Seven sentences and no number of ours. Two examples: a warning system was said to look "up to" two seconds ahead, but two seconds is its usual window and it was also scored at three. And two works were said to train on the failures that they find, but they train on new examples collected where the failures point.
+
+Report: `results/h21/cite-audit-20270102-r59.md`. Cost: 0 SU (cluster units). The paper has 55 pages, and its main text still ends on page 9.
+
 ## 2027-01-02: the findings and the state file catch up with the newest studies
 
 - **Why.** An agent that starts cold reads `research/findings.md` and `research/research-state.yaml` first. The state file stopped on 2026-12-28. It named an old referee score and none of the studies D69 to D81. The findings had D80 and D81, but not what code audit 58 corrected in them.
