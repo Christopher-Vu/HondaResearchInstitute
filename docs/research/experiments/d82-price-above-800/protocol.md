@@ -169,7 +169,7 @@ links (first program) and curves (second program), both programs give the first 
 `results.json` keeps for this. It also checks that D82's reading gives D79's own N from D79's stored counts alone. Commits: this plan alone, then the
 script and its test, then the counts, then the report with the lines of `research/research-state.yaml`, `docs/STATUS.md` and `docs/JOURNAL.md`.
 
-## Change 1, 2027-01-02 at 08:27 PST: 2,400 pairs are dropped, before any of their counts
+## Change 1, 2027-01-02 at 08:24 PST: 2,400 pairs are dropped, before any of their counts
 
 The plan's forecast came from a timing sketch on a laptop that other work also used. The check at 800 pairs then ran in both programs with two
 processes each. Its process time, read from the system at 08:24 PST, was about 1.6 times the sketch's: 13.2 minutes for the first program's two
@@ -179,7 +179,7 @@ hours at the measured rate, with the break test at most about 13 minutes more.
 
 What had happened by then: the first program's check at 800 pairs had held (every count and every number equal to D79's), and the second program's
 was still running. The first program had begun the plantings of 1,000 pairs (two of eight parts written). These parts are kept, since 1,000 stays.
-No count of any new size had been made or read. The first program was stopped and started again with the new list of sizes.
+No count of any new size had been made or read. The first program was stopped and started again with the new list of sizes. The second program's check held at 08:29 PST (every count and every number equal to D79's). It was then stopped before it had written any part of a new size, and started again in the same way.
 
 Everything else stays. In the words, "2,400" becomes "1,600" (`no N up to 1,600`). The guesses above are kept as they were made, with 2,400 in them,
 and the report reads them so.
