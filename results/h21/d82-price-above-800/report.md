@@ -16,8 +16,9 @@ clean "no lead" for captions against the nested list. D78's word for the price s
 
 - **One count decides, as in D79:** the clean "no lead" at the same score if the tree names 60% of the pairs. It is the smallest of the six counts
   at every size, in both designs and both programs. The other five are 847 or more.
-- **The count rose up to 1,200 pairs and then stopped.** With six seeds it is 741 and 783 at 800 pairs, 766 and 767 at 1,000, 794 and 776 at 1,200,
-  and 781 and 791 at 1,600. The best of all is 794. Both programs together have 1,570 and 1,572 of 2,000 clean tries at 1,200 and 1,600 (six seeds).
+- **No count reaches 800, and the best is 794.** With six seeds it is 741 and 783 at 800 pairs, 766 and 767 at 1,000, 794 and 776 at 1,200, and
+  781 and 791 at 1,600. From 1,200 to 1,600 the first program falls (787 to 775 and 794 to 781) and the second rises (781 to 787 and 776 to 791).
+  Added over both programs it hardly moves: 1,568 to 1,562 of 2,000 with one seed, and 1,570 to 1,572 with six.
 - **`at the line`:** at 1,600 pairs all four counts lie from 775 to 824. Read as 800 or more, they would give N = 1,600. This is D78's rule for
   the mark, with N in the place of its word. At 1,200 and 1,600 pairs the exact 95% interval of each of the eight counts holds 80%.
 - **The break test did not turn it.** Six seeds and 1,600 pairs, counted again with other random numbers: 790 clean of 1,000 (781 before). It is on
@@ -69,10 +70,11 @@ above 80% but one (1,000 pairs, one seed, first program: 79.4 to 84.2).
 
 ## 2. Beside the price, without a word
 
-**Why more pairs do not help much.** At the same score and 60% the spread of the lead from pool to pool is 0.020 to 0.022 against the nested list at
+**The spread of the lead does not fall.** At the same score and 60% the spread of the lead from pool to pool is 0.020 to 0.022 against the nested list at
 every size from 800 to 1,600, in both programs. In D79 it was near 0.021 from 200 to 800 too. The half width of the interval falls from 0.0089 to 0.0093 at 800
 pairs to 0.0063 to 0.0066 at 1,600. So more pairs make the interval shorter, but the made-up leads lie as far from 0 as before, and a clean answer
-needs the whole interval within 0.03 of 0. Against one cut the spread is 0.015 to 0.016. This is read from the counts and not taken apart.
+needs the whole interval within 0.03 of 0. Against one cut the spread is 0.015 to 0.016. This stands beside the price. D82 does not test whether
+it is the reason why the count stays below 800.
 
 **The interval holds the true lead less and less often: `does not keep it at N`.** Lowest of the six counts (same score and a lead of 0.05, three
 strengths), of 1,000, where 950 are promised and D78's bar is 930:
@@ -153,7 +155,7 @@ restart 75 minutes; the break test 15 minutes with its failed start. **About 3.0
 - **Anything about a real pool.** The pools, lists and strengths are made up, the strengths come from H28's trees and are borrowed elsewhere (D79),
   and all price pools are made of copied routes.
 - **That the made-up nested list is like the real one.** D79 calls it a second made-up version, not a better one. With D78's version N is 400.
-- **Whether a size above 1,600 gives a clean answer.** The count did not rise from 1,200 to 1,600 in either program, but 1,000 tries a cell cannot
+- **Whether a size above 1,600 gives a clean answer.** Added over both programs the count hardly moved from 1,200 to 1,600, but 2,000 tries cannot
   see a rise of one or two points. 2,400 pairs were not run.
 - **Why the spread of the lead does not fall.** D82 does not take it apart.
 - **A price for an interval that keeps its promise.** At 1,600 pairs the lowest of the six coverage counts is 284 to 318 of 1,000, over both
@@ -162,8 +164,8 @@ restart 75 minutes; the break test 15 minutes with its failed start. **About 3.0
 ## 7. What the mock paper could say
 
 The app session decides. D79's report (section 8) proposes for Section 6 and Appendix E.3 "on another, which has the real signal, no number up to 800
-was enough". With D82 this can become: "on another, which has the real signal, no number up to 1,600 failing pairs was enough, and the count of clean
-tries stopped rising at 1,200 (post hoc, made-up pools; 40 times our largest pool)." "So the price is not settled" stays.
+was enough". With D82 this can become: "on another, which has the real signal, no number up to 1,600 failing pairs was enough (post hoc, made-up pools;
+40 times our largest pool)." "So the price is not settled" stays.
 
 ## 8. Commands
 
