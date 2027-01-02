@@ -138,6 +138,7 @@ def again(folder: Path, half: int) -> None:
     """The break test: one cell of the first program with streams that start with 82."""
     seeds, pairs = json.loads(RESULTS.read_text())["break_test"]["cell"]
     first.PRICE = OTHER_NUMBERS
+    (folder / "again").mkdir(exist_ok=True)
     d77.run_stages(folder / "again", half, [d78.plant_parts(seeds, pairs), d78.count_parts(seeds, pairs), []])
 
 
