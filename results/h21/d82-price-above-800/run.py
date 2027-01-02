@@ -296,7 +296,7 @@ def write(folder: Path) -> None:
               "sizes": {"counted": sizes, "not reached in budget": [pairs for pairs in SIZES if pairs not in sizes]}, "check_at_800": checks,
               "forms": forms, "by_size": by_size, "break_test": {"cell": cell, "streams": OTHER_NUMBERS, "counts": broken}, "kept_tries": kept_tries(folder)}
     RESULTS.write_text(json.dumps(result, default=lambda value: value.tolist()) + "\n")
-    print(tables(result))
+    print(tables(json.loads(RESULTS.read_text())))
 
 
 # ---------------------------------------------------------------- the tables
