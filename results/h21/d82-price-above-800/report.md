@@ -5,14 +5,16 @@ measurement on a real pool, and no locked word changes. Written 2027-01-02. **D7
 second reading. Where two numbers stand side by side, the first is from D79's first program (`run.py`) and the second from its second program
 (`second.py`).**
 
-The plan is `docs/research/experiments/d82-price-above-800/protocol.md` (bc82c3c8), with one change before any new count (a6bedbf5, bf43a4dc:
-2,400 pairs were dropped for the budget). After it came the run script and its test (5cfc7733, two small repairs in 5e35299e and a77ec354), and the
+The plan is `docs/research/experiments/d82-price-above-800/protocol.md` (bc82c3c8), with one change before any count of a
+new size (a6bedbf5: 2,400 pairs were dropped for the budget; bf43a4dc only corrects its time and adds the stop of the second program). After it came the run script and its test (5cfc7733, two small repairs in 5e35299e and a77ec354), and the
 counts (869045b3). Every number below is in `results.json` unless it is called D79's.
 
 ## Answer
 
 **`no N up to 1,600`, in both programs, with the mark `at the line`.** At no size from 800 to 1,600 failing pairs do 800 of 1,000 tries give a
-clean "no lead" for captions against the nested list. D78's word for the price stays `dearer than two one-cut trees`.
+clean "no lead" for captions against D79's made-up nested list. D78's word for the price stays `dearer than two one-cut trees`.
+With D78's own made-up list, which has less signal, the price is about 400, and the counts cannot say which list is nearer to the real one (D79).
+So the price against behaviour's printed list stays open.
 
 - **One count decides, as in D79:** the clean "no lead" at the same score if the tree names 60% of the pairs. It is the smallest of the six counts
   at every size, in both designs and both programs. The other five are 847 or more.
@@ -23,10 +25,11 @@ clean "no lead" for captions against the nested list. D78's word for the price s
   the mark, with N in the place of its word. At 1,200 and 1,600 pairs the exact 95% interval of each of the eight counts holds 80%.
 - **The break test did not turn it.** Six seeds and 1,600 pairs, counted again with other random numbers: 790 clean of 1,000 (781 before). It is on
   the same side of 800, so the mark `hangs on the random numbers` does not stand.
-- **Against one cut, `N = 800` stays** in both programs. The counts rise to 849 to 875 at 1,600 pairs.
+- **Against one cut, `N = 800` stays** in both programs, near the bar: 800 to 812, which are D79's own counts given back. The counts rise to 849 to 875 at 1,600 pairs.
 
-**So the gap is not closed at any size that this project could reach.** The six tests whose failing pairs are public have 10 to 40 (section 4). A clean answer
-against the nested list would need more than 1,600: more than 40 times the largest of them. Whether any larger size gives one is not known.
+**So the gap is not closed at any size that was run.** By the rule no size up to 1,600 was enough, and each single count at 1,200 and 1,600 is within
+chance of 800. The six tests whose number of failing pairs is public have 10 to 40 (section 4), so 1,600 is 40 times the largest of them. Whether any larger size
+gives a clean answer is not known.
 
 **Words.** Copied from D79. A *pair* is one route with an unseen object and the same route without it. It *fails* if a drive with the object fails.
 A *type* is a kind of failure. A *lead* is the captions' score minus the tree's. The *rule* names the captions if the 95% interval of the lead lies
@@ -144,6 +147,10 @@ gives D79's own N from D79's stored counts alone.
 4. **D79's six checks (a to f) were not run again.** The plan asks only for the check at 800 pairs, which runs the whole path of the price in both
    programs and gives back every number.
 5. **The plan's rule for the break cell has one open spot** (two designs with the same N). It did not arise, because there is no N.
+6. **The plan says how to read `at the line` only at N or at the next smaller size.** There is no N, and the run script reads the mark at the largest
+   size that was run, 1,600 pairs.
+7. **Two clock times in the plan are some minutes late.** It says that it was written at 08:15 and that the timing sketch ran from 08:05 to 08:12 PST.
+   Git dates its commit (bc82c3c8) at 08:07:53.
 
 **Cost.** All on the laptop, 0 SU, no paid call. Process time, measured: timing sketches about 4 minutes; the first starts of both programs, which
 were stopped for change 1, about 33 minutes (read from the system a few minutes before they were stopped, and added to at the same rate); the first program after its restart 51 minutes; the second program after its
@@ -165,7 +172,7 @@ restart 75 minutes; the break test 15 minutes with its failed start. **About 3.0
 
 The app session decides. D79's report (section 8) proposes for Section 6 and Appendix E.3 "on another, which has the real signal, no number up to 800
 was enough". With D82 this can become: "on another, which has the real signal, no number up to 1,600 failing pairs was enough (post hoc, made-up pools;
-40 times the largest of our tests whose failing pairs are public)." "So the price is not settled" stays.
+40 times the largest of our tests whose number of failing pairs is public)." "So the price is not settled" stays.
 
 ## 8. Commands
 
