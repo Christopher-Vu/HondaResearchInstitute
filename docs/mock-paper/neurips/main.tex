@@ -523,7 +523,7 @@ Methods see activations, logged signals or frames, and
 whether each route passes, never the scenario name or a field
 that encodes it. A route passes when it finishes with no
 infraction but low speed, as in Bench2Drive's code~\citep{jia2024bench2drive}
-% cite audit r58 (2027-01-02): the paper (arXiv v3, Sec. 3.3) asks for no infraction; the exemption for low speed is in tools/merge_route_json.py:23 only, as Appendix G says
+% cite audit r58 (2027-01-02): the paper (arXiv v3, Sec. 3.3) asks for no infraction; the exemption for low speed is in the code only (tools/merge_route_json.py:23 and tools/ability_benchmark.py:22), as Appendix G says
 % cite audit r37 P2, applied r47 after reading the code: `success` in every routes.jsonl is sweep_local.py's route_outcome (adapters/simlingo/sweep_local.py:29-31, :128-147; called by score_routes.py:105 and closed-loop-s6/score.py:40-45): status "Completed" or "Perfect" and zero events in each of 11 infraction kinds (three collision kinds, red light, stop sign, outside route lanes, yield to emergency vehicle, scenario timeout, route deviation, vehicle blocked, route timeout), which is every kind that the leaderboard logs except min_speed_infractions (Fail2Drive leaderboard/utils/statistics_manager.py, PENALTY_NAME_DICT); measured r47: the rule reproduces `success` on all routes of the four SimLingo files (H21b 593, test pool 1,185, H27 393 and 589), 0 mismatches. Bench2Drive's tools/merge_route_json.py:20-24 applies the same rule
 (Appendix~\ref{app:limits}). TF++'s captions saw frames
 of a re-drive, and only of the 172 of 257\notesonly{} per-seed pairs that failed again. TF++'s own scores drop the other failures from every row's groups, but the other seven rows were built with them (pooled: Table~\ref{tab:final}).
@@ -3011,8 +3011,8 @@ score divides those factors back out, a fix made after H4 was read.}
 Here and in the tables, A0 is the released model and A1, A2 and A3 are the generic, caption-targeted and hazard-targeted versions; Lane P is PlanT~2.0 and Lane T is TF++.
 
 \paragraph{Gains that the closest works report.}
-Two works of Section~\ref{sec:related} report gains from data that targets named failures, both without an interval. With SERA~\citep{xia2025sera}, UniAD's Bench2Drive score rises from 33.6 to 35.1, against 32.2 with random scenarios. In CorrectAD's ablation~\citep{ma2026correctad} the average collision rate of planned paths is 0.19\% with generated video and the agent that names each cause and writes the data request, and 0.31\% with the video alone.
-% cite audit r58 (2027-01-02): arXiv 2511.13297v1, Table 3, rows 4 and 2, 3-second average; taking PM-Agent out removes the naming, the request and the choice of road layouts together, so no row removes the naming alone
+Two works of Section~\ref{sec:related} report gains from data that targets named failures, both without an interval. With SERA~\citep{xia2025sera}, UniAD's Bench2Drive score rises from 33.6 to 35.1, against 32.2 with random scenarios. In CorrectAD's ablation~\citep{ma2026correctad} the average collision rate of planned paths is 0.31\% after training on generated video without its agent, and 0.19\% with the agent, which names each cause, writes the data request and picks road layouts. The 0.19\% equals the third round of the full system (0.26\% after one), and the rounds behind the 0.31\% are not stated.
+% cite audit r58 (2027-01-02): arXiv 2511.13297v1, Table 3, rows 2 and 4, mean over 1, 2 and 3 s; Table 7, rounds 1 and 3 (row 4's eight values are round 3's); taking PM-Agent out removes the naming, the request and the choice of road layouts together, so no row removes the naming alone
 
 % review 2026-12-29 r73, to make room on nine pages: moved here from Section 5; only words that pointed back to it changed
 \paragraph{Leak guard and training settings.}

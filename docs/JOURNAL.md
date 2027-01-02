@@ -6,9 +6,9 @@ Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal"
 ## 2027-01-02: a check of 21 cited sentences finds four that said a little more than their source
 
 - **Why.** The mock paper had gained or changed 21 sentences that cite other work since the last check of its citations on 2026-12-28. A referee who knows one of those works would notice a loose sentence at once.
-- **What was done.** Two readers, both language models of one family, compared every claim in these sentences with the cited work (citation audit 58). They read web pages only and downloaded nothing. The app session then opened the passages behind the changes again.
+- **What was done.** Two readers, both language models of one family, compared every claim in these sentences with the cited work (citation audit 58). They read web pages only and downloaded nothing. The app session then opened the passages behind three of the four changes, and the four reference records, again. A third reader tried to break the fixes and found seven smaller points, which are applied.
 - **What was found** (counted). Of 41 claims 36 are supported, 4 partly, none is wrong, and one rests on a book that nobody here can open. Seven of the 36 could be read in an abstract only.
-- **What changed.** Four sentences and no number of ours. The most useful one: another group's experiment was said to compare results with and without naming the cause of a failure. It takes out a whole agent that names the cause, writes a data request and picks road layouts, so it does not test the naming alone. Four entries in the reference list now point to the published versions.
+- **What changed.** Four sentences and no number of ours. The most useful one: another group's experiment was said to compare results with and without naming the cause of a failure. It takes out a whole agent that names the cause, writes a data request and picks road layouts, so it does not test the naming alone, and its better number equals the one after three rounds of training. Four entries in the reference list now carry their published records, and five say in which version our numbers were read.
 
 Report: `results/h21/cite-audit-20270102-r58.md`. Cost: 0 SU (cluster units). The paper has 55 pages, and its main text still ends on page 9.
 
