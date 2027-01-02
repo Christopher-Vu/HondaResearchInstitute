@@ -34,7 +34,7 @@ const TIMELINE = [
   { date: "2026-12-08", event: "Fresh SimLingo seeds read once: the test fixed in advance reads no conclusion." },
   { date: "2026-12-09", event: "TransFuser++ retraining test read once: the caption-targeted version missed the corrected level." },
   { date: "2026-12-14", event: "Method search on the development pool stopped after at least 325 tries; the finalist stays frozen." },
-  { date: "2026-12-23", event: "Two more fresh SimLingo seeds read once under a new locked rule: m23 reads high, and much of that is one failure type." },
+  { date: "2026-12-23", event: "Two more fresh SimLingo seeds read once under a new locked rule: m23 reads high. A check added afterwards finds that much of that is one failure type." },
   { date: "2026-12-24", event: "Captions scored once on 963 fresh SimLingo drives under a locked rule: the lead over behaviour is not shown (+0.021 [−0.027, 0.062])." },
   { date: "2026-12-28", event: "Captions scored once on 1,194 fresh TransFuser++ drives of the same routes under a locked rule: a lead over behaviour of +0.093 [0.035, 0.146]. In checks added afterwards, dealing the failures at random among the failure types also gave a lead in 160 of 200 tries, and a stricter deal gave one this large in 4 of 10,000." },
 ];
@@ -119,7 +119,7 @@ export default function ResearchPage() {
           ({uniadScore("B3-behaviour")} against {transfer.floors.uniad.toFixed(3)}), no method is clearly better than luck, and only SimLingo&apos;s test pool shows a caption
           lead over a rival that beats random groups. On fresh drives of the same routes, captions lead on TransFuser++ but not
           clearly on SimLingo. In another check added afterwards, failures dealt at random among the failure types also give a
-          TransFuser++ lead in {randomTypes.replicates} of {randomTypes.tries} tries, though rarely one that large. In a separate test, retraining on scenarios written
+          TransFuser++ lead in {randomTypes.replicates} of {randomTypes.tries} tries, though rarely one that large. With no signal in either list, the same rule still puts captions ahead in 96 of 200 tries on those TransFuser++ drives and in 17 to 32 on SimLingo&apos;s, where a fair rule would in about 5, so no lead here is a win yet. In a separate test, retraining on scenarios written
           from the caption groups passed on neither PlanT 2.0 nor TransFuser++. TransFuser++ failed {pointsLess("H1")} points less, which missed the corrected level, and {pointsLess("A1_vs_A0")} points less after
           generic fine-tuning, and no interval compares the two.
         </p>

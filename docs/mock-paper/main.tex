@@ -55,8 +55,7 @@
 \title{Do a driving model's activations group its failures better than its
 behaviour does? A blind test on Fail2Drive}
 \author{Draft for internal review}
-\date{Mock paper. Agent draft for discussion, 2026-12-01, updated 2026-12-07,
-fact-checked 2026-12-24. Not the paper: Chris and Jerry write that.}
+\date{Mock paper. Agent draft for discussion, 2026-12-01, updated 2027-01-02. Not the paper: Chris and Jerry write that.}
 
 \begin{document}
 \maketitle
@@ -72,6 +71,12 @@ pool of the third, UniAD, stayed blind until a pre-registered read.
 % measured: 1,198 routes, 837 failing, caption +0.048 [0.010, 0.114] on UniAD primary (docs/research/comparison-table.md, Final UniAD read)
 % fact check 2026-12-24: B3-infraction +0.015 [0.002, 0.042] also ranks above behaviour on UniAD primary (comparison-table.md, Final UniAD read, row B3-infraction); "the only row" was wrong
 The question is not settled.
+% consistency r21, 2027-01-02: the rule's false winners were missing from this draft (docs/mock-paper/neurips/main.tex at 9d78d1af, lines 93-94 and 706-708)
+The rule by which a row ranks above another names false winners on the driving pools
+where we checked it: with no signal in either list, it puts the captions above
+behaviour in 96 of 200 tries on TransFuser++ drives with new traffic seeds and in 17
+to 32 on such SimLingo drives, where a fair rule would in about 5 (post hoc). It was
+not checked on the three test pools, so no lead on them is shown to be a win.
 On UniAD (1{,}198 routes, 837 failing) a pre-registered caption row ranks above
 behaviour, at $+0.048$ $[0.010, 0.114]$, and of the other rows only the
 infraction log does, by a small margin. The caption row groups
@@ -150,6 +155,9 @@ The pair bootstrap~\cite{efron1979bootstrap} resamples pairs, not routes,
 2{,}000 times, and reports each row minus B3-behaviour with a 95\% interval.
 A row \emph{ranks above} behaviour when that interval lies above 0. Otherwise
 it ties or ranks below.
+% consistency r21, 2027-01-02: docs/mock-paper/neurips/main.tex at 9d78d1af, line 626
+This rule can name false winners. On the three test pools its false-alarm rate is not
+measured.
 
 \paragraph{The plan was fixed before the blind read.}
 % date: views-prereg-v1 tagged 2026-11-19 at 69668f5 (docs/paper/prereg.tex; docs/STATUS.md)
@@ -275,7 +283,9 @@ B3-behaviour's, over its 95\% pair-bootstrap interval. Bold marks an interval
 that excludes 0, whether above or below. The last line is B3-behaviour's own
 score. ``Named'' is the units the gap rule names (on UniAD, PedestriansOnRoad
 and Wall). Pooled columns include SimLingo and TransFuser++, whose outcomes
-had been read.}
+had been read. The pooled caption cells use only TransFuser++'s reproduced-pair
+routes, unlike the cells below them, and how much that changes a cell is not measured.}
+% consistency r21, 2027-01-02: docs/mock-paper/neurips/main.tex at 9d78d1af, lines 1408-1415
 \label{tab:final}
 \end{table}
 
@@ -284,6 +294,11 @@ had been read.}
 % measured: caption UniAD primary +0.048 [0.010, 0.114]; pooled primary +0.065 [0.030, 0.095] (comparison-table.md, Final UniAD read)
 Its interval lies above 0 in all six columns. On UniAD's primary units it leads
 by $+0.048$ $[0.010, 0.114]$, and pooled by $+0.065$ $[0.030, 0.095]$.
+% consistency r21, 2027-01-02: docs/mock-paper/neurips/main.tex at 9d78d1af, lines 508-511, 706-708, 3199-3200
+The pooling rule for the captions was recorded between the two reads, and it is not
+yet confirmed. Neither lead is a win: the ranking rule named false winners wherever we
+checked it, and the two rows list their groups by different rules, so a lead between
+them is not by itself a sign of a better signal.
 % fact check 2026-12-24, measured: H28 caption minus B3-behaviour, seeds 27-31, 963 routes, +0.0208 [-0.0270, 0.0618], not_shown; plan 7c8b2b77 committed before any frame was written (results/h28/read-s27-31.json caption_minus.B3_behaviour, result; results/h28/report.md; results/h28/check.md, Order of events)
 A later test on five fresh SimLingo seeds (H28), under a plan locked before any
 frame was described, puts the lead at $+0.021$ $[-0.027, 0.062]$, so it is not
@@ -312,9 +327,9 @@ On UniAD alone the caption row ties the two activation views: \code{query-mean} 
 is $+0.001$ $[-0.082, 0.082]$. Pooled, its recorded intervals put it above
 % review r71, concern 488: the other pooled intervals are not recorded (comparison-table.md, Final UniAD read, Reading)
 behaviour and \code{query-mean}; for the other rows only a ranking is recorded. The
-caption row reads camera frames through an outside model. It is a strong
-baseline that describes what is in view, and it says nothing about the driving
-model's internals.
+caption row reads camera frames through an outside model. It describes
+what is in view, and it says nothing about the driving model's internals.
+% consistency r21, 2027-01-02: "strong" cut; the score is 0.077 on UniAD (docs/mock-paper/neurips/main.tex at 9d78d1af, lines 817-818)
 
 \paragraph{The infraction log ranks above behaviour by small margins.}
 % measured: B3-infraction UniAD primary +0.015 [0.002, 0.042]; pooled named lower end -0.001 (comparison-table.md, Final UniAD read)
@@ -532,7 +547,10 @@ from chance.
 % fact check 2026-12-24: said the caption row "is the only method that ranks above behaviour on the blind model"; B3-infraction +0.015 [0.002, 0.042] does too (comparison-table.md, Final UniAD read); H28 as in Section 3 (results/h28/read-s27-31.json)
 The pre-registered caption row ranks above behaviour on the blind model, and of
 the other rows only the infraction log does, by small margins. Behaviour is not
-shown to beat random groups there (post hoc), so that is a low bar. The caption row
+shown to beat random groups there (post hoc), so that is a low bar. The ranking rule
+names false winners on the pools where we checked it, so the lead is not yet a win.
+% consistency r21, 2027-01-02: docs/mock-paper/neurips/main.tex at 9d78d1af, line 1200
+The caption row
 reads camera frames through an outside model and not the driving model's
 activations, and on five fresh SimLingo seeds its lead is not shown again
 (H28), while on six fresh TransFuser++ seeds its interval lies above 0 (H29). No activation method is shown to rank above
@@ -568,8 +586,8 @@ bootstrap run. That variation was not measured.
 
 \begin{itemize}
   % measured: 27 failing routes in 2 units, 837 failing of 1,198 (comparison-table.md, Final UniAD read)
-  \item The blind test rests on two units with 27 failing routes, inside a pool
-        of 837 failures. One unit can move the score a long way, as the interim
+  \item The blind test rests on two units whose 27 failing routes come from at
+        most 10 route pairs, inside a pool of 837 failures. One unit can move the score a long way, as the interim
         read showed.
   % measured: 219 tries at the views tag (docs/prereg-views.md, Rows)
   % fact check 2026-12-24: said the leads "are inflated"; measured: leave-one-seed-out inflation +0.042, -0.058, +0.008 over 53 candidates, mixed signs, no conclusion (results/h21/selection-inflation/report.md, table; research/findings.md item 2)
@@ -581,8 +599,9 @@ bootstrap run. That variation was not measured.
         driving is in simulation.
   \item The chance check is post hoc, and its bar was chosen after the scores
         were seen.
-  \item The independent rescore of Table~\ref{tab:final} waits for the rows'
-        groups from Chris. Until it runs, every cell is one scorer's output.
+  \item An independent scorer has matched SimLingo's coverage, its units and one
+        row, the infraction log. Every other number of Table~\ref{tab:final} is one
+        scorer's output, and the rest of the rescore waits for the rows' groups.
   % fact check 2026-12-24: said one lane and "TransFuser++ lane, H4 not yet read"; measured: H4 (A2 - A0 driving score) Lane P -1.39 [-3.81, 1.01], one-sided lower bound -3.42, not non-inferior; Lane T +1.88 [-1.83, 5.30], lower bound -1.18, non-inferior; both post hoc rescores after faulty first reads (results/closed-loop/checks-P-fixed.json, checks-T-fixed.json; research/findings.md items 6-7); no seed-2 score in results/closed-loop/
   \item The closed-loop result is two lanes, each on one training seed and one
         set of hyperparameters fixed without tuning. The second training seed
