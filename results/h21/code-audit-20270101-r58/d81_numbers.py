@@ -205,8 +205,9 @@ a, c2, h = sums["as it is"], sums["centred"], sums["held"]
 check("sums", f"from {comma(a[0])} to {comma(c2[0])}, from {comma(a[1])} to {comma(c2[1])} and from {a[2]} to {c2[2]}")
 check("held pairs", f"{holding[0]}, {holding[1]} and {holding[2]} pairs start above 5%, the eight pairs have {comma(h[0])}, {comma(h[1])} and {h[2]} winners, and part A has a rank correlation of {holding_rank[0]:.2f}, {holding_rank[1]:.2f} and {holding_rank[2]:.2f}")
 check("paper sums", f"from {TEX(a[0])} to {TEX(c2[0])} and from {TEX(a[1])} to {TEX(c2[1])}", PAPER)
-check("paper third pool", f"lifts two pairs above 5\\%, but the winners stay about as many ({a[2]} and {c2[2]})", PAPER)
-check("paper held pairs", f"{holding[0]}, {holding[1]} and {holding[2]} pairs start above 5\\%, the third pool has {h[2]} winners, and the rank correlation is {holding_rank[0]:.2f}, {holding_rank[1]:.2f} and {holding_rank[2]:.2f}", PAPER)
+check("paper third pool", f"with moved intervals the winners stay about as many ({a[2]} and {c2[2]}), and with held groups they fall to {h[2]}", PAPER)
+check("paper held sums", f"and the winners rise to {TEX(h[0])} and {TEX(h[1])} only", PAPER)
+check("paper held pairs", f"{holding[0]}, {holding[1]} and {holding[2]} pairs start above 5\\%, the rank correlation is {holding_rank[0]:.2f}, {holding_rank[1]:.2f} and {holding_rank[2]:.2f}", PAPER)
 check("paper centred", f"{centred[0]}, {centred[1]} and {centred[2]} of the eight pairs start above 5\\%, and the rank correlation is {corr[0]:.2f}, {corr[1]:.2f} and {corr[2]:.2f}", PAPER)
 rank = [p[PAPER_SCORE]["part_a"]["rank_correlation"] for p in R["pools"]]
 check("paper rank", f"(rank correlation {rank[0]:.2f}, {rank[1]:.2f} and ${rank[2]:.2f}$)", PAPER)

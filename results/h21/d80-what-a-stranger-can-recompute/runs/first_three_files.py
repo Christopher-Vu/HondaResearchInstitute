@@ -1,5 +1,5 @@
 """D80: writes manifest.json and routes.jsonl of SimLingo's seeds 27 to 29 from committed files: the scored routes stand in one source file of the third seed's study, the failing
-ones in the group lists. first_three_files.py OUT, from the root of an export."""
+ones in the list of described drives (until 2027-01-01 they came from the group lists, which name the same drives). first_three_files.py OUT, from the root of an export."""
 import json,sys
 from pathlib import Path
 man=[e for s in (27,28,29) for e in json.load(open(f'configs/rollout/f2d-h27-s{s}.manifest.json'))]
@@ -15,13 +15,15 @@ def ids(o):
     elif isinstance(o,list):
         for v in o: yield from ids(v)
     elif isinstance(o,str) and len(o)==7 and o.isdigit(): yield o
-sc=set(ids(j)); print('scored',len(sc),'fail',len(fb),len(fi),fb==fi, fb<=sc)
+sc=set(j['frames_from_split_to_end'])
+lost={m['route'] for m in json.load(open('results/h28/mapping.json'))['mapping'].values() if m['route'][:2] in ('27','28','29')}
+print('scored',len(sc),sc==set(ids(j)),'fail',len(lost),'same as in the group lists',lost==fb==fi,'all scored',lost<=sc)
 r0={}
 for l in open('results/h27/routes.jsonl'):
     r=json.loads(l)
     if 'success' in r: r0[r['id']]=r['success']
-print('check 27/28 scored equal', {k for k in sc if k[:2] in('27','28')}==set(r0), {k for k,v in r0.items() if not v}=={k for k in fb if k[:2]!='29'})
+print('check 27/28 scored equal', {k for k in sc if k[:2] in('27','28')}==set(r0), {k for k,v in r0.items() if not v}=={k for k in lost if k[:2]!='29'})
 T=Path(sys.argv[1]); 
 json.dump(man,open(T/'manifest.json','w'))
 with open(T/'routes.jsonl','w') as f:
-    for i in sorted(sc): f.write(json.dumps({'id':i,'success':i not in fb})+'\n')
+    for i in sorted(sc): f.write(json.dumps({'id':i,'success':i not in lost})+'\n')
