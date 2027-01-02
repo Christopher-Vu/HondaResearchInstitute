@@ -1,0 +1,1400 @@
+file	line	claim	source	verdict	note
+poster/poster-v3.html	72	Models are SimLingo, TF++, UniAD	main.tex:91	agrees	
+poster/poster-v3.html	73	UniAD test pool blind until pre-registered read	main.tex:95	agrees	
+poster/poster-v3.html	74	Rows compared with behaviour by pair bootstrap	main.tex:621	agrees	
+poster/poster-v3.html	75	Random-group floor added after the read	main.tex:635	agrees	
+poster/poster-v3.html	67	Score is best Jaccard match with Fail2Drive types	main.tex:595	agrees	
+poster/poster-v3.html	63	Grouped without labels	main.tex:92	agrees	
+poster/poster-v3.html	83	Only frame captions beat behaviour on every test pool	main.tex:94	says more	paper: ranks above by a rule that names false winners; no win is shown (main.tex:93-95,706,742)
+poster/poster-v3.html	773	Blind UniAD +0.048 [0.010, 0.114]	docs/research/comparison-table.md:12	agrees	
+poster/poster-v3.html	773	Pooled +0.065 [0.030, 0.095]	docs/research/comparison-table.md:12	agrees	
+poster/poster-v3.html	773	Filled dot: interval excludes 0	main.tex:659	agrees	
+poster/poster-v3.html	773	Fresh drives: TF++ lead +0.093 [0.035, 0.146]	main.tex:778	agrees	
+poster/poster-v3.html	773	SimLingo fresh lead +0.021 [-0.027, 0.062] not clear	main.tex:775	agrees	
+poster/poster-v3.html	773	Post hoc shuffled types: TF++ lead in 160 of 200	main.tex:711	agrees	
+poster/poster-v3.html	773	but rarely this large	main.tex:723	agrees	
+poster/poster-v3.html	1034	Floor comparison added after the results	main.tex:635	agrees	
+poster/poster-v3.html	1034	UniAD query-mean 0.078 vs caption 0.077	main.tex:890	agrees	
+poster/poster-v3.html	1034	Behaviour 0.029 vs random 0.031	main.tex:898	agrees	
+poster/poster-v3.html	1034	No method clearly past random groups on UniAD	main.tex:1052	agrees	
+poster/poster-v3.html	1034	m23 two locked fresh tests: no conclusion then high	main.tex:996	agrees	
+poster/poster-v3.html	1034	They do not settle why m23 fell	main.tex:1003	agrees	
+poster/poster-v3.html	1042	Retraining passed its test on neither planner	main.tex:1139	agrees	
+poster/poster-v3.html	1330	PlanT 87.1% vs 88.0% failed	main.tex:1139	agrees	
+poster/poster-v3.html	1330	PlanT +1.0 [-4.1, 8.0]	main.tex:1143	agrees	
+poster/poster-v3.html	1330	TF++ 79.8% vs 87.4% failed	main.tex:1148	agrees	
+poster/poster-v3.html	1330	TF++ +7.7 [0.0, 16.3] misses corrected level	main.tex:1149	agrees	
+poster/poster-v3.html	1330	Generic +6.2 descriptive	main.tex:1157	agrees	
+poster/poster-v3.html	1330	No interval compares generic and caption	main.tex:1159	agrees	
+poster/poster-v3.html	1335	Captions led behaviour on every test pool	main.tex:746	agrees	
+poster/poster-v3.html	1335	Behaviour shown above random only on SimLingo test pool (post hoc)	main.tex:844	agrees	
+poster/poster-v3.html	1336	Every scored type places an object; naming may suffice	main.tex:97	agrees	
+poster/poster-v3.html	1337	Finalists and two unsearched rows below chance on UniAD (post hoc)	main.tex:893	agrees	
+poster/poster-v3.html	1338	Judge a chosen method on a blind model	main.tex:262	agrees	
+dashboard/src/data/final-read.json	67	caption UniAD primary lead [0.048, 0.01, 0.114]	docs/research/comparison-table.md:12	agrees	
+dashboard/src/data/final-read.json	67	caption UniAD rule lead [0.059, 0.026, 0.114]	docs/research/comparison-table.md:12	agrees	
+dashboard/src/data/final-read.json	67	caption UniAD named lead [0.083, 0.031, 0.163]	docs/research/comparison-table.md:12	agrees	
+dashboard/src/data/final-read.json	67	caption pooled primary lead [0.065, 0.03, 0.095]	docs/research/comparison-table.md:12	agrees	
+dashboard/src/data/final-read.json	67	caption pooled rule lead [0.066, 0.033, 0.1]	docs/research/comparison-table.md:12	agrees	
+dashboard/src/data/final-read.json	67	caption pooled named lead [0.108, 0.04, 0.177]	docs/research/comparison-table.md:12	agrees	
+dashboard/src/data/final-read.json	68	query-mean UniAD primary lead [0.049, -0.006, 0.138]	docs/research/comparison-table.md:13	agrees	
+dashboard/src/data/final-read.json	68	query-mean UniAD rule lead [0.025, -0.011, 0.089]	docs/research/comparison-table.md:13	agrees	
+dashboard/src/data/final-read.json	68	query-mean UniAD named lead [0.006, -0.012, 0.049]	docs/research/comparison-table.md:13	agrees	
+dashboard/src/data/final-read.json	68	query-mean pooled primary lead [0.01, -0.019, 0.039]	docs/research/comparison-table.md:13	agrees	
+dashboard/src/data/final-read.json	68	query-mean pooled rule lead [0, -0.025, 0.025]	docs/research/comparison-table.md:13	agrees	
+dashboard/src/data/final-read.json	68	query-mean pooled named lead [0.029, -0.026, 0.09]	docs/research/comparison-table.md:13	agrees	
+dashboard/src/data/final-read.json	69	img-mean UniAD primary lead [0.04, -0.019, 0.16]	docs/research/comparison-table.md:14	agrees	
+dashboard/src/data/final-read.json	69	img-mean UniAD rule lead [0.02, -0.02, 0.099]	docs/research/comparison-table.md:14	agrees	
+dashboard/src/data/final-read.json	69	img-mean UniAD named lead [-0.015, -0.027, 0.028]	docs/research/comparison-table.md:14	agrees	
+dashboard/src/data/final-read.json	69	img-mean pooled primary lead [-0.005, -0.026, 0.025]	docs/research/comparison-table.md:14	agrees	
+dashboard/src/data/final-read.json	69	img-mean pooled rule lead [-0.011, -0.03, 0.014]	docs/research/comparison-table.md:14	agrees	
+dashboard/src/data/final-read.json	69	img-mean pooled named lead [0.011, -0.026, 0.06]	docs/research/comparison-table.md:14	agrees	
+dashboard/src/data/final-read.json	70	m23 UniAD primary lead [-0.009, -0.025, -0.002]	docs/research/comparison-table.md:15	agrees	
+dashboard/src/data/final-read.json	70	m23 UniAD rule lead [-0.015, -0.027, 0.007]	docs/research/comparison-table.md:15	agrees	
+dashboard/src/data/final-read.json	70	m23 UniAD named lead [-0.019, -0.033, 0.013]	docs/research/comparison-table.md:15	agrees	
+dashboard/src/data/final-read.json	70	m23 pooled primary lead [0.002, -0.03, 0.036]	docs/research/comparison-table.md:15	agrees	
+dashboard/src/data/final-read.json	70	m23 pooled rule lead [0.049, 0.017, 0.08]	docs/research/comparison-table.md:15	agrees	
+dashboard/src/data/final-read.json	70	m23 pooled named lead [0.038, -0.027, 0.11]	docs/research/comparison-table.md:15	agrees	
+dashboard/src/data/final-read.json	71	m40 UniAD primary lead [-0.002, -0.012, 0.003]	docs/research/comparison-table.md:16	agrees	
+dashboard/src/data/final-read.json	71	m40 UniAD rule lead [-0.003, -0.011, 0.006]	docs/research/comparison-table.md:16	agrees	
+dashboard/src/data/final-read.json	71	m40 UniAD named lead [-0.003, -0.013, 0.01]	docs/research/comparison-table.md:16	agrees	
+dashboard/src/data/final-read.json	71	m40 pooled primary lead [0, -0.038, 0.033]	docs/research/comparison-table.md:16	agrees	
+dashboard/src/data/final-read.json	71	m40 pooled rule lead [0.048, 0.009, 0.083]	docs/research/comparison-table.md:16	agrees	
+dashboard/src/data/final-read.json	71	m40 pooled named lead [0.051, -0.024, 0.121]	docs/research/comparison-table.md:16	agrees	
+dashboard/src/data/final-read.json	72	B3-infraction UniAD primary lead [0.015, 0.002, 0.042]	docs/research/comparison-table.md:17	agrees	
+dashboard/src/data/final-read.json	72	B3-infraction UniAD rule lead [0.018, 0.004, 0.041]	docs/research/comparison-table.md:17	agrees	
+dashboard/src/data/final-read.json	72	B3-infraction UniAD named lead [0.024, 0.004, 0.056]	docs/research/comparison-table.md:17	agrees	
+dashboard/src/data/final-read.json	72	B3-infraction pooled primary lead [0.023, 0.005, 0.046]	docs/research/comparison-table.md:17	agrees	
+dashboard/src/data/final-read.json	72	B3-infraction pooled rule lead [0.022, 0.005, 0.044]	docs/research/comparison-table.md:17	agrees	
+dashboard/src/data/final-read.json	72	B3-infraction pooled named lead [0.031, -0.001, 0.078]	docs/research/comparison-table.md:17	agrees	
+dashboard/src/data/final-read.json	73	B7-pool UniAD primary lead [-0.016, -0.045, 0.005]	docs/research/comparison-table.md:18	agrees	
+dashboard/src/data/final-read.json	73	B7-pool UniAD rule lead [-0.033, -0.06, -0.011]	docs/research/comparison-table.md:18	agrees	
+dashboard/src/data/final-read.json	73	B7-pool UniAD named lead [-0.052, -0.088, -0.021]	docs/research/comparison-table.md:18	agrees	
+dashboard/src/data/final-read.json	73	B7-pool pooled primary lead [-0.042, -0.071, -0.018]	docs/research/comparison-table.md:18	agrees	
+dashboard/src/data/final-read.json	73	B7-pool pooled rule lead [-0.058, -0.087, -0.034]	docs/research/comparison-table.md:18	agrees	
+dashboard/src/data/final-read.json	73	B7-pool pooled named lead [-0.028, -0.081, 0.023]	docs/research/comparison-table.md:18	agrees	
+dashboard/src/data/final-read.json	65	behaviour score UniAD primary 0.029	docs/research/comparison-table.md:19	agrees	
+dashboard/src/data/final-read.json	65	behaviour score UniAD rule 0.042	docs/research/comparison-table.md:19	agrees	
+dashboard/src/data/final-read.json	65	behaviour score UniAD named 0.052	docs/research/comparison-table.md:19	agrees	
+dashboard/src/data/final-read.json	65	behaviour score pooled primary 0.092	docs/research/comparison-table.md:19	agrees	
+dashboard/src/data/final-read.json	65	behaviour score pooled rule 0.1	docs/research/comparison-table.md:19	agrees	
+dashboard/src/data/final-read.json	65	behaviour score pooled named 0.088	docs/research/comparison-table.md:19	agrees	
+dashboard/src/data/final-read.json	83	caption SimLingo lead [0.038, 0.006, 0.077]	docs/research/comparison-table.md:55	agrees	
+dashboard/src/data/final-read.json	83	caption TF++ lead [0.103, 0.033, 0.143]	docs/research/comparison-table.md:55	agrees	
+dashboard/src/data/final-read.json	84	m23 SimLingo lead [0.019, -0.036, 0.089]	docs/research/comparison-table.md:58	agrees	
+dashboard/src/data/final-read.json	84	m23 TF++ lead [-0.003, -0.042, 0.032]	docs/research/comparison-table.md:58	agrees	
+dashboard/src/data/final-read.json	85	B7-pool SimLingo lead [-0.055, -0.106, 0.001]	docs/research/comparison-table.md:61	agrees	
+dashboard/src/data/final-read.json	85	B7-pool TF++ lead [-0.044, -0.086, -0.019]	docs/research/comparison-table.md:61	agrees	
+dashboard/src/data/final-read.json	93	B3-behaviour UniAD score 0.029	main.tex:898	agrees	
+dashboard/src/data/final-read.json	93	B3-behaviour random share 0.58559	main.tex:898	agrees	
+dashboard/src/data/final-read.json	94	B3-infraction UniAD score 0.044	main.tex:895	agrees	
+dashboard/src/data/final-read.json	94	B3-infraction random share 0.13845	main.tex:895	agrees	
+dashboard/src/data/final-read.json	95	img-mean UniAD score 0.069	main.tex:892	agrees	
+dashboard/src/data/final-read.json	95	img-mean random share 0.00995	main.tex:892	agrees	
+dashboard/src/data/final-read.json	96	caption UniAD score 0.077	main.tex:890	agrees	
+dashboard/src/data/final-read.json	96	caption random share 0.00325	main.tex:890	agrees	
+dashboard/src/data/final-read.json	97	query-mean UniAD score 0.078	main.tex:891	agrees	
+dashboard/src/data/final-read.json	97	query-mean random share 0.00304	main.tex:891	agrees	
+dashboard/src/data/final-read.json	99	pedestrian reached: 1.53 per 1000 at 0.11	main.tex:1591	agrees	
+dashboard/src/data/final-read.json	99	pedestrian reached: 3.71 per 1000 at 0.105	main.tex:1591	agrees	
+dashboard/src/data/final-read.json	90	shares from 100,000 draws	main.tex:1550	agrees	
+dashboard/src/data/final-read.json	91	bar 3.125 in 1000	main.tex:1557	agrees	
+dashboard/src/data/final-read.json	8	caption: what it reads	main.tex:455	agrees	
+dashboard/src/data/final-read.json	9	caption: how it groups	main.tex:631	agrees	
+dashboard/src/data/final-read.json	14	query-mean: what it reads	main.tex:460	agrees	
+dashboard/src/data/final-read.json	15	query-mean: how it groups	main.tex:546	agrees	
+dashboard/src/data/final-read.json	20	img-mean: what it reads	main.tex:463	agrees	
+dashboard/src/data/final-read.json	21	img-mean: how it groups	main.tex:546	agrees	
+dashboard/src/data/final-read.json	26	m23: what it reads	main.tex:467	agrees	
+dashboard/src/data/final-read.json	27	m23: how it groups	main.tex:566	agrees	
+dashboard/src/data/final-read.json	32	m40: what it reads	main.tex:468	agrees	
+dashboard/src/data/final-read.json	33	m40: how it groups	main.tex:566	agrees	
+dashboard/src/data/final-read.json	38	B3-infraction: what it reads	main.tex:476	agrees	
+dashboard/src/data/final-read.json	39	B3-infraction: how it groups	main.tex:476	agrees	
+dashboard/src/data/final-read.json	44	B7-pool: what it reads	main.tex:3696	agrees	
+dashboard/src/data/final-read.json	45	B7-pool: how it groups	main.tex:3700	agrees	
+dashboard/src/data/final-read.json	50	B3-behaviour: what it reads	main.tex:472	agrees	
+dashboard/src/data/final-read.json	51	B3-behaviour: how it groups	main.tex:625	agrees	
+dashboard/src/data/transfer.json	14	caption SimLingo floor ratio 2.706	results/h21/chance-floor/report.md:255	agrees	
+dashboard/src/data/transfer.json	15	caption UniAD floor ratio 2.513	main.tex:890	agrees	
+dashboard/src/data/transfer.json	22	query-mean SimLingo floor ratio 2.514	results/h21/chance-floor/report.md:255	agrees	
+dashboard/src/data/transfer.json	23	query-mean UniAD floor ratio 2.545	main.tex:890	agrees	
+dashboard/src/data/transfer.json	30	img-mean SimLingo floor ratio 1.937	results/h21/chance-floor/report.md:255	agrees	
+dashboard/src/data/transfer.json	31	img-mean UniAD floor ratio 2.252	main.tex:890	agrees	
+dashboard/src/data/transfer.json	38	m23 SimLingo floor ratio 2.402	results/h21/chance-floor/report.md:255	agrees	
+dashboard/src/data/transfer.json	39	m23 UniAD floor ratio 0.653	main.tex:890	agrees	
+dashboard/src/data/transfer.json	46	m40 SimLingo floor ratio 2.466	results/h21/chance-floor/report.md:255	agrees	
+dashboard/src/data/transfer.json	47	m40 UniAD floor ratio 0.881	main.tex:890	agrees	
+dashboard/src/data/transfer.json	54	B3-infraction SimLingo floor ratio 2.354	results/h21/chance-floor/report.md:255	agrees	
+dashboard/src/data/transfer.json	55	B3-infraction UniAD floor ratio 1.436	main.tex:890	agrees	
+dashboard/src/data/transfer.json	62	B7-pool SimLingo floor ratio 1.217	results/h21/chance-floor/report.md:255	agrees	
+dashboard/src/data/transfer.json	63	B7-pool UniAD floor ratio 0.424	main.tex:890	agrees	
+dashboard/src/data/transfer.json	70	B3-behaviour SimLingo floor ratio 2.097	results/h21/chance-floor/report.md:255	agrees	
+dashboard/src/data/transfer.json	71	B3-behaviour UniAD floor ratio 0.946	main.tex:890	agrees	
+dashboard/src/components/research/Transfer.tsx	97	Captions and window means kept 93-116% on UniAD	main.tex:911	agrees	
+dashboard/src/components/research/Transfer.tsx	101	Finalists kept 27-36% and fell below random groups	main.tex:912	agrees	
+dashboard/src/components/research/Transfer.tsx	101	Behaviour also fell, kept 45%	main.tex:912	agrees	
+dashboard/src/components/research/Transfer.tsx	101	Selection cannot be told apart from model change	main.tex:946	agrees	
+dashboard/src/components/research/Transfer.tsx	105	Behaviour 0.9x floor on UniAD	main.tex:898	agrees	
+dashboard/src/components/research/Transfer.tsx	105	Behaviour no clear link on fresh TF++	main.tex:845	agrees	
+dashboard/src/components/research/Transfer.tsx	105	Behaviour beats random on SimLingo	main.tex:844	agrees	
+dashboard/src/components/research/Transfer.tsx	105	Captions lead on SimLingo test pool, not clearly fresh	main.tex:775	agrees	
+dashboard/src/components/research/Transfer.tsx	109	393 fresh SimLingo drives	main.tex:2485	agrees	
+dashboard/src/components/research/Transfer.tsx	109	m23 1.3x and infraction 1.9x floor	main.tex:2474	agrees	
+dashboard/src/components/research/Transfer.tsx	109	Locked test reads no conclusion	main.tex:998	agrees	
+dashboard/src/components/research/Transfer.tsx	109	Reading moves between fell and held with window, groups	main.tex:2907	agrees	
+dashboard/src/components/research/Transfer.tsx	109	Third seed puts m23 at 2.8x (descriptive)	main.tex:2421	agrees	
+dashboard/src/components/research/Transfer.tsx	113	374 further drives; rule locked before they ran	main.tex:2514	agrees	
+dashboard/src/components/research/Transfer.tsx	113	m23 2.2x, interval 1.1 to 2.3, reads high	main.tex:999	agrees	
+dashboard/src/components/research/Transfer.tsx	113	6 pedestrian failures carry it; without 1.2x (post hoc)	main.tex:999	agrees	
+dashboard/src/components/research/Transfer.tsx	113	Lead over behaviour +0.048 [-0.022, 0.110] not shown	main.tex:1002	agrees	
+dashboard/src/components/research/Transfer.tsx	113	Says nothing about other models or inflation	main.tex:1003	agrees	
+dashboard/src/components/research/Transfer.tsx	117	963 drives, five seeds, plan locked before descriptions	main.tex:2247	agrees	
+dashboard/src/components/research/Transfer.tsx	117	Fresh SimLingo lead +0.021 [-0.027, 0.062]	main.tex:2262	agrees	
+dashboard/src/components/research/Transfer.tsx	117	Second descriptions +0.023 [-0.014, 0.067], added after	main.tex:2262	agrees	
+dashboard/src/components/research/Transfer.tsx	117	Zero inside both does not show captions no better	main.tex:775	agrees	
+dashboard/src/components/research/Transfer.tsx	121	1,194 drives, six seeds, plan locked before drives	main.tex:2308	agrees	
+dashboard/src/components/research/Transfer.tsx	121	TF++ lead +0.093 [0.035, 0.146]	main.tex:2323	agrees	
+dashboard/src/components/research/Transfer.tsx	121	Second descriptions +0.093 [0.034, 0.143]	main.tex:2324	agrees	
+dashboard/src/components/research/Transfer.tsx	121	Random dealing finds a lead in 160 of 200	main.tex:711	agrees	
+dashboard/src/components/research/Transfer.tsx	121	Stricter deal reaches it in 4 of 10,000	main.tex:723	agrees	
+dashboard/src/components/research/Transfer.tsx	121	Checks post hoc; second preferred after first too generous	research/findings.md:25	agrees	
+dashboard/src/components/research/Transfer.tsx	121	Neither run on the three test pools	main.tex:724	agrees	
+dashboard/src/components/research/Transfer.tsx	121	Not shown above infraction log +0.050 [-0.006, 0.094]	main.tex:779	agrees	
+dashboard/src/components/research/Transfer.tsx	121	Without four behaviour groups lead not clear of zero	main.tex:784	agrees	
+dashboard/src/components/research/Transfer.tsx	125	TF++ has no random floor	main.tex:994	agrees	
+dashboard/src/components/research/Transfer.tsx	125	query-mean ranks below behaviour on TF++	main.tex:994	agrees	
+dashboard/src/components/research/Transfer.tsx	133	Floor ratios added after the results	main.tex:909	agrees	
+dashboard/src/data/method-search.json	7	m23 overall 0.395	results/h21/attribution/report.md:9	agrees	
+dashboard/src/data/method-search.json	7	m23 Custom obstacles 0.21	results/h21/attribution/report.md:9	agrees	
+dashboard/src/data/method-search.json	7	m23 Wall 0.529	results/h21/attribution/report.md:9	agrees	
+dashboard/src/data/method-search.json	7	m23 Pedestrians on road 0.444	results/h21/attribution/report.md:9	agrees	
+dashboard/src/data/method-search.json	8	B3-infraction overall 0.287	docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1065	agrees	
+dashboard/src/data/method-search.json	8	B3-infraction Custom obstacles 0.394	docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1065	agrees	
+dashboard/src/data/method-search.json	8	B3-infraction Wall 0.2	docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1065	agrees	
+dashboard/src/data/method-search.json	8	B3-infraction Pedestrians on road 0.267	docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1065	agrees	
+dashboard/src/data/method-search.json	9	B3-behaviour overall 0.152	docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1064	agrees	
+dashboard/src/data/method-search.json	9	B3-behaviour Custom obstacles 0.191	docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1064	agrees	
+dashboard/src/data/method-search.json	9	B3-behaviour Wall 0.165	docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1064	agrees	
+dashboard/src/data/method-search.json	9	B3-behaviour Pedestrians on road 0.101	docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1064	agrees	
+dashboard/src/data/method-search.json	12	j28 overall 0.212	results/h21/j28/report.md:64	agrees	
+dashboard/src/data/method-search.json	12	j28 Custom obstacles 0.243	results/h21/j28/report.md:64	agrees	
+dashboard/src/data/method-search.json	12	j28 Wall 0.268	results/h21/j28/report.md:64	agrees	
+dashboard/src/data/method-search.json	12	j28 Pedestrians on road 0.125	results/h21/j28/report.md:64	agrees	
+dashboard/src/data/method-search.json	13	j29 overall 0.149	results/h21/j28/report.md:65	agrees	
+dashboard/src/data/method-search.json	13	j29 Custom obstacles 0.214	results/h21/j28/report.md:65	agrees	
+dashboard/src/data/method-search.json	13	j29 Wall 0.167	results/h21/j28/report.md:65	agrees	
+dashboard/src/data/method-search.json	13	j29 Pedestrians on road 0.067	results/h21/j28/report.md:65	agrees	
+dashboard/src/data/method-search.json	14	j30 overall 0.288	results/h21/j28/report.md:66	agrees	
+dashboard/src/data/method-search.json	14	j30 Custom obstacles 0.228	results/h21/j28/report.md:66	agrees	
+dashboard/src/data/method-search.json	14	j30 Wall 0.529	results/h21/j28/report.md:66	agrees	
+dashboard/src/data/method-search.json	14	j30 Pedestrians on road 0.106	results/h21/j28/report.md:66	agrees	
+dashboard/src/data/method-search.json	15	j31 overall 0.306	results/h21/j28/report.md:67	agrees	
+dashboard/src/data/method-search.json	15	j31 Custom obstacles 0.269	results/h21/j28/report.md:67	agrees	
+dashboard/src/data/method-search.json	15	j31 Wall 0.529	results/h21/j28/report.md:67	agrees	
+dashboard/src/data/method-search.json	15	j31 Pedestrians on road 0.12	results/h21/j28/report.md:67	agrees	
+dashboard/src/data/method-search.json	16	j32 overall 0.31	results/h21/j28/report.md:68	agrees	
+dashboard/src/data/method-search.json	16	j32 Custom obstacles 0.244	results/h21/j28/report.md:68	agrees	
+dashboard/src/data/method-search.json	16	j32 Wall 0.529	results/h21/j28/report.md:68	agrees	
+dashboard/src/data/method-search.json	16	j32 Pedestrians on road 0.156	results/h21/j28/report.md:68	agrees	
+dashboard/src/data/method-search.json	17	j33 overall 0.282	results/h21/j28/report.md:69	agrees	
+dashboard/src/data/method-search.json	17	j33 Custom obstacles 0.243	results/h21/j28/report.md:69	agrees	
+dashboard/src/data/method-search.json	17	j33 Wall 0.529	results/h21/j28/report.md:69	agrees	
+dashboard/src/data/method-search.json	17	j33 Pedestrians on road 0.075	results/h21/j28/report.md:69	agrees	
+dashboard/src/data/method-search.json	18	j34 overall 0.157	results/h21/20261201-004543-22863/report.md:54	agrees	
+dashboard/src/data/method-search.json	18	j34 Custom obstacles 0.14	results/h21/20261201-004543-22863/report.md:54	agrees	
+dashboard/src/data/method-search.json	18	j34 Wall 0.275	results/h21/20261201-004543-22863/report.md:54	agrees	
+dashboard/src/data/method-search.json	18	j34 Pedestrians on road 0.056	results/h21/20261201-004543-22863/report.md:54	agrees	
+dashboard/src/data/method-search.json	19	j36 overall 0.295	results/h21/20261201-004543-22863/report.md:55	agrees	
+dashboard/src/data/method-search.json	19	j36 Custom obstacles 0.258	results/h21/20261201-004543-22863/report.md:55	agrees	
+dashboard/src/data/method-search.json	19	j36 Wall 0.529	results/h21/20261201-004543-22863/report.md:55	agrees	
+dashboard/src/data/method-search.json	19	j36 Pedestrians on road 0.099	results/h21/20261201-004543-22863/report.md:55	agrees	
+dashboard/src/data/method-search.json	20	j38 overall 0.327	results/h21/20261201-004543-22863/report.md:56	agrees	
+dashboard/src/data/method-search.json	20	j38 Custom obstacles 0.387	results/h21/20261201-004543-22863/report.md:56	agrees	
+dashboard/src/data/method-search.json	20	j38 Wall 0.429	results/h21/20261201-004543-22863/report.md:56	agrees	
+dashboard/src/data/method-search.json	20	j38 Pedestrians on road 0.167	results/h21/20261201-004543-22863/report.md:56	agrees	
+dashboard/src/data/method-search.json	21	j39 overall 0.161	results/h21/20261201-004543-22863/report.md:57	agrees	
+dashboard/src/data/method-search.json	21	j39 Custom obstacles 0.387	results/h21/20261201-004543-22863/report.md:57	agrees	
+dashboard/src/data/method-search.json	21	j39 Wall 0.0	results/h21/20261201-004543-22863/report.md:57	agrees	
+dashboard/src/data/method-search.json	21	j39 Pedestrians on road 0.097	results/h21/20261201-004543-22863/report.md:57	agrees	
+dashboard/src/components/research/MethodSearch.tsx	72	Ten ways score 0.149-0.327, all below finalist 0.395	docs/research/experiments/f2d-dev-simlingo/VARIANTS.md:1065	says more	scores are top-10 best match, the secondary metric; the page never says so (results/h21/20261201-004543-22863/report.md:44,67)
+dashboard/src/components/research/MethodSearch.tsx	72	Dev scores do not explain blind-model shortfall	main.tex:946	agrees	
+dashboard/src/components/research/MethodSearch.tsx	76	None above 0.167 on pedestrians	results/h21/20261201-004543-22863/report.md:56	agrees	
+dashboard/src/components/research/MethodSearch.tsx	76	Finalist 0.444 there; on blind model no better than random	main.tex:893	agrees	
+dashboard/src/components/research/MethodSearch.tsx	76	Of 52 later tries six reach 0.444; all use 4-route group	research/findings.md:474	agrees	
+dashboard/src/components/research/MethodSearch.tsx	80	j38 0.387 custom obstacles vs log 0.394, finalist 0.210; no resampling	results/h21/20261201-004543-22863/report.md:56	agrees	
+dashboard/src/components/research/MethodSearch.tsx	84	Pool read by 242 methods after batch	results/h21/j28/report.md:4	agrees	
+dashboard/src/components/research/MethodSearch.tsx	84	At least 325 when search stopped 2026-12-14	main.tex:1746	agrees	
+dashboard/src/components/research/MethodSearch.tsx	84	No routes that no method was tuned on exist yet	main.tex:95	wrong	UniAD routes had no method tuned on them; what does not exist is an unread blind pool (page.tsx:30)
+dashboard/src/components/research/MethodSearch.tsx	92	Dev pool 593 routes, 174 failing	main.tex:408	agrees	
+dashboard/src/components/research/MethodSearch.tsx	92	Recipes written before scoring; none beat finalist	results/h21/20261201-004543-22863/report.md:66	agrees	
+dashboard/src/data/closed-loop.json	10	PlanT 2.0 34 routes x 15 seeds	main.tex:1123	agrees	
+dashboard/src/data/closed-loop.json	19	PlanT 2.0 A0 failed 88.0%	main.tex:2936	agrees	
+dashboard/src/data/closed-loop.json	25	PlanT 2.0 A1 failed 83.7%	main.tex:2937	agrees	
+dashboard/src/data/closed-loop.json	31	PlanT 2.0 A2 failed 87.1%	main.tex:2938	agrees	
+dashboard/src/data/closed-loop.json	37	PlanT 2.0 A3 failed 87.6%	main.tex:2939	agrees	
+dashboard/src/data/closed-loop.json	45	PlanT 2.0 H1 +1.0 [-4.1, 8.0]	main.tex:2943	agrees	
+dashboard/src/data/closed-loop.json	57	PlanT 2.0 A3_vs_A0 +0.4 [-6.3, 8.4]	main.tex:2946	agrees	
+dashboard/src/data/closed-loop.json	69	PlanT 2.0 A1_vs_A0 +4.3 [-2.2, 12.7]	main.tex:2945	agrees	
+dashboard/src/data/closed-loop.json	86	TF++ 27 routes x 15 seeds	main.tex:1123	agrees	
+dashboard/src/data/closed-loop.json	95	TF++ A0 failed 87.4%	main.tex:2978	agrees	
+dashboard/src/data/closed-loop.json	101	TF++ A1 failed 81.2%	main.tex:2979	agrees	
+dashboard/src/data/closed-loop.json	107	TF++ A2 failed 79.8%	main.tex:2980	agrees	
+dashboard/src/data/closed-loop.json	113	TF++ A3 failed 78.8%	main.tex:2981	agrees	
+dashboard/src/data/closed-loop.json	121	TF++ H1 +7.7 [0.0, 16.3]	main.tex:2985	agrees	
+dashboard/src/data/closed-loop.json	133	TF++ A3_vs_A0 +8.6 [0.5, 19.0]	main.tex:2988	agrees	
+dashboard/src/data/closed-loop.json	145	TF++ A1_vs_A0 +6.2 [1.0, 12.1]	main.tex:2987	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	112	Three fine-tunes each, same planned frame budget	main.tex:1105	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	112	Caption version uses scenarios from caption groups	main.tex:1106	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	112	Drove routes where those failures fell, fresh seeds	main.tex:1115	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	112	Routes held out of training, not discovery	main.tex:1124	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	112	Plan fixed before any retrained version drove	results/closed-loop/freeze-P.md:28	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	123	Only caption-targeted row is a test	main.tex:1125	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	91	H1 passed on neither model	main.tex:1139	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	92	PlanT 87.1 vs 88.0, +1.0, p 0.43	main.tex:1139	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	92	TF++ 79.8 vs 87.4, +7.7 [0.0, 16.3], p 0.027	main.tex:1148	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	92	Needed 0.025 for two-model correction; missed	main.tex:1152	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	95	Every TF++ fine-tune did better (descriptive)	main.tex:1156	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	96	Generic 81.2 hazard 78.8; 6.2 and 8.6 less	main.tex:1156	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	96	Caption 7.7 less; no interval against generic	main.tex:1159	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	96	First two comparisons descriptive, uncorrected	main.tex:1158	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	100	581 of 821 released-model infractions are layout collisions	main.tex:3083	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	100	PlanT drives from objects, road map, route; possible reason unchecked	main.tex:3036	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	104	Each lane scored once: 12-06 and 12-09	main.tex:3604	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	104	TF++ dev routes +2.8 [-4.2, 9.7] descriptive	main.tex:3045	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	104	Bench2Drive +1.9 [-1.8, 5.3], post hoc corrected, within margin	main.tex:3063	agrees	
+dashboard/src/components/research/ClosedLoop.tsx	104	PlanT not shown within driving-score margin	main.tex:3062	agrees	
+dashboard/src/app/research/page.tsx	12	Eight methods compared on a model none tuned on	main.tex:538	agrees	
+dashboard/src/app/research/page.tsx	113	Captions rank above behaviour on blind model	main.tex:95	agrees	
+dashboard/src/app/research/page.tsx	113	Best method is not settled	main.tex:91	agrees	
+dashboard/src/app/research/page.tsx	115	UniAD is the only model no method tuned on	main.tex:95	agrees	
+dashboard/src/app/research/page.tsx	115	Fixed rule ranks captions above behaviour, log by less	main.tex:748	agrees	
+dashboard/src/app/research/page.tsx	115	No activation method shown above behaviour	main.tex:1200	agrees	
+dashboard/src/app/research/page.tsx	115	query-mean 0.078 scores as high as captions 0.077	main.tex:890	agrees	
+dashboard/src/app/research/page.tsx	115	Behaviour 0.029 no better than random 0.031 (post hoc)	main.tex:1058	agrees	
+dashboard/src/app/research/page.tsx	115	No method clearly better than luck	main.tex:1052	agrees	
+dashboard/src/app/research/page.tsx	115	Only SimLingo test pool: lead over rival beating random	main.tex:844	agrees	
+dashboard/src/app/research/page.tsx	115	Fresh drives: lead on TF++, not clearly SimLingo	main.tex:96	agrees	
+dashboard/src/app/research/page.tsx	115	Random dealing TF++ lead 160 of 200, rarely that large	main.tex:711	agrees	
+dashboard/src/app/research/page.tsx	115	Retraining passed on neither planner	main.tex:97	agrees	
+dashboard/src/app/research/page.tsx	115	TF++ 7.7 and 6.2 less; no interval compares	main.tex:1159	agrees	
+dashboard/src/app/research/page.tsx	115	Lede gives no warning that test-pool rule names false winners	main.tex:93	says more	no-signal tries name captions winner (96 of 200 TF++, 17-32 SimLingo), so no win is shown on test pools (main.tex:93-95)
+dashboard/src/app/research/page.tsx	24	views-prereg-v1 tagged before UniAD test outcomes read	main.tex:3669	agrees	
+dashboard/src/app/research/page.tsx	25	Interim UniAD read	main.tex:3593	agrees	
+dashboard/src/app/research/page.tsx	26	Final blind read, result of record	main.tex:3595	agrees	
+dashboard/src/app/research/page.tsx	27	Two independent checks of final table	results/h21/verify-final-20261128-002948/report.md:1	agrees	
+dashboard/src/app/research/page.tsx	28	Chance check added after results	main.tex:3597	agrees	
+dashboard/src/app/research/page.tsx	29	Rerun 100,000 draws, one bar over 16	main.tex:3597	agrees	
+dashboard/src/app/research/page.tsx	30	Ten new methods, none beat finalist	results/h21/20261201-004543-22863/report.md:66	agrees	
+dashboard/src/app/research/page.tsx	31	closed-loop plan tagged before retrained models drove	main.tex:3600	agrees	
+dashboard/src/app/research/page.tsx	32	PlanT test: no measurable change	main.tex:3604	agrees	
+dashboard/src/app/research/page.tsx	33	Finalists below floor on UniAD; behaviour fell to it	main.tex:912	agrees	
+dashboard/src/app/research/page.tsx	34	H27 no conclusion	main.tex:3606	agrees	
+dashboard/src/app/research/page.tsx	35	TF++ test missed corrected level	main.tex:3608	agrees	
+dashboard/src/app/research/page.tsx	36	Search stopped after at least 325 tries; finalist frozen	main.tex:3614	agrees	
+dashboard/src/app/research/page.tsx	37	H27b: m23 high under new locked rule, much one type	main.tex:999	says more	the one-type finding is post hoc and came from a later check; the entry does not say so
+dashboard/src/app/research/page.tsx	38	963 drives: lead not shown +0.021 [-0.027, 0.062]	main.tex:3626	agrees	
+dashboard/src/app/research/page.tsx	39	1,194 drives: +0.093; 160 of 200; 4 of 10,000 (post hoc)	main.tex:723	agrees	
+dashboard/src/app/research/page.tsx	43	Independent rescore waits for groups	main.tex:3401	agrees	
+dashboard/src/app/research/page.tsx	44	Size-matched chance tests owed until groups arrive	main.tex:3310	agrees	
+dashboard/src/app/research/page.tsx	45	New method counts only on fresh blind pool	main.tex:198	agrees	
+dashboard/src/app/research/page.tsx	46	TF++ read once; no planned interval versus generic	main.tex:1159	agrees	
+dashboard/src/components/research/BlindModelClip.tsx	16	No activation method shown ahead on blind model	main.tex:1200	agrees	
+dashboard/src/components/research/BlindModelClip.tsx	21	No method tuned on UniAD	main.tex:95	agrees	
+dashboard/src/components/research/BlindModelClip.tsx	22	Infraction log ahead by small margin	docs/research/comparison-table.md:17	agrees	
+dashboard/src/components/research/BlindModelClip.tsx	22	Query view scores as high, interval includes zero	main.tex:891	agrees	
+dashboard/src/components/research/BlindModelClip.tsx	23	Activation finalist trails behaviour	main.tex:893	agrees	
+dashboard/src/components/research/ThreeModelsClip.tsx	133	Only captions ahead on every model test pool	main.tex:746	agrees	
+dashboard/src/components/research/ThreeModelsClip.tsx	144	SimLingo, TF++ read in development; UniAD blind; pooled all	main.tex:612	agrees	
+dashboard/src/components/research/AgainstLuckClip.tsx	75	No method clearly beats random groups on UniAD	main.tex:1052	agrees	
+dashboard/src/components/research/AgainstLuckClip.tsx	87	Chance check is post hoc	main.tex:635	agrees	
+dashboard/src/components/research/AgainstLuckClip.tsx	88	Caption and query view sit at the bar	main.tex:1068	agrees	
+dashboard/src/components/research/AgainstLuckClip.tsx	89	Pedestrian unit alone: only rounding decides for caption	main.tex:1591	agrees	
+dashboard/src/components/research/AgainstLuckClip.tsx	92	Behaviour no better than random groups	main.tex:1058	agrees	
+dashboard/src/components/research/ResultsExplorer.tsx	11	Pooled is three models, two used in development	main.tex:612	agrees	
+docs/mock-paper/main.tex	59	Draft updated 2026-12-07, fact-checked 2026-12-24	git log docs/mock-paper/main.tex (3138faa3):1	stale	Holds H29 (2026-12-28) and was edited on 2026-12-28; change the updated date.
+docs/mock-paper/main.tex	69	Two models developed methods; UniAD test pool blind until pre-registered read	docs/mock-paper/neurips/main.tex:500	agrees	
+docs/mock-paper/main.tex	75	UniAD: 1,198 routes, 837 failing	docs/mock-paper/neurips/main.tex:423	agrees	
+docs/mock-paper/main.tex	76	Pre-registered caption row above behaviour +0.048 [0.010, 0.114]; abstract gives no rule-error limit	docs/mock-paper/neurips/main.tex:202	says more	Paper says the rule names false winners on the driving pools checked, unmeasured on test pools, so shows no win; add one sentence.
+docs/mock-paper/main.tex	76	Of other rows only infraction log ranks above behaviour on UniAD, small margin	docs/mock-paper/neurips/main.tex:895	agrees	
+docs/mock-paper/main.tex	78	Caption row groups descriptions of camera frames, not activations	docs/mock-paper/neurips/main.tex:806	agrees	
+docs/mock-paper/main.tex	79	No activation method shown to rank above behaviour	docs/mock-paper/neurips/main.tex:1200	agrees	
+docs/mock-paper/main.tex	80	Plain average of UniAD queries 0.078 against caption 0.077	docs/mock-paper/neurips/main.tex:890	agrees	
+docs/mock-paper/main.tex	83	Post hoc: behaviour no better than random groups, no row clearly beats them on UniAD	docs/mock-paper/neurips/main.tex:1052	agrees	
+docs/mock-paper/main.tex	85	Scores sit at the bottom of the metric range	docs/mock-paper/neurips/main.tex:817	agrees	
+docs/mock-paper/main.tex	85	Results await an independent rescore	docs/mock-paper/neurips/main.tex:3398	agrees	
+docs/mock-paper/main.tex	89	PlanT retrained: 87.1% vs released 88.0%, 34 routes, +1.0 [-4.1, 8.0]	docs/mock-paper/neurips/main.tex:1139	agrees	
+docs/mock-paper/main.tex	92	TF++ failed 7.7 points less, missing corrected level; 6.2 with generic, no interval	docs/mock-paper/neurips/main.tex:255	agrees	
+docs/mock-paper/main.tex	105	Rival is logs: speed, acceleration, simulator infraction counts	docs/mock-paper/neurips/main.tex:437	agrees	
+docs/mock-paper/main.tex	110	Each generalisation route paired with base twin on same road, one change	docs/mock-paper/neurips/main.tex:378	agrees	
+docs/mock-paper/main.tex	113	100 pairs, 17 scenario types, CARLA	docs/mock-paper/neurips/main.tex:383	agrees	
+docs/mock-paper/main.tex	117	Rule admits type at 1.5 times base failure rate and at least 5 failing	docs/mock-paper/neurips/main.tex:387	agrees	
+docs/mock-paper/main.tex	120	Primary units leave Wall out by name	docs/mock-paper/neurips/main.tex:395	agrees	
+docs/mock-paper/main.tex	121	On development data finalists gained mostly through Wall	docs/mock-paper/neurips/main.tex:397	agrees	
+docs/mock-paper/main.tex	126	SimLingo and TF++ used in development, outcomes read before, not blind	docs/mock-paper/neurips/main.tex:1496	agrees	
+docs/mock-paper/main.tex	128	UniAD test-pool outcomes unread before plan was fixed	docs/mock-paper/neurips/main.tex:500	agrees	
+docs/mock-paper/main.tex	130	One-seed dev screen (seed 24) driven before, never evidence	docs/mock-paper/neurips/main.tex:3670	agrees	
+docs/mock-paper/main.tex	133	How much of the screen had been seen is not settled	docs/mock-paper/neurips/main.tex:3672	agrees	
+docs/mock-paper/main.tex	143	Score: best Jaccard over k=1..10 averaged, mean over units; 1 only if first axis exact	docs/mock-paper/neurips/main.tex:595	agrees	
+docs/mock-paper/main.tex	149	Pair bootstrap, 2,000 draws, 95% interval	docs/mock-paper/neurips/main.tex:621	agrees	
+docs/mock-paper/main.tex	151	A row ranks above behaviour when its interval lies above 0; no limit given	docs/mock-paper/neurips/main.tex:626	says more	Paper adds: this rule can name false winners; false-alarm rate and coverage unmeasured on test pools.
+docs/mock-paper/main.tex	157	Plan views-prereg-v1 tagged 2026-11-19 before any UniAD test outcome	docs/mock-paper/neurips/main.tex:3669	agrees	
+docs/mock-paper/main.tex	161	Plan added three rows, count 216 to 219; interim and final read, final of record	docs/mock-paper/neurips/main.tex:1744	agrees	
+docs/mock-paper/main.tex	171	Eight rows: five read activations, two logs, one camera frames	docs/mock-paper/neurips/main.tex:441	agrees	
+docs/mock-paper/main.tex	175	m03: 32 components, Ward tree on failing routes, cuts listing 10 clusters	docs/mock-paper/neurips/main.tex:546	agrees	
+docs/mock-paper/main.tex	192	Caption: last 4 frames, Claude Opus 5.5, 6 runs, at most 10 modes, median	docs/mock-paper/neurips/main.tex:457	agrees	
+docs/mock-paper/main.tex	196	query-mean: query tokens over 12.5 s window	docs/mock-paper/neurips/main.tex:460	agrees	
+docs/mock-paper/main.tex	199	img-mean: SimLingo layer 10, TF++ backbone grid, UniAD last BEV grid	docs/prereg-views.md:49	agrees	
+docs/mock-paper/main.tex	201	m23: SimLingo layer 8 driving queries, 50-frame window and route mean, lists merged	docs/mock-paper/neurips/main.tex:467	agrees	
+docs/mock-paper/main.tex	204	m40: layer 8 window with 64 components, route mean at layer 20	docs/mock-paper/neurips/main.tex:468	agrees	
+docs/mock-paper/main.tex	207	B3-behaviour: last 6 frames, route speed and duration, infraction counts	docs/mock-paper/neurips/main.tex:472	agrees	
+docs/mock-paper/main.tex	209	B3-infraction: one axis per type, one for none, largest first	docs/mock-paper/neurips/main.tex:476	agrees	
+docs/mock-paper/main.tex	211	B7-pool: sparse dictionary statistics after Dr. VLA	docs/mock-paper/neurips/main.tex:477	agrees	
+docs/mock-paper/main.tex	215	Finalists frozen on SimLingo before held-out model read; B3-behaviour primary rival	docs/mock-paper/neurips/main.tex:434	agrees	
+docs/mock-paper/main.tex	226	1,198 of 1,200 routes driven, 837 fail	docs/research/comparison-table.md:6	agrees	
+docs/mock-paper/main.tex	229	Three types; PedestriansOnRoad 16 of 30 vs none; RightConstruction 11 vs 6; Wall	docs/research/comparison-table.md:7	agrees	
+docs/mock-paper/main.tex	231	FullyBlocked drops out at ratio 1.43	docs/research/comparison-table.md:8	agrees	
+docs/mock-paper/main.tex	233	Two primary units hold 27 of 837 failing routes	docs/mock-paper/neurips/main.tex:523	agrees	
+docs/mock-paper/main.tex	248	Table: caption, UniAD primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1380	agrees	
+docs/mock-paper/main.tex	248	Table: caption, UniAD all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1380	agrees	
+docs/mock-paper/main.tex	248	Table: caption, UniAD named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1380	agrees	
+docs/mock-paper/main.tex	248	Table: caption, pooled primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1381	agrees	
+docs/mock-paper/main.tex	248	Table: caption, pooled all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1381	agrees	
+docs/mock-paper/main.tex	248	Table: caption, pooled named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1381	agrees	
+docs/mock-paper/main.tex	251	Table: query-mean, UniAD primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1383	agrees	
+docs/mock-paper/main.tex	251	Table: query-mean, UniAD all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1383	agrees	
+docs/mock-paper/main.tex	251	Table: query-mean, UniAD named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1383	agrees	
+docs/mock-paper/main.tex	251	Table: query-mean, pooled primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1384	agrees	
+docs/mock-paper/main.tex	251	Table: query-mean, pooled all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1384	agrees	
+docs/mock-paper/main.tex	251	Table: query-mean, pooled named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1384	agrees	
+docs/mock-paper/main.tex	254	Table: img-mean, UniAD primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1386	agrees	
+docs/mock-paper/main.tex	254	Table: img-mean, UniAD all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1386	agrees	
+docs/mock-paper/main.tex	254	Table: img-mean, UniAD named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1386	agrees	
+docs/mock-paper/main.tex	254	Table: img-mean, pooled primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1387	agrees	
+docs/mock-paper/main.tex	254	Table: img-mean, pooled all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1387	agrees	
+docs/mock-paper/main.tex	254	Table: img-mean, pooled named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1387	agrees	
+docs/mock-paper/main.tex	257	Table: m23, UniAD primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1389	agrees	
+docs/mock-paper/main.tex	257	Table: m23, UniAD all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1389	agrees	
+docs/mock-paper/main.tex	257	Table: m23, UniAD named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1389	agrees	
+docs/mock-paper/main.tex	257	Table: m23, pooled primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1390	agrees	
+docs/mock-paper/main.tex	257	Table: m23, pooled all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1390	agrees	
+docs/mock-paper/main.tex	257	Table: m23, pooled named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1390	agrees	
+docs/mock-paper/main.tex	260	Table: m40, UniAD primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1392	agrees	
+docs/mock-paper/main.tex	260	Table: m40, UniAD all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1392	agrees	
+docs/mock-paper/main.tex	260	Table: m40, UniAD named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1392	agrees	
+docs/mock-paper/main.tex	260	Table: m40, pooled primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1393	agrees	
+docs/mock-paper/main.tex	260	Table: m40, pooled all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1393	agrees	
+docs/mock-paper/main.tex	260	Table: m40, pooled named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1393	agrees	
+docs/mock-paper/main.tex	263	Table: B3-infraction, UniAD primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1395	agrees	
+docs/mock-paper/main.tex	263	Table: B3-infraction, UniAD all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1395	agrees	
+docs/mock-paper/main.tex	263	Table: B3-infraction, UniAD named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1395	agrees	
+docs/mock-paper/main.tex	263	Table: B3-infraction, pooled primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1396	agrees	
+docs/mock-paper/main.tex	263	Table: B3-infraction, pooled all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1396	agrees	
+docs/mock-paper/main.tex	263	Table: B3-infraction, pooled named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1396	agrees	
+docs/mock-paper/main.tex	266	Table: B7-pool, UniAD primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1398	agrees	
+docs/mock-paper/main.tex	266	Table: B7-pool, UniAD all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1398	agrees	
+docs/mock-paper/main.tex	266	Table: B7-pool, UniAD named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1398	agrees	
+docs/mock-paper/main.tex	266	Table: B7-pool, pooled primary, difference, interval and bold	docs/mock-paper/neurips/main.tex:1399	agrees	
+docs/mock-paper/main.tex	266	Table: B7-pool, pooled all, difference, interval and bold	docs/mock-paper/neurips/main.tex:1399	agrees	
+docs/mock-paper/main.tex	266	Table: B7-pool, pooled named, difference, interval and bold	docs/mock-paper/neurips/main.tex:1399	agrees	
+docs/mock-paper/main.tex	270	B3-behaviour score UniAD primary 0.029	docs/mock-paper/neurips/main.tex:1401	agrees	
+docs/mock-paper/main.tex	270	B3-behaviour score UniAD all 0.042	docs/mock-paper/neurips/main.tex:1401	agrees	
+docs/mock-paper/main.tex	270	B3-behaviour score UniAD named 0.052	docs/mock-paper/neurips/main.tex:1401	agrees	
+docs/mock-paper/main.tex	270	B3-behaviour score pooled primary 0.092	docs/mock-paper/neurips/main.tex:1401	agrees	
+docs/mock-paper/main.tex	270	B3-behaviour score pooled all 0.100	docs/mock-paper/neurips/main.tex:1401	agrees	
+docs/mock-paper/main.tex	270	B3-behaviour score pooled named 0.088	docs/mock-paper/neurips/main.tex:1401	agrees	
+docs/mock-paper/main.tex	273	Table caption: bold marks interval excluding 0; cells are row minus behaviour	docs/mock-paper/neurips/main.tex:1404	agrees	
+docs/mock-paper/main.tex	276	Named units on UniAD: PedestriansOnRoad and Wall	docs/mock-paper/neurips/main.tex:1356	agrees	
+docs/mock-paper/main.tex	277	Pooled columns include SimLingo and TF++; no note that caption cells use other routes	docs/mock-paper/neurips/main.tex:1408	says more	Paper: pooled caption cells use TF++ reproduced-pair routes (effect unmeasured); pooled caption rule not yet confirmed (511). Add both.
+docs/mock-paper/main.tex	285	Caption interval above 0 in all six columns; no rule-error limit here	docs/mock-paper/neurips/main.tex:1200	says more	Paper: rule names false winners on pools checked (96 of 200 on TF++ repeat, 17 to 32 SimLingo), so no win; add in one sentence.
+docs/mock-paper/main.tex	286	Caption leads UniAD primary +0.048 and pooled +0.065	docs/mock-paper/neurips/main.tex:746	agrees	
+docs/mock-paper/main.tex	286	Caption lead over behaviour presented without the different-list-rules limit	docs/mock-paper/neurips/main.tex:3199	says more	Paper: lists built by different rules, lead not by itself a sign of better signal; share unmeasured. Nowhere in side draft.
+docs/mock-paper/main.tex	288	H28: five fresh SimLingo seeds, plan locked first, +0.021 [-0.027, 0.062], not shown	docs/mock-paper/neurips/main.tex:2276	agrees	
+docs/mock-paper/main.tex	292	H29: six fresh TF++ seeds, locked before drives, +0.093 [0.035, 0.146], same routes	docs/mock-paper/neurips/main.tex:2323	agrees	
+docs/mock-paper/main.tex	294	Post hoc, rule says replicates in 160 of 200 shuffled tries	docs/mock-paper/neurips/main.tex:3184	agrees	
+docs/mock-paper/main.tex	295	Stricter deal, chosen after first, reaches lead in 4 of 10,000	docs/mock-paper/neurips/main.tex:723	agrees	
+docs/mock-paper/main.tex	296	Ties lead to something one type drives share, road or object	docs/mock-paper/neurips/main.tex:3185	agrees	
+docs/mock-paper/main.tex	297	Neither deal tried on the three test pools	docs/mock-paper/neurips/main.tex:724	agrees	
+docs/mock-paper/main.tex	299	H29 caption not shown above infraction log +0.050 [-0.006, 0.094]	docs/mock-paper/neurips/main.tex:779	agrees	
+docs/mock-paper/main.tex	299	Post hoc, without four near-empty places lead is +0.048 [-0.033, 0.126]	docs/mock-paper/neurips/main.tex:784	agrees	
+docs/mock-paper/main.tex	305	Post hoc, behaviour not shown to beat random on UniAD, no clear link on H29	docs/mock-paper/neurips/main.tex:844	agrees	
+docs/mock-paper/main.tex	307	Behaviour beats random on SimLingo; lead shown on test pool, not fresh seeds	docs/mock-paper/neurips/main.tex:844	agrees	
+docs/mock-paper/main.tex	308	TF++ test pool has no floor; only SimLingo test pool lead is over rival above floor	docs/mock-paper/neurips/main.tex:844	agrees	
+docs/mock-paper/main.tex	311	UniAD: query-mean minus caption +0.001 [-0.082, 0.082], tie	docs/mock-paper/neurips/main.tex:764	agrees	
+docs/mock-paper/main.tex	312	Pooled: recorded intervals put caption above behaviour and query-mean only; others ranking	docs/mock-paper/neurips/main.tex:1470	agrees	
+docs/mock-paper/main.tex	316	Caption row is a strong baseline describing what is in view	docs/mock-paper/neurips/main.tex:221	says more	Paper shows no win and calls the level low (817); drop "strong".
+docs/mock-paper/main.tex	317	Caption row says nothing about driving model internals	docs/mock-paper/neurips/main.tex:806	agrees	
+docs/mock-paper/main.tex	321	B3-infraction above 0 in five of six columns; UniAD +0.015 [0.002, 0.042]	docs/mock-paper/neurips/main.tex:1395	agrees	
+docs/mock-paper/main.tex	326	Activation views tie behaviour on UniAD primary: +0.049 and +0.040 with intervals	docs/mock-paper/neurips/main.tex:891	agrees	
+docs/mock-paper/main.tex	328	Tie is not no difference; upper ends 0.138 and 0.160	docs/mock-paper/neurips/main.tex:3160	agrees	
+docs/mock-paper/main.tex	331	m23 -0.009 [-0.025, -0.002] slightly below; m40 ties -0.002	docs/mock-paper/neurips/main.tex:893	agrees	
+docs/mock-paper/main.tex	334	B7-pool below behaviour in four of six; pooled primary -0.042	docs/mock-paper/neurips/main.tex:1399	agrees	
+docs/mock-paper/main.tex	339	Finalists above behaviour in one final column, pooled all rule: +0.049, +0.048	docs/mock-paper/neurips/main.tex:1423	agrees	
+docs/mock-paper/main.tex	342	TF++ all rule finalists +0.082 and +0.064; SimLingo m23 +0.055; Wall included	docs/mock-paper/neurips/main.tex:1425	agrees	
+docs/mock-paper/main.tex	345	Both models used in development, none blind	docs/mock-paper/neurips/main.tex:1428	agrees	
+docs/mock-paper/main.tex	351	Interim 2026-11-22: 872 routes, 869 scored, 552 failed	docs/mock-paper/neurips/main.tex:1482	agrees	
+docs/mock-paper/main.tex	352	Interim query-mean led by +0.169 [0.047, 0.206]	docs/mock-paper/neurips/main.tex:1483	agrees	
+docs/mock-paper/main.tex	355	Lead mostly one cluster of 14 PedestriansOnRoad routes, unit score 0.42	docs/mock-paper/neurips/main.tex:1483	agrees	
+docs/mock-paper/main.tex	357	Final: cluster did not form again, unit score 0.07 with 16 of 837	docs/research/comparison-table.md:35	agrees	
+docs/mock-paper/main.tex	358	Lead fell to +0.049, interval includes 0; final read was result of record	docs/mock-paper/neurips/main.tex:1486	agrees	
+docs/mock-paper/main.tex	365	Chance section added after final read, not pre-registered	docs/mock-paper/neurips/main.tex:633	agrees	
+docs/mock-paper/main.tex	371	10 disjoint same-size random axes, 100,000 draws per size	docs/mock-paper/neurips/main.tex:1550	agrees	
+docs/mock-paper/main.tex	374	UniAD floor 0.031 from counts alone (837, 16, 11), no UniAD file	docs/mock-paper/neurips/main.tex:1552	agrees	
+docs/mock-paper/main.tex	380	Behaviour 0.029, reached by 54% to 59% of draws	docs/mock-paper/neurips/main.tex:1058	agrees	
+docs/mock-paper/main.tex	382	B3-infraction 0.044, reached by 12% to 14%	docs/mock-paper/neurips/main.tex:1060	agrees	
+docs/mock-paper/main.tex	387	16 comparisons, pass at 0.31% of draws	docs/mock-paper/neurips/main.tex:1556	agrees	
+docs/mock-paper/main.tex	394	query-mean 0.30% and caption 0.33%, intervals contain the bar	docs/mock-paper/neurips/main.tex:1563	agrees	
+docs/mock-paper/main.tex	399	PedestriansOnRoad caption: 0.15% reach 0.11, 0.37% reach 0.105	docs/mock-paper/neurips/main.tex:1591	agrees	
+docs/mock-paper/main.tex	402	Two sets of eight: bar 0.63%, three pass; not fixed in advance	docs/mock-paper/neurips/main.tex:1577	agrees	
+docs/mock-paper/main.tex	410	Floor axes disjoint same size; real axes nested mixed; road-only row can beat floor	docs/mock-paper/neurips/main.tex:647	agrees	
+docs/mock-paper/main.tex	413	B1 chance rival and per-row label shuffles still owed, need groups	results/h21/chance-floor/report.md:43	agrees	
+docs/mock-paper/main.tex	418	Dev pool label shuffle p = 0.0005 for m23, m40, B3-infraction	results/h21/chance-floor/report.md:95	agrees	
+docs/mock-paper/main.tex	424	Caption per-unit 0.11 and 0.03 average 0.075 below 0.077	docs/mock-paper/neurips/main.tex:1583	agrees	
+docs/mock-paper/main.tex	427	Per-unit from lower-middle run, score is median of run means; not confirmed on data	docs/mock-paper/neurips/main.tex:1586	agrees	
+docs/mock-paper/main.tex	429	view_score.py lines 107 and 128-131	docs/research/experiments/f2d-unpooled/view_score.py:128	agrees	
+docs/mock-paper/main.tex	433	RightConstruction caption 0.03 reached by 53% to 62%; lead from PedestriansOnRoad	docs/mock-paper/neurips/main.tex:1593	agrees	
+docs/mock-paper/main.tex	442	Closed-loop plan tagged 2026-12-04 before any retrained Fail2Drive drive	docs/mock-paper/neurips/main.tex:1085	agrees	
+docs/mock-paper/main.tex	447	Lane T read 2026-12-09: 79.8% vs 87.4%, +7.7 [0.0, 16.3], p 0.027, misses 0.025	docs/mock-paper/neurips/main.tex:1149	agrees	
+docs/mock-paper/main.tex	452	Generic and hazard 6.2 and 8.6 less, descriptive; no interval generic vs caption	docs/mock-paper/neurips/main.tex:1157	agrees	
+docs/mock-paper/main.tex	457	PlanT 2.0 drives from a list of objects	docs/mock-paper/neurips/main.tex:3036	agrees	
+docs/mock-paper/main.tex	461	Discovery: 200 routes seeds 101-103, three largest buildable groups	docs/mock-paper/neurips/main.tex:1100	agrees	
+docs/mock-paper/main.tex	464	Four versions; 34,000 frames; 20% targeted; hazard list unseen failures; replay 1:1	docs/mock-paper/neurips/main.tex:1105	agrees	
+docs/mock-paper/main.tex	474	34 targeted routes, 15 fresh seeds; held out of training, not discovery	docs/mock-paper/neurips/main.tex:1123	agrees	
+docs/mock-paper/main.tex	477	H1, H2 definitions; one-sided paired route-cluster bootstrap 10,000, 0.05, scored once	docs/mock-paper/neurips/main.tex:1125	agrees	
+docs/mock-paper/main.tex	495	Lane P table: A0 510 drives 88.0%	docs/mock-paper/neurips/main.tex:2936	agrees	
+docs/mock-paper/main.tex	496	Lane P table: A1 510 drives 83.7%	docs/mock-paper/neurips/main.tex:2937	agrees	
+docs/mock-paper/main.tex	497	Lane P table: A2 510 drives 87.1%	docs/mock-paper/neurips/main.tex:2938	agrees	
+docs/mock-paper/main.tex	498	Lane P table: A3 510 drives 87.6%	docs/mock-paper/neurips/main.tex:2939	agrees	
+docs/mock-paper/main.tex	502	Lane P table: H1 +1.0 [-4.1, 8.0] p 0.43	docs/mock-paper/neurips/main.tex:2943	agrees	
+docs/mock-paper/main.tex	503	Lane P table: H2 +0.6 [-5.1, 4.9] not tested	docs/mock-paper/neurips/main.tex:2944	agrees	
+docs/mock-paper/main.tex	504	Lane P table: A0-A1 +4.3 [-2.2, 12.7] p 0.13	docs/mock-paper/neurips/main.tex:2945	agrees	
+docs/mock-paper/main.tex	505	Lane P table: A0-A3 +0.4 [-6.3, 8.4] p 0.50	docs/mock-paper/neurips/main.tex:2946	agrees	
+docs/mock-paper/main.tex	512	H1 not supported; tie wording; +1.0 points with interval	docs/mock-paper/neurips/main.tex:1144	agrees	
+docs/mock-paper/main.tex	515	H2 not tested; no drive lost, 510 paired	docs/mock-paper/neurips/main.tex:3076	agrees	
+docs/mock-paper/main.tex	519	Upper end 8.0 points, about 9% of A0 failures	docs/mock-paper/neurips/main.tex:3413	agrees	
+docs/mock-paper/main.tex	520	A fifth cut (about 18 points) lies outside; yardstick chosen after result	docs/mock-paper/neurips/main.tex:2943	agrees	arithmetic on 88.0%; yardstick not in paper
+docs/mock-paper/main.tex	523	581 of 821 released infractions are layout collisions	docs/mock-paper/neurips/main.tex:3083	agrees	
+docs/mock-paper/main.tex	524	Possible unchecked reason: object list may omit the obstacle	docs/mock-paper/neurips/main.tex:3083	agrees	
+docs/mock-paper/main.tex	526	Generic came closest, not separable from chance	docs/mock-paper/neurips/main.tex:1164	agrees	
+docs/mock-paper/main.tex	533	Caption row above behaviour on blind model, only infraction log also; no false-winner limit	docs/mock-paper/neurips/main.tex:1200	says more	Conclusions section omits that the rule names false winners on pools checked; add one sentence.
+docs/mock-paper/main.tex	535	Behaviour not shown to beat random there (post hoc), low bar	docs/mock-paper/neurips/main.tex:1201	agrees	
+docs/mock-paper/main.tex	537	Not shown again on fresh SimLingo (H28); above 0 on fresh TF++ (H29)	docs/mock-paper/neurips/main.tex:1202	agrees	
+docs/mock-paper/main.tex	538	No activation method shown above behaviour on blind model	docs/mock-paper/neurips/main.tex:1200	agrees	
+docs/mock-paper/main.tex	540	No row clearly beats random groups on blind model	docs/mock-paper/neurips/main.tex:1052	agrees	
+docs/mock-paper/main.tex	544	Random 0.031, best row 0.078, exact two types 0.95	docs/mock-paper/neurips/main.tex:604	agrees	
+docs/mock-paper/main.tex	546	PlanT retraining did not measurably reduce failures; usefulness not shown	docs/mock-paper/neurips/main.tex:1189	agrees	
+docs/mock-paper/main.tex	553	Tie leaves room for a lead up to 0.16	docs/mock-paper/neurips/main.tex:1280	agrees	
+docs/mock-paper/main.tex	554	Development models show finalist leads but shaped the finalists	docs/mock-paper/neurips/main.tex:1428	agrees	
+docs/mock-paper/main.tex	557	Every admitted type places an object likely in frames; naming may suffice	docs/mock-paper/neurips/main.tex:807	agrees	
+docs/mock-paper/main.tex	561	42 intervals uncorrected	docs/mock-paper/neurips/main.tex:3206	agrees	
+docs/mock-paper/main.tex	562	Two cells exclude 0 by 0.002, might flip; not measured	docs/mock-paper/neurips/main.tex:3207	agrees	
+docs/mock-paper/main.tex	571	Blind test: two units with 27 failing routes of 837; no pair count	docs/mock-paper/neurips/main.tex:1280	says more	Paper: the 27 routes come from at most 10 route pairs; add that.
+docs/mock-paper/main.tex	576	Three new rows are 3 of 219; development leads may be inflated	docs/mock-paper/neurips/main.tex:1744	agrees	
+docs/mock-paper/main.tex	578	Leave-one-seed-out on SimLingo: +0.042, -0.058, +0.008, no conclusion	docs/mock-paper/neurips/main.tex:1766	agrees	
+docs/mock-paper/main.tex	580	Known types stand in; driving simulated	docs/mock-paper/neurips/main.tex:1287	agrees	
+docs/mock-paper/main.tex	582	Chance check post hoc, bar chosen after scores seen	docs/mock-paper/neurips/main.tex:633	agrees	
+docs/mock-paper/main.tex	584	Rescore waits; until it runs every cell is one scorer output	docs/mock-paper/neurips/main.tex:3398	stale	Paper: independent scorer has matched coverage, units and the infraction log row; say every other number is one scorer output.
+docs/mock-paper/main.tex	587	Two lanes, one training seed, untuned settings; second seed not read	docs/mock-paper/neurips/main.tex:3403	agrees	
+docs/mock-paper/main.tex	589	H4 post hoc: Lane T non-inferior +1.9 [-1.8, 5.3]; Lane P not -1.4, bound -3.4	docs/mock-paper/neurips/main.tex:3063	agrees	
+docs/mock-paper/main.tex	593	Lane P data audit ran after fine-tunes and passed	docs/mock-paper/neurips/main.tex:3429	agrees	
+docs/mock-paper/main.tex	607	Timeline: 11-06 base pre-registration	docs/prereg-fail2drive.md:3	agrees	
+docs/mock-paper/main.tex	609	Timeline: 11-14 A1 post hoc	docs/prereg-fail2drive.md:124	agrees	
+docs/mock-paper/main.tex	611	Timeline: 11-16 A2 post hoc	docs/prereg-fail2drive.md:164	agrees	
+docs/mock-paper/main.tex	613	Timeline: 11-17 freeze; m23 ties on TF++, round 2 opens	docs/mock-paper/neurips/main.tex:1734	agrees	UTC date; paper timeline gives 11-16 PT
+docs/mock-paper/main.tex	615	Timeline: 11-18 A4 round 2 closed after 12 tries	docs/prereg-fail2drive.md:249	agrees	
+docs/mock-paper/main.tex	617	Timeline: 11-19 comparison plan	docs/mock-paper/neurips/main.tex:3591	agrees	
+docs/mock-paper/main.tex	619	Timeline: 11-22 interim read 872 (869)	docs/mock-paper/neurips/main.tex:3593	agrees	
+docs/mock-paper/main.tex	621	Timeline: 11-25 final read 1,198	docs/mock-paper/neurips/main.tex:3595	agrees	
+docs/mock-paper/main.tex	623	Timeline: 11-29 floor, redone 11-30	docs/mock-paper/neurips/main.tex:3597	agrees	
+docs/mock-paper/main.tex	625	Timeline: 11-30 per-unit gap traced, paper handed back	docs/JOURNAL.md:7381	agrees	
+docs/mock-paper/main.tex	627	Timeline: 12-04 closed-loop plan, Lane P frozen	docs/mock-paper/neurips/main.tex:3600	agrees	
+docs/mock-paper/main.tex	629	Timeline: 12-06 Lane P scored	docs/mock-paper/neurips/main.tex:3604	agrees	
+docs/mock-paper/main.tex	631	Timeline: 12-09 Lane T scored	docs/mock-paper/neurips/main.tex:3608	agrees	
+docs/mock-paper/main.tex	633	Timeline: 12-24 H28 not shown	docs/mock-paper/neurips/main.tex:3626	agrees	
+docs/mock-paper/main.tex	635	Timeline: 12-28 H29 above 0	docs/mock-paper/neurips/main.tex:3640	agrees	
+docs/mock-paper/main.tex	636	Timeline: Open: rescore, B1, label shuffles wait for groups	docs/mock-paper/neurips/main.tex:3649	agrees	
+research/findings.md	10	Headline: captions beat behaviour on all three test pools	docs/mock-paper/neurips/main.tex:94,M221,M742	says more	Paper: they pass the rule, no win is shown; false-alarm rate on test pools not measured
+research/findings.md	10	Pre-registered, blind on UniAD only	docs/mock-paper/neurips/main.tex:95	agrees	
+research/findings.md	10	Fresh TF++ lead rarely comes with failures dealt at random, share 0.0005, post hoc	docs/mock-paper/neurips/main.tex:2876	agrees	
+research/findings.md	10	On fresh SimLingo seeds no lead is shown	docs/mock-paper/neurips/main.tex:775	agrees	
+research/findings.md	10	Behaviour is a weak rival on UniAD and fresh TF++, post hoc	docs/mock-paper/neurips/main.tex:1201	agrees	
+research/findings.md	11	Caption grouping is only row clearing behaviour on three test pools and pooled	docs/mock-paper/neurips/main.tex:746	agrees	
+research/findings.md	12	UniAD lead +0.048 [0.010, 0.114]	docs/mock-paper/neurips/main.tex:95	says more	Paper adds two types, 27 failing routes, at most 10 route pairs, mostly one small unit (M221)
+research/findings.md	12	Pooled lead +0.065 [0.030, 0.095]	docs/mock-paper/neurips/main.tex:221,M509	says more	Paper: pooling rule is unconfirmed
+research/findings.md	12	Two of pooled's three models read before scoring	docs/mock-paper/neurips/main.tex:509	agrees	
+research/findings.md	13	Fail2Drive types are inserted visible objects, favours captions by construction	docs/mock-paper/neurips/main.tex:1456	agrees	
+research/findings.md	15	Two of four caption leads are over a weak rival, post hoc, r70 concern 477	results/h21/review-20261228-r70.md:23	agrees	
+research/findings.md	15	Behaviour at chance on UniAD, 0.95 times the floor	docs/mock-paper/neurips/main.tex:898	agrees	
+research/findings.md	15	Behaviour shows no clear link to failure types on H29's drives	docs/mock-paper/neurips/main.tex:1987	agrees	
+research/findings.md	16	Behaviour 2.10 times the floor on SimLingo test pool	docs/mock-paper/neurips/main.tex:1056	agrees	
+research/findings.md	16	Behaviour 0.147 against 0.096 on dealt types on H28's pool	results/h21/d63-dealt-units-null/report.md:85	agrees	
+research/findings.md	16	Caption lead shown on SimLingo test pool, not on five fresh seeds	docs/mock-paper/neurips/main.tex:775	agrees	
+research/findings.md	16	TF++ test pool has no floor	docs/mock-paper/neurips/main.tex:659	agrees	
+research/findings.md	17	Only SimLingo test pool shows lead over rival known to work; no cause tested	results/h21/review-20261228-r70.md:46	agrees	
+research/findings.md	18	Image model tried on SimLingo test pool only, before comparison plan, planned	docs/mock-paper/neurips/main.tex:1536	agrees	
+research/findings.md	19	DINOv2 groupings 0.105, 0.107, 0.084 against behaviour 0.131	docs/mock-paper/neurips/main.tex:1539	agrees	
+research/findings.md	19	Best of three not shown to beat it, -0.024 [-0.037, 0.068]	docs/mock-paper/neurips/main.tex:1540	agrees	
+research/findings.md	19	DINOv2 plain average not scored, so language not shown to help	docs/mock-paper/neurips/main.tex:1541	agrees	
+research/findings.md	20	H29: six fresh seeds 113-118, 1,194 routes, 340 failing, locked	results/h29/report.md:4	agrees	
+research/findings.md	20	H29: 5 units, 16 failing pairs	docs/mock-paper/neurips/main.tex:700	agrees	
+research/findings.md	21	H29 lead +0.093 [0.035, 0.146], replicates	docs/mock-paper/neurips/main.tex:778	agrees	
+research/findings.md	21	Test pool's TF++ lead +0.103 [0.033, 0.143]	docs/mock-paper/neurips/main.tex:694	agrees	
+research/findings.md	22	Lead stays above 0 without any unit and with second descriptions	docs/mock-paper/neurips/main.tex:778	agrees	
+research/findings.md	22	Second program gives the same word	docs/mock-paper/neurips/main.tex:2343	agrees	
+research/findings.md	23	The word says little, lead size carries it, post hoc, rule public before run	results/h29/report.md:12	agrees	
+research/findings.md	24	Same rule gives replicates in 96 of 200 tries without signal	docs/mock-paper/neurips/main.tex:700	agrees	
+research/findings.md	24	160 of 200 with real lists and failing pairs dealt into random units	docs/mock-paper/neurips/main.tex:700	agrees	
+research/findings.md	25	That main deal later found too generous on SimLingo pools (D63)	docs/mock-paper/neurips/main.tex:1983	agrees	
+research/findings.md	25	Matched deal preferred only after that; keeps failing drives per unit	docs/mock-paper/neurips/main.tex:1983	agrees	
+research/findings.md	26	10,000 tries under public rule: 4 reach +0.093, share 0.0005	docs/mock-paper/neurips/main.tex:1986	agrees	
+research/findings.md	26	Their mean lead is +0.039	docs/mock-paper/neurips/main.tex:700	agrees	
+research/findings.md	27	Every distinct matched deal once: share 0.0005, no random error	docs/mock-paper/neurips/main.tex:1986	agrees	
+research/findings.md	27	Below 0.01 when failing base twins are matched	docs/mock-paper/neurips/main.tex:1986	agrees	
+research/findings.md	28	Small share ties lead to something types share: road or object	docs/mock-paper/neurips/main.tex:1988	agrees	
+research/findings.md	28	Check holds 16 pairs fixed; H29 interval starts at 0.035	docs/mock-paper/neurips/main.tex:1991	agrees	
+research/findings.md	29	Behaviour 0.072 against 0.069 on dealt units, share 0.37	results/h29/report.md:23	agrees	
+research/findings.md	30	Captions 0.165 against 0.107, share 0.0001	results/h29/report.md:24	agrees	
+research/findings.md	30	Matched deal means are 0.078 and 0.117	docs/mock-paper/neurips/main.tex:1987	agrees	
+research/findings.md	31	Captions follow types or shared trait, not shown to beat a rival that does	docs/mock-paper/neurips/main.tex:1988	agrees	
+research/findings.md	32	H29 lead over infraction log +0.050 [-0.006, 0.094], not shown	docs/mock-paper/neurips/main.tex:779	agrees	
+research/findings.md	32	Matched share 0.020, 0.063 in wider deal, as on test pool tie	docs/mock-paper/neurips/main.tex:2876	agrees	
+research/findings.md	32	Infraction log leads behaviour +0.043, share 0.003, 0.06 with twins matched	docs/mock-paper/neurips/main.tex:1988	agrees	
+research/findings.md	32	Two planned secondaries include 0: order-free score and 73 pairs	docs/mock-paper/neurips/main.tex:2342	wrong	Three include 0 (the third is the lead over the log, named just before); say Two more
+research/findings.md	34	Without four of behaviour's places lead is +0.048 [-0.033, 0.126], post hoc	docs/mock-paper/neurips/main.tex:2391	agrees	
+research/findings.md	34	Matched deals then average -0.003; 0.014 reach +0.048	docs/mock-paper/neurips/main.tex:2392	agrees	
+research/findings.md	35	0.067 when failing pairs of no unit are shuffled too	results/h29/report.md:39	agrees	
+research/findings.md	35	Behaviour without those places 0.117 against 0.120, share 0.56	results/h29/rehearsal-check/h29-exact-deal.txt:29	agrees	
+research/findings.md	36	Routes are test pool's; describer may win by naming inserted object	docs/mock-paper/neurips/main.tex:3185	agrees	
+research/findings.md	37	H28 and H29 differ, which does not show models differ	docs/mock-paper/neurips/main.tex:2354	agrees	
+research/findings.md	37	Table by type is private until Chris agrees	docs/mock-paper/neurips/main.tex:2354	agrees	
+research/findings.md	39	D62: behaviour wastes 1 to 4 of ten places on five SimLingo pools	docs/mock-paper/neurips/main.tex:2893	agrees	
+research/findings.md	39	m23 and captions waste none	docs/mock-paper/neurips/main.tex:2893	agrees	
+research/findings.md	40	1 of 4 leads above 0 no longer is: infraction log, +0.031 [-0.001, 0.068]	docs/mock-paper/neurips/main.tex:2893	says more	Paper adds that the second descriptions' caption lead on seeds 30, 31 also stops clearing 0
+research/findings.md	41	H28 caption lead goes from +0.021 to +0.007 [-0.029, 0.049]	docs/mock-paper/neurips/main.tex:2893	agrees	
+research/findings.md	41	No locked word changes; three test pools unchecked	docs/mock-paper/neurips/main.tex:2394	agrees	
+research/findings.md	44	D63: matched deals give captions +0.019 to +0.031 on H28's pools	docs/mock-paper/neurips/main.tex:2878	agrees	
+research/findings.md	45	47% of matched deals reach printed lead on seeds 27-31, 30% main	docs/mock-paper/neurips/main.tex:2876	agrees	
+research/findings.md	45	10% (8%) on seeds 27-29; 0.2% (0.3%) on seeds 30, 31	docs/mock-paper/neurips/main.tex:2876	agrees	
+research/findings.md	45	Code audit r56, 1,000,000 deals: same shares, 0.3% both deals on 30, 31	results/h21/code-audit-20261228-r56.md:114	agrees	
+research/findings.md	45	H28 primary lead is often given by random units	docs/mock-paper/neurips/main.tex:2876	agrees	
+research/findings.md	45	Each row alone above at least 99% of deals	docs/mock-paper/neurips/main.tex:2876	agrees	
+research/findings.md	46	Main deal failed calibration: 0.05 or less in 3% to 20%, not 5%	results/h21/d63-dealt-units-null/report.md:11	agrees	
+research/findings.md	47	r56: matched test 4.5% to 5.7% for lists following routes, no type	docs/mock-paper/neurips/main.tex:1983	agrees	
+research/findings.md	48	7.4% on small pools when a list follows failing frequency; weak evidence	docs/mock-paper/neurips/main.tex:1983	agrees	
+research/findings.md	48	No correction for the 26 leads looked at	docs/mock-paper/neurips/main.tex:1983	agrees	
+research/findings.md	49	D64 on H28 seeds 27-31: word is both	docs/mock-paper/neurips/main.tex:2887	agrees	
+research/findings.md	50	Groups without object words follow types: 0.137 against 0.102, share 0.0001	results/h21/d64-object-words/report.md:7	agrees	
+research/findings.md	50	Losing those words costs more than other text; rest may be road	docs/mock-paper/neurips/main.tex:2887	agrees	
+research/findings.md	50	Caption lead not shown on that pool without them	results/h21/d64-object-words/report.md:21	agrees	
+research/findings.md	50	On TF++ word is cannot tell, two sets of random starts disagree	docs/mock-paper/neurips/main.tex:2887	agrees	
+research/findings.md	51	Full-text groups lead behaviour +0.075 [0.030, 0.123], share 0.001	results/h21/d64-object-words/report.md:17	agrees	
+research/findings.md	51	Without words +0.026 [0.001, 0.059], share 0.119, not shown	results/h21/d64-object-words/report.md:17	agrees	
+research/findings.md	51	5 of 20 other random starts do show that lead	results/h21/code-audit-20261228-r57.md:151	agrees	
+research/findings.md	52	5.0% [2.8%, 8.1%] of no-link lists get a yes from 10 of 20 starts	results/h21/code-audit-20261228-r57.md:43	agrees	
+research/findings.md	53	Study may say neither understanding nor naming only; no test compares models	results/h21/d64-object-words/report.md:21	agrees	
+research/findings.md	54	D72, D74 post hoc: captions and behaviour build lists by different rules	docs/mock-paper/neurips/main.tex:1661	agrees	
+research/findings.md	54	Seeds 30, 31 lead +0.056 [0.013, 0.111] to +0.031 [-0.025, 0.081], cannot tell	docs/mock-paper/neurips/main.tex:1701	agrees	
+research/findings.md	55	Captions nested: -0.008 [-0.044, 0.030], goes, word given after numbers	docs/mock-paper/neurips/main.tex:1701	agrees	
+research/findings.md	55	On seeds 27 to 31 no lead to begin with	docs/mock-paper/neurips/main.tex:1703	agrees	
+research/findings.md	55	Without signal the rule names a winner in 89 to 460 of 1,000	docs/mock-paper/neurips/main.tex:1883	agrees	
+research/findings.md	56	0 to 29 separate (repairs), 26 to 130 nested (does not); fair about 50	docs/mock-paper/neurips/main.tex:1883	agrees	
+research/findings.md	56	Neither form makes the rule safe; both misses a lead of 0.05	docs/mock-paper/neurips/main.tex:1853	agrees	
+research/findings.md	56	Planted 0.05 lead found 395-896 separate, 506-956 nested of 1,000	docs/mock-paper/neurips/main.tex:1890	agrees	
+research/findings.md	57	Found in fewer than half if both rows know something	docs/mock-paper/neurips/main.tex:1892	agrees	
+research/findings.md	57	Equal knowledge: winner in 30-103 separate, 26-98 nested	docs/mock-paper/neurips/main.tex:1887	agrees	
+research/findings.md	57	Nested lists also name captions without signal; why not tested; test pools unchecked	docs/mock-paper/neurips/main.tex:1856	agrees	
+research/findings.md	58	D69, D76-D79: made-up pools only, outside the 65 checks, all in paper	docs/mock-paper/neurips/main.tex:1999	agrees	
+research/findings.md	58	D69: 30% link found in 80% of tries from 32 to 80 pairs	docs/mock-paper/neurips/main.tex:2004	agrees	
+research/findings.md	59	D76: at least 200 pairs with ten types if both know much	docs/mock-paper/neurips/main.tex:2098	agrees	
+research/findings.md	59	Limit lies between 160 and 200	docs/mock-paper/neurips/main.tex:2063	agrees	
+research/findings.md	59	At least 60 if only interval length counts	docs/mock-paper/neurips/main.tex:2064	agrees	
+research/findings.md	60	At least 60 or 40 if they know little or nothing	results/h21/d76-price-of-a-clean-answer/report.md:11	agrees	
+research/findings.md	60	By arithmetic 962, 288, 192; no run; D77 showed too high	docs/mock-paper/neurips/main.tex:2075	agrees	
+research/findings.md	60	Two or five types: 400 not enough if little or much; nothing 60-160	docs/mock-paper/neurips/main.tex:2101	agrees	
+research/findings.md	60	At no size run does the interval hold the true lead as asked	docs/mock-paper/neurips/main.tex:2067	agrees	
+research/findings.md	60	890 of 1,000 at 200 pairs, 669 worst, where 950 promised	docs/mock-paper/neurips/main.tex:2068	agrees	
+research/findings.md	61	Paper may not recommend this interval for no lead at any size	results/h21/d76-price-of-a-clean-answer/report.md:148	agrees	
+research/findings.md	61	True lead averages over new texts; nothing measured for two given lists	docs/mock-paper/neurips/main.tex:2070	agrees	
+research/findings.md	61	At least is the plan's rule: 240+ pairs fell to 160 with shared pairs	docs/mock-paper/neurips/main.tex:2076	agrees	
+research/findings.md	61	Fail2Drive's ten largest types hold 65 route pairs	docs/mock-paper/neurips/main.tex:1261	agrees	
+research/findings.md	62	D77: D76's 2.19 compared unlike lists	docs/mock-paper/neurips/main.tex:2075	agrees	
+research/findings.md	62	Leads scatter 1.61 times, 1.05 with agreeing lists, 1.00 with four more	docs/mock-paper/neurips/main.tex:2151	agrees	
+research/findings.md	62	Word explained by feature 1, mark hangs on lists' knowledge	docs/mock-paper/neurips/main.tex:2152	agrees	
+research/findings.md	63	If each drive names its type alone, ratio stays 1.21; no real cause shown	docs/mock-paper/neurips/main.tex:2152	agrees	
+research/findings.md	63	Clean answer 320 pairs in captions' form, 560 in tree form	docs/mock-paper/neurips/main.tex:2155	agrees	
+research/findings.md	63	With one traffic seed the 560 lies on the 80% bar	docs/mock-paper/neurips/main.tex:2156	agrees	
+research/findings.md	63	Word is the arithmetic was too high	docs/mock-paper/neurips/main.tex:2155	agrees	
+research/findings.md	63	No size up to 1,600 pairs makes usual interval hold true lead as asked	results/h21/d77-scatter-of-leads/report.md:97	agrees	
+research/findings.md	64	D67's sentence holds on such pools	results/h21/d77-scatter-of-leads/report.md:13	agrees	
+research/findings.md	64	D69's range at the line; our sizes' shares smaller, 53% to 41% at H29	docs/mock-paper/neurips/main.tex:2009	agrees	
+research/findings.md	65	D78, D79 price captions against a tree, post hoc, made-up	docs/mock-paper/neurips/main.tex:2168	agrees	
+research/findings.md	65	Against one cut 560 to 800 failing pairs with ten types	docs/mock-paper/neurips/main.tex:2216	agrees	
+research/findings.md	65	At the line in D78, 800 in both D79 programs; 60% case decides	docs/mock-paper/neurips/main.tex:2216	agrees	
+research/findings.md	66	Against nested groups two versions stand side by side	docs/mock-paper/neurips/main.tex:2177	agrees	
+research/findings.md	66	D78 list signal 0.025 against real 0.049 on average	results/h21/d79-nested-lists-like-the-real-ones/report.md:83	agrees	
+research/findings.md	66	Without signal D78 list named 2.5-2.8 times as often as real (unlike H28)	docs/mock-paper/neurips/main.tex:2176	agrees	
+research/findings.md	67	D79 list passes seven tests that did not set it, sizes vary more	docs/mock-paper/neurips/main.tex:2175	agrees	
+research/findings.md	67	1.4 times as often; second version not better; luck could explain gap	docs/mock-paper/neurips/main.tex:2177	agrees	
+research/findings.md	71	Price if behaviour names 60%: about 400 D78; none up to 800 D79	docs/mock-paper/neurips/main.tex:2215	agrees	
+research/findings.md	72	If it names 30%: at most 160 (160) D78; 400-560 (240-320) D79	docs/mock-paper/neurips/main.tex:2217	agrees	
+research/findings.md	73	Same score: captions named 20-42% D78, not fair on all six	docs/mock-paper/neurips/main.tex:2191	agrees	
+research/findings.md	73	D79: 5-20%, not fair on five, in between on H29	docs/mock-paper/neurips/main.tex:2208	agrees	
+research/findings.md	74	True lead 0.05 found 50-80% D78; 32-46% D79, not reachable UniAD	docs/mock-paper/neurips/main.tex:2208	agrees	
+research/findings.md	75	Both name 60%: captions named 98-99%, lead 0.055 (D78)	docs/mock-paper/neurips/main.tex:2220	agrees	
+research/findings.md	75	D79: named 39-55%, true lead 0.013 to 0.017	docs/mock-paper/neurips/main.tex:2220	agrees	
+research/findings.md	76	Interval middle above lead 0.013 (D78), 0.006 (D79)	docs/mock-paper/neurips/main.tex:2224	agrees	
+research/findings.md	76	With best groups held -0.001 and 0.000	docs/mock-paper/neurips/main.tex:2224	agrees	
+research/findings.md	78	Holds: 560 to 800 against one cut	docs/mock-paper/neurips/main.tex:2216	agrees	
+research/findings.md	78	Names captions too often on at least five of six pools at D78 strengths	docs/mock-paper/neurips/main.tex:2208	agrees	
+research/findings.md	78	H29, UniAD: D79 list names none; D78 raised to 73% and 59-64%	docs/mock-paper/neurips/main.tex:2210	agrees	
+research/findings.md	78	Ten types, 60% both: form alone names captions, D79 tree knows more	docs/mock-paper/neurips/main.tex:2221	agrees	
+research/findings.md	78	At same score and 60% interval holds true lead only 54-79%, 95% due	results/h21/d79-nested-lists-like-the-real-ones/report.md:28	agrees	
+research/findings.md	79	Does not hold: nested price, share sizes, how often 0.05 found	results/h21/d79-nested-lists-like-the-real-ones/report.md:32	agrees	
+research/findings.md	79	D79: 1-3% on H28's pools if behaviour names no type, fair enough	docs/mock-paper/neurips/main.tex:2209	agrees	
+research/findings.md	79	D78 list raised to 31-73%, not fair on every pool	docs/mock-paper/neurips/main.tex:2210	agrees	
+research/findings.md	79	Both 60%+: 29-30% and 19-21% on H29; 41-44% and 32-34% UniAD	docs/mock-paper/neurips/main.tex:2210	agrees	
+research/findings.md	79	Tree cut once: 1% to 10% named with both	docs/mock-paper/neurips/main.tex:2191	agrees	
+research/findings.md	79	Cut once: lead found 25-80% D78, 23-43% D79	results/h21/d78-captions-against-a-tree/report.md:154	agrees	
+research/findings.md	79	Captions score 0.015 above D78's cut, 0.005-0.007 below D79's	docs/mock-paper/neurips/main.tex:2221	agrees	
+research/findings.md	80	New choice of best group each draw makes the shift, both versions	docs/mock-paper/neurips/main.tex:2224	agrees	
+research/findings.md	80	Not whole lean; no word for D79 list on whether shift makes lean	docs/mock-paper/neurips/main.tex:2225	agrees	
+research/findings.md	80	Centred intervals: 14-18% on four pools (D79), 6-17% all six (D78)	docs/mock-paper/neurips/main.tex:2225	agrees	
+research/findings.md	81	Leads on SimLingo and UniAD test pools may be weaker than intervals say	docs/mock-paper/neurips/main.tex:732	agrees	
+research/findings.md	81	SimLingo hangs on behaviour's knowledge, 3-4% if it names no type	docs/mock-paper/neurips/main.tex:2209	agrees	
+research/findings.md	81	UniAD word turns fair enough with tree cut once	docs/mock-paper/neurips/main.tex:2196	agrees	
+research/findings.md	81	Words about made-up lists only; no printed lead corrected	docs/mock-paper/neurips/main.tex:2200	agrees	
+research/findings.md	81	Section 4.1, 6 and Appendices E and G carry both studies	docs/mock-paper/neurips/main.tex:732	agrees	
+research/findings.md	82	D81: post hoc, digits, our group makers, two programs agree, word not shown	docs/mock-paper/neurips/main.tex:1956	agrees	
+research/findings.md	82	Shuffled digits: winner named in 0% to 99% of 2,000 tries	results/h21/d81-false-winners-on-digits/report.md:15	agrees	
+research/findings.md	83	Above 5% for 6, 4, 2 of eight pairs; at or below for 2, 4, 5	docs/mock-paper/neurips/main.tex:1940	agrees	
+research/findings.md	83	Bar four above on each; LDA with 88 failures missed it	docs/mock-paper/neurips/main.tex:1956	agrees	
+research/findings.md	83	Simpler score: 5, 0 and 3	docs/mock-paper/neurips/main.tex:1942	agrees	
+research/findings.md	83	Equal lists give at most 2 winners of 2,000	docs/mock-paper/neurips/main.tex:1956	agrees	
+research/findings.md	84	Planned check found no reason for differences	docs/mock-paper/neurips/main.tex:1962	agrees	
+research/findings.md	84	Held best groups leave at most 0.0012 of up to 0.021	docs/mock-paper/neurips/main.tex:1962	agrees	
+research/findings.md	84	Centred 7, 7, 0 pairs above 5%; held 7, 6, 0	docs/mock-paper/neurips/main.tex:1964	agrees	
+research/findings.md	84	Third pool: 467 counted, 473 centred, 103 held (r58)	docs/mock-paper/neurips/main.tex:1964	agrees	
+research/findings.md	84	Neither general nor driving only shown; no published method tried	docs/mock-paper/neurips/main.tex:1915	agrees	
+research/findings.md	85	H28 five fresh seeds +0.021 [-0.027, 0.062], not_shown	docs/mock-paper/neurips/main.tex:2262	agrees	
+research/findings.md	86	Second descriptions +0.023 [-0.014, 0.067], post hoc	docs/mock-paper/neurips/main.tex:2262	agrees	
+research/findings.md	87	Not shown to differ from test pool's +0.038 [0.006, 0.077]; SimLingo only	docs/mock-paper/neurips/main.tex:2296	agrees	
+research/findings.md	88	Without PedestriansOnRoad +0.022 [-0.033, 0.070]	docs/mock-paper/neurips/main.tex:2290	agrees	
+research/findings.md	88	On test pools that unit check is unchecked	docs/mock-paper/neurips/main.tex:2290	agrees	
+research/findings.md	89	Order-free lead +0.106 [0.033, 0.174], post hoc	docs/mock-paper/neurips/main.tex:2262	agrees	
+research/findings.md	89	Without Animals +0.069 [-0.009, 0.131]	results/h28/check.md	agrees	
+research/findings.md	90	Random order scores about same, 0.182 against 0.167	docs/mock-paper/neurips/main.tex:2372	agrees	
+research/findings.md	92	Code audit r37 matched every stored cell	results/h21/code-audit-20261224-r37.md	agrees	
+research/findings.md	93	Reverse tie order +0.016 [-0.029, 0.059]; no word changes; test pools unmeasured	docs/mock-paper/neurips/main.tex:2374	agrees	
+research/findings.md	96	D46: leaving one seed out moves lead -0.016 to +0.006, all include 0	docs/mock-paper/neurips/main.tex:2882	agrees	
+research/findings.md	97	CustomObstacles carries it: +0.027 of +0.021; without -0.010	docs/mock-paper/neurips/main.tex:2289	agrees	
+research/findings.md	98	PedestriansOnRoad does not; ratio 2.44, 2.36 without	docs/mock-paper/neurips/main.tex:2286	agrees	
+research/findings.md	98	With any unit left out caption ratio above 1.9	results/h21/d46-h28-seeds-units/report.md:23	agrees	
+research/findings.md	100	30+31 replicates goes with own groups: +0.003 [-0.033, 0.047] with five-seed	docs/mock-paper/neurips/main.tex:2278	agrees	
+research/findings.md	102	D47 reported though gate G3 failed; recounted r41	docs/mock-paper/neurips/main.tex:2883	agrees	
+research/findings.md	105	Jaccard 0.30-0.48 at rank 1-3; behaviour 0.18-0.20 at 9-10	docs/mock-paper/neurips/main.tex:2883	agrees	
+research/findings.md	106	7 to 10 of 10 pairs must go	docs/mock-paper/neurips/main.tex:2883	agrees	
+research/findings.md	108	Moves at most 0.004 under reverse tie order; second descriptions same	results/h21/d47-customobstacles-share/report.md:56	agrees	
+research/findings.md	111	D48: not_shown under all four interval methods, tie orders, six seeds	docs/mock-paper/neurips/main.tex:2890	agrees	
+research/findings.md	112	Top-1 +0.014 [-0.015, 0.034], top-5 +0.009 [-0.055, 0.070]	docs/mock-paper/neurips/main.tex:2890	agrees	
+research/findings.md	113	Only top-10 above 0, +0.106; Animals and Pedestrians in groups 6-10	docs/mock-paper/neurips/main.tex:2890	agrees	
+research/findings.md	114	30+31 lead +0.002 at top-1, -0.041 at top-5	results/h21/d48-h28-metric-interval/report.md:85	agrees	
+research/findings.md	116	Includes 0 under BCa/two-stage reversed ties; 27-29 replicates only pair-and-seed	results/h21/d48-h28-metric-interval/report.md	agrees	
+research/findings.md	119	D49: ties log, 0.346 against 0.352 on CustomObstacles	results/h21/d49-h28-other-rivals/report.md:33	agrees	
+research/findings.md	120	Catch-up +0.026 [0.012, 0.045], more than log's +0.021	results/h21/d49-h28-other-rivals/report.md:35	agrees	
+research/findings.md	122	Trails m23 by PedestriansOnRoad -0.077 of -0.048; m23 0.742	results/h21/d49-h28-other-rivals/report.md:39	agrees	
+research/findings.md	123	Without unit captions lead m23 +0.034 [-0.016, 0.080]; 30+31 +0.112	results/h21/d49-h28-other-rivals/report.md:64	agrees	
+research/findings.md	126	D50: no single pair carries; leaving one out +0.013 to +0.031	docs/mock-paper/neurips/main.tex:2884	agrees	
+research/findings.md	127	Two FullyBlocked pairs hold +0.015 of +0.021; three removed -0.034	docs/mock-paper/neurips/main.tex:2884	agrees	
+research/findings.md	129	Through one-route behaviour group; r38 readings agree; Custom spread	results/h21/d50-h28-pair-influence/report.md:43	agrees	
+research/findings.md	133	D51: any-copy lead +0.021 [-0.049, 0.072] as route level	docs/mock-paper/neurips/main.tex:2891	agrees	
+research/findings.md	135	Sign flips only against log, -0.0002 to +0.004 [-0.030, 0.042]	docs/mock-paper/neurips/main.tex:2891	agrees	
+research/findings.md	135	Still trails m23, -0.042 [-0.113, 0.045]	results/h21/d51-h28-pair-collapsed/report.md:81	agrees	
+research/findings.md	137	FullyBlocked +0.014 to -0.009; Custom term +0.043 exceeds lead	results/h21/d51-h28-pair-collapsed/report.md:24	agrees	
+research/findings.md	139	Majority rule +0.005; top-10 includes 0 only merged, +0.087	results/h21/d51-h28-pair-collapsed/report.md	agrees	
+research/findings.md	142	D52: caption minus behaviour includes 0 on all 31 seed subsets	docs/mock-paper/neurips/main.tex:2892	agrees	
+research/findings.md	143	Mean +0.014 to +0.021 kept, +0.009 to +0.021 dropped	results/h21/d52-h28-seed-count/report.md:11	agrees	
+research/findings.md	145	Width 0.124 one seed, 0.089 five, slope -0.19	docs/mock-paper/neurips/main.tex:2892	agrees	
+research/findings.md	147	Minus log near 0, minus m23 near -0.048 at every size	results/h21/d52-h28-seed-count/report.md:18	agrees	
+research/findings.md	151	D53: six runs each +0.012 to +0.029, all include 0	docs/mock-paper/neurips/main.tex:2886	agrees	
+research/findings.md	152	Leaving a run out moves at most 0.0005; range 0.017 of width 0.089	results/h21/d53-h28-run-count/report.md:14	agrees	
+research/findings.md	153	All 63 subsets include 0	docs/mock-paper/neurips/main.tex:2886	agrees	
+research/findings.md	153	Top-10: four runs +0.104-+0.119 above 0, two +0.031, +0.039 not	results/h21/d53-h28-run-count/report.md:23	agrees	
+research/findings.md	159	D54: random members 0.073 [0.068, 0.077] against floor 0.069	docs/mock-paper/neurips/main.tex:2872	agrees	
+research/findings.md	159	No draw reaches 0.147 or 0.167	docs/mock-paper/neurips/main.tex:2872	agrees	
+research/findings.md	160	Members add +0.095; sizes alone 0.074 short	results/h21/d54-h28-size-null/report.md:28	agrees	
+research/findings.md	161	Says nothing on whether lead is real; H28 not_shown	docs/mock-paper/neurips/main.tex:2872	agrees	
+research/findings.md	164	On 2026-12-29: 65 reported post hoc checks, at least ten unreported	docs/mock-paper/neurips/main.tex:1282	agrees	
+research/findings.md	167	D55: null medians 0.069, 0.073; real 0.147, 0.168	docs/mock-paper/neurips/main.tex:2873	agrees	
+research/findings.md	167	Middle 95% 0.063-0.082 and 0.065-0.084; caption null 0.073	results/h21/d55-h28-rival-size-null/report.md:73	agrees	
+research/findings.md	169	Margin over null +0.017 of +0.021 against behaviour, 0.0004 against log	docs/mock-paper/neurips/main.tex:2873	agrees	
+research/findings.md	171	Share of SimLingo floor ratio on UniAD: 116%, 101%, 93%	docs/mock-paper/neurips/main.tex:911	agrees	
+research/findings.md	173	Log 61%, behaviour 45%, m40 36%, B7 35%, m23 27%	docs/mock-paper/neurips/main.tex:912	agrees	
+research/findings.md	175	Both finalists below floor, so did B7-pool and behaviour	docs/mock-paper/neurips/main.tex:898	agrees	
+research/findings.md	176	On TF++ query-mean ranked below behaviour	docs/mock-paper/neurips/main.tex:1511	agrees	
+research/findings.md	179	Leave-one-seed-out: +0.042, -0.058, +0.008 over 53 candidates	docs/mock-paper/neurips/main.tex:1766	agrees	
+research/findings.md	179	m23 stays on top in most folds; weak test	docs/mock-paper/neurips/main.tex:1764	agrees	
+research/findings.md	180	m23, m40 frozen on seeds 101-106 and seed 24, not 25-26	docs/mock-paper/neurips/main.tex:1747	agrees	
+research/findings.md	182	Whether seeds 25-26 outcomes were seen is unrecorded	docs/mock-paper/neurips/main.tex:1749	agrees	
+research/findings.md	184	D19 on H27: +0.012, -0.025, +0.006 over 9 groupings	results/h21/h27-selection-inflation/report.md:11	agrees	
+research/findings.md	185	m23 wins no fold, m15-source all three	docs/mock-paper/neurips/main.tex:1780	agrees	
+research/findings.md	186	Reports' units: m23 wins all three, +0.019, -0.012, +0.013	results/h21/h27-selection-inflation/report.md:32	agrees	
+research/findings.md	188	D21: m15-source leads m23 by 0.027, 0.262 against 0.234, delay	docs/mock-paper/neurips/main.tex:2908	agrees	
+research/findings.md	189	+0.034 from round robin; +0.010, -0.017	results/h21/h27-m15-vs-m23/report.md:14	agrees	
+research/findings.md	190	55% is PedestriansOnRoad 9-route axis	results/h21/h27-m15-vs-m23/report.md:25	agrees	
+research/findings.md	194	D23: +0.027 [-0.012, +0.056] not shown; delay +0.034 [+0.014, +0.059]	results/h21/h27-m15-vs-m23-ci/report.md:38	agrees	
+research/findings.md	197	Behaviour at chance on blind model, 0.95x, weak bar	docs/mock-paper/neurips/main.tex:898	agrees	
+research/findings.md	199	PlanT retraining +1.0 [-4.1, 8.0], p 0.43	docs/mock-paper/neurips/main.tex:1143	agrees	
+research/findings.md	200	Layout collisions 581 of 821; targeted arms 627, 664	docs/mock-paper/neurips/main.tex:3083	agrees	
+research/findings.md	203	H27 locked read no_conclusion	docs/mock-paper/neurips/main.tex:2474	agrees	
+research/findings.md	204	m23 1.27 below two-seed dev 1.64-2.00 and lowest draw 1.33	docs/mock-paper/neurips/main.tex:2474	agrees	
+research/findings.md	205	m40 1.38; log 1.89 below 2.00-2.18	docs/mock-paper/neurips/main.tex:2479	agrees	
+research/findings.md	208	Seed 29 pool: m23 2.78 (2.11), m40 2.00 (1.86), log 2.11 (2.38)	docs/mock-paper/neurips/main.tex:2421	agrees	
+research/findings.md	208	Every interval against behaviour includes 0	results/h27/report.md	agrees	
+research/findings.md	211	Shared units m23 1.35 to 2.92; units move 0.08-0.69; log 1.89-2.23	results/h27/fixed-units/report.md:8	agrees	
+research/findings.md	215	m23 2.79, 2.66 against 1.27; +1.52 [0.31, 2.24], +1.39 [0.38, 1.78]	docs/mock-paper/neurips/main.tex:2444	agrees	
+research/findings.md	221	D27: m23 gap +0.67 [-0.21, 1.38]; H21b read -0.70 does not hold	docs/mock-paper/neurips/main.tex:2918	agrees	
+research/findings.md	223	Log no longer clears behaviour; PedestriansOnRoad 70% then 112%	results/h21/h27-three-seed-robust/report.md:23	agrees	
+research/findings.md	228	D37: +0.749 [-0.036, 1.554]; without unit 1.50 against 1.78	results/h21/h27-three-seed-unit-decomp/report.md:23	agrees	
+research/findings.md	233	D28: 199 of 207 match, 8 noise, none mismatch	results/h21/d27-repro/report.md:13	agrees	
+research/findings.md	234	m23 gap +0.668 [-0.242, +1.429]; 2 of 33 labels differ	results/h21/d27-repro/report.md:17	agrees	
+research/findings.md	236	Seeds 28, 29 drove A5000, 27 A40; low pool not from A5000	docs/mock-paper/neurips/main.tex:2454	agrees	
+research/findings.md	239	m23 2.51 on 28+30 and 1.51 on 27+31; GPU not pinned	docs/mock-paper/neurips/main.tex:2549	agrees	
+research/findings.md	242	m23 fell at W50/k5 (1.14), held at W20/k15 (1.73)	docs/mock-paper/neurips/main.tex:2907	agrees	
+research/findings.md	247	Breaks only at W20/k5 (1.44); without 29: 1.93 fixed, 1.27 refit	results/h21/h27-three-seed-sens/report.md:21	agrees	
+research/findings.md	250	Log clears behaviour without seed 28, +0.039 [+0.003, +0.087]	results/h21/h27-three-seed-sens/report.md:99	agrees	
+research/findings.md	253	BCa lower end 1.54, basic 1.44, above 1.27	docs/mock-paper/neurips/main.tex:2671	agrees	
+research/findings.md	256	BCa, basic overcorrect m23 (0.123, 0.103); percentile never	results/h21/interval-calibration/report.md:14	agrees	
+research/findings.md	260	Three-seed: BCa 18, basic 15 misses of 300; m40 overcorrected	results/h21/h27-interval-calibration/report.md:20	agrees	
+research/findings.md	265	D34: m23 ratio BCa [2.40, 3.57], basic [2.43, 4.04]	results/h21/h27-three-seed-bca/report.md:20	agrees	
+research/findings.md	266	Gap -0.67: perc [-1.38, 0.21], basic [-1.55, 0.04], BCa below 0	docs/mock-paper/neurips/main.tex:2918	agrees	
+research/findings.md	272	D39: upper miss 0.007, 0.110, 0.123; raw percentile 0.93	results/h21/paired-gap-coverage/report.md:28	agrees	
+research/findings.md	278	D41: 11 of 100 at 30, 14 at 70; raw 7; spread 1.06	results/h21/paired-gap-coverage-size/report.md:25	agrees	
+research/findings.md	284	D42: lower misses 30, 43, 36; BCa upper 12 of 200, case 3	results/h21/paired-gap-double-bootstrap/report.md:30	agrees	
+research/findings.md	288	r36: at least 13 of 200 in 18 of 20 streams	results/h21/code-audit-20261221-r36.md:23	agrees	
+research/findings.md	292	D43: BCa upper 15 of 200, case 1; shared stream back 16	results/h21/d42-seed-streams/report.md	agrees	
+research/findings.md	296	Only percentile calibrated with fixed axes in D43	docs/mock-paper/neurips/main.tex:2918	agrees	
+research/findings.md	297	Paper prints the gap the other way round	docs/mock-paper/neurips/main.tex:2918	agrees	
+research/findings.md	298	Freeze used SimLingo test pool and seed 24; 25-26 cannot tell	docs/mock-paper/neurips/main.tex:1749	agrees	
+research/findings.md	301	TF++ A2 79.8% vs A0 87.4%: +7.7 [0.0, 16.3], p 0.027	docs/mock-paper/neurips/main.tex:1149	agrees	
+research/findings.md	302	Holm 0.025 first, Lane P p 0.43; H1 misses, none passes	docs/mock-paper/neurips/main.tex:1153	agrees	
+research/findings.md	303	H2 untested, -1.0 [-10.9, 6.9]	docs/mock-paper/neurips/main.tex:2986	agrees	
+research/findings.md	304	A1 81.2% (+6.2 [1.0, 12.1]), A3 78.8% (+8.6 [0.5, 19.0])	docs/mock-paper/neurips/main.tex:1157	agrees	
+research/findings.md	305	27 routes x 15 seeds, 405 per arm, none lost	docs/mock-paper/neurips/main.tex:2998	agrees	
+research/findings.md	307	H3 +2.78 [-4.17, 9.72], p 0.234, 288 drives, 144 routes	results/closed-loop/checks-T-fixed.json:14	agrees	
+research/findings.md	308	A0 60.4% against A2 57.6% failing	docs/mock-paper/neurips/main.tex:3001	agrees	
+research/findings.md	310	H4 corrected +1.88 [-1.83, 5.30], bound -1.18, non-inferior	docs/mock-paper/neurips/main.tex:2992	agrees	
+research/findings.md	311	59 of 60 routes	docs/mock-paper/neurips/main.tex:3001	agrees	
+research/findings.md	313	Lane P H3 -0.35 [-3.1, 2.4]	docs/mock-paper/neurips/main.tex:2949	agrees	
+research/findings.md	313	H4 first -0.19 [-2.80, 2.40], bound -2.35, 47 of 60, not shown	docs/mock-paper/neurips/main.tex:2950	agrees	
+research/findings.md	315	Rescore -1.39 [-3.81, 1.01], bound -3.42, 59 of 60, not shown	docs/mock-paper/neurips/main.tex:2952	agrees	
+research/findings.md	318	H27b: m23 high again, not on every pool without seed 29	docs/mock-paper/neurips/main.tex:2520	agrees	
+research/findings.md	320	Ratio 2.18, bar 1.7, interval [1.14, 2.30] unused by rule	docs/mock-paper/neurips/main.tex:2522	agrees	
+research/findings.md	321	Fit on five seeds 2.11 and 2.40 against 1.27 and 2.18 refit	docs/mock-paper/neurips/main.tex:2571	agrees	
+research/findings.md	323	Paired gap +0.92 [0.04, 1.25], post hoc	docs/mock-paper/neurips/main.tex:2574	agrees	
+research/findings.md	325	Without PedestriansOnRoad 2.18 to 1.20; 2.78 to 1.50; 2.11 to 1.78	docs/mock-paper/neurips/main.tex:2585	agrees	
+research/findings.md	326	Test pool 2.40 to between 1.26 and 1.58; log falls at most 0.27	docs/mock-paper/neurips/main.tex:2589	agrees	
+research/findings.md	327	H27 exception 1.27 to 1.35; finalists chosen partly on unit; PCA 2.18	docs/mock-paper/neurips/main.tex:2586	agrees	
+research/findings.md	329	m23 lead +0.048 [-0.022, 0.110]; pools 1.27 to 2.79; H27 no_conclusion	results/h27b/report.md	agrees	
+research/findings.md	330	26 of 400 routes lost, none rerun; SimLingo only	results/h27b/report.md	agrees	
+research/findings.md	333	Stranger can recompute 32 of 193 numbers main part prints	docs/mock-paper/neurips/main.tex:1285	stale	Paper dates the count: pages 1 to 9 of 2026-12-30
+research/findings.md	334	18 of 169 on real drives	docs/mock-paper/neurips/main.tex:3495	agrees	
+research/findings.md	334	Strictly 24 of 193 and 12 of 169	results/h21/code-audit-20270101-r58.md:34	agrees	
+research/findings.md	334	Both departures undone 30 and 12	results/h21/code-audit-20270101-r58.md:35	agrees	
+research/findings.md	334	Three of 18 need neither stored groups nor totals	docs/mock-paper/neurips/main.tex:3495	agrees	
+research/findings.md	334	77 looked up in output files, 61 prose only, 60 in comparison table	results/h21/d80-what-a-stranger-can-recompute/report.md:11	agrees	
+research/findings.md	335	43 of 80 sampled appendix numbers	docs/mock-paper/neurips/main.tex:3481	agrees	
+research/findings.md	335	Dev and 27-29 checkable from groups; test pool, H29, UniAD not	results/h21/d80-what-a-stranger-can-recompute/report.md	agrees	
+research/findings.md	336	Readers one model family; counts may be too kind, unmeasured	results/h21/d80-what-a-stranger-can-recompute/report.md	agrees	
+research/findings.md	337	m23 one-seed ratio 1.0 to 1.1; Wall claim unsourced; both repaired	docs/mock-paper/neurips/main.tex:964	agrees	
+research/findings.md	340	61 of 193 main numbers stand only in prose	docs/mock-paper/neurips/main.tex:3495-3496	agrees	
+research/findings.md	340	at least 45 of the 61 name an uncommitted score file	docs/mock-paper/neurips/main.tex:3495-3496	agrees	
+research/findings.md	340	34 missing names alone keep five main numbers from recomputation	results/h21/d80-what-a-stranger-can-recompute/report.md:89	agrees	
+research/findings.md	341	separate groups: false winner in at most 29 of 1,000 (fair about 50)	docs/mock-paper/neurips/main.tex:720	agrees	
+research/findings.md	341	that rule misses many planted leads of 0.05	docs/mock-paper/neurips/main.tex:720	agrees	
+research/findings.md	341	names a winner in up to 103 when both know equally	docs/mock-paper/neurips/main.tex:720	agrees	
+research/findings.md	341	separate-group interval about 1.3 times as wide as leads scatter	docs/mock-paper/neurips/main.tex:1858	agrees	
+research/findings.md	342	D78 list had stored group sizes, intervals nearly as wide as real	results/h21/d78-captions-against-a-tree/report.md	agrees	
+research/findings.md	342	D78 list scored about half as far above chance	results/h21/d78-captions-against-a-tree/report.md	agrees	
+research/findings.md	342	second list with real signal passed seven tests	docs/mock-paper/neurips/main.tex:2208-2215	agrees	
+research/findings.md	342	price about 400 pairs and none up to 800	docs/mock-paper/neurips/main.tex:2208-2215	agrees	
+research/findings.md	342	true lead 0.05 found in 50-80% and 32-46%	docs/mock-paper/neurips/main.tex:2208-2215	agrees	
+research/findings.md	342	counts cannot say which list is nearer real	docs/mock-paper/neurips/main.tex:2208-2215	agrees	
+research/findings.md	343	refit rows score higher against random on bigger pools	results/h21/pool-size/report.md	agrees	
+research/findings.md	343	m23 median 1.51 at 34 pairs to 2.11 at 100	results/h21/pool-size/report.md	agrees	
+research/findings.md	343	B3-infraction stays near 2	results/h21/pool-size/report.md	agrees	
+research/findings.md	345	two seeds per pair: rise not general	results/h21/h27-pool-size/report.md	agrees	
+research/findings.md	345	m23 rises +0.02 on H27	results/h21/h27-pool-size/report.md	agrees	
+research/findings.md	345	+0.72, +0.19, +0.48 on H21b pools	results/h21/h27-pool-size/report.md	agrees	
+research/findings.md	345	20 draws: three-seed rise 0.35	results/h21/h27-pool-size/report.md	agrees	
+research/findings.md	345	query-mean +0.62, H27 +0.59	results/h21/h27-pool-size/report.md	agrees	
+research/findings.md	345	H27 m23 below two-seed H21b pools, gaps -0.015 to -0.37	results/h21/h27-pool-size/report.md	agrees	
+research/findings.md	345	gap m23-specific only at 50 and 67	results/h21/h27-pool-size/report.md	agrees	
+research/findings.md	351	j40-j77 trailing by displaced route-L8 axes not supported	results/h21/small-axis-displacement/report.md	agrees	
+research/findings.md	351	top-10 deficit +0.086 [-0.037, 0.219]	results/h21/small-axis-displacement/report.md	agrees	
+research/findings.md	351	m23 0.444 from 4-route axis; route-L8 max 0.068	results/h21/small-axis-displacement/report.md	agrees	
+research/findings.md	351	putting route-L8 first recovers -0.003	results/h21/small-axis-displacement/report.md	agrees	
+research/findings.md	356	img-mean-allseq 1.79 to 1.81, no rise	results/h21/pool-size-img/report.md	agrees	
+research/findings.md	358	every row groups seed copies more than random	results/h21/seed-repeat-inflation/report.md	agrees	
+research/findings.md	358	PedestriansOnRoad 9 failing routes from 4 pairs	results/h21/seed-repeat-inflation/report.md	agrees	
+research/findings.md	358	merged score 0.190 to 0.193, floor 0.090 to 0.134	results/h21/seed-repeat-inflation/report.md	agrees	
+research/findings.md	358	ratio lead over behaviour 0.63 to 0.33	results/h21/seed-repeat-inflation/report.md	agrees	
+research/findings.md	358	matched size: lead 0.38 vs 0.37; D33 control 0.34	results/h21/seed-repeat-inflation/report.md	agrees	
+research/findings.md	365	no random draw of 2,000 reached any row	results/h21/h27-three-seed-seed-repeat/report.md	agrees	
+research/findings.md	365	once-counted floor up 1.25-1.60x, ratio cut 0.53-0.98	results/h21/h27-three-seed-seed-repeat/report.md	agrees	
+research/findings.md	365	three-seed minus H21b gap includes 0 (+0.36 to +0.56; route +0.67)	results/h21/h27-three-seed-seed-repeat/report.md	agrees	
+research/findings.md	365	matched count lead follows pool size (0.38/0.57, 0.34/0.63)	results/h21/h27-three-seed-seed-repeat/report.md	agrees	
+research/findings.md	376	144 and 120 rescorings reverse no ordering; metric/admission sensitive	results/h21/metric-admission-sensitivity/report.md	agrees	
+research/findings.md	376	query-mean over behaviour survives 7%; infraction 94% and 75%	results/h21/metric-admission-sensitivity/report.md	agrees	
+research/findings.md	376	merged shares 10%, 91%, 75%	results/h21/metric-admission-sensitivity/report.md	agrees	
+research/findings.md	376	m23 drop 0.19 to 1.02; score drop includes 0 in 120	results/h21/metric-admission-sensitivity/report.md	agrees	
+research/findings.md	385	m23 readings hold with PedestriansOnRoad, go at A2-A4	results/h21/h27-three-seed-metric-admission/report.md	agrees	
+research/findings.md	385	m23 leads behaviour in all 72 A0/A1/A5 cells	results/h21/h27-three-seed-metric-admission/report.md	agrees	
+research/findings.md	385	some row clears behaviour in 118 of 144	results/h21/h27-three-seed-metric-admission/report.md	agrees	
+research/findings.md	385	B3-infraction clears 49 of 80 distinct (61%, per cell 78.5%)	results/h21/h27-three-seed-metric-admission/report.md	agrees	
+research/findings.md	385	m23 ratio 2.47, 2.60, drops to 1.57	results/h21/h27-three-seed-metric-admission/report.md	agrees	
+research/findings.md	385	PedestriansOnRoad share 0.36-0.64	results/h21/h27-three-seed-metric-admission/report.md	agrees	
+research/findings.md	385	three-seed minus H21b gap not robust (-0.24, -0.15)	results/h21/h27-three-seed-metric-admission/report.md	agrees	
+research/findings.md	400	H21b lead few-pair	results/h21/pair-influence/report.md	agrees	
+research/findings.md	400	0.190 vs 0.133; interval +0.057 [-0.004, +0.135]	results/h21/pair-influence/report.md	agrees	
+research/findings.md	400	removing f2d-86 takes 45% and 47%	results/h21/pair-influence/report.md	agrees	
+research/findings.md	400	top 3 pairs 67% and 79%	results/h21/pair-influence/report.md	agrees	
+research/findings.md	400	f2d-86 holds 15% of m23 score; infraction loses 6-8%	results/h21/pair-influence/report.md	agrees	
+research/findings.md	400	H27 two-seed mixed: +0.008 reverses without f2d-32	results/h21/pair-influence/report.md	agrees	
+research/findings.md	408	refit reading persists: 0.073 vs 0.444	results/h21/pair-influence-refit/report.md	agrees	
+research/findings.md	408	pair takes 49% and 65%	results/h21/pair-influence-refit/report.md	agrees	
+research/findings.md	408	non-failing pair moves lead 0.064 and 0.097	results/h21/pair-influence-refit/report.md	agrees	
+research/findings.md	408	5 and 36 single refit removals reverse	results/h21/pair-influence-refit/report.md	agrees	
+research/findings.md	415	three-seed lead and ratio spread	results/h21/h27-pair-influence/report.md	agrees	
+research/findings.md	415	top 3 move 0.032, 0.053, 0.24 under half-widths	results/h21/h27-pair-influence/report.md	agrees	
+research/findings.md	415	f2d-86 lowers ratio 0.098; f2d-85 raises both	results/h21/h27-pair-influence/report.md	agrees	
+research/findings.md	415	all five pairs: ratio 2.78 to 1.48, lead to -0.004	results/h21/h27-pair-influence/report.md	agrees	
+research/findings.md	415	top pair 17-21% vs 45-47%	results/h21/h27-pair-influence/report.md	agrees	
+research/findings.md	425	PedestriansOnRoad carries +0.090 of +0.085, +0.043 of +0.057	results/h21/h27-three-seed-unit-size/report.md	agrees	
+research/findings.md	425	small axes do not (-0.16, 0.24)	results/h21/h27-three-seed-unit-size/report.md	agrees	
+research/findings.md	425	unit majority 0.57 vs largest 0.29	results/h21/h27-three-seed-unit-size/report.md	agrees	
+research/findings.md	425	9-route axis 0.655 of 0.663	results/h21/h27-three-seed-unit-size/report.md	agrees	
+research/findings.md	425	4-route axis 0.089 of 0.325, all top-10 0.444	results/h21/h27-three-seed-unit-size/report.md	agrees	
+research/findings.md	425	10-route cut 1.58, 2.10	results/h21/h27-three-seed-unit-size/report.md	agrees	
+research/findings.md	434	locked rule key-sensitive	results/h21/resample-key/report.md	agrees	
+research/findings.md	434	scenario resample: -0.061 [-0.133, +0.010]	results/h21/resample-key/report.md	agrees	
+research/findings.md	434	route resample: +0.057 [+0.007,+0.103], drop 0.837 [0.107,1.229]	results/h21/resample-key/report.md	agrees	
+research/findings.md	434	two ties and most ratio verdicts hold	results/h21/resample-key/report.md	agrees	
+research/findings.md	443	none of 10 pair-key separations survives scenario key	results/h21/h27-three-seed-resample-key/report.md	agrees	
+research/findings.md	443	floor verdicts hold; gap +0.67 [-0.67, +1.44]	results/h21/h27-three-seed-resample-key/report.md	agrees	
+research/findings.md	443	route key keeps 10 adds 15	results/h21/h27-three-seed-resample-key/report.md	agrees	
+research/findings.md	443	query-mean over behaviour +0.059 [+0.002,+0.148]	results/h21/h27-three-seed-resample-key/report.md	agrees	
+research/findings.md	453	m23 ordinary for best of 300; 4.6%, median 0.346	docs/mock-paper/neurips/main.tex:2898	agrees	
+research/findings.md	453	random relabelling 0 of 20,000	docs/mock-paper/neurips/main.tex:2898	agrees	
+research/findings.md	458	rows above every draw; 0.190 vs 0.094	results/h21/d56-h21b-size-null/report.md	agrees	
+research/findings.md	458	behaviour inside null 0.116 vs 0.106, 17%	results/h21/d56-h21b-size-null/report.md	agrees	
+research/findings.md	458	m23 dev lead almost all margin	results/h21/d56-h21b-size-null/report.md	agrees	
+research/findings.md	465	52 tries since j71, 26 families; none above m23 rank-averaged	results/h21/method-search-synthesis-20261214/report.md	agrees	
+research/findings.md	465	j138 top-10 0.432 vs 0.395	results/h21/method-search-synthesis-20261214/report.md	agrees	
+research/findings.md	465	46 below on PedestriansOnRoad, median 82% of deficit	results/h21/method-search-synthesis-20261214/report.md	agrees	
+research/findings.md	465	fixed-axis orders 0.217, 0.266, 0.288	results/h21/method-search-synthesis-20261214/report.md	agrees	
+research/findings.md	465	only a lead about 0.13 could show (extrapolation)	results/h21/method-search-synthesis-20261214/report.md	agrees	
+research/findings.md	465	Jerry stopped search 2026-12-14	results/h21/method-search-synthesis-20261214/report.md	agrees	
+research/findings.md	485	m23, m40, m15 keep class under PCA seeds	results/h21/pca-solver-sensitivity/report.md	agrees	
+research/findings.md	485	m23 1.271 / 1.252, locked no_conclusion stable	results/h21/pca-solver-sensitivity/report.md	agrees	
+research/findings.md	485	m40 interval includes 1 under seeds 2 and 3	results/h21/pca-solver-sensitivity/report.md	agrees	
+research/findings.md	485	m15 1.589 to 1.330	results/h21/pca-solver-sensitivity/report.md	agrees	
+research/findings.md	485	test, TF++, UniAD axes unchecked	results/h21/pca-solver-sensitivity/report.md	agrees	
+research/findings.md	493	infraction none axis empty on SimLingo test pool (0 of 357)	results/h21/test-pool-local-checks/report.md	agrees	
+research/findings.md	493	exact PCA and short window checks stay open	results/h21/test-pool-local-checks/report.md	agrees	
+research/findings.md	497	only UniAD blind; SimLingo and TF++ read before scoring	docs/mock-paper/neurips/main.tex:500	agrees	
+research/findings.md	498	best-size floor is generous	docs/mock-paper/neurips/main.tex:644	agrees	
+research/findings.md	503	D81 not shown on one small data set	docs/mock-paper/neurips/main.tex:1800	agrees	
+research/findings.md	503	r73 step 10 asks three published methods	results/h21/review-20261229-r73.md:253	agrees	
+research/findings.md	504	UniAD 53, then SimLingo 20, then TF++ 19 more numbers; judgement	docs/mock-paper/neurips/main.tex:3573	agrees	
+research/findings.md	505	targeted retraining 'did not help' (no effect or hidden effect)	docs/mock-paper/neurips/main.tex:1139-1161,1189-1190	says more	Paper: H1 'not supported', change not measurable on PlanT; TF++ failed 79.8% vs 87.4% (+7.7 [0.0,16.3], p 0.027 vs 0.025). Fix: 'Why is it not shown that targeted retraining helped'
+research/findings.md	507	PlanT fourth-model check needs Chris's outcomes, no GPU	research/research-state.yaml:11	agrees	
+research/findings.md	510	no A2-vs-A1 interval on TF++	docs/mock-paper/neurips/main.tex:1158-1159	agrees	
+research/findings.md	511	H28 interval does not rule out unchanged lead	docs/mock-paper/neurips/main.tex:3196	agrees	
+research/findings.md	512	top-10 puts H28 lead above 0; H29 other way	docs/mock-paper/neurips/main.tex:3395	agrees	
+research/findings.md	513	H29 planned top-10 +0.100 [-0.029, 0.234]	docs/mock-paper/neurips/main.tex:2328	agrees	
+research/findings.md	515	no test compares TF++ and SimLingo leads; none on fresh UniAD	docs/mock-paper/neurips/main.tex:3199	agrees	
+research/findings.md	517	H29: four of ten places wasted; without them includes 0; share 0.014	docs/mock-paper/neurips/main.tex:2894	agrees	
+research/findings.md	519	D62: one to four wasted places; H28 +0.007 [-0.029, 0.049]	docs/mock-paper/neurips/main.tex:2893	agrees	
+research/findings.md	521	false-alarm rate on test pools not measured	results/h29/rehearsal-check/report.md	agrees	
+research/findings.md	522	69 of 600 on H28 and 96 of 200 on H29	docs/mock-paper/neurips/main.tex:1807	agrees	
+research/findings.md	522	33 of 600 and 160 of 200 with random units	docs/mock-paper/neurips/main.tex:1807	agrees	
+research/findings.md	524	larger pool: rule names winner 0% to 99.5% of 600	docs/mock-paper/neurips/main.tex:1828	agrees	
+research/findings.md	525	falls to due level at one wasted place; H29 shape stays 57%	results/h21/d67-rule-by-pool-size/report.md	agrees	
+research/findings.md	525	clean list helps; real size 13-33%; eight times: five below 5%, sixth 89%	results/h21/d67-rule-by-pool-size/report.md	agrees	
+research/findings.md	525	recount of 36 cells agrees	results/h21/d67-rule-by-pool-size/report.md	agrees	
+research/findings.md	525	two list-shape effects explain D67's made-up false winners	results/h21/d67-rule-by-pool-size/report.md	agrees	
+research/findings.md	526	H29 real lists: 62%, 29%, 14%	docs/mock-paper/neurips/main.tex:1835	agrees	
+research/findings.md	527	interval holds true lead too seldom at 20 to 400 pairs	docs/mock-paper/neurips/main.tex:2067	agrees	
+research/findings.md	527	scatter-wide interval needs at least 320; not computable	docs/mock-paper/neurips/main.tex:2067	agrees	
+research/findings.md	527	repair and two given lists not run	docs/mock-paper/neurips/main.tex:2067	agrees	
+research/findings.md	528	price 320 / 560 / 560-800 pairs; nested open (about 400; none to 800)	docs/mock-paper/neurips/main.tex:1256-1261,2215	says more	Paper: with ten types and both lists naming 60% of pairs' types (at 30% or none 160 to 560 do). Fix: add 'with ten types, both lists naming 60% of the pairs' types'
+research/findings.md	529	part of false names from re-choosing best groups; rest open	docs/mock-paper/neurips/main.tex:2224	agrees	
+research/findings.md	530	D63: 47% on H28 primary, 0.0005 on H29	docs/mock-paper/neurips/main.tex:2876	agrees	
+research/findings.md	530	test pools not done; commands need Chris	docs/mock-paper/neurips/main.tex:2876	agrees	
+research/findings.md	532	behaviour follows types on H28 pools, no link shown on H29	docs/mock-paper/neurips/main.tex:1987	agrees	
+research/findings.md	533	SimLingo follows types without object words; no caption win	results/h21/d64-object-words/report.md	agrees	
+research/findings.md	533	TF++ cannot tell; word-group lead not shown once cut	results/h21/d64-object-words/report.md	agrees	
+research/findings.md	533	words alone do about as well as full text	results/h21/d64-object-words/report.md	agrees	
+research/findings.md	533	21 twin pairs: twin words do about as well	results/h21/d64-object-words/report.md	agrees	
+research/findings.md	537	about two thirds of H29 group names match a type word	results/h29/report.md:131	agrees	
+research/findings.md	538	D65 draft, no description made, both advise against	docs/research/experiments/d65-object-blind-captions/protocol.md	agrees	
+research/findings.md	538	power 16-75%, about 2-51% after later steps	docs/research/experiments/d65-object-blind-captions/protocol.md	agrees	
+research/findings.md	540	D61: holds 0 in 0.9775 to 1.0000 of 400, 16 cells	docs/mock-paper/neurips/main.tex:2922	agrees	
+research/findings.md	540	coverage at other true d not measured	docs/mock-paper/neurips/main.tex:2922	agrees	
+research/findings.md	544	reverse tie order +0.021 to +0.016, no word change	docs/mock-paper/neurips/main.tex:2374	agrees	
+research/findings.md	546	D66 one command, five questions, not run	docs/research/experiments/d66-test-pool-checks/protocol.md	agrees	
+research/findings.md	546	UniAD random-unit may give no reading: five pairs per type	docs/research/experiments/d66-test-pool-checks/protocol.md	agrees	
+research/findings.md	546	D66 needs no descriptions	docs/research/experiments/d66-test-pool-checks/protocol.md	agrees	
+research/research-state.yaml	3	55 pages	docs/mock-paper/neurips/mock-paper-neurips.pdf	agrees	
+research/research-state.yaml	3	main text ends on page 9	docs/mock-paper/neurips/main.tex:1	agrees	
+research/research-state.yaml	3	r73 three blind referees 2 of 6, no yes	results/h21/review-20261229-r73.md	agrees	
+research/research-state.yaml	3	stop rule 0 of 2; r74 waits	results/h21/review-20261229-r73.md	agrees	
+research/research-state.yaml	3	r72 four referees, also no	results/h21/review-20261228-r72.md	agrees	
+research/research-state.yaml	3	last checks r20, code r58, cite r58 and r59	docs/STATUS.md:9	agrees	
+research/research-state.yaml	4	figures self-checked against sources	docs/mock-paper/figures/make_figures.py	agrees	
+research/research-state.yaml	6	F1 caption beats behaviour: supported, pre-registered	docs/mock-paper/neurips/main.tex:218-223,1468-1472	says more	Paper: 'No win is shown: behaviour is not shown to beat random groups on UniAD (post hoc), blind lead mostly from one small unit, lists follow different rules, no single model above infraction log'; pooled rule unconfirmed. Fix: add note 'by the plan's rule; no win is shown (main.tex Finding 2)'
+research/research-state.yaml	7	F2b no conclusion, mixed signs	docs/mock-paper/neurips/main.tex:1766	agrees	
+research/research-state.yaml	8	finalists fell below floor, baselines too, not checkable on TF++	docs/mock-paper/neurips/main.tex:907-912,994	agrees	
+research/research-state.yaml	9	Lane P not supported (tie)	results/closed-loop/score-P.json	agrees	
+research/research-state.yaml	10	A2 79.8% vs A0 87.4%	results/closed-loop/score-T.json	agrees	
+research/research-state.yaml	10	+7.7 [0.0, 16.3]	results/closed-loop/score-T.json	agrees	
+research/research-state.yaml	10	p 0.027 where 0.025 needed	results/closed-loop/score-T.json	agrees	
+research/research-state.yaml	11	F4 dropped, Jerry 2026-12-07	docs/STATUS.md	agrees	
+research/research-state.yaml	12	H27 no_conclusion, ratio 1.27	results/h27/report.md	agrees	
+research/research-state.yaml	12	three-seed m23 2.78	results/h27/report.md	agrees	
+research/research-state.yaml	12	cost estimate 1,100 SU	results/h27/report.md	agrees	
+research/research-state.yaml	13	H27b high 2.18 [1.14, 2.30], 2026-12-23	results/h27b/report.md	agrees	
+research/research-state.yaml	13	SimLingo only; H27 stays no_conclusion	results/h27b/report.md	agrees	
+research/research-state.yaml	13	cost 800 SU	results/h27b/report.md	agrees	
+research/research-state.yaml	13	1.21 without PedestriansOnRoad (paper prints 1.20, other floor stream)	results/h21/h27b-check-20261224/report.md:11	agrees	
+research/research-state.yaml	13	not shown to beat behaviour +0.048 [-0.022, 0.110]	docs/mock-paper/neurips/main.tex:999	agrees	
+research/research-state.yaml	14	H28 not shown +0.021 [-0.027, 0.062]	docs/mock-paper/neurips/main.tex:2262	agrees	
+research/research-state.yaml	14	second round +0.023 [-0.014, 0.067]	docs/mock-paper/neurips/main.tex:2262	agrees	
+research/research-state.yaml	14	order-free +0.106 [0.033, 0.174] post hoc	docs/mock-paper/neurips/main.tex:2262	agrees	
+research/research-state.yaml	14	D64 word both; no caption lead shown	results/h21/d64-object-words/report.md	agrees	
+research/research-state.yaml	15	replicates +0.093 [0.035, 0.146], seeds 113-118	results/h29/report.md	agrees	
+research/research-state.yaml	15	160 of 200 random units	results/h29/report.md	agrees	
+research/research-state.yaml	15	matched share 0.0005	results/h29/report.md	agrees	
+research/research-state.yaml	15	share 0.014 without wasted places; +0.048 includes 0	results/h29/report.md	agrees	
+research/research-state.yaml	15	over infraction +0.050 [-0.006, 0.094]	results/h29/report.md	agrees	
+research/research-state.yaml	15	second round +0.093 [0.034, 0.143]	results/h29/report.md	agrees	
+research/research-state.yaml	15	D64 cannot tell; +0.075, +0.026 share 0.119	results/h29/report.md	agrees	
+research/research-state.yaml	15	D65 not run, advised against	results/h29/report.md	agrees	
+research/research-state.yaml	15	about 1,640 SU estimate	results/h29/report.md	agrees	
+research/research-state.yaml	17	D74: 1,29,0,4,1,0 of 1,000; 30-103 equal knowledge; nested no repair	docs/mock-paper/neurips/main.tex:720	agrees	
+research/research-state.yaml	18	price 320, 560, 560-800 failing pairs; nested open	docs/mock-paper/neurips/main.tex:1256-1261,2215	says more	Same missing condition as findings.md:528. Fix: add 'ten types, both lists naming 60% of the pairs' types'
+research/research-state.yaml	19	D81 not_shown 6, 4, 2 of eight; bar four on each	results/h21/d81-false-winners-on-digits/report.md	agrees	
+research/research-state.yaml	20	32 of 193 (24 strict), 18 of 169 (12 strict)	results/h21/d80-what-a-stranger-can-recompute/report.md	agrees	
+research/research-state.yaml	21	no design under 3,000 SU; no drive made	results/h21/d70-planted-causes/design-report.md:1	agrees	
+research/research-state.yaml	22	D68 92 of 92 settled, 12 in, 51 wait second reader	docs/research/experiments/d68-chance-audit/search-log.md:139	agrees	
+research/research-state.yaml	23	D66/D73/D75 ready, not run, needs Chris	docs/STATUS.md:90	agrees	
+research/research-state.yaml	24	published methods not started; not yet 2027-01-01	results/h21/review-20261229-r73.md	agrees	
+research/research-state.yaml	26	four requests of 2027-01-01 to Chris	docs/STATUS.md:90	agrees	
+research/research-state.yaml	27	H29 table by type awaits Chris	docs/STATUS.md	agrees	
+research/research-state.yaml	28	Lane P records requested	research/findings.md:506	agrees	
+research/research-state.yaml	30	which paper; r73 step 7	docs/STATUS.md:89	agrees	
+research/research-state.yaml	30	ten file sets with Chris	docs/STATUS.md:89	agrees	
+research/research-state.yaml	30	licence and sponsor answer	docs/STATUS.md:89	agrees	
+docs/research/comparison-table.md	5	1,198 of 1,200 routes	docs/mock-paper/neurips/main.tex:423	agrees	
+docs/research/comparison-table.md	5	837 failing	docs/mock-paper/neurips/main.tex:423	agrees	
+docs/research/comparison-table.md	6	598 of 600 pairs, two ids missing	results/h21/verify-final-20261128-002431-18247/report.md:41	agrees	
+docs/research/comparison-table.md	7	UniAD admits Ped 16/30 vs 0, RightConstr, Wall; 2 primary units	docs/mock-paper/neurips/main.tex:521	agrees	
+docs/research/comparison-table.md	8	FullyBlocked drops at 1.43; named Ped + Wall	results/h21/verify-final-20261128-002431-18247/report.md:42	agrees	
+docs/research/comparison-table.md	12	caption minus behaviour, U prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	12	caption minus behaviour, U all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	12	caption minus behaviour, U named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	12	caption minus behaviour, P prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	12	caption minus behaviour, P all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	12	caption minus behaviour, P named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	13	query-mean minus behaviour, U prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	13	query-mean minus behaviour, U all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	13	query-mean minus behaviour, U named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	13	query-mean minus behaviour, P prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	13	query-mean minus behaviour, P all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	13	query-mean minus behaviour, P named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	14	img-mean minus behaviour, U prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	14	img-mean minus behaviour, U all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	14	img-mean minus behaviour, U named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	14	img-mean minus behaviour, P prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	14	img-mean minus behaviour, P all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	14	img-mean minus behaviour, P named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	15	m23 minus behaviour, U prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	15	m23 minus behaviour, U all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	15	m23 minus behaviour, U named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	15	m23 minus behaviour, P prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	15	m23 minus behaviour, P all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	15	m23 minus behaviour, P named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	16	m40 minus behaviour, U prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	16	m40 minus behaviour, U all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	16	m40 minus behaviour, U named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	16	m40 minus behaviour, P prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	16	m40 minus behaviour, P all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	16	m40 minus behaviour, P named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	17	B3-infraction minus behaviour, U prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	17	B3-infraction minus behaviour, U all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	17	B3-infraction minus behaviour, U named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	17	B3-infraction minus behaviour, P prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	17	B3-infraction minus behaviour, P all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	17	B3-infraction minus behaviour, P named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	18	B7-pool minus behaviour, U prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	18	B7-pool minus behaviour, U all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	18	B7-pool minus behaviour, U named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	18	B7-pool minus behaviour, P prim	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	18	B7-pool minus behaviour, P all	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	18	B7-pool minus behaviour, P named	docs/mock-paper/neurips/main.tex:1379-1399	agrees	
+docs/research/comparison-table.md	19	behaviour score U prim	docs/mock-paper/neurips/main.tex:1401	agrees	
+docs/research/comparison-table.md	19	behaviour score U all	docs/mock-paper/neurips/main.tex:1401	agrees	
+docs/research/comparison-table.md	19	behaviour score U named	docs/mock-paper/neurips/main.tex:1401	agrees	
+docs/research/comparison-table.md	19	behaviour score P prim	docs/mock-paper/neurips/main.tex:1401	agrees	
+docs/research/comparison-table.md	19	behaviour score P all	docs/mock-paper/neurips/main.tex:1401	agrees	
+docs/research/comparison-table.md	19	behaviour score P named	docs/mock-paper/neurips/main.tex:1401	agrees	
+docs/research/comparison-table.md	21	837 of 837 described, 285 new, $1.93	docs/mock-paper/neurips/main.tex:3768	agrees	
+docs/research/comparison-table.md	23	28 of 59 names flagged	docs/mock-paper/neurips/main.tex:1456	agrees	
+docs/research/comparison-table.md	24	pooled caption files use reproduced TF++ routes	docs/mock-paper/neurips/main.tex:1408-1412	agrees	
+docs/research/comparison-table.md	27	caption ranks above behaviour on blind model and pooled (headline)	docs/mock-paper/neurips/main.tex:218-223	says more	Paper: 'No win is shown: behaviour is not shown to beat random groups on UniAD (post hoc), the blind lead comes mostly from one small unit'; pooling rule unconfirmed. Fix: add that clause after line 28
+docs/research/comparison-table.md	29	pooled primary: caption ranks above every other row incl. m23 (table's interval sense)	docs/mock-paper/neurips/main.tex:1470-1471	says more	Paper: 'ranks above every row, but only its intervals against behaviour and query-mean are recorded'. Fix: 'incl. query-mean (...); other rows by score only, no interval recorded' and drop 'and m23'
+docs/research/comparison-table.md	29	query-mean minus caption -0.055 [-0.096, -0.003]	docs/mock-paper/neurips/main.tex:767	agrees	
+docs/research/comparison-table.md	30	UniAD caption ties query-mean +0.001 [-0.082, 0.082] and img-mean	docs/mock-paper/neurips/main.tex:764	agrees	
+docs/research/comparison-table.md	30	UniAD per-unit caption 0.11/0.03/0.15	docs/mock-paper/neurips/main.tex:1437-1445	agrees	
+docs/research/comparison-table.md	31	re-selected shares 51/31/17; +0.049 [0.014,0.165]	docs/mock-paper/neurips/main.tex:1474-1475	agrees	
+docs/research/comparison-table.md	31	pooled 98%, +0.065 [0.032,0.095]	docs/mock-paper/neurips/main.tex:1474-1475	agrees	
+docs/research/comparison-table.md	33	no activation view above behaviour on blind model	docs/mock-paper/neurips/main.tex:763	agrees	
+docs/research/comparison-table.md	34	selection without caption +0.049 [-0.003, 0.163] tie	docs/mock-paper/neurips/main.tex:1476	agrees	
+docs/research/comparison-table.md	34	'It does rank above m23 (+0.058 [0.008, 0.173])' from re-selected view	docs/mock-paper/neurips/main.tex:1474	says more	Paper: the re-selection 'makes no ranking claim'; verify-final report a14: query-mean row itself not shown above m23. Fix: 'The re-selected best view's lead over m23 is +0.058 [0.008, 0.173]; no row ranking follows'
+docs/research/comparison-table.md	35	query-mean 0.42 (14 routes) to 0.07 with 16 of 837	docs/mock-paper/neurips/main.tex:1483-1486	agrees	
+docs/research/comparison-table.md	36	final per-unit query-mean, img-mean, behaviour	docs/research/comparison-table.md (score files uncommitted)	agrees	
+docs/research/comparison-table.md	38	infraction log above behaviour on UniAD by small margins	docs/mock-paper/neurips/main.tex:748	agrees	
+docs/research/comparison-table.md	39	m23/m40 lead only with Wall, as on TF++	docs/mock-paper/neurips/main.tex:1423-1428	agrees	
+docs/research/comparison-table.md	55	caption SimLingo 0.169 +0.038	docs/mock-paper/neurips/main.tex:1510	agrees	
+docs/research/comparison-table.md	55	caption TF++ 0.169 +0.103	docs/mock-paper/neurips/main.tex:1510	agrees	
+docs/research/comparison-table.md	56	query-mean SimLingo	docs/mock-paper/neurips/main.tex:1511	agrees	
+docs/research/comparison-table.md	56	query-mean TF++	docs/mock-paper/neurips/main.tex:1511	agrees	
+docs/research/comparison-table.md	57	img-mean SimLingo	docs/mock-paper/neurips/main.tex:1512	agrees	
+docs/research/comparison-table.md	57	img-mean TF++	docs/mock-paper/neurips/main.tex:1512	agrees	
+docs/research/comparison-table.md	58	m23 SimLingo	docs/mock-paper/neurips/main.tex:1513	agrees	
+docs/research/comparison-table.md	58	m23 TF++	docs/mock-paper/neurips/main.tex:1513	agrees	
+docs/research/comparison-table.md	59	m40 SimLingo	docs/mock-paper/neurips/main.tex:1514	agrees	
+docs/research/comparison-table.md	59	m40 TF++	docs/mock-paper/neurips/main.tex:1514	agrees	
+docs/research/comparison-table.md	60	infraction SimLingo	docs/mock-paper/neurips/main.tex:1515	agrees	
+docs/research/comparison-table.md	60	infraction TF++	docs/mock-paper/neurips/main.tex:1515	agrees	
+docs/research/comparison-table.md	61	B7 SimLingo	docs/mock-paper/neurips/main.tex:1516	agrees	
+docs/research/comparison-table.md	61	B7 TF++	docs/mock-paper/neurips/main.tex:1516	agrees	
+docs/research/comparison-table.md	62	behaviour 0.131	docs/mock-paper/neurips/main.tex:1518	agrees	
+docs/research/comparison-table.md	62	behaviour 0.066	docs/mock-paper/neurips/main.tex:1518	agrees	
+docs/research/comparison-table.md	55	caption UniAD interim 0.076 +0.038	docs/STATUS.md:892	agrees	
+docs/research/comparison-table.md	56	query-mean UniAD interim +0.169	docs/mock-paper/neurips/main.tex:1483	agrees	
+docs/research/comparison-table.md	57	img-mean UniAD interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	57	img-mean pooled interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	58	m23 UniAD interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	58	m23 pooled interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	59	m40 UniAD interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	59	m40 pooled interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	60	infraction UniAD interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	60	infraction pooled interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	61	B7 UniAD interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	61	B7 pooled interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	62	behaviour UniAD interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	62	behaviour pooled interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	55	caption pooled interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	56	query-mean pooled interim cell	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	63	B2 0.312	docs/mock-paper/neurips/main.tex:1449	agrees	
+docs/research/comparison-table.md	64	UniAD interim 869 routes, 552 failing	docs/mock-paper/neurips/main.tex:1482	agrees	
+docs/research/comparison-table.md	64	SimLingo 1,185/357	docs/mock-paper/neurips/main.tex:423-440	agrees	
+docs/research/comparison-table.md	64	TF++ 1,071/230	docs/mock-paper/neurips/main.tex:423-440	agrees	
+docs/research/comparison-table.md	64	pooled 3,125 routes (sum)	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	65	units 7, 6, 3, 16	docs/research/comparison-table.md:93-103	agrees	
+docs/research/comparison-table.md	67	only UniAD blind	docs/mock-paper/neurips/main.tex:500	agrees	
+docs/research/comparison-table.md	68	TF++ 172 of 257 pairs kept	docs/mock-paper/neurips/main.tex:532	agrees	
+docs/research/comparison-table.md	68	route match 423/524	docs/STATUS.md:895	agrees	
+docs/research/comparison-table.md	71	pooled interim partial order	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	71	caption in 87% of draws +0.062	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	73	UniAD interim query-mean above all; +0.131; 96%	docs/STATUS.md:882-893	agrees	
+docs/research/comparison-table.md	75	TF++ caption above all but infraction; 100%	docs/STATUS.md:897	agrees	
+docs/research/comparison-table.md	76	SimLingo caption only clears behaviour; above B7, img-mean	docs/mock-paper/neurips/main.tex:1468-1469	agrees	
+docs/research/comparison-table.md	77	caption minus query-mean -0.059 to +0.070	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	83	caption SimLingo all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	83	caption SimLingo named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	83	caption TF++ all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	83	caption TF++ named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	83	caption UniAD all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	83	caption pooled all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	83	caption pooled named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	84	query-mean SimLingo all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	84	query-mean SimLingo named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	84	query-mean TF++ all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	84	query-mean TF++ named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	84	query-mean UniAD all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	84	query-mean pooled all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	84	query-mean pooled named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	85	img-mean SimLingo all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	85	img-mean SimLingo named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	85	img-mean TF++ all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	85	img-mean TF++ named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	85	img-mean UniAD all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	85	img-mean pooled all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	85	img-mean pooled named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	86	m23 SimLingo all	docs/mock-paper/neurips/main.tex:1424-1427	agrees	
+docs/research/comparison-table.md	86	m23 SimLingo named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	86	m23 TF++ all	docs/mock-paper/neurips/main.tex:1424-1427	agrees	
+docs/research/comparison-table.md	86	m23 TF++ named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	86	m23 UniAD all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	86	m23 pooled all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	86	m23 pooled named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	87	m40 SimLingo all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	87	m40 SimLingo named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	87	m40 TF++ all	docs/mock-paper/neurips/main.tex:1424-1427	agrees	
+docs/research/comparison-table.md	87	m40 TF++ named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	87	m40 UniAD all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	87	m40 pooled all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	87	m40 pooled named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	88	infraction SimLingo all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	88	infraction SimLingo named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	88	infraction TF++ all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	88	infraction TF++ named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	88	infraction UniAD all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	88	infraction pooled all	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	88	infraction pooled named	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	90	UniAD interim named class empty	docs/STATUS.md:878	agrees	
+docs/research/comparison-table.md	91	m23/m40 gain mostly through Wall	docs/mock-paper/neurips/main.tex:1423-1428	agrees	
+docs/research/comparison-table.md	97	UniAD query-mean per-unit scores	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	98	UniAD caption per-unit scores	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	99	UniAD behaviour per-unit scores	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	100	TF++ caption per-unit scores	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	101	TF++ behaviour per-unit scores	searched paper.txt; score files not committed	no source	interim or unprinted cell; D80 lists it as prose-only
+docs/research/comparison-table.md	102	SimLingo per-unit caption	docs/mock-paper/neurips/main.tex:1438-1441	agrees	
+docs/research/comparison-table.md	103	SimLingo per-unit behaviour	docs/mock-paper/neurips/main.tex:1438-1441	agrees	
+docs/research/comparison-table.md	105	query-mean lead mostly one 14-route axis	docs/mock-paper/neurips/main.tex:1483-1485	agrees	
+docs/research/comparison-table.md	107	lead spread on test pools; one unit on H28	docs/mock-paper/neurips/main.tex:1437-1445	agrees	
+docs/research/comparison-table.md	108	mode names often match type words	docs/mock-paper/neurips/main.tex:1456	agrees	
+docs/research/comparison-table.md	112	219 tries at tag	results/h21/method-search-synthesis-20261214/report.md	agrees	
+docs/research/comparison-table.md	112	325 by 2026-12-14	results/h21/method-search-synthesis-20261214/report.md	agrees	
+docs/research/comparison-table.md	112	views 3 of 219	results/h21/method-search-synthesis-20261214/report.md	agrees	
+docs/research/comparison-table.md	116	only UniAD blind	docs/mock-paper/neurips/main.tex:500	agrees	
+docs/research/comparison-table.md	117	SimLingo units 6 to 46 failing	docs/mock-paper/neurips/main.tex:3148	agrees	
+docs/research/comparison-table.md	118	UniAD units 16 and 11	docs/mock-paper/neurips/main.tex:3146	agrees	
+docs/research/comparison-table.md	120	H28 not_shown +0.021 [-0.027,0.062] vs +0.038 [0.006,0.077]	docs/mock-paper/neurips/main.tex:2262	agrees	
+docs/research/comparison-table.md	123	without CustomObstacles -0.010 [-0.068,0.043]	results/h28/report.md	agrees	
+docs/research/comparison-table.md	123	D46 same unit on three pools, no single seed	docs/mock-paper/neurips/main.tex:2882	agrees	
+docs/research/comparison-table.md	126	reverse order +0.016 [-0.029,0.059], not measured on test pools	docs/mock-paper/neurips/main.tex:2374	agrees	
+docs/research/comparison-table.md	128	H28 lead above 0 only at top-10, every method	results/h21/d48-h28-metric-interval/report.md:30-40	agrees	
+docs/research/comparison-table.md	130	test pools not scored at other metrics	docs/mock-paper/neurips/main.tex:3396	agrees	
+docs/research/comparison-table.md	132	describer Claude Opus 5.5, not a readout of internals	docs/mock-paper/neurips/main.tex:456	agrees	
+docs/research/comparison-table.md	48	bold means the row ranks above what a fleet already sees	docs/mock-paper/neurips/main.tex:1200	says more	Paper: 'Our own rule names false winners on the driving pools we checked, so a lead that passes it is not yet a win'. Fix: add that sentence after line 49
+docs/STATUS.md	9	r58 and r59 done: every cited sentence compared with readable sources	results/h21/cite-audit-20270102-r59.md:13	agrees	
+docs/STATUS.md	9	126 claims about other works, 110 supported	results/h21/cite-audit-20270102-r59.md:13	agrees	
+docs/STATUS.md	9	12 worded inexactly and fixed	results/h21/cite-audit-20270102-r59.md:13	agrees	
+docs/STATUS.md	9	4 claims rest on three works not read	results/h21/cite-audit-20270102-r59.md:13	agrees	
+docs/STATUS.md	9	r20 and r58: six readers followed 1,332 claims	results/h21/consistency-20270101-r20/report.md:4	agrees	
+docs/STATUS.md	9	13 sentences corrected, mostly what a number counts	results/h21/consistency-20270101-r20/report.md:4	agrees	
+docs/STATUS.md	9	D80 and D81 stand with wording corrections; no score or word changed	results/h21/consistency-20270101-r20/report.md:4	agrees	
+docs/STATUS.md	9	four requests to Chris on issue 9, no answer yet	research/research-state.yaml:26	agrees	
+docs/STATUS.md	9	test of published slice finders not approved (not yet)	research/research-state.yaml:26	agrees	
+docs/STATUS.md	9	D81 post hoc, digits, no drives; bar says not shown	docs/mock-paper/neurips/main.tex:1956	agrees	
+docs/STATUS.md	9	two of three pools met the bar, smallest did not	docs/mock-paper/neurips/main.tex:1956	agrees	
+docs/STATUS.md	9	group makers ours; published methods on several sets need Jerry	docs/mock-paper/neurips/main.tex:1956	agrees	
+docs/STATUS.md	9	paper says so in Section 4.1 and Appendix E.1	docs/mock-paper/neurips/main.tex:1800	agrees	
+docs/STATUS.md	9	paper 55 pages, main text ends page 9	docs/mock-paper/neurips/main.tex:1800	agrees	
+docs/STATUS.md	9	stranger recomputes 32 of 193 main numbers	docs/mock-paper/neurips/main.tex:3495	agrees	
+docs/STATUS.md	9	18 of 169 that rest on drives	docs/mock-paper/neurips/main.tex:3495	agrees	
+docs/STATUS.md	9	77 looked up, 61 in prose only with a sign	docs/mock-paper/neurips/main.tex:3495	agrees	
+docs/STATUS.md	9	two wrong or unsourced sentences repaired; count in Appendix G.1	docs/mock-paper/neurips/main.tex:3495	agrees	
+docs/STATUS.md	9	release of files waits for Jerry and Chris	docs/mock-paper/neurips/main.tex:3495	agrees	
+docs/STATUS.md	9	D78/D79: against tree cut once clean answer takes 560 to 800 pairs	docs/mock-paper/neurips/main.tex:2216	agrees	
+docs/STATUS.md	9	clean-answer prices of D78 and D76 given for made-up pools, no naming share	docs/mock-paper/neurips/main.tex:1256	says more	low: paper gives these prices "if both lists name 60% of the pairs' types"; at 30% much fewer (main.tex:2217)
+docs/STATUS.md	9	against nested groups: about 400 pairs with D78 version, none to 800 with D79	docs/mock-paper/neurips/main.tex:2215	agrees	
+docs/STATUS.md	9	D79 version has real signal, not better; luck could make the gap	results/h21/d79-nested-lists-like-the-real-ones/report.md:19	agrees	
+docs/STATUS.md	9	rule names captions 20-42% (D78) and 5-20% (D79), 2.5% due	results/h21/d79-nested-lists-like-the-real-ones/report.md:19	agrees	
+docs/STATUS.md	9	interval above lead from best groups redrawn; does not explain all	results/h21/d79-nested-lists-like-the-real-ones/report.md:19	agrees	
+docs/STATUS.md	9	two programs agree except one D79 word	results/h21/d79-nested-lists-like-the-real-ones/report.md:19	agrees	
+docs/STATUS.md	9	D76/D77: 320 pairs captions-like, 560 tree-like; interval too narrow	docs/mock-paper/neurips/main.tex:2083	agrees	
+docs/STATUS.md	9	D75: command also compares log, second program, not run	results/h21/d75-log-rival-test-pools/report.md:3	agrees	
+docs/STATUS.md	9	D74: separate groups 0-29 false winners, nested 26-130, both miss 0.05	docs/mock-paper/neurips/main.tex:720	agrees	
+docs/STATUS.md	9	r73: three referees 2 of 6, round counts as miss, 0 of 2	results/h21/review-20261229-r73.md:18	agrees	
+docs/STATUS.md	9	D73 command ready and not run	results/h21/review-20261229-r73.md:18	agrees	
+docs/STATUS.md	9	D72: +0.056 becomes +0.031 or -0.008; cannot tell, not above 0	docs/mock-paper/neurips/main.tex:853	agrees	
+docs/STATUS.md	9	D71: rows cannot reach same score; 0.60 vs 0.45, 0.85 vs 0.82	docs/mock-paper/neurips/main.tex:607	agrees	
+docs/STATUS.md	9	D69-D71 in paper; no score or word changed	docs/mock-paper/neurips/main.tex:607	agrees	
+docs/STATUS.md	9	D68: 437 papers, 92 to full text	docs/research/experiments/d68-chance-audit/search-log.md:144	agrees	
+docs/STATUS.md	9	D70: causes buildable, misses H29-size lead, HiP-AD price unknown	docs/research/experiments/d70-planted-causes/feasibility.md:11	agrees	
+docs/STATUS.md	9	D69: 32-40 pairs for 30% link, or 40-80; UniAD-size pool unreadable	results/h21/d69-smallest-usable-test/report.md:18	agrees	
+docs/STATUS.md	9	r72 four referees reject, 2,2,2 of 6 and C-; 16 steps, six questions	results/h21/review-20261228-r72.md:1	agrees	
+docs/STATUS.md	9	r72 wording points in paper; published example corrected	results/h21/review-20261228-r72.md:1	agrees	
+docs/STATUS.md	9	Jerry approved 35-page paper; asks reviews until acceptance	results/h21/review-20261228-r72.md:1	agrees	
+docs/STATUS.md	9	poster, research page, side draft aligned after r71, not deployed	results/h21/review-20261228-r71.md:1	agrees	
+docs/STATUS.md	9	r71: 3, 4, 4 of 10	results/h21/review-20261228-r71.md:1	agrees	
+docs/STATUS.md	9	r70: 4 of 10	results/h21/review-20261228-r71.md:1	agrees	
+docs/STATUS.md	9	D67 made-up data: more routes depends on lists; in paper	results/h21/d67-rule-by-pool-size/report.md:13	agrees	
+docs/STATUS.md	9	H29 result and two requests to Chris posted; D66 waits, nothing read	docs/research/experiments/d66-test-pool-checks/protocol.md:1	agrees	
+docs/STATUS.md	9	r19 traced about 2,400 claims, fixed 39 sentences, no score	results/h21/consistency-20261228-r19/report.md:5	agrees	
+docs/STATUS.md	9	r57 kept D64 and both words; D65 draft, advice not to run; power estimate look 33	results/h21/code-audit-20261228-r57.md:1	agrees	
+docs/STATUS.md	13	views-prereg-v1 tagged 11-19 with approval: 219 tries, three models	research/findings.md:1	agrees	
+docs/STATUS.md	15	interim UniAD read and pooled-caption reading await review	docs/research/comparison-table.md:1	agrees	
+docs/STATUS.md	17	query-mean PedestriansOnRoad axis 0.42 to 0.07	docs/research/comparison-table.md:35	agrees	
+docs/STATUS.md	18	H28 did not show caption lead on fresh SimLingo seeds	results/h28/report.md:1	agrees	
+docs/STATUS.md	19	H29 replicates on fresh TF++, weak word, size carries it	docs/mock-paper/neurips/main.tex:3184	agrees	
+docs/STATUS.md	22	two UniAD routes no valid attempt; 1,198 of 1,200	docs/research/comparison-table.md:5	agrees	
+docs/STATUS.md	24	Savio resource not guaranteed through January	docs/STATUS.md:26	stale	same item says the allocation was extended to 2027-01-30
+docs/STATUS.md	26	BRC extension dates and SUs; configs still use ic_cdss170fall	configs/cluster/savio.yaml:10	agrees	
+docs/STATUS.md	29	H29 table by failure type awaits yes; control and power check need files	research/research-state.yaml:27	agrees	
+docs/STATUS.md	31	D66 command asked of Chris 12-28 stands as an open request	docs/JOURNAL.md:44	stale	the 01-01 message replaces this command with the D73 one
+docs/STATUS.md	31	D66 asked 2026-12-28 14:17 PST with Jerry yes, nothing read	docs/JOURNAL.md:44	agrees	
+docs/STATUS.md	33	r72 step 9: three post hoc numbers from Chris; method paper question	results/h21/review-20261228-r72.md:1	agrees	
+docs/STATUS.md	35	D73 command asked 01-01 12:41 PST with yes	docs/JOURNAL.md:43	agrees	
+docs/STATUS.md	35	command runs D66 1,000 tries, D73, D75; prints no description	results/h21/d75-log-rival-test-pools/report.md:21	agrees	
+docs/STATUS.md	35	r73: tells the most of steps without new drives	results/h21/review-20261229-r73.md:268	agrees	
+docs/STATUS.md	37	for UniAD one count would help: failed Wall generalisation routes	docs/JOURNAL.md:44	stale	two counts were asked on 01-01 (failed of 30 changed routes and of 30 unchanged twins); line 90 says two
+docs/STATUS.md	38	captioning done; about $17.70 of $70 spent	docs/STATUS.md:38	no source	searched JOURNAL, docs/research, research/, results/h21, WHAT_BROKE; only this line (added 2026-11-25)
+docs/STATUS.md	44	D81 not shown; post hoc, 1,797 digits, own makers, 0 SU	results/h21/d81-false-winners-on-digits/report.md:243	agrees	
+docs/STATUS.md	44	65 post hoc checks and 35 looks unchanged	results/h21/d81-false-winners-on-digits/report.md:243	agrees	
+docs/STATUS.md	45	two programs agree every try; winner in 0-99% of 2,000	results/h21/d81-false-winners-on-digits/report.md:243	agrees	
+docs/STATUS.md	45	above 5% for 6,4,2; at or below for 2,4,5; bar four each	results/h21/d81-false-winners-on-digits/report.md:243	agrees	
+docs/STATUS.md	45	LDA pool (88 failures) missed the bar	results/h21/d81-false-winners-on-digits/report.md:243	agrees	
+docs/STATUS.md	45	simpler score gives 5, 0, 3	results/h21/d81-false-winners-on-digits/report.md:3	agrees	
+docs/STATUS.md	46	rule can err outside driving, not on every pool; neither general nor driving-only	docs/mock-paper/neurips/main.tex:1956	agrees	
+docs/STATUS.md	46	equal lists at most 2 of 2,000, low count no sign of fairness	docs/mock-paper/neurips/main.tex:1956	agrees	
+docs/STATUS.md	47	concern 538 answered in part; step 10 open	results/h21/review-20261229-r73.md:1	agrees	
+docs/STATUS.md	49	D80 32 of 193; 0 SU; looks stay 35	results/h21/d80-what-a-stranger-can-recompute/report.md:9	agrees	
+docs/STATUS.md	49	main part is abstract, pages 1-9, Tables 1-4, Figure 1, commit 106703f9	results/h21/d80-what-a-stranger-can-recompute/report.md:9	agrees	
+docs/STATUS.md	50	32/7/14/77/61/1/1 split of 193	results/h21/d80-what-a-stranger-can-recompute/report.md:11	agrees	
+docs/STATUS.md	50	18 of 169 (11%), 12 strict	results/h21/d80-what-a-stranger-can-recompute/report.md:11	agrees	
+docs/STATUS.md	50	appendix sample 43 of 80	results/h21/d80-what-a-stranger-can-recompute/report.md:11	agrees	
+docs/STATUS.md	51	referee a3 right about most of paper (concerns 535, 536)	results/h21/d80-what-a-stranger-can-recompute/report.md:15	agrees	
+docs/STATUS.md	51	Table 3: 10 of 33 recomputed	results/h21/d80-what-a-stranger-can-recompute/report.md:15	agrees	
+docs/STATUS.md	51	62 in prose or not found are own gap	results/h21/d80-what-a-stranger-can-recompute/report.md:15	agrees	
+docs/STATUS.md	51	61 numbers carry dagger; Appendix G.1 names lines and file	docs/mock-paper/neurips/main.tex:3502	agrees	
+docs/STATUS.md	51	score files not committed, gap marked not closed	docs/mock-paper/neurips/main.tex:3502	agrees	
+docs/STATUS.md	51	60 of the 62 come from comparison table	results/h21/d80-what-a-stranger-can-recompute/report.md:11	agrees	
+docs/STATUS.md	51	at least 45 name a stored uncommitted score file	results/h21/d80-what-a-stranger-can-recompute/report.md:11	agrees	
+docs/STATUS.md	51	committing needs no decision; listed for Jerry and Chris	results/h21/d80-what-a-stranger-can-recompute/report.md:11	agrees	
+docs/STATUS.md	52	m23 one dev seed 1.0 to 1.1 not about 1.0	docs/mock-paper/neurips/main.tex:3560	agrees	
+docs/STATUS.md	52	Wall sentence now SimLingo and TF++ only; UniAD open	docs/mock-paper/neurips/main.tex:3560	agrees	
+docs/STATUS.md	57	release table row: UniAD test 53/53, holder as printed	results/h21/d80-what-a-stranger-can-recompute/report.md:74	agrees	
+docs/STATUS.md	58	release table row: SimLingo test 20/12, holder as printed	results/h21/d80-what-a-stranger-can-recompute/report.md:74	agrees	
+docs/STATUS.md	59	release table row: TF++ test 19/10, holder as printed	results/h21/d80-what-a-stranger-can-recompute/report.md:74	agrees	
+docs/STATUS.md	60	release table row: SimLingo seeds names 15/15, holder as printed	results/h21/d80-what-a-stranger-can-recompute/report.md:74	agrees	
+docs/STATUS.md	61	release table row: H29 15/14, holder as printed	results/h21/d80-what-a-stranger-can-recompute/report.md:74	agrees	
+docs/STATUS.md	62	release table row: closed TF++ 10/10, holder as printed	results/h21/d80-what-a-stranger-can-recompute/report.md:74	agrees	
+docs/STATUS.md	63	release table row: activations 10/1, holder as printed	results/h21/d80-what-a-stranger-can-recompute/report.md:74	agrees	
+docs/STATUS.md	64	release table row: closed PlanT 7/7, holder as printed	results/h21/d80-what-a-stranger-can-recompute/report.md:74	agrees	
+docs/STATUS.md	65	release table row: discovery 2/2, holder as printed	results/h21/d80-what-a-stranger-can-recompute/report.md:74	agrees	
+docs/STATUS.md	66	release table row: H29 descriptions 0/0, holder as printed	results/h21/d80-what-a-stranger-can-recompute/report.md:74	agrees	
+docs/STATUS.md	68	all ten sets open 151 of 153	docs/mock-paper/neurips/main.tex:3573	agrees	
+docs/STATUS.md	68	34 names (8 test, 26 seeds 30-31) alone open five main numbers	results/h21/d80-what-a-stranger-can-recompute/report.md:89	agrees	
+docs/STATUS.md	68	score files only move prose to output file	results/h21/d80-what-a-stranger-can-recompute/report.md:89	agrees	
+docs/STATUS.md	69	H29 outcomes would publish table by type; discovery files quote captions; licences open	results/h21/d80-what-a-stranger-can-recompute/report.md:190	agrees	
+docs/STATUS.md	71	round 2 resumed after Dec 15 stall; dose needs Chris	docs/JOURNAL.md:2745	agrees	
+docs/STATUS.md	73	dose on 25 variants x seeds 503-506: A0 81.6%	docs/JOURNAL.md:2748	agrees	
+docs/STATUS.md	73	6 epochs 50.5% and 58.6%	docs/JOURNAL.md:2748	agrees	
+docs/STATUS.md	73	8 epochs 54.6% and 61.2%; seed 2 misses bar both doses	docs/JOURNAL.md:2748	agrees	
+docs/STATUS.md	76	1,632 routes collected; arms built, job 44039253	results/closed-loop/r2/arms-manifest.md:1	agrees	
+docs/STATUS.md	76	main arms meet 45,000 frames; A3-llm short; audit 0 violations	results/closed-loop/r2/arms-manifest.md:1	agrees	
+docs/STATUS.md	78	A0 practice 70 routes x seeds 601-610, all 70/70, unscored; six jobs resubmitted	docs/JOURNAL.md:2750	agrees	
+docs/STATUS.md	83	open for Chris: dose, Holm family, whether round 2 continues	docs/JOURNAL.md:2751	agrees	
+docs/STATUS.md	86	r73 2,2,2 of 6 confidence 4; counts and is miss, 0 of 2	results/h21/review-20261229-r73.md:18	agrees	
+docs/STATUS.md	86	7 of 8 reasons need evidence; paper unedited	results/h21/review-20261229-r73.md:18	agrees	
+docs/STATUS.md	87	three shared reasons are r72 ones; new deciding reasons	results/h21/review-20261229-r73.md:1	agrees	
+docs/STATUS.md	87	concerns 529-541 evidence, 542-547 wording	results/h21/review-20261229-r73.md:1	agrees	
+docs/STATUS.md	88	D74: 0 to 29 separate (as printed 89-460), nested 26-130, neither repairs	docs/mock-paper/neurips/main.tex:720	agrees	
+docs/STATUS.md	88	D75: 1,000 tries and log in command; never run on test pool	results/h21/d75-log-rival-test-pools/report.md:3	agrees	
+docs/STATUS.md	88	D76-D79 price on made-up pools, all in paper; price vs printed list unsettled	docs/mock-paper/neurips/main.tex:1256	agrees	
+docs/STATUS.md	88	D68: 92 full texts settled, 12 papers in, 51 new, reader A screened	docs/research/experiments/d68-chance-audit/search-log.md:144	agrees	
+docs/STATUS.md	88	reader B no quota until 2027-01-03; audit waits; next study D82	docs/JOURNAL.md:149	agrees	
+docs/STATUS.md	89	needs Jerry list; public data answer not yet; D81 no replacement	research/research-state.yaml:29	agrees	
+docs/STATUS.md	90	needs Chris list; first four asked 01-01; two Wall counts, 34 names	docs/JOURNAL.md:44	agrees	
+docs/STATUS.md	91	blind test size and cause-or-object need new drives	results/h21/review-20261229-r73.md:1	agrees	
+docs/STATUS.md	93	r72: 2,2,2 of 6, C-, confidence 4; neither venue accepts	results/h21/review-20261228-r72.md:1	agrees	
+docs/STATUS.md	94	first reading not full round; concerns 503-516 evidence, 517-528 wording	results/h21/review-20261228-r72.md:1	agrees	
+docs/STATUS.md	95	517-528 applied; steps done by 00:07; step 15 not as worded; step 13 needs yes	results/h21/review-20261228-r72.md:1	agrees	
+docs/STATUS.md	96	D71: perfect signal 0.40 captions rules vs 0.22 behaviour, SimLingo sizes	results/h21/d71-list-ceilings/report.md:87	agrees	
+docs/STATUS.md	96	shape share of real lead not measured	results/h21/d71-list-ceilings/report.md:87	agrees	
+docs/STATUS.md	97	D72 post hoc cannot tell; lead above 0 in neither direction	results/h21/d72-one-grouping-rule/report.md:1	agrees	
+docs/STATUS.md	97	D72 in paper, 41 pages; D73 ready, not run, not asked at 05:46	results/h21/d72-one-grouping-rule/report.md:1	agrees	
+docs/STATUS.md	97	looks 34, 35 since D74	results/h21/d72-one-grouping-rule/report.md:1	agrees	
+docs/STATUS.md	98	next steps incl pilot rule 46% not 93%	results/h21/review-20261228-r72.md:224	agrees	
+docs/STATUS.md	99	needs Jerry and Chris list as of 12-28	results/h21/review-20261228-r72.md:285	agrees	
+docs/STATUS.md	101	venue NeurIPS 2027 (early May guess) or ISSRE 16 April 2027	results/h21/review-20261228-r72.md:285	agrees	
+docs/STATUS.md	103	H29 locked replicates on seeds 113-118, 100 pairs	docs/mock-paper/neurips/main.tex:778	agrees	
+docs/STATUS.md	105	lead +0.093 [0.035,0.146]; test pool +0.103	docs/mock-paper/neurips/main.tex:2324	agrees	
+docs/STATUS.md	105	second descriptions +0.093 [0.034,0.143]; second program same word; no single unit	docs/mock-paper/neurips/main.tex:2324	agrees	
+docs/STATUS.md	106	not shown over infraction log +0.050 [-0.006,0.094]	docs/mock-paper/neurips/main.tex:779	agrees	
+docs/STATUS.md	107	order-free +0.100 [-0.029,0.234] and round-2 pairs +0.110 [-0.015,0.200] include 0	results/h29/report.md:48	agrees	
+docs/STATUS.md	108	without four places +0.048 [-0.033,0.126]; routes are test pool	docs/mock-paper/neurips/main.tex:2336	agrees	
+docs/STATUS.md	109	1,194 routes, 340 failed, 446.5 core-hours, about 1,640 SU	docs/mock-paper/neurips/main.tex:3763	agrees	
+docs/STATUS.md	110	H28 stays not_shown; by-type results, captions, names unpublished	results/h29/report.md:1	agrees	
+docs/STATUS.md	110	data-path audit found no error	results/h29/report.md:1	agrees	
+docs/STATUS.md	112	rehearsal flaw absent; 96 of 200 no signal, 160 of 200 dealt	docs/mock-paper/neurips/main.tex:1806	agrees	
+docs/STATUS.md	115	D63 share 0.0005, mean +0.039; below 0.01 with twins matched	docs/mock-paper/neurips/main.tex:1987	agrees	
+docs/STATUS.md	115	without wasted places share 0.014, interval includes 0	docs/mock-paper/neurips/main.tex:1987	agrees	
+docs/STATUS.md	115	B3 alone 0.072 vs 0.078 (0.069 first)	docs/mock-paper/neurips/main.tex:1987	agrees	
+docs/STATUS.md	115	H28 primary 47% of deals reach lead; stays not_shown	docs/mock-paper/neurips/main.tex:1987	agrees	
+docs/STATUS.md	118	laptop workers are stopped until 2027-01-01 21:00 PT	docs/STATUS.md:118	stale	low: present tense in a 12-28 entry; that time has passed
+docs/STATUS.md	119	D62: one to four of ten places wasted; H28 lead +0.007 [-0.029,0.049]	docs/mock-paper/neurips/main.tex:2893	agrees	
+docs/STATUS.md	121	r68 limits in abstract; 65 checks, twelve code audits, at least 35 looks	docs/mock-paper/neurips/main.tex:2733	agrees	
+docs/STATUS.md	121	looks 32-35 assignment	docs/mock-paper/neurips/main.tex:2733	agrees	
+docs/STATUS.md	121	16 looks with planned interval include 0; 21 of 35 above 0	docs/mock-paper/neurips/main.tex:2733	agrees	
+docs/STATUS.md	122	r56 keeps D63; r55 keeps D61 and D62	results/h21/code-audit-20261228-r56.md:1	agrees	
+docs/STATUS.md	123	D64: SimLingo groups both, maybe via road, lead not shown	docs/mock-paper/neurips/main.tex:2384	agrees	
+docs/STATUS.md	123	TF++ cannot tell; +0.075 full, +0.026 [0.001,0.059] share 0.119	docs/mock-paper/neurips/main.tex:2384	agrees	
+docs/STATUS.md	123	5 of 20 other starts show lead; paper leaves open	docs/mock-paper/neurips/main.tex:2384	agrees	
+docs/STATUS.md	126	r59: 85 claims, 74 supported, 8 partly, 3 unread; seven reworded	results/h21/cite-audit-20270102-r59.md:13	agrees	
+docs/STATUS.md	126	eight on abstract or contents only; no number changed	results/h21/cite-audit-20270102-r59.md:13	agrees	
+docs/STATUS.md	127	r58: 21 sentences, 20 stand after four changes, one closed book; four records	results/h21/cite-audit-20270102-r58.md:12	agrees	
+docs/STATUS.md	128	r20/r58 numbers stand; D81 files same; 32 of 193 (24 strict, 30 plan words)	results/h21/consistency-20270101-r20/report.md:1	agrees	
+docs/STATUS.md	128	188 tries not 219; two D80 departures written down	results/h21/consistency-20270101-r20/report.md:1	agrees	
+docs/STATUS.md	129	r19: 39 sentences fixed; three things still untraced	results/h21/consistency-20261228-r19/report.md:73	agrees	
+docs/STATUS.md	130	r57: no-link about 5%; text length, seeds, failures do not explain; nine proposals	results/h21/code-audit-20261228-r57.md:1	agrees	
+docs/STATUS.md	132	D65 not run; advice against; 16 pairs, 2% to 51% estimate	docs/research/experiments/d65-object-blind-captions/protocol.md:10	agrees	
+docs/STATUS.md	134	r69: Finding 1 rests on unmeasured rule; 35 pages; five could be cut	results/h21/review-20261228-r69.md:1	agrees	
+docs/STATUS.md	136	r70 4 of 10; applied 477-484; SRP and Janus cited; DINOv2 trial; 63; 36 pages	results/h21/review-20261228-r70.md:1	agrees	
+docs/STATUS.md	138	r71 3,4,4: two types, rival not above random, false winners	results/h21/review-20261228-r71.md:1	agrees	
+docs/STATUS.md	139	r71 text fixes; 37 then 35 pages; not deployed; more points need data	results/h21/review-20261228-r71.md:1	agrees	
+docs/STATUS.md	141	Jerry decides on SRP, Janus, SERA, DINOv2 citations; D65 advice no	docs/mock-paper/neurips/refs.bib:829	agrees	
+docs/STATUS.md	142	D67: first run size does not mend, second depends on lists; 0-99.5%	results/h21/d67-rule-by-pool-size/report.md:13	agrees	
+docs/STATUS.md	142	37 pages; 63 checks; second recount covers 36 of 143	results/h21/d67-rule-by-pool-size/report.md:13	agrees	
+docs/STATUS.md	145	D66 waits for Chris; two UniAD types of five pairs; table by type open	research/research-state.yaml:26	agrees	
+docs/STATUS.md	150	Finding 1 holds on the three test pools	docs/mock-paper/neurips/main.tex:94	stale	older 12-24 entry: Finding 1 is now the false-winner finding; the test-pool lead is Finding 2 and "shows no win"
+research/findings.md	24	H29 rule: replicates 96/200 without signal, 160/200 with dealt units	results/h29/rehearsal-check/report.md:20	agrees	
+research/findings.md	26	Matched deal: 4 of 10,000, share 0.0005, mean +0.039	results/h29/rehearsal-check/report.md:25	agrees	
+research/findings.md	27	Exact matched deal 0.0005; below 0.01 with base twins matched	results/h29/rehearsal-check/report.md:29	agrees	
+research/findings.md	29	Rival 0.072 vs dealt 0.069 share 0.37; captions 0.165 vs 0.107; matched 0.078, 0.117	results/h29/rehearsal-check/h29-pool.txt:8	agrees	
+research/findings.md	32	H29 lead over log +0.050, matched share 0.020, wider deal 0.063	results/h29/rehearsal-check/h29-exact-deal.txt:11	agrees	
+research/findings.md	34	Without four places +0.048 includes 0; deals -0.003, 0.014 reach it, 0.067	results/h29/rehearsal-check/report.md:31	agrees	
+research/findings.md	39	D62: behaviour wastes 1-4 places; H28 lead +0.021 to +0.007; no word changes	results/h21/d62-wasted-list-places/report.md:6	agrees	
+research/findings.md	40	D62: of leads above 0 only B3-infraction on seeds 30,31 no longer is	results/h21/d62-wasted-list-places/report.md:9	says more	note and paper (main.tex:2893) add that the second descriptions caption lead on seeds 30,31 also stops clearing 0
+research/findings.md	44	D63: matched dealt mean +0.019 to +0.031; 47%, 10%, 0.2% reach printed lead	results/h21/d63-dealt-units-null/report.md:57	agrees	
+research/findings.md	47	D63: calibration check failed 3-20%; audit r56 4.5-5.7%, 7.4%	results/h21/d63-dealt-units-null/report.md:61	agrees	
+research/findings.md	49	D64: SimLingo word both; 0.137 vs 0.102, share 0.0001	results/h21/d64-object-words/report.md:104	agrees	
+research/findings.md	50	D64: TF++ cannot tell; +0.075 full, +0.026 without words, share 0.119; 5 of 20	results/h21/d64-object-words/report.md:110	agrees	
+research/findings.md	55	D72: +0.056 to +0.031 cannot tell, or -0.008 goes (word given after)	results/h21/d72-one-grouping-rule/report.md:362	agrees	
+research/findings.md	56	D74: printed 89-460, separate 0-29, nested 26-130; both misses a lead	results/h21/d74-false-winners-equal-lists/report.md:13	agrees	
+research/findings.md	58	D69: 30% link found from 32 to 80 pairs, six seeds, made-up pools	results/h21/d69-smallest-usable-test/report.md:221	agrees	
+research/findings.md	59	D76: 200 pairs if both know much, 60 or 40 else; 962 arithmetic too high	results/h21/d76-price-of-a-clean-answer/report.md:11	agrees	
+research/findings.md	60	D76: interval holds true lead 890 and 669 of 1,000, 950 promised	results/h21/d76-price-of-a-clean-answer/report.md:15	agrees	
+research/findings.md	62	D77: 2.19 unlike; 1.61, 1.05, 1.00; explained by feature 1; 1.21	results/h21/d77-scatter-of-leads/report.md:11	agrees	
+research/findings.md	63	D77: 320 and 560 pairs; no size to 1,600 honest; D67 holds, D69 at line	results/h21/d77-scatter-of-leads/report.md:13	agrees	
+research/findings.md	65	D78/D79: captions against one-cut tree take 560 to 800 pairs	results/h21/d78-captions-against-a-tree/report.md:11	says more	price holds only if no lead means equal mean scores (main.tex:1256); findings gives no such condition here
+research/findings.md	66	D78/D79: D78 list half the signal, 2.5-2.8 times; D79 passes, 1.4 times, luck	results/h21/d79-nested-lists-like-the-real-ones/report.md:13	agrees	
+research/findings.md	71	Table: price, same score share, found lead, same knowledge, middle above lead	results/h21/d79-nested-lists-like-the-real-ones/report.md:17	agrees	
+research/findings.md	78	D79: what holds with both versions; 54% to 79% coverage	results/h21/d79-nested-lists-like-the-real-ones/report.md:24	agrees	
+research/findings.md	79	D79: what does not hold; 1-3%, 31-73%, 29-30 vs 19-21	results/h21/d79-nested-lists-like-the-real-ones/report.md:289	agrees	
+research/findings.md	80	D79: new choice makes shift; centred 14-18% on four, 6-17% on six	results/h21/d79-nested-lists-like-the-real-ones/report.md:35	agrees	
+research/findings.md	82	D81: not shown; 0-99%; 6,4,2 of eight pairs; simpler 5,0,3	results/h21/d81-false-winners-on-digits/report.md:1	agrees	
+research/findings.md	84	D81: held groups 0.0012; 7,7,0 and 7,6,0; 467, 473, 103	results/h21/d81-false-winners-on-digits/report.md:1	agrees	
+research/findings.md	333	D80: 32 of 193 numbers that the main part prints (present tense)	results/h21/d80-what-a-stranger-can-recompute/report.md:3	stale	count is of the paper of 2026-12-30, commit 106703f9 (main.tex:1285, 3467)
+research/findings.md	334	D80: 18 of 169; strict 24 and 12; both undone 30 and 12; 77, 61, 60	results/h21/d80-what-a-stranger-can-recompute/report.md:169	agrees	
+research/findings.md	340	D80: 61 in prose, 45 with uncommitted score file, 34 names block five	results/h21/d80-what-a-stranger-can-recompute/report.md:89	agrees	
+research/findings.md	341	D74: separate at most 29 of 1,000; 1.3 times; up to 103	results/h21/d74-false-winners-equal-lists/report.md:13	agrees	
+research/findings.md	342	D78/D79: half the signal, seven tests, 400 or none to 800, 50-80 and 32-46	results/h21/d79-nested-lists-like-the-real-ones/report.md:17	agrees	
+research/findings.md	503	r73 step 10 asks three published methods on several data sets; waits for Jerry	results/h21/review-20261229-r73.md:250	agrees	
+research/findings.md	504	D80: release would add 53, then 20 and 19 numbers	results/h21/d80-what-a-stranger-can-recompute/report.md:180	agrees	
+research/findings.md	520	D62: H28 caption lead without wasted places +0.007 [-0.029, 0.049]	results/h21/d62-wasted-list-places/report.md:10	agrees	
+research/findings.md	524	D67: 0% to 99.5%, depends on lists; 57%; 13-33%; 89%; 62,29,14	results/h21/d67-rule-by-pool-size/report.md:160	agrees	
+research/findings.md	527	D76: interval too narrow 20 to 400 pairs; honest width needs 320	results/h21/d76-price-of-a-clean-answer/report.md:11	agrees	
+research/findings.md	528	D77-D79: 320, 560, and 560 to 800 against one cut; nested open	results/h21/d78-captions-against-a-tree/report.md:11	says more	560 to 800 for captions holds only at equal mean scores (main.tex:1256)
+research/findings.md	530	D63: H28 primary 47% of matched deals; H29 share 0.0005	results/h21/d63-dealt-units-null/report.md:57	agrees	
+research/findings.md	533	D64: captions open; words alone as good as full text on both	results/h21/d64-object-words/report.md:107	agrees	
+research/findings.md	546	D66: plan and one command, not run on any test pool	results/h21/d66-test-pool-checks/run.py:1	agrees	
+docs/mock-paper/neurips/main.tex	607	D71: perfect signal caps 0.60, 0.85 separate; 0.45, 0.82 one tree	results/h21/d71-list-ceilings/report.md:304	agrees	
+docs/mock-paper/neurips/main.tex	1631	D71: caption steps ahead on all 224 TF++ size mixes	results/h21/d71-list-ceilings/report.md:87	agrees	
+docs/mock-paper/neurips/main.tex	1803	H29 rehearsal: random groups read replicates 20 of 20	results/h29/rehearsal-check/report.md:1	agrees	
+docs/mock-paper/neurips/main.tex	2016	D70: 120-road test misses lead like H29 over log 63% to 91%	docs/research/experiments/d70-planted-causes/feasibility.md:11	agrees	design-report.md:17 says 62 to 90; its own later section makes feasibility.md the joined answer
