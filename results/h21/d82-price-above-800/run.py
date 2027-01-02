@@ -42,7 +42,7 @@ first = module_at("d82_d79_run", D79 / "run.py")
 second = module_at("d82_d79_second", D79 / "second.py")
 d78, d77, d76, d63 = first.d78, first.d77, first.d76, first.d63
 
-CHECKED, NEW_SIZES, DESIGNS = 800, (1000, 1200, 1600, 2400), (1, 6)
+CHECKED, NEW_SIZES, DESIGNS = 800, (1000, 1200, 1600), (1, 6)  # 2,400 dropped before any of its counts, for the budget (plan, change 1)
 SIZES = (CHECKED, *NEW_SIZES)
 FORMS = {listing: own for listing, own in zip(d78.LISTINGS, (second.ONE_CUT, second.NESTED))}  # the first program's names, the second's
 OTHER_NUMBERS = tuple([82, n] for n in range(11, 15))

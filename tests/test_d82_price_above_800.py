@@ -39,9 +39,9 @@ def test_the_783_of_six_seeds_is_at_the_line_and_nothing_else_at_800():
 
 
 def test_the_words_of_the_plan():
-    assert run.word_of(1600, 1600, 2400) == "N = 1,600"
-    assert run.word_of(None, None, 2400) == "no N up to 2,400"
-    assert run.word_of(1600, None, 2400) == "the programs differ: N = 1,600 and none"
+    assert run.word_of(1600, 1600, 1600) == "N = 1,600"
+    assert run.word_of(None, None, 1600) == "no N up to 1,600"
+    assert run.word_of(1600, None, 1600) == "the programs differ: N = 1,600 and none"
 
 
 def test_800_pairs_run_first_and_the_counts_of_a_size_wait_for_its_plantings():

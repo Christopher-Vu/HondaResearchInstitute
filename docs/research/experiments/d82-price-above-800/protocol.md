@@ -168,3 +168,18 @@ no paid call. If the summed process time reaches 3 hours before the counts are t
 links (first program) and curves (second program), both programs give the first two tries of the run whose 1,000 tries equal D79's counts, which
 `results.json` keeps for this. It also checks that D82's reading gives D79's own N from D79's stored counts alone. Commits: this plan alone, then the
 script and its test, then the counts, then the report with the lines of `research/research-state.yaml`, `docs/STATUS.md` and `docs/JOURNAL.md`.
+
+## Change 1, 2027-01-02 at 08:27 PST: 2,400 pairs are dropped, before any of their counts
+
+The plan's forecast came from a timing sketch on a laptop that other work also used. The check at 800 pairs then ran in both programs with two
+processes each. Its process time, read from the system at 08:24 PST, was about 1.6 times the sketch's: 13.2 minutes for the first program's two
+800-pair cells, where the sketch gave 8.3. At that rate the full grid would take about 3.9 hours, over the budget of 3. **So 2,400 pairs are dropped,
+as the task asks for this case: the largest size goes, before counting.** Without it the grid costs about 101 minutes by the sketch, and about 2.7
+hours at the measured rate, with the break test at most about 13 minutes more.
+
+What had happened by then: the first program's check at 800 pairs had held (every count and every number equal to D79's), and the second program's
+was still running. The first program had begun the plantings of 1,000 pairs (two of eight parts written). These parts are kept, since 1,000 stays.
+No count of any new size had been made or read. The first program was stopped and started again with the new list of sizes.
+
+Everything else stays. In the words, "2,400" becomes "1,600" (`no N up to 1,600`). The guesses above are kept as they were made, with 2,400 in them,
+and the report reads them so.
