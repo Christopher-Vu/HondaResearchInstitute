@@ -3,6 +3,16 @@
 What each agent session did and why, written for someone who was not there.
 Newest entry first. Rules for writing entries are in `CLAUDE.md` under "Journal".
 
+## 2027-01-02: the poster, the research page and the findings now say that no win is shown
+
+- **Why.** Since the last comparison on 2026-12-28 the mock paper opens with a new point: our own ranking rule can name a winner where there is none. A reader of the poster, the research page or the findings could not know that, and the findings still opened with "Captions beat behaviour on all three test pools". *Captions* are written descriptions of the camera frames, and *behaviour* is what a car fleet already logs.
+- **What was done.** Six readers, all language models of one family, compared 1,399 statements in the texts around the paper with the paper and the result files (consistency round 21). The main agent opened the source of every statement that a reader doubted, and then a critic tried to break the changes.
+- **What was found** (counted). 1,293 statements agree, 31 say more than the paper, 9 are out of date and 2 are wrong. For 64 no source was found, nearly all of them interim numbers in the comparison table. No score was wrong. The critic found twelve problems. The worst were new mistakes of this round, for example a condition that was tied to the wrong number in three files. All twelve are repaired.
+- **What changed.** The poster, the side draft, the research page, the findings, the state file and the status page now say that the lead passes the rule, but that no win is shown. They also give the count behind this: with no signal at all, the rule puts captions ahead in 96 of 200 tries on fresh drives of one model and in 17 to 32 on another's, where a fair rule would in about 5.
+- **Left open.** Four lines of `docs/research/comparison-table.md` say a little more than the paper. That file is shared with Chris, so the report only proposes words for them. The research page was not built or put online.
+
+Report: `results/h21/consistency-20270102-r21/report.md`. Cost: 0 SU (cluster units). The mock paper itself did not change.
+
 ## 2027-01-02: the other 30 cited sentences are checked too, and seven get closer to their sources
 
 - **Why.** The check earlier today covered only the cited sentences that were new or changed. The other 30 had not been read against their sources since December, and a referee (a scientist who judges the paper) can know any of those works.

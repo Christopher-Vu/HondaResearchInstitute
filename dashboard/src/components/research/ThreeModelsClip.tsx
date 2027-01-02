@@ -130,7 +130,7 @@ export function ThreeModelsClip() {
   return (
     <Clip
       id="clip-models"
-      title="Only the caption method is ahead on every model's test pool"
+      title="Only the caption method ranks above behaviour on every model's test pool"
       duration={MODELS.length * STEP_MS}
       legend={
         <div className="space-y-2">

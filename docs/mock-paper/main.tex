@@ -75,7 +75,7 @@ The question is not settled.
 The rule by which a row ranks above another names false winners on the driving pools
 where we checked it: with no signal in either list, it puts the captions above
 behaviour in 96 of 200 tries on TransFuser++ drives with new traffic seeds and in 17
-to 32 on such SimLingo drives, where a fair rule would in about 5 (post hoc). It was
+to 32 on three overlapping sets of such SimLingo drives, where a fair rule would in about 5 (post hoc). It was
 not checked on the three test pools, so no lead on them is shown to be a win.
 On UniAD (1{,}198 routes, 837 failing) a pre-registered caption row ranks above
 behaviour, at $+0.048$ $[0.010, 0.114]$, and of the other rows only the
@@ -283,8 +283,8 @@ B3-behaviour's, over its 95\% pair-bootstrap interval. Bold marks an interval
 that excludes 0, whether above or below. The last line is B3-behaviour's own
 score. ``Named'' is the units the gap rule names (on UniAD, PedestriansOnRoad
 and Wall). Pooled columns include SimLingo and TransFuser++, whose outcomes
-had been read. The pooled caption cells use only TransFuser++'s reproduced-pair
-routes, unlike the cells below them, and how much that changes a cell is not measured.}
+had been read. For TransFuser++, the pooled caption cells come from another set of
+routes than the cells below them, and how much that changes a cell is not measured.}
 % consistency r21, 2027-01-02: docs/mock-paper/neurips/main.tex at 9d78d1af, lines 1408-1415
 \label{tab:final}
 \end{table}
@@ -296,8 +296,8 @@ Its interval lies above 0 in all six columns. On UniAD's primary units it leads
 by $+0.048$ $[0.010, 0.114]$, and pooled by $+0.065$ $[0.030, 0.095]$.
 % consistency r21, 2027-01-02: docs/mock-paper/neurips/main.tex at 9d78d1af, lines 508-511, 706-708, 3199-3200
 The pooling rule for the captions was recorded between the two reads, and it is not
-yet confirmed. Neither lead is a win: the ranking rule named false winners wherever we
-checked it, and the two rows list their groups by different rules, so a lead between
+yet confirmed. Neither lead is shown to be a win: the ranking rule names false winners on
+the driving pools where we checked it (post hoc), and the two rows list their groups by different rules, so a lead between
 them is not by itself a sign of a better signal.
 % fact check 2026-12-24, measured: H28 caption minus B3-behaviour, seeds 27-31, 963 routes, +0.0208 [-0.0270, 0.0618], not_shown; plan 7c8b2b77 committed before any frame was written (results/h28/read-s27-31.json caption_minus.B3_behaviour, result; results/h28/report.md; results/h28/check.md, Order of events)
 A later test on five fresh SimLingo seeds (H28), under a plan locked before any
@@ -548,7 +548,7 @@ from chance.
 The pre-registered caption row ranks above behaviour on the blind model, and of
 the other rows only the infraction log does, by small margins. Behaviour is not
 shown to beat random groups there (post hoc), so that is a low bar. The ranking rule
-names false winners on the pools where we checked it, so the lead is not yet a win.
+names false winners on the driving pools where we checked it, so the lead is not yet a win.
 % consistency r21, 2027-01-02: docs/mock-paper/neurips/main.tex at 9d78d1af, line 1200
 The caption row
 reads camera frames through an outside model and not the driving model's
@@ -599,9 +599,9 @@ bootstrap run. That variation was not measured.
         driving is in simulation.
   \item The chance check is post hoc, and its bar was chosen after the scores
         were seen.
-  \item An independent scorer has matched SimLingo's coverage, its units and one
-        row, the infraction log. Every other number of Table~\ref{tab:final} is one
-        scorer's output, and the rest of the rescore waits for the rows' groups.
+  \item An independent scorer has matched SimLingo's coverage, its units and, on its
+        test pool, one row, the infraction log. Every number of Table~\ref{tab:final}
+        is still one scorer's output, and the rest of the rescore waits for the rows' groups.
   % fact check 2026-12-24: said one lane and "TransFuser++ lane, H4 not yet read"; measured: H4 (A2 - A0 driving score) Lane P -1.39 [-3.81, 1.01], one-sided lower bound -3.42, not non-inferior; Lane T +1.88 [-1.83, 5.30], lower bound -1.18, non-inferior; both post hoc rescores after faulty first reads (results/closed-loop/checks-P-fixed.json, checks-T-fixed.json; research/findings.md items 6-7); no seed-2 score in results/closed-loop/
   \item The closed-loop result is two lanes, each on one training seed and one
         set of hyperparameters fixed without tuning. The second training seed

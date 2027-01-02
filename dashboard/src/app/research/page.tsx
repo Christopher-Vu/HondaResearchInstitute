@@ -17,7 +17,7 @@ import { REPO_URL } from "@/lib/source";
 
 export const metadata: Metadata = {
   title: "Final blind read",
-  description: "Eight ways to find a driving model's failure modes, compared with behaviour monitoring on a model none was tuned on.",
+  description: "Seven ways to find a driving model's failure modes, compared with behaviour monitoring on a model none was tuned on.",
 };
 
 const TIMELINE = [
@@ -119,7 +119,7 @@ export default function ResearchPage() {
           ({uniadScore("B3-behaviour")} against {transfer.floors.uniad.toFixed(3)}), no method is clearly better than luck, and only SimLingo&apos;s test pool shows a caption
           lead over a rival that beats random groups. On fresh drives of the same routes, captions lead on TransFuser++ but not
           clearly on SimLingo. In another check added afterwards, failures dealt at random among the failure types also give a
-          TransFuser++ lead in {randomTypes.replicates} of {randomTypes.tries} tries, though rarely one that large. With no signal in either list, the same rule still puts captions ahead in 96 of 200 tries on those TransFuser++ drives and in 17 to 32 on SimLingo&apos;s, where a fair rule would in about 5, so no lead here is a win yet. In a separate test, retraining on scenarios written
+          TransFuser++ lead in {randomTypes.replicates} of {randomTypes.tries} tries, though rarely one that large. Also added afterwards: with no signal in either list, the same rule puts captions ahead in 96 of 200 tries on those TransFuser++ drives and in 17 to 32 on three overlapping sets of those SimLingo drives, where a fair rule would in about 5. It was not checked on the test pools, so no lead here is a win yet. In a separate test, retraining on scenarios written
           from the caption groups passed on neither PlanT 2.0 nor TransFuser++. TransFuser++ failed {pointsLess("H1")} points less, which missed the corrected level, and {pointsLess("A1_vs_A0")} points less after
           generic fine-tuning, and no interval compares the two.
         </p>

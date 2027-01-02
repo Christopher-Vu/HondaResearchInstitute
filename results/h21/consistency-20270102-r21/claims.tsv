@@ -264,7 +264,7 @@ dashboard/src/components/research/ClosedLoop.tsx	104	Each lane scored once: 12-0
 dashboard/src/components/research/ClosedLoop.tsx	104	TF++ dev routes +2.8 [-4.2, 9.7] descriptive	main.tex:3045	agrees	
 dashboard/src/components/research/ClosedLoop.tsx	104	Bench2Drive +1.9 [-1.8, 5.3], post hoc corrected, within margin	main.tex:3063	agrees	
 dashboard/src/components/research/ClosedLoop.tsx	104	PlanT not shown within driving-score margin	main.tex:3062	agrees	
-dashboard/src/app/research/page.tsx	12	Eight methods compared on a model none tuned on	main.tex:538	agrees	
+dashboard/src/app/research/page.tsx	12	Eight methods compared on a model none tuned on	main.tex:538	says more	behaviour is one of the eight, so seven are compared with it (critic)
 dashboard/src/app/research/page.tsx	113	Captions rank above behaviour on blind model	main.tex:95	agrees	
 dashboard/src/app/research/page.tsx	113	Best method is not settled	main.tex:91	agrees	
 dashboard/src/app/research/page.tsx	115	UniAD is the only model no method tuned on	main.tex:95	agrees	
@@ -304,7 +304,7 @@ dashboard/src/components/research/BlindModelClip.tsx	21	No method tuned on UniAD
 dashboard/src/components/research/BlindModelClip.tsx	22	Infraction log ahead by small margin	docs/research/comparison-table.md:17	agrees	
 dashboard/src/components/research/BlindModelClip.tsx	22	Query view scores as high, interval includes zero	main.tex:891	agrees	
 dashboard/src/components/research/BlindModelClip.tsx	23	Activation finalist trails behaviour	main.tex:893	agrees	
-dashboard/src/components/research/ThreeModelsClip.tsx	133	Only captions ahead on every model test pool	main.tex:746	agrees	
+dashboard/src/components/research/ThreeModelsClip.tsx	133	Only captions ahead on every model test pool	main.tex:746	says more	by the plan's rule only; the infraction log also has a positive lead on all three pools (critic)
 dashboard/src/components/research/ThreeModelsClip.tsx	144	SimLingo, TF++ read in development; UniAD blind; pooled all	main.tex:612	agrees	
 dashboard/src/components/research/AgainstLuckClip.tsx	75	No method clearly beats random groups on UniAD	main.tex:1052	agrees	
 dashboard/src/components/research/AgainstLuckClip.tsx	87	Chance check is post hoc	main.tex:635	agrees	
@@ -628,7 +628,7 @@ research/findings.md	63	No size up to 1,600 pairs makes usual interval hold true
 research/findings.md	64	D67's sentence holds on such pools	results/h21/d77-scatter-of-leads/report.md:13	agrees	
 research/findings.md	64	D69's range at the line; our sizes' shares smaller, 53% to 41% at H29	docs/mock-paper/neurips/main.tex:2009	agrees	
 research/findings.md	65	D78, D79 price captions against a tree, post hoc, made-up	docs/mock-paper/neurips/main.tex:2168	agrees	
-research/findings.md	65	Against one cut 560 to 800 failing pairs with ten types	docs/mock-paper/neurips/main.tex:2216	agrees	
+research/findings.md	65	Against one cut 560 to 800 failing pairs with ten types	docs/mock-paper/neurips/main.tex:2216	says more	holds if no lead means equal mean scores, main.tex:1256 (critic; reader F marks the same line)
 research/findings.md	65	At the line in D78, 800 in both D79 programs; 60% case decides	docs/mock-paper/neurips/main.tex:2216	agrees	
 research/findings.md	66	Against nested groups two versions stand side by side	docs/mock-paper/neurips/main.tex:2177	agrees	
 research/findings.md	66	D78 list signal 0.025 against real 0.049 on average	results/h21/d79-nested-lists-like-the-real-ones/report.md:83	agrees	
@@ -1055,7 +1055,7 @@ docs/research/comparison-table.md	27	caption ranks above behaviour on blind mode
 docs/research/comparison-table.md	29	pooled primary: caption ranks above every other row incl. m23 (table's interval sense)	docs/mock-paper/neurips/main.tex:1470-1471	says more	Paper: 'ranks above every row, but only its intervals against behaviour and query-mean are recorded'. Fix: 'incl. query-mean (...); other rows by score only, no interval recorded' and drop 'and m23'
 docs/research/comparison-table.md	29	query-mean minus caption -0.055 [-0.096, -0.003]	docs/mock-paper/neurips/main.tex:767	agrees	
 docs/research/comparison-table.md	30	UniAD caption ties query-mean +0.001 [-0.082, 0.082] and img-mean	docs/mock-paper/neurips/main.tex:764	agrees	
-docs/research/comparison-table.md	30	UniAD per-unit caption 0.11/0.03/0.15	docs/mock-paper/neurips/main.tex:1437-1445	agrees	
+docs/research/comparison-table.md	30	UniAD per-unit caption 0.11/0.03/0.15	main.tex:1437-1445 and 1583 hold 0.03 and 0.11; 0.15 is not printed	no source	critic
 docs/research/comparison-table.md	31	re-selected shares 51/31/17; +0.049 [0.014,0.165]	docs/mock-paper/neurips/main.tex:1474-1475	agrees	
 docs/research/comparison-table.md	31	pooled 98%, +0.065 [0.032,0.095]	docs/mock-paper/neurips/main.tex:1474-1475	agrees	
 docs/research/comparison-table.md	33	no activation view above behaviour on blind model	docs/mock-paper/neurips/main.tex:763	agrees	
