@@ -19,6 +19,8 @@
 % liu2023reflect), all cited only here (now 17 of 48; none of the three keys or titles is in docs/paper/refs.bib, grep).
 % Review r72 (2026-12-28) added twelve entries on slice finding, repair and chance correction (rajani2022seal to gates2017impact),
 % each checked in docs/research/cite-audit-20261228-r73.md; the file now has 64 entries.
+% Cite audit r58 (2027-01-02) moved swann2026sparse, xia2025sera and humeniuk2026dynasto to their published records and added
+% pages and doi to zhang2026ghesd; still 64 entries.
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): fail2drive [confirmed]
 % verified 2026-12-10 (cite audit r10): crossref https://api.crossref.org/works/10.1109/iros61738.2026.11777025
@@ -315,14 +317,17 @@
 % checked 2026-12-13 (cite audit r17): the arXiv API lists "Monroe Kennedy", but the paper's own author line
 % (arxiv.org/html/2603.19183v2) reads "Monroe Kennedy III" and the authors' README BibTeX (github.com/swannaiden/drvla)
 % gives "Kennedy III, Monroe", so the suffix stays
+% cite audit r58 (2027-01-02): the proceedings are out (proceedings.mlr.press/v324/swann26a.html), so "To appear" is gone
 @inproceedings{swann2026sparse,
   title     = {Sparse Autoencoders Reveal Interpretable and Steerable Features in {VLA} Models},
   author    = {Swann, Aiden and McGranahan, Lachlain and Buurmeijer, Hugo and Kennedy III, Monroe and Schwager, Mac},
   booktitle = {Conference on Robot Learning (CoRL)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {324},
+  pages     = {11039--11064},
   year      = {2026},
   eprint    = {2603.19183},
-  archivePrefix = {arXiv},
-  note      = {To appear}
+  archivePrefix = {arXiv}
 }
 
 % audit (upstream-99p/docs/CITATION_AUDIT.md): eventsae-vla-2026 [confirmed]
@@ -846,11 +851,15 @@
 
 % review r71 (497), 2026-12-28: title, authors, abstract and date from arXiv's page (v1, 28 May 2025); the PDF's method, Tables 2 and 4 and
 % Sec. 4 read in its own text; no venue looked up beyond arXiv's page
-@article{xia2025sera,
-  title   = {From Failures to Fixes: {LLM}-Driven Scenario Repair for Self-Evolving Autonomous Driving},
-  author  = {Xia, Xinyu and Ma, Xingjun and Hu, Yunfeng and Qu, Ting and Chen, Hong and Gong, Xun},
-  journal = {arXiv preprint arXiv:2505.22067},
-  year    = {2025}
+% cite audit r58 (2027-01-02): Crossref has the ACM MM 2025 record; its text answered 403, so the three numbers were read in arXiv v1 only
+@inproceedings{xia2025sera,
+  title     = {From Failures to Fixes: {LLM}-Driven Scenario Repair for Self-Evolving Autonomous Driving},
+  author    = {Xia, Xinyu and Ma, Xingjun and Hu, Yunfeng and Qu, Ting and Chen, Hong and Gong, Xun},
+  booktitle = {ACM International Conference on Multimedia (MM)},
+  pages     = {11552--11561},
+  year      = {2025},
+  doi       = {10.1145/3746027.3755470},
+  note      = {Numbers quoted from arXiv:2505.22067v1}
 }
 
 % review r72 (520), 2026-12-28: the next twelve entries; what each page says, its URL and the date read are in
@@ -887,19 +896,25 @@
 }
 
 % on ECCV 2026's own lists of papers; arXiv 2512.24592 (v1 2025-12-31 as SliceLens, v4 2026-09-05); no page numbers found
+% cite audit r58 (2027-01-02): pages and doi from Crossref
 @inproceedings{zhang2026ghesd,
   title     = {{GH-ESD}: Grounded Hypothesis-Driven Error Slice Discovery for Instance-Level Vision Tasks},
   author    = {Zhang, Wei and Wang, Chaoqun and Guan, Zixuan and Kao, Ping Sheng and Zhao, Pengfei and Wu, Peng and He, Sifeng},
   booktitle = {European Conference on Computer Vision (ECCV)},
-  year      = {2026}
+  pages     = {166--182},
+  year      = {2026},
+  doi       = {10.1007/978-3-032-37517-9_10}
 }
 
 % arXiv's page, v1 of 2026-03-22; no venue at arXiv
-@article{humeniuk2026dynasto,
-  title   = {Dynasto: Validity-Aware Dynamic-Static Parameter Optimization for Autonomous Driving Testing},
-  author  = {Humeniuk, Dmytro and Hamdaqa, Mohammad and Ben Braiek, Houssem and Bennaceur, Amel and Khomh, Foutse},
-  journal = {arXiv preprint arXiv:2603.21427},
-  year    = {2026}
+% cite audit r58 (2027-01-02): Crossref has the ICST 2026 record; text read at arXiv 2603.21427v1
+@inproceedings{humeniuk2026dynasto,
+  title     = {Dynasto: Validity-Aware Dynamic-Static Parameter Optimization for Autonomous Driving Testing},
+  author    = {Humeniuk, Dmytro and Hamdaqa, Mohammad and Ben Braiek, Houssem and Bennaceur, Amel and Khomh, Foutse},
+  booktitle = {IEEE International Conference on Software Testing, Verification and Validation (ICST)},
+  pages     = {28--39},
+  year      = {2026},
+  doi       = {10.1109/ICST69053.2026.00018}
 }
 
 % Crossref's record; arXiv 2212.02774v2 is marked as the ICCV version; the CVF page answered 403

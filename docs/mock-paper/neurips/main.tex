@@ -314,7 +314,7 @@ these with expert-defined ones. Our caption row adapts this, with frames up to t
 \paragraph{Chance in scores of groups.}
 % cut 2026-12-29 to pay for D72: wording only
 Scores that compare groupings are often corrected for chance~\citep{hubert1985comparing,vinh2010information}, because an uncorrected
-one moves with the number and sizes of groups~\citep{romano2016adjusting}. The correction depends on the random groups drawn~\citep{gates2017impact}. Section~\ref{sec:results} sets
+one moves with the groups' number and sizes~\citep{romano2016adjusting}. The correction depends on how random groups are drawn~\citep{gates2017impact}. Section~\ref{sec:results} sets
 ours, uncorrected, beside random groups and shuffled types.
 % review 2026-12-28 r72, concern 520: that the shape of a list moves a score is known in that field, so the paper does not claim it as new
 
@@ -520,9 +520,10 @@ twins), RightConstruction and Wall, so two
 primary units with 27\notesonly{} failing routes stand for it.
 
 Methods see activations, logged signals or frames, and
-each route's pass or fail outcome, never the scenario name or a field
+whether each route passes, never the scenario name or a field
 that encodes it. A route passes when it finishes with no
-infraction but low speed, as in Bench2Drive~\citep{jia2024bench2drive}
+infraction but low speed, as in Bench2Drive's code~\citep{jia2024bench2drive}
+% cite audit r58 (2027-01-02): the paper (arXiv v3, Sec. 3.3) asks for no infraction; the exemption for low speed is in tools/merge_route_json.py:23 only, as Appendix G says
 % cite audit r37 P2, applied r47 after reading the code: `success` in every routes.jsonl is sweep_local.py's route_outcome (adapters/simlingo/sweep_local.py:29-31, :128-147; called by score_routes.py:105 and closed-loop-s6/score.py:40-45): status "Completed" or "Perfect" and zero events in each of 11 infraction kinds (three collision kinds, red light, stop sign, outside route lanes, yield to emergency vehicle, scenario timeout, route deviation, vehicle blocked, route timeout), which is every kind that the leaderboard logs except min_speed_infractions (Fail2Drive leaderboard/utils/statistics_manager.py, PENALTY_NAME_DICT); measured r47: the rule reproduces `success` on all routes of the four SimLingo files (H21b 593, test pool 1,185, H27 393 and 589), 0 mismatches. Bench2Drive's tools/merge_route_json.py:20-24 applies the same rule
 (Appendix~\ref{app:limits}). TF++'s captions saw frames
 of a re-drive, and only of the 172 of 257\notesonly{} per-seed pairs that failed again. TF++'s own scores drop the other failures from every row's groups, but the other seven rows were built with them (pooled: Table~\ref{tab:final}).
@@ -1908,7 +1909,7 @@ Such pools also show how large a found lead looks. If the true lead is 0.05 and 
 % landing of D81, 2026-12-31 (post hoc; protocol 1372c35d, repaired 93a79507, both committed alone before any program; run.py d48e234d, counts 68f19891, second program 7714f279 and 04d23eda). Every number of this part and of Table tab:digits: results/h21/d81-false-winners-on-digits/report.md, sections 1 to 5 and 9, and results.json; the shift, the moved intervals and the other starts of the clusters: after.py and after.json (d3a5f133, not planned)
 % design: the data and its source: the description file of the installed package (sklearn/datasets/descr/digits.rst), quoted in the plan, section 13; it states no licence. No reference is added, because the draft cites only what has been read and checked
 \paragraph{Does the rule name false winners outside driving? (D81, post hoc, handwritten digits)}
-D81 takes a first look at one small public data set: the 1{,}797 images of handwritten digits that come with scikit-learn, a copy of the test set of the UCI hand-written digits (E.~Alpaydin, 1998). It was planned after the counts on driving pools were known. It opens no drive, so it is none of the 65 checks. Clustering and searches over simple conditions are common ways to look for failure groups~\citep{sohoni2020george,sagadeeva2021sliceline}, but we wrote the makers of the groups ourselves and copied no program. So no count here is about a published method.
+D81 takes a first look at one small public data set: the 1{,}797 images of handwritten digits that come with scikit-learn, a copy of the test set of the UCI hand-written digits (E.~Alpaydin, 1998). It was planned after the counts on driving pools were known. It opens no drive, so it is none of the 65 checks. Clustering and searches over simple conditions are two known ways to look for failure groups~\citep{sohoni2020george,sagadeeva2021sliceline}, but we wrote the makers of the groups ourselves and copied no program. So no count here is about a published method.
 
 A \emph{failure} is an image that a simple classifier names wrongly, and its type is the true digit. A type is scored if it has at least five failures. The failures of one classifier are a pool, and there are three. We ran six classifiers once and saw how many images of each digit each got wrong. A rule then left out the one with fewer than 60 failures (logistic regression, 55), and of the other five it took the pools with the most, a middle number and the fewest. That the rule is older than the look rests on our own record. The pools come from the same images, and 49 images are in all three, so they are not three data sets.
 Five makers sort the failures without being given the digit: clusters of like pixels, a tree of such clusters cut at several heights, the end groups (leaves) of a decision tree that asks which pixels go with a sure wrong answer, all groups of the same tree, and simple conditions such as ``this part of the image is dark''. The score and the rule are the paper's, with two changes, because digits have no route pairs: single images are drawn, and the second condition for a scored type, 1.5 times as many failures as the base twins, falls away.
@@ -3010,7 +3011,8 @@ score divides those factors back out, a fix made after H4 was read.}
 Here and in the tables, A0 is the released model and A1, A2 and A3 are the generic, caption-targeted and hazard-targeted versions; Lane P is PlanT~2.0 and Lane T is TF++.
 
 \paragraph{Gains that the closest works report.}
-Two works of Section~\ref{sec:related} report gains from data that targets named failures, both without an interval. With SERA~\citep{xia2025sera}, UniAD's Bench2Drive score rises from 33.6 to 35.1, against 32.2 with random scenarios. In CorrectAD's ablation~\citep{ma2026correctad} the average collision rate of planned paths is 0.19\% with the naming step and 0.31\% without.
+Two works of Section~\ref{sec:related} report gains from data that targets named failures, both without an interval. With SERA~\citep{xia2025sera}, UniAD's Bench2Drive score rises from 33.6 to 35.1, against 32.2 with random scenarios. In CorrectAD's ablation~\citep{ma2026correctad} the average collision rate of planned paths is 0.19\% with generated video and the agent that names each cause and writes the data request, and 0.31\% with the video alone.
+% cite audit r58 (2027-01-02): arXiv 2511.13297v1, Table 3, rows 4 and 2, 3-second average; taking PM-Agent out removes the naming, the request and the choice of road layouts together, so no row removes the naming alone
 
 % review 2026-12-29 r73, to make room on nine pages: moved here from Section 5; only words that pointed back to it changed
 \paragraph{Leak guard and training settings.}
