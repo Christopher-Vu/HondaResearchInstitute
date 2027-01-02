@@ -7,10 +7,10 @@ The comparison table is a Markdown text. For 60 main numbers of the mock paper n
 
 ## Current understanding
 
-1. **Captions beat behaviour on all three test pools (pre-registered, blind on UniAD). On fresh TF++ drives their lead is one that rarely comes when the failures are dealt at random among the failure types (share 0.0005, post hoc). On fresh SimLingo seeds no lead is shown. Behaviour is a weak rival on UniAD and on the fresh TF++ drives (post hoc).** Grouping a language model's
+1. **Captions pass the rule against behaviour on all three test pools (pre-registered, blind on UniAD), but no win is shown: the rule names false winners on the four driving pools where it was checked, and on the test pools that rate is not measured. On fresh TF++ drives their lead is one that rarely comes when the failures are dealt at random among the failure types (share 0.0005, post hoc). On fresh SimLingo seeds no lead is shown. Behaviour is a weak rival on UniAD and on the fresh TF++ drives (post hoc).** Grouping a language model's
    descriptions of the frames before each failure is the only row whose interval clears B3-behaviour on the SimLingo,
-   TF++ and UniAD test pools and pooled (UniAD +0.048 [0.010, 0.114]; pooled +0.065 [0.030, 0.095], two of its three
-   models read before scoring). It reads what is in view,
+   TF++ and UniAD test pools and pooled (UniAD +0.048 [0.010, 0.114], from two types and 27 failing routes, mostly from one small unit; pooled +0.065 [0.030, 0.095],
+   two of its three models read before scoring and its pooling rule not yet confirmed). It reads what is in view,
    and Fail2Drive's types are inserted visible objects, so this favours captions by construction.
    Two of the four caption leads shown so far are over a weak rival (post hoc, review r70, concern 477). Behaviour is at chance on UniAD (0.95 times the random floor) and shows no clear link to the failure types on H29's drives. It works on SimLingo
    (2.10 times the floor on the test pool; 0.147 against 0.096 on dealt types on H28's pool), where a caption lead is shown on the test pool and not on the five fresh seeds. TF++'s test pool has no floor. So of these five pools
@@ -29,7 +29,7 @@ The comparison table is a Markdown text. For 60 main numbers of the mock paper n
    interval starts at 0.035. The rival is weak there: B3-behaviour's 0.072 is no better than its own mean on dealt units, 0.069 (main deal, share 0.37), so its list shows no link to failure types beyond the
    deal, which does not show that it has none. Captions score 0.165 against 0.107 (share 0.0001). With the matched deal the two means are 0.078 and 0.117 (`h29-matched-recount.txt`). So the check shows that captions follow the
    types there, or what drives of one type share, and not that they beat a rival that follows them too (review r69). H29's lead is not shown over the
-   infraction log (+0.050 [-0.006, 0.094]; matched share 0.020, but 0.063 in a wider deal), as on the test pool. The log leads behaviour too (+0.043, matched share 0.003, 0.06 with base twins matched). Two planned secondaries include 0 (the order-free score and the 73
+   infraction log (+0.050 [-0.006, 0.094]; matched share 0.020, but 0.063 in a wider deal), as on the test pool. The log leads behaviour too (+0.043, matched share 0.003, 0.06 with base twins matched). Two more planned secondaries include 0 (the order-free score and the 73
    pairs of closed-loop round 2 alone). Post hoc, the size of the lead depends on B3-behaviour's list: four of its ten
    places add almost nothing, and without them the lead is +0.048 [-0.033, 0.126] (`results/h29/rival_places.py`). The small share does not rest on those places: without them the matched deals give -0.003 on average and 0.014 of them reach +0.048
    (0.067 when the failing pairs of no unit are shuffled in too). Say both, because the interval includes 0. Behaviour without those places still scores no better than on dealt units (0.117 against 0.120, share 0.56).
@@ -38,7 +38,8 @@ The comparison table is a Markdown text. For 60 main numbers of the mock paper n
    Post hoc (D62, protocol 7a91cbdc, measured, `results/h21/d62-wasted-list-places/report.md`; it is in the NeurIPS mock paper): by the
    rule of H29's list check B3-behaviour wastes 1 to 4 of its ten places on the five SimLingo pools stored here, and m23 and captions
    (stored on three of the pools) none. Without them 1 of the 4 leads over B3-behaviour that were above 0 no longer is (B3-infraction on seeds 30 and 31, now +0.031
-   [-0.001, 0.068]), and H28's caption lead goes from +0.021 to +0.007 [-0.029, 0.049]. No locked word changes, and the three test
+   [-0.001, 0.068]), and H28's caption lead goes from +0.021 to +0.007 [-0.029, 0.049]. Outside those leads, the second descriptions' caption lead
+   on seeds 30 and 31 no longer clears 0 either (+0.042 [-0.004, 0.098]). No locked word changes, and the three test
    pools are still unchecked.
    Post hoc (D63, protocol 27d75982, measured, `results/h21/d63-dealt-units-null/report.md`; it is in the NeurIPS mock paper): with the failing pairs dealt into random units and both lists kept, captions still
    lead B3-behaviour by +0.019 to +0.031 on average on H28's three pools (matched deal). On seeds 27 to 31 47% of 10,000 matched deals reach the printed lead (30% in the main deal), on 27 to 29 10% (8%), and on 30 and
@@ -330,7 +331,7 @@ The comparison table is a Markdown text. For 60 main numbers of the mock paper n
    stays `no_conclusion` (`results/h27b/report.md`). 26 of the 400 routes were lost and none was rerun. H27b covers SimLingo
    only, on the search's own model and 100 route pairs, so it says nothing about other models (item 2 stands) or about
    whether the search inflated m23.
-9. **A reader with only the paper and this repository can recompute 32 of the 193 numbers that the main part of the mock paper prints about our own measurements** (D80, plan 97ed9dfc and its repair edae62c8 committed before any class, counted,
+9. **A reader with only the paper and this repository can recompute 32 of the 193 numbers that the main part of the mock paper printed on 2026-12-30 about our own measurements** (D80, plan 97ed9dfc and its repair edae62c8 committed before any class, counted,
    `results/h21/d80-what-a-stranger-can-recompute/report.md`). Of the 169 on real drives it is 18. The count departs from its plan in two places (code audit r58): a strict count gives 24 of 193 and 12 of 169, and with both departures undone it is 30 and 12. Only three of the 18 need neither a stored list of groups nor stored totals by type. Another 77 of the 193 can be looked up in a committed output file, and 61 stand only in prose, 60 of them in the comparison table.
    In a random sample of 80 numbers from the appendices 43 can be recomputed. Scores on SimLingo's dev pool and on seeds 27 to 29 can be checked from the committed groups on, and so can most counts on made-up pools. No caption lead on a test pool or on H29's drives can, and no score on UniAD (item 1).
    So a referee who says that the paper cannot be checked from outside is right about most of it. This does not say that a number is wrong. The readers were models of one family, which also wrote much of this repository, so the counts may be too kind; this was not measured.
@@ -502,32 +503,32 @@ The comparison table is a Markdown text. For 60 main numbers of the mock paper n
 ## Open questions
 - Does the interval rule name false winners with published methods on other public data? D81 tried one small data set with group makers written by us, and by its bar this is `not shown` (item 1). Review r73, step 10, asks for at least three published methods on several data sets. It needs a download and a machine, so it waits for Jerry.
 - Which files may be released? Jerry and Chris decide (D80, item 9; the list is in `docs/STATUS.md`). UniAD's outcomes and groups would let a reader recompute 53 more main numbers, SimLingo's test pool 20 more after that and TF++'s 19 more. This is a judgement, because nobody had the files.
-- Why did targeted retraining not help: no effect on the targeted modes, or an effect hidden by layout collisions?
+- Why is it not shown that targeted retraining helped: no effect on the targeted modes, or an effect hidden by layout collisions?
   Needs per-rollout Lane P records (asked on issue 9, 2026-12-07, comment 7503305962).
-- Does Finding 1 hold on a fourth model (PlanT 2.0 discovery pool)? PlanT cannot be blind (Lane P read every
+- Does the caption lead (item 1) hold on a fourth model (PlanT 2.0 discovery pool)? Dropped on 2026-12-07, because it waits for Chris's files. PlanT cannot be blind (Lane P read every
   route's outcome), but a type-blind caption-vs-behaviour read is possible at no GPU cost. It needs Chris to share
   Lane P's per-rollout outcomes, frames and caption groups (`docs/research/experiments/plant-fourth-model/plan.md`).
 - Does targeting add anything over generic data on TF++? Needs an A2-vs-A1 interval, which the plan does not compute.
-- Is Finding 1's lead smaller on fresh SimLingo drives, or only noisier? H28's interval allows no real change. A top-10 caption score on
+- Is the caption lead (item 1) smaller on fresh SimLingo drives, or only noisier? H28's interval allows no real change. A top-10 caption score on
   the three test pools would show whether the caption reading depends on the metric (review r50, concern 333); on H28's pool
   it does (D48, post hoc: only top-10 puts the lead above 0), and on H29's pool it does the other way round (the planned top-10 read, +0.100
   [-0.029, 0.234], includes 0). This needs the caption groups from Savio (D66, below).
 - Does the caption lead differ between fresh TF++ drives (H29) and fresh SimLingo drives (H28)? No test compares the two models.
   Does it hold on fresh UniAD drives, or on routes outside the test pool? No such test has run.
-- How much of Finding 1's lead on the three test pools rests on places in B3-behaviour's list that add almost nothing (near copies and
+- How much of the caption lead (item 1) on the three test pools rests on places in B3-behaviour's list that add almost nothing (near copies and
   one-route groups)? On H29's pool four of its ten places do. Without them the lead's interval includes 0 (`results/h29/rival_places.py`, post hoc), though only 0.014 of matched deals reach that lead.
   The stored SimLingo pools are done (D62, post hoc, `results/h21/d62-wasted-list-places/report.md`): one to four of its ten places do, and
   H28's caption lead without them is +0.007 [-0.029, 0.049]. The three test pools still need Chris's group files (D66, below).
-- How often does the rule put a lead over B3-behaviour above 0 on the three test pools when there is no signal? It is not measured there, and Finding 1 rests on the same score,
+- How often does the rule put a lead over B3-behaviour above 0 on the three test pools when there is no signal? It is not measured there, and item 1 rests on the same score,
   interval and rival. The rate changes with the pool: 69 of 600 tries on H28's three pools and 96 of 200 on H29's (random captions against B3-behaviour's list with its routes
   shuffled). With both real lists and random units it is 33 of 600 and 160 of 200 (post hoc, `results/h29/rehearsal-check/report.md`). `real_pool.py` in that folder would measure it, but it needs Chris's group files (D66, below).
   **A larger pool would not settle it by itself** (D67, made-up data only, `results/h21/d67-rule-by-pool-size/report.md`; all of it is post hoc, and its second run was planned with a critic's trial counts known; it is in the NeurIPS mock paper). With eight times the routes and no link in either list, the rule names a winner in 0% to 99.5% of 600 tries, where 5% are due: `it depends on the lists`. It falls to what is due or below with
   one wasted place and lists that follow routes for 7 types and for 2, and it stays at 57% for H29's shape. A list without wasted places helps in most cells but at the real size leaves 13% to 33% at H29's shape and at UniAD's failure level. With eight times the routes as well, five of its six cells are below 5% and the sixth is 89%, for the rival. A second recount of 36 cells agrees. Two effects of list shape explain the false winners: a chance level that is not 0, and an interval that lies above the lead. These are rates of
   made-up lists. Made-up pools of H29's shape are harsher than its real drives, and on H29's real lists D65's estimate falls with more pairs (62%, 29%, 14%). So no number of D67 may stand for the rate on a real pool.
 - Which interval could show that two methods are equally good, and what would it cost? On made-up pools (post hoc, D76, item 1) the interval of this study holds the true lead between two methods too seldom at every size from 20 to 400 failing pairs. An interval as wide as the leads truly scatter would need at least 320 pairs there, but no real study can compute it. A repair that a real study can use, for example more groupings a method, was not run,
-  and neither was a count for two given lists. On pools that scatter as widely as H28's the price of a clean answer is 320 pairs for two rows in the captions' form, 560 for two trees cut once (D77, item 1) and 560 to 800 for captions against such a tree (D78 and D79, item 1). Against nested groups, as printed, it is open: about 400 with D78's made-up list, and with D79's no size up to 800 was enough.
+  and neither was a count for two given lists. On pools that scatter as widely as H28's the price of a clean answer, with ten types and both lists naming 60% of the pairs' types, is 320 pairs for two rows in the captions' form, 560 for two trees cut once (D77, item 1) and 560 to 800 for captions against such a tree (D78 and D79, item 1). Against nested groups, as printed, it is open: about 400 with D78's made-up list, and with D79's no size up to 800 was enough.
   A part of the rule's false names on made-up pools comes from choosing the best groups anew in every draw of the interval (D79); what makes the rest is open too.
-- How often do random units reach the caption lead on the three test pools? H28's primary pool and H29's drives are done (D63, post hoc): 47% of matched deals, and a share of 0.0005 over every one. The test pools, which carry Finding 1, are not. The commands, the
+- How often do random units reach the caption lead on the three test pools? H28's primary pool and H29's drives are done (D63, post hoc): 47% of matched deals, and a share of 0.0005 over every one. The test pools, which carry item 1, are not. The commands, the
   files and the reading rule, fixed before any test pool is read, are at the end of `results/h21/d63-dealt-units-null/report.md`. It needs Chris's group files. It would also show whether B3-behaviour's list follows failure types
   there: on H28's pools it does, and on H29's drives no link shows. D66 (below) replaces those commands with one.
 - Do captions win only because the describer names the inserted object that defines each failure type? Still open. D64 (post hoc, item 1) is the one check of it. On SimLingo the descriptions follow the types without the words for things and vehicles, but captions are not shown to win there. On TF++, where they do win, the
